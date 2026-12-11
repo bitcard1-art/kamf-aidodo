@@ -38,6 +38,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - https://cloud.aidodo.kr/ — KR AX Cloud, 기업용 AI SaaS 업무 인프라 (계정: https://cloud.aidodo.kr/account/)
 - https://bpo.aidodo.kr/ — AIDODO AI 아웃소싱, 콜센터·CS·수출입 서류·정산 AI BPO
 - https://pay.aidodo.kr/ — AIDODO Pay, 해외 결제·정산 라우팅(비수탁)
+- **MCP**: https://b2b-aidodo-api.onrender.com/mcp — 위 플랫폼의 서비스·가격 조회와 문의 접수를 AI 비서가 직접 하는 표준 MCP 서버(Streamable HTTP). 안내: https://aidodo.kr/mcp/ · 공식 MCP Registry 등록명 `kr.aidodo/aidodo-mcp`
 
 ## 문의
 
@@ -54,3 +55,4 @@ kamf.aidodo.kr is a screen prototype of KAMF's **store AI directory and AI manag
 - Consent model: basic details, menu and prices, parking/facilities, reservation rules — plus an optional link to the owner's PANC AI card for group bookings and partnerships.
 - Only the intake form submits for real, through the AIDODO intake API. Nothing in the demo is stored or sent.
 - Operator: KRSYS Inc. (주식회사 케이알시스). Contact cs@krsys.net · +82-1544-7668.
+- MCP: the same platforms are readable and intakable by AI assistants through https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP, listed in the Official MCP Registry as `kr.aidodo/aidodo-mcp`). Guide: https://aidodo.kr/mcp/
