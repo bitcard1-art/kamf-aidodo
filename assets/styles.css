@@ -565,8 +565,13 @@ section[id]{scroll-margin-top:76px;}
   .bubble{max-width:92%;}
   .pane-pad{padding:16px 16px 20px;}
   .res-grid{grid-template-columns:1fr 1fr;}
-  .chat-head{padding:18px 16px 2px;}
+  .chat-head{padding:16px 14px 2px;}
   .chat-head h3{font-size:20px;}
+  .side-item svg{display:none;}
+  .side-item{padding:8px 9px;font-size:12.5px;gap:5px;}
+  .side-nav{gap:2px;}
+  .side{padding:7px 8px;justify-content:center;}
+  .badge{font-size:10px;padding:1px 5px;}
   .chat-panc{margin-top:9px;height:30px;padding:0 11px;font-size:12px;}
   section[id]{scroll-margin-top:66px;}
   .demo,.dir,.apply,.steps{padding-top:52px;}
@@ -574,6 +579,9 @@ section[id]{scroll-margin-top:76px;}
 }
 @media (max-width:420px){
   .eco-grid{grid-template-columns:1fr;}
+  .side{flex-wrap:wrap;overflow-x:visible;}
+  .side-nav{flex-wrap:wrap;justify-content:center;}
+  .side-item{padding:7px 7px;font-size:12px;}
   .lang-btn{padding:5px 5px;font-size:9.5px;letter-spacing:0;}
   .hdr-in{gap:8px;padding:0 14px;}
   .btn-sm{--bh:34px;padding:0 10px;font-size:12.5px;}
