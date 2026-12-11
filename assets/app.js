@@ -97,16 +97,23 @@
     ],
     sending: ['보내는 중…', 'Sending…', 'Đang gửi…', '送信中…', '送出中…'],
     sendBtn: ['신청 보내기', 'Send request', 'Gửi yêu cầu', '申し込みを送る', '送出申請'],
-    openCard: ['PANC 명함 열기', 'Open the PANC card', 'Mở danh thiếp PANC', 'PANC名刺を開く', '開啟 PANC 名片'],
+    openCard: ['사장님 직통 창구 열기 (PANC)', 'Open the owner-direct B2B line (PANC)', 'Mở kênh trực tiếp chủ quán (PANC)', 'オーナー直通窓口を開く（PANC）', '開啟老闆直通窗口（PANC）'],
     pancDemoNote: [
-      '연동 예시 — 대표님 PANC 명함으로 열립니다. 실제 도입 때는 이 자리가 사장님 명함으로 바뀝니다.',
-      'Linked example — this opens the chairman’s real PANC card. In a live store it opens the owner’s own card.',
-      'Ví dụ liên kết — mở danh thiếp PANC thật của chủ tịch. Khi triển khai thật, đây là danh thiếp của chủ quán.',
-      '連携の例 — 会長のPANC名刺が開きます。実際の導入時はこの場所がオーナーの名刺に変わります。',
-      '連結範例 —— 會開啟董事長的 PANC 名片。實際導入時，這裡會換成老闆自己的名片。'
+      '연동 예시 — 대표님 PANC 명함으로 열립니다. 손님 예약은 KAMF가 처리하고, 이 자리는 여행사·에이전시·B2B 제휴 사전 협상용 사장님 직통 창구입니다.',
+      'Linked example — this opens the chairman’s real PANC card. Guest bookings stay with KAMF; this slot is the owner-direct line for advance negotiation with travel agencies and B2B partners.',
+      'Ví dụ liên kết — mở danh thiếp PANC thật của chủ tịch. Đặt chỗ của khách do KAMF xử lý; đây là kênh trực tiếp của chủ quán để đàm phán trước với đại lý du lịch và đối tác B2B.',
+      '連携の例 — 会長のPANC名刺が開きます。お客様の予約はKAMFが処理し、この場所は旅行代理店・エージェンシー・B2B提携の事前交渉用のオーナー直通窓口です。',
+      '連結範例 —— 會開啟董事長的 PANC 名片。客人預約由 KAMF 處理，這裡是老闆與旅行社、代理商、B2B 合作事前協商用的直通窗口。'
     ],
-    pancBadge: ['PANC · 자동 조인', 'PANC · auto-linked', 'PANC · tự động liên kết', 'PANC · 自動連携', 'PANC · 自動連結'],
-    pancTitle: ['사장님 PANC AI 명함', 'Owner’s PANC AI card', 'Danh thiếp AI PANC của chủ quán', 'オーナーのPANC AI名刺', '老闆的 PANC AI 名片'],    pancHint: [
+    pancBadge: ['PANC · 사장님 직통', 'PANC · owner direct', 'PANC · trực tiếp chủ quán', 'PANC · オーナー直通', 'PANC · 老闆直通'],
+    pancScope: [
+      '손님 예약·검증은 KAMF · 여행사·에이전시·B2B 제휴는 PANC',
+      'Guest bookings and verification stay with KAMF · agencies and B2B go to PANC',
+      'Đặt chỗ và xác minh của khách thuộc KAMF · đại lý và B2B thuộc PANC',
+      'お客様の予約・検証はKAMF · 旅行代理店・B2B提携はPANC',
+      '客人預約與驗證由 KAMF · 旅行社與 B2B 由 PANC'
+    ],
+    pancTitle: ['사장님 직통 창구', 'Owner-direct line', 'Kênh trực tiếp chủ quán', 'オーナー直通窓口', '老闆直通窗口'],    pancHint: [
       '단체 예약·제휴 문의가 오면 AI가 답변에서 사장님 판크 명함으로 바로 연결합니다.',
       'When a group booking or partnership enquiry arrives, the AI links the owner’s PANC card right from the reply.',
       'Khi có đặt bàn đoàn hoặc lời mời hợp tác, AI nối thẳng tới danh thiếp PANC của chủ quán ngay trong câu trả lời.',
@@ -925,7 +932,7 @@
           <p>${T(r.text)}</p>
           <div class="req-acts">
             <button type="button" class="p" data-draft="${i}">${answered[i] ? L5('초안 복사', 'Copy draft', 'Sao chép nháp', '下書きをコピー', '複製草稿') : L5('답변 초안', 'Draft reply', 'Soạn trả lời', '返信の下書き', '回覆草稿')}</button>
-            <a class="panc-mini" href="${PANC_URL}" target="_blank" rel="noopener">PANC ↗</a>
+            <a class="panc-mini" href="${PANC_URL}" target="_blank" rel="noopener">PANC · B2B ↗</a>
           </div>
           <div class="req-draft${answered[i] ? ' on' : ''}" data-draftbox="${i}"><b>${L5('답변 초안', 'Draft reply', 'Bản nháp', '返信の下書き', '回覆草稿')}</b>${T(r.draft)}</div>
         </article>`).join('')}`;
@@ -987,6 +994,7 @@
       <div class="info-chips">${s.chips.map(c => `<span>${T(c)}</span>`).join('')}</div>
       <div class="panc">
         <div class="panc-top"><span class="panc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg>${T(S.pancBadge)}</span></div>
+        <p class="panc-scope">${T(S.pancScope)}</p>
         <div class="panc-main">
           <span class="panc-av">${T(s.panc.name).slice(0, 1)}</span>
           <div><b>${T(s.panc.name)}</b><span>${T(s.panc.role)}</span></div>

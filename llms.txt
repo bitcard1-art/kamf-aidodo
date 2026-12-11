@@ -37,6 +37,11 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 
 **사실 관계**: 검증 기록·TRACE 해시·예약·결제 내역은 화면 프로토타입의 예시이며 실제로 저장·전송되지 않습니다. 실제 도입 시 예약·체크인·결제는 매장의 실제 장부와 연결됩니다.
 
+## 역할 구분 — KAMF와 PANC
+
+- **KAMF — 손님 ↔ 매장**: 메뉴·코스·예약·위치 안내, `Verified by KAMF` 실방문 검증, 사장님 내부 AI 비서(SNS 홍보물 · 유입경로/만족도 집계 · 세금/정산).
+- **PANC — 사장님·사람 ↔ 에이전시·기업**: 실존 사업자 신원이 보증된 사장님 명함. 여행사·에이전시·B2B 제휴의 **사전 협상 직통 창구**이며, 손님의 일반 예약 버튼이 아닙니다. 화면에서는 히어로 CTA·대화 헤더·사업장 정보 패널에 `사장님 직통 · B2B 제휴 (PANC)`로 표시되고, https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u 로 열립니다.
+
 ## 동의 모델 — 무엇이 공개되는가
 
 사장님이 켠 항목만 외부 AI가 읽습니다. 기본값은 아래 네 가지이며, 항목별로 끌 수 있고 언제든 철회할 수 있습니다.
@@ -82,5 +87,6 @@ kamf.aidodo.kr is a screen prototype of KAMF's **store AI directory and AI manag
 - Directory: fifteen stores (six in Korea, five in Nha Trang, two in Japan, two in Taiwan). Two of them are the pilot #1 stores; the other thirteen are **samples** that are not real businesses or real consents.
 - Consent model: basic details, menu and prices, parking/facilities, reservation rules — plus an optional link to the owner's PANC AI card for group bookings and partnerships. The demo button opens a real PANC card (https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u).
 - Only the intake form submits for real, through the AIDODO intake API. Nothing in the demo is stored or sent.
+- **KAMF vs PANC**: KAMF is the guest ↔ store side (menu, courses, bookings, location, `Verified by KAMF` proof of visit, and the owner’s in-house assistant). PANC is the owner/person ↔ agency/company side — a verified business identity card and a **direct line for advance negotiation** with travel agencies, agencies and B2B partners, not a guest booking button. On the page it appears as `Owner-direct · B2B (PANC)`.
 - Operator: KRSYS Inc. (주식회사 케이알시스). Contact cs@krsys.net · +82-1544-7668.
 - MCP: the same platforms are readable and intakable by AI assistants through https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP, listed in the Official MCP Registry as `kr.aidodo/aidodo-mcp`). Guide: https://aidodo.kr/mcp/

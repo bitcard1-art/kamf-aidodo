@@ -28,7 +28,8 @@
     ],
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],
     ctaApply: ['Request a pilot', 'Đăng ký dùng thử', 'パイロットを申し込む', '申請導入'],
-    ctaPanc: ['Owner’s PANC card', 'Danh thiếp PANC', 'PANC名刺を見る', '查看 PANC 名片'],
+    ctaPanc: ['Owner-direct · B2B (PANC)', 'Liên hệ chủ quán · B2B (PANC)', 'オーナー直通 · B2B提携（PANC）', '老闆直通 · B2B 合作（PANC）'],
+    pancPill: ['Owner direct · B2B (PANC)', 'Chủ quán · B2B (PANC)', 'オーナー直通 · B2B（PANC）', '老闆直通 · B2B（PANC）'],
     microLang: ['5 languages · KO · EN · VI · JA · ZH', '5 ngôn ngữ · KO · EN · VI · JA · ZH', '5言語対応 · KO · EN · VI · JA · ZH', '5 種語言 · KO · EN · VI · JA · ZH'],
     microVerified: ['Verified by KAMF · real visits', 'Verified by KAMF · lượt đến thật', 'Verified by KAMF · 実来店', 'Verified by KAMF · 真實到店'],
     microProto: ['Screen prototype (no real payment)', 'Bản mẫu giao diện (không thanh toán thật)', '画面プロトタイプ（実際の決済なし）', '畫面原型（不會實際付款）'],
@@ -79,12 +80,12 @@
       '外ではお客様の問い合わせに答え、予約を受けます。中では販促物の下書きと、消費税・所得税・地方税・上下水道料金・移転精算の整理（KRファイナンス × KRSYS 地方税連携、消費税は提携税理士が最終確認）、予約・日程の整理まで引き受けます。',
       '對外回答客人詢問、接受訂位；對內草擬宣傳物，並透過 KR Finance × KRSYS 地方稅串接，把營業稅、綜合所得稅、地方稅、上下水道費與遷店結算整理在一處（營業稅由合作會計師最終查核），同時彙整訂位與行程。'
     ],
-    s4t: ['The owner’s PANC AI card joins in', 'Danh thiếp AI PANC của chủ quán tham gia', 'オーナーのPANC AI名刺もつながります', '老闆的 PANC AI 名片一併連結'],
+    s4t: ['The owner-direct line (PANC) joins in', 'Kênh trực tiếp chủ quán (PANC) được nối vào', 'オーナー直通窓口（PANC）もつながります', '老闆直通窗口（PANC）一併連結'],
     s4p: [
-      'Group bookings and partnership enquiries do not stop at a reply. The AI joins the owner’s own PANC card, so the conversation moves to the owner — not to a chatbot.',
-      'Đặt bàn đoàn và lời mời hợp tác không dừng ở một câu trả lời. AI tự nối vào danh thiếp PANC của chính chủ quán, để cuộc trao đổi chuyển sang chủ quán — không phải chatbot.',
-      '団体予約や提携の問い合わせは返信で終わりません。AIがオーナーのPANC名刺につなぎ、チャットボットではなくオーナー本人との会話が続きます。',
-      '團體訂位與合作洽詢不會停在自動回覆。AI 會直接接到老闆的 PANC 名片，讓對話延續到老闆本人，而不是聊天機器人。'
+      'KAMF handles guest bookings and enquiries to the end. When something needs advance negotiation — a travel agency, an agency deal, a B2B partnership — the AI connects straight to the owner’s PANC card, where the business identity is verified. The conversation continues with the owner, not a chatbot.',
+      'KAMF xử lý đặt chỗ và yêu cầu của khách đến cùng. Khi cần đàm phán trước — đại lý du lịch, hợp đồng đại lý, hợp tác B2B — AI nối thẳng tới danh thiếp PANC của chủ quán, nơi danh tính doanh nghiệp đã được xác thực. Cuộc trao đổi tiếp tục với chủ quán, không phải chatbot.',
+      'お客様の予約・問い合わせはKAMFが最後まで処理します。旅行代理店・エージェンシー・B2B提携のように事前交渉が必要な案件は、実在事業者の身元が保証されたオーナーのPANC名刺へAIが直結します。チャットボットではなくオーナー本人との会話が続きます。',
+      '客人預約與詢問由 KAMF 處理到底；需要事前協商的事項（旅行社、代理商合作、B2B 合作），AI 會直接接到經實存商家身分保證的老闆 PANC 名片。對話延續到老闆本人，而不是聊天機器人。'
     ],
     taxStrip: [
       '<b>KR Finance × KRSYS local-tax integration</b> — income tax, VAT (finally checked by our partner tax accountant), local tax, water and sewer charges and the move-out settlement, all settled in one place.',
@@ -474,9 +475,24 @@
     contactHours: ['Weekdays 09:00–18:00 (KST)', 'Ngày làm việc 09:00–18:00 (KST)', '平日 09:00–18:00 (KST)', '平日 09:00–18:00（KST）'],
     linkAccount: ['My account', 'Tài khoản', 'マイアカウント', '我的帳戶'],
     linkLino: ['AIDODO · Lino', 'AIDODO · Lino', 'AIDODO · 作家リノ', 'AIDODO · 作家 Lino'],
-    pancCardLink: ['Open the PANC card ↗', 'Mở danh thiếp PANC ↗', 'PANC名刺を見る ↗', '查看 PANC 名片 ↗'],
+    pancCardLink: ['Open the owner-direct line (PANC) ↗', 'Mở kênh trực tiếp chủ quán (PANC) ↗', 'オーナー直通窓口を開く（PANC）↗', '開啟老闆直通窗口（PANC）↗'],
     pancCardHint: ['sample of the PANC link', 'mẫu liên kết PANC', 'PANC連携の例です', 'PANC 連結範例'],
     microMarkets: ['Seoul · Nha Trang · Tokyo · Taipei', 'Seoul · Nha Trang · Tokyo · Đài Bắc', 'ソウル · ニャチャン · 東京 · 台北', '首爾 · 芽莊 · 東京 · 台北'],
+    roleEyebrow: ['Roles · KAMF and PANC', 'Vai trò · KAMF và PANC', '役割 · KAMFとPANC', '角色分工 · KAMF 與 PANC'],
+    roleKamfWho: ['Guest ↔ store', 'Khách ↔ quán', 'お客様 ↔ 店舗', '客人 ↔ 店家'],
+    roleKamfDesc: [
+      'Menu, bookings and courses, <b>Verified by KAMF</b> proof of visit, and the owner’s in-house AI assistant',
+      'Thực đơn, đặt chỗ, gói dịch vụ, xác minh lượt đến <b>Verified by KAMF</b> và trợ lý AI nội bộ của chủ quán',
+      'メニュー・予約・コース案内、<b>Verified by KAMF</b> の実来店検証、オーナーの社内AI秘書',
+      '菜單、預約、課程說明，<b>Verified by KAMF</b> 到店驗證，以及老闆的內部 AI 助理'
+    ],
+    rolePancWho: ['Owner and people ↔ agencies, companies', 'Chủ quán và cá nhân ↔ đại lý, doanh nghiệp', 'オーナー・個人 ↔ 代理店・企業', '老闆與個人 ↔ 代理商、企業'],
+    rolePancDesc: [
+      'Verified business identity, and a <b>direct line for advance negotiation</b> with travel agencies, agencies and B2B partners',
+      'Xác thực danh tính doanh nghiệp, và <b>kênh trực tiếp để đàm phán trước</b> với đại lý du lịch, đại lý và đối tác B2B',
+      '実在事業者の身元保証と、旅行代理店・エージェンシー・B2B提携の<b>事前交渉の直通窓口</b>',
+      '實存商家的身分保證，以及與旅行社、代理商、B2B 合作<b>事前協商的直通窗口</b>'
+    ],
     /* footer */
     footTag: [
       'A store is already on the map. What is left is the owner’s one tap that lets AI read it. KAMF builds that consent — and the AI manager that works inside the store.',
@@ -509,8 +525,8 @@
     cb3d: ['Spaces · public transport · child seats · wheelchair access', 'Số chỗ · giao thông công cộng · ghế trẻ em · xe lăn', '駐車台数 · 公共交通 · キッズチェア・車いす', '停車位數 · 大眾運輸 · 兒童椅 · 輪椅'],
     cb4: ['Reservation rules and enquiries', 'Quy định đặt bàn và tiếp nhận yêu cầu', '予約ルールと問い合わせ受付', '訂位規則與洽詢受理'],
     cb4d: ['Minimum party · break time · enquiries forwarded to the store', 'Số người tối thiểu · giờ nghỉ · yêu cầu chuyển tới quán', '予約可能人数 · 休憩時間 · 問い合わせを店舗へ転送', '可訂人數 · 休息時間 · 將洽詢轉給店家'],
-    cb5: ['Link the owner’s PANC AI card', 'Liên kết danh thiếp AI PANC của chủ quán', 'オーナーのPANC AI名刺を連携', '連結老闆的 PANC AI 名片'],
-    cb5d: ['Group bookings and partnership enquiries connect straight to the owner’s PANC card', 'Đặt bàn đoàn và lời mời hợp tác nối thẳng tới danh thiếp PANC của chủ quán', '団体予約・提携の問い合わせをオーナーのPANC名刺へ直接つなぎます。', '團體訂位與合作洽詢會直接接到老闆的 PANC 名片。'],
+    cb5: ['Link the owner-direct agency/B2B line (PANC)', 'Liên kết kênh trực tiếp chủ quán · đại lý/B2B (PANC)', 'オーナー直通 · 代理店/B2B提携窓口（PANC）を連携', '連結老闆直通 · 代理商/B2B 窗口（PANC）'],
+    cb5d: ['Travel agency, agency and B2B partnership enquiries connect straight to the owner’s PANC card, where the business identity is verified. Guest bookings stay with KAMF.', 'Yêu cầu từ đại lý du lịch, đại lý và đối tác B2B nối thẳng tới danh thiếp PANC của chủ quán nơi danh tính doanh nghiệp đã xác thực. Đặt chỗ của khách do KAMF xử lý.', '旅行代理店・エージェンシー・B2B提携の問い合わせを、実在事業者の身元が保証されたオーナーのPANC名刺へ直接つなぎます。お客様の予約はKAMFが処理します。', '旅行社、代理商與 B2B 合作洽詢會直接接到經實存商家身分保證的老闆 PANC 名片。客人預約由 KAMF 處理。'],
     cbOwner: ['I am the owner of this store or a person authorised by the owner.', 'Tôi là chủ quán này hoặc người được chủ quán uỷ quyền.', '私はこの事業者のオーナー、またはオーナーから委任された担当者です。', '我是這家店的老闆，或經老闆授權的負責人。'],
     cbOwnerD: ['If not, ask for owner verification through the request form.', 'Nếu không, hãy yêu cầu xác minh chủ quán qua biểu mẫu.', 'そうでない場合は、申し込みフォームからオーナー確認を依頼してください。', '若否，請透過申請表請求老闆確認。'],
     modalNote: [
