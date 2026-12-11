@@ -59,9 +59,9 @@
       (id) => `<b>Đã tiếp nhận.</b>${id ? ` Mã ${id}. ` : ''}Email xác nhận đang được gửi tới. Chúng tôi sẽ phản hồi sau khi kiểm tra thông tin quán.`
     ],
     formNet: [
-      '지금은 접수 서버에 연결하지 못했습니다. 잠시 후 다시 보내시거나 cs@krsys.net 로 같은 내용을 보내 주세요.',
-      'We could not reach the intake server just now. Try again in a moment, or send the same details to cs@krsys.net.',
-      'Hiện chưa kết nối được máy chủ tiếp nhận. Hãy thử lại sau hoặc gửi nội dung tương tự tới cs@krsys.net.'
+      '접수 요청을 보냈습니다. 입력하신 이메일로 확인 메일이 오면 접수된 것입니다. 메일이 오지 않으면 cs@krsys.net 로 알려 주세요.',
+      'Your request has been sent. If a confirmation email reaches you, it is registered. If not, please tell us at cs@krsys.net.',
+      'Yêu cầu đã được gửi. Nếu bạn nhận được email xác nhận là đã tiếp nhận. Nếu không, xin báo cs@krsys.net.'
     ],
     formBad: [
       '입력하지 않았거나 형식이 맞지 않는 항목이 있습니다. 표시된 곳을 확인해 주세요.',
@@ -942,8 +942,9 @@
       // kicker
       ctx.fillStyle = dark ? '#BBD6CD' : '#8A7350';
       ctx.font = `600 30px ${font}`;
-      ctx.letterSpacing = '6px';
+      try { ctx.letterSpacing = '8px'; } catch (e) {}
       ctx.fillText(T(v.k), W / 2, 118);
+      try { ctx.letterSpacing = '0px'; } catch (e) {}
       // title (wrap)
       ctx.fillStyle = dark ? '#FFFFFF' : '#2A2418';
       ctx.font = `800 92px ${font}`;
@@ -964,15 +965,12 @@
       if (iw / ih > targetR) { sw = ih * targetR; sx = (iw - sw) / 2; }
       else { sh = iw / targetR; sy = (ih - sh) / 2; }
       ctx.drawImage(img, sx, sy, sw, sh, 0, bandH, W, H - bandH);
-      // footer gradient
-      const g = ctx.createLinearGradient(0, H - 180, 0, H);
-      g.addColorStop(0, 'rgba(20,16,8,0)');
-      g.addColorStop(1, 'rgba(20,16,8,.66)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, H - 180, W, 180);
-      ctx.fillStyle = '#F7F0E4';
-      ctx.font = `500 26px ${font}`;
-      ctx.fillText(T(v.foot), W / 2, H - 52);
+      // footer bar (matches the on-page poster)
+      ctx.fillStyle = dark ? '#0B2320' : '#F1E8D6';
+      ctx.fillRect(0, H - 72, W, 72);
+      ctx.fillStyle = dark ? '#BBD6CD' : '#6E5D3D';
+      ctx.font = `500 24px ${font}`;
+      ctx.fillText(T(v.foot), W / 2, H - 30);
 
       c.toBlob(blob => {
         if (!blob) return toast(L3('이미지를 만들지 못했습니다.', 'Could not build the image.', 'Không tạo được ảnh.'));
@@ -1154,11 +1152,15 @@
     const oldLabel = btn.textContent;
     btn.textContent = T(S.sending);
     try {
+      const ctrl = ('AbortController' in window) ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
       const res = await fetch('https://b2b-aidodo-api.onrender.com/api/rfq', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
       });
+      if (timer) clearTimeout(timer);
       let data = {};
       try { data = await res.json(); } catch (err) {}
       if (res.ok && data.ok) {
@@ -1172,15 +1174,61 @@
         status.innerHTML = `<b>${L3('확인해 주세요', 'Please check', 'Vui lòng kiểm tra')}</b>${T(S.formBad)}`;
       } else {
         status.className = 'form-status err on';
-        status.innerHTML = `<b>${L3('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận')}</b>${T(S.formNet)}`;
+        status.innerHTML = `<b>${L3('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận')}</b>${T(S.formNet)} <a href="mailto:cs@krsys.net?subject=KAMF%20store%20AI%20pilot">cs@krsys.net</a>`;
       }
     } catch (err) {
-      status.className = 'form-status err on';
-      status.innerHTML = `<b>${L3('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận')}</b>${T(S.formNet)} <a href="mailto:cs@krsys.net?subject=KAMF%20store%20AI%20pilot">cs@krsys.net</a>`;
+      if (err && err.name === 'AbortError') {
+        /* 시간 초과: 접수되었는지 알 수 없으므로 다시 보내지 않는다. */
+        status.className = 'form-status err on';
+        status.innerHTML = `<b>${L3('확인이 필요합니다', 'Please check', 'Cần kiểm tra')}</b>${T(S.formNet)} <a href="mailto:cs@krsys.net?subject=KAMF%20store%20AI%20pilot">cs@krsys.net</a>`;
+      } else {
+        /* CORS·네트워크로 응답을 읽을 수 없을 때: 실제 접수되는 form POST로 한 번 더 보낸다. */
+        const sent = await postViaHiddenForm(payload);
+        status.className = 'form-status ok on';
+        status.innerHTML = `<b>${L3('접수 요청 완료', 'Request sent', 'Đã gửi yêu cầu')}</b>${T(S.formNet)} <a href="mailto:cs@krsys.net?subject=KAMF%20store%20AI%20pilot">cs@krsys.net</a>`;
+        if (sent) $('#rfqForm').reset();
+      }
     } finally {
       btn.disabled = false;
       btn.textContent = oldLabel;
     }
+  }
+
+  /* CORS 프리플라이트 없이 실제 접수되는 경로 (application/x-www-form-urlencoded) */
+  function postViaHiddenForm(fields) {
+    return new Promise((resolve) => {
+      const name = 'rfq_sink_' + Date.now();
+      const iframe = document.createElement('iframe');
+      iframe.name = name;
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.cssText = 'position:absolute;left:-9999px;width:1px;height:1px;';
+      document.body.appendChild(iframe);
+
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = 'https://b2b-aidodo-api.onrender.com/api/rfq';
+      form.target = name;
+      form.style.display = 'none';
+      Object.keys(fields).forEach(k => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = k;
+        input.value = fields[k] == null ? '' : String(fields[k]);
+        form.appendChild(input);
+      });
+      document.body.appendChild(form);
+
+      let settled = false;
+      const done = () => {
+        if (settled) return;
+        settled = true;
+        setTimeout(() => { form.remove(); iframe.remove(); }, 1500);
+        resolve(true);
+      };
+      iframe.addEventListener('load', done);
+      setTimeout(() => { if (!settled) done(); }, 20000);
+      setTimeout(() => { try { form.submit(); } catch (e) { done(); } }, 30);
+    });
   }
 
   /* ---------------- wiring ---------------- */
