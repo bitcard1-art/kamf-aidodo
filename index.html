@@ -72,11 +72,11 @@
 </script>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 바로 가기</a>
+<a class="skip" href="#main" data-i18n="skipMain">본문으로 바로 가기</a>
 
 <header class="hdr">
   <div class="hdr-in">
-    <a class="brand" href="https://kamf.aidodo.kr/" aria-label="KAMF AIDODO 홈">
+    <a class="brand" href="https://kamf.aidodo.kr/" aria-label="KAMF AIDODO 홈" data-i18n-aria="ariaBrand">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.3 6.2 6.2 2.3-6.2 2.3L12 19.6l-2.3-6.2L3.5 11.1l6.2-2.3z"/></svg>
       </span>
@@ -132,7 +132,7 @@
       </p>
     </div>
 
-    <aside class="aicard" aria-label="외부 AI가 묻는 것">
+    <aside class="aicard" aria-label="외부 AI가 묻는 것" data-i18n-aria="ariaAiCard">
       <div class="aicard-head">
         <span class="aicard-title" data-i18n="aiTitle">외부 AI가 묻는 것</span>
         <span class="aicard-live"><i aria-hidden="true"></i><span data-i18n="aiLive">동의한 항목만</span></span>
@@ -307,7 +307,7 @@
         <aside class="preview" id="preview" aria-label="결과 미리보기" data-i18n-aria="ariaPreview">
           <div class="pv-head">
             <h4 data-i18n="pvTitle">결과 미리보기</h4>
-            <button type="button" class="pv-close" id="pvClose" aria-label="닫기">✕</button>
+            <button type="button" class="pv-close" id="pvClose" aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
           </div>
           <div class="pv-body" id="pvBody"></div>
         </aside>
@@ -335,7 +335,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
         <input type="search" id="dirSearch" data-i18n-placeholder="dirSearch" placeholder="매장명·지역·업종으로 찾기" aria-label="매장 검색" data-i18n-aria="ariaSearch">
       </div>
-      <div class="filters" id="dirFilters" role="group" aria-label="필터">
+      <div class="filters" id="dirFilters" role="group" aria-label="필터" data-i18n-aria="ariaFilter">
         <button type="button" class="fbtn is-on" data-filter="all" data-i18n="fAll">전체</button>
         <button type="button" class="fbtn" data-filter="kr" data-i18n="fKr">한국</button>
         <button type="button" class="fbtn" data-filter="vn" data-i18n="fVn">베트남</button>
@@ -680,7 +680,7 @@
         <h3 id="consentTitle" data-i18n="modalTitle">내 가게 AI 활성화 동의</h3>
         <p><b id="modalStore">서울식당</b> · <span data-i18n="modalLead">공개할 항목만 켜세요. 끈 항목은 외부 AI가 답하지 않습니다.</span></p>
       </div>
-      <button type="button" class="modal-x" data-close aria-label="닫기">✕</button>
+      <button type="button" class="modal-x" data-close aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
     </div>
     <div class="modal-body">
       <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb1">기본 정보</b><span data-i18n="cb1d">상호 · 주소 · 전화 · 영업시간</span></span></label>

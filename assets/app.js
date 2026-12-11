@@ -487,6 +487,12 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     try { localStorage.setItem('kamf.lang', l); } catch (e) {}
+    /* 공유·딥링크용으로 주소의 lang을 현재 언어로 맞춘다 */
+    try {
+      const u = new URL(location.href);
+      if (l === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
+      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    } catch (e) {}
 
     renderDirCount();
     renderFlags();

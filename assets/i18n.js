@@ -386,6 +386,11 @@
     /* aria labels */
     ariaMainNav: ['Main menu', 'Menu chính', 'メインメニュー', '主選單'],
     ariaLang: ['Language', 'Ngôn ngữ', '言語', '語言'],
+    skipMain: ['Skip to content', 'Bỏ qua đến nội dung', '本文へスキップ', '跳至主要內容'],
+    ariaBrand: ['KAMF AIDODO home', 'Trang chủ KAMF AIDODO', 'KAMF AIDODO ホーム', 'KAMF AIDODO 首頁'],
+    ariaAiCard: ['What outside AIs ask', 'Điều AI bên ngoài hỏi', '外部AIが尋ねること', '外部 AI 會問什麼'],
+    ariaFilter: ['Filters', 'Bộ lọc', '絞り込み', '篩選'],
+    ariaClose: ['Close', 'Đóng', '閉じる', '關閉'],
     ariaWorkNav: ['Store work menu', 'Menu công việc của quán', '店舗業務メニュー', '店家工作選單'],
     ariaChatLog: ['Chat', 'Hội thoại', '会話', '對話'],
     ariaAttach: ['Attach a file', 'Đính kèm tệp', 'ファイル添付', '附加檔案'],
