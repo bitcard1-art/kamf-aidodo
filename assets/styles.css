@@ -594,9 +594,10 @@ section[id]{scroll-margin-top:76px;}
   .side{flex-wrap:wrap;overflow-x:visible;}
   .side-nav{flex-wrap:wrap;justify-content:center;}
   .side-item{padding:7px 7px;font-size:12px;}
-  .lang-btn{padding:5px 5px;font-size:9.5px;letter-spacing:0;}
+  .hdr-right{gap:5px;}
+  .lang-btn{min-width:24px;padding:9px 5px;font-size:10px;letter-spacing:0;}
   .hdr-in{gap:8px;padding:0 14px;}
   .btn-sm{--bh:34px;padding:0 10px;font-size:12.5px;}
   .hdr-right .btn-sm span{display:none;}
-  .hdr-right .btn-sm{padding:0 8px;}
+  .hdr-right .btn-sm{padding:0 7px;}
 }
