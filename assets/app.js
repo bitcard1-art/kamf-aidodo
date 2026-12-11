@@ -453,6 +453,18 @@
     $$('[data-shop-name]').forEach(el => { el.textContent = T(s.name); });
     $$('[data-shop-title]').forEach(el => { el.textContent = `${T(s.name)} ${L3('AI 매니저', 'AI Manager', 'AI quản lý')}`; });
     $$('[data-shop-sub]').forEach(el => { el.textContent = T(s.sub); });
+    /* 베트남 매장은 베트남어로 응대한다는 것을 알린다 */
+    const head = document.querySelector('.chat-head');
+    if (head) {
+      let badge = head.querySelector('.chat-lang');
+      if (!badge) { badge = document.createElement('p'); badge.className = 'chat-lang'; head.appendChild(badge); }
+      if (storeId === 'nhatrang' && lang !== 'vi') {
+        badge.hidden = false;
+        badge.textContent = L3('베트남어로 응대 · VI', 'Answers in Vietnamese · VI', 'Trả lời bằng tiếng Việt · VI');
+      } else {
+        badge.hidden = true;
+      }
+    }
     $$('[data-shop-initial]').forEach(el => { el.textContent = T(s.initial); });
     $('#app').dataset.store = storeId;
   }
