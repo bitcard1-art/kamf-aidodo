@@ -368,7 +368,7 @@
 
   function captureBaseline() {
     $$('[data-i18n]').forEach(el => { baseline.text[keyOf(el)] = el.textContent; });
-    $$('[data-i18n-html]').forEach(el => { baseline.html[keyOf(el)] = el.innerHTML; });
+    $$('[data-i18n-html]').forEach(el => { baseline.html[keyOf(el, 'data-i18n-html')] = el.innerHTML; });
     $$('[data-i18n-placeholder]').forEach(el => { baseline.attr['ph:' + keyOf(el, 'data-i18n-placeholder')] = el.getAttribute('placeholder') || ''; });
     $$('[data-i18n-aria]').forEach(el => { baseline.attr['ar:' + keyOf(el, 'data-i18n-aria')] = el.getAttribute('aria-label') || ''; });
   }
