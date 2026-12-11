@@ -215,7 +215,7 @@
       'Pick a task on the left, talk in the middle, check the result on the right. Switch between the two pilot stores — Seoul Restaurant (Korea #1) and Yen Spa Nha Trang (Vietnam #1) — and test both the outside-AI side and the in-house assistant for real.',
       'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Chuyển giữa hai quán thí điểm — Nhà hàng Seoul (Hàn Quốc số 1) và Yen Spa Nha Trang (Việt Nam số 1) — để thử cả phía AI bên ngoài lẫn trợ lý nội bộ.',
       '左で業務を選び、中央で会話し、右で結果を確認します。上の実証店舗タブで韓国1号のソウル食堂とベトナム1号のイエン・スパ ニャチャンを行き来しながら、外部AI対応と社内アシスタントの両方を実際のように試せます。',
-      '在左側選擇工作、中間對話、右側查看結果。用上方的實證店家切換 **韓國 1 號首爾食堂** 與 **越南 1 號 Yen Spa 芽莊**，外部 AI 應對與內部助理工作都能實際測試。'
+      '在左側選擇工作、中間對話、右側查看結果。用上方的實證店家切換韓國 1 號首爾食堂與越南 1 號 Yen Spa 芽莊，外部 AI 應對與內部助理工作都能實際測試。'
     ],
     dnote1: ['Tap a suggestion and both the chat and the result change', 'Nhấn gợi ý là cả hội thoại và kết quả đổi theo', '例のチップを押すと会話と結果が一緒に変わります', '按下範例提示，對話與結果會一起更新'],
     dnote2: ['Posters download as a real PNG', 'Ấn phẩm tải về thành PNG thật', '販促物は実際のPNGでダウンロードできます', '宣傳物可以下載成真正的 PNG'],
