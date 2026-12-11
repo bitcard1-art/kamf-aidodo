@@ -510,7 +510,7 @@
     }
     const bubble = document.createElement('div');
     bubble.className = 'bubble';
-    const text = m.textArr ? T(m.textArr) : (m.raw || '');
+    const text = m.textArr ? T(m.textArr) : (m.arr ? T(m.arr) : (m.raw || ''));
     bubble.textContent = text;
 
     if (m.card) {
@@ -536,8 +536,9 @@
     return { ko: '미리보기', en: 'Preview', vi: 'Xem trước' }[lang];
   }
 
-  function pushMe(text) {
-    chatState.push({ role: 'me', raw: text });
+  function pushMe(value) {
+    if (Array.isArray(value)) chatState.push({ role: 'me', arr: value });
+    else chatState.push({ role: 'me', raw: value });
     renderChat();
   }
 
@@ -579,7 +580,7 @@
   function sendIntent(k) {
     const it = store().intents[k];
     if (!it) return;
-    pushMe(T(it.user));
+    pushMe(it.user);
     pushTypingAndReply(k);
   }
 
@@ -1106,6 +1107,7 @@
       vertical: 'KAMF Store AI',
       lang: lang === 'ko' ? 'ko' : 'en',
       source: location.href,
+      website: ($('#fWebsite') && $('#fWebsite').value) || '',
       at: new Date().toISOString()
     };
 
