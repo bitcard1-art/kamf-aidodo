@@ -14,8 +14,8 @@
     /* hero */
     heroEyebrow: ['KAMF · AIDODO — Store AI directory', 'KAMF · AIDODO — Danh bạ cửa hàng AI'],
     heroH1: [
-      'Your store profile already exists.<br><span class="hl">One tap of consent</span> and AI comes looking for you.',
-      'Thông tin quán của bạn đã có sẵn.<br><span class="hl">Một cú nhấn đồng ý</span> là AI tự tìm đến bạn.'
+      'Your store profile already exists.<br><span class="hl">One tap of consent</span><br>and AI comes looking for you.',
+      'Thông tin quán của bạn đã có sẵn.<br><span class="hl">Một cú nhấn đồng ý</span><br>là AI tự tìm đến bạn.'
     ],
     heroLead: [
       'Your store is already in a <b>public store database</b> like Naver Place or Google Maps. With <b>one tap of consent</b>, outside AIs such as ChatGPT, Claude and Pickle come to you directly to ask about the <b>menu, parking and bookings</b> — and you use the same AI as your <b>in-house assistant</b> for promo material, tax and settlement work.',
