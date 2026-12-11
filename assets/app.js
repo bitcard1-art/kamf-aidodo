@@ -370,6 +370,7 @@
     $$('[data-i18n]').forEach(el => { baseline.text[keyOf(el)] = el.textContent; });
     $$('[data-i18n-html]').forEach(el => { baseline.html[keyOf(el)] = el.innerHTML; });
     $$('[data-i18n-placeholder]').forEach(el => { baseline.attr['ph:' + keyOf(el, 'data-i18n-placeholder')] = el.getAttribute('placeholder') || ''; });
+    $$('[data-i18n-aria]').forEach(el => { baseline.attr['ar:' + keyOf(el, 'data-i18n-aria')] = el.getAttribute('aria-label') || ''; });
   }
   function keyOf(el, attr) {
     const a = attr || 'data-i18n';
@@ -396,6 +397,11 @@
       const k = keyOf(el, 'data-i18n-placeholder');
       const val = dict ? dict[k] : baseline.attr['ph:' + k];
       if (val != null) el.setAttribute('placeholder', val);
+    });
+    $$('[data-i18n-aria]').forEach(el => {
+      const k = keyOf(el, 'data-i18n-aria');
+      const val = dict ? dict[k] : baseline.attr['ar:' + k];
+      if (val != null) el.setAttribute('aria-label', val);
     });
 
     const meta = window.KAMF_I18N.META[l];
@@ -469,7 +475,10 @@
   function renderStoreChrome() {
     const s = store();
     $$('[data-shop-name]').forEach(el => { el.textContent = T(s.name); });
-    $$('[data-shop-title]').forEach(el => { el.textContent = `${T(s.name)} ${L3('AI 매니저', 'AI Manager', 'AI quản lý')}`; });
+    $$('[data-shop-title]').forEach(el => {
+      const nm = T(s.name);
+      el.textContent = lang === 'vi' ? `AI quản lý ${nm}` : `${nm} ${L3('AI 매니저', 'AI Manager', 'AI Manager')}`;
+    });
     $$('[data-shop-sub]').forEach(el => { el.textContent = T(s.sub); });
     /* 베트남 매장은 베트남어로 응대한다는 것을 알린다 */
     const head = document.querySelector('.chat-head');

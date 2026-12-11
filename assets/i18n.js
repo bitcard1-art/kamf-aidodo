@@ -303,7 +303,20 @@
       'Đây là bản mẫu. Đồng ý ở đây không được lưu hay gửi; sự đồng ý thật chỉ được lấy sau khi xác minh chủ quán.'
     ],
     modalCancel: ['Cancel', 'Huỷ'],
-    modalConfirm: ['Agree and turn on the AI manager', 'Đồng ý và bật AI quản lý']
+    modalConfirm: ['Agree and turn on the AI manager', 'Đồng ý và bật AI quản lý'],
+
+    /* aria labels */
+    ariaMainNav: ['Main menu', 'Menu chính'],
+    ariaLang: ['Language', 'Ngôn ngữ'],
+    ariaWorkNav: ['Store work menu', 'Menu công việc của quán'],
+    ariaChatLog: ['Chat', 'Hội thoại'],
+    ariaAttach: ['Attach a file', 'Đính kèm tệp'],
+    ariaMic: ['Voice input', 'Nhập bằng giọng nói'],
+    ariaSend: ['Send', 'Gửi'],
+    ariaSearch: ['Search stores', 'Tìm cửa hàng'],
+    ariaFootNav: ['Footer links', 'Liên kết chân trang'],
+    ariaPreview: ['Result preview', 'Xem trước kết quả'],
+    ariaMessage: ['Message', 'Tin nhắn']
   };
 
   const en = {}, vi = {};
