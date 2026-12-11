@@ -101,13 +101,15 @@
     dirEyebrow: ['Store directory', 'Danh bạ cửa hàng'],
     dirH2: ['The store database is ready — only consent is missing', 'Cơ sở dữ liệu đã sẵn sàng — chỉ còn thiếu sự đồng ý'],
     dirLead: [
-      'Six stores in Korea and four in Nha Trang, Vietnam as samples. Search, then press <b>[Consent to turn on my store AI]</b> to see which fields are published to outside AIs.',
-      'Sáu quán ở Hàn Quốc và bốn quán ở Nha Trang, Việt Nam làm mẫu. Hãy tìm thử rồi nhấn <b>[Đồng ý bật AI cho quán tôi]</b> để xem mục nào được công khai cho AI bên ngoài.'
+      'Six stores in Korea, four in Nha Trang, Vietnam, two in Japan and two in Taiwan — fourteen samples in all. Search, then press <b>[Consent to turn on my store AI]</b> to see which fields are published to outside AIs.',
+      'Sáu quán ở Hàn Quốc, bốn ở Nha Trang, Việt Nam, hai ở Nhật Bản và hai ở Đài Loan — tổng cộng mười bốn quán mẫu. Hãy tìm thử rồi nhấn <b>[Đồng ý bật AI cho quán tôi]</b> để xem mục nào được công khai cho AI bên ngoài.'
     ],
     dirSearch: ['Search by name, area or category', 'Tìm theo tên, khu vực, ngành'],
     fAll: ['All', 'Tất cả'],
     fKr: ['Korea', 'Hàn Quốc'],
-    fVn: ['Nha Trang', 'Nha Trang'],
+    fVn: ['Vietnam', 'Việt Nam'],
+    fJp: ['Japan', 'Nhật Bản'],
+    fTw: ['Taiwan', 'Đài Loan'],
     fKor: ['Korean', 'Món Hàn'],
     fCafe: ['Café', 'Cà phê'],
     fSea: ['Seafood', 'Hải sản'],
@@ -193,13 +195,45 @@
     st10f2: ['Outdoor seats', 'Chỗ ngồi ngoài trời'],
     st10f3: ['07:00–23:00', '07:00–23:00'],
 
+    st11name: ['Men-dokoro Tanaka', 'Men-dokoro Tanaka'],
+    st11cat: ['Ramen', 'Mì ramen'],
+    st11area: ['Asakusa, Tokyo', 'Asakusa, Tokyo'],
+    st11desc: ['A ramen counter in a back alley of Asakusa. The queue gets long in the evening.', 'Quán ramen trong hẻm Asakusa. Buổi tối thường xếp hàng dài.'],
+    st11f1: ['11:00–22:00', '11:00–22:00'],
+    st11f2: ['8 counter seats', '8 ghế quầy'],
+    st11f3: ['Cash only', 'Chỉ tiền mặt'],
+
+    st12name: ['Okonomiyaki Maru', 'Okonomiyaki Maru'],
+    st12cat: ['Okonomiyaki', 'Okonomiyaki'],
+    st12area: ['Namba, Osaka', 'Namba, Osaka'],
+    st12desc: ['Teppan okonomiyaki and takoyaki. There is group seating.', 'Okonomiyaki và takoyaki trên bếp gang. Có bàn nhóm.'],
+    st12f1: ['Group table for 10', 'Bàn nhóm 10 chỗ'],
+    st12f2: ['Booking available', 'Có nhận đặt bàn'],
+    st12f3: ['17:00–23:00', '17:00–23:00'],
+
+    st13name: ['Beef Noodle Lao Zhang', 'Mì bò Lão Trương'],
+    st13cat: ['Beef noodle', 'Mì bò'],
+    st13area: ['Zhongshan, Taipei', 'Zhongshan, Taipei'],
+    st13desc: ['A long-standing Taipei beef noodle shop. A queue forms at lunch.', 'Quán mì bò lâu đời ở Đài Bắc. Giờ trưa phải chờ.'],
+    st13f1: ['11:00–20:00', '11:00–20:00'],
+    st13f2: ['Takeaway', 'Mang về'],
+    st13f3: ['No parking', 'Không có chỗ đỗ xe'],
+
+    st14name: ['Bubble Tea Xiaodao', 'Trà sữa Tiểu Đảo'],
+    st14cat: ['Bubble tea · café', 'Trà sữa · cà phê'],
+    st14area: ['Ximending, Taipei', 'Ximending, Taipei'],
+    st14desc: ['Hand-made bubble tea and desserts. Popular with visitors and students.', 'Trà sữa trân châu thủ công và bánh ngọt. Đông khách du lịch và sinh viên.'],
+    st14f1: ['Wi-Fi', 'Wi-Fi'],
+    st14f2: ['Takeaway', 'Mang về'],
+    st14f3: ['11:00–22:00', '11:00–22:00'],
+
     stateOn: ['AI on', 'AI đang bật'],
     stateWait: ['Awaiting consent', 'Chờ đồng ý'],
     consentBtn: ['Consent to turn on my store AI', 'Đồng ý bật AI cho quán tôi'],
     consentOn: ['AI manager is on', 'AI quản lý đang bật'],
     dirNote: [
-      'The ten stores shown are samples based on public-data formats, not real businesses or real consent. The live directory will only list information confirmed by each owner.',
-      'Mười quán hiển thị là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật. Danh bạ chính thức chỉ đăng thông tin do chủ quán xác nhận.'
+      'The fourteen stores shown are samples based on public-data formats, not real businesses or real consent. The live directory will only list information confirmed by each owner.',
+      'Mười bốn quán hiển thị là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật. Danh bạ chính thức chỉ đăng thông tin do chủ quán xác nhận.'
     ],
 
     /* apply */
@@ -263,6 +297,9 @@
     contactHours: ['Weekdays 09:00–18:00 (KST)', 'Ngày làm việc 09:00–18:00 (KST)'],
     linkAccount: ['My account', 'Tài khoản'],
     linkLino: ['AIDODO · Lino', 'AIDODO · Lino'],
+    pancCardLink: ['Open the PANC card ↗', 'Mở danh thiếp PANC ↗'],
+    pancCardHint: ['sample of the PANC link', 'mẫu liên kết PANC'],
+    microMarkets: ['Seoul · Nha Trang · Tokyo · Taipei', 'Seoul · Nha Trang · Tokyo · Đài Bắc'],
 
     /* footer */
     footTag: [

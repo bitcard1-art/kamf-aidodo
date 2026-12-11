@@ -75,7 +75,12 @@
     ],
     sending: ['보내는 중…', 'Sending…', 'Đang gửi…'],
     sendBtn: ['신청 보내기', 'Send request', 'Gửi yêu cầu'],
-    openCard: ['명함 미리보기', 'Preview card', 'Xem danh thiếp'],
+    openCard: ['PANC 명함 열기', 'Open the PANC card', 'Mở danh thiếp PANC'],
+    pancDemoNote: [
+      '연동 예시 — 대표님 PANC 명함으로 열립니다. 실제 도입 때는 이 자리가 사장님 명함으로 바뀝니다.',
+      'Linked example — this opens the chairman’s real PANC card. In a live store it opens the owner’s own card.',
+      'Ví dụ liên kết — mở danh thiếp PANC thật của chủ tịch. Khi triển khai thật, đây là danh thiếp của chủ quán.'
+    ],
     pancBadge: ['PANC · 자동 조인', 'PANC · auto-linked', 'PANC · tự động liên kết'],
     pancTitle: ['사장님 PANC AI 명함', 'Owner’s PANC AI card', 'Danh thiếp AI PANC của chủ quán'],
     pancHint: [
@@ -351,8 +356,7 @@
     }
   };
 
-  let storeId = 'seoul';
-  let activePanel = 'chat';
+  let storeId = 'seoul';let activePanel = 'chat';
   let chatState = [];
   let previewState = { type: 'empty' };
   let answered = {};   // request index -> true
@@ -362,6 +366,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const store = () => STORES[storeId];
+  const PANC_URL = 'https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u';
 
   /* ---------------- i18n for the DOM ---------------- */
   const baseline = { text: {}, html: {}, attr: {} };
@@ -460,15 +465,18 @@
     busan: ['부산', 'Busan', 'Busan'],
     seongnam: ['성남', 'Seongnam', 'Seongnam'],
     jeju: ['제주', 'Jeju', 'Jeju'],
-    nhatrang: ['나트랑', 'Nha Trang', 'Nha Trang']
+    nhatrang: ['나트랑', 'Nha Trang', 'Nha Trang'],
+    tokyo: ['도쿄', 'Tokyo', 'Tokyo'],
+    osaka: ['오사카', 'Osaka', 'Osaka'],
+    taipei: ['타이베이', 'Taipei', 'Taipei']
   };
 
   function renderFlags() {
     $$('.store-flag').forEach(el => {
       const card = el.closest('.store');
-      const country = card && card.dataset.country === 'vn' ? 'VN' : 'KR';
+      const code = (card && card.dataset.country ? card.dataset.country : 'kr').toUpperCase();
       const reg = REGION[el.dataset.region];
-      if (reg) el.textContent = country + ' · ' + T(reg);
+      if (reg) el.textContent = code + ' · ' + T(reg);
     });
   }
 
@@ -660,7 +668,7 @@
           <p>${T(r.text)}</p>
           <div class="req-acts">
             <button type="button" class="p" data-draft="${i}">${answered[i] ? L3('초안 복사', 'Copy draft', 'Sao chép nháp') : L3('답변 초안', 'Draft reply', 'Soạn trả lời')}</button>
-            <button type="button" data-panc="${i}">PANC</button>
+            <a class="panc-mini" href="${PANC_URL}" target="_blank" rel="noopener">PANC ↗</a>
           </div>
           <div class="req-draft${answered[i] ? ' on' : ''}" data-draftbox="${i}"><b>${L3('답변 초안', 'Draft reply', 'Bản nháp')}</b>${T(r.draft)}</div>
         </article>`).join('')}`;
@@ -676,11 +684,6 @@
         updateReqBadge();
         renderRequests();
         toast(T(S.toastCopied) + ' · ' + T(store().requests[i].src));
-      });
-    });
-    pane.querySelectorAll('[data-panc]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        toast(L3('사장님 PANC 명함으로 연결됩니다 (프로토타입)', 'Links to the owner’s PANC card (prototype)', 'Nối tới danh thiếp PANC của chủ quán (bản mẫu)'));
       });
     });
   }
@@ -732,14 +735,12 @@
           <div><b>${T(s.panc.name)}</b><span>${T(s.panc.role)}</span></div>
         </div>
         <p class="panc-note">${T(s.panc.note)}</p>
-        <button type="button" class="panc-btn" id="pancBtn">${T(S.openCard)}</button>
+        <a class="panc-btn" href="${PANC_URL}" target="_blank" rel="noopener">${T(S.openCard)}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <p class="panc-demo">${T(S.pancDemoNote)}</p>
       </div>
       <p class="info-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/></svg>${L3('항목별로 켜고 끌 수 있고, 동의는 언제든 철회할 수 있습니다.', 'Each field can be switched on or off, and consent can be withdrawn anytime.', 'Bật/tắt từng mục và thu hồi đồng ý bất cứ lúc nào.')}</p>`;
-
-    const btn = pane.querySelector('#pancBtn');
-    if (btn) btn.addEventListener('click', () => {
-      toast(L3('사장님 PANC 명함 미리보기 (프로토타입)', 'Owner’s PANC card preview (prototype)', 'Xem trước danh thiếp PANC (bản mẫu)'));
-    });
   }
 
   function renderResults() {

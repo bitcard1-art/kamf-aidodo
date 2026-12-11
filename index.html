@@ -30,7 +30,7 @@
 <meta name="theme-color" content="#0E5B52">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261212j">
+<link rel="stylesheet" href="assets/styles.css?v=20261212k">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5B52'/%3E%3Cpath d='M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -117,6 +117,8 @@
       </div>
       <p class="hero-micro">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg><span data-i18n="microLang">3개국어 응대 · KO · EN · VI</span></span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="microMarkets">서울 · 나트랑 · 도쿄 · 타이베이</span>
         <span class="dot" aria-hidden="true"></span>
         <span data-i18n="microProto">화면 프로토타입 (실제 결제 없음)</span>
         <span class="dot" aria-hidden="true"></span>
@@ -314,7 +316,7 @@
     <div class="sec-head rv">
       <p class="eyebrow" data-i18n="dirEyebrow">매장 디렉토리</p>
       <h2 data-i18n="dirH2">이미 깔린 매장 DB, 이제 동의만 남았습니다</h2>
-      <p data-i18n-html="dirLead">국내 6곳과 베트남 나트랑 4곳을 샘플로 담았습니다. 검색해 보고, <b>[내 가게 AI 활성화 동의]</b>를 눌러 어떤 정보가 외부 AI에 공개되는지 확인해 보세요.</p>
+      <p data-i18n-html="dirLead">한국 6곳, 베트남 나트랑 4곳, 일본 2곳, 대만 2곳 — 총 14곳을 샘플로 담았습니다. 검색해 보고, <b>[내 가게 AI 활성화 동의]</b>를 눌러 어떤 정보가 외부 AI에 공개되는지 확인해 보세요.</p>
     </div>
 
     <div class="dir-tools">
@@ -324,15 +326,17 @@
       </div>
       <div class="filters" id="dirFilters" role="group" aria-label="필터">
         <button type="button" class="fbtn is-on" data-filter="all" data-i18n="fAll">전체</button>
-        <button type="button" class="fbtn" data-filter="kr" data-i18n="fKr">국내</button>
-        <button type="button" class="fbtn" data-filter="vn" data-i18n="fVn">나트랑</button>
+        <button type="button" class="fbtn" data-filter="kr" data-i18n="fKr">한국</button>
+        <button type="button" class="fbtn" data-filter="vn" data-i18n="fVn">베트남</button>
+        <button type="button" class="fbtn" data-filter="jp" data-i18n="fJp">일본</button>
+        <button type="button" class="fbtn" data-filter="tw" data-i18n="fTw">대만</button>
         <button type="button" class="fbtn" data-filter="korean" data-i18n="fKor">한식</button>
         <button type="button" class="fbtn" data-filter="cafe" data-i18n="fCafe">카페</button>
         <button type="button" class="fbtn" data-filter="sea" data-i18n="fSea">해산물</button>
         <button type="button" class="fbtn" data-filter="spa" data-i18n="fSpa">스파</button>
       </div>
     </div>
-    <p class="dir-count" id="dirCount">샘플 10곳 중 10곳</p>
+    <p class="dir-count" id="dirCount">샘플 14곳 중 14곳</p>
 
     <div class="dir-grid" id="dirGrid">
 
@@ -436,8 +440,48 @@
         </div>
       </article>
 
+      <article class="store" data-country="jp" data-name="men dokoro tanaka 도쿄 라멘">
+        <div class="store-img"><span class="store-flag" data-region="tokyo">JP · 東京</span><img src="assets/tokyo-ramen-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st11name">麺処 たなか</h3><p class="store-cat"><span data-i18n="st11cat">라면</span> · <span data-i18n="st11area">도쿄 아사쿠사</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st11desc">아사쿠사 골목의 라멘집. 저녁에는 줄이 깁니다.</p>
+          <div class="store-facts"><span data-i18n="st11f1">11–22시</span><span data-i18n="st11f2">카운터 8석</span><span data-i18n="st11f3">현금만</span></div>
+          <div class="store-btn"><button type="button" data-consent="麺処 たなか"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="jp" data-name="okonomiyaki maru 오사카">
+        <div class="store-img"><span class="store-flag" data-region="osaka">JP · 大阪</span><img src="assets/osaka-okonomiyaki-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st12name">お好み焼き まる</h3><p class="store-cat"><span data-i18n="st12cat">오코노미야키</span> · <span data-i18n="st12area">오사카 난바</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st12desc">철판 오코노미야키와 타코야키. 단체석이 있습니다.</p>
+          <div class="store-facts"><span data-i18n="st12f1">단체 10석</span><span data-i18n="st12f2">예약 가능</span><span data-i18n="st12f3">17–23시</span></div>
+          <div class="store-btn"><button type="button" data-consent="お好み焼き まる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="tw" data-name="taipei beef noodle lao zhang">
+        <div class="store-img"><span class="store-flag" data-region="taipei">TW · 台北</span><img src="assets/taipei-beefnoodle-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st13name">牛肉麺 老張</h3><p class="store-cat"><span data-i18n="st13cat">우육면</span> · <span data-i18n="st13area">타이베이 중산</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st13desc">타이베이 우육면 노포. 점심에 대기가 생깁니다.</p>
+          <div class="store-facts"><span data-i18n="st13f1">11–20시</span><span data-i18n="st13f2">포장</span><span data-i18n="st13f3">주차 없음</span></div>
+          <div class="store-btn"><button type="button" data-consent="牛肉麺 老張"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="tw" data-tags="cafe" data-name="bubble tea xiaodao 타이베이 카페">
+        <div class="store-img"><span class="store-flag" data-region="taipei">TW · 台北</span><img src="assets/taipei-bubbletea-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st14name">珍珠奶茶 小島</h3><p class="store-cat"><span data-i18n="st14cat">버블티·카페</span> · <span data-i18n="st14area">타이베이 시먼</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st14desc">수제 버블티와 디저트. 관광객과 학생이 많습니다.</p>
+          <div class="store-facts"><span data-i18n="st14f1">와이파이</span><span data-i18n="st14f2">포장</span><span data-i18n="st14f3">11–22시</span></div>
+          <div class="store-btn"><button type="button" data-consent="珍珠奶茶 小島"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
     </div>
-    <p class="dir-note" data-i18n="dirNote">표시된 10곳은 공공데이터 형식을 참고한 샘플이며, 실제 사업장의 정보나 동의가 아닙니다. 실제 디렉토리는 사장님 확인을 거친 정보만 게시합니다.</p>
+    <p class="dir-note" data-i18n="dirNote">표시된 14곳은 공공데이터 형식을 참고한 샘플이며, 실제 사업장의 정보나 동의가 아닙니다. 실제 디렉토리는 사장님 확인을 거친 정보만 게시합니다.</p>
   </div>
 </section>
 
@@ -633,6 +677,7 @@
       <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb3">주차·교통·편의시설</b><span data-i18n="cb3d">주차 가능 대수 · 대중교통 · 유아의자·휠체어</span></span></label>
       <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb4">예약 규칙과 문의 접수</b><span data-i18n="cb4d">예약 가능 인원 · 브레이크 타임 · 문의를 매장으로 전달</span></span></label>
       <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb5">사장님 PANC AI 명함 연결</b><span data-i18n="cb5d">단체 예약·제휴 문의를 사장님 판크 명함으로 바로 연결합니다.</span></span></label>
+      <p class="modal-note" style="margin:-2px 0 10px"><a class="inline-link" href="https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u" target="_blank" rel="noopener" data-i18n="pancCardLink">PANC 명함 보기 ↗</a> · <span data-i18n="pancCardHint">PANC 연동 예시 화면입니다</span></p>
       <label class="cbox owner"><input type="checkbox" id="ownerConfirm"><span><b data-i18n="cbOwner">나는 이 사업장의 사장님이거나 위임받은 담당자입니다.</b><span data-i18n="cbOwnerD">아니라면 신청 폼으로 사장님 확인을 요청해 주세요.</span></span></label>
       <p class="modal-note" data-i18n="modalNote">프로토타입입니다. 여기서 누른 동의는 저장·전송되지 않으며, 실제 동의는 사장님 본인 확인 후에만 받습니다.</p>
       <div class="modal-acts">
@@ -645,7 +690,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/i18n.js?v=20261212j"></script>
-<script src="assets/app.js?v=20261212j"></script>
+<script src="assets/i18n.js?v=20261212k"></script>
+<script src="assets/app.js?v=20261212k"></script>
 </body>
 </html>
