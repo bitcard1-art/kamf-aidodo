@@ -7,10 +7,23 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 ## 이 페이지에서 볼 수 있는 것
 
 - **개념 (3단계 + PANC 연동)**: ① 매장 DB는 이미 있다 ② 공개할 항목만 1클릭 동의 ③ 같은 AI가 매장 안에서도 일한다 ④ 사장님 PANC AI 명함 자동 조인. ③에는 **KR 파이낸스 × 케이알시스 지방세 연동**(종합소득세 · 부가세(제휴 세무사 최종 검증) · 지방세 · 상하수도요금 · 이사정산)이 포함됩니다.
-- **체험존 (인터랙티브)**: `서울식당 AI 매니저`와 `나트랑 해변 시푸드` 두 매장을 전환하며, 사이드바는 두 역할로 나뉘어 있습니다. **🌐 외부 AI 매니저**(고객 요청 · 예약·일정 · 사업장 정보·PANC)와 **🏠 내부 AI 비서**(비서 대화 · 결과 보관함). 가운데 대화의 예시 칩 4개에는 `[내부]`/`[외부]` 배지가 붙습니다(주말 홍보물 · 세금·요금 정리 = 내부, 예약 문의 · 주차 안내 = 외부). 오른쪽 결과 미리보기에서는 홍보물 PNG 다운로드, 예약 확인 카드, 안내 문구, 매출·부가세·지방세·상하수도요금·이사정산 표를 실제로 눌러 확인하고 내려받을 수 있습니다. PANC 명함 연결 버튼은 히어로와 비서 대화 헤더에 함께 있습니다. 세금·요금 표는 KR 파이낸스 × 케이알시스 지방세 연동에서 불러온 예상치라는 표기와 함께, 제휴 세무사 최종 검증 전 값임을 밝힙니다.
+- **체험존 (인터랙티브)**: `서울식당 AI 매니저`·`나트랑 해변 시푸드`·`나트랑 힐링 스파 & 마사지` 세 매장을 전환하며, 사이드바는 두 역할로 나뉘어 있습니다. **🌐 외부 AI 매니저**(고객 요청 · 예약·일정 · 검증 기록 · 사업장 정보·PANC)와 **🏠 내부 AI 비서**(비서 대화 · 결과 보관함). 가운데 대화의 예시 칩에는 `[내부]`/`[외부]` 배지가 붙습니다(주말 홍보물 · 세금·요금 정리 = 내부, 예약 문의 · 주차 안내 · 검증 기록 = 외부). 오른쪽 결과 미리보기에서는 홍보물 PNG 다운로드, 예약 확인 카드, 안내 문구, 매출·부가세·지방세·상하수도요금·이사정산 표, 검증 기록 카드를 실제로 눌러 확인하고 내려받을 수 있습니다. PANC 명함 연결 버튼은 히어로와 비서 대화 헤더에 함께 있습니다. 세금·요금 표는 KR 파이낸스 × 케이알시스 지방세 연동에서 불러온 예상치라는 표기와 함께, 제휴 세무사 최종 검증 전 값임을 밝힙니다.
 - **매장 디렉토리**: 한국 6곳 · 베트남 나트랑 4곳 · 일본 2곳(도쿄·오사카) · 대만 2곳(타이베이), 총 14곳의 **샘플**. 국가·업종 필터와 검색, `[내 가게 AI 활성화 동의]` 모달에서 어떤 항목이 외부 AI에 공개되는지 확인할 수 있습니다.
 - **도입 신청**: AIDODO 접수 API(`POST https://b2b-aidodo-api.onrender.com/api/rfq`)로 실제 접수되는 폼입니다.
+- **검증 (Verified by KAMF)**: 구글 리뷰가 조작될 수 있다는 문제에 대한 답으로 **실방문·무조작 검증** 3단계를 설명합니다. 자세한 내용은 아래 `Verified by KAMF` 절을 참조하세요.
 - **5개국어**: 한국어(KO) · 영어(EN) · 베트남어(VI) · 일본어(JA) · 중국어 번체(ZH, 대만용). `?lang=en`, `?lang=vi`, `?lang=ja`, `?lang=zh`로도 열립니다.
+
+## Verified by KAMF — 실방문·무조작 검증 (Anti-Fake Review / Proof-of-Visit TRACE)
+
+손님은 이제 AI에게 먼저 묻고 구글 리뷰로 한 번 더 확인하지만, 그 리뷰는 돈으로 살 수 있고 지울 수도 있습니다. KAMF는 리뷰를 더 모으는 대신 **기록이 만들어지는 조건**을 바꿉니다. KAMF에 올라온 후기·기록은 아래 세 가지가 있어야만 존재합니다.
+
+1. **AI 비서 예약·체크인 실방문 증명 (Proof of visit)** — 손님 자신의 AI 비서(피클·뮤즈 등)로 들어온 예약, 또는 매장 입구의 QR 체크인이 있어야 후기를 쓸 수 있습니다. 유령 계정·알바 후기는 원천 차단됩니다.
+2. **영수증·결제 연동 (Receipt / payment · TRACE hash)** — 실제 결제·이용 내역이 확인된 건에만 `실이용 검증` 배지가 붙고, 위변조가 불가능한 해시(`TRACE #xxxx-xxxx`)로 봉인됩니다. 조작하려면 실제로 방문해야 합니다.
+3. **불만·개선 이력 투명 공개 (Complaints and fixes)** — 별점을 지우거나 올리는 대신 손님 피드백과 사장님이 실제로 한 개선 조치를 나란히 남깁니다. AI는 이 이력을 읽고 신뢰할 수 있는 매장을 먼저 추천합니다.
+
+**화면에서 체험하는 방법**: 체험존 매장을 `나트랑 힐링 스파 & 마사지`로 바꾸고 사이드바의 `검증 기록`(🌐 외부 AI 매니저 그룹)을 엽니다. 예약·체크인 증명이 표시된 상태에서 유입 경로(AI 추천·지인 소개·구글 검색·지나가다), 서비스 품질·다과 품질을 고르고 `Verified by KAMF 기록 만들기`를 누르면, TRACE 해시·결제 확인·배지 3종·피드백/개선 타임라인이 담긴 검증 기록 카드가 오른쪽 결과 미리보기에 만들어집니다(복사·내려받기 가능).
+
+**사실 관계**: 검증 기록·TRACE 해시·예약·결제 내역은 화면 프로토타입의 예시이며 실제로 저장·전송되지 않습니다. 실제 도입 시 예약·체크인·결제는 매장의 실제 장부와 연결됩니다.
 
 ## 동의 모델 — 무엇이 공개되는가
 
@@ -51,7 +64,8 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 
 kamf.aidodo.kr is a screen prototype of KAMF's **store AI directory and AI manager** for small businesses and global stores. A store already listed in public data gives **one tap of consent**, after which outside AIs (ChatGPT, Claude, Pickle) can answer guests about menu, parking and bookings; the same AI works inside the store on promo drafts and reservations, and pulls income tax, VAT (finally checked by our partner tax accountant), local tax, water and sewer charges and the move-out settlement into one place through the **KR Finance × KRSYS local-tax integration**. The page runs in Korean, English, Vietnamese, Japanese and Traditional Chinese (`?lang=en`, `?lang=vi`, `?lang=ja`, `?lang=zh`).
 
-- Demo: two stores (Seoul Restaurant, Bến Cảng Seafood in Nha Trang) with sidebar, chat suggestions and a result preview that downloads a real PNG poster.
+- Demo: three stores (Seoul Restaurant, Bến Cảng Seafood in Nha Trang, Nha Trang Healing Spa & Massage) with sidebar, chat suggestions and a result preview that downloads a real PNG poster.
+- **Verified by KAMF (anti-fake review / proof-of-visit TRACE)**: the page argues that Google reviews can be bought and deleted, and that a KAMF record exists only with (1) proof of a real visit — a booking made through the guest's own AI assistant (Pickle, Muse) or a door QR check-in, (2) a confirmed receipt or payment sealed with a tamper-proof `TRACE #xxxx-xxxx` hash and a “verified use” badge, and (3) guest complaints shown next to the fix the owner actually made. In the spa demo, open `Verification` in the sidebar, pick the source of the visit (AI recommendation, friend, Google, walk-in) and the service and drinks quality, then press `Create the Verified by KAMF record` to build the sealed record card. All hashes, bookings and payments here are examples of the screen prototype and are not stored or sent.
 - Directory: fourteen **sample** stores (six in Korea, four in Nha Trang, two in Japan, two in Taiwan) that are not real businesses or real consents.
 - Consent model: basic details, menu and prices, parking/facilities, reservation rules — plus an optional link to the owner's PANC AI card for group bookings and partnerships. The demo button opens a real PANC card (https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u).
 - Only the intake form submits for real, through the AIDODO intake API. Nothing in the demo is stored or sent.

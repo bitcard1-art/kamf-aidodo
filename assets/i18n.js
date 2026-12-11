@@ -6,6 +6,7 @@
   const DOM = {
     /* nav / header */
     navConcept: ['Concept', 'Khái niệm', 'コンセプト', '概念'],
+    navVerified: ['Verified', 'Xác minh', '検証', '驗證'],
     navDemo: ['Demo', 'Trải nghiệm', 'デモ', '體驗'],
     navDir: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
     navApply: ['Get started', 'Đăng ký', '導入申し込み', '導入申請'],
@@ -29,6 +30,7 @@
     ctaApply: ['Request a pilot', 'Đăng ký dùng thử', 'パイロットを申し込む', '申請導入'],
     ctaPanc: ['Owner’s PANC card', 'Danh thiếp PANC', 'PANC名刺を見る', '查看 PANC 名片'],
     microLang: ['5 languages · KO · EN · VI · JA · ZH', '5 ngôn ngữ · KO · EN · VI · JA · ZH', '5言語対応 · KO · EN · VI · JA · ZH', '5 種語言 · KO · EN · VI · JA · ZH'],
+    microVerified: ['Verified by KAMF · real visits', 'Verified by KAMF · lượt đến thật', 'Verified by KAMF · 実来店', 'Verified by KAMF · 真實到店'],
     microProto: ['Screen prototype (no real payment)', 'Bản mẫu giao diện (không thanh toán thật)', '画面プロトタイプ（実際の決済なし）', '畫面原型（不會實際付款）'],
     microOwner: ['KRSYS Inc.', 'KRSYS Inc.', 'KRSYS株式会社', 'KRSYS Inc.'],
 
@@ -91,27 +93,144 @@
       '<b>KR Finance × KRSYS 地方稅串接</b> —— 綜合所得稅、營業稅（合作會計師最終查核）、地方稅、上下水道費與遷店結算，全部在同一個地方整理。'
     ],
 
+    /* verified by KAMF */
+    verEyebrow: ['Verified · The fake-review problem', 'Xác minh · Vấn nạn đánh giá giả', '検証 · やらせレビュー問題', '驗證 · 假評論問題'],
+    verH2: [
+      'Reviews can be bought. Proof of a real visit cannot.',
+      'Đánh giá có thể mua. Bằng chứng đã đến thì không.',
+      'レビューは買えても、実来店の記録は買えません。',
+      '評論可以買，真實到店的紀錄買不到。'
+    ],
+    verLead: [
+      'Guests ask an AI first, then double-check on Google reviews — but those reviews can be bought and deleted. A record on KAMF exists only when an AI-assistant booking, a door QR check-in and a payment receipt sit behind it. To fake one, you would have to actually walk into the store.',
+      'Khách hỏi AI trước, rồi xem lại đánh giá Google — nhưng đánh giá có thể mua và xoá. Bản ghi trên KAMF chỉ ra đời khi có đặt chỗ qua trợ lý AI, check-in QR tại quán và hoá đơn thanh toán. Muốn làm giả thì phải thật sự bước vào quán.',
+      'お客様はまずAIに聞き、次にGoogleレビューで確かめます。しかしそのレビューは買えて、消せます。KAMFの記録は、AI秘書の予約・店内QRチェックイン・決済レシートがそろったときだけ生まれます。偽造するには、実際に店へ行くしかありません。',
+      '客人先問 AI，再查 Google 評論確認 —— 但那些評論可以買、也能刪。KAMF 的紀錄只有在有 AI 助理預約、現場 QR 打卡與付款收據時才會產生。想造假，就得真的走進店裡。'
+    ],
+    verP1: ['Guests ask the AI first', 'Khách hỏi AI trước', 'まずAIに聞く', '客人先問 AI'],
+    verP2: ['Then check Google reviews', 'Rồi xem lại đánh giá Google', '次にGoogleレビューで確認', '再查 Google 評論'],
+    verP3: ['Those reviews can be faked', 'Đánh giá đó có thể bị làm giả', 'そのレビューはやらせが可能', '那些評論可能造假'],
+    verP4: ['KAMF keeps real visits only', 'KAMF chỉ giữ lượt đến thật', 'KAMFは実来店だけを残す', 'KAMF 只留真實到店'],
+    ver1t: [
+      'Proof of visit — AI-assistant booking and check-in',
+      'Bằng chứng đến thật — đặt chỗ và check-in qua trợ lý AI',
+      'AI秘書の予約・チェックインによる実来店証明',
+      'AI 助理預約·打卡的到店證明'
+    ],
+    ver1p: [
+      'A review can be written only with a booking made by the guest’s own AI assistant (Pickle, Muse and others) or a QR check-in at the door. Ghost accounts and paid reviews are blocked at the source.',
+      'Chỉ khi có đặt chỗ qua trợ lý AI của khách (Pickle, Muse…) hoặc check-in QR tại quán mới viết được đánh giá. Tài khoản ảo và đánh giá thuê bị chặn từ gốc.',
+      'お客様自身のAI秘書（Pickle・Museなど）による予約、または店内QRチェックインの記録がある場合だけ口コミを書けます。幽霊アカウントややらせ口コミは根本から防ぎます。',
+      '必須有客人自己的 AI 助理（Pickle、Muse 等）預約，或現場 QR 打卡紀錄，才能寫評論。幽靈帳號與付費評論從源頭被擋下。'
+    ],
+    ver2t: [
+      'Receipt and payment link · TRACE hash',
+      'Liên kết hoá đơn · thanh toán · hash TRACE',
+      'レシート・決済連携 · TRACEハッシュ',
+      '收據·付款串接 · TRACE 雜湊'
+    ],
+    ver2p: [
+      'Only records with a confirmed payment or receipt get the “verified use” badge, sealed with a tamper-proof TRACE hash.',
+      'Chỉ giao dịch đã xác nhận thanh toán hoặc hoá đơn mới được gắn huy hiệu “đã dùng thật”, kèm mã hash TRACE không thể sửa.',
+      '実際の決済・利用が確認できたものだけに「実利用検証」バッジを付け、改ざんできないTRACEハッシュで記録します。',
+      '只有確認付款或收據的紀錄才會有「實用驗證」徽章，並以不可竄改的 TRACE 雜湊封存。'
+    ],
+    ver3t: [
+      'Complaints and fixes shown openly',
+      'Công khai phản hồi và việc đã sửa',
+      '不満と改善履歴を透明に公開',
+      '不滿與改善紀錄公開'
+    ],
+    ver3p: [
+      'Instead of deleting or inflating stars, guest feedback sits next to what the owner actually changed. AI reads that history and recommends stores it can trust first.',
+      'Thay vì xoá hay thổi điểm, phản hồi của khách được ghi cạnh việc chủ quán đã thực sự sửa. AI đọc lịch sử đó và ưu tiên gợi ý những quán đáng tin.',
+      '星を消したり盛ったりする代わりに、お客様の声とオーナーが実際に行った改善を並べて残します。AIはその履歴を読み、信頼できる店舗を先に勧めます。',
+      '不刪星、不灌星，而是把客人回饋與老闆實際做的改善並列保存。AI 會讀這段歷程，優先推薦可信的店家。'
+    ],
+    verBadgeUse: ['Verified use', 'Đã dùng thật', '実利用検証', '實用驗證'],
+    verSampleTitle: [
+      'Sample record · Nha Trang Healing Spa & Massage',
+      'Bản ghi mẫu · Nha Trang Healing Spa & Massage',
+      '検証記録の例 · ニャチャン・ヒーリングスパ＆マッサージ',
+      '驗證紀錄範例 · 芽莊舒活 SPA & 按摩'
+    ],
+    verSampleBook: [
+      'AI-assistant booking · Pickle AI 12 Dec 15:30',
+      'Đặt chỗ qua trợ lý AI · Pickle AI 12/12 15:30',
+      'AI秘書の予約確認 · Pickle AI 12/12 15:30',
+      'AI 助理預約確認 · Pickle AI 12/12 15:30'
+    ],
+    verSampleQr: ['Door QR check-in · 15:41', 'Check-in QR tại quán · 15:41', '店内QRチェックイン · 15:41', '現場 QR 打卡 · 15:41'],
+    verSampleTrace: [
+      'TRACE #8F3C-2A91 · VND 380,000 payment confirmed',
+      'TRACE #8F3C-2A91 · đã xác nhận thanh toán 380.000đ',
+      'TRACE #8F3C-2A91 · 決済 380,000ドン確認',
+      'TRACE #8F3C-2A91 · 已確認付款 380,000 越南盾'
+    ],
+    verTl1: ['Guest feedback', 'Phản hồi của khách', 'お客様の声', '客人回饋'],
+    verTl2: ['Owner’s fix', 'Chủ quán đã sửa', 'オーナーの改善', '老闆的改善'],
+    verTl3: ['Fixed · history published', 'Đã xong · công khai lịch sử', '完了 · 履歴を公開', '完成 · 公開歷程'],
+    verSampleFb: [
+      '“The foot massage was a little soft, and the 15-minute wait felt long.”',
+      '“Massage chân hơi nhẹ và phải chờ 15 phút, hơi lâu.”',
+      '「フットマッサージが少し弱めで、15分の待ちが長く感じました。」',
+      '「腳部按摩力道偏輕，等 15 分鐘有點久。」'
+    ],
+    verSampleFix: [
+      '“Bookings are now spaced 10 minutes apart, and pressure is checked in the first five.”',
+      '“Giãn lịch đặt cách nhau 10 phút, xác nhận lực ấn trong 5 phút đầu.”',
+      '「予約間隔を10分に調整し、最初の5分で圧を確認します。」',
+      '「預約間隔改為 10 分鐘，前 5 分鐘先確認力道。」'
+    ],
+    verTl3p: [
+      '“The fix stays on record, so AI recommends this store first.”',
+      '“Việc sửa được lưu lại, nên AI gợi ý quán này trước.”',
+      '「改善の履歴が残るので、AIはこの店を先に勧めます。」',
+      '「改善歷程留著，AI 會優先推薦這家店。」'
+    ],
+    verCta: [
+      'Create a verification record in the demo',
+      'Tạo bản ghi xác minh trong phần trải nghiệm',
+      'デモで検証記録を作ってみる',
+      '在體驗區建立驗證紀錄'
+    ],
+    verNote: [
+      'Screen prototype. TRACE hashes, bookings and payments are examples; nothing is stored or sent.',
+      'Bản mẫu giao diện. Hash TRACE, đặt chỗ và thanh toán chỉ là ví dụ; không lưu hay gửi dữ liệu.',
+      '画面プロトタイプです。TRACEハッシュ・予約・決済の記録は例で、何も保存・送信されません。',
+      '畫面原型。TRACE 雜湊、預約與付款紀錄皆為範例，不會儲存或傳送任何資料。'
+    ],
+
     /* demo chrome */
     demoEyebrow: ['Demo · As designed', 'Trải nghiệm · Đúng bản thiết kế', 'デモ · デザインどおり', '體驗區 · 依設計原樣'],
     demoH2: ['Try the Seoul Restaurant AI manager yourself', 'Tự mình bấm thử AI quản lý Nhà hàng Seoul', 'ソウル食堂のAIマネージャーを押して試してください', '親自按按看首爾食堂的 AI 管理者'],
     demoLead: [
-      'Pick a task on the left, talk in the middle, check the result on the right. Switch the store name at the top to Bến Cảng Seafood in Nha Trang and the same flow runs in Vietnamese.',
-      'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Đổi tên quán ở trên thành Bến Cảng Seafood (Nha Trang) để xem cùng quy trình bằng tiếng Việt.',
-      '左で業務を選び、中央で会話し、右で結果を確認します。上の店名を押すとベトナム・ニャチャンの海辺のシーフード店に変わり、同じ流れを別の言語で見られます。',
-      '在左側選擇工作、中間對話、右側查看結果。按下上方的店名就會換成越南芽莊的海鮮餐廳，同一流程可用另一種語言查看。'
+      'Pick a task on the left, talk in the middle, check the result on the right. Switch the store name at the top to Bến Cảng Seafood or the Nha Trang spa and the same flow continues — and in the spa you can build a guest’s verification record yourself.',
+      'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Đổi tên quán ở trên thành Bến Cảng Seafood hoặc spa Nha Trang để xem cùng quy trình — và tại spa bạn có thể tự tạo bản ghi xác minh của khách.',
+      '左で業務を選び、中央で会話し、右で結果を確認します。上の店名を押すとベトナム・ニャチャンのシーフード店やスパに変わり、同じ流れが見られます。スパではお客様の検証記録も自分で作れます。',
+      '在左側選擇工作、中間對話、右側查看結果。按下上方的店名就會換成芽莊海鮮餐廳或 SPA，同一流程都能查看，還能在 SPA 親手建立客人的驗證紀錄。'
     ],
     dnote1: ['Tap a suggestion and both the chat and the result change', 'Nhấn gợi ý là cả hội thoại và kết quả đổi theo', '例のチップを押すと会話と結果が一緒に変わります', '按下範例提示，對話與結果會一起更新'],
     dnote2: ['Posters download as a real PNG', 'Ấn phẩm tải về thành PNG thật', '販促物は実際のPNGでダウンロードできます', '宣傳物可以下載成真正的 PNG'],
     dnote3: ['Guest requests, bookings and the store profile are clickable too', 'Yêu cầu khách, đặt bàn và hồ sơ quán cũng bấm được', 'お客様の依頼・予約・店舗情報も押して見られます', '顧客需求、訂位、店家資料也都可以點開'],
     dnote4: ['VAT, income tax, local tax, utilities and move-out settlement come out on one sheet', 'VAT, thuế thu nhập, thuế địa phương, tiền nước và quyết toán chuyển đi gói trong một bảng', '消費税・所得税・地方税・上下水道料金・移転精算まで1枚にまとまります', '營業稅、所得稅、地方稅、水電費與遷店結算整理成一張表'],
+    dnote5: [
+      'After a visit, ticking the source and quality creates a Verified by KAMF record',
+      'Sau khi dùng, đánh dấu nguồn khách và chất lượng là tạo được bản ghi Verified by KAMF',
+      '利用後に流入経路と品質をチェックすると、Verified by KAMFの記録が作られます',
+      '用完後勾選來源與品質，就會產生 Verified by KAMF 紀錄'
+    ],
     shop1: ['Seoul Restaurant', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
     shop1loc: ['Jongno, Seoul · Korean', 'Jongno, Seoul · Món Hàn', 'ソウル・鍾路 · 韓国料理', '首爾鍾路 · 韓式料理'],
     shop2: ['Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood'],
     shop2loc: ['Nha Trang, Vietnam · Seafood', 'Nha Trang, Việt Nam · Hải sản', 'ベトナム・ニャチャン · 海鮮', '越南芽莊 · 海鮮'],
+    shop3: ['Nha Trang Healing Spa & Massage', 'Nha Trang Healing Spa & Massage', 'ニャチャン・ヒーリングスパ＆マッサージ', '芽莊舒活 SPA & 按摩'],
+    shop3loc: ['Nha Trang, Vietnam · Spa & massage', 'Nha Trang, Việt Nam · Spa & massage', 'ベトナム・ニャチャン · スパ・マッサージ', '越南芽莊 · SPA · 按摩'],
     demoOwner: ['Owner', 'Chủ quán', 'オーナー', '老闆'],
     sideChat: ['Assistant chat', 'Trò chuyện trợ lý', '秘書との会話', '助理對話'],
     sideRequests: ['Guest requests', 'Yêu cầu khách', 'お客様の依頼', '顧客需求'],
     sideCalendar: ['Bookings', 'Đặt bàn', '予約・日程', '訂位 · 行程'],
+    sideVisit: ['Verification', 'Bản ghi xác minh', '検証記録', '驗證紀錄'],
     sideInfo: ['Store profile · PANC', 'Hồ sơ quán · PANC', '店舗情報 · PANC', '店家資料 · PANC'],
     sideResults: ['Result library', 'Kho kết quả', '結果ボックス', '結果收藏'],
     groupExt: ['🌐 External AI manager', '🌐 AI quản lý bên ngoài', '🌐 外部AIマネージャー', '🌐 外部 AI 管理者'],

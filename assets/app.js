@@ -106,15 +106,73 @@
       '連結範例 —— 會開啟董事長的 PANC 名片。實際導入時，這裡會換成老闆自己的名片。'
     ],
     pancBadge: ['PANC · 자동 조인', 'PANC · auto-linked', 'PANC · tự động liên kết', 'PANC · 自動連携', 'PANC · 自動連結'],
-    pancTitle: ['사장님 PANC AI 명함', 'Owner’s PANC AI card', 'Danh thiếp AI PANC của chủ quán', 'オーナーのPANC AI名刺', '老闆的 PANC AI 名片'],
-    pancHint: [
+    pancTitle: ['사장님 PANC AI 명함', 'Owner’s PANC AI card', 'Danh thiếp AI PANC của chủ quán', 'オーナーのPANC AI名刺', '老闆的 PANC AI 名片'],    pancHint: [
       '단체 예약·제휴 문의가 오면 AI가 답변에서 사장님 판크 명함으로 바로 연결합니다.',
       'When a group booking or partnership enquiry arrives, the AI links the owner’s PANC card right from the reply.',
       'Khi có đặt bàn đoàn hoặc lời mời hợp tác, AI nối thẳng tới danh thiếp PANC của chủ quán ngay trong câu trả lời.',
       '団体予約や提携の問い合わせが来ると、AIが返信からオーナーのPANC名刺へ直接つなぎます。',
       '有團體訂位或合作洽詢時，AI 會在回覆中直接連到老闆的 PANC 名片。'
     ],
-    sqlPlaceholder: ['—', '—', '—', '—', '—']
+    sqlPlaceholder: ['—', '—', '—', '—', '—'],
+
+    /* ---- Verified by KAMF: guest check-in flow ---- */
+    paneVisitTitle: ['검증 기록 · TRACE', 'Verification · TRACE', 'Bản ghi xác minh · TRACE', '検証記録 · TRACE', '驗證紀錄 · TRACE'],
+    paneVisitSub: [
+      '이용이 끝난 손님이 유입 경로와 품질을 남기면, 예약·체크인·결제 기록과 묶여 조작할 수 없는 검증 기록이 됩니다.',
+      'When a guest who has finished their visit leaves the source and quality, it is sealed with the booking, check-in and payment into a record that cannot be faked.',
+      'Khi khách đã dùng xong để lại nguồn khách và chất lượng, thông tin được gộp với đặt chỗ, check-in và thanh toán thành bản ghi không thể làm giả.',
+      '利用が終わったお客様が流入経路と品質を残すと、予約・チェックイン・決済の記録と結びつき、偽造できない検証記録になります。',
+      '用畢的客人留下來源與品質後，就會與預約、打卡、付款紀錄綁在一起，成為無法造假的驗證紀錄。'
+    ],
+    proofHead: ['예약·체크인 증명', 'Booking and check-in proof', 'Bằng chứng đặt chỗ · check-in', '予約・チェックインの証明', '預約·打卡證明'],
+    proofNote: ['손님 기기·현장 QR에서 자동으로 확인된 기록입니다.', 'Confirmed automatically from the guest’s device and the door QR.', 'Được xác nhận tự động từ thiết bị của khách và QR tại quán.', 'お客様の端末と店内QRから自動で確認された記録です。', '由客人裝置與現場 QR 自動確認的紀錄。'],
+    vInflow: ['유입 경로', 'How did they find you', 'Nguồn khách đến', '流入経路', '來源'],
+    vService: ['서비스 품질', 'Service quality', 'Chất lượng dịch vụ', 'サービスの品質', '服務品質'],
+    vSnack: ['다과·음료 품질', 'Drinks and snacks', 'Đồ uống · bánh ngọt', 'お茶・ドリンクの品質', '茶點·飲品品質'],
+    vPickOne: ['1개 선택', 'choose one', 'chọn một', '1つ選択', '擇一'],
+    inflowAi: ['AI 추천', 'AI recommendation', 'AI gợi ý', 'AIのおすすめ', 'AI 推薦'],
+    inflowFriend: ['지인 소개', 'Friend’s referral', 'Bạn giới thiệu', '知人の紹介', '朋友介紹'],
+    inflowGoogle: ['구글 검색', 'Google search', 'Tìm trên Google', 'Google検索', 'Google 搜尋'],
+    inflowWalk: ['지나가다', 'Walk-in', 'Đi ngang qua', '通りがかり', '路過'],
+    qGood: ['만족', 'Good', 'Hài lòng', '満足', '滿意'],
+    qOk: ['보통', 'Okay', 'Bình thường', 'ふつう', '普通'],
+    qWeak: ['아쉬움', 'Needs work', 'Chưa ổn', 'いまひとつ', '待改善'],
+    snackGood: ['좋았어요', 'Good', 'Ngon', 'よかった', '很好'],
+    snackOk: ['보통', 'Okay', 'Bình thường', 'ふつう', '普通'],
+    snackWeak: ['아쉬웠어요', 'Weak', 'Chưa ngon', 'いまひとつ', '待改善'],
+    makeRecord: ['Verified by KAMF 기록 만들기', 'Create the Verified by KAMF record', 'Tạo bản ghi Verified by KAMF', 'Verified by KAMF 記録を作る', '建立 Verified by KAMF 紀錄'],
+    makeHint: ['유입 경로와 서비스·다과 품질을 모두 고르면 기록을 만들 수 있습니다.', 'Choose the source, the service and the drinks to create the record.', 'Chọn nguồn khách, chất lượng dịch vụ và đồ uống để tạo bản ghi.', '流入経路・サービスの品質・お茶の品質をすべて選ぶと記録を作れます。', '來源、服務品質與茶點品質都選好，就能建立紀錄。'],
+    recordDone: [
+      '검증 기록을 만들었습니다 · TRACE 해시로 봉인되었습니다.',
+      'Record created · sealed with a TRACE hash.',
+      'Đã tạo bản ghi · niêm phong bằng hash TRACE.',
+      '検証記録を作成しました · TRACEハッシュで封緘しました。',
+      '已建立驗證紀錄 · 以 TRACE 雜湊封存。'
+    ],
+    recordDoneHint: ['오른쪽 결과 미리보기에서 확인·복사·내려받기할 수 있습니다.', 'Check, copy or download it in the result preview on the right.', 'Xem, sao chép hoặc tải ở khung kết quả bên phải.', '右の結果プレビューで確認・コピー・ダウンロードできます。', '可在右側結果預覽查看、複製或下載。'],
+    verifyNote: [
+      '프로토타입입니다. TRACE 해시·예약·결제 기록은 예시이며, 어떤 정보도 저장·전송되지 않습니다.',
+      'Prototype. The TRACE hash, booking and payment records are examples; nothing is stored or sent.',
+      'Bản mẫu. Hash TRACE, đặt chỗ và thanh toán là ví dụ; không lưu hay gửi dữ liệu.',
+      'プロトタイプです。TRACEハッシュ・予約・決済の記録は例で、何も保存・送信されません。',
+      '原型。TRACE 雜湊、預約與付款紀錄為範例，不會儲存或傳送任何資料。'
+    ],
+    vUsed: ['실이용 검증', 'Verified use', 'Đã dùng thật', '実利用検証', '實用驗證'],
+    tlGuest: ['손님 피드백', 'Guest feedback', 'Phản hồi của khách', 'お客様の声', '客人回饋'],
+    tlOwner: ['사장님 조치', 'Owner’s fix', 'Chủ quán đã sửa', 'オーナーの改善', '老闆的改善'],
+    tlDone: ['조치 완료 · 이력 공개', 'Fixed · history published', 'Đã xong · công khai lịch sử', '完了 · 履歴を公開', '完成 · 公開歷程'],
+    tlDoneBody: [
+      '개선 이력이 그대로 남아, AI가 이 매장을 먼저 추천합니다.',
+      'The fix stays on record, so AI recommends this store first.',
+      'Việc sửa được lưu lại, nên AI gợi ý quán này trước.',
+      '改善の履歴が残るので、AIはこの店を先に勧めます。',
+      '改善歷程留著，AI 會優先推薦這家店。'
+    ],
+    vPayment: ['결제', 'Payment', 'Thanh toán', '決済', '付款'],
+    vConfirmed: ['확인', 'confirmed', 'đã xác nhận', '確認', '已確認'],
+    vNotChosen: ['선택 안 함', 'Not chosen', 'Chưa chọn', '未選択', '未選擇'],
+    resultsVerified: ['검증 기록 · Verified by KAMF', 'Verification · Verified by KAMF', 'Bản ghi xác minh · Verified by KAMF', '検証記録 · Verified by KAMF', '驗證紀錄 · Verified by KAMF'],
+    resultsVerifiedMeta: ['배지 3종 · 피드백 이력', '3 badges · feedback history', '3 huy hiệu · lịch sử phản hồi', '3種バッジ · フィードバック履歴', '3 種徽章 · 回饋歷程']
   };
 
   /* ---------------- store data ---------------- */
@@ -154,6 +212,29 @@
         ['단체 12석', 'Group table 12', 'Bàn nhóm 12', '団体12席', '團體 12 席'],
         ['KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH']
       ],
+      proof: {
+        book: ['AI 비서 예약 확인 · 카카오 AI 12/12 19:00', 'AI-assistant booking · Kakao AI 12 Dec 19:00', 'Đặt chỗ qua trợ lý AI · Kakao AI 12/12 19:00', 'AI秘書の予約確認 · Kakao AI 12/12 19:00', 'AI 助理預約確認 · Kakao AI 12/12 19:00'],
+        qr: ['현장 QR 체크인 · 18:56', 'Door QR check-in · 18:56', 'Check-in QR tại quán · 18:56', '店内QRチェックイン · 18:56', '現場 QR 打卡 · 18:56']
+      },
+      verified: {
+        trace: '5D1A-77C2',
+        amount: ['128,000원', 'KRW 128,000', '128.000 KRW', '128,000ウォン', '128,000 韓元'],
+        quote: [
+          '“주말에 25분을 기다렸어요. 음식은 좋았지만 대기 안내가 없었습니다.”',
+          '“We waited 25 minutes on a Saturday. Food was good, but nobody told us about the wait.”',
+          '“Cuối tuần phải chờ 25 phút. Món ăn ngon nhưng không ai thông báo chờ bao lâu.”',
+          '「週末に25分待ちました。料理はよかったですが、待ち時間の案内がありませんでした。」',
+          '「週末等了 25 分鐘。餐點不錯，但沒人告知要等多久。」'
+        ],
+        action: [
+          '“예약 간격을 20분으로 벌리고, 대기 손님께 웰컴티를 드립니다.”',
+          '“Bookings are now spaced 20 minutes apart, and waiting guests get a welcome tea.”',
+          '“Giãn lịch đặt cách 20 phút, khách chờ được mời trà.”',
+          '「予約間隔を20分に広げ、お待ちのお客様にウェルカムティーをお出しします。」',
+          '「預約間隔拉開到 20 分鐘，候位客人奉上迎賓茶。」'
+        ],
+        def: { inflow: 'google', service: 'ok', snack: 'good' }
+      },
       panc: {
         name: ['김서울', 'Kim Seoul', 'Kim Seoul', 'キム・ソウル', '金首爾'],
         role: ['서울식당 대표', 'Owner, Seoul Restaurant', 'Chủ Nhà hàng Seoul', 'ソウル食堂 代表', '首爾食堂 老闆'],
@@ -306,6 +387,29 @@
         ['Nhận đoàn', 'Groups welcome', 'Nhận đoàn', '団体受け入れ', '可接待團體'],
         ['VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH']
       ],
+      proof: {
+        book: ['AI 비서 예약 확인 · Pickle AI 12/12 18:30', 'AI-assistant booking · Pickle AI 12 Dec 18:30', 'Đặt chỗ qua trợ lý AI · Pickle AI 12/12 18:30', 'AI秘書の予約確認 · Pickle AI 12/12 18:30', 'AI 助理預約確認 · Pickle AI 12/12 18:30'],
+        qr: ['현장 QR 체크인 · 18:24', 'Door QR check-in · 18:24', 'Check-in QR tại quán · 18:24', '店内QRチェックイン · 18:24', '現場 QR 打卡 · 18:24']
+      },
+      verified: {
+        trace: 'A72E-41B6',
+        amount: ['1,240,000동', 'VND 1,240,000', '1.240.000đ', '1,240,000ドン', '1,240,000 越南盾'],
+        quote: [
+          '“노을 시간에는 자리가 좁았고, 계산이 오래 걸렸어요.”',
+          '“At sunset the tables were tight and the bill took a while.”',
+          '“Lúc hoàng hôn chỗ hơi chật và tính tiền hơi lâu.”',
+          '「夕暮れ時は席が狭く、会計に時間がかかりました。」',
+          '「黃昏時座位有點擠，結帳也等了一下。」'
+        ],
+        action: [
+          '“노을 시간대 테이블 2개를 늘리고, POS 1대를 추가했습니다.”',
+          '“Added two sunset tables and one more POS terminal.”',
+          '“Thêm 2 bàn giờ hoàng hôn và 1 máy POS.”',
+          '「夕暮れ用のテーブルを2つ増やし、POSを1台追加しました。」',
+          '「黃昏時段增設 2 張桌，並加開 1 台 POS。」'
+        ],
+        def: { inflow: 'ai', service: 'good', snack: 'ok' }
+      },
       panc: {
         name: ['Trần Mai', 'Tran Mai', 'Trần Mai', 'チャン・マイ', '陳梅'],
         role: ['Chủ Bến Cảng Seafood', 'Owner, Bến Cảng Seafood', 'Chủ Bến Cảng Seafood', 'Bến Cảng Seafood オーナー', 'Bến Cảng Seafood 老闆'],
@@ -418,6 +522,170 @@
         { k: ['Điện · nước', 'Electricity · water', 'Điện · nước', '電気・水道', '水電費'], v: ['6,800,000', '6,800,000', '6,800,000', '6,800,000', '6,800,000'] },
         { k: ['Ước tính còn lại', 'Estimated net', 'Ước tính còn lại', '残りの見込み', '預估剩餘'], v: ['370,580,000', '370,580,000', '370,580,000', '370,580,000', '370,580,000'], total: true }
       ]
+    },
+    spa: {
+      id: 'spa',
+      name: ['나트랑 힐링 스파 & 마사지', 'Nha Trang Healing Spa & Massage', 'Nha Trang Healing Spa & Massage', 'ニャチャン・ヒーリングスパ＆マッサージ', '芽莊舒活 SPA & 按摩'],
+      initial: ['힐', 'H', 'H', 'ヒ', '舒'],
+      sub: ['예약·체크인부터 검증 기록까지', 'From the booking to a verified record', 'Từ đặt chỗ đến bản ghi xác minh', '予約・チェックインから検証記録まで', '從預約、打卡到驗證紀錄'],
+      posterImg: 'assets/nhatrang-spa.jpg',
+      poster: {
+        a: {
+          k: ['오늘 저녁,', 'TONIGHT,', 'TỐI NAY,', '今夜、', '今晚，'],
+          t: ['90분 힐링 마사지', '90-minute healing massage', 'Massage thư giãn 90 phút', '90分ヒーリングマッサージ', '90 分鐘舒壓按摩'],
+          sub: ['풋 스파 · 허브티 포함', 'Foot spa and herbal tea included', 'Kèm foot spa và trà thảo mộc', 'フットスパ・ハーブティー付き', '含足浴與花草茶'],
+          foot: ['가격은 매장 확인 · 프로토타입 예시', 'Prices confirmed in store · prototype sample', 'Giá xem tại quán · ví dụ bản mẫu', '価格は店頭確認 · プロトタイプ例', '價格請見店內 · 原型範例']
+        },
+        b: {
+          k: ['예약하고 오시면,', 'BOOK AHEAD,', 'ĐẶT TRƯỚC,', 'ご予約なら、', '事先預約，'],
+          t: ['기다리지 않습니다', 'no waiting', 'không phải chờ', '待ちません', '不必等候'],
+          sub: ['QR 체크인 · 대기 0분', 'QR check-in · no wait', 'Check-in QR · không chờ', 'QRチェックイン · 待ち時間ゼロ', 'QR 打卡 · 不用等'],
+          foot: ['예시 문구입니다 · 프로토타입', 'Sample copy · prototype', 'Nội dung ví dụ · bản mẫu', '例の文言 · プロトタイプ', '範例文案 · 原型']
+        }
+      },
+      info: [
+        { k: ['주소', 'Address', 'Địa chỉ', '住所', '地址'], v: ['12 Nguyễn Thiện Thuật, Nha Trang', '12 Nguyen Thien Thuat, Nha Trang', '12 Nguyễn Thiện Thuật, Nha Trang', '12 グエン・ティエン・トゥアット通り, ニャチャン', '芽莊 阮善術路 12 號'] },
+        { k: ['영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'], v: ['10:00–22:00 매일', '10:00–22:00 daily', '10:00–22:00 hằng ngày', '10:00–22:00 毎日', '10:00–22:00 每日'] },
+        { k: ['예약', 'Bookings', 'Đặt chỗ', '予約', '預約'], v: ['90분 코스 · 1시간 전 예약 권장', '90-min course · book one hour ahead', 'Gói 90 phút · nên đặt trước 1 giờ', '90分コース · 1時間前の予約推奨', '90 分鐘課程 · 建議 1 小時前預約'] },
+        { k: ['픽업', 'Pickup', 'Đón khách', '送迎', '接送'], v: ['시내 호텔 픽업 (2명 이상)', 'Hotel pickup in town (2+)', 'Đón tại khách sạn nội thành (từ 2 người)', '市内ホテル送迎（2名以上）', '市區飯店接送（2 人以上）'] },
+        { k: ['대표 코스', 'Signature', 'Gói chính', '看板コース', '招牌課程'], v: ['힐링 마사지 90분 380,000동 · 풋 스파 60분 250,000동 · 허브 스팀 45분 220,000동', 'Healing massage 90 min 380,000 · foot spa 60 min 250,000 · herbal steam 45 min 220,000', 'Massage thư giãn 90 phút 380.000đ · foot spa 60 phút 250.000đ · xông thảo mộc 45 phút 220.000đ', 'ヒーリングマッサージ90分 380,000ドン · フットスパ60分 250,000ドン · ハーブスチーム45分 220,000ドン', '舒壓按摩 90 分鐘 380,000 · 足浴 60 分鐘 250,000 · 花草蒸氣 45 分鐘 220,000'] },
+        { k: ['언어', 'Languages', 'Ngôn ngữ', '対応言語', '服務語言'], v: ['Tiếng Việt · English · 한국어', 'Vietnamese · English · Korean', 'Tiếng Việt · English · 한국어', 'ベトナム語 · 英語 · 韓国語', '越南語 · 英語 · 韓語'] }
+      ],
+      chips: [
+        ['90분 코스', '90-min course', 'Gói 90 phút', '90分コース', '90 分鐘課程'],
+        ['시내 픽업', 'Town pickup', 'Đón nội thành', '市内送迎', '市區接送'],
+        ['QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'],
+        ['1시간 전 예약', 'Book 1h ahead', 'Đặt trước 1 giờ', '1時間前予約', '1 小時前預約'],
+        ['VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH']
+      ],
+      proof: {
+        book: ['AI 비서 예약 확인 · Pickle AI 12/12 15:30', 'AI-assistant booking · Pickle AI 12 Dec 15:30', 'Đặt chỗ qua trợ lý AI · Pickle AI 12/12 15:30', 'AI秘書の予約確認 · Pickle AI 12/12 15:30', 'AI 助理預約確認 · Pickle AI 12/12 15:30'],
+        qr: ['현장 QR 체크인 · 15:41', 'Door QR check-in · 15:41', 'Check-in QR tại quán · 15:41', '店内QRチェックイン · 15:41', '現場 QR 打卡 · 15:41']
+      },
+      verified: {
+        trace: '8F3C-2A91',
+        amount: ['380,000동', 'VND 380,000', '380.000đ', '380,000ドン', '380,000 越南盾'],
+        quote: [
+          '“발 마사지 압이 조금 약했고, 대기 15분이 길었어요.”',
+          '“The foot massage was a little soft, and the 15-minute wait felt long.”',
+          '“Massage chân hơi nhẹ và phải chờ 15 phút, hơi lâu.”',
+          '「フットマッサージが少し弱めで、15分の待ちが長く感じました。」',
+          '「腳部按摩力道偏輕，等 15 分鐘有點久。」'
+        ],
+        action: [
+          '“예약 간격을 10분으로 조정하고, 첫 5분에 압 조절을 확인합니다.”',
+          '“Bookings are now spaced 10 minutes apart, and pressure is checked in the first five.”',
+          '“Giãn lịch đặt cách 10 phút, xác nhận lực ấn trong 5 phút đầu.”',
+          '「予約間隔を10分に調整し、最初の5分で圧を確認します。」',
+          '「預約間隔改為 10 分鐘，前 5 分鐘先確認力道。」'
+        ],
+        def: { inflow: 'ai', service: 'weak', snack: 'good' }
+      },
+      panc: {
+        name: ['응우옌 란', 'Nguyen Lan', 'Nguyễn Lan', 'グエン・ラン', '阮蘭'],
+        role: ['나트랑 힐링 스파 대표', 'Owner, Nha Trang Healing Spa', 'Chủ Nha Trang Healing Spa', 'ニャチャン・ヒーリングスパ 代表', '芽莊舒活 SPA 老闆'],
+        note: ['단체 예약·제휴 문의는 제 명함으로 바로 연결됩니다.', 'Group bookings and partnerships reach my card directly.', 'Đặt nhóm và hợp tác sẽ tới thẳng danh thiếp của tôi.', '団体予約・提携の問い合わせは私の名刺に直接つながります。', '團體預約與合作洽詢會直接連到我的名片。']
+      },
+      requests: [
+        {
+          src: ['피클 AI 비서', 'Pickle AI assistant', 'Trợ lý AI Pickle', 'Pickle AI秘書', 'Pickle AI 助理'],
+          when: ['23분 전', '23 min ago', '23 phút trước', '23分前', '23 分鐘前'],
+          text: [
+            '제 AI 비서가 12/12 15:30에 90분 힐링 마사지 2명을 예약했어요. 도착하면 입구 QR로 체크인하면 되나요? 다과는 허브티로 부탁드려요.',
+            'My AI assistant booked a 90-minute healing massage for two at 15:30 on 12 Dec. Do we just check in with the QR at the entrance? Herbal tea rather than a sweet snack, please.',
+            'Trợ lý AI của tôi đã đặt massage thư giãn 90 phút cho 2 người lúc 15:30 ngày 12/12. Đến nơi chỉ cần check-in QR ở cửa phải không? Cho chúng tôi trà thảo mộc thay bánh ngọt nhé.',
+            '私のAI秘書が12/12 15:30に90分ヒーリングマッサージを2名で予約しました。到着したら入口のQRでチェックインすればよいですか？お茶はハーブティーでお願いします。',
+            '我的 AI 助理預約了 12/12 15:30 的 90 分鐘舒壓按摩 2 位。到場用門口 QR 打卡就可以了嗎？茶點請換成花草茶。'
+          ],
+          draft: [
+            '안녕하세요, 나트랑 힐링 스파입니다. 15:30 90분 힐링 마사지 2명 예약을 확인했습니다. 도착하시면 입구 QR로 체크인해 주세요 — 예약과 자동으로 연결됩니다. 허브티로 준비하겠습니다. 이용 후 유입 경로와 품질을 남겨 주시면 조작할 수 없는 검증 기록이 만들어집니다.',
+            'Hello, this is Nha Trang Healing Spa. The 15:30 healing massage for two is confirmed. Please check in with the QR at the entrance — it links to your booking automatically. Herbal tea it is. After your visit, leaving the source and quality creates a verification record that cannot be faked.',
+            'Chào anh/chị, Nha Trang Healing Spa đây. Đã xác nhận massage thư giãn 90 phút cho 2 người lúc 15:30. Đến nơi, anh/chị check-in bằng QR ở cửa — hệ thống tự nối với đặt chỗ. Chúng tôi chuẩn bị trà thảo mộc. Sau khi dùng, để lại nguồn khách và chất lượng sẽ tạo bản ghi xác minh không thể làm giả.',
+            'こんにちは、ニャチャン・ヒーリングスパです。15:30からの90分ヒーリングマッサージ2名様のご予約を確認しました。お着きになったら入口のQRでチェックインしてください — ご予約と自動で結びつきます。ハーブティーをご用意します。ご利用後に流入経路と品質をお残しいただくと、偽造できない検証記録になります。',
+            '您好，這裡是芽莊舒活 SPA。已確認 12/12 15:30 的 90 分鐘舒壓按摩 2 位。到場請用門口 QR 打卡，會自動連結您的預約。我們會準備花草茶。用畢後留下來源與品質，就會產生無法造假的驗證紀錄。'
+          ]
+        },
+        {
+          src: ['Zalo', 'Zalo', 'Zalo', 'Zalo', 'Zalo'],
+          when: ['41분 전', '41 min ago', '41 phút trước', '41分前', '41 分鐘前'],
+          text: [
+            '오늘 오후 2명인데 커플룸 있나요? 호텔 픽업도 되나요?',
+            'Do you have a couple room for two this afternoon? Can you pick us up at the hotel?',
+            'Chiều nay 2 người có phòng đôi không? Đón ở khách sạn được không?',
+            '今日の午後2名ですが、カップルルームはありますか？ホテルまでの送迎も可能ですか？',
+            '今天下午 2 位，有雙人房嗎？飯店接送也可以嗎？'
+          ],
+          draft: [
+            '안녕하세요, 나트랑 힐링 스파입니다. 오늘 16:30 커플룸 2인 예약 가능하고, 3km 안 호텔은 픽업해 드립니다. 이용 후 유입 경로와 품질을 남겨 주시면 검증 기록이 만들어집니다.',
+            'Hello, Nha Trang Healing Spa here. A couple room for two is free today at 16:30, and we pick up from hotels within 3 km. After your visit, leaving the source and quality creates your verification record.',
+            'Chào anh/chị, Nha Trang Healing Spa đây. 16:30 hôm nay còn phòng đôi cho 2 người, khách sạn trong bán kính 3 km được đón miễn phí. Sau khi dùng, anh/chị để lại nguồn khách và chất lượng để tạo bản ghi xác minh nhé.',
+            'こんにちは、ニャチャン・ヒーリングスパです。本日16:30にカップルルーム2名様のご予約が可能で、3km以内のホテルへお迎えにあがります。ご利用後に流入経路と品質をお残しいただくと検証記録が作られます。',
+            '您好，這裡是芽莊舒活 SPA。今天 16:30 雙人房 2 位可以預約，3 公里內飯店可接送。用畢後留下來源與品質，就會產生驗證紀錄。'
+          ]
+        }
+      ],
+      schedule: [
+        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['피클 AI · 2명 · 90분', 'Pickle AI · 2 guests · 90 min', 'Pickle AI · 2 người · 90 phút', 'Pickle AI · 2名 · 90分', 'Pickle AI · 2 位 · 90 分鐘'], meta: ['15:30 · 힐링 마사지 · AI 예약', '15:30 · healing massage · AI booking', '15:30 · massage thư giãn · đặt qua AI', '15:30 · ヒーリングマッサージ · AI予約', '15:30 · 舒壓按摩 · AI 預約'], tag: 'wait' },
+        { d: '13', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['일', 'Sun', 'CN', '日', '週日'], title: ['Anna · 1 người · 60 phút', 'Anna · 1 guest · 60 min', 'Anna · 1 người · 60 phút', 'アンナ · 1名 · 60分', 'Anna · 1 位 · 60 分鐘'], meta: ['10:00 · 풋 스파 · 확정', '10:00 · foot spa · confirmed', '10:00 · foot spa · đã xác nhận', '10:00 · フットスパ · 確定', '10:00 · 足浴 · 已確認'], tag: 'ok' },
+        { d: '13', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['일', 'Sun', 'CN', '日', '週日'], title: ['Chị Hoa · 커플룸', 'Chi Hoa · couple room', 'Chị Hoa · phòng đôi', 'ホアさん · カップルルーム', '花姐 · 雙人房'], meta: ['19:00 · 픽업 요청 · Zalo', '19:00 · pickup requested · Zalo', '19:00 · yêu cầu đón · Zalo', '19:00 · 送迎希望 · Zalo', '19:00 · 需接送 · Zalo'], tag: 'wait' }
+      ],
+      intents: {
+        visit: {
+          user: ['이용 끝났어요. 검증 기록 만들어줘', 'Visit finished — make the verification record', 'Đã dùng xong — tạo bản ghi xác minh', '利用が終わりました。検証記録を作って', '用完了 —— 建立驗證紀錄'],
+          ai: [
+            '예약·QR 체크인·결제 기록이 모두 확인됐어요. 왼쪽 [검증 기록]에서 유입 경로와 서비스·다과 품질을 골라 주세요. 그러면 TRACE 해시로 봉인된 기록이 만들어지고, 손님 피드백과 사장님 조치 이력까지 함께 남습니다.',
+            'The booking, the QR check-in and the payment all check out. Choose the source and the service and drinks quality in [Verification] on the left, and it is sealed with a TRACE hash — together with the guest feedback and what the owner fixed.',
+            'Đã xác nhận đặt chỗ, check-in QR và thanh toán. Chọn nguồn khách cùng chất lượng dịch vụ và đồ uống ở [Bản ghi xác minh] bên trái — bản ghi sẽ được niêm phong bằng hash TRACE, kèm phản hồi của khách và việc chủ quán đã sửa.',
+            '予約・QRチェックイン・決済の記録がすべて確認できました。左の［検証記録］で流入経路とサービス・お茶の品質を選んでください。TRACEハッシュで封緘された記録ができ、お客様の声とオーナーの改善履歴も一緒に残ります。',
+            '預約、QR 打卡與付款紀錄都確認過了。請在左側［驗證紀錄］選擇來源與服務、茶點品質，就會產生以 TRACE 雜湊封存的紀錄，並一併留下客人回饋與老闆的改善歷程。'
+          ],
+          card: ['검증 기록 · Verified by KAMF', 'Verification · Verified by KAMF', 'Bản ghi xác minh · Verified by KAMF', '検証記録 · Verified by KAMF', '驗證紀錄 · Verified by KAMF'],
+          meta: ['배지 3종 · TRACE 봉인', '3 badges · TRACE sealed', '3 huy hiệu · niêm phong TRACE', '3種バッジ · TRACE封緘', '3 種徽章 · TRACE 封存']
+        },
+        poster: {
+          user: ['이번 주 홍보물 만들어줘', 'Make a poster for this week', 'Làm ấn phẩm cho tuần này', '今週の販促物を作って', '做這週的宣傳品'],
+          ai: [
+            '아로마 90분 코스와 허브티로 저녁 홍보물 초안을 만들었어요. 오른쪽에서 확인하시고, 문구가 마음에 안 들면 [수정 요청]을 눌러 주세요.',
+            'I drafted an evening poster around the 90-minute aroma course and herbal tea. Check it on the right, and press [Request changes] if the copy does not feel right.',
+            'Tôi đã soạn ấn phẩm buổi tối cho gói aroma 90 phút và trà thảo mộc. Xem ở bên phải, nhấn [Yêu cầu sửa] nếu muốn đổi lời.',
+            'アロマ90分コースとハーブティーで夜の販促物の下書きを作りました。右側で確認し、文言が合わなければ［修正依頼］を押してください。',
+            '我用 90 分鐘香氛課程與花草茶做了晚間宣傳品草稿。請在右側確認，想改文案請按［要求修改］。'
+          ],
+          card: ['저녁 홍보물 초안', 'Evening poster draft', 'Bản nháp ấn phẩm buổi tối', '夜の販促物の下書き', '晚間宣傳品草稿'],
+          meta: ['이미지 · 1장', 'Image · 1 file', 'Hình ảnh · 1 tệp', '画像 · 1枚', '圖片 · 1 張']
+        },
+        requests: {
+          user: ['예약 문의 2건 확인', 'Check the 2 booking requests', 'Kiểm tra 2 yêu cầu đặt chỗ', '予約の問い合わせ2件を確認', '確認 2 筆預約詢問'],
+          ai: [
+            '예약 문의 2건을 확인했어요. AI 비서 예약 건은 QR 체크인으로 바로 연결되고, 커플룸 건은 픽업 가능 여부까지 안내하면 됩니다. 확정 카드를 오른쪽에 띄웠습니다.',
+            'Both requests are checked. The AI-assistant booking links straight to the QR check-in, and the couple room just needs the pickup answer. The confirmation card is on the right.',
+            'Đã kiểm tra 2 yêu cầu. Đơn do trợ lý AI đặt nối thẳng với check-in QR, còn phòng đôi chỉ cần trả lời về việc đón khách. Thẻ xác nhận ở bên phải.',
+            '予約の問い合わせ2件を確認しました。AI秘書の予約はQRチェックインに直結し、カップルルームは送迎の可否を案内すれば大丈夫です。確定カードを右側に出しました。',
+            '兩筆預約詢問都確認過了。AI 助理預約會直接連到 QR 打卡，雙人房那筆只要回覆能否接送。確認卡已放在右側。'
+          ],
+          card: ['예약 확인 카드', 'Booking check card', 'Thẻ kiểm tra đặt chỗ', '予約確認カード', '預約確認卡'],
+          meta: ['2건 중 1건 확정 대기', '1 of 2 awaiting confirmation', '1/2 chờ xác nhận', '2件のうち1件が確定待ち', '2 件中 1 件待確認']
+        },
+        vat: {
+          user: ['이번 주 매출·요금 정리', 'This week’s sales and bills', 'Doanh thu và hoá đơn tuần này', '今週の売上・料金の整理', '本週營收與費用整理'],
+          ai: [
+            '이번 주 매출, VAT 8%, POS 수수료, 전기·수도요금을 한 장으로 정리했어요. 숫자는 예시이니 신고 전 장부와 대조해 주세요. 오른쪽에서 확인하고 내려받으세요.',
+            'Weekly sales, 8% VAT, POS fees and utilities are on one sheet. The numbers are examples — reconcile with the books before filing. Check and download it on the right.',
+            'Doanh thu tuần, VAT 8%, phí POS và điện nước đã gom vào một bảng. Số liệu là ví dụ — đối chiếu sổ sách trước khi kê khai. Xem và tải ở bên phải.',
+            '今週の売上・VAT 8%・POS手数料・電気水道代を1枚にまとめました。数値は例ですので、申告前に帳簿と照合してください。右側で確認してダウンロードできます。',
+            '本週營收、VAT 8%、POS 手續費與水電費整理成一張表。數字為範例，申報前請與帳簿核對。請在右側查看並下載。'
+          ],
+          card: ['이번 주 매출·요금 (예상)', 'Weekly sales and bills (est.)', 'Doanh thu · hoá đơn tuần (ước tính)', '今週の売上・料金（見込み）', '本週營收·費用（預估）'],
+          meta: ['표 · 예시 수치', 'Table · sample figures', 'Bảng · số liệu ví dụ', '表 · 例の数値', '表格 · 範例數字']
+        }
+      },
+      vatRows: [
+        { k: ['매출', 'Sales', 'Doanh thu', '売上', '營收'], v: ['268,000,000', '268,000,000', '268,000,000', '268,000,000', '268,000,000'] },
+        { k: ['VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%'], v: ['21,440,000', '21,440,000', '21,440,000', '21,440,000', '21,440,000'] },
+        { k: ['Phí POS', 'POS fees', 'Phí POS', 'POS手数料', 'POS 手續費'], v: ['2,680,000', '2,680,000', '2,680,000', '2,680,000', '2,680,000'] },
+        { k: ['Điện · nước', 'Electricity · water', 'Điện · nước', '電気・水道', '水電費'], v: ['5,400,000', '5,400,000', '5,400,000', '5,400,000', '5,400,000'] },
+        { k: ['Ước tính còn lại', 'Estimated net', 'Ước tính còn lại', '残りの見込み', '預估剩餘'], v: ['238,480,000', '238,480,000', '238,480,000', '238,480,000', '238,480,000'], total: true }
+      ]
     }
   };
 
@@ -428,6 +696,9 @@
   let answered = {};   // request index -> true
   let confirmed = {};  // schedule index -> true
   let pendingTimeouts = [];
+  /* Verified by KAMF — guest flow state */
+  let visitPick = { inflow: null, service: null, snack: null };
+  let visitRecord = null;
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -565,7 +836,7 @@
     if (head) {
       let badge = head.querySelector('.chat-lang');
       if (!badge) { badge = document.createElement('p'); badge.className = 'chat-lang'; head.appendChild(badge); }
-      if (storeId === 'nhatrang' && lang !== 'vi') {
+      if ((storeId === 'nhatrang' || storeId === 'spa') && lang !== 'vi') {
         badge.hidden = false;
         badge.textContent = L5('베트남어로 응대 · VI', 'Answers in Vietnamese · VI', 'Trả lời bằng tiếng Việt · VI', 'ベトナム語で応対 · VI', '以越南語應對 · VI');
       } else {
@@ -601,6 +872,13 @@
       'Còn 2 yêu cầu đặt bàn cần kiểm tra.',
       'まだ確認が必要な予約が2件あります。',
       '還有 2 筆訂位需要確認。'
+    ],
+    spa: [
+      '오늘 검증 기록 1건이 새로 올라왔어요.',
+      'One new verification record came in today.',
+      'Hôm nay có 1 bản ghi xác minh mới.',
+      '本日、検証記録が1件新しく入りました。',
+      '今天有 1 筆新的驗證紀錄。'
     ]
   };
 
@@ -693,11 +971,11 @@
   }
 
   function previewTypeFor(k) {
-    return { poster: 'poster', requests: 'reservation', parking: 'parking', vat: 'vat' }[k] || 'empty';
+    return { poster: 'poster', requests: 'reservation', parking: 'parking', vat: 'vat', visit: 'verified' }[k] || 'empty';
   }
   function previewImgFor(k) {
     const s = store();
-    return k === 'parking' || k === 'vat' ? '' : s.posterImg;
+    return k === 'parking' || k === 'vat' || k === 'visit' ? '' : s.posterImg;
   }
 
   function sendIntent(k) {
@@ -710,6 +988,7 @@
   function matchIntent(text) {
     const t = text.toLowerCase();
     const rules = [
+      ['visit', ['검증', '체크인', '이용 끝', '이용했', '후기', 'verify', 'verification', 'check-in', 'check in', 'review', 'xác minh', 'đánh giá', '検証', 'チェックイン', '口コミ', '驗證', '打卡', '評論']],
       ['poster', ['홍보', '포스터', '전단', 'poster', 'promo', 'flyer', 'ấn phẩm', 'quảng cáo', 'ポスター', '販促', 'チラシ', '宣傳', '文宣', '海報']],
       ['requests', ['예약 문의', '요청', '문의', 'booking request', 'requests', 'đặt bàn', 'yêu cầu', '予約', '問い合わせ', '依頼', '訂位', '詢問', '需求']],
       ['parking', ['주차', '차량', 'parking', 'car park', 'đỗ xe', 'gửi xe', '駐車', '車いす', '停車', '車位', '輪椅']],
@@ -727,6 +1006,7 @@
 
     if (name === 'requests') renderRequests();
     if (name === 'calendar') renderCalendar();
+    if (name === 'visit') renderVisit();
     if (name === 'info') renderInfo();
     if (name === 'results') renderResults();
   }
@@ -823,11 +1103,12 @@
     const s = store();
     const pane = $('.pane[data-pane="results"]');
     const items = [
+      { type: 'verified', t: T(S.resultsVerified), m: T(S.resultsVerifiedMeta) },
       { type: 'poster', t: store().intents.poster.card, m: L5('이미지 · PNG 내려받기', 'Image · download PNG', 'Hình ảnh · tải PNG', '画像 · PNGダウンロード', '圖片 · 下載 PNG'), img: s.posterImg },
       { type: 'reservation', t: L5('예약 확인 카드', 'Booking check card', 'Thẻ kiểm tra đặt bàn', '予約確認カード', '訂位確認卡'), m: L5('표 · 확인 대기 2건', 'Table · 2 pending', 'Bảng · 2 chờ', '表 · 確認待ち2件', '表格 · 2 筆待確認') },
-      { type: 'parking', t: store().intents.parking.card, m: L5('텍스트 · 복사 가능', 'Text · copyable', 'Văn bản · sao chép', 'テキスト · コピー可', '文字 · 可複製') },
-      { type: 'vat', t: store().intents.vat.card, m: L5('표 · 예시 수치', 'Table · sample figures', 'Bảng · số liệu ví dụ', '表 · 例の数値', '表格 · 範例數字') }
-    ];
+      store().intents.parking ? { type: 'parking', t: store().intents.parking.card, m: L5('텍스트 · 복사 가능', 'Text · copyable', 'Văn bản · sao chép', 'テキスト · コピー可', '文字 · 可複製') } : null,
+      store().intents.vat ? { type: 'vat', t: store().intents.vat.card, m: L5('표 · 예시 수치', 'Table · sample figures', 'Bảng · số liệu ví dụ', '表 · 例の数値', '表格 · 範例數字') } : null
+    ].filter(Boolean);
     pane.innerHTML = `
       <div class="pane-h"><div class="ph-l"><h3>${L5('결과 보관함', 'Result library', 'Kho kết quả', '結果ボックス', '結果收藏')}</h3><span class="pane-sc in">${L5('내부 AI', 'Internal AI', 'AI nội bộ', '内部AI', '內部 AI')}</span></div><span>${items.length}</span></div>
       <p class="pane-sub">${L5('만든 결과를 다시 열어 확인하고 내려받을 수 있습니다.', 'Reopen, check and download anything you have made.', 'Mở lại, kiểm tra và tải xuống kết quả.', '作った結果を開き直して確認し、ダウンロードできます。', '可重新開啟、查看並下載做好的結果。')}</p>
@@ -842,6 +1123,111 @@
       renderPreview();
       openPreviewMobile();
     }));
+  }
+
+  /* ---------------- Verified by KAMF: guest flow ---------------- */
+  function curVisit() {
+    if (visitRecord && visitRecord.store === storeId) return visitRecord;
+    const v = store().verified;
+    return { store: storeId, trace: v.trace, inflow: v.def.inflow, service: v.def.service, snack: v.def.snack };
+  }
+
+  function makeTrace() {
+    const h = () => Math.floor(Math.random() * 0x10000).toString(16).toUpperCase().padStart(4, '0');
+    return h() + '-' + h();
+  }
+
+  function visitLabel(group, val) {
+    const map = {
+      inflow: { ai: S.inflowAi, friend: S.inflowFriend, google: S.inflowGoogle, walk: S.inflowWalk },
+      service: { good: S.qGood, ok: S.qOk, weak: S.qWeak },
+      snack: { good: S.snackGood, ok: S.snackOk, weak: S.snackWeak }
+    };
+    const hit = map[group] && map[group][val];
+    return hit ? T(hit) : T(S.vNotChosen);
+  }
+
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>';
+  const SHIELD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>';
+
+  function renderVisit() {
+    const s = store();
+    const pane = $('.pane[data-pane="visit"]');
+    if (!pane) return;
+    const groups = [
+      { g: 'inflow', head: S.vInflow, items: [['ai', S.inflowAi], ['friend', S.inflowFriend], ['google', S.inflowGoogle], ['walk', S.inflowWalk]] },
+      { g: 'service', head: S.vService, items: [['good', S.qGood], ['ok', S.qOk], ['weak', S.qWeak]] },
+      { g: 'snack', head: S.vSnack, items: [['good', S.snackGood], ['ok', S.snackOk], ['weak', S.snackWeak]] }
+    ];
+    const ready = !!(visitPick.inflow && visitPick.service && visitPick.snack);
+    const made = visitRecord && visitRecord.store === storeId;
+    pane.innerHTML = `
+      <div class="pane-h"><div class="ph-l"><h3>${T(S.paneVisitTitle)}</h3><span class="pane-sc out">${L5('손님 · 외부 AI', 'Guest · outside AI', 'Khách · AI bên ngoài', 'お客様・外部AI', '客人 · 外部 AI')}</span></div><b class="vbadge">${SHIELD_SVG}Verified by KAMF</b></div>
+      <p class="pane-sub">${T(S.paneVisitSub)}</p>
+      <div class="vproof">
+        <div class="vproof-h">${CHECK_SVG}<span>${T(S.proofHead)}</span></div>
+        <ul>
+          <li>${CHECK_SVG}<span>${T(s.proof.book)}</span></li>
+          <li>${CHECK_SVG}<span>${T(s.proof.qr)}</span></li>
+        </ul>
+        <p class="vproof-note">${T(S.proofNote)}</p>
+      </div>
+      ${groups.map(gr => `
+        <div class="vgroup">
+          <p class="vgroup-h"><span>${T(gr.head)}</span><em>${T(S.vPickOne)}</em></p>
+          <div class="vchips">
+            ${gr.items.map(([val, label]) => `<button type="button" class="vchip${visitPick[gr.g] === val ? ' is-on' : ''}" data-vg="${gr.g}" data-vv="${val}" aria-pressed="${visitPick[gr.g] === val ? 'true' : 'false'}">${T(label)}</button>`).join('')}
+          </div>
+        </div>`).join('')}
+      <button type="button" class="btn btn-primary btn-block vmake" id="vMake"${ready ? '' : ' disabled'}>${T(S.makeRecord)}</button>
+      <p class="vmake-hint${made ? ' done' : ''}">${made ? T(S.recordDone) + ' ' + T(S.recordDoneHint) : T(S.makeHint)}</p>
+      <p class="info-foot vfoot">${SHIELD_SVG}<span>${T(S.verifyNote)}</span></p>`;
+
+    pane.querySelectorAll('.vchip').forEach(b => {
+      b.addEventListener('click', () => {
+        visitPick[b.dataset.vg] = b.dataset.vv;
+        renderVisit();
+      });
+    });
+    const mk = pane.querySelector('#vMake');
+    if (mk) mk.addEventListener('click', generateVisit);
+  }
+
+  function generateVisit() {
+    if (!(visitPick.inflow && visitPick.service && visitPick.snack)) return;
+    visitRecord = {
+      store: storeId,
+      trace: makeTrace(),
+      inflow: visitPick.inflow,
+      service: visitPick.service,
+      snack: visitPick.snack
+    };
+    previewState = { type: 'verified', variant: 0 };
+    renderPreview();
+    openPreviewMobile();
+    renderVisit();
+    toast(T(S.recordDone));
+  }
+
+  function verifiedText() {
+    const s = store();
+    const v = curVisit();
+    return [
+      'Verified by KAMF — ' + T(s.name),
+      'TRACE #' + v.trace + ' · ' + T(S.vPayment) + ' ' + T(s.verified.amount) + ' ' + T(S.vConfirmed),
+      T(s.proof.book),
+      T(s.proof.qr),
+      '',
+      T(S.vInflow) + ': ' + visitLabel('inflow', v.inflow),
+      T(S.vService) + ': ' + visitLabel('service', v.service),
+      T(S.vSnack) + ': ' + visitLabel('snack', v.snack),
+      '',
+      '[' + T(S.tlGuest) + '] ' + T(s.verified.quote),
+      '[' + T(S.tlOwner) + '] ' + T(s.verified.action),
+      '[' + T(S.tlDone) + '] ' + T(S.tlDoneBody),
+      '',
+      T(S.verifyNote)
+    ].join('\n');
   }
 
   /* ---------------- tax scope lines (KR Finance × KRSYS local tax) ---------------- */
@@ -992,6 +1378,39 @@
         </div>`;
       $('#pvCopyTxt').addEventListener('click', () => { copyText(txt); toast(T(S.toastCopied)); });
       $('#pvDl').addEventListener('click', () => downloadText(txt, `${storeId}-parking.txt`));
+      return;
+    }
+
+    if (previewState.type === 'verified') {
+      const v = curVisit();
+      body.innerHTML = `
+        <div class="pv-doc vcard">
+          <div class="vcard-top">${SHIELD_SVG}<span>Verified by KAMF</span><span class="vcard-use">${T(S.vUsed)}</span></div>
+          <h5>${T(s.name)}</h5>
+          <ul class="vproofs">
+            <li>${CHECK_SVG}<span>${T(s.proof.book)}</span></li>
+            <li>${CHECK_SVG}<span>${T(s.proof.qr)}</span></li>
+            <li>${CHECK_SVG}<span>TRACE #${v.trace} · ${T(S.vPayment)} ${T(s.verified.amount)} ${T(S.vConfirmed)}</span></li>
+          </ul>
+          <dl class="vdl">
+            <dt>${T(S.vInflow)}</dt><dd>${visitLabel('inflow', v.inflow)}</dd>
+            <dt>${T(S.vService)}</dt><dd>${visitLabel('service', v.service)}</dd>
+            <dt>${T(S.vSnack)}</dt><dd>${visitLabel('snack', v.snack)}</dd>
+          </dl>
+          <div class="vtl">
+            <div class="vtl-row"><span class="vtl-dot" aria-hidden="true"></span><div><b>${T(S.tlGuest)}</b><p>${T(s.verified.quote)}</p></div></div>
+            <div class="vtl-row"><span class="vtl-dot" aria-hidden="true"></span><div><b>${T(S.tlOwner)}</b><p>${T(s.verified.action)}</p></div></div>
+            <div class="vtl-row done"><span class="vtl-dot" aria-hidden="true"></span><div><b>${T(S.tlDone)}</b><p>${T(S.tlDoneBody)}</p></div></div>
+          </div>
+          <div class="tmeta">${T(S.verifyNote)}</div>
+        </div>
+        <div class="pv-acts">
+          <button type="button" class="btn btn-ghost" id="pvCopyTxt">${L5('복사', 'Copy', 'Sao chép', 'コピー', '複製')}</button>
+          <button type="button" class="btn btn-primary" id="pvDl">${L5('다운로드', 'Download', 'Tải xuống', 'ダウンロード', '下載')}</button>
+        </div>`;
+      const txt = verifiedText();
+      $('#pvCopyTxt').addEventListener('click', () => { copyText(txt); toast(T(S.toastCopied)); });
+      $('#pvDl').addEventListener('click', () => downloadText(txt, `${storeId}-verified.txt`));
       return;
     }
 
@@ -1370,6 +1789,30 @@
   }
 
   /* ---------------- wiring ---------------- */
+  function switchStore(id) {
+    if (!STORES[id] || id === storeId) {
+      if (STORES[id]) {
+        const sm0 = $('#shopMenu'); if (sm0) sm0.hidden = true;
+        const sb0 = $('#shopBtn'); if (sb0) sb0.setAttribute('aria-expanded', 'false');
+      }
+      return;
+    }
+    storeId = id;
+    answered = {}; confirmed = {};
+    visitPick = { inflow: null, service: null, snack: null };
+    visitRecord = null;
+    const sm = $('#shopMenu'), sb = $('#shopBtn');
+    if (sm) sm.hidden = true;
+    if (sb) sb.setAttribute('aria-expanded', 'false');
+    renderStoreChrome();
+    renderChips();
+    resetDemo();
+    renderPanel('chat');
+    renderResultsIfOpen();
+    updateReqBadge();
+    toast(L5('매장을 바꿨습니다. 같은 흐름이 그대로 이어집니다.', 'Store switched. The same flow continues.', 'Đã đổi quán. Cùng quy trình vẫn tiếp tục.', '店舗を切り替えました。同じ流れが続きます。', '已切換店家，同一流程繼續。'));
+  }
+
   function wire() {
     // language
     $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
@@ -1383,19 +1826,7 @@
       shopBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
     });
     document.addEventListener('click', () => { shopMenu.hidden = true; shopBtn.setAttribute('aria-expanded', 'false'); });
-    $$('#shopMenu [data-shop]').forEach(b => b.addEventListener('click', () => {
-      storeId = b.dataset.shop;
-      answered = {}; confirmed = {};
-      updateReqBadge();
-      shopMenu.hidden = true;
-      renderStoreChrome();
-      renderChips();
-      resetDemo();
-      renderPanel('chat');
-      renderResultsIfOpen();
-      updateReqBadge();
-      toast(L5('매장을 바꿨습니다. 같은 흐름이 다른 언어로 이어집니다.', 'Store switched. The same flow continues in another language.', 'Đã đổi quán. Cùng quy trình, ngôn ngữ khác.', '店舗を切り替えました。同じ流れが別の言語で続きます。', '已切換店家，同一流程會以另一種語言繼續。'));
-    }));
+    $$('#shopMenu [data-shop]').forEach(b => b.addEventListener('click', () => switchStore(b.dataset.shop)));
 
     // sidebar
     $$('.side-item[data-panel]').forEach(b => b.addEventListener('click', () => {
@@ -1413,6 +1844,13 @@
       pushMe(text);
       const k = matchIntent(text);
       pushTypingAndReply(k);
+    });
+
+    // verified-by-KAMF CTA in the section above the demo
+    const verCta = $('#verCta');
+    if (verCta) verCta.addEventListener('click', () => {
+      switchStore('spa');
+      renderPanel('visit');
     });
 
     // preview close
@@ -1455,8 +1893,8 @@
     const s = store();
     chips.innerHTML = '';
     /* [내부] 사장님 업무 / [외부] 손님·외부 AI 응대 */
-    const SCOPE = { poster: 'in', vat: 'in', requests: 'out', parking: 'out' };
-    ['poster', 'requests', 'parking', 'vat'].forEach(k => {
+    const SCOPE = { visit: 'out', poster: 'in', vat: 'in', requests: 'out', parking: 'out' };
+    ['visit', 'poster', 'requests', 'parking', 'vat'].filter(k => s.intents[k]).forEach(k => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
