@@ -736,7 +736,7 @@
     const pane = $('.pane[data-pane="requests"]');
     const open = s.requests.filter((_, i) => !answered[i]).length;
     pane.innerHTML = `
-      <div class="pane-h"><h3>${L5('고객 요청', 'Guest requests', 'Yêu cầu khách', 'お客様の依頼', '顧客需求')}</h3><span>${open} / ${s.requests.length}</span></div>
+      <div class="pane-h"><div class="ph-l"><h3>${L5('고객 요청', 'Guest requests', 'Yêu cầu khách', 'お客様の依頼', '顧客需求')}</h3><span class="pane-sc out">${L5('외부 AI', 'External AI', 'AI bên ngoài', '外部AI', '外部 AI')}</span></div><span>${open} / ${s.requests.length}</span></div>
       <p class="pane-sub">${L5('외부 AI와 채팅으로 들어온 요청입니다. 초안을 만들고, 사장님 확인 후 보냅니다.', 'Requests that arrived through outside AIs and chat. Draft, then send after the owner checks.', 'Yêu cầu đến từ AI bên ngoài và chat. Soạn nháp, chủ quán kiểm tra rồi gửi.', '外部AIやチャットから届いた依頼です。下書きを作り、オーナーの確認後に送ります。', '來自外部 AI 與聊天訊息的請求。先寫草稿，老闆確認後再送出。')}</p>
       ${s.requests.map((r, i) => `
         <article class="req" data-i="${i}">
@@ -774,7 +774,7 @@
     const s = store();
     const pane = $('.pane[data-pane="calendar"]');
     pane.innerHTML = `
-      <div class="pane-h"><h3>${L5('예약·일정', 'Bookings', 'Đặt bàn', '予約・日程', '訂位 · 行程')}</h3><span>${L5('12월', 'December', 'Tháng 12', '12月', '12 月')}</span></div>
+      <div class="pane-h"><div class="ph-l"><h3>${L5('예약·일정', 'Bookings', 'Đặt bàn', '予約・日程', '訂位 · 行程')}</h3><span class="pane-sc out">${L5('외부 AI', 'External AI', 'AI bên ngoài', '外部AI', '外部 AI')}</span></div><span>${L5('12월', 'December', 'Tháng 12', '12月', '12 月')}</span></div>
       <p class="pane-sub">${L5('정원 장부와 함께 관리합니다. 확인이 필요한 건은 눌러서 확정하세요.', 'Kept alongside the seat ledger. Press a pending row to confirm.', 'Quản lý cùng sổ chỗ ngồi. Nhấn dòng chờ để xác nhận.', '席の台帳と一緒に管理します。確認が必要な行を押して確定してください。', '與座位帳一併管理。需要確認的項目請按一下確認。')}</p>
       ${s.schedule.map((r, i) => `
         <div class="cal-row" data-i="${i}">
@@ -800,7 +800,7 @@
     const s = store();
     const pane = $('.pane[data-pane="info"]');
     pane.innerHTML = `
-      <div class="pane-h"><h3>${L5('사업장 정보', 'Store profile', 'Hồ sơ quán', '店舗情報', '店家資料')}</h3><span>${L5('AI가 읽는 항목', 'AI-readable', 'AI được đọc', 'AIが読む項目', 'AI 可讀取')}</span></div>
+      <div class="pane-h"><div class="ph-l"><h3>${L5('사업장 정보', 'Store profile', 'Hồ sơ quán', '店舗情報', '店家資料')}</h3><span class="pane-sc out">${L5('외부 AI · PANC', 'External AI · PANC', 'AI bên ngoài · PANC', '外部AI · PANC', '外部 AI · PANC')}</span></div><span>${L5('AI가 읽는 항목', 'AI-readable', 'AI được đọc', 'AIが読む項目', 'AI 可讀取')}</span></div>
       <p class="pane-sub">${L5('사장님이 확인한 정보만 외부 AI가 읽습니다.', 'Outside AIs read only what the owner has confirmed.', 'AI bên ngoài chỉ đọc thông tin chủ quán đã xác nhận.', 'オーナーが確認した情報だけを外部AIが読みます。', '外部 AI 只讀取老闆確認過的資訊。')}</p>
       <dl>${s.info.map(r => `<div class="info-row"><dt>${T(r.k)}</dt><dd>${T(r.v)}</dd></div>`).join('')}</dl>
       <div class="info-chips">${s.chips.map(c => `<span>${T(c)}</span>`).join('')}</div>
@@ -829,7 +829,7 @@
       { type: 'vat', t: store().intents.vat.card, m: L5('표 · 예시 수치', 'Table · sample figures', 'Bảng · số liệu ví dụ', '表 · 例の数値', '表格 · 範例數字') }
     ];
     pane.innerHTML = `
-      <div class="pane-h"><h3>${L5('결과', 'Results', 'Kết quả', '結果', '結果')}</h3><span>${items.length}</span></div>
+      <div class="pane-h"><div class="ph-l"><h3>${L5('결과 보관함', 'Result library', 'Kho kết quả', '結果ボックス', '結果收藏')}</h3><span class="pane-sc in">${L5('내부 AI', 'Internal AI', 'AI nội bộ', '内部AI', '內部 AI')}</span></div><span>${items.length}</span></div>
       <p class="pane-sub">${L5('만든 결과를 다시 열어 확인하고 내려받을 수 있습니다.', 'Reopen, check and download anything you have made.', 'Mở lại, kiểm tra và tải xuống kết quả.', '作った結果を開き直して確認し、ダウンロードできます。', '可重新開啟、查看並下載做好的結果。')}</p>
       <div class="res-grid">${items.map((it, i) => `
         <button type="button" class="res-item" data-type="${it.type}">
@@ -1454,11 +1454,20 @@
     if (!chips) return;
     const s = store();
     chips.innerHTML = '';
+    /* [내부] 사장님 업무 / [외부] 손님·외부 AI 응대 */
+    const SCOPE = { poster: 'in', vat: 'in', requests: 'out', parking: 'out' };
     ['poster', 'requests', 'parking', 'vat'].forEach(k => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';
-      b.textContent = T(s.intents[k].user);
+      const sc = SCOPE[k] || 'in';
+      const tag = document.createElement('span');
+      tag.className = 'chip-sc ' + sc;
+      tag.textContent = sc === 'in'
+        ? L5('내부', 'Internal', 'Nội bộ', '内部', '內部')
+        : L5('외부', 'External', 'Bên ngoài', '外部', '外部');
+      b.appendChild(tag);
+      b.appendChild(document.createTextNode(T(s.intents[k].user)));
       b.addEventListener('click', () => sendIntent(k));
       chips.appendChild(b);
     });
