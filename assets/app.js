@@ -451,7 +451,7 @@
   function renderStoreChrome() {
     const s = store();
     $$('[data-shop-name]').forEach(el => { el.textContent = T(s.name); });
-    $$('[data-shop-title]').forEach(el => { el.textContent = `${T(s.name)} AI Manager`; });
+    $$('[data-shop-title]').forEach(el => { el.textContent = `${T(s.name)} ${L3('AI 매니저', 'AI Manager', 'AI quản lý')}`; });
     $$('[data-shop-sub]').forEach(el => { el.textContent = T(s.sub); });
     $$('[data-shop-initial]').forEach(el => { el.textContent = T(s.initial); });
     $('#app').dataset.store = storeId;
@@ -1255,6 +1255,7 @@
     const start = (urlLang && LI[urlLang] !== undefined) ? urlLang : (saved && LI[saved] !== undefined ? saved : 'ko');
 
     chatState = initialChat();
+    previewState = { type: 'poster', variant: 0 };
     wire();
     applyLang(start);
 
