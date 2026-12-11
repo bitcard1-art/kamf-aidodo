@@ -533,7 +533,7 @@ section[id]{scroll-margin-top:76px;}
   .app-body{grid-template-columns:minmax(0,1fr);min-height:0;}
   .side{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;overflow-x:auto;padding:8px 10px;gap:4px;}
   .side-nav{flex-direction:row;gap:4px;}
-  .side-item{white-space:nowrap;padding:8px 11px;}
+  .side-item{white-space:nowrap;padding:8px 11px;width:auto;flex:0 0 auto;}
   .side-foot{display:none;}
   .app-preview-btn{display:inline-flex;}
   .preview{position:fixed;left:0;right:0;bottom:0;top:auto;height:min(78vh,620px);z-index:110;border-left:0;border-top:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 -20px 60px -30px rgba(9,42,38,.5);transform:translateY(102%);transition:transform .3s ease;}
