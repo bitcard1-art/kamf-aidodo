@@ -174,6 +174,17 @@ section[id]{scroll-margin-top:76px;}
 .shop-menu button{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;padding:9px 11px;border:0;border-radius:8px;background:transparent;cursor:pointer;font-size:14px;font-weight:680;color:var(--ink);}
 .shop-menu button em{font-style:normal;font-size:12px;font-weight:560;color:var(--muted);}
 .shop-menu button:hover{background:var(--mint);}
+
+/* pilot store switch (국내 1호 ↔ 베트남 1호) */
+.app-switch{position:relative;margin-left:2px;display:flex;gap:6px;flex-wrap:wrap;}
+.shop-pill{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;font-family:inherit;font-size:13.4px;font-weight:700;color:#41544F;transition:background .15s,border-color .15s,color .15s;}
+.shop-pill:hover{border-color:var(--mint-2);background:#FBFDFC;}
+.shop-pill.is-on{background:var(--ink);border-color:var(--ink);color:#fff;}
+.shop-pill .sp-flag{font-size:14px;line-height:1;}
+.shop-pill .sp-name{white-space:nowrap;}
+.shop-pill .sp-badge{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.02em;padding:2px 6px;border-radius:999px;background:var(--mint);color:var(--teal-ink);white-space:nowrap;}
+.shop-pill.is-on .sp-badge{background:rgba(255,255,255,.18);color:#fff;}
+.store-pilot{position:absolute;right:10px;top:10px;font-size:10px;font-weight:800;letter-spacing:.04em;padding:4px 8px;border-radius:6px;background:var(--teal);color:#fff;box-shadow:0 4px 10px -8px rgba(14,91,82,.9);}
 .app-user{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:660;color:#3E4F4A;}
 .avatar{width:30px;height:30px;border-radius:50%;background:var(--mint-2);color:var(--teal-ink);display:grid;place-items:center;font-size:12px;font-weight:780;flex:none;}
 .app-preview-btn{display:none;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--mint-2);background:var(--mint);color:var(--teal-ink);font-size:12.5px;font-weight:740;cursor:pointer;}
@@ -674,6 +685,7 @@ section[id]{scroll-margin-top:76px;}
   .app-top{height:auto;padding:10px 12px;flex-wrap:wrap;gap:8px;}
   .app-brand{font-size:15px;}
   .shop-btn{height:34px;font-size:13px;}
+  .shop-pill{height:34px;padding:0 10px;font-size:12.5px;gap:5px;}
   .app-user{font-size:12.5px;}
   .bubble{max-width:92%;}
   .pane-pad{padding:16px 16px 20px;}
@@ -701,4 +713,6 @@ section[id]{scroll-margin-top:76px;}
   .btn-sm{--bh:34px;padding:0 10px;font-size:12.5px;}
   .hdr-right .btn-sm span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
   .hdr-right .btn-sm{padding:0 7px;}
+  .shop-pill .sp-badge{display:none;}
+  .shop-pill{font-size:12px;padding:0 9px;}
 }

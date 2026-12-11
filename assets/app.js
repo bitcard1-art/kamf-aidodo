@@ -285,6 +285,30 @@
         { d: '19', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['박○○ · 12명 단체', 'Park · group of 12', 'Park · đoàn 12', 'パク○○ · 12名団体', '朴○○ · 12 位團體'], meta: ['18:30 · 단체석 · 제휴 문의', '18:30 · group table · partnership', '18:30 · bàn nhóm · hợp tác', '18:30 · 団体席 · 提携の相談', '18:30 · 團體座位 · 合作洽詢'], tag: 'wait' }
       ],
       intents: {
+        visit: {
+          user: ['이용 끝났어요. 검증 기록 만들어줘', 'Visit finished — make the verification record', 'Đã dùng xong — tạo bản ghi xác minh', '利用が終わりました。検証記録を作って', '用完了 —— 建立驗證紀錄'],
+          ai: [
+            '예약·QR 체크인·결제 128,000원이 모두 확인됐어요. 왼쪽 [검증 기록]에서 유입 경로와 서비스·다과 품질을 골라 주세요. TRACE 해시로 봉인된 기록이 만들어지고, 손님 피드백과 사장님 조치 이력까지 함께 남녹니다.',
+            'The booking, the QR check-in and the ₩128,000 payment all check out. Choose the source and the service and snack quality in [Verification] on the left — it is sealed with a TRACE hash, together with the guest feedback and what the owner fixed.',
+            'Đã xác nhận đặt bàn, check-in QR và thanh toán 128.000 KRW. Chọn nguồn khách cùng chất lượng dịch vụ và đồ uống ở [Bản ghi xác minh] bên trái — bản ghi được niêm phong bằng hash TRACE, kèm phản hồi của khách và việc chủ quán đã sửa.',
+            '予約・QRチェックイン・決済 128,000ウォンがすべて確認できました。左の［検証記録］で流入経路とサービス・お茶の品質を選んでください。TRACEハッシュで封緘された記録ができ、お客様の声とオーナーの改善履歴も一緒に残ります。',
+            '預約、QR 打卡與 128,000 韓元付款都確認過了。請在左側［驗證紀錄］選擇來源與服務、茶點品質，就會產生以 TRACE 雜湊封存的紀錄，並留下客人回饋與老闆的改善歷程。'
+          ],
+          card: ['검증 기록 · Verified by KAMF', 'Verification · Verified by KAMF', 'Bản ghi xác minh · Verified by KAMF', '検証記録 · Verified by KAMF', '驗證紀錄 · Verified by KAMF'],
+          meta: ['배지 3종 · TRACE 봉인', '3 badges · TRACE sealed', '3 huy hiệu · niêm phong TRACE', '3種バッジ · TRACE封緘', '3 種徽章 · TRACE 封存']
+        },
+        insight: {
+          user: ['이번 주 유입 경로·만족도 집계', 'This week’s source and satisfaction tally', 'Tổng hợp nguồn khách và mức hài lòng tuần này', '今週の流入経路・満足度の集計', '本週來源與滿意度統計'],
+          ai: [
+            '이번 주 검증 기록 38건을 집계했어요. 구글 14 · AI 추천 12 · 지인 7 · 지나가다 5, 만족 31 · 보통 6 · 아쉬움 1입니다. 아쉬움 1건은 주말 대기였고, 예약 간격 조정 조치가 등록되어 있습니다. 오른쪽 표에서 확인하세요.',
+            'I tallied this week’s 38 verification records: Google 14 · AI recommendation 12 · friend 7 · walk-in 5, and good 31 · okay 6 · needs work 1. The weak point was the weekend wait, and the spacing fix is on record. See the table on the right.',
+            'Đã tổng hợp 38 bản ghi xác minh tuần này: Google 14 · AI gợi ý 12 · bạn giới thiệu 7 · đi ngang 5, hài lòng 31 · bình thường 6 · chưa ổn 1. Ca chưa ổn là do chờ cuối tuần, và việc giãn lịch đã được ghi. Xem bảng bên phải.',
+            '今週の検証記録38件を集計しました。Google14 · AIのおすすめ12 · 知人7 · 通りがかり5、満足31 · ふつう6 · いまひとつ1です。いまひとつ1件は週末の待ち時間で、予約間隔の調整が記録されています。右の表で確認してください。',
+            '本週 38 筆驗證紀錄統計完成：Google 14 · AI 推薦 12 · 朋友 7 · 路過 5，滿意 31 · 普通 6 · 待改善 1。待改善那筆是週末候位，調整預約間隔的改善已記錄。請看右側表格。'
+          ],
+          card: ['유입 경로·만족도 집계 (7일)', 'Sources and satisfaction (7 days)', 'Nguồn khách · hài lòng (7 ngày)', '流入経路・満足度の集計（7日）', '來源·滿意度統計（7 天）'],
+          meta: ['표 · 검증 기록 38건', 'Table · 38 records', 'Bảng · 38 bản ghi', '表 · 検証記録38件', '表格 · 38 筆紀錄']
+        },
         poster: {
           user: ['이번 주말 홍보물 만들어줘', 'Make a weekend poster', 'Làm ấn phẩm cuối tuần', '今週末の販促物を作って', '幫我做這週末的宣傳品'],
           ai: [
@@ -334,6 +358,16 @@
           meta: ['표 · 세무사 검증 전', 'Table · before tax review', 'Bảng · trước khi kiểm tra thuế', '表 · 税理士確認前', '表格 · 會計師查核前']
         }
       },
+      insightRows: [
+        { k: ['AI 추천', 'AI recommendation', 'AI gợi ý', 'AIのおすすめ', 'AI 推薦'], v: ['12', '12', '12', '12', '12'] },
+        { k: ['지인 소개', 'Friend’s referral', 'Bạn giới thiệu', '知人の紹介', '朋友介紹'], v: ['7', '7', '7', '7', '7'] },
+        { k: ['구글 검색', 'Google search', 'Tìm trên Google', 'Google検索', 'Google 搜尋'], v: ['14', '14', '14', '14', '14'] },
+        { k: ['지나가다', 'Walk-in', 'Đi ngang qua', '通りがかり', '路過'], v: ['5', '5', '5', '5', '5'] },
+        { k: ['만족', 'Good', 'Hài lòng', '満足', '滿意'], v: ['31', '31', '31', '31', '31'] },
+        { k: ['보통', 'Okay', 'Bình thường', 'ふつう', '普通'], v: ['6', '6', '6', '6', '6'] },
+        { k: ['아쉬움', 'Needs work', 'Chưa ổn', 'いまひとつ', '待改善'], v: ['1', '1', '1', '1', '1'] },
+        { k: ['조치 완료', 'Fixed', 'Đã sửa', '改善済み', '已改善'], v: ['1', '1', '1', '1', '1'], total: true }
+      ],
       parkingDoc: [
         '서울식당 주차 안내\n\n· 주차장: 건물 뒤편 골목 진입 후 오른쪽, 3대까지\n· 30분 무료, 이후 10분당 1,000원\n· 만차 시 익선동 공영주차장(도보 3분)을 안내드립니다\n· 휠체어 방문: 정문 옆 경사로 이용, 내부 화장실 이동 가능\n\n문의: 02-000-0000 (영업 중 응대)',
         'Seoul Restaurant — parking and access\n\n· Car park: enter the alley behind the building, on the right, 3 spaces\n· 30 minutes free, then KRW 1,000 per 10 minutes\n· When full, use the Ikseon-dong public car park (3 min walk)\n· Wheelchair: ramp beside the main door, restroom is accessible\n\nQuestions: 02-000-0000 (during service)',
@@ -352,319 +386,175 @@
         { k: ['합계 예상', 'Estimated total', 'Tổng ước tính', '合計見込み', '預估合計'], v: ['4,464,000', '4,464,000', '4,464,000', '4,464,000', '4,464,000'], total: true }
       ]
     },
-    nhatrang: {
-      id: 'nhatrang',
-      name: ['나트랑 해변 시푸드', 'Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood'],
-      initial: ['나', 'B', 'B', 'ベ', 'B'],
-      sub: ['Từ trả lời khách đến việc của quán', 'From guest replies to the daily books', 'Từ trả lời khách đến việc của quán', 'お客様対応から日々の帳簿まで', '從顧客應對到每日帳務'],
-      posterImg: 'assets/nhatrang-seafood.jpg',
-      poster: {
-        a: {
-          k: ['HOÀNG HÔN NÀY,', 'TONIGHT AT SUNSET,', 'HOÀNG HÔN NÀY,', 'この夕暮れ、', '今天的黃昏，'],
-          t: ['Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood'],
-          sub: ['Hải sản tươi · ngay bờ biển', 'Fresh seafood · right on the beach', 'Hải sản tươi · ngay bờ biển', '新鮮な海鮮 · 海辺のすぐそば', '新鮮海鮮 · 就在海邊'],
-          foot: ['Thực đơn · giá xem tại quán · ví dụ bản mẫu', 'Menu and prices in store · prototype sample', 'Thực đơn · giá xem tại quán · ví dụ bản mẫu', 'メニュー・価格は店内で · サンプル例', '菜單與價格請見店內 · 範例']
-        },
-        b: {
-          k: ['TỐI NAY,', 'TONIGHT,', 'TỐI NAY,', '今夜、', '今晚，'],
-          t: ['Tôm nướng muối ớt', 'Salt-chilli grilled prawns', 'Tôm nướng muối ớt', '海老の塩唐辛子焼き', '鹽烤辣椒蝦'],
-          sub: ['199.000đ / phần · đủ 2 người', 'VND 199,000 · serves two', '199.000đ / phần · đủ 2 người', '199,000ドン / 1人前 · 2名分', '199,000 越南盾／份 · 2 人份'],
-          foot: ['Nội dung ví dụ · bản mẫu', 'Sample copy · prototype', 'Nội dung ví dụ · bản mẫu', '例の文言 · サンプル', '範例文案 · 原型']
-        }
-      },
-      info: [
-        { k: ['Địa chỉ', 'Address', 'Địa chỉ', '住所', '地址'], v: ['46 Trần Phú, Nha Trang', '46 Tran Phu, Nha Trang', '46 Trần Phú, Nha Trang', '46 チャンフー通り, ニャチャン', '芽莊 陳富路 46 號'] },
-        { k: ['Giờ mở', 'Hours', 'Giờ mở', '営業時間', '營業時間'], v: ['10:00–23:00 hằng ngày', '10:00–23:00 daily', '10:00–23:00 hằng ngày', '10:00–23:00 毎日', '10:00–23:00 每日'] },
-        { k: ['Đỗ xe', 'Parking', 'Đỗ xe', '駐車場', '停車'], v: ['Bãi công cộng cách 2 phút đi bộ', 'Public car park 2 min walk', 'Bãi công cộng cách 2 phút đi bộ', '公共駐車場まで徒歩2分', '公共停車場步行 2 分鐘'] },
-        { k: ['Đặt bàn', 'Bookings', 'Đặt bàn', '予約', '訂位'], v: ['Từ 6 người · qua chat hoặc điện thoại', '6+ guests · chat or phone', 'Từ 6 người · qua chat hoặc điện thoại', '6名以上 · チャットまたは電話', '6 人以上 · 聊天或電話'] },
-        { k: ['Món chính', 'Signature', 'Món chính', '看板メニュー', '招牌菜色'], v: ['Tôm nướng 199.000đ · cua hấp 320.000đ · nghêu hấp sả 149.000đ', 'Grilled prawns 199,000 · steamed crab 320,000 · clams 149,000', 'Tôm nướng 199.000đ · cua hấp 320.000đ · nghêu hấp sả 149.000đ', '海老焼き 199,000ドン · カニ蒸し 320,000ドン · アサリ酒蒸し 149,000ドン', '烤蝦 199,000 · 蒸蟹 320,000 · 香茅蒸蛤 149,000'] },
-        { k: ['Ngôn ngữ', 'Languages', 'Ngôn ngữ', '対応言語', '服務語言'], v: ['Tiếng Việt · English · 한국어', 'Vietnamese · English · Korean', 'Tiếng Việt · English · 한국어', 'ベトナム語 · 英語 · 韓国語', '越南語 · 英語 · 韓語'] }
-      ],
-      chips: [
-        ['Thực đơn & giá', 'Menu & prices', 'Thực đơn & giá', 'メニュー・価格', '菜單與價格'],
-        ['Đỗ xe 2 phút', '2 min parking', 'Đỗ xe 2 phút', '駐車 2分', '停車 2 分鐘'],
-        ['Đặt bàn 6+', 'Booking 6+', 'Đặt bàn 6+', '6名以上で予約', '6 人以上可訂位'],
-        ['Nhận đoàn', 'Groups welcome', 'Nhận đoàn', '団体受け入れ', '可接待團體'],
-        ['VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH']
-      ],
-      proof: {
-        book: ['AI 비서 예약 확인 · Pickle AI 12/12 18:30', 'AI-assistant booking · Pickle AI 12 Dec 18:30', 'Đặt chỗ qua trợ lý AI · Pickle AI 12/12 18:30', 'AI秘書の予約確認 · Pickle AI 12/12 18:30', 'AI 助理預約確認 · Pickle AI 12/12 18:30'],
-        qr: ['현장 QR 체크인 · 18:24', 'Door QR check-in · 18:24', 'Check-in QR tại quán · 18:24', '店内QRチェックイン · 18:24', '現場 QR 打卡 · 18:24']
-      },
-      verified: {
-        trace: 'A72E-41B6',
-        amount: ['1,240,000동', 'VND 1,240,000', '1.240.000đ', '1,240,000ドン', '1,240,000 越南盾'],
-        quote: [
-          '“노을 시간에는 자리가 좁았고, 계산이 오래 걸렸어요.”',
-          '“At sunset the tables were tight and the bill took a while.”',
-          '“Lúc hoàng hôn chỗ hơi chật và tính tiền hơi lâu.”',
-          '「夕暮れ時は席が狭く、会計に時間がかかりました。」',
-          '「黃昏時座位有點擠，結帳也等了一下。」'
-        ],
-        action: [
-          '“노을 시간대 테이블 2개를 늘리고, POS 1대를 추가했습니다.”',
-          '“Added two sunset tables and one more POS terminal.”',
-          '“Thêm 2 bàn giờ hoàng hôn và 1 máy POS.”',
-          '「夕暮れ用のテーブルを2つ増やし、POSを1台追加しました。」',
-          '「黃昏時段增設 2 張桌，並加開 1 台 POS。」'
-        ],
-        def: { inflow: 'ai', service: 'good', snack: 'ok' }
-      },
-      panc: {
-        name: ['Trần Mai', 'Tran Mai', 'Trần Mai', 'チャン・マイ', '陳梅'],
-        role: ['Chủ Bến Cảng Seafood', 'Owner, Bến Cảng Seafood', 'Chủ Bến Cảng Seafood', 'Bến Cảng Seafood オーナー', 'Bến Cảng Seafood 老闆'],
-        note: ['Đặt bàn đoàn và hợp tác xin liên hệ qua danh thiếp PANC của tôi.', 'Group bookings and partnerships reach my PANC card directly.', 'Đặt bàn đoàn và hợp tác xin liên hệ qua danh thiếp PANC của tôi.', '団体予約や提携は私のPANC名刺へご連絡ください。', '團體訂位與合作請透過我的 PANC 名片聯絡。']
-      },
-      requests: [
-        {
-          src: ['Zalo', 'Zalo', 'Zalo', 'Zalo', 'Zalo'],
-          when: ['8 phút trước', '8 min ago', '8 phút trước', '8分前', '8 分鐘前'],
-          text: [
-            'Tối mai 8 người, có 2 trẻ nhỏ. Có bàn ngoài trời nhìn biển không?',
-            'Tomorrow evening, 8 people including 2 small children. Is there an outdoor table facing the sea?',
-            'Tối mai 8 người, có 2 trẻ nhỏ. Có bàn ngoài trời nhìn biển không?',
-            '明日の夜8名、小さな子どもが2名います。海が見えるテラス席はありますか？',
-            '明晚 8 位，有 2 位小孩。有看海的戶外座位嗎？'
-          ],
-          draft: [
-            'Chào anh/chị, Bến Cảng Seafood xin phục vụ. Tối mai bàn ngoài trời 8 người còn trống lúc 18:30. Có ghế cho trẻ nhỏ. Đoàn đông hoặc hợp tác xin liên hệ qua danh thiếp PANC của chủ quán.',
-            'Hello, Bến Cảng Seafood here. Tomorrow evening an outdoor table for 8 is free at 18:30, with child seats. For groups or partnerships, reach the owner’s PANC card directly.',
-            'Chào anh/chị, Bến Cảng Seafood xin phục vụ. Tối mai bàn ngoài trời 8 người còn trống lúc 18:30, có ghế cho trẻ nhỏ. Đoàn đông hoặc hợp tác xin liên hệ qua danh thiếp PANC của chủ quán.',
-            'こんにちは、Bến Cảng Seafoodです。明日の夜、テラス席8名は18:30に空きがあります。お子様用の椅子もご用意できます。団体・提携はオーナーのPANC名刺へご連絡ください。',
-            '您好，這裡是 Bến Cảng Seafood。明晚戶外 8 人座 18:30 有空位，也有兒童椅。團體或合作請直接連到老闆的 PANC 名片。'
-          ]
-        },
-        {
-          src: ['WhatsApp', 'WhatsApp', 'WhatsApp', 'WhatsApp', 'WhatsApp'],
-          when: ['26 phút trước', '26 min ago', '26 phút trước', '26分前', '26 分鐘前'],
-          text: [
-            'Do you take card payment? And is the crab price per kilo?',
-            'Do you take card payment? And is the crab price per kilo?',
-            'Do you take card payment? And is the crab price per kilo?',
-            'カード決済はできますか？カニの値段は1kg単位ですか？',
-            '可以刷卡嗎？螃蟹是依公斤計價嗎？'
-          ],
-          draft: [
-            'Yes, we accept Visa, Mastercard and local QR payment. Crab is priced per kilo — today 890,000đ/kg, and we show the weight before cooking. For group bookings, the owner’s PANC card is linked in this chat.',
-            'Yes, we accept Visa, Mastercard and local QR payment. Crab is priced per kilo — today 890,000đ/kg, and we show the weight before cooking. For group bookings, the owner’s PANC card is linked in this chat.',
-            'Yes, we accept Visa, Mastercard and local QR payment. Crab is priced per kilo — today 890,000đ/kg, and we show the weight before cooking. For group bookings, the owner’s PANC card is linked in this chat.',
-            'はい、Visa・Mastercard・現地QR決済に対応しています。カニは1kg単位の価格で、本日は1kg 890,000ドンです。調理前に重さをお見せします。団体予約はこのチャットからオーナーのPANC名刺につながります。',
-            '可以，我們接受 Visa、Mastercard 與當地 QR 付款。螃蟹以公斤計價，今天每公斤 890,000 越南盾，料理前會先讓您看重量。團體訂位可直接從這個對話連到老闆的 PANC 名片。'
-          ]
-        }
-      ],
-      schedule: [
-        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['Trần · 8 người (2 trẻ)', 'Tran · party of 8 (2 children)', 'Trần · 8 người (2 trẻ)', 'チャン · 8名（子ども2）', '陳 · 8 位（2 位小孩）'], meta: ['18:30 · bàn ngoài trời · Zalo', '18:30 · outdoor table · Zalo', '18:30 · bàn ngoài trời · Zalo', '18:30 · テラス席 · Zalo', '18:30 · 戶外座位 · Zalo'], tag: 'wait' },
-        { d: '13', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['일', 'Sun', 'CN', '日', '週日'], title: ['Anna · 2 người', 'Anna · party of 2', 'Anna · 2 người', 'アンナ · 2名', 'Anna · 2 位'], meta: ['19:00 · bàn trong · confirmed', '19:00 · indoor table · confirmed', '19:00 · bàn trong · confirmed', '19:00 · 店内席 · 確定', '19:00 · 室內座位 · 已確認'], tag: 'ok' },
-        { d: '15', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['화', 'Tue', 'T3', '火', '週二'], title: ['Đoàn tour 24 người', 'Tour group of 24', 'Đoàn tour 24 người', 'ツアー団体 24名', '旅行團 24 位'], meta: ['11:30 · set menu · chờ xác nhận', '11:30 · set menu · awaiting confirmation', '11:30 · set menu · chờ xác nhận', '11:30 · セットメニュー · 確定待ち', '11:30 · 套餐 · 待確認'], tag: 'wait' }
-      ],
-      intents: {
-        poster: {
-          user: ['Làm ấn phẩm cuối tuần', 'Make a weekend poster', 'Làm ấn phẩm cuối tuần', '週末の販促物を作って', '做這週末的宣傳品'],
-          ai: [
-            'Tôi đã soạn ấn phẩm hoàng hôn từ thực đơn và giờ mở cửa. Xem ở bên phải, nhấn [Yêu cầu sửa] nếu muốn đổi lời.',
-            'Here is a sunset poster built from the menu and hours. Check it on the right, and press [Request changes] to adjust the copy.',
-            'Tôi đã soạn ấn phẩm hoàng hôn từ thực đơn và giờ mở cửa. Xem ở bên phải, nhấn [Yêu cầu sửa] nếu muốn đổi lời.',
-            'メニューと営業時間から夕暮れの販促物を作りました。右側で確認し、文言を変えたいときは［修正依頼］を押してください。',
-            '我用菜單與營業時間做了黃昏時段的宣傳品。請在右側確認，想改文案請按［要求修改］。'
-          ],
-          card: ['Ấn phẩm hoàng hôn', 'Sunset poster draft', 'Bản nháp ấn phẩm', '夕暮れの販促物', '黃昏宣傳品'],
-          meta: ['Hình ảnh · 1 tệp', 'Image · 1 file', 'Hình ảnh · 1 tệp', '画像 · 1ファイル', '圖片 · 1 個檔案']
-        },
-        requests: {
-          user: ['Kiểm tra 2 yêu cầu đặt bàn', 'Check the 2 booking requests', 'Kiểm tra 2 yêu cầu', '予約の問い合わせ2件を確認', '確認 2 筆訂位詢問'],
-          ai: [
-            'Đã kiểm tra 2 yêu cầu. Bàn ngoài trời 8 người tối mai còn trống, câu hỏi thanh toán thẻ thì trả lời bằng bảng giá theo kg. Thẻ xác nhận ở bên phải.',
-            'Both requests are checked. The outdoor table for 8 is free tomorrow evening, and the card question is answered with the per-kilo price. Confirmation card on the right.',
-            'Đã kiểm tra 2 yêu cầu. Bàn ngoài trời 8 người tối mai còn trống, câu hỏi thanh toán thẻ thì trả lời bằng bảng giá theo kg. Thẻ xác nhận ở bên phải.',
-            '2件を確認しました。明日の夜のテラス8名は空きがあり、カード決済の質問はkg単位の価格で答えます。確定カードは右側です。',
-            '兩筆都確認過了。明晚戶外 8 人座還有空位，刷卡問題用每公斤價格回答。確認卡在右側。'
-          ],
-          card: ['Thẻ xác nhận đặt bàn', 'Booking confirmation card', 'Thẻ xác nhận đặt bàn', '予約確定カード', '訂位確認卡'],
-          meta: ['1/2 chờ xác nhận', '1 of 2 awaiting confirmation', '1/2 chờ xác nhận', '2件のうち1件が確定待ち', '2 件中 1 件待確認']
-        },
-        parking: {
-          user: ['Hướng dẫn gửi xe hôm nay', 'Parking and directions today', 'Hướng dẫn gửi xe hôm nay', '今日の駐車案内', '今天的停車指引'],
-          ai: [
-            'Bãi công cộng Trần Phú còn chỗ, cách quán 2 phút đi bộ. Lời nhắn cho khách ở bên phải.',
-            'The Tran Phu public car park has space, two minutes on foot. Guest message is ready on the right.',
-            'Bãi công cộng Trần Phú còn chỗ, cách quán 2 phút đi bộ. Lời nhắn cho khách ở bên phải.',
-            'チャンフー公共駐車場に空きがあり、店から徒歩2分です。お客様への案内は右側です。',
-            '陳富公共停車場還有位置，從店裡步行 2 分鐘。給客人的說明在右側。'
-          ],
-          card: ['Lời nhắn gửi xe', 'Parking notice', 'Lời nhắn gửi xe', '駐車の案内文', '停車說明'],
-          meta: ['Văn bản · 1 mục', 'Text · 1 item', 'Văn bản · 1 mục', 'テキスト · 1件', '文字 · 1 則']
-        },
-        vat: {
-          user: ['Tóm tắt doanh thu tuần', 'Weekly sales summary', 'Tóm tắt doanh thu tuần', '今週の売上・経費の集計', '本週營收與費用摘要'],
-          ai: [
-            'Doanh thu tuần, thuế ước tính và tiền điện nước đã xong. Số liệu là ví dụ — cần đối chiếu với sổ sách trước khi kê khai.',
-            'Weekly sales, estimated tax and utilities are ready. Figures are examples — reconcile with the books before filing.',
-            'Doanh thu tuần, thuế ước tính và tiền điện nước đã xong. Số liệu là ví dụ — cần đối chiếu với sổ sách trước khi kê khai.',
-            '今週の売上・税の見込み・電気水道代をまとめました。数値は例です — 申告前に帳簿と照合してください。',
-            '本週營收、預估稅額與水電費都整理好了。數字為範例 —— 申報前請與帳簿核對。'
-          ],
-          card: ['Doanh thu tuần · ước tính', 'Weekly sales · estimate', 'Doanh thu tuần · ước tính', '今週の売上・見込み', '本週營收 · 預估'],
-          meta: ['Bảng · số liệu ví dụ', 'Table · sample figures', 'Bảng · số liệu ví dụ', '表 · 例の数値', '表格 · 範例數字']
-        }
-      },
-      parkingDoc: [
-        'Bến Cảng Seafood — gửi xe và lối vào\n\n· Bãi công cộng Trần Phú, cách quán 2 phút đi bộ\n· Xe máy đỗ trước quán theo chỉ dẫn của nhân viên\n· Đoàn đông: báo trước để giữ chỗ bãi\n· Lối vào có dốc cho xe lăn\n\nLiên hệ: +84 258 000 0000',
-        'Bến Cảng Seafood — parking and access\n\n· Tran Phu public car park, 2 minutes on foot\n· Motorbikes park in front as directed by staff\n· Groups: let us know in advance to hold parking\n· Step-free entrance for wheelchairs\n\nContact: +84 258 000 0000',
-        'Bến Cảng Seafood — gửi xe và lối vào\n\n· Bãi công cộng Trần Phú, cách quán 2 phút đi bộ\n· Xe máy đỗ trước quán theo chỉ dẫn của nhân viên\n· Đoàn đông: báo trước để giữ chỗ bãi\n· Lối vào có dốc cho xe lăn\n\nLiên hệ: +84 258 000 0000',
-        'Bến Cảng Seafood — 駐車と入り口のご案内\n\n· チャンフー公共駐車場、店から徒歩2分\n· バイクはスタッフの案内に従って店前に駐車\n· 団体: 事前にご連絡いただければ駐車枠を確保します\n· 車いす用のスロープあり\n\nお問い合わせ: +84 258 000 0000',
-        'Bến Cảng Seafood — 停車與入口說明\n\n· 陳富公共停車場，距離店裡步行 2 分鐘\n· 機車依工作人員指引停在店前\n· 團體：請事先告知，我們會保留車位\n· 入口有輪椅坡道\n\n洽詢：+84 258 000 0000'
-      ],
-      vatRows: [
-        { k: ['Doanh thu tuần', 'Weekly sales', 'Doanh thu tuần', '今週の売上', '本週營收'], v: ['412,000,000', '412,000,000', '412,000,000', '412,000,000', '412,000,000'] },
-        { k: ['VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%'], v: ['30,500,000', '30,500,000', '30,500,000', '30,500,000', '30,500,000'] },
-        { k: ['Phí POS', 'POS fees', 'Phí POS', 'POS手数料', 'POS 手續費'], v: ['4,120,000', '4,120,000', '4,120,000', '4,120,000', '4,120,000'] },
-        { k: ['Điện · nước', 'Electricity · water', 'Điện · nước', '電気・水道', '水電費'], v: ['6,800,000', '6,800,000', '6,800,000', '6,800,000', '6,800,000'] },
-        { k: ['Ước tính còn lại', 'Estimated net', 'Ước tính còn lại', '残りの見込み', '預估剩餘'], v: ['370,580,000', '370,580,000', '370,580,000', '370,580,000', '370,580,000'], total: true }
-      ]
-    },
-    spa: {
-      id: 'spa',
-      name: ['나트랑 힐링 스파 & 마사지', 'Nha Trang Healing Spa & Massage', 'Nha Trang Healing Spa & Massage', 'ニャチャン・ヒーリングスパ＆マッサージ', '芽莊舒活 SPA & 按摩'],
-      initial: ['힐', 'H', 'H', 'ヒ', '舒'],
-      sub: ['예약·체크인부터 검증 기록까지', 'From the booking to a verified record', 'Từ đặt chỗ đến bản ghi xác minh', '予約・チェックインから検証記録まで', '從預約、打卡到驗證紀錄'],
+
+    yenspa: {
+      id: 'yenspa',
+      name: ['옌 스파 Nha Trang', 'Yen Spa Nha Trang', 'Yen Spa Nha Trang', 'イエン・スパ ニャチャン', 'Yen Spa 芽莊'],
+      initial: ['옌', 'Y', 'Y', 'イ', 'Y'],
+      sub: ['입장 설문부터 실방문 검증까지', 'From the intake survey to a verified visit', 'Từ khảo sát đầu vào đến xác minh lượt đến', '入店アンケートから実来店検証まで', '從入店問卷到到店驗證'],
       posterImg: 'assets/nhatrang-spa.jpg',
       poster: {
         a: {
           k: ['오늘 저녁,', 'TONIGHT,', 'TỐI NAY,', '今夜、', '今晚，'],
-          t: ['90분 힐링 마사지', '90-minute healing massage', 'Massage thư giãn 90 phút', '90分ヒーリングマッサージ', '90 分鐘舒壓按摩'],
-          sub: ['풋 스파 · 허브티 포함', 'Foot spa and herbal tea included', 'Kèm foot spa và trà thảo mộc', 'フットスパ・ハーブティー付き', '含足浴與花草茶'],
+          t: ['아로마 90분', '90-minute aroma massage', 'Aroma 90 phút', 'アロマ90分', '香氛按摩 90 分鐘'],
+          sub: ['250,000₫부터 · 후식 요거트', 'From ₫250,000 · yogurt after', 'Từ 250.000₫ · kèm sữa chua', '250,000₫から · 後にヨーグルト', '250,000₫ 起 · 附優格'],
           foot: ['가격은 매장 확인 · 프로토타입 예시', 'Prices confirmed in store · prototype sample', 'Giá xem tại quán · ví dụ bản mẫu', '価格は店頭確認 · プロトタイプ例', '價格請見店內 · 原型範例']
         },
         b: {
           k: ['예약하고 오시면,', 'BOOK AHEAD,', 'ĐẶT TRƯỚC,', 'ご予約なら、', '事先預約，'],
           t: ['기다리지 않습니다', 'no waiting', 'không phải chờ', '待ちません', '不必等候'],
-          sub: ['QR 체크인 · 대기 0분', 'QR check-in · no wait', 'Check-in QR · không chờ', 'QRチェックイン · 待ち時間ゼロ', 'QR 打卡 · 不用等'],
+          sub: ['QR 체크인 · 카카오톡 yenspa123', 'QR check-in · KakaoTalk yenspa123', 'Check-in QR · KakaoTalk yenspa123', 'QRチェックイン · カカオトーク yenspa123', 'QR 打卡 · KakaoTalk yenspa123'],
           foot: ['예시 문구입니다 · 프로토타입', 'Sample copy · prototype', 'Nội dung ví dụ · bản mẫu', '例の文言 · プロトタイプ', '範例文案 · 原型']
         }
       },
       info: [
-        { k: ['주소', 'Address', 'Địa chỉ', '住所', '地址'], v: ['12 Nguyễn Thiện Thuật, Nha Trang', '12 Nguyen Thien Thuat, Nha Trang', '12 Nguyễn Thiện Thuật, Nha Trang', '12 グエン・ティエン・トゥアット通り, ニャチャン', '芽莊 阮善術路 12 號'] },
-        { k: ['영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'], v: ['10:00–22:00 매일', '10:00–22:00 daily', '10:00–22:00 hằng ngày', '10:00–22:00 毎日', '10:00–22:00 每日'] },
-        { k: ['예약', 'Bookings', 'Đặt chỗ', '予約', '預約'], v: ['90분 코스 · 1시간 전 예약 권장', '90-min course · book one hour ahead', 'Gói 90 phút · nên đặt trước 1 giờ', '90分コース · 1時間前の予約推奨', '90 分鐘課程 · 建議 1 小時前預約'] },
-        { k: ['픽업', 'Pickup', 'Đón khách', '送迎', '接送'], v: ['시내 호텔 픽업 (2명 이상)', 'Hotel pickup in town (2+)', 'Đón tại khách sạn nội thành (từ 2 người)', '市内ホテル送迎（2名以上）', '市區飯店接送（2 人以上）'] },
-        { k: ['대표 코스', 'Signature', 'Gói chính', '看板コース', '招牌課程'], v: ['힐링 마사지 90분 380,000동 · 풋 스파 60분 250,000동 · 허브 스팀 45분 220,000동', 'Healing massage 90 min 380,000 · foot spa 60 min 250,000 · herbal steam 45 min 220,000', 'Massage thư giãn 90 phút 380.000đ · foot spa 60 phút 250.000đ · xông thảo mộc 45 phút 220.000đ', 'ヒーリングマッサージ90分 380,000ドン · フットスパ60分 250,000ドン · ハーブスチーム45分 220,000ドン', '舒壓按摩 90 分鐘 380,000 · 足浴 60 分鐘 250,000 · 花草蒸氣 45 分鐘 220,000'] },
+        { k: ['주소', 'Address', 'Địa chỉ', '住所', '地址'], v: ['132/23 Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa', '132/23 Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa', '132/23 Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa', '132/23 フン・ヴオン通り · ロック・トー, ニャチャン', '芽莊 祿壽 雄王路 132/23'] },
+        { k: ['영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'], v: ['매일 10:00–22:00', 'Daily 10:00–22:00', 'Hằng ngày 10:00–22:00', '毎日 10:00–22:00', '每日 10:00–22:00'] },
+        { k: ['연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡'], v: ['+84 905 072 018 · KakaoTalk yenspa123', '+84 905 072 018 · KakaoTalk yenspa123', '+84 905 072 018 · KakaoTalk yenspa123', '+84 905 072 018 · カカオトーク yenspa123', '+84 905 072 018 · KakaoTalk yenspa123'] },
+        { k: ['예약', 'Bookings', 'Đặt chỗ', '予約', '預約'], v: ['카카오톡 yenspa123 · 전화 · 현장 QR 체크인', 'KakaoTalk yenspa123 · phone · QR check-in at the door', 'KakaoTalk yenspa123 · điện thoại · check-in QR tại quán', 'カカオトーク yenspa123 · 電話 · 店内QRチェックイン', 'KakaoTalk yenspa123 · 電話 · 現場 QR 打卡'] },
+        { k: ['코스·가격', 'Courses · prices', 'Gói · giá', 'コース・価格', '課程 · 價格'], v: ['아로마 60분 250,000₫ · 90분 370,000₫ · 120분 480,000₫ · 핫스톤 60분 270,000₫ · 90분 400,000₫', 'Aroma 60 min ₫250,000 · 90 min ₫370,000 · 120 min ₫480,000 · Hot stone 60 min ₫270,000 · 90 min ₫400,000', 'Aroma 60 phút 250.000₫ · 90 phút 370.000₫ · 120 phút 480.000₫ · Đá nóng 60 phút 270.000₫ · 90 phút 400.000₫', 'アロマ60分 250,000₫ · 90分 370,000₫ · 120分 480,000₫ · ホットストーン60分 270,000₫ · 90分 400,000₫', '香氛 60 分 250,000₫ · 90 分 370,000₫ · 120 分 480,000₫ · 熱石 60 分 270,000₫ · 90 分 400,000₫'] },
+        { k: ['진행 방식', 'How it runs', 'Cách làm', '流れ', '流程'], v: ['입장 시 집중 부위·강도 설문 → 마사지 → 요거트와 유입 경로·품질 체크', 'Focus-and-pressure survey on arrival → massage → yogurt and the source-and-quality check', 'Khảo sát vùng tập trung và lực khi vào → massage → sữa chua và ghi nguồn khách, chất lượng', '入店時に重点部位・強さのアンケート → マッサージ → ヨーグルトと流入経路・品質チェック', '入店填寫重點部位與力道 → 按摩 → 優格與來源、品質勾選'] },
         { k: ['언어', 'Languages', 'Ngôn ngữ', '対応言語', '服務語言'], v: ['Tiếng Việt · English · 한국어', 'Vietnamese · English · Korean', 'Tiếng Việt · English · 한국어', 'ベトナム語 · 英語 · 韓国語', '越南語 · 英語 · 韓語'] }
       ],
       chips: [
-        ['90분 코스', '90-min course', 'Gói 90 phút', '90分コース', '90 分鐘課程'],
-        ['시내 픽업', 'Town pickup', 'Đón nội thành', '市内送迎', '市區接送'],
-        ['QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'],
-        ['1시간 전 예약', 'Book 1h ahead', 'Đặt trước 1 giờ', '1時間前予約', '1 小時前預約'],
-        ['VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH', 'VI·EN·KO·JA·ZH']
+        ['아로마 60분', 'Aroma 60 min', 'Aroma 60 phút', 'アロマ60分', '香氛 60 分'],
+        ['90분 370,000₫', '90 min ₫370,000', '90 phút 370.000₫', '90分 370,000₫', '90 分 370,000₫'],
+        ['핫스톤 90분', 'Hot stone 90 min', 'Đá nóng 90 phút', 'ホットストーン90分', '熱石 90 分'],
+        ['카카오 yenspa123', 'KakaoTalk yenspa123', 'KakaoTalk yenspa123', 'カカオ yenspa123', 'KakaoTalk yenspa123'],
+        ['QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡']
       ],
       proof: {
         book: ['AI 비서 예약 확인 · Pickle AI 12/12 15:30', 'AI-assistant booking · Pickle AI 12 Dec 15:30', 'Đặt chỗ qua trợ lý AI · Pickle AI 12/12 15:30', 'AI秘書の予約確認 · Pickle AI 12/12 15:30', 'AI 助理預約確認 · Pickle AI 12/12 15:30'],
-        qr: ['현장 QR 체크인 · 15:41', 'Door QR check-in · 15:41', 'Check-in QR tại quán · 15:41', '店内QRチェックイン · 15:41', '現場 QR 打卡 · 15:41']
+        qr: ['현장 QR 체크인 · 15:41', 'Door QR check-in · 15:41', 'Check-in QR tại quán · 15:41', '店内QRチェックイン · 15:41', '現場 QR 打卡 · 15:41'],
+        extra: ['입장 설문 · 목·어깨 집중 / 중간 강도 · 15:43', 'Intake survey · neck and shoulders, medium pressure · 15:43', 'Khảo sát đầu vào · cổ-vai, lực vừa · 15:43', '入店アンケート · 首・肩を重点 / 中程度 · 15:43', '入店問卷 · 肩頸重點／中等力道 · 15:43']
       },
       verified: {
         trace: '8F3C-2A91',
-        amount: ['380,000동', 'VND 380,000', '380.000đ', '380,000ドン', '380,000 越南盾'],
+        amount: ['370,000₫', '₫370,000', '370.000₫', '370,000₫', '370,000₫'],
         quote: [
-          '“발 마사지 압이 조금 약했고, 대기 15분이 길었어요.”',
-          '“The foot massage was a little soft, and the 15-minute wait felt long.”',
-          '“Massage chân hơi nhẹ và phải chờ 15 phút, hơi lâu.”',
-          '「フットマッサージが少し弱めで、15分の待ちが長く感じました。」',
-          '「腳部按摩力道偏輕，等 15 分鐘有點久。」'
+          '“아로마 90분 압이 조금 약했고, 마친 뒤 15분을 기다렸어요. 요거트는 좋았습니다.”',
+          '“The 90-minute aroma was a little soft, and I waited 15 minutes afterwards. The yogurt was good.”',
+          '“Aroma 90 phút hơi nhẹ, sau khi xong phải chờ 15 phút. Sữa chua thì ngon.”',
+          '「アロマ90分の圧が少し弱めで、終わってから15分待ちました。ヨーグルトはよかったです。」',
+          '「香氛 90 分鐘力道偏輕，結束後等了 15 分鐘。優格很好。」'
         ],
         action: [
-          '“예약 간격을 10분으로 조정하고, 첫 5분에 압 조절을 확인합니다.”',
-          '“Bookings are now spaced 10 minutes apart, and pressure is checked in the first five.”',
-          '“Giãn lịch đặt cách 10 phút, xác nhận lực ấn trong 5 phút đầu.”',
-          '「予約間隔を10分に調整し、最初の5分で圧を確認します。」',
-          '「預約間隔改為 10 分鐘，前 5 分鐘先確認力道。」'
+          '“예약 간격을 10분으로 조정하고, 입장 설문 첫 5분에 압 조절을 다시 확인합니다.”',
+          '“Bookings are spaced 10 minutes apart now, and pressure is re-checked in the first five minutes of the intake survey.”',
+          '“Giãn lịch đặt cách 10 phút, và xác nhận lại lực ấn trong 5 phút đầu theo khảo sát.”',
+          '「予約間隔を10分に調整し、入店アンケートの最初の5分で圧を再確認します。」',
+          '「預約間隔改為 10 分鐘，並在入店問卷後的前 5 分鐘再次確認力道。」'
         ],
         def: { inflow: 'ai', service: 'weak', snack: 'good' }
       },
       panc: {
-        name: ['응우옌 란', 'Nguyen Lan', 'Nguyễn Lan', 'グエン・ラン', '阮蘭'],
-        role: ['나트랑 힐링 스파 대표', 'Owner, Nha Trang Healing Spa', 'Chủ Nha Trang Healing Spa', 'ニャチャン・ヒーリングスパ 代表', '芽莊舒活 SPA 老闆'],
-        note: ['단체 예약·제휴 문의는 제 명함으로 바로 연결됩니다.', 'Group bookings and partnerships reach my card directly.', 'Đặt nhóm và hợp tác sẽ tới thẳng danh thiếp của tôi.', '団体予約・提携の問い合わせは私の名刺に直接つながります。', '團體預約與合作洽詢會直接連到我的名片。']
+        name: ['옌 스파', 'Yen Spa', 'Yen Spa', 'イエン・スパ', 'Yen Spa'],
+        role: ['Nha Trang · Lộc Thọ', 'Nha Trang · Lộc Thọ', 'Nha Trang · Lộc Thọ', 'ニャチャン · ロック・トー', '芽莊 · 祿壽'],
+        note: ['단체·제휴 문의는 카카오톡 yenspa123으로 바로 연결됩니다.', 'Group and partnership enquiries reach our KakaoTalk yenspa123 directly.', 'Đặt nhóm và hợp tác xin liên hệ KakaoTalk yenspa123.', '団体・提携のお問い合わせはカカオトーク yenspa123へ直接つながります。', '團體與合作洽詢會直接連到 KakaoTalk yenspa123。']
       },
       requests: [
         {
           src: ['피클 AI 비서', 'Pickle AI assistant', 'Trợ lý AI Pickle', 'Pickle AI秘書', 'Pickle AI 助理'],
           when: ['23분 전', '23 min ago', '23 phút trước', '23分前', '23 分鐘前'],
           text: [
-            '제 AI 비서가 12/12 15:30에 90분 힐링 마사지 2명을 예약했어요. 도착하면 입구 QR로 체크인하면 되나요? 다과는 허브티로 부탁드려요.',
-            'My AI assistant booked a 90-minute healing massage for two at 15:30 on 12 Dec. Do we just check in with the QR at the entrance? Herbal tea rather than a sweet snack, please.',
-            'Trợ lý AI của tôi đã đặt massage thư giãn 90 phút cho 2 người lúc 15:30 ngày 12/12. Đến nơi chỉ cần check-in QR ở cửa phải không? Cho chúng tôi trà thảo mộc thay bánh ngọt nhé.',
-            '私のAI秘書が12/12 15:30に90分ヒーリングマッサージを2名で予約しました。到着したら入口のQRでチェックインすればよいですか？お茶はハーブティーでお願いします。',
-            '我的 AI 助理預約了 12/12 15:30 的 90 分鐘舒壓按摩 2 位。到場用門口 QR 打卡就可以了嗎？茶點請換成花草茶。'
+            '제 AI 비서가 12/12 15:30에 아로마 90분 2명을 예약했어요. 입장하면 집중 부위 설문부터 하는 게 맞나요? 다과는 요거트로 부탁드려요.',
+            'My AI assistant booked a 90-minute aroma massage for two at 15:30 on 12 Dec. Do we fill in the focus-area survey first when we arrive? Yogurt for the snack, please.',
+            'Trợ lý AI của tôi đã đặt aroma 90 phút cho 2 người lúc 15:30 ngày 12/12. Vào là điền khảo sát vùng tập trung trước phải không? Cho chúng tôi sữa chua nhé.',
+            '私のAI秘書が12/12 15:30にアロマ90分を2名で予約しました。入店したら重点部位のアンケートからで合っていますか？お茶はヨーグルトでお願いします。',
+            '我的 AI 助理預約了 12/12 15:30 的香氛 90 分鐘 2 位。入店後先填重點部位問卷嗎？茶點請給優格。'
           ],
           draft: [
-            '안녕하세요, 나트랑 힐링 스파입니다. 15:30 90분 힐링 마사지 2명 예약을 확인했습니다. 도착하시면 입구 QR로 체크인해 주세요 — 예약과 자동으로 연결됩니다. 허브티로 준비하겠습니다. 이용 후 유입 경로와 품질을 남겨 주시면 조작할 수 없는 검증 기록이 만들어집니다.',
-            'Hello, this is Nha Trang Healing Spa. The 15:30 healing massage for two is confirmed. Please check in with the QR at the entrance — it links to your booking automatically. Herbal tea it is. After your visit, leaving the source and quality creates a verification record that cannot be faked.',
-            'Chào anh/chị, Nha Trang Healing Spa đây. Đã xác nhận massage thư giãn 90 phút cho 2 người lúc 15:30. Đến nơi, anh/chị check-in bằng QR ở cửa — hệ thống tự nối với đặt chỗ. Chúng tôi chuẩn bị trà thảo mộc. Sau khi dùng, để lại nguồn khách và chất lượng sẽ tạo bản ghi xác minh không thể làm giả.',
-            'こんにちは、ニャチャン・ヒーリングスパです。15:30からの90分ヒーリングマッサージ2名様のご予約を確認しました。お着きになったら入口のQRでチェックインしてください — ご予約と自動で結びつきます。ハーブティーをご用意します。ご利用後に流入経路と品質をお残しいただくと、偽造できない検証記録になります。',
-            '您好，這裡是芽莊舒活 SPA。已確認 12/12 15:30 的 90 分鐘舒壓按摩 2 位。到場請用門口 QR 打卡，會自動連結您的預約。我們會準備花草茶。用畢後留下來源與品質，就會產生無法造假的驗證紀錄。'
+            '안녕하세요, 옌 스파 Nha Trang입니다. 15:30 아로마 90분 2명 예약을 확인했습니다. 입장하시면 집중 부위와 강도 설문을 먼저 드리고, 그대로 진행합니다. 마친 뒤 요거트를 드리고, 유입 경로와 서비스·다과 품질을 남겨 주시면 조작할 수 없는 실방문 기록이 만들어집니다.',
+            'Hello, this is Yen Spa Nha Trang. Your 15:30 aroma massage for two is confirmed. On arrival we hand you the focus-area and pressure survey first and follow it in the room. Yogurt comes after the session, and leaving the source plus the service and snack quality creates a proof-of-visit record that cannot be faked.',
+            'Chào anh/chị, Yen Spa Nha Trang đây. Đã xác nhận aroma 90 phút cho 2 người lúc 15:30. Khi vào, chúng tôi đưa phiếu khảo sát vùng tập trung và lực trước rồi làm theo phiếu. Sau buổi có sữa chua; anh/chị để lại nguồn khách cùng chất lượng dịch vụ và đồ uống sẽ tạo bản ghi lượt đến không thể làm giả.',
+            'こんにちは、イエン・スパ ニャチャンです。15:30からのアロマ90分2名様のご予約を確認しました。ご入店時に重点部位と強さのアンケートをお渡しし、そのとおりに施術します。終了後にヨーグルトをお出しし、流入経路とサービス・お茶の品質をお残しいただくと、偽造できない実来店記録になります。',
+            '您好，這裡是 Yen Spa 芽莊。已確認 12/12 15:30 香氛 90 分鐘 2 位。入店時我們先請您填寫重點部位與力道問卷，並依問卷施作。結束後提供優格，留下來源與服務、茶點品質，就會產生無法造假的到店紀錄。'
           ]
         },
         {
-          src: ['Zalo', 'Zalo', 'Zalo', 'Zalo', 'Zalo'],
+          src: ['KakaoTalk', 'KakaoTalk', 'KakaoTalk', 'カカオトーク', 'KakaoTalk'],
           when: ['41분 전', '41 min ago', '41 phút trước', '41分前', '41 分鐘前'],
           text: [
-            '오늘 오후 2명인데 커플룸 있나요? 호텔 픽업도 되나요?',
-            'Do you have a couple room for two this afternoon? Can you pick us up at the hotel?',
-            'Chiều nay 2 người có phòng đôi không? Đón ở khách sạn được không?',
-            '今日の午後2名ですが、カップルルームはありますか？ホテルまでの送迎も可能ですか？',
-            '今天下午 2 位，有雙人房嗎？飯店接送也可以嗎？'
+            '오늘 17시에 2명 아로마 90분 가능할까요? 가격도 알려 주세요.',
+            'Could we have two for the 90-minute aroma at 17:00 today? And the price, please.',
+            'Hôm nay 17 giờ, 2 người aroma 90 phút còn không? Cho mình biết giá luôn nhé.',
+            '本日17時から2名でアロマ90分は可能ですか？料金も教えてください。',
+            '今天 17:00 兩位香氛 90 分鐘可以嗎？也請告知價格。'
           ],
           draft: [
-            '안녕하세요, 나트랑 힐링 스파입니다. 오늘 16:30 커플룸 2인 예약 가능하고, 3km 안 호텔은 픽업해 드립니다. 이용 후 유입 경로와 품질을 남겨 주시면 검증 기록이 만들어집니다.',
-            'Hello, Nha Trang Healing Spa here. A couple room for two is free today at 16:30, and we pick up from hotels within 3 km. After your visit, leaving the source and quality creates your verification record.',
-            'Chào anh/chị, Nha Trang Healing Spa đây. 16:30 hôm nay còn phòng đôi cho 2 người, khách sạn trong bán kính 3 km được đón miễn phí. Sau khi dùng, anh/chị để lại nguồn khách và chất lượng để tạo bản ghi xác minh nhé.',
-            'こんにちは、ニャチャン・ヒーリングスパです。本日16:30にカップルルーム2名様のご予約が可能で、3km以内のホテルへお迎えにあがります。ご利用後に流入経路と品質をお残しいただくと検証記録が作られます。',
-            '您好，這裡是芽莊舒活 SPA。今天 16:30 雙人房 2 位可以預約，3 公里內飯店可接送。用畢後留下來源與品質，就會產生驗證紀錄。'
+            '안녕하세요, 옌 스파 Nha Trang입니다. 오늘 17:00 아로마 90분 2명 가능합니다. 1인 370,000₫입니다. 도착하시면 입구 QR로 체크인해 주시고, 집중 부위·강도 설문을 먼저 받습니다. 마친 뒤 요거트를 드립니다.',
+            'Hello, Yen Spa Nha Trang here. Two for the 90-minute aroma at 17:00 today is available. It is ₫370,000 per person. Check in with the QR at the entrance and we will take the focus-area and pressure survey first. Yogurt is served afterwards.',
+            'Chào anh/chị, Yen Spa Nha Trang. 17:00 hôm nay còn 2 suất aroma 90 phút, giá 370.000₫/người. Đến nơi, anh/chị check-in QR ở cửa và điền khảo sát vùng tập trung, lực trước. Sau buổi có sữa chua.',
+            'こんにちは、イエン・スパ ニャチャンです。本日17時からアロマ90分2名様で承れます。お一人 370,000₫です。入口のQRでチェックインのうえ、重点部位と強さのアンケートにお答えください。終了後にヨーグルトをお出しします。',
+            '您好，這裡是 Yen Spa 芽莊。今天 17:00 香氛 90 分鐘 2 位可以，每人 370,000₫。請在門口 QR 打卡，並先填寫重點部位與力道問卷。結束後提供優格。'
           ]
         }
       ],
       schedule: [
-        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['피클 AI · 2명 · 90분', 'Pickle AI · 2 guests · 90 min', 'Pickle AI · 2 người · 90 phút', 'Pickle AI · 2名 · 90分', 'Pickle AI · 2 位 · 90 分鐘'], meta: ['15:30 · 힐링 마사지 · AI 예약', '15:30 · healing massage · AI booking', '15:30 · massage thư giãn · đặt qua AI', '15:30 · ヒーリングマッサージ · AI予約', '15:30 · 舒壓按摩 · AI 預約'], tag: 'wait' },
-        { d: '13', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['일', 'Sun', 'CN', '日', '週日'], title: ['Anna · 1 người · 60 phút', 'Anna · 1 guest · 60 min', 'Anna · 1 người · 60 phút', 'アンナ · 1名 · 60分', 'Anna · 1 位 · 60 分鐘'], meta: ['10:00 · 풋 스파 · 확정', '10:00 · foot spa · confirmed', '10:00 · foot spa · đã xác nhận', '10:00 · フットスパ · 確定', '10:00 · 足浴 · 已確認'], tag: 'ok' },
-        { d: '13', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['일', 'Sun', 'CN', '日', '週日'], title: ['Chị Hoa · 커플룸', 'Chi Hoa · couple room', 'Chị Hoa · phòng đôi', 'ホアさん · カップルルーム', '花姐 · 雙人房'], meta: ['19:00 · 픽업 요청 · Zalo', '19:00 · pickup requested · Zalo', '19:00 · yêu cầu đón · Zalo', '19:00 · 送迎希望 · Zalo', '19:00 · 需接送 · Zalo'], tag: 'wait' }
+        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['Pickle AI · 2명 · 아로마 90분', 'Pickle AI · 2 guests · aroma 90 min', 'Pickle AI · 2 người · aroma 90 phút', 'Pickle AI · 2名 · アロマ90分', 'Pickle AI · 2 位 · 香氛 90 分'], meta: ['15:30 · AI 예약 · 후식 요거트', '15:30 · AI booking · yogurt after', '15:30 · đặt qua AI · sữa chua', '15:30 · AI予約 · 後にヨーグルト', '15:30 · AI 預約 · 附優格'], tag: 'wait' },
+        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['카카오 · 2명 · 아로마 90분', 'KakaoTalk · 2 guests · aroma 90 min', 'KakaoTalk · 2 người · aroma 90 phút', 'カカオ · 2名 · アロマ90分', 'KakaoTalk · 2 位 · 香氛 90 分'], meta: ['17:00 · 카카오톡 yenspa123', '17:00 · KakaoTalk yenspa123', '17:00 · KakaoTalk yenspa123', '17:00 · カカオ yenspa123', '17:00 · KakaoTalk yenspa123'], tag: 'ok' },
+        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['Anna · 1명 · 핫스톤 90분', 'Anna · 1 guest · hot stone 90 min', 'Anna · 1 người · đá nóng 90 phút', 'アンナ · 1名 · ホットストーン90分', 'Anna · 1 位 · 熱石 90 分'], meta: ['19:30 · 확정 · 400,000₫', '19:30 · confirmed · ₫400,000', '19:30 · đã xác nhận · 400.000₫', '19:30 · 確定 · 400,000₫', '19:30 · 已確認 · 400,000₫'], tag: 'ok' }
       ],
       intents: {
         visit: {
           user: ['이용 끝났어요. 검증 기록 만들어줘', 'Visit finished — make the verification record', 'Đã dùng xong — tạo bản ghi xác minh', '利用が終わりました。検証記録を作って', '用完了 —— 建立驗證紀錄'],
           ai: [
-            '예약·QR 체크인·결제 기록이 모두 확인됐어요. 왼쪽 [검증 기록]에서 유입 경로와 서비스·다과 품질을 골라 주세요. 그러면 TRACE 해시로 봉인된 기록이 만들어지고, 손님 피드백과 사장님 조치 이력까지 함께 남습니다.',
-            'The booking, the QR check-in and the payment all check out. Choose the source and the service and drinks quality in [Verification] on the left, and it is sealed with a TRACE hash — together with the guest feedback and what the owner fixed.',
-            'Đã xác nhận đặt chỗ, check-in QR và thanh toán. Chọn nguồn khách cùng chất lượng dịch vụ và đồ uống ở [Bản ghi xác minh] bên trái — bản ghi sẽ được niêm phong bằng hash TRACE, kèm phản hồi của khách và việc chủ quán đã sửa.',
-            '予約・QRチェックイン・決済の記録がすべて確認できました。左の［検証記録］で流入経路とサービス・お茶の品質を選んでください。TRACEハッシュで封緘された記録ができ、お客様の声とオーナーの改善履歴も一緒に残ります。',
-            '預約、QR 打卡與付款紀錄都確認過了。請在左側［驗證紀錄］選擇來源與服務、茶點品質，就會產生以 TRACE 雜湊封存的紀錄，並一併留下客人回饋與老闆的改善歷程。'
+            '예약·QR 체크인·입장 설문(목·어깨 / 중간 강도)·결제 370,000₫이 모두 확인됐어요. 왼쪽 [검증 기록]에서 유입 경로와 서비스·다과(요거트) 품질을 골라 주세요. TRACE 해시로 봉인된 기록이 만들어지고, 손님 피드백과 사장님 조치 이력까지 함께 남습니다.',
+            'The booking, the QR check-in, the intake survey (neck and shoulders, medium pressure) and the ₫370,000 payment all check out. Choose the source and the service and yogurt quality in [Verification] on the left, and it is sealed with a TRACE hash — together with the guest feedback and what the owner fixed.',
+            'Đã xác nhận đặt chỗ, check-in QR, khảo sát đầu vào (cổ-vai, lực vừa) và thanh toán 370.000₫. Chọn nguồn khách cùng chất lượng dịch vụ và sữa chua ở [Bản ghi xác minh] bên trái — bản ghi sẽ được niêm phong bằng hash TRACE, kèm phản hồi của khách và việc chủ quán đã sửa.',
+            '予約・QRチェックイン・入店アンケート（首・肩／中程度）・決済 370,000₫がすべて確認できました。左の［検証記録］で流入経路とサービス・ヨーグルトの品質を選んでください。TRACEハッシュで封緘された記録ができ、お客様の声とオーナーの改善履歴も一緒に残ります。',
+            '預約、QR 打卡、入店問卷（肩頸／中等力道）與 370,000₫ 付款都確認過了。請在左側［驗證紀錄］選擇來源與服務、優格品質，就會產生以 TRACE 雜湊封存的紀錄，並留下客人回饋與老闆的改善歷程。'
           ],
           card: ['검증 기록 · Verified by KAMF', 'Verification · Verified by KAMF', 'Bản ghi xác minh · Verified by KAMF', '検証記録 · Verified by KAMF', '驗證紀錄 · Verified by KAMF'],
           meta: ['배지 3종 · TRACE 봉인', '3 badges · TRACE sealed', '3 huy hiệu · niêm phong TRACE', '3種バッジ · TRACE封緘', '3 種徽章 · TRACE 封存']
         },
-        poster: {
-          user: ['이번 주 홍보물 만들어줘', 'Make a poster for this week', 'Làm ấn phẩm cho tuần này', '今週の販促物を作って', '做這週的宣傳品'],
-          ai: [
-            '아로마 90분 코스와 허브티로 저녁 홍보물 초안을 만들었어요. 오른쪽에서 확인하시고, 문구가 마음에 안 들면 [수정 요청]을 눌러 주세요.',
-            'I drafted an evening poster around the 90-minute aroma course and herbal tea. Check it on the right, and press [Request changes] if the copy does not feel right.',
-            'Tôi đã soạn ấn phẩm buổi tối cho gói aroma 90 phút và trà thảo mộc. Xem ở bên phải, nhấn [Yêu cầu sửa] nếu muốn đổi lời.',
-            'アロマ90分コースとハーブティーで夜の販促物の下書きを作りました。右側で確認し、文言が合わなければ［修正依頼］を押してください。',
-            '我用 90 分鐘香氛課程與花草茶做了晚間宣傳品草稿。請在右側確認，想改文案請按［要求修改］。'
-          ],
-          card: ['저녁 홍보물 초안', 'Evening poster draft', 'Bản nháp ấn phẩm buổi tối', '夜の販促物の下書き', '晚間宣傳品草稿'],
-          meta: ['이미지 · 1장', 'Image · 1 file', 'Hình ảnh · 1 tệp', '画像 · 1枚', '圖片 · 1 張']
-        },
         requests: {
           user: ['예약 문의 2건 확인', 'Check the 2 booking requests', 'Kiểm tra 2 yêu cầu đặt chỗ', '予約の問い合わせ2件を確認', '確認 2 筆預約詢問'],
           ai: [
-            '예약 문의 2건을 확인했어요. AI 비서 예약 건은 QR 체크인으로 바로 연결되고, 커플룸 건은 픽업 가능 여부까지 안내하면 됩니다. 확정 카드를 오른쪽에 띄웠습니다.',
-            'Both requests are checked. The AI-assistant booking links straight to the QR check-in, and the couple room just needs the pickup answer. The confirmation card is on the right.',
-            'Đã kiểm tra 2 yêu cầu. Đơn do trợ lý AI đặt nối thẳng với check-in QR, còn phòng đôi chỉ cần trả lời về việc đón khách. Thẻ xác nhận ở bên phải.',
-            '予約の問い合わせ2件を確認しました。AI秘書の予約はQRチェックインに直結し、カップルルームは送迎の可否を案内すれば大丈夫です。確定カードを右側に出しました。',
-            '兩筆預約詢問都確認過了。AI 助理預約會直接連到 QR 打卡，雙人房那筆只要回覆能否接送。確認卡已放在右側。'
+            '예약 문의 2건을 확인했어요. AI 비서 예약 건은 QR 체크인으로 바로 연결되고, 17시 건은 90분 370,000₫으로 안내하면 됩니다. 둘 다 입장 설문과 후식 요거트를 안내 문구에 넣었습니다. 확정 카드를 오른쪽에 띄웠습니다.',
+            'Both requests are checked. The AI-assistant booking links straight to the QR check-in, and the 17:00 slot is quoted at ₫370,000 for 90 minutes. Both replies mention the intake survey and the yogurt. The confirmation card is on the right.',
+            'Đã kiểm tra 2 yêu cầu. Đơn do trợ lý AI đặt nối thẳng với check-in QR, còn suất 17:00 báo giá 370.000₫ cho 90 phút. Cả hai đều ghi khảo sát đầu vào và sữa chua. Thẻ xác nhận ở bên phải.',
+            '予約の問い合わせ2件を確認しました。AI秘書の予約はQRチェックインに直結し、17時の枠は90分 370,000₫で案内すれば大丈夫です。どちらも入店アンケートとヨーグルトに触れています。確定カードを右側に出しました。',
+            '兩筆預約詢問都確認過了。AI 助理預約會直接連到 QR 打卡，17:00 那筆以 90 分鐘 370,000₫ 回覆即可。兩封都寫入入店問卷與優格。確認卡已放在右側。'
           ],
           card: ['예약 확인 카드', 'Booking check card', 'Thẻ kiểm tra đặt chỗ', '予約確認カード', '預約確認卡'],
           meta: ['2건 중 1건 확정 대기', '1 of 2 awaiting confirmation', '1/2 chờ xác nhận', '2件のうち1件が確定待ち', '2 件中 1 件待確認']
+        },
+        parking: {
+          user: ['위치·오시는 길 안내', 'Location and directions', 'Vị trí và đường đến', '場所・行き方の案内', '位置與交通指引'],
+          ai: [
+            '주소와 영업시간, 연락처로 안내 문구를 만들었어요. 주소는 132/23 Hùng Vương, 6T Quân Trấn, Lộc Thọ이고 매일 10:00–22:00입니다. 오른쪽 문구를 카카오톡에 그대로 붙여 넣으시면 됩니다.',
+            'I made a directions note from the address, hours and contact. It is 132/23 Hùng Vương, 6T Quân Trấn, Lộc Thọ, open daily 10:00–22:00. Paste the text on the right straight into KakaoTalk.',
+            'Tôi soạn lời hướng dẫn từ địa chỉ, giờ mở cửa và liên hệ. Địa chỉ 132/23 Hùng Vương, 6T Quân Trấn, Lộc Thọ, mở 10:00–22:00 hằng ngày. Dán nội dung bên phải vào KakaoTalk là được.',
+            '住所・営業時間・連絡先から案内文を作りました。住所は 132/23 フン・ヴオン通り、ロック・トー、毎日 10:00–22:00です。右側の文面をカカオトークにそのまま貼れます。',
+            '我用地址、營業時間與聯絡方式做了指引內容。地址是 132/23 Hùng Vương, 6T Quân Trấn, 祿壽，每日 10:00–22:00。右側內容可直接貼到 KakaoTalk。'
+          ],
+          card: ['위치·오시는 길 안내 문구', 'Location and directions notice', 'Nội dung chỉ đường', '場所・行き方の案内文', '位置與交通說明'],
+          meta: ['텍스트 · 1개', 'Text · 1 item', 'Văn bản · 1 mục', 'テキスト · 1件', '文字 · 1 則']
+        },
+        poster: {
+          user: ['SNS 홍보물 만들어줘', 'Make an SNS post', 'Làm bài đăng SNS', 'SNS用の販促物を作って', '做 SNS 宣傳品'],
+          ai: [
+            '아로마 90분 370,000₫과 후식 요거트로 SNS 홍보물 초안을 만들었어요. 오른쪽에서 확인하시고, 문구가 마음에 안 들면 [수정 요청]을 눌러 주세요.',
+            'I drafted an SNS post around the 90-minute aroma at ₫370,000 and the yogurt afterwards. Check it on the right, and press [Request changes] if the copy does not feel right.',
+            'Tôi đã soạn bài đăng SNS cho aroma 90 phút 370.000₫ và sữa chua sau buổi. Xem ở bên phải, nhấn [Yêu cầu sửa] nếu muốn đổi lời.',
+            'アロマ90分 370,000₫とヨーグルトでSNS用の販促物の下書きを作りました。右側で確認し、文言が合わなければ［修正依頼］を押してください。',
+            '我用香氛 90 分鐘 370,000₫ 與優格做了 SNS 宣傳品草稿。請在右側確認，想改文案請按［要求修改］。'
+          ],
+          card: ['SNS 홍보물 초안', 'SNS post draft', 'Bản nháp bài SNS', 'SNS販促物の下書き', 'SNS 宣傳品草稿'],
+          meta: ['이미지 · 1장', 'Image · 1 file', 'Hình ảnh · 1 tệp', '画像 · 1枚', '圖片 · 1 張']
+        },
+        insight: {
+          user: ['이번 주 유입 경로·만족도 집계', 'This week’s source and satisfaction tally', 'Tổng hợp nguồn khách và mức hài lòng tuần này', '今週の流入経路・満足度の集計', '本週來源與滿意度統計'],
+          ai: [
+            '이번 주 검증 기록 37건을 집계했어요. AI 추천 18 · 지인 9 · 구글 6 · 지나가다 4, 만족 29 · 보통 6 · 아쉬움 2입니다. 아쉬움 2건은 대기 시간이었고, 예약 간격 조정 조치가 등록되어 있습니다. 오른쪽 표에서 확인하세요.',
+            'I tallied this week’s 37 verification records: AI recommendation 18 · friend 9 · Google 6 · walk-in 4, and good 29 · okay 6 · needs work 2. Both weak points were waiting time, and the spacing fix is on record. Check the table on the right.',
+            'Đã tổng hợp 37 bản ghi xác minh tuần này. AI gợi ý 18 · bạn giới thiệu 9 · Google 6 · đi ngang 4, hài lòng 29 · bình thường 6 · chưa ổn 2. Hai ca chưa ổn là do chờ lâu, và việc giãn lịch đã được ghi. Xem bảng bên phải.',
+            '今週の検証記録37件を集計しました。AIのおすすめ18 · 知人9 · Google6 · 通りがかり4、満足29 · ふつう6 · いまひとつ2です。いまひとつ2件は待ち時間で、予約間隔の調整が記録されています。右の表で確認してください。',
+            '本週 37 筆驗證紀錄統計完成：AI 推薦 18 · 朋友 9 · Google 6 · 路過 4，滿意 29 · 普通 6 · 待改善 2。待改善的 2 筆都是等候時間，調整預約間隔的改善已記錄。請看右側表格。'
+          ],
+          card: ['유입 경로·만족도 집계 (7일)', 'Sources and satisfaction (7 days)', 'Nguồn khách · hài lòng (7 ngày)', '流入経路・満足度の集計（7日）', '來源·滿意度統計（7 天）'],
+          meta: ['표 · 검증 기록 37건', 'Table · 37 records', 'Bảng · 37 bản ghi', '表 · 検証記録37件', '表格 · 37 筆紀錄']
         },
         vat: {
           user: ['이번 주 매출·요금 정리', 'This week’s sales and bills', 'Doanh thu và hoá đơn tuần này', '今週の売上・料金の整理', '本週營收與費用整理'],
@@ -679,12 +569,29 @@
           meta: ['표 · 예시 수치', 'Table · sample figures', 'Bảng · số liệu ví dụ', '表 · 例の数値', '表格 · 範例數字']
         }
       },
+      insightRows: [
+        { k: ['AI 추천', 'AI recommendation', 'AI gợi ý', 'AIのおすすめ', 'AI 推薦'], v: ['18', '18', '18', '18', '18'] },
+        { k: ['지인 소개', 'Friend’s referral', 'Bạn giới thiệu', '知人の紹介', '朋友介紹'], v: ['9', '9', '9', '9', '9'] },
+        { k: ['구글 검색', 'Google search', 'Tìm trên Google', 'Google検索', 'Google 搜尋'], v: ['6', '6', '6', '6', '6'] },
+        { k: ['지나가다', 'Walk-in', 'Đi ngang qua', '通りがかり', '路過'], v: ['4', '4', '4', '4', '4'] },
+        { k: ['만족', 'Good', 'Hài lòng', '満足', '滿意'], v: ['29', '29', '29', '29', '29'] },
+        { k: ['보통', 'Okay', 'Bình thường', 'ふつう', '普通'], v: ['6', '6', '6', '6', '6'] },
+        { k: ['아쉬움', 'Needs work', 'Chưa ổn', 'いまひとつ', '待改善'], v: ['2', '2', '2', '2', '2'] },
+        { k: ['조치 완료', 'Fixed', 'Đã sửa', '改善済み', '已改善'], v: ['2', '2', '2', '2', '2'], total: true }
+      ],
+      parkingDoc: [
+        '옌 스파 Nha Trang — 위치와 오시는 길\\n\\n· 주소: 132/23, Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa\\n· 영업시간: 매일 10:00–22:00\\n· 예약·문의: +84 905 072 018 · 카카오톡 yenspa123\\n· 도착하시면 입구 QR로 체크인해 주세요 (예약과 자동 연결)\\n· 입장 시 집중 부위·강도 설문을 먼저 드립니다',
+        'Yen Spa Nha Trang — location and directions\\n\\n· Address: 132/23, Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa\\n· Hours: daily 10:00–22:00\\n· Bookings: +84 905 072 018 · KakaoTalk yenspa123\\n· Check in with the QR at the entrance on arrival (links to your booking)\\n· We take the focus-area and pressure survey first',
+        'Yen Spa Nha Trang — vị trí và đường đến\\n\\n· Địa chỉ: 132/23, Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa\\n· Giờ mở: 10:00–22:00 hằng ngày\\n· Đặt chỗ: +84 905 072 018 · KakaoTalk yenspa123\\n· Đến nơi, check-in QR ở cửa (tự nối với đặt chỗ)\\n· Chúng tôi hỏi khảo sát vùng tập trung và lực trước',
+        'イエン・スパ ニャチャン — 場所と行き方\\n\\n· 住所: 132/23 フン・ヴオン通り · ロック・トー, ニャチャン\\n· 営業時間: 毎日 10:00–22:00\\n· 予約: +84 905 072 018 · カカオトーク yenspa123\\n· ご到着時、入口のQRでチェックイン（予約と自動連携）\\n· 入店時に重点部位・強さのアンケートをお願いします',
+        'Yen Spa 芽莊 —— 位置與交通\\n\\n· 地址：132/23 Hùng Vương · 6T Quân Trấn, 祿壽, 芽莊, 慶和\\n· 營業時間：每日 10:00–22:00\\n· 預約：+84 905 072 018 · KakaoTalk yenspa123\\n· 到場請用門口 QR 打卡（自動連結預約）\\n· 入店先填重點部位與力道問卷'
+      ],
       vatRows: [
-        { k: ['매출', 'Sales', 'Doanh thu', '売上', '營收'], v: ['268,000,000', '268,000,000', '268,000,000', '268,000,000', '268,000,000'] },
-        { k: ['VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%'], v: ['21,440,000', '21,440,000', '21,440,000', '21,440,000', '21,440,000'] },
-        { k: ['Phí POS', 'POS fees', 'Phí POS', 'POS手数料', 'POS 手續費'], v: ['2,680,000', '2,680,000', '2,680,000', '2,680,000', '2,680,000'] },
-        { k: ['Điện · nước', 'Electricity · water', 'Điện · nước', '電気・水道', '水電費'], v: ['5,400,000', '5,400,000', '5,400,000', '5,400,000', '5,400,000'] },
-        { k: ['Ước tính còn lại', 'Estimated net', 'Ước tính còn lại', '残りの見込み', '預估剩餘'], v: ['238,480,000', '238,480,000', '238,480,000', '238,480,000', '238,480,000'], total: true }
+        { k: ['매출', 'Sales', 'Doanh thu', '売上', '營收'], v: ['268,000,000₫', '₫268,000,000', '268.000.000₫', '268,000,000₫', '268,000,000₫'] },
+        { k: ['VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%'], v: ['21,440,000₫', '₫21,440,000', '21.440.000₫', '21,440,000₫', '21,440,000₫'] },
+        { k: ['Phí POS', 'POS fees', 'Phí POS', 'POS手数料', 'POS 手續費'], v: ['2,680,000₫', '₫2,680,000', '2.680.000₫', '2,680,000₫', '2,680,000₫'] },
+        { k: ['Điện · nước', 'Electricity · water', 'Điện · nước', '電気・水道', '水電費'], v: ['5,400,000₫', '₫5,400,000', '5.400.000₫', '5,400,000₫', '5,400,000₫'] },
+        { k: ['Ước tính còn lại', 'Estimated net', 'Ước tính còn lại', '残りの見込み', '預估剩餘'], v: ['238,480,000₫', '₫238,480,000', '238.480.000₫', '238,480,000₫', '238,480,000₫'], total: true }
       ]
     }
   };
@@ -836,7 +743,7 @@
     if (head) {
       let badge = head.querySelector('.chat-lang');
       if (!badge) { badge = document.createElement('p'); badge.className = 'chat-lang'; head.appendChild(badge); }
-      if ((storeId === 'nhatrang' || storeId === 'spa') && lang !== 'vi') {
+      if (storeId === 'yenspa' && lang !== 'vi') {
         badge.hidden = false;
         badge.textContent = L5('베트남어로 응대 · VI', 'Answers in Vietnamese · VI', 'Trả lời bằng tiếng Việt · VI', 'ベトナム語で応対 · VI', '以越南語應對 · VI');
       } else {
@@ -866,19 +773,12 @@
       '予約の問い合わせ2件も確認が必要です。',
       '還有 2 筆訂位詢問需要確認。'
     ],
-    nhatrang: [
-      'Còn 2 yêu cầu đặt bàn cần kiểm tra.',
-      'Two booking requests still need checking.',
-      'Còn 2 yêu cầu đặt bàn cần kiểm tra.',
-      'まだ確認が必要な予約が2件あります。',
-      '還有 2 筆訂位需要確認。'
-    ],
-    spa: [
-      '오늘 검증 기록 1건이 새로 올라왔어요.',
-      'One new verification record came in today.',
-      'Hôm nay có 1 bản ghi xác minh mới.',
-      '本日、検証記録が1件新しく入りました。',
-      '今天有 1 筆新的驗證紀錄。'
+    yenspa: [
+      '오늘 검증 기록 1건과 예약 문의 2건이 들어와 있어요.',
+      'One verification record and two booking requests came in today.',
+      'Hôm nay có 1 bản ghi xác minh và 2 yêu cầu đặt chỗ.',
+      '本日、検証記録1件と予約の問い合わせ2件が入っています。',
+      '今天有 1 筆驗證紀錄與 2 筆預約詢問。'
     ]
   };
 
@@ -971,11 +871,11 @@
   }
 
   function previewTypeFor(k) {
-    return { poster: 'poster', requests: 'reservation', parking: 'parking', vat: 'vat', visit: 'verified' }[k] || 'empty';
+    return { poster: 'poster', requests: 'reservation', parking: 'parking', vat: 'vat', visit: 'verified', insight: 'insight' }[k] || 'empty';
   }
   function previewImgFor(k) {
     const s = store();
-    return k === 'parking' || k === 'vat' || k === 'visit' ? '' : s.posterImg;
+    return k === 'parking' || k === 'vat' || k === 'visit' || k === 'insight' ? '' : s.posterImg;
   }
 
   function sendIntent(k) {
@@ -988,6 +888,7 @@
   function matchIntent(text) {
     const t = text.toLowerCase();
     const rules = [
+      ['insight', ['집계', '만족도', '유입', '통계', 'tally', 'satisfaction', 'source', 'nguồn khách', 'hài lòng', '集計', '満足度', '流入', '統計', '來源', '滿意度']],
       ['visit', ['검증', '체크인', '이용 끝', '이용했', '후기', 'verify', 'verification', 'check-in', 'check in', 'review', 'xác minh', 'đánh giá', '検証', 'チェックイン', '口コミ', '驗證', '打卡', '評論']],
       ['poster', ['홍보', '포스터', '전단', 'poster', 'promo', 'flyer', 'ấn phẩm', 'quảng cáo', 'ポスター', '販促', 'チラシ', '宣傳', '文宣', '海報']],
       ['requests', ['예약 문의', '요청', '문의', 'booking request', 'requests', 'đặt bàn', 'yêu cầu', '予約', '問い合わせ', '依頼', '訂位', '詢問', '需求']],
@@ -1105,6 +1006,7 @@
     const items = [
       { type: 'verified', t: T(S.resultsVerified), m: T(S.resultsVerifiedMeta) },
       { type: 'poster', t: store().intents.poster.card, m: L5('이미지 · PNG 내려받기', 'Image · download PNG', 'Hình ảnh · tải PNG', '画像 · PNGダウンロード', '圖片 · 下載 PNG'), img: s.posterImg },
+      store().intents.insight ? { type: 'insight', t: store().intents.insight.card, m: store().intents.insight.meta } : null,
       { type: 'reservation', t: L5('예약 확인 카드', 'Booking check card', 'Thẻ kiểm tra đặt bàn', '予約確認カード', '訂位確認卡'), m: L5('표 · 확인 대기 2건', 'Table · 2 pending', 'Bảng · 2 chờ', '表 · 確認待ち2件', '表格 · 2 筆待確認') },
       store().intents.parking ? { type: 'parking', t: store().intents.parking.card, m: L5('텍스트 · 복사 가능', 'Text · copyable', 'Văn bản · sao chép', 'テキスト · コピー可', '文字 · 可複製') } : null,
       store().intents.vat ? { type: 'vat', t: store().intents.vat.card, m: L5('표 · 예시 수치', 'Table · sample figures', 'Bảng · số liệu ví dụ', '表 · 例の数値', '表格 · 範例數字') } : null
@@ -1169,6 +1071,7 @@
         <ul>
           <li>${CHECK_SVG}<span>${T(s.proof.book)}</span></li>
           <li>${CHECK_SVG}<span>${T(s.proof.qr)}</span></li>
+          ${s.proof.extra ? `<li>${CHECK_SVG}<span>${T(s.proof.extra)}</span></li>` : ''}
         </ul>
         <p class="vproof-note">${T(S.proofNote)}</p>
       </div>
@@ -1207,6 +1110,16 @@
     openPreviewMobile();
     renderVisit();
     toast(T(S.recordDone));
+  }
+
+  function insightText() {
+    const s = store();
+    return [
+      T(s.intents.insight.card),
+      L5('최근 7일 · 실방문 기록만', 'Last 7 days · real visits only', '7 ngày gần nhất · chỉ lượt đến thật', '直近7日 · 実来店のみ', '最近 7 天 · 僅真實到店'),
+      ''
+    ].concat((s.insightRows || []).map(r => `${T(r.k)}: ${T(r.v)}`))
+      .concat(['', T(S.verifyNote)]).join('\n');
   }
 
   function verifiedText() {
@@ -1411,6 +1324,29 @@
       const txt = verifiedText();
       $('#pvCopyTxt').addEventListener('click', () => { copyText(txt); toast(T(S.toastCopied)); });
       $('#pvDl').addEventListener('click', () => downloadText(txt, `${storeId}-verified.txt`));
+      return;
+    }
+
+    if (previewState.type === 'insight') {
+      const rows = s.insightRows || [];
+      const basis = L5('최근 7일 · 실방문 기록만', 'Last 7 days · real visits only', '7 ngày gần nhất · chỉ lượt đến thật', '直近7日 · 実来店のみ', '最近 7 天 · 僅真實到店');
+      body.innerHTML = `
+        <div class="pv-doc tdoc">
+          <h5>${T(s.intents.insight.card)}</h5>
+          <p class="tax-src"><b>${L5('검증 기록 기준 집계', 'Counted from verification records', 'Tính từ bản ghi xác minh', '検証記録をもとに集計', '依驗證紀錄統計')}</b><br>${basis}</p>
+          <table class="vtable">
+            <thead><tr><th>${L5('항목', 'Item', 'Mục', '項目', '項目')}</th><th>${L5('건수', 'Count', 'Số lượng', '件数', '件數')}</th></tr></thead>
+            <tbody>${rows.map(r => `<tr class="${r.total ? 'total' : ''}"><td>${T(r.k)}</td><td>${T(r.v)}</td></tr>`).join('')}</tbody>
+          </table>
+          <div class="tmeta">${T(S.verifyNote)}</div>
+        </div>
+        <div class="pv-acts">
+          <button type="button" class="btn btn-ghost" id="pvCopyTxt">${L5('복사', 'Copy', 'Sao chép', 'コピー', '複製')}</button>
+          <button type="button" class="btn btn-primary" id="pvDl">${L5('다운로드', 'Download', 'Tải xuống', 'ダウンロード', '下載')}</button>
+        </div>`;
+      const txt = insightText();
+      $('#pvCopyTxt').addEventListener('click', () => { copyText(txt); toast(T(S.toastCopied)); });
+      $('#pvDl').addEventListener('click', () => downloadText(txt, `${storeId}-insight.txt`));
       return;
     }
 
@@ -1789,21 +1725,22 @@
   }
 
   /* ---------------- wiring ---------------- */
+  function syncPills() {
+    $$('.shop-pill').forEach(b => {
+      const on = b.dataset.shop === storeId;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
   function switchStore(id) {
-    if (!STORES[id] || id === storeId) {
-      if (STORES[id]) {
-        const sm0 = $('#shopMenu'); if (sm0) sm0.hidden = true;
-        const sb0 = $('#shopBtn'); if (sb0) sb0.setAttribute('aria-expanded', 'false');
-      }
-      return;
-    }
+    if (!STORES[id]) return;
+    if (id === storeId) { syncPills(); return; }
     storeId = id;
     answered = {}; confirmed = {};
     visitPick = { inflow: null, service: null, snack: null };
     visitRecord = null;
-    const sm = $('#shopMenu'), sb = $('#shopBtn');
-    if (sm) sm.hidden = true;
-    if (sb) sb.setAttribute('aria-expanded', 'false');
+    syncPills();
     renderStoreChrome();
     renderChips();
     resetDemo();
@@ -1817,16 +1754,8 @@
     // language
     $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 
-    // store switch
-    const shopBtn = $('#shopBtn'), shopMenu = $('#shopMenu');
-    shopBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = !shopMenu.hidden;
-      shopMenu.hidden = open;
-      shopBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
-    });
-    document.addEventListener('click', () => { shopMenu.hidden = true; shopBtn.setAttribute('aria-expanded', 'false'); });
-    $$('#shopMenu [data-shop]').forEach(b => b.addEventListener('click', () => switchStore(b.dataset.shop)));
+    // store switch (국내 1호 ↔ 베트남 1호)
+    $$('.shop-pill').forEach(b => b.addEventListener('click', () => switchStore(b.dataset.shop)));
 
     // sidebar
     $$('.side-item[data-panel]').forEach(b => b.addEventListener('click', () => {
@@ -1849,7 +1778,7 @@
     // verified-by-KAMF CTA in the section above the demo
     const verCta = $('#verCta');
     if (verCta) verCta.addEventListener('click', () => {
-      switchStore('spa');
+      switchStore('yenspa');
       renderPanel('visit');
     });
 
@@ -1893,8 +1822,8 @@
     const s = store();
     chips.innerHTML = '';
     /* [내부] 사장님 업무 / [외부] 손님·외부 AI 응대 */
-    const SCOPE = { visit: 'out', poster: 'in', vat: 'in', requests: 'out', parking: 'out' };
-    ['visit', 'poster', 'requests', 'parking', 'vat'].filter(k => s.intents[k]).forEach(k => {
+    const SCOPE = { visit: 'out', poster: 'in', vat: 'in', requests: 'out', parking: 'out', insight: 'in' };
+    ['visit', 'requests', 'parking', 'poster', 'insight', 'vat'].filter(k => s.intents[k]).forEach(k => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip';

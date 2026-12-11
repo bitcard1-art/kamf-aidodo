@@ -149,10 +149,10 @@
     ],
     verBadgeUse: ['Verified use', 'Đã dùng thật', '実利用検証', '實用驗證'],
     verSampleTitle: [
-      'Sample record · Nha Trang Healing Spa & Massage',
-      'Bản ghi mẫu · Nha Trang Healing Spa & Massage',
-      '検証記録の例 · ニャチャン・ヒーリングスパ＆マッサージ',
-      '驗證紀錄範例 · 芽莊舒活 SPA & 按摩'
+      'Sample record · Yen Spa Nha Trang',
+      'Bản ghi mẫu · Yen Spa Nha Trang',
+      '検証記録の例 · イエン・スパ ニャチャン',
+      '驗證紀錄範例 · Yen Spa 芽莊'
     ],
     verSampleBook: [
       'AI-assistant booking · Pickle AI 12 Dec 15:30',
@@ -162,10 +162,10 @@
     ],
     verSampleQr: ['Door QR check-in · 15:41', 'Check-in QR tại quán · 15:41', '店内QRチェックイン · 15:41', '現場 QR 打卡 · 15:41'],
     verSampleTrace: [
-      'TRACE #8F3C-2A91 · VND 380,000 payment confirmed',
-      'TRACE #8F3C-2A91 · đã xác nhận thanh toán 380.000đ',
-      'TRACE #8F3C-2A91 · 決済 380,000ドン確認',
-      'TRACE #8F3C-2A91 · 已確認付款 380,000 越南盾'
+      'TRACE #8F3C-2A91 · ₫370,000 payment confirmed',
+      'TRACE #8F3C-2A91 · đã xác nhận thanh toán 370.000₫',
+      'TRACE #8F3C-2A91 · 決済 370,000₫確認',
+      'TRACE #8F3C-2A91 · 已確認付款 370,000₫'
     ],
     verTl1: ['Guest feedback', 'Phản hồi của khách', 'お客様の声', '客人回饋'],
     verTl2: ['Owner’s fix', 'Chủ quán đã sửa', 'オーナーの改善', '老闆的改善'],
@@ -177,16 +177,16 @@
       '三項都確認過才會留下紀錄；缺一項就不會公開。'
     ],
     verSampleFb: [
-      '“The foot massage was a little soft, and the 15-minute wait felt long.”',
-      '“Massage chân hơi nhẹ và phải chờ 15 phút, hơi lâu.”',
-      '「フットマッサージが少し弱めで、15分の待ちが長く感じました。」',
-      '「腳部按摩力道偏輕，等 15 分鐘有點久。」'
+      '“The 90-minute aroma was a little soft, and I waited 15 minutes afterwards.”',
+      '“Aroma 90 phút hơi nhẹ, sau khi xong phải chờ 15 phút.”',
+      '「アロマ90分の圧が少し弱めで、終わってから15分待ちました。」',
+      '「香氛 90 分鐘力道偏輕，結束後等了 15 分鐘。」'
     ],
     verSampleFix: [
-      '“Bookings are now spaced 10 minutes apart, and pressure is checked in the first five.”',
-      '“Giãn lịch đặt cách nhau 10 phút, xác nhận lực ấn trong 5 phút đầu.”',
-      '「予約間隔を10分に調整し、最初の5分で圧を確認します。」',
-      '「預約間隔改為 10 分鐘，前 5 分鐘先確認力道。」'
+      '“Bookings are spaced 10 minutes apart now, and pressure is re-checked in the first five minutes of the intake survey.”',
+      '“Giãn lịch đặt cách 10 phút, và xác nhận lại lực ấn trong 5 phút đầu theo khảo sát.”',
+      '「予約間隔を10分に調整し、入店アンケートの最初の5分で圧を再確認します。」',
+      '「預約間隔改為 10 分鐘，並在入店問卷後的前 5 分鐘再次確認力道。」'
     ],
     verTl3p: [
       '“The fix stays on record, so AI recommends this store first.”',
@@ -211,10 +211,10 @@
     demoEyebrow: ['Demo · As designed', 'Trải nghiệm · Đúng bản thiết kế', 'デモ · デザインどおり', '體驗區 · 依設計原樣'],
     demoH2: ['Try the Seoul Restaurant AI manager yourself', 'Tự mình bấm thử AI quản lý Nhà hàng Seoul', 'ソウル食堂のAIマネージャーを押して試してください', '親自按按看首爾食堂的 AI 管理者'],
     demoLead: [
-      'Pick a task on the left, talk in the middle, check the result on the right. Switch the store name at the top to Bến Cảng Seafood or the Nha Trang spa and the same flow continues — and in the spa you can build a guest’s verification record yourself.',
-      'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Đổi tên quán ở trên thành Bến Cảng Seafood hoặc spa Nha Trang để xem cùng quy trình — và tại spa bạn có thể tự tạo bản ghi xác minh của khách.',
-      '左で業務を選び、中央で会話し、右で結果を確認します。上の店名を押すとベトナム・ニャチャンのシーフード店やスパに変わり、同じ流れが見られます。スパではお客様の検証記録も自分で作れます。',
-      '在左側選擇工作、中間對話、右側查看結果。按下上方的店名就會換成芽莊海鮮餐廳或 SPA，同一流程都能查看，還能在 SPA 親手建立客人的驗證紀錄。'
+      'Pick a task on the left, talk in the middle, check the result on the right. Switch between the two pilot stores — Seoul Restaurant (Korea #1) and Yen Spa Nha Trang (Vietnam #1) — and test both the outside-AI side and the in-house assistant for real.',
+      'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Chuyển giữa hai quán thí điểm — Nhà hàng Seoul (Hàn Quốc số 1) và Yen Spa Nha Trang (Việt Nam số 1) — để thử cả phía AI bên ngoài lẫn trợ lý nội bộ.',
+      '左で業務を選び、中央で会話し、右で結果を確認します。上の実証店舗タブで韓国1号のソウル食堂とベトナム1号のイエン・スパ ニャチャンを行き来しながら、外部AI対応と社内アシスタントの両方を実際のように試せます。',
+      '在左側選擇工作、中間對話、右側查看結果。用上方的實證店家切換 **韓國 1 號首爾食堂** 與 **越南 1 號 Yen Spa 芽莊**，外部 AI 應對與內部助理工作都能實際測試。'
     ],
     dnote1: ['Tap a suggestion and both the chat and the result change', 'Nhấn gợi ý là cả hội thoại và kết quả đổi theo', '例のチップを押すと会話と結果が一緒に変わります', '按下範例提示，對話與結果會一起更新'],
     dnote2: ['Posters download as a real PNG', 'Ấn phẩm tải về thành PNG thật', '販促物は実際のPNGでダウンロードできます', '宣傳物可以下載成真正的 PNG'],
@@ -227,11 +227,9 @@
       '用完後勾選來源與品質，就會產生 Verified by KAMF 紀錄'
     ],
     shop1: ['Seoul Restaurant', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
-    shop1loc: ['Jongno, Seoul · Korean', 'Jongno, Seoul · Món Hàn', 'ソウル・鍾路 · 韓国料理', '首爾鍾路 · 韓式料理'],
-    shop2: ['Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood', 'Bến Cảng Seafood'],
-    shop2loc: ['Nha Trang, Vietnam · Seafood', 'Nha Trang, Việt Nam · Hải sản', 'ベトナム・ニャチャン · 海鮮', '越南芽莊 · 海鮮'],
-    shop3: ['Nha Trang Healing Spa & Massage', 'Nha Trang Healing Spa & Massage', 'ニャチャン・ヒーリングスパ＆マッサージ', '芽莊舒活 SPA & 按摩'],
-    shop3loc: ['Nha Trang, Vietnam · Spa & massage', 'Nha Trang, Việt Nam · Spa & massage', 'ベトナム・ニャチャン · スパ・マッサージ', '越南芽莊 · SPA · 按摩'],
+    shop3: ['Yen Spa Nha Trang', 'Yen Spa Nha Trang', 'イエン・スパ ニャチャン', 'Yen Spa 芽莊'],
+    pilotBadge: ['Pilot #1', 'Thí điểm số 1', '実証1号', '實證 1 號'],
+    ariaPilotSwitch: ['Switch pilot store', 'Chuyển quán thí điểm', '実証店舗の切り替え', '切換實證店家'],
     demoOwner: ['Owner', 'Chủ quán', 'オーナー', '老闆'],
     sideChat: ['Assistant chat', 'Trò chuyện trợ lý', '秘書との会話', '助理對話'],
     sideRequests: ['Guest requests', 'Yêu cầu khách', 'お客様の依頼', '顧客需求'],
@@ -257,10 +255,10 @@
     dirEyebrow: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
     dirH2: ['The store database is ready — only consent is missing', 'Cơ sở dữ liệu đã sẵn sàng — chỉ còn thiếu sự đồng ý', 'すでに整った店舗DB、あとは同意だけです', '店家資料庫早已就位，只差一個同意'],
     dirLead: [
-      'Six stores in Korea, four in Nha Trang, Vietnam, two in Japan and two in Taiwan — fourteen samples in all. Search, then press <b>[Consent to turn on my store AI]</b> to see which fields are published to outside AIs.',
-      'Sáu quán ở Hàn Quốc, bốn ở Nha Trang, Việt Nam, hai ở Nhật Bản và hai ở Đài Loan — tổng cộng mười bốn quán mẫu. Hãy tìm thử rồi nhấn <b>[Đồng ý bật AI cho quán tôi]</b> để xem mục nào được công khai cho AI bên ngoài.',
-      '韓国6店、ベトナム・ニャチャン4店、日本2店、台湾2店 — 合計14店をサンプルとして収録しています。検索して、<b>［自店のAI有効化に同意］</b>を押すと、どの情報が外部AIに公開されるか確認できます。',
-      '韓國 6 家、越南芽莊 4 家、日本 2 家、台灣 2 家 —— 共收錄 14 家範例。搜尋看看，按下 <b>［同意啟用我的店家 AI］</b>，就能確認哪些資訊會公開給外部 AI。'
+      'Six stores in Korea, five in Nha Trang, Vietnam, two in Japan and two in Taiwan — fifteen in all. Yen Spa Nha Trang and Seoul Restaurant are the <b>pilot #1</b> stores. Search, then press <b>[Consent to turn on my store AI]</b> to see which fields are published to outside AIs.',
+      'Sáu quán ở Hàn Quốc, năm ở Nha Trang, Việt Nam, hai ở Nhật Bản và hai ở Đài Loan — tổng cộng mười lăm quán. Yen Spa Nha Trang và Nhà hàng Seoul là quán <b>thí điểm số 1</b>. Hãy tìm thử rồi nhấn <b>[Đồng ý bật AI cho quán tôi]</b> để xem mục nào được công khai cho AI bên ngoài.',
+      '韓国6店、ベトナム・ニャチャン5店、日本2店、台湾2店 — 合計15店です。イエン・スパ ニャチャンとソウル食堂が<b>実証1号</b>店舗です。検索して、<b>［自店のAI有効化に同意］</b>を押すと、どの情報が外部AIに公開されるか確認できます。',
+      '韓國 6 家、越南芽莊 5 家、日本 2 家、台灣 2 家 —— 共 15 家。Yen Spa 芽莊與首爾食堂是<b>實證 1 號</b>店家。搜尋看看，按下 <b>［同意啟用我的店家 AI］</b>，就能確認哪些資訊會公開給外部 AI。'
     ],
     dirSearch: ['Search by name, area or category', 'Tìm theo tên, khu vực, ngành', '店名・地域・業種で検索', '以店名、地區、業別搜尋'],
     fAll: ['All', 'Tất cả', 'すべて', '全部'],
@@ -385,15 +383,26 @@
     st14f2: ['Takeaway', 'Mang về', 'テイクアウト', '外帶'],
     st14f3: ['11:00–22:00', '11:00–22:00', '11–22時', '11–22 時'],
 
+    st15cat: ['Aroma · hot stone massage', 'Massage aroma · đá nóng', 'アロマ・ホットストーン', '香氛 · 熱石按摩'],
+    st15desc: [
+      'A massage shop at 132/23 Hùng Vương, Lộc Thọ. Aroma and hot stone, an intake survey and yogurt afterwards — all answered to outside AIs.',
+      'Quán massage ở 132/23 Hùng Vương, Lộc Thọ. Aroma, đá nóng, khảo sát đầu vào và sữa chua sau buổi — AI bên ngoài trả lời tất cả.',
+      '132/23 フン・ヴオン通り、ロック・トーのマッサージ店。アロマ・ホットストーン、入店アンケート、後にヨーグルトまで外部AIが案内します。',
+      '位於祿壽 雄王路 132/23 的按摩店。香氛、熱石、入店問卷與結束後的優格，都由外部 AI 回答。'
+    ],
+    st15f1: ['Aroma 60 min ₫250,000', 'Aroma 60 phút 250.000₫', 'アロマ60分 250,000₫', '香氛 60 分 250,000₫'],
+    st15f2: ['Hot stone 90 min ₫400,000', 'Đá nóng 90 phút 400.000₫', 'ホットストーン90分 400,000₫', '熱石 90 分 400,000₫'],
+    st15f3: ['10:00–22:00', '10:00–22:00', '10–22時', '10–22 時'],
+
     stateOn: ['AI on', 'AI đang bật', 'AIオン', 'AI 已開啟'],
     stateWait: ['Awaiting consent', 'Chờ đồng ý', '同意待ち', '等待同意'],
     consentBtn: ['Consent to turn on my store AI', 'Đồng ý bật AI cho quán tôi', '自店のAI有効化に同意', '同意啟用我的店家 AI'],
     consentOn: ['AI manager is on', 'AI quản lý đang bật', 'AIマネージャー稼働中', 'AI 管理者已開啟'],
     dirNote: [
-      'The fourteen stores shown are samples based on public-data formats, not real businesses or real consent. The live directory will only list information confirmed by each owner.',
-      'Mười bốn quán hiển thị là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật. Danh bạ chính thức chỉ đăng thông tin do chủ quán xác nhận.',
-      '表示している14店は公共データの形式を参考にしたサンプルで、実際の事業者や同意ではありません。実際のディレクトリはオーナーの確認を経た情報のみ掲載します。',
-      '顯示的 14 家是參考公開資料格式的範例，並非實際店家或實際同意。正式目錄只會刊登經老闆確認過的資訊。'
+      'Yen Spa Nha Trang and Seoul Restaurant are the pilot #1 stores. The address, hours and course prices for Yen Spa are the real details the shop gave us; Seoul Restaurant is the pilot store for Korea. The other thirteen are samples based on public-data formats, not real businesses or real consent.',
+      'Yen Spa Nha Trang và Nhà hàng Seoul là quán thí điểm số 1. Địa chỉ, giờ mở và giá gói của Yen Spa là thông tin thật do quán cung cấp; Nhà hàng Seoul là quán thí điểm tại Hàn Quốc. Mười ba quán còn lại là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật.',
+      'イエン・スパ ニャチャンとソウル食堂は実証1号店舗です。イエン・スパの住所・営業時間・コース料金は店舗からいただいた実際の情報で、ソウル食堂は韓国側の実証用店舗です。残り13店は公共データの形式を参考にしたサンプルで、実際の事業者や同意ではありません。',
+      'Yen Spa 芽莊與首爾食堂是實證 1 號店家。Yen Spa 的地址、營業時間與課程價格是店家提供的實際資訊；首爾食堂是韓國側的實證店家。其餘 13 家是參考公開資料格式的範例，並非實際店家或實際同意。'
     ],
 
     /* apply */
@@ -544,23 +553,23 @@
   const META = {
     ko: {
       title: 'KAMF · AIDODO — 매장 AI 디렉토리 & AI 매니저 | kamf.aidodo.kr',
-      desc: '이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 서울식당·나트랑 해변 시푸드 체험존, 국내·베트남 매장 디렉토리, 베타 도입 신청.'
+      desc: '이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 국내 1호 서울식당·베트남 1호 옌 스파 Nha Trang 실증 체험존, 실방문 무조작 검증(Verified by KAMF), 매장 디렉토리, 베타 도입 신청.'
     },
     en: {
       title: 'KAMF · AIDODO — Store AI directory & AI manager | kamf.aidodo.kr',
-      desc: 'Your store already sits in a public store database. One tap of consent and outside AIs such as ChatGPT, Claude and Pickle ask you about the menu, parking and bookings — while the same AI manager handles promo material and pulls VAT, income tax, local tax, water and sewer charges and move-out settlement into one sheet. Demo stores in Seoul and Nha Trang, directory, beta sign-up.'
+      desc: 'Your store already sits in a public store database. One tap of consent and outside AIs such as ChatGPT, Claude and Pickle ask you about the menu, parking and bookings — while the same AI manager handles promo material and pulls VAT, income tax, local tax, water and sewer charges and move-out settlement into one sheet. Pilot demo stores Seoul Restaurant (Korea #1) and Yen Spa Nha Trang (Vietnam #1), proof-of-visit verification (Verified by KAMF), directory, beta sign-up.'
     },
     vi: {
       title: 'KAMF · AIDODO — Danh bạ cửa hàng AI & AI quản lý | kamf.aidodo.kr',
-      desc: 'Quán của bạn đã có trong cơ sở dữ liệu công khai. Chỉ một cú nhấn đồng ý, các AI như ChatGPT, Claude hay Pickle sẽ hỏi về thực đơn, chỗ đỗ xe và đặt bàn, còn bạn dùng cùng AI đó cho ấn phẩm, thuế và đối soát. Quán mẫu Seoul · Nha Trang, danh bạ, đăng ký beta.'
+      desc: 'Quán của bạn đã có trong cơ sở dữ liệu công khai. Chỉ một cú nhấn đồng ý, các AI như ChatGPT, Claude hay Pickle sẽ hỏi về thực đơn, chỗ đỗ xe và đặt bàn, còn bạn dùng cùng AI đó cho ấn phẩm, thuế và đối soát. Quán thí điểm Nhà hàng Seoul (Hàn Quốc số 1) và Yen Spa Nha Trang (Việt Nam số 1), xác minh lượt đến thật (Verified by KAMF), danh bạ và đăng ký beta.'
     },
     ja: {
       title: 'KAMF · AIDODO — 店舗AIディレクトリ & AIマネージャー | kamf.aidodo.kr',
-      desc: 'すでに整った店舗DBにオーナーがワンタップで同意するだけで、ChatGPT・Claude・Pickleなどの外部AIが先に訪ねてきてメニュー・駐車場・予約を尋ねます。同じAIマネージャーが販促物、消費税・所得税・地方税・上下水道料金・移転精算の整理まで担当。ソウル食堂・ニャチャンのデモ、店舗ディレクトリ、ベータ申し込み。'
+      desc: 'すでに整った店舗DBにオーナーがワンタップで同意するだけで、ChatGPT・Claude・Pickleなどの外部AIが先に訪ねてきてメニュー・駐車場・予約を尋ねます。同じAIマネージャーが販促物、消費税・所得税・地方税・上下水道料金・移転精算の整理まで担当。韓国1号ソウル食堂・ベトナム1号イエン・スパ ニャチャンの実証デモ、実来店検証（Verified by KAMF）、店舗ディレクトリ、ベータ申し込み。'
     },
     zh: {
       title: 'KAMF · AIDODO — 店家 AI 目錄 & AI 管理者 | kamf.aidodo.kr',
-      desc: '店家早已在公開的店家資料庫中，老闆一鍵同意後，ChatGPT、Claude、Pickle 等外部 AI 就會主動上門詢問菜單、停車與訂位。同一個 AI 管理者還能處理宣傳物，並整理營業稅、綜合所得稅、地方稅、上下水道費與遷店結算。首爾食堂、芽莊體驗區，店家目錄與 Beta 申請。'
+      desc: '店家早已在公開的店家資料庫中，老闆一鍵同意後，ChatGPT、Claude、Pickle 等外部 AI 就會主動上門詢問菜單、停車與訂位。同一個 AI 管理者還能處理宣傳物，並整理營業稅、綜合所得稅、地方稅、上下水道費與遷店結算。韓國 1 號首爾食堂、越南 1 號 Yen Spa 芽莊實證體驗區，真實到店驗證（Verified by KAMF），店家目錄與 Beta 申請。'
     }
   };
 
