@@ -412,6 +412,7 @@
     try { localStorage.setItem('kamf.lang', l); } catch (e) {}
 
     renderDirCount();
+    renderFlags();
     renderStoreChrome();
     renderChat();
     renderChips();
@@ -448,6 +449,23 @@
   }
 
   /* ---------------- demo: store chrome ---------------- */
+  const REGION = {
+    seoul: ['서울', 'Seoul', 'Seoul'],
+    busan: ['부산', 'Busan', 'Busan'],
+    seongnam: ['성남', 'Seongnam', 'Seongnam'],
+    jeju: ['제주', 'Jeju', 'Jeju'],
+    nhatrang: ['나트랑', 'Nha Trang', 'Nha Trang']
+  };
+
+  function renderFlags() {
+    $$('.store-flag').forEach(el => {
+      const card = el.closest('.store');
+      const country = card && card.dataset.country === 'vn' ? 'VN' : 'KR';
+      const reg = REGION[el.dataset.region];
+      if (reg) el.textContent = country + ' · ' + T(reg);
+    });
+  }
+
   function renderStoreChrome() {
     const s = store();
     $$('[data-shop-name]').forEach(el => { el.textContent = T(s.name); });
