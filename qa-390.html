@@ -12,6 +12,9 @@
 </head>
 <body>
 <!-- 임시 QA 프레임: 라이브 페이지를 390×844 뷰포트로 띄워 모바일 동작을 확인한다. 확인 후 삭제. -->
-<div class="wrap"><iframe src="https://kamf.aidodo.kr/?lang=ko&qa=1" title="KAMF mobile QA frame"></iframe></div>
+<div class="wrap"><iframe id="f" title="KAMF mobile QA frame"></iframe></div>
+<script>
+  document.getElementById('f').src = 'https://kamf.aidodo.kr/?lang=ko&qa=' + Date.now();
+</script>
 </body>
 </html>
