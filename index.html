@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAMF · AIDODO — 매장 AI 디렉토리 &amp; AI 매니저 | kamf.aidodo.kr</title>
+<meta name="description" content="이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 서울식당·나트랑 해변 시푸드 체험존, 국내·베트남 매장 디렉토리, 베타 도입 신청.">
+<meta name="author" content="주식회사 케이알시스 (KRSYS Inc.)">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://kamf.aidodo.kr/">
+<link rel="alternate" hreflang="ko" href="https://kamf.aidodo.kr/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://kamf.aidodo.kr/?lang=en">
+<link rel="alternate" hreflang="vi" href="https://kamf.aidodo.kr/?lang=vi">
+<link rel="alternate" hreflang="x-default" href="https://kamf.aidodo.kr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KAMF · AIDODO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="vi_VN">
+<meta property="og:title" content="매장 DB는 이미 깔려 있습니다 · 동의 1클릭이면 AI가 먼저 찾아옵니다">
+<meta property="og:description" content="네이버 플레이스·구글 맵처럼 미리 깔린 매장 DB에 1클릭 동의만 하면, 외부 AI가 메뉴·주차·예약을 묻고 사장님은 홍보물·세금·정산을 AI 매니저로 해결합니다. KAMF · AIDODO">
+<meta property="og:url" content="https://kamf.aidodo.kr/">
+<meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KAMF · AIDODO — 매장 AI 디렉토리 &amp; AI 매니저">
+<meta name="twitter:description" content="1클릭 동의로 외부 AI가 매장을 찾아오고, 사장님은 AI 매니저로 홍보물·세금·정산까지. 서울식당·나트랑 체험존.">
+<meta name="twitter:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
+<meta name="theme-color" content="#0E5B52">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5B52'/%3E%3Cpath d='M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kamf.aidodo.kr/#website",
+      "url": "https://kamf.aidodo.kr/",
+      "name": "KAMF · AIDODO 매장 AI 디렉토리",
+      "inLanguage": ["ko", "en", "vi"],
+      "publisher": {"@id": "https://kamf.aidodo.kr/#org"}
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://kamf.aidodo.kr/#org",
+      "name": "주식회사 케이알시스",
+      "alternateName": "KRSYS Inc.",
+      "url": "https://www.krsys.net",
+      "email": "cs@krsys.net",
+      "telephone": "+82-1544-7668",
+      "founder": {"@type": "Person", "name": "이영도", "jobTitle": "창업자이자 의장"}
+    },
+    {
+      "@type": "Service",
+      "name": "KAMF 매장 AI 매니저",
+      "serviceType": "소상공인·글로벌 매장 AI 매니저 및 매장 정보 디렉토리",
+      "provider": {"@id": "https://kamf.aidodo.kr/#org"},
+      "areaServed": [{"@type": "Country", "name": "대한민국"}, {"@type": "Country", "name": "베트남"}],
+      "description": "공개 매장 DB에 사장님이 동의한 정보만 연결해, 외부 AI가 메뉴·주차·예약을 묻고 답할 수 있게 합니다. 같은 AI 매니저가 사장님의 홍보물·세금·정산 업무를 돕습니다.",
+      "url": "https://kamf.aidodo.kr/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로 가기</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="https://kamf.aidodo.kr/" aria-label="KAMF AIDODO 홈">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.3 6.2 6.2 2.3-6.2 2.3L12 19.6l-2.3-6.2L3.5 11.1l6.2-2.3z"/></svg>
+      </span>
+      <span class="brand-name">KAMF</span>
+      <span class="brand-sub">AIDODO</span>
+    </a>
+    <nav class="hdr-nav" aria-label="주요 메뉴">
+      <a href="#concept" data-i18n="navConcept">개념</a>
+      <a href="#demo" data-i18n="navDemo">체험존</a>
+      <a href="#directory" data-i18n="navDir">매장 디렉토리</a>
+      <a href="#apply" data-i18n="navApply">도입 신청</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" class="lang-btn is-on" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c0-3.5 3.1-5.6 7-5.6s7 2.1 7 5.6"/></svg>
+        <span data-i18n="account">내 계정</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ═══════════ 1. HERO ═══════════ -->
+<section class="hero" id="concept">
+  <div class="container hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="heroEyebrow">KAMF · AIDODO — 매장 AI 디렉토리</p>
+      <h1 data-i18n-html="heroH1">매장 정보는 이미 깔려 있습니다.<br><span class="hl">동의 1클릭</span>이면, AI가 먼저 찾아옵니다.</h1>
+      <p class="hero-lead" data-i18n-html="heroLead">네이버 플레이스·구글 맵처럼 <b>미리 깔린 매장 DB</b>에 사장님이 <b>1클릭 동의</b>만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 <b>메뉴·주차·예약</b>을 묻고, 사장님은 같은 AI를 <b>내부 업무 비서</b>로 써서 홍보물·세금·정산까지 해결합니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#demo">
+          <span data-i18n="ctaDemo">체험존 열기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#apply" data-i18n="ctaApply">도입 상담 신청</a>
+      </div>
+      <p class="hero-micro">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg><span data-i18n="microLang">3개국어 응대 · KO · EN · VI</span></span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="microProto">화면 프로토타입 (실제 결제 없음)</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="microOwner">케이알시스 · KRSYS</span>
+      </p>
+    </div>
+
+    <aside class="aicard" aria-label="외부 AI가 묻는 것">
+      <div class="aicard-head">
+        <span class="aicard-title" data-i18n="aiTitle">외부 AI가 묻는 것</span>
+        <span class="aicard-live"><i aria-hidden="true"></i><span data-i18n="aiLive">동의한 항목만</span></span>
+      </div>
+      <div class="qrow">
+        <div class="qwho"><span class="qlogo c" aria-hidden="true">G</span>ChatGPT</div>
+        <p class="qtext" data-i18n="q1">“서울식당, 이번 주말 7시에 6명 예약되나요?”</p>
+        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa1">예약 규칙·좌석 정보에서 답변</span></p>
+      </div>
+      <div class="qrow">
+        <div class="qwho"><span class="qlogo" aria-hidden="true">C</span>Claude</div>
+        <p class="qtext" data-i18n="q2">“익선동에서 한식 먹으려는데 주차 되는 곳?”</p>
+        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa2">주차·영업시간·단체석에서 답변</span></p>
+      </div>
+      <div class="qrow">
+        <div class="qwho"><span class="qlogo p" aria-hidden="true">P</span>Pickle</div>
+        <p class="qtext" data-i18n="q3">“브레이크 타임이랑 조용한 시간대 알려줘”</p>
+        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa3">사업장 정보에서 답변</span></p>
+      </div>
+      <div class="aicard-foot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
+        <span data-i18n="aiFoot">동의한 항목만 읽힙니다 · 언제든 철회</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ═══════════ 3단계 ═══════════ -->
+<section class="steps">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i18n="stepsEyebrow">개념 · 어떻게 돌아가나</p>
+      <h2 data-i18n="stepsH2">정보를 새로 모으는 일이 아니라, 이미 있는 정보에 동의를 붙이는 일입니다.</h2>
+      <p data-i18n="stepsLead">매장은 이미 지도와 검색에 있습니다. 빠져 있는 것은 “이 정보를 AI가 읽고 답해도 된다”는 사장님의 허락입니다. KAMF는 그 허락을 1클릭으로 만들고, 같은 AI를 매장 안의 업무까지 씁니다.</p>
+    </div>
+    <div class="step-grid">
+      <article class="step rv">
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
+        <p class="step-no">01</p>
+        <h3 data-i18n="s1t">매장 DB는 이미 있습니다</h3>
+        <p data-i18n="s1p">주소·업종·영업시간은 공공데이터와 지도에 정리되어 있습니다. 여기에 사장님이 확인한 메뉴·주차·예약 규칙을 더하면, AI가 답할 수 있는 정보가 완성됩니다.</p>
+      </article>
+      <article class="step rv">
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5l2.6 2.6L16.5 9"/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/></svg></span>
+        <p class="step-no">02</p>
+        <h3 data-i18n="s2t">공개할 항목만 1클릭 동의</h3>
+        <p data-i18n="s2p">사장님이 켠 항목만 외부 AI가 읽습니다. 끈 항목은 “확인 필요”로 답하고, 동의는 언제든 철회할 수 있습니다.</p>
+      </article>
+      <article class="step rv">
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z"/><path d="M19 17.5l.9 2.1 2.1.9-2.1.9-.9 2.1"/></svg></span>
+        <p class="step-no">03</p>
+        <h3 data-i18n="s3t">같은 AI가 매장 안에서도 일합니다</h3>
+        <p data-i18n="s3p">밖에서는 손님 문의에 답하고 예약을 받습니다. 안에서는 홍보물 초안, 부가세·매출 요약, 예약·일정 정리를 맡아 사장님 손을 덜어 줍니다.</p>
+      </article>
+      <article class="step rv">
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h3.5M14.5 13.5h3.5"/></svg></span>
+        <p class="step-no">04</p>
+        <h3 data-i18n="s4t">사장님 PANC AI 명함이 함께 붙습니다</h3>
+        <p data-i18n="s4p">단체 예약·제휴 문의는 답변에서 끝나지 않습니다. AI가 사장님의 판크(PANC) AI 명함으로 바로 연결해, 챗봇이 아니라 사장님과 대화가 이어집니다.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ 2. 체험존 ═══════════ -->
+<section class="demo" id="demo">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i18n="demoEyebrow">체험존 · 시안 그대로</p>
+      <h2 data-i18n="demoH2">서울식당 AI 매니저를 직접 눌러 보세요</h2>
+      <p data-i18n="demoLead">왼쪽에서 업무를 고르고, 가운데에서 대화하고, 오른쪽에서 결과를 확인합니다. 위의 매장 이름을 누르면 베트남 나트랑 해변 시푸드 매장으로 바뀌어 같은 흐름을 3개국어로 볼 수 있습니다.</p>
+    </div>
+    <ul class="demo-note">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="dnote1">예시 칩을 누르면 대화와 결과가 함께 바뀝니다</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="dnote2">홍보물은 실제 PNG로 내려받을 수 있습니다</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="dnote3">고객 요청·예약·사업장 정보도 눌러 볼 수 있습니다</span></li>
+    </ul>
+
+    <div class="app" id="app" data-store="seoul">
+      <div class="app-top">
+        <span class="app-brand">KAMF</span>
+        <div class="app-switch">
+          <button type="button" class="shop-btn" id="shopBtn" aria-expanded="false" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg>
+            <span data-shop-name>서울식당</span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="shop-menu" id="shopMenu" hidden>
+            <button type="button" data-shop="seoul"><span data-i18n="shop1">서울식당</span><em data-i18n="shop1loc">서울 종로 · 한식</em></button>
+            <button type="button" data-shop="nhatrang"><span data-i18n="shop2">나트랑 해변 시푸드</span><em data-i18n="shop2loc">베트남 나트랑 · 해산물</em></button>
+          </div>
+        </div>
+        <div class="app-user"><span class="avatar" aria-hidden="true" data-shop-initial>서</span><span data-i18n="demoOwner">사장님</span></div>
+        <button type="button" class="app-preview-btn" id="previewBtn" aria-controls="preview">
+          <span data-i18n="pvTitle">결과 미리보기</span><span id="previewBtnDot" hidden></span>
+        </button>
+      </div>
+
+      <div class="app-body">
+        <aside class="side">
+          <nav class="side-nav" aria-label="매장 업무 메뉴">
+            <button type="button" class="side-item is-on" data-panel="chat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4.5 2.5V16A7.5 7.5 0 0 1 8 4h5a7.5 7.5 0 0 1 7.5 7.5z"/></svg>
+              <span data-i18n="sideChat">대화</span>
+            </button>
+            <button type="button" class="side-item" data-panel="requests">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.6 2.6h4.8L16 13h4"/><path d="M5.6 5.5h12.8L20 13v6H4v-6z"/></svg>
+              <span data-i18n="sideRequests">고객 요청</span>
+              <span class="badge" id="reqBadge">2</span>
+            </button>
+            <button type="button" class="side-item" data-panel="calendar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+              <span data-i18n="sideCalendar">예약·일정</span>
+            </button>
+            <button type="button" class="side-item" data-panel="info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg>
+              <span data-i18n="sideInfo">사업장 정보</span>
+            </button>
+            <button type="button" class="side-item" data-panel="results">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h5"/></svg>
+              <span data-i18n="sideResults">결과</span>
+            </button>
+          </nav>
+          <div class="side-foot">
+            <button type="button" class="side-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
+              <span data-i18n="sideSettings">설정</span>
+            </button>
+            <button type="button" class="side-add">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="sideAdd">업무 비서</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="stage">
+          <div class="pane pane-chat is-on" data-pane="chat">
+            <div class="chat-head">
+              <h3 data-shop-title>서울식당 AI 매니저</h3>
+              <p data-shop-sub>고객 응대부터 식당 업무까지</p>
+            </div>
+            <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="대화"></div>
+            <div class="chips" id="chips"></div>
+            <form class="composer" id="composer" autocomplete="off">
+              <button type="button" class="ic-btn" aria-label="파일 첨부">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-7.6 7.6a4.6 4.6 0 0 1-6.5-6.5l8-8a3.1 3.1 0 0 1 4.4 4.4l-8 8a1.6 1.6 0 0 1-2.2-2.2l7.2-7.2"/></svg>
+              </button>
+              <input id="msgInput" type="text" data-i18n-placeholder="composer" placeholder="어떤 일을 맡길까요?" aria-label="메시지">
+              <button type="button" class="ic-btn" aria-label="음성 입력">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+              </button>
+              <button class="send" type="submit" aria-label="보내기">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </button>
+              <div class="composer-shop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/></svg>
+                <span data-shop-name>서울식당</span>
+              </div>
+            </form>
+          </div>
+          <div class="pane pane-pad" data-pane="requests"></div>
+          <div class="pane pane-pad" data-pane="calendar"></div>
+          <div class="pane pane-pad" data-pane="info"></div>
+          <div class="pane pane-pad" data-pane="results"></div>
+        </div>
+
+        <aside class="preview" id="preview" aria-label="결과 미리보기">
+          <div class="pv-head">
+            <h4 data-i18n="pvTitle">결과 미리보기</h4>
+            <button type="button" class="pv-close" id="pvClose" aria-label="닫기">✕</button>
+          </div>
+          <div class="pv-body" id="pvBody"></div>
+        </aside>
+      </div>
+    </div>
+
+    <p class="proto-flag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v.2M12 11v5"/></svg>
+      <span data-i18n="protoNote">화면 프로토타입입니다. 체험존의 대화·홍보물·정산 요약은 시안을 재현한 예시이며 실제 AI 응답이 아니고, 어떤 정보도 저장·전송되지 않습니다. 실제 접수는 아래 도입 신청 폼에서만 이뤄집니다.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ 3. 매장 디렉토리 ═══════════ -->
+<section class="dir" id="directory">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i18n="dirEyebrow">매장 디렉토리</p>
+      <h2 data-i18n="dirH2">이미 깔린 매장 DB, 이제 동의만 남았습니다</h2>
+      <p data-i18n="dirLead">국내 6곳과 베트남 나트랑 4곳을 샘플로 담았습니다. 검색해 보고, <b>[내 가게 AI 활성화 동의]</b>를 눌러 어떤 정보가 외부 AI에 공개되는지 확인해 보세요.</p>
+    </div>
+
+    <div class="dir-tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+        <input type="search" id="dirSearch" data-i18n-placeholder="dirSearch" placeholder="매장명·지역·업종으로 찾기" aria-label="매장 검색">
+      </div>
+      <div class="filters" id="dirFilters" role="group" aria-label="필터">
+        <button type="button" class="fbtn is-on" data-filter="all" data-i18n="fAll">전체</button>
+        <button type="button" class="fbtn" data-filter="kr" data-i18n="fKr">국내</button>
+        <button type="button" class="fbtn" data-filter="vn" data-i18n="fVn">나트랑</button>
+        <button type="button" class="fbtn" data-filter="korean" data-i18n="fKor">한식</button>
+        <button type="button" class="fbtn" data-filter="cafe" data-i18n="fCafe">카페</button>
+        <button type="button" class="fbtn" data-filter="sea" data-i18n="fSea">해산물</button>
+        <button type="button" class="fbtn" data-filter="spa" data-i18n="fSpa">스파</button>
+      </div>
+    </div>
+    <p class="dir-count" id="dirCount">샘플 10곳 중 10곳</p>
+
+    <div class="dir-grid" id="dirGrid">
+
+      <article class="store" data-country="kr" data-tags="korean" data-name="서울식당 seoul restaurant">
+        <div class="store-img"><span class="store-flag">KR · 서울</span><img src="assets/seoul-table-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st1name">서울식당</h3><p class="store-cat"><span data-i18n="st1cat">한식</span> · <span data-i18n="st1area">서울 종로 익선동</span></p></div><span class="state on" data-state><i aria-hidden="true"></i><span data-i18n="stateOn">AI 켜짐</span></span></div>
+          <p class="store-desc" data-i18n="st1desc">주말 단체 예약과 주차 문의가 많은 익선동 한식당. 메뉴·주차·예약 규칙이 AI에 연결되어 있습니다.</p>
+          <div class="store-facts"><span data-i18n="st1f1">주차 3대</span><span data-i18n="st1f2">단체 12석</span><span data-i18n="st1f3">예약 4인 이상</span></div>
+          <div class="store-btn"><button type="button" data-consent="서울식당" disabled data-i18n="consentOn">AI 매니저 켜짐</button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="kr" data-tags="cafe" data-name="성수 로스터리 seongsu roastery">
+        <div class="store-img"><span class="store-flag">KR · 서울</span><img src="assets/seoul-cafe-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st2name">성수 로스터리</h3><p class="store-cat"><span data-i18n="st2cat">카페</span> · <span data-i18n="st2area">서울 성수동</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st2desc">직접 볶는 원두와 디저트. 노트북 손님이 많은 동네 카페입니다.</p>
+          <div class="store-facts"><span data-i18n="st2f1">콘센트</span><span data-i18n="st2f2">반려동물 동반</span><span data-i18n="st2f3">브레이크 없음</span></div>
+          <div class="store-btn"><button type="button" data-consent="성수 로스터리"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="kr" data-tags="sea" data-name="광안리 횟집 gwangalli">
+        <div class="store-img"><span class="store-flag">KR · 부산</span><img src="assets/sashimi-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st3name">광안리 횟집</h3><p class="store-cat"><span data-i18n="st3cat">해산물</span> · <span data-i18n="st3area">부산 광안리</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st3desc">바다 앞 횟집. 저녁 예약과 단체석 문의가 많습니다.</p>
+          <div class="store-facts"><span data-i18n="st3f1">발렛 가능</span><span data-i18n="st3f2">단체 20석</span><span data-i18n="st3f3">예약 필수</span></div>
+          <div class="store-btn"><button type="button" data-consent="광안리 횟집"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="kr" data-tags="korean" data-name="종로 손칼국수 kalguksu">
+        <div class="store-img"><span class="store-flag">KR · 서울</span><img src="assets/kalguksu-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st4name">종로 손칼국수</h3><p class="store-cat"><span data-i18n="st4cat">분식·국수</span> · <span data-i18n="st4area">서울 종로</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st4desc">점심 회전이 빠른 칼국수집. 만두와 김치가 함께 나옵니다.</p>
+          <div class="store-facts"><span data-i18n="st4f1">포장 가능</span><span data-i18n="st4f2">주차 없음</span><span data-i18n="st4f3">11–20시</span></div>
+          <div class="store-btn"><button type="button" data-consent="종로 손칼국수"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="kr" data-tags="korean" data-name="판교 점심집 pangyo lunch">
+        <div class="store-img"><span class="store-flag">KR · 성남</span><img src="assets/baekban-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st5name">판교 점심집</h3><p class="store-cat"><span data-i18n="st5cat">한식</span> · <span data-i18n="st5area">성남 판교</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st5desc">오피스 점심 백반. 12시에는 대기가 생깁니다.</p>
+          <div class="store-facts"><span data-i18n="st5f1">단체 8석</span><span data-i18n="st5f2">주차 2시간</span><span data-i18n="st5f3">11–21시</span></div>
+          <div class="store-btn"><button type="button" data-consent="판교 점심집"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="kr" data-tags="korean" data-name="제주 흑돼지 jeju black pork">
+        <div class="store-img"><span class="store-flag">KR · 제주</span><img src="assets/heukdwaeji-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st6name">제주 흑돼지</h3><p class="store-cat"><span data-i18n="st6cat">고기·구이</span> · <span data-i18n="st6area">제주 서귀포</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st6desc">숯불 흑돼지. 가족 모임 예약이 많은 곳입니다.</p>
+          <div class="store-facts"><span data-i18n="st6f1">주차 10대</span><span data-i18n="st6f2">룸 3개</span><span data-i18n="st6f3">예약 가능</span></div>
+          <div class="store-btn"><button type="button" data-consent="제주 흑돼지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="vn" data-tags="sea" data-name="ben cang seafood 나트랑">
+        <div class="store-img"><span class="store-flag">VN · Nha Trang</span><img src="assets/nhatrang-seafood-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st7name">Bến Cảng Seafood</h3><p class="store-cat"><span data-i18n="st7cat">해산물</span> · <span data-i18n="st7area">나트랑 쩐푸</span></p></div><span class="state on" data-state><i aria-hidden="true"></i><span data-i18n="stateOn">AI 켜짐</span></span></div>
+          <p class="store-desc" data-i18n="st7desc">해변 앞 시푸드. 노을 시간대에 손님이 몰립니다.</p>
+          <div class="store-facts"><span data-i18n="st7f1">주차 2분</span><span data-i18n="st7f2">단체 가능</span><span data-i18n="st7f3">10–23시</span></div>
+          <div class="store-btn"><button type="button" data-consent="Bến Cảng Seafood" disabled data-i18n="consentOn">AI 매니저 켜짐</button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="vn" data-tags="spa" data-name="nha trang beach spa">
+        <div class="store-img"><span class="store-flag">VN · Nha Trang</span><img src="assets/nhatrang-spa-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st8name">Nha Trang Beach Spa</h3><p class="store-cat"><span data-i18n="st8cat">스파</span> · <span data-i18n="st8area">나트랑</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st8desc">해변가 스파. 커플룸과 픽업 서비스가 있습니다.</p>
+          <div class="store-facts"><span data-i18n="st8f1">픽업 가능</span><span data-i18n="st8f2">예약제</span><span data-i18n="st8f3">9–22시</span></div>
+          <div class="store-btn"><button type="button" data-consent="Nha Trang Beach Spa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="vn" data-tags="korean" data-name="pho som mai 나트랑 쌀국수">
+        <div class="store-img"><span class="store-flag">VN · Nha Trang</span><img src="assets/nhatrang-pho-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st9name">Phở Sớm Mai</h3><p class="store-cat"><span data-i18n="st9cat">쌀국수</span> · <span data-i18n="st9area">나트랑 시장</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st9desc">아침 국수집. 현지 손님 위주로 아침에 붐빕니다.</p>
+          <div class="store-facts"><span data-i18n="st9f1">6–14시</span><span data-i18n="st9f2">포장</span><span data-i18n="st9f3">주차 없음</span></div>
+          <div class="store-btn"><button type="button" data-consent="Phở Sớm Mai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+      <article class="store" data-country="vn" data-tags="cafe" data-name="ca phe bien xanh 나트랑 카페">
+        <div class="store-img"><span class="store-flag">VN · Nha Trang</span><img src="assets/viet-cafe-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
+        <div class="store-body">
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st10name">Cà Phê Biển Xanh</h3><p class="store-cat"><span data-i18n="st10cat">카페</span> · <span data-i18n="st10area">나트랑</span></p></div><span class="state" data-state><i aria-hidden="true"></i><span data-i18n="stateWait">동의 대기</span></span></div>
+          <p class="store-desc" data-i18n="st10desc">바다가 보이는 카페. 코코넛 커피가 대표 메뉴입니다.</p>
+          <div class="store-facts"><span data-i18n="st10f1">와이파이</span><span data-i18n="st10f2">야외석</span><span data-i18n="st10f3">7–23시</span></div>
+          <div class="store-btn"><button type="button" data-consent="Cà Phê Biển Xanh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="consentBtn">내 가게 AI 활성화 동의</span></button></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="dir-note" data-i18n="dirNote">표시된 10곳은 공공데이터 형식을 참고한 샘플이며, 실제 사업장의 정보나 동의가 아닙니다. 실제 디렉토리는 사장님 확인을 거친 정보만 게시합니다.</p>
+  </div>
+</section>
+
+<!-- ═══════════ 4. 도입 신청 ═══════════ -->
+<section class="apply" id="apply">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i18n="applyEyebrow">도입 신청</p>
+      <h2 data-i18n="applyH2">매장 1곳부터, 2주 파일럿으로 확인합니다</h2>
+      <p data-i18n="applyLead">신청은 AIDODO 접수 API로 바로 접수되고, 입력하신 이메일로 접수 확인 메일이 갑니다. 담당자가 매장 정보를 확인한 뒤 파일럿 범위를 정리해 회신드립니다.</p>
+    </div>
+
+    <div class="apply-grid">
+      <div class="form-card">
+        <h3 data-i18n="formTitle">베타 참여 신청</h3>
+        <p class="flead" data-i18n="formLead">매장 정보와 연락처를 남겨 주세요. 영업일 기준으로 확인해 회신드립니다.</p>
+        <form id="rfqForm" novalidate>
+          <div class="frow">
+            <div class="field" data-field="company">
+              <label for="fCompany"><span data-i18n="fCompany">사업장명</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="fCompany" name="company" type="text" maxlength="200" data-i18n-placeholder="phCompany" placeholder="예: 서울식당" autocomplete="organization">
+              <p class="err" data-i18n="errCompany">사업장명을 입력해 주세요.</p>
+            </div>
+            <div class="field" data-field="name">
+              <label for="fName" data-i18n="fName">담당자 이름</label>
+              <input id="fName" name="name" type="text" maxlength="120" data-i18n-placeholder="phName" placeholder="예: 이영도" autocomplete="name">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field" data-field="email">
+              <label for="fEmail"><span data-i18n="fEmail">이메일</span> <span class="req" aria-hidden="true">*</span></label>
+              <input id="fEmail" name="email" type="email" maxlength="320" data-i18n-placeholder="phEmail" placeholder="you@example.com" autocomplete="email">
+              <p class="err" data-i18n="errEmail">이메일 형식을 확인해 주세요.</p>
+            </div>
+            <div class="field" data-field="phone">
+              <label for="fPhone" data-i18n="fPhone">연락처</label>
+              <input id="fPhone" name="phone" type="tel" maxlength="40" data-i18n-placeholder="phPhone" placeholder="+82 10-0000-0000" autocomplete="tel">
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field" data-field="market">
+              <label for="fMarket" data-i18n="fMarket">국가·도시</label>
+              <input id="fMarket" name="market" type="text" maxlength="120" data-i18n-placeholder="phMarket" placeholder="예: 대한민국 서울 / Việt Nam Nha Trang" autocomplete="address-level2">
+            </div>
+            <div class="field" data-field="category">
+              <label for="fCategory" data-i18n="fCategory">업종</label>
+              <select id="fCategory" name="category">
+                <option value="한식·음식점" data-i18n="cat1">한식 · 음식점</option>
+                <option value="카페·베이커리" data-i18n="cat2">카페 · 베이커리</option>
+                <option value="해산물·고기구이" data-i18n="cat3">해산물 · 고기구이</option>
+                <option value="스파·숙박·체험" data-i18n="cat4">스파 · 숙박 · 체험</option>
+                <option value="기타 매장" data-i18n="cat5">기타 매장</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field" data-field="quantity">
+              <label for="fQuantity" data-i18n="fSize">매장 수</label>
+              <select id="fQuantity" name="quantity">
+                <option value="1곳" data-i18n="size1">1곳</option>
+                <option value="2~5곳" data-i18n="size2">2~5곳</option>
+                <option value="6~20곳" data-i18n="size3">6~20곳</option>
+                <option value="20곳 이상" data-i18n="size4">20곳 이상</option>
+              </select>
+            </div>
+            <div class="field" data-field="lang">
+              <label for="fLang" data-i18n="fLang">응대 언어</label>
+              <select id="fLang" name="lang">
+                <option value="ko" data-i18n="langKo">한국어</option>
+                <option value="ko,en" data-i18n="langKoEn">한국어 + 영어</option>
+                <option value="ko,en,vi" data-i18n="langAll">한국어 + 영어 + 베트남어</option>
+              </select>
+            </div>
+          </div>
+          <div class="field" data-field="message">
+            <label for="fMessage" data-i18n="fMessage">지금 가장 불편한 일</label>
+            <textarea id="fMessage" name="message" maxlength="5000" data-i18n-placeholder="phMessage" placeholder="예: 예약 문의 전화가 영업 중에 계속 와서 홀을 비울 수가 없습니다. 주차 안내도 매번 같은 설명을 반복합니다."></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="fWebsite">Website</label>
+            <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="consent">
+            <input type="checkbox" id="fConsent" name="consent">
+            <span data-i18n-html="consentText">문의 응대를 위해 사업장명·이메일·연락처를 수집·이용하는 데 동의합니다. 접수 기록은 응대 목적으로만 보관하며, 회신 후 삭제를 요청할 수 있습니다.</span>
+          </label>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary" id="submitBtn" data-i18n="submitBtn">신청 보내기</button>
+            <p class="form-note" data-i18n="formNote">보내는 즉시 AIDODO 접수 API(b2b-aidodo-api)로 실제 접수되며, 입력한 이메일로 접수 확인 메일이 갑니다. 테스트 제출은 삼가 주세요.</p>
+          </div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="apply-side">
+        <div class="side-card">
+          <h4 data-i18n="planTitle">접수 후 진행</h4>
+          <ul class="tline">
+            <li><span class="n">1</span><div><b data-i18n="t1t">접수 확인</b><span data-i18n="t1p">신청 즉시 확인 메일이 가고, 담당자가 내용을 확인합니다.</span></div></li>
+            <li><span class="n">2</span><div><b data-i18n="t2t">매장 정보 정리</b><span data-i18n="t2p">메뉴·주차·예약 규칙을 사장님과 확인해 AI가 읽을 항목을 정합니다.</span></div></li>
+            <li><span class="n">3</span><div><b data-i18n="t3t">2주 파일럿</b><span data-i18n="t3p">고객 응대·예약·홍보물을 실제 매장에서 써 보고 범위를 확정합니다.</span></div></li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h4 data-i18n="contactTitle">바로 문의</h4>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/></svg>
+            <a href="mailto:cs@krsys.net?subject=KAMF%20%EB%A7%A4%EC%9E%A5%20AI%20%EB%A7%A4%EB%8B%88%EC%A0%80%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">cs@krsys.net</a>
+          </div>
+          <div class="contact-line">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>
+            <a href="tel:+8215447668">1544-7668</a> <span data-i18n="contactHours">평일 09:00–18:00 (KST)</span>
+          </div>
+          <div class="side-links">
+            <a href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener" data-i18n="linkAccount">내 계정</a>
+            <a href="https://aidodo.kr/" target="_blank" rel="noopener" data-i18n="linkLino">AIDODO · 리노</a>
+            <a href="https://www.krsys.net" target="_blank" rel="noopener">krsys.net</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div>
+        <p class="foot-brand">KAMF <span>AIDODO</span></p>
+        <p class="foot-tag" data-i18n="footTag">매장은 이미 지도 위에 있습니다. 남은 것은 AI가 읽어도 된다는 사장님의 1클릭입니다. KAMF는 그 동의와, 매장 안에서 일하는 AI 매니저를 함께 만듭니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="푸터 링크">
+        <a href="#concept" data-i18n="navConcept">개념</a>
+        <a href="#demo" data-i18n="navDemo">체험존</a>
+        <a href="#directory" data-i18n="navDir">매장 디렉토리</a>
+        <a href="#apply" data-i18n="navApply">도입 신청</a>
+        <a href="llms.txt">llms.txt</a>
+      </nav>
+    </div>
+
+    <nav class="eco" aria-labelledby="ecoSitesTitle">
+      <div class="eco-head">
+        <p class="eco-kicker" id="ecoSitesTitle" data-i18n="ecoKicker">관련 사이트 · AIDODO 생태계</p>
+        <p class="eco-lead" data-i18n="ecoLead">같은 팀과 같은 엔진이 운영하는 다섯 개의 사이트입니다.</p>
+      </div>
+      <ul class="eco-grid">
+        <li><a class="eco-card" href="https://aidodo.kr/" target="_blank" rel="noopener">
+          <span class="eco-name" data-i18n="eco1n">AIDODO · 작가 리노</span>
+          <span class="eco-role" data-i18n="eco1r">무인 AX 경영진단 — 업무 하나를 네 쪽 진단서로</span>
+          <span class="eco-dom">aidodo.kr</span></a></li>
+        <li><a class="eco-card" href="https://b2b.aidodo.kr/" target="_blank" rel="noopener">
+          <span class="eco-name" data-i18n="eco2n">AIDODO B2B · 글로벌 트레이드</span>
+          <span class="eco-role" data-i18n="eco2r">7대 업종 크로스보더 소싱·무역 중개 데스크</span>
+          <span class="eco-dom">b2b.aidodo.kr</span></a></li>
+        <li><a class="eco-card" href="https://cloud.aidodo.kr/" target="_blank" rel="noopener">
+          <span class="eco-name" data-i18n="eco3n">KR AX Cloud</span>
+          <span class="eco-role" data-i18n="eco3r">같은 엔진을 우리 회사에 — 기업용 AI 업무 인프라</span>
+          <span class="eco-dom">cloud.aidodo.kr</span></a></li>
+        <li><a class="eco-card" href="https://bpo.aidodo.kr/" target="_blank" rel="noopener">
+          <span class="eco-name" data-i18n="eco4n">AIDODO AI 아웃소싱</span>
+          <span class="eco-role" data-i18n="eco4r">콜센터·CS·수출입 서류·정산 AI BPO</span>
+          <span class="eco-dom">bpo.aidodo.kr</span></a></li>
+        <li><a class="eco-card" href="https://pay.aidodo.kr/" target="_blank" rel="noopener">
+          <span class="eco-name" data-i18n="eco5n">AIDODO Pay</span>
+          <span class="eco-role" data-i18n="eco5r">해외 결제·정산 라우팅 (비수탁)</span>
+          <span class="eco-dom">pay.aidodo.kr</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="foot-legal">
+      <p>© 2026 주식회사 케이알시스 · KRSYS Inc. · <a href="mailto:cs@krsys.net">cs@krsys.net</a> · <a href="tel:+8215447668">1544-7668</a> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
+      <p><a href="llms.txt">llms.txt</a> · <a href="robots.txt">robots.txt</a> · <span data-i18n="legalProto">본 페이지는 화면 프로토타입이며, 체험존·디렉토리의 내용은 예시입니다.</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- 동의 모달 -->
+<div class="modal" id="consentModal" role="dialog" aria-modal="true" aria-labelledby="consentTitle" hidden>
+  <div class="modal-veil" data-close></div>
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="consentTitle" data-i18n="modalTitle">내 가게 AI 활성화 동의</h3>
+        <p><b id="modalStore">서울식당</b> · <span data-i18n="modalLead">공개할 항목만 켜세요. 끈 항목은 외부 AI가 답하지 않습니다.</span></p>
+      </div>
+      <button type="button" class="modal-x" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb1">기본 정보</b><span data-i18n="cb1d">상호 · 주소 · 전화 · 영업시간</span></span></label>
+      <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb2">메뉴와 가격</b><span data-i18n="cb2d">대표 메뉴 · 가격대 · 알레르기 안내</span></span></label>
+      <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb3">주차·교통·편의시설</b><span data-i18n="cb3d">주차 가능 대수 · 대중교통 · 유아의자·휠체어</span></span></label>
+      <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb4">예약 규칙과 문의 접수</b><span data-i18n="cb4d">예약 가능 인원 · 브레이크 타임 · 문의를 매장으로 전달</span></span></label>
+      <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb5">사장님 PANC AI 명함 연결</b><span data-i18n="cb5d">단체 예약·제휴 문의를 사장님 판크 명함으로 바로 연결합니다.</span></span></label>
+      <label class="cbox owner"><input type="checkbox" id="ownerConfirm"><span><b data-i18n="cbOwner">나는 이 사업장의 사장님이거나 위임받은 담당자입니다.</b><span data-i18n="cbOwnerD">아니라면 신청 폼으로 사장님 확인을 요청해 주세요.</span></span></label>
+      <p class="modal-note" data-i18n="modalNote">프로토타입입니다. 여기서 누른 동의는 저장·전송되지 않으며, 실제 동의는 사장님 본인 확인 후에만 받습니다.</p>
+      <div class="modal-acts">
+        <button type="button" class="btn btn-ghost" data-close data-i18n="modalCancel">취소</button>
+        <button type="button" class="btn btn-primary" id="modalConfirm" data-i18n="modalConfirm">동의하고 AI 매니저 켜기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
