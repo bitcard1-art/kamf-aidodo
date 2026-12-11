@@ -27,6 +27,7 @@
     ],
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],
     ctaApply: ['Request a pilot', 'Đăng ký dùng thử', 'パイロットを申し込む', '申請導入'],
+    ctaPanc: ['Owner’s PANC card', 'Danh thiếp PANC', 'PANC名刺を見る', '查看 PANC 名片'],
     microLang: ['5 languages · KO · EN · VI · JA · ZH', '5 ngôn ngữ · KO · EN · VI · JA · ZH', '5言語対応 · KO · EN · VI · JA · ZH', '5 種語言 · KO · EN · VI · JA · ZH'],
     microProto: ['Screen prototype (no real payment)', 'Bản mẫu giao diện (không thanh toán thật)', '画面プロトタイプ（実際の決済なし）', '畫面原型（不會實際付款）'],
     microOwner: ['KRSYS Inc.', 'KRSYS Inc.', 'KRSYS株式会社', 'KRSYS Inc.'],
