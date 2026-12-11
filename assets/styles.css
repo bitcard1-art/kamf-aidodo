@@ -553,6 +553,8 @@ section[id]{scroll-margin-top:76px;}
 .vs-use{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;background:var(--mint);color:var(--teal-ink);font-size:10.5px;font-weight:780;}
 .vs-title{margin:0 0 0 auto;font-size:12.5px;color:var(--muted);}
 .vs-proofs{display:flex;flex-direction:column;gap:9px;}
+.vs-left{display:flex;flex-direction:column;gap:12px;}
+.vs-note{margin:auto 0 0;padding-top:12px;border-top:1px solid var(--line-2);font-size:11.8px;line-height:1.6;color:var(--muted);}
 .vs-proofs li{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.55;color:#2C3D38;}
 .vs-proofs svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--teal-3);}
 .vs-tl{display:flex;flex-direction:column;}
@@ -613,6 +615,12 @@ section[id]{scroll-margin-top:76px;}
 .vtl-row b{display:block;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--teal);}
 .vtl-row p{margin:2px 0 0;font-size:11.5px;line-height:1.58;color:#3B4C47;}
 .vcard .tmeta{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-2);font-size:10.5px;line-height:1.55;color:var(--muted);}
+
+/* CJK line filling for the new Verified blocks (keep-all is kept elsewhere) */
+:lang(ja) .ver, :lang(zh-Hant) .ver,
+:lang(ja) .vproof, :lang(zh-Hant) .vproof,
+:lang(ja) .vgroup, :lang(zh-Hant) .vgroup,
+:lang(ja) .vcard, :lang(zh-Hant) .vcard{word-break:normal;overflow-wrap:break-word;}
 
 /* ---------- responsive ---------- */
 @media (max-width:1120px){

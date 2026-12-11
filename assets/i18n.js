@@ -170,6 +170,12 @@
     verTl1: ['Guest feedback', 'Phản hồi của khách', 'お客様の声', '客人回饋'],
     verTl2: ['Owner’s fix', 'Chủ quán đã sửa', 'オーナーの改善', '老闆的改善'],
     verTl3: ['Fixed · history published', 'Đã xong · công khai lịch sử', '完了 · 履歴を公開', '完成 · 公開歷程'],
+    verSampleNote: [
+      'A record stays only when all three check out. If one is missing, nothing is published.',
+      'Bản ghi chỉ tồn tại khi cả ba điều kiện đều được xác nhận. Thiếu một điều là không được đăng.',
+      '3つがすべて確認できたときだけ記録が残ります。1つでも欠けると掲載されません。',
+      '三項都確認過才會留下紀錄；缺一項就不會公開。'
+    ],
     verSampleFb: [
       '“The foot massage was a little soft, and the 15-minute wait felt long.”',
       '“Massage chân hơi nhẹ và phải chờ 15 phút, hơi lâu.”',
