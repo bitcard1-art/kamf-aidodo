@@ -1,18 +1,25 @@
 {
-  "name": "서울식당 · KAMF Place",
-  "short_name": "서울식당",
-  "description": "익산 신동 서울식당의 매장 페이지(홈·메뉴·예약·정보). 사람에게는 플레이스로, 손님의 AI 비서에게는 같은 정보를 JSON-LD·llms.txt로 읽히게 합니다. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.",
+  "name": "KAMF · 소상공인 매장 디렉터리",
+  "short_name": "KAMF",
+  "description": "전국 소상공인 상가(상권)정보 2,753,776곳·247개 업종 기준으로 매장을 순차 수집합니다(매일 03:30 예정, 현재 수집 0건). 실증 1호 매장 2곳의 손님용 플레이스와 AI 매장 매니저를 볼 수 있고, 매장 관리는 사장님 로그인 후입니다. 운영: 주식회사 케이알시스.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
   "theme_color": "#0E5B52",
   "lang": "ko",
   "dir": "ltr",
-  "categories": ["food", "business", "productivity"],
+  "categories": [
+    "food",
+    "business",
+    "productivity"
+  ],
   "icons": [
     {
       "src": "/assets/icon-192.png",
@@ -35,22 +42,40 @@
   ],
   "shortcuts": [
     {
-      "name": "메뉴·가격",
-      "short_name": "메뉴",
-      "url": "/?lang=ko#menu",
-      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "name": "매장 찾기",
+      "short_name": "매장 찾기",
+      "url": "/?lang=ko#directory",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
-      "name": "예약·문의",
-      "short_name": "예약",
-      "url": "/?lang=ko#reserve",
-      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "name": "서울식당 매장 페이지",
+      "short_name": "서울식당",
+      "url": "/?lang=ko#store-seoul",
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "사장님 화면 (체험)",
       "short_name": "사장님",
       "url": "/?mode=owner",
-      "icons": [{ "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "/assets/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

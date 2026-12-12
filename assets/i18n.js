@@ -10,6 +10,7 @@
     navDemo: ['Demo', 'Trải nghiệm', 'デモ', '體驗'],
     navDir: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
     navApply: ['Get started', 'Đăng ký', '導入申し込み', '導入申請'],
+    footFind: ['Find a store', 'Tìm quán', '店舗を探す', '找店家'],
     account: ['My account', 'Tài khoản', 'マイアカウント', '我的帳戶'],
 
     /* single-view shell : menu drawer */
@@ -18,8 +19,8 @@
     ariaMenu: ['Site menu', 'Menu trang', 'サイトメニュー', '網站選單'],
     viewAi: ['Store AI', 'AI cửa hàng', '店舗AI', '店家 AI'],
     viewAiSub: ['Demo · AI manager', 'Trải nghiệm · AI quản lý', 'デモ · AIマネージャー', '體驗區 · AI 管理者'],
-    viewDir: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
-    viewDirSub: ['15 stores · one tap', '15 quán · một cú nhấn', '15店 · ワンタップ', '15 家 · 一鍵同意'],
+    viewDir: ['Store directory (consent demo)', 'Danh bạ cửa hàng (thử đồng ý)', '店舗ディレクトリ（同意デモ）', '店家目錄（同意示範）'],
+    viewDirSub: ['15 samples · one tap', '15 mẫu · một cú nhấn', 'サンプル15店 · ワンタップ', '15 家範例 · 一鍵同意'],
     viewVer: ['Verified', 'Xác minh', '検証', '驗證'],
     viewVerSub: ['Real visits only', 'Chỉ lượt đến thật', '実来店のみ', '僅真實到店'],
     viewAbout: ['About & pilot', 'Giới thiệu & dùng thử', '紹介・導入', '介紹・導入'],
@@ -138,10 +139,10 @@
     dt3n: ['17 provinces', '17 tỉnh thành', '17市・道', '17個市·道'],
     dt3t: ['Loaded province by province', 'Nạp dần theo từng tỉnh', '市・道単位で順次取り込み', '依市·道逐步載入'],
     dt3p: [
-      'Since December 2026 one province is loaded and normalised each day. The stores on this screen are pilot stores; the nationwide database is still being built.',
-      'Từ tháng 12/2026, mỗi ngày nạp và làm sạch một tỉnh. Các cửa hàng trên màn hình này là cửa hàng thí điểm; CSDL toàn quốc vẫn đang xây dựng.',
-      '2026年12月から毎日1つの市・道を取り込み・整備します。この画面の店舗はパイロット店舗で、全国DBは構築中です。',
-      '2026年12月起每天載入並整理一個市·道。本畫面中的店家為試點店家，全國資料庫仍在建置中。'
+      'Sequential collection is scheduled to start at 03:30 every day from December 2026. As of 12 December 2026, 0 stores have been collected; the stores on this screen are pilot stores. No store is listed before it is collected.',
+      'Việc thu thập tuần tự dự kiến bắt đầu lúc 03:30 hằng ngày từ tháng 12/2026. Tính đến 12/12/2026 đã thu thập 0 cửa hàng; cửa hàng trên màn hình này là cửa hàng thí điểm. Không hiển thị trước cửa hàng chưa thu thập.',
+      '2026年12月から毎日03:30に順次収集を予定しています。2026年12月12日時点の収集完了は0件で、この画面の店舗はパイロット店舗です。収集前の店舗を先に並べることはしません。',
+      '自 2026 年 12 月起，每天 03:30 進行順序收集。截至 2026-12-12 已收集 0 家；本畫面的店家為試點店家。不會在收集前先放上店家。'
     ],
     dt4n: ['1,511 + 1,007', '1.511 + 1.007', '1,511 + 1,007', '1,511 + 1,007'],
     dt4t: ['Century shops · Century small manufacturers', 'Quán trăm năm · Hộ sản xuất nhỏ trăm năm', '百年店・百年小商工人', '百年店家 · 百年小商工人'],
@@ -705,7 +706,7 @@
     viewReviewsSub: ['Google · Naver · nearby', 'Google · Naver · lân cận', 'グーグル・ネイバー・周辺', 'Google · Naver · 周邊'],
     owChip: ['Demo owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式'],
     owExit: ['Guest view', 'Màn hình khách', 'お客様画面', '顧客畫面'],
-    drawerGuest: ['Open the guest page', 'Xem trang khách', 'お客様ページを開く', '開啟顧客頁面'],
+    drawerGuest: ['Public view · store directory', 'Màn hình công khai · danh bạ', '公開画面・店舗ディレクトリ', '公開畫面 · 店家目錄'],
     drawerAiRead: ['What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊']
   ,
   bizName: ["KRSYS Inc. · CEO Youngdo Lee", "KRSYS Inc. · Tổng giám đốc Youngdo Lee", "KRSYS Inc.（韓国法人）· 代表取締役 イ・ヨンド", "KRSYS Inc. · 代表理事 이영도(Youngdo Lee)"],
@@ -728,24 +729,24 @@
   /* meta per language */
   const META = {
     ko: {
-      title: '서울식당 · 익산 신동 한식당 — 메뉴·영업시간·예약 | KAMF Place',
-      desc: '전북 익산 신동 서울식당의 매장 페이지입니다. 삼겹살 13,000원·제육볶음 12,000원·김치찌개 10,000원, 월~토 10:30–22:00(브레이크 14:00–17:00 · 라스트오더 21:20), 매주 일요일 휴무, 1층 실내·2층 야외 루프탑. AI 매장 매니저가 메뉴·영업시간·예약·위치·단체석을 5개국어로 답합니다. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
+      title: 'KAMF · 소상공인 매장 디렉터리 — 전국 상가정보 275만 곳, 실증 매장 2곳 | kamf.aidodo.kr',
+      desc: '전국 소상공인 상가(상권)정보 2,753,776곳·247개 업종을 기준으로 매장을 순차 수집합니다(매일 03:30 수집 예정, 현재 수집 0건). 지금 공개된 매장은 실증 1호 2곳 — 익산 신동 서울식당, 나트랑 옌 스파. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
     },
     en: {
-      title: 'Seoul Sikdang · Korean restaurant in Iksan — menu, hours, bookings | KAMF Place',
-      desc: 'The store page of Seoul Sikdang in Sin-dong, Iksan, Korea. Samgyeopsal KRW 13,000, jeyuk bokkeum 12,000, kimchi jjigae 10,000; Mon–Sat 10:30–22:00 (break 14:00–17:00, last order 21:20), closed Sundays; indoor 1F and outdoor rooftop 2F. An AI store manager answers on the menu, hours, bookings, directions and group seating in five languages. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
+      title: 'KAMF · Small-business store directory — 2.75M shops nationwide, 2 pilot stores',
+      desc: 'Stores are collected in sequence from the nationwide small-business shop dataset (2,753,776 shops, 247 categories; collection scheduled daily from 03:30 — 0 collected as of 12 Dec 2026). Two pilot stores are published: Seoul Sikdang in Sin-dong, Iksan and Yen Spa Nha Trang. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
     },
     vi: {
-      title: 'Nhà hàng Seoul · quán Hàn Quốc tại Iksan — thực đơn, giờ mở, đặt bàn | KAMF Place',
-      desc: 'Trang của Nhà hàng Seoul ở Sin-dong, Iksan, Hàn Quốc. Ba chỉ nướng 13.000 KRW, jeyuk bokkeum 12.000, kimchi jjigae 10.000; T2–T7 10:30–22:00 (nghỉ 14:00–17:00, món cuối 21:20), Chủ nhật nghỉ; tầng 1 trong nhà, sân thượng tầng 2. AI quản lý quán trả lời về thực đơn, giờ mở, đặt bàn, đường đi và chỗ nhóm bằng năm ngôn ngữ. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
+      title: 'KAMF · Danh bạ cửa hàng hộ kinh doanh — 2,75 triệu cửa hàng toàn quốc, 2 quán thí điểm',
+      desc: 'Cửa hàng được thu thập tuần tự từ dữ liệu cửa hàng hộ kinh doanh toàn quốc (2.753.776 cửa hàng, 247 ngành; dự kiến thu thập hằng ngày từ 03:30 — tính đến 12/12/2026 đã thu thập 0). Hiện công bố 2 quán thí điểm: Seoul Sikdang (Iksan) và Yen Spa Nha Trang. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
     },
     ja: {
-      title: 'ソウル食堂 · 益山新洞の韓国食堂 — メニュー・営業時間・予約 | KAMF Place',
-      desc: '全北益山・新洞のソウル食堂の店舗ページです。サムギョプサル13,000ウォン・ジェユクポックム12,000ウォン・キムチチゲ10,000ウォン、月〜土10:30–22:00（休憩14:00–17:00・ラストオーダー21:20）、毎週日曜定休、1階店内・2階屋上テラス。AI店舗マネージャーがメニュー・営業時間・予約・場所・団体席を5言語で案内します。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
+      title: 'KAMF · 小規模事業者の店舗ディレクトリ — 全国275万店の商街情報、実証2店',
+      desc: '全国の小規模事業者商街（商店街）情報2,753,776店・247業種を基準に、店舗を順次収集します（毎日03:30に収集予定、2026年12月12日時点の収集完了は0件）。公開中の実証1号店は2店 — 益山新洞のソウル食堂、ニャチャンのイエン・スパ。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
     },
     zh: {
-      title: '首爾食堂 · 益山新洞韓式餐廳 — 菜單、營業時間、訂位 | KAMF Place',
-      desc: '全北益山新洞首爾食堂的店家頁面。五花肉 13,000 韓元、辣炒豬肉 12,000、泡菜鍋 10,000；週一至週六 10:30–22:00（休息 14:00–17:00、最後點餐 21:20），每週日公休；1 樓室內、2 樓戶外露台。AI 店家管理者以五種語言說明菜單、營業時間、訂位、位置與團體座位。店家管理位於老闆登入之後。營運：KRSYS Inc.'
+      title: 'KAMF · 小微商家店家目錄 — 全國 275 萬家商街資訊、2 家實證店家',
+      desc: '依全國小微商家商街資訊 2,753,776 家、247 種業別為基準，依序收集店家（預計每日 03:30 收集；截至 2026-12-12 已收集 0 家）。目前公開 2 家實證 1 號店：益山新洞首爾食堂、芽莊 Yen Spa。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
     }
   };
 

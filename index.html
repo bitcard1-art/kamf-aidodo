@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>서울식당 · 익산 신동 한식당 — 메뉴·영업시간·예약 | KAMF Place</title>
-<meta name="description" content="전북 익산 신동 서울식당의 매장 페이지입니다. 삼겹살 13,000원·제육볶음 12,000원·김치찌개 10,000원, 월~토 10:30–22:00(브레이크 14:00–17:00 · 라스트오더 21:20), 매주 일요일 휴무, 1층 실내·2층 야외 루프탑. AI 매장 매니저가 메뉴·영업시간·예약·위치·단체석을 5개국어로 답합니다. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.">
+<title>KAMF · 소상공인 매장 디렉터리 — 전국 상가정보 275만 곳, 실증 매장 2곳 | kamf.aidodo.kr</title>
+<meta name="description" content="전국 소상공인 상가(상권)정보 2,753,776곳·247개 업종을 기준으로 매장을 순차 수집합니다(매일 03:30 수집 예정, 현재 수집 0건). 지금 공개된 매장은 실증 1호 2곳 — 익산 신동 서울식당, 나트랑 옌 스파. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.">
 <meta name="author" content="주식회사 케이알시스 (KRSYS Inc.)">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kamf.aidodo.kr/">
@@ -21,15 +21,15 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_TW">
-<meta property="og:title" content="서울식당 · 익산 신동 한식당 — 메뉴·영업시간·예약">
-<meta property="og:description" content="삼겹살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원. 월~토 10:30–22:00(브레이크 14:00–17:00), 일요일 휴무, 1층 실내·2층 루프탑. AI 매장 매니저가 5개국어로 메뉴·영업시간·예약을 안내합니다.">
+<meta property="og:title" content="KAMF · 소상공인 매장 디렉터리 — 전국 상가정보 275만 곳">
+<meta property="og:description" content="상가정보 2,753,776곳·247개 업종 기준, 매일 03:30 순차 수집 예정(현재 수집 0건). 공개된 실증 1호 매장 2곳 — 익산 신동 서울식당 · 나트랑 옌 스파. 매장을 누르면 메뉴·영업시간·예약·AI 매장 매니저가 있는 손님용 플레이스로 들어갑니다.">
 <meta property="og:url" content="https://kamf.aidodo.kr/">
 <meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="서울식당 · 익산 신동 한식당 — 메뉴·영업시간·예약">
-<meta name="twitter:description" content="익산 신동 한식당 서울식당. 메뉴·영업시간·예약·위치를 AI 매장 매니저가 5개국어로 안내합니다. 매장 관리는 사장님 로그인 후.">
+<meta name="twitter:title" content="KAMF · 소상공인 매장 디렉터리">
+<meta name="twitter:description" content="전국 소상공인 상가정보 2,753,776곳 기준 순차 수집(현재 0건). 공개된 실증 매장 2곳에서 메뉴·영업시간·예약·AI 매장 매니저를 확인하세요.">
 <meta name="twitter:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta name="theme-color" content="#0E5B52">
 <meta name="color-scheme" content="only light">
@@ -41,8 +41,9 @@
 <meta name="apple-mobile-web-app-title" content="KAMF">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261212aw">
-<link rel="stylesheet" href="assets/place.css?v=20261212aw">
+<link rel="stylesheet" href="assets/vendor/leaflet.css?v=20261212ay">
+<link rel="stylesheet" href="assets/styles.css?v=20261212ay">
+<link rel="stylesheet" href="assets/place.css?v=20261212ay">
 <style>
 /* 전국 소상공인 DB 수치 라벨 — 모노 자간을 줄여 자릿수 가독성 확보 (2026-12-12) */
 #data .step-no{font-size:15px;letter-spacing:-.01em;font-weight:800;color:var(--teal-2,#0E5B52);font-variant-numeric:tabular-nums;display:block;margin-bottom:2px;}
@@ -56,9 +57,25 @@
       "@type": "WebSite",
       "@id": "https://kamf.aidodo.kr/#website",
       "url": "https://kamf.aidodo.kr/",
-      "name": "KAMF · AIDODO 매장 AI 디렉토리",
+      "name": "KAMF · 소상공인 매장 디렉터리",
       "inLanguage": ["ko", "en", "vi", "ja", "zh-Hant"],
       "publisher": {"@id": "https://kamf.aidodo.kr/#org"}
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://kamf.aidodo.kr/#directory",
+      "name": "KAMF 소상공인 매장 디렉터리",
+      "url": "https://kamf.aidodo.kr/",
+      "description": "전국 소상공인 상가(상권)정보 2,753,776곳(247개 업종, 2026-09-30 기준)을 매일 03:30부터 순차 수집 예정입니다. 2026-12-12 기준 수집 완료 0건, 공개된 실증 1호 매장은 2곳(익산 신동 서울식당, 나트랑 옌 스파)입니다. 기업·해외 바이어 DB는 https://aidodo.kr/directory/ 에서 봅니다.",
+      "isPartOf": {"@id": "https://kamf.aidodo.kr/#website"},
+      "mainEntity": {
+        "@type": "ItemList",
+        "numberOfItems": 2,
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "item": {"@id": "https://kamf.aidodo.kr/#store-seoul"}},
+          {"@type": "ListItem", "position": 2, "item": {"@id": "https://kamf.aidodo.kr/#store-yenspa"}}
+        ]
+      }
     },
     {
       "@type": "Organization",
@@ -84,7 +101,7 @@
       "@id": "https://kamf.aidodo.kr/#store-seoul",
       "name": "서울식당",
       "alternateName": "Seoul Sikdang",
-      "url": "https://kamf.aidodo.kr/",
+      "url": "https://kamf.aidodo.kr/#store-seoul",
       "servesCuisine": "한식·고기",
       "priceRange": "₩₩",
       "telephone": "+82-507-1340-2450",
@@ -95,6 +112,7 @@
         "streetAddress": "동서로33길 76 (신동 811-1)",
         "addressCountry": "KR"
       },
+      "geo": {"@type": "GeoCoordinates", "latitude": 35.9590134, "longitude": 126.9641655},
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -123,14 +141,27 @@
       "@type": "DaySpa",
       "@id": "https://kamf.aidodo.kr/#store-yenspa",
       "name": "Yen Spa Nha Trang",
+      "alternateName": "옌 스파 나트랑",
+      "url": "https://kamf.aidodo.kr/#store-yenspa",
+      "telephone": "+84-905-072-018",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Nha Trang",
-        "streetAddress": "Lộc Thọ",
+        "streetAddress": "132/23 Hùng Vương, Lộc Thọ",
+        "addressRegion": "Khánh Hòa",
         "addressCountry": "VN"
       },
-      "acceptsReservations": "https://kamf.aidodo.kr/#ai",
-      "description": "KAMF 실증 1호 매장(베트남, 나트랑). 아로마·핫스톤 마사지.",
+      "geo": {"@type": "GeoCoordinates", "latitude": 12.2343741, "longitude": 109.195319},
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          "opens": "10:00",
+          "closes": "22:00"
+        }
+      ],
+      "acceptsReservations": "True",
+      "description": "KAMF 실증 1호 매장(베트남, 나트랑). 아로마·핫스톤 마사지. 코스 가격과 예약 방법은 매장 확인 값입니다.",
       "isPartOf": {"@id": "https://kamf.aidodo.kr/#website"}
     }
   ]
@@ -148,8 +179,8 @@
   <header class="pl-hdr">
     <div class="pl-hdr-in">
       <a class="pl-brand" href="./" id="plBrand">
-        <span class="pl-logo" aria-hidden="true" data-pl="initial">서</span>
-        <span class="pl-brand-t"><b data-pl="name">서울식당</b><em>KAMF Place</em></span>
+        <span class="pl-logo" aria-hidden="true" data-pl="initial">K</span>
+        <span class="pl-brand-t"><b data-pl="name">KAMF</b><em id="plBrandSub">AIDODO · 소상공인 매장 디렉터리</em></span>
       </a>
       <div class="pl-hdr-r">
         <div class="lang" role="group" aria-label="Language / 언어" data-i18n-aria="ariaLang">
@@ -177,13 +208,16 @@
     </div>
   </header>
   <main id="guestMain">
-    <div class="pl" id="place"></div>
+    <div class="pl" id="dirFront"></div>
+    <div class="pl" id="place" hidden></div>
     <noscript>
       <div class="container" style="padding:24px 20px 48px">
-        <h1 style="font-size:26px;margin:0 0 10px">서울식당</h1>
-        <p style="margin:0 0 6px">전북특별자치도 익산시 동서로33길 76 (신동 811-1) · 0507-1340-2450</p>
-        <p style="margin:0 0 6px">영업 월~토 10:30–22:00 · 브레이크 14:00–17:00 · 라스트오더 21:20 · 매주 일요일 휴무</p>
-        <p style="margin:0">삼겹살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원 · 1층 실내 · 2층 야외 루프탑</p>
+        <h1 style="font-size:26px;margin:0 0 10px">KAMF · 소상공인 매장 디렉터리</h1>
+        <p style="margin:0 0 6px">전국 소상공인 상가(상권)정보 2,753,776곳 · 247개 업종(2026-09-30 기준). 매일 03:30부터 순차 수집 예정이며, 현재 수집 완료는 0건입니다.</p>
+        <p style="margin:0 0 6px"><b>공개된 실증 1호 매장 2곳</b></p>
+        <p style="margin:0 0 6px">서울식당 — 전북특별자치도 익산시 동서로33길 76 (신동 811-1) · 0507-1340-2450 · 월~토 10:30–22:00(브레이크 14:00–17:00) · 일요일 휴무 · 삼겹살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원</p>
+        <p style="margin:0 0 6px">Yen Spa Nha Trang — 132/23 Hùng Vương, Lộc Thọ, Nha Trang · +84 905 072 018 · 매일 10:00–22:00 · 아로마 60분 250,000₫ · 아로마 90분 370,000₫ · 핫스톤 90분 400,000₫</p>
+        <p style="margin:0">기업·해외 바이어 DB는 <a href="https://aidodo.kr/directory/">aidodo.kr/directory/</a> 에서 봅니다. 매장 관리는 사장님 로그인 후입니다.</p>
       </div>
     </noscript>
   </main>
@@ -279,7 +313,7 @@
     </button>
     <button type="button" class="dw-item" data-view="dir">
       <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
-      <span class="dw-txt"><b data-i18n="viewDir">매장 디렉토리</b><em data-i18n="viewDirSub">15곳 · 동의 1클릭</em></span>
+      <span class="dw-txt"><b data-i18n="viewDir">매장 디렉토리 (동의 데모)</b><em data-i18n="viewDirSub">샘플 15곳 · 동의 1클릭</em></span>
     </button>
     <button type="button" class="dw-item" data-view="verified">
       <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></span>
@@ -292,7 +326,7 @@
   </nav>
   <div class="dw-foot">
     <p class="dw-kicker" data-i18n="drawerQuick">바로가기</p>
-    <button type="button" class="dw-link" id="owGuestLink"><span data-i18n="drawerGuest">고객 화면 보기</span><span aria-hidden="true">→</span></button>
+    <button type="button" class="dw-link" id="owGuestLink"><span data-i18n="drawerGuest">공개 화면 · 매장 디렉터리</span><span aria-hidden="true">→</span></button>
     <button type="button" class="dw-link" id="owAiReadLink"><span data-i18n="drawerAiRead">AI가 읽는 정보</span><span aria-hidden="true">→</span></button>
     <button type="button" class="dw-link" data-view="about" data-scroll="aifirst">
       <span data-i18n="drawerAiFirst">AI가 먼저 찾는 가게</span><span aria-hidden="true">→</span>
@@ -810,7 +844,7 @@
       <article class="step rv">
         <p class="step-no" data-i18n="dt3n">17개 시·도</p>
         <h3 data-i18n="dt3t">시·도 단위 순차 적재</h3>
-        <p data-i18n="dt3p">2026년 12월부터 매일 한 개 시·도씩 적재·정제합니다. 지금 화면의 매장은 파일럿 매장이고, 전국 DB는 구축이 진행 중입니다.</p>
+        <p data-i18n="dt3p">2026년 12월부터 매일 03:30에 순차 수집이 예정되어 있습니다. 2026-12-12 기준 수집 완료 0건이며, 지금 화면의 매장은 파일럿 매장입니다. 수집 전 매장을 미리 세워 두지 않습니다.</p>
       </article>
       <article class="step rv">
         <p class="step-no" data-i18n="dt4n">1,511 + 1,007</p>
@@ -1065,7 +1099,7 @@
       </div>
       <nav class="foot-links" aria-label="푸터 링크" data-i18n-aria="ariaFootNav">
         <button type="button" class="foot-link" data-view="ai" data-i18n="viewAi">매장 AI</button>
-        <button type="button" class="foot-link" data-view="dir" data-i18n="viewDir">매장 디렉토리</button>
+        <button type="button" class="foot-link" data-pdirback data-i18n="footFind">매장 찾기</button>
         <button type="button" class="foot-link" data-view="verified" data-i18n="viewVer">Verified 검증</button>
         <button type="button" class="foot-link" data-view="about" data-i18n="viewAbout">소개·도입</button>
         <button type="button" class="foot-link" data-view="about" data-scroll="apply" data-i18n="drawerApply">도입 신청</button>
@@ -1204,8 +1238,9 @@
   </div>
 </div>
 
-<script src="assets/i18n.js?v=20261212aw"></script>
-<script src="assets/qrcode.min.js?v=20261212aw"></script>
-<script src="assets/app.js?v=20261212aw"></script>
+<script src="assets/i18n.js?v=20261212ay"></script>
+<script src="assets/vendor/leaflet.js?v=20261212ay"></script>
+<script src="assets/qrcode.min.js?v=20261212ay"></script>
+<script src="assets/app.js?v=20261212ay"></script>
 </body>
 </html>

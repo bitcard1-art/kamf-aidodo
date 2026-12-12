@@ -802,8 +802,7 @@
     renderPanel(activePanel);
     renderPreview();
     syncConsentedStates();
-    renderPlace(true);
-    renderPlaceDrawer();
+    renderGuest();
     if (mode === 'owner') {
       renderOwnerBanner();
       if (activeView === 'owner') renderOwnerHome();
@@ -2036,6 +2035,14 @@
      ============================================================ */
   const PLACE_DATA = {
     seoul: {
+      type: 'restaurant',
+      tz: 'Asia/Seoul',
+      lat: 35.9590134,
+      lng: 126.9641655,
+      zoom: 16,
+      country: 'kr',
+      tags: ['korean'],
+      market: ['KR · 익산', 'KR · Iksan', 'KR · Iksan', 'KR · 益山', 'KR · 益山'],
       name: ['서울식당', 'Seoul Sikdang', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
       initial: ['서', 'S', 'S', 'ソ', '首'],
       kind: ['한식 · 고기', 'Korean · BBQ', 'Hàn Quốc · thịt nướng', '韓国・焼肉', '韓式 · 烤肉'],
@@ -2058,18 +2065,102 @@
       addrShort: ['익산 신동', 'Sin-dong, Iksan', 'Sin-dong, Iksan', '益山 新洞', '益山 新洞'],
       map: 'https://maps.google.com/?cid=7983640968865421234',
       hours: { open: '10:30', close: '22:00', breakStart: '14:00', breakEnd: '17:00', last: '21:20', closedDow: [0] },
+      tzLabel: ['한국 시간(KST)', 'Korea time (KST)', 'giờ Hàn Quốc (KST)', '韓国時間（KST）', '韓國時間（KST）'],
       floors: [
         { t: ['1층', '1F', 'Tầng 1', '1階', '1 樓'], d: ['실내 홀', 'Indoor hall', 'Sảnh trong nhà', '店内ホール', '室內座位區'] },
         { t: ['2층', '2F', 'Tầng 2', '2階', '2 樓'], d: ['야외 루프탑', 'Outdoor rooftop', 'Sân thượng ngoài trời', '屋上テラス', '戶外露台'] }
       ],
       parking: ['매장 문의 (0507-1340-2450)', 'Ask the store · 0507-1340-2450', 'Hỏi quán · 0507-1340-2450', '店舗へお問い合わせ · 0507-1340-2450', '請洽店家 · 0507-1340-2450'],
       group: ['단체 8명까지', 'Groups up to 8', 'Nhóm tới 8 người', '団体8名まで', '團體 8 位以內'],
-      menu: [
-        { n: ['삼겹살', 'Samgyeopsal', 'Ba chỉ nướng', 'サムギョプサル', '五花肉'], p: 13000, d: ['돼지고기 구이', 'Grilled pork belly', 'Thịt ba chỉ nướng', '豚バラ焼き', '烤五花肉'] },
-        { n: ['제육볶음', 'Jeyuk bokkeum', 'Jeyuk bokkeum', 'ジェユクポックム', '辣炒豬肉'], p: 12000, d: ['돼지고기 볶음', 'Stir-fried pork', 'Thịt heo xào', '豚肉炒め', '炒豬肉'] },
-        { n: ['김치찌개', 'Kimchi jjigae', 'Kimchi jjigae', 'キムチチゲ', '泡菜鍋'], p: 10000, d: ['김치로 끓인 찌개', 'Kimchi stew', 'Canh kimchi', 'キムチ鍋', '泡菜鍋'] }
+      groupNum: 8,
+      menuTitle: ['메뉴와 가격', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格'],
+      menuSideTitle: ['기본 구성 · 이용 안내', 'What comes with it', 'Kèm theo và lưu ý', '基本構成・ご案内', '基本附餐與說明'],
+      comesLabel: ['기본 구성', 'Comes with', 'Kèm theo', '基本構成', '基本附餐'],
+      comesWith: ['계란후라이 · 밥반찬 · 김치찌개', 'Fried egg · side dishes · kimchi jjigae', 'Trứng chiên · banchan · kimchi jjigae', '目玉焼き・おかず・キムチチゲ', '荷包蛋 · 小菜 · 泡菜鍋'],
+      features: [
+        ['단체 8명', 'groups of 8', 'nhóm 8 người', '団体8名', '團體 8 位'],
+        ['5개국어 AI', '5-language AI', 'AI 5 ngôn ngữ', '5言語AI', '5 語言 AI'],
+        ['1·2층', 'two floors', '2 tầng', '1・2階', '1、2 樓']
       ],
-      comesWith: ['계란후라이 · 밑반찬 · 김치찌개', 'Fried egg · side dishes · kimchi jjigae', 'Trứng chiên · banchan · kimchi jjigae', '目玉焼き・おかず・キムチチゲ', '荷包蛋 · 小菜 · 泡菜鍋']
+      gallery: [
+        ['외관', 'Storefront', 'Mặt tiền', '外観', '外觀'],
+        ['1층 실내 홀', 'Indoor hall 1F', 'Sảnh tầng 1', '1階店内ホール', '1 樓室內座位'],
+        ['2층 야외 루프탑', 'Rooftop 2F', 'Sân thượng tầng 2', '2階屋上テラス', '2 樓戶外露台']
+      ],
+      menu: [
+        { n: ['삼겹살', 'Samgyeopsal', 'Ba chỉ nướng', 'サムギョプサル', '五花肉'], p: 13000, cur: 'KRW', d: ['돼지고기 구이', 'Grilled pork belly', 'Thịt ba chỉ nướng', '豚バラ焼き', '烤五花肉'] },
+        { n: ['제육볶음', 'Jeyuk bokkeum', 'Jeyuk bokkeum', 'ジェユクポックム', '辣炒豬肉'], p: 12000, cur: 'KRW', d: ['돼지고기 볶음', 'Stir-fried pork', 'Thịt heo xào', '豚肉炒め', '炒豬肉'] },
+        { n: ['김치찌개', 'Kimchi jjigae', 'Kimchi jjigae', 'キムチチゲ', '泡菜鍋'], p: 10000, cur: 'KRW', d: ['김치로 끓인 찌개', 'Kimchi stew', 'Canh kimchi', 'キムチ鍋', '泡菜鍋'] }
+      ]
+    },
+    yenspa: {
+      type: 'spa',
+      tz: 'Asia/Ho_Chi_Minh',
+      lat: 12.2343741,
+      lng: 109.195319,
+      zoom: 16,
+      country: 'vn',
+      tags: ['spa'],
+      market: ['VN · 나트랑', 'VN · Nha Trang', 'VN · Nha Trang', 'VN · ニャチャン', 'VN · 芽莊'],
+      name: ['옌 스파 Nha Trang', 'Yen Spa Nha Trang', 'Yen Spa Nha Trang', 'イエン・スパ ニャチャン', 'Yen Spa 芽莊'],
+      initial: ['옌', 'Y', 'Y', 'イ', 'Y'],
+      kind: ['아로마 · 핫스톤 마사지', 'Aroma · hot stone massage', 'Aroma · đá nóng', 'アロマ・ホットストーン', '香氛 · 熱石按摩'],
+      area: ['베트남 나트랑 Lộc Thọ', 'Lộc Thọ, Nha Trang', 'Lộc Thọ, Nha Trang', 'ベトナム ニャチャン ロック・トー', '越南 芽莊 祿壽'],
+      tag: [
+        '나트랑 Lộc Thọ의 마사지샵 · 아로마 · 핫스톤 · 입장 설문',
+        'Massage shop in Lộc Thọ, Nha Trang · aroma, hot stone, intake survey',
+        'Tiệm massage ở Lộc Thọ, Nha Trang · aroma, đá nóng, khảo sát đầu vào',
+        'ニャチャン・ロック・トーのマッサージ店 · アロマ・ホットストーン・入店アンケート',
+        '芽莊祿壽的按摩店 · 香氛 · 熱石 · 入店問卷'
+      ],
+      phone: '+84 905 072 018',
+      addr: [
+        '132/23 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa',
+        '132/23 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa',
+        '132/23 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa',
+        '132/23 フン・ヴオン通り ロック・トー, ニャチャン, カイン・ホア',
+        '132/23 Hùng Vương, 祿壽, 芽莊, 慶和'
+      ],
+      addrShort: ['나트랑 Lộc Thọ', 'Lộc Thọ, Nha Trang', 'Lộc Thọ, Nha Trang', 'ニャチャン ロック・トー', '芽莊 祿壽'],
+      map: 'https://www.google.com/maps/search/?api=1&query=132%2F23%20Hung%20Vuong%20Loc%20Tho%20Nha%20Trang',
+      hours: { open: '10:00', close: '22:00', closedDow: [] },
+      tzLabel: ['베트남 시간(ICT)', 'Vietnam time (ICT)', 'giờ Việt Nam (ICT)', 'ベトナム時間（ICT）', '越南時間（ICT）'],
+      booking: ['카카오톡 yenspa123 · 전화 · 현장 QR 체크인', 'KakaoTalk yenspa123 · phone · QR check-in at the door', 'KakaoTalk yenspa123 · điện thoại · check-in QR tại quán', 'カカオトーク yenspa123 · 電話 · 店内QRチェックイン', 'KakaoTalk yenspa123 · 電話 · 現場 QR 打卡'],
+      process: [
+        '입장 시 집중 부위·강도 설문 → 마사지 → 요거트와 유입 경로·품질 체크',
+        'Focus-and-pressure survey on arrival → massage → yogurt and the source-and-quality check',
+        'Khảo sát vùng tập trung và lực khi vào → massage → sữa chua và ghi nguồn khách, chất lượng',
+        '入店時に重点部位・強さのアンケート → マッサージ → ヨーグルトと流入経路・品質チェック',
+        '入店填寫重點部位與力道 → 按摩 → 優格與來源、品質勾選'
+      ],
+      langs: ['Tiếng Việt · English · 한국어', 'Vietnamese · English · Korean', 'Tiếng Việt · English · 한국어', 'ベトナム語 · 英語 · 韓国語', '越南語 · 英語 · 韓語'],
+      menuTitle: ['코스와 가격', 'Courses and prices', 'Gói và giá', 'コースと価格', '課程與價格'],
+      menuSideTitle: ['이용 안내', 'How it works', 'Thông tin sử dụng', 'ご利用案内', '使用說明'],
+      comesLabel: ['진행 방식', 'How it runs', 'Cách làm', '流れ', '流程'],
+      comesWith: [
+        '입장 시 집중 부위·강도 설문 → 마사지 → 요거트와 유입 경로·품질 체크',
+        'Focus-and-pressure survey on arrival → massage → yogurt and the source-and-quality check',
+        'Khảo sát vùng tập trung và lực khi vào → massage → sữa chua và ghi nguồn khách, chất lượng',
+        '入店時に重点部位・強さのアンケート → マッサージ → ヨーグルトと流入経路・品質チェック',
+        '入店填寫重點部位與力道 → 按摩 → 優格與來源、品質勾選'
+      ],
+      features: [
+        ['아로마·핫스톤', 'aroma · hot stone', 'aroma · đá nóng', 'アロマ・ホットストーン', '香氛 · 熱石'],
+        ['3개국어 응대', '3 languages', '3 ngôn ngữ', '3言語対応', '3 種語言'],
+        ['입장 설문', 'intake survey', 'khảo sát đầu vào', '入店アンケート', '入店問卷']
+      ],
+      gallery: [
+        ['외관', 'Storefront', 'Mặt tiền', '外観', '外觀'],
+        ['실내', 'Inside', 'Bên trong', '店内', '室內'],
+        ['입구 QR 체크인', 'QR check-in at the door', 'Check-in QR tại cửa', '入口QRチェックイン', '門口 QR 打卡']
+      ],
+      menu: [
+        { n: ['아로마 60분', 'Aroma 60 min', 'Aroma 60 phút', 'アロマ60分', '香氛 60 分'], p: 250000, cur: 'VND', d: ['아로마 오일', 'Aroma oil', 'Tinh dầu', 'アロマオイル', '香氛精油'] },
+        { n: ['아로마 90분', 'Aroma 90 min', 'Aroma 90 phút', 'アロマ90分', '香氛 90 分'], p: 370000, cur: 'VND', d: ['아로마 오일', 'Aroma oil', 'Tinh dầu', 'アロマオイル', '香氛精油'] },
+        { n: ['아로마 120분', 'Aroma 120 min', 'Aroma 120 phút', 'アロマ120分', '香氛 120 分'], p: 480000, cur: 'VND', d: ['아로마 오일', 'Aroma oil', 'Tinh dầu', 'アロマオイル', '香氛精油'] },
+        { n: ['핫스톤 60분', 'Hot stone 60 min', 'Đá nóng 60 phút', 'ホットストーン60分', '熱石 60 分'], p: 270000, cur: 'VND', d: ['핫스톤', 'Hot stone', 'Đá nóng', 'ホットストーン', '熱石'] },
+        { n: ['핫스톤 90분', 'Hot stone 90 min', 'Đá nóng 90 phút', 'ホットストーン90分', '熱石 90 分'], p: 400000, cur: 'VND', d: ['핫스톤', 'Hot stone', 'Đá nóng', 'ホットストーン', '熱石'] }
+      ]
     }
   };
 
@@ -2101,6 +2192,13 @@
   ];
 
   let plTab = 'home';
+  let plStore = 'seoul';
+  let plView = 'dir';
+  let dirQuery = '';
+  let dirFilter = 'all';
+  let dirChip = '';
+  let dirSit = '';
+  let dirDebounce = null;
   let plOverride = null;
   let plChats = { home: [], reserve: [] };
   let plAiReadTab = 'json';
@@ -2123,10 +2221,10 @@
     const p = String(s || '0:0').split(':');
     return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
   }
-  function kstNow() {
+  function nowInTz(tz) {
     let parts;
     try {
-      parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz || 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
     } catch (e) {
       parts = new Intl.DateTimeFormat('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
     }
@@ -2137,15 +2235,19 @@
     const m = parseInt(get('minute'), 10) || 0;
     return { dow: typeof dow === 'number' ? dow : 0, h: h, m: m, min: h * 60 + m, hhmm: (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m) };
   }
+  function kstNow() { return nowInTz('Asia/Seoul'); }
+  function storeNow() { return nowInTz(PLACE_DATA[plStore] ? PLACE_DATA[plStore].tz : 'Asia/Seoul'); }
 
-  function plData() {
-    const b = PLACE_DATA.seoul;
-    const o = plOverride || {};
+  function plDataFor(key) {
+    const k = PLACE_DATA[key] ? key : 'seoul';
+    const b = PLACE_DATA[k];
+    const o = (k === 'seoul' && plOverride) ? plOverride : {};
     const hours = Object.assign({}, b.hours, o.hours || {});
     if (o.closedDow !== undefined) hours.closedDow = o.closedDow;
     const addrText = o.addrText ? [o.addrText, o.addrText, o.addrText, o.addrText, o.addrText] : b.addr;
     const phone = o.phone || b.phone;
     return Object.assign({}, b, {
+      id: k,
       phone: phone,
       phoneHref: 'tel:' + phone.replace(/[^0-9+]/g, ''),
       addr: addrText,
@@ -2154,6 +2256,10 @@
         return Object.assign({}, m, { p: (o.prices && o.prices[i] != null) ? o.prices[i] : m.p });
       })
     });
+  }
+  function plData() { return plDataFor(plStore); }
+  function moneyText(m) {
+    return m && m.cur === 'VND' ? String(m.p).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '₫' : priceText(m ? m.p : 0);
   }
 
   function closedDaysText() {
@@ -2180,7 +2286,7 @@
   function plState() {
     const d = plData();
     const h = d.hours;
-    const n = kstNow();
+    const n = storeNow();
     const o = toMin(h.open), c = toMin(h.close), bs = toMin(h.breakStart), be = toMin(h.breakEnd);
     const closed = (h.closedDow || []).indexOf(n.dow) >= 0;
     if (closed) {
@@ -2197,7 +2303,7 @@
         detail: L5('오늘 ' + h.open + '에 엽니다', 'Opens today at ' + h.open, 'Hôm nay mở lúc ' + h.open, '本日 ' + h.open + ' 開店', '今日 ' + h.open + ' 開始營業')
       };
     }
-    if (n.min >= bs && n.min < be) {
+    if (h.breakStart && h.breakEnd && n.min >= bs && n.min < be) {
       return {
         kind: 'break', tone: 'soon', now: n,
         label: L5('브레이크타임', 'On break', 'Đang nghỉ', '休憩中', '休息時間'),
@@ -2214,7 +2320,9 @@
     return {
       kind: 'open', tone: 'on', now: n,
       label: L5('영업 중', 'Open now', 'Đang mở cửa', '営業中', '營業中'),
-      detail: L5('지금 영업 중 · ' + h.close + '까지 · 라스트오더 ' + h.last, 'Open now · until ' + h.close + ' · last order ' + h.last, 'Đang mở · đến ' + h.close + ' · nhận món cuối ' + h.last, '営業中 · ' + h.close + ' まで · ラストオーダー ' + h.last, '營業中 · 至 ' + h.close + ' · 最後點餐 ' + h.last)
+      detail: h.last
+        ? L5('지금 영업 중 · ' + h.close + '까지 · 라스트오더 ' + h.last, 'Open now · until ' + h.close + ' · last order ' + h.last, 'Đang mở · đến ' + h.close + ' · nhận món cuối ' + h.last, '営業中 · ' + h.close + ' まで · ラストオーダー ' + h.last, '營業中 · 至 ' + h.close + ' · 最後點餐 ' + h.last)
+        : L5('지금 영업 중 · ' + h.close + '까지', 'Open now · until ' + h.close, 'Đang mở · đến ' + h.close, '営業中 · ' + h.close + ' まで', '營業中 · 至 ' + h.close)
     };
   }
 
@@ -2261,18 +2369,14 @@
             '<button type="button" class="pl-shared-btn" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button>' +
           '</div>' +
         '</div>' +
-        plGallery() +
+        plGallery(d) +
       '</section>';
   }
 
-  function plGallery() {
-    const items = [
-      L5('외관', 'Storefront', 'Mặt tiền', '外観', '外觀'),
-      L5('1층 실내 홀', 'Indoor hall 1F', 'Sảnh tầng 1', '1階店内ホール', '1 樓室內座位'),
-      L5('2층 야외 루프탑', 'Rooftop 2F', 'Sân thượng tầng 2', '2階屋上テラス', '2 樓戶外露台')
-    ];
+  function plGallery(d) {
+    const items = (d && d.gallery) ? d.gallery : [];
     return '<div class="pl-gallery">' + items.map(function (t) {
-      return '<div class="pl-ph">' + PL_ICON.cam + '<b>' + t + '</b><em>' + L5('사진 준비 중', 'photo coming', 'đang chuẩn bị ảnh', '写真準備中', '照片準備中') + '</em></div>';
+      return '<div class="pl-ph">' + PL_ICON.cam + '<b>' + T(t) + '</b><em>' + L5('사진 준비 중', 'photo coming', 'đang chuẩn bị ảnh', '写真準備中', '照片準備中') + '</em></div>';
     }).join('') + '</div>' +
       '<p class="pl-galnote">' + L5('사장님이 실제 매장 사진을 등록하면 이 자리에 표시됩니다. 지금은 예시 이미지 대신 빈 자리로 둡니다.', 'Real photos appear here once the owner adds them. Until then these stay empty rather than using sample images.', 'Ảnh thật sẽ hiện ở đây khi chủ quán tải lên. Hiện tại để trống thay vì dùng ảnh mẫu.', 'オーナーが実際の写真を登録するとここに表示されます。現在はサンプル画像を使わず空欄にしています。', '老闆上傳實際照片後會顯示在這裡。目前先留白，不使用範例圖片。') + '</p>';
   }
@@ -2291,30 +2395,32 @@
 
   function plCardHours(d, st) {
     const h = d.hours;
+    const rows = [plKvRow(L5('영업', 'Hours', 'Giờ mở', '営業', '營業'), openDaysText() + ' ' + h.open + '–' + h.close)];
+    if (h.breakStart && h.breakEnd) rows.push(plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), h.breakStart + '–' + h.breakEnd));
+    if (h.last) rows.push(plKvRow(L5('라스트오더', 'Last order', 'Món cuối', 'ラストオーダー', '最後點餐'), h.last));
+    rows.push(plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()));
+    const tzNote = T(d.tzLabel) + L5(' 기준으로 지금 상태를 계산합니다. 지금 ', ' — status is calculated in that timezone. Now ', ' — trạng thái tính theo múi giờ đó. Hiện ', ' 基準で現在の状態を計算します。現在 ', ' 時區計算目前狀態，現在 ') + st.now.hhmm;
     return '<div class="pl-card">' +
       '<h3>' + PL_ICON.clock + L5('영업시간', 'Opening hours', 'Giờ mở cửa', '営業時間', '營業時間') + '</h3>' +
       '<div class="pl-statusrow" style="margin-top:10px"><span class="pl-stat ' + st.tone + '" data-pl-stat><i aria-hidden="true"></i>' + st.label + '</span><span class="pl-stat-detail" data-pl-statdetail>' + st.detail + '</span></div>' +
-      '<dl class="pl-kv">' +
-        plKvRow(L5('영업', 'Hours', 'Giờ mở', '営業', '營業'), openDaysText() + ' ' + h.open + '–' + h.close) +
-        plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), h.breakStart + '–' + h.breakEnd) +
-        plKvRow(L5('라스트오더', 'Last order', 'Món cuối', 'ラストオーダー', '最後點餐'), h.last) +
-        plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()) +
-      '</dl>' +
-      '<p class="pl-note" data-pl-clocknote>' + L5('한국 시간(KST) 기준으로 지금 상태를 계산합니다.', 'Status is calculated in Korea time (KST).', 'Trạng thái tính theo giờ Hàn Quốc (KST).', '韓国時間（KST）で現在の状態を計算します。', '依韓國時間（KST）計算目前狀態。') + ' ' + L5('지금 ', 'Now ', 'Bây giờ ', '現在 ', '現在 ') + st.now.hhmm + '</p>' +
+      '<dl class="pl-kv">' + rows.join('') + '</dl>' +
+      '<p class="pl-note" data-pl-clocknote>' + tzNote + '</p>' +
       '</div>';
   }
 
   function plCardStore(d) {
+    const rows = [
+      plKvRow(L5('주소', 'Address', 'Địa chỉ', '住所', '地址'), esc(T(d.addr))),
+      plKvRow(L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), '<a href="' + d.phoneHref + '">' + esc(d.phone) + '</a>'),
+      plKvRow(L5('예약', 'Bookings', 'Đặt bàn', '予約', '訂位'), d.booking ? T(d.booking) : L5('전화 예약', 'By phone', 'Qua điện thoại', '電話予約', '電話訂位') + ' · ' + esc(d.phone))
+    ];
+    if (d.floors && d.floors.length) rows.push(plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), d.floors.map(function (f) { return T(f.t) + ' ' + T(f.d); }).join(' · ')));
+    if (d.group) rows.push(plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)));
+    if (d.parking) rows.push(plKvRow(L5('주차', 'Parking', 'Đỗ xe', '駐車場', '停車'), esc(T(d.parking))));
+    if (d.langs) rows.push(plKvRow(L5('응대 언어', 'Languages', 'Ngôn ngữ', '対応言語', '服務語言'), esc(T(d.langs))));
     return '<div class="pl-card">' +
       '<h3>' + PL_ICON.store + L5('매장 정보', 'Store details', 'Thông tin quán', '店舗情報', '店家資訊') + '</h3>' +
-      '<dl class="pl-kv">' +
-        plKvRow(L5('주소', 'Address', 'Địa chỉ', '住所', '地址'), esc(T(d.addr))) +
-        plKvRow(L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), '<a href="' + d.phoneHref + '">' + esc(d.phone) + '</a>') +
-        plKvRow(L5('예약', 'Bookings', 'Đặt bàn', '予約', '訂位'), L5('전화 예약', 'By phone', 'Qua điện thoại', '電話予約', '電話訂位') + ' · ' + esc(d.phone)) +
-        plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), T(d.floors[0].t) + ' ' + T(d.floors[0].d) + ' · ' + T(d.floors[1].t) + ' ' + T(d.floors[1].d)) +
-        plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)) +
-        plKvRow(L5('주차', 'Parking', 'Đỗ xe', '駐車場', '停車'), esc(T(d.parking))) +
-      '</dl>' +
+      '<dl class="pl-kv">' + rows.join('') + '</dl>' +
       '<div class="pl-actions">' +
         '<a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화하기', 'Call', 'Gọi điện', '電話する', '打電話') + '</a>' +
         '<a class="pl-btn" href="' + d.map + '" target="_blank" rel="noopener">' + PL_ICON.map + L5('지도에서 보기', 'Open in Maps', 'Mở bản đồ', '地図で見る', '在地圖開啟') + '</a>' +
@@ -2322,7 +2428,14 @@
       '</div>';
   }
 
-  function plDuo() {
+  function plDuo(d) {
+    const spa = !!(d && d.type === 'spa');
+    const aiLd = spa
+      ? L5('JSON-LD(DaySpa) — 이름·주소·전화·영업시간·코스 가격', 'JSON-LD (DaySpa) — name, address, phone, hours, course prices', 'JSON-LD (DaySpa) — tên, địa chỉ, điện thoại, giờ, giá gói', 'JSON-LD（DaySpa）— 名称・住所・電話・営業時間・コース価格', 'JSON-LD（DaySpa）— 名稱、地址、電話、營業時間、課程價格')
+      : L5('JSON-LD(Restaurant) — 이름·주소·전화·영업시간·메뉴 가격', 'JSON-LD (Restaurant) — name, address, phone, hours, menu prices', 'JSON-LD (Restaurant) — tên, địa chỉ, điện thoại, giờ, giá món', 'JSON-LD（Restaurant）— 名称・住所・電話・営業時間・メニュー価格', 'JSON-LD（Restaurant）— 名稱、地址、電話、營業時間、菜單價格');
+    const aiMgr = spa
+      ? L5('AI 매장 매니저 — 영업시간 확인·코스 안내·예약 문의 응답', 'AI store manager — checks hours, suggests courses, takes booking questions', 'AI quản lý quán — kiểm tra giờ, gợi ý gói, nhận câu hỏi đặt chỗ', 'AI店舗マネージャー — 営業時間の確認・コース案内・予約の問い合わせ対応', 'AI 店家管理者 — 查營業時間、推薦課程、回應預約詢問')
+      : L5('AI 매장 매니저 — 영업시간 확인·메뉴 추천·예약 문의 응답', 'AI store manager — checks hours, suggests menu, takes booking questions', 'AI quản lý quán — kiểm tra giờ, gợi ý món, nhận câu hỏi đặt bàn', 'AI店舗マネージャー — 営業時間の確認・メニュー提案・予約の問い合わせ対応', 'AI 店家管理者 — 查營業時間、推薦菜單、回應訂位詢問');
     return '<div class="pl-duo">' +
       '<div class="pl-duo-col">' +
         '<p class="pl-duo-h">' + PL_ICON.people + L5('사람이 보는 것', 'What people see', 'Người xem gì', '人が見るもの', '人看到的') + '</p>' +
@@ -2337,9 +2450,9 @@
         '<p class="pl-duo-h">' + PL_ICON.ai + L5('AI 비서가 읽는 것', 'What AI assistants read', 'Trợ lý AI đọc gì', 'AI秘書が読むもの', 'AI 助理讀到的') + '</p>' +
         '<b>' + L5('같은 매장 정보를 구조화된 형태로', 'The same store facts, in a machine-readable form', 'Cùng thông tin, ở dạng máy đọc được', '同じ店舗情報を構造化した形で', '同一份店家資訊，結構化呈現') + '</b>' +
         '<ul>' +
-          '<li>' + L5('JSON-LD(Schema.org Restaurant) — 이름·주소·전화·영업시간·메뉴 가격', 'JSON-LD (Schema.org Restaurant) — name, address, phone, hours, menu prices', 'JSON-LD (Schema.org Restaurant) — tên, địa chỉ, điện thoại, giờ, giá', 'JSON-LD（Schema.org Restaurant）— 名称・住所・電話・営業時間・メニュー価格', 'JSON-LD（Schema.org Restaurant）— 名稱、地址、電話、營業時間、菜單價格') + '</li>' +
+          '<li>' + aiLd + '</li>' +
           '<li>' + L5('llms.txt — AI가 인용할 수 있는 매장 요약', 'llms.txt — a store summary AI can cite', 'llms.txt — bản tóm tắt để AI trích dẫn', 'llms.txt — AIが引用できる店舗要約', 'llms.txt — 可供 AI 引用的店家摘要') + '</li>' +
-          '<li>' + L5('AI 매장 매니저 — 영업시간 확인·메뉴 추천·예약 문의 응답', 'AI store manager — checks hours, suggests menu, takes booking questions', 'AI quản lý quán — kiểm tra giờ, gợi ý món, nhận câu hỏi đặt bàn', 'AI店舗マネージャー — 営業時間の確認・メニュー提案・予約の問い合わせ対応', 'AI 店家管理者 — 查營業時間、推薦菜單、回應訂位詢問') + '</li>' +
+          '<li>' + aiMgr + '</li>' +
         '</ul>' +
         '<div class="pl-actions"><button type="button" class="pl-btn" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button></div>' +
       '</div>' +
@@ -2373,7 +2486,9 @@
       '<div class="pl-stars" role="group" aria-label="' + L5('별점', 'Rating', 'Điểm', '評価', '評分') + '">' + stars +
         '<span class="pl-stars-t">' + (r ? '★ ' + r + ' / 5' : L5('별점을 골라 주세요', 'Choose a rating', 'Chọn điểm', '評価を選んでください', '請選擇評分')) + '</span></div>' +
       '<label class="pl-field" style="margin-top:10px">' + L5('한 줄 소감', 'One line in your words', 'Một dòng cảm nhận', 'ひとこと', '一句感想') +
-        '<textarea data-rvwnote maxlength="200" placeholder="' + L5('예: 고기 맛있고 루프탑 좋아요, 브레이크타임만 헷갈림', 'e.g. Great meat and a nice rooftop; only the break time was confusing', 'Ví dụ: Thịt ngon, sân thượng đẹp, chỉ nhầm giờ nghỉ', '例：肉がおいしく屋上もよかった、休憩時間だけ分かりにくい', '例：肉好吃、露台不錯，只是休息時間讓人混淆') + '">' + esc(plReview.note) + '</textarea>' +
+        '<textarea data-rvwnote maxlength="200" placeholder="' + (d && d.type === 'spa'
+          ? L5('예: 아로마 90분 시원했고, 입장 설문이 편했어요', 'e.g. The 90-minute aroma was relaxing and the intake survey helped', 'Ví dụ: Aroma 90 phút dễ chịu, phiếu khảo sát đầu vào tiện', '例：アロマ90分が気持ちよかった、入店アンケートも助かった', '例：香氛 90 分鐘很放鬆，入店問卷很有幫助')
+          : L5('예: 고기 맛있고 루프탑 좋아요, 브레이크타임만 헷갈림', 'e.g. Great meat and a nice rooftop; only the break time was confusing', 'Ví dụ: Thịt ngon, sân thượng đẹp, chỉ nhầm giờ nghỉ', '例：肉がおいしく屋上もよかった、休憩時間だけ分かりにくい', '例：肉好吃、露台不錯，只是休息時間讓人混淆')) + '">' + esc(plReview.note) + '</textarea>' +
       '</label>' +
       '<div class="pl-actions"><button type="button" class="pl-btn p" data-rvwdraft>' + PL_ICON.doc +
         L5('AI 초안 만들기', 'Draft it with AI', 'Tạo bản nháp bằng AI', 'AI下書きを作る', '用 AI 產出草稿') + '</button></div>' +
@@ -2401,6 +2516,15 @@
   }
 
   function plChipsHome() {
+    if (plData().type === 'spa') {
+      return [
+        ['hours', L5('지금 영업해요?', 'Are you open now?', 'Bây giờ có mở không?', '今営業していますか？', '現在有營業嗎？')],
+        ['menu', L5('코스·가격 알려줘', 'Courses and prices', 'Gói và giá', 'コースと価格', '課程與價格')],
+        ['reserve', L5('예약 되나요?', 'Can I book?', 'Có nhận đặt chỗ không?', '予約できますか？', '可以預約嗎？')],
+        ['location', L5('위치 알려줘', 'Where are you?', 'Quán ở đâu?', '場所を教えて', '位置在哪裡')],
+        ['process', L5('이용 절차', 'How it works', 'Quy trình', 'ご利用の流れ', '使用流程')]
+      ];
+    }
     return [
       ['hours', L5('지금 영업해요?', 'Are you open now?', 'Bây giờ có mở không?', '今営業していますか？', '現在有營業嗎？')],
       ['menu', L5('메뉴·가격 알려줘', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格')],
@@ -2410,6 +2534,14 @@
     ];
   }
   function plChipsReserve() {
+    if (plData().type === 'spa') {
+      return [
+        ['reserve', L5('아로마 90분 2명', 'Aroma 90 min for two', 'Aroma 90 phút cho 2 người', 'アロマ90分2名', '香氛 90 分鐘 2 位')],
+        ['process', L5('입장 설문 있어요?', 'Is there an intake survey?', 'Có khảo sát đầu vào không?', '入店アンケートはありますか？', '有入店問卷嗎？')],
+        ['hours', L5('매일 몇 시까지?', 'How late daily?', 'Hằng ngày đến mấy giờ?', '毎日何時まで？', '每天到幾點？')],
+        ['location', L5('위치 알려줘', 'Where are you?', 'Quán ở đâu?', '場所を教えて', '位置在哪裡')]
+      ];
+    }
     return [
       ['reserve', L5('6명 저녁 예약', 'Dinner for six', 'Bữa tối 6 người', '夜6名の予約', '6 位晚餐訂位')],
       ['reserve', L5('단체 되나요?', 'Group booking?', 'Đặt nhóm được không?', '団体は可能ですか？', '可以訂團體嗎？')],
@@ -2421,7 +2553,7 @@
   function plPanelHome(d, st) {
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' + plCardHours(d, st) + plCardStore(d) + '</div>' +
-      '<div class="pl-sec" style="margin-top:16px">' + plDuo() + '</div>' +
+      '<div class="pl-sec" style="margin-top:16px">' + plDuo(d) + '</div>' +
       '<section class="pl-sec" style="margin-top:18px">' + plReviewCard(d) + '</section>' +
       '<section class="pl-sec" style="margin-top:18px">' +
         '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 바로 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '直接問 AI 店家管理者') + '</h2><p>' + L5('5개국어', '5 languages', '5 ngôn ngữ', '5言語', '5 種語言') + '</p></div>' +
@@ -2432,68 +2564,84 @@
   }
 
   function plPanelMenu(d) {
+    const spa = d.type === 'spa';
+    const rows = [plKvRow(L5('영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'), hoursLine())];
+    if (d.hours.breakStart && d.hours.breakEnd) rows.push(plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), d.hours.breakStart + '–' + d.hours.breakEnd));
+    if (d.hours.last) rows.push(plKvRow(L5('라스트오더', 'Last order', 'Món cuối', 'ラストオーダー', '最後點餐'), d.hours.last));
+    rows.push(plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()));
+    if (d.comesWith) rows.push(plKvRow(d.comesLabel ? T(d.comesLabel) : L5('기본 구성', 'Comes with', 'Kèm theo', '基本構成', '基本附餐'), esc(T(d.comesWith))));
+    if (d.booking) rows.push(plKvRow(L5('예약', 'Bookings', 'Đặt chỗ', '予約', '預約'), esc(T(d.booking))));
+    if (d.group) rows.push(plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)));
+    if (d.langs) rows.push(plKvRow(L5('응대 언어', 'Languages', 'Ngôn ngữ', '対応言語', '服務語言'), esc(T(d.langs))));
+    const foot = spa
+      ? L5('이 코스와 가격은 매장에서 확인한 값입니다(2026-12 기준). 페이지의 JSON-LD(DaySpa)에는 이름·주소·전화·영업시간을 담았고, 코스 가격은 매장 확인 후 구조화 데이터에 추가합니다.', 'These courses and prices are as confirmed by the store (as of Dec 2026). The page’s JSON-LD (DaySpa) carries the name, address, phone and hours; course prices are added to the structured data after the store confirms them.', 'Các gói và giá này theo xác nhận của quán (12/2026). JSON-LD (DaySpa) của trang có tên, địa chỉ, điện thoại, giờ; giá gói sẽ thêm vào dữ liệu cấu trúc sau khi quán xác nhận.', 'このコースと価格は店舗確認済みの値です（2026年12月時点）。ページのJSON-LD（DaySpa）には名称・住所・電話・営業時間を入れ、コース価格は店舗確認後に構造化データへ追加します。', '這些課程與價格為店家確認值（2026 年 12 月）。頁面的 JSON-LD（DaySpa）包含名稱、地址、電話與營業時間；課程價格待店家確認後再加入結構化資料。')
+      : L5('이 메뉴와 가격은 페이지 안의 JSON-LD(hasMenu)에도 같은 값으로 들어 있어, AI 비서가 메뉴를 물어볼 때 같은 숫자로 답합니다.', 'These menu items and prices are also in the page’s JSON-LD (hasMenu), so an AI assistant answers with the same figures.', 'Thực đơn và giá này cũng nằm trong JSON-LD (hasMenu) của trang, nên trợ lý AI trả lời cùng con số.', 'このメニューと価格はページ内のJSON-LD（hasMenu）にも同じ値で入っており、AI秘書も同じ数字で答えます。', '這些菜單與價格也以相同數值寫在頁面的 JSON-LD（hasMenu）中，AI 助理會用同樣的數字回答。');
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' +
         '<div class="pl-card">' +
-          '<h3>' + PL_ICON.store + L5('메뉴와 가격', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格') + '</h3>' +
+          '<h3>' + PL_ICON.store + T(d.menuTitle) + '</h3>' +
           '<div class="pl-menu-list">' + d.menu.map(function (m) {
-            return '<div class="pl-mi"><div class="pl-mi-b"><b>' + T(m.n) + '</b><span>' + T(m.d) + '</span></div><span class="pl-mi-p">' + priceText(m.p) + '</span></div>';
+            return '<div class="pl-mi"><div class="pl-mi-b"><b>' + T(m.n) + '</b><span>' + T(m.d) + '</span></div><span class="pl-mi-p">' + moneyText(m) + '</span></div>';
           }).join('') + '</div>' +
-          '<p class="pl-note">' + L5('가격은 매장에서 확인한 값입니다(2026-12 기준). 여기에 없는 메뉴는 매장 확인 후 추가합니다.', 'Prices are as confirmed by the store (as of Dec 2026). Other dishes are added once the store confirms them.', 'Giá theo xác nhận của quán (12/2026). Món khác sẽ thêm sau khi quán xác nhận.', '価格は店舗確認済みの値です（2026年12月時点）。未掲載のメニューは確認後に追加します。', '價格為店家確認值（2026 年 12 月）。其他菜色待店家確認後補上。') + '</p>' +
+          '<p class="pl-note">' + L5('가격은 매장에서 확인한 값입니다(2026-12 기준). 여기에 없는 항목은 매장 확인 후 추가합니다.', 'Prices are as confirmed by the store (as of Dec 2026). Other items are added once the store confirms them.', 'Giá theo xác nhận của quán (12/2026). Mục khác sẽ thêm sau khi quán xác nhận.', '価格は店舗確認済みの値です（2026年12月時点）。未掲載の項目は確認後に追加します。', '價格為店家確認值（2026 年 12 月）。其他項目待店家確認後補上。') + '</p>' +
         '</div>' +
         '<div class="pl-card">' +
-          '<h3>' + PL_ICON.doc + L5('기본 구성·이용 안내', 'What comes with it', 'Kèm theo và lưu ý', '基本構成・ご案内', '基本附餐與說明') + '</h3>' +
-          '<dl class="pl-kv">' +
-            plKvRow(L5('기본 구성', 'Comes with', 'Kèm theo', '基本構成', '基本附餐'), esc(T(d.comesWith))) +
-            plKvRow(L5('영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'), hoursLine()) +
-            plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), d.hours.breakStart + '–' + d.hours.breakEnd) +
-            plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()) +
-            plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)) +
-          '</dl>' +
+          '<h3>' + PL_ICON.doc + T(d.menuSideTitle) + '</h3>' +
+          '<dl class="pl-kv">' + rows.join('') + '</dl>' +
           '<div class="pl-actions">' +
             '<a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화하기', 'Call', 'Gọi điện', '電話する', '打電話') + '</a>' +
             '<button type="button" class="pl-btn" data-share>' + PL_ICON.share + L5('공유', 'Share', 'Chia sẻ', '共有', '分享') + '</button>' +
           '</div>' +
         '</div>' +
       '</div>' +
-      '<p class="pl-footnote">' + L5('이 메뉴와 가격은 페이지 안의 JSON-LD(hasMenu)에도 같은 값으로 들어 있어, AI 비서가 메뉴를 물어볼 때 같은 숫자로 답합니다.', 'These menu items and prices are also in the page’s JSON-LD (hasMenu), so an AI assistant answers with the same figures.', 'Thực đơn và giá này cũng nằm trong JSON-LD (hasMenu) của trang, nên trợ lý AI trả lời cùng con số.', 'このメニューと価格はページ内のJSON-LD（hasMenu）にも同じ値で入っており、AI秘書も同じ数字で答えます。', '這些菜單與價格也以相同數值寫在頁面的 JSON-LD（hasMenu）中，AI 助理會用同樣的數字回答。') + '</p>' +
+      '<p class="pl-footnote">' + foot + '</p>' +
     '</div>';
   }
 
   function plPanelReserve(d) {
-    const n = kstNow();
-    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-    const times = ['11:00', '12:00', '13:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+    const spa = d.type === 'spa';
+    const n = storeNow();
+    const off = spa ? 7 : 9;
+    const today = new Date(Date.now() + off * 3600 * 1000).toISOString().slice(0, 10);
+    const times = spa
+      ? ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00']
+      : ['11:00', '12:00', '13:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+    const rows = [plKvRow(L5('예약 방법', 'How to book', 'Cách đặt', '予約方法', '預約方式'), d.booking ? esc(T(d.booking)) : '<a href="' + d.phoneHref + '">' + L5('전화 ', 'Phone ', 'Điện thoại ', '電話 ', '電話 ') + esc(d.phone) + '</a>')];
+    rows.push(plKvRow(L5('영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'), openDaysText() + ' ' + d.hours.open + '–' + d.hours.close));
+    if (d.hours.breakStart && d.hours.breakEnd) rows.push(plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), d.hours.breakStart + '–' + d.hours.breakEnd));
+    rows.push(plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()));
+    if (d.group) rows.push(plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)));
+    if (d.floors && d.floors.length) rows.push(plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), d.floors.map(function (f) { return T(f.t) + ' ' + T(f.d); }).join(' · ')));
+    if (d.process) rows.push(plKvRow(L5('진행 방식', 'How it runs', 'Cách làm', '流れ', '流程'), esc(T(d.process))));
+    const note = spa
+      ? L5('예약은 카카오톡 yenspa123 또는 전화로 받습니다. 아래에서 인원·날짜·시간을 정하면 문의 내용을 정리해 드립니다.', 'Bookings come by KakaoTalk yenspa123 or phone. Set party, date and time below and we will put the request together.', 'Đặt chỗ qua KakaoTalk yenspa123 hoặc điện thoại. Chọn số người, ngày, giờ bên dưới để chúng tôi soạn nội dung hỏi.', '予約はカカオトーク yenspa123 または電話で承ります。下で人数・日付・時間を選ぶと問い合わせ内容をまとめます。', '預約由 KakaoTalk yenspa123 或電話受理。在下方選人數、日期、時間，我們會整理好詢問內容。')
+      : L5('예약은 매장에서 전화로 받습니다. 아래에서 인원·날짜·시간을 정하면 문의 내용을 정리해 드립니다.', 'The store takes bookings by phone. Set party, date and time below and we will put the request together for you.', 'Quán nhận đặt bàn qua điện thoại. Chọn số người, ngày, giờ bên dưới để chúng tôi soạn nội dung hỏi.', '予約は店舗が電話で承ります。下で人数・日付・時間を選ぶと問い合わせ内容をまとめます。', '訂位由店家以電話受理。在下方選人數、日期、時間，我們會整理好詢問內容。');
+    const memoPh = spa
+      ? L5('예: 아로마 90분 2명, 조용한 룸', 'e.g. aroma 90 min for two, a quiet room', 'Ví dụ: aroma 90 phút cho 2 người, phòng yên tĩnh', '例：アロマ90分2名、静かな部屋', '例：香氛 90 分鐘 2 位、安靜的房間')
+      : L5('예: 2층 루프탑 자리, 아이 2명', 'e.g. rooftop table, two children', 'Ví dụ: bàn sân thượng, 2 trẻ em', '例：屋上テラス席、子ども2名', '例：露台座位、2 位小孩');
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' +
         '<div class="pl-card">' +
-          '<h3>' + PL_ICON.cal + L5('예약 안내', 'Booking guide', 'Hướng dẫn đặt bàn', '予約のご案内', '訂位說明') + '</h3>' +
-          '<dl class="pl-kv">' +
-            plKvRow(L5('예약 방법', 'How to book', 'Cách đặt', '予約方法', '訂位方式'), '<a href="' + d.phoneHref + '">' + L5('전화 ', 'Phone ', 'Điện thoại ', '電話 ', '電話 ') + esc(d.phone) + '</a>') +
-            plKvRow(L5('영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'), openDaysText() + ' ' + d.hours.open + '–' + d.hours.close) +
-            plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), d.hours.breakStart + '–' + d.hours.breakEnd) +
-            plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()) +
-            plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)) +
-            plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), T(d.floors[0].t) + ' ' + T(d.floors[0].d) + ' · ' + T(d.floors[1].t) + ' ' + T(d.floors[1].d)) +
-          '</dl>' +
-          '<div class="pl-actions"><a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a></div>' +
-          '<p class="pl-note">' + L5('예약은 매장에서 전화로 받습니다. 아래에서 인원·날짜·시간을 정하면 문의 내용을 정리해 드립니다.', 'The store takes bookings by phone. Set party, date and time below and we will put the request together for you.', 'Quán nhận đặt bàn qua điện thoại. Chọn số người, ngày, giờ bên dưới để chúng tôi soạn nội dung hỏi.', '予約は店舗が電話で承ります。下で人数・日付・時間を選ぶと問い合わせ内容をまとめます。', '訂位由店家以電話受理。在下方選人數、日期、時間，我們會整理好詢問內容。') + '</p>' +
+          '<h3>' + PL_ICON.cal + L5('예약 안내', 'Booking guide', 'Hướng dẫn đặt chỗ', '予約のご案内', '預約說明') + '</h3>' +
+          '<dl class="pl-kv">' + rows.join('') + '</dl>' +
+          '<div class="pl-actions"><a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話預約') + '</a></div>' +
+          '<p class="pl-note">' + note + '</p>' +
         '</div>' +
         '<div class="pl-card">' +
-          '<h3>' + PL_ICON.send + L5('예약 문의 정리 (화면 예시)', 'Put a request together (sample)', 'Soạn nội dung hỏi (mẫu)', '予約問い合わせの整理（画面例）', '整理訂位詢問（畫面範例）') + '</h3>' +
+          '<h3>' + PL_ICON.send + L5('예약 문의 정리 (화면 예시)', 'Put a request together (sample)', 'Soạn nội dung hỏi (mẫu)', '予約問い合わせの整理（画面例）', '整理預約詢問（畫面範例）') + '</h3>' +
           '<p class="pl-sub">' + L5('입력한 내용은 전송·저장되지 않습니다. 정리된 문구를 복사해 전화로 말씀하시면 됩니다.', 'Nothing is sent or stored. Copy the summary and use it on the phone.', 'Không gửi hay lưu gì. Sao chép nội dung rồi dùng khi gọi điện.', '入力内容は送信・保存されません。まとめた文面をコピーして電話でお伝えください。', '輸入內容不會傳送或儲存。複製整理好的內容，打電話時使用即可。') + '</p>' +
           '<form id="plReqForm" class="pl-reqform" autocomplete="off">' +
             '<label class="pl-field">' + L5('인원', 'Party', 'Số người', '人数', '人數') +
-              '<select name="people">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (p) { return '<option value="' + p + '"' + (p === 6 ? ' selected' : '') + '>' + p + L5('명', '', ' người', '名', ' 位') + '</option>'; }).join('') + '<option value="9">9+</option></select>' +
+              '<select name="people">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (p) { return '<option value="' + p + '"' + (p === 2 ? ' selected' : '') + '>' + p + L5('명', '', ' người', '名', ' 位') + '</option>'; }).join('') + '<option value="9">9+</option></select>' +
             '</label>' +
             '<label class="pl-field">' + L5('날짜', 'Date', 'Ngày', '日付', '日期') +
               '<input type="date" name="date" value="' + today + '" min="' + today + '">' +
             '</label>' +
             '<label class="pl-field">' + L5('시간', 'Time', 'Giờ', '時間', '時間') +
-              '<select name="time">' + times.map(function (t) { return '<option value="' + t + '"' + (t === '19:00' ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+              '<select name="time">' + times.map(function (t) { return '<option value="' + t + '"' + (t === (spa ? '15:00' : '19:00') ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
             '</label>' +
             '<label class="pl-field wide">' + L5('요청 (선택)', 'Request (optional)', 'Yêu cầu (tuỳ chọn)', 'ご希望（任意）', '需求（選填）') +
-              '<textarea name="memo" maxlength="200" placeholder="' + L5('예: 2층 루프탑 자리, 아이 2명', 'e.g. rooftop table, two children', 'Ví dụ: bàn sân thượng, 2 trẻ em', '例：屋上テラス席、子ども2名', '例：露台座位、2 位小孩') + '"></textarea>' +
+              '<textarea name="memo" maxlength="200" placeholder="' + memoPh + '"></textarea>' +
             '</label>' +
             '<div class="pl-field wide" style="flex-direction:row;gap:8px">' +
               '<button class="pl-btn p" type="submit">' + L5('문의 내용 정리', 'Put it together', 'Soạn nội dung', '内容をまとめる', '整理內容') + '</button>' +
@@ -2504,7 +2652,7 @@
         '</div>' +
       '</div>' +
       '<section class="pl-sec" style="margin-top:16px">' +
-        '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '問 AI 店家管理者') + '</h2><p>' + (n.hhmm) + ' KST</p></div>' +
+        '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '問 AI 店家管理者') + '</h2><p>' + (n.hhmm) + ' ' + (spa ? 'ICT' : 'KST') + '</p></div>' +
         plChatHTML('reserve', plChipsReserve()) +
       '</section>' +
     '</div>';
@@ -2512,21 +2660,45 @@
 
   function plPanelInfo(d, st) {
     const h = d.hours;
+    const spa = d.type === 'spa';
     const dows = [1, 2, 3, 4, 5, 6, 0];
     const rows = dows.map(function (dw) {
       const closed = (h.closedDow || []).indexOf(dw) >= 0;
-      const today = kstNow().dow === dw;
-      return '<tr><th>' + dowName(dw) + '</th><td class="' + (today ? 'now' : '') + '">' + (closed ? L5('휴무', 'Closed', 'Nghỉ', '休み', '公休') : h.open + '–' + h.close + (dw === 0 && closed ? '' : ' · ' + L5('브레이크 ', 'break ', 'nghỉ ', '休憩 ', '休息 ') + h.breakStart + '–' + h.breakEnd)) + (today ? ' · ' + L5('오늘', 'today', 'hôm nay', '本日', '今天') : '') + '</td></tr>';
+      const today = storeNow().dow === dw;
+      const breakTxt = (h.breakStart && h.breakEnd) ? ' · ' + L5('브레이크 ', 'break ', 'nghỉ ', '休憩 ', '休息 ') + h.breakStart + '–' + h.breakEnd : '';
+      return '<tr><th>' + dowName(dw) + '</th><td class="' + (today ? 'now' : '') + '">' + (closed ? L5('휴무', 'Closed', 'Nghỉ', '休み', '公休') : h.open + '–' + h.close + breakTxt) + (today ? ' · ' + L5('오늘', 'today', 'hôm nay', '本日', '今天') : '') + '</td></tr>';
     }).join('');
+    const contactRows = [
+      plKvRow(L5('주소', 'Address', 'Địa chỉ', '住所', '地址'), esc(T(d.addr))),
+      plKvRow(L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), '<a href="' + d.phoneHref + '">' + esc(d.phone) + '</a>')
+    ];
+    if (d.booking) contactRows.push(plKvRow(L5('예약', 'Bookings', 'Đặt chỗ', '予約', '預約'), esc(T(d.booking))));
+    if (d.parking) contactRows.push(plKvRow(L5('주차', 'Parking', 'Đỗ xe', '駐車場', '停車'), esc(T(d.parking))));
+    const hoursNote = (h.last ? L5('라스트오더 ', 'Last order ', 'Món cuối ', 'ラストオーダー ', '最後點餐 ') + h.last + ' · ' : '') + T(d.tzLabel) + L5(' 기준', ' basis', ' cơ sở', ' 基準', ' 為準');
+    const floorsCard = (d.floors && d.floors.length)
+      ? '<div class="pl-card">' +
+          '<h3>' + PL_ICON.store + L5('층별 안내', 'Floors', 'Các tầng', 'フロア案内', '樓層說明') + '</h3>' +
+          '<div class="pl-floors">' + d.floors.map(function (f) {
+            return '<div class="pl-floor"><b>' + T(f.t) + '</b><span>' + T(f.d) + '</span></div>';
+          }).join('') + '</div>' +
+          '<p class="pl-note">' + L5('루프탑 자리는 예약할 때 함께 요청하실 수 있습니다.', 'Rooftop seats can be requested when you book.', 'Có thể yêu cầu chỗ sân thượng khi đặt bàn.', '屋上テラス席は予約時にご希望ください。', '露台座位可在訂位時一併提出。') + '</p>' +
+        '</div>'
+      : '';
+    const processCard = d.process
+      ? '<div class="pl-card">' +
+          '<h3>' + PL_ICON.cal + L5('이용 절차', 'How it works', 'Quy trình', 'ご利用の流れ', '使用流程') + '</h3>' +
+          '<p class="pl-sub">' + esc(T(d.process)) + '</p>' +
+          (d.langs ? '<p class="pl-note">' + L5('응대 언어 ', 'Languages ', 'Ngôn ngữ ', '対応言語 ', '服務語言 ') + esc(T(d.langs)) + '</p>' : '') +
+        '</div>'
+      : '';
+    const footWord = spa
+      ? L5('주소·전화·영업시간·코스', 'Address, phone, hours and courses', 'Địa chỉ, điện thoại, giờ và gói', '住所・電話・営業時間・コース', '地址、電話、營業時間與課程')
+      : L5('주소·전화·영업시간·메뉴', 'Address, phone, hours and menu', 'Địa chỉ, điện thoại, giờ và thực đơn', '住所・電話・営業時間・メニュー', '地址、電話、營業時間與菜單');
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' +
         '<div class="pl-card">' +
           '<h3>' + PL_ICON.pin + L5('주소·연락처', 'Address and contact', 'Địa chỉ và liên hệ', '住所・連絡先', '地址與聯絡') + '</h3>' +
-          '<dl class="pl-kv">' +
-            plKvRow(L5('주소', 'Address', 'Địa chỉ', '住所', '地址'), esc(T(d.addr))) +
-            plKvRow(L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), '<a href="' + d.phoneHref + '">' + esc(d.phone) + '</a>') +
-            plKvRow(L5('주차', 'Parking', 'Đỗ xe', '駐車場', '停車'), esc(T(d.parking))) +
-          '</dl>' +
+          '<dl class="pl-kv">' + contactRows.join('') + '</dl>' +
           '<div class="pl-actions">' +
             '<button type="button" class="pl-btn" data-copyaddr>' + PL_ICON.copy + L5('주소 복사', 'Copy address', 'Sao chép địa chỉ', '住所をコピー', '複製地址') + '</button>' +
             '<a class="pl-btn" href="' + d.map + '" target="_blank" rel="noopener">' + PL_ICON.map + 'Google Maps</a>' +
@@ -2535,22 +2707,17 @@
         '<div class="pl-card">' +
           '<h3>' + PL_ICON.clock + L5('요일별 영업시간', 'Hours by day', 'Giờ theo ngày', '曜日別営業時間', '每日營業時間') + '</h3>' +
           '<table class="pl-hours"><tbody>' + rows + '</tbody></table>' +
-          '<p class="pl-note">' + L5('라스트오더 ', 'Last order ', 'Món cuối ', 'ラストオーダー ', '最後點餐 ') + h.last + ' · ' + L5('한국 시간(KST) 기준', 'Korea time (KST)', 'giờ Hàn Quốc (KST)', '韓国時間（KST）基準', '韓國時間（KST）') + '</p>' +
+          '<p class="pl-note">' + hoursNote + '</p>' +
         '</div>' +
-        '<div class="pl-card">' +
-          '<h3>' + PL_ICON.store + L5('층별 안내', 'Floors', 'Các tầng', 'フロア案内', '樓層說明') + '</h3>' +
-          '<div class="pl-floors">' + d.floors.map(function (f) {
-            return '<div class="pl-floor"><b>' + T(f.t) + '</b><span>' + T(f.d) + '</span></div>';
-          }).join('') + '</div>' +
-          '<p class="pl-note">' + L5('루프탑 자리는 예약할 때 함께 요청하실 수 있습니다.', 'Rooftop seats can be requested when you book.', 'Có thể yêu cầu chỗ sân thượng khi đặt bàn.', '屋上テラス席は予約時にご希望ください。', '露台座位可在訂位時一併提出。') + '</p>' +
-        '</div>' +
+        floorsCard +
+        processCard +
         '<div class="pl-card ai">' +
           '<h3>' + PL_ICON.ai + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</h3>' +
           '<p class="pl-sub">' + L5('이 페이지의 매장 정보는 JSON-LD와 llms.txt로도 공개되어, 손님의 AI 비서가 같은 값을 읽습니다.', 'The store facts on this page are also published as JSON-LD and llms.txt, so guests’ AI assistants read the same values.', 'Thông tin trên trang cũng được công bố qua JSON-LD và llms.txt để trợ lý AI của khách đọc cùng giá trị.', 'このページの店舗情報はJSON-LDとllms.txtでも公開され、お客様のAI秘書が同じ値を読みます。', '本頁的店家資訊也以 JSON-LD 與 llms.txt 公開，客人的 AI 助理會讀到相同內容。') + '</p>' +
           '<div class="pl-actions"><button type="button" class="pl-btn p" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button></div>' +
         '</div>' +
       '</div>' +
-      '<p class="pl-footnote">' + L5('주소·전화·영업시간·메뉴는 매장에서 확인한 정보입니다. 예약·검증 기록 같은 화면 예시와 구분해 두었습니다.', 'Address, phone, hours and menu are confirmed by the store. Screen examples such as bookings or verification records are kept separate.', 'Địa chỉ, điện thoại, giờ và thực đơn do quán xác nhận. Các ví dụ trên màn hình như đặt bàn hay bản ghi xác minh được tách riêng.', '住所・電話・営業時間・メニューは店舗確認済みの情報です。予約や検証記録などの画面例とは区別しています。', '地址、電話、營業時間與菜單為店家確認的資訊，與訂位、驗證紀錄等畫面範例分開標示。') + '</p>' +
+      '<p class="pl-footnote">' + footWord + L5('는 매장에서 확인한 정보입니다. 예약·검증 기록 같은 화면 예시와 구분해 두었습니다.', ' are confirmed by the store. Screen examples such as bookings or verification records are kept separate.', ' do quán xác nhận. Các ví dụ trên màn hình như đặt bàn hay bản ghi xác minh được tách riêng.', 'は店舗確認済みの情報です。予約や検証記録などの画面例とは区別しています。', '為店家確認的資訊，與訂位、驗證紀錄等畫面範例分開標示。') + '</p>' +
     '</div>';
   }
 
@@ -2560,16 +2727,611 @@
     const d = plData();
     const st = plState();
     const panel = plTab === 'menu' ? plPanelMenu(d) : plTab === 'reserve' ? plPanelReserve(d) : plTab === 'info' ? plPanelInfo(d, st) : plPanelHome(d, st);
-    host.innerHTML = plHero(d, st) + plTabs() + panel;
+    host.innerHTML = plCrumb(d) + plHero(d, st) + plTabs() + panel;
     renderPlChats();
-    /* 헤더의 매장명·로그인 라벨 */
-    document.querySelectorAll('[data-pl="name"]').forEach(function (el) { el.textContent = T(d.name); });
-    document.querySelectorAll('[data-pl="initial"]').forEach(function (el) { el.textContent = T(d.initial); });
+    renderGuestChrome();
+    if (!keepScroll) { /* 탭 전환 시에도 스크롤 유지 */ }
+  }
+
+  /* ---------------- 공개 소상공인 매장 디렉터리 (첫 화면) ---------------- */
+  const DIR_ORDER = ['seoul', 'yenspa'];
+
+  function dirDaysText(b) {
+    const dows = (b.hours.closedDow || []);
+    if (!dows.length) return L5('매일', 'daily', 'hằng ngày', '毎日', '每日');
+    if (dows.length === 1 && dows[0] === 0) return L5('월~토', 'Mon–Sat', 'T2–T7', '月〜土', '週一至週六');
+    return L5('매일', 'daily', 'hằng ngày', '毎日', '每日');
+  }
+  function dirHours(key) {
+    const b = PLACE_DATA[key];
+    return dirDaysText(b) + ' ' + b.hours.open + '–' + b.hours.close;
+  }
+  function dirClosed(key) {
+    const b = PLACE_DATA[key];
+    const dows = b.hours.closedDow || [];
+    if (!dows.length) return L5('휴무일 없음', 'no closing day', 'không có ngày nghỉ', '定休日なし', '無公休');
+    if (dows.length === 1 && dows[0] === 0) return L5('일요일 휴무', 'closed Sundays', 'Chủ nhật nghỉ', '日曜定休', '週日公休');
+    return dows.map(function (d) { return dowName(d); }).join('·') + L5('요일 휴무', ' closed', ' nghỉ', ' 定休', ' 公休');
+  }
+
+  function dirCard(key, reason) {
+    const b = plDataFor(key);
+    const m0 = b.menu[0], m1 = b.menu[1];
+    const priceLine = T(m0.n) + ' ' + moneyText(m0) + (m1 ? ' · ' + T(m1.n) + ' ' + moneyText(m1) : '');
+    const facts = [
+      L5('영업 ', 'Hours ', 'Giờ ', '営業 ', '營業 ') + dirHours(key),
+      dirClosed(key),
+      priceLine
+    ];
+    return '<article class="df-card" data-store="' + key + '" data-country="' + b.country + '" data-tags="' + b.tags.join(' ') + '" data-name="' + esc(key + ' ' + T(b.name) + ' ' + T(b.area) + ' ' + T(b.kind)) + '">' +
+      '<div class="df-card-top"><span class="df-flag">' + (b.country === 'kr' ? '🇰🇷' : '🇻🇳') + ' ' + esc(T(b.market)) + '</span><span class="df-pilot">' + L5('실증 1호', 'Pilot #1', 'Thí điểm số 1', '実証1号', '實證 1 號') + '</span><span class="df-status" data-dstatus hidden></span></div>' +
+      '<h3 class="df-name">' + esc(T(b.name)) + '</h3>' +
+      '<p class="df-cat">' + esc(T(b.kind)) + ' · ' + esc(T(b.area)) + '</p>' +
+      (reason ? '<p class="df-match">' + PL_ICON.ai + '<span>' + esc(reason) + '</span></p>' : '') +
+      '<p class="df-desc">' + esc(T(b.tag)) + '</p>' +
+      '<ul class="df-facts">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
+      '<div class="df-acts">' +
+        '<button type="button" class="pl-btn p" data-pstore="' + key + '">' + L5('매장 페이지 열기', 'Open the store page', 'Mở trang quán', '店舗ページを開く', '開啟店家頁') + ' →</button>' +
+        '<button type="button" class="pl-btn" data-dfocus="' + key + '">' + PL_ICON.pin + L5('지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示') + '</button>' +
+        '<a class="pl-btn" href="' + b.phoneHref + '">' + PL_ICON.phone + esc(b.phone) + '</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function dirCountText(shown, total) {
+    return L5('등록 매장 ' + total + '곳 중 ' + shown + '곳', shown + ' of ' + total + ' published stores', shown + ' trên ' + total + ' quán đã đăng', '登録' + total + '店のうち' + shown + '店', '已登錄 ' + total + ' 家中的 ' + shown + ' 家');
+  }
+
+  function renderDirFront() {
+    const host = document.querySelector('#dirFront');
+    if (!host) return;
+    const total = DIR_ORDER.length;
+    const chips = [
+      ['open', L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中')],
+      ['group', L5('단체 가능', 'Groups OK', 'Nhận nhóm', '団体可', '可接團體')],
+      ['iksan', L5('익산', 'Iksan', 'Iksan', '益山', '益山')],
+      ['nhatrang', L5('나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊')]
+    ];
+    host.innerHTML = '' +
+      '<section class="pl-hero df-hero">' +
+        '<div class="pl-hero-in">' +
+          '<p class="pl-kicker">' +
+            '<span>' + L5('KAMF · 소상공인 매장 디렉터리', 'KAMF · small-business store directory', 'KAMF · danh bạ cửa hàng hộ kinh doanh', 'KAMF・小規模事業者の店舗ディレクトリ', 'KAMF · 小微商家店家目錄') + '</span>' +
+            '<span class="pl-dot" aria-hidden="true"></span>' +
+            '<span>' + L5('전국 17개 시·도 순차 수집', 'Collected province by province, 17 in all', 'Thu thập tuần tự 17 tỉnh thành', '全国17市・道を順次収集', '全國 17 個市·道依序收集') + '</span>' +
+          '</p>' +
+          '<h1 class="pl-h1">' + L5('지도 위에서, 소상공인 매장을 찾습니다', 'Find small businesses on the map', 'Tìm cửa hàng hộ kinh doanh trên bản đồ', '地図の上で、小規模事業者の店を探す', '在地圖上找小微商家') + '</h1>' +
+          '<p class="pl-tag">' + L5('키워드로 찾거나 “지금 영업 중인 고기집”처럼 문장으로 물어보세요. 매장 확인 정보(영업 상태·메뉴·단체·지역)와 대조해 지도에 타겟을 찍습니다. 지금 공개된 곳은 실증 1호 2곳이고, 전국 매장은 매일 03:30 수집 예정입니다(2026-12-12 기준 수집 0건).', 'Search by keyword, or ask in a sentence such as “a BBQ place open now”. It is checked against the store-confirmed details (opening status, menu, groups, area) and the match is pinned on the map. Two pilot stores are published now; nationwide collection is scheduled daily from 03:30 (0 collected as of 12 Dec 2026).', 'Tìm bằng từ khoá, hoặc hỏi bằng câu như “quán thịt nướng đang mở”. Hệ thống đối chiếu thông tin quán đã xác nhận (giờ, thực đơn, nhóm, khu vực) và ghim kết quả lên bản đồ. Hiện công bố 2 quán thí điểm; việc thu thập toàn quốc dự kiến 03:30 hằng ngày (0 tính đến 12/12/2026).', 'キーワードで探すか、「今営業中の焼肉店」のように文章で聞いてください。店舗確認情報（営業状態・メニュー・団体・地域）と照合し、地図にターゲットを打ちます。現在公開中は実証1号店2店で、全国の店舗は毎日03:30に収集予定です（2026-12-12時点の収集は0件）。', '可用關鍵字搜尋，或像「現在營業中的烤肉店」這樣用句子詢問。系統會與店家確認資料（營業狀態、菜單、團體、地區）比對，並在地圖上標出目標。目前公開 2 家實證 1 號店；全國店家預計每日 03:30 收集（截至 2026-12-12 已收集 0 家）。') + '</p>' +
+        '</div>' +
+      '</section>' +
+
+      '<section class="df-main" id="dfFind">' +
+        '<div class="df-searchwrap">' +
+          '<div class="df-searchbig">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
+            '<input id="dirSearch" type="search" value="' + esc(dirQuery) + '" placeholder="' + L5('매장명·지역·업종, 또는 “지금 영업 중인 고기집”', 'Store, area, category — or “a BBQ place open now”', 'Tên quán, khu vực, ngành — hoặc “quán thịt nướng đang mở”', '店名・地域・業種、または「今営業中の焼肉店」', '店名、地區、業別，或「現在營業中的烤肉店」') + '" aria-label="' + L5('매장 검색', 'Search stores', 'Tìm quán', '店舗検索', '搜尋店家') + '">' +
+            '<button type="button" class="df-aifind" data-daifind>' + PL_ICON.ai + L5('AI로 찾기', 'Ask AI', 'Hỏi AI', 'AIで探す', '用 AI 找') + '</button>' +
+          '</div>' +
+          '<div class="df-quickchips" role="group" aria-label="' + L5('빠른 조건', 'Quick filters', 'Bộ lọc nhanh', 'クイック条件', '快速條件') + '">' +
+            chips.map(function (c) {
+              return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="df-situ" role="group" aria-label="' + L5('누구랑 가나요?', 'Who are you going with?', 'Bạn đi cùng ai?', '誰と行きますか？', '和誰一起去？') + '">' +
+            '<span class="df-situ-k">' + L5('누구랑 가나요?', 'Who are you going with?', 'Bạn đi cùng ai?', '誰と行きますか？', '和誰一起去？') + '</span>' +
+            [['solo', L5('혼밥', 'eating alone', 'ăn một mình', '一人ごはん', '一個人吃')],
+             ['group', L5('8명 회식', 'group of 8', 'nhóm 8 người', '8名の会食', '8 人聚餐')],
+             ['foreign', L5('외국인 손님', 'foreign guests', 'khách nước ngoài', '外国人のお客様', '外國客人')],
+             ['parents', L5('부모님과', 'with parents', 'cùng bố mẹ', '親と一緒', '與父母同行')]].map(function (x) {
+              return '<button type="button" class="df-chip df-chip-sit" data-dsit="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="df-ainote" id="dfAiNote" hidden></div>' +
+        '</div>' +
+
+        '<div class="df-split">' +
+          '<div class="df-map-wrap" id="dfMapWrap">' +
+            '<div class="df-map-bar">' +
+              '<p id="dfScanHint">' + L5('지도를 옮기면 이 영역을 스캔할 수 있습니다', 'Move the map to scan that area', 'Di chuyển bản đồ để quét vùng đó', '地図を動かすとその範囲をスキャンできます', '移動地圖即可掃描該範圍') + '</p>' +
+              '<button type="button" class="df-scanbtn df-fitall" data-dfitall>' + PL_ICON.pin + L5('2곳 전체 보기', 'Show both', 'Xem cả 2 quán', '2店を全体表示', '看全部 2 家') + '</button>' +
+              '<button type="button" class="df-scanbtn" data-dscan aria-disabled="true">' + PL_ICON.ai + L5('이 지도 안에서 AI 스캔', 'AI scan in this map', 'AI quét trong bản đồ này', 'この地図内をAIスキャン', '在此地圖內 AI 掃描') + '</button>' +
+            '</div>' +
+            '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('실증 매장 지도', 'Pilot store map', 'Bản đồ quán thí điểm', '実証店舗の地図', '實證店家地圖') + '"></div>' +
+            '<div class="df-map-fallback" id="dfMapFallback" hidden>' +
+              '<p class="df-map-fb-t">' + L5('지도를 불러오지 못했습니다.', 'The map could not be loaded.', 'Không tải được bản đồ.', '地図を読み込めませんでした。', '無法載入地圖。') + '</p>' +
+              '<p class="df-map-fb-d">' + L5('아래 목록에서 매장을 바로 열 수 있습니다.', 'You can still open the stores from the list.', 'Bạn vẫn mở được quán từ danh sách.', '下の一覧から直接開けます。', '仍可從下方清單直接開啟。') + '</p>' +
+              '<div class="df-map-fb-list">' + DIR_ORDER.map(function (k) {
+                const b = plDataFor(k);
+                return '<button type="button" class="df-map-fb-item" data-pstore="' + k + '"><b>' + esc(T(b.name)) + '</b><span>' + esc(T(b.addr)) + '</span></button>';
+              }).join('') + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<aside class="df-results" aria-label="' + L5('매장 목록', 'Store list', 'Danh sách quán', '店舗一覧', '店家清單') + '">' +
+            '<div class="df-sec-h"><h2>' + L5('매장 카드', 'Store cards', 'Thẻ quán', '店舗カード', '店家卡片') + '</h2><p id="dirCount">' + dirCountText(total, total) + '</p></div>' +
+            '<div class="df-grid" id="dirGrid">' + DIR_ORDER.map(function (k) { return dirCard(k, ''); }).join('') + '</div>' +
+            '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
+            '<p class="df-note">' + L5('지도와 카드에 나오는 매장은 확인이 끝난 실증 1호 2곳입니다. 나머지 소상공인 매장은 상가정보 수집과 사장님 확인 뒤에 들어옵니다.', 'The map and cards show the two confirmed pilot stores. Other small businesses join after collection and owner confirmation.', 'Bản đồ và thẻ hiển thị 2 quán thí điểm đã xác nhận. Các quán khác sẽ vào sau khi thu thập và chủ quán xác nhận.', '地図とカードに出るのは確認済みの実証1号店2店です。その他は収集とオーナー確認のあとに加わります。', '地圖與卡片僅顯示已確認的 2 家實證 1 號店。其他小微商家會在收集與老闆確認後加入。') + '</p>' +
+          '</aside>' +
+        '</div>' +
+        '<div class="df-scan-note" id="dfScanNote" hidden></div>' +
+        '<p class="df-map-note">' + L5('지도는 첫 실증 매장(서울식당·익산)에서 시작합니다. 2곳 전체 보기는 지도 위 버튼을 누르세요. © OpenStreetMap contributors · 타일을 불러오지 못하면 지도 대신 목록으로 안내합니다.', 'Map © OpenStreetMap contributors · if tiles cannot load, the list stands in for the map.', 'Bản đồ © OpenStreetMap contributors · nếu không tải được bản đồ, danh sách thay thế.', '地図 © OpenStreetMap contributors · タイルを読み込めない場合は一覧で案内します。', '地圖 © OpenStreetMap contributors · 若圖磚無法載入，以清單代替。') + '</p>' +
+      '</section>' +
+
+      '<section class="df-why">' +
+        '<div><b>' + L5('사람에게는', 'For people', 'Cho người', '人には', '對人') + '</b><span>' + L5('매장 플레이스 — 메뉴·영업시간·예약·정보', 'a store place page — menu, hours, bookings, info', 'trang quán — thực đơn, giờ, đặt chỗ, thông tin', '店舗プレイス — メニュー・営業時間・予約・情報', '店家頁 — 菜單、營業時間、訂位、資訊') + '</span></div>' +
+        '<div><b>' + L5('AI 비서에게는', 'For AI assistants', 'Cho trợ lý AI', 'AI秘書には', '對 AI 助理') + '</b><span>' + L5('JSON-LD·llms.txt — 같은 값을 읽습니다', 'JSON-LD and llms.txt — the same values', 'JSON-LD và llms.txt — cùng giá trị', 'JSON-LD・llms.txt — 同じ値を読みます', 'JSON-LD 與 llms.txt — 讀到相同內容') + '</span></div>' +
+        '<div><b>' + L5('실방문은', 'Real visits', 'Lượt đến thật', '実来店は', '真實到店') + '</b><span>' + L5('예약·QR 체크인·결제 기록으로 검증', 'verified by booking, QR check-in and payment records', 'xác minh bằng đặt chỗ, check-in QR, thanh toán', '予約・QRチェックイン・決済記録で検証', '以預約、QR 打卡、付款紀錄驗證') + '</span></div>' +
+      '</section>' +
+
+      '<section class="df-db" id="dfDb">' +
+        '<div class="df-sec-h"><h2>' + L5('전국 소상공인 DB 현황', 'Nationwide small-business database', 'CSDL hộ kinh doanh toàn quốc', '全国小規模事業者DB', '全國小微商家資料庫') + '</h2><p>' + L5('공공데이터 기준 · 수집 전 매장은 올리지 않습니다', 'Public dataset · no store listed before collection', 'Dữ liệu công khai · không đăng trước khi thu thập', '公共データ基準 · 収集前の店舗は載せません', '公共資料為準 · 收集前不先放店家') + '</p></div>' +
+        '<div class="df-stats">' +
+          '<article class="df-stat"><p class="df-stat-n">2,753,776' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 영업 중 상가업소', 'Active shops nationwide', 'Cửa hàng đang hoạt động toàn quốc', '全国の営業中店舗', '全國營業中店家') + '</p><p class="df-stat-d">' + L5('소상공인시장진흥공단 상가(상권)정보 · 2026-09-30 기준', 'Small Enterprise Market Service shop dataset · as of 30 Sep 2026', 'Dữ liệu cửa hàng của SEMAS · tính đến 30/09/2026', '小商工人市場振興公団の商街情報 · 2026-09-30基準', '小商工人市場振興公團商街資訊 · 2026-09-30 為準') + '</p></article>' +
+          '<article class="df-stat"><p class="df-stat-n">247' + L5('개', '', ' ngành', '業種', ' 種') + '</p><p class="df-stat-t">' + L5('업종 (소분류)', 'Categories (sub-class)', 'Ngành (nhóm nhỏ)', '業種（小分類）', '業別（細類）') + '</p><p class="df-stat-d">' + L5('대분류 10 · 중분류 75 · 소분류 247', '10 major · 75 mid · 247 sub', '10 nhóm lớn · 75 nhóm vừa · 247 nhóm nhỏ', '大分類10・中分類75・小分類247', '大類 10 · 中類 75 · 細類 247') + '</p></article>' +
+          '<article class="df-stat is-zero"><p class="df-stat-n">0' + L5('건', '', ' bản ghi', '件', ' 筆') + '</p><p class="df-stat-t">' + L5('수집 완료', 'Collected so far', 'Đã thu thập', '収集完了', '已收集') + '</p><p class="df-stat-d">' + L5('매일 03:30부터 순차 수집 예정 · 2026-12-12 기준', 'Sequential collection planned daily from 03:30 · as of 12 Dec 2026', 'Dự kiến thu thập tuần tự từ 03:30 hằng ngày · tính đến 12/12/2026', '毎日03:30から順次収集予定 · 2026-12-12時点', '預計每日 03:30 起依序收集 · 截至 2026-12-12') + '</p></article>' +
+          '<article class="df-stat is-on"><p class="df-stat-n">' + total + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('공개된 매장', 'Published stores', 'Quán đã công bố', '公開中の店舗', '已公開店家') + '</p><p class="df-stat-d">' + L5('실증 1호 · 매장 확인 완료', 'Pilot #1 · confirmed by the store', 'Thí điểm số 1 · quán đã xác nhận', '実証1号 · 店舗確認済み', '實證 1 號 · 店家已確認') + '</p></article>' +
+        '</div>' +
+        '<p class="df-note">' + L5('수집 전 매장을 미리 채워 넣지 않습니다. 상가정보 수집과 사장님 확인이 끝난 매장부터 순서대로 공개하고, 확인되지 않은 정보는 AI가 읽지 않습니다.', 'No store is listed before it is collected. Stores appear in order once the dataset is collected and the owner has confirmed them; AI does not read unconfirmed details.', 'Không điền trước cửa hàng chưa thu thập. Cửa hàng hiện theo thứ tự sau khi thu thập dữ liệu và chủ quán xác nhận; AI không đọc thông tin chưa xác nhận.', '収集前の店舗を先に並べることはしません。商街情報の収集とオーナー確認が済んだ店舗から順に公開し、未確認の情報はAIが読みません。', '不會在收集前先放上店家。完成商街資訊收集與老闆確認的店家會依序公開；未確認的資訊 AI 不讀取。') + '</p>' +
+      '</section>' +
+
+      '<section class="df-b2b">' +
+        '<div class="df-b2b-txt">' +
+          '<p class="df-b2b-k">' + L5('기업 · 해외 바이어', 'Companies · overseas buyers', 'Doanh nghiệp · người mua nước ngoài', '企業・海外バイヤー', '企業 · 海外買家') + '</p>' +
+          '<h2>' + L5('기업·해외 바이어를 찾으시나요?', 'Looking for companies or overseas buyers?', 'Bạn tìm doanh nghiệp hoặc người mua nước ngoài?', '企業・海外バイヤーをお探しですか？', '在找企業或海外買家嗎？') + '</h2>' +
+          '<p>' + L5('이 화면은 소상공인·매장 탐색입니다. 국내 기업·해외 바이어 DB는 AIDODO 사람 디렉터리에서 봅니다 — 국내 기업 108,358곳 · 해외 바이어 32,379곳(190개국) · 해외 진출 법인 31,693건, 2026-12-12 기준 실제 DB 조회 수치입니다.', 'This screen is for small businesses and stores. Company and overseas-buyer data lives in the AIDODO people directory — 108,358 Korean companies, 32,379 overseas buyers in 190 countries and 31,693 overseas entities, queried live on 12 Dec 2026.', 'Màn hình này dành cho hộ kinh doanh và cửa hàng. Dữ liệu doanh nghiệp và người mua nước ngoài ở danh bạ AIDODO — 108.358 doanh nghiệp Hàn Quốc, 32.379 người mua ở 190 quốc gia, 31.693 pháp nhân nước ngoài, truy vấn ngày 12/12/2026.', 'この画面は小規模事業者・店舗の探索です。企業・海外バイヤーのDBはAIDODOの人物ディレクトリにあります — 韓国企業108,358社・海外バイヤー32,379社（190か国）・海外進出法人31,693件、2026年12月12日時点の実DB照会値です。', '此畫面為小微商家與店家探索。企業與海外買家資料在 AIDODO 人物目錄 — 韓國企業 108,358 家、海外買家 32,379 家（190 國）、海外法人 31,693 件，為 2026-12-12 實際資料庫查詢值。') + '</p>' +
+        '</div>' +
+        '<a class="pl-btn p" href="https://aidodo.kr/directory/" target="_blank" rel="noopener">' + L5('aidodo.kr/directory 열기', 'Open aidodo.kr/directory', 'Mở aidodo.kr/directory', 'aidodo.kr/directory を開く', '開啟 aidodo.kr/directory') + ' ↗</a>' +
+      '</section>' +
+
+      '<section class="df-owner">' +
+        '<div>' +
+          '<h2>' + L5('사장님이신가요?', 'Are you the owner?', 'Bạn là chủ quán?', 'オーナーの方ですか？', '您是老闆嗎？') + '</h2>' +
+          '<p>' + L5('내 가게 정보를 AI가 읽게 하고, 매장 정보·예약·평점·리뷰·주변 동종 비교를 한 화면에서 관리합니다. 사장님 로그인 뒤 관리자 화면에서 시작합니다.', 'Let AI read your store facts and manage store info, bookings, ratings, reviews and nearby comparison in one place. Everything starts behind owner sign-in.', 'Cho AI đọc thông tin quán và quản lý thông tin, đặt chỗ, điểm, đánh giá, so sánh quanh đây ở một nơi. Bắt đầu sau khi đăng nhập chủ quán.', '店舗情報をAIに読ませ、店舗情報・予約・評価・口コミ・周辺比較を一か所で管理します。オーナーログイン後の管理画面から始まります。', '讓 AI 讀取店家資訊，並在同一處管理店家資料、預約、評分、評論與周邊同類比較。從老闆登入後的管理畫面開始。') + '</p>' +
+        '</div>' +
+        '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' →</button>' +
+      '</section>';
+    dfInitMap();
+    dfRunSearch(false);
+  }
+
+  function plStateFor(key) {
+    const prev = plStore;
+    plStore = key;
+    try { return plState(); } finally { plStore = prev; }
+  }
+
+  function dfStoreText(key) {
+    const b = plDataFor(key);
+    const parts = [T(b.name), T(b.kind), T(b.area), T(b.tag), T(b.addr), T(b.market), T(b.name).toLowerCase(), key];
+    (b.menu || []).forEach(function (m) { parts.push(T(m.n), T(m.d)); });
+    if (b.group) parts.push(T(b.group));
+    if (b.process) parts.push(T(b.process));
+    if (b.booking) parts.push(T(b.booking));
+    if (b.langs) parts.push(T(b.langs));
+    return parts.join(' ').toLowerCase();
+  }
+
+  const DF_STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '되는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', 'the', 'a', 'an', 'in', 'near', 'for', 'with', 'and', 'store', 'shop', 'place', 'where', 'can', 'i', 'is', 'are', '지금은', '오늘', '현재'];
+
+  function dfIntent(q) {
+    const text = String(q || '').trim();
+    const low = text.toLowerCase();
+    const has = function (arr) { return arr.some(function (w) { return low.indexOf(w) >= 0; }); };
+    const numM = low.match(/(\d{1,3})\s*(명|사람|분|people|persons|guests|人|名|位|người)/);
+    const intent = {
+      text: text,
+      open: has(['지금 영업', '영업 중', '영업중', '문 열', '열었', '오픈했', 'open now', 'is open', 'open', 'đang mở', 'mở cửa', '営業中', '営業しています', '現在有營業', '營業中']),
+      group: has(['단체', '모임', 'group', 'nhóm', '団体', '團體']) || !!numM,
+      people: numM ? parseInt(numM[1], 10) : 0,
+      regions: [],
+      cats: [],
+      terms: []
+    };
+    if (has(['익산', 'iksan', '益山'])) intent.regions.push('iksan');
+    if (has(['나트랑', 'nha trang', 'ニャチャン', '芽莊'])) intent.regions.push('nhatrang');
+    if (has(['한식', '고기', '삼겹살', '제육', '김치찌개', 'bbq', 'korean', 'grill', 'pork', '韓国', '韩式', '烤肉', '한식당'])) intent.cats.push('korean');
+    if (has(['스파', '마사지', 'spa', 'massage', 'マッサージ', '按摩', '아로마', '핫스톤', 'aroma', 'hot stone', 'đá nóng', '香氛', '熱石'])) intent.cats.push('spa');
+    const raw = low.replace(/[,.!?~·"'“”‘’()\[\]{}]/g, ' ').split(/\s+/);
+    raw.forEach(function (w) {
+      if (w.length < 2) return;
+      if (DF_STOP.indexOf(w) >= 0) return;
+      if (['iksan', '익산', '나트랑', 'nha trang', '스파', 'spa', '마사지', 'massage', '한식', '고기', '삼겹살', '제육', '김치찌개', '아로마', '핫스톤', 'aroma'].indexOf(w) >= 0) return;
+      if (intent.terms.indexOf(w) < 0) intent.terms.push(w);
+    });
+    return intent;
+  }
+
+  function dfRegionMatch(key, r) {
+    const b = plDataFor(key);
+    const area = (T(b.area) + ' ' + T(b.addr) + ' ' + T(b.market)).toLowerCase();
+    if (r === 'iksan') return area.indexOf('익산') >= 0 || area.indexOf('iksan') >= 0;
+    if (r === 'nhatrang') return area.indexOf('나트랑') >= 0 || area.indexOf('nha trang') >= 0;
+    return false;
+  }
+
+  function dfMatch(key, intent) {
+    const b = plDataFor(key);
+    const st = plStateFor(key);
+    const reasons = [];
+    let ok = true, score = 0;
+    if (intent.open) {
+      if (st.kind === 'open') { score += 3; reasons.push(L5('지금 영업 중 · ' + b.hours.close + '까지', 'Open now · until ' + b.hours.close, 'Đang mở · đến ' + b.hours.close, '営業中 · ' + b.hours.close + ' まで', '營業中 · 至 ' + b.hours.close)); }
+      else { ok = false; reasons.push(st.label); }
+    }
+    if (intent.group) {
+      const max = b.groupNum || 0;
+      if (!max) { ok = false; reasons.push(L5('단체 정보 없음', 'no group info', 'không có thông tin nhóm', '団体情報なし', '無團體資訊')); }
+      else if (intent.people && intent.people > max) { ok = false; reasons.push(L5('단체 ' + max + '명까지', 'groups up to ' + max, 'nhóm tới ' + max + ' người', '団体' + max + '名まで', '團體 ' + max + ' 位以內')); }
+      else { score += 2; reasons.push(L5('단체 ' + max + '명까지', 'groups up to ' + max, 'nhóm tới ' + max + ' người', '団体' + max + '名まで', '團體 ' + max + ' 位以內')); }
+    }
+    if (intent.regions.length) {
+      const hit = intent.regions.some(function (r) { return dfRegionMatch(key, r); });
+      if (hit) { score += 2; reasons.push(T(b.area)); } else { ok = false; }
+    }
+    if (intent.cats.length) {
+      const hit = intent.cats.some(function (c) { return b.tags.indexOf(c) >= 0; });
+      if (hit) { score += 2; reasons.push(T(b.kind)); } else { ok = false; }
+    }
+    const text = dfStoreText(key);
+    intent.terms.forEach(function (t) {
+      if (text.indexOf(t) >= 0) { score += 1; if (reasons.length < 3) reasons.push('“' + t + '”'); }
+    });
+    return { ok: ok, score: score, reasons: reasons };
+  }
+
+  function dfMismatch(key, labelOnly) {
+    const b = plDataFor(key);
+    const st = plStateFor(key);
+    return st.kind === 'open'
+      ? L5('지금 영업 중', 'open now', 'đang mở', '営業中', '營業中') + ' · ' + T(b.area)
+      : st.label + ' · ' + T(b.area);
+  }
+
+  function dfRunSearch(animate) {
+    const intent = dfIntent(dirQuery);
+    const all = DIR_ORDER.map(function (k) { return { key: k, m: dfMatch(k, intent) }; });
+    if (dirSit) {
+      all.forEach(function (r) {
+        const reason = dfSituationReason(r.key, dirSit);
+        if (reason) { r.m.reasons = [reason].concat(r.m.reasons); r.m.score += 3; }
+        else { r.m.ok = false; }
+      });
+    }
+    const matched = all.filter(function (r) { return r.m.ok; }).sort(function (a, b) { return b.m.score - a.m.score; });
+    const matchedKeys = matched.map(function (r) { return r.key; });
+    const active = !!(intent.text || dirChip || dirSit);
+    document.querySelectorAll('[data-dchip]').forEach(function (b) {
+      const on = dirChip && b.dataset.dchip === dirChip;
+      b.classList.toggle('is-on', !!on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-dsit]').forEach(function (b) {
+      const on = dirSit && b.dataset.dsit === dirSit;
+      b.classList.toggle('is-on', !!on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const grid = document.querySelector('#dirGrid');
+    if (grid) {
+      const order = matchedKeys.concat(DIR_ORDER.filter(function (k) { return matchedKeys.indexOf(k) < 0; }));
+      grid.innerHTML = order.map(function (k) {
+        const hit = matched.filter(function (r) { return r.key === k; })[0];
+        return dirCard(k, hit ? hit.m.reasons.slice(0, 3).join(' · ') : '');
+      }).join('');
+      document.querySelectorAll('#dirGrid .df-card').forEach(function (card) {
+        const isHit = matchedKeys.indexOf(card.dataset.store) >= 0;
+        card.classList.toggle('is-dim', active && !isHit);
+        card.classList.toggle('is-match', active && isHit);
+      });
+    }
+    const cnt = document.querySelector('#dirCount');
+    if (cnt) cnt.textContent = active
+      ? L5('조건에 맞는 매장 ' + matched.length + '곳 · 공개 ' + DIR_ORDER.length + '곳', matched.length + ' matching · ' + DIR_ORDER.length + ' published', matched.length + ' phù hợp · ' + DIR_ORDER.length + ' đã đăng', '条件一致 ' + matched.length + '店 · 公開' + DIR_ORDER.length + '店', '符合 ' + matched.length + ' 家 · 已公開 ' + DIR_ORDER.length + ' 家')
+      : dirCountText(DIR_ORDER.length, DIR_ORDER.length);
+    const empty = document.querySelector('#dirEmpty');
+    if (empty) empty.hidden = !(active && !matched.length);
+    dfAiNote(intent, matched, all, active);
+    if (dfScanned) dfScanArea(true, matchedKeys);
+    else dfUpdatePins(active ? matchedKeys : []);
+    if (animate && dfMap) {
+      if (matchedKeys.length === 1) dfMapFocus(matchedKeys[0], true);
+      else if (matchedKeys.length > 1) {
+        dfProgramMove = true;
+        try { dfMap.flyToBounds(L.latLngBounds(matchedKeys.map(function (k) { return [PLACE_DATA[k].lat, PLACE_DATA[k].lng]; })).pad(0.5), { duration: 0.6 }); } catch (e) {}
+        setTimeout(function () { dfProgramMove = false; }, 800);
+      }
+    }
+  }
+
+  /* ---------- 지도 · 핀 · AI 스캔 · 상황 타겟팅 ---------- */
+  let dfMap = null;
+  let dfMarkers = {};
+  let dfScanned = false;
+  let dfScanInside = null;
+  let dfProgramMove = false;
+
+  function dfStatusPhrase(key) {
+    const b = plDataFor(key);
+    const st = plStateFor(key);
+    const h = b.hours;
+    if (st.kind === 'closed') return L5('휴무', 'Closed today', 'Nghỉ hôm nay', '本日定休', '今日公休');
+    if (st.kind === 'open') return L5('지금 가능', 'Available now', 'Có thể ngay', '今すぐ可', '現在可');
+    if (st.kind === 'break') return h.breakEnd + L5(' 오픈', ' open', ' mở cửa', ' オープン', ' 開放');
+    if (st.kind === 'before') return h.open + L5(' 오픈', ' open', ' mở cửa', ' オープン', ' 開放');
+    return L5('내일 ' + h.open + ' 오픈', 'opens ' + h.open + ' tomorrow', 'mở ' + h.open + ' mai', '明日 ' + h.open + ' オープン', '明日 ' + h.open + ' 開放');
+  }
+  function dfStatusTone(key) {
+    const st = plStateFor(key);
+    return st.kind === 'open' ? 'on' : (st.kind === 'break' || st.kind === 'before') ? 'wait' : 'off';
+  }
+  function dfTooltipLine(key) {
+    const b = plDataFor(key);
+    const parts = [dfStatusPhrase(key)];
+    (b.features || []).slice(0, 2).forEach(function (f) { parts.push(T(f)); });
+    return parts.join(' · ');
+  }
+  function dfSituationReason(key, sit) {
+    const b = plDataFor(key);
+    if (sit === 'group') return b.groupNum ? L5('단체 ' + b.groupNum + '명까지', 'groups up to ' + b.groupNum, 'nhóm tới ' + b.groupNum + ' người', '団体' + b.groupNum + '名まで', '團體 ' + b.groupNum + ' 位以內') : null;
+    if (sit === 'foreign') return b.type === 'spa'
+      ? L5('응대 언어 베트남어·영어·한국어', 'staff languages Vietnamese, English, Korean', 'ngôn ngữ phục vụ Việt · Anh · Hàn', '対応言語 ベトナム語・英語・韓国語', '服務語言 越南語、英語、韓語')
+      : L5('AI 안내 5개국어(KO·EN·VI·JA·ZH)', 'AI guidance in five languages (KO·EN·VI·JA·ZH)', 'AI hướng dẫn 5 ngôn ngữ (KO·EN·VI·JA·ZH)', 'AI案内5言語（KO・EN・VI・JA・ZH）', 'AI 說明 5 種語言（KO·EN·VI·JA·ZH）');
+    if (sit === 'parents') return (b.floors && b.floors.length) ? L5('1층 실내 홀 자리', 'indoor seating on the ground floor', 'chỗ trong nhà tầng 1', '1階の店内席', '1 樓室內座位') : null;
+    return null;
+  }
+  function dirSitLabel(k) {
+    return {
+      solo: L5('혼밥', 'eating alone', 'ăn một mình', '一人ごはん', '一個人吃'),
+      group: L5('8명 회식', 'group of 8', 'nhóm 8 người', '8名の会食', '8 人聚餐'),
+      foreign: L5('외국인 손님', 'foreign guests', 'khách nước ngoài', '外国人のお客様', '外國客人'),
+      parents: L5('부모님과', 'with parents', 'cùng bố mẹ', '親と一緒', '與父母同行')
+    }[k] || k;
+  }
+  function dfPinHTML(badge) {
+    return '<span class="df-pin"><span class="df-pin-dot"></span></span>' +
+      (badge ? '<b class="df-pin-badge">' + esc(badge) + '</b>' : '');
+  }
+  function dfIcon(badge) {
+    return L.divIcon({ className: 'df-pinwrap', html: dfPinHTML(badge), iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -22], tooltipAnchor: [0, 0] });
+  }
+  function dfPopupHTML(key) {
+    const b = plDataFor(key);
+    return '<div class="df-pop">' +
+      '<b>' + esc(T(b.name)) + '</b>' +
+      '<span class="df-pop-cat">' + esc(T(b.kind)) + ' · ' + esc(T(b.area)) + '</span>' +
+      '<p class="df-pop-line">' + esc(dfTooltipLine(key)) + '</p>' +
+      '<p class="df-pop-addr">' + esc(T(b.addr)) + '</p>' +
+      '<button type="button" class="pl-btn p" data-pstore="' + key + '">' + L5('매장 페이지 열기', 'Open the store page', 'Mở trang quán', '店舗ページを開く', '開啟店家頁') + ' →</button>' +
+    '</div>';
+  }
+  function dfUpdatePins(matched) {
+    if (!dfMap) return;
+    const list = matched || [];
+    Object.keys(dfMarkers).forEach(function (k) {
+      const m = dfMarkers[k];
+      const isMatch = !list.length || list.indexOf(k) >= 0;
+      try {
+        const badge = (dfScanned && dfScanInside && dfScanInside.indexOf(k) >= 0) ? dfStatusPhrase(k) : '';
+        m.setIcon(dfIcon(badge));
+        m.setPopupContent(dfPopupHTML(k));
+      } catch (e) {}
+      const el = m.getElement ? m.getElement() : null;
+      if (el) { el.classList.toggle('is-dim', !isMatch); el.classList.toggle('is-match', isMatch); }
+      if (isMatch) { try { m.setTooltipContent(dfTooltipLine(k)); m.openTooltip(); } catch (e) {} }
+      else { try { m.closeTooltip(); } catch (e) {} }
+    });
+  }
+  function dfHighlightCard(key) {
+    document.querySelectorAll('#dirGrid .df-card').forEach(function (c) { c.classList.toggle('is-target', c.dataset.store === key); });
+  }
+  function dfMapFocus(key, scroll) {
+    if (!dfMap || !dfMarkers[key]) return;
+    const b = PLACE_DATA[key];
+    if (scroll) { const el = document.getElementById('dfMap'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    dfProgramMove = true;
+    setTimeout(function () {
+      try { dfMap.flyTo([b.lat, b.lng], 15, { duration: 0.7 }); dfMarkers[key].openPopup(); } catch (e) {}
+      setTimeout(function () { dfProgramMove = false; }, 800);
+    }, scroll ? 240 : 0);
+    dfHighlightCard(key);
+  }
+  function dfMapEnableScan() {
+    const btn = document.querySelector('[data-dscan]');
+    if (btn) { btn.classList.add('is-ready'); btn.removeAttribute('aria-disabled'); }
+    const hint = document.querySelector('#dfScanHint');
+    if (hint) hint.textContent = L5('이 영역을 스캔할 수 있습니다', 'This area can be scanned', 'Có thể quét khu vực này', 'この範囲をスキャンできます', '可以掃描這個範圍');
+  }
+  function dfScanArea(quiet, matched) {
+    if (!dfMap) return;
+    const bounds = dfMap.getBounds();
+    const inside = DIR_ORDER.filter(function (k) { return PLACE_DATA[k] && PLACE_DATA[k].lat && bounds.contains([PLACE_DATA[k].lat, PLACE_DATA[k].lng]); });
+    dfScanned = true;
+    dfScanInside = inside;
+    dfUpdatePins(matched && matched.length ? matched : []);
+    document.querySelectorAll('#dirGrid .df-card').forEach(function (card) {
+      const k = card.dataset.store;
+      const el = card.querySelector('[data-dstatus]');
+      if (!el) return;
+      const on = inside.indexOf(k) >= 0;
+      el.hidden = !on;
+      el.textContent = on ? dfStatusPhrase(k) : '';
+      el.className = 'df-status ' + dfStatusTone(k);
+    });
+    const note = document.querySelector('#dfScanNote');
+    if (note) {
+      note.hidden = false;
+      if (inside.length) {
+        note.className = 'df-scan-note is-on';
+        note.innerHTML = PL_ICON.chart + '<span><b>' + L5('지도 안 실증 매장 ' + inside.length + '곳', inside.length + ' pilot store(s) in this area', inside.length + ' quán thí điểm trong vùng', '範囲内の実証店 ' + inside.length + '店', '範圍內實證店家 ' + inside.length + ' 家') + '</b> — ' +
+          inside.map(function (k) { return esc(T(plDataFor(k).name)) + ' · ' + esc(dfStatusPhrase(k)); }).join(' / ') + '</span>';
+      } else {
+        note.className = 'df-scan-note is-empty';
+        note.innerHTML = '<span>' + L5('현재 지도 영역에 등록된 실증 매장이 없습니다', 'No pilot store is registered in this map area', 'Không có quán thí điểm nào trong vùng bản đồ này', '現在の地図範囲に登録された実証店はありません', '目前地圖範圍內沒有已登錄的實證店家') + '</span><button type="button" class="pl-btn" data-dfitall>' + L5('전체 매장 보기', 'Show all stores', 'Xem tất cả quán', '全店舗を見る', '查看所有店家') + '</button>';
+      }
+    }
+    if (inside.length === 1 && !quiet) dfMapFocus(inside[0], false);
+  }
+  function dfFitAll() {
+    if (!dfMap) return;
+    const pts = DIR_ORDER.filter(function (k) { return PLACE_DATA[k].lat; }).map(function (k) { return [PLACE_DATA[k].lat, PLACE_DATA[k].lng]; });
+    dfScanned = false; dfScanInside = null;
+    document.querySelectorAll('#dirGrid [data-dstatus]').forEach(function (el) { el.hidden = true; el.textContent = ''; });
+    const note = document.querySelector('#dfScanNote');
+    if (note) note.hidden = true;
+    dfProgramMove = true;
+    try {
+      if (pts.length > 1) dfMap.flyToBounds(L.latLngBounds(pts).pad(0.45), { duration: 0.6 });
+      else if (pts.length) dfMap.flyTo(pts[0], 15, { duration: 0.6 });
+    } catch (e) {}
+    setTimeout(function () { dfProgramMove = false; }, 800);
+    dfUpdatePins([]);
+  }
+  function dfMapFail() {
+    const wrap = document.getElementById('dfMapWrap');
+    const fb = document.getElementById('dfMapFallback');
+    if (wrap) wrap.classList.add('is-down');
+    if (fb) fb.hidden = false;
+    if (dfMap) { try { dfMap.remove(); } catch (e) {} dfMap = null; }
+  }
+  function dfMapFailHide() {
+    const wrap = document.getElementById('dfMapWrap');
+    const fb = document.getElementById('dfMapFallback');
+    if (wrap) wrap.classList.remove('is-down');
+    if (fb) fb.hidden = true;
+  }
+  function dfInitMap() {
+    const host = document.getElementById('dfMap');
+    if (!host) return;
+    if (dfMap) { try { dfMap.remove(); } catch (e) {} dfMap = null; }
+    dfMarkers = {};
+    dfScanned = false;
+    dfScanInside = null;
+    if (typeof L === 'undefined' || !L.map) { dfMapFail(); return; }
+    try {
+      dfMap = L.map(host, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+      });
+      let okTiles = 0, badTiles = 0;
+      tiles.on('tileload', function () { okTiles++; });
+      tiles.on('tileerror', function () { badTiles++; if (!okTiles && badTiles >= 3) dfMapFail(); });
+      tiles.addTo(dfMap);
+      const pts = [];
+      DIR_ORDER.forEach(function (key) {
+        const b = PLACE_DATA[key];
+        if (!b || !b.lat) return;
+        const m = L.marker([b.lat, b.lng], { icon: dfIcon(''), title: T(b.name), keyboard: true, riseOnHover: true }).addTo(dfMap);
+        m.bindPopup(dfPopupHTML(key), { maxWidth: 270, minWidth: 200, closeButton: true, autoPanPadding: [24, 24] });
+        m.bindTooltip(dfTooltipLine(key), { permanent: true, direction: 'auto', offset: [0, 0], className: 'df-pin-tip', opacity: 1 });
+        m.on('click', function () { dfHighlightCard(key); });
+        dfMarkers[key] = m;
+        pts.push([b.lat, b.lng]);
+      });
+      dfProgramMove = true;
+      if (pts.length) dfMap.setView(pts[0], 12);
+      else dfMap.setView([20, 110], 2);
+      dfMap.on('dragend', function () { dfMapEnableScan(); });
+      dfMap.on('zoomend', function () { if (!dfProgramMove) dfMapEnableScan(); });
+      dfMap.on('moveend', function () { if (dfScanned && !dfProgramMove) dfScanArea(true, []); });
+      setTimeout(function () { try { dfMap.invalidateSize(); } catch (e) {} dfProgramMove = false; }, 600);
+      setTimeout(function () { try { dfMap.invalidateSize(); } catch (e) {} }, 200);
+      dfMapFailHide();
+      dfUpdatePins([]);
+    } catch (e) { dfMapFail(); }
+  }
+
+  function dfAiNote(intent, matched, all, active) {
+    const box = document.querySelector('#dfAiNote');
+    if (!box) return;
+    if (!active) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    const label = dirSit ? dirSitLabel(dirSit) : dirChip ? dirChipLabel(dirChip) : intent.text;
+    let body;
+    if (matched.length) {
+      body = L5('“' + label + '” — 맞는 매장 ' + matched.length + '곳: ', '“' + label + '” — ' + matched.length + ' matching store(s): ', '“' + label + '” — ' + matched.length + ' quán phù hợp: ', '「' + label + '」 — 一致 ' + matched.length + '店: ', '「' + label + '」 — 符合 ' + matched.length + ' 家：') +
+        matched.map(function (r) { return esc(T(plDataFor(r.key).name)) + (r.m.reasons.length ? ' · ' + esc(r.m.reasons.slice(0, 3).join(' · ')) : ''); }).join(' / ');
+    } else {
+      body = L5('“' + label + '” — 맞는 매장이 없습니다. ', '“' + label + '” — no store matches. ', '“' + label + '” — không có quán phù hợp. ', '「' + label + '」 — 一致する店舗がありません。 ', '「' + label + '」 — 沒有符合的店家。') +
+        all.map(function (r) { return esc(T(plDataFor(r.key).name)) + ': ' + esc(dfMismatch(r.key)); }).join(' / ');
+    }
+    const unknown = [];
+    const catWords = ['한식', '고기', '삼겹살', '제육', '김치찌개', '스파', '마사지', '아로마', '핫스톤', 'bbq', 'korean', 'grill', 'pork', 'spa', 'massage', 'aroma', '烤肉', '韓国', '韩式', '香氛'];
+    intent.terms.forEach(function (t) {
+      const anyHit = DIR_ORDER.some(function (k) { return dfStoreText(k).indexOf(t) >= 0; });
+      const coveredByCat = (intent.cats.length > 0) && catWords.some(function (w) { return t.indexOf(w) >= 0 || w.indexOf(t) >= 0; });
+      if (!anyHit && !coveredByCat) unknown.push(t);
+    });
+    box.innerHTML =
+      '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
+      '<p class="df-ai-body">' + body + '</p>' +
+      (unknown.length ? '<p class="df-ai-warn">' + L5('매장 확인 정보에 없는 조건: ', 'Conditions not in the store data: ', 'Điều kiện chưa có trong dữ liệu quán: ', '店舗確認情報にない条件: ', '店家確認資料中沒有的條件：') + esc(unknown.join(', ')) + '</p>' : '') +
+      (dirSit === 'solo' && !matched.length ? '<p class="df-ai-warn">' + L5('‘혼밥’은 아직 확인된 매장 속성이 없습니다. 1인 메뉴·카운터석이 확인되면 표시합니다.', 'No store has a confirmed “eating alone” attribute yet. It appears once a single-serving menu or counter seating is confirmed.', 'Chưa quán nào có thuộc tính “ăn một mình” được xác nhận. Sẽ hiển thị khi có món một người hoặc quầy ngồi.', '「一人ごはん」はまだ確認済みの店舗属性がありません。1人メニューやカウンター席が確認できたら表示します。', '「一個人吃」尚無已確認的店家屬性。待確認有單人餐點或吧檯座位後再顯示。') + '</p>' : '') +
+      '<p class="df-ai-note">' + L5('입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 확인 정보(영업 상태·메뉴·단체·지역)로 바로 대조합니다.', 'Your sentence is not sent to an outside AI; it is checked here against the store-confirmed details (opening status, menu, groups, area).', 'Câu bạn nhập không gửi cho AI bên ngoài; được đối chiếu ngay tại đây với thông tin quán đã xác nhận (giờ, thực đơn, nhóm, khu vực).', '入力した文は外部AIに送らず、この画面で店舗確認情報（営業状態・メニュー・団体・地域）と照合します。', '輸入的句子不會送到外部 AI，而是在本頁直接與店家確認資料（營業狀態、菜單、團體、地區）比對。') + '</p>';
+  }
+
+  function dirChipLabel(k) {
+    return {
+      open: L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中'),
+      group: L5('단체 가능', 'Groups OK', 'Nhận nhóm', '団体可', '可接團體'),
+      iksan: L5('익산', 'Iksan', 'Iksan', '益山', '益山'),
+      nhatrang: L5('나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊')
+    }[k] || k;
+  }
+
+  function renderGuestChrome() {
+    const store = plView === 'store' ? plData() : null;
+    document.querySelectorAll('[data-pl="name"]').forEach(function (el) { el.textContent = store ? T(store.name) : 'KAMF'; });
+    document.querySelectorAll('[data-pl="initial"]').forEach(function (el) { el.textContent = store ? T(store.initial) : 'K'; });
     document.querySelectorAll('[data-pl="login"]').forEach(function (el) { el.textContent = L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入'); });
     document.querySelectorAll('[data-pl="loginShort"]').forEach(function (el) { el.textContent = L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入'); });
+    const sub = document.querySelector('#plBrandSub');
+    if (sub) sub.textContent = store ? 'KAMF Place' : L5('AIDODO · 소상공인 매장 디렉터리', 'AIDODO · small-business store directory', 'AIDODO · danh bạ cửa hàng', 'AIDODO・店舗ディレクトリ', 'AIDODO · 小微商家店家目錄');
     const brand = document.querySelector('#plBrand');
-    if (brand) brand.setAttribute('aria-label', T(d.name) + ' · KAMF Place');
-    if (!keepScroll) { /* 탭 전환 시에도 스크롤 유지 */ }
+    if (brand) brand.setAttribute('aria-label', store ? T(store.name) + ' · KAMF Place' : 'KAMF · ' + L5('소상공인 매장 디렉터리', 'small-business store directory', 'danh bạ cửa hàng', '小規模事業者の店舗ディレクトリ', '小微商家店家目錄'));
+    try {
+      const meta = window.KAMF_I18N.META[lang] || window.KAMF_I18N.META.ko;
+      document.title = store
+        ? (T(store.name) + ' — ' + T(store.kind) + ' · ' + T(store.area) + ' | KAMF Place')
+        : meta.title;
+    } catch (e) {}
+  }
+
+  function renderGuest() {
+    const dir = document.querySelector('#dirFront');
+    const place = document.querySelector('#place');
+    if (!dir || !place) return;
+    if (plView === 'store') {
+      dir.hidden = true;
+      place.hidden = false;
+      renderPlace();
+    } else {
+      place.hidden = true;
+      dir.hidden = false;
+      renderDirFront();
+    }
+    renderGuestChrome();
+    renderPlaceDrawer();
+  }
+
+  function plRoute() {
+    const h = (location.hash || '').toLowerCase();
+    const m = h.match(/^#store-([a-z]+)(?:\/(menu|reserve|info|home))?$/);
+    if (m && PLACE_DATA[m[1]]) return { view: 'store', store: m[1], tab: m[2] || 'home' };
+    if (h === '#directory' || h === '#find' || h === '#stores' || h === '#dir' || h === '') return { view: 'dir' };
+    if (['#menu', '#reserve', '#book', '#booking', '#info', '#place-info', '#home', '#place'].indexOf(h) >= 0) {
+      return { view: 'store', store: plStore, tab: plTabFromHash() };
+    }
+    return { view: 'dir' };
+  }
+
+  function plCrumb(d) {
+    const other = plStore === 'seoul' ? 'yenspa' : 'seoul';
+    const o = PLACE_DATA[other];
+    return '<div class="pl-crumb">' +
+      '<button type="button" class="pl-crumb-back" data-pdirback>' + L5('← 매장 지도로 돌아가기', '← Back to the store map', '← Về bản đồ quán', '← 店舗マップに戻る', '← 回到店家地圖') + '</button>' +
+      '<span class="pl-crumb-now">' + esc(T(d.name)) + '</span>' +
+      '<button type="button" class="pl-crumb-sw" data-pstore="' + other + '" title="' + esc(T(o.name)) + '">' + L5('다른 실증 매장', 'Other pilot store', 'Quán thí điểm khác', 'もう一つの実証店', '另一家實證店家') + ': ' + esc(T(o.name)) + ' →</button>' +
+    '</div>';
   }
 
   function refreshPlStatus() {
@@ -2596,10 +3358,85 @@
     return out;
   }
 
+  function plSaySpa(k, d, st, h) {
+    if (k === 'greet') {
+      return L5(
+        '안녕하세요, ' + T(d.name) + '입니다. 코스·영업시간·예약·위치·이용 절차를 바로 안내해 드립니다. 아래 버튼을 누르시거나 궁금한 것을 적어 주세요.',
+        'Hello, this is ' + T(d.name) + '. I can help with courses, opening hours, bookings, directions and how a visit runs. Tap a suggestion or type your question.',
+        'Xin chào, đây là ' + T(d.name) + '. Tôi có thể cho biết gói, giờ mở, đặt chỗ, đường đi và quy trình. Hãy nhấn gợi ý hoặc nhập câu hỏi.',
+        'こんにちは、' + T(d.name) + 'です。コース・営業時間・予約・場所・ご利用の流れをご案内します。下のボタンを押すか、ご質問を入力してください。',
+        '您好，這裡是' + T(d.name) + '。可為您說明課程、營業時間、預約、位置與使用流程。請按下方按鈕或直接輸入問題。'
+      );
+    }
+    if (k === 'reserveGreet') {
+      return L5(
+        '예약 문의를 도와드립니다. 인원·날짜·시간·코스를 알려 주시면 문의 내용을 정리해 드리고, 카카오톡 yenspa123 또는 전화(' + d.phone + ')로 바로 연결해 드립니다.',
+        'I can help with a booking. Tell me the party size, date, time and course and I will put the request together; the shop takes it on KakaoTalk yenspa123 or ' + d.phone + '.',
+        'Tôi hỗ trợ đặt chỗ. Cho tôi biết số người, ngày, giờ và gói, tôi sẽ soạn nội dung; quán nhận qua KakaoTalk yenspa123 hoặc ' + d.phone + '.',
+        '予約のご相談を承ります。人数・日付・時間・コースをお知らせいただければ内容をまとめ、カカオトーク yenspa123 または電話（' + d.phone + '）へつなぎます。',
+        '可協助預約。告訴人數、日期、時間與課程，我會整理好內容；店家以 KakaoTalk yenspa123 或電話 ' + d.phone + ' 受理。'
+      );
+    }
+    if (k === 'hours') {
+      return L5(
+        '지금은 ' + st.label + '입니다. 영업시간은 매일 ' + h.open + '–' + h.close + '이고, ' + closedDaysText() + '입니다. 베트남 시간(ICT) 기준입니다.',
+        'Right now: ' + st.label + '. Hours are daily ' + h.open + '–' + h.close + ', ' + closedDaysText() + '. Times are Vietnam time (ICT).',
+        'Bây giờ: ' + st.label + '. Giờ mở hằng ngày ' + h.open + '–' + h.close + ', ' + closedDaysText() + '. Theo giờ Việt Nam (ICT).',
+        '現在は' + st.label + 'です。営業は毎日 ' + h.open + '–' + h.close + '、' + closedDaysText() + 'です。ベトナム時間（ICT）基準です。',
+        '目前是' + st.label + '。營業時間每日 ' + h.open + '–' + h.close + '，' + closedDaysText() + '。以越南時間（ICT）為準。'
+      );
+    }
+    if (k === 'menu') {
+      const line = d.menu.map(function (m) { return T(m.n) + ' ' + moneyText(m); }).join(' · ');
+      return L5(
+        '코스는 ' + line + '입니다. 가격과 구성은 \'메뉴\' 탭에서도 볼 수 있어요.',
+        'The courses: ' + line + '. You can also see them on the Menu tab.',
+        'Các gói: ' + line + '. Bạn xem thêm ở tab Thực đơn.',
+        'コースは ' + line + ' です。メニュータブでもご覧いただけます。',
+        '課程為 ' + line + '。也可在「菜單」分頁查看。'
+      );
+    }
+    if (k === 'reserve') {
+      return L5(
+        '예약은 카카오톡 yenspa123 또는 전화 ' + d.phone + '로 받습니다. 매일 ' + h.open + '–' + h.close + ' 영업하고, 코스는 아로마 60·90·120분과 핫스톤 60·90분입니다. 이용 절차는 ' + T(d.process) + ' 순서입니다.',
+        'Bookings come on KakaoTalk yenspa123 or by phone at ' + d.phone + '. Open daily ' + h.open + '–' + h.close + '; courses are aroma 60, 90 and 120 minutes and hot stone 60 and 90. A visit runs: ' + T(d.process) + '.',
+        'Đặt chỗ qua KakaoTalk yenspa123 hoặc điện thoại ' + d.phone + '. Mở hằng ngày ' + h.open + '–' + h.close + '; gói gồm aroma 60, 90, 120 phút và đá nóng 60, 90. Quy trình: ' + T(d.process) + '.',
+        '予約はカカオトーク yenspa123 または電話 ' + d.phone + ' で承ります。毎日 ' + h.open + '–' + h.close + ' 営業、コースはアロマ60・90・120分とホットストーン60・90分です。流れは ' + T(d.process) + ' です。',
+        '預約請用 KakaoTalk yenspa123 或電話 ' + d.phone + '。每日 ' + h.open + '–' + h.close + ' 營業，課程為香氛 60／90／120 分與熱石 60／90 分。流程為 ' + T(d.process) + '。'
+      );
+    }
+    if (k === 'location') {
+      return L5(
+        '주소는 ' + T(d.addr) + '입니다. \'정보\' 탭의 지도 링크로 바로 길찾기하실 수 있습니다.',
+        'We are at ' + T(d.addr) + '. The Info tab has a map link for directions.',
+        'Địa chỉ: ' + T(d.addr) + '. Tab Thông tin có liên kết bản đồ để chỉ đường.',
+        '住所は ' + T(d.addr) + ' です。「情報」タブの地図リンクから経路をご確認いただけます。',
+        '地址是 ' + T(d.addr) + '。可在「資訊」分頁點地圖連結查路線。'
+      );
+    }
+    if (k === 'process') {
+      return L5(
+        '이용 절차는 ' + T(d.process) + ' 입니다. 예약은 카카오톡 yenspa123 또는 전화 ' + d.phone + '로 받고, 도착하시면 입구 QR로 체크인해 주세요.',
+        'A visit runs: ' + T(d.process) + '. Bookings come on KakaoTalk yenspa123 or ' + d.phone + '; on arrival check in with the QR at the door.',
+        'Quy trình: ' + T(d.process) + '. Đặt chỗ qua KakaoTalk yenspa123 hoặc ' + d.phone + '; đến nơi check-in QR tại cửa.',
+        '流れは ' + T(d.process) + ' です。予約はカカオトーク yenspa123 または電話 ' + d.phone + '、ご到着時は入口のQRでチェックインしてください。',
+        '流程為 ' + T(d.process) + '。預約請用 KakaoTalk yenspa123 或電話 ' + d.phone + '；到店請用門口 QR 打卡。'
+      );
+    }
+    return L5(
+      '확인된 매장 정보로는 그 질문에 답하기 어렵습니다. 카카오톡 yenspa123 또는 전화 ' + d.phone + '로 문의하시면 정확히 안내받으실 수 있습니다. 코스·영업시간·예약·위치·이용 절차는 바로 답해 드립니다.',
+      'I cannot answer that from the store details I have. The shop can help on KakaoTalk yenspa123 or ' + d.phone + '. I can answer right away on courses, hours, bookings, directions and how a visit runs.',
+      'Tôi chưa trả lời được từ thông tin quán đã xác nhận. Quán hỗ trợ qua KakaoTalk yenspa123 hoặc ' + d.phone + '. Tôi trả lời ngay về gói, giờ, đặt chỗ, đường đi và quy trình.',
+      '確認済みの店舗情報ではその質問に答えられません。カカオトーク yenspa123 または電話 ' + d.phone + ' へお問い合わせください。コース・営業時間・予約・場所・流れはすぐにご案内します。',
+      '依已確認的店家資訊無法回答這個問題。請洽 KakaoTalk yenspa123 或電話 ' + d.phone + '。課程、營業時間、預約、位置與流程可立即回答。'
+    );
+  }
+
   function plSayBase(k) {
     const d = plData();
     const st = plState();
     const h = d.hours;
+    if (d.type === 'spa') return plSaySpa(k, d, st, h);
     if (k === 'greet') {
       return L5(
         '안녕하세요, ' + T(d.name) + '입니다. 메뉴·영업시간·예약·위치·단체석을 바로 안내해 드립니다. 아래 버튼을 누르시거나 궁금한 것을 적어 주세요.',
@@ -2677,7 +3514,8 @@
     const s = String(text || '').toLowerCase();
     const has = function (arr) { return arr.some(function (w) { return s.indexOf(w) >= 0; }); };
     if (has(['예약', '자리 있', '좌석', '인원', '몇 명', '몇명', '단체', '테이블', 'book', 'reserve', 'reservation', 'table', 'party', 'seat', 'đặt bàn', 'đặt chỗ', 'chỗ ngồi', 'nhóm', '予約', '席', '人数', '団体', '預約', '訂位', '位子', '人數', '團體'])) return 'reserve';
-    if (has(['메뉴', '가격', '얼마', '뭐 먹', '뭘 먹', '추천', 'menu', 'price', 'how much', 'dish', 'thực đơn', 'giá', 'món', 'メニュー', '価格', '料理', 'いくら', '菜單', '價格', '多少錢', '推薦'])) return 'menu';
+    if (has(['절차', '설문', '체크인', '어떻게 진행', '진행 방식', 'process', 'survey', 'check-in', 'check in', 'quy trình', 'khảo sát', '流れ', 'アンケート', '流程', '問卷'])) return 'process';
+    if (has(['메뉴', '가격', '얼마', '뭐 먹', '뭘 먹', '추천', '코스', 'menu', 'price', 'how much', 'dish', 'course', 'thực đơn', 'giá', 'món', 'gói', 'メニュー', '価格', '料理', 'いくら', 'コース', '菜單', '價格', '多少錢', '推薦', '課程'])) return 'menu';
     if (has(['영업', '몇 시', '몇시', '시간', '브레이크', '라스트', '오픈', '닫', '휴무', '일요일', 'hours', 'open', 'close', 'break', 'last order', 'giờ', 'mở', 'nghỉ', 'đóng', '営業', '何時', '休憩', '定休', '閉店', '營業', '幾點', '休息', '公休', '時間'])) return 'hours';
     if (has(['주소', '위치', '지도', '길', '찾아', '주차', 'address', 'location', 'map', 'direction', 'parking', 'địa chỉ', 'bản đồ', 'đường', 'đỗ xe', '住所', '場所', '地図', '駐車', 'アクセス', '地址', '位置', '地圖', '停車', '怎麼去'])) return 'location';
     if (has(['루프탑', '테라스', '2층', '층', 'rooftop', 'terrace', 'floor', 'sân thượng', 'tầng', '屋上', 'テラス', '階', '露台', '樓'])) return 'seating';
@@ -2762,7 +3600,9 @@
   /* ---------------- 공유 ---------------- */
   function plShareURL() {
     const base = location.origin + '/';
-    return lang === 'ko' ? base : base + '?lang=' + lang;
+    const q = lang === 'ko' ? '' : '?lang=' + lang;
+    const h = '#store-' + plStore + (plTab === 'home' ? '' : '/' + plTab);
+    return base + q + h;
   }
 
   function renderShare() {
@@ -2814,7 +3654,9 @@
       for (let i = 0; i < nodes.length; i++) {
         const data = JSON.parse(nodes[i].textContent);
         const graph = data['@graph'] || (Array.isArray(data) ? data : [data]);
-        const hit = graph.filter(function (n) { return n && n['@type'] === 'Restaurant'; })[0];
+        const wantType = (plData().type === 'spa') ? 'DaySpa' : 'Restaurant';
+        const hit = graph.filter(function (n) { return n && n['@type'] === wantType; })[0]
+          || graph.filter(function (n) { return n && (n['@type'] === 'Restaurant' || n['@type'] === 'DaySpa'); })[0];
         if (hit) return hit;
       }
     } catch (e) {}
@@ -2907,6 +3749,7 @@
       o.hidden = false;
       document.body.classList.add('is-owner');
       closePlaceDrawer();
+      plStore = 'seoul';
       renderOwnerBanner();
       switchView('owner');
       renderOwnerHome();
@@ -2916,8 +3759,8 @@
       document.body.classList.remove('is-owner');
       closeDrawer();
       if (!opts.keepTab) plTab = 'home';
-      renderPlace();
-      renderPlaceDrawer();
+      if (!opts.keepView) plView = 'dir';
+      renderGuest();
       try {
         if (HASH_VIEW[(location.hash || '').toLowerCase()]) history.replaceState(null, '', location.pathname + location.search);
       } catch (e) {}
@@ -3115,22 +3958,45 @@
     const foot = document.querySelector('#placeDrawerFoot');
     const d = plData();
     const title = document.querySelector('#placeDrawerTitle');
-    if (title) title.textContent = L5('매장 페이지', 'Store page', 'Trang quán', '店舗ページ', '店家頁面');
+    if (title) title.textContent = plView === 'store'
+      ? L5('매장 페이지', 'Store page', 'Trang quán', '店舗ページ', '店家頁面')
+      : L5('매장 디렉터리', 'Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄');
     if (nav) {
-      nav.innerHTML = PL_TAB_KEYS.map(function (k) {
-        const on = k === plTab;
-        return '<button type="button" class="dw-item' + (on ? ' is-on' : '') + '" data-pltab="' + k + '"' + (on ? ' aria-current="page"' : '') + '>' +
-          '<span class="dw-ic" aria-hidden="true">' + (k === 'home' ? PL_ICON.store : k === 'menu' ? PL_ICON.doc : k === 'reserve' ? PL_ICON.cal : PL_ICON.pin) + '</span>' +
-          '<span class="dw-txt"><b>' + plTabLabel(k) + '</b></span></button>';
-      }).join('');
+      if (plView === 'store') {
+        nav.innerHTML =
+          '<button type="button" class="dw-item" data-pdirback>' +
+            '<span class="dw-ic" aria-hidden="true">' + PL_ICON.map + '</span>' +
+            '<span class="dw-txt"><b>' + L5('매장 찾기', 'Store directory', 'Danh bạ cửa hàng', '店舗を探す', '店家目錄') + '</b></span></button>' +
+          PL_TAB_KEYS.map(function (k) {
+            const on = k === plTab;
+            return '<button type="button" class="dw-item' + (on ? ' is-on' : '') + '" data-pltab="' + k + '"' + (on ? ' aria-current="page"' : '') + '>' +
+              '<span class="dw-ic" aria-hidden="true">' + (k === 'home' ? PL_ICON.store : k === 'menu' ? PL_ICON.doc : k === 'reserve' ? PL_ICON.cal : PL_ICON.pin) + '</span>' +
+              '<span class="dw-txt"><b>' + plTabLabel(k) + '</b></span></button>';
+          }).join('');
+      } else {
+        nav.innerHTML =
+          '<button type="button" class="dw-item is-on" aria-current="page">' +
+            '<span class="dw-ic" aria-hidden="true">' + PL_ICON.map + '</span>' +
+            '<span class="dw-txt"><b>' + L5('매장 찾기', 'Store directory', 'Danh bạ cửa hàng', '店舗を探す', '店家目錄') + '</b></span></button>' +
+          Object.keys(PLACE_DATA).map(function (k) {
+            const b = PLACE_DATA[k];
+            return '<button type="button" class="dw-item" data-pstore="' + k + '">' +
+              '<span class="dw-ic" aria-hidden="true">' + (b.type === 'spa' ? PL_ICON.people : PL_ICON.store) + '</span>' +
+              '<span class="dw-txt"><b>' + esc(T(b.name)) + '</b><em>' + esc(T(b.area)) + '</em></span></button>';
+          }).join('');
+      }
     }
     if (foot) {
       foot.innerHTML = '' +
         '<p class="dw-kicker">' + L5('매장 · KAMF', 'Store · KAMF', 'Quán · KAMF', '店舗 · KAMF', '店家 · KAMF') + '</p>' +
-        '<button type="button" class="dw-link" data-share><span>' + L5('QR·링크 공유', 'Share QR or link', 'Chia sẻ QR hoặc liên kết', 'QR・リンク共有', '分享 QR 或連結') + '</span><span aria-hidden="true">→</span></button>' +
-        '<button type="button" class="dw-link" data-aropen><span>' + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</span><span aria-hidden="true">→</span></button>' +
-        '<a class="dw-link" href="' + d.phoneHref + '"><span>' + esc(d.phone) + '</span><span aria-hidden="true">☎</span></a>' +
+        (plView === 'store'
+          ? '<button type="button" class="dw-link" data-share><span>' + L5('QR·링크 공유', 'Share QR or link', 'Chia sẻ QR hoặc liên kết', 'QR・リンク共有', '分享 QR 或連結') + '</span><span aria-hidden="true">→</span></button>' +
+            '<button type="button" class="dw-link" data-aropen><span>' + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</span><span aria-hidden="true">→</span></button>' +
+            '<a class="dw-link" href="' + d.phoneHref + '"><span>' + esc(d.phone) + '</span><span aria-hidden="true">☎</span></a>'
+          : '<a class="dw-link" href="https://aidodo.kr/directory/" target="_blank" rel="noopener"><span>' + L5('기업·해외 바이어 (B2B)', 'Companies and overseas buyers (B2B)', 'Doanh nghiệp · người mua nước ngoài (B2B)', '企業・海外バイヤー（B2B）', '企業與海外買家（B2B）') + '</span><span aria-hidden="true">↗</span></a>') +
         '<button type="button" class="dw-link" id="drawerLogin"><span>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + '</span><span aria-hidden="true">→</span></button>' +
+        '<a class="dw-link" href="mailto:cs@krsys.net"><span>cs@krsys.net</span><span aria-hidden="true">↗</span></a>' +
+        '<a class="dw-link" href="llms.txt"><span>llms.txt</span></a>' +
         '<p class="dw-copy">© 2026 KRSYS Inc.</p>';
       const dl = document.querySelector('#drawerLogin');
       if (dl) dl.addEventListener('click', function () { closePlaceDrawer(); openLogin(); });
@@ -3176,14 +4042,42 @@
   function plGoTab(k) {
     if (PL_TAB_KEYS.indexOf(k) < 0) k = 'home';
     plTab = k;
+    plView = 'store';
     closePlaceDrawer();
-    renderPlace(true);
-    renderPlaceDrawer();
+    renderGuest();
     try {
-      history.replaceState(null, '', location.pathname + location.search + (k === 'home' ? '' : '#' + k));
+      history.replaceState(null, '', location.pathname + location.search + '#store-' + plStore + (k === 'home' ? '' : '/' + k));
     } catch (e) {}
     const t = document.querySelector('.pl-tabs');
     if (t) window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - 61));
+  }
+
+  function plOpenStore(id, tab) {
+    if (!PLACE_DATA[id]) id = 'seoul';
+    plStore = id;
+    plView = 'store';
+    plTab = (tab && PL_TAB_KEYS.indexOf(tab) >= 0) ? tab : 'home';
+    plReview = { rating: 0, note: '', draft: null };
+    resetPlChats();
+    closePlaceDrawer();
+    renderGuest();
+    try {
+      history.replaceState(null, '', location.pathname + location.search + '#store-' + id + (plTab === 'home' ? '' : '/' + plTab));
+    } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+
+  function plBackToDir() {
+    plView = 'dir';
+    closePlaceDrawer();
+    if (mode === 'owner') setMode('guest', { keepView: true });
+    else renderGuest();
+    try { history.replaceState(null, '', location.pathname + location.search + '#directory'); } catch (e) {}
+    setTimeout(function () {
+      const t = document.getElementById('dfFind');
+      if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      else window.scrollTo(0, 0);
+    }, 60);
   }
 
   function plTabFromHash() {
@@ -3315,6 +4209,70 @@
       const t = e.target;
       if (!t || !t.closest) return;
 
+      const cardEl = t.closest('.df-card');
+      if (cardEl && !t.closest('button') && !t.closest('a')) {
+        e.preventDefault();
+        plOpenStore(cardEl.dataset.store);
+        return;
+      }
+      const storeBtn = t.closest('[data-pstore]');
+      if (storeBtn) {
+        e.preventDefault();
+        plOpenStore(storeBtn.dataset.pstore);
+        return;
+      }
+      if (t.closest('[data-pdirback]')) {
+        e.preventDefault();
+        plBackToDir();
+        return;
+      }
+      const chipBtn = t.closest('[data-dchip]');
+      if (chipBtn) {
+        e.preventDefault();
+        dirChip = (dirChip === chipBtn.dataset.dchip) ? '' : chipBtn.dataset.dchip;
+        dfRunSearch(true);
+        return;
+      }
+      const sitBtn = t.closest('[data-dsit]');
+      if (sitBtn) {
+        e.preventDefault();
+        dirSit = (dirSit === sitBtn.dataset.dsit) ? '' : sitBtn.dataset.dsit;
+        dfRunSearch(true);
+        return;
+      }
+      if (t.closest('[data-dscan]')) {
+        e.preventDefault();
+        dfScanArea(false, null);
+        return;
+      }
+      if (t.closest('[data-dfitall]')) {
+        e.preventDefault();
+        dfFitAll();
+        return;
+      }
+      const focusBtn = t.closest('[data-dfocus]');
+      if (focusBtn) {
+        e.preventDefault();
+        dfMapFocus(focusBtn.dataset.dfocus, true);
+        return;
+      }
+      if (t.closest('[data-daifind]')) {
+        e.preventDefault();
+        dfRunSearch(true);
+        return;
+      }
+      const jumpBtn = t.closest('[data-djump]');
+      if (jumpBtn) {
+        e.preventDefault();
+        const el = document.getElementById(jumpBtn.dataset.djump === 'find' ? 'dfFind' : 'dfDb');
+        if (el) el.scrollIntoView({ block: 'start' });
+        return;
+      }
+      if (t.closest('[data-plogin]')) {
+        e.preventDefault();
+        openLogin();
+        return;
+      }
       const tabBtn = t.closest('[data-ptab],[data-pltab]');
       if (tabBtn) {
         e.preventDefault();
@@ -3430,7 +4388,23 @@
       if (t.closest('#owExit')) { setMode('guest'); return; }
       if (t.closest('#owGuestLink')) { closeDrawer(); setMode('guest'); return; }
       if (t.closest('#owAiReadLink')) { closeDrawer(); openAiRead(); return; }
-      if (t.closest('#plBrand')) { e.preventDefault(); plGoTab('home'); window.scrollTo(0, 0); return; }
+      if (t.closest('#plBrand')) { e.preventDefault(); plBackToDir(); return; }
+    });
+
+    document.addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'dirSearch') {
+        dirQuery = e.target.value || '';
+        clearTimeout(dirDebounce);
+        dirDebounce = setTimeout(function () { dfRunSearch(false); }, 160);
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.target && e.target.id === 'dirSearch' && e.key === 'Enter') {
+        e.preventDefault();
+        clearTimeout(dirDebounce);
+        dfRunSearch(true);
+      }
     });
 
     document.addEventListener('submit', function (e) {
@@ -3477,7 +4451,9 @@
     chatState = initialChat();
     previewState = { type: 'poster', variant: 0 };
     resetPlChats();
-    plTab = plTabFromHash();
+    const route = plRoute();
+    plView = route.view;
+    if (route.view === 'store') { plStore = route.store; plTab = route.tab; }
     wire();
     wirePlace();
     applyLang(start);
@@ -3496,7 +4472,7 @@
       setMode('owner');
       if (startView !== 'owner') switchView(startView, { noHash: true });
     } else {
-      setMode('guest', { keepTab: true });
+      setMode('guest', { keepTab: true, keepView: true });
     }
     if (location.hash === '#apply' || location.hash === '#data' || location.hash === '#aifirst') {
       const t = document.getElementById(location.hash.slice(1));
@@ -3504,8 +4480,17 @@
     }
     window.addEventListener('hashchange', () => {
       if (mode === 'guest') {
-        const t = plTabFromHash();
-        if (t !== plTab) { plTab = t; renderPlace(true); renderPlaceDrawer(); }
+        if ((location.hash || '').toLowerCase() === '#apply' || (location.hash || '').toLowerCase() === '#data' || (location.hash || '').toLowerCase() === '#aifirst') return;
+        const r = plRoute();
+        if (r.view === 'store') {
+          plStore = r.store;
+          plView = 'store';
+          plTab = r.tab;
+          renderGuest();
+        } else if (plView !== 'dir') {
+          plView = 'dir';
+          renderGuest();
+        }
         return;
       }
       const v = HASH_VIEW[(location.hash || '').toLowerCase()] || 'owner';
