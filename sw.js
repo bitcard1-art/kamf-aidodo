@@ -1,0 +1,84 @@
+/* KAMF · AIDODO — service worker (offline shell + runtime cache)
+   Bump VERSION whenever the shell files change so old caches are dropped. */
+const VERSION = 'kamf-v1-20261212';
+const SHELL_CACHE = VERSION + '-shell';
+const RUNTIME_CACHE = VERSION + '-runtime';
+
+const SHELL = [
+  '/',
+  '/index.html',
+  '/manifest.webmanifest',
+  '/assets/styles.css',
+  '/assets/app.js',
+  '/assets/i18n.js',
+  '/assets/icon-192.png',
+  '/assets/icon-512.png',
+  '/assets/apple-touch-icon.png'
+];
+
+const OFFLINE = () => new Response('', { status: 504, statusText: 'Offline' });
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(SHELL_CACHE)
+      .then((cache) => cache.addAll(SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+/* cache key without the ?v= cache-busting query, so a new build reuses the same slot */
+function cacheKey(url) {
+  const u = new URL(url);
+  return u.origin + u.pathname;
+}
+
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // fonts/CDN go straight to the network
+
+  /* navigations: network first, offline falls back to the cached shell */
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const res = await fetch(req);
+        if (res && res.ok) {
+          const copy = res.clone();
+          const cache = await caches.open(SHELL_CACHE);
+          cache.put('/index.html', copy).catch(() => {});
+        }
+        return res;
+      } catch (e) {
+        return (await caches.match('/index.html')) || (await caches.match('/')) || OFFLINE();
+      }
+    })());
+    return;
+  }
+
+  /* same-origin assets: serve from cache at once, refresh in the background */
+  event.respondWith((async () => {
+    const key = cacheKey(req.url);
+    const cache = await caches.open(RUNTIME_CACHE);
+    const hit = (await cache.match(key)) || (await caches.match(key));
+    const fresh = fetch(req)
+      .then((res) => {
+        if (res && res.status === 200) cache.put(key, res.clone()).catch(() => {});
+        return res;
+      })
+      .catch(() => null);
+    const res = hit || (await fresh);
+    return res || OFFLINE();
+  })());
+});

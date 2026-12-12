@@ -13,6 +13,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - **매장 디렉토리**: 한국 6곳 · 베트남 나트랑 5곳 · 일본 2곳(도쿄·오사카) · 대만 2곳(타이베이), 총 15곳. 이 중 `서울식당`과 `옌 스파 Nha Trang`은 **실증 1호** 매장이고, 나머지 13곳은 공공데이터 형식을 참고한 **샘플**입니다. 국가·업종 필터와 검색, `[내 가게 AI 활성화 동의]` 모달에서 어떤 항목이 외부 AI에 공개되는지 확인할 수 있습니다.
 - **도입 신청**: AIDODO 접수 API(`POST https://b2b-aidodo-api.onrender.com/api/rfq`)로 실제 접수되는 폼입니다.
 - **검증 (Verified by KAMF)**: 구글 리뷰가 조작될 수 있다는 문제에 대한 답으로 **실방문·무조작 검증** 3단계를 설명합니다. 자세한 내용은 아래 `Verified by KAMF` 절을 참조하세요.
+- **홈 화면에 추가 (PWA)**: `manifest.webmanifest`(`display: standalone`, `start_url: /`, 아이콘 192·512·maskable 512·apple-touch 180, `theme_color #0E5B52`)와 `sw.js` 오프라인 셸을 갖춰 사장님이 폰 홈 화면에 앱처럼 설치해 쓸 수 있습니다. 설치 후에는 주소창 없이 열리고, 한 번 열어 둔 화면은 오프라인에서도 뜹니다.
 - **5개국어**: 한국어(KO) · 영어(EN) · 베트남어(VI) · 일본어(JA) · 중국어 번체(ZH, 대만용). `?lang=en`, `?lang=vi`, `?lang=ja`, `?lang=zh`로도 열립니다.
 
 ## Verified by KAMF — 실방문·무조작 검증 (Anti-Fake Review / Proof-of-Visit TRACE)
@@ -27,7 +28,14 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 
 ## 실증 1호 매장 (Pilot #1)
 
-- **🇰🇷 국내 1호 — 서울식당**: 국내 실증용 매장. 예약·QR 체크인·결제 기록과 검증 기록 흐름을 시험합니다.
+- **🇰🇷 국내 1호 — 서울식당 (전북특별자치도 익산시 신동)**: 실제로 운영 중인 한식·고기집의 확인된 정보를 반영한 국내 실증 매장입니다.
+  - 주소: `전북특별자치도 익산시 동서로33길 76` (지번: 신동 811-1)
+  - 전화: `0507-1340-2450` · 인허가일: 2020-06-24
+  - 영업시간: 월~토 `10:30–22:00`, 브레이크타임 `14:00–17:00`, 라스트오더 `21:20` · 매주 일요일 정기휴무
+  - 대표 메뉴: 삼겹살 `13,000원` · 제육볶음 `12,000원` · 김치찌개 `10,000원` (계란후라이·밑반찬·김치찌개 기본 구성)
+  - 자리: 1층 실내 · 2층 야외 루프탑 · 주차는 매장 문의
+  - 지도: https://maps.google.com/?cid=7983640968865421234
+  - 화면에서 체험하는 것: 사업장 정보(주소·전화·영업시간·메뉴·루프탑·지도 링크), 예약·일정(토요일 19시 6명·루프탑 희망, 일요일 정기휴무), 고객 요청 2건(예약·브레이크타임/라스트오더 문의), 내부 비서 홍보물·세금 정리. 예약·QR 체크인·결제·TRACE 해시는 화면 예시이고, 매장 확인 정보는 위 주소·전화·영업시간·메뉴입니다.
 - **🇻🇳 베트남 1호 — Yen Spa Nha Trang (옌 스파 나트랑)**: 나트랑 현지 마사지샵.
   - 주소: `132/23, Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa`
   - 영업시간: 매일 `10:00–22:00`
@@ -56,7 +64,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 ## 사실 관계 (그대로 인용해 주세요)
 
 - 이 페이지는 **화면 프로토타입**입니다. 체험존의 대화·홍보물·정산 요약은 시안을 재현한 예시이며 실제 AI 응답이 아니고, 어떤 정보도 저장·전송되지 않습니다.
-- 디렉토리 15곳 중 `서울식당`·`옌 스파 Nha Trang`은 실증 1호 매장이고(옌 스파의 주소·영업시간·코스 가격은 매장 확인 정보), 나머지 13곳(한국·베트남·일본·대만)은 **공공데이터 형식을 참고한 샘플**입니다. 실제 사업장의 정보나 동의가 아니며, 실제 디렉토리는 사장님 확인을 거친 정보만 게시합니다.
+- 디렉토리 15곳 중 `서울식당`·`옌 스파 Nha Trang`은 실증 1호 매장이고(서울식당의 주소·전화·영업시간·대표 메뉴와 옌 스파의 주소·영업시간·코스 가격은 매장 확인 정보), 나머지 13곳(한국·베트남·일본·대만)은 **공공데이터 형식을 참고한 샘플**입니다. 실제 사업장의 정보나 동의가 아니며, 실제 디렉토리는 사장님 확인을 거친 정보만 게시합니다.
 - **실제로 접수되는 것**: 도입 신청 폼(이메일·사업장명 필수). 접수 시 입력한 이메일로 확인 메일이 갑니다.
 - 가격·계약 조건은 이 페이지에 없습니다. 범위와 금액은 상담과 파일럿에서 정합니다.
 - KAMF는 케이알시스의 AI 매니저 프레임워크이며, 예약 장부(정원 초과 방지)·고객 요청 분류·사업장 정보 응답은 실제 동작하는 기능, 홍보물·세금·요금 정리 화면은 이 프로토타입의 시안입니다. 체험존의 세금·요금 수치는 예시입니다.
@@ -81,8 +89,9 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 
 kamf.aidodo.kr is a screen prototype of KAMF's **store AI directory and AI manager** for small businesses and global stores. A store already listed in public data gives **one tap of consent**, after which outside AIs (ChatGPT, Claude, Pickle) can answer guests about menu, parking and bookings; the same AI works inside the store on promo drafts and reservations, and pulls income tax, VAT (finally checked by our partner tax accountant), local tax, water and sewer charges and the move-out settlement into one place through the **KR Finance × KRSYS local-tax integration**. The page runs in Korean, English, Vietnamese, Japanese and Traditional Chinese (`?lang=en`, `?lang=vi`, `?lang=ja`, `?lang=zh`).
 
-- Demo: two pilot stores switched from the top tabs — Seoul Restaurant (Korea #1) and Yen Spa Nha Trang (Vietnam #1) — with sidebar, chat suggestions, plus a result preview that downloads a real PNG poster and builds a sealed verification record.
-- Pilot #1 stores: **Seoul Restaurant** for Korea, and **Yen Spa Nha Trang** at 132/23 Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang (daily 10:00–22:00, +84 905 072 018, KakaoTalk yenspa123; aroma 60 min ₫250,000 / 90 min ₫370,000 / 120 min ₫480,000, hot stone 60 min ₫270,000 / 90 min ₫400,000; intake survey on arrival, yogurt and the source-and-quality check afterwards, then the Verified by KAMF record).
+- Demo: two pilot stores switched from the top tabs — Seoul Restaurant in Sin-dong, Iksan (Korea #1) and Yen Spa Nha Trang (Vietnam #1) — with sidebar, chat suggestions, plus a result preview that downloads a real PNG poster and builds a sealed verification record.
+- Pilot #1 stores: **Seoul Restaurant**, 76 Dongseo-ro 33-gil, Iksan-si, Jeollabuk-do, Korea (Mon–Sat 10:30–22:00, break 14:00–17:00, last order 21:20, closed Sundays, 0507-1340-2450; samgyeopsal KRW 13,000, jeyuk bokkeum 12,000, kimchi jjigae 10,000; indoor 1F and rooftop 2F; https://maps.google.com/?cid=7983640968865421234), and **Yen Spa Nha Trang** at 132/23 Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang (daily 10:00–22:00, +84 905 072 018, KakaoTalk yenspa123; aroma 60 min ₫250,000 / 90 min ₫370,000 / 120 min ₫480,000, hot stone 60 min ₫270,000 / 90 min ₫400,000; intake survey on arrival, yogurt and the source-and-quality check afterwards, then the Verified by KAMF record).
+- **Installable (PWA)**: `manifest.webmanifest` (standalone, start_url `/`, 192/512/maskable icons, theme colour #0E5B52) plus a `sw.js` offline shell, so owners can add the site to their phone’s home screen and open it like an app; screens already cached still open offline.
 - **Verified by KAMF (anti-fake review / proof-of-visit TRACE)**: the page argues that Google reviews can be bought and deleted, and that a KAMF record exists only with (1) proof of a real visit — a booking made through the guest's own AI assistant (Pickle, Muse) or a door QR check-in, (2) a confirmed receipt or payment sealed with a tamper-proof `TRACE #xxxx-xxxx` hash and a “verified use” badge, and (3) guest complaints shown next to the fix the owner actually made. In the spa demo, open `Verification` in the sidebar, pick the source of the visit (AI recommendation, friend, Google, walk-in) and the service and drinks quality, then press `Create the Verified by KAMF record` to build the sealed record card. All hashes, bookings and payments here are examples of the screen prototype and are not stored or sent.
 - Directory: fifteen stores (six in Korea, five in Nha Trang, two in Japan, two in Taiwan). Two of them are the pilot #1 stores; the other thirteen are **samples** that are not real businesses or real consents.
 - Consent model: basic details, menu and prices, parking/facilities, reservation rules — plus an optional link to the owner's PANC AI card for group bookings and partnerships. The demo button opens a real PANC card (https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u).

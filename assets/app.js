@@ -190,33 +190,38 @@
       initial: ['서', 'S', 'S', 'ソ', '首'],
       sub: ['고객 응대부터 식당 업무까지', 'From guest replies to restaurant admin', 'Từ trả lời khách đến việc của quán', 'お客様対応から店舗業務まで', '從顧客應對到店內工作'],
       posterImg: 'assets/seoul-table.jpg',
+      map: 'https://maps.google.com/?cid=7983640968865421234',
+      mapLabel: ['구글 지도에서 보기 ↗', 'Open in Google Maps ↗', 'Mở trên Google Maps ↗', 'Googleマップで見る ↗', '在 Google 地圖開啟 ↗'],
       poster: {
         a: {
           k: ['이번 주말,', 'THIS WEEKEND,', 'CUỐI TUẦN NÀY,', '今週末、', '這週末，'],
           t: ['서울식당에서', 'Seoul Restaurant', 'Nhà hàng Seoul', 'ソウル食堂で', '在首爾食堂'],
-          sub: ['정성으로 준비한 한 끼', 'A table set with care', 'Một bữa ăn chuẩn bị tận tâm', '心を込めた一食', '用心準備的一餐'],
-          foot: ['메뉴·가격은 확인 후 반영 · 프로토타입 예시', 'Menu and prices confirmed in store · prototype sample', 'Thực đơn · giá xem tại quán · ví dụ bản mẫu', 'メニュー・価格は確認後に反映 · プロトタイプ例', '菜單與價格確認後更新 · 原型範例']
+          sub: ['삼겹살 한 상 · 13,000원', 'A table of samgyeopsal · KRW 13,000', 'Một mâm ba chỉ nướng · 13.000 KRW', 'サムギョプサル一皿 · 13,000ウォン', '一桌五花肉 · 13,000 韓元'],
+          foot: ['월~토 10:30–22:00 · 일요일 휴무 · 가격은 매장 확인', 'Mon–Sat 10:30–22:00 · closed Sundays · prices confirmed', 'T2–T7 10:30–22:00 · Chủ nhật nghỉ · giá đã xác nhận', '月〜土 10:30–22:00 · 日曜定休 · 価格は店頭確認済み', '週一至週六 10:30–22:00 · 週日公休 · 價格已確認']
         },
         b: {
           k: ['토요일 저녁,', 'SATURDAY EVENING,', 'TỐI THỨ BẢY,', '土曜の夜、', '週六晚上，'],
-          t: ['김치찌개 한 그릇', 'Kimchi jjigae', 'Một nồi kimchi jjigae', 'キムチチゲ一杯', '一鍋泡菜鍋'],
-          sub: ['불 맛 그대로 · 11,000원', 'Straight from the fire · KRW 11,000', 'Đúng vị bếp than · 11.000 KRW', '直火の味そのまま · 11,000ウォン', '直火原味 · 11,000 韓元'],
-          foot: ['예시 문구입니다 · 프로토타입', 'Sample copy · prototype', 'Nội dung ví dụ · bản mẫu', '例の文言です · プロトタイプ', '範例文案 · 原型']
+          t: ['2층 루프탑에서', 'On the rooftop', 'Trên sân thượng', '2階ルーフトップで', '在二樓露台'],
+          sub: ['제육볶음 12,000원', 'Jeyuk bokkeum · KRW 12,000', 'Jeyuk bokkeum · 12.000 KRW', 'ジェユクポックム 12,000ウォン', '辣炒豬肉 12,000 韓元'],
+          foot: ['2층 야외 루프탑 · 브레이크 14:00–17:00 · 홍보물은 화면 예시', 'Outdoor rooftop 2F · break 14:00–17:00 · sample poster', 'Sân thượng tầng 2 · nghỉ 14:00–17:00 · ấn phẩm mẫu', '2階屋上テラス · 休憩14:00–17:00 · 販促物は画面例', '2 樓戶外露台 · 休息 14:00–17:00 · 宣傳品為畫面範例']
         }
       },
       info: [
-        { k: ['주소', 'Address', 'Địa chỉ', '住所', '地址'], v: ['서울 종로구 수표로 00 · 익선동', '00 Supyo-ro, Jongno-gu, Seoul', '00 Supyo-ro, Jongno-gu, Seoul', 'ソウル 鍾路区 スピョロ 00 · 益善洞', '首爾鍾路區 水標路 00 · 益善洞'] },
-        { k: ['영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'], v: ['11:00–21:30 (브레이크 15:00–16:30)', '11:00–21:30 (break 15:00–16:30)', '11:00–21:30 (nghỉ 15:00–16:30)', '11:00–21:30（休憩 15:00–16:30）', '11:00–21:30（休息 15:00–16:30）'] },
-        { k: ['휴무', 'Closed', 'Nghỉ', '定休日', '公休'], v: ['매주 월요일', 'Mondays', 'Thứ Hai', '毎週月曜日', '每週一'] },
-        { k: ['주차', 'Parking', 'Đỗ xe', '駐車場', '停車'], v: ['건물 뒤 3대 · 30분 무료', '3 spaces behind the building · 30 min free', '3 chỗ sau toà nhà · miễn phí 30 phút', '建物裏 3台 · 30分無料', '建築物後方 3 位 · 30 分鐘免費'] },
-        { k: ['예약', 'Bookings', 'Đặt bàn', '予約', '訂位'], v: ['4인 이상 전화·채팅 · 단체 12석', '4+ by phone or chat · group table for 12', 'Từ 4 người qua điện thoại/chat · bàn nhóm 12', '4名以上は電話・チャット · 団体12席', '4 人以上電話或聊天 · 團體 12 席'] },
-        { k: ['대표 메뉴', 'Signature', 'Món chính', '看板メニュー', '招牌菜色'], v: ['김치찌개 11,000 · 제육볶음 13,000 · 불고기 정식 17,000', 'Kimchi jjigae 11,000 · Jeyuk 13,000 · Bulgogi set 17,000', 'Kimchi jjigae 11.000 · Jeyuk 13.000 · Set bulgogi 17.000', 'キムチチゲ 11,000 · ジェユクポックム 13,000 · プルコギ定食 17,000', '泡菜鍋 11,000 · 辣炒豬肉 13,000 · 烤肉定食 17,000'] }
+        { k: ['주소', 'Address', 'Địa chỉ', '住所', '地址'], v: ['전북특별자치도 익산시 동서로33길 76 (신동 811-1)', '76 Dongseo-ro 33-gil, Iksan-si, Jeollabuk-do (Sin-dong 811-1)', '76 Dongseo-ro 33-gil, Iksan, Jeollabuk-do (Sin-dong 811-1)', '全北特別自治道 益山市 東西路33ギル 76（新洞 811-1）', '全北特別自治道 益山市 東西路33街 76（新洞 811-1）'] },
+        { k: ['전화', 'Phone', 'Điện thoại', '電話', '電話'], v: ['0507-1340-2450', '0507-1340-2450', '0507-1340-2450', '0507-1340-2450', '0507-1340-2450'] },
+        { k: ['영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'], v: ['월~토 10:30–22:00 · 브레이크 14:00–17:00 · 라스트오더 21:20', 'Mon–Sat 10:30–22:00 · break 14:00–17:00 · last order 21:20', 'T2–T7 10:30–22:00 · nghỉ 14:00–17:00 · nhận món cuối 21:20', '月〜土 10:30–22:00 · 休憩14:00–17:00 · ラストオーダー21:20', '週一至週六 10:30–22:00 · 休息 14:00–17:00 · 最後點餐 21:20'] },
+        { k: ['휴무', 'Closed', 'Nghỉ', '定休日', '公休'], v: ['매주 일요일', 'Sundays', 'Chủ nhật hằng tuần', '毎週日曜日', '每週日'] },
+        { k: ['자리', 'Seating', 'Chỗ ngồi', '席', '座位'], v: ['1층 실내 · 2층 야외 루프탑', 'Indoor 1F · outdoor rooftop 2F', 'Tầng 1 trong nhà · sân thượng tầng 2', '1階店内 · 2階屋上テラス', '1 樓室內 · 2 樓戶外露台'] },
+        { k: ['예약', 'Bookings', 'Đặt bàn', '予約', '訂位'], v: ['전화 0507-1340-2450', 'By phone · 0507-1340-2450', 'Qua điện thoại · 0507-1340-2450', '電話 0507-1340-2450', '電話 0507-1340-2450'] },
+        { k: ['주차', 'Parking', 'Đỗ xe', '駐車場', '停車'], v: ['매장 문의 (0507-1340-2450)', 'Ask the store · 0507-1340-2450', 'Hỏi quán · 0507-1340-2450', '店舗へお問い合わせ · 0507-1340-2450', '請洽店家 · 0507-1340-2450'] },
+        { k: ['대표 메뉴', 'Signature', 'Món chính', '看板メニュー', '招牌菜色'], v: ['삼겹살 13,000 · 제육볶음 12,000 · 김치찌개 10,000', 'Samgyeopsal 13,000 · Jeyuk bokkeum 12,000 · Kimchi jjigae 10,000', 'Ba chỉ nướng 13.000 · Jeyuk bokkeum 12.000 · Kimchi jjigae 10.000', 'サムギョプサル 13,000 · ジェユクポックム 12,000 · キムチチゲ 10,000', '五花肉 13,000 · 辣炒豬肉 12,000 · 泡菜鍋 10,000'] },
+        { k: ['기본 구성', 'Comes with', 'Kèm theo', '基本構成', '基本附餐'], v: ['계란후라이 · 밑반찬 · 김치찌개', 'Fried egg · side dishes · kimchi jjigae', 'Trứng chiên · banchan · kimchi jjigae', '目玉焼き・おかず・キムチチゲ', '荷包蛋 · 小菜 · 泡菜鍋'] }
       ],
       chips: [
-        ['메뉴·가격', 'Menu & prices', 'Thực đơn & giá', 'メニュー・価格', '菜單與價格'],
-        ['주차 3대', '3 parking spaces', '3 chỗ đỗ xe', '駐車3台', '停車 3 位'],
-        ['예약 4인 이상', 'Booking 4+', 'Đặt bàn từ 4', '4名以上で予約', '4 人以上可訂位'],
-        ['단체 12석', 'Group table 12', 'Bàn nhóm 12', '団体12席', '團體 12 席'],
+        ['삼겹살 13,000', 'Samgyeopsal 13,000', 'Ba chỉ 13.000', 'サムギョプサル13,000', '五花肉 13,000'],
+        ['브레이크 14–17', 'Break 14–17', 'Nghỉ 14–17', '休憩14–17時', '休息 14–17'],
+        ['일요일 휴무', 'Closed Sundays', 'CN nghỉ', '日曜定休', '週日公休'],
+        ['2층 루프탑', 'Rooftop 2F', 'Sân thượng', '2階テラス', '2 樓露台'],
         ['KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH']
       ],
       proof: {
@@ -227,23 +232,23 @@
         trace: '5D1A-77C2',
         amount: ['128,000원', 'KRW 128,000', '128.000 KRW', '128,000ウォン', '128,000 韓元'],
         quote: [
-          '“주말에 25분을 기다렸어요. 음식은 좋았지만 대기 안내가 없었습니다.”',
-          '“We waited 25 minutes on a Saturday. Food was good, but nobody told us about the wait.”',
-          '“Cuối tuần phải chờ 25 phút. Món ăn ngon nhưng không ai thông báo chờ bao lâu.”',
-          '「週末に25分待ちました。料理はよかったですが、待ち時間の案内がありませんでした。」',
-          '「週末等了 25 分鐘。餐點不錯，但沒人告知要等多久。」'
+          '“토요일 7시에 25분을 기다렸어요. 고기는 좋았지만 루프탑 자리 안내가 없었습니다.”',
+          '“We waited 25 minutes on Saturday at 7. The meat was good, but nobody told us about the rooftop seats.”',
+          '“Tối thứ Bảy chờ 25 phút. Thịt ngon nhưng không ai hướng dẫn chỗ ngồi trên sân thượng.”',
+          '「土曜の7時に25分待ちました。肉はよかったですが、屋上テラスの案内がありませんでした。」',
+          '「週六晚上 7 點等了 25 分鐘。肉不錯，但沒人告知露台座位。」'
         ],
         action: [
-          '“예약 간격을 20분으로 벌리고, 대기 손님께 웰컴티를 드립니다.”',
-          '“Bookings are now spaced 20 minutes apart, and waiting guests get a welcome tea.”',
-          '“Giãn lịch đặt cách 20 phút, khách chờ được mời trà.”',
-          '「予約間隔を20分に広げ、お待ちのお客様にウェルカムティーをお出しします。」',
-          '「預約間隔拉開到 20 分鐘，候位客人奉上迎賓茶。」'
+          '“예약 간격을 20분으로 벌리고, 루프탑 자리는 예약할 때 함께 안내합니다.”',
+          '“Bookings are now spaced 20 minutes apart, and rooftop seats are mentioned when the booking is taken.”',
+          '“Giãn lịch đặt cách 20 phút, và khi nhận đặt sẽ nói rõ chỗ sân thượng.”',
+          '「予約間隔を20分に広げ、予約時に屋上テラスの席も一緒に案内します。」',
+          '「預約間隔拉開到 20 分鐘，訂位時一併說明露台座位。」'
         ],
         def: { inflow: 'google', service: 'ok', snack: 'good' }
       },
       panc: {
-        name: ['김서울', 'Kim Seoul', 'Kim Seoul', 'キム・ソウル', '金首爾'],
+        name: ['사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆'],
         role: ['서울식당 대표', 'Owner, Seoul Restaurant', 'Chủ Nhà hàng Seoul', 'ソウル食堂 代表', '首爾食堂 老闆'],
         note: ['단체 예약·제휴 문의는 제 명함으로 바로 연결됩니다.', 'Group bookings and partnership enquiries reach my card directly.', 'Đặt bàn đoàn và hợp tác sẽ tới thẳng danh thiếp của tôi.', '団体予約・提携の問い合わせは私の名刺に直接つながります。', '團體訂位與合作洽詢會直接連到我的名片。']
       },
@@ -252,44 +257,44 @@
           src: ['카카오톡', 'KakaoTalk', 'KakaoTalk', 'カカオトーク', 'KakaoTalk'],
           when: ['12분 전', '12 min ago', '12 phút trước', '12分前', '12 分鐘前'],
           text: [
-            '토요일 19시에 6명(아이 2명 포함) 예약 가능할까요? 창가 자리면 더 좋습니다.',
-            'Can we book for six on Saturday at 19:00 (two children)? A window table would be even better.',
-            'Cho mình đặt 6 người (2 trẻ em) 19:00 thứ Bảy được không? Bàn cạnh cửa sổ thì tốt hơn.',
-            '土曜19時に6名（子ども2名を含む）で予約できますか？窓際の席だと嬉しいです。',
-            '週六晚上 7 點可以訂 6 位嗎（含 2 位小孩）？靠窗的位子更好。'
+            '토요일 19시에 6명(아이 2명 포함) 예약 가능할까요? 2층 루프탑 자리면 더 좋습니다.',
+            'Can we book for six on Saturday at 19:00 (two children)? The 2F rooftop would be even better.',
+            'Cho mình đặt 6 người (2 trẻ em) 19:00 thứ Bảy được không? Sân thượng tầng 2 thì tốt hơn.',
+            '土曜19時に6名（子ども2名を含む）で予約できますか？2階の屋上テラスだと嬉しいです。',
+            '週六晚上 7 點可以訂 6 位嗎（含 2 位小孩）？二樓露台座位更好。'
           ],
           draft: [
-            '안녕하세요, 서울식당입니다. 토요일 19시 6명 예약 가능합니다. 창가 자리는 18:30부터 준비되어 있어 19시에 바로 앉으실 수 있습니다. 아이 2명 포함으로 접수하겠습니다. 단체·제휴 문의는 사장님 PANC 명함으로 바로 연결됩니다.',
-            'Hello, this is Seoul Restaurant. Saturday 19:00 for six is available. The window table is ready from 18:30, so you can be seated at 19:00. I will note two children. Group bookings and partnership enquiries go straight to the owner’s PANC card.',
-            'Xin chào, đây là Nhà hàng Seoul. Thứ Bảy 19:00 cho 6 người còn bàn. Bàn cạnh cửa sổ sẵn từ 18:30 nên 19:00 quý khách có thể ngồi ngay. Tôi ghi nhận 2 trẻ em. Đặt bàn đoàn và hợp tác sẽ tới danh thiếp PANC của chủ quán.',
-            'こんにちは、ソウル食堂です。土曜19時から6名様でご予約いただけます。窓際の席は18:30からご用意しており、19時にはそのままご案内できます。お子様2名を含めて承ります。団体・提携のご相談はオーナーのPANC名刺へ直接つながります。',
-            '您好，這裡是首爾食堂。週六晚上 7 點 6 位可以訂位。靠窗座位從 6:30 起保留，7 點可直接入座。我會註明 2 位小孩。團體訂位與合作洽詢會直接連到老闆的 PANC 名片。'
+            '안녕하세요, 서울식당입니다. 토요일 19시 6명 예약 가능합니다. 2층 루프탑 자리로 요청 남겨 두겠습니다. 아이 2명 포함으로 접수하겠습니다. 단체·제휴 문의는 사장님 PANC 명함으로 바로 연결됩니다.',
+            'Hello, this is Seoul Restaurant. Saturday 19:00 for six is available. I will put in a request for the 2F rooftop and note two children. Group bookings and partnership enquiries go straight to the owner’s PANC card.',
+            'Xin chào, đây là Nhà hàng Seoul. Thứ Bảy 19:00 cho 6 người còn bàn. Tôi ghi yêu cầu sân thượng tầng 2 và 2 trẻ em. Đặt bàn đoàn và hợp tác sẽ tới danh thiếp PANC của chủ quán.',
+            'こんにちは、ソウル食堂です。土曜19時から6名様でご予約いただけます。2階の屋上テラスを希望として承ります。お子様2名を含めて承ります。団体・提携のご相談はオーナーのPANC名刺へ直接つながります。',
+            '您好，這裡是首爾食堂。週六晚上 7 點 6 位可以訂位。我會備註希望二樓露台，並註明 2 位小孩。團體訂位與合作洽詢會直接連到老闆的 PANC 名片。'
           ]
         },
         {
           src: ['네이버 톡톡', 'Naver TalkTalk', 'Naver TalkTalk', 'ネイバートークトーク', 'Naver TalkTalk'],
           when: ['41분 전', '41 min ago', '41 phút trước', '41分前', '41 分鐘前'],
           text: [
-            '주차장 입구가 어디인가요? 휠체어로 방문합니다.',
-            'Where is the parking entrance? I will be visiting in a wheelchair.',
-            'Cổng gửi xe ở đâu? Tôi đi xe lăn.',
-            '駐車場の入口はどこですか？車いすで伺います。',
-            '停車場入口在哪裡？我會坐輪椅過去。'
+            '오늘 브레이크 타임이랑 라스트오더가 언제인가요? 일요일은 쉬는지도 궁금합니다.',
+            'When is the break time and last order today? Also, are you closed on Sundays?',
+            'Hôm nay quán nghỉ lúc nào và nhận món cuối lúc mấy giờ? Chủ nhật quán có nghỉ không?',
+            '今日の休憩時間とラストオーダーは何時ですか？日曜日が休みかも知りたいです。',
+            '今天休息時間和最後點餐是幾點？也想確認週日是否公休。'
           ],
           draft: [
-            '안녕하세요, 서울식당입니다. 주차장은 건물 뒤편 골목으로 들어오시면 오른쪽에 있습니다. 3대까지 주차되고 30분은 무료입니다. 휠체어로 오시면 정문 옆 경사로를 이용하실 수 있고, 내부 화장실도 휠체어로 이동 가능합니다. 도착하실 때 말씀 주시면 직원이 문 앞에서 안내드리겠습니다.',
-            'Hello, this is Seoul Restaurant. The car park is behind the building, on the right as you enter the alley. Three spaces, 30 minutes free. With a wheelchair, please use the ramp beside the main door; the restroom inside is wheelchair accessible. Let us know when you arrive and a staff member will meet you at the door.',
-            'Xin chào, đây là Nhà hàng Seoul. Bãi xe ở phía sau toà nhà, bên phải khi vào hẻm. Có 3 chỗ, miễn phí 30 phút. Đi xe lăn, quý khách dùng dốc bên cạnh cửa chính; nhà vệ sinh bên trong cũng dùng xe lăn được. Khi tới, xin báo để nhân viên ra đón.',
-            'こんにちは、ソウル食堂です。駐車場は建物裏の路地に入って右側にあります。3台まで駐車でき、30分は無料です。車いすの場合は正面入口横のスロープをご利用いただけ、館内のトイレも車いすで移動できます。お着きの際にお知らせいただければ、スタッフが入口でご案内します。',
-            '您好，這裡是首爾食堂。停車場在建築物後方巷內右側，可停 3 台，30 分鐘免費。坐輪椅請走大門旁的坡道，館內洗手間也可使用輪椅。抵達時告知我們，工作人員會在門口引導。'
+            '안녕하세요, 서울식당입니다. 월~토 10:30–22:00 영업하고, 브레이크 타임은 14:00–17:00, 라스트오더는 21:20입니다. 매주 일요일은 정기 휴무입니다. 위치는 전북특별자치도 익산시 동서로33길 76이고, 구글 지도 링크를 함께 보내드립니다.',
+            'Hello, this is Seoul Restaurant. We are open Mon–Sat 10:30–22:00, with a break from 14:00 to 17:00 and last order at 21:20. We are closed every Sunday. We are at 76 Dongseo-ro 33-gil, Iksan-si, Jeollabuk-do — the Google Maps link is below.',
+            'Xin chào, đây là Nhà hàng Seoul. Quán mở T2–T7 10:30–22:00, nghỉ 14:00–17:00, nhận món cuối 21:20. Chủ nhật hằng tuần nghỉ. Địa chỉ: 76 Dongseo-ro 33-gil, Iksan, Jeollabuk-do — kèm link Google Maps bên dưới.',
+            'こんにちは、ソウル食堂です。月〜土 10:30–22:00 営業、休憩は14:00–17:00、ラストオーダーは21:20です。毎週日曜日は定休日です。場所は全北特別自治道 益山市 東西路33ギル 76、Googleマップのリンクも併せてお送りします。',
+            '您好，這裡是首爾食堂。週一至週六 10:30–22:00 營業，休息時間 14:00–17:00，最後點餐 21:20。每週日固定公休。地址是全北特別自治道益山市東西路33街 76，附上 Google 地圖連結。'
           ]
         }
       ],
       schedule: [
-        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['김○○ · 6명 (아이 2)', 'Kim · party of 6 (2 children)', 'Kim · 6 người (2 trẻ em)', 'キム○○ · 6名（子ども2）', '金○○ · 6 位（2 位小孩）'], meta: ['19:00 · 창가 희망 · 카카오톡', '19:00 · window seat · KakaoTalk', '19:00 · muốn bàn cửa sổ · KakaoTalk', '19:00 · 窓際希望 · カカオトーク', '19:00 · 希望靠窗 · KakaoTalk'], tag: 'wait' },
-        { d: '13', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['일', 'Sun', 'CN', '日', '週日'], title: ['응우옌 · 4명', 'Nguyen · party of 4', 'Nguyễn · 4 người', 'グエン · 4名', '阮 · 4 位'], meta: ['12:00 · 단체석 아님 · 확정', '12:00 · regular table · confirmed', '12:00 · bàn thường · đã xác nhận', '12:00 · 団体席ではない · 確定', '12:00 · 非團體座位 · 已確認'], tag: 'ok' },
-        { d: '14', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['월', 'Mon', 'T2', '月', '週一'], title: ['정기 휴무', 'Closed', 'Nghỉ định kỳ', '定休日', '固定公休'], meta: ['매주 월요일', 'Every Monday', 'Thứ Hai hằng tuần', '毎週月曜日', '每週一'], tag: 'closed' },
-        { d: '19', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['박○○ · 12명 단체', 'Park · group of 12', 'Park · đoàn 12', 'パク○○ · 12名団体', '朴○○ · 12 位團體'], meta: ['18:30 · 단체석 · 제휴 문의', '18:30 · group table · partnership', '18:30 · bàn nhóm · hợp tác', '18:30 · 団体席 · 提携の相談', '18:30 · 團體座位 · 合作洽詢'], tag: 'wait' }
+        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['김○○ · 6명 (아이 2)', 'Kim · party of 6 (2 children)', 'Kim · 6 người (2 trẻ em)', 'キム○○ · 6名（子ども2）', '金○○ · 6 位（2 位小孩）'], meta: ['19:00 · 2층 루프탑 희망 · 카카오톡', '19:00 · 2F rooftop requested · KakaoTalk', '19:00 · muốn sân thượng tầng 2 · KakaoTalk', '19:00 · 2階テラス希望 · カカオトーク', '19:00 · 希望二樓露台 · KakaoTalk'], tag: 'wait' },
+        { d: '13', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['일', 'Sun', 'CN', '日', '週日'], title: ['정기 휴무', 'Closed', 'Nghỉ định kỳ', '定休日', '固定公休'], meta: ['매주 일요일', 'Every Sunday', 'Chủ nhật hằng tuần', '毎週日曜日', '每週日'], tag: 'closed' },
+        { d: '14', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['월', 'Mon', 'T2', '月', '週一'], title: ['응우옌 · 4명', 'Nguyen · party of 4', 'Nguyễn · 4 người', 'グエン · 4名', '阮 · 4 位'], meta: ['12:00 · 점심 · 확정', '12:00 · lunch · confirmed', '12:00 · trưa · đã xác nhận', '12:00 · ランチ · 確定', '12:00 · 午餐 · 已確認'], tag: 'ok' },
+        { d: '19', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['박○○ · 8명', 'Park · party of 8', 'Park · 8 người', 'パク○○ · 8名', '朴○○ · 8 位'], meta: ['18:30 · 2층 루프탑 · 제휴 문의', '18:30 · 2F rooftop · partnership', '18:30 · sân thượng tầng 2 · hợp tác', '18:30 · 2階テラス · 提携の相談', '18:30 · 二樓露台 · 合作洽詢'], tag: 'wait' }
       ],
       intents: {
         visit: {
@@ -331,25 +336,25 @@
         requests: {
           user: ['예약 문의 2건 확인', 'Check the 2 booking requests', 'Kiểm tra 2 yêu cầu đặt bàn', '予約の問い合わせ2件を確認', '確認 2 筆訂位詢問'],
           ai: [
-            '예약 문의 2건을 확인했어요. 토요일 19시 6명은 예약 가능하고, 주차 문의는 휠체어 동선까지 안내하면 됩니다. 확정 카드를 오른쪽에 띄웠습니다. [확정]을 누르면 안내 문구까지 만들어 드려요.',
-            'Both requests are checked. Saturday 19:00 for six is available, and the parking question needs the wheelchair route. I put the confirmation card on the right — press [Confirm] and I will write the guest message too.',
-            'Đã kiểm tra 2 yêu cầu. Thứ Bảy 19:00 cho 6 người còn bàn, còn câu hỏi gửi xe cần hướng dẫn đường xe lăn. Thẻ xác nhận ở bên phải — nhấn [Xác nhận] để tôi soạn tin nhắn cho khách.',
-            '予約の問い合わせ2件を確認しました。土曜19時の6名は予約可能で、駐車の質問は車いす動線まで案内すれば大丈夫です。確定カードを右側に出しました。［確定］を押すと案内文も作ります。',
-            '2 筆訂位詢問都確認過了。週六晚上 7 點 6 位可以訂位，停車問題只要補上輪椅動線即可。確認卡已放在右側，按［確認］我就一併寫好通知內容。'
+            '예약 문의 2건을 확인했어요. 토요일 19시 6명은 루프탑 자리로 접수하면 되고, 브레이크 타임 문의는 영업시간으로 바로 답할 수 있습니다. 확정 카드를 오른쪽에 띄웠습니다. [확정]을 누르면 안내 문구까지 만들어 드려요.',
+            'Both requests are checked. Saturday 19:00 for six can go in with a rooftop request, and the break-time question is answered straight from the opening hours. I put the confirmation card on the right — press [Confirm] and I will write the guest message too.',
+            'Đã kiểm tra 2 yêu cầu. Thứ Bảy 19:00 cho 6 người có thể nhận kèm yêu cầu sân thượng, câu hỏi giờ nghỉ trả lời ngay từ giờ mở cửa. Thẻ xác nhận ở bên phải — nhấn [Xác nhận] để tôi soạn tin nhắn cho khách.',
+            '予約の問い合わせ2件を確認しました。土曜19時の6名はテラス希望で承ればよく、休憩時間の質問は営業時間からすぐ答えられます。確定カードを右側に出しました。［確定］を押すと案内文も作ります。',
+            '2 筆訂位詢問都確認過了。週六晚上 7 點 6 位可備註露台需求，休息時間問題直接依營業時間回答。確認卡已放在右側，按［確認］我就一併寫好通知內容。'
           ],
           card: ['예약 확인 카드', 'Booking check card', 'Thẻ kiểm tra đặt bàn', '予約確認カード', '訂位確認卡'],
           meta: ['2건 중 1건 확정 대기', '1 of 2 awaiting confirmation', '1/2 chờ xác nhận', '2件のうち1件が確定待ち', '2 件中 1 件待確認']
         },
         parking: {
-          user: ['오늘 주차·차량 안내', 'Today’s parking and directions', 'Hướng dẫn gửi xe hôm nay', '今日の駐車・車両案内', '今天的停車與車輛指引'],
+          user: ['가게 위치랑 오늘 영업시간 알려줘', 'Directions and today’s hours', 'Địa chỉ và giờ mở hôm nay', '場所と今日の営業時間を教えて', '店的位置和今天營業時間'],
           ai: [
-            '오늘 저녁 단체 예약이 있어 주차 자리가 일찍 찹니다. 손님 안내 문구를 오른쪽에 준비했어요. 문자·톡톡에 그대로 붙여 넣으시면 됩니다.',
-            'There is a group booking tonight, so spaces fill early. I prepared the guest notice on the right — paste it straight into a text message.',
-            'Tối nay có đoàn đặt bàn nên chỗ đỗ xe kín sớm. Tôi soạn sẵn lời nhắn cho khách ở bên phải, dán thẳng vào tin nhắn được.',
-            '今夜は団体予約があるため駐車が早く埋まります。お客様向けの案内文を右側に用意しました。SMSやトークにそのまま貼り付けられます。',
-            '今晚有團體訂位，停車位會比較早客滿。我把給客人的說明放在右側，可直接貼到簡訊或訊息中。'
+            '매장 주소와 영업시간을 정리했어요. 전북 익산시 동서로33길 76, 월~토 10:30–22:00(브레이크 14:00–17:00, 라스트오더 21:20), 매주 일요일 휴무입니다. 손님께 보낼 문구를 오른쪽에 준비했어요. 문자·톡톡에 그대로 붙여 넣으시면 됩니다.',
+            'I put the address and opening hours together. 76 Dongseo-ro 33-gil, Iksan-si; Mon–Sat 10:30–22:00 (break 14:00–17:00, last order 21:20), closed every Sunday. The guest notice is on the right — paste it straight into a text message.',
+            'Tôi đã gom địa chỉ và giờ mở cửa. 76 Dongseo-ro 33-gil, Iksan; T2–T7 10:30–22:00 (nghỉ 14:00–17:00, nhận món cuối 21:20), Chủ nhật hằng tuần nghỉ. Lời nhắn cho khách ở bên phải, dán thẳng vào tin nhắn được.',
+            '店舗の住所と営業時間をまとめました。全北特別自治道 益山市 東西路33ギル 76、月〜土 10:30–22:00（休憩14:00–17:00、ラストオーダー21:20）、毎週日曜日は定休日です。お客様向けの案内文を右側に用意しました。SMSやトークにそのまま貼り付けられます。',
+            '我把店址與營業時間整理好了。全北特別自治道益山市東西路33街 76，週一至週六 10:30–22:00（休息 14:00–17:00、最後點餐 21:20），每週日固定公休。給客人的說明已放在右側，可直接貼到簡訊或訊息中。'
           ],
-          card: ['주차·동선 안내 문구', 'Parking and access notice', 'Nội dung hướng dẫn gửi xe', '駐車・動線の案内文', '停車與動線說明'],
+          card: ['위치·영업시간 안내 문구', 'Location and hours notice', 'Nội dung địa chỉ · giờ mở', '場所・営業時間の案内文', '位置與營業時間說明'],
           meta: ['텍스트 · 1개', 'Text · 1 item', 'Văn bản · 1 mục', 'テキスト · 1件', '文字 · 1 則']
         },
         vat: {
@@ -376,11 +381,11 @@
         { k: ['조치 완료', 'Fixed', 'Đã sửa', '改善済み', '已改善'], v: ['1', '1', '1', '1', '1'], total: true }
       ],
       parkingDoc: [
-        '서울식당 주차 안내\n\n· 주차장: 건물 뒤편 골목 진입 후 오른쪽, 3대까지\n· 30분 무료, 이후 10분당 1,000원\n· 만차 시 익선동 공영주차장(도보 3분)을 안내드립니다\n· 휠체어 방문: 정문 옆 경사로 이용, 내부 화장실 이동 가능\n\n문의: 02-000-0000 (영업 중 응대)',
-        'Seoul Restaurant — parking and access\n\n· Car park: enter the alley behind the building, on the right, 3 spaces\n· 30 minutes free, then KRW 1,000 per 10 minutes\n· When full, use the Ikseon-dong public car park (3 min walk)\n· Wheelchair: ramp beside the main door, restroom is accessible\n\nQuestions: 02-000-0000 (during service)',
-        'Nhà hàng Seoul — gửi xe và lối vào\n\n· Bãi xe: vào hẻm sau toà nhà, bên phải, 3 chỗ\n· Miễn phí 30 phút, sau đó 1.000 KRW/10 phút\n· Khi hết chỗ, dùng bãi công cộng Ikseon-dong (đi bộ 3 phút)\n· Xe lăn: dốc cạnh cửa chính, nhà vệ sinh dùng được\n\nLiên hệ: 02-000-0000 (trong giờ mở cửa)',
-        'ソウル食堂 駐車のご案内\n\n· 駐車場: 建物裏の路地を入って右側、3台まで\n· 30分無料、以降10分ごとに1,000ウォン\n· 満車の際は益善洞公共駐車場（徒歩3分）をご案内します\n· 車いす: 正面入口横のスロープ、館内トイレも移動可\n\nお問い合わせ: 02-000-0000（営業時間内）',
-        '首爾食堂 停車說明\n\n· 停車場：走進建築物後方巷子，右側，可停 3 台\n· 30 分鐘免費，之後每 10 分鐘 1,000 韓元\n· 客滿時請使用益善洞公共停車場（步行 3 分鐘）\n· 輪椅：大門旁坡道，館內洗手間可使用輪椅\n\n洽詢：02-000-0000（營業時間內）'
+        '서울식당 위치·영업 안내\n\n· 주소: 전북특별자치도 익산시 동서로33길 76 (신동 811-1)\n· 영업시간: 월~토 10:30–22:00 · 브레이크 14:00–17:00 · 라스트오더 21:20\n· 휴무: 매주 일요일\n· 자리: 1층 실내 · 2층 야외 루프탑\n· 전화·예약: 0507-1340-2450\n· 주차: 매장으로 문의해 주세요\n· 지도: https://maps.google.com/?cid=7983640968865421234\n\n문의: 0507-1340-2450 (영업 중 응대)',
+        'Seoul Restaurant — location and hours\n\n· Address: 76 Dongseo-ro 33-gil, Iksan-si, Jeollabuk-do (Sin-dong 811-1)\n· Hours: Mon–Sat 10:30–22:00 · break 14:00–17:00 · last order 21:20\n· Closed: every Sunday\n· Seating: indoor 1F · outdoor rooftop 2F\n· Phone and bookings: 0507-1340-2450\n· Parking: please ask the store\n· Map: https://maps.google.com/?cid=7983640968865421234\n\nQuestions: 0507-1340-2450 (during service)',
+        'Nhà hàng Seoul — địa chỉ và giờ mở\n\n· Địa chỉ: 76 Dongseo-ro 33-gil, Iksan, Jeollabuk-do (Sin-dong 811-1)\n· Giờ mở: T2–T7 10:30–22:00 · nghỉ 14:00–17:00 · nhận món cuối 21:20\n· Nghỉ: Chủ nhật hằng tuần\n· Chỗ ngồi: tầng 1 trong nhà · sân thượng tầng 2\n· Điện thoại · đặt bàn: 0507-1340-2450\n· Đỗ xe: vui lòng hỏi quán\n· Bản đồ: https://maps.google.com/?cid=7983640968865421234\n\nLiên hệ: 0507-1340-2450 (trong giờ mở cửa)',
+        'ソウル食堂 場所・営業のご案内\n\n· 住所: 全北特別自治道 益山市 東西路33ギル 76（新洞 811-1）\n· 営業時間: 月〜土 10:30–22:00 · 休憩14:00–17:00 · ラストオーダー21:20\n· 定休日: 毎週日曜日\n· 席: 1階店内 · 2階屋上テラス\n· 電話・予約: 0507-1340-2450\n· 駐車場: 店舗へお問い合わせください\n· 地図: https://maps.google.com/?cid=7983640968865421234\n\nお問い合わせ: 0507-1340-2450（営業時間内）',
+        '首爾食堂 位置與營業說明\n\n· 地址：全北特別自治道益山市東西路33街 76（新洞 811-1）\n· 營業時間：週一至週六 10:30–22:00 · 休息 14:00–17:00 · 最後點餐 21:20\n· 公休：每週日\n· 座位：1 樓室內 · 2 樓戶外露台\n· 電話與訂位：0507-1340-2450\n· 停車：請洽店家\n· 地圖：https://maps.google.com/?cid=7983640968865421234\n\n洽詢：0507-1340-2450（營業時間內）'
       ],
       vatRows: [
         { k: ['매출', 'Sales', 'Doanh thu', '売上', '營收'], v: ['38,400,000', '38,400,000', '38,400,000', '38,400,000', '38,400,000'] },
@@ -899,7 +904,7 @@
       ['visit', ['검증', '체크인', '이용 끝', '이용했', '후기', 'verify', 'verification', 'check-in', 'check in', 'review', 'xác minh', 'đánh giá', '検証', 'チェックイン', '口コミ', '驗證', '打卡', '評論']],
       ['poster', ['홍보', '포스터', '전단', 'poster', 'promo', 'flyer', 'ấn phẩm', 'quảng cáo', 'ポスター', '販促', 'チラシ', '宣傳', '文宣', '海報']],
       ['requests', ['예약 문의', '요청', '문의', 'booking request', 'requests', 'đặt bàn', 'yêu cầu', '予約', '問い合わせ', '依頼', '訂位', '詢問', '需求']],
-      ['parking', ['주차', '차량', 'parking', 'car park', 'đỗ xe', 'gửi xe', '駐車', '車いす', '停車', '車位', '輪椅']],
+      ['parking', ['주차', '주차장', '차량', '위치', '지도', '주소', '오시는 길', '찾아가는', 'parking', 'car park', 'location', 'directions', 'map', 'address', 'đỗ xe', 'gửi xe', 'địa chỉ', 'bản đồ', '駐車', '車いす', '場所', '地図', '住所', '停車', '車位', '輪椅', '位置', '地址', '地圖']],
       ['vat', ['부가세', '매출', '세금', '정산', 'vat', 'tax', 'sales', 'doanh thu', 'thuế', '消費税', '付加価値税', '税', '売上', '營業稅', '稅', '營收', '結算', '水電']]
     ];
     for (const [k, words] of rules) if (words.some(w => t.includes(w))) return k;
@@ -992,6 +997,7 @@
       <p class="pane-sub">${L5('사장님이 확인한 정보만 외부 AI가 읽습니다.', 'Outside AIs read only what the owner has confirmed.', 'AI bên ngoài chỉ đọc thông tin chủ quán đã xác nhận.', 'オーナーが確認した情報だけを外部AIが読みます。', '外部 AI 只讀取老闆確認過的資訊。')}</p>
       <dl>${s.info.map(r => `<div class="info-row"><dt>${T(r.k)}</dt><dd>${T(r.v)}</dd></div>`).join('')}</dl>
       <div class="info-chips">${s.chips.map(c => `<span>${T(c)}</span>`).join('')}</div>
+      ${s.map ? `<p class="info-map"><a href="${s.map}" target="_blank" rel="noopener">${T(s.mapLabel)}</a></p>` : ''}
       <div class="panc">
         <div class="panc-top"><span class="panc-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg>${T(S.pancBadge)}</span></div>
         <p class="panc-scope">${T(S.pancScope)}</p>
@@ -1258,7 +1264,7 @@
             <dt>${L5('시간', 'Time', 'Giờ', '時間', '時間')}</dt><dd>${L5('12월 12일 (토) 19:00–21:00', 'Sat 12 Dec, 19:00–21:00', 'T7 12/12, 19:00–21:00', '12月12日（土）19:00–21:00', '12 月 12 日（六）19:00–21:00')}</dd>
             <dt>${L5('요청', 'Request', 'Yêu cầu', '希望', '需求')}</dt><dd>${L5('창가 자리 · 아이 2명', 'Window table · 2 children', 'Bàn cửa sổ · 2 trẻ em', '窓際の席 · 子ども2名', '靠窗座位 · 2 位小孩')}</dd>
             <dt>${L5('경로', 'Source', 'Nguồn', '経路', '來源')}</dt><dd>${T(r.src)}</dd>
-            <dt>${L5('좌석', 'Seats', 'Chỗ', '席', '座位')}</dt><dd>${L5('단체석 12석 중 6석 · 가능', '6 of 12 group seats · available', '6/12 chỗ nhóm · còn', '団体席12席のうち6席 · 可能', '團體 12 席中的 6 席 · 可安排')}</dd>
+            <dt>${L5('좌석', 'Seats', 'Chỗ', '席', '座位')}</dt><dd>${L5('6명 · 2층 루프탑 희망', '6 guests · 2F rooftop requested', '6 khách · muốn sân thượng tầng 2', '6名 · 2階テラス希望', '6 位 · 希望二樓露台')}</dd>
           </dl>
           <p class="rcard-note">${L5('확정하면 손님께 보낼 안내 문구를 만들고, 단체·제휴 문의는 사장님 PANC 명함으로 연결합니다.', 'Confirming writes the guest message; group and partnership enquiries link to the owner’s PANC card.', 'Xác nhận sẽ soạn tin cho khách; đặt bàn đoàn và hợp tác nối tới danh thiếp PANC.', '確定するとお客様への案内文を作成し、団体・提携の問い合わせはオーナーのPANC名刺へつなぎます。', '確認後會產生給客人的通知，團體與合作洽詢會連到老闆的 PANC 名片。')}</p>
           <div class="rcard-acts">
@@ -1291,14 +1297,14 @@
         <div class="pv-doc tdoc">
           <h5>${T(s.intents.parking.card)}</h5>
           <p>${txt}</p>
-          <div class="tmeta">${L5('프로토타입 예시 · 실제 매장 정보로 교체됩니다', 'Prototype sample · replaced with real store data', 'Ví dụ bản mẫu · sẽ thay bằng dữ liệu quán', 'プロトタイプの例 · 実際の店舗情報に差し替わります', '原型範例 · 會換成店家實際資訊')}</div>
+          <div class="tmeta">${L5('매장 확인 정보 기준 · 화면 예시', 'Based on store-confirmed details · screen sample', 'Theo thông tin quán đã xác nhận · ví dụ màn hình', '店舗確認済みの情報 · 画面の例', '依店家確認資訊 · 畫面範例')}</div>
         </div>
         <div class="pv-acts">
           <button type="button" class="btn btn-ghost" id="pvCopyTxt">${L5('복사', 'Copy', 'Sao chép', 'コピー', '複製')}</button>
           <button type="button" class="btn btn-primary" id="pvDl">${L5('다운로드', 'Download', 'Tải xuống', 'ダウンロード', '下載')}</button>
         </div>`;
       $('#pvCopyTxt').addEventListener('click', () => { copyText(txt); toast(T(S.toastCopied)); });
-      $('#pvDl').addEventListener('click', () => downloadText(txt, `${storeId}-parking.txt`));
+      $('#pvDl').addEventListener('click', () => downloadText(txt, `${storeId}-guide.txt`));
       return;
     }
 
@@ -1882,5 +1888,12 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  /* ---------------- PWA: 홈 화면에 추가 ---------------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+    });
+  }
 })();
 

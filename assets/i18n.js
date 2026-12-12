@@ -39,8 +39,8 @@
     aiLive: ['Consented fields only', 'Chỉ mục đã đồng ý', '同意した項目のみ', '僅已同意的項目'],
     q1: ['“Seoul Restaurant — can we book for six on Saturday at 7?”', '“Nhà hàng Seoul — đặt bàn 6 người 7 giờ tối thứ Bảy được không?”', '“ソウル食堂、今週末19時に6名で予約できますか？”', '「首爾食堂，這週六晚上 7 點可以訂 6 位嗎？」'],
     qa1: ['Answered from reservation rules and seating', 'Trả lời từ quy định đặt bàn và số ghế', '予約ルール・席情報から回答', '依訂位規則與座位資訊回答'],
-    q2: ['“A Korean place in Ikseon-dong that has parking?”', '“Quán Hàn ở Ikseon-dong có chỗ đỗ xe không?”', '“益善洞で韓国料理、駐車できる店は？”', '「益善洞想吃韓式料理，有停車的店嗎？」'],
-    qa2: ['Answered from parking, hours and group seating', 'Trả lời từ chỗ đỗ xe, giờ mở cửa, bàn nhóm', '駐車場・営業時間・団体席から回答', '依停車、營業時間、團體座位回答'],
+    q2: ['“A samgyeopsal place in Sin-dong, Iksan — how late are you open today?”', '“Quán ba chỉ nướng ở Sin-dong, Iksan — hôm nay mở đến mấy giờ?”', '“益山・新洞のサムギョプサル店、今日は何時までですか？”', '「益山新洞的五花肉店，今天開到幾點？」'],
+    qa2: ['Answered from menu, hours and break time', 'Trả lời từ thực đơn, giờ mở cửa, giờ nghỉ', 'メニュー・営業時間・休憩時間から回答', '依菜單、營業時間、休息時間回答'],
     q3: ['“When is the break time and the quiet slot?”', '“Quán nghỉ lúc nào và giờ nào yên tĩnh?”', '“休憩時間と静かな時間帯を教えて”', '「休息時間和比較安靜的時段是何時？」'],
     qa3: ['Answered from the store profile', 'Trả lời từ hồ sơ cửa hàng', '店舗情報から回答', '依店家資料回答'],
     aiFoot: ['Only fields you approved are read · revoke anytime', 'Chỉ đọc mục bạn đã đồng ý · thu hồi bất cứ lúc nào', '同意した項目だけが読まれます · いつでも撤回可能', '只會讀取您同意的項目 · 隨時可撤回'],
@@ -273,12 +273,13 @@
     fSpa: ['Spa', 'Spa', 'スパ', 'SPA'],
 
     st1name: ['Seoul Restaurant', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
-    st1cat: ['Korean', 'Món Hàn', '韓国料理', '韓式料理'],
-    st1area: ['Ikseon-dong, Seoul', 'Ikseon-dong, Seoul', 'ソウル・鍾路 益善洞', '首爾鍾路 益善洞'],
-    st1desc: ['A Korean restaurant in Ikseon-dong with a lot of weekend group bookings and parking questions. Menu, parking and reservation rules are linked to the AI.', 'Quán Hàn ở Ikseon-dong, nhiều khách đặt bàn nhóm cuối tuần và hỏi chỗ đỗ xe. Thực đơn, chỗ đỗ xe và quy định đặt bàn đã nối với AI.', '週末の団体予約と駐車の問い合わせが多い益善洞の韓国料理店。メニュー・駐車・予約ルールがAIにつながっています。', '益善洞的韓式餐廳，週末團體訂位與停車詢問很多。菜單、停車與訂位規則都已連結到 AI。'],
-    st1f1: ['3 parking spaces', '3 chỗ đỗ xe', '駐車3台', '停車 3 位'],
-    st1f2: ['Group table for 12', 'Bàn nhóm 12 chỗ', '団体12席', '團體 12 席'],
-    st1f3: ['Booking 4+', 'Đặt bàn từ 4 người', '4名以上で予約', '4 人以上可訂位'],
+    st1cat: ['Korean · BBQ', 'Món Hàn · nướng', '韓国料理・焼肉', '韓式・烤肉'],
+    st1area: ['Sin-dong, Iksan', 'Sin-dong, Iksan', '全北・益山 新洞', '全北益山 新洞'],
+    st1desc: ['A Korean restaurant in Sin-dong, Iksan serving samgyeopsal, jeyuk bokkeum and kimchi jjigae. Menu, prices, hours and the 2F rooftop are linked to the AI.', 'Quán Hàn ở Sin-dong, Iksan, bán ba chỉ nướng, jeyuk bokkeum và kimchi jjigae. Thực đơn, giá, giờ mở cửa và sân thượng tầng 2 đã nối với AI.', '益山・新洞でサムギョプサル・ジェユクポックム・キムチチゲを出す韓国料理店。メニュー・価格・営業時間・2階屋上テラスがAIにつながっています。', '益山新洞的韓式餐廳，賣五花肉、辣炒豬肉與泡菜鍋。菜單、價格、營業時間與二樓露台都已連結到 AI。'],
+    st1f1: ['Samgyeopsal 13,000', 'Ba chỉ 13.000', 'サムギョプサル13,000', '五花肉 13,000'],
+    st1f2: ['Break 14–17', 'Nghỉ 14–17', '休憩14–17時', '休息 14–17'],
+    st1f3: ['Closed Sundays', 'CN nghỉ', '日曜定休', '週日公休'],
+    st1map: ['Open in Google Maps ↗', 'Mở trên Google Maps ↗', 'Googleマップで見る ↗', '在 Google 地圖開啟 ↗'],
 
     st2name: ['Seongsu Roastery', 'Seongsu Roastery', '聖水ロースタリー', '聖水烘焙坊'],
     st2cat: ['Café', 'Cà phê', 'カフェ', '咖啡'],
@@ -400,10 +401,10 @@
     consentBtn: ['Consent to turn on my store AI', 'Đồng ý bật AI cho quán tôi', '自店のAI有効化に同意', '同意啟用我的店家 AI'],
     consentOn: ['AI manager is on', 'AI quản lý đang bật', 'AIマネージャー稼働中', 'AI 管理者已開啟'],
     dirNote: [
-      'Yen Spa Nha Trang and Seoul Restaurant are the pilot #1 stores. The address, hours and course prices for Yen Spa are the real details the shop gave us; Seoul Restaurant is the pilot store for Korea. The other thirteen are samples based on public-data formats, not real businesses or real consent.',
-      'Yen Spa Nha Trang và Nhà hàng Seoul là quán thí điểm số 1. Địa chỉ, giờ mở và giá gói của Yen Spa là thông tin thật do quán cung cấp; Nhà hàng Seoul là quán thí điểm tại Hàn Quốc. Mười ba quán còn lại là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật.',
-      'イエン・スパ ニャチャンとソウル食堂は実証1号店舗です。イエン・スパの住所・営業時間・コース料金は店舗からいただいた実際の情報で、ソウル食堂は韓国側の実証用店舗です。残り13店は公共データの形式を参考にしたサンプルで、実際の事業者や同意ではありません。',
-      'Yen Spa 芽莊與首爾食堂是實證 1 號店家。Yen Spa 的地址、營業時間與課程價格是店家提供的實際資訊；首爾食堂是韓國側的實證店家。其餘 13 家是參考公開資料格式的範例，並非實際店家或實際同意。'
+      'Yen Spa Nha Trang and Seoul Restaurant are the pilot #1 stores. The address, phone, hours and signature menu for Seoul Restaurant in Iksan, Korea, and the address, hours and course prices for Yen Spa, are the real details the stores confirmed; bookings, verification records and tax figures are screen samples. The other thirteen are samples based on public-data formats, not real businesses or real consent.',
+      'Yen Spa Nha Trang và Nhà hàng Seoul là quán thí điểm số 1. Địa chỉ, điện thoại, giờ mở và món chính của Nhà hàng Seoul ở Iksan, Hàn Quốc, cùng địa chỉ, giờ mở và giá gói của Yen Spa là thông tin thật do quán xác nhận; đặt bàn, bản ghi xác minh và số thuế là ví dụ trên màn hình. Mười ba quán còn lại là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật.',
+      'イエン・スパ ニャチャンとソウル食堂は実証1号店舗です。韓国・益山のソウル食堂の住所・電話・営業時間・看板メニューと、イエン・スパの住所・営業時間・コース料金は店舗が確認した実際の情報で、予約・検証記録・税金の数値は画面の例です。残り13店は公共データの形式を参考にしたサンプルで、実際の事業者や同意ではありません。',
+      'Yen Spa 芽莊與首爾食堂是實證 1 號店家。韓國益山首爾食堂的地址、電話、營業時間與招牌菜色，以及 Yen Spa 的地址、營業時間與課程價格，都是店家確認的實際資訊；訂位、驗證紀錄與稅金數字為畫面範例。其餘 13 家是參考公開資料格式的範例，並非實際店家或實際同意。'
     ],
 
     /* apply */
@@ -477,7 +478,7 @@
     linkLino: ['AIDODO · Lino', 'AIDODO · Lino', 'AIDODO · 作家リノ', 'AIDODO · 作家 Lino'],
     pancCardLink: ['Open the owner-direct line (PANC) ↗', 'Mở kênh trực tiếp chủ quán (PANC) ↗', 'オーナー直通窓口を開く（PANC）↗', '開啟老闆直通窗口（PANC）↗'],
     pancCardHint: ['sample of the PANC link', 'mẫu liên kết PANC', 'PANC連携の例です', 'PANC 連結範例'],
-    microMarkets: ['Seoul · Nha Trang · Tokyo · Taipei', 'Seoul · Nha Trang · Tokyo · Đài Bắc', 'ソウル · ニャチャン · 東京 · 台北', '首爾 · 芽莊 · 東京 · 台北'],
+    microMarkets: ['Iksan · Nha Trang · Tokyo · Taipei', 'Iksan · Nha Trang · Tokyo · Đài Bắc', '益山 · ニャチャン · 東京 · 台北', '益山 · 芽莊 · 東京 · 台北'],
     roleEyebrow: ['Roles · KAMF and PANC', 'Vai trò · KAMF và PANC', '役割 · KAMFとPANC', '角色分工 · KAMF 與 PANC'],
     roleKamfWho: ['Guest ↔ store', 'Khách ↔ quán', 'お客様 ↔ 店舗', '客人 ↔ 店家'],
     roleKamfDesc: [
@@ -569,23 +570,23 @@
   const META = {
     ko: {
       title: 'KAMF · AIDODO — 매장 AI 디렉토리 & AI 매니저 | kamf.aidodo.kr',
-      desc: '이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 국내 1호 서울식당·베트남 1호 옌 스파 Nha Trang 실증 체험존, 실방문 무조작 검증(Verified by KAMF), 매장 디렉토리, 베타 도입 신청.'
+      desc: '이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 국내 1호 전북 익산 서울식당·베트남 1호 옌 스파 Nha Trang 실증 체험존, 실방문 무조작 검증(Verified by KAMF), 매장 디렉토리, 베타 도입 신청. 홈 화면에 추가(PWA) 지원.'
     },
     en: {
       title: 'KAMF · AIDODO — Store AI directory & AI manager | kamf.aidodo.kr',
-      desc: 'Your store already sits in a public store database. One tap of consent and outside AIs such as ChatGPT, Claude and Pickle ask you about the menu, parking and bookings — while the same AI manager handles promo material and pulls VAT, income tax, local tax, water and sewer charges and move-out settlement into one sheet. Pilot demo stores Seoul Restaurant (Korea #1) and Yen Spa Nha Trang (Vietnam #1), proof-of-visit verification (Verified by KAMF), directory, beta sign-up.'
+      desc: 'Your store already sits in a public store database. One tap of consent and outside AIs such as ChatGPT, Claude and Pickle ask you about the menu, parking and bookings — while the same AI manager handles promo material and pulls VAT, income tax, local tax, water and sewer charges and move-out settlement into one sheet. Pilot demo stores Seoul Restaurant in Iksan, Korea (#1) and Yen Spa Nha Trang, Vietnam (#1), proof-of-visit verification (Verified by KAMF), directory, beta sign-up. Installable to the home screen (PWA).'
     },
     vi: {
       title: 'KAMF · AIDODO — Danh bạ cửa hàng AI & AI quản lý | kamf.aidodo.kr',
-      desc: 'Quán của bạn đã có trong cơ sở dữ liệu công khai. Chỉ một cú nhấn đồng ý, các AI như ChatGPT, Claude hay Pickle sẽ hỏi về thực đơn, chỗ đỗ xe và đặt bàn, còn bạn dùng cùng AI đó cho ấn phẩm, thuế và đối soát. Quán thí điểm Nhà hàng Seoul (Hàn Quốc số 1) và Yen Spa Nha Trang (Việt Nam số 1), xác minh lượt đến thật (Verified by KAMF), danh bạ và đăng ký beta.'
+      desc: 'Quán của bạn đã có trong cơ sở dữ liệu công khai. Chỉ một cú nhấn đồng ý, các AI như ChatGPT, Claude hay Pickle sẽ hỏi về thực đơn, chỗ đỗ xe và đặt bàn, còn bạn dùng cùng AI đó cho ấn phẩm, thuế và đối soát. Quán thí điểm Nhà hàng Seoul tại Iksan (Hàn Quốc số 1) và Yen Spa Nha Trang (Việt Nam số 1), xác minh lượt đến thật (Verified by KAMF), danh bạ và đăng ký beta. Cài vào màn hình chính (PWA).'
     },
     ja: {
       title: 'KAMF · AIDODO — 店舗AIディレクトリ & AIマネージャー | kamf.aidodo.kr',
-      desc: 'すでに整った店舗DBにオーナーがワンタップで同意するだけで、ChatGPT・Claude・Pickleなどの外部AIが先に訪ねてきてメニュー・駐車場・予約を尋ねます。同じAIマネージャーが販促物、消費税・所得税・地方税・上下水道料金・移転精算の整理まで担当。韓国1号ソウル食堂・ベトナム1号イエン・スパ ニャチャンの実証デモ、実来店検証（Verified by KAMF）、店舗ディレクトリ、ベータ申し込み。'
+      desc: 'すでに整った店舗DBにオーナーがワンタップで同意するだけで、ChatGPT・Claude・Pickleなどの外部AIが先に訪ねてきてメニュー・駐車場・予約を尋ねます。同じAIマネージャーが販促物、消費税・所得税・地方税・上下水道料金・移転精算の整理まで担当。韓国1号は全北益山のソウル食堂、ベトナム1号はイエン・スパ ニャチャンの実証デモ、実来店検証（Verified by KAMF）、店舗ディレクトリ、ベータ申し込み。ホーム画面に追加（PWA）対応。'
     },
     zh: {
       title: 'KAMF · AIDODO — 店家 AI 目錄 & AI 管理者 | kamf.aidodo.kr',
-      desc: '店家早已在公開的店家資料庫中，老闆一鍵同意後，ChatGPT、Claude、Pickle 等外部 AI 就會主動上門詢問菜單、停車與訂位。同一個 AI 管理者還能處理宣傳物，並整理營業稅、綜合所得稅、地方稅、上下水道費與遷店結算。韓國 1 號首爾食堂、越南 1 號 Yen Spa 芽莊實證體驗區，真實到店驗證（Verified by KAMF），店家目錄與 Beta 申請。'
+      desc: '店家早已在公開的店家資料庫中，老闆一鍵同意後，ChatGPT、Claude、Pickle 等外部 AI 就會主動上門詢問菜單、停車與訂位。同一個 AI 管理者還能處理宣傳物，並整理營業稅、綜合所得稅、地方稅、上下水道費與遷店結算。韓國 1 號為全北益山的首爾食堂、越南 1 號為 Yen Spa 芽莊實證體驗區，真實到店驗證（Verified by KAMF），店家目錄與 Beta 申請支援加到主畫面（PWA）。'
     }
   };
 

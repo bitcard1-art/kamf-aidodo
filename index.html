@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KAMF · AIDODO — 매장 AI 디렉토리 &amp; AI 매니저 | kamf.aidodo.kr</title>
-<meta name="description" content="이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 국내 1호 서울식당·베트남 1호 옌 스파 Nha Trang 실증 체험존, 실방문 무조작 검증(Verified by KAMF), 국내·베트남 매장 디렉토리, 베타 도입 신청.">
+<meta name="description" content="이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 국내 1호 전북 익산 서울식당·베트남 1호 옌 스파 Nha Trang 실증 체험존, 실방문 무조작 검증(Verified by KAMF), 국내·베트남 매장 디렉토리, 베타 도입 신청. 홈 화면에 추가(PWA) 지원.">
 <meta name="author" content="주식회사 케이알시스 (KRSYS Inc.)">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kamf.aidodo.kr/">
@@ -22,20 +22,26 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:title" content="매장 DB는 이미 깔려 있습니다 · 동의 1클릭이면 AI가 먼저 찾아옵니다">
-<meta property="og:description" content="네이버 플레이스·구글 맵처럼 미리 깔린 매장 DB에 1클릭 동의만 하면, 외부 AI가 메뉴·주차·예약을 묻고 사장님은 홍보물·세금·정산을 AI 매니저로 해결합니다. 서울식당·옌 스파 Nha Trang 실증 체험존 · Verified by KAMF">
+<meta property="og:description" content="네이버 플레이스·구글 맵처럼 미리 깔린 매장 DB에 1클릭 동의만 하면, 외부 AI가 메뉴·주차·예약을 묻고 사장님은 홍보물·세금·정산을 AI 매니저로 해결합니다. 익산 서울식당·옌 스파 Nha Trang 실증 체험존 · Verified by KAMF">
 <meta property="og:url" content="https://kamf.aidodo.kr/">
 <meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KAMF · AIDODO — 매장 AI 디렉토리 &amp; AI 매니저">
-<meta name="twitter:description" content="1클릭 동의로 외부 AI가 매장을 찾아오고, 사장님은 AI 매니저로 홍보물·세금·정산까지. 서울식당·옌 스파 실증 체험존과 Verified by KAMF.">
+<meta name="twitter:description" content="1클릭 동의로 외부 AI가 매장을 찾아오고, 사장님은 AI 매니저로 홍보물·세금·정산까지. 익산 서울식당·옌 스파 실증 체험존과 Verified by KAMF.">
 <meta name="twitter:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta name="theme-color" content="#0E5B52">
 <meta name="color-scheme" content="only light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="KAMF">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261212aa">
+<link rel="stylesheet" href="assets/styles.css?v=20261212ab">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5B52'/%3E%3Cpath d='M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -130,7 +136,7 @@
       <p class="hero-micro">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg><span data-i18n="microLang">5개국어 응대 · KO · EN · VI · JA · ZH</span></span>
         <span class="dot" aria-hidden="true"></span>
-        <span data-i18n="microMarkets">서울 · 나트랑 · 도쿄 · 타이베이</span>
+        <span data-i18n="microMarkets">익산 · 나트랑 · 도쿄 · 타이베이</span>
         <span class="dot" aria-hidden="true"></span>
         <span data-i18n="microVerified">Verified by KAMF · 실방문 검증</span>
         <span class="dot" aria-hidden="true"></span>
@@ -152,8 +158,8 @@
       </div>
       <div class="qrow">
         <div class="qwho"><span class="qlogo" aria-hidden="true">C</span>Claude</div>
-        <p class="qtext" data-i18n="q2">“익선동에서 한식 먹으려는데 주차 되는 곳?”</p>
-        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa2">주차·영업시간·단체석에서 답변</span></p>
+        <p class="qtext" data-i18n="q2">“익산 신동 삼겹살집, 오늘 몇 시까지 해요?”</p>
+        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa2">메뉴·영업시간·브레이크타임에서 답변</span></p>
       </div>
       <div class="qrow">
         <div class="qwho"><span class="qlogo p" aria-hidden="true">P</span>Pickle</div>
@@ -469,12 +475,13 @@
 
     <div class="dir-grid" id="dirGrid">
 
-      <article class="store" data-country="kr" data-tags="korean" data-name="서울식당 seoul restaurant">
-        <div class="store-img"><span class="store-flag" data-region="seoul">KR · 서울</span><img src="assets/seoul-table-thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="store-pilot" data-i18n="pilotBadge">실증 1호</span></div>
+      <article class="store" data-country="kr" data-tags="korean" data-name="서울식당 익산 seoul restaurant iksan">
+        <div class="store-img"><span class="store-flag" data-region="iksan">KR · 익산</span><img src="assets/seoul-table-thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="store-pilot" data-i18n="pilotBadge">실증 1호</span></div>
         <div class="store-body">
-          <div class="store-top"><div><h3 class="store-name" data-i18n="st1name">서울식당</h3><p class="store-cat"><span data-i18n="st1cat">한식</span> · <span data-i18n="st1area">서울 종로 익선동</span></p></div><span class="state on" data-state><i aria-hidden="true"></i><span data-i18n="stateOn">AI 켜짐</span></span></div>
-          <p class="store-desc" data-i18n="st1desc">주말 단체 예약과 주차 문의가 많은 익선동 한식당. 메뉴·주차·예약 규칙이 AI에 연결되어 있습니다.</p>
-          <div class="store-facts"><span data-i18n="st1f1">주차 3대</span><span data-i18n="st1f2">단체 12석</span><span data-i18n="st1f3">예약 4인 이상</span></div>
+          <div class="store-top"><div><h3 class="store-name" data-i18n="st1name">서울식당</h3><p class="store-cat"><span data-i18n="st1cat">한식·고기</span> · <span data-i18n="st1area">전북 익산 신동</span></p></div><span class="state on" data-state><i aria-hidden="true"></i><span data-i18n="stateOn">AI 켜짐</span></span></div>
+          <p class="store-desc" data-i18n="st1desc">익산 신동에서 삼겹살·제육볶음·김치찌개를 내는 한식당. 메뉴·가격·영업시간·2층 루프탑 정보가 AI에 연결되어 있습니다.</p>
+          <div class="store-facts"><span data-i18n="st1f1">삼겹살 13,000</span><span data-i18n="st1f2">브레이크 14–17</span><span data-i18n="st1f3">일요일 휴무</span></div>
+          <p class="store-map"><a href="https://maps.google.com/?cid=7983640968865421234" target="_blank" rel="noopener" data-i18n="st1map">구글 지도에서 보기 ↗</a></p>
           <div class="store-btn"><button type="button" data-consent="서울식당" disabled data-i18n="consentOn">AI 매니저 켜짐</button></div>
         </div>
       </article>
@@ -620,7 +627,7 @@
       </article>
 
     </div>
-    <p class="dir-note" data-i18n="dirNote">옌 스파 Nha Trang과 서울식당은 실증 1호 매장입니다. 옌 스파의 주소·영업시간·코스 가격은 매장에서 받은 실제 정보이고, 서울식당은 국내 실증용 매장입니다. 나머지 13곳은 공공데이터 형식을 참고한 샘플이며, 실제 사업장의 정보나 동의가 아닙니다.</p>
+    <p class="dir-note" data-i18n="dirNote">옌 스파 Nha Trang과 서울식당은 실증 1호 매장입니다. 옌 스파의 주소·영업시간·코스 가격과 서울식당(전북 익산)의 주소·전화·영업시간·대표 메뉴는 매장에서 확인한 실제 정보이고, 예약·검증 기록·세금 수치는 화면 예시입니다. 나머지 13곳은 공공데이터 형식을 참고한 샘플이며, 실제 사업장의 정보나 동의가 아닙니다.</p>
   </div>
 </section>
 
@@ -830,7 +837,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/i18n.js?v=20261212aa"></script>
-<script src="assets/app.js?v=20261212aa"></script>
+<script src="assets/i18n.js?v=20261212ab"></script>
+<script src="assets/app.js?v=20261212ab"></script>
 </body>
 </html>
