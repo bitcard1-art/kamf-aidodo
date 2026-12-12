@@ -1,5 +1,43 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-12 (5차) — 서울식당 실정보(전북 익산 신동) 반영 · 5개국어 동기화 · 홈 화면에 추가(PWA)
+
+- 커밋: `e8b8da5`(서울식당 실정보·PWA), `fa03e57`(검증용 임시 프레임, 검증 후 삭제)
+- **서울식당 실제 정보로 교체**(2026-12-12 Google Maps·다이닝코드·공공데이터 확인)
+  - 주소 `전북특별자치도 익산시 동서로33길 76 (신동 811-1)` · 전화 `0507-1340-2450` · 인허가일 2020-06-24
+  - 영업 `월~토 10:30–22:00`, 브레이크 `14:00–17:00`, 라스트오더 `21:20`, **매주 일요일 정기휴무**
+  - 대표 메뉴 `삼겹살 13,000 · 제육볶음 12,000 · 김치찌개 10,000` · 기본 구성 `계란후라이·밑반찬·김치찌개` · 자리 `1층 실내 + 2층 야외 루프탑`
+  - 지도 `https://maps.google.com/?cid=7983640968865421234` — 사업장 정보 패널·디렉토리 카드·안내 문구에 링크 추가
+- **확인되지 않은 값 제거**: 주차 3대·30분 무료, 단체 12석, 예약 4인 이상, 창가 자리, `02-000-0000`, 익선동 공영주차장 → 주차는 `매장 문의(0507-1340-2450)`, 주차 안내 칩을 `위치·영업시간 안내`로 교체
+- **화면 데이터 정합**: 예약·일정은 일요일 정기휴무 반영(12/13 휴무, 12/14 점심 예약), 고객 요청 2건은 `루프탑 예약`·`브레이크타임/라스트오더 문의`로, PANC 페르소나는 가상 이름(`김서울`) 대신 `사장님`으로 정리
+- **5개국어 동기화**: `data-i18n*` 318키 × EN·VI·JA·ZH 누락 0, `STORES`의 5개 언어 배열 누락 0(검사 스크립트로 확인). 디렉토리 카드 `KR · 익산`, `한식·고기 · 전북 익산 신동`, hero 질문(`익산 신동 삼겹살집, 오늘 몇 시까지 해요?`), meta/og/twitter 설명, `llms.txt`·`README` 동시 갱신
+- **홈 화면에 추가(PWA)**
+  - `manifest.webmanifest`: `display: standalone`, `start_url: /`, `theme_color #0E5B52`, 아이콘 `192`·`512`·`maskable 512`, 바로가기 2개(체험존·디렉토리)
+  - `sw.js`: 셸(`/`, `index.html`, `manifest`, `styles.css`, `app.js`, `i18n.js`, 아이콘) 사전 캐시, 내비게이션 네트워크 우선·오프라인 셸 폴백, 자산 캐시 우선 + 백그라운드 갱신(버전 `kamf-v1-20261212`)
+  - 아이콘: `assets/icon-192.png`, `assets/icon-512.png`, `assets/icon-maskable-512.png`, `assets/apple-touch-icon.png` (브랜드 4각 별·#0E5B52)
+  - `index.html`에 manifest·apple-touch-icon·apple-mobile-web-app 메타, `app.js`에서 `navigator.serviceWorker.register('/sw.js')`
+  - 자산 캐시 버전 `v=20261212ab`
+
+### 이번 배포 검증 (라이브 https://kamf.aidodo.kr/)
+
+| 항목 | 결과 |
+|---|---|
+| Pages 빌드 | `built` (deploy `e8b8da5`) |
+| `/` | 200 · 73,683 bytes |
+| `/manifest.webmanifest` | 200 · `application/manifest+json` · 1,570 bytes |
+| `/sw.js` | 200 · `application/javascript` |
+| `/assets/icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `apple-touch-icon.png` | 200 · `image/png` (7,575 / 22,549 / 12,418 / 4,052 bytes) |
+| 서비스 워커 등록 | scope `https://kamf.aidodo.kr/` · state `activated` |
+| manifest 연결 | `link[rel=manifest]`·`apple-touch-icon`·`theme-color #0E5B52` 확인 |
+| 서울식당 사업장 정보 | 주소·전화·영업시간(브레이크·LO)·일요일 휴무·자리·예약·주차·대표 메뉴·기본 구성·지도 링크 표시 |
+| 디렉토리 카드 | `KR · 익산` / `한식·고기 · 전북 익산 신동` / 삼겹살 13,000 / 브레이크 14–17 / 일요일 휴무 / 지도 링크 |
+| 뷰포트 1440 · 390 | 데스크톱 1440×800·모바일 390×844 프레임으로 확인(가로 스크롤·겹침 없음) |
+| 5개국어 키 | 누락 0 · 미사용 키 0 |
+
+스크린샷: `19-desktop-1440-seoul-info-ko.png`, `20-desktop-1440-seoul-info-panc-ko.png`, `21-desktop-1440-seoul-directory-ko.png`, `22-mobile-390-seoul-demo-ko.png`, `23-mobile-390-seoul-directory-ko.png`
+
+- 남은 일: PANC 명함을 황경현 사장님 본인 명함으로 교체, 주차·예약 규칙 확인 후 반영, 실제 매장 사진·2층 루프탑 사진 교체.
+
 ## 2026-12-12 (4차) — 실증 1호 두 매장(서울식당 ↔ 옌 스파 Nha Trang) · Verified by KAMF · KAMF/PANC 역할 분리
 
 - 커밋: `5841cb1`(Verified by KAMF 1차), `57a988f`(샘플 카드·CJK 줄바꿈), `de28a80`(실증 1호 매장·전환 탭·집계), `ce6b253`(KAMF/PANC 역할 분리), 이후 스크린샷·기록 커밋
