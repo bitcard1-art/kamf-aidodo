@@ -2113,7 +2113,10 @@
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   }
-  function dowName(i) { return T(DOW_L[i]) || ''; }
+  function dowName(i) {
+    const row = DOW_L[LI[lang]] || DOW_L[0];
+    return row[i] || '';
+  }
   function toMin(s) {
     const p = String(s || '0:0').split(':');
     return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
@@ -2865,7 +2868,7 @@
       document.body.classList.add('is-owner');
       closePlaceDrawer();
       renderOwnerBanner();
-      switchView('owner', { noHash: true });
+      switchView('owner');
       renderOwnerHome();
     } else {
       o.hidden = true;
@@ -2882,6 +2885,11 @@
     const skip = document.querySelector('#skipLink');
     if (skip) skip.setAttribute('href', m === 'owner' ? '#main' : '#guestMain');
     try { sessionStorage.setItem('kamf.mode', m); } catch (e) {}
+    try {
+      const u = new URL(location.href);
+      if (m === 'owner') u.searchParams.set('mode', 'owner'); else u.searchParams.delete('mode');
+      history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch (e) {}
     window.scrollTo(0, 0);
   }
 
@@ -3066,6 +3074,8 @@
     const nav = document.querySelector('#placeDrawerNav');
     const foot = document.querySelector('#placeDrawerFoot');
     const d = plData();
+    const title = document.querySelector('#placeDrawerTitle');
+    if (title) title.textContent = L5('매장 페이지', 'Store page', 'Trang quán', '店舗ページ', '店家頁面');
     if (nav) {
       nav.innerHTML = PL_TAB_KEYS.map(function (k) {
         const on = k === plTab;
