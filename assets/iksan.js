@@ -484,7 +484,7 @@
     return '<article class="ik-card" data-ikid="' + esc(it.id) + '">' +
       '<div class="ik-name-row"><h3 class="ik-name"><button type="button" class="ik-name-btn" data-ikopen="' + esc(it.id) + '">' + esc(it.name) + '</button></h3>' +
         '<span class="ik-cat-inline">' + esc(it.catS) + '</span></div>' +
-      '<p class="ik-stat">' + TT(['공공데이터 등록 · 별점/리뷰 연동 대기', 'Public dataset · rating and reviews pending', 'Dữ liệu công khai · chờ điểm/đánh giá', '公共データ登録 · 評価・口コミ連携待ち', '公共資料登録 · 評分/評論連結待ち']) + '</p>' +
+      '<p class="ik-stat">' + TT(['공공데이터 등록 · 평점·리뷰 실시간 조회', 'Public dataset · live ratings on demand', 'Dữ liệu công khai · xem điểm trực tiếp', '公共データ登録 · 評価をリアルタイム取得', '公共資料登録 · 即時查詢評分']) + '</p>' +
       '<div class="ik-badges">' +
         '<span class="ik-pill">' + esc(it.catL) + '</span>' +
         '<span class="ik-pill wait">' + esc(it.dong) + '</span>' +
@@ -494,7 +494,7 @@
       '<p class="ik-photo-note">' + TT(['사진 — 사장님 동의 시 매장 사진 연결', 'Photos — connected when the owner consents', 'Ảnh — liên kết khi chủ quán đồng ý', '写真 — オーナー同意後に店舗写真を連携', '照片 — 老闆同意後連結店家照片']) + '</p>' +
       '<p class="ik-coupon"><span class="ik-coupon-k">' + TT(['쿠폰 혜택', 'Coupon', 'Ưu đãi', 'クーポン', '優惠券']) + '</span>' + TT(['등록된 쿠폰·혜택 없음 (사장님 연동 대기)', 'No coupon or offer registered (awaiting owner)', 'Chưa có ưu đãi (chờ chủ quán)', '登録クーポン・特典なし（オーナー連携待ち）', '尚無優惠券（待老闆連結）']) + '</p>' +
       '<div class="ik-chips">' +
-        '<span class="ik-chip wait">' + TT(['구글·네이버 요약 · 연동 대기', 'Google/Naver summary · pending', 'Tóm tắt Google/Naver · chờ', 'Google・Naver要約 · 連携待ち', 'Google/Naver 摘要 · 待連結']) + '</span>' +
+        cardRateChip(it) +
         '<span class="ik-chip wait">' + TT(['KAMF 리뷰 0건 (비교 대기)', 'KAMF reviews 0 (awaiting compare)', 'Đánh giá KAMF 0 (chờ so sánh)', 'KAMFレビュー0件（比較待ち）', 'KAMF 評論 0 件（待比較）']) + '</span>' +
       '</div>' +
       '<p class="ik-addr">' + esc(it.addr) + '</p>' +
@@ -619,9 +619,10 @@
   function findItem(id) {
     return (state.items || []).filter(function (x) { return x.id === id; })[0];
   }
-  function openDetail(id) {
+  function openDetail(id, focusRate) {
     var it = findItem(id);
     if (!it) return;
+    lastOpenedId = id;
     var el = modal();
     document.getElementById('ikModalTitle').textContent = it.name;
     document.getElementById('ikModalSub').textContent = it.catS + ' · ' + it.catM + ' · ' + it.dong;
@@ -638,8 +639,8 @@
         '<div><dt>' + TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號']) + '</dt><dd>' + esc(it.id) + '</dd></div>' +
         (it.floor ? '<div><dt>' + TT(['층', 'Floor', 'Tầng', '階', '樓層']) + '</dt><dd>' + esc(it.floor) + '</dd></div>' : '') +
       '</dl>' +
-      '<p class="ik-m-warn">' + TT(['이 매장은 공공데이터(상가·상권정보)에 등록된 정보만 표시합니다. 영업시간·메뉴·전화·사진은 사장님 연동 전이라 비어 있으며, 확인되지 않은 값은 채우지 않습니다.', 'Only what the public shop dataset records is shown. Hours, menu, phone and photos are empty until the owner links the store; unconfirmed values are never filled in.', 'Chỉ hiển thị thông tin có trong dữ liệu công khai. Giờ, thực đơn, điện thoại, ảnh để trống tới khi chủ quán liên kết; không điền giá trị chưa xác nhận.', '公共データ（商街情報）に登録された情報のみ表示します。営業時間・メニュー・電話・写真はオーナー未連携のため空欄で、未確認の値を埋めることはしません。', '僅顯示公共資料（商街資訊）登錄的內容。營業時間、菜單、電話、照片在老闆連結前為空白，未確認的值不會填入。']) + '</p>' +
-      ratingBlock(null) +
+      '<p class="ik-m-warn">' + TT(['이 매장은 공공데이터(상가·상권정보)에 등록된 정보만 표시합니다. 영업시간·메뉴·전화·사진은 사장님 연동 전이라 비어 있으며, 확인되지 않은 값은 채우지 않습니다. 평점·리뷰는 아래에서 구글·네이버·카카오 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'Only what the public shop dataset records is shown. Hours, menu, phone and photos are empty until the owner links the store; unconfirmed values are never filled in. Ratings and reviews below are read live from the public Google, Naver and Kakao pages, verified values only.', 'Chỉ hiển thị thông tin có trong dữ liệu công khai. Giờ, thực đơn, điện thoại, ảnh để trống tới khi chủ quán liên kết; không điền giá trị chưa xác nhận. Điểm và đánh giá bên dưới chỉ hiển thị giá trị đọc trực tiếp từ trang công khai Google, Naver, Kakao.', '公共データ（商街情報）に登録された情報のみ表示します。営業時間・メニュー・電話・写真はオーナー未連携のため空欄で、未確認の値は埋めることはしません。評価・口コミは下記でGoogle・Naver・Kakaoの公開ページをリアルタイムに確認し、確認できた値のみ表示します。', '僅顯示公共資料（商街資訊）登錄的內容。營業時間、菜單、電話、照片在老闆連結前為空白，未確認的值不會填入。下方評分與評論只顯示從 Google、Naver、Kakao 公開頁面即時確認到的值。']) + '</p>' +
+      '<div class="ik-live-host" id="ikRateHost"></div>' +
       '<div class="ik-m-acts">' +
         '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님입니다 — AI 연결 동의', 'I own this store — consent to AI linking', 'Tôi là chủ quán — đồng ý liên kết AI', 'この店舗のオーナーです — AI連携に同意', '我是這家店老闆 — 同意 AI 連結']) + '</button>' +
         '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>' +
@@ -648,6 +649,13 @@
     el.hidden = false;
     el.classList.add('open');
     document.body.style.overflow = 'hidden';
+    var host = document.getElementById('ikRateHost');
+    mountRate(host, { id: it.id, name: it.name, address: it.addr, dong: it.dong, lat: it.lat, lng: it.lng }, false);
+    if (focusRate && host) {
+      setTimeout(function () {
+        try { host.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      }, 80);
+    }
   }
 
   /* 구글·네이버·KAMF 평점 비교 카드 (실증 매장/공공데이터 매장 공용) */
@@ -676,6 +684,325 @@
       (links ? '<p class="ik-rate-links">' + TT(['확인한 원본 페이지: ', 'Verified source pages: ', 'Trang nguồn đã kiểm tra: ', '確認した原本ページ: ', '已確認的來源頁面：']) + links + '</p>' : '') +
       '<p class="ik-rate-note">' + TT(['평점·리뷰 숫자는 확인된 값만 표시합니다. 미연동 매장은 사장님이 동의하시면 AI가 상호·주소 기준으로 구글 지도·네이버 플레이스 URL과 영업정보를 찾아 연결합니다.', 'Only verified rating and review values are shown. For unlinked stores, once the owner consents, the AI finds the Google Maps and Naver Place URLs and business details by name and address and connects them.', 'Chỉ hiển thị điểm và đánh giá đã xác nhận. Với quán chưa liên kết, khi chủ quán đồng ý, AI sẽ tìm URL Google Maps và Naver Place cùng thông tin kinh doanh theo tên và địa chỉ để liên kết.', '評価・口コミの数値は確認できた値のみ表示します。未連携の店舗は、オーナーの同意後にAIが店名・住所でGoogleマップとNaverプレイスのURL、営業情報を探して連携します。', '評分與評論只顯示已確認的值。未連結的店家，老闆同意後 AI 會依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。']) + '</p>' +
       '</section>';
+  }
+
+  /* ---------------- 실시간 평점·리뷰 (b2b-aidodo-api · /v1/kamf/place-analyze) -------------
+     손님이 매장 상세를 열면 구글·네이버·카카오를 그 자리에서 조회해 KAMF까지 4칸으로 비교한다.
+     원칙: 응답에 있는 확인된 값만 그린다. link_only·unavailable·오류는 수치 없이 “미확인 · 바로가기”.
+     같은 매장은 6시간 동안 localStorage·메모리 캐시로 즉시 표시한다. */
+  var RATE_API = 'https://b2b-aidodo-api.onrender.com/v1/kamf/place-analyze';
+  var RATE_TTL = 6 * 60 * 60 * 1000;
+  var RATE_TIMEOUT = 25000;
+  var RATE_LS = 'kamf.rate.v2:';
+  var RATE_MEM = {}, RATE_INFLIGHT = {}, LIVE_HOSTS = [], lastOpenedId = '';
+
+  function rateKey(o) {
+    return [o.id || '', x_name(o.name), x_name(o.address || '')].join('|');
+  }
+  function rateCacheGet(key) {
+    var m = RATE_MEM[key];
+    if (m && m.at && (Date.now() - m.at) < RATE_TTL) return m;
+    try {
+      var raw = window.localStorage.getItem(RATE_LS + key);
+      if (raw) {
+        var j = JSON.parse(raw);
+        if (j && j.at && j.data && (Date.now() - j.at) < RATE_TTL) { RATE_MEM[key] = j; return j; }
+      }
+    } catch (e) {}
+    return null;
+  }
+  function rateCacheSet(key, data) {
+    var j = { at: Date.now(), data: data };
+    RATE_MEM[key] = j;
+    try {
+      var keys = [], i;
+      for (i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf(RATE_LS) === 0) keys.push(k);
+      }
+      if (keys.length > 60) {
+        keys.slice(0, keys.length - 60).forEach(function (k) { window.localStorage.removeItem(k); });
+      }
+      window.localStorage.setItem(RATE_LS + key, JSON.stringify(j));
+    } catch (e) {}
+  }
+  function locCode() {
+    return { ko: 'ko-KR', en: 'en-US', vi: 'vi-VN', ja: 'ja-JP', zh: 'zh-TW' }[curLang()] || 'ko-KR';
+  }
+  function timeText(ms) {
+    var d = new Date(ms);
+    try {
+      return d.toLocaleTimeString(locCode(), { hour: '2-digit', minute: '2-digit', hour12: false });
+    } catch (e) { return d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2); }
+  }
+  function fallbackLinks(o) {
+    var q = String(o.name || '') + ' ' + String(o.address || '');
+    return {
+      google: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q),
+      naver: 'https://map.naver.com/p/search/' + encodeURIComponent(q),
+      kakao: 'https://map.kakao.com/?q=' + encodeURIComponent(q)
+    };
+  }
+
+  function fetchRate(o, force) {
+    var key = rateKey(o);
+    if (RATE_INFLIGHT[key] && !force) return RATE_INFLIGHT[key];
+    var qs = [];
+    function add(k, v) { if (v != null && v !== '') qs.push(k + '=' + encodeURIComponent(v)); }
+    add('name', o.name);
+    add('address', o.address);
+    add('dong', o.dong);
+    add('lat', o.lat);
+    add('lng', o.lng);
+    if (force) add('refresh', '1');
+    var url = RATE_API + (qs.length ? '?' + qs.join('&') : '');
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, RATE_TIMEOUT);
+    var p = fetch(url, { method: 'GET', mode: 'cors', cache: 'no-store', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) { var e = new Error('http_' + r.status); e.status = r.status; throw e; }
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || j.ok !== true) { var e2 = new Error('api_' + ((j && j.error) || 'error')); e2.status = 400; throw e2; }
+        rateCacheSet(key, j);
+        return j;
+      });
+    p.then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
+    RATE_INFLIGHT[key] = p;
+    p.then(function () { if (RATE_INFLIGHT[key] === p) delete RATE_INFLIGHT[key]; },
+           function () { if (RATE_INFLIGHT[key] === p) delete RATE_INFLIGHT[key]; });
+    return p;
+  }
+
+  var RATE_L = {
+    head: ['구글 · 네이버 · 카카오 · KAMF 평점·리뷰 실시간 비교', 'Google · Naver · Kakao · KAMF ratings compared live', 'So sánh trực tiếp điểm Google · Naver · Kakao · KAMF', 'Google・Naver・Kakao・KAMF 評価のリアルタイム比較', 'Google · Naver · Kakao · KAMF 評分即時比較'],
+    refresh: ['다시 조회', 'Refresh', 'Làm mới', '再取得', '重新查詢'],
+    liveAt: ['실시간 조회 ', 'Live check ', 'Tra cứu trực tiếp ', 'リアルタイム取得 ', '即時查詢 '],
+    cacheAt: ['저장된 조회값 ', 'Cached result ', 'Kết quả đã lưu ', '保存した取得値 ', '已存查詢值 '],
+    verifiedOnly: [' · 확인된 값만 표시', ' · verified values only', ' · chỉ giá trị đã xác nhận', ' · 確認できた値のみ', ' · 僅顯示已確認值'],
+    noRating: ['별점 표시 없음', 'no star score shown', 'không hiện điểm sao', '星評価の表示なし', '未顯示星等'],
+    unverified: ['미확인 · 바로가기', 'Unverified · open page', 'Chưa xác nhận · mở trang', '未確認 · ページを開く', '未確認 · 前往頁面'],
+    notListed: ['미등록 · 바로가기', 'Not listed · open page', 'Chưa đăng ký · mở trang', '未登録 · ページを開く', '未登錄 · 前往頁面'],
+    open: ['바로가기 ↗', 'Open ↗', 'Mở ↗', '開く ↗', '前往 ↗'],
+    visitor: ['방문자 리뷰 ', 'visitor ', 'khách ', '訪問者', '訪客'],
+    blog: ['블로그 리뷰 ', 'blog ', 'blog ', 'ブログ', '部落格'],
+    reviews: ['리뷰 ', 'reviews ', 'đánh giá ', '口コミ', '評論'],
+    ratingsN: ['평점 참여 ', 'ratings ', 'lượt chấm ', '評価', '評分'],
+    found: ['확인', 'found', 'đã thấy', '確認', '已確認'],
+    kamfReview: ['리뷰 0건', '0 reviews', '0 đánh giá', '口コミ0件', '評論 0 件'],
+    kamfNote: ['손님 검증 리뷰 · 사장님 연동 전', 'verified guest reviews · owner not linked', 'đánh giá đã xác minh · chưa liên kết', '来店検証レビュー · オーナー未連携', '來店驗證評論 · 老闆未連結'],
+    sum: ['KAMF 한 줄 요약', 'KAMF summary', 'Tóm tắt KAMF', 'KAMFの一行要約', 'KAMF 一行摘要'],
+    sources: ['원본 페이지: ', 'Source pages: ', 'Trang nguồn: ', '原本ページ: ', '來源頁面：'],
+    note: ['평점·리뷰 수·키워드는 조회 시점에 공개 페이지에서 확인된 값입니다. 확인하지 못한 값은 수치 없이 “미확인”으로 두고, 없는 숫자를 만들지 않습니다.', 'Ratings, review counts and keywords are what the public pages showed at the time of the check. Anything unread stays “unverified” with a link — no number is invented.', 'Điểm, số đánh giá và từ khoá là giá trị đọc được trên trang công khai tại thời điểm tra cứu. Giá trị không đọc được để “chưa xác nhận” kèm liên kết, không tạo số.', '評価・口コミ数・キーワードは取得時点で公開ページから確認できた値です。確認できない値は数値を作らず「未確認」とリンクで示します。', '評分、評論數與關鍵字為查詢當下於公開頁面確認到的值。未確認的項目不編造數字，保留「未確認」與連結。'],
+    loading: ['구글·네이버·카카오에서 평점·리뷰를 확인하는 중입니다…', 'Checking ratings and reviews on Google, Naver and Kakao…', 'Đang kiểm tra điểm và đánh giá trên Google, Naver, Kakao…', 'Google・Naver・Kakaoで評価・口コミを確認しています…', '正在 Google、Naver、Kakao 查詢評分與評論…'],
+    loadingN: ['처음 조회는 서버 기동으로 몇 초 더 걸릴 수 있습니다.', 'The first check can take a few extra seconds while the server starts.', 'Lần tra cứu đầu có thể lâu hơn vài giây do máy chủ khởi động.', '初回はサーバー起動のため数秒かかることがあります。', '首次查詢因伺服器啟動可能多花幾秒。'],
+    errTitle: ['실시간 조회에 실패했습니다', 'The live check failed', 'Tra cứu trực tiếp thất bại', 'リアルタイム取得に失敗しました', '即時查詢失敗'],
+    err429: ['요청이 잠시 몰렸습니다. 1분 뒤 다시 시도해 주세요.', 'Too many requests. Try again in a minute.', 'Quá nhiều yêu cầu. Thử lại sau một phút.', 'リクエストが集中しています。1分後に再度お試しください。', '請求過多，請於一分鐘後再試。'],
+    errNet: ['서버 응답이 없습니다. 잠시 후 다시 시도해 주세요.', 'No response from the server. Try again shortly.', 'Máy chủ không phản hồi. Thử lại sau.', 'サーバーから応答がありません。しばらくして再度お試しください。', '伺服器無回應，請稍後再試。'],
+    errOther: ['값을 읽지 못했습니다. 아래 링크에서 직접 확인하실 수 있습니다.', 'Could not read the values. You can check them on the links below.', 'Không đọc được giá trị. Bạn có thể xem qua liên kết bên dưới.', '値を読み取れませんでした。下のリンクでご確認ください。', '未能讀取值，可透過下方連結確認。'],
+    reasonNoMatch: ['이 상호·주소로 등록된 매장을 찾지 못했습니다.', 'No place registered under this name and address.', 'Không tìm thấy quán với tên và địa chỉ này.', 'この店名・住所で登録された店舗が見つかりませんでした。', '找不到以此店名與地址登錄的店家。'],
+    reasonGoogleKey: ['구글 지도는 서버에서 평점을 읽지 못합니다. 지도에서 직접 확인하세요.', 'Google Maps ratings are not readable server-side. Check them on the map.', 'Máy chủ không đọc được điểm trên Google Maps. Hãy xem trên bản đồ.', 'Googleマップの評価はサーバーから読めません。地図でご確認ください。', '伺服器無法讀取 Google 地圖評分，請在地圖確認。'],
+    reasonOther: ['값을 읽지 못했습니다. 링크에서 직접 확인하세요.', 'Could not read a value. Check the linked page.', 'Không đọc được giá trị. Xem trên trang liên kết.', '値を読み取れませんでした。リンク先でご確認ください。', '無法讀取值，請在連結頁面確認。']
+  };
+  function RL(k) { return TT(RATE_L[k]); }
+
+  function reasonText(p) {
+    var r = p && p.reason;
+    if (r === 'no_match') return RL('reasonNoMatch');
+    if (r === 'google_api_key_missing') return RL('reasonGoogleKey');
+    return RL('reasonOther');
+  }
+  function countLine(p) {
+    var c = (p && p.reviewCounts) || {};
+    var bits = [];
+    if (c.visitor != null) bits.push(RL('visitor') + nfmt(c.visitor));
+    if (c.blog != null) bits.push(RL('blog') + nfmt(c.blog));
+    if (!bits.length && p && p.reviewCount != null) bits.push(RL('reviews') + nfmt(p.reviewCount));
+    if (p && p.ratingCount != null) bits.push(RL('ratingsN') + nfmt(p.ratingCount));
+    return bits.join(' · ');
+  }
+  function ratingText(r) {
+    var n = Number(r);
+    if (!isFinite(n)) return String(r);
+    return (Math.round(n * 10) / 10).toFixed(1);
+  }
+  function mainValue(p) {
+    if (p.rating != null) return '★ ' + ratingText(p.rating) + (p.ratingScale && p.ratingScale !== 5 ? ' / ' + p.ratingScale : '');
+    if (p.reviewCount != null) return RL('reviews') + nfmt(p.reviewCount);
+    return RL('found');
+  }
+  function keywordLine(p) {
+    var ks = (p && p.keywords) || [], out = [];
+    for (var i = 0; i < ks.length && out.length < 3; i++) {
+      if (!ks[i] || !ks[i].label) continue;
+      out.push(esc(ks[i].label) + (ks[i].count != null ? ' ' + nfmt(ks[i].count) : ''));
+    }
+    return out.join(' · ');
+  }
+
+  function rateCell(kind, p, fbUrl) {
+    var label = { google: 'Google', naver: 'NAVER', kakao: 'Kakao' }[kind];
+    var cls = 'ik-rate ' + (kind === 'google' ? 'g' : kind === 'naver' ? 'n' : 'kk');
+    var url = (p && p.url) || fbUrl;
+    if (!p) {
+      return '<article class="' + cls + '"><p class="ik-rate-h">' + label + '</p>' +
+        '<a class="ik-rate-v await" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(RL('unverified')) + '</a>' +
+        '<p class="ik-rate-n">' + esc(RL('errOther')) + '</p></article>';
+    }
+    if (p.status !== 'ok') {
+      var head = (p.status === 'link_only') ? RL('unverified') : RL('notListed');
+      return '<article class="' + cls + '"><p class="ik-rate-h">' + label + '</p>' +
+        '<a class="ik-rate-v await" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(head) + '</a>' +
+        '<p class="ik-rate-n">' + esc(reasonText(p)) + '</p></article>';
+    }
+    var cl = countLine(p), kw = keywordLine(p);
+    var note = '';
+    if (p.rating == null) note = RL('noRating');
+    else if (!cl) note = '';
+    return '<article class="' + cls + '"><p class="ik-rate-h">' + label + '</p>' +
+      '<p class="ik-rate-v">' + esc(mainValue(p)) + '</p>' +
+      (cl ? '<p class="ik-rate-n">' + esc(cl) + '</p>' : '') +
+      (note ? '<p class="ik-rate-n">' + esc(LV(note)) + '</p>' : '') +
+      (kw ? '<p class="ik-rate-kw">' + kw + '</p>' : '') +
+      '<a class="ik-rate-go" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(RL('open')) + '</a></article>';
+  }
+  function kamfCell() {
+    return '<article class="ik-rate kk"><p class="ik-rate-h">KAMF</p>' +
+      '<p class="ik-rate-v">' + esc(RL('kamfReview')) + '</p>' +
+      '<p class="ik-rate-n">' + esc(RL('kamfNote')) + '</p></article>';
+  }
+  function summaryLine(data) {
+    var p = (data && data.platforms) || {};
+    var names = { google: 'Google', naver: TT(['네이버', 'Naver', 'Naver', 'ネイバー', 'Naver']), kakao: TT(['카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao']) };
+    function part(kind) {
+      var x = p[kind], nm = names[kind];
+      if (!x) return nm + ' ' + TT(['미확인', 'unverified', 'chưa xác nhận', '未確認', '未確認']);
+      if (x.status === 'ok') {
+        if (x.rating != null) {
+          return nm + ' ★' + ratingText(x.rating) + (x.reviewCount != null ? ' · ' + RL('reviews').trim() + ' ' + nfmt(x.reviewCount) : '');
+        }
+        if (x.reviewCount != null) return nm + ' ' + RL('reviews').trim() + ' ' + nfmt(x.reviewCount);
+        return nm + ' ' + RL('found');
+      }
+      return nm + ' ' + (x.status === 'link_only' ? TT(['미확인(링크)', 'unverified (link)', 'chưa xác nhận (link)', '未確認（リンク）', '未確認（連結）']) : TT(['미등록', 'not listed', 'chưa đăng ký', '未登録', '未登錄']));
+    }
+    return [part('google'), part('naver'), part('kakao')].join(' · ');
+  }
+
+  function liveHTML(o, entry) {
+    var data = (entry && entry.data) || {};
+    var p = data.platforms || {};
+    var fb = fallbackLinks(o);
+    var fresh = entry && entry.at ? (entry.live ? RL('liveAt') : RL('cacheAt')) + timeText(entry.at) : '';
+    var nurl = (p.naver && p.naver.url) || fb.naver;
+    var kurl = (p.kakao && p.kakao.url) || fb.kakao;
+    return '<section class="ik-ratings ik-live">' +
+      '<div class="ik-rate-top"><h4>' + esc(RL('head')) + '</h4>' +
+        '<button type="button" class="ik-rate-re" data-ikrate-refresh="' + esc(o.id || '') + '">' + esc(RL('refresh')) + '</button></div>' +
+      '<p class="ik-rate-src">' + esc(fresh) + esc(RL('verifiedOnly')) + '</p>' +
+      '<div class="ik-rate-grid ik-four">' +
+        rateCell('google', p.google, fb.google) +
+        rateCell('naver', p.naver, fb.naver) +
+        rateCell('kakao', p.kakao, fb.kakao) +
+        kamfCell() +
+      '</div>' +
+      '<p class="ik-rate-sum"><b>' + esc(RL('sum')) + '</b> ' + esc(summaryLine(data)) + '</p>' +
+      '<p class="ik-rate-links"><span>' + esc(RL('sources')) + '</span>' +
+        '<a href="' + esc((p.google && p.google.url) || fb.google) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
+        '<a href="' + esc(nurl) + '" target="_blank" rel="noopener">NAVER Place ↗</a>' +
+        '<a href="' + esc(kurl) + '" target="_blank" rel="noopener">Kakao Map ↗</a></p>' +
+      '<p class="ik-rate-note">' + esc(RL('note')) + '</p>' +
+      '</section>';
+  }
+
+  function liveLoadingHTML() {
+    var sk = '';
+    for (var i = 0; i < 4; i++) {
+      sk += '<article class="ik-rate is-load"><span class="ik-sk"></span><span class="ik-sk short"></span></article>';
+    }
+    return '<section class="ik-ratings ik-live" aria-busy="true">' +
+      '<div class="ik-rate-top"><h4>' + esc(RL('head')) + '</h4></div>' +
+      '<p class="ik-rate-load"><span class="ik-spin" aria-hidden="true"></span>' + esc(RL('loading')) + '</p>' +
+      '<div class="ik-rate-grid ik-four">' + sk + '</div>' +
+      '<p class="ik-rate-note">' + esc(RL('loadingN')) + '</p>' +
+      '</section>';
+  }
+
+  function liveErrorHTML(o, err) {
+    var fb = fallbackLinks(o);
+    var msg = (err && err.status === 429) ? RL('err429') : (err && err.status >= 500) ? RL('errNet') : RL('errOther');
+    return '<section class="ik-ratings ik-live">' +
+      '<div class="ik-rate-top"><h4>' + esc(RL('head')) + '</h4>' +
+        '<button type="button" class="ik-rate-re" data-ikrate-refresh="' + esc(o.id || '') + '">' + esc(RL('refresh')) + '</button></div>' +
+      '<div class="ik-rate-err"><b>' + esc(RL('errTitle')) + '</b> ' + esc(msg) + '</div>' +
+      '<div class="ik-rate-grid ik-four">' +
+        rateCell('google', null, fb.google) +
+        rateCell('naver', null, fb.naver) +
+        rateCell('kakao', null, fb.kakao) +
+        kamfCell() +
+      '</div>' +
+      '<p class="ik-rate-note">' + esc(RL('note')) + '</p>' +
+      '</section>';
+  }
+
+  function updateChips(o, data) {
+    var p = (data && data.platforms) || {};
+    var bits = [];
+    if (p.naver && p.naver.status === 'ok' && p.naver.reviewCount != null) bits.push('Naver ' + nfmt(p.naver.reviewCount));
+    if (p.kakao && p.kakao.status === 'ok' && p.kakao.rating != null) bits.push('Kakao ★' + ratingText(p.kakao.rating));
+    if (!bits.length) return;
+    var sel = '[data-ikrate-open="' + (o.id || '').replace(/"/g, '') + '"]';
+    var nodes = document.querySelectorAll(sel);
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].classList.contains('ik-chip')) nodes[i].textContent = bits.join(' · ') + ' ↻';
+    }
+  }
+
+  function mountRate(host, o, force) {
+    if (!host || !o || !o.name) return;
+    host.__rateOpts = o;
+    var token = (host.__rateToken || 0) + 1;
+    host.__rateToken = token;
+    if (LIVE_HOSTS.indexOf(host) < 0) LIVE_HOSTS.push(host);
+    var entry = rateCacheGet(rateKey(o));
+    if (entry) host.innerHTML = liveHTML(o, entry);
+    else host.innerHTML = liveLoadingHTML();
+    if (entry && !force) return;
+    fetchRate(o, force || !entry).then(function (j) {
+      if (host.__rateToken !== token || !host.isConnected) return;
+      host.innerHTML = liveHTML(o, { at: Date.now(), live: true, data: j });
+      updateChips(o, j);
+    }, function (err) {
+      if (host.__rateToken !== token || !host.isConnected) return;
+      host.innerHTML = liveErrorHTML(o, err);
+    });
+  }
+
+  function refreshLang() {
+    LIVE_HOSTS = LIVE_HOSTS.filter(function (h) { return h && h.isConnected; });
+    LIVE_HOSTS.forEach(function (h) {
+      var o = h.__rateOpts;
+      if (!o) return;
+      var entry = rateCacheGet(rateKey(o));
+      if (entry) h.innerHTML = liveHTML(o, entry);
+    });
+    var el = document.getElementById('ikModal');
+    if (el && !el.hidden && lastOpenedId) openDetail(lastOpenedId, false);
+  }
+
+  function cardRateChip(it) {
+    var o = { id: it.id, name: it.name, address: it.addr };
+    var label = TT(['구글·네이버·카카오 분석', 'Google · Naver · Kakao check', 'Phân tích Google · Naver · Kakao', 'Google・Naver・Kakao分析', 'Google · Naver · Kakao 分析']);
+    var entry = rateCacheGet(rateKey(o));
+    if (entry) {
+      var p = (entry.data && entry.data.platforms) || {};
+      var bits = [];
+      if (p.naver && p.naver.status === 'ok' && p.naver.reviewCount != null) bits.push('Naver ' + nfmt(p.naver.reviewCount));
+      if (p.kakao && p.kakao.status === 'ok' && p.kakao.rating != null) bits.push('Kakao ★' + ratingText(p.kakao.rating));
+      if (bits.length) label = bits.join(' · ') + ' ↻';
+    }
+    return '<button type="button" class="ik-chip live" data-ikrate-open="' + esc(it.id) + '">' + esc(label) + '</button>';
   }
 
   /* ---------------- owner analytics ---------------- */
@@ -745,6 +1072,17 @@
     if (rb) { setRegion(rb.getAttribute('data-ikregion')); return; }
     var o = t.closest('[data-ikopen]');
     if (o) { openDetail(o.getAttribute('data-ikopen')); return; }
+    var ro = t.closest('[data-ikrate-open]');
+    if (ro) { openDetail(ro.getAttribute('data-ikrate-open'), true); return; }
+    var rr = t.closest('[data-ikrate-refresh]');
+    if (rr) {
+      var rhost = document.getElementById('ikRateHost');
+      if (rhost && rhost.__rateOpts) mountRate(rhost, rhost.__rateOpts, true);
+      else if (LIVE_HOSTS.length) {
+        LIVE_HOSTS.forEach(function (h) { if (h.__rateOpts) mountRate(h, h.__rateOpts, true); });
+      }
+      return;
+    }
     var c = t.closest('[data-ikclaim]') || t.closest('[data-ikconsent]');
     if (c) {
       var name = c.getAttribute('data-ikconsent') || '';
@@ -808,6 +1146,8 @@
     scan: scan,
     openDetail: openDetail,
     ratingBlock: ratingBlock,
+    mountLive: mountRate,
+    refreshLang: refreshLang,
     ownerStats: ownerStats,
     linkInfo: function (regionKey) { return (LINKED[regionKey || state.active] || []).length; },
     count: function () { return state.items ? state.items.length : 0; },
