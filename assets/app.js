@@ -5,6 +5,10 @@
 (function () {
   'use strict';
 
+  /* 통합 로그인(SSO) 후 곧바로 KAMF 사장님 관리 화면(?mode=owner)으로 복귀하는 주소 */
+  const KAMF_OWNER_URL = 'https://kamf.aidodo.kr/?mode=owner';
+  const KAMF_LOGIN_URL = 'https://cloud.aidodo.kr/account/?next=' + encodeURIComponent(KAMF_OWNER_URL);
+
   const LI = { ko: 0, en: 1, vi: 2, ja: 3, zh: 4 };
   let lang = 'ko';
   let T = (v) => (Array.isArray(v) ? v[0] : v);
@@ -1816,10 +1820,11 @@
     try {
       const ctrl = ('AbortController' in window) ? new AbortController() : null;
       const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
-      const res = await fetch('https://b2b-aidodo-api.onrender.com/api/rfq', {
+      const res = await fetch('https://api.aidodo.kr/api/rfq', {
         method: 'POST',
+        credentials: 'include', /* .aidodo.kr SSO 쿠키 → 로그인 회원 member_id 귀속 */
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(Object.assign({ site: 'kamf' }, payload)),
         signal: ctrl ? ctrl.signal : undefined
       });
       if (timer) clearTimeout(timer);
@@ -1868,7 +1873,7 @@
 
       const form = document.createElement('form');
       form.method = 'POST';
-      form.action = 'https://b2b-aidodo-api.onrender.com/api/rfq';
+      form.action = 'https://api.aidodo.kr/api/rfq';
       form.target = name;
       form.style.display = 'none';
       Object.keys(fields).forEach(k => {
@@ -4156,8 +4161,8 @@
           '<li><b>' + L5('④ 통합 로그인 및 무료 도입 신청', '④ One sign-in and a free start', '④ Đăng nhập hợp nhất và đăng ký miễn phí', '④ 統合ログインと無料導入申し込み', '④ 整合登入與免費導入申請') + '</b>' +
             '<span>' + L5('AIDODO 통합 계정으로 로그인하면 예약·정산·세금 연동이 이어지고, 무료 도입 신청을 받습니다.', 'Signing in with the AIDODO account connects bookings, settlement and tax, and takes your free onboarding request.', 'Đăng nhập bằng tài khoản AIDODO để nối đặt bàn, quyết toán, thuế và gửi yêu cầu dùng miễn phí.', 'AIDODO統合アカウントでログインすると、予約・精算・税の連携がつながり、無料導入申し込みを受け付けます。', '以 AIDODO 整合帳號登入後，預約、結算與稅務整合會串接起來，並受理免費導入申請。') + '</span></li>' +
         '</ol>' +
-        '<a class="btn btn-primary btn-block" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
-        '<p class="modal-note">' + L5('통합 로그인(SSO) 연동은 준비 중입니다. 지금은 AIDODO 계정 페이지로 이동합니다.', 'Single sign-on is being prepared; for now this opens the AIDODO account page.', 'Đăng nhập một lần (SSO) đang được chuẩn bị; hiện tại sẽ mở trang tài khoản AIDODO.', '統合ログイン（SSO）連携は準備中です。現在はAIDODOアカウントページが開きます。', '整合登入（SSO）串接正在準備中，目前會開啟 AIDODO 帳號頁面。') + '</p>' +
+        '<a class="btn btn-primary btn-block" href="' + KAMF_LOGIN_URL + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
+        '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면(?mode=owner)이 열립니다. 한 번 로그인하면 aidodo.kr의 8개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens (?mode=owner). One sign-in covers all eight aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán (?mode=owner) sẽ mở. Một lần đăng nhập áp dụng cho cả 8 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面（?mode=owner）が開きます。1回のログインでaidodo.krの8サイトに適用されます.', '登入後會立即回到本頁並開啟老闆管理畫面（?mode=owner）。一次登入即套用於 aidodo.kr 的 8 個網站。') + '</p>' +
       '</div>' +
       '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 cs@krsys.net · 1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at cs@krsys.net · +82-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ cs@krsys.net · +82-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は cs@krsys.net · +82-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 cs@krsys.net · +82-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
   }
@@ -4649,7 +4654,31 @@
     document.body.classList.remove('dw-open');
   }
 
-  function openLogin() {
+  /* AIDODO 통합 로그인 상태 — 상단 위젯(window.aidodoAccount)의 SSO 세션을 읽는다. */
+  function aidodoSessionNow() {
+    try {
+      var acc = window.aidodoAccount;
+      var s = acc && acc.getSession ? acc.getSession() : null;
+      return s && s.authenticated ? s : null;
+    } catch (e) { return null; }
+  }
+  function sessionAllowsOwner(s) {
+    if (!s) return false;
+    const user = s.user || {};
+    const roles = s.roles || [];
+    return Boolean(user.isAdmin) || user.role === 'owner' || user.role === 'admin' ||
+      roles.indexOf('owner') >= 0 || roles.indexOf('admin') >= 0;
+  }
+  async function openLogin() {
+    /* 이미 통합 로그인한 사장님·관리자면 설명 모달 없이 KAMF 사장님 관리 화면(?mode=owner)으로 바로 들어간다. */
+    let s = aidodoSessionNow();
+    if (!s && window.aidodoAccount && window.aidodoAccount.refresh) {
+      try {
+        const fresh = await window.aidodoAccount.refresh();
+        if (fresh && fresh.authenticated) s = fresh;
+      } catch (e) { /* 로그인 확인 실패 → 설명 모달로 */ }
+    }
+    if (sessionAllowsOwner(s)) { setMode('owner'); return; }
     renderLogin();
     openModal('loginModal');
   }
