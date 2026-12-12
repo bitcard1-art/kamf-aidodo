@@ -25,12 +25,17 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - **백년가게 1,511곳 · 백년소공인 1,007곳** — 별도 품질 태그로 함께 적재합니다(공공데이터 15132695 · 15132698).
 - **원칙**: 매장 정보는 사장님이 켠 항목만 외부 AI에 공개되고, 개인 연락처는 게재하지 않습니다. KAMF는 동의가 확인된 매장부터 순서대로 연결합니다.
 
-## 손님 AI 비서가 먼저 찾는 가게 (2026-12-12)
+## AI가 읽을 수 있는 가게 정보 — 실제 구현 상태 (2026-12-12)
 
-- 지금까지는 네이버 플레이스 상위 노출을 위해 광고비·리뷰 비용을 썼지만, 손님이 ChatGPT·Gemini·AI 비서에게 묻는 시대에는 **AI가 읽고 확인할 수 있는 정보를 가진 가게가 먼저 이름이 불립니다**.
-- KAMF가 제공하는 세 가지: ① `llms.txt` — 메뉴·영업시간·주차·예약 규칙을 AI가 읽는 형식으로 정리한 가게 공식 요약 ② `JSON-LD` 구조화 데이터 — 주소·업종·영업시간·예약 가능 여부를 기계가 이해하는 형태로 표시 ③ `Verified by KAMF` — 예약·체크인·결제 기록이 있어야만 후기가 남는 실방문·실결제 무조작 검증.
-- 전 업종 적용: 맛집·카페·스파뿐 아니라 철물점·수리·설비·소매·생활서비스까지 247개 업종이 같은 방식으로 AI의 후보가 됩니다.
-- 한계 표기: 노출 순위와 추천 방식은 각 AI가 정합니다. KAMF는 정보를 AI가 읽고 확인할 수 있는 형태로 갖추고 신뢰 근거를 붙이는 일을 하며, 순위를 보장하지 않습니다. 광고비를 대신 내는 구조가 아니라, 광고비 없이도 읽히는 구조입니다.
+손님은 이제 ChatGPT·Gemini·Perplexity 같은 AI 비서에게 먼저 묻습니다. KAMF는 매장 정보를 AI가 읽고 인용할 수 있는 구조로 함께 내보냅니다. **노출 순위나 추천을 보장하지 않습니다** — 순위와 추천 방식은 각 AI가 정합니다. 아래는 실제로 적용되어 라이브에서 열리는 기술 사실만 적었습니다.
+
+- **`robots.txt`** (https://kamf.aidodo.kr/robots.txt · HTTP 200): `GPTBot` · `OAI-SearchBot` · `ChatGPT-User` · `ClaudeBot` · `Claude-SearchBot` · `Googlebot` · `Google-Extended` · `PerplexityBot` 허용, 내부 관리자 페이지 `/admin/`만 제외.
+- **`sitemap.xml`** (https://kamf.aidodo.kr/sitemap.xml · HTTP 200): `/`와 `/llms.txt` 등록.
+- **`llms.txt`** (https://kamf.aidodo.kr/llms.txt · HTTP 200): 이 문서. 매장 정보·검증 방식·동의 모델을 AI가 인용할 수 있는 형태로 정리.
+- **Schema.org JSON-LD** (홈 `<head>` 내장): `WebSite` · `Organization` · `Service` + 실증 매장 `Restaurant`(서울식당, 전북 익산) · `DaySpa`(Yen Spa Nha Trang) 구조화 데이터.
+- **`Verified by KAMF`**: 예약·체크인·결제 기록이 있어야 후기가 남는 실방문·실결제 무조작 검증. AI가 매장을 읽을 때 광고 문구 대신 실제 방문·결제 기록을 근거로 삼을 수 있게 합니다.
+- **적용 범위**: 맛집·카페·스파뿐 아니라 철물점·수리·설비·소매·생활서비스까지 247개 업종에 같은 구조를 적용합니다.
+- **한계 표기**: "AI 검색 1등", "무조건 1순위 추천" 같은 보장은 하지 않습니다. KAMF가 하는 일은 ① AI가 읽을 수 있는 형식으로 정보를 갖추고 ② 실방문·실결제 근거를 붙이는 것입니다. 광고비를 대신 내는 구조가 아니라, 광고비 없이도 읽히는 구조입니다.
 
 ## Verified by KAMF — 실방문·무조작 검증 (Anti-Fake Review / Proof-of-Visit TRACE)
 

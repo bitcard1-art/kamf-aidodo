@@ -56,46 +56,54 @@
     drawerAiFirst: ['Stores AI finds first', 'Quán AI tìm thấy trước', 'AIが先に見つける店', 'AI 優先找到的店'],
     afEyebrow: ['The AI search era · read instead of advertised', 'Thời đại tìm kiếm bằng AI · được đọc thay vì chạy quảng cáo', 'AI検索の時代 · 広告より読まれる情報', 'AI 搜尋時代 · 被讀懂勝過買廣告'],
     afH2: [
-      'So ChatGPT, Gemini and AI assistants find your store first and recommend it.',
-      'Để ChatGPT, Gemini và trợ lý AI tìm thấy quán của bạn trước và giới thiệu.',
-      'ChatGPT・Gemini・AIアシスタントが、あなたの店をいちばん先に見つけて推薦する。',
-      '讓 ChatGPT、Gemini 與 AI 助理最先找到你的店並推薦。'
+      'Guests now ask an AI assistant first — let your store information be read and quoted as it is.',
+      'Khách giờ hỏi trợ lý AI trước — hãy để thông tin quán của bạn được đọc và trích dẫn nguyên vẹn.',
+      'お客様はまずAIアシスタントに尋ねる時代 — 店の情報をそのまま読まれ、引用される形に。',
+      '客人現在先問 AI 助理 —— 讓你的店家資訊被原樣讀取與引用。'
     ],
     afLead: [
-      'Until now you paid for ads and reviews to rank on Naver Place. When a guest asks an AI assistant “recommend a quiet spa in Iksan”, the store that has information AI can read and verify is the one that gets named first. Not only restaurants, cafés and spas — hardware stores, repair and installation shops become AI candidates the same way, across every category.',
-      'Trước đây bạn phải trả tiền quảng cáo và đánh giá để lên đầu Naver Place. Khi khách hỏi trợ lý AI “gợi ý spa yên tĩnh ở Iksan”, quán có thông tin mà AI đọc và xác minh được sẽ được nhắc đến trước. Không chỉ quán ăn, cà phê, spa — cửa hàng kim khí, sửa chữa, lắp đặt cũng thành ứng viên của AI theo cùng cách, ở mọi ngành.',
-      'これまではNAVERプレイスの上位表示のために広告費とレビュー費用を払ってきました。お客様がAIアシスタントに「益山で静かなスパを教えて」と尋ねる時代には、AIが読んで確認できる情報を持つ店が先に名前を挙げられます。飲食・カフェ・スパだけでなく、金物店・修理・設備の店も同じ方法でAIの候補になります。',
-      '過去為了在 Naver Place 排前面，得付廣告費與評論費。當客人問 AI 助理「益山有沒有安靜的 SPA」，擁有 AI 讀得到、驗證得了資訊的店會先被點名。不只餐廳、咖啡店、SPA，五金行、修理與設備店也以同樣方式成為 AI 的候選，涵蓋所有業別。'
+      'Until now you paid for ads and reviews to rank on Naver Place. Guests now ask AI assistants such as ChatGPT, Gemini and Perplexity first. If a competitor has already connected through AI and MCP while your store stayed as it is, that store is the one being read first. KAMF publishes your store information — the part that lives only inside Naver Place — in a structure AI can read and quote, for restaurants, cafés and spas as well as hardware, repair and installation shops.',
+      'Trước đây bạn trả tiền quảng cáo và đánh giá để lên đầu Naver Place. Giờ khách hỏi trợ lý AI như ChatGPT, Gemini, Perplexity trước. Nếu một quán cạnh tranh đã kết nối AI và MCP trong khi quán bạn vẫn như cũ, quán đó sẽ được đọc trước. KAMF xuất thông tin quán — phần chỉ nằm trong Naver Place — theo cấu trúc AI đọc và trích dẫn được, cho cả quán ăn, cà phê, spa lẫn cửa hàng kim khí, sửa chữa, lắp đặt.',
+      'これまではNAVERプレイスの上位表示のために広告費とレビュー費用を払ってきました。今はお客様がChatGPT・Gemini・PerplexityなどのAIアシスタントに先に尋ねます。競合店がすでにAI・MCP接続を済ませ、こちらの店がそのままだと、先に読まれるのはその店です。KAMFはNAVERプレイスの中だけにある店の情報を、AIが読んで引用できる構造でも公開します。飲食・カフェ・スパだけでなく、金物店・修理・設備の店も同じです。',
+      '過去為了在 Naver Place 排前面，得付廣告費與評論費。現在客人會先問 ChatGPT、Gemini、Perplexity 等 AI 助理。若隔壁競爭店已完成 AI·MCP 連接，而你的店維持原樣，先被讀到的會是那家店。KAMF 把只存在於 Naver Place 的店家資訊，用 AI 讀得到、引用得了的結構一併公開；餐廳、咖啡店、SPA 與五金行、修理、設備店都一樣。'
     ],
     af1n: ['llms.txt', 'llms.txt', 'llms.txt', 'llms.txt'],
-    af1t: ['The official summary of your store, written for AI', 'Bản tóm tắt chính thức của quán, viết cho AI', 'AIに渡す店の公式サマリー', '交給 AI 的店家官方摘要'],
+    af1t: ['A store summary written for AI', 'Bản tóm tắt quán viết cho AI', 'AIに渡す店の情報サマリー', '寫給 AI 的店家摘要'],
     af1p: [
-      'Menu, hours, parking and booking rules are published in the format AI reads. This is not a homepage for people — it is a document machines read and quote in their answers.',
-      'Thực đơn, giờ mở cửa, chỗ đỗ xe và quy định đặt bàn được xuất ở định dạng AI đọc được — khồng phải trang cho người xem, mà là tài liệu để máy đọc và trích dẫn.',
-      'メニュー・営業時間・駐車場・予約ルールを、AIが読む形式で公開します。人が見るホームページではなく、機械が読んで回答に引用する文書です。',
-      '菜單、營業時間、停車與訂位規則，以 AI 讀得懂的格式公開。這不是給人看的網站，而是機器會讀取並在回答中引用的文件。'
+      'Store information and how the service works are published in a format AI reads (kamf.aidodo.kr/llms.txt) — a document AI can cite as a basis when it writes an answer.',
+      'Thông tin quán và cách dịch vụ hoạt động được công bố ở định dạng AI đọc được (kamf.aidodo.kr/llms.txt) — tài liệu để AI trích dẫn khi tạo câu trả lời.',
+      '店舗情報とサービスの仕組みをAIが読む形式で公開します（kamf.aidodo.kr/llms.txt）。AIが回答を作るとき根拠として引用できる文書です。',
+      '店家資訊與服務運作方式，以 AI 讀得懂的格式公開（kamf.aidodo.kr/llms.txt），是 AI 產生回答時可以引用的文件。'
     ],
-    af2n: ['JSON-LD', 'JSON-LD', 'JSON-LD', 'JSON-LD'],
-    af2t: ['Address, category and hours in a form machines understand', 'Địa chỉ, ngành và giờ mở cửa ở dạng máy hiểu được', '住所・業種・営業時間を機械が理解できる形に', '把地址、業別、營業時間變成機器理解的格式'],
+    af2n: ['Schema.org', 'Schema.org', 'Schema.org', 'Schema.org'],
+    af2t: ['JSON-LD structured data', 'Dữ liệu có cấu trúc JSON-LD', 'JSON-LD 構造化データ', 'JSON-LD 結構化資料'],
     af2p: [
-      'Store information is marked up as standard structured data so maps, search and AI do not read the same facts differently. Phone number, hours and whether booking is possible are passed through as they are.',
-      'Thông tin quán được đánh dấu bằng dữ liệu có cấu trúc chuẩn để bản đồ, tìm kiếm và AI không đọc cùng một sự thật theo cách khác nhau. Số điện thoại, giờ mở cửa và khả năng đặt bàn được truyền đi nguyên vẹn.',
-      '店舗情報を標準の構造化データで示し、地図・検索・AIが同じ事実を別々に読まないようにします。電話番号・営業時間・予約可否がそのまま伝わります。',
-      '店家資訊以標準結構化資料標示，讓地圖、搜尋與 AI 不會把同一件事讀成不同版本。電話、營業時間、可否訂位都原樣傳遞。'
+      'Store name, category and address are marked up with standard schema (Restaurant · LocalBusiness), so maps, search and AI do not read the same facts differently.',
+      'Tên quán, ngành và địa chỉ được đánh dấu bằng schema chuẩn (Restaurant · LocalBusiness) để bản đồ, tìm kiếm và AI không đọc cùng một sự thật theo cách khác nhau.',
+      '店名・業種・住所を標準スキーマ（Restaurant · LocalBusiness）で示し、地図・検索・AIが同じ事実を別々に読まないようにします。',
+      '店名、業別、地址以標準 schema（Restaurant · LocalBusiness）標示，讓地圖、搜尋與 AI 不會把同一件事讀成不同版本。'
     ],
-    af3n: ['Verified by KAMF', 'Verified by KAMF', 'Verified by KAMF', 'Verified by KAMF'],
-    af3t: ['Real visits, real payments, no tampering', 'Lượt đến thật, thanh toán thật, không thể sửa', '実来店・実決済・改ざん不可', '真實到店、真實付款、無法竄改'],
+    af3n: ['robots.txt · sitemap', 'robots.txt · sitemap', 'robots.txt · sitemap', 'robots.txt · sitemap'],
+    af3t: ['A structure open to AI crawlers', 'Cấu trúc mở cho trình thu thập AI', 'AIクローラーに開いた構造', '對 AI 爬蟲開放的結構'],
     af3p: [
-      'A review can only exist with a booking, check-in and payment record. AI reads that verification record, so a store real guests actually visited comes up ahead of a store dressed up with ads.',
-      'Đánh giá chỉ tồn tại khi có đặt bàn, check-in và thanh toán. AI đọc bản ghi xác minh đó, nên quán có khách thật đến sẽ được nêu trước quán chỉ được trang điểm bằng quảng cáo.',
-      '予約・チェックイン・決済の記録がなければレビューは残りません。AIはその検証記録を読むため、広告で飾った店より、実際に客が来た店が先に出ます。',
-      '沒有訂位、報到與付款紀錄，評論就不會存在。AI 會讀取這份驗證紀錄，因此有真實客人到過的店，會比只靠廣告包裝的店更先出現。'
+      'GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended are allowed, with only the internal admin pages (/admin/) excluded. sitemap.xml tells them which pages exist.',
+      'GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot và Google-Extended được cho phép, chỉ loại trừ trang quản trị nội bộ (/admin/). sitemap.xml cho biết những trang nào tồn tại.',
+      'GPTBot・OAI-SearchBot・ClaudeBot・PerplexityBot・Google-Extendedを許可し、内部管理ページ（/admin/）のみ除外します。sitemap.xmlでページの存在を知らせます。',
+      '允許 GPTBot、OAI-SearchBot、ClaudeBot、PerplexityBot 與 Google-Extended，僅排除內部管理頁（/admin/）。並以 sitemap.xml 告知有哪些頁面。'
+    ],
+    af4n: ['Verified by KAMF', 'Verified by KAMF', 'Verified by KAMF', 'Verified by KAMF'],
+    af4t: ['Verified visits and payments, untampered', 'Lượt đến và thanh toán đã xác minh, không sửa được', '実来店・実決済の改ざん不可の記録', '真實到店與付款、無法竄改的紀錄'],
+    af4p: [
+      'A review can only exist with a booking, check-in and payment record. When AI reads a store, it has a real visit and payment record to rely on instead of advertising copy.',
+      'Đánh giá chỉ tồn tại khi có đặt bàn, check-in và thanh toán. Khi AI đọc một quán, nó có bản ghi đến thật và thanh toán thật để dựa vào, thay vì lời quảng cáo.',
+      '予約・チェックイン・決済の記録がなければレビューは残りません。AIが店を読むとき、広告文ではなく実際の来店・決済記録を根拠にできます。',
+      '沒有訂位、報到與付款紀錄，評論就不會存在。AI 讀一家店時，能依據真實到店與付款紀錄，而不是廣告文案。'
     ],
     afNote: [
-      'Ranking and how a recommendation is made are decided by each AI. What KAMF does is put your store information into a form AI can read and verify, and attach the trust evidence of real visits and payments. It is not a structure that pays for ads — it is a structure that gets read without them.',
-      'Thứ hạng và cách gợi ý do từng AI quyết định. KAMF chuẩn bị thông tin quán ở dạng AI đọc và xác minh được, kèm bằng chứng tin cậy từ lượt đến và thanh toán thật. Đây không phải cấu trúc trả tiền quảng cáo, mà là cấu trúc được đọc mà không cần quảng cáo.',
-      '表示順位や推薦の方法は各AIが決めます。KAMFが行うのは、店の情報をAIが読んで確認できる形に整え、実来店・実決済の記録で信頼の根拠を添えることです。広告費を肩代わりする仕組みではなく、広告費なしでも読まれる仕組みです。',
-      '曝光順序與推薦方式由各家 AI 決定。KAMF 做的是把店家資訊整理成 AI 讀得到、驗證得了的形式，並附上真實到店與付款的信任依據。這不是替你付廣告費的機制，而是不靠廣告也能被讀到的機制。'
+      'Ranking and how a recommendation is made are decided by each AI, and KAMF does not guarantee a position. What KAMF does is put store information into a form AI can read and verify (robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD) and attach the evidence of real visits and payments. It is not a structure that pays for ads — it is a structure that gets read without them.',
+      'Thứ hạng và cách gợi ý do từng AI quyết định; KAMF không bảo đảm vị trí. KAMF chuẩn bị thông tin quán ở dạng AI đọc và xác minh được (robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD) và gắn bằng chứng đến thật, thanh toán thật. Đây không phải cấu trúc trả tiền quảng cáo, mà là cấu trúc được đọc mà không cần quảng cáo.',
+      '表示順位や推薦の方法は各AIが決め、KAMFは順位を保証しません。KAMFが行うのは、店の情報をAIが読んで確認できる形（robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD）に整え、実来店・実決済の記録を根拠として添えることです。広告費を肩代わりする仕組みではなく、広告費なしでも読まれる仕組みです。',
+      '曝光順序與推薦方式由各家 AI 決定，KAMF 不保證排名。KAMF 做的是把店家資訊整理成 AI 讀得到、驗證得了的形式（robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD），並附上真實到店與付款的依據。這不是替你付廣告費的機制，而是不靠廣告也能被讀到的機制。'
     ],
 
     dtEyebrow: ['Nationwide small-business DB · being built', 'CSDL hộ kinh doanh toàn quốc · đang xây dựng', '全国小規模事業者DB · 順次構築中', '全國小微商家資料庫 · 逐步建置中'],
