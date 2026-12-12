@@ -58,11 +58,11 @@
       '在對話中交辦工作，結果就會出現在這裡。試著按下左側的範例提示。'
     ],
     chatFallback: [
-      '프로토타입에서는 아래 예시 네 가지를 재현합니다. 칩을 눌러 보세요 — “이번 주말 홍보물 만들어줘”처럼 말해도 됩니다.',
-      'This prototype reproduces the four examples below. Tap a chip — or phrase it like “make a weekend poster”.',
-      'Bản mẫu mô phỏng bốn ví dụ bên dưới. Hãy nhấn một gợi ý — hoặc nói “làm ấn phẩm cuối tuần”.',
-      'プロトタイプでは下の4つの例を再現します。チップを押してください — 「今週末の販促物を作って」のように話しかけても構いません。',
-      '原型會重現下列四個範例。請按下提示 —— 也可以直接說「幫我做這週末的宣傳品」。'
+      (q, n) => `“${q}” — 이 질문은 ${n} 프로토타입이 아직 매장 정보로 바로 답하지 못합니다. 아래 예시 칩에서 예약·영업시간·홍보물·검증 같은 실제 응대 화면을 보실 수 있고, 원하시면 이 내용을 사장님께 그대로 전달하겠습니다.`,
+      (q, n) => `“${q}” — this ${n} prototype cannot answer that one from the store data yet. Tap a chip below to see how bookings, opening hours, promo material or verification are handled — or I can pass your message straight to the owner.`,
+      (q, n) => `“${q}” — bản mẫu ${n} chưa trả lời trực tiếp được từ dữ liệu quán. Hãy nhấn một gợi ý bên dưới để xem cách đặt bàn, giờ mở, ấn phẩm hay xác minh được xử lý — hoặc tôi chuyển nguyên văn cho chủ quán.`,
+      (q, n) => `「${q}」 — この質問は ${n} のプロトタイプでは店舗情報からすぐには答えられません。下の例のチップで予約・営業時間・販促物・検証の対応画面が見られます。ご希望ならこの内容をそのままオーナーへお伝えします。`,
+      (q, n) => `「${q}」 — 這個問題 ${n} 原型還無法直接從店家資料回答。請按下方範例提示，查看訂位、營業時間、宣傳品或驗證的實際應對畫面；也可以由我原樣轉達給老闆。`
     ],
     copyDraft: ['초안 복사', 'Copy draft', 'Sao chép', '下書きをコピー', '複製草稿'],
     makeDraft: ['답변 초안', 'Draft reply', 'Soạn trả lời', '返信の下書き', '回覆草稿'],
@@ -345,6 +345,18 @@
           card: ['예약 확인 카드', 'Booking check card', 'Thẻ kiểm tra đặt bàn', '予約確認カード', '訂位確認卡'],
           meta: ['2건 중 1건 확정 대기', '1 of 2 awaiting confirmation', '1/2 chờ xác nhận', '2件のうち1件が確定待ち', '2 件中 1 件待確認']
         },
+        booking: {
+          user: ['내일 저녁 7시에 4명 예약 돼요?', 'Can I book a table for four tomorrow at 7pm?', 'Mai 19 giờ đặt bàn cho 4 người được không?', '明日19時に4名で予約できますか？', '明天晚上 7 點 4 位可以訂位嗎？'],
+          ai: [
+            '네, 예약 받습니다. 전화 0507-1340-2450 또는 이 대화로 바로 접수하면 됩니다. 영업은 월~토 10:30–22:00이고 브레이크 타임 14:00–17:00·라스트오더 21:20, 매주 일요일은 휴무입니다. 저녁 7시 4명은 2층 야외 루프탑으로 잡아 드릴 수 있고 8명까지 단체도 가능합니다. 확정 카드를 오른쪽에 띄웠습니다.',
+            'Yes, we take bookings — by phone at 0507-1340-2450 or right here in this chat. We are open Mon–Sat 10:30–22:00 with a break 14:00–17:00, last order 21:20, and closed every Sunday. Four at 19:00 can sit on the 2F outdoor rooftop, and groups up to eight are fine. The confirmation card is on the right.',
+            'Có, quán nhận đặt bàn — qua điện thoại 0507-1340-2450 hoặc ngay trong cuộc trò chuyện này. Quán mở T2–T7 10:30–22:00, nghỉ 14:00–17:00, nhận món cuối 21:20, Chủ nhật hằng tuần nghỉ. 4 người lúc 19:00 có thể ngồi sân thượng tầng 2, nhóm tối đa 8 người. Thẻ xác nhận ở bên phải.',
+            'はい、予約を承ります。電話 0507-1340-2450 か、この会話からそのまま受け付けます。営業は月〜土 10:30–22:00、休憩14:00–17:00・ラストオーダー21:20、毎週日曜日は定休日です。19時の4名様は2階屋上テラスでご案内できます。8名様までの団体も承ります。確定カードを右側に出しました。',
+            '可以訂位。電話 0507-1340-2450 或直接在這個對話中預約。營業時間週一至週六 10:30–22:00，休息 14:00–17:00、最後點餐 21:20，每週日公休。晚上 7 點 4 位可安排 2 樓戶外露台，8 位以內的團體也可。確認卡已放在右側。'
+          ],
+          card: ['예약 안내 · 영업시간 포함', 'Booking note · with hours', 'Thông tin đặt bàn · kèm giờ mở', '予約案内 · 営業時間付き', '訂位說明 · 附營業時間'],
+          meta: ['예약 채널 · 좌석 · 영업시간', 'Booking channel · seating · hours', 'Kênh đặt bàn · chỗ ngồi · giờ mở', '予約経路・席・営業時間', '訂位方式 · 座位 · 營業時間']
+        },
         parking: {
           user: ['가게 위치랑 오늘 영업시간 알려줘', 'Directions and today’s hours', 'Địa chỉ và giờ mở hôm nay', '場所と今日の営業時間を教えて', '店的位置和今天營業時間'],
           ai: [
@@ -531,6 +543,18 @@
           ],
           card: ['예약 확인 카드', 'Booking check card', 'Thẻ kiểm tra đặt chỗ', '予約確認カード', '預約確認卡'],
           meta: ['2건 중 1건 확정 대기', '1 of 2 awaiting confirmation', '1/2 chờ xác nhận', '2件のうち1件が確定待ち', '2 件中 1 件待確認']
+        },
+        booking: {
+          user: ['내일 저녁 7시에 4명 예약 돼요?', 'Can I book four people tomorrow at 7pm?', 'Mai 19 giờ đặt cho 4 người được không?', '明日19時に4名で予約できますか？', '明天晚上 7 點 4 位可以預約嗎？'],
+          ai: [
+            '네, 예약 받습니다. 카카오톡 yenspa123 또는 전화 +84 905 072 018로 접수하시면 됩니다. 매일 10:00–22:00 영업하고 아로마 90분 370,000₫ · 60분 250,000₫ · 핫스톤 90분 400,000₫입니다. 도착하시면 현장 QR로 체크인하고 집중 부위·강도 설문을 먼저 받습니다. 인원이 많으면 시간대를 나눠 안내드리고, 확정 카드를 오른쪽에 띄웠습니다.',
+            'Yes, we take bookings — KakaoTalk yenspa123, phone +84 905 072 018, or right here. Open daily 10:00–22:00. Aroma 90 min ₫370,000 · 60 min ₫250,000 · hot stone 90 min ₫400,000. On arrival you check in with the QR at the door and fill in the focus-area and pressure survey first. For larger groups we split the times — the confirmation card is on the right.',
+            'Có, quán nhận đặt chỗ — KakaoTalk yenspa123, điện thoại +84 905 072 018 hoặc ngay tại đây. Mở hằng ngày 10:00–22:00. Aroma 90 phút 370.000₫ · 60 phút 250.000₫ · đá nóng 90 phút 400.000₫. Đến nơi, quý khách check-in QR tại cửa và điền khảo sát vùng tập trung, lực trước. Nhóm đông sẽ được chia khung giờ — thẻ xác nhận ở bên phải.',
+            'はい、予約を承ります。カカオトーク yenspa123、電話 +84 905 072 018、またはこの画面から承ります。毎日 10:00–22:00 営業、アロマ90分 370,000₫・60分 250,000₫・ホットストーン90分 400,000₫です。ご到着時は入口のQRでチェックインし、重点部位と強さのアンケートにお答えください。人数が多い場合は時間帯を分けてご案内します。確定カードを右側に出しました。',
+            '可以預約。KakaoTalk yenspa123、電話 +84 905 072 018 或直接在這裡預約。每日 10:00–22:00 營業，香氛 90 分 370,000₫ · 60 分 250,000₫ · 熱石 90 分 400,000₫。到店請用門口 QR 打卡，並先填寫重點部位與力道問卷。人數較多時會分時段安排，確認卡已放在右側。'
+          ],
+          card: ['예약 안내 · 영업시간 포함', 'Booking note · with hours', 'Thông tin đặt chỗ · kèm giờ mở', '予約案内 · 営業時間付き', '預約說明 · 附營業時間'],
+          meta: ['예약 채널 · 코스 가격 · 영업시간', 'Booking channel · prices · hours', 'Kênh đặt chỗ · giá · giờ mở', '予約経路・コース料金・営業時間', '預約方式 · 課程價格 · 營業時間']
         },
         parking: {
           user: ['위치·오시는 길 안내', 'Location and directions', 'Vị trí và đường đến', '場所・行き方の案内', '位置與交通指引'],
@@ -910,7 +934,11 @@
     if (m.card) {
       const c = document.createElement('div');
       c.className = 'file-card';
-      c.innerHTML = `<img src="${m.card.img}" alt="" width="46" height="46">
+      /* 이미지가 없는 문서형 카드는 빈 이미지 대신 문서 아이콘을 보여 준다 */
+      const thumb = m.card.img
+        ? `<img src="${m.card.img}" alt="" width="46" height="46">`
+        : `<span class="fc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 12.5h6M9 16h4"/></svg></span>`;
+      c.innerHTML = `${thumb}
         <div><div class="fc-t">${m.card.title || T(m.card.arr)}</div><div class="fc-m">${m.card.meta || T(m.card.metaArr)}</div></div>
         <button type="button" class="fc-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2.5 12s3.6-6 9.5-6 9.5 6 9.5 6-3.6 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg><span>${previewWord()}</span></button>`;
       c.querySelector('button').addEventListener('click', () => {
@@ -936,7 +964,7 @@
     renderChat();
   }
 
-  function pushTypingAndReply(intentKey) {
+  function pushTypingAndReply(intentKey, saidText) {
     const log = $('#chatLog');
     const typing = document.createElement('div');
     typing.className = 'msg msg-ai';
@@ -948,7 +976,12 @@
       typing.remove();
       const it = store().intents[intentKey];
       if (!it) {
-        chatState.push({ role: 'ai', textArr: S.chatFallback });
+        /* 매칭되지 않은 질문도 '인정'하고 칩으로 안내한다 */
+        const fn = T(S.chatFallback);
+        const q = String(saidText || '').replace(/\s+/g, ' ').trim().slice(0, 80);
+        const storeName = T(store().name);
+        const text = typeof fn === 'function' ? fn(q || '…', storeName) : String(fn);
+        chatState.push({ role: 'ai', raw: text });
       } else {
         chatState.push({
           role: 'ai', arr: it.ai,
@@ -964,11 +997,11 @@
   }
 
   function previewTypeFor(k) {
-    return { poster: 'poster', requests: 'reservation', parking: 'parking', vat: 'vat', visit: 'verified', insight: 'insight' }[k] || 'empty';
+    return { poster: 'poster', requests: 'reservation', booking: 'reservation', parking: 'parking', vat: 'vat', visit: 'verified', insight: 'insight' }[k] || 'empty';
   }
   function previewImgFor(k) {
     const s = store();
-    return k === 'parking' || k === 'vat' || k === 'visit' || k === 'insight' ? '' : s.posterImg;
+    return k === 'parking' || k === 'vat' || k === 'visit' || k === 'insight' || k === 'booking' ? '' : s.posterImg;
   }
 
   function sendIntent(k) {
@@ -984,8 +1017,11 @@
       ['insight', ['집계', '만족도', '유입', '통계', 'tally', 'satisfaction', 'source', 'nguồn khách', 'hài lòng', '集計', '満足度', '流入', '統計', '來源', '滿意度']],
       ['visit', ['검증', '체크인', '이용 끝', '이용했', '후기', 'verify', 'verification', 'check-in', 'check in', 'review', 'xác minh', 'đánh giá', '検証', 'チェックイン', '口コミ', '驗證', '打卡', '評論']],
       ['poster', ['홍보', '포스터', '전단', 'poster', 'promo', 'flyer', 'ấn phẩm', 'quảng cáo', 'ポスター', '販促', 'チラシ', '宣傳', '文宣', '海報']],
-      ['requests', ['예약 문의', '요청', '문의', 'booking request', 'requests', 'đặt bàn', 'yêu cầu', '予約', '問い合わせ', '依頼', '訂位', '詢問', '需求']],
-      ['parking', ['주차', '주차장', '차량', '위치', '지도', '주소', '오시는 길', '찾아가는', 'parking', 'car park', 'location', 'directions', 'map', 'address', 'đỗ xe', 'gửi xe', 'địa chỉ', 'bản đồ', '駐車', '車いす', '場所', '地図', '住所', '停車', '車位', '輪椅', '位置', '地址', '地圖']],
+      /* 사장님 쪽 업무(들어온 요청 확인)만 requests로 — '예약'이 들어간 손님 질문은 아래 booking이 받는다 */
+      ['requests', ['예약 문의 2건', '예약 문의 확인', '예약문의', '문의 2건', '문의 확인', '요청 처리', '요청', 'booking request', 'reservation request', 'requests', 'yêu cầu', '依頼', '問い合わせの確認', '訂位詢問', '詢問', '需求']],
+      /* 손님의 가장 자연스러운 첫 질문: 예약·자리·인원 */
+      ['booking', ['예약', '자리', '좌석', '인원', '몇 명', '몇명', '단체', '테이블', 'book', 'reserve', 'reservation', 'table for', 'party of', 'seat', 'available', 'đặt bàn', 'đặt chỗ', 'còn chỗ', 'chỗ ngồi', 'mấy người', 'bao nhiêu người', '予約', '席', '人数', '何名', '空き', '預約', '訂位', '幾位', '人數', '座位']],
+      ['parking', ['주차', '주차장', '차량', '위치', '지도', '주소', '오시는 길', '찾아가는', '영업시간', '영업 시간', '몇 시', '몇시', '오픈', '개점', '폐점', '브레이크', '라스트오더', '시간', 'parking', 'car park', 'location', 'directions', 'map', 'address', 'hours', 'open', 'opening', 'closing', 'what time', 'break time', 'last order', 'đỗ xe', 'gửi xe', 'địa chỉ', 'bản đồ', 'giờ mở', 'mở cửa', 'mở', 'đóng cửa', 'mấy giờ', '営業時間', '何時', '開店', '閉店', '定休', '時間', '駐車', '車いす', '場所', '地図', '住所', '停車', '車位', '輪椅', '位置', '地址', '地圖', '營業時間', '幾點', '開門', '公休']],
       ['vat', ['부가세', '매출', '세금', '정산', 'vat', 'tax', 'sales', 'doanh thu', 'thuế', '消費税', '付加価値税', '税', '売上', '營業稅', '稅', '營收', '結算', '水電']]
     ];
     for (const [k, words] of rules) if (words.some(w => t.includes(w))) return k;
@@ -1897,7 +1933,7 @@
       input.value = '';
       pushMe(text);
       const k = matchIntent(text);
-      pushTypingAndReply(k);
+      pushTypingAndReply(k, text);
     });
 
     // verified-by-KAMF CTA in the section above the demo
