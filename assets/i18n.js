@@ -29,10 +29,10 @@
     aiViewKicker: ['Store AI · Demo', 'AI cửa hàng · Trải nghiệm', '店舗AI · デモ', '店家 AI · 體驗區'],
     aiViewH1: ['Try the store AI manager right here', 'Thử ngay AI quản lý cửa hàng', '店舗AIマネージャーを今すぐ試す', '立即試用店家 AI 管理者'],
     aiViewHint: [
-      'Tap a suggestion chip and both the chat and the result change. Guest requests, bookings, verification and the store profile open from the ☰ Work menu inside the workspace.',
-      'Nhấn một gợi ý là cả hội thoại và kết quả cùng đổi. Yêu cầu khách, đặt bàn, xác minh và hồ sơ quán mở từ menu ☰ Công việc trong khung làm việc.',
-      '例のチップを押すと会話と結果が一緒に変わります。お客様の依頼・予約・検証・店舗情報は、ワークスペース内の☰業務メニューから開けます。',
-      '按下範例提示，對話與結果會一起更新。顧客需求、訂位、驗證與店家資料請從工作區內的 ☰ 工作選單開啟。'
+      'Tap a suggestion chip to change both the chat and the result. Guest requests, bookings and verification open from ☰ Work.',
+      'Nhấn một gợi ý là hội thoại và kết quả cùng đổi. Yêu cầu khách, đặt bàn và xác minh mở từ ☰ Công việc.',
+      '例のチップを押すと会話と結果が変わります。お客様の依頼・予約・検証は☰業務から開けます。',
+      '按下範例提示，對話與結果會一起更新。顧客需求、訂位、驗證請從 ☰ 工作開啟。'
     ],
     aiViewApply: ['Talk to us →', 'Liên hệ →', '導入相談 →', '導入洽詢 →'],
     workMenu: ['Work', 'Công việc', '業務', '工作'],
