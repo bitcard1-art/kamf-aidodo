@@ -32,7 +32,7 @@
 - Supabase `public.kamf_reviews`에서 위 테스트 행 1건 삭제(`DELETE … /rest/v1/kamf_reviews?id=eq.bba4fbc8-…` → **204**). 삭제 후 테이블 `[]`·API `GET /v1/kamf/reviews?store_key=seoul` → `count:0, reviews:[]`.
 - 삭제 후 재확인(`tools/check_review_save.py after 408`): 목록 `아직 등록된 KAMF 리뷰가 없습니다.` · KAMF 칸 `리뷰 0건` · 콘솔 에러 0 · 넘침 0 — `seoul` 실데이터는 저장 전 상태 그대로.
 
-스크린샷: 라이브 `406-live-1440-review-save-ko.png`(+`-card`·`-rate`) · `406-live-1440-review-save-{en,vi,ja,zh}.png`(+`-card`·`-rate`) · `407-live-390-review-save-ko.png`(+`-card`·`-rate`) / 정리 후 `408-after-1440-…`(+`-card`·`-rate`) · `409-after-390-…`(+`-card`·`-rate`) / 최종 배포본(`r2`) `414-live-1440-review-save-…` · `415-live-390-review-save-ko.png` / 정리 후 `416-after-1440-…` · `417-after-390-…`(`412`·`413`은 r2 배포 직후 0건 확인).
+스크린샷: 라이브 `406-live-1440-review-save-ko.png`(+`-card`·`-rate`) · `406-live-1440-review-save-{en,vi,ja,zh}.png`(+`-card`·`-rate`) · `407-live-390-review-save-ko.png`(+`-card`·`-rate`) / 정리 후 `408-after-1440-…`(+`-card`·`-rate`) · `409-after-390-…`(+`-card`·`-rate`) / 최종 배포본(`r2`) `414-live-1440-review-save-…` · `415-live-390-review-save-ko.png` / 정리 후 `416-after-1440-…` · `417-after-390-…`(`412`·`413`은 r2 배포 직후 0건 확인). 로컬(`local` 모드) 검증 스크린샷은 저장소에 넣지 않았다.
 
 ### 4. 남은 일 / 참고
 - 저장 API는 **IP당 시간 10회** 제한(`reviewRateLimitPerHour`). 같은 손님이 10분 안에 같은 글을 다시 올리면 `duplicate:true`로 기존 리뷰를 돌려준다(중복 저장 없음).
