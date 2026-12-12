@@ -2911,7 +2911,16 @@
     return parts.join(' ').toLowerCase();
   }
 
-  const DF_STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '되는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', 'the', 'a', 'an', 'in', 'near', 'for', 'with', 'and', 'store', 'shop', 'place', 'where', 'can', 'i', 'is', 'are', '지금은', '오늘', '현재'];
+  const DF_STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '되는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', '지금은', '오늘', '현재', 'the', 'a', 'an', 'in', 'near', 'around', 'for', 'with', 'and', 'of', 'to', 'any', 'some', 'that', 'where', 'can', 'i', 'my', 'we', 'you', 'is', 'are', 'store', 'stores', 'shop', 'shops', 'place', 'places', 'restaurant', 'restaurants', 'food', 'eat', 'eating', 'meal', 'good', 'best', 'now', 'today', 'tonight', 'currently'];
+
+  function dfTermCoveredByFilter(t, intent, b) {
+    const catWords = ['한식', '고기', '삼겹살', '제육', '김치찌개', '스파', '마사지', '아로마', '핫스톤', 'bbq', 'korean', 'grill', 'pork', 'spa', 'massage', 'aroma', '烤肉', '韓国', '韩式', '香氛'];
+    if (intent.cats.length && catWords.some(function (w) { return t.indexOf(w) >= 0 || w.indexOf(t) >= 0; })) return true;
+    if (intent.group && ['단체', '단체석', 'group', '모임', '회식'].some(function (w) { return t.indexOf(w) >= 0; })) return !!b.groupNum;
+    if (intent.open && ['영업', 'open', 'opening'].some(function (w) { return t.indexOf(w) >= 0; })) return true;
+    if (intent.regions.length && ['지역', 'area', '근처'].some(function (w) { return t.indexOf(w) >= 0; })) return true;
+    return false;
+  }
 
   function dfIntent(q) {
     const text = String(q || '').trim();
@@ -2973,9 +2982,12 @@
       if (hit) { score += 2; reasons.push(T(b.kind)); } else { ok = false; }
     }
     const text = dfStoreText(key);
+    let termHits = 0;
     intent.terms.forEach(function (t) {
-      if (text.indexOf(t) >= 0) { score += 1; if (reasons.length < 3) reasons.push('“' + t + '”'); }
+      if (text.indexOf(t) >= 0 || dfTermCoveredByFilter(t, intent, b)) { termHits += 1; score += 1; if (reasons.length < 3) reasons.push('“' + t + '”'); }
     });
+    const hasStructural = intent.open || intent.group || intent.regions.length > 0 || intent.cats.length > 0;
+    if (intent.terms.length && termHits === 0 && !hasStructural) ok = false;
     return { ok: ok, score: score, reasons: reasons };
   }
 
@@ -3255,11 +3267,11 @@
         all.map(function (r) { return esc(T(plDataFor(r.key).name)) + ': ' + esc(dfMismatch(r.key)); }).join(' / ');
     }
     const unknown = [];
-    const catWords = ['한식', '고기', '삼겹살', '제육', '김치찌개', '스파', '마사지', '아로마', '핫스톤', 'bbq', 'korean', 'grill', 'pork', 'spa', 'massage', 'aroma', '烤肉', '韓国', '韩式', '香氛'];
     intent.terms.forEach(function (t) {
-      const anyHit = DIR_ORDER.some(function (k) { return dfStoreText(k).indexOf(t) >= 0; });
-      const coveredByCat = (intent.cats.length > 0) && catWords.some(function (w) { return t.indexOf(w) >= 0 || w.indexOf(t) >= 0; });
-      if (!anyHit && !coveredByCat) unknown.push(t);
+      const anyHit = DIR_ORDER.some(function (k) {
+        return dfStoreText(k).indexOf(t) >= 0 || dfTermCoveredByFilter(t, intent, plDataFor(k));
+      });
+      if (!anyHit) unknown.push(t);
     });
     box.innerHTML =
       '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
