@@ -1,5 +1,18 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-13 (18차) — 베트남 나트랑 소상공인 1,003곳 OpenStreetMap 수집·전국 지도에 탑재 (해외 확장 1호)
+
+지시(핸드오프): 해외 확장 1호 나트랑 소상공인 DB를 비용 0원(OSM Overpass)으로 수집·정제해 카프 지도에 탑재·배포·검증. 기존 한국 256개 시·군·구·동 전환·flyToBounds·batch-score·서울식당·kamf_reviews 는 그대로.
+
+- **수집**: Overpass(maps.mail.ru 미러, ODbL) 0.03° 타일 45회 — 원자료 1,753건 → 상호 있는 소상공인·관광객 업종 **1,003곳**. 상호 없는 653건·대형몰/병원/차량정비 97건 제외. overpass-api.de 는 IP 영구차단, kumi·private.coffee DB오류, osm.ch 는 스위스 추출본 — 대안 미러로 우회(상세 `REPORT_nhatrang_region.md`).
+- **데이터**: `data/nhatrang-merchants.json` (v2 포맷 · `noaddrpre` · `extra`에 전화 161·홈페이지 101·영업시간 189·name:en 83 등 OSM 실제값만). 통계 `work/kamf-merchant-db/data/nhatrang-osm-summary.json`.
+- **프런트**: 지역 선택기 `베트남 · 나트랑 (Nha Trang)`(시·도 EXT), 자동 인식 `나트랑/냐짱/Nha Trang/ニャチャン/芽莊`, `?region=NT` 딥링크. 카드·상세에 `OpenStreetMap 등록` 배지·OSM ID·실제 전화/영업시간/홈페이지·OSM 링크. `KAMF 추천` 은 구글 기준으로 동작(네이버·카카오는 미등록으로 정직 표기). 스파·마사지·여행사 검색 규칙 추가. DB 현황에 나트랑 카드 추가.
+- **검증(라이브)**: 1440·390 — `나트랑 맛집` 547·지도 12.2438/109.1828, `나트랑 스파` 5, `나트랑 카페` 224, 모달 Google ★4.9(101)·KAMF ★4.8·전화/영업시간 표시, `보라동 맛집` 41463·220, `강남구 카페` 11680·2,592 회귀 정상, `?region=NT` 1,003. 콘솔 에러 0·가로 넘침 0px.
+- **자산**: `app.js`·`iksan.js`·`place.css` `?v=20261213r12`, `sw.js` `kamf-v56-20261213r12` (커밋 `ccd9be5`). 스크린샷 `screenshots/nhatrang/`, 검증 `tools/check_nhatrang_live.py`.
+- **알아둘 것**: OSM 커버리지상 나트랑 전체가 아니라 1,003곳(상호 있는 매장)이다. 네이버·카카오는 베트남 미등록이라 KAMF 점수는 구글 평점만 쓴다.
+
+---
+
 ## 2026-12-13 (17차) — 검색 결과 상위 12곳 **3사 실시간 종합 분석** · 점수순 정렬 · 카드 AI 1줄 (4단계)
 
 지시(합의된 순서 4단계): KAMF 검색 상위 후보 3사(구글·네이버·카카오) 평점·리뷰 AI 종합 분석 및 점수순 정렬.
