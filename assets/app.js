@@ -4049,8 +4049,9 @@
     function next() {
       if (i >= list.length) return;
       const n = list[i++];
-      owRateFetch(n, false).then(function (j) {
-        if (j) setTimeout(next, 400);
+      owRateFetch(n, false).then(function () {
+        if (owRate[n.id] && owRate[n.id].state === 'err') return;
+        setTimeout(next, 400);
       });
     }
     next();
