@@ -724,6 +724,7 @@
   /* ---------------- demo: store chrome ---------------- */
   const REGION = {
     seoul: ['서울', 'Seoul', 'Seoul', 'ソウル', '首爾'],
+    iksan: ['익산', 'Iksan', 'Iksan', '益山', '益山'],
     busan: ['부산', 'Busan', 'Busan', '釜山', '釜山'],
     seongnam: ['성남', 'Seongnam', 'Seongnam', '城南', '城南'],
     jeju: ['제주', 'Jeju', 'Jeju', '済州', '濟州'],
