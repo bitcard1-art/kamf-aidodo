@@ -2,7 +2,7 @@
 
 - 배포: https://kamf.aidodo.kr/ · `main` 커밋 `4bb9781` + 후속 `r6` (GitHub Pages `built`)
 - 검증: 라이브 Playwright 1440×900 / 390×844 — **콘솔 에러 0건, 가로 넘침 0px**(양쪽)
-- 검증 스크립트: `tools/probe_dong_autoswitch.py`(라이브·로컬), `tools/dev_detect_check.py`(인식 함수 단위), `tools/dev_lang_check.py`(5개국어)
+- 검증 스크립트: `tools/probe_dong_autoswitch.py`(라이브·로컬), `tools/probe_dong_guard.py`(오인 방지), `tools/dev_detect_check.py`(인식 함수 단위), `tools/dev_lang_check.py`(5개국어)
 - 원본 리포트: `screenshots/live-report.json`, `screenshots/dong-report.json`
 
 ## 1) 무엇이 안 됐고 어떻게 고쳤나
@@ -54,6 +54,14 @@
 - 신갈동 검색 후 중심 37.2800, 127.1053 · 배율 14(모바일 13) — 신갈동 영역으로 줌인
 - 5개국어(KO·EN·VI·JA·ZH) 전환에서도 동 인식 줄·요약 정상, 콘솔 에러 0건(`tools/dev_lang_check.py`)
 
+### 오인 방지 (라이브 확인)
+
+| 입력 | 기대·결과 | 실제 |
+|---|---|---|
+| `우동` (익산시) | 지역 전환 없음(음식) | 익산시 유지 · 우동집 8곳 |
+| `안동 맛집` | 시·군·구 우선 | 경상북도 안동시(47170) · 3,183곳 |
+| `명동 맛집` | 겹치는 동명 → 전환 없음 | 안동시 유지 · `명동곰탕` 등 검색 |
+
 ## 4) 캐시 갱신
 
 - `sw.js` VERSION `kamf-v51-20261212r6` · `SHELL` 에 `/data/dong-index.json` 추가(오프라인에서도 동 인식)
@@ -68,4 +76,5 @@
 - `live-1440-04-gangnam-yeoksam.png` — `강남구 역삼동 카페`(시·군·구 + 동)
 - `live-1440-05-jungang-ambiguous.png` — 겹치는 동명은 전환하지 않음
 - `live-1440-06-iksan-seouldang.png` — 익산시 실증 매장 유지
+- `live-1440-08-udon-guard.png` — `우동`(음식)·`명동`(겹치는 동명) 오인 방지
 - `live-report.json` — 상태·애니메이션 샘플·콘솔 로그 원본
