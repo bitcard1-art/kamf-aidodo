@@ -12,6 +12,32 @@
     navApply: ['Get started', 'Đăng ký', '導入申し込み', '導入申請'],
     account: ['My account', 'Tài khoản', 'マイアカウント', '我的帳戶'],
 
+    /* single-view shell : menu drawer */
+    menu: ['Menu', 'Menu', 'メニュー', '選單'],
+    menuTitle: ['All screens', 'Tất cả màn hình', 'メニュー', '全部選單'],
+    ariaMenu: ['Site menu', 'Menu trang', 'サイトメニュー', '網站選單'],
+    viewAi: ['Store AI', 'AI cửa hàng', '店舗AI', '店家 AI'],
+    viewAiSub: ['Demo · AI manager', 'Trải nghiệm · AI quản lý', 'デモ · AIマネージャー', '體驗區 · AI 管理者'],
+    viewDir: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
+    viewDirSub: ['15 stores · one tap', '15 quán · một cú nhấn', '15店 · ワンタップ', '15 家 · 一鍵同意'],
+    viewVer: ['Verified', 'Xác minh', '検証', '驗證'],
+    viewVerSub: ['Real visits only', 'Chỉ lượt đến thật', '実来店のみ', '僅真實到店'],
+    viewAbout: ['About & pilot', 'Giới thiệu & dùng thử', '紹介・導入', '介紹・導入'],
+    viewAboutSub: ['Concept · roles · apply', 'Khái niệm · vai trò · đăng ký', 'コンセプト · 役割 · 申込', '概念 · 角色 · 申請'],
+    drawerQuick: ['Shortcuts', 'Lối tắt', 'ショートカット', '捷徑'],
+    drawerApply: ['Request a pilot', 'Đăng ký dùng thử', '導入申し込み', '導入申請'],
+    aiViewKicker: ['Store AI · Demo', 'AI cửa hàng · Trải nghiệm', '店舗AI · デモ', '店家 AI · 體驗區'],
+    aiViewH1: ['Try the store AI manager right here', 'Thử ngay AI quản lý cửa hàng', '店舗AIマネージャーを今すぐ試す', '立即試用店家 AI 管理者'],
+    aiViewHint: [
+      'Tap a suggestion chip and both the chat and the result change. Guest requests, bookings, verification and the store profile open from the ☰ Work menu inside the workspace.',
+      'Nhấn một gợi ý là cả hội thoại và kết quả cùng đổi. Yêu cầu khách, đặt bàn, xác minh và hồ sơ quán mở từ menu ☰ Công việc trong khung làm việc.',
+      '例のチップを押すと会話と結果が一緒に変わります。お客様の依頼・予約・検証・店舗情報は、ワークスペース内の☰業務メニューから開けます。',
+      '按下範例提示，對話與結果會一起更新。顧客需求、訂位、驗證與店家資料請從工作區內的 ☰ 工作選單開啟。'
+    ],
+    aiViewApply: ['Talk to us →', 'Liên hệ →', '導入相談 →', '導入洽詢 →'],
+    workMenu: ['Work', 'Công việc', '業務', '工作'],
+    workMenuTitle: ['Work menu', 'Menu công việc', '業務メニュー', '工作選單'],
+
     /* hero */
     heroEyebrow: ['KAMF · AIDODO — Store AI directory', 'KAMF · AIDODO — Danh bạ cửa hàng AI', 'KAMF · AIDODO — 店舗AIディレクトリ', 'KAMF · AIDODO — 店家 AI 目錄'],
     heroH1: [

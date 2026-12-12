@@ -41,7 +41,7 @@
 <meta name="apple-mobile-web-app-title" content="KAMF">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261212ad">
+<link rel="stylesheet" href="assets/styles.css?v=20261212ae">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5B52'/%3E%3Cpath d='M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z' fill='%23fff'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -83,20 +83,13 @@
 
 <header class="hdr">
   <div class="hdr-in">
-    <a class="brand" href="https://kamf.aidodo.kr/" aria-label="KAMF AIDODO 홈" data-i18n-aria="ariaBrand">
+    <a class="brand" href="./" aria-label="KAMF AIDODO 홈" data-i18n-aria="ariaBrand">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6l2.3 6.2 6.2 2.3-6.2 2.3L12 19.6l-2.3-6.2L3.5 11.1l6.2-2.3z"/></svg>
       </span>
       <span class="brand-name">KAMF</span>
       <span class="brand-sub">AIDODO</span>
     </a>
-    <nav class="hdr-nav" aria-label="주요 메뉴" data-i18n-aria="ariaMainNav">
-      <a href="#concept" data-i18n="navConcept">개념</a>
-      <a href="#verified" data-i18n="navVerified">검증</a>
-      <a href="#demo" data-i18n="navDemo">체험존</a>
-      <a href="#directory" data-i18n="navDir">매장 디렉토리</a>
-      <a href="#apply" data-i18n="navApply">도입 신청</a>
-    </nav>
     <div class="hdr-right">
       <div class="lang" role="group" aria-label="Language / 언어" data-i18n-aria="ariaLang">
         <button type="button" class="lang-btn is-on" data-lang="ko" aria-pressed="true">KO</button>
@@ -105,134 +98,201 @@
         <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JA</button>
         <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">ZH</button>
       </div>
-      <a class="btn btn-ghost btn-sm" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">
+      <a class="btn btn-ghost btn-sm hdr-account" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c0-3.5 3.1-5.6 7-5.6s7 2.1 7 5.6"/></svg>
         <span data-i18n="account">내 계정</span>
       </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-controls="siteDrawer" aria-expanded="false" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span data-i18n="menu">메뉴</span>
+      </button>
     </div>
   </div>
 </header>
 
+<!-- 전체 메뉴 (사이드 드로어) -->
+<div class="dw-veil" id="drawerVeil" hidden></div>
+<aside class="site-drawer" id="siteDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="dw-head">
+    <p class="dw-title" id="drawerTitle" data-i18n="menuTitle">전체 메뉴</p>
+    <button type="button" class="dw-x" id="drawerClose" aria-label="닫기" data-i18n-aria="ariaClose">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="dw-nav" aria-label="화면 전환" data-i18n-aria="ariaMenu">
+    <button type="button" class="dw-item is-on" data-view="ai" aria-current="page">
+      <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4.5 2.5V16A7.5 7.5 0 0 1 8 4h5a7.5 7.5 0 0 1 7.5 7.5z"/></svg></span>
+      <span class="dw-txt"><b data-i18n="viewAi">매장 AI</b><em data-i18n="viewAiSub">체험존 · AI 매니저</em></span>
+    </button>
+    <button type="button" class="dw-item" data-view="dir">
+      <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
+      <span class="dw-txt"><b data-i18n="viewDir">매장 디렉토리</b><em data-i18n="viewDirSub">15곳 · 동의 1클릭</em></span>
+    </button>
+    <button type="button" class="dw-item" data-view="verified">
+      <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></span>
+      <span class="dw-txt"><b data-i18n="viewVer">Verified 검증</b><em data-i18n="viewVerSub">실방문 기록만 남깁니다</em></span>
+    </button>
+    <button type="button" class="dw-item" data-view="about">
+      <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 10.6V17M12 7.6v.2"/></svg></span>
+      <span class="dw-txt"><b data-i18n="viewAbout">소개·도입</b><em data-i18n="viewAboutSub">개념 · 역할 · 신청</em></span>
+    </button>
+  </nav>
+  <div class="dw-foot">
+    <p class="dw-kicker" data-i18n="drawerQuick">바로가기</p>
+    <button type="button" class="dw-link" data-view="about" data-scroll="apply">
+      <span data-i18n="drawerApply">도입 신청</span><span aria-hidden="true">→</span>
+    </button>
+    <a class="dw-link" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener"><span data-i18n="account">내 계정</span><span aria-hidden="true">↗</span></a>
+    <a class="dw-link" href="mailto:cs@krsys.net"><span>cs@krsys.net</span><span aria-hidden="true">↗</span></a>
+    <a class="dw-link" href="llms.txt"><span>llms.txt</span></a>
+    <p class="dw-copy">© 2026 KRSYS Inc.</p>
+  </div>
+</aside>
+
 <main id="main">
 
-<!-- ═══════════ 1. HERO ═══════════ -->
-<section class="hero" id="concept">
-  <div class="container hero-in">
-    <div class="hero-copy">
-      <p class="eyebrow" data-i18n="heroEyebrow">KAMF · AIDODO — 매장 AI 디렉토리</p>
-      <h1 data-i18n-html="heroH1">매장 정보는 이미 깔려 있습니다.<br><span class="hl">동의 1클릭</span>이면,<br>AI가 먼저 찾아옵니다.</h1>
-      <p class="hero-lead" data-i18n-html="heroLead">네이버 플레이스·구글 맵처럼 <b>미리 깔린 매장 DB</b>에 사장님이 <b>1클릭 동의</b>만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 <b>메뉴·주차·예약</b>을 묻고, 사장님은 같은 AI를 <b>내부 업무 비서</b>로 써서 홍보물·세금·정산까지 해결합니다.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#demo">
-          <span data-i18n="ctaDemo">체험존 열기</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#apply" data-i18n="ctaApply">도입 상담 신청</a>
-        <a class="btn btn-panc" href="https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="13.4" height="9.6" rx="1.8"/><circle cx="7.4" cy="10" r="1.5"/><path d="M5 13.6c.5-1.2 1.4-1.8 2.4-1.8s1.9.6 2.4 1.8M12.2 9.6h3M12.2 12.2h3"/><path d="M18.4 9.5l2.6-2.6M21 10.5V6.9h-3.6"/></svg>
-          <span data-i18n="ctaPanc">사장님 직통 · B2B 제휴 (PANC)</span>
-        </a>
+<!-- ═══════════ 뷰 1. 매장 AI (첫 화면) ═══════════ -->
+<section class="view view-ai" id="view-ai" data-view="ai">
+<!-- ═══════════ 2. 체험존 ═══════════ -->
+<section class="demo" id="demo">
+  <div class="container">
+        <div class="ai-bar">
+      <div class="ai-bar-l">
+        <p class="ai-kicker"><span class="live-dot" aria-hidden="true"></span><span data-i18n="aiViewKicker">매장 AI · 체험존</span></p>
+        <h1 class="ai-h1" data-i18n="aiViewH1">매장 AI 매니저, 지금 눌러 보세요</h1>
       </div>
-      <p class="hero-micro">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg><span data-i18n="microLang">5개국어 응대 · KO · EN · VI · JA · ZH</span></span>
-        <span class="dot" aria-hidden="true"></span>
-        <span data-i18n="microMarkets">익산 · 나트랑 · 도쿄 · 타이베이</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span data-i18n="microVerified">Verified by KAMF · 실방문 검증</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span data-i18n="microProto">화면 프로토타입 (실제 결제 없음)</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span data-i18n="microOwner">케이알시스 · KRSYS</span>
+      <p class="ai-hint">
+        <span data-i18n="aiViewHint">예시 칩을 누르면 대화와 결과가 함께 바뀝니다. 고객 요청·예약·검증·사업장 정보는 워크스페이스의 ☰ 업무 메뉴에서 엽니다.</span>
+        <button type="button" class="ai-apply" data-view="about" data-scroll="apply" data-i18n="aiViewApply">도입 문의 →</button>
       </p>
     </div>
 
-    <aside class="aicard" aria-label="외부 AI가 묻는 것" data-i18n-aria="ariaAiCard">
-      <div class="aicard-head">
-        <span class="aicard-title" data-i18n="aiTitle">외부 AI가 묻는 것</span>
-        <span class="aicard-live"><i aria-hidden="true"></i><span data-i18n="aiLive">동의한 항목만</span></span>
-      </div>
-      <div class="qrow">
-        <div class="qwho"><span class="qlogo c" aria-hidden="true">G</span>ChatGPT</div>
-        <p class="qtext" data-i18n="q1">“서울식당, 이번 주말 7시에 6명 예약되나요?”</p>
-        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa1">예약 규칙·좌석 정보에서 답변</span></p>
-      </div>
-      <div class="qrow">
-        <div class="qwho"><span class="qlogo" aria-hidden="true">C</span>Claude</div>
-        <p class="qtext" data-i18n="q2">“익산 신동 삼겹살집, 오늘 몇 시까지 해요?”</p>
-        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa2">메뉴·영업시간·브레이크타임에서 답변</span></p>
-      </div>
-      <div class="qrow">
-        <div class="qwho"><span class="qlogo p" aria-hidden="true">P</span>Pickle</div>
-        <p class="qtext" data-i18n="q3">“브레이크 타임이랑 조용한 시간대 알려줘”</p>
-        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa3">사업장 정보에서 답변</span></p>
-      </div>
-      <div class="aicard-foot">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
-        <span data-i18n="aiFoot">동의한 항목만 읽힙니다 · 언제든 철회</span>
-      </div>
-    </aside>
-  </div>
-</section>
 
-<!-- ═══════════ 3단계 ═══════════ -->
-<section class="steps">
-  <div class="container">
-    <div class="sec-head rv">
-      <p class="eyebrow" data-i18n="stepsEyebrow">개념 · 어떻게 돌아가나</p>
-      <h2 data-i18n="stepsH2">정보를 새로 모으는 일이 아니라, 이미 있는 정보에 동의를 붙이는 일입니다.</h2>
-      <p data-i18n="stepsLead">매장은 이미 지도와 검색에 있습니다. 빠져 있는 것은 “이 정보를 AI가 읽고 답해도 된다”는 사장님의 허락입니다. KAMF는 그 허락을 1클릭으로 만들고, 같은 AI를 매장 안의 업무까지 씁니다.</p>
+    <div class="app" id="app" data-store="seoul">
+      <div class="app-top">
+        <button type="button" class="ws-menu-btn" id="wsMenuBtn" aria-controls="wsNav" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <span data-i18n="workMenu">업무</span>
+        </button>
+        <span class="app-brand">KAMF</span>
+        <div class="app-switch" role="group" aria-label="실증 매장 전환" data-i18n-aria="ariaPilotSwitch">
+          <button type="button" class="shop-pill is-on" data-shop="seoul" aria-pressed="true">
+            <span class="sp-flag" aria-hidden="true">🇰🇷</span>
+            <span class="sp-name" data-i18n="shop1">서울식당</span>
+            <em class="sp-badge" data-i18n="pilotBadge">실증 1호</em>
+          </button>
+          <button type="button" class="shop-pill" data-shop="yenspa" aria-pressed="false">
+            <span class="sp-flag" aria-hidden="true">🇻🇳</span>
+            <span class="sp-name" data-i18n="shop3">옌 스파 Nha Trang</span>
+            <em class="sp-badge" data-i18n="pilotBadge">실증 1호</em>
+          </button>
+        </div>
+        <div class="app-user"><span class="avatar" aria-hidden="true" data-shop-initial>서</span><span data-i18n="demoOwner">사장님</span></div>
+        <button type="button" class="app-preview-btn" id="previewBtn" aria-controls="preview">
+          <span data-i18n="pvTitle">결과 미리보기</span><span id="previewBtnDot" hidden></span>
+        </button>
+      </div>
+
+      <div class="app-body">
+        <div class="app-veil" id="appVeil" hidden></div>
+        <aside class="side" id="wsNav">
+          <div class="side-head">
+            <p data-i18n="workMenuTitle">업무 메뉴</p>
+            <button type="button" class="side-x" id="wsClose" aria-label="닫기" data-i18n-aria="ariaClose">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+          <nav class="side-nav" aria-label="매장 업무 메뉴" data-i18n-aria="ariaWorkNav">
+            <p class="side-group"><span data-i18n="groupExt">🌐 외부 AI 매니저</span></p>
+            <button type="button" class="side-item" data-panel="requests">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.6 2.6h4.8L16 13h4"/><path d="M5.6 5.5h12.8L20 13v6H4v-6z"/></svg>
+              <span data-i18n="sideRequests">고객 요청</span>
+              <span class="badge" id="reqBadge">2</span>
+            </button>
+            <button type="button" class="side-item" data-panel="calendar">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+              <span data-i18n="sideCalendar">예약·일정</span>
+            </button>
+            <button type="button" class="side-item" data-panel="visit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
+              <span data-i18n="sideVisit">검증 기록</span>
+            </button>
+            <button type="button" class="side-item" data-panel="info">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg>
+              <span data-i18n="sideInfo">사업장 정보 · PANC</span>
+            </button>
+            <p class="side-group"><span data-i18n="groupInt">🏠 내부 AI 비서</span></p>
+            <button type="button" class="side-item is-on" data-panel="chat">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4.5 2.5V16A7.5 7.5 0 0 1 8 4h5a7.5 7.5 0 0 1 7.5 7.5z"/></svg>
+              <span data-i18n="sideChat">비서 대화</span>
+            </button>
+            <button type="button" class="side-item" data-panel="results">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h5"/></svg>
+              <span data-i18n="sideResults">결과 보관함</span>
+            </button>
+          </nav>
+        </aside>
+
+        <div class="stage">
+          <div class="pane pane-chat is-on" data-pane="chat">
+            <div class="chat-head">
+              <span class="chat-scope" data-i18n="groupInt">🏠 내부 AI 비서</span>
+              <h3 data-shop-title>서울식당 AI 매니저</h3>
+              <p data-shop-sub>고객 응대부터 식당 업무까지</p>
+              <a class="chat-panc" href="https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="13.4" height="9.6" rx="1.8"/><circle cx="7.4" cy="10" r="1.5"/><path d="M5 13.6c.5-1.2 1.4-1.8 2.4-1.8s1.9.6 2.4 1.8M12.2 9.6h3M12.2 12.2h3"/><path d="M18.4 9.5l2.6-2.6M21 10.5V6.9h-3.6"/></svg>
+                <span data-i18n="pancPill">사장님 직통 · B2B (PANC)</span>
+              </a>
+            </div>
+            <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="대화" data-i18n-aria="ariaChatLog"></div>
+            <div class="chips" id="chips"></div>
+            <form class="composer" id="composer" autocomplete="off">
+              <button type="button" class="ic-btn" aria-label="파일 첨부" data-i18n-aria="ariaAttach">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-7.6 7.6a4.6 4.6 0 0 1-6.5-6.5l8-8a3.1 3.1 0 0 1 4.4 4.4l-8 8a1.6 1.6 0 0 1-2.2-2.2l7.2-7.2"/></svg>
+              </button>
+              <input id="msgInput" type="text" data-i18n-placeholder="composer" placeholder="어떤 일을 맡길까요?" aria-label="메시지" data-i18n-aria="ariaMessage">
+              <button type="button" class="ic-btn" aria-label="음성 입력" data-i18n-aria="ariaMic">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
+              </button>
+              <button class="send" type="submit" aria-label="보내기" data-i18n-aria="ariaSend">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+              </button>
+              <div class="composer-shop">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/></svg>
+                <span data-shop-name>서울식당</span>
+              </div>
+            </form>
+          </div>
+          <div class="pane pane-pad" data-pane="requests"></div>
+          <div class="pane pane-pad" data-pane="calendar"></div>
+          <div class="pane pane-pad" data-pane="visit"></div>
+          <div class="pane pane-pad" data-pane="info"></div>
+          <div class="pane pane-pad" data-pane="results"></div>
+        </div>
+
+        <aside class="preview" id="preview" aria-label="결과 미리보기" data-i18n-aria="ariaPreview">
+          <div class="pv-head">
+            <h4 data-i18n="pvTitle">결과 미리보기</h4>
+            <button type="button" class="pv-close" id="pvClose" aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
+          </div>
+          <div class="pv-body" id="pvBody"></div>
+        </aside>
+      </div>
     </div>
-    <div class="step-grid">
-      <article class="step rv">
-        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
-        <p class="step-no">01</p>
-        <h3 data-i18n="s1t">매장 DB는 이미 있습니다</h3>
-        <p data-i18n="s1p">주소·업종·영업시간은 공공데이터와 지도에 정리되어 있습니다. 여기에 사장님이 확인한 메뉴·주차·예약 규칙을 더하면, AI가 답할 수 있는 정보가 완성됩니다.</p>
-      </article>
-      <article class="step rv">
-        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5l2.6 2.6L16.5 9"/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/></svg></span>
-        <p class="step-no">02</p>
-        <h3 data-i18n="s2t">공개할 항목만 1클릭 동의</h3>
-        <p data-i18n="s2p">사장님이 켠 항목만 외부 AI가 읽습니다. 끈 항목은 “확인 필요”로 답하고, 동의는 언제든 철회할 수 있습니다.</p>
-      </article>
-      <article class="step rv">
-        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z"/><path d="M19 17.5l.9 2.1 2.1.9-2.1.9-.9 2.1"/></svg></span>
-        <p class="step-no">03</p>
-        <h3 data-i18n="s3t">같은 AI가 매장 안에서도 일합니다</h3>
-        <p data-i18n="s3p">밖에서는 손님 문의에 답하고 예약을 받습니다. 안에서는 홍보물 초안, 부가세·종합소득세·지방세·상하수도요금·이사정산 정리(KR 파이낸스 × 케이알시스 지방세 연동, 부가세는 제휴 세무사 최종 검증), 예약·일정 정리를 맡아 사장님 손을 덜어 줍니다.</p>
-      </article>
-      <article class="step rv">
-        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h3.5M14.5 13.5h3.5"/></svg></span>
-        <p class="step-no">04</p>
-        <h3 data-i18n="s4t">사장님 직통 창구(PANC)가 함께 붙습니다</h3>
-        <p data-i18n="s4p">손님 예약·문의는 KAMF가 끝까지 처리합니다. 여행사·에이전시·B2B 제휴처럼 사전 협상이 필요한 건은, AI가 실존 사업자 신원이 보증된 사장님의 판크(PANC) 명함으로 바로 연결합니다. 챗봇이 아니라 사장님과 대화가 이어집니다.</p>
-      </article>
-    </div>
-    <p class="tax-strip rv">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16v11H4z"/><path d="M4 11h16"/><path d="M8 15.5h3M15 15.5h1"/></svg>
-      <span data-i18n-html="taxStrip"><b>KR 파이낸스 × 케이알시스 지방세 연동</b> — 종합소득세 · 부가세(제휴 세무사 최종 검증) · 지방세 · 상하수도요금 · 이사정산까지 한곳에서 정리합니다.</span>
+
+    <p class="proto-flag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v.2M12 11v5"/></svg>
+      <span data-i18n="protoNote">화면 프로토타입입니다. 체험존의 대화·홍보물·정산 요약은 시안을 재현한 예시이며 실제 AI 응답이 아니고, 어떤 정보도 저장·전송되지 않습니다. 실제 접수는 아래 도입 신청 폼에서만 이뤄집니다.</span>
     </p>
-
-    <div class="role-split rv">
-      <p class="role-eyebrow" data-i18n="roleEyebrow">역할 구분 · KAMF와 PANC</p>
-      <div class="role-grid">
-        <div class="role-col">
-          <p class="role-who" data-i18n="roleKamfWho">손님 ↔ 매장</p>
-          <p class="role-name">KAMF</p>
-          <p class="role-desc" data-i18n-html="roleKamfDesc">메뉴·예약·코스 안내, <b>Verified by KAMF</b> 실방문 검증, 사장님 내부 AI 비서</p>
-        </div>
-        <div class="role-col panc">
-          <p class="role-who" data-i18n="rolePancWho">사장님·사람 ↔ 에이전시·기업</p>
-          <p class="role-name">PANC</p>
-          <p class="role-desc" data-i18n-html="rolePancDesc">실존 사업자 신원 보증과 여행사·에이전시·B2B 제휴 <b>사전 협상 직통 창구</b></p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
+</section>
+
+<!-- ═══════════ 뷰 2. Verified 검증 ═══════════ -->
+<section class="view" id="view-verified" data-view="verified" hidden>
 <!-- ═══════════ 4. VERIFIED BY KAMF ═══════════ -->
-<section class="ver" id="verified">
+<section class="ver" id="verified" data-about="verified">
   <div class="container">
     <div class="sec-head rv">
       <p class="eyebrow" data-i18n="verEyebrow">검증 · 조작 리뷰 문제</p>
@@ -302,7 +362,7 @@
     </div>
 
     <div class="ver-cta rv">
-      <a class="btn btn-primary" href="#demo" id="verCta">
+      <a class="btn btn-primary" href="#ai" id="verCta">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
         <span data-i18n="verCta">체험존에서 검증 기록 만들어 보기</span>
       </a>
@@ -311,140 +371,10 @@
   </div>
 </section>
 
-<!-- ═══════════ 2. 체험존 ═══════════ -->
-<section class="demo" id="demo">
-  <div class="container">
-    <div class="sec-head rv">
-      <p class="eyebrow" data-i18n="demoEyebrow">체험존 · 시안 그대로</p>
-      <h2 data-i18n="demoH2">서울식당 AI 매니저를 직접 눌러 보세요</h2>
-      <p data-i18n="demoLead">왼쪽에서 업무를 고르고, 가운데에서 대화하고, 오른쪽에서 결과를 확인합니다. 위의 실증 매장 탭으로 국내 1호 서울식당과 베트남 1호 옌 스파 Nha Trang을 오가며, 외부 AI 응대와 내부 비서 업무를 모두 실제처럼 시험해 볼 수 있습니다.</p>
-    </div>
-    <ul class="demo-note">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="dnote1">예시 칩을 누르면 대화와 결과가 함께 바뀝니다</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="dnote2">홍보물은 실제 PNG로 내려받을 수 있습니다</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="dnote3">고객 요청·예약·사업장 정보도 눌러 볼 수 있습니다</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="dnote4">부가세·종소세·지방세·상하수도요금·이사정산까지 한 장으로 정리됩니다</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="dnote5">이용 완료 후 유입 경로·품질을 체크하면 Verified by KAMF 기록이 만들어집니다</span></li>
-    </ul>
-
-    <div class="app" id="app" data-store="seoul">
-      <div class="app-top">
-        <span class="app-brand">KAMF</span>
-        <div class="app-switch" role="group" aria-label="실증 매장 전환" data-i18n-aria="ariaPilotSwitch">
-          <button type="button" class="shop-pill is-on" data-shop="seoul" aria-pressed="true">
-            <span class="sp-flag" aria-hidden="true">🇰🇷</span>
-            <span class="sp-name" data-i18n="shop1">서울식당</span>
-            <em class="sp-badge" data-i18n="pilotBadge">실증 1호</em>
-          </button>
-          <button type="button" class="shop-pill" data-shop="yenspa" aria-pressed="false">
-            <span class="sp-flag" aria-hidden="true">🇻🇳</span>
-            <span class="sp-name" data-i18n="shop3">옌 스파 Nha Trang</span>
-            <em class="sp-badge" data-i18n="pilotBadge">실증 1호</em>
-          </button>
-        </div>
-        <div class="app-user"><span class="avatar" aria-hidden="true" data-shop-initial>서</span><span data-i18n="demoOwner">사장님</span></div>
-        <button type="button" class="app-preview-btn" id="previewBtn" aria-controls="preview">
-          <span data-i18n="pvTitle">결과 미리보기</span><span id="previewBtnDot" hidden></span>
-        </button>
-      </div>
-
-      <div class="app-body">
-        <aside class="side">
-          <nav class="side-nav" aria-label="매장 업무 메뉴" data-i18n-aria="ariaWorkNav">
-            <p class="side-group"><span data-i18n="groupExt">🌐 외부 AI 매니저</span><span class="sg-sub" data-i18n="groupExtSub">손님 · 외부 AI · PANC</span></p>
-            <button type="button" class="side-item" data-panel="requests">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h4l1.6 2.6h4.8L16 13h4"/><path d="M5.6 5.5h12.8L20 13v6H4v-6z"/></svg>
-              <span data-i18n="sideRequests">고객 요청</span>
-              <span class="badge" id="reqBadge">2</span>
-            </button>
-            <button type="button" class="side-item" data-panel="calendar">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
-              <span data-i18n="sideCalendar">예약·일정</span>
-            </button>
-            <button type="button" class="side-item" data-panel="visit">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
-              <span data-i18n="sideVisit">검증 기록</span>
-            </button>
-            <button type="button" class="side-item" data-panel="info">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg>
-              <span data-i18n="sideInfo">사업장 정보 · PANC</span>
-            </button>
-            <p class="side-group"><span data-i18n="groupInt">🏠 내부 AI 비서</span><span class="sg-sub" data-i18n="groupIntSub">홍보물 · 세금 · 정산</span></p>
-            <button type="button" class="side-item is-on" data-panel="chat">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4.5 2.5V16A7.5 7.5 0 0 1 8 4h5a7.5 7.5 0 0 1 7.5 7.5z"/></svg>
-              <span data-i18n="sideChat">비서 대화</span>
-            </button>
-            <button type="button" class="side-item" data-panel="results">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h5"/></svg>
-              <span data-i18n="sideResults">결과 보관함</span>
-            </button>
-          </nav>
-          <div class="side-foot">
-            <button type="button" class="side-item">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.4-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.4l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/></svg>
-              <span data-i18n="sideSettings">설정</span>
-            </button>
-            <button type="button" class="side-add">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-              <span data-i18n="sideAdd">업무 비서</span>
-            </button>
-          </div>
-        </aside>
-
-        <div class="stage">
-          <div class="pane pane-chat is-on" data-pane="chat">
-            <div class="chat-head">
-              <span class="chat-scope" data-i18n="groupInt">🏠 내부 AI 비서</span>
-              <h3 data-shop-title>서울식당 AI 매니저</h3>
-              <p data-shop-sub>고객 응대부터 식당 업무까지</p>
-              <a class="chat-panc" href="https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="13.4" height="9.6" rx="1.8"/><circle cx="7.4" cy="10" r="1.5"/><path d="M5 13.6c.5-1.2 1.4-1.8 2.4-1.8s1.9.6 2.4 1.8M12.2 9.6h3M12.2 12.2h3"/><path d="M18.4 9.5l2.6-2.6M21 10.5V6.9h-3.6"/></svg>
-                <span data-i18n="pancPill">사장님 직통 · B2B (PANC)</span>
-              </a>
-            </div>
-            <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="대화" data-i18n-aria="ariaChatLog"></div>
-            <div class="chips" id="chips"></div>
-            <form class="composer" id="composer" autocomplete="off">
-              <button type="button" class="ic-btn" aria-label="파일 첨부" data-i18n-aria="ariaAttach">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5l-7.6 7.6a4.6 4.6 0 0 1-6.5-6.5l8-8a3.1 3.1 0 0 1 4.4 4.4l-8 8a1.6 1.6 0 0 1-2.2-2.2l7.2-7.2"/></svg>
-              </button>
-              <input id="msgInput" type="text" data-i18n-placeholder="composer" placeholder="어떤 일을 맡길까요?" aria-label="메시지" data-i18n-aria="ariaMessage">
-              <button type="button" class="ic-btn" aria-label="음성 입력" data-i18n-aria="ariaMic">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>
-              </button>
-              <button class="send" type="submit" aria-label="보내기" data-i18n-aria="ariaSend">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
-              </button>
-              <div class="composer-shop">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/></svg>
-                <span data-shop-name>서울식당</span>
-              </div>
-            </form>
-          </div>
-          <div class="pane pane-pad" data-pane="requests"></div>
-          <div class="pane pane-pad" data-pane="calendar"></div>
-          <div class="pane pane-pad" data-pane="visit"></div>
-          <div class="pane pane-pad" data-pane="info"></div>
-          <div class="pane pane-pad" data-pane="results"></div>
-        </div>
-
-        <aside class="preview" id="preview" aria-label="결과 미리보기" data-i18n-aria="ariaPreview">
-          <div class="pv-head">
-            <h4 data-i18n="pvTitle">결과 미리보기</h4>
-            <button type="button" class="pv-close" id="pvClose" aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
-          </div>
-          <div class="pv-body" id="pvBody"></div>
-        </aside>
-      </div>
-    </div>
-
-    <p class="proto-flag">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v.2M12 11v5"/></svg>
-      <span data-i18n="protoNote">화면 프로토타입입니다. 체험존의 대화·홍보물·정산 요약은 시안을 재현한 예시이며 실제 AI 응답이 아니고, 어떤 정보도 저장·전송되지 않습니다. 실제 접수는 아래 도입 신청 폼에서만 이뤄집니다.</span>
-    </p>
-  </div>
 </section>
 
+<!-- ═══════════ 뷰 3. 매장 디렉토리 ═══════════ -->
+<section class="view" id="view-dir" data-view="dir" hidden>
 <!-- ═══════════ 3. 매장 디렉토리 ═══════════ -->
 <section class="dir" id="directory">
   <div class="container">
@@ -631,6 +561,128 @@
   </div>
 </section>
 
+</section>
+
+<!-- ═══════════ 뷰 4. 소개·도입 ═══════════ -->
+<section class="view" id="view-about" data-view="about" hidden>
+<!-- ═══════════ 1. HERO ═══════════ -->
+<section class="hero" id="concept" data-about-lead>
+  <div class="container hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="heroEyebrow">KAMF · AIDODO — 매장 AI 디렉토리</p>
+      <h2 class="hero-h1" data-i18n-html="heroH1">매장 정보는 이미 깔려 있습니다.<br><span class="hl">동의 1클릭</span>이면,<br>AI가 먼저 찾아옵니다.</h2>
+      <p class="hero-lead" data-i18n-html="heroLead">네이버 플레이스·구글 맵처럼 <b>미리 깔린 매장 DB</b>에 사장님이 <b>1클릭 동의</b>만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 <b>메뉴·주차·예약</b>을 묻고, 사장님은 같은 AI를 <b>내부 업무 비서</b>로 써서 홍보물·세금·정산까지 해결합니다.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#ai" data-view="ai">
+          <span data-i18n="ctaDemo">체험존 열기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#about" data-view="about" data-scroll="apply" data-i18n="ctaApply">도입 상담 신청</a>
+        <a class="btn btn-panc" href="https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="13.4" height="9.6" rx="1.8"/><circle cx="7.4" cy="10" r="1.5"/><path d="M5 13.6c.5-1.2 1.4-1.8 2.4-1.8s1.9.6 2.4 1.8M12.2 9.6h3M12.2 12.2h3"/><path d="M18.4 9.5l2.6-2.6M21 10.5V6.9h-3.6"/></svg>
+          <span data-i18n="ctaPanc">사장님 직통 · B2B 제휴 (PANC)</span>
+        </a>
+      </div>
+      <p class="hero-micro">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg><span data-i18n="microLang">5개국어 응대 · KO · EN · VI · JA · ZH</span></span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="microMarkets">익산 · 나트랑 · 도쿄 · 타이베이</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="microVerified">Verified by KAMF · 실방문 검증</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="microProto">화면 프로토타입 (실제 결제 없음)</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span data-i18n="microOwner">케이알시스 · KRSYS</span>
+      </p>
+    </div>
+
+    <aside class="aicard" aria-label="외부 AI가 묻는 것" data-i18n-aria="ariaAiCard">
+      <div class="aicard-head">
+        <span class="aicard-title" data-i18n="aiTitle">외부 AI가 묻는 것</span>
+        <span class="aicard-live"><i aria-hidden="true"></i><span data-i18n="aiLive">동의한 항목만</span></span>
+      </div>
+      <div class="qrow">
+        <div class="qwho"><span class="qlogo c" aria-hidden="true">G</span>ChatGPT</div>
+        <p class="qtext" data-i18n="q1">“서울식당, 이번 주말 7시에 6명 예약되나요?”</p>
+        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa1">예약 규칙·좌석 정보에서 답변</span></p>
+      </div>
+      <div class="qrow">
+        <div class="qwho"><span class="qlogo" aria-hidden="true">C</span>Claude</div>
+        <p class="qtext" data-i18n="q2">“익산 신동 삼겹살집, 오늘 몇 시까지 해요?”</p>
+        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa2">메뉴·영업시간·브레이크타임에서 답변</span></p>
+      </div>
+      <div class="qrow">
+        <div class="qwho"><span class="qlogo p" aria-hidden="true">P</span>Pickle</div>
+        <p class="qtext" data-i18n="q3">“브레이크 타임이랑 조용한 시간대 알려줘”</p>
+        <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa3">사업장 정보에서 답변</span></p>
+      </div>
+      <div class="aicard-foot">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>
+        <span data-i18n="aiFoot">동의한 항목만 읽힙니다 · 언제든 철회</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+
+<!-- ═══════════ 3단계 ═══════════ -->
+<section class="steps">
+  <div class="container">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-i18n="stepsEyebrow">개념 · 어떻게 돌아가나</p>
+      <h2 data-i18n="stepsH2">정보를 새로 모으는 일이 아니라, 이미 있는 정보에 동의를 붙이는 일입니다.</h2>
+      <p data-i18n="stepsLead">매장은 이미 지도와 검색에 있습니다. 빠져 있는 것은 “이 정보를 AI가 읽고 답해도 된다”는 사장님의 허락입니다. KAMF는 그 허락을 1클릭으로 만들고, 같은 AI를 매장 안의 업무까지 씁니다.</p>
+    </div>
+    <div class="step-grid">
+      <article class="step rv">
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
+        <p class="step-no">01</p>
+        <h3 data-i18n="s1t">매장 DB는 이미 있습니다</h3>
+        <p data-i18n="s1p">주소·업종·영업시간은 공공데이터와 지도에 정리되어 있습니다. 여기에 사장님이 확인한 메뉴·주차·예약 규칙을 더하면, AI가 답할 수 있는 정보가 완성됩니다.</p>
+      </article>
+      <article class="step rv">
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5l2.6 2.6L16.5 9"/><rect x="3.5" y="4.5" width="17" height="15" rx="3"/></svg></span>
+        <p class="step-no">02</p>
+        <h3 data-i18n="s2t">공개할 항목만 1클릭 동의</h3>
+        <p data-i18n="s2p">사장님이 켠 항목만 외부 AI가 읽습니다. 끈 항목은 “확인 필요”로 답하고, 동의는 언제든 철회할 수 있습니다.</p>
+      </article>
+      <article class="step rv">
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8l2.2 6 6 2.2-6 2.2-2.2 6-2.2-6-6-2.2 6-2.2z"/><path d="M19 17.5l.9 2.1 2.1.9-2.1.9-.9 2.1"/></svg></span>
+        <p class="step-no">03</p>
+        <h3 data-i18n="s3t">같은 AI가 매장 안에서도 일합니다</h3>
+        <p data-i18n="s3p">밖에서는 손님 문의에 답하고 예약을 받습니다. 안에서는 홍보물 초안, 부가세·종합소득세·지방세·상하수도요금·이사정산 정리(KR 파이낸스 × 케이알시스 지방세 연동, 부가세는 제휴 세무사 최종 검증), 예약·일정 정리를 맡아 사장님 손을 덜어 줍니다.</p>
+      </article>
+      <article class="step rv">
+        <span class="step-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4M14.5 10h3.5M14.5 13.5h3.5"/></svg></span>
+        <p class="step-no">04</p>
+        <h3 data-i18n="s4t">사장님 직통 창구(PANC)가 함께 붙습니다</h3>
+        <p data-i18n="s4p">손님 예약·문의는 KAMF가 끝까지 처리합니다. 여행사·에이전시·B2B 제휴처럼 사전 협상이 필요한 건은, AI가 실존 사업자 신원이 보증된 사장님의 판크(PANC) 명함으로 바로 연결합니다. 챗봇이 아니라 사장님과 대화가 이어집니다.</p>
+      </article>
+    </div>
+    <p class="tax-strip rv">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16v11H4z"/><path d="M4 11h16"/><path d="M8 15.5h3M15 15.5h1"/></svg>
+      <span data-i18n-html="taxStrip"><b>KR 파이낸스 × 케이알시스 지방세 연동</b> — 종합소득세 · 부가세(제휴 세무사 최종 검증) · 지방세 · 상하수도요금 · 이사정산까지 한곳에서 정리합니다.</span>
+    </p>
+
+    <div class="role-split rv">
+      <p class="role-eyebrow" data-i18n="roleEyebrow">역할 구분 · KAMF와 PANC</p>
+      <div class="role-grid">
+        <div class="role-col">
+          <p class="role-who" data-i18n="roleKamfWho">손님 ↔ 매장</p>
+          <p class="role-name">KAMF</p>
+          <p class="role-desc" data-i18n-html="roleKamfDesc">메뉴·예약·코스 안내, <b>Verified by KAMF</b> 실방문 검증, 사장님 내부 AI 비서</p>
+        </div>
+        <div class="role-col panc">
+          <p class="role-who" data-i18n="rolePancWho">사장님·사람 ↔ 에이전시·기업</p>
+          <p class="role-name">PANC</p>
+          <p class="role-desc" data-i18n-html="rolePancDesc">실존 사업자 신원 보증과 여행사·에이전시·B2B 제휴 <b>사전 협상 직통 창구</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- ═══════════ 4. 도입 신청 ═══════════ -->
 <section class="apply" id="apply">
   <div class="container">
@@ -752,6 +804,8 @@
   </div>
 </section>
 
+</section>
+
 </main>
 
 <footer class="foot">
@@ -762,11 +816,11 @@
         <p class="foot-tag" data-i18n="footTag">매장은 이미 지도 위에 있습니다. 남은 것은 AI가 읽어도 된다는 사장님의 1클릭입니다. KAMF는 그 동의와, 매장 안에서 일하는 AI 매니저를 함께 만듭니다.</p>
       </div>
       <nav class="foot-links" aria-label="푸터 링크" data-i18n-aria="ariaFootNav">
-        <a href="#concept" data-i18n="navConcept">개념</a>
-        <a href="#verified" data-i18n="navVerified">검증</a>
-        <a href="#demo" data-i18n="navDemo">체험존</a>
-        <a href="#directory" data-i18n="navDir">매장 디렉토리</a>
-        <a href="#apply" data-i18n="navApply">도입 신청</a>
+        <button type="button" class="foot-link" data-view="ai" data-i18n="viewAi">매장 AI</button>
+        <button type="button" class="foot-link" data-view="dir" data-i18n="viewDir">매장 디렉토리</button>
+        <button type="button" class="foot-link" data-view="verified" data-i18n="viewVer">Verified 검증</button>
+        <button type="button" class="foot-link" data-view="about" data-i18n="viewAbout">소개·도입</button>
+        <button type="button" class="foot-link" data-view="about" data-scroll="apply" data-i18n="drawerApply">도입 신청</button>
         <a href="llms.txt">llms.txt</a>
       </nav>
     </div>
@@ -837,7 +891,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/i18n.js?v=20261212ad"></script>
-<script src="assets/app.js?v=20261212ad"></script>
+<script src="assets/i18n.js?v=20261212ae"></script>
+<script src="assets/app.js?v=20261212ae"></script>
 </body>
 </html>

@@ -624,6 +624,86 @@
   const store = () => STORES[storeId];
   const PANC_URL = 'https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u';
 
+  /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
+  const VIEWS = ['ai', 'dir', 'verified', 'about'];
+  const VIEW_HASH = { ai: '#ai', dir: '#directory', verified: '#verified', about: '#about' };
+  const HASH_VIEW = {
+    '#ai': 'ai', '#demo': 'ai',
+    '#directory': 'dir', '#dir': 'dir',
+    '#verified': 'verified',
+    '#about': 'about', '#concept': 'about', '#apply': 'about'
+  };
+  let activeView = 'ai';
+
+  function revealNow(root) {
+    if (!root) return;
+    Array.prototype.forEach.call(root.querySelectorAll('.rv'), function (el) { el.classList.add('in'); });
+  }
+
+  function switchView(name, opts) {
+    opts = opts || {};
+    if (VIEWS.indexOf(name) < 0) name = 'ai';
+    activeView = name;
+    VIEWS.forEach(function (v) {
+      const el = document.getElementById('view-' + v);
+      if (el) el.hidden = (v !== name);
+    });
+    $$('.dw-item[data-view]').forEach(function (b) {
+      const on = b.dataset.view === name;
+      b.classList.toggle('is-on', on);
+      if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    closeDrawer();
+    if (!opts.keepScroll) window.scrollTo(0, 0);
+    revealNow(document.getElementById('view-' + name));
+    if (opts.scrollTo) {
+      const t = document.querySelector(opts.scrollTo.charAt(0) === '#' ? opts.scrollTo : '#' + opts.scrollTo);
+      if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    }
+    if (!opts.noHash) {
+      try {
+        history.replaceState(null, '', location.pathname + location.search + (name === 'ai' ? '' : VIEW_HASH[name]));
+      } catch (e) {}
+    }
+    if (name === 'dir') applyDirFilter();
+  }
+
+  /* ---- site drawer (전체 메뉴) ---- */
+  function openDrawer() {
+    const d = $('#siteDrawer'), v = $('#drawerVeil'), b = $('#menuBtn');
+    if (!d || !d.hidden) return;
+    d.hidden = false; if (v) v.hidden = false;
+    requestAnimationFrame(function () { d.classList.add('on'); if (v) v.classList.add('on'); });
+    if (b) b.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('dw-open');
+    const first = d.querySelector('.dw-item');
+    if (first) setTimeout(function () { first.focus(); }, 60);
+  }
+  function closeDrawer() {
+    const d = $('#siteDrawer'), v = $('#drawerVeil'), b = $('#menuBtn');
+    if (!d || d.hidden) return;
+    d.classList.remove('on'); if (v) v.classList.remove('on');
+    setTimeout(function () { d.hidden = true; if (v) v.hidden = true; }, 250);
+    if (b) b.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('dw-open');
+  }
+
+  /* ---- workspace drawer (모바일 업무 메뉴) ---- */
+  function openWs() {
+    const s = $('#wsNav'), v = $('#appVeil'), b = $('#wsMenuBtn');
+    if (!s) return;
+    s.classList.add('is-open');
+    if (v) { v.hidden = false; requestAnimationFrame(function () { v.classList.add('on'); }); }
+    if (b) b.setAttribute('aria-expanded', 'true');
+  }
+  function closeWs() {
+    const s = $('#wsNav'), v = $('#appVeil'), b = $('#wsMenuBtn');
+    if (!s) return;
+    s.classList.remove('is-open');
+    if (v) { v.classList.remove('on'); setTimeout(function () { v.hidden = true; }, 220); }
+    if (b) b.setAttribute('aria-expanded', 'false');
+  }
+
   /* ---------------- i18n for the DOM ---------------- */
   const baseline = { text: {}, html: {}, attr: {} };
 
@@ -1769,12 +1849,42 @@
     // language
     $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
 
+    // view switching — any [data-view] outside the view sections
+    document.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-view]');
+      if (!el || el.classList.contains('view')) return;
+      if (el.tagName === 'A') e.preventDefault();
+      const sc = el.dataset.scroll || null;
+      switchView(el.dataset.view, sc ? { scrollTo: sc } : undefined);
+    });
+
+    // site drawer
+    const menuBtn = $('#menuBtn');
+    if (menuBtn) menuBtn.addEventListener('click', () => {
+      if ($('#siteDrawer').classList.contains('on')) closeDrawer(); else openDrawer();
+    });
+    const dwClose = $('#drawerClose');
+    if (dwClose) dwClose.addEventListener('click', closeDrawer);
+    const dwVeil = $('#drawerVeil');
+    if (dwVeil) dwVeil.addEventListener('click', closeDrawer);
+
+    // workspace drawer (mobile)
+    const wsBtn = $('#wsMenuBtn');
+    if (wsBtn) wsBtn.addEventListener('click', () => {
+      if ($('#wsNav').classList.contains('is-open')) closeWs(); else openWs();
+    });
+    const wsCloseBtn = $('#wsClose');
+    if (wsCloseBtn) wsCloseBtn.addEventListener('click', closeWs);
+    const wsVeil = $('#appVeil');
+    if (wsVeil) wsVeil.addEventListener('click', closeWs);
+
     // store switch (국내 1호 ↔ 베트남 1호)
     $$('.shop-pill').forEach(b => b.addEventListener('click', () => switchStore(b.dataset.shop)));
 
     // sidebar
     $$('.side-item[data-panel]').forEach(b => b.addEventListener('click', () => {
       renderPanel(b.dataset.panel);
+      closeWs();
       if (b.dataset.panel !== 'chat') closePreviewIfMobile();
     }));
 
@@ -1792,7 +1902,9 @@
 
     // verified-by-KAMF CTA in the section above the demo
     const verCta = $('#verCta');
-    if (verCta) verCta.addEventListener('click', () => {
+    if (verCta) verCta.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchView('ai');
       switchStore('yenspa');
       renderPanel('visit');
     });
@@ -1819,6 +1931,8 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if ($('#consentModal').classList.contains('open')) closeConsent();
+        else if ($('#siteDrawer') && $('#siteDrawer').classList.contains('on')) closeDrawer();
+        else if ($('#wsNav') && $('#wsNav').classList.contains('is-open')) closeWs();
         else closePreview();
       }
     });
@@ -1875,6 +1989,18 @@
     previewState = { type: 'poster', variant: 0 };
     wire();
     applyLang(start);
+
+    // 첫 화면은 매장 AI. 주소의 #해시가 있으면 그 뷰로 바로.
+    const startView = HASH_VIEW[(location.hash || '').toLowerCase()] || 'ai';
+    switchView(startView, { noHash: true });
+    if (location.hash === '#apply') {
+      const t = document.getElementById('apply');
+      if (t) setTimeout(() => t.scrollIntoView(), 80);
+    }
+    window.addEventListener('hashchange', () => {
+      const v = HASH_VIEW[(location.hash || '').toLowerCase()] || 'ai';
+      if (v !== activeView) switchView(v, { noHash: true });
+    });
 
     // scroll reveal
     if ('IntersectionObserver' in window) {
