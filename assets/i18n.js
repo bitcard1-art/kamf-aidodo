@@ -273,10 +273,10 @@
     pvTitle: ['Result preview', 'Xem trước kết quả', '結果プレビュー', '結果預覽'],
     composer: ['What should I take care of?', 'Bạn muốn tôi làm gì?', 'どんな仕事を任せますか？', '要交辦什麼工作？'],
     protoNote: [
-      'This is a screen prototype. The demo chats, posters and settlement summaries reproduce the design and are not real AI answers; nothing is stored or sent. Real submissions only happen in the form below.',
-      'Đây là bản mẫu giao diện. Hội thoại, ấn phẩm và bảng đối soát trong phần trải nghiệm chỉ mô phỏng thiết kế, không phải câu trả lời AI thật và không lưu hay gửi dữ liệu. Việc gửi thật chỉ diễn ra ở biểu mẫu bên dưới.',
-      '画面プロトタイプです。デモの会話・販促物・精算サマリーはデザインを再現した例で、実際のAI応答ではなく、どの情報も保存・送信されません。実際の受付は下の導入申し込みフォームでのみ行われます。',
-      '這是畫面原型。體驗區的對話、宣傳物與結算摘要都是依設計重現的範例，並非真實 AI 回覆，也不會儲存或傳送任何資料。實際受理只在下方導入申請表單進行。'
+      'This is a screen prototype. The demo chats, posters and settlement summaries reproduce the design and are not real AI answers; nothing is stored or sent. Real submissions only happen in the form under ☰ Menu → About & pilot.',
+      'Đây là bản mẫu giao diện. Hội thoại, ấn phẩm và bảng đối soát trong phần trải nghiệm chỉ mô phỏng thiết kế, không phải câu trả lời AI thật và không lưu hay gửi dữ liệu. Việc gửi thật chỉ diễn ra ở biểu mẫu trong ☰ Menu → Giới thiệu & dùng thử.',
+      '画面プロトタイプです。デモの会話・販促物・精算サマリーはデザインを再現した例で、実際のAI応答ではなく、どの情報も保存・送信されません。実際の受付は ☰ メニュー → 紹介・導入 の申し込みフォームでのみ行われます。',
+      '這是畫面原型。體驗區的對話、宣傳物與結算摘要都是依設計重現的範例，並非真實 AI 回覆，也不會儲存或傳送任何資料。實際受理只在 ☰ 選單 → 介紹・導入 的申請表單進行。'
     ],
     /* directory */
     dirEyebrow: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
