@@ -695,7 +695,15 @@
     ariaFootNav: ['Footer links', 'Liên kết chân trang', 'フッターリンク', '頁尾連結'],
     ariaPreview: ['Result preview', 'Xem trước kết quả', '結果プレビュー', '結果預覽'],
     ariaMessage: ['Message', 'Tin nhắn', 'メッセージ', '訊息']
-  };
+  ,
+  bizName: ["KRSYS Inc. · CEO Youngdo Lee", "KRSYS Inc. · Tổng giám đốc Youngdo Lee", "KRSYS Inc.（韓国法人）· 代表取締役 イ・ヨンド", "KRSYS Inc. · 代表理事 이영도(Youngdo Lee)"],
+  bizReg: ["Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호", "Mã số doanh nghiệp 214-87-82859 · Đăng ký bán hàng qua mạng 제2014-경기광명-0064호", "事業者登録番号 214-87-82859 · 通信販売業申告 第2014-京畿光明-0064号", "营业执照号 214-87-82859 · 通信销售业申报 第2014-京畿光明-0064号"],
+  bizAddr: ["B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)", "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Hàn Quốc (Soha-dong, Gwangmyeong Technopark)", "京畿道光明市ハアン路60, B棟1008号（ソハ洞, 光明テクノパーク）", "京畿道光明市河安路60, B栋1008号（昭下洞, 光明科技园区）"],
+  bizContact: ["Tel +82-2-1544-7668 · ydlee@krsys.net", "ĐT +82-2-1544-7668 · ydlee@krsys.net", "代表電話 +82-2-1544-7668 · ydlee@krsys.net", "代表电话 +82-2-1544-7668 · ydlee@krsys.net"],
+  bizTerms: ["Terms of Service", "Điều khoản sử dụng", "利用規約", "使用条款"],
+  bizPrivacy: ["Privacy Policy", "Chính sách quyền riêng tư", "プライバシーポリシー", "隐私政策"],
+  bizInfo: ["Business information", "Thông tin doanh nghiệp", "事業者情報", "事业者信息"],
+};
 
   const en = {}, vi = {}, ja = {}, zh = {};
   Object.keys(DOM).forEach(k => {
