@@ -48,7 +48,7 @@ def state_of(pg):
 
 
 def shot(pg, name, scroll='dfFind'):
-    pg.evaluate("(id) => { const el = document.getElementById(id); if (el) el.scrollIntoView({block:'start'}); }", scroll)
+    pg.evaluate("(id) => { const el = document.getElementById(id); if (el) { const y = el.getBoundingClientRect().top + window.scrollY - 96; window.scrollTo(0, Math.max(0, y)); } }", scroll)
     pg.wait_for_timeout(500)
     path = os.path.join(OUT, name)
     pg.screenshot(path=path)
