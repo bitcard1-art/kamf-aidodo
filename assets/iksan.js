@@ -44,7 +44,7 @@
      각 시·군·구는 manifest 의 code 를 키로 data/regions/{code}.json 을 지연 로드한다. */
   var NAT = { manifest: null, loading: null, sido: '', byLabel: {}, err: '' };
   /* 읍·면·동 색인(경량, data/dong-index.json) — 처음 필요할 때 한 번만 읽는다. */
-  var DONG = { idx: null, loading: null, err: '' };
+  var DONG = { idx: null, loading: null, err: '', errAt: 0 };
 
   /* KAMF에 실제로 연동된 매장(실증 1호). 공공데이터 행과 이름·도로명주소로 대조해 표시한다.
      지역 코드별로만 인정한다 — 다른 지역에서는 이 카드가 검색·목록·AI 요약에 나오지 않는다. */
@@ -345,6 +345,8 @@
   function ensureDongIndex() {
     if (DONG.idx) return Promise.resolve(DONG.idx);
     if (DONG.loading) return DONG.loading;
+    /* 한 번 실패한 뒤에는 30초 쉬었다 다시 시도한다(검색할 때마다 반복 요청하지 않게). */
+    if (DONG.err && (Date.now() - DONG.errAt) < 30000) return Promise.resolve(null);
     DONG.loading = fetch('data/dong-index.json', { cache: 'force-cache' })
       .then(function (r) { if (!r.ok) throw new Error('dong ' + r.status); return r.json(); })
       .then(function (j) {
@@ -356,6 +358,7 @@
       .catch(function () {
         DONG.loading = null;
         DONG.err = 'dong';
+        DONG.errAt = Date.now();
         return null;
       });
     return DONG.loading;

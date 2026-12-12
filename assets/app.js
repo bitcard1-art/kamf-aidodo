@@ -3233,7 +3233,8 @@
       if (!dfNationWaiting && I.ensureNation) {
         dfNationWaiting = true;
         try {
-          I.ensureNation().then(function () { dfNationWaiting = false; dfRunSearch(animate); },
+          /* 목록을 실제로 읽었을 때만 같은 검색을 다시 돈다(실패 시 무한 반복 방지). */
+          I.ensureNation().then(function (m) { dfNationWaiting = false; if (m) dfRunSearch(animate); },
             function () { dfNationWaiting = false; });
         } catch (e) { dfNationWaiting = false; }
       }
@@ -3244,9 +3245,10 @@
     if (!I.dongReady || !I.dongReady()) {
       if (!dfDongWaiting && I.ensureDongIndex) {
         dfDongWaiting = true;
-        Promise.resolve(I.ensureDongIndex()).then(function () {
+        /* 색인을 실제로 읽었을 때만 같은 검색을 한 번 더 돈다(읽지 못했으면 반복하지 않는다). */
+        Promise.resolve(I.ensureDongIndex()).then(function (idx) {
           dfDongWaiting = false;
-          if (!dfRegionPending) dfRunSearch(animate);
+          if (idx && !dfRegionPending) dfRunSearch(animate);
         }, function () { dfDongWaiting = false; });
       }
     }
