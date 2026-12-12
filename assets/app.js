@@ -2106,6 +2106,7 @@
       parking: ['매장 문의 (0507-1340-2450)', 'Ask the store · 0507-1340-2450', 'Hỏi quán · 0507-1340-2450', '店舗へお問い合わせ · 0507-1340-2450', '請洽店家 · 0507-1340-2450'],
       group: ['단체 8명까지', 'Groups up to 8', 'Nhóm tới 8 người', '団体8名まで', '團體 8 位以內'],
       groupNum: 8,
+      solo: ['김치찌개 10,000원 · 제육볶음 12,000원 — 1인 식사 메뉴 있습니다', 'Kimchi jjigae 10,000 and jeyuk bokkeum 12,000 — single-serving meals available', 'Kimchi jjigae 10.000 và jeyuk bokkeum 12.000 — có món cho một người', 'キムチチゲ10,000ウォン・ジェユクポックム12,000ウォン — お一人様メニューあり', '泡菜鍋 10,000 韓元、辣炒豬肉 12,000 韓元 — 有單人餐點'],
       menuTitle: ['메뉴와 가격', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格'],
       menuSideTitle: ['기본 구성 · 이용 안내', 'What comes with it', 'Kèm theo và lưu ý', '基本構成・ご案内', '基本附餐與說明'],
       comesLabel: ['기본 구성', 'Comes with', 'Kèm theo', '基本構成', '基本附餐'],
@@ -3173,6 +3174,7 @@
   }
   function dfSituationReason(key, sit) {
     const b = plDataFor(key);
+    if (sit === 'solo') return b.solo ? T(b.solo) : null;
     if (sit === 'group') return b.groupNum ? L5('단체 ' + b.groupNum + '명까지', 'groups up to ' + b.groupNum, 'nhóm tới ' + b.groupNum + ' người', '団体' + b.groupNum + '名まで', '團體 ' + b.groupNum + ' 位以內') : null;
     if (sit === 'foreign') return b.type === 'spa'
       ? L5('응대 언어 베트남어·영어·한국어', 'staff languages Vietnamese, English, Korean', 'ngôn ngữ phục vụ Việt · Anh · Hàn', '対応言語 ベトナム語・英語・韓国語', '服務語言 越南語、英語、韓語')
@@ -3359,7 +3361,7 @@
     if (!active) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     const label = dirSit ? dirSitLabel(dirSit) : dirChip ? dirChipLabel(dirChip) : intent.text;
-    const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(dirQuery, dirSit) : 0;
+    const ikCount = (intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(dirQuery, dirSit) : 0;
     let body;
     if (matched.length) {
       body = L5('“' + label + '” — 맞는 매장 ' + matched.length + '곳: ', '“' + label + '” — ' + matched.length + ' matching store(s): ', '“' + label + '” — ' + matched.length + ' quán phù hợp: ', '「' + label + '」 — 一致 ' + matched.length + '店: ', '「' + label + '」 — 符合 ' + matched.length + ' 家：') +
@@ -3383,6 +3385,7 @@
       '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
       '<p class="df-ai-body">' + body + '</p>' +
       (unknown.length ? '<p class="df-ai-warn">' + L5('매장 확인 정보에 없는 조건: ', 'Conditions not in the store data: ', 'Điều kiện chưa có trong dữ liệu quán: ', '店舗確認情報にない条件: ', '店家確認資料中沒有的條件：') + esc(unknown.join(', ')) + '</p>' : '') +
+      (dirSit === 'solo' && matched.length ? '<p class="df-ai-note">' + L5('‘혼밥’ 근거는 매장 확인 정보입니다 — 서울식당은 김치찌개·제육볶음 등 1인 식사 메뉴가 확인되어 매칭했습니다. 공공데이터 매장은 이 속성이 없어 매칭하지 않습니다.', 'The “eating alone” basis is store-confirmed: Seoul Restaurant has single-serving dishes such as kimchi jjigae and jeyuk bokkeum. Public-dataset stores have no such attribute and are not matched.', 'Cơ sở “ăn một mình” là thông tin quán đã xác nhận: Nhà hàng Seoul có món một người như kimchi jjigae, jeyuk bokkeum. Quán từ dữ liệu công khai không có thuộc tính này nên không khớp.', '「一人ごはん」の根拠は店舗確認情報です。ソウル食堂はキムチチゲ・ジェユクポックムなどお一人様メニューが確認できたため一致としました。公共データの店舗はこの属性がないため対象外です。', '「一個人吃」的依據是店家確認資料：首爾食堂有泡菜鍋、辣炒豬肉等單人餐點，因此列為符合。公共資料店家沒有此屬性，故不列入。') + '</p>' : '') +
       (dirSit === 'solo' && !matched.length ? '<p class="df-ai-warn">' + L5('‘혼밥’은 아직 확인된 매장 속성이 없습니다. 1인 메뉴·카운터석이 확인되면 표시합니다.', 'No store has a confirmed “eating alone” attribute yet. It appears once a single-serving menu or counter seating is confirmed.', 'Chưa quán nào có thuộc tính “ăn một mình” được xác nhận. Sẽ hiển thị khi có món một người hoặc quầy ngồi.', '「一人ごはん」はまだ確認済みの店舗属性がありません。1人メニューやカウンター席が確認できたら表示します。', '「一個人吃」尚無已確認的店家屬性。待確認有單人餐點或吧檯座位後再顯示。') + '</p>' : '') +
       '<p class="df-ai-note">' + L5('입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 확인 정보(영업 상태·메뉴·단체·지역)로 바로 대조합니다.', 'Your sentence is not sent to an outside AI; it is checked here against the store-confirmed details (opening status, menu, groups, area).', 'Câu bạn nhập không gửi cho AI bên ngoài; được đối chiếu ngay tại đây với thông tin quán đã xác nhận (giờ, thực đơn, nhóm, khu vực).', '入力した文は外部AIに送らず、この画面で店舗確認情報（営業状態・メニュー・団体・地域）と照合します。', '輸入的句子不會送到外部 AI，而是在本頁直接與店家確認資料（營業狀態、菜單、團體、地區）比對。') + '</p>';
   }
