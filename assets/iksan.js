@@ -1264,11 +1264,11 @@
     basisOne: ['{n} 기준', '{n} only', 'chỉ {n}', '{n}のみ', '僅 {n}'],
     analysing: ['분석 중', 'analysing', 'đang phân tích', '分析中', '分析中'],
     doneNoRating: ['KAMF 분석 완료 · 평점 없음', 'KAMF checked · no rating', 'KAMF đã kiểm tra · chưa có điểm', 'KAMF確認済み · 評価なし', 'KAMF 已查 · 無評分'],
-    recNote: ['확인된 공개 평점만 리뷰 수로 가중 평균한 값입니다. 값을 읽지 못한 플랫폼은 계산에서 빼고, 없는 점수는 만들지 않습니다.', 'A review-weighted average of the public ratings actually read. Platforms we could not read are left out of the calculation, and no score is invented.', 'Trung bình có trọng số theo số đánh giá của các điểm công khai đọc được. Nền tảng không đọc được sẽ bị loại khỏi phép tính, không tạo điểm giả.', '公開ページで確認できた評価のみを口コミ数で加重平均した値です。読めなかったサイトは計算から除き、ない点数は作りません。', '僅以實際讀取到的公開評分依評論數加權平均。讀不到的平台不列入計算，也不編造分數。'],
+    recNote: ['확인된 공개 평점만 리뷰 수로 가중 평균하고, 표본이 적은 매장은 평균(4.2) 쪽으로 보정합니다. 만점(5.0)은 표시하지 않으며, 없는 점수는 만들지 않습니다.', 'A review-weighted average of the public ratings actually read; small samples are pulled toward the average (4.2). A perfect 5.0 is never shown, and no score is invented.', 'Trung bình có trọng số theo số đánh giá của các điểm công khai đọc được; mẫu ít được kéo về mức trung bình (4.2). Không hiển thị điểm tuyệt đối 5.0 và không tạo điểm giả.', '公開ページで確認できた評価のみを口コミ数で加重平均し、件数が少ない店は平均（4.2）側に補正します。満点（5.0）は表示せず、ない点数は作りません。', '僅以實際讀取到的公開評分依評論數加權平均，樣本少的店家會向平均（4.2）校正。不顯示滿分 5.0，也不編造分數。'],
     recBasisRev: ['리뷰 ', 'reviews ', 'đánh giá ', '口コミ', '評論 '],
     recNoRatingYet: ['확인된 리뷰만 있고 별점은 아직 없습니다.', 'Reviews were found but no star score yet.', 'Có đánh giá nhưng chưa có điểm sao.', '口コミは確認できましたが星評価はまだありません。', '已確認評論，但尚無星等。'],
     reviewHead: ['KAMF 리뷰 분석', 'KAMF review analysis', 'Phân tích đánh giá KAMF', 'KAMF口コミ分析', 'KAMF 評論分析'],
-    reviewKws: ['리뷰 키워드', 'Review keywords', 'Từ khoá đánh giá', '口コミキーワード', '評論關鍵字'],
+    reviewKws: ['리뷰·매장 키워드', 'Review and place keywords', 'Từ khoá đánh giá · quán', '口コミ・店舗キーワード', '評論 · 店家關鍵字'],
     reviewPending: ['공개 페이지에서 확인된 평점·리뷰 수만 반영했습니다. 리뷰 본문 키워드가 수집되면 이 자리에 표시하며, 없는 리뷰를 지어내지 않습니다.', 'Only the ratings and review counts read from the public pages are reflected. Review keywords appear here once collected; no review is invented.', 'Chỉ phản ánh điểm và số đánh giá đọc được từ trang công khai. Từ khoá nội dung đánh giá sẽ hiện ở đây khi thu thập được; không bịa đánh giá.', '公開ページで確認できた評価・口コミ数のみ反映しています。口コミ本文のキーワードは取得でき次第ここに表示し、ない口コミは作りません。', '僅反映公開頁面確認到的評分與評論數。評論本文關鍵字收集後會顯示於此，不編造評論。'],
     kamfOwn: ['KAMF 리뷰', 'KAMF reviews', 'Đánh giá KAMF', 'KAMF口コミ', 'KAMF 評論'],
     note: ['평점·리뷰 수·키워드는 조회 시점에 공개 페이지에서 확인된 값입니다. 확인하지 못한 값은 수치 없이 “미확인”으로 두고, 없는 숫자를 만들지 않습니다.', 'Ratings, review counts and keywords are what the public pages showed at the time of the check. Anything unread stays “unverified” with a link — no number is invented.', 'Điểm, số đánh giá và từ khoá là giá trị đọc được trên trang công khai tại thời điểm tra cứu. Giá trị không đọc được để “chưa xác nhận” kèm liên kết, không tạo số.', '評価・口コミ数・キーワードは取得時点で公開ページから確認できた値です。確認できない値は数値を作らず「未確認」とリンクで示します。', '評分、評論數與關鍵字為查詢當下於公開頁面確認到的值。未確認的項目不編造數字，保留「未確認」與連結。'],
@@ -1315,7 +1315,10 @@
     return 'Google';
   }
   /* KAMF 추천 점수 — 구글·네이버·카카오에서 '확인된' 평점만 모아 리뷰 수로 가중 평균한다.
-     평점이 하나도 없으면 점수를 만들지 않는다(가짜 5.0 금지). 확인된 리뷰 수만 돌려준다. */
+     표본이 적은 매장(카카오 평점 3~5명 등)이 만점 하나로 5.0이 되는 것을 막기 위해
+     평균 4.2 · 가중 20건의 사전값으로 보정하고, 만점(5.0)은 표시하지 않는다.
+     평점이 하나도 없으면 점수를 만들지 않는다 (가짜 5.0 금지). 확인된 리뷰 수만 돌려준다. */
+  var REC_PRIOR_MEAN = 4.2, REC_PRIOR_WEIGHT = 20;
   function kamfScore(data) {
     var p = (data && data.platforms) || {};
     var kinds = ['google', 'naver', 'kakao'];
@@ -1338,10 +1341,11 @@
       var w = cnt > 0 ? cnt : ((typeof x.ratingCount === 'number' && x.ratingCount > 0) ? x.ratingCount : 1);
       num += r5 * w; den += w; used.push(k);
     }
-    var out = { score: null, used: used, reviews: reviews, done: !!data };
+    var out = { score: null, used: used, reviews: reviews, weight: den, done: !!data };
     if (den > 0) {
-      var s = Math.round((num / den) * 10) / 10;
-      if (s > 5) s = 5;
+      var s = (num + REC_PRIOR_MEAN * REC_PRIOR_WEIGHT) / (den + REC_PRIOR_WEIGHT);
+      s = Math.round(s * 10) / 10;
+      if (s > 4.9) s = 4.9;   /* 만점 표기는 하지 않는다 */
       if (s < 0.1) s = 0.1;
       out.score = s;
     }
