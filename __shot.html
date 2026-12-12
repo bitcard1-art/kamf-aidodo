@@ -4,25 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>shot</title>
-<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}iframe{border:0;display:block;transform-origin:0 0;background:#fff}</style>
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}iframe{border:0;display:block;background:#fff}#wrap{transform-origin:0 0;overflow:hidden}</style>
 </head>
 <body>
-<iframe id="f" title="shot"></iframe>
+<div id="wrap" role="img" aria-label="screenshot area"><iframe id="f" title="shot"></iframe></div>
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
   var w = parseInt(p.get('w') || '1440', 10), h = parseInt(p.get('h') || '900', 10);
   var printMode = p.get('print') === '1';
   var f = document.getElementById('f');
+  var wrap = document.getElementById('wrap');
+  wrap.style.width = w + 'px';
+  wrap.style.height = h + 'px';
   f.style.width = w + 'px';
   f.style.height = h + 'px';
   if (printMode) {
     var st = document.createElement('style');
-    st.textContent = '@page{size:' + w + 'px ' + h + 'px;margin:0}html,body{width:' + w + 'px;height:' + h + 'px}';
+    st.textContent = '@page{size:' + w + 'px ' + h + 'px;margin:0}';
     document.head.appendChild(st);
   } else {
     var s = Math.min(1, (window.innerWidth - 2) / w, (window.innerHeight - 2) / h);
-    f.style.transform = 'scale(' + s + ')';
+    wrap.style.transform = 'scale(' + s + ')';
   }
   var q = [];
   if (p.get('lang')) q.push('lang=' + p.get('lang'));
