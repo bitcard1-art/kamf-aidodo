@@ -1374,7 +1374,7 @@
     if (!sc) return '';
     var bits = [];
     if (scoreBasisText(sc)) bits.push(scoreBasisText(sc));
-    if (sc.reviews != null && sc.reviews > 0) bits.push(RL('recBasisRev').trim() + ' ' + kamfCountLabel(sc.reviews));
+    if (sc.reviews != null && sc.reviews > 0) bits.push(curLang() === 'ko' ? '리뷰 ' + kamfCountLabel(sc.reviews) : kamfCountLabel(sc.reviews));
     return bits.join(' · ');
   }
   function mainValue(p) {
