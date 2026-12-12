@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v2-20261212ac';
+const VERSION = 'kamf-v3-20261212ad';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -67,18 +67,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  /* same-origin assets: serve from cache at once, refresh in the background */
+  /* same-origin assets: network first so a deploy shows up immediately, cache when offline */
   event.respondWith((async () => {
     const key = cacheKey(req.url);
     const cache = await caches.open(RUNTIME_CACHE);
-    const hit = (await cache.match(key)) || (await caches.match(key));
-    const fresh = fetch(req)
-      .then((res) => {
-        if (res && res.status === 200) cache.put(key, res.clone()).catch(() => {});
-        return res;
-      })
-      .catch(() => null);
-    const res = hit || (await fresh);
-    return res || OFFLINE();
+    try {
+      const res = await fetch(req);
+      if (res && res.status === 200) cache.put(key, res.clone()).catch(() => {});
+      return res;
+    } catch (e) {
+      return (await cache.match(key)) || (await caches.match(key)) || OFFLINE();
+    }
   })());
 });
