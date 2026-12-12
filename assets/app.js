@@ -2857,7 +2857,8 @@
   }
 
   /* ---------------- 사장님 모드 ---------------- */
-  function setMode(m) {
+  function setMode(m, opts) {
+    opts = opts || {};
     mode = m;
     const g = document.querySelector('#guestApp');
     const o = document.querySelector('#ownerApp');
@@ -2875,7 +2876,7 @@
       g.hidden = false;
       document.body.classList.remove('is-owner');
       closeDrawer();
-      plTab = 'home';
+      if (!opts.keepTab) plTab = 'home';
       renderPlace();
       renderPlaceDrawer();
       try {
@@ -3409,7 +3410,7 @@
       setMode('owner');
       if (startView !== 'owner') switchView(startView, { noHash: true });
     } else {
-      setMode('guest');
+      setMode('guest', { keepTab: true });
     }
     if (location.hash === '#apply' || location.hash === '#data' || location.hash === '#aifirst') {
       const t = document.getElementById(location.hash.slice(1));
