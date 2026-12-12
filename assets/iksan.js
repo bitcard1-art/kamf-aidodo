@@ -913,6 +913,7 @@
       '<div class="ik-chips">' +
         cardRateChip(it) +
       '</div>' +
+      cardAiLine(it) +
       '<p class="ik-addr">' + esc(it.addr) + '</p>' +
       '<div class="ik-card-acts">' +
         '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['정보 보기', 'View info', 'Xem thông tin', '情報を見る', '查看資訊']) + '</button>' +
@@ -939,8 +940,10 @@
   }
 
   function paint() {
-    if (!state.items || !state.items.length) return;
+    if (!state.items || !state.items.length) { paintBatchNote(); return; }
     var res = compute();
+    /* 묶음 3사 분석이 끝난 매장이 있으면 점수순으로 다시 세운다(점수 없는 매장은 뒤에). */
+    if (hasBatchScores()) res.list = batchSortList(res.list);
     state.results = res.list;
 
     /* 카드 */
@@ -994,6 +997,10 @@
         flyRegion();
       }
     }
+
+    /* 목록을 먼저 그리고, 상위 후보의 3사 종합 분석을 비동기로 붙인다. */
+    paintBatchNote();
+    if (!batchRun.running) scheduleBatch(400);
   }
 
   /* ---------------- 부드러운 지도 이동 ----------------
@@ -1170,8 +1177,9 @@
     } catch (e) {}
     return null;
   }
-  function rateCacheSet(key, data) {
+  function rateCacheSet(key, data, live) {
     var j = { at: Date.now(), data: data };
+    if (live) j.live = true;
     RATE_MEM[key] = j;
     try {
       var keys = [], i;
@@ -1320,6 +1328,19 @@
      평점이 하나도 없으면 점수를 만들지 않는다 (가짜 5.0 금지). 확인된 리뷰 수만 돌려준다. */
   var REC_PRIOR_MEAN = 4.2, REC_PRIOR_WEIGHT = 20;
   function kamfScore(data) {
+    /* 묶음 분석(places-batch-score)이 준 점수가 있으면 서버 계산값을 그대로 쓴다 —
+       카드 배지와 상세 히어로가 같은 숫자를 쓰게 하기 위해서다. */
+    if (data && data.kamf_score != null && isFinite(Number(data.kamf_score))) {
+      var b = data.score_basis || {};
+      return {
+        score: Number(data.kamf_score),
+        used: b.used || [],
+        reviews: (b.reviews != null && isFinite(Number(b.reviews))) ? Number(b.reviews) : null,
+        weight: b.weight || 0,
+        done: true,
+        server: true
+      };
+    }
     var p = (data && data.platforms) || {};
     var kinds = ['google', 'naver', 'kakao'];
     var num = 0, den = 0, used = [], reviews = null;
@@ -1376,6 +1397,12 @@
     if (scoreBasisText(sc)) bits.push(scoreBasisText(sc));
     if (sc.reviews != null && sc.reviews > 0) bits.push(curLang() === 'ko' ? '리뷰 ' + kamfCountLabel(sc.reviews) : kamfCountLabel(sc.reviews));
     return bits.join(' · ');
+  }
+  /* AI 한 줄 평가 — 묶음 분석이 만든 ai_summary(실측 수치 기반 또는 Gemini). 없으면 빈 값. */
+  function aiLine(data) {
+    if (!data) return '';
+    var s = data.ai_summary || data.aiSummary || '';
+    return String(s || '').trim().slice(0, 300);
   }
   function mainValue(p) {
     if (p.rating != null) return '★ ' + ratingText(p.rating) + (p.ratingScale && p.ratingScale !== 5 ? ' / ' + p.ratingScale : '');
@@ -1461,17 +1488,19 @@
   }
 
   /* 상세 상단의 대표 배지 — 카드 앞면과 같은 점수를 크게 보여 준다. */
-  function recHeroHTML(sc) {
+  function recHeroHTML(sc, data) {
     if (!sc) return '';
     var big = (sc.score != null) ? '★' + ratingText(sc.score) : RL('noRating');
     var basis = recBasisLine(sc);
     if (!basis && sc.reviews == null) basis = RL('doneNoRating');
     var note = RL('recNote');
     if (sc.score == null && sc.reviews != null && sc.reviews > 0) note = RL('recNoRatingYet') + ' ' + note;
+    var ai = aiLine(data);
     return '<div class="ik-rec' + (sc.score != null ? '' : ' none') + '">' +
       '<div class="ik-rec-top"><span class="ik-rec-k">' + esc(RL('pickHead')) + '</span>' +
         '<b class="ik-rec-v">' + esc(big) + '</b></div>' +
       (basis ? '<p class="ik-rec-b">' + esc(basis) + '</p>' : '') +
+      (ai ? '<p class="ik-rec-ai">' + PL_AI_ICON + '<span>' + esc(ai) + '</span></p>' : '') +
       '<p class="ik-rec-n">' + esc(note) + '</p></div>';
   }
 
@@ -1536,14 +1565,14 @@
       '<div class="ik-rate-top"><h4>' + esc(RL('head')) + '</h4>' +
         '<button type="button" class="ik-rate-re" data-ikrate-refresh="' + esc(o.id || '') + '">' + esc(RL('refresh')) + '</button></div>' +
       '<p class="ik-rate-src">' + esc(fresh) + esc(RL('verifiedOnly')) + '</p>' +
-      recHeroHTML(kamfScore(data)) +
+      recHeroHTML(kamfScore(data), data) +
       '<div class="ik-rate-grid ik-four">' +
         rateCell('google', p.google, fb.google) +
         rateCell('naver', p.naver, fb.naver) +
         rateCell('kakao', p.kakao, fb.kakao) +
         kamfCell(data.kamf) +
       '</div>' +
-      '<p class="ik-rate-sum"><b>' + esc(RL('sum')) + '</b> ' + esc(summaryLine(data)) + '</p>' +
+      '<p class="ik-rate-sum"><b>' + esc(RL('sum')) + '</b> ' + esc(aiLine(data) || summaryLine(data)) + '</p>' +
       reviewAnalysisHTML(data) +
       '<p class="ik-rate-links"><span>' + esc(RL('sources')) + '</span>' +
         '<a href="' + esc((p.google && p.google.url) || fb.google) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
@@ -1617,6 +1646,7 @@
   }
 
   function refreshLang() {
+    paintBatchNote();
     LIVE_HOSTS = LIVE_HOSTS.filter(function (h) { return h && h.isConnected; });
     LIVE_HOSTS.forEach(function (h) {
       var o = h.__rateOpts;
@@ -1639,6 +1669,246 @@
     if (!label) label = TT(['구글·네이버·카카오 분석', 'Google · Naver · Kakao check', 'Phân tích Google · Naver · Kakao', 'Google・Naver・Kakao分析', 'Google · Naver · Kakao 分析']);
     else if (sc && sc.score != null) cls += ' score';
     return '<button type="button" class="' + cls + '" data-ikrate-open="' + esc(it.id) + '">' + esc(label) + '</button>';
+  }
+
+  /* 카드 앞면 AI 한 줄 평가 — 묶음 분석 전에는 자리가 비어 있다(지어내지 않는다). */
+  function cardAiLine(it) {
+    var o = { id: it.id, name: it.name, address: it.addr };
+    var entry = rateCacheGet(rateKey(o));
+    var line = entry ? aiLine(entry.data) : '';
+    if (!line) return '';
+    return '<p class="ik-ai-line">' + PL_AI_ICON + '<span>' + esc(line) + '</span></p>';
+  }
+
+  /* ---------------- 검색 결과 묶음 3사 종합 분석 (places-batch-score) ----------------
+     지역·검색 결과 상위 12곳을 한 번에 보내 3사(구글·네이버·카카오) 평점·리뷰를 종합한다.
+     화면은 먼저 기존 순서로 즉시 그리고, 응답이 오면 카드 배지·AI 1줄을 채우고 점수순으로 정렬한다.
+     상세 모달을 연 뒤거나 목록 위쪽을 지나 스크롤한 상태면 화면을 갈아엎지 않고
+     안내 문구와 「점수순으로 정렬」 버튼만 보여 준다(화면 튐 최소화). */
+  var BATCH_API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/places-batch-score';
+  var BATCH_MAX = 12;
+  var BATCH_TIMEOUT = 30000;
+  var PL_AI_ICON = '<svg class="ik-ai-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l1.8 4.4L18 9l-4.2 1.6L12 15l-1.8-4.4L6 9l4.2-1.6z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>';
+  var BATCH_L = {
+    busy: ['3사 실시간 종합 분석 중…', 'Reading Google, Naver and Kakao live…', 'Đang đọc trực tiếp Google · Naver · Kakao…', 'Google・Naver・Kakaoをリアルタイム分析中…', '正在即時分析 Google、Naver、Kakao…'],
+    done: ['3사 종합 점수순 반영 완료', 'Sorted by the KAMF score', 'Đã sắp theo điểm KAMF', 'KAMFスコア順に反映しました', '已依 KAMF 綜合分數排序'],
+    defer: ['3사 종합 점수가 도착했습니다.', 'The live scores are ready.', 'Điểm tổng hợp đã về.', '3サイトのスコアが届きました。', '綜合分數已到。'],
+    sortNow: ['점수순으로 정렬', 'Sort by score', 'Sắp theo điểm', 'スコア順に並べる', '依分數排序'],
+    err: ['3사 분석을 불러오지 못했습니다 · 카드를 열어 다시 조회할 수 있습니다', 'The live check failed — open a card to retry', 'Không tải được phân tích · mở thẻ để thử lại', '分析を取得できません · カードから再取得できます', '未能載入分析 · 可開啟卡片重試'],
+    places: ['곳', ' stores', ' quán', '店', ' 家'],
+    aiTag: ['AI 1줄 평가 포함', 'with a one-line AI note', 'kèm nhận xét AI', 'AI一行評価付き', '含 AI 一行評價']
+  };
+  var batchRun = { seq: 0, timer: null, key: '', running: false, scores: {}, done: 0, at: 0, state: 'idle', deferred: false };
+
+  function batchOptionOf(it) {
+    return { id: it.id, name: it.name, address: it.addr || it.address || '' };
+  }
+  function batchQueryKey() {
+    return [state.active, state.key, state.cat, state.dong, state.sit].join('|');
+  }
+  function batchEntry(it) {
+    return rateCacheGet(rateKey(batchOptionOf(it)));
+  }
+  function batchScores() { return batchRun.scores; }
+  function hasBatchScores() {
+    var s = batchRun.scores;
+    for (var k in s) { if (s.hasOwnProperty(k)) return true; }
+    return false;
+  }
+  /* 점수 있는 매장을 점수 내림차순으로, 점수 없는 매장은 기존 순서 그대로 뒤에 둔다. */
+  function batchSortList(list) {
+    var scored = [], rest = [];
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      var s = batchRun.scores[it.id];
+      if (typeof s === 'number' && isFinite(s)) scored.push(it);
+      else rest.push(it);
+    }
+    scored.sort(function (a, b) {
+      var d = batchRun.scores[b.id] - batchRun.scores[a.id];
+      if (d) return d;
+      return list.indexOf(a) - list.indexOf(b);
+    });
+    return scored.concat(rest);
+  }
+  function batchNoteHost() {
+    var host = document.getElementById('ikBatchNote');
+    if (host && host.isConnected) return host;
+    var grid = document.getElementById('ikGrid');
+    if (!grid) return null;
+    host = document.createElement('div');
+    host.id = 'ikBatchNote';
+    host.className = 'ik-batchnote';
+    host.hidden = true;
+    grid.parentNode.insertBefore(host, grid);
+    return host;
+  }
+  function paintBatchNote() {
+    var host = batchNoteHost();
+    if (!host) return;
+    var st = batchRun.state;
+    if (st === 'idle' || !state.items || !(state.results || []).length) { host.hidden = true; host.innerHTML = ''; return; }
+    host.hidden = false;
+    var n = batchRun.done || 0;
+    var body = '';
+    if (st === 'busy') {
+      body = '<span class="ik-spin" aria-hidden="true"></span><span>' + esc(TT(BATCH_L.busy)) + (n ? ' (' + n + TT(BATCH_L.places) + ')' : '') + '</span>';
+      host.className = 'ik-batchnote is-busy';
+    } else if (st === 'done') {
+      body = PL_AI_ICON + '<span>' + esc(TT(BATCH_L.done)) + (n ? ' · ' + n + TT(BATCH_L.places) : '') + '</span>';
+      host.className = 'ik-batchnote is-done';
+    } else if (st === 'defer') {
+      body = '<span>' + esc(TT(BATCH_L.defer)) + ' ' + n + TT(BATCH_L.places) + '</span>' +
+        '<button type="button" class="ik-batch-btn" data-ikbatchsort="1">' + esc(TT(BATCH_L.sortNow)) + '</button>';
+      host.className = 'ik-batchnote is-defer';
+    } else if (st === 'err') {
+      body = '<span>' + esc(TT(BATCH_L.err)) + '</span>';
+      host.className = 'ik-batchnote is-err';
+    }
+    host.innerHTML = body;
+  }
+
+  /* 화면을 갈아엎어도 되는가 — 모달이 열려 있거나 목록 위쪽을 지나 스크롤했으면 안 된다. */
+  function batchCanRerender() {
+    var m = document.getElementById('ikModal');
+    if (m && !m.hidden) return false;
+    var grid = document.getElementById('ikGrid');
+    if (!grid) return true;
+    var r = grid.getBoundingClientRect();
+    return r.top > -180;
+  }
+
+  function scheduleBatch(delay) {
+    clearTimeout(batchRun.timer);
+    batchRun.timer = setTimeout(runBatch, delay == null ? 500 : delay);
+  }
+
+  function runBatch() {
+    if (!state.items || !(state.results || []).length) { batchRun.state = 'idle'; paintBatchNote(); return; }
+    /* 검색어·업종·동·동행 조건이 있을 때만 돈다 — 첫 화면(지역 전체)에서 12곳을 자동 조회하지 않는다. */
+    if (!state.key && !state.cat && !state.dong && !state.sit) {
+      if (batchRun.state !== 'idle') { batchRun.state = 'idle'; paintBatchNote(); }
+      return;
+    }
+    var key = batchQueryKey();
+    /* 조건이 바뀌면 진행 중이던 응답은 버리고, 이전 조건의 점수도 새 목록에 섞지 않는다. */
+    if (batchRun.key !== key) { batchRun.seq += 1; batchRun.scores = {}; batchRun.done = 0; }
+    /* 같은 조건을 짧은 시간에 다시 검색하면 그대로 둔다(이미 점수·캐시가 있다). */
+    if (batchRun.key === key && batchRun.state !== 'err' && (Date.now() - batchRun.at) < 10 * 60 * 1000) {
+      paintBatchNote();
+      return;
+    }
+    var list = state.results.slice(0, BATCH_MAX);
+    var places = [], seen = {};
+    var cachedOnly = true;
+    for (var i = 0; i < list.length; i++) {
+      var it = list[i];
+      if (!it || !it.name || seen[it.id]) continue;
+      seen[it.id] = 1;
+      places.push({
+        key: String(it.id),
+        name: it.name,
+        address: it.addr || '',
+        dong: it.dong || '',
+        sigunguCode: state.active,
+        category: it.catS || '',
+        x: it.lng,
+        y: it.lat
+      });
+      if (!batchEntry(it)) cachedOnly = false;
+    }
+    if (!places.length) { batchRun.state = 'idle'; paintBatchNote(); return; }
+
+    batchRun.key = key;
+    batchRun.done = 0;
+    var fresh = [];
+    for (var j = 0; j < places.length; j++) {
+      var item = findItem(places[j].key);
+      if (item && batchEntry(item)) {
+        var sc0 = kamfScore(batchEntry(item).data);
+        if (sc0 && sc0.score != null) batchRun.scores[item.id] = sc0.score;
+        batchRun.done += 1;
+      } else fresh.push(places[j]);
+    }
+    /* 이미 6시간 안에 조회된 값만 있으면 요청 없이 점수순만 반영한다. */
+    if (!fresh.length) {
+      batchRun.state = batchCanRerender() ? 'done' : 'defer';
+      batchRun.at = Date.now();
+      if (batchRun.state === 'done') paint(); else paintBatchNote();
+      return;
+    }
+
+    batchRun.state = 'busy';
+    batchRun.at = Date.now();
+    paintBatchNote();
+    var seq = batchRun.seq;
+    batchRun.running = true;
+
+    var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) { try { ctrl.abort(); } catch (e) {} } }, BATCH_TIMEOUT);
+    fetch(BATCH_API, {
+      method: 'POST',
+      mode: 'cors',
+      cache: 'no-store',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ places: fresh, lang: curLang() }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      if (!r.ok) { var e = new Error('http_' + r.status); e.status = r.status; throw e; }
+      return r.json();
+    }).then(function (json) {
+      clearTimeout(timer);
+      batchRun.running = false;
+      if (seq !== batchRun.seq) return;
+      if (!json || json.ok !== true || !json.results) { throw new Error('api_error'); }
+      applyBatchResults(json);
+    }).catch(function (err) {
+      clearTimeout(timer);
+      batchRun.running = false;
+      if (seq !== batchRun.seq) return;
+      batchRun.state = 'err';
+      paintBatchNote();
+    });
+  }
+
+  function applyBatchResults(json) {
+    var results = json.results || [], at = Date.now(), got = 0;
+    for (var i = 0; i < results.length; i++) {
+      var r = results[i];
+      var id = r.inputKey || r.key;
+      var item = findItem(id) || null;
+      if (!item) continue;
+      var opt = batchOptionOf(item);
+      var data = {
+        platforms: r.platforms || {},
+        kamf_score: (r.kamf_score == null ? null : r.kamf_score),
+        score_basis: r.score_basis || {},
+        ai_summary: r.ai_summary || '',
+        summary: r.summary || null,
+        links: r.links || null,
+        batch: true
+      };
+      rateCacheSet(rateKey(opt), data, true);
+      if (r.kamf_score != null && isFinite(Number(r.kamf_score))) batchRun.scores[item.id] = Number(r.kamf_score);
+      got += 1;
+    }
+    batchRun.done = got;
+    batchRun.at = at;
+    if (!got) { batchRun.state = 'err'; paintBatchNote(); return; }
+    if (batchCanRerender()) {
+      batchRun.state = 'done';
+      paint();
+    } else {
+      batchRun.deferred = true;
+      batchRun.state = 'defer';
+      paintBatchNote();
+    }
+  }
+
+  /* 사장님 모드·다른 곳에서 데스크톱 표까지 반영할 때 — 점수만 노출 */
+  function batchScoreOf(id) {
+    var s = batchRun.scores[id];
+    return (typeof s === 'number' && isFinite(s)) ? s : null;
   }
 
   /* ---------------- owner analytics ---------------- */
@@ -1707,6 +1977,15 @@
     if (!t || !t.closest) return;
     var rb = t.closest('[data-ikregion]');
     if (rb) { setRegion(rb.getAttribute('data-ikregion')); return; }
+    var bs = t.closest('[data-ikbatchsort]');
+    if (bs) {
+      batchRun.state = 'done';
+      batchRun.deferred = false;
+      paint();
+      var head = document.getElementById('ikResultsTitle');
+      if (head) { try { head.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (err) { head.scrollIntoView(); } }
+      return;
+    }
     var o = t.closest('[data-ikopen]');
     if (o) { openDetail(o.getAttribute('data-ikopen')); return; }
     var ro = t.closest('[data-ikrate-open]');
@@ -1826,6 +2105,8 @@
     openDetail: openDetail,
     ratingBlock: ratingBlock,
     mountLive: mountRate,
+    /* 묶음 3사 종합 분석 상태 — 검증·디버깅용(idle·busy·done·defer·err) */
+    batchState: function () { return { state: batchRun.state, done: batchRun.done, key: batchRun.key, scores: batchRun.scores }; },
     /* 사장님 화면 등 다른 곳에서 같은 6시간 캐시로 실시간 조회를 재사용할 때 */
     rateCache: function (o) {
       if (!o || !o.name) return null;
