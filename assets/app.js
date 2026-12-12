@@ -2926,7 +2926,7 @@
             '<div class="ik-results-head"><h2>' + L5('익산시 매장', 'Stores in Iksan', 'Quán ở Iksan', '益山市の店舗', '益山市店家') + '</h2><p id="ikCount"></p></div>' +
             '<div class="ik-feed" id="ikGrid"></div>' +
             '<p class="ik-note" id="ikNote" hidden></p>' +
-            '<button type="button" class="ik-more" id="ikMore" hidden>' + L5('40곳 더 보기', 'Show 40 more', 'Xem thêm 40', 'さらに40店を見る', '再看 40 家') + '</button>' +
+            '<button type="button" class="ik-more" id="ikMore" hidden>' + L5('20곳 더 보기', 'Show 20 more', 'Xem thêm 20', 'さらに20店を見る', '再看 20 家') + '</button>' +
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
             '<p class="df-note">' + L5('지도와 카드에 나오는 매장은 확인이 끝난 실증 1호 2곳입니다. 나머지 소상공인 매장은 상가정보 수집과 사장님 확인 뒤에 들어옵니다.', 'The map and cards show the two confirmed pilot stores. Other small businesses join after collection and owner confirmation.', 'Bản đồ và thẻ hiển thị 2 quán thí điểm đã xác nhận. Các quán khác sẽ vào sau khi thu thập và chủ quán xác nhận.', '地図とカードに出るのは確認済みの実証1号店2店です。その他は収集とオーナー確認のあとに加わります。', '地圖與卡片僅顯示已確認的 2 家實證 1 號店。其他小微商家會在收集與老闆確認後加入。') + '</p>' +
           '</aside>' +

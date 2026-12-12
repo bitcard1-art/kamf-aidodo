@@ -85,7 +85,7 @@
 
   var state = {
     items: null, pending: null, map: null, cluster: null, hits: null,
-    results: [], shown: 40, key: '', cat: '', dong: '', sit: '', bounds: null,
+    results: [], shown: 20, key: '', cat: '', dong: '', sit: '', bounds: null,
     mountedHost: null
   };
 
@@ -151,19 +151,36 @@
       var it = items[i];
       if (state.cat && it.catL !== state.cat) continue;
       if (state.dong && it.dong !== state.dong) continue;
-      var ok = true, hit = 0;
+      var ok = true, score = 0;
       for (var k = 0; k < ts.length; k++) {
         var t = ts[k];
-        var made = itemTextHit(it, t);
+        var made = false;
+        if (it.name.toLowerCase() === t) { made = true; score += 9; }
+        else if (it.name.toLowerCase().indexOf(t) === 0) { made = true; score += 6; }
+        else if (it.name.toLowerCase().indexOf(t) >= 0) { made = true; score += 4; }
+        else if (it.catS.toLowerCase().indexOf(t) >= 0) { made = true; score += 3; }
+        else if (it.catM.toLowerCase().indexOf(t) >= 0) { made = true; score += 2; }
+        else if (it.dong.toLowerCase().indexOf(t) >= 0) { made = true; score += 3; }
+        else if (it.addr.toLowerCase().indexOf(t) >= 0) { made = true; score += 1; }
         if (!made && ruleMap[t]) {
-          for (var r = 0; r < ruleMap[t].length && !made; r++) made = ruleMap[t][r].test(it);
+          for (var r = 0; r < ruleMap[t].length; r++) {
+            if (ruleMap[t][r].test(it)) { made = true; score += 2; break; }
+          }
         }
         if (!made) { ok = false; break; }
-        hit++;
       }
       if (!ok) continue;
+      /* 관련도: 이름 일치 > 업종 일치. 백년가게/소공인은 살짝 우선 */
+      if (it.flags & 1) score += 2;
+      else if (it.flags & 2) score += 1;
+      if (!ts.length) score += 1;
+      it._score = score;
       out.push(it);
     }
+    out.sort(function (a, b) {
+      if (b._score !== a._score) return b._score - a._score;
+      return String(a.name).localeCompare(String(b.name), 'ko');
+    });
     ts.forEach(function (t) {
       if (ruleMap[t]) return;
       var any = items.some(function (it) { return itemTextHit(it, t); });
@@ -275,8 +292,8 @@
         }).join('') + '</select></label>' +
       '<p class="ik-total">' + TT(['익산시 공공데이터 매장 ' + nfmt(state.items.length) + '곳 · 실시간 지도 탑재', nfmt(state.items.length) + ' Iksan stores from the public dataset, live on the map', nfmt(state.items.length) + ' quán Iksan từ dữ liệu công khai, trên bản đồ', '益山市の公共データ店舗 ' + nfmt(state.items.length) + '店 · 地図に反映中', '益山市公共資料店家 ' + nfmt(state.items.length) + ' 家 · 即時上圖']) + '</p>';
     var selC = document.getElementById('ikCat'), selD = document.getElementById('ikDong');
-    if (selC) selC.addEventListener('change', function () { state.cat = selC.value; state.shown = 40; paint(); });
-    if (selD) selD.addEventListener('change', function () { state.dong = selD.value; state.shown = 40; paint(); });
+    if (selC) selC.addEventListener('change', function () { state.cat = selC.value; state.shown = 20; paint(); });
+    if (selD) selD.addEventListener('change', function () { state.dong = selD.value; state.shown = 20; paint(); });
   }
 
   /* ---------------- results ---------------- */
@@ -542,7 +559,7 @@
         }, 700);
       }
     }
-    if (t.closest('#ikMore')) { state.shown += 40; paint(); }
+    if (t.closest('#ikMore')) { state.shown += 20; paint(); }
   });
 
   /* ---------------- public API ---------------- */
