@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""평점 비교 카드가 'AI 리뷰 쓰기' 바로 위에 있는지 — 1440/390, 라이브/로컬 검증.
+"""평점 비교 카드가 'AI 리뷰 쓰기' 바로 위에 있는지 — 1440/390 라이브 검증.
 
-usage: python3 tools/check_rate_above_review.py <BASE_URL> <SHOT_PREFIX> [shot_dir]
+usage: python3 tools/check_rate_above_review.py [BASE_URL] [PREFIX]
+필요: chromium_headless_shell 이 실행되는 환경(LD_LIBRARY_PATH에 Chrome 의존 라이브러리).
 """
-import json, os, sys, time
+import json, os, sys
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'https://kamf.aidodo.kr'
 PREFIX = int(sys.argv[2]) if len(sys.argv) > 2 else 384
-SHOTS = sys.argv[3] if len(sys.argv) > 3 else '/workspace/work/kamf-aidodo/screenshots'
+SHOTS = '/workspace/work/kamf-aidodo/screenshots'
+URL = BASE + '/#store-seoul'
 
 OVERFLOW_JS = r"""
 () => {
@@ -43,60 +45,76 @@ ORDER_JS = r"""
     out.rateTop = Math.round(rr.top + window.scrollY);
     out.reviewTop = Math.round(vr.top + window.scrollY);
     out.rateAboveReview = out.rateTop < out.reviewTop;
-    // same parent section chain check: rate section immediately precedes review section
     const rsec = rate.closest('section.pl-sec') || rate;
     const vsec = rvw.closest('section.pl-sec') || rvw;
-    out.immediatelyBefore = (rsec.nextElementSibling === vsec) ? true : false;
-    out.reviewText = (rvw.querySelector('h3') || {}).textContent || '';
+    out.immediatelyBefore = (rsec.nextElementSibling === vsec);
+    out.reviewHeading = (rvw.querySelector('h3') || {}).textContent || '';
+    out.rateHeight = Math.round(rr.height);
+    out.gapPx = Math.round(vr.top - rr.bottom);
   }
-  const head = document.querySelector('#plLiveRateHost h4');
-  out.head = head ? head.textContent : '';
-  out.cells = [...document.querySelectorAll('#plLiveRateHost .ik-rate')].map(e => e.innerText.replace(/\s+/g, ' ').trim().slice(0, 160));
-  out.sum = (document.querySelector('#plLiveRateHost .ik-rate-sum') || {}).innerText || '';
+  out.head = (document.querySelector('#plLiveRateHost h4') || {}).textContent || '';
   out.src = (document.querySelector('#plLiveRateHost .ik-rate-src') || {}).innerText || '';
+  out.cells = [...document.querySelectorAll('#plLiveRateHost .ik-rate')].map(e => e.innerText.replace(/\s+/g, ' ').trim());
+  out.sum = (document.querySelector('#plLiveRateHost .ik-rate-sum') || {}).innerText || '';
+  out.links = [...document.querySelectorAll('#plLiveRateHost .ik-rate-links a')].map(a => a.textContent.trim() + ' ' + a.href);
+  out.tab = (document.querySelector('.pl-tabs [aria-selected="true"], .pl-tabbar [aria-current="page"]') || {}).textContent || '';
   return out;
 }
 """
 
 
-def run(pg, w, tag, errors):
+def view(pg, w, errors, tag):
     info = pg.evaluate(ORDER_JS)
-    of = pg.evaluate(OVERFLOW_JS)
-    # wait for real values (up to 30s) if still loading
-    for _ in range(30):
-        if info.get('cells') and not pg.evaluate("() => !!document.querySelector('#plLiveRateHost .ik-rate.is-load')"):
+    for _ in range(40):
+        loading = pg.evaluate("() => !!document.querySelector('#plLiveRateHost .ik-rate.is-load')")
+        if info.get('cells') and not loading:
             break
         pg.wait_for_timeout(1000)
         info = pg.evaluate(ORDER_JS)
-    info['overflow'] = of
+    info['overflow'] = pg.evaluate(OVERFLOW_JS)
     info['errors'] = errors[:10]
-    rate = pg.query_selector('#plLiveRateHost')
-    if rate:
-        rate.scroll_into_view_if_needed()
-        pg.wait_for_timeout(300)
-    path = os.path.join(SHOTS, '%d-%s.png' % (PREFIX if w == 1440 else PREFIX + 1, tag))
-    pg.screenshot(path=path, full_page=False)
+    path = os.path.join(SHOTS, tag)
+    # 카드+리뷰 카드를 함께 담는다
+    el = pg.query_selector('#plLiveRateHost')
+    if el:
+        target = max(0, int(info.get('rateTop', 0)) - 90)
+        pg.evaluate("(y) => window.scrollTo({top: y, behavior: 'instant'})", target)
+        for _ in range(10):
+            pg.wait_for_timeout(200)
+            if abs(pg.evaluate('window.scrollY') - target) <= 2:
+                break
+        info['scrollY'] = pg.evaluate('window.scrollY')
+    pg.screenshot(path=path)
     info['shot'] = path
+    # 카드 자체 확대 컷
+    shot2 = path.replace('.png', '-card.png')
+    if el:
+        el.screenshot(path=shot2)
+        info['shotCard'] = shot2
     return info
 
 
 def main():
-    rep = {'base': BASE, 'views': {}, 'shots': []}
+    rep = {'base': BASE, 'url': URL, 'views': {}}
     with sync_playwright() as p:
         b = p.chromium.launch()
-        for w, h in ((1440, 1000), (390, 844)):
-            ctx = b.new_context(viewport={'width': w, 'height': h}, locale='ko-KR')
+        for w, h in ((1440, 950), (390, 844)):
+            ctx = b.new_context(viewport={'width': w, 'height': h}, locale='ko-KR', device_scale_factor=1)
             pg = ctx.new_page()
             errs = []
-            pg.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' else None)
+            pg.on('console', lambda m: errs.append('CONSOLE ' + m.text[:300]) if m.type == 'error' else None)
             pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)[:300]))
-            pg.goto(BASE + '/#place/seoul', wait_until='domcontentloaded')
-            pg.wait_for_timeout(1200)
-            rep['views']['place-home-%d' % w] = run(pg, w, 'live-%d-place-home-rate-above-review' % w, errs)
-            # scroll full page screenshot for the ordering evidence
-            full = os.path.join(SHOTS, '%d-live-%d-place-home-full.png' % (PREFIX + 2 if w == 1440 else PREFIX + 3, w))
-            pg.screenshot(path=full, full_page=True)
-            rep['shots'].append(full)
+            pg.goto(URL, wait_until='domcontentloaded')
+            pg.wait_for_timeout(1500)
+            rep['views']['home-%d' % w] = view(pg, w, errs, '%d-live-%d-place-home-rate-above-review.png' % (PREFIX if w == 1440 else PREFIX + 1, w))
+            # 정보 탭 회귀 확인(카드 유지·에러 없음)
+            pg.goto(BASE + '/#store-seoul/info', wait_until='domcontentloaded')
+            pg.wait_for_timeout(2500)
+            rep['views']['info-%d' % w] = {
+                'hasRateHost': pg.evaluate("() => !!document.getElementById('plLiveRateHost')"),
+                'cells': pg.evaluate("() => [...document.querySelectorAll('#plLiveRateHost .ik-rate')].map(e => e.innerText.replace(/\\s+/g,' ').trim())"),
+                'overflow': pg.evaluate(OVERFLOW_JS),
+            }
             ctx.close()
         b.close()
     print(json.dumps(rep, ensure_ascii=False, indent=1))

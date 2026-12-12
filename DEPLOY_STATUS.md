@@ -1,5 +1,29 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-12 (11차) — 실시간 평점 비교 카드를 `내 의견으로 AI 비서가 리뷰 쓰기` 바로 위로
+
+지시: `"이걸 앞으로 빼줘 ai평점주기 바로 위로"` — 직전 10차에서 정보 탭에 넣은 **`구글·네이버·카카오·KAMF 평점·리뷰 실시간 비교` 4칸 카드**를 손님이 먼저 보는 **홈 탭**으로 올리고, `내 의견으로 AI 비서가 리뷰 쓰기` 카드 **바로 위**에 둔다.
+
+### 1. 바꾼 것
+- `assets/app.js` `plPanelHome(d, st)`: `plReviewCard(d)` 섹션 **바로 위**에 `<section class="pl-sec"><div class="pl-card pl-rate-card">rateCard(d)</div></section>` 삽입 — 두 섹션이 형제로 이어지고 간격 18px.
+- `renderPlace()`: 실시간 조회 조건을 `plTab === 'info'` → `(plTab === 'home' || plTab === 'info')`로 넓혀 **홈 탭에서도 즉시 `KAMF_IKSAN.mountLive(plLiveRateHost)`** 호출. 탭당 한 번만 렌더되므로 `id="plLiveRateHost"` 중복 없음.
+- 정보 탭의 같은 카드도 그대로 유지(요청 범위 안 — 두 탭 어디서 봐도 같은 실시간 값). 해외 매장(옌 스파)은 기존 연동 상태 카드가 같은 위치로 올라온다.
+- 캐시 버스팅: `index.html` `assets/app.js?v=20261212da` · `sw.js` `kamf-v40-20261212rate-above-review`.
+
+### 2. 라이브 검증 (Chrome headless 160 · https://kamf.aidodo.kr/#store-seoul · `tools/check_rate_above_review.py`)
+| 항목 | 1440 | 390 |
+|---|---|---|
+| 카드 순서 | 평점 카드 top 1511 < 리뷰 카드 top 1864, **형제로 바로 앞(간격 18px)** | 1955 < 2532, 동일 |
+| 카드 제목 | `구글 · 네이버 · 카카오 · KAMF 평점·리뷰 실시간 비교` (`실시간 조회 19:36 · 확인된 값만 표시`) | 동일 |
+| 실제 값 | Google `평점 없음 · 바로가기` · NAVER `리뷰 91`(방문자 67·블로그 24, 별점 표시 없음, `음식이 맛있어요 24·친절해요 13·재료가 신선해요 9`) · Kakao `★ 5.0`(블로그 8·평점 참여 5) · KAMF `리뷰 0건` | 동일 |
+| 한 줄 요약 | `Google 평점 없음 · 네이버 리뷰 91 · 카카오 ★5.0 · 리뷰 8` | 동일 |
+| 레이아웃 | 4칸 가로(카드 높이 335px) · 가로 넘침 0(`docW=clientW=1440`) | 2×2(카드 높이 559px) · 넘침 0(`docW=clientW=390`) |
+| 콘솔·페이지 에러 | 0 | 0 |
+| 회귀 | 정보 탭 4칸 정상 유지(같은 값) | 동일 |
+| 옌 스파(해외) | 연동 상태 카드가 리뷰 카드 바로 위 · 에러 0 | 동일 |
+
+스크린샷: `384-live-1440-place-home-rate-above-review.png`(+`-card.png`) · `385-live-390-place-home-rate-above-review.png`(+`-card.png`) · 옌 스파 `386`·`387`.
+
 ## 2026-12-12 (10차) — 손님 매장 상세에 구글·네이버·카카오·KAMF 실시간 평점·리뷰 연결
 
 지시: `https://b2b-aidodo-api.onrender.com/v1/kamf/place-analyze` API를 **손님 화면**(공공데이터 매장 카드의 `정보 보기` 모달·카드·상세)에 연결. 카드에서 **`구글·네이버·카카오 분석`** 버튼 또는 매장 상세를 열면 즉시 조회해 **4칸 비교**를 실시간으로 채우고, 확인된 값만 표시, 캐시·로딩·오류 처리, 5개국어, sw 버전 상향, `main` 푸시, 라이브 검증.
