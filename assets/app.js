@@ -3039,7 +3039,7 @@
         '</div>' +
         '<div class="df-scan-note" id="dfScanNote" hidden></div>' +
         '<div class="ik-scan" id="ikScan" hidden></div>' +
-        '<p class="df-map-note">' + L5('지도는 기본 지역(익산)에서 시작합니다. 위 시·도 → 시·군·구로 전국 어디든 바꿀 수 있습니다. © OpenStreetMap contributors · 타일을 불러오지 못하면 지도 대신 목록으로 안내합니다.', 'Map © OpenStreetMap contributors · if tiles cannot load, the list stands in for the map.', 'Bản đồ © OpenStreetMap contributors · nếu không tải được bản đồ, danh sách thay thế.', '地図 © OpenStreetMap contributors · タイルを読み込めない場合は一覧で案内します。', '地圖 © OpenStreetMap contributors · 若圖磚無法載入，以清單代替。') + '</p>' +
+        '<p class="df-map-note">' + L5('지도는 기본 지역(익산)에서 시작합니다. 위 시·도 → 시·군·구로 전국 어디든 바꿀 수 있습니다. © OpenStreetMap contributors · 타일을 불러오지 못하면 지도 대신 목록으로 안내합니다. 나트랑 매장 데이터 © OpenStreetMap contributors (ODbL).', 'Map © OpenStreetMap contributors · if tiles cannot load, the list stands in for the map. Nha Trang store data © OpenStreetMap contributors (ODbL).', 'Bản đồ © OpenStreetMap contributors · nếu không tải được bản đồ, danh sách thay thế. Dữ liệu quán Nha Trang © OpenStreetMap contributors (ODbL).', '地図 © OpenStreetMap contributors · タイルを読み込めない場合は一覧で案内します。ニャチャン店舗データ © OpenStreetMap contributors（ODbL）。', '地圖 © OpenStreetMap contributors · 若圖磚無法載入，以清單代替。芽莊店家資料 © OpenStreetMap contributors（ODbL）。') + '</p>' +
       '</section>' +
 
       '<section class="df-why">' +
@@ -3056,6 +3056,7 @@
           '<article class="df-stat is-on"><p class="df-stat-n">13,869' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('익산시 실시간 지도 탑재', 'Iksan stores live on the map', 'Quán Iksan đang hiển thị', '益山市を地図に反映中', '益山市即時上圖') + '</p><p class="df-stat-d">' + L5('전북특별자치도 익산시 전수 · 대분류 10 · 소분류 239', 'All of Iksan, Jeollabuk-do · 10 major · 239 sub-categories', 'Toàn bộ Iksan · 10 nhóm lớn · 239 nhóm nhỏ', '全北益山市全件 · 大分類10 · 小分類239', '全北益山市全數 · 大類 10 · 細類 239') + '</p></article>' +
           '<article class="df-stat is-on"><p class="df-stat-n">18,498' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('용인시 기흥구 실시간 지도 탑재', 'Giheung-gu, Yongin live on the map', 'Giheung-gu, Yongin đang hiển thị', '龍仁市器興区を地図に反映中', '龍仁市器興區即時上圖') + '</p><p class="df-stat-d">' + L5('경기도 용인시 기흥구 전수 · 대분류 10 · 소분류 241', 'All of Giheung-gu, Yongin, Gyeonggi-do · 10 major · 241 sub-categories', 'Toàn bộ Giheung-gu, Yongin · 10 nhóm lớn · 241 nhóm nhỏ', '京畿道龍仁市器興区全件 · 大分類10 · 小分類241', '京畿道龍仁市器興區全數 · 大類 10 · 細類 241') + '</p></article>' +
           '<article class="df-stat is-on"><p class="df-stat-n">2,753,778' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 시·군·구 지도 탑재 완료', 'Every district live on the map', 'Toàn bộ quận/huyện trên bản đồ', '全国の市区郡を地図に搭載完了', '全國市郡區已全數上圖') + '</p><p class="df-stat-d">' + L5('시·군·구 256개 전수 · 대분류 10 · 소분류 247', '256 districts · 10 major · 247 sub-categories', '256 quận/huyện · 10 nhóm lớn · 247 nhóm nhỏ', '市区郡256 · 大分類10 · 小分類247', '市郡區 256 · 大類 10 · 細類 247') + '</p></article>' +
+          '<article class="df-stat is-on"><p class="df-stat-n">1,003' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('베트남 나트랑 지도 탑재', 'Nha Trang, Vietnam live on the map', 'Nha Trang, Việt Nam trên bản đồ', 'ベトナム・ニャチャンを地図に反映', '越南芽莊即時上圖') + '</p><p class="df-stat-d">' + L5('해외 확장 1호 거점 · OpenStreetMap(ODbL) 등록 매장', 'First overseas hub · stores recorded in OpenStreetMap (ODbL)', 'Cơ sở quốc tế đầu tiên · quán có trên OpenStreetMap (ODbL)', '海外展開1号拠点 · OpenStreetMap（ODbL）登録店舗', '海外拓展 1 號據點 · OpenStreetMap（ODbL）登録店家') + '</p></article>' +
         '</div>' +
         '<p class="ik-dbsum">' + L5('전국 2,753,778곳 · 시·군·구 256개 실시간 지도 탑재', '2,753,778 stores · all 256 districts live on the map', '2.753.778 quán · 256 quận/huyện trên bản đồ', '全国2,753,778店 · 市区郡256を地図に反映中', '全國 2,753,778 家 · 市郡區 256 即時上圖') + '</p>' +
         '<p class="df-note">' + L5('전국 256개 시·군·구 공공데이터 매장은 실증 1호 매장과 섞지 않고 “공공데이터 등록”으로 표시합니다. 영업시간·메뉴·전화는 사장님 연동 전이라 “미등록”이며, 확인되지 않은 값을 AI가 지어내지 않습니다.', 'Public-dataset stores in all 256 districts are marked “public dataset” and never mixed with the pilot store. Hours, menu and phone stay “not registered” until the owner links the store; the AI never invents an unconfirmed value.', 'Quán từ dữ liệu công khai ở 256 quận/huyện được ghi “dữ liệu công khai”, không trộn với quán thí điểm. Giờ, thực đơn, điện thoại là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận.', '全国256市区郡の公共データ店舗は実証1号店と混ぜず「公共データ登録」と表示します。営業時間・メニュー・電話はオーナー未連携のため「未登録」で、確認できていない値をAIが作ることはありません。', '全國 256 個市郡區的公共資料店家標示為「公共資料登録」，不與實證 1 號店混在一起。營業時間、菜單、電話在老闆連結前為「未登録」，AI 不會編造未確認的值。') + '</p>' +
@@ -3226,7 +3227,9 @@
   function dfRegionGuard(animate) {
     const I = window.KAMF_IKSAN;
     if (!I || !I.detectRegion) return true;
-    if (!I.nation || !I.nation()) {
+    /* 해외 거점(나트랑)은 한국 시·군·구 manifest 를 기다리지 않고 바로 전환한다. */
+    const pre = I.detectRegion(dirQuery);
+    if (!(pre && pre.ext) && (!I.nation || !I.nation())) {
       /* 지역 목록(manifest)을 아직 못 읽었으면 읽고 나서 같은 검색을 한 번 더 돈다. */
       if (!dfNationWaiting && I.ensureNation) {
         dfNationWaiting = true;
@@ -3608,6 +3611,12 @@
       : ((intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(effQ, dirSit, dongFilter) : 0);
     const region = ((window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : '') +
       (dongFilter ? ' ' + dongFilter : '');
+    /* 해외 거점(나트랑)은 출처가 OpenStreetMap 이므로 문구를 바꾼다. */
+    const extNow = !!(window.KAMF_IKSAN && window.KAMF_IKSAN.isExt && window.KAMF_IKSAN.isExt());
+    const srcName = extNow ? 'OpenStreetMap'
+      : L5('공공데이터', 'public data', 'dữ liệu công khai', '公共データ', '公共資料');
+    const cardName = extNow ? L5('매장', 'store', 'quán', '店舗', '店家')
+      : L5('공공데이터 매장', 'Public-dataset stores', 'quán dữ liệu công khai', '公共データ店舗', '公共資料店家');
     const here = (pilotHere != null) ? pilotHere : !!(window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere());
     /* 검색어에서 지역명·동 이름을 찾아 다른 지역(행정동)으로 넘어온 경우 그 사실을 먼저 밝힌다. */
     const hit0 = dfDetect();
@@ -3626,8 +3635,8 @@
         (ik ? L5(' · 공공데이터에도 ' + ik + '곳', ' · also ' + ik + ' in the public dataset', ' · thêm ' + ik + ' quán trong dữ liệu công khai', ' · 公共データにも' + ik + '店', ' · 公共資料也有 ' + ik + ' 家') : '');
     } else if (ik) {
       body = here
-        ? L5('“' + label + '” — 실증 매장에는 없고, ' + (region ? region + ' ' : '') + '공공데이터에서 ' + ik + '곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — no pilot store matches, but ' + ik + ' store(s) in ' + (region ? region + ' ' : '') + 'public data do. See the “Public-dataset stores” cards and map pins below.', '“' + label + '” — không có quán thí điểm, nhưng ' + ik + ' quán trong dữ liệu công khai' + (region ? ' ở ' + region : '') + '. Xem thẻ và ghim bên dưới.', '「' + label + '」 — 実証店にはありませんが、' + (region ? region + 'の' : '') + '公共データに' + ik + '店あります。下のカードとピンをご確認ください。', '「' + label + '」 — 實證店家沒有，但' + (region ? region + '的' : '') + '公共資料中有 ' + ik + ' 家符合。請看下方卡片與地圖標記。')
-        : L5('“' + label + '” — ' + (region ? region + ' ' : '') + '공공데이터에서 ' + ik + '곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — ' + ik + ' store(s) in ' + (region ? region + ' ' : '') + 'public data match. See the “Public-dataset stores” cards and map pins below.', '“' + label + '” — có ' + ik + ' quán trong dữ liệu công khai' + (region ? ' ở ' + region : '') + '. Xem thẻ và ghim bên dưới.', '「' + label + '」 — ' + (region ? region + 'の' : '') + '公共データに' + ik + '店あります。下のカードとピンをご確認ください。', '「' + label + '」 — ' + (region ? region + '的' : '') + '公共資料中有 ' + ik + ' 家符合。請看下方卡片與地圖標記。');
+        ? L5('“' + label + '” — 실증 매장에는 없고, ' + (region ? region + ' ' : '') + srcName + '에서 ' + ik + '곳이 맞습니다. 아래 「' + cardName + '」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — no pilot store matches, but ' + ik + ' store(s) in ' + (region ? region + ' ' : '') + srcName + ' do. See the “' + cardName + '” cards and map pins below.', '“' + label + '” — không có quán thí điểm, nhưng ' + ik + ' quán trong ' + srcName + (region ? ' ở ' + region : '') + '. Xem thẻ và ghim bên dưới.', '「' + label + '」 — 実証店にはありませんが、' + (region ? region + 'の' : '') + srcName + 'に' + ik + '店あります。下のカードとピンをご確認ください。', '「' + label + '」 — 實證店家沒有，但' + (region ? region + '的' : '') + srcName + '中有 ' + ik + ' 家符合。請看下方卡片與地圖標記。')
+        : L5('“' + label + '” — ' + (region ? region + ' ' : '') + srcName + '에서 ' + ik + '곳이 맞습니다. 아래 「' + cardName + '」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — ' + ik + ' store(s) in ' + (region ? region + ' ' : '') + srcName + ' match. See the “' + cardName + '” cards and map pins below.', '“' + label + '” — có ' + ik + ' quán trong ' + srcName + (region ? ' ở ' + region : '') + '. Xem thẻ và ghim bên dưới.', '「' + label + '」 — ' + (region ? region + 'の' : '') + srcName + 'に' + ik + '店あります。下のカードとピンをご確認ください。', '「' + label + '」 — ' + (region ? region + '的' : '') + srcName + '中有 ' + ik + ' 家符合。請看下方卡片與地圖標記。');
     } else {
       body = L5('현재 지역' + (region ? '(' + region + ')' : '') + '에서 “' + label + '”에 맞는 매장을 찾지 못했습니다. ' +
         '① 위 시·도 → 시·군·구에서 다른 지역을 골라 보세요. ② 업종·행정동 조건을 줄이거나 매장 이름 일부만 넣어 보세요. ③ 메뉴·분위기·애견동반처럼 상가정보에 없는 조건은 사장님 AI 연동 뒤에 확인됩니다.',
