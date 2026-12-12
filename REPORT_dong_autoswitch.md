@@ -1,6 +1,6 @@
 # KAMF · 읍·면·동(보라동·신갈동) 자동 전환 + 행정동 필터 + 부드러운 지도 이동 — 완료 보고
 
-- 배포: https://kamf.aidodo.kr/ · `main` 커밋 `4bb9781` (GitHub Pages `built`)
+- 배포: https://kamf.aidodo.kr/ · `main` 커밋 `4bb9781` + 후속 `r6` (GitHub Pages `built`)
 - 검증: 라이브 Playwright 1440×900 / 390×844 — **콘솔 에러 0건, 가로 넘침 0px**(양쪽)
 - 검증 스크립트: `tools/probe_dong_autoswitch.py`(라이브·로컬), `tools/dev_detect_check.py`(인식 함수 단위), `tools/dev_lang_check.py`(5개국어)
 - 원본 리포트: `screenshots/live-report.json`, `screenshots/dong-report.json`
@@ -21,6 +21,8 @@
      없으면 **지역을 바꾸지 않음**(`ambiguous`). `성남동` 처럼 동명 안에 시·군·구 이름(`성남`)이 들어 있어도 엉뚱한 지역으로 넘어가지 않음
   5. 이미 시·군·구가 걸린 문장에 그 지역의 동이 함께 있으면 동 필터까지(`강남구 역삼동 카페`)
   6. 시·군·구를 나눠 쓴 표기도 함께 덜어냄(`용인시 기흥구 보라동 맛집` → 검색어 `맛집`)
+  7. 업종 낱말과 겹치는 동명은 동으로 보지 않음 — `우동`(해운대구 우동 vs 음식 우동), `냉우동`, `우동 맛집` → 지역 전환 없음.
+     `안동`처럼 시·군·구 이름과 같은 동명은 기존대로 **시·군·구가 우선**(`안동 맛집` → 경상북도 안동시)
 - **`assets/app.js`** — 동 색인이 아직 안 읽혔으면 읽고 같은 검색을 한 번 더 돌리는 가드, `run()`/`matchCount()` 에 동 전달,
   AI 한 줄 요약에 `동 이름 인식: “보라동” → 경기도 용인시 기흥구 보라동` 줄 표시(5개국어)
 - **행정동 선택기 동기화** — 검색으로 동 필터가 걸리면 `행정동` 셀렉트도 같은 값으로 맞추고, 결과 머리말에 `… 220곳 · 보라동` 표시
@@ -54,8 +56,8 @@
 
 ## 4) 캐시 갱신
 
-- `sw.js` VERSION `kamf-v50-20261212r5` · `SHELL` 에 `/data/dong-index.json` 추가(오프라인에서도 동 인식)
-- `index.html` 에셋 쿼리 `app.js?v=20261212r5`, `iksan.js?v=20261212r5`
+- `sw.js` VERSION `kamf-v51-20261212r6` · `SHELL` 에 `/data/dong-index.json` 추가(오프라인에서도 동 인식)
+- `index.html` 에셋 쿼리 `app.js?v=20261212r6`, `iksan.js?v=20261212r6`
 
 ## 스크린샷 (`screenshots/`)
 

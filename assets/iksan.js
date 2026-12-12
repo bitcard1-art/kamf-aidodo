@@ -442,6 +442,9 @@
   /* 동 이름 꼬리 — 주소(…로) 이름 3개를 빼고는 동·읍·면·가로 끝난다. */
   var DONG_TAIL = /[동읍면가]$/;
 
+  /* 동 이름이지만 음식 낱말로 더 자주 쓰이는 것 — "우동"은 해운대구 우동이 아니라 우동(음식)이다. */
+  var DONG_WORDS = ['우동'];
+
   /* 한 문장에서 읍·면·동 이름을 찾는다.
      정확한 토큰(3) > 조사 붙은 토큰(2) > 토큰 안에 든 이름(1) 순으로 보고, 같은 등급이면 긴 이름이 이긴다.
      "보라동맛집"처럼 붙여 쓴 경우도 이름 뒤에 다른 낱말이 남을 때만 인정해 오인을 줄인다. */
@@ -453,6 +456,7 @@
     tokens.forEach(function (tk) {
       var c = compactStr(tk);
       if (c.length < 2) return;
+      if (tokenTest(c)) return;  /* 맛집·카페처럼 업종 낱말이면 동 이름으로 보지 않는다 */
       var hit = '', tier = 0;
       if (dict[c]) { hit = c; tier = 3; }
       if (!hit) {
@@ -472,6 +476,7 @@
         }
       }
       if (!hit) return;
+      if (DONG_WORDS.indexOf(hit) >= 0) return;
       var w = tier * 100 + hit.length;
       if (!best || w > best.w) best = { name: hit, token: tk, tier: tier, w: w };
     });
@@ -500,7 +505,7 @@
        (예: "성남동" 안의 "성남")에는 그 시·군·구 후보를 버린다 — 엉뚱한 지역으로 넘어가지 않게. */
     if (dong && dong.tier >= 2) {
       var dc = compactStr(dong.name);
-      hits = hits.filter(function (h) { return dc.indexOf(compactStr(h.form)) < 0; });
+      hits = hits.filter(function (h) { return compactStr(h.form) === dc || dc.indexOf(compactStr(h.form)) < 0; });
     }
     if (!hits.length) return dongOnly(dong, text);
     /* 가장 구체적인(긴) 이름이 이긴다. 같은 무게로 서로 다른 지역이 걸리면(예: 중구)
