@@ -912,7 +912,6 @@
       '<p class="ik-coupon"><span class="ik-coupon-k">' + TT(['쿠폰 혜택', 'Coupon', 'Ưu đãi', 'クーポン', '優惠券']) + '</span>' + TT(['등록된 쿠폰·혜택 없음 (사장님 연동 대기)', 'No coupon or offer registered (awaiting owner)', 'Chưa có ưu đãi (chờ chủ quán)', '登録クーポン・特典なし（オーナー連携待ち）', '尚無優惠券（待老闆連結）']) + '</p>' +
       '<div class="ik-chips">' +
         cardRateChip(it) +
-        '<span class="ik-chip wait">' + TT(['KAMF 리뷰 0건 (비교 대기)', 'KAMF reviews 0 (awaiting compare)', 'Đánh giá KAMF 0 (chờ so sánh)', 'KAMFレビュー0件（比較待ち）', 'KAMF 評論 0 件（待比較）']) + '</span>' +
       '</div>' +
       '<p class="ik-addr">' + esc(it.addr) + '</p>' +
       '<div class="ik-card-acts">' +
@@ -1257,6 +1256,21 @@
     kamfNote: ['손님 검증 리뷰 · 사장님 연동 전', 'verified guest reviews · owner not linked', 'đánh giá đã xác minh · chưa liên kết', '来店検証レビュー · オーナー未連携', '來店驗證評論 · 老闆未連結'],
     sum: ['KAMF 한 줄 요약', 'KAMF summary', 'Tóm tắt KAMF', 'KAMFの一行要約', 'KAMF 一行摘要'],
     sources: ['원본 페이지: ', 'Source pages: ', 'Trang nguồn: ', '原本ページ: ', '來源頁面：'],
+    /* KAMF 추천 점수 — 세 플랫폼에서 확인된 평점만 모아 리뷰 수로 가중 평균한 대표 점수 */
+    pick: ['KAMF 추천', 'KAMF pick', 'KAMF gợi ý', 'KAMFおすすめ', 'KAMF 推薦'],
+    pickHead: ['KAMF 추천 점수', 'KAMF recommendation', 'Điểm KAMF gợi ý', 'KAMFおすすめスコア', 'KAMF 推薦分數'],
+    basis3: ['3사 종합', '3 sources', '3 nguồn', '3サイト総合', '3 家綜合'],
+    basis2: ['2사 종합', '2 sources', '2 nguồn', '2サイト総合', '2 家綜合'],
+    basisOne: ['{n} 기준', '{n} only', 'chỉ {n}', '{n}のみ', '僅 {n}'],
+    analysing: ['분석 중', 'analysing', 'đang phân tích', '分析中', '分析中'],
+    doneNoRating: ['KAMF 분석 완료 · 평점 없음', 'KAMF checked · no rating', 'KAMF đã kiểm tra · chưa có điểm', 'KAMF確認済み · 評価なし', 'KAMF 已查 · 無評分'],
+    recNote: ['확인된 공개 평점만 리뷰 수로 가중 평균한 값입니다. 값을 읽지 못한 플랫폼은 계산에서 빼고, 없는 점수는 만들지 않습니다.', 'A review-weighted average of the public ratings actually read. Platforms we could not read are left out of the calculation, and no score is invented.', 'Trung bình có trọng số theo số đánh giá của các điểm công khai đọc được. Nền tảng không đọc được sẽ bị loại khỏi phép tính, không tạo điểm giả.', '公開ページで確認できた評価のみを口コミ数で加重平均した値です。読めなかったサイトは計算から除き、ない点数は作りません。', '僅以實際讀取到的公開評分依評論數加權平均。讀不到的平台不列入計算，也不編造分數。'],
+    recBasisRev: ['리뷰 ', 'reviews ', 'đánh giá ', '口コミ', '評論 '],
+    recNoRatingYet: ['확인된 리뷰만 있고 별점은 아직 없습니다.', 'Reviews were found but no star score yet.', 'Có đánh giá nhưng chưa có điểm sao.', '口コミは確認できましたが星評価はまだありません。', '已確認評論，但尚無星等。'],
+    reviewHead: ['KAMF 리뷰 분석', 'KAMF review analysis', 'Phân tích đánh giá KAMF', 'KAMF口コミ分析', 'KAMF 評論分析'],
+    reviewKws: ['리뷰 키워드', 'Review keywords', 'Từ khoá đánh giá', '口コミキーワード', '評論關鍵字'],
+    reviewPending: ['공개 페이지에서 확인된 평점·리뷰 수만 반영했습니다. 리뷰 본문 키워드가 수집되면 이 자리에 표시하며, 없는 리뷰를 지어내지 않습니다.', 'Only the ratings and review counts read from the public pages are reflected. Review keywords appear here once collected; no review is invented.', 'Chỉ phản ánh điểm và số đánh giá đọc được từ trang công khai. Từ khoá nội dung đánh giá sẽ hiện ở đây khi thu thập được; không bịa đánh giá.', '公開ページで確認できた評価・口コミ数のみ反映しています。口コミ本文のキーワードは取得でき次第ここに表示し、ない口コミは作りません。', '僅反映公開頁面確認到的評分與評論數。評論本文關鍵字收集後會顯示於此，不編造評論。'],
+    kamfOwn: ['KAMF 리뷰', 'KAMF reviews', 'Đánh giá KAMF', 'KAMF口コミ', 'KAMF 評論'],
     note: ['평점·리뷰 수·키워드는 조회 시점에 공개 페이지에서 확인된 값입니다. 확인하지 못한 값은 수치 없이 “미확인”으로 두고, 없는 숫자를 만들지 않습니다.', 'Ratings, review counts and keywords are what the public pages showed at the time of the check. Anything unread stays “unverified” with a link — no number is invented.', 'Điểm, số đánh giá và từ khoá là giá trị đọc được trên trang công khai tại thời điểm tra cứu. Giá trị không đọc được để “chưa xác nhận” kèm liên kết, không tạo số.', '評価・口コミ数・キーワードは取得時点で公開ページから確認できた値です。確認できない値は数値を作らず「未確認」とリンクで示します。', '評分、評論數與關鍵字為查詢當下於公開頁面確認到的值。未確認的項目不編造數字，保留「未確認」與連結。'],
     loading: ['구글·네이버·카카오에서 평점·리뷰를 확인하는 중입니다…', 'Checking ratings and reviews on Google, Naver and Kakao…', 'Đang kiểm tra điểm và đánh giá trên Google, Naver, Kakao…', 'Google・Naver・Kakaoで評価・口コミを確認しています…', '正在 Google、Naver、Kakao 查詢評分與評論…'],
     loadingN: ['처음 조회는 서버 기동으로 몇 초 더 걸릴 수 있습니다.', 'The first check can take a few extra seconds while the server starts.', 'Lần tra cứu đầu có thể lâu hơn vài giây do máy chủ khởi động.', '初回はサーバー起動のため数秒かかることがあります。', '首次查詢因伺服器啟動可能多花幾秒。'],
@@ -1294,6 +1308,70 @@
     var n = Number(r);
     if (!isFinite(n)) return String(r);
     return (Math.round(n * 10) / 10).toFixed(1);
+  }
+  function srcShort(k) {
+    if (k === 'naver') return TT(['네이버', 'Naver', 'Naver', 'ネイバー', 'Naver']);
+    if (k === 'kakao') return TT(['카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao']);
+    return 'Google';
+  }
+  /* KAMF 추천 점수 — 구글·네이버·카카오에서 '확인된' 평점만 모아 리뷰 수로 가중 평균한다.
+     평점이 하나도 없으면 점수를 만들지 않는다(가짜 5.0 금지). 확인된 리뷰 수만 돌려준다. */
+  function kamfScore(data) {
+    var p = (data && data.platforms) || {};
+    var kinds = ['google', 'naver', 'kakao'];
+    var num = 0, den = 0, used = [], reviews = null;
+    for (var i = 0; i < kinds.length; i++) {
+      var k = kinds[i], x = p[k];
+      if (!x || x.status !== 'ok') continue;
+      var cnt = 0;
+      if (typeof x.reviewCount === 'number' && x.reviewCount > 0) cnt = x.reviewCount;
+      else if (x.reviewCounts) {
+        if (typeof x.reviewCounts.visitor === 'number' && x.reviewCounts.visitor > 0) cnt += x.reviewCounts.visitor;
+        if (typeof x.reviewCounts.blog === 'number' && x.reviewCounts.blog > 0) cnt += x.reviewCounts.blog;
+      }
+      if (cnt > 0) reviews = (reviews || 0) + cnt;
+      var r = (x.rating != null && isFinite(Number(x.rating))) ? Number(x.rating) : NaN;
+      if (!isFinite(r) || r <= 0) continue;
+      var scale = (x.ratingScale != null && isFinite(Number(x.ratingScale)) && Number(x.ratingScale) > 0) ? Number(x.ratingScale) : 5;
+      var r5 = r * 5 / scale;
+      if (r5 > 5) r5 = 5;
+      var w = cnt > 0 ? cnt : ((typeof x.ratingCount === 'number' && x.ratingCount > 0) ? x.ratingCount : 1);
+      num += r5 * w; den += w; used.push(k);
+    }
+    var out = { score: null, used: used, reviews: reviews, done: !!data };
+    if (den > 0) {
+      var s = Math.round((num / den) * 10) / 10;
+      if (s > 5) s = 5;
+      if (s < 0.1) s = 0.1;
+      out.score = s;
+    }
+    return out;
+  }
+  function scoreBasisText(sc) {
+    var n = (sc && sc.used) ? sc.used.length : 0;
+    if (n >= 3) return RL('basis3');
+    if (n === 2) return RL('basis2');
+    if (n === 1) return RL('basisOne').replace('{n}', srcShort(sc.used[0]));
+    return '';
+  }
+  /* 카드 앞면·상세 상단 공용 — 'KAMF 추천 ★4.3 · 3사 종합' 같은 대표 표기 하나만 만든다.
+     네이버·카카오 수치를 앞면에 직접 노출하지 않기 위한 단일 배지. */
+  function recLabel(sc) {
+    if (!sc) return '';
+    if (sc.score != null) {
+      var b = scoreBasisText(sc);
+      return RL('pick') + ' ★' + ratingText(sc.score) + (b ? ' · ' + b : '');
+    }
+    if (sc.reviews != null && sc.reviews > 0) return RL('kamfOwn') + ' ' + kamfCountLabel(sc.reviews);
+    if (sc.done) return RL('doneNoRating');
+    return '';
+  }
+  function recBasisLine(sc) {
+    if (!sc) return '';
+    var bits = [];
+    if (scoreBasisText(sc)) bits.push(scoreBasisText(sc));
+    if (sc.reviews != null && sc.reviews > 0) bits.push(RL('recBasisRev').trim() + ' ' + kamfCountLabel(sc.reviews));
+    return bits.join(' · ');
   }
   function mainValue(p) {
     if (p.rating != null) return '★ ' + ratingText(p.rating) + (p.ratingScale && p.ratingScale !== 5 ? ' / ' + p.ratingScale : '');
@@ -1356,7 +1434,7 @@
       body = '<p class="ik-rate-v">' + esc((r != null ? '★ ' + ratingText(r) + ' · ' : '') + kamfCountLabel(n)) + '</p>';
       note = RL('kamfNoteN');
     }
-    return '<article class="ik-rate kk"><p class="ik-rate-h">KAMF</p>' + body +
+    return '<article class="ik-rate kk"><p class="ik-rate-h">' + esc(RL('kamfOwn')) + '</p>' + body +
       '<p class="ik-rate-n">' + esc(note) + '</p></article>';
   }
   function summaryLine(data) {
@@ -1378,6 +1456,71 @@
     return [part('google'), part('naver'), part('kakao')].join(' · ');
   }
 
+  /* 상세 상단의 대표 배지 — 카드 앞면과 같은 점수를 크게 보여 준다. */
+  function recHeroHTML(sc) {
+    if (!sc) return '';
+    var big = (sc.score != null) ? '★' + ratingText(sc.score) : RL('noRating');
+    var basis = recBasisLine(sc);
+    if (!basis && sc.reviews == null) basis = RL('doneNoRating');
+    var note = RL('recNote');
+    if (sc.score == null && sc.reviews != null && sc.reviews > 0) note = RL('recNoRatingYet') + ' ' + note;
+    return '<div class="ik-rec' + (sc.score != null ? '' : ' none') + '">' +
+      '<div class="ik-rec-top"><span class="ik-rec-k">' + esc(RL('pickHead')) + '</span>' +
+        '<b class="ik-rec-v">' + esc(big) + '</b></div>' +
+      (basis ? '<p class="ik-rec-b">' + esc(basis) + '</p>' : '') +
+      '<p class="ik-rec-n">' + esc(note) + '</p></div>';
+  }
+
+  /* 리뷰 분석 블록 — 응답에 실제로 있는 값(키워드·요약·스니펫)만 그린다.
+     백엔드가 reviewSummary · reviewSnippets 를 내려주면 같은 자리에 그대로 채워진다.
+     없으면 수치·키워드를 지어내지 않고, 평점·리뷰 수만 반영했다고 정직하게 적는다. */
+  function platformKeywords(data) {
+    var p = (data && data.platforms) || {};
+    var kinds = ['google', 'naver', 'kakao'], out = [], seen = {};
+    for (var i = 0; i < kinds.length; i++) {
+      var x = p[kinds[i]];
+      if (!x || x.status !== 'ok' || !x.keywords || !x.keywords.length) continue;
+      for (var j = 0; j < x.keywords.length; j++) {
+        var kw = x.keywords[j];
+        var label = (kw && kw.label) ? String(kw.label).trim() : '';
+        if (!label) continue;
+        var key = label.toLowerCase();
+        if (!seen[key]) { seen[key] = { label: label, count: 0, src: [] }; out.push(seen[key]); }
+        if (kw.count != null && isFinite(Number(kw.count))) seen[key].count += Number(kw.count);
+        if (seen[key].src.indexOf(kinds[i]) < 0) seen[key].src.push(kinds[i]);
+      }
+    }
+    return out.slice(0, 12);
+  }
+  function reviewAnalysisHTML(data) {
+    var kws = platformKeywords(data);
+    var summary = (data && (data.reviewSummary || data.review_summary || data.kamf_review_summary)) || '';
+    var snippets = (data && (data.reviewSnippets || data.review_snippets)) || [];
+    var body = '';
+    if (summary) body += '<p class="ik-an-sum">' + esc(String(summary)) + '</p>';
+    if (kws.length) {
+      body += '<p class="ik-an-k">' + esc(RL('reviewKws')) + '</p><div class="ik-an-kws">' +
+        kws.map(function (t) {
+          return '<span class="ik-an-kw">' + esc(t.label) +
+            (t.count > 0 ? ' <b>' + nfmt(t.count) + '</b>' : '') +
+            (t.src.length ? '<i>' + esc(t.src.map(srcShort).join('·')) + '</i>' : '') + '</span>';
+        }).join('') + '</div>';
+    }
+    if (snippets.length) {
+      var rows = [];
+      for (var i = 0; i < snippets.length && rows.length < 5; i++) {
+        var s = snippets[i];
+        var txt = (typeof s === 'string') ? s : ((s && (s.text || s.quote)) || '');
+        if (!txt) continue;
+        var who = (s && s.platform) ? srcShort(String(s.platform)) : '';
+        rows.push('<li><q>' + esc(String(txt)) + '</q>' + (who ? '<span>' + esc(who) + '</span>' : '') + '</li>');
+      }
+      if (rows.length) body += '<ul class="ik-an-sn">' + rows.join('') + '</ul>';
+    }
+    if (!body) body = '<p class="ik-an-none">' + esc(RL('reviewPending')) + '</p>';
+    return '<div class="ik-analysis"><h5>' + esc(RL('reviewHead')) + '</h5>' + body + '</div>';
+  }
+
   function liveHTML(o, entry) {
     var data = (entry && entry.data) || {};
     var p = data.platforms || {};
@@ -1389,6 +1532,7 @@
       '<div class="ik-rate-top"><h4>' + esc(RL('head')) + '</h4>' +
         '<button type="button" class="ik-rate-re" data-ikrate-refresh="' + esc(o.id || '') + '">' + esc(RL('refresh')) + '</button></div>' +
       '<p class="ik-rate-src">' + esc(fresh) + esc(RL('verifiedOnly')) + '</p>' +
+      recHeroHTML(kamfScore(data)) +
       '<div class="ik-rate-grid ik-four">' +
         rateCell('google', p.google, fb.google) +
         rateCell('naver', p.naver, fb.naver) +
@@ -1396,6 +1540,7 @@
         kamfCell(data.kamf) +
       '</div>' +
       '<p class="ik-rate-sum"><b>' + esc(RL('sum')) + '</b> ' + esc(summaryLine(data)) + '</p>' +
+      reviewAnalysisHTML(data) +
       '<p class="ik-rate-links"><span>' + esc(RL('sources')) + '</span>' +
         '<a href="' + esc((p.google && p.google.url) || fb.google) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
         '<a href="' + esc(nurl) + '" target="_blank" rel="noopener">NAVER Place ↗</a>' +
@@ -1435,15 +1580,15 @@
   }
 
   function updateChips(o, data) {
-    var p = (data && data.platforms) || {};
-    var bits = [];
-    if (p.naver && p.naver.status === 'ok' && p.naver.reviewCount != null) bits.push('Naver ' + nfmt(p.naver.reviewCount));
-    if (p.kakao && p.kakao.status === 'ok' && p.kakao.rating != null) bits.push('Kakao ★' + ratingText(p.kakao.rating));
-    if (!bits.length) return;
+    var sc = kamfScore(data);
+    var label = recLabel(sc);
+    if (!label) return;
     var sel = '[data-ikrate-open="' + (o.id || '').replace(/"/g, '') + '"]';
     var nodes = document.querySelectorAll(sel);
     for (var i = 0; i < nodes.length; i++) {
-      if (nodes[i].classList.contains('ik-chip')) nodes[i].textContent = bits.join(' · ') + ' ↻';
+      if (!nodes[i].classList.contains('ik-chip')) continue;
+      nodes[i].textContent = label;
+      if (sc.score != null) nodes[i].classList.add('score');
     }
   }
 
@@ -1479,18 +1624,17 @@
     if (el && !el.hidden && lastOpenedId) openDetail(lastOpenedId, false);
   }
 
+  /* 카드 앞면 평점 자리 — 플랫폼별 수치 대신 KAMF가 3사를 종합한 대표 점수만 보여 준다.
+     분석 전에는 '구글·네이버·카카오 분석' 버튼, 분석 뒤에는 'KAMF 추천 ★4.x' 배지만. */
   function cardRateChip(it) {
     var o = { id: it.id, name: it.name, address: it.addr };
-    var label = TT(['구글·네이버·카카오 분석', 'Google · Naver · Kakao check', 'Phân tích Google · Naver · Kakao', 'Google・Naver・Kakao分析', 'Google · Naver · Kakao 分析']);
     var entry = rateCacheGet(rateKey(o));
-    if (entry) {
-      var p = (entry.data && entry.data.platforms) || {};
-      var bits = [];
-      if (p.naver && p.naver.status === 'ok' && p.naver.reviewCount != null) bits.push('Naver ' + nfmt(p.naver.reviewCount));
-      if (p.kakao && p.kakao.status === 'ok' && p.kakao.rating != null) bits.push('Kakao ★' + ratingText(p.kakao.rating));
-      if (bits.length) label = bits.join(' · ') + ' ↻';
-    }
-    return '<button type="button" class="ik-chip live" data-ikrate-open="' + esc(it.id) + '">' + esc(label) + '</button>';
+    var sc = entry ? kamfScore(entry.data) : null;
+    var label = entry ? recLabel(sc) : '';
+    var cls = 'ik-chip live';
+    if (!label) label = TT(['구글·네이버·카카오 분석', 'Google · Naver · Kakao check', 'Phân tích Google · Naver · Kakao', 'Google・Naver・Kakao分析', 'Google · Naver · Kakao 分析']);
+    else if (sc && sc.score != null) cls += ' score';
+    return '<button type="button" class="' + cls + '" data-ikrate-open="' + esc(it.id) + '">' + esc(label) + '</button>';
   }
 
   /* ---------------- owner analytics ---------------- */

@@ -887,6 +887,32 @@
 .ik-rate-err b{color:#7A5518;}
 .ik-chip.live{color:#0E5B52;background:var(--mint);border-color:var(--mint-2);cursor:pointer;font-family:inherit;}
 .ik-chip.live:hover{background:#E6F2EA;}
+.ik-chip.live.score{font-weight:820;color:#0B4A42;background:#E8F5EC;border-color:#BFE2CC;}
+
+/* KAMF 추천 점수 — 카드 앞면은 단일 배지, 상세는 상단 대표 점수 */
+.ik-rec{margin:9px 0 0;padding:10px 12px;border-radius:12px;border:1px solid #BFE2CC;background:linear-gradient(180deg,#EFF9F2,#F7FCF8);}
+.ik-rec.none{border-color:var(--line-2);background:#FBFDFC;}
+.ik-rec-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.ik-rec-k{font-size:10.8px;font-weight:800;letter-spacing:.02em;color:#0B4A42;}
+.ik-rec-v{font-size:23px;line-height:1.05;font-weight:860;color:#0B4A42;letter-spacing:-.02em;}
+.ik-rec.none .ik-rec-v{font-size:14px;font-weight:800;color:#8A6524;letter-spacing:0;}
+.ik-rec-b{margin:3px 0 0;font-size:11px;font-weight:760;color:#2C5A50;}
+.ik-rec-n{margin:5px 0 0;font-size:10.2px;line-height:1.5;color:var(--muted);word-break:keep-all;}
+
+/* KAMF 리뷰 분석 — 확인된 키워드·스니펫이 있을 때만 내용이 채워진다 */
+.ik-analysis{margin:9px 0 0;padding:9px 11px;border-radius:11px;border:1px dashed var(--line-2);background:#fff;}
+.ik-analysis h5{margin:0;font-size:11px;font-weight:820;color:var(--teal-ink);letter-spacing:-.01em;}
+.ik-an-sum{margin:5px 0 0;font-size:11.3px;line-height:1.55;color:#22453D;word-break:keep-all;}
+.ik-an-k{margin:7px 0 0;font-size:10px;font-weight:780;color:var(--muted);}
+.ik-an-kws{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 0;}
+.ik-an-kw{display:inline-flex;align-items:center;gap:4px;font-size:10.6px;font-weight:720;color:#22453D;background:#F4F8F6;border:1px solid var(--line-2);border-radius:999px;padding:3px 8px;}
+.ik-an-kw b{font-weight:820;color:#0B4A42;}
+.ik-an-kw i{font-style:normal;font-size:9.4px;color:var(--muted-2);}
+.ik-an-sn{list-style:none;margin:7px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;}
+.ik-an-sn li{font-size:11px;line-height:1.5;color:#2C4A44;background:#FBFDFC;border-radius:8px;padding:6px 8px;}
+.ik-an-sn q{quotes:"\201C" "\201D";}
+.ik-an-sn li span{display:inline-block;margin-left:5px;font-size:9.6px;font-weight:780;color:var(--muted-2);}
+.ik-an-none{margin:5px 0 0;font-size:10.4px;line-height:1.55;color:var(--muted);word-break:keep-all;}
 .ik-live-host{margin:12px 0 0;}
 @media (max-width:560px){
   .ik-rate-grid.ik-four{grid-template-columns:1fr 1fr;}

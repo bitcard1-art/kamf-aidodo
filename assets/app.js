@@ -2923,16 +2923,14 @@
     const photoMap = { seoul: [['assets/seoul-table.jpg', '서울식당 2층 루프탑']] };
     const photos = photoMap[key] || [];
     const rateLine = (key === 'seoul')
-      ? L5('Google 별점 없음 · NAVER 리뷰 91', 'no Google rating · 91 Naver reviews', 'Google không điểm · 91 đánh giá Naver', 'Google評価なし · Naver口コミ91', 'Google 無評分 · Naver 評論 91')
-      : L5('별점·리뷰 연동 대기', 'ratings pending', 'chờ điểm/đánh giá', '評価連携待ち', '評分待連結');
+      ? L5('KAMF 리뷰 91건 · 별점 없음', 'KAMF reviews 91 · no star score', 'Đánh giá KAMF 91 · chưa có điểm sao', 'KAMF口コミ91件 · 星評価なし', 'KAMF 評論 91 · 無星等')
+      : L5('KAMF 추천 분석 전', 'KAMF pick pending', 'KAMF gợi ý chờ phân tích', 'KAMFおすすめ未分析', 'KAMF 推薦待分析');
     const badges = [
       L5('예약', 'Booking', 'Đặt chỗ', '予約', '訂位'),
       key === 'seoul' ? L5('단체 8명', 'Groups 8', 'Nhóm 8', '団体8名', '團體 8 位') : L5('QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'),
       L5('AI 연결', 'AI linked', 'AI đã kết nối', 'AI連携', 'AI 已連結')
     ];
     const chips = [
-      key === 'seoul' ? L5('NAVER 리뷰 91 · Google 리뷰 없음', 'NAVER 91 · no Google reviews', 'NAVER 91 · Google không có', 'NAVER 91 · Googleなし', 'NAVER 91 · Google 無') : L5('외부 리뷰 연동 대기', 'External reviews pending', 'Chờ đánh giá ngoài', '外部口コミ連携待ち', '外部評論待連結'),
-      L5('KAMF 리뷰 0건 (비교 대기)', 'KAMF reviews 0 (awaiting compare)', 'Đánh giá KAMF 0 (chờ so sánh)', 'KAMFレビュー0件（比較待ち）', 'KAMF 評論 0 件（待比較）'),
       L5('AI 추천 포인트: ' + T(b.kind), 'AI highlight: ' + T(b.kind), 'Điểm AI gợi ý: ' + T(b.kind), 'AIおすすめ: ' + T(b.kind), 'AI 推薦點：' + T(b.kind))
     ];
     return '<article class="df-card ik-pilot-card" data-store="' + key + '" data-country="' + b.country + '" data-tags="' + b.tags.join(' ') + '" data-name="' + esc(key + ' ' + T(b.name) + ' ' + T(b.area) + ' ' + T(b.kind)) + '">' +
