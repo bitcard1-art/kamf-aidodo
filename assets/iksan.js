@@ -295,6 +295,7 @@
         badge + '</div>' +
       '<p class="ik-menu">' + esc(it.catM) + ' · ' + esc(it.catS) + ' · ' + esc(it.dong) + '</p>' +
       '<p class="ik-photo-note">' + TT(['사진 — 사장님 동의 시 매장 사진 연결', 'Photos — connected when the owner consents', 'Ảnh — liên kết khi chủ quán đồng ý', '写真 — オーナー同意後に店舗写真を連携', '照片 — 老闆同意後連結店家照片']) + '</p>' +
+      '<p class="ik-coupon"><span class="ik-coupon-k">' + TT(['쿠폰 혜택', 'Coupon', 'Ưu đãi', 'クーポン', '優惠券']) + '</span>' + TT(['등록된 쿠폰·혜택 없음 (사장님 연동 대기)', 'No coupon or offer registered (awaiting owner)', 'Chưa có ưu đãi (chờ chủ quán)', '登録クーポン・特典なし（オーナー連携待ち）', '尚無優惠券（待老闆連結）']) + '</p>' +
       '<div class="ik-chips">' +
         '<span class="ik-chip wait">' + TT(['구글·네이버 요약 · 연동 대기', 'Google/Naver summary · pending', 'Tóm tắt Google/Naver · chờ', 'Google・Naver要約 · 連携待ち', 'Google/Naver 摘要 · 待連結']) + '</span>' +
         '<span class="ik-chip wait">' + TT(['KAMF 리뷰 0건 (비교 대기)', 'KAMF reviews 0 (awaiting compare)', 'Đánh giá KAMF 0 (chờ so sánh)', 'KAMFレビュー0件（比較待ち）', 'KAMF 評論 0 件（待比較）']) + '</span>' +

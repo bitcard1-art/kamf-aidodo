@@ -2840,6 +2840,7 @@
       (photos.length ? '<div class="ik-strip">' + photos.map(function (p) { return '<img src="' + p[0] + '" alt="' + esc(p[1]) + '" loading="lazy" width="208" height="156">'; }).join('') + '</div>' :
         '<p class="ik-photo-note">' + L5('사진 — 사장님 동의 시 매장 사진 연결', 'Photos — connected when the owner consents', 'Ảnh — liên kết khi chủ quán đồng ý', '写真 — オーナー同意後に連携', '照片 — 老闆同意後連結') + '</p>') +
       '<div class="ik-chips">' + chips.map(function (c) { return '<span class="ik-chip' + (c.indexOf(L5('대기', 'pending', 'chờ', '待ち', '待')) >= 0 ? ' wait' : '') + '">' + esc(c) + '</span>'; }).join('') + '</div>' +
+      '<p class="ik-coupon"><span class="ik-coupon-k">' + L5('쿠폰 혜택', 'Coupon', 'Ưu đãi', 'クーポン', '優惠券') + '</span>' + L5('등록된 쿠폰·혜택 없음', 'No coupon or offer registered', 'Chưa có ưu đãi', '登録クーポン・特典なし', '尚無優惠券') + '</p>' +
       (reason ? '<p class="df-match">' + PL_ICON.ai + '<span>' + esc(reason) + '</span></p>' : '') +
       '<p class="ik-addr">' + esc(T(b.addr)) + ' · ' + esc(dirHours(key)) + ' · ' + esc(dirClosed(key)) + '</p>' +
       '<div class="ik-card-acts">' +

@@ -721,3 +721,7 @@
 .leaflet-pane.leaflet-tooltip-pane{z-index:650;}
 .ik-pop > b{font-size:13.6px;}
 .ik-pop-acts .ik-btn{height:30px;font-size:11.4px;}
+
+/* 쿠폰·혜택 줄 */
+.ik-coupon{display:flex;align-items:center;gap:6px;margin:7px 0 0;font-size:11.4px;line-height:1.45;color:var(--muted);}
+.ik-coupon-k{flex:none;font-size:10px;font-weight:790;letter-spacing:.02em;color:#8A6524;background:#FDF7E8;border:1px solid #EFDDAF;border-radius:999px;padding:2px 7px;}
