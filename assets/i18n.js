@@ -694,7 +694,19 @@
     ariaSearch: ['Search stores', 'Tìm cửa hàng', '店舗検索', '搜尋店家'],
     ariaFootNav: ['Footer links', 'Liên kết chân trang', 'フッターリンク', '頁尾連結'],
     ariaPreview: ['Result preview', 'Xem trước kết quả', '結果プレビュー', '結果預覽'],
-    ariaMessage: ['Message', 'Tin nhắn', 'メッセージ', '訊息']
+    ariaMessage: ['Message', 'Tin nhắn', 'メッセージ', '訊息'],
+
+    /* 사장님 워크스페이스 (로그인·체험 후) */
+    viewOwner: ['Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁'],
+    viewOwnerSub: ['Today · people and AI exposure', 'Hôm nay · người và AI', '本日の営業・人とAIへの表示', '今日營運 · 人與 AI 曝光'],
+    viewEdit: ['Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料'],
+    viewEditSub: ['Menu · hours · contact', 'Thực đơn · giờ · liên hệ', 'メニュー・営業時間・連絡先', '菜單 · 營業時間 · 聯絡'],
+    viewReviews: ['Ratings and review analysis', 'Điểm và phân tích đánh giá', '評価・口コミ分析', '評分 · 評論分析'],
+    viewReviewsSub: ['Google · Naver · nearby', 'Google · Naver · lân cận', 'グーグル・ネイバー・周辺', 'Google · Naver · 周邊'],
+    owChip: ['Demo owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式'],
+    owExit: ['Guest view', 'Màn hình khách', 'お客様画面', '顧客畫面'],
+    drawerGuest: ['Open the guest page', 'Xem trang khách', 'お客様ページを開く', '開啟顧客頁面'],
+    drawerAiRead: ['What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊']
   ,
   bizName: ["KRSYS Inc. · CEO Youngdo Lee", "KRSYS Inc. · Tổng giám đốc Youngdo Lee", "KRSYS Inc.（韓国法人）· 代表取締役 イ・ヨンド", "KRSYS Inc. · 代表理事 이영도(Youngdo Lee)"],
   bizReg: ["Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호", "Mã số doanh nghiệp 214-87-82859 · Đăng ký bán hàng qua mạng 제2014-경기광명-0064호", "事業者登録番号 214-87-82859 · 通信販売業申告 第2014-京畿光明-0064号", "营业执照号 214-87-82859 · 通信销售业申报 第2014-京畿光明-0064号"],
@@ -716,24 +728,24 @@
   /* meta per language */
   const META = {
     ko: {
-      title: 'KAMF · AIDODO — 매장 AI 디렉토리 & AI 매니저 | kamf.aidodo.kr',
-      desc: '이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 국내 1호 전북 익산 서울식당·베트남 1호 옌 스파 Nha Trang 실증 체험존, 실방문 무조작 검증(Verified by KAMF), 매장 디렉토리, 베타 도입 신청. 홈 화면에 추가(PWA) 지원.'
+      title: '서울식당 · 익산 신동 한식당 — 메뉴·영업시간·예약 | KAMF Place',
+      desc: '전북 익산 신동 서울식당의 매장 페이지입니다. 삼겹살 13,000원·제육볶음 12,000원·김치찌개 10,000원, 월~토 10:30–22:00(브레이크 14:00–17:00 · 라스트오더 21:20), 매주 일요일 휴무, 1층 실내·2층 야외 루프탑. AI 매장 매니저가 메뉴·영업시간·예약·위치·단체석을 5개국어로 답합니다. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
     },
     en: {
-      title: 'KAMF · AIDODO — Store AI directory & AI manager | kamf.aidodo.kr',
-      desc: 'Your store already sits in a public store database. One tap of consent and outside AIs such as ChatGPT, Claude and Pickle ask you about the menu, parking and bookings — while the same AI manager handles promo material and pulls VAT, income tax, local tax, water and sewer charges and move-out settlement into one sheet. Pilot demo stores Seoul Restaurant in Iksan, Korea (#1) and Yen Spa Nha Trang, Vietnam (#1), proof-of-visit verification (Verified by KAMF), directory, beta sign-up. Installable to the home screen (PWA).'
+      title: 'Seoul Sikdang · Korean restaurant in Iksan — menu, hours, bookings | KAMF Place',
+      desc: 'The store page of Seoul Sikdang in Sin-dong, Iksan, Korea. Samgyeopsal KRW 13,000, jeyuk bokkeum 12,000, kimchi jjigae 10,000; Mon–Sat 10:30–22:00 (break 14:00–17:00, last order 21:20), closed Sundays; indoor 1F and outdoor rooftop 2F. An AI store manager answers on the menu, hours, bookings, directions and group seating in five languages. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
     },
     vi: {
-      title: 'KAMF · AIDODO — Danh bạ cửa hàng AI & AI quản lý | kamf.aidodo.kr',
-      desc: 'Quán của bạn đã có trong cơ sở dữ liệu công khai. Chỉ một cú nhấn đồng ý, các AI như ChatGPT, Claude hay Pickle sẽ hỏi về thực đơn, chỗ đỗ xe và đặt bàn, còn bạn dùng cùng AI đó cho ấn phẩm, thuế và đối soát. Quán thí điểm Nhà hàng Seoul tại Iksan (Hàn Quốc số 1) và Yen Spa Nha Trang (Việt Nam số 1), xác minh lượt đến thật (Verified by KAMF), danh bạ và đăng ký beta. Cài vào màn hình chính (PWA).'
+      title: 'Nhà hàng Seoul · quán Hàn Quốc tại Iksan — thực đơn, giờ mở, đặt bàn | KAMF Place',
+      desc: 'Trang của Nhà hàng Seoul ở Sin-dong, Iksan, Hàn Quốc. Ba chỉ nướng 13.000 KRW, jeyuk bokkeum 12.000, kimchi jjigae 10.000; T2–T7 10:30–22:00 (nghỉ 14:00–17:00, món cuối 21:20), Chủ nhật nghỉ; tầng 1 trong nhà, sân thượng tầng 2. AI quản lý quán trả lời về thực đơn, giờ mở, đặt bàn, đường đi và chỗ nhóm bằng năm ngôn ngữ. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
     },
     ja: {
-      title: 'KAMF · AIDODO — 店舗AIディレクトリ & AIマネージャー | kamf.aidodo.kr',
-      desc: 'すでに整った店舗DBにオーナーがワンタップで同意するだけで、ChatGPT・Claude・Pickleなどの外部AIが先に訪ねてきてメニュー・駐車場・予約を尋ねます。同じAIマネージャーが販促物、消費税・所得税・地方税・上下水道料金・移転精算の整理まで担当。韓国1号は全北益山のソウル食堂、ベトナム1号はイエン・スパ ニャチャンの実証デモ、実来店検証（Verified by KAMF）、店舗ディレクトリ、ベータ申し込み。ホーム画面に追加（PWA）対応。'
+      title: 'ソウル食堂 · 益山新洞の韓国食堂 — メニュー・営業時間・予約 | KAMF Place',
+      desc: '全北益山・新洞のソウル食堂の店舗ページです。サムギョプサル13,000ウォン・ジェユクポックム12,000ウォン・キムチチゲ10,000ウォン、月〜土10:30–22:00（休憩14:00–17:00・ラストオーダー21:20）、毎週日曜定休、1階店内・2階屋上テラス。AI店舗マネージャーがメニュー・営業時間・予約・場所・団体席を5言語で案内します。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
     },
     zh: {
-      title: 'KAMF · AIDODO — 店家 AI 目錄 & AI 管理者 | kamf.aidodo.kr',
-      desc: '店家早已在公開的店家資料庫中，老闆一鍵同意後，ChatGPT、Claude、Pickle 等外部 AI 就會主動上門詢問菜單、停車與訂位。同一個 AI 管理者還能處理宣傳物，並整理營業稅、綜合所得稅、地方稅、上下水道費與遷店結算。韓國 1 號為全北益山的首爾食堂、越南 1 號為 Yen Spa 芽莊實證體驗區，真實到店驗證（Verified by KAMF），店家目錄與 Beta 申請支援加到主畫面（PWA）。'
+      title: '首爾食堂 · 益山新洞韓式餐廳 — 菜單、營業時間、訂位 | KAMF Place',
+      desc: '全北益山新洞首爾食堂的店家頁面。五花肉 13,000 韓元、辣炒豬肉 12,000、泡菜鍋 10,000；週一至週六 10:30–22:00（休息 14:00–17:00、最後點餐 21:20），每週日公休；1 樓室內、2 樓戶外露台。AI 店家管理者以五種語言說明菜單、營業時間、訂位、位置與團體座位。店家管理位於老闆登入之後。營運：KRSYS Inc.'
     }
   };
 

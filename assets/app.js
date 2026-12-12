@@ -649,15 +649,18 @@
   const PANC_URL = 'https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
-  const VIEWS = ['ai', 'dir', 'verified', 'about'];
-  const VIEW_HASH = { ai: '#ai', dir: '#directory', verified: '#verified', about: '#about' };
+  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'dir', 'verified', 'about'];
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', dir: '#directory', verified: '#verified', about: '#about' };
   const HASH_VIEW = {
+    '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
+    '#edit': 'edit',
+    '#reviews': 'reviews', '#review': 'reviews',
     '#directory': 'dir', '#dir': 'dir',
     '#verified': 'verified',
     '#about': 'about', '#concept': 'about', '#apply': 'about', '#data': 'about', '#aifirst': 'about'
   };
-  let activeView = 'ai';
+  let activeView = 'owner';
 
   function revealNow(root) {
     if (!root) return;
@@ -666,7 +669,7 @@
 
   function switchView(name, opts) {
     opts = opts || {};
-    if (VIEWS.indexOf(name) < 0) name = 'ai';
+    if (VIEWS.indexOf(name) < 0) name = 'owner';
     activeView = name;
     VIEWS.forEach(function (v) {
       const el = document.getElementById('view-' + v);
@@ -680,6 +683,9 @@
     closeDrawer();
     if (!opts.keepScroll) window.scrollTo(0, 0);
     revealNow(document.getElementById('view-' + name));
+    if (name === 'owner') renderOwnerHome();
+    if (name === 'edit') renderOwnerEdit();
+    if (name === 'reviews') renderOwnerReviews();
     if (opts.scrollTo) {
       const t = document.querySelector(opts.scrollTo.charAt(0) === '#' ? opts.scrollTo : '#' + opts.scrollTo);
       if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -796,6 +802,16 @@
     renderPanel(activePanel);
     renderPreview();
     syncConsentedStates();
+    renderPlace(true);
+    renderPlaceDrawer();
+    if (mode === 'owner') {
+      renderOwnerBanner();
+      if (activeView === 'owner') renderOwnerHome();
+      if (activeView === 'edit') renderOwnerEdit();
+      if (activeView === 'reviews') renderOwnerReviews();
+    }
+    const langSel = $('#plLangSel');
+    if (langSel) langSel.value = l;
   }
 
   /* keep the state text of already-consented directory cards after a language switch */
@@ -1890,6 +1906,8 @@
       const el = e.target.closest('[data-view]');
       if (!el || el.classList.contains('view')) return;
       if (el.tagName === 'A') e.preventDefault();
+      /* 고객 화면에서는 사장님 화면 링크가 로그인 모달로 이어진다 */
+      if (mode === 'guest') { openLogin(); return; }
       const sc = el.dataset.scroll || null;
       switchView(el.dataset.view, sc ? { scrollTo: sc } : undefined);
     });
@@ -2012,6 +2030,1344 @@
     if (activePanel === 'results') renderResults();
   }
 
+  /* ============================================================
+     고객용 플레이스 — 사람 + AI 비서 공용 (기본 첫 화면)
+     사장님 관리 화면은 로그인·체험 모드 뒤(#ownerApp)
+     ============================================================ */
+  const PLACE_DATA = {
+    seoul: {
+      name: ['서울식당', 'Seoul Sikdang', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
+      initial: ['서', 'S', 'S', 'ソ', '首'],
+      kind: ['한식 · 고기', 'Korean · BBQ', 'Hàn Quốc · thịt nướng', '韓国・焼肉', '韓式 · 烤肉'],
+      area: ['전북 익산 신동', 'Sin-dong, Iksan', 'Sin-dong, Iksan', '全北 益山 新洞', '全北 益山 新洞'],
+      tag: [
+        '익산 신동 한식당 · 삼겹살 · 제육볶음 · 김치찌개',
+        'Korean restaurant in Iksan · samgyeopsal, jeyuk bokkeum, kimchi jjigae',
+        'Quán Hàn Quốc ở Iksan · ba chỉ nướng, jeyuk bokkeum, kimchi jjigae',
+        '益山・新洞の韓国食堂 · サムギョプサル・ジェユクポックム・キムチチゲ',
+        '益山新洞韓式餐廳 · 五花肉 · 辣炒豬肉 · 泡菜鍋'
+      ],
+      phone: '0507-1340-2450',
+      addr: [
+        '전북특별자치도 익산시 동서로33길 76 (신동 811-1)',
+        '76 Dongseo-ro 33-gil, Iksan-si, Jeollabuk-do (Sin-dong 811-1)',
+        '76 Dongseo-ro 33-gil, Iksan, Jeollabuk-do (Sin-dong 811-1)',
+        '全北特別自治道 益山市 東西路33ギル 76（新洞 811-1）',
+        '全北特別自治道 益山市 東西路33街 76（新洞 811-1）'
+      ],
+      addrShort: ['익산 신동', 'Sin-dong, Iksan', 'Sin-dong, Iksan', '益山 新洞', '益山 新洞'],
+      map: 'https://maps.google.com/?cid=7983640968865421234',
+      hours: { open: '10:30', close: '22:00', breakStart: '14:00', breakEnd: '17:00', last: '21:20', closedDow: [0] },
+      floors: [
+        { t: ['1층', '1F', 'Tầng 1', '1階', '1 樓'], d: ['실내 홀', 'Indoor hall', 'Sảnh trong nhà', '店内ホール', '室內座位區'] },
+        { t: ['2층', '2F', 'Tầng 2', '2階', '2 樓'], d: ['야외 루프탑', 'Outdoor rooftop', 'Sân thượng ngoài trời', '屋上テラス', '戶外露台'] }
+      ],
+      parking: ['매장 문의 (0507-1340-2450)', 'Ask the store · 0507-1340-2450', 'Hỏi quán · 0507-1340-2450', '店舗へお問い合わせ · 0507-1340-2450', '請洽店家 · 0507-1340-2450'],
+      group: ['단체 8명까지', 'Groups up to 8', 'Nhóm tới 8 người', '団体8名まで', '團體 8 位以內'],
+      menu: [
+        { n: ['삼겹살', 'Samgyeopsal', 'Ba chỉ nướng', 'サムギョプサル', '五花肉'], p: 13000, d: ['돼지고기 구이', 'Grilled pork belly', 'Thịt ba chỉ nướng', '豚バラ焼き', '烤五花肉'] },
+        { n: ['제육볶음', 'Jeyuk bokkeum', 'Jeyuk bokkeum', 'ジェユクポックム', '辣炒豬肉'], p: 12000, d: ['돼지고기 볶음', 'Stir-fried pork', 'Thịt heo xào', '豚肉炒め', '炒豬肉'] },
+        { n: ['김치찌개', 'Kimchi jjigae', 'Kimchi jjigae', 'キムチチゲ', '泡菜鍋'], p: 10000, d: ['김치로 끓인 찌개', 'Kimchi stew', 'Canh kimchi', 'キムチ鍋', '泡菜鍋'] }
+      ],
+      comesWith: ['계란후라이 · 밑반찬 · 김치찌개', 'Fried egg · side dishes · kimchi jjigae', 'Trứng chiên · banchan · kimchi jjigae', '目玉焼き・おかず・キムチチゲ', '荷包蛋 · 小菜 · 泡菜鍋']
+    }
+  };
+
+  const PL_ICON = {
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2z"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l3 1.8"/></svg>',
+    map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4L4 6.2V20l5.5-2.2L15 20l5-2.2V4.6L15 6.8z"/><path d="M9.5 4v13.8M15 6.8V20"/></svg>',
+    qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="3.6" width="6.2" height="6.2" rx="1.4"/><rect x="14.2" y="3.6" width="6.2" height="6.2" rx="1.4"/><rect x="3.6" y="14.2" width="6.2" height="6.2" rx="1.4"/><path d="M14.2 14.2h2.6v2.6h-2.6zM18.4 18.4h2v2h-2zM18.4 14.2h2M14.2 18.4v2"/></svg>',
+    cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 8.6h3l1.4-2.2h6l1.4 2.2h3v9.2H3.6z"/><circle cx="11.6" cy="12.8" r="2.8"/></svg>',
+    ai: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.3 6.2 6.2 2.3-6.2 2.3L12 19.6l-2.3-6.2L3.5 11.1l6.2-2.3z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h5"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V4.2M8.4 7.6L12 4l3.6 3.6"/><path d="M5 13.6v5.8h14v-5.8"/></svg>',
+    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 6.6V5a1.6 1.6 0 0 0-1.6-1.6H5A1.6 1.6 0 0 0 3.4 5v8.4A1.6 1.6 0 0 0 5 15h1.6"/></svg>',
+    people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.4" r="3"/><path d="M3.4 19.4c0-3 2.5-4.8 5.6-4.8s5.6 1.8 5.6 4.8"/><path d="M15.6 5.8a3 3 0 0 1 0 5.6M17.4 14.9c2 .6 3.2 2.1 3.2 4.1"/></svg>',
+    cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>',
+    chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V4.5M4 19.5h16"/><path d="M8 16V11M12 16V7M16 16v-3.4"/></svg>',
+    store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg>',
+    key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.2" cy="15.8" r="3.6"/><path d="M10.8 13.2L19 5M15.6 5h4v4"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
+  };
+
+  const DOW_L = [
+    ['일', '월', '화', '수', '목', '금', '토'],
+    ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
+    ['日', '月', '火', '水', '木', '金', '土'],
+    ['週日', '週一', '週二', '週三', '週四', '週五', '週六']
+  ];
+
+  let plTab = 'home';
+  let plOverride = null;
+  let plChats = { home: [], reserve: [] };
+  let plAiReadTab = 'json';
+  let llmsCache = null;
+  let mode = 'guest';
+  let plRules = [];
+  let rvDemo = { google: false, naver: false };
+  let rvUrls = { google: '', naver: '' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  }
+  function dowName(i) { return T(DOW_L[i]) || ''; }
+  function toMin(s) {
+    const p = String(s || '0:0').split(':');
+    return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+  }
+  function kstNow() {
+    let parts;
+    try {
+      parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    } catch (e) {
+      parts = new Intl.DateTimeFormat('en-GB', { weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+    }
+    const get = (t) => { const p = parts.filter((x) => x.type === t)[0]; return p ? p.value : ''; };
+    const map = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const dow = map[get('weekday')];
+    const h = (parseInt(get('hour'), 10) || 0) % 24;
+    const m = parseInt(get('minute'), 10) || 0;
+    return { dow: typeof dow === 'number' ? dow : 0, h: h, m: m, min: h * 60 + m, hhmm: (h < 10 ? '0' + h : h) + ':' + (m < 10 ? '0' + m : m) };
+  }
+
+  function plData() {
+    const b = PLACE_DATA.seoul;
+    const o = plOverride || {};
+    const hours = Object.assign({}, b.hours, o.hours || {});
+    if (o.closedDow !== undefined) hours.closedDow = o.closedDow;
+    const addrText = o.addrText ? [o.addrText, o.addrText, o.addrText, o.addrText, o.addrText] : b.addr;
+    const phone = o.phone || b.phone;
+    return Object.assign({}, b, {
+      phone: phone,
+      phoneHref: 'tel:' + phone.replace(/[^0-9+]/g, ''),
+      addr: addrText,
+      hours: hours,
+      menu: b.menu.map(function (m, i) {
+        return Object.assign({}, m, { p: (o.prices && o.prices[i] != null) ? o.prices[i] : m.p });
+      })
+    });
+  }
+
+  function closedDaysText() {
+    const dows = (plData().hours.closedDow || []).slice();
+    if (!dows.length) return L5('휴무일 없음', 'no closing day', 'không có ngày nghỉ', '定休日なし', '無公休');
+    if (dows.length === 1 && dows[0] === 0) return L5('일요일', 'Sundays', 'Chủ nhật', '日曜日', '週日');
+    return dows.map(function (d) { return dowName(d); }).join('·');
+  }
+  function openDaysText() {
+    const dows = plData().hours.closedDow || [];
+    return dows.length === 1 && dows[0] === 0
+      ? L5('월~토', 'Mon–Sat', 'T2–T7', '月〜土', '週一至週六')
+      : L5('매일', 'daily', 'hằng ngày', '毎日', '每日');
+  }
+  function hoursLine() {
+    const h = plData().hours;
+    return openDaysText() + ' ' + h.open + '–' + h.close;
+  }
+  function priceText(n) {
+    const s = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return lang === 'ko' ? s + '원' : lang === 'ja' ? s + 'ウォン' : lang === 'zh' ? s + ' 韓元' : lang === 'vi' ? s + ' KRW' : 'KRW ' + s;
+  }
+
+  function plState() {
+    const d = plData();
+    const h = d.hours;
+    const n = kstNow();
+    const o = toMin(h.open), c = toMin(h.close), bs = toMin(h.breakStart), be = toMin(h.breakEnd);
+    const closed = (h.closedDow || []).indexOf(n.dow) >= 0;
+    if (closed) {
+      return {
+        kind: 'closed', tone: 'off', now: n,
+        label: L5('오늘 휴무', 'Closed today', 'Hôm nay nghỉ', '本日定休', '今日公休'),
+        detail: L5('정기휴무입니다 · 다음 영업일 ' + h.open + ' 오픈', 'Weekly closing day · opens ' + h.open + ' on the next business day', 'Nghỉ định kỳ · mở cửa ' + h.open + ' ngày làm việc kế tiếp', '定休日です · 次の営業日 ' + h.open + ' 開店', '固定公休 · 下一個營業日 ' + h.open + ' 開始')
+      };
+    }
+    if (n.min < o) {
+      return {
+        kind: 'before', tone: 'soon', now: n,
+        label: L5('영업 전', 'Opens later', 'Chưa mở cửa', '営業前', '尚未營業'),
+        detail: L5('오늘 ' + h.open + '에 엽니다', 'Opens today at ' + h.open, 'Hôm nay mở lúc ' + h.open, '本日 ' + h.open + ' 開店', '今日 ' + h.open + ' 開始營業')
+      };
+    }
+    if (n.min >= bs && n.min < be) {
+      return {
+        kind: 'break', tone: 'soon', now: n,
+        label: L5('브레이크타임', 'On break', 'Đang nghỉ', '休憩中', '休息時間'),
+        detail: L5('브레이크타임입니다 · ' + h.breakEnd + '에 다시 엽니다', 'Break time · reopens at ' + h.breakEnd, 'Đang nghỉ · mở lại lúc ' + h.breakEnd, '休憩時間です · ' + h.breakEnd + ' に再開', '休息時間 · ' + h.breakEnd + ' 重新開始')
+      };
+    }
+    if (n.min >= c) {
+      return {
+        kind: 'after', tone: 'off', now: n,
+        label: L5('영업 종료', 'Closed now', 'Đã đóng cửa', '営業終了', '已打烊'),
+        detail: L5('오늘 영업이 끝났습니다 · 다음 영업일 ' + h.open + ' 오픈', 'Closed for today · opens ' + h.open + ' on the next business day', 'Hôm nay đã hết giờ · mở cửa ' + h.open + ' ngày làm việc kế tiếp', '本日の営業は終了しました · 次の営業日 ' + h.open + ' 開店', '今日營業結束 · 下一個營業日 ' + h.open + ' 開始')
+      };
+    }
+    return {
+      kind: 'open', tone: 'on', now: n,
+      label: L5('영업 중', 'Open now', 'Đang mở cửa', '営業中', '營業中'),
+      detail: L5('지금 영업 중 · ' + h.close + '까지 · 라스트오더 ' + h.last, 'Open now · until ' + h.close + ' · last order ' + h.last, 'Đang mở · đến ' + h.close + ' · nhận món cuối ' + h.last, '営業中 · ' + h.close + ' まで · ラストオーダー ' + h.last, '營業中 · 至 ' + h.close + ' · 最後點餐 ' + h.last)
+    };
+  }
+
+  /* ---------------- 고객용 페이지 렌더 ---------------- */
+  const PL_TAB_KEYS = ['home', 'menu', 'reserve', 'info'];
+  function plTabLabel(k) {
+    return {
+      home: L5('홈', 'Home', 'Trang chủ', 'ホーム', '首頁'),
+      menu: L5('메뉴', 'Menu', 'Thực đơn', 'メニュー', '菜單'),
+      reserve: L5('예약·문의', 'Bookings', 'Đặt bàn · hỏi', '予約・問い合わせ', '訂位 · 詢問'),
+      info: L5('정보', 'Info', 'Thông tin', '情報', '資訊')
+    }[k] || k;
+  }
+
+  function plHero(d, st) {
+    return '' +
+      '<section class="pl-hero">' +
+        '<div class="pl-hero-in">' +
+          '<p class="pl-kicker">' +
+            '<span>' + L5('KAMF Place · 실증 1호 매장', 'KAMF Place · Pilot store #1', 'KAMF Place · Quán thí điểm số 1', 'KAMF Place · 実証1号店', 'KAMF Place · 實證 1 號店') + '</span>' +
+            '<span class="pl-dot" aria-hidden="true"></span>' +
+            '<span>' + T(d.kind) + ' · ' + T(d.area) + '</span>' +
+            '<button type="button" class="pl-badge-ai" data-aropen>' + PL_ICON.ai + L5('사람 + AI 비서 공용', 'For people + AI assistants', 'Cho người và trợ lý AI', '人とAI秘書の共用', '人與 AI 助理共用') + '</button>' +
+          '</p>' +
+          '<h1 class="pl-h1">' + T(d.name) + '</h1>' +
+          '<p class="pl-tag">' + T(d.tag) + '</p>' +
+          '<div class="pl-statusrow">' +
+            '<span class="pl-stat ' + st.tone + '" data-pl-stat><i aria-hidden="true"></i>' + st.label + '</span>' +
+            '<span class="pl-stat-detail" data-pl-statdetail>' + st.detail + '</span>' +
+          '</div>' +
+          '<div class="pl-facts">' +
+            '<span>' + PL_ICON.pin + esc(T(d.addrShort)) + '</span>' +
+            '<span>' + PL_ICON.phone + esc(d.phone) + '</span>' +
+            '<span>' + PL_ICON.clock + hoursLine() + '</span>' +
+          '</div>' +
+          '<div class="pl-quick">' +
+            '<a class="pl-q call" href="' + d.phoneHref + '">' + PL_ICON.phone + '<span>' + L5('전화하기', 'Call', 'Gọi điện', '電話する', '打電話') + '</span><em>' + esc(d.phone) + '</em></a>' +
+            '<a class="pl-q" href="' + d.map + '" target="_blank" rel="noopener">' + PL_ICON.map + '<span>' + L5('지도·길찾기', 'Directions', 'Chỉ đường', '地図・経路', '地圖 · 路線') + '</span><em>Google Maps</em></a>' +
+            '<button type="button" class="pl-q" data-share>' + PL_ICON.qr + '<span>' + L5('QR·공유', 'QR · Share', 'QR · Chia sẻ', 'QR・共有', 'QR · 分享') + '</span><em>' + L5('링크·QR', 'link and QR', 'liên kết · QR', 'リンク・QR', '連結 · QR') + '</em></button>' +
+          '</div>' +
+          '<div class="pl-shared">' +
+            '<span class="pl-shared-ic">' + PL_ICON.people + '</span>' +
+            '<p>' + L5('<b>사람에게는</b> 이 플레이스 페이지로, <b>손님의 AI 비서에게는</b> 같은 매장 정보를 JSON-LD · llms.txt로 읽히게 합니다.', '<b>People</b> read this place page; <b>your guests’ AI assistants</b> read the same store facts through JSON-LD and llms.txt.', '<b>Người</b> đọc trang này; <b>trợ lý AI của khách</b> đọc cùng thông tin qua JSON-LD và llms.txt.', '<b>人には</b>このプレイスページ、<b>お客様のAI秘書には</b>同じ店舗情報をJSON-LD・llms.txtで読ませます。', '<b>人</b>看這個頁面，<b>客人的 AI 助理</b>則透過 JSON-LD 與 llms.txt 讀取同一份店家資訊。') + '</p>' +
+            '<button type="button" class="pl-shared-btn" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button>' +
+          '</div>' +
+        '</div>' +
+        plGallery() +
+      '</section>';
+  }
+
+  function plGallery() {
+    const items = [
+      L5('외관', 'Storefront', 'Mặt tiền', '外観', '外觀'),
+      L5('1층 실내 홀', 'Indoor hall 1F', 'Sảnh tầng 1', '1階店内ホール', '1 樓室內座位'),
+      L5('2층 야외 루프탑', 'Rooftop 2F', 'Sân thượng tầng 2', '2階屋上テラス', '2 樓戶外露台')
+    ];
+    return '<div class="pl-gallery">' + items.map(function (t) {
+      return '<div class="pl-ph">' + PL_ICON.cam + '<b>' + t + '</b><em>' + L5('사진 준비 중', 'photo coming', 'đang chuẩn bị ảnh', '写真準備中', '照片準備中') + '</em></div>';
+    }).join('') + '</div>' +
+      '<p class="pl-galnote">' + L5('사장님이 실제 매장 사진을 등록하면 이 자리에 표시됩니다. 지금은 예시 이미지 대신 빈 자리로 둡니다.', 'Real photos appear here once the owner adds them. Until then these stay empty rather than using sample images.', 'Ảnh thật sẽ hiện ở đây khi chủ quán tải lên. Hiện tại để trống thay vì dùng ảnh mẫu.', 'オーナーが実際の写真を登録するとここに表示されます。現在はサンプル画像を使わず空欄にしています。', '老闆上傳實際照片後會顯示在這裡。目前先留白，不使用範例圖片。') + '</p>';
+  }
+
+  function plTabs() {
+    return '<nav class="pl-tabs" aria-label="' + L5('매장 페이지 탭', 'Store page tabs', 'Tab trang quán', '店舗ページタブ', '店家頁面分頁') + '">' +
+      PL_TAB_KEYS.map(function (k) {
+        const on = k === plTab;
+        return '<button type="button" class="pl-tab' + (on ? ' is-on' : '') + '" data-ptab="' + k + '"' + (on ? ' aria-current="page"' : '') + '>' + plTabLabel(k) + '</button>';
+      }).join('') + '</nav>';
+  }
+
+  function plKvRow(k, v) {
+    return '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>';
+  }
+
+  function plCardHours(d, st) {
+    const h = d.hours;
+    return '<div class="pl-card">' +
+      '<h3>' + PL_ICON.clock + L5('영업시간', 'Opening hours', 'Giờ mở cửa', '営業時間', '營業時間') + '</h3>' +
+      '<div class="pl-statusrow" style="margin-top:10px"><span class="pl-stat ' + st.tone + '" data-pl-stat><i aria-hidden="true"></i>' + st.label + '</span><span class="pl-stat-detail" data-pl-statdetail>' + st.detail + '</span></div>' +
+      '<dl class="pl-kv">' +
+        plKvRow(L5('영업', 'Hours', 'Giờ mở', '営業', '營業'), openDaysText() + ' ' + h.open + '–' + h.close) +
+        plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), h.breakStart + '–' + h.breakEnd) +
+        plKvRow(L5('라스트오더', 'Last order', 'Món cuối', 'ラストオーダー', '最後點餐'), h.last) +
+        plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()) +
+      '</dl>' +
+      '<p class="pl-note" data-pl-clocknote>' + L5('한국 시간(KST) 기준으로 지금 상태를 계산합니다.', 'Status is calculated in Korea time (KST).', 'Trạng thái tính theo giờ Hàn Quốc (KST).', '韓国時間（KST）で現在の状態を計算します。', '依韓國時間（KST）計算目前狀態。') + ' ' + L5('지금 ', 'Now ', 'Bây giờ ', '現在 ', '現在 ') + st.now.hhmm + '</p>' +
+      '</div>';
+  }
+
+  function plCardStore(d) {
+    return '<div class="pl-card">' +
+      '<h3>' + PL_ICON.store + L5('매장 정보', 'Store details', 'Thông tin quán', '店舗情報', '店家資訊') + '</h3>' +
+      '<dl class="pl-kv">' +
+        plKvRow(L5('주소', 'Address', 'Địa chỉ', '住所', '地址'), esc(T(d.addr))) +
+        plKvRow(L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), '<a href="' + d.phoneHref + '">' + esc(d.phone) + '</a>') +
+        plKvRow(L5('예약', 'Bookings', 'Đặt bàn', '予約', '訂位'), L5('전화 예약', 'By phone', 'Qua điện thoại', '電話予約', '電話訂位') + ' · ' + esc(d.phone)) +
+        plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), T(d.floors[0].t) + ' ' + T(d.floors[0].d) + ' · ' + T(d.floors[1].t) + ' ' + T(d.floors[1].d)) +
+        plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)) +
+        plKvRow(L5('주차', 'Parking', 'Đỗ xe', '駐車場', '停車'), esc(T(d.parking))) +
+      '</dl>' +
+      '<div class="pl-actions">' +
+        '<a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화하기', 'Call', 'Gọi điện', '電話する', '打電話') + '</a>' +
+        '<a class="pl-btn" href="' + d.map + '" target="_blank" rel="noopener">' + PL_ICON.map + L5('지도에서 보기', 'Open in Maps', 'Mở bản đồ', '地図で見る', '在地圖開啟') + '</a>' +
+      '</div>' +
+      '</div>';
+  }
+
+  function plDuo() {
+    return '<div class="pl-duo">' +
+      '<div class="pl-duo-col">' +
+        '<p class="pl-duo-h">' + PL_ICON.people + L5('사람이 보는 것', 'What people see', 'Người xem gì', '人が見るもの', '人看到的') + '</p>' +
+        '<b>' + L5('네이버·구글 플레이스처럼 읽히는 매장 페이지', 'A store page as readable as Naver or Google Place', 'Trang quán dễ đọc như Naver hay Google Place', 'ネイバー・グーグルプレイスのように読める店舗ページ', '像 Naver、Google 店家頁一樣好讀') + '</b>' +
+        '<ul>' +
+          '<li>' + L5('홈 · 메뉴 · 예약·문의 · 정보 4개 탭', 'Four tabs: home, menu, bookings, info', 'Bốn tab: trang chủ, thực đơn, đặt bàn, thông tin', 'ホーム・メニュー・予約・情報の4タブ', '首頁、菜單、訂位、資訊四個分頁') + '</li>' +
+          '<li>' + L5('현재 영업 상태를 실시간 계산해 표시', 'Live opening status, calculated now', 'Trạng thái mở cửa tính theo thời gian thực', '現在の営業状態をリアルタイム表示', '即時計算並顯示營業狀態') + '</li>' +
+          '<li>' + L5('전화 · 지도 · QR 공유', 'Call, map and QR share', 'Gọi, bản đồ, chia sẻ QR', '電話・地図・QR共有', '電話、地圖、QR 分享') + '</li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="pl-duo-col ai">' +
+        '<p class="pl-duo-h">' + PL_ICON.ai + L5('AI 비서가 읽는 것', 'What AI assistants read', 'Trợ lý AI đọc gì', 'AI秘書が読むもの', 'AI 助理讀到的') + '</p>' +
+        '<b>' + L5('같은 매장 정보를 구조화된 형태로', 'The same store facts, in a machine-readable form', 'Cùng thông tin, ở dạng máy đọc được', '同じ店舗情報を構造化した形で', '同一份店家資訊，結構化呈現') + '</b>' +
+        '<ul>' +
+          '<li>' + L5('JSON-LD(Schema.org Restaurant) — 이름·주소·전화·영업시간·메뉴 가격', 'JSON-LD (Schema.org Restaurant) — name, address, phone, hours, menu prices', 'JSON-LD (Schema.org Restaurant) — tên, địa chỉ, điện thoại, giờ, giá', 'JSON-LD（Schema.org Restaurant）— 名称・住所・電話・営業時間・メニュー価格', 'JSON-LD（Schema.org Restaurant）— 名稱、地址、電話、營業時間、菜單價格') + '</li>' +
+          '<li>' + L5('llms.txt — AI가 인용할 수 있는 매장 요약', 'llms.txt — a store summary AI can cite', 'llms.txt — bản tóm tắt để AI trích dẫn', 'llms.txt — AIが引用できる店舗要約', 'llms.txt — 可供 AI 引用的店家摘要') + '</li>' +
+          '<li>' + L5('AI 매장 매니저 — 영업시간 확인·메뉴 추천·예약 문의 응답', 'AI store manager — checks hours, suggests menu, takes booking questions', 'AI quản lý quán — kiểm tra giờ, gợi ý món, nhận câu hỏi đặt bàn', 'AI店舗マネージャー — 営業時間の確認・メニュー提案・予約の問い合わせ対応', 'AI 店家管理者 — 查營業時間、推薦菜單、回應訂位詢問') + '</li>' +
+        '</ul>' +
+        '<div class="pl-actions"><button type="button" class="pl-btn" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function plChatHTML(kind, chips) {
+    return '<div class="pl-chat">' +
+      '<div class="pl-chat-h">' +
+        '<span class="av">' + PL_ICON.ai + '</span>' +
+        '<span class="pl-chat-t"><b>' + L5('AI 매장 매니저', 'AI store manager', 'AI quản lý quán', 'AI店舗マネージャー', 'AI 店家管理者') + '</b><em>' + L5('매장 확인 정보로만 답합니다', 'Answers only from store-confirmed details', 'Chỉ trả lời từ thông tin quán đã xác nhận', '店舗確認済みの情報だけを答えます', '僅依店家確認過的資訊回答') + '</em></span>' +
+        '<span class="pl-live">' + L5('KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH') + '</span>' +
+      '</div>' +
+      '<div class="pl-log" data-pl-log="' + kind + '" role="log" aria-live="polite"></div>' +
+      '<div class="pl-chips">' + chips.map(function (c) {
+        return '<button type="button" class="pl-chip" data-plchip="' + c[0] + '" data-plkind="' + kind + '">' + c[1] + '</button>';
+      }).join('') + '</div>' +
+      '<form class="pl-form" data-plchat="' + kind + '" autocomplete="off">' +
+        '<input type="text" name="q" placeholder="' + L5('예: 오늘 몇 시까지 해요?', 'e.g. How late are you open today?', 'Ví dụ: Hôm nay mở đến mấy giờ?', '例：今日は何時までですか？', '例：今天營業到幾點？') + '" aria-label="' + L5('질문 입력', 'Type a question', 'Nhập câu hỏi', '質問を入力', '輸入問題') + '">' +
+        '<button class="pl-send" type="submit" aria-label="' + L5('보내기', 'Send', 'Gửi', '送信', '送出') + '">' + PL_ICON.send + '</button>' +
+      '</form>' +
+    '</div>';
+  }
+
+  function plChipsHome() {
+    return [
+      ['hours', L5('지금 영업해요?', 'Are you open now?', 'Bây giờ có mở không?', '今営業していますか？', '現在有營業嗎？')],
+      ['menu', L5('메뉴·가격 알려줘', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格')],
+      ['reserve', L5('6명 예약 돼요?', 'Table for six?', 'Đặt bàn 6 người?', '6名で予約できますか？', '6 位可以訂位嗎？')],
+      ['location', L5('위치·주차', 'Location and parking', 'Vị trí và đỗ xe', '場所・駐車場', '位置與停車')],
+      ['seating', L5('루프탑 자리', 'Rooftop seats', 'Chỗ sân thượng', '屋上テラス席', '露台座位')]
+    ];
+  }
+  function plChipsReserve() {
+    return [
+      ['reserve', L5('6명 저녁 예약', 'Dinner for six', 'Bữa tối 6 người', '夜6名の予約', '6 位晚餐訂位')],
+      ['reserve', L5('단체 되나요?', 'Group booking?', 'Đặt nhóm được không?', '団体は可能ですか？', '可以訂團體嗎？')],
+      ['hours', L5('브레이크타임 언제?', 'When is the break?', 'Nghỉ lúc nào?', '休憩はいつ？', '休息時間是何時？')],
+      ['hours', L5('일요일 문 닫아요?', 'Closed on Sunday?', 'Chủ nhật có nghỉ?', '日曜は休み？', '週日公休嗎？')]
+    ];
+  }
+
+  function plPanelHome(d, st) {
+    return '<div class="pl-panel">' +
+      '<div class="pl-grid">' + plCardHours(d, st) + plCardStore(d) + '</div>' +
+      '<div class="pl-sec" style="margin-top:16px">' + plDuo() + '</div>' +
+      '<section class="pl-sec" style="margin-top:18px">' +
+        '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 바로 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '直接問 AI 店家管理者') + '</h2><p>' + L5('5개국어', '5 languages', '5 ngôn ngữ', '5言語', '5 種語言') + '</p></div>' +
+        '<p class="pl-sec-lead">' + L5('메뉴·영업시간·예약·위치·단체석을 바로 답합니다. 손님의 AI 비서도 같은 매장 정보를 읽습니다.', 'Answers on the menu, hours, bookings, directions and group seating. Guests’ AI assistants read the same store facts.', 'Trả lời về thực đơn, giờ mở, đặt bàn, đường đi và chỗ nhóm. Trợ lý AI của khách cũng đọc cùng thông tin.', 'メニュー・営業時間・予約・場所・団体席にすぐ答えます。お客様のAI秘書も同じ店舗情報を読みます。', '可回答菜單、營業時間、訂位、位置與團體座位。客人的 AI 助理也讀取同一份資訊。') + '</p>' +
+        plChatHTML('home', plChipsHome()) +
+      '</section>' +
+    '</div>';
+  }
+
+  function plPanelMenu(d) {
+    return '<div class="pl-panel">' +
+      '<div class="pl-grid">' +
+        '<div class="pl-card">' +
+          '<h3>' + PL_ICON.store + L5('메뉴와 가격', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格') + '</h3>' +
+          '<div class="pl-menu-list">' + d.menu.map(function (m) {
+            return '<div class="pl-mi"><div class="pl-mi-b"><b>' + T(m.n) + '</b><span>' + T(m.d) + '</span></div><span class="pl-mi-p">' + priceText(m.p) + '</span></div>';
+          }).join('') + '</div>' +
+          '<p class="pl-note">' + L5('가격은 매장에서 확인한 값입니다(2026-12 기준). 여기에 없는 메뉴는 매장 확인 후 추가합니다.', 'Prices are as confirmed by the store (as of Dec 2026). Other dishes are added once the store confirms them.', 'Giá theo xác nhận của quán (12/2026). Món khác sẽ thêm sau khi quán xác nhận.', '価格は店舗確認済みの値です（2026年12月時点）。未掲載のメニューは確認後に追加します。', '價格為店家確認值（2026 年 12 月）。其他菜色待店家確認後補上。') + '</p>' +
+        '</div>' +
+        '<div class="pl-card">' +
+          '<h3>' + PL_ICON.doc + L5('기본 구성·이용 안내', 'What comes with it', 'Kèm theo và lưu ý', '基本構成・ご案内', '基本附餐與說明') + '</h3>' +
+          '<dl class="pl-kv">' +
+            plKvRow(L5('기본 구성', 'Comes with', 'Kèm theo', '基本構成', '基本附餐'), esc(T(d.comesWith))) +
+            plKvRow(L5('영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'), hoursLine()) +
+            plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), d.hours.breakStart + '–' + d.hours.breakEnd) +
+            plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()) +
+            plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)) +
+          '</dl>' +
+          '<div class="pl-actions">' +
+            '<a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화하기', 'Call', 'Gọi điện', '電話する', '打電話') + '</a>' +
+            '<button type="button" class="pl-btn" data-share>' + PL_ICON.share + L5('공유', 'Share', 'Chia sẻ', '共有', '分享') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="pl-footnote">' + L5('이 메뉴와 가격은 페이지 안의 JSON-LD(hasMenu)에도 같은 값으로 들어 있어, AI 비서가 메뉴를 물어볼 때 같은 숫자로 답합니다.', 'These menu items and prices are also in the page’s JSON-LD (hasMenu), so an AI assistant answers with the same figures.', 'Thực đơn và giá này cũng nằm trong JSON-LD (hasMenu) của trang, nên trợ lý AI trả lời cùng con số.', 'このメニューと価格はページ内のJSON-LD（hasMenu）にも同じ値で入っており、AI秘書も同じ数字で答えます。', '這些菜單與價格也以相同數值寫在頁面的 JSON-LD（hasMenu）中，AI 助理會用同樣的數字回答。') + '</p>' +
+    '</div>';
+  }
+
+  function plPanelReserve(d) {
+    const n = kstNow();
+    const today = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const times = ['11:00', '12:00', '13:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+    return '<div class="pl-panel">' +
+      '<div class="pl-grid">' +
+        '<div class="pl-card">' +
+          '<h3>' + PL_ICON.cal + L5('예약 안내', 'Booking guide', 'Hướng dẫn đặt bàn', '予約のご案内', '訂位說明') + '</h3>' +
+          '<dl class="pl-kv">' +
+            plKvRow(L5('예약 방법', 'How to book', 'Cách đặt', '予約方法', '訂位方式'), '<a href="' + d.phoneHref + '">' + L5('전화 ', 'Phone ', 'Điện thoại ', '電話 ', '電話 ') + esc(d.phone) + '</a>') +
+            plKvRow(L5('영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'), openDaysText() + ' ' + d.hours.open + '–' + d.hours.close) +
+            plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), d.hours.breakStart + '–' + d.hours.breakEnd) +
+            plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()) +
+            plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)) +
+            plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), T(d.floors[0].t) + ' ' + T(d.floors[0].d) + ' · ' + T(d.floors[1].t) + ' ' + T(d.floors[1].d)) +
+          '</dl>' +
+          '<div class="pl-actions"><a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a></div>' +
+          '<p class="pl-note">' + L5('예약은 매장에서 전화로 받습니다. 아래에서 인원·날짜·시간을 정하면 문의 내용을 정리해 드립니다.', 'The store takes bookings by phone. Set party, date and time below and we will put the request together for you.', 'Quán nhận đặt bàn qua điện thoại. Chọn số người, ngày, giờ bên dưới để chúng tôi soạn nội dung hỏi.', '予約は店舗が電話で承ります。下で人数・日付・時間を選ぶと問い合わせ内容をまとめます。', '訂位由店家以電話受理。在下方選人數、日期、時間，我們會整理好詢問內容。') + '</p>' +
+        '</div>' +
+        '<div class="pl-card">' +
+          '<h3>' + PL_ICON.send + L5('예약 문의 정리 (화면 예시)', 'Put a request together (sample)', 'Soạn nội dung hỏi (mẫu)', '予約問い合わせの整理（画面例）', '整理訂位詢問（畫面範例）') + '</h3>' +
+          '<p class="pl-sub">' + L5('입력한 내용은 전송·저장되지 않습니다. 정리된 문구를 복사해 전화로 말씀하시면 됩니다.', 'Nothing is sent or stored. Copy the summary and use it on the phone.', 'Không gửi hay lưu gì. Sao chép nội dung rồi dùng khi gọi điện.', '入力内容は送信・保存されません。まとめた文面をコピーして電話でお伝えください。', '輸入內容不會傳送或儲存。複製整理好的內容，打電話時使用即可。') + '</p>' +
+          '<form id="plReqForm" class="pl-reqform" autocomplete="off">' +
+            '<label class="pl-field">' + L5('인원', 'Party', 'Số người', '人数', '人數') +
+              '<select name="people">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (p) { return '<option value="' + p + '"' + (p === 6 ? ' selected' : '') + '>' + p + L5('명', '', ' người', '名', ' 位') + '</option>'; }).join('') + '<option value="9">9+</option></select>' +
+            '</label>' +
+            '<label class="pl-field">' + L5('날짜', 'Date', 'Ngày', '日付', '日期') +
+              '<input type="date" name="date" value="' + today + '" min="' + today + '">' +
+            '</label>' +
+            '<label class="pl-field">' + L5('시간', 'Time', 'Giờ', '時間', '時間') +
+              '<select name="time">' + times.map(function (t) { return '<option value="' + t + '"' + (t === '19:00' ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+            '</label>' +
+            '<label class="pl-field wide">' + L5('요청 (선택)', 'Request (optional)', 'Yêu cầu (tuỳ chọn)', 'ご希望（任意）', '需求（選填）') +
+              '<textarea name="memo" maxlength="200" placeholder="' + L5('예: 2층 루프탑 자리, 아이 2명', 'e.g. rooftop table, two children', 'Ví dụ: bàn sân thượng, 2 trẻ em', '例：屋上テラス席、子ども2名', '例：露台座位、2 位小孩') + '"></textarea>' +
+            '</label>' +
+            '<div class="pl-field wide" style="flex-direction:row;gap:8px">' +
+              '<button class="pl-btn p" type="submit">' + L5('문의 내용 정리', 'Put it together', 'Soạn nội dung', '内容をまとめる', '整理內容') + '</button>' +
+              '<button class="pl-btn" type="button" data-aropen>' + PL_ICON.ai + L5('AI에게 묻기', 'Ask the AI', 'Hỏi AI', 'AIに聞く', '問 AI') + '</button>' +
+            '</div>' +
+          '</form>' +
+          '<div id="plReqOut"></div>' +
+        '</div>' +
+      '</div>' +
+      '<section class="pl-sec" style="margin-top:16px">' +
+        '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '問 AI 店家管理者') + '</h2><p>' + (n.hhmm) + ' KST</p></div>' +
+        plChatHTML('reserve', plChipsReserve()) +
+      '</section>' +
+    '</div>';
+  }
+
+  function plPanelInfo(d, st) {
+    const h = d.hours;
+    const dows = [1, 2, 3, 4, 5, 6, 0];
+    const rows = dows.map(function (dw) {
+      const closed = (h.closedDow || []).indexOf(dw) >= 0;
+      const today = kstNow().dow === dw;
+      return '<tr><th>' + dowName(dw) + '</th><td class="' + (today ? 'now' : '') + '">' + (closed ? L5('휴무', 'Closed', 'Nghỉ', '休み', '公休') : h.open + '–' + h.close + (dw === 0 && closed ? '' : ' · ' + L5('브레이크 ', 'break ', 'nghỉ ', '休憩 ', '休息 ') + h.breakStart + '–' + h.breakEnd)) + (today ? ' · ' + L5('오늘', 'today', 'hôm nay', '本日', '今天') : '') + '</td></tr>';
+    }).join('');
+    return '<div class="pl-panel">' +
+      '<div class="pl-grid">' +
+        '<div class="pl-card">' +
+          '<h3>' + PL_ICON.pin + L5('주소·연락처', 'Address and contact', 'Địa chỉ và liên hệ', '住所・連絡先', '地址與聯絡') + '</h3>' +
+          '<dl class="pl-kv">' +
+            plKvRow(L5('주소', 'Address', 'Địa chỉ', '住所', '地址'), esc(T(d.addr))) +
+            plKvRow(L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), '<a href="' + d.phoneHref + '">' + esc(d.phone) + '</a>') +
+            plKvRow(L5('주차', 'Parking', 'Đỗ xe', '駐車場', '停車'), esc(T(d.parking))) +
+          '</dl>' +
+          '<div class="pl-actions">' +
+            '<button type="button" class="pl-btn" data-copyaddr>' + PL_ICON.copy + L5('주소 복사', 'Copy address', 'Sao chép địa chỉ', '住所をコピー', '複製地址') + '</button>' +
+            '<a class="pl-btn" href="' + d.map + '" target="_blank" rel="noopener">' + PL_ICON.map + 'Google Maps</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="pl-card">' +
+          '<h3>' + PL_ICON.clock + L5('요일별 영업시간', 'Hours by day', 'Giờ theo ngày', '曜日別営業時間', '每日營業時間') + '</h3>' +
+          '<table class="pl-hours"><tbody>' + rows + '</tbody></table>' +
+          '<p class="pl-note">' + L5('라스트오더 ', 'Last order ', 'Món cuối ', 'ラストオーダー ', '最後點餐 ') + h.last + ' · ' + L5('한국 시간(KST) 기준', 'Korea time (KST)', 'giờ Hàn Quốc (KST)', '韓国時間（KST）基準', '韓國時間（KST）') + '</p>' +
+        '</div>' +
+        '<div class="pl-card">' +
+          '<h3>' + PL_ICON.store + L5('층별 안내', 'Floors', 'Các tầng', 'フロア案内', '樓層說明') + '</h3>' +
+          '<div class="pl-floors">' + d.floors.map(function (f) {
+            return '<div class="pl-floor"><b>' + T(f.t) + '</b><span>' + T(f.d) + '</span></div>';
+          }).join('') + '</div>' +
+          '<p class="pl-note">' + L5('루프탑 자리는 예약할 때 함께 요청하실 수 있습니다.', 'Rooftop seats can be requested when you book.', 'Có thể yêu cầu chỗ sân thượng khi đặt bàn.', '屋上テラス席は予約時にご希望ください。', '露台座位可在訂位時一併提出。') + '</p>' +
+        '</div>' +
+        '<div class="pl-card ai">' +
+          '<h3>' + PL_ICON.ai + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</h3>' +
+          '<p class="pl-sub">' + L5('이 페이지의 매장 정보는 JSON-LD와 llms.txt로도 공개되어, 손님의 AI 비서가 같은 값을 읽습니다.', 'The store facts on this page are also published as JSON-LD and llms.txt, so guests’ AI assistants read the same values.', 'Thông tin trên trang cũng được công bố qua JSON-LD và llms.txt để trợ lý AI của khách đọc cùng giá trị.', 'このページの店舗情報はJSON-LDとllms.txtでも公開され、お客様のAI秘書が同じ値を読みます。', '本頁的店家資訊也以 JSON-LD 與 llms.txt 公開，客人的 AI 助理會讀到相同內容。') + '</p>' +
+          '<div class="pl-actions"><button type="button" class="pl-btn p" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button></div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="pl-footnote">' + L5('주소·전화·영업시간·메뉴는 매장에서 확인한 정보입니다. 예약·검증 기록 같은 화면 예시와 구분해 두었습니다.', 'Address, phone, hours and menu are confirmed by the store. Screen examples such as bookings or verification records are kept separate.', 'Địa chỉ, điện thoại, giờ và thực đơn do quán xác nhận. Các ví dụ trên màn hình như đặt bàn hay bản ghi xác minh được tách riêng.', '住所・電話・営業時間・メニューは店舗確認済みの情報です。予約や検証記録などの画面例とは区別しています。', '地址、電話、營業時間與菜單為店家確認的資訊，與訂位、驗證紀錄等畫面範例分開標示。') + '</p>' +
+    '</div>';
+  }
+
+  function renderPlace(keepScroll) {
+    const host = document.querySelector('#place');
+    if (!host) return;
+    const d = plData();
+    const st = plState();
+    const panel = plTab === 'menu' ? plPanelMenu(d) : plTab === 'reserve' ? plPanelReserve(d) : plTab === 'info' ? plPanelInfo(d, st) : plPanelHome(d, st);
+    host.innerHTML = plHero(d, st) + plTabs() + panel;
+    renderPlChats();
+    /* 헤더의 매장명·로그인 라벨 */
+    document.querySelectorAll('[data-pl="name"]').forEach(function (el) { el.textContent = T(d.name); });
+    document.querySelectorAll('[data-pl="initial"]').forEach(function (el) { el.textContent = T(d.initial); });
+    document.querySelectorAll('[data-pl="login"]').forEach(function (el) { el.textContent = L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入'); });
+    document.querySelectorAll('[data-pl="loginShort"]').forEach(function (el) { el.textContent = L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入'); });
+    const brand = document.querySelector('#plBrand');
+    if (brand) brand.setAttribute('aria-label', T(d.name) + ' · KAMF Place');
+    if (!keepScroll) { /* 탭 전환 시에도 스크롤 유지 */ }
+  }
+
+  function refreshPlStatus() {
+    const st = plState();
+    document.querySelectorAll('[data-pl-stat]').forEach(function (el) {
+      el.className = 'pl-stat ' + st.tone;
+      el.innerHTML = '<i aria-hidden="true"></i>' + st.label;
+    });
+    document.querySelectorAll('[data-pl-statdetail]').forEach(function (el) { el.textContent = st.detail; });
+  }
+
+  /* ---------------- AI 매장 매니저 (고객용) ---------------- */
+  function resetPlChats() {
+    plChats = { home: [{ role: 'ai', k: 'greet' }], reserve: [{ role: 'ai', k: 'reserveGreet' }] };
+  }
+
+  function plSay(k) {
+    let out = plSayBase(k);
+    const tail = [];
+    if (k === 'hours' && plRules.indexOf('break') >= 0) tail.push(L5('브레이크타임(14:00–17:00)에는 주방 운영이 멈춥니다.', 'During the break (14:00–17:00) the kitchen stops.', 'Trong giờ nghỉ (14:00–17:00) bếp tạm dừng.', '休憩時間（14:00–17:00）は厨房が止まります。', '休息時間（14:00–17:00）廚房暫停。'));
+    if (k === 'location' && plRules.indexOf('parking') >= 0) tail.push(L5('주차는 매장 확인이 필요합니다(' + plData().phone + ').', 'Parking needs a check with the store (' + plData().phone + ').', 'Đỗ xe cần hỏi quán (' + plData().phone + ').', '駐車場は店舗確認が必要です（' + plData().phone + '）。', '停車需向店家確認（' + plData().phone + '）。'));
+    if ((k === 'reserve' || k === 'seating') && plRules.indexOf('group') >= 0) tail.push(L5('단체·루프탑 예약은 전화로 미리 말씀해 주세요.', 'For group or rooftop bookings please tell us by phone in advance.', 'Vui lòng báo trước qua điện thoại khi đặt nhóm hoặc sân thượng.', '団体・屋上席のご予約はお電話で事前にお知らせください。', '團體或露台訂位請提前電話告知。'));
+    if (tail.length) out += '\n' + tail.join(' ');
+    return out;
+  }
+
+  function plSayBase(k) {
+    const d = plData();
+    const st = plState();
+    const h = d.hours;
+    if (k === 'greet') {
+      return L5(
+        '안녕하세요, ' + T(d.name) + '입니다. 메뉴·영업시간·예약·위치·단체석을 바로 안내해 드립니다. 아래 버튼을 누르시거나 궁금한 것을 적어 주세요.',
+        'Hello, this is ' + T(d.name) + '. I can help with the menu, opening hours, bookings, directions and group seating. Tap a suggestion or type your question.',
+        'Xin chào, đây là ' + T(d.name) + '. Tôi có thể cho biết thực đơn, giờ mở cửa, đặt bàn, đường đi và chỗ cho nhóm. Hãy nhấn gợi ý hoặc nhập câu hỏi.',
+        'こんにちは、' + T(d.name) + 'です。メニュー・営業時間・予約・場所・団体席をご案内します。下のボタンを押すか、ご質問を入力してください。',
+        '您好，這裡是' + T(d.name) + '。可為您說明菜單、營業時間、訂位、位置與團體座位。請按下方按鈕或直接輸入問題。'
+      );
+    }
+    if (k === 'reserveGreet') {
+      return L5(
+        '예약 문의를 도와드립니다. 인원·날짜·시간을 알려 주시면 문의 내용을 정리해 드리고, 매장 전화(' + d.phone + ')로 바로 연결해 드립니다.',
+        'I can help with a booking. Tell me the party size, date and time and I will put the request together; the store takes it by phone at ' + d.phone + '.',
+        'Tôi hỗ trợ đặt bàn. Cho tôi biết số người, ngày và giờ, tôi sẽ soạn nội dung; quán nhận qua điện thoại ' + d.phone + '.',
+        '予約のご相談を承ります。人数・日付・時間をお知らせいただければ内容をまとめ、店舗の電話（' + d.phone + '）へつなぎます。',
+        '可協助訂位。告訴人數、日期與時間，我會整理好內容；店家以電話 ' + d.phone + ' 受理。'
+      );
+    }
+    if (k === 'hours') {
+      return L5(
+        '지금은 ' + st.label + '입니다. 영업시간은 ' + openDaysText() + ' ' + h.open + '–' + h.close + ', 브레이크타임 ' + h.breakStart + '–' + h.breakEnd + ', 라스트오더 ' + h.last + '이고, ' + closedDaysText() + '은 휴무입니다.',
+        'Right now: ' + st.label + '. Hours are ' + openDaysText() + ' ' + h.open + '–' + h.close + ', break ' + h.breakStart + '–' + h.breakEnd + ', last order ' + h.last + ', closed ' + closedDaysText() + '.',
+        'Bây giờ: ' + st.label + '. Giờ mở ' + openDaysText() + ' ' + h.open + '–' + h.close + ', nghỉ ' + h.breakStart + '–' + h.breakEnd + ', món cuối ' + h.last + ', nghỉ ' + closedDaysText() + '.',
+        '現在は' + st.label + 'です。営業は' + openDaysText() + ' ' + h.open + '–' + h.close + '、休憩 ' + h.breakStart + '–' + h.breakEnd + '、ラストオーダー ' + h.last + '、定休日は' + closedDaysText() + 'です。',
+        '目前是' + st.label + '。營業時間 ' + openDaysText() + ' ' + h.open + '–' + h.close + '，休息 ' + h.breakStart + '–' + h.breakEnd + '，最後點餐 ' + h.last + '，公休為' + closedDaysText() + '。'
+      );
+    }
+    if (k === 'menu') {
+      const line = d.menu.map(function (m) { return T(m.n) + ' ' + priceText(m.p); }).join(' · ');
+      return L5(
+        '메뉴는 ' + line + '입니다. ' + T(d.comesWith) + '가 기본으로 나옵니다. 가격과 구성은 \'메뉴\' 탭에서도 볼 수 있어요.',
+        'The menu: ' + line + '. It comes with ' + T(d.comesWith) + '. You can also see it on the Menu tab.',
+        'Thực đơn: ' + line + '. Kèm ' + T(d.comesWith) + '. Bạn xem thêm ở tab Thực đơn.',
+        'メニューは ' + line + ' です。' + T(d.comesWith) + ' が基本で付きます。メニュータブでもご覧いただけます。',
+        '菜單為 ' + line + '。基本附 ' + T(d.comesWith) + '。也可在「菜單」分頁查看。'
+      );
+    }
+    if (k === 'reserve') {
+      return L5(
+        '예약은 전화 ' + d.phone + '로 받습니다. ' + openDaysText() + ' ' + h.open + '–' + h.close + '(브레이크 ' + h.breakStart + '–' + h.breakEnd + '), ' + closedDaysText() + '은 휴무입니다. ' + T(d.group) + ' 가능하고 2층 야외 루프탑 자리도 있습니다. 인원·날짜·시간을 알려 주시면 문의 내용을 정리해 드릴게요.',
+        'Bookings are by phone at ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (break ' + h.breakStart + '–' + h.breakEnd + '), closed ' + closedDaysText() + '. ' + T(d.group) + ', and there is an outdoor rooftop on 2F. Tell me the party, date and time and I will put the request together.',
+        'Đặt bàn qua điện thoại ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (nghỉ ' + h.breakStart + '–' + h.breakEnd + '), nghỉ ' + closedDaysText() + '. ' + T(d.group) + ', có sân thượng tầng 2. Cho tôi biết số người, ngày, giờ để tôi soạn nội dung.',
+        '予約は電話 ' + d.phone + ' で承ります。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休憩 ' + h.breakStart + '–' + h.breakEnd + '）、' + closedDaysText() + 'は定休日です。' + T(d.group) + 'まで、2階屋上テラス席もございます。人数・日付・時間をお知らせください。',
+        '訂位請電話 ' + d.phone + '。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休息 ' + h.breakStart + '–' + h.breakEnd + '），' + closedDaysText() + '公休。' + T(d.group) + '，2 樓有戶外露台座位。告訴人數、日期與時間，我會整理好詢問內容。'
+      );
+    }
+    if (k === 'location') {
+      return L5(
+        '주소는 ' + T(d.addr) + '입니다. \'정보\' 탭의 지도 링크로 바로 길찾기하실 수 있고, 주차는 매장(' + d.phone + ')으로 문의해 주세요.',
+        'We are at ' + T(d.addr) + '. The Info tab has a map link for directions; for parking please ask the store at ' + d.phone + '.',
+        'Địa chỉ: ' + T(d.addr) + '. Tab Thông tin có liên kết bản đồ để chỉ đường; về đỗ xe, vui lòng hỏi quán ' + d.phone + '.',
+        '住所は ' + T(d.addr) + ' です。「情報」タブの地図リンクから経路をご確認いただけます。駐車場は店舗（' + d.phone + '）へお問い合わせください。',
+        '地址是 ' + T(d.addr) + '。可在「資訊」分頁點地圖連結查路線；停車請洽店家 ' + d.phone + '。'
+      );
+    }
+    if (k === 'seating') {
+      return L5(
+        '1층은 실내 홀, 2층은 야외 루프탑입니다. 루프탑 자리는 예약하실 때 함께 요청하실 수 있습니다.',
+        '1F is an indoor hall and 2F is an outdoor rooftop. Rooftop seats can be requested when you book.',
+        'Tầng 1 là sảnh trong nhà, tầng 2 là sân thượng ngoài trời. Có thể yêu cầu chỗ sân thượng khi đặt bàn.',
+        '1階は店内ホール、2階は屋上テラスです。屋上席は予約時にご希望ください。',
+        '1 樓是室內座位區，2 樓是戶外露台。露台座位可在訂位時一併提出。'
+      );
+    }
+    return L5(
+      '확인된 매장 정보로는 그 질문에 답하기 어렵습니다. 전화 ' + d.phone + '로 문의하시면 정확히 안내받으실 수 있습니다. 메뉴·영업시간·예약·위치·단체석은 바로 답해 드립니다.',
+      'I cannot answer that from the store details I have. The store can help on ' + d.phone + '. I can answer right away on the menu, hours, bookings, directions and group seating.',
+      'Tôi chưa trả lời được câu này từ thông tin quán. Quán sẽ hỗ trợ qua ' + d.phone + '. Tôi trả lời ngay được về thực đơn, giờ mở, đặt bàn, đường đi và chỗ nhóm.',
+      '確認済みの店舗情報ではその質問にお答えできません。店舗（' + d.phone + '）へお問い合わせください。メニュー・営業時間・予約・場所・団体席はすぐお答えできます。',
+      '依目前確認的店家資訊無法回答這個問題。請洽店家 ' + d.phone + '。菜單、營業時間、訂位、位置與團體座位可以立即回答。'
+    );
+  }
+
+  function plKindOf(text) {
+    const s = String(text || '').toLowerCase();
+    const has = function (arr) { return arr.some(function (w) { return s.indexOf(w) >= 0; }); };
+    if (has(['예약', '자리 있', '좌석', '인원', '몇 명', '몇명', '단체', '테이블', 'book', 'reserve', 'reservation', 'table', 'party', 'seat', 'đặt bàn', 'đặt chỗ', 'chỗ ngồi', 'nhóm', '予約', '席', '人数', '団体', '預約', '訂位', '位子', '人數', '團體'])) return 'reserve';
+    if (has(['메뉴', '가격', '얼마', '뭐 먹', '뭘 먹', '추천', 'menu', 'price', 'how much', 'dish', 'thực đơn', 'giá', 'món', 'メニュー', '価格', '料理', 'いくら', '菜單', '價格', '多少錢', '推薦'])) return 'menu';
+    if (has(['영업', '몇 시', '몇시', '시간', '브레이크', '라스트', '오픈', '닫', '휴무', '일요일', 'hours', 'open', 'close', 'break', 'last order', 'giờ', 'mở', 'nghỉ', 'đóng', '営業', '何時', '休憩', '定休', '閉店', '營業', '幾點', '休息', '公休', '時間'])) return 'hours';
+    if (has(['주소', '위치', '지도', '길', '찾아', '주차', 'address', 'location', 'map', 'direction', 'parking', 'địa chỉ', 'bản đồ', 'đường', 'đỗ xe', '住所', '場所', '地図', '駐車', 'アクセス', '地址', '位置', '地圖', '停車', '怎麼去'])) return 'location';
+    if (has(['루프탑', '테라스', '2층', '층', 'rooftop', 'terrace', 'floor', 'sân thượng', 'tầng', '屋上', 'テラス', '階', '露台', '樓'])) return 'seating';
+    if (has(['안녕', 'hello', 'hi ', 'xin chào', 'こんにちは', '您好', '반가'])) return 'greet';
+    return 'fallback';
+  }
+
+  function renderPlChats() {
+    ['home', 'reserve'].forEach(function (kind) {
+      const log = document.querySelector('[data-pl-log="' + kind + '"]');
+      if (!log) return;
+      log.innerHTML = '';
+      (plChats[kind] || []).forEach(function (m) {
+        const row = document.createElement('div');
+        row.className = 'pl-msg' + (m.role === 'me' ? ' me' : '');
+        const b = document.createElement('div');
+        b.className = 'pl-bubble';
+        b.textContent = m.k ? plSay(m.k) : m.text;
+        row.appendChild(b);
+        log.appendChild(row);
+      });
+      log.scrollTop = log.scrollHeight;
+    });
+  }
+
+  function plSend(kind, text, forcedKey) {
+    const q = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!q) return;
+    if (!plChats[kind]) plChats[kind] = [];
+    plChats[kind].push({ role: 'me', text: q });
+    renderPlChats();
+    const key = forcedKey || plKindOf(q);
+    const t = setTimeout(function () {
+      plChats[kind].push({ role: 'ai', k: key });
+      renderPlChats();
+    }, 480);
+    pendingTimeouts.push(t);
+  }
+
+  /* ---------------- 예약 문의 정리 ---------------- */
+  function plReqSummary() {
+    const form = document.querySelector('#plReqForm');
+    if (!form) return null;
+    const d = plData();
+    const people = form.people.value;
+    const date = form.date.value;
+    const time = form.time.value;
+    const memo = (form.memo.value || '').trim();
+    const label = people === '9' ? L5('9명 이상', '9 or more', '9 người trở lên', '9名以上', '9 位以上') : people + L5('명', '', ' người', '名', ' 位');
+    const lines = [
+      L5(T(d.name) + ' 예약 문의', T(d.name) + ' — booking request', T(d.name) + ' — yêu cầu đặt bàn', T(d.name) + ' 予約のご相談', T(d.name) + ' 訂位詢問'),
+      L5('날짜·시간: ', 'Date and time: ', 'Ngày và giờ: ', '日付・時間: ', '日期與時間：') + date + ' ' + time,
+      L5('인원: ', 'Party: ', 'Số người: ', '人数: ', '人數：') + label,
+      memo ? L5('요청: ', 'Request: ', 'Yêu cầu: ', 'ご希望: ', '需求：') + memo : '',
+      L5('전화: ', 'Phone: ', 'Điện thoại: ', '電話: ', '電話：') + d.phone
+    ].filter(Boolean);
+    return { text: lines.join('\n'), people: people, date: date, time: time, label: label, memo: memo };
+  }
+
+  function plSubmitReq(e) {
+    e.preventDefault();
+    const sum = plReqSummary();
+    const out = document.querySelector('#plReqOut');
+    if (!sum || !out) return;
+    out.innerHTML = '<div class="pl-summary">' + esc(sum.text) + '</div>' +
+      '<div class="pl-actions">' +
+        '<button type="button" class="pl-btn" data-plcopyreq>' + PL_ICON.copy + L5('복사', 'Copy', 'Sao chép', 'コピー', '複製') + '</button>' +
+        '<a class="pl-btn p" href="' + plData().phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a>' +
+      '</div>' +
+      '<p class="pl-note">' + L5('화면 예시입니다. 실제 접수는 전화로만 이뤄지며, 이 화면은 아무것도 전송·저장하지 않습니다.', 'Screen example only. Bookings are taken by phone; nothing is sent or stored here.', 'Chỉ là ví dụ trên màn hình. Đặt bàn chỉ qua điện thoại; không gửi hay lưu gì ở đây.', '画面例です。実際の受付は電話のみで、この画面は何も送信・保存しません。', '僅為畫面範例。實際訂位只透過電話，本畫面不會傳送或儲存任何資料。') + '</p>';
+    if (!plChats.reserve) plChats.reserve = [];
+    plChats.reserve.push({ role: 'me', text: sum.text });
+    const t = setTimeout(function () {
+      plChats.reserve.push({ role: 'ai', k: 'reserve' });
+      renderPlChats();
+      const log = document.querySelector('[data-pl-log="reserve"]');
+      if (log) log.scrollTop = log.scrollHeight;
+    }, 420);
+    pendingTimeouts.push(t);
+  }
+
+  /* ---------------- 공유 ---------------- */
+  function plShareURL() {
+    const base = location.origin + '/';
+    return lang === 'ko' ? base : base + '?lang=' + lang;
+  }
+
+  function renderShare() {
+    const url = plShareURL();
+    const body = document.querySelector('#shareBody');
+    const title = document.querySelector('#shareTitle');
+    const lead = document.querySelector('#shareLead');
+    if (title) title.textContent = L5('이 매장 페이지 공유', 'Share this store page', 'Chia sẻ trang quán', 'この店舗ページを共有', '分享此店家頁面');
+    if (lead) lead.textContent = L5('링크와 QR은 같은 주소로 열립니다.', 'The link and the QR open the same address.', 'Liên kết và QR mở cùng địa chỉ.', 'リンクとQRは同じURLを開きます。', '連結與 QR 開啟同一網址。');
+    if (!body) return;
+    body.innerHTML = '' +
+      '<div class="share-url"><input id="shareUrl" type="text" readonly value="' + esc(url) + '" aria-label="' + L5('매장 페이지 주소', 'Store page URL', 'Địa chỉ trang quán', '店舗ページURL', '店家頁面網址') + '">' +
+        '<button type="button" class="pl-btn" id="shareCopy">' + PL_ICON.copy + L5('복사', 'Copy', 'Sao chép', 'コピー', '複製') + '</button></div>' +
+      '<div class="share-qr" id="shareQr" aria-hidden="true"></div>' +
+      '<p class="share-qr-cap">' + L5('QR을 찍으면 이 매장 페이지로 열립니다.', 'Scan the QR to open this store page.', 'Quét QR để mở trang quán này.', 'QRを読み取るとこの店舗ページが開きます。', '掃描 QR 即可開啟此店家頁面。') + '</p>' +
+      '<div class="pl-actions">' +
+        (navigator.share ? '<button type="button" class="pl-btn p" id="shareNative">' + PL_ICON.share + L5('공유하기', 'Share', 'Chia sẻ', '共有する', '分享') + '</button>' : '') +
+        '<a class="pl-btn" href="' + plData().phoneHref + '">' + PL_ICON.phone + L5('전화하기', 'Call', 'Gọi điện', '電話する', '打電話') + '</a>' +
+      '</div>' +
+      '<p class="ar-note">' + L5('같은 주소를 손님의 AI 비서에게 보내도 됩니다. AI 비서는 이 페이지의 JSON-LD·llms.txt를 읽고 영업시간·메뉴·예약을 대신 확인합니다.', 'You can send the same URL to a guest’s AI assistant: it reads this page’s JSON-LD and llms.txt to check hours, menu and bookings.', 'Bạn có thể gửi cùng địa chỉ cho trợ lý AI của khách: nó đọc JSON-LD và llms.txt của trang để kiểm tra giờ, thực đơn, đặt bàn.', '同じURLをお客様のAI秘書に送ることもできます。AI秘書はこのページのJSON-LD・llms.txtを読み、営業時間・メニュー・予約を確認します。', '也可把同一網址傳給客人的 AI 助理：它會讀取本頁的 JSON-LD 與 llms.txt，代為確認營業時間、菜單與訂位。') + '</p>';
+    const qrBox = document.querySelector('#shareQr');
+    if (qrBox && typeof qrcode === 'function') {
+      try {
+        const qr = qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+      } catch (e) { qrBox.hidden = true; }
+    } else if (qrBox) {
+      qrBox.hidden = true;
+    }
+    const cp = document.querySelector('#shareCopy');
+    if (cp) cp.addEventListener('click', function () {
+      const inp = document.querySelector('#shareUrl');
+      if (inp) { inp.select(); }
+      copyText(url);
+      toast(T(S.toastCopied));
+    });
+    const nat = document.querySelector('#shareNative');
+    if (nat) nat.addEventListener('click', function () {
+      navigator.share({ title: T(plData().name), text: T(plData().tag), url: url }).catch(function () {});
+    });
+  }
+
+  /* ---------------- AI가 읽는 정보 모달 ---------------- */
+  function jsonLdStore() {
+    try {
+      const nodes = Array.prototype.slice.call(document.querySelectorAll('script[type="application/ld+json"]'));
+      for (let i = 0; i < nodes.length; i++) {
+        const data = JSON.parse(nodes[i].textContent);
+        const graph = data['@graph'] || (Array.isArray(data) ? data : [data]);
+        const hit = graph.filter(function (n) { return n && n['@type'] === 'Restaurant'; })[0];
+        if (hit) return hit;
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function renderAiRead() {
+    const body = document.querySelector('#aiReadBody');
+    const lead = document.querySelector('#aiReadLead');
+    if (!body) return;
+    if (lead) lead.textContent = L5('사람이 보는 이 페이지와, AI 비서가 읽는 구조화 정보는 같은 값입니다.', 'The page people see and the structured data AI assistants read hold the same values.', 'Trang người xem và dữ liệu AI đọc có cùng giá trị.', '人が見るページとAI秘書が読む構造化情報は同じ値です。', '人看的頁面與 AI 助理讀的結構化資料是同一組數值。');
+    const node = jsonLdStore();
+    const json = node ? JSON.stringify(node, null, 2) : L5('구조화 데이터를 읽지 못했습니다.', 'Could not read the structured data.', 'Không đọc được dữ liệu cấu trúc.', '構造化データを読み取れませんでした。', '無法讀取結構化資料。');
+    body.innerHTML = '' +
+      '<div class="ar-tabs">' +
+        '<button type="button" class="ar-tab' + (plAiReadTab === 'json' ? ' is-on' : '') + '" data-artab="json">JSON-LD · Schema.org</button>' +
+        '<button type="button" class="ar-tab' + (plAiReadTab === 'llms' ? ' is-on' : '') + '" data-artab="llms">llms.txt</button>' +
+      '</div>' +
+      '<pre class="ar-pre" id="arBody">' + esc(plAiReadTab === 'json' ? json : (llmsCache || L5('llms.txt를 불러오는 중입니다…', 'Loading llms.txt…', 'Đang tải llms.txt…', 'llms.txt を読み込み中…', '正在載入 llms.txt…'))) + '</pre>' +
+      '<div class="ar-links">' +
+        '<a href="llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>' +
+        '<a href="robots.txt" target="_blank" rel="noopener">robots.txt ↗</a>' +
+        '<a href="sitemap.xml" target="_blank" rel="noopener">sitemap.xml ↗</a>' +
+      '</div>' +
+      '<p class="ar-note">' + L5('이 화면은 실제로 공개된 파일과 이 페이지의 구조화 데이터를 그대로 보여 줍니다. 어떤 AI가 이 정보를 인용할지, 노출 순위가 어떻게 될지는 각 AI가 정하며 KAMF는 보장하지 않습니다.', 'This shows the actual published files and this page’s structured data as they are. Which AI cites them and how they rank is decided by each AI; KAMF does not guarantee ranking.', 'Màn hình này hiển thị đúng các tệp đã công bố và dữ liệu cấu trúc của trang. Việc AI nào trích dẫn và thứ hạng ra sao do từng AI quyết định; KAMF không bảo đảm thứ hạng.', 'この画面は実際に公開されているファイルと、このページの構造化データをそのまま表示します。どのAIが引用するか、表示順位は各AIが決めるもので、KAMFは順位を保証しません。', '此畫面如實顯示已公開的檔案與本頁的結構化資料。哪個 AI 會引用、排序如何由各 AI 決定，KAMF 不保證排名。') + '</p>';
+    if (plAiReadTab === 'llms' && !llmsCache) {
+      fetch('llms.txt', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (txt) {
+        llmsCache = txt;
+        const el = document.querySelector('#arBody');
+        if (el) el.textContent = txt;
+      }).catch(function () {
+        const el = document.querySelector('#arBody');
+        if (el) el.textContent = L5('llms.txt를 불러오지 못했습니다. /llms.txt에서 바로 열어 보실 수 있습니다.', 'Could not load llms.txt. You can open /llms.txt directly.', 'Không tải được llms.txt. Mở trực tiếp /llms.txt.', 'llms.txt を読み込めませんでした。/llms.txt を直接開いてご覧ください。', '無法載入 llms.txt，可直接開啟 /llms.txt。');
+      });
+    }
+  }
+
+  /* ---------------- 모달 ---------------- */
+  function openModal(id) {
+    const m = document.querySelector('#' + id);
+    if (!m) return;
+    m.hidden = false;
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    const m = document.querySelector('#' + id);
+    if (!m) return;
+    m.classList.remove('open');
+    m.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function renderLogin() {
+    const t = document.querySelector('#loginTitle');
+    const lead = document.querySelector('#loginLead');
+    const body = document.querySelector('#loginBody');
+    if (!body) return;
+    if (t) t.textContent = L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入');
+    if (lead) lead.textContent = L5('매장 정보·메뉴·영업시간·예약은 사장님만 볼 수 있습니다.', 'Store details, menu, hours and bookings are visible to the owner only.', 'Thông tin quán, thực đơn, giờ và đặt bàn chỉ chủ quán xem được.', '店舗情報・メニュー・営業時間・予約はオーナーのみ閲覧できます。', '店家資訊、菜單、營業時間與訂位僅限老闆查看。');
+    body.innerHTML = '' +
+      '<div class="lg-step">' +
+        '<p class="lg-t">' + PL_ICON.key + L5('AIDODO 통합 계정', 'AIDODO account', 'Tài khoản AIDODO', 'AIDODO 統合アカウント', 'AIDODO 整合帳號') + '</p>' +
+        '<p class="lg-d">' + L5('예약·정산·세금 연동이 같은 계정에서 이어집니다. 로그인은 cloud.aidodo.kr/account/에서 처리됩니다.', 'Bookings, settlement and tax connect under one account. Sign-in is handled at cloud.aidodo.kr/account/.', 'Đặt bàn, quyết toán và thuế nối trong cùng tài khoản. Đăng nhập tại cloud.aidodo.kr/account/.', '予約・精算・税の連携が同じアカウントでつながります。ログインは cloud.aidodo.kr/account/ で行います。', '訂位、結算與稅務整合都在同一帳號。登入於 cloud.aidodo.kr/account/ 處理。') + '</p>' +
+        '<a class="btn btn-primary btn-block" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">' + L5('통합 계정 페이지 열기', 'Open the account page', 'Mở trang tài khoản', '統合アカウントを開く', '開啟整合帳號頁面') + '</a>' +
+        '<p class="modal-note">' + L5('통합 로그인 연동은 준비 중입니다. 지금은 계정 페이지로 이동하며, 아래 체험 모드로 관리 화면을 먼저 확인하실 수 있습니다.', 'The single sign-in link is being prepared; for now this opens the account page. You can look around the owner screens with the demo mode below.', 'Liên kết đăng nhập đang được chuẩn bị; hiện tại sẽ mở trang tài khoản. Bạn có thể xem màn hình chủ quán bằng chế độ thử bên dưới.', '統合ログイン連携は準備中です。現在はアカウントページが開きます。下の体験モードでオーナー画面を先にご確認いただけます。', '整合登入連結正在準備中，目前會開啟帳號頁面。可用下方體驗模式先查看老闆畫面。') + '</p>' +
+      '</div>' +
+      '<div class="lg-step">' +
+        '<p class="lg-t">' + PL_ICON.store + L5('체험용 사장님 모드', 'Demo owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式') + '</p>' +
+        '<p class="lg-d">' + L5('실제 로그인 없이 사장님 화면을 먼저 봅니다. 여기서 바꾼 내용은 이 브라우저 화면에만 반영되고 저장·전송되지 않습니다.', 'Open the owner screens without signing in. Anything you change stays in this browser view and is not saved or sent.', 'Mở màn hình chủ quán mà không cần đăng nhập. Thay đổi chỉ ở trên trình duyệt này, không lưu hay gửi.', 'ログインせずにオーナー画面を先に確認します。変更内容はこのブラウザ表示だけで、保存・送信されません。', '不登入先查看老闆畫面。變更只留在這個瀏覽器畫面，不會儲存或傳送。') + '</p>' +
+        '<button type="button" class="btn btn-ghost btn-block" id="loginDemo">' + L5('체험용 사장님 모드로 보기', 'Open the demo owner mode', 'Xem chế độ chủ quán thử', '体験オーナーモードで見る', '以體驗老闆模式查看') + '</button>' +
+      '</div>' +
+      '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 cs@krsys.net · 1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at cs@krsys.net · +82-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ cs@krsys.net · +82-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は cs@krsys.net · +82-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 cs@krsys.net · +82-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
+    const demo = document.querySelector('#loginDemo');
+    if (demo) demo.addEventListener('click', function () {
+      closeModal('loginModal');
+      setMode('owner');
+    });
+  }
+
+  /* ---------------- 사장님 모드 ---------------- */
+  function setMode(m) {
+    mode = m;
+    const g = document.querySelector('#guestApp');
+    const o = document.querySelector('#ownerApp');
+    if (!g || !o) return;
+    if (m === 'owner') {
+      g.hidden = true;
+      o.hidden = false;
+      document.body.classList.add('is-owner');
+      closePlaceDrawer();
+      renderOwnerBanner();
+      switchView('owner', { noHash: true });
+      renderOwnerHome();
+    } else {
+      o.hidden = true;
+      g.hidden = false;
+      document.body.classList.remove('is-owner');
+      closeDrawer();
+      plTab = 'home';
+      renderPlace();
+      renderPlaceDrawer();
+      try {
+        if (HASH_VIEW[(location.hash || '').toLowerCase()]) history.replaceState(null, '', location.pathname + location.search);
+      } catch (e) {}
+    }
+    const skip = document.querySelector('#skipLink');
+    if (skip) skip.setAttribute('href', m === 'owner' ? '#main' : '#guestMain');
+    try { sessionStorage.setItem('kamf.mode', m); } catch (e) {}
+    window.scrollTo(0, 0);
+  }
+
+  function renderOwnerBanner() {
+    const p = document.querySelector('#owBannerText');
+    if (!p) return;
+    p.innerHTML = '<b>' + L5('체험용 사장님 모드', 'Demo owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式') + '</b> · ' +
+      L5('실제 로그인 전 화면입니다. 여기서 바꾼 내용은 이 브라우저 화면에만 반영되고 저장·전송되지 않습니다.', 'You are not signed in. Changes here stay in this browser view and are not saved or sent.', 'Chưa đăng nhập. Thay đổi chỉ ở trình duyệt này, không lưu hay gửi.', '実際のログイン前の画面です。変更内容はこのブラウザ表示だけで、保存・送信されません。', '這是尚未登入的畫面。變更只留在這個瀏覽器畫面，不會儲存或傳送。');
+  }
+
+  function owTag(text, kind) { return '<span class="ow-tag' + (kind ? ' ' + kind : '') + '">' + text + '</span>'; }
+
+  function renderOwnerHome() {
+    const host = document.querySelector('#ownerHome');
+    if (!host) return;
+    const d = plData();
+    const st = plState();
+    const s = STORES.seoul;
+    const openReq = s.requests.filter(function (_, i) { return !answered[i]; }).length;
+    const pending = s.schedule.filter(function (r, i) { return !confirmed[i] && r.tag !== 'closed'; }).length;
+    host.innerHTML = '' +
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + L5('사장님 워크스페이스', 'Owner workspace', 'Không gian chủ quán', 'オーナーワークスペース', '老闆工作區') + '</p>' +
+        '<h2>' + L5('사람이 보는 플레이스와, AI 비서가 읽는 정보를 같은 화면에서', 'The place people see and the facts AI assistants read, managed in one place', 'Trang khách xem và dữ liệu trợ lý AI đọc, quản lý cùng một nơi', '人が見るプレイスと、AI秘書が読む情報を同じ画面で', '人看的店家頁與 AI 助理讀的資訊，在同一處管理') + '</h2>' +
+        '<p class="ow-lead">' + L5('손님은 사람으로서 이 매장 페이지를 보고, 손님의 AI 비서는 같은 정보를 JSON-LD·llms.txt로 읽습니다. 매장 정보·메뉴·예약·AI 학습자료는 여기서 관리합니다.', 'Guests read this place page as people, and their AI assistants read the same facts from JSON-LD and llms.txt. Store details, menu, bookings and AI material are managed here.', 'Khách đọc trang này với tư cách người, còn trợ lý AI đọc cùng thông tin qua JSON-LD và llms.txt. Thông tin quán, thực đơn, đặt bàn và tư liệu AI quản lý ở đây.', 'お客様は人としてこのプレイスページを見て、お客様のAI秘書は同じ情報をJSON-LD・llms.txtから読みます。店舗情報・メニュー・予約・AI教材はここで管理します。', '客人以人的身分看這個店家頁，客人的 AI 助理則從 JSON-LD、llms.txt 讀取同一份資訊。店家資訊、菜單、訂位與 AI 教材都在這裡管理。') + '</p>' +
+        '<div class="ow-acts">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-ow="guest">' + L5('고객용 페이지 보기', 'Open the guest page', 'Xem trang khách', 'お客様ページを見る', '查看顧客頁面') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="ai">' + L5('매장 운영 · AI 워크스페이스', 'Store operations · AI workspace', 'Vận hành · AI', '店舗運営 · AIワークスペース', '店家營運 · AI 工作區') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('매장 정보 편집', 'Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ow-grid">' +
+
+        '<article class="ow-card">' +
+          '<h3>' + PL_ICON.clock + L5('지금 매장 상태', 'Store status now', 'Trạng thái hiện tại', '現在の店舗状況', '目前店家狀態') + '</h3>' +
+          '<p class="ow-sub">' + L5('고객용 페이지에 표시되는 것과 같은 값입니다. 한국 시간(KST) 기준.', 'Same value shown on the guest page, in Korea time (KST).', 'Cùng giá trị hiển thị trên trang khách, theo giờ Hàn Quốc (KST).', 'お客様ページと同じ値です。韓国時間（KST）基準。', '與顧客頁面顯示相同，依韓國時間（KST）。') + '</p>' +
+          '<div class="pl-statusrow" style="margin-top:11px"><span class="pl-stat ' + st.tone + '" data-pl-stat><i aria-hidden="true"></i>' + st.label + '</span><span class="pl-stat-detail" data-pl-statdetail>' + st.detail + '</span></div>' +
+          '<dl class="ow-rows" style="margin-top:12px">' +
+            '<div><dt>' + L5('오늘 영업', 'Today', 'Hôm nay', '本日の営業', '今日營業') + '</dt><dd>' + openDaysText() + ' ' + d.hours.open + '–' + d.hours.close + '</dd></div>' +
+            '<div><dt>' + L5('브레이크·라스트오더', 'Break / last order', 'Nghỉ / món cuối', '休憩・ラストオーダー', '休息 / 最後點餐') + '</dt><dd>' + d.hours.breakStart + '–' + d.hours.breakEnd + ' · ' + d.hours.last + '</dd></div>' +
+            '<div><dt>' + L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休') + '</dt><dd>' + closedDaysText() + '</dd></div>' +
+            '<div><dt>' + L5('전화', 'Phone', 'Điện thoại', '電話', '電話') + '</dt><dd>' + esc(d.phone) + '</dd></div>' +
+          '</dl>' +
+        '</article>' +
+
+        '<article class="ow-card ai">' +
+          '<h3>' + PL_ICON.ai + L5('사람 방문 + AI 비서 조회', 'People visits + AI assistant reads', 'Người xem + trợ lý AI đọc', '人の来訪 + AI秘書の参照', '人來訪 + AI 助理讀取') + '</h3>' +
+          '<p class="ow-sub">' + L5('같은 매장 정보를 두 창구로 내보냅니다. 화면은 하나, 읽는 주체는 둘입니다.', 'One set of store facts, two audiences: the page and the structured data.', 'Cùng một bộ thông tin, hai đối tượng đọc: trang và dữ liệu cấu trúc.', '同じ店舗情報を二つの窓口へ。画面はひとつ、読む主体は二つです。', '同一份店家資訊，兩個出口：一個畫面，兩種讀者。') + '</p>' +
+          '<div class="ow-duo">' +
+            '<div><p class="ow-duo-h">' + L5('사람', 'People', 'Người', '人', '人') + '</p><ul>' +
+              '<li>' + L5('고객용 플레이스 (홈·메뉴·예약·정보)', 'Guest place page (home, menu, bookings, info)', 'Trang khách (trang chủ, thực đơn, đặt bàn, thông tin)', 'お客様プレイス（ホーム・メニュー・予約・情報）', '顧客店家頁（首頁、菜單、訂位、資訊）') + '</li>' +
+              '<li>' + L5('5개국어 · 전화·지도·QR 공유', 'Five languages · call, map, QR share', 'Năm ngôn ngữ · gọi, bản đồ, QR', '5言語 · 電話・地図・QR共有', '5 種語言 · 電話、地圖、QR 分享') + '</li>' +
+              '<li>' + L5('현재 영업 상태 실시간 표시', 'Live opening status', 'Trạng thái mở cửa trực tiếp', '現在の営業状態をリアルタイム表示', '即時顯示營業狀態') + '</li>' +
+            '</ul></div>' +
+            '<div><p class="ow-duo-h">' + L5('AI 비서', 'AI assistants', 'Trợ lý AI', 'AI秘書', 'AI 助理') + '</p><ul>' +
+              '<li>' + L5('JSON-LD — 이름·주소·전화·영업시간·메뉴 가격', 'JSON-LD — name, address, phone, hours, menu prices', 'JSON-LD — tên, địa chỉ, điện thoại, giờ, giá', 'JSON-LD — 名称・住所・電話・営業時間・メニュー価格', 'JSON-LD — 名稱、地址、電話、營業時間、菜單價格') + '</li>' +
+              '<li>' + L5('llms.txt — 인용 가능한 매장 요약', 'llms.txt — a citable store summary', 'llms.txt — bản tóm tắt để trích dẫn', 'llms.txt — 引用できる店舗要約', 'llms.txt — 可引用的店家摘要') + '</li>' +
+              '<li>' + L5('AI 매장 매니저 — 영업시간·예약·메뉴 응답', 'AI store manager — hours, bookings, menu', 'AI quản lý — giờ, đặt bàn, thực đơn', 'AI店舗マネージャー — 営業時間・予約・メニュー', 'AI 店家管理者 — 營業時間、訂位、菜單') + '</li>' +
+            '</ul></div>' +
+          '</div>' +
+          '<p class="ow-note">' + L5('방문 수·AI 호출 수 집계는 아직 연동 전이라 숫자로 표시하지 않습니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.', 'Visit and AI-call counts are not connected yet, so no numbers are shown. Ranking is decided by each AI; KAMF does not guarantee it.', 'Số lượt xem và lượt AI đọc chưa được kết nối nên không hiển thị số. Thứ hạng do từng AI quyết định; KAMF không bảo đảm.', '来訪数・AI参照数の集計は未連携のため数値は表示しません。表示順位は各AIが決めるもので、KAMFは保証しません。', '來訪數與 AI 讀取次數尚未串接，因此不顯示數字。排序由各 AI 決定，KAMF 不保證。') + '</p>' +
+          '<div class="pl-actions"><button type="button" class="pl-btn" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</button></div>' +
+        '</article>' +
+
+        '<article class="ow-card">' +
+          '<h3>' + PL_ICON.cal + L5('고객 문의·예약', 'Guest requests and bookings', 'Yêu cầu và đặt bàn', 'お客様の問い合わせ・予約', '顧客詢問與訂位') + '</h3>' +
+          '<dl class="ow-rows">' +
+            '<div><dt>' + L5('새 예약 문의', 'New booking requests', 'Yêu cầu đặt bàn mới', '新規予約の問い合わせ', '新訂位詢問') + '</dt><dd>' + openReq + L5('건', '', ' yêu cầu', '件', ' 筆') + ' ' + owTag(L5('확인 대기', 'pending', 'chờ', '確認待ち', '待確認'), 'wait') + '</dd></div>' +
+            '<div><dt>' + L5('예약 일정', 'Booking list', 'Lịch đặt bàn', '予約一覧', '訂位清單') + '</dt><dd>' + pending + L5('건 확정 대기', ' awaiting confirmation', ' chờ xác nhận', '件が確定待ち', ' 筆待確認') + '</dd></div>' +
+            '<div><dt>' + L5('검증 기록', 'Verification records', 'Bản ghi xác minh', '検証記録', '驗證紀錄') + '</dt><dd>' + L5('실방문 기록 1건', '1 real-visit record', '1 bản ghi lượt đến thật', '実来店1件', '1 筆真實到店') + ' ' + owTag(L5('예시', 'sample', 'mẫu', '例', '範例')) + '</dd></div>' +
+          '</dl>' +
+          '<p class="ow-note">' + L5('예약·요청 내용과 확정은 체험 화면의 예시입니다. 실제 예약은 매장 전화로 받습니다.', 'The requests and confirmations are samples in this demo screen. Live bookings are taken by phone.', 'Yêu cầu và xác nhận là ví dụ trên màn hình thử. Đặt bàn thật qua điện thoại.', '予約・依頼の内容と確定は体験画面の例です。実際の予約は店舗の電話で承ります。', '訂位與詢問內容為體驗畫面的範例。實際訂位由店家電話受理。') + '</p>' +
+          '<div class="pl-actions"><button type="button" class="pl-btn" data-ow="ai">' + L5('예약·일정 열기', 'Open bookings', 'Mở đặt bàn', '予約・日程を開く', '開啟訂位行程') + '</button></div>' +
+        '</article>' +
+
+        '<article class="ow-card">' +
+          '<h3>' + PL_ICON.chart + L5('AI 학습자료 · 노출 현황', 'AI material · exposure status', 'Tư liệu AI · hiển thị', 'AI教材・表示状況', 'AI 教材 · 曝光狀態') + '</h3>' +
+          '<dl class="ow-rows">' +
+            '<div><dt>JSON-LD</dt><dd>' + L5('적용 · Restaurant(서울식당)', 'Applied · Restaurant (Seoul Sikdang)', 'Đã áp dụng · Restaurant', '適用 · Restaurant（ソウル食堂）', '已套用 · Restaurant（首爾食堂）') + ' ' + owTag('Schema.org') + '</dd></div>' +
+            '<div><dt>llms.txt</dt><dd><a href="llms.txt" target="_blank" rel="noopener">llms.txt</a> · ' + L5('공개', 'published', 'công khai', '公開', '公開') + '</dd></div>' +
+            '<div><dt>robots.txt</dt><dd>' + L5('GPTBot · ClaudeBot · Google-Extended · PerplexityBot 허용', 'GPTBot · ClaudeBot · Google-Extended · PerplexityBot allowed', 'Cho phép GPTBot · ClaudeBot · Google-Extended · PerplexityBot', 'GPTBot・ClaudeBot・Google-Extended・PerplexityBot 許可', '允許 GPTBot、ClaudeBot、Google-Extended、PerplexityBot') + '</dd></div>' +
+            '<div><dt>sitemap.xml</dt><dd>' + L5('등록 · 주 1회 갱신 표기', 'Listed · weekly changefreq', 'Đã đăng ký · cập nhật hằng tuần', '登録 · 週1回更新', '已登錄 · 每週更新') + '</dd></div>' +
+            '<div><dt>' + L5('언어', 'Languages', 'Ngôn ngữ', '言語', '語言') + '</dt><dd>KO · EN · VI · JA · ZH</dd></div>' +
+          '</dl>' +
+          '<div class="pl-actions"><button type="button" class="pl-btn" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button></div>' +
+        '</article>' +
+
+        '<article class="ow-card">' +
+          '<h3>' + PL_ICON.chart + L5('평점·리뷰 분석', 'Ratings and review analysis', 'Điểm và phân tích đánh giá', '評価・口コミ分析', '評分 · 評論分析') + '</h3>' +
+          '<dl class="ow-rows">' +
+            '<div><dt>Google Place</dt><dd>' + L5('평점·리뷰 미연동', 'rating and reviews not linked', 'chưa liên kết điểm, đánh giá', '評価・口コミ未連携', '評分、評論未串接') + ' ' + owTag(L5('URL 연결 전', 'URL pending', 'chờ URL', 'URL接続前', 'URL 待連結'), 'wait') + '</dd></div>' +
+            '<div><dt>NAVER Place</dt><dd>' + L5('평점·리뷰 미연동', 'rating and reviews not linked', 'chưa liên kết điểm, đánh giá', '評価・口コミ未連携', '評分、評論未串接') + ' ' + owTag(L5('URL 연결 전', 'URL pending', 'chờ URL', 'URL接続前', 'URL 待連結'), 'wait') + '</dd></div>' +
+            '<div><dt>' + L5('주변 동종 업종', 'Nearby same category', 'Cùng ngành quanh đây', '周辺同業種', '周邊同類店家') + '</dt><dd>' + L5('비교 화면 준비됨 · 상권 DB 연동 준비 중', 'comparison ready · district DB pending', 'màn so sánh sẵn sàng · CSDL chờ kết nối', '比較画面あり · 商圏DB連携準備中', '比較畫面已備 · 商圈資料庫串接中') + '</dd></div>' +
+          '</dl>' +
+          '<p class="ow-note">' + L5('평점·리뷰 숫자는 모두 체험 예시이며 실제 값이 아닙니다. 매장 URL을 연결하면 정기 수집·분석 대상이 됩니다.', 'All rating and review numbers are demo examples, not real values. Linking the store URL makes it a target for regular collection.', 'Mọi con số điểm, đánh giá là ví dụ, không phải thật. Khi liên kết URL, quán sẽ được thu thập định kỳ.', '評価・口コミの数字はすべて体験例で実際の値ではありません。店舗URLを連携すると定期収集の対象になります。', '評分與評論數字皆為體驗範例，非真實值。連結店家 URL 後即成為定期收集對象。') + '</p>' +
+          '<div class="pl-actions"><button type="button" class="pl-btn p" data-ow="reviews">' + L5('평점·리뷰 분석 열기', 'Open ratings and reviews', 'Mở điểm và đánh giá', '評価・口コミ分析を開く', '開啟評分 · 評論分析') + '</button></div>' +
+        '</article>' +
+
+        '<article class="ow-card">' +
+          '<h3>' + PL_ICON.key + L5('통합 계정', 'Account', 'Tài khoản', '統合アカウント', '整合帳號') + '</h3>' +
+          '<p class="ow-sub">' + L5('예약 장부·정산·세금 연동은 AIDODO 통합 계정에서 이어집니다.', 'The booking ledger, settlement and tax connections run through the AIDODO account.', 'Sổ đặt bàn, quyết toán và thuế nối qua tài khoản AIDODO.', '予約台帳・精算・税の連携はAIDODO統合アカウントでつながります。', '訂位帳、結算與稅務整合都在 AIDODO 整合帳號。') + '</p>' +
+          '<dl class="ow-rows"><div><dt>' + L5('계정', 'Account', 'Tài khoản', 'アカウント', '帳號') + '</dt><dd><a href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">cloud.aidodo.kr/account/</a></dd></div>' +
+            '<div><dt>' + L5('상태', 'Status', 'Trạng thái', '状態', '狀態') + '</dt><dd>' + owTag(L5('체험 모드 · 로그인 전', 'demo mode · not signed in', 'chế độ thử · chưa đăng nhập', '体験モード · 未ログイン', '體驗模式 · 未登入'), 'wait') + '</dd></div>' +
+            '<div><dt>' + L5('문의', 'Contact', 'Liên hệ', 'お問い合わせ', '洽詢') + '</dt><dd><a href="mailto:cs@krsys.net">cs@krsys.net</a> · 1544-7668</dd></div>' +
+          '</dl>' +
+        '</article>' +
+
+        '<article class="ow-card">' +
+          '<h3>' + PL_ICON.store + L5('KAMF 플랫폼 도입 안내', 'About KAMF for local shops', 'Giới thiệu KAMF cho quán địa phương', '地域店舗向けKAMFのご案内', 'KAMF 平台導入說明') + '</h3>' +
+          '<p class="ow-sub">' + L5('동네 상권·소상공인용 안내 화면입니다. 내 매장이 아니어도 같은 구조로 시작할 수 있습니다.', 'The introduction for neighbourhood shops and small businesses. Any store can start with the same structure.', 'Phần giới thiệu cho quán trong khu phố và hộ kinh doanh.', '商店街・小規模事業者向けのご案内です。どの店舗も同じ構造で始められます。', '給商圈與小微商家的導入說明。任何店家都能以同樣結構開始。') + '</p>' +
+          '<div class="pl-actions">' +
+            '<button type="button" class="pl-btn p" data-ow="about">' + L5('소개·도입 신청', 'About and apply', 'Giới thiệu và đăng ký', '紹介・導入申込', '介紹與導入申請') + '</button>' +
+            '<button type="button" class="pl-btn" data-ow="dir">' + L5('매장 디렉토리', 'Store directory', 'Danh bạ quán', '店舗ディレクトリ', '店家目錄') + '</button>' +
+            '<button type="button" class="pl-btn" data-ow="verified">Verified by KAMF</button>' +
+          '</div>' +
+        '</article>' +
+
+      '</div>';
+  }
+
+  function renderOwnerEdit() {
+    const host = document.querySelector('#ownerEdit');
+    if (!host) return;
+    const d = plData();
+    const h = d.hours;
+    const closedOn = (h.closedDow || []).length ? '1' : '';
+    host.innerHTML = '' +
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + L5('매장 정보 편집', 'Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料') + '</p>' +
+        '<h2>' + L5('고객 페이지와 AI가 읽는 값이 함께 바뀝니다', 'The guest page and the values AI reads change together', 'Trang khách và giá trị AI đọc thay đổi cùng nhau', 'お客様ページとAIが読む値が一緒に変わります', '顧客頁面與 AI 讀取的值會一起改變') + '</h2>' +
+        '<p class="ow-lead">' + L5('체험 모드에서는 이 브라우저 화면에만 반영됩니다. 저장·전송되지 않고, 실제 매장 정보는 바뀌지 않습니다.', 'In demo mode this only affects this browser view. Nothing is saved or sent and the live store details do not change.', 'Ở chế độ thử, chỉ áp dụng trên trình duyệt này. Không lưu hay gửi, thông tin thật của quán không đổi.', '体験モードではこのブラウザ表示だけに反映されます。保存・送信されず、実際の店舗情報は変わりません。', '體驗模式只影響這個瀏覽器畫面。不會儲存或傳送，實際店家資訊不變。') + '</p>' +
+      '</div>' +
+      '<form id="owForm" class="ow-card" style="margin-top:18px">' +
+        '<div class="ow-form-grid">' +
+          '<label class="ow-f">' + L5('전화', 'Phone', 'Điện thoại', '電話', '電話') + '<input name="phone" type="tel" value="' + esc(d.phone) + '"></label>' +
+          '<label class="ow-f wide">' + L5('주소', 'Address', 'Địa chỉ', '住所', '地址') + '<input name="addr" type="text" value="' + esc(T(d.addr)) + '"></label>' +
+          '<label class="ow-f">' + L5('오픈', 'Opens', 'Mở', '開店', '開始') + '<input name="open" type="time" value="' + h.open + '"></label>' +
+          '<label class="ow-f">' + L5('마감', 'Closes', 'Đóng', '閉店', '結束') + '<input name="close" type="time" value="' + h.close + '"></label>' +
+          '<label class="ow-f">' + L5('라스트오더', 'Last order', 'Món cuối', 'ラストオーダー', '最後點餐') + '<input name="last" type="time" value="' + h.last + '"></label>' +
+          '<label class="ow-f">' + L5('브레이크 시작', 'Break start', 'Nghỉ từ', '休憩開始', '休息開始') + '<input name="breakStart" type="time" value="' + h.breakStart + '"></label>' +
+          '<label class="ow-f">' + L5('브레이크 끝', 'Break end', 'Nghỉ đến', '休憩終了', '休息結束') + '<input name="breakEnd" type="time" value="' + h.breakEnd + '"></label>' +
+          '<label class="ow-f">' + L5('휴무', 'Closing day', 'Ngày nghỉ', '定休日', '公休') + '<select name="closed"><option value="1"' + (closedOn ? ' selected' : '') + '>' + L5('매주 일요일', 'Sundays', 'Chủ nhật', '毎週日曜日', '每週日') + '</option><option value=""' + (closedOn ? '' : ' selected') + '>' + L5('휴무 없음', 'No closing day', 'Không nghỉ', '定休日なし', '無公休') + '</option></select></label>' +
+          d.menu.map(function (m, i) {
+            return '<label class="ow-f">' + T(m.n) + ' (' + L5('원', 'KRW', 'KRW', 'ウォン', '韓元') + ')<input name="p' + i + '" type="number" min="0" step="500" value="' + m.p + '"></label>';
+          }).join('') +
+        '</div>' +
+        '<div class="ow-form-acts">' +
+          '<button type="submit" class="btn btn-primary btn-sm">' + L5('저장 (체험)', 'Save (demo)', 'Lưu (thử)', '保存（体験）', '儲存（體驗）') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="owReset">' + L5('처음 값으로', 'Reset', 'Đặt lại', '初期値に戻す', '還原初始值') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="guest">' + L5('고객 페이지에서 확인', 'Check on the guest page', 'Xem trên trang khách', 'お客様ページで確認', '在顧客頁面確認') + '</button>' +
+        '</div>' +
+        '<p class="ow-note">' + L5('저장하면 고객용 페이지와 이 화면의 영업 상태가 바로 바뀝니다. 주소는 5개국어 모두 같은 값으로 표시됩니다.', 'Saving updates the guest page and the open status here immediately. The address is shown with the same value in all five languages.', 'Lưu sẽ cập nhật ngay trang khách và trạng thái ở đây. Địa chỉ hiển thị cùng giá trị ở cả năm ngôn ngữ.', '保存するとお客様ページとこの画面の営業状態がすぐ変わります。住所は5言語すべてで同じ値になります。', '儲存後顧客頁面與此處的營業狀態會立即更新。地址在五種語言都顯示同一值。') + '</p>' +
+      '</form>';
+    const form = document.querySelector('#owForm');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      plOverride = {
+        phone: form.phone.value.trim() || null,
+        addrText: form.addr.value.trim() || null,
+        hours: { open: form.open.value || '10:30', close: form.close.value || '22:00', breakStart: form.breakStart.value || '14:00', breakEnd: form.breakEnd.value || '17:00', last: form.last.value || '21:20' },
+        closedDow: form.closed.value ? [0] : [],
+        prices: d.menu.map(function (m, i) { const v = parseInt(form['p' + i].value, 10); return isNaN(v) ? m.p : v; })
+      };
+      renderPlace(true);
+      renderOwnerHome();
+      renderPlaceDrawer();
+      toast(L5('체험 모드에 반영했습니다. 이 브라우저 화면에만 적용되며 저장·전송되지 않습니다.', 'Applied in demo mode. Only this browser view changes; nothing is saved or sent.', 'Đã áp dụng ở chế độ thử. Chỉ trình duyệt này thay đổi, không lưu hay gửi.', '体験モードに反映しました。このブラウザ表示だけに適用され、保存・送信されません。', '已套用至體驗模式。只影響此瀏覽器畫面，不會儲存或傳送。'));
+    });
+    const rst = document.querySelector('#owReset');
+    if (rst) rst.addEventListener('click', function () {
+      plOverride = null;
+      renderPlace(true);
+      renderOwnerEdit();
+      renderOwnerHome();
+      renderPlaceDrawer();
+      toast(L5('처음 값으로 되돌렸습니다.', 'Reset to the original values.', 'Đã đặt lại giá trị ban đầu.', '初期値に戻しました。', '已還原初始值。'));
+    });
+  }
+
+  /* ---------------- 고객용 드로어 ---------------- */
+  function renderPlaceDrawer() {
+    const nav = document.querySelector('#placeDrawerNav');
+    const foot = document.querySelector('#placeDrawerFoot');
+    const d = plData();
+    if (nav) {
+      nav.innerHTML = PL_TAB_KEYS.map(function (k) {
+        const on = k === plTab;
+        return '<button type="button" class="dw-item' + (on ? ' is-on' : '') + '" data-pltab="' + k + '"' + (on ? ' aria-current="page"' : '') + '>' +
+          '<span class="dw-ic" aria-hidden="true">' + (k === 'home' ? PL_ICON.store : k === 'menu' ? PL_ICON.doc : k === 'reserve' ? PL_ICON.cal : PL_ICON.pin) + '</span>' +
+          '<span class="dw-txt"><b>' + plTabLabel(k) + '</b></span></button>';
+      }).join('');
+    }
+    if (foot) {
+      foot.innerHTML = '' +
+        '<p class="dw-kicker">' + L5('매장 · KAMF', 'Store · KAMF', 'Quán · KAMF', '店舗 · KAMF', '店家 · KAMF') + '</p>' +
+        '<button type="button" class="dw-link" data-share><span>' + L5('QR·링크 공유', 'Share QR or link', 'Chia sẻ QR hoặc liên kết', 'QR・リンク共有', '分享 QR 或連結') + '</span><span aria-hidden="true">→</span></button>' +
+        '<button type="button" class="dw-link" data-aropen><span>' + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</span><span aria-hidden="true">→</span></button>' +
+        '<a class="dw-link" href="' + d.phoneHref + '"><span>' + esc(d.phone) + '</span><span aria-hidden="true">☎</span></a>' +
+        '<button type="button" class="dw-link" id="drawerLogin"><span>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + '</span><span aria-hidden="true">→</span></button>' +
+        '<p class="dw-copy">© 2026 KRSYS Inc.</p>';
+      const dl = document.querySelector('#drawerLogin');
+      if (dl) dl.addEventListener('click', function () { closePlaceDrawer(); openLogin(); });
+    }
+  }
+
+  function openPlaceDrawer() {
+    const dr = document.querySelector('#placeDrawer');
+    const v = document.querySelector('#placeVeil');
+    const b = document.querySelector('#placeMenuBtn');
+    if (!dr || !dr.hidden) return;
+    dr.hidden = false;
+    if (v) v.hidden = false;
+    requestAnimationFrame(function () { dr.classList.add('on'); if (v) v.classList.add('on'); });
+    if (b) b.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('dw-open');
+  }
+  function closePlaceDrawer() {
+    const dr = document.querySelector('#placeDrawer');
+    const v = document.querySelector('#placeVeil');
+    const b = document.querySelector('#placeMenuBtn');
+    if (!dr || dr.hidden) return;
+    dr.classList.remove('on');
+    if (v) v.classList.remove('on');
+    setTimeout(function () { dr.hidden = true; if (v) v.hidden = true; }, 250);
+    if (b) b.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('dw-open');
+  }
+
+  function openLogin() {
+    renderLogin();
+    openModal('loginModal');
+  }
+  function openShare() {
+    renderShare();
+    openModal('shareModal');
+  }
+  function openAiRead() {
+    renderAiRead();
+    openModal('aiReadModal');
+  }
+
+  function plGoTab(k) {
+    if (PL_TAB_KEYS.indexOf(k) < 0) k = 'home';
+    plTab = k;
+    closePlaceDrawer();
+    renderPlace(true);
+    renderPlaceDrawer();
+    try {
+      history.replaceState(null, '', location.pathname + location.search + (k === 'home' ? '' : '#' + k));
+    } catch (e) {}
+    const t = document.querySelector('.pl-tabs');
+    if (t) window.scrollTo(0, Math.max(0, t.getBoundingClientRect().top + window.pageYOffset - 61));
+  }
+
+  function plTabFromHash() {
+    const h = (location.hash || '').toLowerCase();
+    if (h === '#menu') return 'menu';
+    if (h === '#reserve' || h === '#book' || h === '#booking') return 'reserve';
+    if (h === '#info' || h === '#place-info') return 'info';
+    if (h === '#home' || h === '#place') return 'home';
+    return 'home';
+  }
+
+  /* ---------------- 평점·리뷰 분석 (사장님 추가 메뉴) ---------------- */
+  const RV_PLATFORMS = [
+    { k: 'google', name: 'Google Place', ex: { rating: '4.2', count: '128', trend: [9, 12, 15, 11, 18, 14] } },
+    { k: 'naver', name: 'NAVER Place', ex: { rating: '4.4', count: '312', trend: [22, 26, 31, 28, 35, 30] } }
+  ];
+
+  function rvExample(p) {
+    const max = Math.max.apply(null, p.ex.trend);
+    return '<div class="rv-example">' +
+      '<p class="rv-ex-tag">' + L5('체험 예시 · 실제 데이터 아님', 'Demo example · not real data', 'Ví dụ thử · không phải dữ liệu thật', '体験例 · 実データではありません', '體驗範例 · 非真實資料') + '</p>' +
+      '<div class="rv-kpi">' +
+        '<div><b>' + p.ex.rating + '</b><span>' + L5('평점 (예시)', 'Rating (example)', 'Điểm (ví dụ)', '評価（例）', '評分（範例）') + '</span></div>' +
+        '<div><b>' + p.ex.count + '</b><span>' + L5('리뷰 수 (예시)', 'Reviews (example)', 'Số đánh giá (ví dụ)', '口コミ数（例）', '評論數（範例）') + '</span></div>' +
+      '</div>' +
+      '<div class="rv-trend">' + p.ex.trend.map(function (v) {
+        return '<i style="height:' + Math.round((v / max) * 100) + '%"></i>';
+      }).join('') + '</div>' +
+      '<p class="rv-trend-cap">' + L5('최근 6개월 리뷰 수 추이 (예시)', 'Reviews over the last 6 months (example)', 'Số đánh giá 6 tháng gần đây (ví dụ)', '直近6か月の口コミ数（例）', '近 6 個月評論數（範例）') + '</p>' +
+    '</div>';
+  }
+
+  function rvCard(p) {
+    const on = !!rvDemo[p.k];
+    return '<article class="ow-card">' +
+      '<h3>' + PL_ICON.chart + p.name + '</h3>' +
+      '<p class="ow-sub">' + L5('평점 · 리뷰 수 · 최근 추이', 'Rating, review count and recent trend', 'Điểm, số đánh giá và xu hướng', '評価・口コミ数・最近の推移', '評分、評論數與近期趨勢') + '</p>' +
+      '<div class="rv-status"><span class="ow-tag wait">' + L5('미연동 (매장 URL 연결 전)', 'Not linked (store URL pending)', 'Chưa liên kết (chờ URL quán)', '未連携（店舗URL接続前）', '未串接（店家 URL 待連結）') + '</span></div>' +
+      '<label class="ow-f" style="margin-top:10px">' + L5('매장 URL', 'Store URL', 'URL của quán', '店舗URL', '店家 URL') +
+        '<input type="url" data-rvurl="' + p.k + '" value="' + esc(rvUrls[p.k]) + '" placeholder="' + (p.k === 'google' ? 'https://maps.google.com/...' : 'https://map.naver.com/...') + '"></label>' +
+      '<div class="pl-actions">' +
+        '<button type="button" class="pl-btn" data-rvsave="' + p.k + '">' + L5('URL 저장', 'Save URL', 'Lưu URL', 'URLを保存', '儲存 URL') + '</button>' +
+        '<button type="button" class="pl-btn' + (on ? ' p' : '') + '" data-rvdemo="' + p.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? L5('체험 예시 닫기', 'Hide the example', 'Đóng ví dụ', '体験例を閉じる', '關閉範例') : L5('체험 예시 보기', 'See the demo example', 'Xem ví dụ', '体験例を見る', '查看體驗範例')) + '</button>' +
+      '</div>' +
+      (on ? rvExample(p) : '<p class="ow-note">' + L5('URL을 연결하기 전에는 평점·리뷰를 수집하지 않습니다. 위 버튼은 화면 예시를 켜고 끄는 역할만 합니다.', 'No ratings or reviews are collected before a URL is linked. The button above only toggles a screen example.', 'Chưa liên kết URL thì không thu thập điểm hay đánh giá. Nút trên chỉ bật/tắt ví dụ trên màn hình.', 'URLを連携するまで評価・口コミは収集しません。上のボタンは画面例の表示切替だけです。', '連結 URL 前不會收集評分或評論。上方按鈕僅切換畫面範例。') + '</p>') +
+    '</article>';
+  }
+
+  const RV_RULES = [
+    { k: 'break', t: ['브레이크타임을 답변 첫 줄에 넣기', 'Put the break time on the first line', 'Đưa giờ nghỉ lên dòng đầu', '休憩時間を最初の行に入れる', '把休息時間放在回覆第一行'], d: ['리뷰에서 "몇 시부터 쉬는지" 문의가 반복됩니다.', 'Guests keep asking when the break starts.', 'Khách hỏi mãi về giờ nghỉ.', '「何時から休みか」の質問が繰り返されています。', '客人反覆詢問「幾點開始休息」。'] },
+    { k: 'parking', t: ['주차는 "매장 문의"로 답하기', 'Answer parking as “ask the store”', 'Trả lời đỗ xe là “hỏi quán”', '駐車は「店舗へ確認」と答える', '停車一律回答「請洽店家」'], d: ['주차 가능 여부를 단정하지 않도록 답을 고정합니다.', 'Keeps the answer from promising parking that is not confirmed.', 'Tránh khẳng định về chỗ đỗ xe chưa xác nhận.', '駐車可否を断言しないよう回答を固定します。', '避免對停車位做出未確認的承諾。'] },
+    { k: 'group', t: ['단체·루프탑 예약 키워드 보강', 'Strengthen group and rooftop booking keywords', 'Bổ sung từ khoá đặt nhóm, sân thượng', '団体・屋上予約のキーワードを補強', '補強團體、露台訂位關鍵字'], d: ['단체·루프탑 문의가 예약 답변에서 빠지지 않게 합니다.', 'Keeps group and rooftop wording in every booking answer.', 'Giữ nội dung nhóm và sân thượng trong câu trả lời đặt bàn.', '団体・屋上の文言が予約回答から抜けないようにします。', '讓團體與露台的說明不會漏在訂位回覆外。'] }
+  ];
+
+  function rvSuggestions() {
+    return '<ul class="rv-sug">' + RV_RULES.map(function (r) {
+      const on = plRules.indexOf(r.k) >= 0;
+      return '<li><div class="rv-sug-t"><b>' + T(r.t) + '</b><span>' + T(r.d) + '</span></div>' +
+        (on
+          ? '<span class="ow-tag">' + L5('반영됨 · 체험', 'Applied · demo', 'Đã áp dụng · thử', '反映済み · 体験', '已套用 · 體驗') + '</span>'
+          : '<button type="button" class="pl-btn" data-rule="' + r.k + '">' + L5('AI 답변 규칙에 반영', 'Apply to AI answers', 'Áp dụng cho câu trả lời AI', 'AI回答ルールに反映', '套用到 AI 回覆規則') + '</button>') +
+        '</li>';
+    }).join('') + '</ul>';
+  }
+
+  function renderOwnerReviews() {
+    const host = document.querySelector('#ownerReviews');
+    if (!host) return;
+    host.innerHTML = '' +
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + L5('평점 · 리뷰 분석', 'Ratings and review analysis', 'Điểm và phân tích đánh giá', '評価・口コミ分析', '評分 · 評論分析') + '</p>' +
+        '<h2>' + L5('구글·네이버 평점과 리뷰를 한곳에서', 'Google and Naver ratings and reviews in one place', 'Điểm và đánh giá Google, Naver ở một nơi', 'グーグル・ネイバーの評価と口コミを一か所に', 'Google、Naver 的評分與評論集中在一處') + '</h2>' +
+        '<p class="ow-lead">' + L5('매장 URL을 연결하기 전에는 평점·리뷰를 수집하지 않습니다. 지금 보이는 숫자는 모두 \'체험 예시\'이며 실제 서울식당의 평점이 아닙니다.', 'Nothing is collected before a store URL is linked. Every number below is a demo example, not the real Seoul Sikdang rating.', 'Chưa liên kết URL thì không thu thập gì. Mọi con số dưới đây là ví dụ, không phải điểm thật của quán.', '店舗URLを連携するまで評価・口コミは収集しません。以下の数字はすべて体験例で、実際の評価ではありません。', '連結店家 URL 前不會收集任何資料。下方數字皆為體驗範例，不是首爾食堂的真實評分。') + '</p>' +
+        '<div class="ow-acts">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">' + L5('사장님 홈', 'Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="guest">' + L5('고객 페이지에서 AI 답변 확인', 'Check the AI answer on the guest page', 'Xem câu trả lời AI trên trang khách', 'お客様ページでAI回答を確認', '在顧客頁面確認 AI 回覆') + '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ow-grid" style="margin-top:18px">' + RV_PLATFORMS.map(rvCard).join('') + '</div>' +
+
+      '<article class="ow-card" style="margin-top:13px">' +
+        '<h3>' + PL_ICON.ai + L5('리뷰 AI 분석 요약', 'AI review summary', 'Tóm tắt đánh giá bằng AI', '口コミAI分析サマリー', '評論 AI 分析摘要') + '</h3>' +
+        '<p class="ow-sub">' + L5('연동 후에는 리뷰 원문을 읽어 강점·불만·반복 질문을 정리합니다. 아래는 그 형태를 재현한 예시입니다.', 'Once linked, reviews are read to summarise strengths, complaints and repeated questions. The block below reproduces that format as an example.', 'Khi đã liên kết, đánh giá sẽ được đọc để tóm tắt điểm mạnh, phản hồi và câu hỏi lặp lại. Dưới đây là ví dụ về hình thức đó.', '連携後は口コミ本文を読み、強み・不満・繰り返しの質問を整理します。以下はその形式を再現した例です。', '串接後會讀取評論原文，整理優點、抱怨與重複提問。以下為該形式的範例。') + '</p>' +
+        '<p class="rv-ex-tag" style="margin-top:10px">' + L5('체험 예시 · 실제 리뷰 분석 결과 아님', 'Demo example · not a real review analysis', 'Ví dụ · không phải kết quả phân tích thật', '体験例 · 実際の分析結果ではありません', '體驗範例 · 非真實分析結果') + '</p>' +
+        '<div class="rv-cols">' +
+          '<div><p class="rv-h">' + L5('자주 언급되는 강점', 'Strengths mentioned often', 'Điểm mạnh được nhắc nhiều', 'よく挙がる強み', '常被提到的優點') + '</p>' +
+            '<div class="rv-tags"><span>' + L5('음식 맛', 'Taste', 'Vị ngon', '味', '口味') + '</span><span>' + L5('가성비', 'Value', 'Giá hợp lý', 'コスパ', 'CP 值') + '</span><span>' + L5('루프탑', 'Rooftop', 'Sân thượng', '屋上', '露台') + '</span><span>' + L5('친절', 'Friendly', 'Thân thiện', '接客', '親切') + '</span></div></div>' +
+          '<div><p class="rv-h">' + L5('개선·불만 포인트', 'Points to fix', 'Điểm cần cải thiện', '改善・不満点', '待改善 · 抱怨點') + '</p>' +
+            '<div class="rv-tags warn"><span>' + L5('브레이크타임 혼동', 'Break-time confusion', 'Nhầm giờ nghỉ', '休憩時間の混乱', '休息時間混淆') + '</span><span>' + L5('주차 안내 부족', 'Parking unclear', 'Thiếu thông tin đỗ xe', '駐車案内不足', '停車說明不足') + '</span><span>' + L5('주말 대기', 'Weekend wait', 'Chờ cuối tuần', '週末の待ち', '週末候位') + '</span></div></div>' +
+        '</div>' +
+        '<p class="rv-h" style="margin-top:14px">' + L5('AI 매장 매니저 응대 개선 제안', 'Suggested fixes for the AI manager', 'Đề xuất cải thiện cho AI quản lý', 'AI店舗マネージャー改善の提案', 'AI 店家管理者回覆改善建議') + '</p>' +
+        rvSuggestions() +
+        '<p class="ow-note">' + L5('반영을 누르면 고객용 AI 매장 매니저의 답변에 해당 문장이 추가됩니다(체험). 고객 페이지에서 확인해 보세요.', 'Pressing apply adds that line to the guest-facing AI manager’s answers (demo). Check it on the guest page.', 'Nhấn áp dụng sẽ thêm câu đó vào câu trả lời của AI trên trang khách (thử). Xem lại ở trang khách.', '反映を押すと、お客様向けAI店舗マネージャーの回答にその一文が追加されます（体験）。お客様ページでご確認ください。', '按下套用後，該句會加入顧客端 AI 店家管理者的回覆（體驗）。請到顧客頁面確認。') + '</p>' +
+      '</article>' +
+
+      '<article class="ow-card" style="margin-top:13px">' +
+        '<h3>' + PL_ICON.pin + L5('주변 동종 업종 비교 분석', 'Nearby same-category comparison', 'So sánh cùng ngành quanh đây', '周辺の同業種比較', '周邊同類店家比較') + '</h3>' +
+        '<p class="ow-sub">' + L5('반경 500m~1km · 한식·고기집 기준', 'Within 500m–1km · Korean and BBQ restaurants', 'Trong 500m–1km · quán Hàn, thịt nướng', '半径500m〜1km · 韓国料理・焼肉店基準', '半徑 500m–1km · 韓式與烤肉店') +
+          ' <span class="ow-tag wait">' + L5('체험 예시 데이터', 'demo example data', 'dữ liệu ví dụ', '体験例データ', '體驗範例資料') + '</span> <span class="ow-tag off">' + L5('상권 DB 연동 준비 중', 'district DB pending', 'CSDL khu vực đang chuẩn bị', '商圏DB連携準備中', '商圈資料庫串接中') + '</span></p>' +
+        '<div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>' + L5('항목', 'Item', 'Mục', '項目', '項目') + '</th><th>' + L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') + '</th><th>' + L5('주변 동종 업종 (예시)', 'Nearby same category (example)', 'Cùng ngành quanh đây (ví dụ)', '周辺同業種（例）', '周邊同類店家（範例）') + '</th></tr></thead><tbody>' +
+          '<tr><td>' + L5('평균 평점', 'Average rating', 'Điểm trung bình', '平均評価', '平均評分') + '</td><td>' + L5('미연동', 'Not linked', 'Chưa liên kết', '未連携', '未串接') + '</td><td>4.1 ' + L5('(예시)', '(example)', '(ví dụ)', '（例）', '（範例）') + '</td></tr>' +
+          '<tr><td>' + L5('리뷰 수', 'Review count', 'Số đánh giá', '口コミ数', '評論數') + '</td><td>' + L5('미연동', 'Not linked', 'Chưa liên kết', '未連携', '未串接') + '</td><td>' + L5('평균 214건 ', 'avg 214 ', 'TB 214 ', '平均214件 ', '平均 214 則 ') + L5('(예시)', '(example)', '(ví dụ)', '（例）', '（範例）') + '</td></tr>' +
+          '<tr><td>' + L5('강점 키워드', 'Strength keywords', 'Từ khoá điểm mạnh', '強みキーワード', '優點關鍵字') + '</td><td>' + L5('리뷰 분석 전', 'before review analysis', 'chưa phân tích', '分析前', '尚未分析') + '</td><td>' + L5('숯불 · 점심 · 가성비 (예시)', 'charcoal · lunch · value (example)', 'than hoa · trưa · giá tốt (ví dụ)', '炭火・ランチ・コスパ（例）', '炭火 · 午餐 · CP 值（範例）') + '</td></tr>' +
+          '<tr><td>' + L5('AI 비서 노출 준비도', 'AI exposure readiness', 'Mức sẵn sàng cho AI', 'AI露出準備度', 'AI 曝光準備度') + '</td><td>' + L5('JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓') + '</td><td>' + L5('확인 전 (예시 5곳 중 0곳 확인)', 'not checked (0 of 5 examples checked)', 'chưa kiểm tra (0/5 ví dụ)', '未確認（例5件中0件）', '未確認（5 家範例中 0 家）') + '</td></tr>' +
+        '</tbody></table></div>' +
+        '<ul class="rv-actions-list">' +
+          '<li><b>' + L5('강점', 'Strength', 'Điểm mạnh', '強み', '優點') + '</b> ' + L5('사람과 AI 비서가 같은 매장 정보를 읽는 구조(JSON-LD·llms.txt·robots)를 갖췄습니다. 주변 매장은 이 준비도가 아직 확인되지 않았습니다.', 'The store already publishes the same facts for people and AI assistants (JSON-LD, llms.txt, robots). Nearby stores are not yet verified on that readiness.', 'Quán đã công bố cùng thông tin cho người và trợ lý AI (JSON-LD, llms.txt, robots). Các quán quanh đây chưa được xác nhận.', '人とAI秘書が同じ情報を読める構造（JSON-LD・llms.txt・robots）を備えています。周辺店舗は未確認です。', '已具備讓人與 AI 助理讀同一份資訊的結構（JSON-LD、llms.txt、robots）。周邊店家尚未確認。') + '</li>' +
+          '<li><b>' + L5('보완', 'To improve', 'Cần bổ sung', '補完', '待補強') + '</b> ' + L5('브레이크타임 안내를 답변 첫 줄로, 단체·루프탑 예약 키워드 보강, 주차 안내 명확화.', 'Lead answers with the break time, strengthen group and rooftop booking keywords, make parking guidance explicit.', 'Đưa giờ nghỉ lên đầu câu trả lời, bổ sung từ khoá nhóm và sân thượng, nói rõ về đỗ xe.', '休憩時間を回答の最初に、団体・屋上予約のキーワード補強、駐車案内の明確化。', '把休息時間放在回覆最前、補強團體與露台訂位關鍵字、明確說明停車。') + '</li>' +
+        '</ul>' +
+        '<p class="ow-note">' + L5('상권 DB(소상공인시장진흥공단 상가정보) 연동 전에는 주변 매장의 평점·리뷰를 실제로 수집하지 않습니다. 표의 주변 값은 화면 예시입니다.', 'Until the district database (SBC 상가정보) is connected, nearby ratings and reviews are not actually collected. The nearby column is a screen example.', 'Trước khi kết nối CSDL khu vực, điểm và đánh giá của quán lân cận chưa được thu thập. Cột bên phải là ví dụ.', '商圏DB（小商工人市場振興公団の商街情報）連携前は、周辺店舗の評価・口コミを実際には収集しません。表の右列は画面例です。', '商圈資料庫（小商工人市場振興公團商街資訊）串接前，不會實際收集周邊店家的評分與評論。表中右欄為畫面範例。') + '</p>' +
+      '</article>';
+  }
+
+  /* ---------------- 배선 ---------------- */
+  function wirePlace() {
+    document.addEventListener('click', function (e) {
+      const t = e.target;
+      if (!t || !t.closest) return;
+
+      const tabBtn = t.closest('[data-ptab],[data-pltab]');
+      if (tabBtn) {
+        e.preventDefault();
+        plGoTab(tabBtn.dataset.ptab || tabBtn.dataset.pltab);
+        return;
+      }
+      const chip = t.closest('[data-plchip]');
+      if (chip) {
+        e.preventDefault();
+        plSend(chip.dataset.plkind || 'home', chip.textContent.trim(), chip.dataset.plchip);
+        return;
+      }
+      if (t.closest('[data-aropen]')) { e.preventDefault(); closePlaceDrawer(); openAiRead(); return; }
+      if (t.closest('[data-share]')) { e.preventDefault(); closePlaceDrawer(); openShare(); return; }
+      if (t.closest('#ownerLoginBtn') || t.closest('#drawerLogin')) { e.preventDefault(); openLogin(); return; }
+      if (t.closest('#placeMenuBtn')) {
+        e.preventDefault();
+        const dr = document.querySelector('#placeDrawer');
+        if (dr && dr.classList.contains('on')) closePlaceDrawer(); else openPlaceDrawer();
+        return;
+      }
+      if (t.closest('#placeDrawerClose') || t.closest('#placeVeil')) { closePlaceDrawer(); return; }
+      if (t.closest('[data-plcopyreq]')) {
+        const sum = plReqSummary();
+        if (sum) { copyText(sum.text); toast(T(S.toastCopied)); }
+        return;
+      }
+      if (t.closest('[data-copyaddr]')) {
+        copyText(T(plData().addr));
+        toast(T(S.toastCopied));
+        return;
+      }
+      if (t.closest('[data-artab]')) {
+        plAiReadTab = t.closest('[data-artab]').dataset.artab;
+        renderAiRead();
+        return;
+      }
+      if (t.closest('[data-arclose]')) { closeModal('aiReadModal'); return; }
+      if (t.closest('[data-lclose]')) { closeModal('loginModal'); return; }
+      if (t.closest('[data-sclose]')) { closeModal('shareModal'); return; }
+      const rvDemoBtn = t.closest('[data-rvdemo]');
+      if (rvDemoBtn) {
+        const k = rvDemoBtn.dataset.rvdemo;
+        rvDemo[k] = !rvDemo[k];
+        renderOwnerReviews();
+        return;
+      }
+      const rvSave = t.closest('[data-rvsave]');
+      if (rvSave) {
+        const k = rvSave.dataset.rvsave;
+        const inp = document.querySelector('[data-rvurl="' + k + '"]');
+        const v = inp ? inp.value.trim() : '';
+        if (!v) { toast(L5('매장 URL을 먼저 입력해 주세요.', 'Enter the store URL first.', 'Nhập URL của quán trước.', '店舗URLを先に入力してください。', '請先輸入店家 URL。')); return; }
+        if (!/^https?:\/\//i.test(v)) { toast(L5('http:// 또는 https://로 시작하는 주소를 넣어 주세요.', 'Use an address starting with http:// or https://.', 'Dùng địa chỉ bắt đầu bằng http:// hoặc https://.', 'http:// または https:// で始まるURLを入れてください。', '請輸入以 http:// 或 https:// 開頭的網址。')); return; }
+        rvUrls[k] = v;
+        renderOwnerReviews();
+        toast(L5('체험 모드에 저장했습니다. 실제 수집·분석 연동은 준비 중입니다.', 'Saved in demo mode. Real collection and analysis are being prepared.', 'Đã lưu ở chế độ thử. Việc thu thập thật đang chuẩn bị.', '体験モードに保存しました。実際の収集・分析連携は準備中です。', '已儲存於體驗模式。實際收集與分析串接正在準備中。'));
+        return;
+      }
+      const ruleBtn = t.closest('[data-rule]');
+      if (ruleBtn) {
+        const k = ruleBtn.dataset.rule;
+        if (plRules.indexOf(k) < 0) plRules.push(k);
+        renderOwnerReviews();
+        renderPlChats();
+        toast(L5('고객용 AI 매장 매니저 답변 규칙에 반영했습니다(체험).', 'Added to the guest AI manager’s answer rules (demo).', 'Đã thêm vào quy tắc trả lời của AI trên trang khách (thử).', 'お客様向けAI店舗マネージャーの回答ルールに反映しました（体験）。', '已加入顧客端 AI 店家管理者的回覆規則（體驗）。'));
+        return;
+      }
+      const owBtn = t.closest('[data-ow]');
+      if (owBtn) {
+        e.preventDefault();
+        const v = owBtn.dataset.ow;
+        closeDrawer();
+        if (v === 'guest') { setMode('guest'); return; }
+        switchView(v, v === 'about' ? { scrollTo: 'apply' } : undefined);
+        return;
+      }
+      if (t.closest('#owExit')) { setMode('guest'); return; }
+      if (t.closest('#owGuestLink')) { closeDrawer(); setMode('guest'); return; }
+      if (t.closest('#owAiReadLink')) { closeDrawer(); openAiRead(); return; }
+      if (t.closest('#plBrand')) { e.preventDefault(); plGoTab('home'); window.scrollTo(0, 0); return; }
+    });
+
+    document.addEventListener('submit', function (e) {
+      const f = e.target;
+      if (f && f.matches && f.matches('[data-plchat]')) {
+        e.preventDefault();
+        const input = f.querySelector('input[name="q"]');
+        const val = input ? input.value : '';
+        if (input) input.value = '';
+        plSend(f.dataset.plchat, val);
+        return;
+      }
+      if (f && f.id === 'plReqForm') { plSubmitReq(e); }
+    });
+
+    const sel = document.querySelector('#plLangSel');
+    if (sel) sel.addEventListener('change', function () { applyLang(sel.value); });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const dr = document.querySelector('#placeDrawer');
+        if (dr && dr.classList.contains('on')) { closePlaceDrawer(); return; }
+        if (document.querySelector('#loginModal') && document.querySelector('#loginModal').classList.contains('open')) { closeModal('loginModal'); return; }
+        if (document.querySelector('#shareModal') && document.querySelector('#shareModal').classList.contains('open')) { closeModal('shareModal'); return; }
+        if (document.querySelector('#aiReadModal') && document.querySelector('#aiReadModal').classList.contains('open')) { closeModal('aiReadModal'); }
+      }
+    });
+
+    setInterval(function () {
+      if (mode !== 'owner') refreshPlStatus();
+    }, 60000);
+  }
+
+
   /* ---------------- init ---------------- */
   function init() {
     captureBaseline();
@@ -2023,18 +3379,39 @@
 
     chatState = initialChat();
     previewState = { type: 'poster', variant: 0 };
+    resetPlChats();
+    plTab = plTabFromHash();
     wire();
+    wirePlace();
     applyLang(start);
 
-    // 첫 화면은 매장 AI. 주소의 #해시가 있으면 그 뷰로 바로.
-    const startView = HASH_VIEW[(location.hash || '').toLowerCase()] || 'ai';
-    switchView(startView, { noHash: true });
+    /* 모드: 기본은 고객용 플레이스. ?mode=owner 또는 이 탭에서 넘어온 값이 있으면 사장님 화면. */
+    let wantMode = 'guest';
+    const qMode = (new URLSearchParams(location.search).get('mode') || '').toLowerCase();
+    if (qMode === 'owner') wantMode = 'owner';
+    else if (qMode === 'guest') wantMode = 'guest';
+    else {
+      try { wantMode = sessionStorage.getItem('kamf.mode') === 'owner' ? 'owner' : 'guest'; } catch (e) {}
+    }
+
+    if (wantMode === 'owner') {
+      const startView = HASH_VIEW[(location.hash || '').toLowerCase()] || 'owner';
+      setMode('owner');
+      if (startView !== 'owner') switchView(startView, { noHash: true });
+    } else {
+      setMode('guest');
+    }
     if (location.hash === '#apply' || location.hash === '#data' || location.hash === '#aifirst') {
       const t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(() => t.scrollIntoView(), 80);
     }
     window.addEventListener('hashchange', () => {
-      const v = HASH_VIEW[(location.hash || '').toLowerCase()] || 'ai';
+      if (mode === 'guest') {
+        const t = plTabFromHash();
+        if (t !== plTab) { plTab = t; renderPlace(true); renderPlaceDrawer(); }
+        return;
+      }
+      const v = HASH_VIEW[(location.hash || '').toLowerCase()] || 'owner';
       if (v !== activeView) switchView(v, { noHash: true });
     });
 

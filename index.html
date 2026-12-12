@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KAMF · AIDODO — 매장 AI 디렉토리 &amp; AI 매니저 | kamf.aidodo.kr</title>
-<meta name="description" content="이미 깔린 매장 DB에 사장님이 1클릭 동의만 하면, 챗GPT·클로드·피클 같은 외부 AI가 직접 찾아와 메뉴·주차·예약을 묻고, 사장님은 같은 AI 매니저로 홍보물·세금·정산까지 처리합니다. 국내 1호 전북 익산 서울식당·베트남 1호 옌 스파 Nha Trang 실증 체험존, 실방문 무조작 검증(Verified by KAMF), 국내·베트남 매장 디렉토리, 베타 도입 신청. 홈 화면에 추가(PWA) 지원.">
+<title>서울식당 · 익산 신동 한식당 — 메뉴·영업시간·예약 | KAMF Place</title>
+<meta name="description" content="전북 익산 신동 서울식당의 매장 페이지입니다. 삼겹살 13,000원·제육볶음 12,000원·김치찌개 10,000원, 월~토 10:30–22:00(브레이크 14:00–17:00 · 라스트오더 21:20), 매주 일요일 휴무, 1층 실내·2층 야외 루프탑. AI 매장 매니저가 메뉴·영업시간·예약·위치·단체석을 5개국어로 답합니다. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.">
 <meta name="author" content="주식회사 케이알시스 (KRSYS Inc.)">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kamf.aidodo.kr/">
@@ -21,15 +21,15 @@
 <meta property="og:locale:alternate" content="vi_VN">
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_TW">
-<meta property="og:title" content="매장 DB는 이미 깔려 있습니다 · 동의 1클릭이면 AI가 먼저 찾아옵니다">
-<meta property="og:description" content="네이버 플레이스·구글 맵처럼 미리 깔린 매장 DB에 1클릭 동의만 하면, 외부 AI가 메뉴·주차·예약을 묻고 사장님은 홍보물·세금·정산을 AI 매니저로 해결합니다. 익산 서울식당·옌 스파 Nha Trang 실증 체험존 · Verified by KAMF">
+<meta property="og:title" content="서울식당 · 익산 신동 한식당 — 메뉴·영업시간·예약">
+<meta property="og:description" content="삼겹살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원. 월~토 10:30–22:00(브레이크 14:00–17:00), 일요일 휴무, 1층 실내·2층 루프탑. AI 매장 매니저가 5개국어로 메뉴·영업시간·예약을 안내합니다.">
 <meta property="og:url" content="https://kamf.aidodo.kr/">
 <meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KAMF · AIDODO — 매장 AI 디렉토리 &amp; AI 매니저">
-<meta name="twitter:description" content="1클릭 동의로 외부 AI가 매장을 찾아오고, 사장님은 AI 매니저로 홍보물·세금·정산까지. 익산 서울식당·옌 스파 실증 체험존과 Verified by KAMF.">
+<meta name="twitter:title" content="서울식당 · 익산 신동 한식당 — 메뉴·영업시간·예약">
+<meta name="twitter:description" content="익산 신동 한식당 서울식당. 메뉴·영업시간·예약·위치를 AI 매장 매니저가 5개국어로 안내합니다. 매장 관리는 사장님 로그인 후.">
 <meta name="twitter:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta name="theme-color" content="#0E5B52">
 <meta name="color-scheme" content="only light">
@@ -41,7 +41,8 @@
 <meta name="apple-mobile-web-app-title" content="KAMF">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/styles.css?v=20261212ar">
+<link rel="stylesheet" href="assets/styles.css?v=20261212as">
+<link rel="stylesheet" href="assets/place.css?v=20261212as">
 <style>
 /* 전국 소상공인 DB 수치 라벨 — 모노 자간을 줄여 자릿수 가독성 확보 (2026-12-12) */
 #data .step-no{font-size:15px;letter-spacing:-.01em;font-weight:800;color:var(--teal-2,#0E5B52);font-variant-numeric:tabular-nums;display:block;margin-bottom:2px;}
@@ -83,16 +84,39 @@
       "@id": "https://kamf.aidodo.kr/#store-seoul",
       "name": "서울식당",
       "alternateName": "Seoul Sikdang",
+      "url": "https://kamf.aidodo.kr/",
       "servesCuisine": "한식·고기",
+      "priceRange": "₩₩",
+      "telephone": "+82-507-1340-2450",
       "address": {
         "@type": "PostalAddress",
         "addressRegion": "전북특별자치도",
         "addressLocality": "익산시",
-        "streetAddress": "신동",
+        "streetAddress": "동서로33길 76 (신동 811-1)",
         "addressCountry": "KR"
       },
-      "acceptsReservations": "https://kamf.aidodo.kr/#ai",
-      "description": "KAMF 실증 1호 매장(국내). 사장님이 동의한 항목만 외부 AI가 읽고 답합니다.",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "10:30",
+          "closes": "14:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "17:00",
+          "closes": "22:00"
+        }
+      ],
+      "hasMenu": [
+        {"@type": "MenuItem", "name": "삼겹살", "offers": {"@type": "Offer", "price": "13000", "priceCurrency": "KRW"}},
+        {"@type": "MenuItem", "name": "제육볶음", "offers": {"@type": "Offer", "price": "12000", "priceCurrency": "KRW"}},
+        {"@type": "MenuItem", "name": "김치찌개", "offers": {"@type": "Offer", "price": "10000", "priceCurrency": "KRW"}}
+      ],
+      "acceptsReservations": "True",
+      "publicAccess": true,
+      "description": "KAMF 실증 1호 매장(국내). 사장님이 동의한 항목만 외부 AI가 읽고 답합니다. 브레이크타임 14:00–17:00, 라스트오더 21:20, 매주 일요일 휴무, 1층 실내·2층 야외 루프탑.",
       "isPartOf": {"@id": "https://kamf.aidodo.kr/#website"}
     },
     {
@@ -115,7 +139,73 @@
 <link rel="stylesheet" href="/assets/legal.css?v=20261212a">
 </head>
 <body>
-<a class="skip" href="#main" data-i18n="skipMain">본문으로 바로 가기</a>
+<a class="skip" href="#guestMain" id="skipLink" data-i18n="skipMain">본문으로 바로 가기</a>
+
+<!-- ══════════════════════════════════════════════════════════
+     고객용 플레이스 (기본 첫 화면) — 사람 & AI 비서 공용
+     ══════════════════════════════════════════════════════════ -->
+<div id="guestApp">
+  <header class="pl-hdr">
+    <div class="pl-hdr-in">
+      <a class="pl-brand" href="./" id="plBrand">
+        <span class="pl-logo" aria-hidden="true" data-pl="initial">서</span>
+        <span class="pl-brand-t"><b data-pl="name">서울식당</b><em>KAMF Place</em></span>
+      </a>
+      <div class="pl-hdr-r">
+        <div class="lang" role="group" aria-label="Language / 언어" data-i18n-aria="ariaLang">
+          <button type="button" class="lang-btn is-on" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi" aria-pressed="false">VI</button>
+          <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JA</button>
+          <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">ZH</button>
+        </div>
+        <select class="pl-langsel" id="plLangSel" aria-label="Language">
+          <option value="ko">KO</option>
+          <option value="en">EN</option>
+          <option value="vi">VI</option>
+          <option value="ja">JA</option>
+          <option value="zh">ZH</option>
+        </select>
+        <button type="button" class="pl-login" id="ownerLoginBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c0-3.5 3.1-5.6 7-5.6s7 2.1 7 5.6"/></svg>
+          <span data-pl="login">사장님 로그인</span><span class="pl-login-s" data-pl="loginShort">로그인</span>
+        </button>
+        <button type="button" class="pl-menu" id="placeMenuBtn" aria-controls="placeDrawer" aria-expanded="false" aria-haspopup="dialog" aria-label="메뉴">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="guestMain">
+    <div class="pl" id="place"></div>
+    <noscript>
+      <div class="container" style="padding:24px 20px 48px">
+        <h1 style="font-size:26px;margin:0 0 10px">서울식당</h1>
+        <p style="margin:0 0 6px">전북특별자치도 익산시 동서로33길 76 (신동 811-1) · 0507-1340-2450</p>
+        <p style="margin:0 0 6px">영업 월~토 10:30–22:00 · 브레이크 14:00–17:00 · 라스트오더 21:20 · 매주 일요일 휴무</p>
+        <p style="margin:0">삼겹살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원 · 1층 실내 · 2층 야외 루프탑</p>
+      </div>
+    </noscript>
+  </main>
+</div>
+
+<!-- 고객용 드로어 -->
+<div class="dw-veil" id="placeVeil" hidden></div>
+<aside class="site-drawer" id="placeDrawer" role="dialog" aria-modal="true" aria-labelledby="placeDrawerTitle" hidden>
+  <div class="dw-head">
+    <p class="dw-title" id="placeDrawerTitle">메뉴</p>
+    <button type="button" class="dw-x" id="placeDrawerClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="dw-nav" id="placeDrawerNav" aria-label="매장 페이지 메뉴"></nav>
+  <div class="dw-foot" id="placeDrawerFoot"></div>
+</aside>
+
+<!-- ══════════════════════════════════════════════════════════
+     사장님 워크스페이스 (로그인·체험 모드 뒤)
+     ══════════════════════════════════════════════════════════ -->
+<div id="ownerApp" hidden>
 
 <header class="hdr">
   <div class="hdr-in">
@@ -138,6 +228,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c0-3.5 3.1-5.6 7-5.6s7 2.1 7 5.6"/></svg>
         <span data-i18n="account">내 계정</span>
       </a>
+      <span class="ow-chip" id="owChip" data-i18n="owChip">체험 사장님 모드</span>
+      <button type="button" class="btn btn-ghost btn-sm ow-exit" id="owExit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H6a1.6 1.6 0 0 0-1.6 1.6v10.8A1.6 1.6 0 0 0 6 19h4"/><path d="M14.5 8.5L18 12l-3.5 3.5M18 12H9.5"/></svg>
+        <span data-i18n="owExit">고객 화면</span>
+      </button>
       <button type="button" class="menu-btn" id="menuBtn" aria-controls="siteDrawer" aria-expanded="false" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         <span data-i18n="menu">메뉴</span>
@@ -145,6 +240,16 @@
     </div>
   </div>
 </header>
+
+<!-- 사장님 모드 안내 (체험·로그인 상태) -->
+<div class="ow-banner" id="owBanner">
+  <div class="ow-banner-in">
+    <p class="ow-banner-t" id="owBannerText"></p>
+    <div class="ow-banner-acts">
+      <a href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener" id="owAccountLink">cloud.aidodo.kr/account/</a>
+    </div>
+  </div>
+</div>
 
 <!-- 전체 메뉴 (사이드 드로어) -->
 <div class="dw-veil" id="drawerVeil" hidden></div>
@@ -156,9 +261,21 @@
     </button>
   </div>
   <nav class="dw-nav" aria-label="화면 전환" data-i18n-aria="ariaMenu">
-    <button type="button" class="dw-item is-on" data-view="ai" aria-current="page">
+    <button type="button" class="dw-item is-on" data-view="owner" aria-current="page">
+      <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.4" y="3.4" width="7.4" height="7.4" rx="1.6"/><rect x="13.2" y="3.4" width="7.4" height="7.4" rx="1.6"/><rect x="3.4" y="13.2" width="7.4" height="7.4" rx="1.6"/><rect x="13.2" y="13.2" width="7.4" height="7.4" rx="1.6"/></svg></span>
+      <span class="dw-txt"><b data-i18n="viewOwner">사장님 홈</b><em data-i18n="viewOwnerSub">오늘 운영 · 사람·AI 비서 노출</em></span>
+    </button>
+    <button type="button" class="dw-item" data-view="ai">
       <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4.5 2.5V16A7.5 7.5 0 0 1 8 4h5a7.5 7.5 0 0 1 7.5 7.5z"/></svg></span>
       <span class="dw-txt"><b data-i18n="viewAi">매장 AI</b><em data-i18n="viewAiSub">체험존 · AI 매니저</em></span>
+    </button>
+    <button type="button" class="dw-item" data-view="edit">
+      <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4.2L19.4 8.8a2.2 2.2 0 0 0-3.1-3.1L5 16.9z"/><path d="M14.6 7.4l2.9 2.9"/></svg></span>
+      <span class="dw-txt"><b data-i18n="viewEdit">매장 정보 편집</b><em data-i18n="viewEditSub">메뉴 · 영업시간 · 연락처</em></span>
+    </button>
+    <button type="button" class="dw-item" data-view="reviews">
+      <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.6l5.9-.8z"/></svg></span>
+      <span class="dw-txt"><b data-i18n="viewReviews">평점·리뷰 분석</b><em data-i18n="viewReviewsSub">구글·네이버 · 주변 비교</em></span>
     </button>
     <button type="button" class="dw-item" data-view="dir">
       <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
@@ -175,6 +292,8 @@
   </nav>
   <div class="dw-foot">
     <p class="dw-kicker" data-i18n="drawerQuick">바로가기</p>
+    <button type="button" class="dw-link" id="owGuestLink"><span data-i18n="drawerGuest">고객 화면 보기</span><span aria-hidden="true">→</span></button>
+    <button type="button" class="dw-link" id="owAiReadLink"><span data-i18n="drawerAiRead">AI가 읽는 정보</span><span aria-hidden="true">→</span></button>
     <button type="button" class="dw-link" data-view="about" data-scroll="aifirst">
       <span data-i18n="drawerAiFirst">AI가 먼저 찾는 가게</span><span aria-hidden="true">→</span>
     </button>
@@ -919,7 +1038,23 @@
 
 </section>
 
+<!-- ═══════════ 뷰 0. 사장님 홈 (로그인·체험 후) ═══════════ -->
+<section class="view view-owner" id="view-owner" data-view="owner" hidden>
+  <div class="container ow" id="ownerHome"></div>
+</section>
+
+<!-- ═══════════ 뷰 0-2. 매장 정보 편집 ═══════════ -->
+<section class="view view-edit" id="view-edit" data-view="edit" hidden>
+  <div class="container ow" id="ownerEdit"></div>
+</section>
+
+<!-- ═══════════ 뷰 0-3. 평점·리뷰 분석 (주변 비교 포함) ═══════════ -->
+<section class="view view-reviews" id="view-reviews" data-view="reviews" hidden>
+  <div class="container ow" id="ownerReviews"></div>
+</section>
+
 </main>
+</div><!-- /#ownerApp -->
 
 <footer class="foot">
   <div class="foot-in">
@@ -1024,7 +1159,53 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/i18n.js?v=20261212ar"></script>
-<script src="assets/app.js?v=20261212ar"></script>
+<!-- 사장님 로그인 모달 -->
+<div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+  <div class="modal-veil" data-lclose></div>
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="loginTitle">사장님 로그인</h3>
+        <p id="loginLead"></p>
+      </div>
+      <button type="button" class="modal-x" data-lclose aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="loginBody"></div>
+  </div>
+</div>
+
+<!-- 매장 페이지 공유 모달 -->
+<div class="modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+  <div class="modal-veil" data-sclose></div>
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="shareTitle">이 매장 페이지 공유</h3>
+        <p id="shareLead"></p>
+      </div>
+      <button type="button" class="modal-x" data-sclose aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="shareBody"></div>
+  </div>
+</div>
+
+<!-- AI가 읽는 정보 모달 (사람 + AI 비서 공용) -->
+<div class="modal" id="aiReadModal" role="dialog" aria-modal="true" aria-labelledby="aiReadTitle" hidden>
+  <div class="modal-veil" data-arclose></div>
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="aiReadTitle">AI 비서가 읽는 구조</h3>
+        <p id="aiReadLead"></p>
+      </div>
+      <button type="button" class="modal-x" data-arclose aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body" id="aiReadBody"></div>
+  </div>
+</div>
+
+<script src="assets/i18n.js?v=20261212as"></script>
+<script src="assets/qrcode.min.js?v=20261212as"></script>
+<script src="assets/app.js?v=20261212as"></script>
 </body>
 </html>

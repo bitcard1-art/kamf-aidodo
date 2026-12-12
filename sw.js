@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v18-20261212legal';
+const VERSION = 'kamf-v19-20261212place';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -9,11 +9,14 @@ const SHELL = [
   '/index.html',
   '/manifest.webmanifest',
   '/assets/styles.css',
+  '/assets/place.css',
+  '/assets/qrcode.min.js',
   '/assets/app.js',
   '/assets/i18n.js',
   '/assets/icon-192.png',
   '/assets/icon-512.png',
-  '/assets/apple-touch-icon.png'
+  '/assets/apple-touch-icon.png',
+  '/llms.txt'
 ];
 
 const OFFLINE = () => new Response('', { status: 504, statusText: 'Offline' });
