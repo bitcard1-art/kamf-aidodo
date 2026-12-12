@@ -1697,11 +1697,24 @@
     $('#modalStore').textContent = name;
     const owner = $('#ownerConfirm');
     owner.checked = false;
+    const nm = $('#consentName'), ad = $('#consentAddr'), tl = $('#consentTel');
+    if (nm) nm.value = name || '';
+    if (ad) ad.value = '';
+    if (tl) tl.value = '';
     $('#consentModal').hidden = false;
     $('#consentModal').classList.add('open');
     document.body.style.overflow = 'hidden';
     $('#ownerConfirm').focus();
   }
+  /* 익산시 공공데이터 매장 카드·모달에서 ‘사장님 동의’를 눌렀을 때 */
+  window.KAMF_OPEN_CONSENT = function (name, id) {
+    if (typeof openConsent === 'function') openConsent(name || L5('내 가게', 'My store', 'Quán của tôi', '自店', '我的店家'), null);
+    try {
+      if (name && plStore !== 'seoul') { /* 실증 매장이 아니어도 동의 모달만 연다 */ }
+      const sub = document.querySelector('#consentModal .modal-head p');
+      if (sub && id) sub.setAttribute('data-ikshop', id);
+    } catch (e) {}
+  };
   function closeConsent() {
     $('#consentModal').classList.remove('open');
     $('#consentModal').hidden = true;
@@ -1726,6 +1739,13 @@
       el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span>${L5('AI 매니저 켜짐', 'AI manager is on', 'AI quản lý đang bật', 'AIマネージャー稼働中', 'AI 管理者已開啟')}</span>`;
       el.dataset.on = '1';
       card.dataset.consented = '1';
+    }
+    const nm = $('#consentName'), ad = $('#consentAddr'), tl = $('#consentTel');
+    const shopName = (nm && nm.value.trim()) || name || '';
+    if (shopName) {
+      toast(L5('‘' + shopName + '’ 동의를 접수했습니다. 상호·주소 기준으로 구글 지도·네이버 플레이스 URL과 영업정보를 AI가 찾아 연결합니다. (체험 화면 — 저장·전송되지 않습니다.)', 'Consent for “' + shopName + '” received. The AI will find and connect the Google Maps and Naver Place URLs and business details by name and address. (Demo screen — nothing is saved or sent.)', 'Đã nhận đồng ý cho “' + shopName + '”. AI sẽ tìm và liên kết URL Google Maps, Naver Place cùng thông tin kinh doanh theo tên và địa chỉ. (Màn hình thử — không lưu, không gửi.)', '「' + shopName + '」の同意を受け付けました。店名・住所をもとにGoogleマップとNaverプレイスのURL、営業情報をAIが探して連携します。（体験画面 — 保存・送信されません。）', '已受理「' + shopName + '」的同意。AI 將依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。（體驗畫面 — 不會儲存或傳送。）'));
+    } else {
+      toast(L5('동의를 접수했습니다. 상호·주소 기준으로 구글 지도·네이버 플레이스 URL을 AI가 찾아 연결합니다. (체험 화면)', 'Consent received. The AI will find and connect the Google Maps and Naver Place URLs by name and address. (Demo screen)', 'Đã nhận đồng ý. AI sẽ tìm và liên kết URL Google Maps, Naver Place theo tên và địa chỉ. (Màn hình thử)', '同意を受け付けました。店名・住所をもとにGoogleマップとNaverプレイスのURLをAIが探して連携します。（体験画面）', '已受理同意。AI 將依店名與地址找出 Google 地圖、Naver Place URL 並連結。（體驗畫面）'));
     }
     closeConsent();
     toast(T(S.toastConsent)(name));
@@ -2064,6 +2084,19 @@
       ],
       addrShort: ['익산 신동', 'Sin-dong, Iksan', 'Sin-dong, Iksan', '益山 新洞', '益山 新洞'],
       map: 'https://maps.google.com/?cid=7983640968865421234',
+      external: {
+        google: {
+          url: 'https://maps.google.com/?cid=7983640968865421234', state: 'linked',
+          value: ['등록 확인 · 별점·리뷰 표시 없음', 'Listed · no rating or reviews shown', 'Đã có trên bản đồ · không hiện điểm/đánh giá', '掲載確認 · 評価・口コミ表示なし', '已登錄 · 未顯示評分與評論'],
+          note: ['한식당 · 영업 중 · 22:00 종료 (2026-12-12 확인)', 'Korean restaurant · open · closes 22:00 (checked 12 Dec 2026)', 'Quán Hàn Quốc · đang mở · đóng 22:00 (kiểm tra 12/12/2026)', '韓国食堂 · 営業中 · 22:00閉店（2026-12-12確認）', '韓式餐廳 · 營業中 · 22:00 結束（2026-12-12 確認）']
+        },
+        naver: {
+          url: 'https://m.place.naver.com/restaurant/1610074553/home', state: 'linked',
+          value: ['리뷰 91 (방문자 67 · 블로그 24)', '91 reviews (67 visitor · 24 blog)', '91 đánh giá (67 khách · 24 blog)', '口コミ91件（訪問者67・ブログ24）', '評論 91（訪客 67 · 部落格 24）'],
+          note: ['“음식이 맛있어요” 24 · 별점 표기 없음 (2026-12-12 확인)', '“Great food” 24 · no star score shown (checked 12 Dec 2026)', '“Món ngon” 24 · không hiện điểm sao (12/12/2026)', '「料理がおいしい」24 · 星評価の表示なし（2026-12-12確認）', '「餐點好吃」24 · 未顯示星等（2026-12-12 確認）']
+        },
+        kakao: 'https://place.map.kakao.com/1637577717'
+      },
       hours: { open: '10:30', close: '22:00', breakStart: '14:00', breakEnd: '17:00', last: '21:20', closedDow: [0] },
       tzLabel: ['한국 시간(KST)', 'Korea time (KST)', 'giờ Hàn Quốc (KST)', '韓国時間（KST）', '韓國時間（KST）'],
       floors: [
@@ -2467,11 +2500,26 @@
     }).join(' ');
   }
 
+  function showcasePrompt(d) {
+    const name = T(d.name);
+    const summary = (plReview.draft || plReview.note || '').replace(/\n/g, ' ');
+    const url = 'https://showcase.aidodo.kr/?from=kamf&store=' + encodeURIComponent(name) + '&summary=' + encodeURIComponent(summary.slice(0, 300));
+    return '<div class="sc-prompt" id="scPrompt" data-scurl="' + esc(url) + '">' +
+      '<p class="sc-prompt-q">' + L5('오늘 KAMF에서 있었던 일을 내 쇼케이스(showcase.aidodo.kr) 일기에도 옮겨 둘까요?', 'Shall we copy what happened on KAMF today into your Showcase diary (showcase.aidodo.kr)?', 'Bạn có muốn chép việc hôm nay trên KAMF vào nhật ký Showcase (showcase.aidodo.kr) không?', '今日KAMFであったことを、ご自分のショーケース（showcase.aidodo.kr）の日記にも移しますか？', '要把今天在 KAMF 發生的事也移到您的 Showcase（showcase.aidodo.kr）日記嗎？') + '</p>' +
+      '<p class="sc-prompt-d">' + L5('매장명과 방문 요약만 넘어가고, 옮길지는 언제든 다시 고를 수 있습니다.', 'Only the store name and visit summary are passed along, and you can decide again any time.', 'Chỉ tên quán và tóm tắt buổi ghé được chuyển sang, và bạn có thể quyết định lại bất cứ lúc nào.', '店名と訪問の要約だけが渡り、移すかどうかはいつでも選び直せます。', '只會帶入店名與到訪摘要，之後隨時可以再決定。') + '</p>' +
+      '<div class="sc-prompt-acts">' +
+        '<button type="button" class="pl-btn" data-scstay>' + L5('아니오, 여기만', 'No, keep it here', 'Không, chỉ ở đây', 'いいえ、ここだけ', '不，只留在這裡') + '</button>' +
+        '<a class="pl-btn p" href="' + esc(url) + '" target="_blank" rel="noopener" data-scmove>' + L5('쇼케이스 일기로 옮기기 →', 'Move to the Showcase diary →', 'Chuyển sang nhật ký Showcase →', 'ショーケース日記へ移す →', '移到 Showcase 日記 →') + '</a>' +
+        '<button type="button" class="pl-btn" data-sccopy>' + PL_ICON.copy + L5('링크 복사', 'Copy link', 'Sao chép liên kết', 'リンクをコピー', '複製連結') + '</button>' +
+      '</div></div>';
+  }
+
   function plReviewOut(d) {
     if (!plReview.draft) return '';
     return '<div class="pl-summary" id="plRvwText">' + esc(plReview.draft) + '</div>' +
       '<div class="pl-actions"><button type="button" class="pl-btn" data-rvwcopy>' + PL_ICON.copy +
         L5('초안 복사', 'Copy draft', 'Sao chép bản nháp', '下書きをコピー', '複製草稿') + '</button></div>' +
+      showcasePrompt(d) +
       '<p class="pl-note">' + L5('손님이 쓴 내용만 사용했습니다. 등록 전에 직접 읽고 고쳐 주세요.', 'Only your own words were used. Please read and edit it before posting.', 'Chỉ dùng nội dung bạn viết. Hãy đọc và sửa trước khi đăng.', '書いた内容だけを使っています。投稿前にご自身で読み直してください。', '只使用您寫的內容。發布前請自行閱讀修改。') + '</p>';
   }
 
@@ -2674,6 +2722,13 @@
     ];
     if (d.booking) contactRows.push(plKvRow(L5('예약', 'Bookings', 'Đặt chỗ', '予約', '預約'), esc(T(d.booking))));
     if (d.parking) contactRows.push(plKvRow(L5('주차', 'Parking', 'Đỗ xe', '駐車場', '停車'), esc(T(d.parking))));
+    if (d.external) {
+      const links = [];
+      if (d.external.google) links.push('<a class="pl-btn" href="' + d.external.google.url + '" target="_blank" rel="noopener">Google Maps ↗</a>');
+      if (d.external.naver) links.push('<a class="pl-btn" href="' + d.external.naver.url + '" target="_blank" rel="noopener">NAVER Place ↗</a>');
+      if (d.external.kakao) links.push('<a class="pl-btn" href="' + d.external.kakao + '" target="_blank" rel="noopener">Kakao Map ↗</a>');
+      if (links.length) contactRows.push(plKvRow(L5('외부 지도', 'Other maps', 'Bản đồ khác', '外部地図', '外部地圖'), '<span class="pl-ext-links">' + links.join('') + '</span>'));
+    }
     const hoursNote = (h.last ? L5('라스트오더 ', 'Last order ', 'Món cuối ', 'ラストオーダー ', '最後點餐 ') + h.last + ' · ' : '') + T(d.tzLabel) + L5(' 기준', ' basis', ' cơ sở', ' 基準', ' 為準');
     const floorsCard = (d.floors && d.floors.length)
       ? '<div class="pl-card">' +
@@ -2716,6 +2771,7 @@
           '<p class="pl-sub">' + L5('이 페이지의 매장 정보는 JSON-LD와 llms.txt로도 공개되어, 손님의 AI 비서가 같은 값을 읽습니다.', 'The store facts on this page are also published as JSON-LD and llms.txt, so guests’ AI assistants read the same values.', 'Thông tin trên trang cũng được công bố qua JSON-LD và llms.txt để trợ lý AI của khách đọc cùng giá trị.', 'このページの店舗情報はJSON-LDとllms.txtでも公開され、お客様のAI秘書が同じ値を読みます。', '本頁的店家資訊也以 JSON-LD 與 llms.txt 公開，客人的 AI 助理會讀到相同內容。') + '</p>' +
           '<div class="pl-actions"><button type="button" class="pl-btn p" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button></div>' +
         '</div>' +
+        '<div class="pl-card">' + (window.KAMF_IKSAN ? window.KAMF_IKSAN.ratingBlock(d.external || null) : '') + '</div>' +
       '</div>' +
       '<p class="pl-footnote">' + footWord + L5('는 매장에서 확인한 정보입니다. 예약·검증 기록 같은 화면 예시와 구분해 두었습니다.', ' are confirmed by the store. Screen examples such as bookings or verification records are kept separate.', ' do quán xác nhận. Các ví dụ trên màn hình như đặt bàn hay bản ghi xác minh được tách riêng.', 'は店舗確認済みの情報です。予約や検証記録などの画面例とは区別しています。', '為店家確認的資訊，與訂位、驗證紀錄等畫面範例分開標示。') + '</p>' +
     '</div>';
@@ -2758,22 +2814,38 @@
     const b = plDataFor(key);
     const m0 = b.menu[0], m1 = b.menu[1];
     const priceLine = T(m0.n) + ' ' + moneyText(m0) + (m1 ? ' · ' + T(m1.n) + ' ' + moneyText(m1) : '');
-    const facts = [
-      L5('영업 ', 'Hours ', 'Giờ ', '営業 ', '營業 ') + dirHours(key),
-      dirClosed(key),
-      priceLine
+    const st = plStateFor(key);
+    const ext = b.external || null;
+    const photoMap = { seoul: [['assets/seoul-table.jpg', '서울식당 2층 루프탑']], yenspa: [['assets/nhatrang-spa.jpg', 'Yen Spa']] };
+    const photos = photoMap[key] || [];
+    const rateLine = (key === 'seoul')
+      ? L5('Google 별점 없음 · NAVER 리뷰 91', 'no Google rating · 91 Naver reviews', 'Google không điểm · 91 đánh giá Naver', 'Google評価なし · Naver口コミ91', 'Google 無評分 · Naver 評論 91')
+      : L5('별점·리뷰 연동 대기', 'ratings pending', 'chờ điểm/đánh giá', '評価連携待ち', '評分待連結');
+    const badges = [
+      L5('예약', 'Booking', 'Đặt chỗ', '予約', '訂位'),
+      key === 'seoul' ? L5('단체 8명', 'Groups 8', 'Nhóm 8', '団体8名', '團體 8 位') : L5('QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'),
+      L5('AI 연결', 'AI linked', 'AI đã kết nối', 'AI連携', 'AI 已連結')
     ];
-    return '<article class="df-card" data-store="' + key + '" data-country="' + b.country + '" data-tags="' + b.tags.join(' ') + '" data-name="' + esc(key + ' ' + T(b.name) + ' ' + T(b.area) + ' ' + T(b.kind)) + '">' +
+    const chips = [
+      key === 'seoul' ? L5('NAVER 리뷰 91 · Google 리뷰 없음', 'NAVER 91 · no Google reviews', 'NAVER 91 · Google không có', 'NAVER 91 · Googleなし', 'NAVER 91 · Google 無') : L5('외부 리뷰 연동 대기', 'External reviews pending', 'Chờ đánh giá ngoài', '外部口コミ連携待ち', '外部評論待連結'),
+      L5('KAMF 리뷰 0건 (비교 대기)', 'KAMF reviews 0 (awaiting compare)', 'Đánh giá KAMF 0 (chờ so sánh)', 'KAMFレビュー0件（比較待ち）', 'KAMF 評論 0 件（待比較）'),
+      L5('AI 추천 포인트: ' + T(b.kind), 'AI highlight: ' + T(b.kind), 'Điểm AI gợi ý: ' + T(b.kind), 'AIおすすめ: ' + T(b.kind), 'AI 推薦點：' + T(b.kind))
+    ];
+    return '<article class="df-card ik-pilot-card" data-store="' + key + '" data-country="' + b.country + '" data-tags="' + b.tags.join(' ') + '" data-name="' + esc(key + ' ' + T(b.name) + ' ' + T(b.area) + ' ' + T(b.kind)) + '">' +
       '<div class="df-card-top"><span class="df-flag">' + (b.country === 'kr' ? '🇰🇷' : '🇻🇳') + ' ' + esc(T(b.market)) + '</span><span class="df-pilot">' + L5('실증 1호', 'Pilot #1', 'Thí điểm số 1', '実証1号', '實證 1 號') + '</span><span class="df-status" data-dstatus hidden></span></div>' +
-      '<h3 class="df-name">' + esc(T(b.name)) + '</h3>' +
-      '<p class="df-cat">' + esc(T(b.kind)) + ' · ' + esc(T(b.area)) + '</p>' +
+      '<div class="ik-name-row"><h3 class="ik-name"><button type="button" class="ik-name-btn" data-pstore="' + key + '">' + esc(T(b.name)) + '</button></h3><span class="ik-cat-inline">' + esc(T(b.kind)) + '</span></div>' +
+      '<p class="ik-stat"><b>' + esc(st.label) + '</b> · ' + esc(rateLine) + '</p>' +
+      '<div class="ik-badges">' + badges.map(function (x) { return '<span class="ik-pill">' + esc(x) + '</span>'; }).join('') + '</div>' +
+      '<p class="ik-menu">' + esc(priceLine) + '</p>' +
+      (photos.length ? '<div class="ik-strip">' + photos.map(function (p) { return '<img src="' + p[0] + '" alt="' + esc(p[1]) + '" loading="lazy" width="208" height="156">'; }).join('') + '</div>' :
+        '<p class="ik-photo-note">' + L5('사진 — 사장님 동의 시 매장 사진 연결', 'Photos — connected when the owner consents', 'Ảnh — liên kết khi chủ quán đồng ý', '写真 — オーナー同意後に連携', '照片 — 老闆同意後連結') + '</p>') +
+      '<div class="ik-chips">' + chips.map(function (c) { return '<span class="ik-chip' + (c.indexOf(L5('대기', 'pending', 'chờ', '待ち', '待')) >= 0 ? ' wait' : '') + '">' + esc(c) + '</span>'; }).join('') + '</div>' +
       (reason ? '<p class="df-match">' + PL_ICON.ai + '<span>' + esc(reason) + '</span></p>' : '') +
-      '<p class="df-desc">' + esc(T(b.tag)) + '</p>' +
-      '<ul class="df-facts">' + facts.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
-      '<div class="df-acts">' +
-        '<button type="button" class="pl-btn p" data-pstore="' + key + '">' + L5('매장 페이지 열기', 'Open the store page', 'Mở trang quán', '店舗ページを開く', '開啟店家頁') + ' →</button>' +
-        '<button type="button" class="pl-btn" data-dfocus="' + key + '">' + PL_ICON.pin + L5('지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示') + '</button>' +
-        '<a class="pl-btn" href="' + b.phoneHref + '">' + PL_ICON.phone + esc(b.phone) + '</a>' +
+      '<p class="ik-addr">' + esc(T(b.addr)) + ' · ' + esc(dirHours(key)) + ' · ' + esc(dirClosed(key)) + '</p>' +
+      '<div class="ik-card-acts">' +
+        '<button type="button" class="ik-btn p" data-pstore="' + key + '">' + L5('매장 페이지 열기', 'Open the store page', 'Mở trang quán', '店舗ページを開く', '開啟店家頁') + ' →</button>' +
+        '<button type="button" class="ik-btn" data-dfocus="' + key + '">' + PL_ICON.pin + L5('지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示') + '</button>' +
+        '<a class="ik-btn" href="' + b.phoneHref + '">' + PL_ICON.phone + esc(b.phone) + '</a>' +
       '</div>' +
     '</article>';
   }
@@ -2801,7 +2873,7 @@
             '<span>' + L5('전국 17개 시·도 순차 수집', 'Collected province by province, 17 in all', 'Thu thập tuần tự 17 tỉnh thành', '全国17市・道を順次収集', '全國 17 個市·道依序收集') + '</span>' +
           '</p>' +
           '<h1 class="pl-h1">' + L5('지도 위에서, 소상공인 매장을 찾습니다', 'Find small businesses on the map', 'Tìm cửa hàng hộ kinh doanh trên bản đồ', '地図の上で、小規模事業者の店を探す', '在地圖上找小微商家') + '</h1>' +
-          '<p class="pl-tag">' + L5('키워드로 찾거나 “지금 영업 중인 고기집”처럼 문장으로 물어보세요. 매장 확인 정보(영업 상태·메뉴·단체·지역)와 대조해 지도에 타겟을 찍습니다. 지금 공개된 곳은 실증 1호 2곳이고, 전국 매장은 매일 03:30 수집 예정입니다(2026-12-12 기준 수집 0건).', 'Search by keyword, or ask in a sentence such as “a BBQ place open now”. It is checked against the store-confirmed details (opening status, menu, groups, area) and the match is pinned on the map. Two pilot stores are published now; nationwide collection is scheduled daily from 03:30 (0 collected as of 12 Dec 2026).', 'Tìm bằng từ khoá, hoặc hỏi bằng câu như “quán thịt nướng đang mở”. Hệ thống đối chiếu thông tin quán đã xác nhận (giờ, thực đơn, nhóm, khu vực) và ghim kết quả lên bản đồ. Hiện công bố 2 quán thí điểm; việc thu thập toàn quốc dự kiến 03:30 hằng ngày (0 tính đến 12/12/2026).', 'キーワードで探すか、「今営業中の焼肉店」のように文章で聞いてください。店舗確認情報（営業状態・メニュー・団体・地域）と照合し、地図にターゲットを打ちます。現在公開中は実証1号店2店で、全国の店舗は毎日03:30に収集予定です（2026-12-12時点の収集は0件）。', '可用關鍵字搜尋，或像「現在營業中的烤肉店」這樣用句子詢問。系統會與店家確認資料（營業狀態、菜單、團體、地區）比對，並在地圖上標出目標。目前公開 2 家實證 1 號店；全國店家預計每日 03:30 收集（截至 2026-12-12 已收集 0 家）。') + '</p>' +
+          '<p class="pl-tag">' + L5('키워드로 찾거나 “지금 영업 중인 고기집”처럼 문장으로 물어보세요. 익산시 공공데이터 매장 13,869곳을 지도에 올렸습니다. 철물점·미용실·의원·학원까지 업종을 가리지 않고 전수이며, 영업시간·메뉴·전화는 사장님 연동 전이라 비워 둡니다.', 'Search by keyword, or ask in a sentence such as “a BBQ place open now”. 13,869 Iksan stores from the public dataset are on the map — every category from hardware shops to hair salons to clinics, with hours, menus and phone numbers left blank until the owner links the store.', 'Tìm bằng từ khoá hoặc hỏi bằng câu như “quán thịt nướng đang mở”. 13.869 quán Iksan từ dữ liệu công khai đã ở trên bản đồ — đủ ngành từ tiệm kim khí, làm tóc đến phòng khám; giờ, thực đơn, điện thoại để trống tới khi chủ quán liên kết.', 'キーワードで探すか、「今営業中の焼肉店」のように文章で聞いてください。益山市の公共データ店舗13,869店を地図に載せました。金物店・美容室・医院・塾まで業種を問わず全件で、営業時間・メニュー・電話はオーナー連携前のため空欄です。', '可用關鍵字搜尋，或像「現在營業中的烤肉店」這樣用句子詢問。益山市公共資料店家 13,869 家已上地圖，從五金行、美容院到診所、補習班全業別都在內；營業時間、菜單、電話在老闆連結前留空。') + '</p>' +
         '</div>' +
       '</section>' +
 
@@ -2817,7 +2889,9 @@
               return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>';
             }).join('') +
           '</div>' +
-          '<div class="df-situ" role="group" aria-label="' + L5('누구랑 가나요?', 'Who are you going with?', 'Bạn đi cùng ai?', '誰と行きますか？', '和誰一起去？') + '">' +
+          '<div class="ik-tools" id="ikTools"></div>' +
+          '<div class="df-ainote" id="dfAiNote" hidden></div>' +
+          '<div class="df-situ ik-situ-above-map" role="group" aria-label="' + L5('누구랑 가나요?', 'Who are you going with?', 'Bạn đi cùng ai?', '誰と行きますか？', '和誰一起去？') + '">' +
             '<span class="df-situ-k">' + L5('누구랑 가나요?', 'Who are you going with?', 'Bạn đi cùng ai?', '誰と行きますか？', '和誰一起去？') + '</span>' +
             [['solo', L5('혼밥', 'eating alone', 'ăn một mình', '一人ごはん', '一個人吃')],
              ['group', L5('8명 회식', 'group of 8', 'nhóm 8 người', '8名の会食', '8 人聚餐')],
@@ -2826,7 +2900,6 @@
               return '<button type="button" class="df-chip df-chip-sit" data-dsit="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>';
             }).join('') +
           '</div>' +
-          '<div class="df-ainote" id="dfAiNote" hidden></div>' +
         '</div>' +
 
         '<div class="df-split">' +
@@ -2849,11 +2922,16 @@
           '<aside class="df-results" aria-label="' + L5('매장 목록', 'Store list', 'Danh sách quán', '店舗一覧', '店家清單') + '">' +
             '<div class="df-sec-h"><h2>' + L5('매장 카드', 'Store cards', 'Thẻ quán', '店舗カード', '店家卡片') + '</h2><p id="dirCount">' + dirCountText(total, total) + '</p></div>' +
             '<div class="df-grid" id="dirGrid">' + DIR_ORDER.map(function (k) { return dirCard(k, ''); }).join('') + '</div>' +
+            '<div class="ik-results-head"><h2>' + L5('익산시 매장', 'Stores in Iksan', 'Quán ở Iksan', '益山市の店舗', '益山市店家') + '</h2><p id="ikCount"></p></div>' +
+            '<div class="ik-feed" id="ikGrid"></div>' +
+            '<p class="ik-note" id="ikNote" hidden></p>' +
+            '<button type="button" class="ik-more" id="ikMore" hidden>' + L5('40곳 더 보기', 'Show 40 more', 'Xem thêm 40', 'さらに40店を見る', '再看 40 家') + '</button>' +
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
             '<p class="df-note">' + L5('지도와 카드에 나오는 매장은 확인이 끝난 실증 1호 2곳입니다. 나머지 소상공인 매장은 상가정보 수집과 사장님 확인 뒤에 들어옵니다.', 'The map and cards show the two confirmed pilot stores. Other small businesses join after collection and owner confirmation.', 'Bản đồ và thẻ hiển thị 2 quán thí điểm đã xác nhận. Các quán khác sẽ vào sau khi thu thập và chủ quán xác nhận.', '地図とカードに出るのは確認済みの実証1号店2店です。その他は収集とオーナー確認のあとに加わります。', '地圖與卡片僅顯示已確認的 2 家實證 1 號店。其他小微商家會在收集與老闆確認後加入。') + '</p>' +
           '</aside>' +
         '</div>' +
         '<div class="df-scan-note" id="dfScanNote" hidden></div>' +
+        '<div class="ik-scan" id="ikScan" hidden></div>' +
         '<p class="df-map-note">' + L5('지도는 첫 실증 매장(서울식당·익산)에서 시작합니다. 2곳 전체 보기는 지도 위 버튼을 누르세요. © OpenStreetMap contributors · 타일을 불러오지 못하면 지도 대신 목록으로 안내합니다.', 'Map © OpenStreetMap contributors · if tiles cannot load, the list stands in for the map.', 'Bản đồ © OpenStreetMap contributors · nếu không tải được bản đồ, danh sách thay thế.', '地図 © OpenStreetMap contributors · タイルを読み込めない場合は一覧で案内します。', '地圖 © OpenStreetMap contributors · 若圖磚無法載入，以清單代替。') + '</p>' +
       '</section>' +
 
@@ -2868,10 +2946,10 @@
         '<div class="df-stats">' +
           '<article class="df-stat"><p class="df-stat-n">2,753,776' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 영업 중 상가업소', 'Active shops nationwide', 'Cửa hàng đang hoạt động toàn quốc', '全国の営業中店舗', '全國營業中店家') + '</p><p class="df-stat-d">' + L5('소상공인시장진흥공단 상가(상권)정보 · 2026-09-30 기준', 'Small Enterprise Market Service shop dataset · as of 30 Sep 2026', 'Dữ liệu cửa hàng của SEMAS · tính đến 30/09/2026', '小商工人市場振興公団の商街情報 · 2026-09-30基準', '小商工人市場振興公團商街資訊 · 2026-09-30 為準') + '</p></article>' +
           '<article class="df-stat"><p class="df-stat-n">247' + L5('개', '', ' ngành', '業種', ' 種') + '</p><p class="df-stat-t">' + L5('업종 (소분류)', 'Categories (sub-class)', 'Ngành (nhóm nhỏ)', '業種（小分類）', '業別（細類）') + '</p><p class="df-stat-d">' + L5('대분류 10 · 중분류 75 · 소분류 247', '10 major · 75 mid · 247 sub', '10 nhóm lớn · 75 nhóm vừa · 247 nhóm nhỏ', '大分類10・中分類75・小分類247', '大類 10 · 中類 75 · 細類 247') + '</p></article>' +
-          '<article class="df-stat is-zero"><p class="df-stat-n">0' + L5('건', '', ' bản ghi', '件', ' 筆') + '</p><p class="df-stat-t">' + L5('수집 완료', 'Collected so far', 'Đã thu thập', '収集完了', '已收集') + '</p><p class="df-stat-d">' + L5('매일 03:30부터 순차 수집 예정 · 2026-12-12 기준', 'Sequential collection planned daily from 03:30 · as of 12 Dec 2026', 'Dự kiến thu thập tuần tự từ 03:30 hằng ngày · tính đến 12/12/2026', '毎日03:30から順次収集予定 · 2026-12-12時点', '預計每日 03:30 起依序收集 · 截至 2026-12-12') + '</p></article>' +
-          '<article class="df-stat is-on"><p class="df-stat-n">' + total + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('공개된 매장', 'Published stores', 'Quán đã công bố', '公開中の店舗', '已公開店家') + '</p><p class="df-stat-d">' + L5('실증 1호 · 매장 확인 완료', 'Pilot #1 · confirmed by the store', 'Thí điểm số 1 · quán đã xác nhận', '実証1号 · 店舗確認済み', '實證 1 號 · 店家已確認') + '</p></article>' +
+          '<article class="df-stat is-on"><p class="df-stat-n">13,869' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('익산시 실시간 지도 탑재', 'Iksan stores live on the map', 'Quán Iksan đang hiển thị', '益山市を地図に反映中', '益山市即時上圖') + '</p><p class="df-stat-d">' + L5('전북특별자치도 익산시 전수 · 대분류 10 · 소분류 239', 'All of Iksan, Jeollabuk-do · 10 major · 239 sub-categories', 'Toàn bộ Iksan · 10 nhóm lớn · 239 nhóm nhỏ', '全北益山市全件 · 大分類10 · 小分類239', '全北益山市全數 · 大類 10 · 細類 239') + '</p></article>' +
+          '<article class="df-stat is-zero"><p class="df-stat-n">2,753,776' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 순차 수집 중', 'Nationwide collection in progress', 'Đang thu thập toàn quốc', '全国を順次収集中', '全國依序收集中') + '</p><p class="df-stat-d">' + L5('전북 적재 완료(97,942곳) · 매일 03:30 다음 시·도', 'Jeonbuk loaded (97,942 shops) · next province daily at 03:30', 'Đã nạp Jeonbuk (97.942) · tỉnh tiếp theo hằng ngày 03:30', '全北の取込完了（97,942店）· 毎日03:30に次の市・道', '全北已載入（97,942 家）· 每日 03:30 下一市·道') + '</p></article>' +
         '</div>' +
-        '<p class="df-note">' + L5('수집 전 매장을 미리 채워 넣지 않습니다. 상가정보 수집과 사장님 확인이 끝난 매장부터 순서대로 공개하고, 확인되지 않은 정보는 AI가 읽지 않습니다.', 'No store is listed before it is collected. Stores appear in order once the dataset is collected and the owner has confirmed them; AI does not read unconfirmed details.', 'Không điền trước cửa hàng chưa thu thập. Cửa hàng hiện theo thứ tự sau khi thu thập dữ liệu và chủ quán xác nhận; AI không đọc thông tin chưa xác nhận.', '収集前の店舗を先に並べることはしません。商街情報の収集とオーナー確認が済んだ店舗から順に公開し、未確認の情報はAIが読みません。', '不會在收集前先放上店家。完成商街資訊收集與老闆確認的店家會依序公開；未確認的資訊 AI 不讀取。') + '</p>' +
+        '<p class="df-note">' + L5('익산시 공공데이터 매장은 실증 1호 매장과 섞지 않고 “공공데이터 등록”으로 표시합니다. 영업시간·메뉴·전화는 사장님 연동 전이라 “미등록”이며, 확인되지 않은 값을 AI가 지어내지 않습니다.', 'Iksan public-dataset stores are marked “public dataset” and never mixed with the pilot stores. Hours, menu and phone stay “not registered” until the owner links the store; the AI never invents an unconfirmed value.', 'Quán từ dữ liệu công khai được ghi “dữ liệu công khai”, không trộn với quán thí điểm. Giờ, thực đơn, điện thoại là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận.', '益山市の公共データ店舗は実証1号店と混ぜず「公共データ登録」と表示します。営業時間・メニュー・電話はオーナー未連携のため「未登録」で、確認できていない値をAIが作ることはありません。', '益山市公共資料店家標示為「公共資料登録」，不與實證 1 號店混在一起。營業時間、菜單、電話在老闆連結前為「未登録」，AI 不會編造未確認的值。') + '</p>' +
       '</section>' +
 
       '<section class="df-b2b">' +
@@ -2885,10 +2963,15 @@
 
       '<section class="df-owner">' +
         '<div>' +
-          '<h2>' + L5('사장님이신가요?', 'Are you the owner?', 'Bạn là chủ quán?', 'オーナーの方ですか？', '您是老闆嗎？') + '</h2>' +
-          '<p>' + L5('내 가게 정보를 AI가 읽게 하고, 매장 정보·예약·평점·리뷰·주변 동종 비교를 한 화면에서 관리합니다. 사장님 로그인 뒤 관리자 화면에서 시작합니다.', 'Let AI read your store facts and manage store info, bookings, ratings, reviews and nearby comparison in one place. Everything starts behind owner sign-in.', 'Cho AI đọc thông tin quán và quản lý thông tin, đặt chỗ, điểm, đánh giá, so sánh quanh đây ở một nơi. Bắt đầu sau khi đăng nhập chủ quán.', '店舗情報をAIに読ませ、店舗情報・予約・評価・口コミ・周辺比較を一か所で管理します。オーナーログイン後の管理画面から始まります。', '讓 AI 讀取店家資訊，並在同一處管理店家資料、預約、評分、評論與周邊同類比較。從老闆登入後的管理畫面開始。') + '</p>' +
+          '<p class="df-owner-k">' + L5('사장님이신가요?', 'Are you the owner?', 'Bạn là chủ quán?', 'オーナーの方ですか？', '您是老闆嗎？') + '</p>' +
+          '<h2 class="df-owner-h">' + L5('AI로 검색되지 않으면, 없는 가게와 같습니다', 'If AI cannot find you, it is the same as not being there', 'Nếu AI không tìm thấy, cũng như quán không tồn tại', 'AIで検索されなければ、ない店と同じです', 'AI 搜尋不到，就等於沒有這家店') + '</h2>' +
+          '<p>' + L5('고객도 옆집 경쟁 매장도 이미 AI로 묻고 찾고 있습니다. 사장님만 AI 밖에 서 있으면 손님 선택지에서도 뒤처집니다. 상호·주소 확인 후 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 대신 챙깁니다.', 'Customers — and the shop next door — already ask and search with AI. A shop that stays outside AI falls behind in the choices a guest sees. Once the name and address are confirmed and you consent, we take care of the Google, Naver and AI-assistant connections for you.', 'Khách và cả quán bên cạnh đã hỏi và tìm bằng AI. Quán đứng ngoài AI sẽ bị bỏ lại trong lựa chọn của khách. Sau khi xác nhận tên, địa chỉ và đồng ý, chúng tôi lo phần kết nối Google, Naver và trợ lý AI thay bạn.', 'お客様も隣の競合店も、すでにAIで尋ねて探しています。AIの外にいる店は、お客様の選択肢から外れていきます。店名・住所の確認と同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。', '客人與隔壁競爭店家早已用 AI 詢問、搜尋。站在 AI 之外的店家，會在客人的選擇裡落後。確認店名與地址並同意後，Google、Naver 與 AI 助理的連結由我們代為處理。') + '</p>' +
+          '<p class="df-owner-n">' + L5('AI 검색이 읽을 수 있게 정보를 구조화해 둡니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.', 'The information is structured so AI search can read it. Ranking is decided by each AI; KAMF does not guarantee it.', 'Thông tin được cấu trúc để AI đọc được. Thứ hạng do từng AI quyết định; KAMF không bảo đảm.', 'AI検索が読めるよう情報を構造化します。表示順位は各AIが決め、KAMFは保証しません。', '把資訊結構化讓 AI 搜尋讀得到。曝光順序由各 AI 決定，KAMF 不保證。') + '</p>' +
         '</div>' +
-        '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' →</button>' +
+        '<div class="df-owner-acts">' +
+          '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' →</button>' +
+          '<button type="button" class="pl-btn" data-plogin>' + L5('내 매장 AI 연결 신청', 'Link my store to AI', 'Đăng ký liên kết quán với AI', '自店のAI連携を申し込む', '申請我的店家 AI 連結') + '</button>' +
+        '</div>' +
       '</section>';
     dfInitMap();
     dfRunSearch(false);
@@ -2914,8 +2997,10 @@
   const DF_STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '되는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', '지금은', '오늘', '현재', 'the', 'a', 'an', 'in', 'near', 'around', 'for', 'with', 'and', 'of', 'to', 'any', 'some', 'that', 'where', 'can', 'i', 'my', 'we', 'you', 'is', 'are', 'store', 'stores', 'shop', 'shops', 'place', 'places', 'restaurant', 'restaurants', 'food', 'eat', 'eating', 'meal', 'good', 'best', 'now', 'today', 'tonight', 'currently'];
 
   function dfTermCoveredByFilter(t, intent, b) {
-    const catWords = ['한식', '고기', '삼겹살', '제육', '김치찌개', '스파', '마사지', '아로마', '핫스톤', 'bbq', 'korean', 'grill', 'pork', 'spa', 'massage', 'aroma', '烤肉', '韓国', '韩式', '香氛'];
+    const catWords = ['한식', '고기', '삼겹살', '제육', '김치찌개', '스파', '마사지', '아로마', '핫스톤', 'bbq', 'korean', 'grill', 'pork', 'spa', 'massage', 'aroma', '烤肉', '韓国', '韩式', '香氛',
+      '맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '맛있는', 'restaurant', 'food', 'eat', 'meal', 'レストラン', '料理', '餐廳', '美食'];
     if (intent.cats.length && catWords.some(function (w) { return t.indexOf(w) >= 0 || w.indexOf(t) >= 0; })) return true;
+    if (intent.cats.indexOf('food') >= 0 && b.type === 'restaurant') return true;
     if (intent.group && ['단체', '단체석', 'group', '모임', '회식'].some(function (w) { return t.indexOf(w) >= 0; })) return !!b.groupNum;
     if (intent.open && ['영업', 'open', 'opening'].some(function (w) { return t.indexOf(w) >= 0; })) return true;
     if (intent.regions.length && ['지역', 'area', '근처'].some(function (w) { return t.indexOf(w) >= 0; })) return true;
@@ -2939,6 +3024,7 @@
     if (has(['익산', 'iksan', '益山'])) intent.regions.push('iksan');
     if (has(['나트랑', 'nha trang', 'ニャチャン', '芽莊'])) intent.regions.push('nhatrang');
     if (has(['한식', '고기', '삼겹살', '제육', '김치찌개', 'bbq', 'korean', 'grill', 'pork', '韓国', '韩式', '烤肉', '한식당'])) intent.cats.push('korean');
+    if (has(['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '맛있는', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'ăn', 'レストラン', '料理', '食事', '餐廳', '美食'])) intent.cats.push('food');
     if (has(['스파', '마사지', 'spa', 'massage', 'マッサージ', '按摩', '아로마', '핫스톤', 'aroma', 'hot stone', 'đá nóng', '香氛', '熱石'])) intent.cats.push('spa');
     const raw = low.replace(/[,.!?~·"'“”‘’()\[\]{}]/g, ' ').split(/\s+/);
     raw.forEach(function (w) {
@@ -2978,7 +3064,9 @@
       if (hit) { score += 2; reasons.push(T(b.area)); } else { ok = false; }
     }
     if (intent.cats.length) {
-      const hit = intent.cats.some(function (c) { return b.tags.indexOf(c) >= 0; });
+      const hit = intent.cats.some(function (c) {
+        return b.tags.indexOf(c) >= 0 || (c === 'food' && b.type === 'restaurant') || (c === 'food' && b.tags.indexOf('korean') >= 0);
+      });
       if (hit) { score += 2; reasons.push(T(b.kind)); } else { ok = false; }
     }
     const text = dfStoreText(key);
@@ -3044,6 +3132,7 @@
     dfAiNote(intent, matched, all, active);
     if (dfScanned) dfScanArea(true, matchedKeys);
     else dfUpdatePins(active ? matchedKeys : []);
+    try { window.KAMF_IKSAN && window.KAMF_IKSAN.run(dirQuery, dirChip, '', dirSit); } catch (e) {}
     if (animate && dfMap) {
       if (matchedKeys.length === 1) dfMapFocus(matchedKeys[0], true);
       else if (matchedKeys.length > 1) {
@@ -3141,7 +3230,16 @@
     if (scroll) { const el = document.getElementById('dfMap'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     dfProgramMove = true;
     setTimeout(function () {
-      try { dfMap.flyTo([b.lat, b.lng], 15, { duration: 0.7 }); dfMarkers[key].openPopup(); } catch (e) {}
+      try {
+        dfMap.flyTo([b.lat, b.lng], 15, { duration: 0.7 });
+        dfMap.once('moveend', function () {
+          try {
+            /* 팝업이 지도 위쪽에서 잘리지 않도록 핀을 아래쪽에 두고 연다 (모바일 포함) */
+            dfMap.panInside(L.latLng(b.lat, b.lng), { paddingTopLeft: [18, 200], paddingBottomRight: [18, 24], animate: false });
+            dfMarkers[key].openPopup();
+          } catch (e) {}
+        });
+      } catch (e) {}
       setTimeout(function () { dfProgramMove = false; }, 800);
     }, scroll ? 240 : 0);
     dfHighlightCard(key);
@@ -3181,6 +3279,7 @@
       }
     }
     if (inside.length === 1 && !quiet) dfMapFocus(inside[0], false);
+    try { window.KAMF_IKSAN && window.KAMF_IKSAN.scan(); } catch (e) {}
   }
   function dfFitAll() {
     if (!dfMap) return;
@@ -3249,6 +3348,7 @@
       setTimeout(function () { try { dfMap.invalidateSize(); } catch (e) {} }, 200);
       dfMapFailHide();
       dfUpdatePins([]);
+      try { window.KAMF_IKSAN && window.KAMF_IKSAN.attach(dfMap); } catch (e) {}
     } catch (e) { dfMapFail(); }
   }
 
@@ -3258,10 +3358,14 @@
     if (!active) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     const label = dirSit ? dirSitLabel(dirSit) : dirChip ? dirChipLabel(dirChip) : intent.text;
+    const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(dirQuery, dirSit) : 0;
     let body;
     if (matched.length) {
       body = L5('“' + label + '” — 맞는 매장 ' + matched.length + '곳: ', '“' + label + '” — ' + matched.length + ' matching store(s): ', '“' + label + '” — ' + matched.length + ' quán phù hợp: ', '「' + label + '」 — 一致 ' + matched.length + '店: ', '「' + label + '」 — 符合 ' + matched.length + ' 家：') +
-        matched.map(function (r) { return esc(T(plDataFor(r.key).name)) + (r.m.reasons.length ? ' · ' + esc(r.m.reasons.slice(0, 3).join(' · ')) : ''); }).join(' / ');
+        matched.map(function (r) { return esc(T(plDataFor(r.key).name)) + (r.m.reasons.length ? ' · ' + esc(r.m.reasons.slice(0, 3).join(' · ')) : ''); }).join(' / ') +
+        (ikCount ? L5(' · 익산시 공공데이터에도 ' + ikCount + '곳', ' · also ' + ikCount + ' in the Iksan public dataset', ' · thêm ' + ikCount + ' quán trong dữ liệu công khai', ' · 益山市公共データにも' + ikCount + '店', ' · 益山市公共資料也有 ' + ikCount + ' 家') : '');
+    } else if (ikCount) {
+      body = L5('“' + label + '” — 실증 매장에는 없고, 익산시 공공데이터에서 ' + ikCount + '곳이 맞습니다. 아래 「익산시 매장」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — none among the pilot stores, but ' + ikCount + ' match in the Iksan public dataset. See the “Stores in Iksan” cards and map pins below.', '“' + label + '” — không có trong quán thí điểm, nhưng ' + ikCount + ' quán trong dữ liệu công khai Iksan. Xem thẻ và ghim bên dưới.', '「' + label + '」 — 実証店にはありませんが、益山市の公共データに' + ikCount + '店あります。下の「益山市の店舗」カードと地図ピンをご確認ください。', '「' + label + '」 — 實證店家沒有，但益山市公共資料中有 ' + ikCount + ' 家符合。請看下方「益山市店家」卡片與地圖標記。');
     } else {
       body = L5('“' + label + '” — 맞는 매장이 없습니다. ', '“' + label + '” — no store matches. ', '“' + label + '” — không có quán phù hợp. ', '「' + label + '」 — 一致する店舗がありません。 ', '「' + label + '」 — 沒有符合的店家。') +
         all.map(function (r) { return esc(T(plDataFor(r.key).name)) + ': ' + esc(dfMismatch(r.key)); }).join(' / ');
@@ -3271,7 +3375,8 @@
       const anyHit = DIR_ORDER.some(function (k) {
         return dfStoreText(k).indexOf(t) >= 0 || dfTermCoveredByFilter(t, intent, plDataFor(k));
       });
-      if (!anyHit) unknown.push(t);
+      const ikHit = (window.KAMF_IKSAN && window.KAMF_IKSAN.termHit) ? window.KAMF_IKSAN.termHit(t) : false;
+      if (!anyHit && !ikHit) unknown.push(t);
     });
     box.innerHTML =
       '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
@@ -3797,17 +3902,38 @@
 
   function owTag(text, kind) { return '<span class="ow-tag' + (kind ? ' ' + kind : '') + '">' + text + '</span>'; }
 
+  function nf(n) { return String(n == null ? 0 : n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function owDongBars(ik) {
+    const cats = Object.keys(ik.dongCats || {}).sort(function (a, b) { return ik.dongCats[b] - ik.dongCats[a]; }).slice(0, 5);
+    const max = cats.length ? ik.dongCats[cats[0]] : 1;
+    return cats.map(function (c) {
+      return '<div class="ow-bar"><span>' + esc(c) + '</span><i style="width:' + Math.max(6, Math.round(ik.dongCats[c] / max * 100)) + '%"></i><em>' + nf(ik.dongCats[c]) + '</em></div>';
+    }).join('');
+  }
+
   function renderOwnerHome() {
     const host = document.querySelector('#ownerHome');
     if (!host) return;
     const d = plData();
     const st = plState();
+    const ik = (window.KAMF_IKSAN && window.KAMF_IKSAN.ready())
+      ? window.KAMF_IKSAN.ownerStats(PLACE_DATA.seoul.lat, PLACE_DATA.seoul.lng, '한식')
+      : null;
+    if (!ik && window.KAMF_IKSAN && !window.__ikOwnerLoading) {
+      window.__ikOwnerLoading = true;
+      window.KAMF_IKSAN.load().then(function () {
+        if (window.KAMF_IKSAN.ready() && mode === 'owner' && activeView === 'owner') renderOwnerHome();
+      });
+    }
     const s = STORES.seoul;
     const openReq = s.requests.filter(function (_, i) { return !answered[i]; }).length;
     const pending = s.schedule.filter(function (r, i) { return !confirmed[i] && r.tag !== 'closed'; }).length;
     host.innerHTML = '' +
       '<div class="ow-head">' +
         '<p class="eyebrow">' + L5('사장님 워크스페이스', 'Owner workspace', 'Không gian chủ quán', 'オーナーワークスペース', '老闆工作區') + '</p>' +
+        '<h2 class="ow-why-h">' + L5('AI로 검색되지 않으면, 없는 가게와 같습니다', 'If AI cannot find you, it is the same as not being there', 'Nếu AI không tìm thấy, cũng như quán không tồn tại', 'AIで検索されなければ、ない店と同じです', 'AI 搜尋不到，就等於沒有這家店') + '</h2>' +
+        '<p class="ow-why-d">' + L5('고객도 옆집 경쟁 매장도 이미 AI로 묻고 찾고 있습니다. 사장님만 AI 밖에 서 있으면 손님 선택지에서도 뒤처집니다. 상호·주소 확인 후 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 대신 챙깁니다.', 'Customers — and the shop next door — already ask and search with AI. A shop that stays outside AI falls behind in the choices a guest sees. Once the name and address are confirmed and you consent, we take care of the Google, Naver and AI-assistant connections for you.', 'Khách và cả quán bên cạnh đã hỏi và tìm bằng AI. Quán đứng ngoài AI sẽ bị bỏ lại trong lựa chọn của khách. Sau khi xác nhận tên, địa chỉ và đồng ý, chúng tôi lo phần kết nối Google, Naver và trợ lý AI thay bạn.', 'お客様も隣の競合店も、すでにAIで尋ねて探しています。AIの外にいる店は、お客様の選択肢から外れていきます。店名・住所の確認と同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。', '客人與隔壁競爭店家早已用 AI 詢問、搜尋。站在 AI 之外的店家，會在客人的選擇裡落後。確認店名與地址並同意後，Google、Naver 與 AI 助理的連結由我們代為處理。') + '</p>' +
+        '<p class="ow-why-n">' + L5('AI 검색에 등록될 수 있게 정보를 구조화해 두는 것입니다. 노출 순위와 결과는 각 AI가 정하며, KAMF는 순위를 보장하지 않습니다.', 'This makes your information structured so that AI search can pick it up. Ranking and results are decided by each AI; KAMF does not guarantee placement.', 'Đây là việc cấu trúc thông tin để AI có thể tìm thấy. Thứ hạng và kết quả do từng AI quyết định; KAMF không bảo đảm thứ hạng.', 'AI検索が拾えるように情報を構造化しておくものです。表示順位や結果は各AIが決めるもので、KAMFは順位を保証しません。', '這是把資訊結構化，讓 AI 搜尋能夠收錄。曝光順序與結果由各 AI 決定，KAMF 不保證排名。') + '</p>' +
         '<h2>' + L5('사람이 보는 플레이스와, AI 비서가 읽는 정보를 같은 화면에서', 'The place people see and the facts AI assistants read, managed in one place', 'Trang khách xem và dữ liệu trợ lý AI đọc, quản lý cùng một nơi', '人が見るプレイスと、AI秘書が読む情報を同じ画面で', '人看的店家頁與 AI 助理讀的資訊，在同一處管理') + '</h2>' +
         '<p class="ow-lead">' + L5('손님은 사람으로서 이 매장 페이지를 보고, 손님의 AI 비서는 같은 정보를 JSON-LD·llms.txt로 읽습니다. 매장 정보·메뉴·예약·AI 학습자료는 여기서 관리합니다.', 'Guests read this place page as people, and their AI assistants read the same facts from JSON-LD and llms.txt. Store details, menu, bookings and AI material are managed here.', 'Khách đọc trang này với tư cách người, còn trợ lý AI đọc cùng thông tin qua JSON-LD và llms.txt. Thông tin quán, thực đơn, đặt bàn và tư liệu AI quản lý ở đây.', 'お客様は人としてこのプレイスページを見て、お客様のAI秘書は同じ情報をJSON-LD・llms.txtから読みます。店舗情報・メニュー・予約・AI教材はここで管理します。', '客人以人的身分看這個店家頁，客人的 AI 助理則從 JSON-LD、llms.txt 讀取同一份資訊。店家資訊、菜單、訂位與 AI 教材都在這裡管理。') + '</p>' +
         '<div class="ow-acts">' +
@@ -3873,13 +3999,31 @@
         '</article>' +
 
         '<article class="ow-card">' +
+          '<h3>' + PL_ICON.chart + L5('내 주변 상권 분석', 'My neighbourhood', 'Khu vực quanh quán', '周辺商圏分析', '我的周邊商圈') + '</h3>' +
+          '<p class="ow-sub">' + L5('익산시 공공데이터 실제 집계입니다. 서울식당(신동) 기준 반경 별 점포 수와 동종 업종(한식) 수를 지금 DB에서 다시 계산합니다.', 'Real counts from the Iksan public dataset, recalculated from the database now for Seoul Restaurant (Sin-dong): shops by radius and same-category (Korean food) count.', 'Số liệu thật từ dữ liệu công khai Iksan, tính lại ngay từ CSDL cho Nhà hàng Seoul (Sin-dong): số quán theo bán kính và cùng ngành (món Hàn).', '益山市公共データの実集計です。ソウル食堂（新洞）を基準に、半径別の店舗数と同業種（韓食）数をDBから再計算します。', '益山市公共資料的實際統計，以首爾食堂（新洞）為基準，從資料庫即時重算各半徑店家數與同業別（韓式）家數。') + '</p>' +
+          (ik
+            ? '<div class="ow-radius">' +
+                '<div><b>' + nf(ik.r500) + L5('곳', '', ' quán', '店', ' 家') + '</b><span>' + L5('반경 500m 전체 점포', 'all shops within 500 m', 'tất cả quán trong 500 m', '半径500mの全店舗', '半徑 500 公尺全部店家') + '</span></div>' +
+                '<div><b>' + nf(ik.r1000) + L5('곳', '', ' quán', '店', ' 家') + '</b><span>' + L5('반경 1km 전체 점포', 'all shops within 1 km', 'tất cả quán trong 1 km', '半径1kmの全店舗', '半徑 1 公里全部店家') + '</span></div>' +
+                '<div><b>' + nf(ik.same500) + L5('곳', '', ' quán', '店', ' 家') + '</b><span>' + L5('500m 안 한식', 'Korean food within 500 m', 'món Hàn trong 500 m', '500m内の韓食', '500 公尺內韓式') + '</span></div>' +
+                '<div><b>' + nf(ik.same1000) + L5('곳', '', ' quán', '店', ' 家') + '</b><span>' + L5('1km 안 한식', 'Korean food within 1 km', 'món Hàn trong 1 km', '1km内の韓食', '1 公里內韓式') + '</span></div>' +
+              '</div>' +
+              '<p class="ow-note">' + L5('익산시 전체 한식 ' + nf(ik.sameCat) + '곳 · ' + ik.dong + ' 전체 ' + nf(ik.dongTotal) + '곳(공공데이터 2026-09-30).', 'Korean restaurants in Iksan: ' + nf(ik.sameCat) + ' · all shops in ' + ik.dong + ': ' + nf(ik.dongTotal) + ' (public dataset, 30 Sep 2026).', 'Món Hàn toàn Iksan: ' + nf(ik.sameCat) + ' · toàn bộ ' + ik.dong + ': ' + nf(ik.dongTotal) + ' (dữ liệu 30/09/2026).', '益山市の韓食 ' + nf(ik.sameCat) + '店 · ' + ik.dong + 'の全店舗 ' + nf(ik.dongTotal) + '店（公共データ 2026-09-30）。', '益山市韓式 ' + nf(ik.sameCat) + ' 家 · ' + ik.dong + ' 全部 ' + nf(ik.dongTotal) + ' 家（公共資料 2026-09-30）。') + '</p>' +
+              '<div class="ow-bars">' + owDongBars(ik) + '</div>' +
+              '<p class="ow-note">' + L5(ik.dong + ' 업종 분포 — 소매·수리·서비스까지 공공데이터 전 업종 집계입니다. 영업시간·매출은 공공데이터에 없어 표시하지 않습니다.', ik.dong + ' by category — every category in the public dataset, retail, repair and services included. Hours and sales are not in the dataset, so they are not shown.', ik.dong + ' theo ngành — mọi ngành trong dữ liệu công khai, gồm bán lẻ, sửa chữa, dịch vụ. Giờ và doanh thu không có nên không hiển thị.', ik.dong + 'の業種分布 — 小売・修理・サービスまで公共データの全業種集計です。営業時間・売上は公共データにないため表示しません。', ik.dong + ' 業別分布 — 含零售、修理、服務等公共資料全部業別。營業時間與營收不在資料中，故不顯示。') + '</p>'
+            : '<p class="ow-note">' + L5('익산시 공공데이터를 불러오는 중입니다…', 'Loading the Iksan public dataset…', 'Đang tải dữ liệu công khai Iksan…', '益山市の公共データを読み込み中…', '正在載入益山市公共資料…') + '</p>') +
+          '<div class="pl-actions"><button type="button" class="pl-btn" data-ow="dir">' + L5('주변 매장 지도에서 보기', 'See nearby stores on the map', 'Xem quán quanh đây trên bản đồ', '周辺店舗を地図で見る', '在地圖看周邊店家') + '</button></div>' +
+        '</article>' +
+
+        '<article class="ow-card">' +
           '<h3>' + PL_ICON.chart + L5('평점·리뷰 분석', 'Ratings and review analysis', 'Điểm và phân tích đánh giá', '評価・口コミ分析', '評分 · 評論分析') + '</h3>' +
           '<dl class="ow-rows">' +
-            '<div><dt>Google Place</dt><dd>' + L5('평점·리뷰 미연동', 'rating and reviews not linked', 'chưa liên kết điểm, đánh giá', '評価・口コミ未連携', '評分、評論未串接') + ' ' + owTag(L5('URL 연결 전', 'URL pending', 'chờ URL', 'URL接続前', 'URL 待連結'), 'wait') + '</dd></div>' +
-            '<div><dt>NAVER Place</dt><dd>' + L5('평점·리뷰 미연동', 'rating and reviews not linked', 'chưa liên kết điểm, đánh giá', '評価・口コミ未連携', '評分、評論未串接') + ' ' + owTag(L5('URL 연결 전', 'URL pending', 'chờ URL', 'URL接続前', 'URL 待連結'), 'wait') + '</dd></div>' +
-            '<div><dt>' + L5('주변 동종 업종', 'Nearby same category', 'Cùng ngành quanh đây', '周辺同業種', '周邊同類店家') + '</dt><dd>' + L5('비교 화면 준비됨 · 상권 DB 연동 준비 중', 'comparison ready · district DB pending', 'màn so sánh sẵn sàng · CSDL chờ kết nối', '比較画面あり · 商圏DB連携準備中', '比較畫面已備 · 商圈資料庫串接中') + '</dd></div>' +
+            '<div><dt>Google Place</dt><dd>' + L5('등록 확인 · 별점·리뷰 표시 없음', 'listed · no rating or reviews shown', 'đã có · không hiển thị điểm/đánh giá', '掲載確認 · 評価・口コミ表示なし', '已登錄 · 未顯示評分與評論') + ' ' + owTag(L5('AI 연결 완료', 'AI linked', 'AI đã kết nối', 'AI連携済み', 'AI 已連結')) + '</dd></div>' +
+            '<div><dt>NAVER Place</dt><dd>' + L5('리뷰 91 (방문자 67 · 블로그 24)', '91 reviews (67 visitor · 24 blog)', '91 đánh giá (67 khách · 24 blog)', '口コミ91件（訪問者67・ブログ24）', '評論 91（訪客 67 · 部落格 24）') + ' ' + owTag(L5('AI 연결 완료', 'AI linked', 'AI đã kết nối', 'AI連携済み', 'AI 已連結')) + '</dd></div>' +
+            '<div><dt>Kakao Map</dt><dd>' + L5('플레이스 1637577717 연결', 'place 1637577717 linked', 'place 1637577717 đã liên kết', 'プレイス1637577717 連携', 'place 1637577717 已連結') + ' ' + owTag(L5('AI 연결 완료', 'AI linked', 'AI đã kết nối', 'AI連携済み', 'AI 已連結')) + '</dd></div>' +
+            '<div><dt>' + L5('주변 동종 업종', 'Nearby same category', 'Cùng ngành quanh đây', '周辺同業種', '周邊同類店家') + '</dt><dd>' + (ik ? L5('500m 안 한식 ' + nf(ik.same500) + '곳 · 1km 안 ' + nf(ik.same1000) + '곳 (익산시 DB 실시간)', 'Korean food within 500 m: ' + nf(ik.same500) + ' · within 1 km: ' + nf(ik.same1000) + ' (live Iksan DB)', 'Món Hàn trong 500 m: ' + nf(ik.same500) + ' · trong 1 km: ' + nf(ik.same1000) + ' (CSDL Iksan)', '500m内の韓食 ' + nf(ik.same500) + '店 · 1km内 ' + nf(ik.same1000) + '店（益山市DB）', '500 公尺內韓式 ' + nf(ik.same500) + ' 家 · 1 公里內 ' + nf(ik.same1000) + ' 家（益山市資料庫）') : L5('집계 준비 중', 'counting…', 'đang tính…', '集計中', '統計中')) + '</dd></div>' +
           '</dl>' +
-          '<p class="ow-note">' + L5('평점·리뷰 숫자는 모두 체험 예시이며 실제 값이 아닙니다. 매장 URL을 연결하면 정기 수집·분석 대상이 됩니다.', 'All rating and review numbers are demo examples, not real values. Linking the store URL makes it a target for regular collection.', 'Mọi con số điểm, đánh giá là ví dụ, không phải thật. Khi liên kết URL, quán sẽ được thu thập định kỳ.', '評価・口コミの数字はすべて体験例で実際の値ではありません。店舗URLを連携すると定期収集の対象になります。', '評分與評論數字皆為體驗範例，非真實值。連結店家 URL 後即成為定期收集對象。') + '</p>' +
+          '<p class="ow-note">' + L5('평점·리뷰 숫자는 2026-12-12에 확인한 페이지 값만 넣었습니다. 별점이 표시되지 않는 페이지는 수치를 만들지 않고 그대로 적습니다.', 'Only values read from the pages on 12 Dec 2026 are shown. Where a page shows no star score, none is invented.', 'Chỉ ghi giá trị đọc được từ trang ngày 12/12/2026. Trang không hiển thị điểm sao thì không tạo số.', '評価・口コミは2026-12-12に確認したページの値のみです。星評価がないページは数値を作らず、そのまま書きます。', '僅填入 2026-12-12 於頁面確認到的值。頁面沒有星等時不編造數字。') + '</p>' +
           '<div class="pl-actions"><button type="button" class="pl-btn p" data-ow="reviews">' + L5('평점·리뷰 분석 열기', 'Open ratings and reviews', 'Mở điểm và đánh giá', '評価・口コミ分析を開く', '開啟評分 · 評論分析') + '</button></div>' +
         '</article>' +
 
@@ -4124,12 +4268,18 @@
 
   function rvCard(p) {
     const on = !!rvDemo[p.k];
+    const ext = (PLACE_DATA[plStore] && PLACE_DATA[plStore].external) ? PLACE_DATA[plStore].external[p.k] : null;
+    const linked = !!(ext && (ext.url || typeof ext === 'string'));
+    const url = linked ? (typeof ext === 'string' ? ext : ext.url) : (rvUrls[p.k] || '');
+    const val = linked ? (typeof ext === 'string' ? L5('연결 완료', 'linked', 'đã liên kết', '連携済み', '已連結') : T(ext.value)) : L5('미연동 (매장 URL 연결 전)', 'Not linked (store URL pending)', 'Chưa liên kết (chờ URL quán)', '未連携（店舗URL接続前）', '未串接（店家 URL 待連結）');
     return '<article class="ow-card">' +
       '<h3>' + PL_ICON.chart + p.name + '</h3>' +
       '<p class="ow-sub">' + L5('평점 · 리뷰 수 · 최근 추이', 'Rating, review count and recent trend', 'Điểm, số đánh giá và xu hướng', '評価・口コミ数・最近の推移', '評分、評論數與近期趨勢') + '</p>' +
-      '<div class="rv-status"><span class="ow-tag wait">' + L5('미연동 (매장 URL 연결 전)', 'Not linked (store URL pending)', 'Chưa liên kết (chờ URL quán)', '未連携（店舗URL接続前）', '未串接（店家 URL 待連結）') + '</span></div>' +
-      '<label class="ow-f" style="margin-top:10px">' + L5('매장 URL', 'Store URL', 'URL của quán', '店舗URL', '店家 URL') +
-        '<input type="url" data-rvurl="' + p.k + '" value="' + esc(rvUrls[p.k]) + '" placeholder="' + (p.k === 'google' ? 'https://maps.google.com/...' : 'https://map.naver.com/...') + '"></label>' +
+      '<div class="rv-status"><span class="ow-tag' + (linked ? '' : ' wait') + '">' + (linked ? L5('AI 연결 완료', 'AI linked', 'AI đã kết nối', 'AI連携済み', 'AI 已連結') : val) + '</span>' +
+        (linked ? '<span class="ow-tag">' + esc(val) + '</span>' : '') + '</div>' +
+      '<label class="ow-f" style="margin-top:10px">' + L5('매장 URL (선택 — 비워 두셔도 됩니다)', 'Store URL (optional — leave it blank)', 'URL quán (không bắt buộc — có thể để trống)', '店舗URL（任意 — 空欄で可）', '店家 URL（選填 — 可留空）') +
+        '<input type="url" data-rvurl="' + p.k + '" value="' + esc(url) + '" placeholder="' + L5('AI가 상호·주소로 찾아 연결합니다', 'The AI finds it by name and address', 'AI tìm theo tên và địa chỉ', 'AIが店名・住所で探して連携します', 'AI 會依店名與地址尋找並連結') + '"></label>' +
+      '<p class="ow-note" style="margin:6px 0 0">' + L5('사장님이 동의하시면 상호·주소 기준으로 구글 지도·네이버 플레이스 URL과 영업정보를 AI가 직접 찾아 연결합니다. 직접 입력은 선택입니다.', 'Once the owner consents, the AI finds and connects the Google Maps and Naver Place URLs and business details by name and address. Typing a URL yourself is optional.', 'Khi chủ quán đồng ý, AI tự tìm và liên kết URL Google Maps, Naver Place cùng thông tin kinh doanh theo tên và địa chỉ. Tự nhập URL là tuỳ chọn.', 'オーナーの同意があれば、店名・住所をもとにGoogleマップとNaverプレイスのURL、営業情報をAIが探して連携します。URLの手入力は任意です。', '老闆同意後，AI 會依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。自行輸入網址為選填。') + '</p>' +
       '<div class="pl-actions">' +
         '<button type="button" class="pl-btn" data-rvsave="' + p.k + '">' + L5('URL 저장', 'Save URL', 'Lưu URL', 'URLを保存', '儲存 URL') + '</button>' +
         '<button type="button" class="pl-btn' + (on ? ' p' : '') + '" data-rvdemo="' + p.k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? L5('체험 예시 닫기', 'Hide the example', 'Đóng ví dụ', '体験例を閉じる', '關閉範例') : L5('체험 예시 보기', 'See the demo example', 'Xem ví dụ', '体験例を見る', '查看體驗範例')) + '</button>' +
@@ -4158,11 +4308,14 @@
   function renderOwnerReviews() {
     const host = document.querySelector('#ownerReviews');
     if (!host) return;
+    const ik = (window.KAMF_IKSAN && window.KAMF_IKSAN.ready())
+      ? window.KAMF_IKSAN.ownerStats(PLACE_DATA.seoul.lat, PLACE_DATA.seoul.lng, '한식')
+      : null;
     host.innerHTML = '' +
       '<div class="ow-head">' +
         '<p class="eyebrow">' + L5('평점 · 리뷰 분석', 'Ratings and review analysis', 'Điểm và phân tích đánh giá', '評価・口コミ分析', '評分 · 評論分析') + '</p>' +
         '<h2>' + L5('구글·네이버 평점과 리뷰를 한곳에서', 'Google and Naver ratings and reviews in one place', 'Điểm và đánh giá Google, Naver ở một nơi', 'グーグル・ネイバーの評価と口コミを一か所に', 'Google、Naver 的評分與評論集中在一處') + '</h2>' +
-        '<p class="ow-lead">' + L5('매장 URL을 연결하기 전에는 평점·리뷰를 수집하지 않습니다. 지금 보이는 숫자는 모두 \'체험 예시\'이며 실제 서울식당의 평점이 아닙니다.', 'Nothing is collected before a store URL is linked. Every number below is a demo example, not the real Seoul Sikdang rating.', 'Chưa liên kết URL thì không thu thập gì. Mọi con số dưới đây là ví dụ, không phải điểm thật của quán.', '店舗URLを連携するまで評価・口コミは収集しません。以下の数字はすべて体験例で、実際の評価ではありません。', '連結店家 URL 前不會收集任何資料。下方數字皆為體驗範例，不是首爾食堂的真實評分。') + '</p>' +
+        '<p class="ow-lead">' + L5('서울식당은 구글 지도·네이버 플레이스·카카오맵 URL을 AI가 찾아 연결했습니다(2026-12-12 확인). 평점·리뷰는 확인된 값만 넣었고, 별점이 표시되지 않는 페이지는 수치를 만들지 않았습니다. 다른 매장은 사장님 동의 후 같은 방식으로 연결됩니다.', 'For Seoul Restaurant the AI found and connected the Google Maps, Naver Place and Kakao Map URLs (checked 12 Dec 2026). Only confirmed rating and review values are shown; where a page shows no star score, none was invented. Other stores are connected the same way after the owner consents.', 'Với Nhà hàng Seoul, AI đã tìm và liên kết URL Google Maps, Naver Place, Kakao Map (kiểm tra 12/12/2026). Chỉ ghi giá trị đã xác nhận; trang không có điểm sao thì không tạo số. Quán khác sẽ được liên kết như vậy sau khi chủ quán đồng ý.', 'ソウル食堂はGoogleマップ・Naverプレイス・カカオマップのURLをAIが探して連携しました（2026-12-12確認）。評価・口コミは確認できた値のみで、星評価のないページは数値を作っていません。他の店舗もオーナー同意後に同じ方法で連携します。', 'AI 已為首爾食堂找出並連結 Google 地圖、Naver Place、Kakao Map 網址（2026-12-12 確認）。評分與評論只填入確認到的值，頁面沒有星等時不編造數字。其他店家會在老闆同意後以同樣方式連結。') + '</p>' +
         '<div class="ow-acts">' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">' + L5('사장님 홈', 'Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="guest">' + L5('고객 페이지에서 AI 답변 확인', 'Check the AI answer on the guest page', 'Xem câu trả lời AI trên trang khách', 'お客様ページでAI回答を確認', '在顧客頁面確認 AI 回覆') + '</button>' +
@@ -4199,13 +4352,14 @@
 
       '<article class="ow-card" style="margin-top:13px">' +
         '<h3>' + PL_ICON.pin + L5('주변 동종 업종 비교 분석', 'Nearby same-category comparison', 'So sánh cùng ngành quanh đây', '周辺の同業種比較', '周邊同類店家比較') + '</h3>' +
-        '<p class="ow-sub">' + L5('반경 500m~1km · 한식·고기집 기준', 'Within 500m–1km · Korean and BBQ restaurants', 'Trong 500m–1km · quán Hàn, thịt nướng', '半径500m〜1km · 韓国料理・焼肉店基準', '半徑 500m–1km · 韓式與烤肉店') +
-          ' <span class="ow-tag wait">' + L5('체험 예시 데이터', 'demo example data', 'dữ liệu ví dụ', '体験例データ', '體驗範例資料') + '</span> <span class="ow-tag off">' + L5('상권 DB 연동 준비 중', 'district DB pending', 'CSDL khu vực đang chuẩn bị', '商圏DB連携準備中', '商圈資料庫串接中') + '</span></p>' +
-        '<div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>' + L5('항목', 'Item', 'Mục', '項目', '項目') + '</th><th>' + L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') + '</th><th>' + L5('주변 동종 업종 (예시)', 'Nearby same category (example)', 'Cùng ngành quanh đây (ví dụ)', '周辺同業種（例）', '周邊同類店家（範例）') + '</th></tr></thead><tbody>' +
-          '<tr><td>' + L5('평균 평점', 'Average rating', 'Điểm trung bình', '平均評価', '平均評分') + '</td><td>' + L5('미연동', 'Not linked', 'Chưa liên kết', '未連携', '未串接') + '</td><td>4.1 ' + L5('(예시)', '(example)', '(ví dụ)', '（例）', '（範例）') + '</td></tr>' +
-          '<tr><td>' + L5('리뷰 수', 'Review count', 'Số đánh giá', '口コミ数', '評論數') + '</td><td>' + L5('미연동', 'Not linked', 'Chưa liên kết', '未連携', '未串接') + '</td><td>' + L5('평균 214건 ', 'avg 214 ', 'TB 214 ', '平均214件 ', '平均 214 則 ') + L5('(예시)', '(example)', '(ví dụ)', '（例）', '（範例）') + '</td></tr>' +
-          '<tr><td>' + L5('강점 키워드', 'Strength keywords', 'Từ khoá điểm mạnh', '強みキーワード', '優點關鍵字') + '</td><td>' + L5('리뷰 분석 전', 'before review analysis', 'chưa phân tích', '分析前', '尚未分析') + '</td><td>' + L5('숯불 · 점심 · 가성비 (예시)', 'charcoal · lunch · value (example)', 'than hoa · trưa · giá tốt (ví dụ)', '炭火・ランチ・コスパ（例）', '炭火 · 午餐 · CP 值（範例）') + '</td></tr>' +
-          '<tr><td>' + L5('AI 비서 노출 준비도', 'AI exposure readiness', 'Mức sẵn sàng cho AI', 'AI露出準備度', 'AI 曝光準備度') + '</td><td>' + L5('JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓') + '</td><td>' + L5('확인 전 (예시 5곳 중 0곳 확인)', 'not checked (0 of 5 examples checked)', 'chưa kiểm tra (0/5 ví dụ)', '未確認（例5件中0件）', '未確認（5 家範例中 0 家）') + '</td></tr>' +
+        '<p class="ow-sub">' + L5('반경 500m~1km · 한식 기준 · 익산시 공공데이터 실시간 집계', 'Within 500m–1km · Korean food · live counts from the Iksan public dataset', 'Trong 500m–1km · món Hàn · đếm trực tiếp từ dữ liệu Iksan', '半径500m〜1km · 韓食基準 · 益山市公共データの実集計', '半徑 500m–1km · 韓式基準 · 益山市公共資料即時統計') +
+          ' <span class="ow-tag">' + L5('익산시 DB 실시간', 'live Iksan DB', 'CSDL Iksan trực tiếp', '益山市DB 実集計', '益山市資料庫即時') + '</span></p>' +
+        '<div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>' + L5('항목', 'Item', 'Mục', '項目', '項目') + '</th><th>' + L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') + '</th><th>' + L5('주변 동종 업종', 'Nearby same category', 'Cùng ngành quanh đây', '周辺同業種', '周邊同類店家') + '</th></tr></thead><tbody>' +
+          '<tr><td>' + L5('업종', 'Category', 'Ngành', '業種', '業別') + '</td><td>' + L5('한식 · 고기', 'Korean · BBQ', 'Hàn · thịt nướng', '韓食・焼肉', '韓式 · 烤肉') + '</td><td>' + L5('한식 (공공데이터 중분류)', 'Korean food (dataset mid-category)', 'Món Hàn (nhóm vừa)', '韓食（中分類）', '韓式（中類）') + '</td></tr>' +
+          '<tr><td>' + L5('500m 안 점포', 'Shops within 500 m', 'Quán trong 500 m', '500m内の店舗', '500 公尺內店家') + '</td><td>1</td><td>' + (ik ? nf(ik.same500) + L5('곳 한식 / 전체 ', ' Korean / all ', ' món Hàn / tổng ', ' 韓食 / 全体 ', ' 韓式 / 全部 ') + nf(ik.r500) + L5('곳', '', ' quán', '店', ' 家') : '—') + '</td></tr>' +
+          '<tr><td>' + L5('1km 안 점포', 'Shops within 1 km', 'Quán trong 1 km', '1km内の店舗', '1 公里內店家') + '</td><td>1</td><td>' + (ik ? nf(ik.same1000) + L5('곳 한식 / 전체 ', ' Korean / all ', ' món Hàn / tổng ', ' 韓食 / 全体 ', ' 韓式 / 全部 ') + nf(ik.r1000) + L5('곳', '', ' quán', '店', ' 家') : '—') + '</td></tr>' +
+          '<tr><td>' + L5('익산시 전체', 'Iksan total', 'Toàn Iksan', '益山市全体', '益山市全部') + '</td><td>—</td><td>' + (ik ? L5('한식 ' + nf(ik.sameCat) + '곳 · 익산시 매장 ' + nf(13869) + '곳', 'Korean ' + nf(ik.sameCat) + ' · Iksan stores 13,869', 'Món Hàn ' + nf(ik.sameCat) + ' · quán Iksan 13.869', '韓食 ' + nf(ik.sameCat) + '店 · 益山市 ' + nf(13869) + '店', '韓式 ' + nf(ik.sameCat) + ' 家 · 益山市 13,869 家') : '—') + '</td></tr>' +
+          '<tr><td>' + L5('AI 비서 노출 준비도', 'AI exposure readiness', 'Mức sẵn sàng cho AI', 'AI露出準備度', 'AI 曝光準備度') + '</td><td>' + L5('JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓', 'JSON-LD ✓ · llms.txt ✓ · robots.txt ✓') + '</td><td>' + L5('공공데이터만 연결 · AI 읽기 미연동', 'public dataset only · AI reading not linked', 'chỉ dữ liệu công khai · AI chưa đọc', '公共データのみ · AI読み取り未連携', '僅公共資料 · AI 讀取未連結') + '</td></tr>' +
         '</tbody></table></div>' +
         '<ul class="rv-actions-list">' +
           '<li><b>' + L5('강점', 'Strength', 'Điểm mạnh', '強み', '優點') + '</b> ' + L5('사람과 AI 비서가 같은 매장 정보를 읽는 구조(JSON-LD·llms.txt·robots)를 갖췄습니다. 주변 매장은 이 준비도가 아직 확인되지 않았습니다.', 'The store already publishes the same facts for people and AI assistants (JSON-LD, llms.txt, robots). Nearby stores are not yet verified on that readiness.', 'Quán đã công bố cùng thông tin cho người và trợ lý AI (JSON-LD, llms.txt, robots). Các quán quanh đây chưa được xác nhận.', '人とAI秘書が同じ情報を読める構造（JSON-LD・llms.txt・robots）を備えています。周辺店舗は未確認です。', '已具備讓人與 AI 助理讀同一份資訊的結構（JSON-LD、llms.txt、robots）。周邊店家尚未確認。') + '</li>' +
@@ -4330,6 +4484,19 @@
       if (t.closest('[data-rvwcopy]')) {
         e.preventDefault();
         if (plReview.draft) { copyText(plReview.draft); toast(T(S.toastCopied)); }
+        return;
+      }
+      if (t.closest('[data-scstay]')) {
+        e.preventDefault();
+        const p = document.querySelector('#scPrompt');
+        if (p) p.hidden = true;
+        toast(L5('KAMF에만 남겼습니다. 언제든 다시 옮길 수 있습니다.', 'Kept on KAMF only. You can move it any time.', 'Chỉ giữ trên KAMF. Có thể chuyển bất cứ lúc nào.', 'KAMFだけに残しました。いつでも移せます。', '只留在 KAMF，隨時可以再移。'));
+        return;
+      }
+      if (t.closest('[data-sccopy]')) {
+        e.preventDefault();
+        const p = document.querySelector('#scPrompt');
+        if (p && p.dataset.scurl) { copyText(p.dataset.scurl); toast(T(S.toastCopied)); }
         return;
       }
       if (t.closest('[data-aropen]')) { e.preventDefault(); closePlaceDrawer(); openAiRead(); return; }

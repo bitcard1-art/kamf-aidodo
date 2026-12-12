@@ -42,8 +42,10 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/vendor/leaflet.css?v=20261212az">
+<link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
+<link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261212az">
-<link rel="stylesheet" href="assets/place.css?v=20261212az">
+<link rel="stylesheet" href="assets/place.css?v=20261212ba">
 <style>
 /* 전국 소상공인 DB 수치 라벨 — 모노 자간을 줄여 자릿수 가독성 확보 (2026-12-12) */
 #data .step-no{font-size:15px;letter-spacing:-.01em;font-weight:800;color:var(--teal-2,#0E5B52);font-variant-numeric:tabular-nums;display:block;margin-bottom:2px;}
@@ -374,11 +376,6 @@
           <button type="button" class="shop-pill is-on" data-shop="seoul" aria-pressed="true">
             <span class="sp-flag" aria-hidden="true">🇰🇷</span>
             <span class="sp-name" data-i18n="shop1">서울식당</span>
-            <em class="sp-badge" data-i18n="pilotBadge">실증 1호</em>
-          </button>
-          <button type="button" class="shop-pill" data-shop="yenspa" aria-pressed="false">
-            <span class="sp-flag" aria-hidden="true">🇻🇳</span>
-            <span class="sp-name" data-i18n="shop3">옌 스파 Nha Trang</span>
             <em class="sp-badge" data-i18n="pilotBadge">실증 1호</em>
           </button>
         </div>
@@ -1182,6 +1179,15 @@
       <label class="cbox"><input type="checkbox" checked data-share><span><b data-i18n="cb5">사장님 직통 · 에이전시/B2B 제휴 창구(PANC) 연결</b><span data-i18n="cb5d">여행사·에이전시·B2B 제휴 문의를 실존 사업자 신원이 보증된 사장님 판크 명함으로 바로 연결합니다. 손님 예약은 KAMF가 처리합니다.</span></span></label>
       <p class="modal-note" style="margin:-2px 0 10px"><a class="inline-link" href="https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u" target="_blank" rel="noopener" data-i18n="pancCardLink">사장님 직통 창구 열기 (PANC) ↗</a> · <span data-i18n="pancCardHint">PANC 연동 예시 화면입니다</span></p>
       <label class="cbox owner"><input type="checkbox" id="ownerConfirm"><span><b data-i18n="cbOwner">나는 이 사업장의 사장님이거나 위임받은 담당자입니다.</b><span data-i18n="cbOwnerD">아니라면 신청 폼으로 사장님 확인을 요청해 주세요.</span></span></label>
+      <div class="consent-link-block">
+        <p class="consent-link-t" data-i18n="consentLinkT">구글·네이버 주소를 찾아 입력하실 필요 없습니다</p>
+        <p class="consent-link-d" data-i18n="consentLinkD">사장님이 동의하시면 상호·주소 기준으로 구글 지도·네이버 플레이스 URL과 영업정보는 AI가 직접 찾아 연결해 드립니다. 아래 세 칸은 비워 두셔도 되고, 다르게 적을 내용만 채우시면 됩니다.</p>
+        <div class="consent-link-grid">
+          <label class="consent-f"><span data-i18n="consentName">상호</span><input type="text" id="consentName" placeholder="서울식당" data-i18n-placeholder="consentName"></label>
+          <label class="consent-f wide"><span data-i18n="consentAddr">주소</span><input type="text" id="consentAddr" placeholder="전북 익산시 동서로33길 76 (선택)" data-i18n-placeholder="consentAddr"></label>
+          <label class="consent-f"><span data-i18n="consentTel">연락처</span><input type="tel" id="consentTel" placeholder="0507-1340-2450 (선택)" data-i18n-placeholder="consentTel"></label>
+        </div>
+      </div>
       <p class="modal-note" data-i18n="modalNote">프로토타입입니다. 여기서 누른 동의는 저장·전송되지 않으며, 실제 동의는 사장님 본인 확인 후에만 받습니다.</p>
       <div class="modal-acts">
         <button type="button" class="btn btn-ghost" data-close data-i18n="modalCancel">취소</button>
@@ -1240,7 +1246,9 @@
 
 <script src="assets/i18n.js?v=20261212az"></script>
 <script src="assets/vendor/leaflet.js?v=20261212az"></script>
+<script src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script src="assets/qrcode.min.js?v=20261212az"></script>
-<script src="assets/app.js?v=20261212az"></script>
+<script src="assets/app.js?v=20261212ba"></script>
+<script src="assets/iksan.js?v=20261212ba"></script>
 </body>
 </html>

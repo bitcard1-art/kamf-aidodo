@@ -679,6 +679,16 @@
     modalCancel: ['Cancel', 'Huỷ', 'キャンセル', '取消'],
     modalConfirm: ['Agree and turn on the AI manager', 'Đồng ý và bật AI quản lý', '同意してAIマネージャーをオンにする', '同意並開啟 AI 管理者'],
 
+    /* consent modal — AI가 구글·네이버 URL을 찾아 연결 */
+    consentLinkT: ['No need to find or type a Google or Naver URL', 'Bạn không cần tìm hay nhập URL Google, Naver', 'Google・NaverのURLを探して入力する必要はありません', '不需自行尋找或輸入 Google、Naver 網址'],
+    consentLinkD: ['Once the owner consents, the AI finds and connects the Google Maps and Naver Place URLs and business details by store name and address. The three fields below can stay empty; fill in only what differs.', 'Khi chủ quán đồng ý, AI sẽ tìm và liên kết URL Google Maps, Naver Place cùng thông tin kinh doanh theo tên quán và địa chỉ. Ba ô dưới có thể để trống, chỉ điền nếu khác.', 'オーナーの同意があれば、店名・住所をもとにGoogleマップとNaverプレイスのURL、営業情報をAIが探して連携します。下の3項目は空欄で構いません（違う場合だけご記入ください）。', '老闆同意後，AI 會依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。下方三欄可留空，只需填寫不同之處。'],
+    consentName: ['Store name', 'Tên quán', '店名', '店名'],
+    consentAddr: ['Address', 'Địa chỉ', '住所', '地址'],
+    consentTel: ['Phone', 'Điện thoại', '電話', '電話'],
+    'ph:consentName': ['Seoul Sikdang', 'Seoul Sikdang', 'ソウル食堂', '首爾食堂'],
+    'ph:consentAddr': ['Iksan, Dongseo-ro 33-gil 76 (optional)', 'Iksan, Dongseo-ro 33-gil 76 (không bắt buộc)', '益山市 東西路33ギル76（任意）', '益山市東西路33街 76（選填）'],
+    'ph:consentTel': ['0507-1340-2450 (optional)', '0507-1340-2450 (không bắt buộc)', '0507-1340-2450（任意）', '0507-1340-2450（選填）'],
+
     /* aria labels */
     ariaMainNav: ['Main menu', 'Menu chính', 'メインメニュー', '主選單'],
     ariaLang: ['Language', 'Ngôn ngữ', '言語', '語言'],
@@ -730,23 +740,23 @@
   const META = {
     ko: {
       title: 'KAMF · 소상공인 매장 디렉터리 — 전국 상가정보 275만 곳, 실증 매장 2곳 | kamf.aidodo.kr',
-      desc: '전국 소상공인 상가(상권)정보 2,753,776곳·247개 업종을 기준으로 매장을 순차 수집합니다(매일 03:30 수집 예정, 현재 수집 0건). 지금 공개된 매장은 실증 1호 2곳 — 익산 신동 서울식당, 나트랑 옌 스파. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
+      desc: '익산시 소상공인 상가(상권)정보 13,869곳을 지도에 전수 탑재했습니다(공공데이터 2026-09-30, 대분류 10·소분류 239). 전국 2,753,776곳은 매일 03:30 시·도별로 순차 수집 중이며 전북 97,942곳 적재 완료. 실증 1호 2곳 — 익산 신동 서울식당, 나트랑 옌 스파. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
     },
     en: {
       title: 'KAMF · Small-business store directory — 2.75M shops nationwide, 2 pilot stores',
-      desc: 'Stores are collected in sequence from the nationwide small-business shop dataset (2,753,776 shops, 247 categories; collection scheduled daily from 03:30 — 0 collected as of 12 Dec 2026). Two pilot stores are published: Seoul Sikdang in Sin-dong, Iksan and Yen Spa Nha Trang. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
+      desc: 'All 13,869 Iksan shops from the public shop dataset are on the map (as of 30 Sep 2026; 10 major and 239 sub-categories). The nationwide set of 2,753,776 shops is collected province by province daily from 03:30; Jeonbuk (97,942 shops) is loaded. Two pilot stores are published: Seoul Sikdang in Sin-dong, Iksan and Yen Spa Nha Trang. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
     },
     vi: {
       title: 'KAMF · Danh bạ cửa hàng hộ kinh doanh — 2,75 triệu cửa hàng toàn quốc, 2 quán thí điểm',
-      desc: 'Cửa hàng được thu thập tuần tự từ dữ liệu cửa hàng hộ kinh doanh toàn quốc (2.753.776 cửa hàng, 247 ngành; dự kiến thu thập hằng ngày từ 03:30 — tính đến 12/12/2026 đã thu thập 0). Hiện công bố 2 quán thí điểm: Seoul Sikdang (Iksan) và Yen Spa Nha Trang. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
+      desc: 'Toàn bộ 13.869 quán Iksan từ dữ liệu công khai đã ở trên bản đồ (dữ liệu 30/09/2026; 10 nhóm lớn, 239 nhóm nhỏ). Dữ liệu toàn quốc 2.753.776 quán được thu thập từng tỉnh hằng ngày từ 03:30; Jeonbuk (97.942 quán) đã nạp. Hiện công bố 2 quán thí điểm: Seoul Sikdang (Iksan) và Yen Spa Nha Trang. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
     },
     ja: {
       title: 'KAMF · 小規模事業者の店舗ディレクトリ — 全国275万店の商街情報、実証2店',
-      desc: '全国の小規模事業者商街（商店街）情報2,753,776店・247業種を基準に、店舗を順次収集します（毎日03:30に収集予定、2026年12月12日時点の収集完了は0件）。公開中の実証1号店は2店 — 益山新洞のソウル食堂、ニャチャンのイエン・スパ。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
+      desc: '益山市の商街情報13,869店を地図に全件載せました（公共データ2026-09-30、大分類10・小分類239）。全国2,753,776店は毎日03:30に市・道ごとに順次収集中で、全北97,942店は取込完了です。公開中の実証1号店は2店 — 益山新洞のソウル食堂、ニャチャンのイエン・スパ。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
     },
     zh: {
       title: 'KAMF · 小微商家店家目錄 — 全國 275 萬家商街資訊、2 家實證店家',
-      desc: '依全國小微商家商街資訊 2,753,776 家、247 種業別為基準，依序收集店家（預計每日 03:30 收集；截至 2026-12-12 已收集 0 家）。目前公開 2 家實證 1 號店：益山新洞首爾食堂、芽莊 Yen Spa。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
+      desc: '益山市商街資訊 13,869 家已全部上地圖（公共資料 2026-09-30；大類 10、細類 239）。全國 2,753,776 家每日 03:30 依市·道收集，全北 97,942 家已載入。目前公開 2 家實證 1 號店：益山新洞首爾食堂、芽莊 Yen Spa。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
     }
   };
 
