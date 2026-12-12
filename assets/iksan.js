@@ -367,17 +367,18 @@
       if (more) more.hidden = res.list.length <= state.shown;
     }
 
-    /* 지도: 검색 결과 핀 */
+    /* 지도: 검색 결과 핀 (조건이 있을 때만 — 초기 화면은 클러스터만) */
+    var active = !!(state.key || state.cat || state.dong);
     if (state.map && state.hits) {
       state.hits.clearLayers();
-      var cap = res.list.slice(0, 500);
+      var cap = active ? res.list.slice(0, 300) : [];
       cap.forEach(function (it) {
         var m = L.marker([it.lat, it.lng], { icon: pinIcon(CAT_COLOR[it.catL] || '#0E5B52', true), keyboard: false, title: it.name })
           .bindPopup(popupHTML(it), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [18, 18] });
         m.on('click', function () { ensurePopupRoom(m); });
         state.hits.addLayer(m);
       });
-      if (state.zoomedKey !== state.key + '|' + state.cat + '|' + state.dong && res.list.length && res.list.length <= 500) {
+      if (active && state.zoomedKey !== state.key + '|' + state.cat + '|' + state.dong && res.list.length) {
         state.zoomedKey = state.key + '|' + state.cat + '|' + state.dong;
         try {
           state.map.flyToBounds(L.latLngBounds(res.list.slice(0, 300).map(function (i) { return [i.lat, i.lng]; })).pad(0.18), { duration: .6, maxZoom: 16 });
