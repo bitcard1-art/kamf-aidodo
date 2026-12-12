@@ -2109,6 +2109,8 @@
   let plRules = [];
   let rvDemo = { google: false, naver: false };
   let rvUrls = { google: '', naver: '' };
+  let plReview = { rating: 0, note: '', draft: null };
+  let guestReviews = [];
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2344,6 +2346,42 @@
     '</div>';
   }
 
+  /* ---------------- 손님 의견 → AI 리뷰 초안 (사람 중심) ---------------- */
+  function plPolish(note) {
+    const parts = String(note || '').split(/[,،،;；\n]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    return parts.map(function (p) {
+      return /[.!?。！？]$/.test(p) ? p : p + '.';
+    }).join(' ');
+  }
+
+  function plReviewOut(d) {
+    if (!plReview.draft) return '';
+    return '<div class="pl-summary" id="plRvwText">' + esc(plReview.draft) + '</div>' +
+      '<div class="pl-actions"><button type="button" class="pl-btn" data-rvwcopy>' + PL_ICON.copy +
+        L5('초안 복사', 'Copy draft', 'Sao chép bản nháp', '下書きをコピー', '複製草稿') + '</button></div>' +
+      '<p class="pl-note">' + L5('손님이 쓴 내용만 사용했습니다. 등록 전에 직접 읽고 고쳐 주세요.', 'Only your own words were used. Please read and edit it before posting.', 'Chỉ dùng nội dung bạn viết. Hãy đọc và sửa trước khi đăng.', '書いた内容だけを使っています。投稿前にご自身で読み直してください。', '只使用您寫的內容。發布前請自行閱讀修改。') + '</p>';
+  }
+
+  function plReviewCard(d) {
+    const r = plReview.rating;
+    const stars = [1, 2, 3, 4, 5].map(function (n) {
+      return '<button type="button" class="pl-star' + (n <= r ? ' on' : '') + '" data-rvwstar="' + n + '" aria-pressed="' + (n === r ? 'true' : 'false') + '" aria-label="' + n + ' / 5">★</button>';
+    }).join('');
+    return '<div class="pl-card pl-rvw">' +
+      '<h3>' + PL_ICON.ai + L5('내 의견으로 AI 비서가 리뷰 쓰기', 'Let the AI assistant draft a review from your words', 'Để trợ lý AI viết đánh giá từ lời của bạn', '自分の感想からAI秘書が口コミを書く', '用我的意見讓 AI 助理寫評論') + '</h3>' +
+      '<p class="pl-sub">' + L5('별점과 한 줄 소감만 적으면 AI가 초안을 다듬어 드립니다. 손님이 쓴 내용만 쓰고, 없는 내용은 지어내지 않습니다. 등록은 확인하신 뒤 손님이 직접 합니다.', 'Add a rating and one line of your own and the AI tidies it into a draft. It uses only what you wrote and invents nothing; you post it yourself after checking.', 'Chỉ cần điểm và một dòng cảm nhận, AI sẽ chỉnh thành bản nháp. Chỉ dùng điều bạn viết, không bịa thêm; bạn tự đăng sau khi kiểm tra.', '評価とひとことを入力すると下書きを整えます。書いた内容だけを使い、創作はしません。投稿は確認後にご自身で行います。', '只要填評分與一句感想，AI 會整理成草稿。只使用您寫的內容、不憑空添加；確認後由您自行發布。') + '</p>' +
+      '<div class="pl-stars" role="group" aria-label="' + L5('별점', 'Rating', 'Điểm', '評価', '評分') + '">' + stars +
+        '<span class="pl-stars-t">' + (r ? '★ ' + r + ' / 5' : L5('별점을 골라 주세요', 'Choose a rating', 'Chọn điểm', '評価を選んでください', '請選擇評分')) + '</span></div>' +
+      '<label class="pl-field" style="margin-top:10px">' + L5('한 줄 소감', 'One line in your words', 'Một dòng cảm nhận', 'ひとこと', '一句感想') +
+        '<textarea data-rvwnote maxlength="200" placeholder="' + L5('예: 고기 맛있고 루프탑 좋아요, 브레이크타임만 헷갈림', 'e.g. Great meat and a nice rooftop; only the break time was confusing', 'Ví dụ: Thịt ngon, sân thượng đẹp, chỉ nhầm giờ nghỉ', '例：肉がおいしく屋上もよかった、休憩時間だけ分かりにくい', '例：肉好吃、露台不錯，只是休息時間讓人混淆') + '">' + esc(plReview.note) + '</textarea>' +
+      '</label>' +
+      '<div class="pl-actions"><button type="button" class="pl-btn p" data-rvwdraft>' + PL_ICON.doc +
+        L5('AI 초안 만들기', 'Draft it with AI', 'Tạo bản nháp bằng AI', 'AI下書きを作る', '用 AI 產出草稿') + '</button></div>' +
+      '<div id="plRvwOut">' + plReviewOut(d) + '</div>' +
+      '<p class="pl-note">' + L5('체험 화면입니다. 초안은 어디에도 등록되지 않고, 복사해서 손님이 직접 구글·네이버에 올립니다.', 'This is a demo. The draft is not posted anywhere — copy it and post it yourself on Google or Naver.', 'Đây là màn hình thử. Bản nháp không được đăng ở đâu; hãy sao chép và tự đăng trên Google hoặc Naver.', '体験画面です。下書きはどこにも投稿されません。コピーしてご自身でグーグル・ネイバーに投稿してください。', '這是體驗畫面。草稿不會被發布到任何地方，請複製後自行到 Google 或 Naver 發表。') + '</p>' +
+    '</div>';
+  }
+
   function plChatHTML(kind, chips) {
     return '<div class="pl-chat">' +
       '<div class="pl-chat-h">' +
@@ -2384,7 +2422,8 @@
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' + plCardHours(d, st) + plCardStore(d) + '</div>' +
       '<div class="pl-sec" style="margin-top:16px">' + plDuo() + '</div>' +
-      '<section class="pl-sec" style="margin-top:18px">' +
+      '<section class="pl-sec" style="margin-top:18px">' + plReviewCard(d) + '</section>' +
+      '<section class="pl-sec" style="margin-top:18px">' + +
         '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 바로 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '直接問 AI 店家管理者') + '</h2><p>' + L5('5개국어', '5 languages', '5 ngôn ngữ', '5言語', '5 種語言') + '</p></div>' +
         '<p class="pl-sec-lead">' + L5('메뉴·영업시간·예약·위치·단체석을 바로 답합니다. 손님의 AI 비서도 같은 매장 정보를 읽습니다.', 'Answers on the menu, hours, bookings, directions and group seating. Guests’ AI assistants read the same store facts.', 'Trả lời về thực đơn, giờ mở, đặt bàn, đường đi và chỗ nhóm. Trợ lý AI của khách cũng đọc cùng thông tin.', 'メニュー・営業時間・予約・場所・団体席にすぐ答えます。お客様のAI秘書も同じ店舗情報を読みます。', '可回答菜單、營業時間、訂位、位置與團體座位。客人的 AI 助理也讀取同一份資訊。') + '</p>' +
         plChatHTML('home', plChipsHome()) +
@@ -3226,6 +3265,18 @@
       '<div class="ow-grid" style="margin-top:18px">' + RV_PLATFORMS.map(rvCard).join('') + '</div>' +
 
       '<article class="ow-card" style="margin-top:13px">' +
+        '<h3>' + PL_ICON.people + L5('사람이 남긴 의견 → AI 초안 리뷰', 'Guest opinions → AI draft reviews', 'Ý kiến của khách → bản nháp đánh giá', 'お客様の感想 → AI下書き口コミ', '客人意見 → AI 草稿評論') + '</h3>' +
+        '<p class="ow-sub">' + L5('손님이 남긴 별점과 소감을 AI가 손님 문장만으로 초안으로 만듭니다. 손님이 확인한 뒤에만 등록되므로, 지어낸 리뷰가 쌓이지 않습니다.', 'A guest’s rating and own words are turned into a draft using only what they wrote. Only the guest can post it after checking, so invented reviews do not pile up.', 'Điểm và lời của khách được chuyển thành bản nháp chỉ từ điều họ viết. Chỉ khách kiểm tra rồi tự đăng, nên không có đánh giá bịa.', 'お客様の評価と感想を、書いた内容だけで下書きにします。確認後にお客様自身が投稿するため、作り話の口コミは溜まりません。', '客人的評分與感想只用他們寫的內容做成草稿。確認後由客人自行發布，因此不會累積捏造的評論。') + '</p>' +
+        (guestReviews.length
+          ? '<ul class="rv-guest">' + guestReviews.map(function (g) {
+              return '<li><div class="rv-guest-h"><b>★ ' + g.rating + ' / 5</b><span>' + esc(g.note) + '</span></div><p>' + esc(g.draft) + '</p><small>' + L5('체험 · 이 브라우저에서 작성', 'demo · written in this browser', 'thử · viết trên trình duyệt này', '体験 · このブラウザで作成', '體驗 · 在此瀏覽器撰寫') + '</small></li>';
+            }).join('') + '</ul>'
+          : '<p class="ow-note">' + L5('아직 남긴 의견이 없습니다. 고객 페이지의 「내 의견으로 AI 비서가 리뷰 쓰기」에서 손님 입장으로 작성해 볼 수 있습니다.', 'No guest opinions yet. Try it from the guest page: “Let the AI assistant draft a review from your words”.', 'Chưa có ý kiến nào. Thử từ trang khách: “Để trợ lý AI viết đánh giá từ lời của bạn”.', 'まだ意見がありません。お客様ページの「自分の感想からAI秘書が口コミを書く」で試せます。', '尚無客人意見。可在顧客頁面「用我的意見讓 AI 助理寫評論」試寫。') + '</p>') +
+        '<div class="pl-actions"><button type="button" class="pl-btn" data-ow="guest">' + L5('고객 페이지에서 작성해 보기', 'Try it on the guest page', 'Thử trên trang khách', 'お客様ページで試す', '到顧客頁面試寫') + '</button></div>' +
+        '<p class="ow-note">' + L5('실제 도입 시에는 손님이 확인·등록한 리뷰만 집계하며, 위 구글·네이버 리뷰 분석과 같은 자리에서 함께 봅니다.', 'Once live, only reviews the guest checked and posted are counted, shown alongside the Google and Naver analysis above.', 'Khi vận hành thật, chỉ tính đánh giá khách đã kiểm tra và đăng, hiển thị cùng phần phân tích Google, Naver ở trên.', '実際の導入時は、お客様が確認・投稿した口コミだけを集計し、上のグーグル・ネイバー分析と同じ場所で見ます。', '實際導入後只統計客人確認並發布的評論，並與上方 Google、Naver 分析並列顯示。') + '</p>' +
+      '</article>' +
+
+      '<article class="ow-card" style="margin-top:13px">' +
         '<h3>' + PL_ICON.ai + L5('리뷰 AI 분석 요약', 'AI review summary', 'Tóm tắt đánh giá bằng AI', '口コミAI分析サマリー', '評論 AI 分析摘要') + '</h3>' +
         '<p class="ow-sub">' + L5('연동 후에는 리뷰 원문을 읽어 강점·불만·반복 질문을 정리합니다. 아래는 그 형태를 재현한 예시입니다.', 'Once linked, reviews are read to summarise strengths, complaints and repeated questions. The block below reproduces that format as an example.', 'Khi đã liên kết, đánh giá sẽ được đọc để tóm tắt điểm mạnh, phản hồi và câu hỏi lặp lại. Dưới đây là ví dụ về hình thức đó.', '連携後は口コミ本文を読み、強み・不満・繰り返しの質問を整理します。以下はその形式を再現した例です。', '串接後會讀取評論原文，整理優點、抱怨與重複提問。以下為該形式的範例。') + '</p>' +
         '<p class="rv-ex-tag" style="margin-top:10px">' + L5('체험 예시 · 실제 리뷰 분석 결과 아님', 'Demo example · not a real review analysis', 'Ví dụ · không phải kết quả phân tích thật', '体験例 · 実際の分析結果ではありません', '體驗範例 · 非真實分析結果') + '</p>' +
@@ -3274,6 +3325,41 @@
       if (chip) {
         e.preventDefault();
         plSend(chip.dataset.plkind || 'home', chip.textContent.trim(), chip.dataset.plchip);
+        return;
+      }
+      const star = t.closest('[data-rvwstar]');
+      if (star) {
+        e.preventDefault();
+        const ta = document.querySelector('[data-rvwnote]');
+        if (ta) plReview.note = ta.value;
+        plReview.rating = parseInt(star.dataset.rvwstar, 10) || 0;
+        plReview.draft = null;
+        renderPlace(true);
+        return;
+      }
+      if (t.closest('[data-rvwdraft]')) {
+        e.preventDefault();
+        const ta = document.querySelector('[data-rvwnote]');
+        plReview.note = (ta ? ta.value : '').trim();
+        if (!plReview.rating) {
+          toast(L5('별점을 먼저 골라 주세요.', 'Choose a rating first.', 'Chọn điểm trước.', '先に評価を選んでください。', '請先選擇評分。'));
+          return;
+        }
+        if (!plReview.note) {
+          toast(L5('한 줄 소감을 적어 주세요. AI는 내용을 지어내지 않습니다.', 'Write one line first — the AI does not invent content.', 'Hãy viết một dòng trước — AI không bịa nội dung.', 'ひとことを先に入力してください。AIは内容を創作しません。', '請先寫一句感想，AI 不會憑空生成內容。'));
+          return;
+        }
+        plReview.draft = T(plData().name) + ' · ★' + plReview.rating + '/5\n' + plPolish(plReview.note);
+        guestReviews.unshift({ rating: plReview.rating, note: plReview.note, draft: plReview.draft, at: new Date().toISOString() });
+        if (guestReviews.length > 5) guestReviews.length = 5;
+        const out = document.querySelector('#plRvwOut');
+        if (out) out.innerHTML = plReviewOut(plData());
+        toast(L5('초안을 만들었습니다. 손님이 확인한 뒤 직접 등록합니다.', 'Draft ready. The guest checks it and posts it themselves.', 'Đã có bản nháp. Khách kiểm tra rồi tự đăng.', '下書きを作成しました。お客様が確認後にご自身で投稿します。', '已產出草稿。客人確認後自行發布。'));
+        return;
+      }
+      if (t.closest('[data-rvwcopy]')) {
+        e.preventDefault();
+        if (plReview.draft) { copyText(plReview.draft); toast(T(S.toastCopied)); }
         return;
       }
       if (t.closest('[data-aropen]')) { e.preventDefault(); closePlaceDrawer(); openAiRead(); return; }
