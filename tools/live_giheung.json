@@ -1,19 +1,19 @@
 {
  "base": "https://kamf.aidodo.kr",
  "shots": [
-  "330-live-1440-region-iksan-ko.png",
-  "331-live-1440-region-giheung-ko.png",
-  "332-live-1440-giheung-search-ko.png",
-  "333-live-1440-giheung-aiscan-ko.png",
-  "334-live-390-region-giheung-ko.png",
-  "335-live-1440-owner-market-ko.png",
-  "336-live-390-owner-market-ko.png",
-  "337-live-1440-owner-market-en.png"
+  "350-live-1440-region-iksan-ko.png",
+  "351-live-1440-region-giheung-ko.png",
+  "352-live-1440-giheung-search-ko.png",
+  "353-live-1440-giheung-aiscan-ko.png",
+  "354-live-390-region-giheung-ko.png",
+  "355-live-1440-owner-market-ko.png",
+  "356-live-390-owner-market-ko.png",
+  "357-live-1440-owner-market-en.png"
  ],
  "views": {
   "1440": {
    "version": [
-    "https://kamf.aidodo.kr/assets/iksan.js?v=20261212bd"
+    "https://kamf.aidodo.kr/assets/iksan.js?v=20261212be"
    ],
    "buttons": [
     "익산시 13,869곳:true",
