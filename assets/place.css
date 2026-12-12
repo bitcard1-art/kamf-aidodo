@@ -558,6 +558,18 @@
 .ik-sel select{border:0;background:transparent;font-family:inherit;font-size:12.4px;font-weight:760;color:var(--teal-ink);outline:none;max-width:170px;}
 .ik-total{margin:0;font-size:11.6px;font-weight:720;color:var(--teal-3);}
 
+/* 지역 전환 (익산시 · 용인시 기흥구) */
+.ik-regions{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;margin:2px 0 2px;}
+.ik-regions-k{font-size:11.6px;font-weight:790;color:var(--muted-2);letter-spacing:.02em;}
+.ik-region-btn{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:#fff;font-family:inherit;font-size:12.6px;font-weight:760;color:var(--teal-ink);cursor:pointer;transition:background .16s,border-color .16s,color .16s;}
+.ik-region-btn .ik-region-c{font-size:11.3px;font-weight:720;color:var(--muted);white-space:nowrap;}
+.ik-region-btn:hover{border-color:var(--teal-3);}
+.ik-region-btn.is-on{background:#0E5B52;border-color:#0E5B52;color:#fff;}
+.ik-region-btn.is-on .ik-region-c{color:rgba(255,255,255,.84);}
+.ik-region-btn:focus-visible{outline:2px solid var(--teal-3);outline-offset:2px;}
+.ik-filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+.ik-dbsum{margin:10px 0 0;font-size:12.4px;font-weight:760;color:var(--teal-ink);}
+
 /* 누구랑 가나요? — 지도 바로 위 */
 .ik-situ-above-map{margin:12px 0 0;padding:8px 10px;border:1px solid var(--line-2);border-radius:13px;background:#FBFDFC;}
 .ik-situ-above-map .df-situ-k{flex:none;}
@@ -656,6 +668,8 @@
 @media (max-width:470px){
   .ik-rate-grid{grid-template-columns:1fr;}
   .ik-tools{gap:6px;}
+  .ik-region-btn{flex:1 1 auto;justify-content:center;}
+  .ik-filters{width:100%;}
   .ik-sel{flex:1 1 auto;justify-content:space-between;}
   .ik-sel select{max-width:100%;}
   .ik-kv > div{grid-template-columns:76px 1fr;}
@@ -676,6 +690,30 @@
 .ow-radius > div{padding:10px 11px;border-radius:11px;background:#F6FBF8;border:1px solid var(--mint-2);min-width:0;}
 .ow-radius b{display:block;font-size:19px;font-weight:820;letter-spacing:-.03em;color:var(--ink);}
 .ow-radius span{display:block;margin-top:2px;font-size:11px;line-height:1.45;color:var(--muted);}
+
+/* 내 주변 상권 · 옆집 분석 (2026-12-12) */
+.ow-card.ow-market{border-color:var(--mint-2);background:linear-gradient(180deg,#F7FBF9,#fff);}
+.ow-market-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0 0;align-items:start;}
+.ow-mkt{padding:11px 12px;border-radius:12px;background:#fff;border:1px solid var(--mint-2);min-width:0;}
+.ow-mkt-k{margin:0 0 8px;font-size:11.6px;font-weight:790;color:var(--teal-ink);letter-spacing:.01em;}
+.ow-mkt-line{margin:0 0 5px;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px;font-size:12px;color:var(--muted);}
+.ow-mkt-line span{font-weight:760;color:var(--muted-2);}
+.ow-mkt-line b{font-size:15px;font-weight:820;color:var(--ink);letter-spacing:-.02em;}
+.ow-mkt-line em{font-style:normal;font-size:11px;color:var(--muted-2);}
+.ow-mkt-row{margin:0 0 5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11.6px;color:var(--muted);}
+.ow-mkt-row span{flex:1 1 100%;font-weight:740;color:var(--muted-2);}
+.ow-mkt-row b{font-size:11.4px;font-weight:780;padding:2px 7px;border-radius:8px;}
+.ow-mkt-row b.on{background:#E7F4EE;color:#0E6B52;}
+.ow-mkt-row b.off{background:#F3F5F4;color:#6B7A76;}
+.ow-mkt-h{margin:14px 0 0;font-size:12.6px;font-weight:790;color:var(--ink);}
+.ow-nei{min-width:440px;}
+.ow-nei tbody td:first-child{color:var(--ink);white-space:normal;}
+.ow-nei tbody td:first-child small{display:block;margin-top:1px;font-size:10.8px;font-weight:600;color:var(--muted-2);}
+.ow-nei tbody td:nth-child(2){font-weight:720;color:var(--ink);white-space:nowrap;}
+@media (max-width:640px){
+  .ow-market-grid{grid-template-columns:1fr;}
+  .ow-nei{min-width:0;}
+}
 .ow-bars{display:flex;flex-direction:column;gap:6px;margin:11px 0 0;}
 .ow-bar{display:grid;grid-template-columns:78px 1fr 52px;align-items:center;gap:8px;font-size:11.4px;font-weight:720;color:#2C3D38;}
 .ow-bar i{display:block;height:7px;border-radius:99px;background:linear-gradient(90deg,#0E5B52,#13A08C);}

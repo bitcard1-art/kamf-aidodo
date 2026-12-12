@@ -740,23 +740,23 @@
   const META = {
     ko: {
       title: 'KAMF · 소상공인 매장 디렉터리 — 전국 상가정보 275만 곳, 실증 매장 2곳 | kamf.aidodo.kr',
-      desc: '익산시 소상공인 상가(상권)정보 13,869곳을 지도에 전수 탑재했습니다(공공데이터 2026-09-30, 대분류 10·소분류 239). 전국 2,753,776곳은 매일 03:30 시·도별로 순차 수집 중이며 전북 97,942곳 적재 완료. 실증 1호 2곳 — 익산 신동 서울식당, 나트랑 옌 스파. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
+      desc: '익산시 13,869곳과 용인시 기흥구 18,498곳, 두 지역 소상공인 상가(상권)정보를 지도에 전수 탑재했습니다(공공데이터 2026-09-30 · 익산 대분류 10·소분류 239 · 기흥구 대분류 10·소분류 241). 전국 2,753,776곳은 매일 03:30 시·도별로 순차 수집 중이며 전북 97,942곳·경기 용인시 기흥구 18,498곳 적재 완료. 실증 1호 2곳 — 익산 신동 서울식당, 나트랑 옌 스파. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
     },
     en: {
       title: 'KAMF · Small-business store directory — 2.75M shops nationwide, 2 pilot stores',
-      desc: 'All 13,869 Iksan shops from the public shop dataset are on the map (as of 30 Sep 2026; 10 major and 239 sub-categories). The nationwide set of 2,753,776 shops is collected province by province daily from 03:30; Jeonbuk (97,942 shops) is loaded. Two pilot stores are published: Seoul Sikdang in Sin-dong, Iksan and Yen Spa Nha Trang. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
+      desc: 'All 13,869 Iksan shops and 18,498 Giheung-gu (Yongin) shops from the public shop dataset are on the map (as of 30 Sep 2026; 10 major and 239 sub-categories for Iksan, 10 and 241 for Giheung-gu). The nationwide set of 2,753,776 shops is collected province by province daily from 03:30; Jeonbuk (97,942) and Giheung-gu, Yongin (18,498) are loaded. Two pilot stores are published: Seoul Sikdang in Sin-dong, Iksan and Yen Spa Nha Trang. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
     },
     vi: {
       title: 'KAMF · Danh bạ cửa hàng hộ kinh doanh — 2,75 triệu cửa hàng toàn quốc, 2 quán thí điểm',
-      desc: 'Toàn bộ 13.869 quán Iksan từ dữ liệu công khai đã ở trên bản đồ (dữ liệu 30/09/2026; 10 nhóm lớn, 239 nhóm nhỏ). Dữ liệu toàn quốc 2.753.776 quán được thu thập từng tỉnh hằng ngày từ 03:30; Jeonbuk (97.942 quán) đã nạp. Hiện công bố 2 quán thí điểm: Seoul Sikdang (Iksan) và Yen Spa Nha Trang. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
+      desc: 'Toàn bộ 13.869 quán Iksan và 18.498 quán Giheung-gu (Yongin) từ dữ liệu công khai đã ở trên bản đồ (dữ liệu 30/09/2026; 10 nhóm lớn, 239 nhóm nhỏ với Iksan và 241 với Giheung-gu). Dữ liệu toàn quốc 2.753.776 quán được thu thập từng tỉnh hằng ngày từ 03:30; Jeonbuk (97.942) và Giheung-gu, Yongin (18.498) đã nạp. Hiện công bố 2 quán thí điểm: Seoul Sikdang (Iksan) và Yen Spa Nha Trang. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
     },
     ja: {
       title: 'KAMF · 小規模事業者の店舗ディレクトリ — 全国275万店の商街情報、実証2店',
-      desc: '益山市の商街情報13,869店を地図に全件載せました（公共データ2026-09-30、大分類10・小分類239）。全国2,753,776店は毎日03:30に市・道ごとに順次収集中で、全北97,942店は取込完了です。公開中の実証1号店は2店 — 益山新洞のソウル食堂、ニャチャンのイエン・スパ。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
+      desc: '益山市の商街情報13,869店と龍仁市器興区18,498店を地図に全件載せました（公共データ2026-09-30。大分類10・小分類は益山239、器興区241）。全国2,753,776店は毎日03:30に市・道ごとに順次収集中で、全北97,942店・京畿道龍仁市器興区18,498店は取込完了です。公開中の実証1号店は2店 — 益山新洞のソウル食堂、ニャチャンのイエン・スパ。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
     },
     zh: {
       title: 'KAMF · 小微商家店家目錄 — 全國 275 萬家商街資訊、2 家實證店家',
-      desc: '益山市商街資訊 13,869 家已全部上地圖（公共資料 2026-09-30；大類 10、細類 239）。全國 2,753,776 家每日 03:30 依市·道收集，全北 97,942 家已載入。目前公開 2 家實證 1 號店：益山新洞首爾食堂、芽莊 Yen Spa。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
+      desc: '益山市商街資訊 13,869 家與龍仁市器興區 18,498 家已全部上地圖（公共資料 2026-09-30；大類 10、細類 239（益山）與 241（器興區））。全國 2,753,776 家每日 03:30 依市·道收集，全北 97,942 家、京畿道龍仁市器興區 18,498 家已載入。目前公開 2 家實證 1 號店：益山新洞首爾食堂、芽莊 Yen Spa。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
     }
   };
 

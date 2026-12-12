@@ -1,0 +1,324 @@
+{
+ "shots": [
+  "302-desktop-1440-owner-market-ko.png",
+  "302-desktop-1440-owner-market-ko-card.png",
+  "303-mobile-390-owner-market-ko.png",
+  "303-mobile-390-owner-market-ko-card.png",
+  "304-desktop-1440-owner-market-en.png",
+  "304-desktop-1440-owner-market-en-card.png",
+  "305-desktop-1440-owner-market-ja.png",
+  "305-desktop-1440-owner-market-ja-card.png",
+  "306-desktop-1440-owner-market-zh.png",
+  "306-desktop-1440-owner-market-zh-card.png",
+  "307-desktop-1440-owner-market-vi.png",
+  "307-desktop-1440-owner-market-vi-card.png"
+ ],
+ "views": {
+  "ko-1440": {
+   "errs": [],
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "market": {
+    "title": "내 주변 상권 · 옆집 분석",
+    "sub": "반경 500m·1km 실제 상가 데이터로 같은 업종과 옆집을 셉니다. 익산시 공공데이터(2026-09-30)를 지금 다시 계산한 값입니다.",
+    "k1": "① 내 가게와 같은 업종",
+    "lines": [
+     "반경 500m 한식 70곳 전체 497곳 중",
+     "반경 1km 한식 274곳 전체 2,221곳 중"
+    ],
+    "k2": "① 내 가게와 같은 업종",
+    "rows2": [
+     "같은 업종 500m 70곳 AI 연동 0 미연동 70",
+     "전체 500m 497곳 AI 연동 1(내 가게) 미연동 496"
+    ],
+    "sitNote": [
+     "혼밥·단체·외국인 응대는 공공데이터에 없는 속성이라, 사장님 연동으로 정보가 확인된 매장만 셀 수 있습니다 — 같은 업종 500m 안 0곳."
+    ],
+    "h3row": "③ 옆집 — 반경 500m 같은 업종 가까운 순 10곳",
+    "neiCount": 10,
+    "neiRows": [
+     "호림돈오리 | 신동 | \t45m\t백반/한정식\t미연동",
+     "야콘본가 | 신동 | \t47m\t백반/한정식\t미연동",
+     "까치골식당 | 신동 | \t108m\t백반/한정식\t미연동",
+     "오복식당 | 신동 | \t112m\t백반/한정식\t미연동",
+     "솜리보쌈 | 신동 | \t123m\t족발/보쌈\t미연동",
+     "석경&신&이랑 | 신동 | \t127m\t백반/한정식\t미연동",
+     "육식사관학교익산 | 신동 | \t127m\t백반/한정식\t미연동",
+     "개성족발 | 신동 | \t136m\t족발/보쌈\t미연동",
+     "밥물관 | 신동 | \t140m\t백반/한정식\t미연동",
+     "임떡 | 신동 | \t140m\t백반/한정식\t미연동"
+    ],
+    "notes": [
+     "공공데이터에 등록된 값만 씁니다. 옆집의 영업시간·메뉴·평점은 사장님 연동 전이라 비어 있고, 없는 값을 지어내지 않습니다."
+    ],
+    "first": true,
+    "order": [
+     "내 주변 상권 · 옆집 분석",
+     "지금 매장 상태",
+     "사람 방문 + AI 비서 조회"
+    ]
+   },
+   "owner_visible": true,
+   "hash": "#owner"
+  },
+  "ko-390": {
+   "errs": [],
+   "overflow": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "offenders": []
+   },
+   "market": {
+    "title": "내 주변 상권 · 옆집 분석",
+    "sub": "반경 500m·1km 실제 상가 데이터로 같은 업종과 옆집을 셉니다. 익산시 공공데이터(2026-09-30)를 지금 다시 계산한 값입니다.",
+    "k1": "① 내 가게와 같은 업종",
+    "lines": [
+     "반경 500m 한식 70곳 전체 497곳 중",
+     "반경 1km 한식 274곳 전체 2,221곳 중"
+    ],
+    "k2": "① 내 가게와 같은 업종",
+    "rows2": [
+     "같은 업종 500m 70곳 AI 연동 0 미연동 70",
+     "전체 500m 497곳 AI 연동 1(내 가게) 미연동 496"
+    ],
+    "sitNote": [
+     "혼밥·단체·외국인 응대는 공공데이터에 없는 속성이라, 사장님 연동으로 정보가 확인된 매장만 셀 수 있습니다 — 같은 업종 500m 안 0곳."
+    ],
+    "h3row": "③ 옆집 — 반경 500m 같은 업종 가까운 순 10곳",
+    "neiCount": 10,
+    "neiRows": [
+     "호림돈오리 | 신동 | \t45m\t백반/한정식\t미연동",
+     "야콘본가 | 신동 | \t47m\t백반/한정식\t미연동",
+     "까치골식당 | 신동 | \t108m\t백반/한정식\t미연동",
+     "오복식당 | 신동 | \t112m\t백반/한정식\t미연동",
+     "솜리보쌈 | 신동 | \t123m\t족발/보쌈\t미연동",
+     "석경&신&이랑 | 신동 | \t127m\t백반/한정식\t미연동",
+     "육식사관학교익산 | 신동 | \t127m\t백반/한정식\t미연동",
+     "개성족발 | 신동 | \t136m\t족발/보쌈\t미연동",
+     "밥물관 | 신동 | \t140m\t백반/한정식\t미연동",
+     "임떡 | 신동 | \t140m\t백반/한정식\t미연동"
+    ],
+    "notes": [
+     "공공데이터에 등록된 값만 씁니다. 옆집의 영업시간·메뉴·평점은 사장님 연동 전이라 비어 있고, 없는 값을 지어내지 않습니다."
+    ],
+    "first": true,
+    "order": [
+     "내 주변 상권 · 옆집 분석",
+     "지금 매장 상태",
+     "사람 방문 + AI 비서 조회"
+    ]
+   },
+   "owner_visible": true,
+   "hash": "#owner"
+  },
+  "en": {
+   "errs": [],
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "market": {
+    "title": "My market and the shop next door",
+    "sub": "Same-category shops and the shops next door, counted from the real shop dataset within 500 m and 1 km — recalculated now from the Iksan public dataset (30 Sep 2026).",
+    "k1": "① Same category as my shop",
+    "lines": [
+     "500 m Korean 70 of 497 shops",
+     "1 km Korean 274 of 2,221 shops"
+    ],
+    "k2": "① Same category as my shop",
+    "rows2": [
+     "Same category, 500 m: 70 AI-linked 0 not linked 70",
+     "All shops, 500 m: 497 AI-linked 1 (my shop) not linked 496"
+    ],
+    "sitNote": [
+     "Eating alone, group size and languages are not in the public dataset, so only stores with owner-linked, confirmed details can be counted — 0 in the same category within 500 m."
+    ],
+    "h3row": "③ Next door — nearest 10 same-category shops within 500 m",
+    "neiCount": 10,
+    "neiRows": [
+     "호림돈오리 | 신동 | \t45m\t백반/한정식\tnot linked",
+     "야콘본가 | 신동 | \t47m\t백반/한정식\tnot linked",
+     "까치골식당 | 신동 | \t108m\t백반/한정식\tnot linked",
+     "오복식당 | 신동 | \t112m\t백반/한정식\tnot linked",
+     "솜리보쌈 | 신동 | \t123m\t족발/보쌈\tnot linked",
+     "석경&신&이랑 | 신동 | \t127m\t백반/한정식\tnot linked",
+     "육식사관학교익산 | 신동 | \t127m\t백반/한정식\tnot linked",
+     "개성족발 | 신동 | \t136m\t족발/보쌈\tnot linked",
+     "밥물관 | 신동 | \t140m\t백반/한정식\tnot linked",
+     "임떡 | 신동 | \t140m\t백반/한정식\tnot linked"
+    ],
+    "notes": [
+     "Only values in the public dataset are used. Hours, menus and ratings for the shops next door stay empty until their owners link, and nothing is invented."
+    ],
+    "first": true,
+    "order": [
+     "My market and the shop next door",
+     "Store status now",
+     "People visits + AI assistant reads"
+    ]
+   },
+   "owner_visible": true,
+   "hash": "#owner"
+  },
+  "ja": {
+   "errs": [],
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "market": {
+    "title": "周辺商圏と隣の店",
+    "sub": "半径500m・1kmの実際の商街データで同業種と隣の店を数えます。益山市の公共データ（2026-09-30）を今すぐ再計算した値です。",
+    "k1": "① 自店と同じ業種",
+    "lines": [
+     "半径500m 韓食 70店 全497店中",
+     "半径1km 韓食 274店 全2,221店中"
+    ],
+    "k2": "① 自店と同じ業種",
+    "rows2": [
+     "同業種500m 70店 AI連携 0 未連携 70",
+     "全店舗500m 497店 AI連携 1（自店） 未連携 496"
+    ],
+    "sitNote": [
+     "一人ごはん・団体・対応言語は公共データにない属性のため、オーナー連携で情報が確認できた店だけを数えられます — 同業種500m内 0店。"
+    ],
+    "h3row": "③ 隣の店 — 半径500mの同業種で近い順 10店",
+    "neiCount": 10,
+    "neiRows": [
+     "호림돈오리 | 신동 | \t45m\t백반/한정식\t未連携",
+     "야콘본가 | 신동 | \t47m\t백반/한정식\t未連携",
+     "까치골식당 | 신동 | \t108m\t백반/한정식\t未連携",
+     "오복식당 | 신동 | \t112m\t백반/한정식\t未連携",
+     "솜리보쌈 | 신동 | \t123m\t족발/보쌈\t未連携",
+     "석경&신&이랑 | 신동 | \t127m\t백반/한정식\t未連携",
+     "육식사관학교익산 | 신동 | \t127m\t백반/한정식\t未連携",
+     "개성족발 | 신동 | \t136m\t족발/보쌈\t未連携",
+     "밥물관 | 신동 | \t140m\t백반/한정식\t未連携",
+     "임떡 | 신동 | \t140m\t백반/한정식\t未連携"
+    ],
+    "notes": [
+     "公共データに登録された値のみを使います。隣の店の営業時間・メニュー・評価はオーナー未連携のため空欄で、ない値は作りません。"
+    ],
+    "first": true,
+    "order": [
+     "周辺商圏と隣の店",
+     "現在の店舗状況",
+     "人の来訪 + AI秘書の参照"
+    ]
+   },
+   "owner_visible": true,
+   "hash": "#owner"
+  },
+  "zh": {
+   "errs": [],
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "market": {
+    "title": "我的周邊商圈與隔壁店家",
+    "sub": "以半徑 500 公尺、1 公里的實際商街資料計算同業別與隔壁店家，為益山市公共資料（2026-09-30）即時重算值。",
+    "k1": "① 與我的店家同業別",
+    "lines": [
+     "半徑 500 公尺 韓式 70 家 全部 497 家中",
+     "半徑 1 公里 韓式 274 家 全部 2,221 家中"
+    ],
+    "k2": "① 與我的店家同業別",
+    "rows2": [
+     "同業別 500 公尺 70 家 AI 已連結 0 未連結 70",
+     "全部 500 公尺 497 家 AI 已連結 1（我的店） 未連結 496"
+    ],
+    "sitNote": [
+     "一個人吃、團體、服務語言不在公共資料中，因此只能計算已由老闆連結並確認資訊的店家 — 同業別 500 公尺內 0 家。"
+    ],
+    "h3row": "③ 隔壁店家 — 半徑 500 公尺內同業別最近 10 家",
+    "neiCount": 10,
+    "neiRows": [
+     "호림돈오리 | 신동 | \t45m\t백반/한정식\t未連結",
+     "야콘본가 | 신동 | \t47m\t백반/한정식\t未連結",
+     "까치골식당 | 신동 | \t108m\t백반/한정식\t未連結",
+     "오복식당 | 신동 | \t112m\t백반/한정식\t未連結",
+     "솜리보쌈 | 신동 | \t123m\t족발/보쌈\t未連結",
+     "석경&신&이랑 | 신동 | \t127m\t백반/한정식\t未連結",
+     "육식사관학교익산 | 신동 | \t127m\t백반/한정식\t未連結",
+     "개성족발 | 신동 | \t136m\t족발/보쌈\t未連結",
+     "밥물관 | 신동 | \t140m\t백반/한정식\t未連結",
+     "임떡 | 신동 | \t140m\t백반/한정식\t未連結"
+    ],
+    "notes": [
+     "只使用公共資料登録的值。隔壁店家的營業時間、菜單、評分在老闆連結前為空白，不會編造。"
+    ],
+    "first": true,
+    "order": [
+     "我的周邊商圈與隔壁店家",
+     "目前店家狀態",
+     "人來訪 + AI 助理讀取"
+    ]
+   },
+   "owner_visible": true,
+   "hash": "#owner"
+  },
+  "vi": {
+   "errs": [],
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "market": {
+    "title": "Khu vực quanh quán và quán bên cạnh",
+    "sub": "Đếm quán cùng ngành và quán bên cạnh từ dữ liệu thật trong 500 m và 1 km — tính lại ngay từ dữ liệu công khai Iksan (30/09/2026).",
+    "k1": "① Cùng ngành với quán tôi",
+    "lines": [
+     "500 m món Hàn 70 quán trong 497 quán",
+     "1 km món Hàn 274 quán trong 2,221 quán"
+    ],
+    "k2": "① Cùng ngành với quán tôi",
+    "rows2": [
+     "Cùng ngành 500 m: 70 đã liên kết 0 chưa liên kết 70",
+     "Tất cả 500 m: 497 đã liên kết 1 (quán tôi) chưa liên kết 496"
+    ],
+    "sitNote": [
+     "Ăn một mình, nhóm, ngôn ngữ phục vụ không có trong dữ liệu công khai, nên chỉ đếm được quán đã liên kết và xác nhận thông tin — 0 quán cùng ngành trong 500 m."
+    ],
+    "h3row": "③ Quán bên cạnh — 10 quán cùng ngành gần nhất trong 500 m",
+    "neiCount": 10,
+    "neiRows": [
+     "호림돈오리 | 신동 | \t45m\t백반/한정식\tchưa liên kết",
+     "야콘본가 | 신동 | \t47m\t백반/한정식\tchưa liên kết",
+     "까치골식당 | 신동 | \t108m\t백반/한정식\tchưa liên kết",
+     "오복식당 | 신동 | \t112m\t백반/한정식\tchưa liên kết",
+     "솜리보쌈 | 신동 | \t123m\t족발/보쌈\tchưa liên kết",
+     "석경&신&이랑 | 신동 | \t127m\t백반/한정식\tchưa liên kết",
+     "육식사관학교익산 | 신동 | \t127m\t백반/한정식\tchưa liên kết",
+     "개성족발 | 신동 | \t136m\t족발/보쌈\tchưa liên kết",
+     "밥물관 | 신동 | \t140m\t백반/한정식\tchưa liên kết",
+     "임떡 | 신동 | \t140m\t백반/한정식\tchưa liên kết"
+    ],
+    "notes": [
+     "Chỉ dùng giá trị có trong dữ liệu công khai. Giờ, thực đơn, điểm của quán bên cạnh để trống tới khi chủ quán liên kết; không bịa giá trị."
+    ],
+    "first": true,
+    "order": [
+     "Khu vực quanh quán và quán bên cạnh",
+     "Trạng thái hiện tại",
+     "Người xem + trợ lý AI đọc"
+    ]
+   },
+   "owner_visible": true,
+   "hash": "#owner"
+  }
+ }
+}

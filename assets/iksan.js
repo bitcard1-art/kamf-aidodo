@@ -1,6 +1,8 @@
 /* ============================================================
-   kamf.aidodo.kr — 익산시 소상공인 전수 데이터 레이어
-   - data/iksan-merchants.json (공공데이터포털 상가(상권)정보 20260930 익산시 전수)
+   kamf.aidodo.kr — 소상공인 전수 데이터 레이어 (지역 전환)
+   - data/iksan-merchants.json       (전북특별자치도 익산시 13,869곳)
+   - data/giheung-merchants.json     (경기도 용인시 기흥구 18,498곳)
+   - 공공데이터포털 상가(상권)정보 20260930 · 지역 선택 시 해당 파일만 지연 로드
    - Leaflet.markercluster 기반 클러스터 · 검색 · 영역 스캔 · 상세 모달
    - 실증 1호 매장(서울식당·옌 스파)과 섞지 않고 "공공데이터 등록"으로 구분
    - 언어 순서: 0 KO, 1 EN, 2 VI, 3 JA, 4 ZH(繁)
@@ -25,6 +27,36 @@
     });
   }
   function nfmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function x_name(v) { return String(v == null ? '' : v).replace(/\s+/g, ''); }
+
+  /* ---------------- 지역 정의 ---------------- */
+  var REGIONS = {
+    iksan: {
+      key: 'iksan',
+      file: 'data/iksan-merchants.json',
+      count: 13869,
+      name: ['익산시', 'Iksan', 'Iksan', '益山市', '益山市'],
+      short: ['익산', 'Iksan', 'Iksan', '益山', '益山'],
+      sido: ['전북특별자치도', 'Jeollabuk-do', 'Jeollabuk-do', '全北特別自治道', '全北特別自治道'],
+      catS: 239, catM: 75
+    },
+    giheung: {
+      key: 'giheung',
+      file: 'data/giheung-merchants.json',
+      count: 18498,
+      name: ['용인시 기흥구', 'Giheung-gu, Yongin', 'Giheung-gu, Yongin', '龍仁市 器興区', '龍仁市 器興區'],
+      short: ['용인 기흥', 'Yongin Giheung', 'Yongin Giheung', '龍仁 器興', '龍仁 器興'],
+      sido: ['경기도', 'Gyeonggi-do', 'Gyeonggi-do', '京畿道', '京畿道'],
+      catS: 241, catM: 75
+    }
+  };
+  var REGION_KEYS = ['iksan', 'giheung'];
+
+  /* KAMF에 실제로 연동된 매장(실증 1호). 공공데이터 행과 이름·도로명주소로 대조해 표시한다. */
+  var LINKED = {
+    iksan: [{ name: '서울식당', road: '동서로33길 76' }],
+    giheung: []
+  };
 
   var CAT_COLOR = {
     '음식': '#D9502A', '소매': '#2E6BE0', '수리·개인': '#7C4FD0', '과학·기술': '#0E8A6B',
@@ -84,38 +116,117 @@
     '店', 'お店', '近く', 'どこ', '店家', '附近', '哪裡'];
 
   var state = {
-    items: null, pending: null, map: null, cluster: null, hits: null,
-    results: [], shown: 20, key: '', cat: '', dong: '', sit: '', bounds: null,
-    mountedHost: null
+    active: 'iksan', cache: {}, pending: {}, loading: '', err: '',
+    items: null, byDong: null, byCatL: null, meta: null, bounds: null,
+    map: null, cluster: null, hits: null,
+    results: [], shown: 20, key: '', cat: '', dong: '', sit: '', zoomedKey: '',
+    mounted: false, mountedHost: null
   };
 
+  /* ---------------- 지역별 문구 ---------------- */
+  function RN(key, i) { return (REGIONS[key] || REGIONS.iksan).name[i]; }
+  function regionLine(key, kind, n) {
+    if (kind === 'total') return [
+      RN(key, 0) + ' 공공데이터 매장 ' + nfmt(n) + '곳 · 실시간 지도 탑재',
+      nfmt(n) + ' stores in ' + RN(key, 1) + ' from the public dataset, live on the map',
+      nfmt(n) + ' quán ' + RN(key, 2) + ' từ dữ liệu công khai, trên bản đồ',
+      RN(key, 3) + 'の公共データ店舗 ' + nfmt(n) + '店 · 地図に反映中',
+      RN(key, 4) + '公共資料店家 ' + nfmt(n) + ' 家 · 即時上圖'
+    ];
+    if (kind === 'head') return [
+      RN(key, 0) + ' 매장 ' + nfmt(n) + '곳',
+      nfmt(n) + ' stores in ' + RN(key, 1),
+      nfmt(n) + ' quán ở ' + RN(key, 2),
+      RN(key, 3) + ' ' + nfmt(n) + '店',
+      RN(key, 4) + ' ' + nfmt(n) + ' 家'
+    ];
+    if (kind === 'section') return [
+      RN(key, 0) + ' 매장',
+      'Stores in ' + RN(key, 1),
+      'Quán ở ' + RN(key, 2),
+      RN(key, 3) + 'の店舗',
+      RN(key, 4) + '店家'
+    ];
+    if (kind === 'empty') return [
+      '조건에 맞는 ' + RN(key, 0) + ' 매장이 없습니다. 검색어나 필터를 줄여 보세요.',
+      'No store in ' + RN(key, 1) + ' matches. Try removing a condition.',
+      'Không có quán ' + RN(key, 2) + ' phù hợp. Hãy bỏ bớt điều kiện.',
+      '条件に合う' + RN(key, 3) + 'の店舗がありません。条件を減らしてください。',
+      '沒有符合的' + RN(key, 4) + '店家，請減少條件。'
+    ];
+    if (kind === 'scanEmpty') return [
+      '현재 지도 영역에 ' + RN(key, 0) + ' 공공데이터 매장이 없습니다. 지도를 ' + RN(key, 0) + ' 쪽으로 옮겨 보세요.',
+      'No ' + RN(key, 1) + ' public-dataset store in this map area. Move the map to ' + RN(key, 1) + '.',
+      'Không có quán ' + RN(key, 2) + ' trong vùng này. Di chuyển bản đồ tới ' + RN(key, 2) + '.',
+      'この範囲に' + RN(key, 3) + 'の公共データ店舗はありません。地図を' + RN(key, 3) + 'へ移動してください。',
+      '此範圍沒有' + RN(key, 4) + '公共資料店家，請將地圖移到' + RN(key, 4) + '。'
+    ];
+    if (kind === 'count') return [
+      nfmt(n) + '곳', nfmt(n) + ' stores', nfmt(n) + ' quán', nfmt(n) + '店', nfmt(n) + ' 家'
+    ];
+    return [''];
+  }
+
+  function countOf(key) {
+    var c = state.cache[key];
+    return c ? c.items.length : (REGIONS[key] ? REGIONS[key].count : 0);
+  }
+
   /* ---------------- data ---------------- */
-  function build(j) {
+  function build(j, key) {
+    var linked = LINKED[key] || [];
     var it = j.items.map(function (r) {
       return {
         id: r[0], name: r[1], catL: r[2], catM: r[3], catS: r[4], dong: r[5], addr: r[6],
         lat: r[7], lng: r[8], flags: r[9], floor: r[10] || '',
+        ai: linked.some(function (l) { return x_name(r[1]) === l.name && String(r[6]).indexOf(l.road) >= 0; }),
         s: [r[1], r[2], r[3], r[4], r[5], r[6]].join(' ').toLowerCase()
       };
     });
-    state.meta = j;
-    state.items = it;
-    state.byDong = {};
-    state.byCatL = {};
+    var byDong = {}, byCatL = {};
+    var minLat = 90, minLng = 180, maxLat = -90, maxLng = -180;
     it.forEach(function (x) {
-      state.byDong[x.dong] = (state.byDong[x.dong] || 0) + 1;
-      state.byCatL[x.catL] = (state.byCatL[x.catL] || 0) + 1;
+      byDong[x.dong] = (byDong[x.dong] || 0) + 1;
+      byCatL[x.catL] = (byCatL[x.catL] || 0) + 1;
+      if (x.lat < minLat) minLat = x.lat;
+      if (x.lat > maxLat) maxLat = x.lat;
+      if (x.lng < minLng) minLng = x.lng;
+      if (x.lng > maxLng) maxLng = x.lng;
     });
+    var bounds = (j.bounds && j.bounds.length === 2) ? j.bounds : (it.length ? [[minLat, minLng], [maxLat, maxLng]] : [[35, 127], [36, 128]]);
+    if (j.count && REGIONS[key]) REGIONS[key].count = j.count;
+    state.cache[key] = { meta: j, items: it, byDong: byDong, byCatL: byCatL, bounds: bounds };
     return it;
   }
-  function load() {
-    if (state.items) return Promise.resolve(state.items);
-    if (state.pending) return state.pending;
-    state.pending = fetch('data/iksan-merchants.json', { cache: 'force-cache' })
+
+  function applyCache(key) {
+    var c = state.cache[key];
+    if (!c) return false;
+    state.items = c.items;
+    state.byDong = c.byDong;
+    state.byCatL = c.byCatL;
+    state.meta = c.meta;
+    state.bounds = c.bounds;
+    return true;
+  }
+
+  function load(key) {
+    var k = key || state.active;
+    if (!REGIONS[k]) return Promise.resolve([]);
+    if (state.cache[k]) return Promise.resolve(state.cache[k].items);
+    if (state.pending[k]) return state.pending[k];
+    state.pending[k] = fetch(REGIONS[k].file, { cache: 'force-cache' })
       .then(function (r) { return r.json(); })
-      .then(build)
-      .catch(function () { state.pending = null; return []; });
-    return state.pending;
+      .then(function (j) {
+        delete state.pending[k];
+        return build(j, k);
+      })
+      .catch(function () {
+        delete state.pending[k];
+        state.err = k;
+        return [];
+      });
+    return state.pending[k];
   }
 
   /* ---------------- matching ---------------- */
@@ -262,7 +373,9 @@
     state.zoomedKey = '';
     if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} state.hits = null; }
     state.hits = L.layerGroup().addTo(map);
-    load().then(function () {
+    var key = state.active;
+    load(key).then(function (items) {
+      if (state.active === key) applyCache(key);
       if (!state.items || !state.items.length) return;
       buildCluster();
       if (state.cluster && !map.hasLayer(state.cluster)) {
@@ -273,27 +386,94 @@
     });
   }
 
-  /* ---------------- tools (업종·행정동 필터) ---------------- */
+  /* ---------------- tools (지역 전환 · 업종·행정동 필터) ---------------- */
   function mountTools() {
     var host = document.getElementById('ikTools');
     if (!host) return;
+    var sec = document.getElementById('ikResultsTitle');
+    if (sec) sec.textContent = TT(regionLine(state.active, 'section', 0));
     var cats = Object.keys(state.byCatL || {}).sort(function (a, b) { return state.byCatL[b] - state.byCatL[a]; });
     var dongs = Object.keys(state.byDong || {}).sort(function (a, b) { return String(a).localeCompare(String(b), 'ko'); });
+    var total;
+    if (state.loading) {
+      total = TT(['불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…']);
+    } else if (state.err && state.err === state.active) {
+      total = TT(['매장 데이터를 불러오지 못했습니다 — 지역 버튼을 다시 눌러 주세요', 'Could not load the store data — press the area button again', 'Không tải được dữ liệu quán — hãy nhấn lại nút khu vực', '店舗データを読み込めませんでした — 地域ボタンをもう一度押してください', '無法載入店家資料 — 請再按一次地區按鈕']);
+    } else {
+      total = TT(regionLine(state.active, 'total', (state.items || []).length));
+    }
     host.innerHTML =
-      '<label class="ik-sel"><span>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</span><select id="ikCat">' +
-        '<option value="">' + TT(['전체 업종', 'All categories', 'Tất cả ngành', '全業種', '全部業別']) + '</option>' +
-        cats.map(function (c) {
-          return '<option value="' + esc(c) + '"' + (state.cat === c ? ' selected' : '') + '>' + esc(c) + ' (' + nfmt(state.byCatL[c]) + ')</option>';
-        }).join('') + '</select></label>' +
-      '<label class="ik-sel"><span>' + TT(['행정동', 'Neighbourhood', 'Phường', '行政洞', '行政區']) + '</span><select id="ikDong">' +
-        '<option value="">' + TT(['전체 동', 'All areas', 'Tất cả phường', '全地域', '全部區域']) + '</option>' +
-        dongs.map(function (d) {
-          return '<option value="' + esc(d) + '"' + (state.dong === d ? ' selected' : '') + '>' + esc(d) + ' (' + nfmt(state.byDong[d]) + ')</option>';
-        }).join('') + '</select></label>' +
-      '<p class="ik-total">' + TT(['익산시 공공데이터 매장 ' + nfmt(state.items.length) + '곳 · 실시간 지도 탑재', nfmt(state.items.length) + ' Iksan stores from the public dataset, live on the map', nfmt(state.items.length) + ' quán Iksan từ dữ liệu công khai, trên bản đồ', '益山市の公共データ店舗 ' + nfmt(state.items.length) + '店 · 地図に反映中', '益山市公共資料店家 ' + nfmt(state.items.length) + ' 家 · 即時上圖']) + '</p>';
+      '<div class="ik-regions" role="group" aria-label="' + TT(['지역 선택', 'Choose area', 'Chọn khu vực', '地域選択', '選擇地區']) + '">' +
+        '<span class="ik-regions-k">' + TT(['지역', 'Area', 'Khu vực', '地域', '地區']) + '</span>' +
+        REGION_KEYS.map(function (k) {
+          var on = k === state.active;
+          return '<button type="button" class="ik-region-btn' + (on ? ' is-on' : '') + '" data-ikregion="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+            '<span class="ik-region-n">' + esc(TT(REGIONS[k].name)) + '</span>' +
+            '<span class="ik-region-c">' + esc(TT(regionLine(k, 'count', countOf(k)))) + '</span></button>';
+        }).join('') +
+      '</div>' +
+      '<div class="ik-filters">' +
+        '<label class="ik-sel"><span>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</span><select id="ikCat">' +
+          '<option value="">' + TT(['전체 업종', 'All categories', 'Tất cả ngành', '全業種', '全部業別']) + '</option>' +
+          cats.map(function (c) {
+            return '<option value="' + esc(c) + '"' + (state.cat === c ? ' selected' : '') + '>' + esc(c) + ' (' + nfmt(state.byCatL[c]) + ')</option>';
+          }).join('') + '</select></label>' +
+        '<label class="ik-sel"><span>' + TT(['행정동', 'Neighbourhood', 'Phường', '行政洞', '行政區']) + '</span><select id="ikDong">' +
+          '<option value="">' + TT(['전체 동', 'All areas', 'Tất cả phường', '全地域', '全部區域']) + '</option>' +
+          dongs.map(function (d) {
+            return '<option value="' + esc(d) + '"' + (state.dong === d ? ' selected' : '') + '>' + esc(d) + ' (' + nfmt(state.byDong[d]) + ')</option>';
+          }).join('') + '</select></label>' +
+      '</div>' +
+      '<p class="ik-total">' + total + '</p>';
     var selC = document.getElementById('ikCat'), selD = document.getElementById('ikDong');
     if (selC) selC.addEventListener('change', function () { state.cat = selC.value; state.shown = 20; paint(); });
     if (selD) selD.addEventListener('change', function () { state.dong = selD.value; state.shown = 20; paint(); });
+  }
+
+  /* ---------------- 지역 전환 ---------------- */
+  function applyRegion(key) {
+    if (!applyCache(key)) return;
+    if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} }
+    if (state.cluster) {
+      try { if (state.map && state.map.hasLayer(state.cluster)) state.map.removeLayer(state.cluster); } catch (e) {}
+      try { state.cluster.clearLayers(); } catch (e) {}
+      state.cluster = null;
+    }
+    if (state.map) {
+      buildCluster();
+      try { state.cluster.addTo(state.map); } catch (e) {}
+    }
+    mountTools();
+    paint();
+    if (state.map && !((state.key || state.cat) && state.results.length)) {
+      try { state.map.flyToBounds(L.latLngBounds(state.bounds).pad(0.06), { duration: .7 }); } catch (e) {}
+      setTimeout(function () { try { state.map.invalidateSize(); } catch (e) {} }, 260);
+    }
+  }
+
+  function setRegion(key) {
+    if (!REGIONS[key]) return Promise.resolve([]);
+    state.active = key;
+    state.err = '';
+    state.loading = '';
+    state.dong = '';
+    state.shown = 20;
+    state.zoomedKey = '';
+    if (state.cache[key]) {
+      if (state.cat && !state.cache[key].byCatL[state.cat]) state.cat = '';
+      applyRegion(key);
+      return Promise.resolve(state.cache[key].items);
+    }
+    state.loading = key;
+    mountTools();
+    return load(key).then(function (items) {
+      if (state.active !== key) return items;
+      state.loading = '';
+      if (!items || !items.length) { mountTools(); return items; }
+      if (state.cat && !state.cache[key].byCatL[state.cat]) state.cat = '';
+      applyRegion(key);
+      return items;
+    });
   }
 
   /* ---------------- results ---------------- */
@@ -327,7 +507,7 @@
 
   function headText(res) {
     var n = res.list.length;
-    var txt = TT(['익산시 매장 ' + nfmt(n) + '곳', nfmt(n) + ' stores in Iksan', nfmt(n) + ' quán ở Iksan', '益山市 ' + nfmt(n) + '店', '益山市 ' + nfmt(n) + ' 家']);
+    var txt = TT(regionLine(state.active, 'head', n));
     if (state.cat) txt += ' · ' + state.cat;
     if (state.dong) txt += ' · ' + state.dong;
     if (state.sit) txt += ' · ' + sitLabel(state.sit);
@@ -360,7 +540,7 @@
         var bits = [];
         if (res.unknown.length) bits.push(TT(['공공데이터에 없는 조건: ', 'Conditions not in the public data: ', 'Điều kiện không có trong dữ liệu: ', '公共データにない条件: ', '公共資料中沒有的條件：']) + res.unknown.join(', '));
         if (state.sit) bits.push(TT(['‘누구랑 가나요?’ 조건은 공공데이터에 없습니다 — 사장님 연동 뒤 확인됩니다.', 'The “who are you going with” attributes are not in the public data — they appear after the owner links the store.', 'Thuộc tính “đi cùng ai” không có trong dữ liệu công khai — sẽ có sau khi chủ quán liên kết.', '「誰と行くか」の属性は公共データにありません — オーナー連携後に表示されます。', '「和誰去」屬性不在公共資料中 — 老闆連結後才會顯示。']));
-        if (!res.list.length) bits.push(TT(['조건에 맞는 익산시 매장이 없습니다. 검색어나 필터를 줄여 보세요.', 'No Iksan store matches. Try removing a condition.', 'Không có quán Iksan phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う益山市の店舗がありません。条件を減らしてください。', '沒有符合的益山市店家，請減少條件。']));
+        if (!res.list.length) bits.push(TT(regionLine(state.active, 'empty', 0)));
         note.hidden = !bits.length;
         note.innerHTML = bits.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('');
       }
@@ -403,11 +583,11 @@
     if (box) {
       box.hidden = false;
       box.innerHTML = inb.length
-        ? '<div class="ik-scan-h">' + TT(['이 지도 안 공공데이터 매장 ' + nfmt(inb.length) + '곳', nfmt(inb.length) + ' public-dataset stores in this map', nfmt(inb.length) + ' quán dữ liệu công khai trong bản đồ', 'この地図内の公共データ店舗 ' + nfmt(inb.length) + '店', '此地圖內公共資料店家 ' + nfmt(inb.length) + ' 家']) + '</div>' +
+        ? '<div class="ik-scan-h">' + TT(['이 지도 안 공공데이터 매장 ' + nfmt(inb.length) + '곳 · ' + RN(state.active, 0), nfmt(inb.length) + ' public-dataset stores in this map · ' + RN(state.active, 1), nfmt(inb.length) + ' quán dữ liệu công khai trong bản đồ · ' + RN(state.active, 2), 'この地図内の公共データ店舗 ' + nfmt(inb.length) + '店 · ' + RN(state.active, 3), '此地圖內公共資料店家 ' + nfmt(inb.length) + ' 家 · ' + RN(state.active, 4)]) + '</div>' +
           '<p class="ik-scan-l">' + catTop.map(function (c) { return esc(c) + ' ' + nfmt(byCat[c]); }).join(' · ') + '</p>' +
           '<p class="ik-scan-l">' + TT(['동네', 'Areas', 'Phường', '地域', '區域']) + ': ' + dongTop.map(function (d) { return esc(d) + ' ' + nfmt(byDong[d]); }).join(' · ') + '</p>' +
           '<p class="ik-scan-n">' + TT(['공공데이터 기준입니다. 영업시간·메뉴는 사장님 연동 전이라 표시하지 않습니다.', 'Based on the public dataset. Hours and menus are not shown before the owner links the store.', 'Theo dữ liệu công khai. Giờ và thực đơn chưa hiển thị trước khi chủ quán liên kết.', '公共データ基準です。営業時間・メニューはオーナー連携前のため表示しません。', '依公共資料。營業時間與菜單在老闆連結前不顯示。']) + '</p>'
-        : '<span>' + TT(['현재 지도 영역에 익산시 공공데이터 매장이 없습니다. 지도를 익산시로 옮겨 보세요.', 'No Iksan public-dataset store in this map area. Move the map to Iksan.', 'Không có quán Iksan trong vùng này. Di chuyển bản đồ tới Iksan.', 'この範囲に益山市の公共データ店舗はありません。地図を益山市へ移動してください。', '此範圍沒有益山市公共資料店家，請將地圖移到益山市。']) + '</span>';
+        : '<span>' + TT(regionLine(state.active, 'scanEmpty', 0)) + '</span>';
     }
     return { count: inb.length, byCat: byCat, byDong: byDong };
   }
@@ -499,32 +679,60 @@
   }
 
   /* ---------------- owner analytics ---------------- */
-  function ownerStats(lat, lng, catM) {
-    if (!state.items) return null;
+  function ownerStats(lat, lng, catM, regionKey) {
+    var c = state.cache[regionKey || 'iksan'] || state.cache[state.active];
+    if (!c) return null;
+    var items = c.items;
     var R = 6371000;
-    function dist(a, b, c, d) {
-      var φ1 = a * Math.PI / 180, φ2 = c * Math.PI / 180, dφ = (c - a) * Math.PI / 180, dλ = (d - b) * Math.PI / 180;
+    function dist(a, b, c2, d) {
+      var φ1 = a * Math.PI / 180, φ2 = c2 * Math.PI / 180, dφ = (c2 - a) * Math.PI / 180, dλ = (d - b) * Math.PI / 180;
       var x = Math.sin(dφ / 2) * Math.sin(dφ / 2) + Math.cos(φ1) * Math.cos(φ2) * Math.sin(dλ / 2) * Math.sin(dλ / 2);
       return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
     }
-    var out = { r500: 0, r1000: 0, same500: 0, same1000: 0, sameCat: 0, dong: '신동', dongCats: {}, dongTotal: 0 };
-    state.items.forEach(function (it) {
+    var out = {
+      r500: 0, r1000: 0, same500: 0, same1000: 0, sameCat: 0, dong: '신동', dongCats: {}, dongTotal: 0,
+      region: regionKey || 'iksan', catM: catM, total: items.length,
+      aiAll500: 0, aiSame500: 0, aiAll1000: 0, aiSame1000: 0,
+      own: null, nearest: [], neiDongs: {}
+    };
+    var near500same = [];
+    items.forEach(function (it) {
       var d = dist(lat, lng, it.lat, it.lng);
-      if (d <= 500) { out.r500++; if (it.catM === catM) out.same500++; }
-      if (d <= 1000) { out.r1000++; if (it.catM === catM) out.same1000++; }
-      if (it.catM === catM) out.sameCat++;
+      var same = it.catM === catM;
+      if (d <= 500) {
+        out.r500++;
+        if (same) out.same500++;
+        if (it.ai) { out.aiAll500++; if (same) out.aiSame500++; }
+        if (same) near500same.push({ it: it, d: d });
+      }
+      if (d <= 1000) {
+        out.r1000++;
+        if (same) out.same1000++;
+        if (it.ai) { out.aiAll1000++; if (same) out.aiSame1000++; }
+      }
+      if (it.ai && d <= 60 && !out.own) out.own = { name: it.name, addr: it.addr, catM: it.catM, catS: it.catS, dong: it.dong, id: it.id };
+      if (same) out.sameCat++;
     });
-    var near = state.items.filter(function (it) { return dist(lat, lng, it.lat, it.lng) <= 400; });
+    /* 옆집: 반경 500m 안 같은 업종(중분류)을 거리순으로 10곳 */
+    near500same.sort(function (a, b) { return a.d - b.d; });
+    out.nearest = near500same.slice(0, 10).map(function (n) {
+      return {
+        id: n.it.id, name: n.it.name, dist: Math.round(n.d), catS: n.it.catS, catM: n.it.catM,
+        dong: n.it.dong, addr: n.it.addr, ai: !!n.it.ai, floor: n.it.floor || ''
+      };
+    });
+    var near = items.filter(function (it) { return dist(lat, lng, it.lat, it.lng) <= 400; });
     if (near.length) {
       var dc = {};
       near.forEach(function (it) { dc[it.dong] = (dc[it.dong] || 0) + 1; });
       out.dong = Object.keys(dc).sort(function (a, b) { return dc[b] - dc[a]; })[0];
     }
-    state.items.forEach(function (it) {
+    items.forEach(function (it) {
       if (it.dong !== out.dong) return;
       out.dongTotal++;
       out.dongCats[it.catL] = (out.dongCats[it.catL] || 0) + 1;
     });
+    out.nearest.forEach(function (n) { out.neiDongs[n.dong] = (out.neiDongs[n.dong] || 0) + 1; });
     out.radius400 = near.length;
     return out;
   }
@@ -533,6 +741,8 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) return;
+    var rb = t.closest('[data-ikregion]');
+    if (rb) { setRegion(rb.getAttribute('data-ikregion')); return; }
     var o = t.closest('[data-ikopen]');
     if (o) { openDetail(o.getAttribute('data-ikopen')); return; }
     var c = t.closest('[data-ikclaim]') || t.closest('[data-ikconsent]');
@@ -567,9 +777,13 @@
   window.KAMF_IKSAN = {
     load: load,
     attach: attach,
+    setRegion: setRegion,
+    region: function () { return state.active; },
+    regionKeys: function () { return REGION_KEYS.slice(); },
+    countOf: countOf,
     run: function (q, cat, dong, sit) {
       state.key = q || '';
-      if (typeof cat === 'string' && cat) state.cat = state.byCatL && state.byCatL[cat] ? cat : state.cat;
+      if (typeof cat === 'string' && cat && state.byCatL && state.byCatL[cat]) state.cat = cat;
       state.sit = sit || '';
       paint();
     },
@@ -595,6 +809,7 @@
     openDetail: openDetail,
     ratingBlock: ratingBlock,
     ownerStats: ownerStats,
+    linkInfo: function (regionKey) { return (LINKED[regionKey || state.active] || []).length; },
     count: function () { return state.items ? state.items.length : 0; },
     ready: function () { return !!(state.items && state.items.length); }
   };

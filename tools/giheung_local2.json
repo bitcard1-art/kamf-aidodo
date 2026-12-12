@@ -1,0 +1,107 @@
+{
+ "shots": [
+  "287-desktop-1440-region-giheung-en.png",
+  "288-desktop-1440-region-giheung-ja.png",
+  "289-desktop-1440-giheung-ai-note-ko.png",
+  "290-desktop-1440-giheung-pin-popup-ko.png"
+ ],
+ "iksan_search": {
+  "count": "익산시 매장 1,106곳",
+  "cards": 20
+ },
+ "lang_en": {
+  "iksan": {
+   "buttons": [
+    "Iksan 13,869 stores:true",
+    "Giheung-gu, Yongin 18,498 stores:false"
+   ],
+   "section": "Stores in Iksan",
+   "total": "13,869 stores in Iksan from the public dataset, live on the map",
+   "count": "13,869 stores in Iksan"
+  },
+  "giheung": {
+   "buttons": [
+    "Iksan 13,869 stores:false",
+    "Giheung-gu, Yongin 18,498 stores:true"
+   ],
+   "section": "Stores in Giheung-gu, Yongin",
+   "total": "18,498 stores in Giheung-gu, Yongin from the public dataset, live on the map",
+   "count": "18,498 stores in Giheung-gu, Yongin"
+  },
+  "errs": []
+ },
+ "lang_ja": {
+  "iksan": {
+   "buttons": [
+    "益山市 13,869店:true",
+    "龍仁市 器興区 18,498店:false"
+   ],
+   "section": "益山市の店舗",
+   "total": "益山市の公共データ店舗 13,869店 · 地図に反映中",
+   "count": "益山市 13,869店"
+  },
+  "giheung": {
+   "buttons": [
+    "益山市 13,869店:false",
+    "龍仁市 器興区 18,498店:true"
+   ],
+   "section": "龍仁市 器興区の店舗",
+   "total": "龍仁市 器興区の公共データ店舗 18,498店 · 地図に反映中",
+   "count": "龍仁市 器興区 18,498店"
+  },
+  "errs": []
+ },
+ "lang_zh": {
+  "iksan": {
+   "buttons": [
+    "益山市 13,869 家:true",
+    "龍仁市 器興區 18,498 家:false"
+   ],
+   "section": "益山市店家",
+   "total": "益山市公共資料店家 13,869 家 · 即時上圖",
+   "count": "益山市 13,869 家"
+  },
+  "giheung": {
+   "buttons": [
+    "益山市 13,869 家:false",
+    "龍仁市 器興區 18,498 家:true"
+   ],
+   "section": "龍仁市 器興區店家",
+   "total": "龍仁市 器興區公共資料店家 18,498 家 · 即時上圖",
+   "count": "龍仁市 器興區 18,498 家"
+  },
+  "errs": []
+ },
+ "lang_vi": {
+  "iksan": {
+   "buttons": [
+    "Iksan 13,869 quán:true",
+    "Giheung-gu, Yongin 18,498 quán:false"
+   ],
+   "section": "Quán ở Iksan",
+   "total": "13,869 quán Iksan từ dữ liệu công khai, trên bản đồ",
+   "count": "13,869 quán ở Iksan"
+  },
+  "giheung": {
+   "buttons": [
+    "Iksan 13,869 quán:false",
+    "Giheung-gu, Yongin 18,498 quán:true"
+   ],
+   "section": "Quán ở Giheung-gu, Yongin",
+   "total": "18,498 quán Giheung-gu, Yongin từ dữ liệu công khai, trên bản đồ",
+   "count": "18,498 quán ở Giheung-gu, Yongin"
+  },
+  "errs": []
+ },
+ "ai_search": {
+  "note": "TÓM TẮT MỘT DÒNG CỦA AI |  | “지금 영업 중인 미용실” — 2 quán phù hợp: Nhà hàng Seoul · Đang mở · đến 22:00 / Yen Spa Nha Trang · Đang mở · đến 22:00 · thêm 984 quán trong dữ liệu công khai |  | Câu bạn nhập không gửi cho AI bên ngoài; được đối chiếu ngay tại đây với thông tin quán đã xác nhận (giờ, thực đơn, nhóm, khu vực).",
+  "count": "984 quán ở Giheung-gu, Yongin",
+  "cards": 20
+ },
+ "pin_popup": {
+  "pins": 300,
+  "clicked": true,
+  "text": "Nhà hàng Seoul | Hàn Quốc · thịt nướng · Sin-dong, Iksan |  | Có thể ngay · nhóm 8 người · AI 5 ngôn ngữ |  | 76 Dongseo-ro 33-gil, Iksan, Jeollabuk-do (Sin-dong 811-1) |  | Mở trang quán →"
+ },
+ "console_errors": []
+}
