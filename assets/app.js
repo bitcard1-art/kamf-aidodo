@@ -3060,7 +3060,7 @@
           '<article class="df-stat is-on"><p class="df-stat-n">2,753,778' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 시·군·구 지도 탑재 완료', 'Every district live on the map', 'Toàn bộ quận/huyện trên bản đồ', '全国の市区郡を地図に搭載完了', '全國市郡區已全數上圖') + '</p><p class="df-stat-d">' + L5('시·군·구 256개 전수 · 대분류 10 · 소분류 247', '256 districts · 10 major · 247 sub-categories', '256 quận/huyện · 10 nhóm lớn · 247 nhóm nhỏ', '市区郡256 · 大分類10 · 小分類247', '市郡區 256 · 大類 10 · 細類 247') + '</p></article>' +
         '</div>' +
         '<p class="ik-dbsum">' + L5('전국 2,753,778곳 · 시·군·구 256개 실시간 지도 탑재', '2,753,778 stores · all 256 districts live on the map', '2.753.778 quán · 256 quận/huyện trên bản đồ', '全国2,753,778店 · 市区郡256を地図に反映中', '全國 2,753,778 家 · 市郡區 256 即時上圖') + '</p>' +
-        '<p class="df-note">' + L5('익산시·용인시 기흥구 공공데이터 매장은 실증 1호 매장과 섞지 않고 “공공데이터 등록”으로 표시합니다. 영업시간·메뉴·전화는 사장님 연동 전이라 “미등록”이며, 확인되지 않은 값을 AI가 지어내지 않습니다.', 'Iksan and Giheung-gu, Yongin public-dataset stores are marked “public dataset” and never mixed with the pilot stores. Hours, menu and phone stay “not registered” until the owner links the store; the AI never invents an unconfirmed value.', 'Quán từ dữ liệu công khai (Iksan, Giheung-gu, Yongin) được ghi “dữ liệu công khai”, không trộn với quán thí điểm. Giờ, thực đơn, điện thoại là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận.', '益山市・龍仁市器興区の公共データ店舗は実証1号店と混ぜず「公共データ登録」と表示します。営業時間・メニュー・電話はオーナー未連携のため「未登録」で、確認できていない値をAIが作ることはありません。', '益山市、龍仁市器興區公共資料店家標示為「公共資料登録」，不與實證 1 號店混在一起。營業時間、菜單、電話在老闆連結前為「未登録」，AI 不會編造未確認的值。') + '</p>' +
+        '<p class="df-note">' + L5('전국 256개 시·군·구 공공데이터 매장은 실증 1호 매장과 섞지 않고 “공공데이터 등록”으로 표시합니다. 영업시간·메뉴·전화는 사장님 연동 전이라 “미등록”이며, 확인되지 않은 값을 AI가 지어내지 않습니다.', 'Public-dataset stores in all 256 districts are marked “public dataset” and never mixed with the pilot store. Hours, menu and phone stay “not registered” until the owner links the store; the AI never invents an unconfirmed value.', 'Quán từ dữ liệu công khai ở 256 quận/huyện được ghi “dữ liệu công khai”, không trộn với quán thí điểm. Giờ, thực đơn, điện thoại là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận.', '全国256市区郡の公共データ店舗は実証1号店と混ぜず「公共データ登録」と表示します。営業時間・メニュー・電話はオーナー未連携のため「未登録」で、確認できていない値をAIが作ることはありません。', '全國 256 個市郡區的公共資料店家標示為「公共資料登録」，不與實證 1 號店混在一起。營業時間、菜單、電話在老闆連結前為「未登録」，AI 不會編造未確認的值。') + '</p>' +
       '</section>' +
 
       '<section class="df-b2b">' +
@@ -3198,8 +3198,69 @@
       : st.label + ' · ' + T(b.area);
   }
 
+  /* ---------- 검색어 안의 지역명 자동 인식 ----------
+     "강남구 맛집", "부산 해운대구 카페", "제주시 약국" 처럼 시·도/시·군·구 이름이
+     들어오면 전국 manifest 와 대조해 그 지역 JSON 을 먼저 올리고,
+     지역명을 뺀 나머지 의도로 그 지역 매장만 검색한다. */
+  let dfRegionPending = '';
+  let dfRegionTried = '';
+  let dfNationWaiting = false;
+
+  function dfDetect() {
+    const I = window.KAMF_IKSAN;
+    if (!I || !I.detectRegion) return null;
+    try { return I.detectRegion(dirQuery); } catch (e) { return null; }
+  }
+  function dfEffQuery() {
+    const d = dfDetect();
+    return (d && d.code) ? (d.rest || '') : dirQuery;
+  }
+  function dfRegionLoadingNote(d) {
+    const box = document.querySelector('#dfAiNote');
+    if (!box) return;
+    box.hidden = false;
+    box.innerHTML = '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('지역을 바꾸는 중', 'Switching district', 'Đang đổi khu vực', '地域を切り替え中', '切換地區中') + '</b></div>' +
+      '<p class="df-ai-body">' + L5('“' + dirQuery + '”에서 지역명 ' + d.sido + ' ' + d.name + '을(를) 찾았습니다. 이 지역 매장을 불러오는 중…', 'Found ' + d.sido + ' ' + d.name + ' in “' + dirQuery + '”. Loading this district’s stores…', 'Đã thấy ' + d.sido + ' ' + d.name + ' trong “' + dirQuery + '”. Đang tải quán của khu vực này…', '「' + dirQuery + '」から ' + d.sido + ' ' + d.name + ' を見つけました。この地域の店舗を読み込み中…', '在「' + dirQuery + '」中找到 ' + d.sido + ' ' + d.name + '，正在載入此地區店家…') + '</p>';
+  }
+  function dfRegionGuard(animate) {
+    const I = window.KAMF_IKSAN;
+    if (!I || !I.detectRegion) return true;
+    if (!I.nation || !I.nation()) {
+      /* 지역 목록(manifest)을 아직 못 읽었으면 읽고 나서 같은 검색을 한 번 더 돈다. */
+      if (!dfNationWaiting && I.ensureNation) {
+        dfNationWaiting = true;
+        try {
+          I.ensureNation().then(function () { dfNationWaiting = false; dfRunSearch(animate); },
+            function () { dfNationWaiting = false; });
+        } catch (e) { dfNationWaiting = false; }
+      }
+      return true;
+    }
+    const d = dfDetect();
+    if (!d || !d.code) return true;
+    if (I.region() === d.code) return true;
+    if (dfRegionPending === d.code) return false;
+    const key = d.code + '|' + dirQuery;
+    if (dfRegionTried === key) return true;  /* 이미 시도했으면 같은 자리에서 멈춘다(무한 반복 방지) */
+    dfRegionTried = key;
+    dfRegionPending = d.code;
+    dfRegionLoadingNote(d);
+    Promise.resolve(I.setRegion(d.code)).then(function () {
+      dfRegionPending = '';
+      if (I.region() === d.code) dfRegionTried = '';
+      dfRunSearch(animate);
+    }, function () {
+      dfRegionPending = '';
+      dfRunSearch(animate);
+    });
+    return false;
+  }
+
   function dfRunSearch(animate) {
-    const intent = dfIntent(dirQuery);
+    /* 검색어에 지역명(강남구·해운대구·제주시…)이 있으면 그 지역으로 넘어간 뒤 다시 돈다. */
+    if (!dfRegionGuard(animate)) return;
+    const eff = dfEffQuery();
+    const intent = dfIntent(eff);
     const all = DIR_ORDER.map(function (k) { return { key: k, m: dfMatch(k, intent) }; });
     if (dirSit) {
       all.forEach(function (r) {
@@ -3221,7 +3282,9 @@
       b.classList.toggle('is-on', !!on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(dirQuery, dirSit) : 0;
+    const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(eff, dirSit) : 0;
+    /* 실증 매장(서울식당)은 익산시에서만 보인다. 다른 지역에서는 목록·검색·AI 요약 어디에도 올리지 않는다. */
+    const pilotHere = !!(window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere());
     /* 실증(사장님 연동) 매장 카드 — 검색 중에는 '실제로 일치하는 실증 매장'만 남긴다.
        일치가 없으면 카드 영역을 비우고, 결과는 아래 「공공데이터 매장」에서 보여 준다. */
     const grid = document.querySelector('#dirGrid');
@@ -3229,7 +3292,7 @@
       const hits = matched.filter(function (r) { return r.m.ok; });
       /* 검색어가 있을 때만, 실제로 일치하는 실증 매장 카드를 보여 준다.
          (기본 화면·칩만 눌렀을 때 특정 매장을 상단에 고정하지 않는다) */
-      const showPilot = !!(intent.text && hits.length);
+      const showPilot = !!(intent.text && hits.length && pilotHere);
       const list = showPilot ? hits : [];
       grid.hidden = !showPilot;
       const head = document.getElementById('dirPilotHead');
@@ -3242,23 +3305,26 @@
         card.classList.toggle('is-match', active);
       });
     }
+    /* 실증 매장은 이 지역에 있을 때만 목록·핀·AI 요약에 들어간다. */
+    const pilotHits = pilotHere ? matched : [];
+    const pilotKeys = pilotHere ? matchedKeys : [];
     const cnt = document.querySelector('#dirCount');
     if (cnt) cnt.textContent = active
-      ? (matched.length
-        ? L5('조건 일치 실증 매장 ' + matched.length + '곳', matched.length + ' pilot store(s) match', matched.length + ' quán thí điểm phù hợp', '条件一致の実証店 ' + matched.length + '店', '符合的實證店家 ' + matched.length + ' 家')
+      ? (pilotHits.length
+        ? L5('조건 일치 실증 매장 ' + pilotHits.length + '곳', pilotHits.length + ' pilot store(s) match', pilotHits.length + ' quán thí điểm phù hợp', '条件一致の実証店 ' + pilotHits.length + '店', '符合的實證店家 ' + pilotHits.length + ' 家')
         : L5('조건 일치 실증 매장 없음 · 공공데이터 매장에서 확인', 'No pilot match · see the public-dataset stores', 'Không có quán thí điểm phù hợp · xem quán dữ liệu công khai', '条件一致の実証店なし · 公共データ店舗で確認', '無符合的實證店家 · 請看公共資料店家'))
       : dirCountText(DIR_ORDER.length, DIR_ORDER.length);
     const empty = document.querySelector('#dirEmpty');
-    if (empty) empty.hidden = !(active && !matched.length && !ikCount);
-    dfAiNote(intent, matched, all, active, ikCount);
-    if (dfScanned) dfScanArea(true, matchedKeys);
-    else dfUpdatePins(active ? matchedKeys : []);
-    try { window.KAMF_IKSAN && window.KAMF_IKSAN.run(dirQuery, dirChip, '', dirSit); } catch (e) {}
+    if (empty) empty.hidden = !(active && !pilotHits.length && !ikCount);
+    dfAiNote(intent, pilotHits, all, active, ikCount, eff, pilotHere);
+    if (dfScanned) dfScanArea(true, pilotKeys);
+    else dfUpdatePins(active ? pilotKeys : []);
+    try { window.KAMF_IKSAN && window.KAMF_IKSAN.run(eff, dirChip, '', dirSit); } catch (e) {}
     if (animate && dfMap) {
-      if (matchedKeys.length === 1) dfMapFocus(matchedKeys[0], true);
-      else if (matchedKeys.length > 1) {
+      if (pilotKeys.length === 1) dfMapFocus(pilotKeys[0], true);
+      else if (pilotKeys.length > 1) {
         dfProgramMove = true;
-        try { dfMap.flyToBounds(L.latLngBounds(matchedKeys.map(function (k) { return [PLACE_DATA[k].lat, PLACE_DATA[k].lng]; })).pad(0.5), { duration: 0.6 }); } catch (e) {}
+        try { dfMap.flyToBounds(L.latLngBounds(pilotKeys.map(function (k) { return [PLACE_DATA[k].lat, PLACE_DATA[k].lng]; })).pad(0.5), { duration: 0.6 }); } catch (e) {}
         setTimeout(function () { dfProgramMove = false; }, 800);
       }
     }
@@ -3432,7 +3498,11 @@
     const fb = document.getElementById('dfMapFallback');
     if (wrap) wrap.classList.add('is-down');
     if (fb) fb.hidden = false;
-    if (dfMap) { try { dfMap.remove(); } catch (e) {} dfMap = null; }
+    if (dfMap) {
+      try { window.KAMF_IKSAN && window.KAMF_IKSAN.detach && window.KAMF_IKSAN.detach(dfMap); } catch (e) {}
+      try { dfMap.remove(); } catch (e) {}
+      dfMap = null;
+    }
   }
   function dfMapFailHide() {
     const wrap = document.getElementById('dfMapWrap');
@@ -3443,7 +3513,11 @@
   function dfInitMap() {
     const host = document.getElementById('dfMap');
     if (!host) return;
-    if (dfMap) { try { dfMap.remove(); } catch (e) {} dfMap = null; }
+    if (dfMap) {
+      try { window.KAMF_IKSAN && window.KAMF_IKSAN.detach && window.KAMF_IKSAN.detach(dfMap); } catch (e) {}
+      try { dfMap.remove(); } catch (e) {}
+      dfMap = null;
+    }
     dfMarkers = {};
     dfScanned = false;
     dfScanInside = null;
@@ -3505,22 +3579,31 @@
 
   /* AI 한 줄 요약 — 실증 매장과 공공데이터 매장을 같은 조건으로 설명한다.
      일치가 없으면 서울식당 같은 실증 매장을 끌어오지 않고, 지역·업종 팁을 보여 준다. */
-  function dfAiNote(intent, matched, all, active, ikCount) {
+  function dfAiNote(intent, matched, all, active, ikCount, effQuery, pilotHere) {
     const box = document.querySelector('#dfAiNote');
     if (!box) return;
+    const effQ = (effQuery != null) ? effQuery : dirQuery;
     if (!active) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     const label = dirSit ? dirSitLabel(dirSit) : dirChip ? dirChipLabel(dirChip) : intent.text;
     const ik = (typeof ikCount === 'number') ? ikCount
-      : ((intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(dirQuery, dirSit) : 0);
+      : ((intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(effQ, dirSit) : 0);
     const region = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : '';
+    const here = (pilotHere != null) ? pilotHere : !!(window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere());
+    /* 검색어에서 지역명을 찾아 다른 지역으로 넘어온 경우 그 사실을 먼저 밝힌다. */
+    const hit0 = dfDetect();
+    const regNote = (hit0 && hit0.code && window.KAMF_IKSAN && window.KAMF_IKSAN.region() === hit0.code && (hit0.rest || '') !== dirQuery.trim())
+      ? '<p class="df-ai-reg">' + L5('지역명 인식: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · 이 지역 전체 보기'), 'District detected: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · showing the whole district'), 'Nhận ra khu vực: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · xem toàn khu vực'), '地域名を認識: 「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · この地域全体を表示'), '辨識地區名：「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · 顯示此地區全部')) + '</p>'
+      : '';
     let body;
     if (matched.length) {
       body = L5('“' + label + '” — 실증 매장 ' + matched.length + '곳: ', '“' + label + '” — ' + matched.length + ' pilot store(s): ', '“' + label + '” — ' + matched.length + ' quán thí điểm: ', '「' + label + '」 — 実証店 ' + matched.length + '店: ', '「' + label + '」 — 實證店家 ' + matched.length + ' 家：') +
         matched.map(function (r) { return esc(T(plDataFor(r.key).name)) + (r.m.reasons.length ? ' · ' + esc(r.m.reasons.slice(0, 3).join(' · ')) : ''); }).join(' / ') +
         (ik ? L5(' · 공공데이터에도 ' + ik + '곳', ' · also ' + ik + ' in the public dataset', ' · thêm ' + ik + ' quán trong dữ liệu công khai', ' · 公共データにも' + ik + '店', ' · 公共資料也有 ' + ik + ' 家') : '');
     } else if (ik) {
-      body = L5('“' + label + '” — 실증 매장에는 없고, ' + (region ? region + ' ' : '') + '공공데이터에서 ' + ik + '곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — no pilot store matches, but ' + ik + ' store(s) in ' + (region ? region + ' ' : '') + 'public data do. See the “Public-dataset stores” cards and map pins below.', '“' + label + '” — không có quán thí điểm, nhưng ' + ik + ' quán trong dữ liệu công khai' + (region ? ' ở ' + region : '') + '. Xem thẻ và ghim bên dưới.', '「' + label + '」 — 実証店にはありませんが、' + (region ? region + 'の' : '') + '公共データに' + ik + '店あります。下のカードとピンをご確認ください。', '「' + label + '」 — 實證店家沒有，但' + (region ? region + '的' : '') + '公共資料中有 ' + ik + ' 家符合。請看下方卡片與地圖標記。');
+      body = here
+        ? L5('“' + label + '” — 실증 매장에는 없고, ' + (region ? region + ' ' : '') + '공공데이터에서 ' + ik + '곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — no pilot store matches, but ' + ik + ' store(s) in ' + (region ? region + ' ' : '') + 'public data do. See the “Public-dataset stores” cards and map pins below.', '“' + label + '” — không có quán thí điểm, nhưng ' + ik + ' quán trong dữ liệu công khai' + (region ? ' ở ' + region : '') + '. Xem thẻ và ghim bên dưới.', '「' + label + '」 — 実証店にはありませんが、' + (region ? region + 'の' : '') + '公共データに' + ik + '店あります。下のカードとピンをご確認ください。', '「' + label + '」 — 實證店家沒有，但' + (region ? region + '的' : '') + '公共資料中有 ' + ik + ' 家符合。請看下方卡片與地圖標記。')
+        : L5('“' + label + '” — ' + (region ? region + ' ' : '') + '공공데이터에서 ' + ik + '곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — ' + ik + ' store(s) in ' + (region ? region + ' ' : '') + 'public data match. See the “Public-dataset stores” cards and map pins below.', '“' + label + '” — có ' + ik + ' quán trong dữ liệu công khai' + (region ? ' ở ' + region : '') + '. Xem thẻ và ghim bên dưới.', '「' + label + '」 — ' + (region ? region + 'の' : '') + '公共データに' + ik + '店あります。下のカードとピンをご確認ください。', '「' + label + '」 — ' + (region ? region + '的' : '') + '公共資料中有 ' + ik + ' 家符合。請看下方卡片與地圖標記。');
     } else {
       body = L5('현재 지역' + (region ? '(' + region + ')' : '') + '에서 “' + label + '”에 맞는 매장을 찾지 못했습니다. ' +
         '① 위 시·도 → 시·군·구에서 다른 지역을 골라 보세요. ② 업종·행정동 조건을 줄이거나 매장 이름 일부만 넣어 보세요. ③ 메뉴·분위기·애견동반처럼 상가정보에 없는 조건은 사장님 AI 연동 뒤에 확인됩니다.',
@@ -3531,7 +3614,7 @@
     }
     const unknown = [];
     intent.terms.forEach(function (t) {
-      const anyHit = DIR_ORDER.some(function (k) {
+      const anyHit = here && DIR_ORDER.some(function (k) {
         return dfStoreText(k).indexOf(t) >= 0 || dfTermCoveredByFilter(t, intent, plDataFor(k));
       });
       const ikHit = (window.KAMF_IKSAN && window.KAMF_IKSAN.termHit) ? window.KAMF_IKSAN.termHit(t) : false;
@@ -3539,6 +3622,7 @@
     });
     box.innerHTML =
       '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
+      regNote +
       '<p class="df-ai-body">' + body + '</p>' +
       (unknown.length ? '<p class="df-ai-warn">' + L5('상가정보에 없는 조건: ', 'Conditions not in the store data: ', 'Điều kiện chưa có trong dữ liệu: ', '店舗データにない条件: ', '店家資料中沒有的條件：') + esc(unknown.join(', ')) + '</p>' : '') +
       (dirSit ? '<p class="df-ai-note">' + L5('동행·분위기 속성은 상가정보(공공데이터)에 없습니다. 사장님 AI 연동 매장은 확인된 속성으로만 매칭하고, 미연동 매장은 업종·상호로 후보를 추린 추정임을 밝힙니다 — 애견동반·유아의자처럼 확인되지 않은 정보는 지어내지 않습니다.', 'Companions and mood are not in the public register. Linked stores match only on confirmed attributes; unlinked stores are ranked by category and name as an estimate — nothing such as pets or baby chairs is invented.', 'Đồng hành và không khí không có trong dữ liệu công khai. Quán đã liên kết chỉ khớp theo thuộc tính đã xác nhận; quán chưa liên kết chỉ là ước lượng theo ngành và tên — không bịa thông tin như thú cưng hay ghế em bé.', '同行・雰囲気の属性は公共データにありません。連携店は確認済み属性のみで照合し、未連携店は業種・店名による推定です — ペット可・ベビーチェアなど確認できない情報は作りません。', '同行與氣氛屬性不在公共資料中。已連結店家只依確認屬性比對，未連結店家僅以業別、店名推定 — 不臆造寵物可、嬰兒椅等未確認資訊。') + '</p>' : '') +
@@ -4979,6 +5063,7 @@
 
     document.addEventListener('input', function (e) {
       if (e.target && e.target.id === 'dirSearch') {
+        if ((e.target.value || '') !== dirQuery) dfRegionTried = '';
         dirQuery = e.target.value || '';
         clearTimeout(dirDebounce);
         dirDebounce = setTimeout(function () { dfRunSearch(false); }, 160);

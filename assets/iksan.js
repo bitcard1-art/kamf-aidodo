@@ -1,8 +1,10 @@
 /* ============================================================
    kamf.aidodo.kr — 소상공인 전수 데이터 레이어 (지역 전환)
-   - data/iksan-merchants.json       (전북특별자치도 익산시 13,869곳)
-   - data/giheung-merchants.json     (경기도 용인시 기흥구 18,498곳)
+   - data/regions/manifest.json + data/regions/{시·군·구 코드}.json (256개)
    - 공공데이터포털 상가(상권)정보 20260930 · 지역 선택 시 해당 파일만 지연 로드
+   - 옛 지역 버튼(익산·기흥)은 없앴다 — 전국 시·도→시·군·구 선택기 + 지역 검색 하나
+   - 검색어에 시·도/시·군·구 이름이 있으면 그 지역으로 자동 전환하고,
+     지역명 토큰을 뺀 나머지 의도(맛집·카페·약국…)로 그 지역 매장만 찾는다.
    - Leaflet.markercluster 기반 클러스터 · 검색 · 영역 스캔 · 상세 모달
    - 실증 1호 매장(서울식당)과 섞지 않고 "공공데이터 등록"으로 구분
    - 언어 순서: 0 KO, 1 EN, 2 VI, 3 JA, 4 ZH(繁)
@@ -30,37 +32,22 @@
   function x_name(v) { return String(v == null ? '' : v).replace(/\s+/g, ''); }
 
   /* ---------------- 지역 정의 ---------------- */
-  var REGIONS = {
-    iksan: {
-      key: 'iksan',
-      file: 'data/iksan-merchants.json',
-      count: 13869,
-      name: ['익산시', 'Iksan', 'Iksan', '益山市', '益山市'],
-      short: ['익산', 'Iksan', 'Iksan', '益山', '益山'],
-      sido: ['전북특별자치도', 'Jeollabuk-do', 'Jeollabuk-do', '全北特別自治道', '全北特別自治道'],
-      catS: 239, catM: 75
-    },
-    giheung: {
-      key: 'giheung',
-      file: 'data/giheung-merchants.json',
-      count: 18498,
-      name: ['용인시 기흥구', 'Giheung-gu, Yongin', 'Giheung-gu, Yongin', '龍仁市 器興区', '龍仁市 器興區'],
-      short: ['용인 기흥', 'Yongin Giheung', 'Yongin Giheung', '龍仁 器興', '龍仁 器興'],
-      sido: ['경기도', 'Gyeonggi-do', 'Gyeonggi-do', '京畿道', '京畿道'],
-      catS: 241, catM: 75
-    }
-  };
-  var REGION_KEYS = ['iksan', 'giheung'];
+  /* 기본 지역은 전북특별자치도 익산시(52140) — 실증 1호 매장(서울식당)이 있는 곳.
+     레거시 파일(data/iksan-merchants.json, data/giheung-merchants.json)은 더 읽지 않고,
+     전국 시·군·구 256개와 같은 data/regions/{code}.json 을 그대로 쓴다. */
+  var DEFAULT_CODE = '52140';
+  var ALIAS = { iksan: '52140', giheung: '41463' };  /* 옛 링크(?region=iksan) 호환 */
+  var REGIONS = {};
+  var REGION_KEYS = [];  /* 옛 지역 버튼 제거 — 전국 선택기 하나로 통일 */
 
   /* 전국 시·군·구(256개) — data/regions/manifest.json 을 읽어 REGIONS 에 등록한다.
-     익산·기흥 두 지역은 기존 파일(data/*-merchants.json) 그대로 두고,
-     나머지 시·군·구는 manifest 의 code 를 키로 data/regions/{code}.json 을 지연 로드한다. */
+     각 시·군·구는 manifest 의 code 를 키로 data/regions/{code}.json 을 지연 로드한다. */
   var NAT = { manifest: null, loading: null, sido: '', byLabel: {}, err: '' };
 
-  /* KAMF에 실제로 연동된 매장(실증 1호). 공공데이터 행과 이름·도로명주소로 대조해 표시한다. */
+  /* KAMF에 실제로 연동된 매장(실증 1호). 공공데이터 행과 이름·도로명주소로 대조해 표시한다.
+     지역 코드별로만 인정한다 — 다른 지역에서는 이 카드가 검색·목록·AI 요약에 나오지 않는다. */
   var LINKED = {
-    iksan: [{ name: '서울식당', road: '동서로33길 76' }],
-    giheung: []
+    '52140': [{ name: '서울식당', road: '동서로33길 76' }]
   };
 
   var CAT_COLOR = {
@@ -135,7 +122,7 @@
     '店', 'お店', '近く', 'どこ', '店家', '附近', '哪裡'];
 
   var state = {
-    active: 'iksan', cache: {}, pending: {}, loading: '', err: '',
+    active: DEFAULT_CODE, cache: {}, pending: {}, loading: '', err: '',
     items: null, byDong: null, byCatL: null, meta: null, bounds: null,
     map: null, cluster: null, hits: null,
     results: [], shown: 20, key: '', cat: '', dong: '', sit: '', zoomedKey: '',
@@ -143,7 +130,17 @@
   };
 
   /* ---------------- 지역별 문구 ---------------- */
-  function RN(key, i) { return (REGIONS[key] || REGIONS.iksan).name[i]; }
+  /* 옛 키(iksan/giheung)·잘못된 키를 지금 코드로 맞춘다. */
+  function resolveKey(k) {
+    var key = String(k || '');
+    if (ALIAS[key]) return ALIAS[key];
+    return key;
+  }
+  function RN(key, i) {
+    var r = REGIONS[resolveKey(key)] || REGIONS[DEFAULT_CODE] || {};
+    var a = r.name || [];
+    return (i >= 0 && a[i] != null) ? a[i] : (a[0] || '');
+  }
   function regionLine(key, kind, n) {
     if (kind === 'total') return [
       RN(key, 0) + ' 공공데이터 매장 ' + nfmt(n) + '곳 · 실시간 지도 탑재',
@@ -274,8 +271,14 @@
   }
 
   function load(key) {
-    var k = key || state.active;
-    if (!REGIONS[k]) return Promise.resolve([]);
+    var k = resolveKey(key || state.active);
+    if (!REGIONS[k]) {
+      /* 아직 manifest 를 읽기 전이면 읽은 뒤 같은 키로 다시 시도한다(한 번만). */
+      return ensureManifest().then(function () {
+        var k2 = resolveKey(key || state.active);
+        return REGIONS[k2] ? load(k2) : [];
+      });
+    }
     if (state.cache[k]) return Promise.resolve(state.cache[k].items);
     if (state.pending[k]) return state.pending[k];
     state.pending[k] = fetch(REGIONS[k].file, { cache: 'force-cache' })
@@ -344,15 +347,12 @@
       return '<div class="ik-nation" role="group" aria-label="' + esc(label) + '">' + head +
         '<span class="ik-nation-s">' + esc(msg) + '</span></div>';
     }
-    var cur = REGIONS[state.active] || null;
+    var cur = REGIONS[resolveKey(state.active)] || null;
     var sido = NAT.sido || (cur && cur.sido ? cur.sido[0] : '');
     var box = null;
     (m.sido || []).forEach(function (s) { if (s.name === sido) box = s; });
     var sgs = box ? box.sigungu : [];
-    var curCode = state.active;
-    if (cur && !cur.dyn) {
-      sgs.forEach(function (sg) { if (sg.name === cur.name[0]) curCode = sg.code; });
-    }
+    var curCode = resolveKey(state.active);
     var sidoOpts = (m.sido || []).map(function (s) {
       return '<option value="' + esc(s.name) + '"' + (s.name === sido ? ' selected' : '') + '>' +
         esc(s.name) + ' (' + nfmt(s.count) + ')</option>';
@@ -375,6 +375,90 @@
         ' placeholder="' + esc(TT(['지역 검색 (예: 강남구)', 'Find a district (e.g. Gangnam-gu)', 'Tìm quận/huyện (vd: Gangnam-gu)', '地域検索（例：江南区）', '地區搜尋（例：江南區）'])) + '"' +
         ' aria-label="' + esc(TT(['시·군·구 검색', 'Search districts', 'Tìm quận/huyện', '市区郡検索', '搜尋市郡區'])) + '">' +
       '<datalist id="ikNationAll">' + all + '</datalist></div>';
+  }
+
+  /* ---------------- 검색어 안의 지역명 인식 ----------------
+     "강남구 맛집", "부산 해운대구 카페", "분당 치킨", "제주시 약국" 처럼 시·도나
+     시·군·구 이름이 들어오면 manifest 목록과 대조해 그 지역 코드를 찾고,
+     지역명 토큰을 뺀 나머지 의도(맛집·카페·약국…)만 검색어로 돌려준다. */
+  function compactStr(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, '').toLowerCase();
+  }
+  function sgForms(name) {
+    var full = String(name || '');
+    var parts = full.split(/\s+/);
+    var last = parts[parts.length - 1] || full;
+    var stem = last.replace(/[시군구]$/, '');
+    var out = [{ form: full, w: 40 + compactStr(full).length }, { form: last, w: 20 + compactStr(last).length }];
+    if (stem.length >= 2 && stem !== last) out.push({ form: stem, w: compactStr(stem).length });
+    return out;
+  }
+  function sidoForms(name) {
+    var full = String(name || '');
+    var stem = full.replace(/(특별자치시|특별자치도|광역시|특별시|시|도)$/, '');
+    var out = [{ form: full, w: 30 + compactStr(full).length }];
+    if (stem.length >= 2 && stem !== full) out.push({ form: stem, w: 10 + compactStr(stem).length });
+    return out;
+  }
+  function sidoOf(text) {
+    var compact = compactStr(text), found = '';
+    (NAT.manifest.sido || []).forEach(function (s) {
+      if (found) return;
+      var forms = sidoForms(s.name);
+      for (var i = 0; i < forms.length; i++) {
+        if (compact.indexOf(compactStr(forms[i].form)) >= 0) { found = s.name; return; }
+      }
+    });
+    return found;
+  }
+  function detectRegion(q) {
+    var text = String(q == null ? '' : q);
+    if (!text.trim() || !NAT.manifest) return null;
+    var compact = compactStr(text);
+    var hits = [];
+    (NAT.manifest.sido || []).forEach(function (sd) {
+      (sd.sigungu || []).forEach(function (sg) {
+        sgForms(sg.name).forEach(function (f) {
+          var form = compactStr(f.form);
+          if (form.length < 2) return;
+          if (compact.indexOf(form) < 0) return;
+          hits.push({ code: sg.code, name: sg.name, sido: sd.name, form: f.form, w: f.w });
+        });
+      });
+    });
+    if (!hits.length) return null;
+    /* 가장 구체적인(긴) 이름이 이긴다. 같은 무게로 서로 다른 지역이 걸리면(예: 중구)
+       시·도 이름이 함께 있는지로 가리고, 그래도 모호하면 지역을 바꾸지 않는다. */
+    hits.sort(function (a, b) { return (b.w - a.w) || (b.form.length - a.form.length); });
+    var top = hits.filter(function (h) { return h.w === hits[0].w; });
+    var codes = [];
+    top.forEach(function (h) { if (codes.indexOf(h.code) < 0) codes.push(h.code); });
+    var pick = top[0];
+    if (codes.length > 1) {
+      var sd = sidoOf(text);
+      var narrowed = top.filter(function (h) { return h.sido === sd; });
+      if (!narrowed.length) return { code: '', rest: text, token: pick.form, ambiguous: true, names: top.map(function (h) { return h.name; }) };
+      pick = narrowed[0];
+    }
+    var forms = [pick.form];
+    var side = sidoForms(pick.sido).map(function (f) { return compactStr(f.form); });
+    return {
+      code: pick.code, name: pick.name, sido: pick.sido, token: pick.form,
+      rest: stripRegionTokens(text, forms.map(compactStr), side)
+    };
+  }
+  /* 지역명 토큰만 덜어낸다 — "서울식당"처럼 다른 낱말 안에 든 시·도 이름은 건드리지 않는다. */
+  function stripRegionTokens(text, forms, sideForms) {
+    var out = [];
+    String(text == null ? '' : text).split(/\s+/).forEach(function (tk) {
+      if (!tk) return;
+      var c = compactStr(tk), changed = false;
+      forms.forEach(function (f) { if (f && c.indexOf(f) >= 0) { c = c.split(f).join(''); changed = true; } });
+      sideForms.forEach(function (f) { if (f && c.indexOf(f) === 0) { c = c.slice(f.length); changed = true; } });
+      if (!c) return;
+      out.push(changed ? c : tk);
+    });
+    return out.join(' ').trim();
   }
 
   /* ---------------- matching ---------------- */
@@ -525,12 +609,15 @@
   }
 
   function attach(map) {
+    if (!map) return;
+    if (state.map && state.map !== map) detach(state.map);
     state.map = map;
     state.zoomedKey = '';
     if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} state.hits = null; }
     state.hits = L.layerGroup().addTo(map);
     var key = state.active;
     load(key).then(function (items) {
+      if (state.map !== map) return;  /* 그 사이 지도가 새로 만들어졌으면 이 콜백은 버린다 */
       if (state.active === key) applyCache(key);
       if (!state.items || !state.items.length) return;
       buildCluster();
@@ -540,6 +627,17 @@
       if (!state.mounted) { state.mounted = true; mountTools(); }
       paint();
     });
+  }
+
+  /* 지도가 새로 만들어질 때(화면 재렌더) 이전 지도의 클러스터·핀을 정리한다.
+     죽은 지도에 클러스터를 다시 붙이면 Leaflet 내부에서 _leaflet_pos 오류가 난다. */
+  function detach(map) {
+    if (map && state.map && state.map !== map) return;
+    if (state.cluster) { try { state.cluster.clearLayers(); } catch (e) {} state.cluster = null; }
+    if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} state.hits = null; }
+    state.map = null;
+    state.mounted = false;
+    state.zoomedKey = '';
   }
 
   /* ---------------- tools (지역 전환 · 업종·행정동 필터) ---------------- */
@@ -557,20 +655,13 @@
     if (state.loading) {
       total = TT(['불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…']);
     } else if (state.err && state.err === state.active) {
-      total = TT(['매장 데이터를 불러오지 못했습니다 — 지역 버튼을 다시 눌러 주세요', 'Could not load the store data — press the area button again', 'Không tải được dữ liệu quán — hãy nhấn lại nút khu vực', '店舗データを読み込めませんでした — 地域ボタンをもう一度押してください', '無法載入店家資料 — 請再按一次地區按鈕']);
+      total = TT(['매장 데이터를 불러오지 못했습니다 — 위 시·도 → 시·군·구에서 지역을 다시 골라 주세요', 'Could not load the store data — choose the district again above', 'Không tải được dữ liệu quán — hãy chọn lại quận/huyện ở trên', '店舗データを読み込めませんでした — 上の市·道→市区郡で地域を選び直してください', '無法載入店家資料 — 請在上方重新選擇市郡區']);
     } else {
       total = TT(regionLine(state.active, 'total', (state.items || []).length));
     }
+    /* 옛 지역 버튼(익산시·용인시 기흥구)은 없앴다. 전국 시·도 → 시·군·구 선택기와
+       지역 검색 하나로만 바꾸고, 검색어에 지역명이 있으면 자동으로 그 지역으로 넘어간다. */
     host.innerHTML =
-      '<div class="ik-regions" role="group" aria-label="' + TT(['지역 선택', 'Choose area', 'Chọn khu vực', '地域選択', '選擇地區']) + '">' +
-        '<span class="ik-regions-k">' + TT(['지역', 'Area', 'Khu vực', '地域', '地區']) + '</span>' +
-        REGION_KEYS.map(function (k) {
-          var on = k === state.active;
-          return '<button type="button" class="ik-region-btn' + (on ? ' is-on' : '') + '" data-ikregion="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-            '<span class="ik-region-n">' + esc(TT(REGIONS[k].name)) + '</span>' +
-            '<span class="ik-region-c">' + esc(TT(regionLine(k, 'count', countOf(k)))) + '</span></button>';
-        }).join('') +
-      '</div>' +
       nationHTML() +
       '<div class="ik-filters">' +
         '<label class="ik-sel"><span>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</span><select id="ikCat">' +
@@ -628,7 +719,9 @@
   }
 
   function setRegion(key) {
-    if (!REGIONS[key]) return Promise.resolve([]);
+    var k = resolveKey(key);
+    if (!REGIONS[k]) return Promise.resolve([]);
+    key = k;
     state.active = key;
     state.err = '';
     state.loading = '';
@@ -1214,7 +1307,7 @@
 
   /* ---------------- owner analytics ---------------- */
   function ownerStats(lat, lng, catM, regionKey) {
-    var c = state.cache[regionKey || 'iksan'] || state.cache[state.active];
+    var c = state.cache[resolveKey(regionKey) || DEFAULT_CODE] || state.cache[state.active];
     if (!c) return null;
     var items = c.items;
     var R = 6371000;
@@ -1225,7 +1318,7 @@
     }
     var out = {
       r500: 0, r1000: 0, same500: 0, same1000: 0, sameCat: 0, dong: '신동', dongCats: {}, dongTotal: 0,
-      region: regionKey || 'iksan', catM: catM, total: items.length,
+      region: regionKey || DEFAULT_CODE, catM: catM, total: items.length,
       aiAll500: 0, aiSame500: 0, aiAll1000: 0, aiSame1000: 0,
       own: null, nearest: [], neiDongs: {}
     };
@@ -1324,7 +1417,7 @@
   function syncUrl(key) {
     try {
       var u = new URL(location.href);
-      if (!key || key === 'iksan') u.searchParams.delete('region');
+      if (!key || key === DEFAULT_CODE) u.searchParams.delete('region');
       else u.searchParams.set('region', key);
       var next = u.pathname + u.search + u.hash;
       if (next !== location.pathname + location.search + location.hash) {
@@ -1336,9 +1429,12 @@
   function initNation() {
     var code = '';
     try { code = (new URLSearchParams(location.search).get('region') || '').trim(); } catch (e) {}
-    if (!code) { ensureManifest(); return; }
-    if (REGIONS[code]) { setRegion(code); return; }
-    ensureManifest().then(function () { if (REGIONS[code]) setRegion(code); });
+    var target = resolveKey(code) || DEFAULT_CODE;
+    /* 지역 목록(manifest)을 먼저 읽고 기본 지역(익산시)을 올린다. */
+    ensureManifest().then(function () {
+      if (REGIONS[target]) setRegion(target);
+      else if (REGIONS[DEFAULT_CODE]) setRegion(DEFAULT_CODE);
+    });
   }
 
   /* ---------------- public API ---------------- */
@@ -1346,9 +1442,15 @@
     load: load,
     attach: attach,
     setRegion: setRegion,
+    detach: detach,
     region: function () { return state.active; },
     regionName: function () { return REGIONS[state.active] ? RN(state.active, 0) : ''; },
     regionKeys: function () { return REGION_KEYS.slice(); },
+    /* 검색어에 든 지역명 자동 인식 — {code, name, token, rest} 또는 null */
+    detectRegion: detectRegion,
+    /* 실증 매장이 있는 지역인가(익산시) — 아니면 실증 카드를 검색 결과에 올리지 않는다. */
+    pilotHere: function () { return (LINKED[resolveKey(state.active)] || []).length > 0; },
+    defaultCode: DEFAULT_CODE,
     countOf: countOf,
     run: function (q, cat, dong, sit) {
       state.key = q || '';
@@ -1391,7 +1493,7 @@
     },
     refreshLang: refreshLang,
     ownerStats: ownerStats,
-    linkInfo: function (regionKey) { return (LINKED[regionKey || state.active] || []).length; },
+    linkInfo: function (regionKey) { return (LINKED[resolveKey(regionKey) || state.active] || []).length; },
     count: function () { return state.items ? state.items.length : 0; },
     ready: function () { return !!(state.items && state.items.length); },
     nation: function () { return NAT.manifest; },
