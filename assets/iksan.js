@@ -43,6 +43,8 @@
   /* 전국 시·군·구(256개) — data/regions/manifest.json 을 읽어 REGIONS 에 등록한다.
      각 시·군·구는 manifest 의 code 를 키로 data/regions/{code}.json 을 지연 로드한다. */
   var NAT = { manifest: null, loading: null, sido: '', byLabel: {}, err: '' };
+  /* 읍·면·동 색인(경량, data/dong-index.json) — 처음 필요할 때 한 번만 읽는다. */
+  var DONG = { idx: null, loading: null, err: '' };
 
   /* KAMF에 실제로 연동된 매장(실증 1호). 공공데이터 행과 이름·도로명주소로 대조해 표시한다.
      지역 코드별로만 인정한다 — 다른 지역에서는 이 카드가 검색·목록·AI 요약에 나오지 않는다. */
@@ -126,6 +128,7 @@
     items: null, byDong: null, byCatL: null, meta: null, bounds: null,
     map: null, cluster: null, hits: null,
     results: [], shown: 20, key: '', cat: '', dong: '', sit: '', zoomedKey: '',
+    flyAt: 0, regionFly: DEFAULT_CODE,
     mounted: false, mountedHost: null
   };
 
@@ -335,6 +338,29 @@
     NAT.byLabel = byLabel;
   }
 
+  /* ---------------- 읍·면·동 색인 ----------------
+     시·도 / 시·군·구 이름만 대조하던 지역 인식에 읍·면·동을 더한다.
+     "보라동 맛집"처럼 동 이름으로 들어와도 그 동이 속한 시·군·구로 넘어가고
+     행정동 필터까지 걸 수 있게 한다. 색인은 79KB짜리 한 파일이라 필요할 때 한 번만 읽는다. */
+  function ensureDongIndex() {
+    if (DONG.idx) return Promise.resolve(DONG.idx);
+    if (DONG.loading) return DONG.loading;
+    DONG.loading = fetch('data/dong-index.json', { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('dong ' + r.status); return r.json(); })
+      .then(function (j) {
+        DONG.loading = null;
+        DONG.err = '';
+        DONG.idx = { d: (j && j.d) || {}, r: (j && j.r) || {} };
+        return DONG.idx;
+      })
+      .catch(function () {
+        DONG.loading = null;
+        DONG.err = 'dong';
+        return null;
+      });
+    return DONG.loading;
+  }
+
   /* 전국 시·도 → 시·군·구 선택기 + 시·군·구 검색 */
   function nationHTML() {
     var m = NAT.manifest;
@@ -411,9 +437,53 @@
     });
     return found;
   }
+  /* 동 이름 뒤에 붙는 조사 — "보라동에서", "신갈동은" 같은 입력을 받아 준다. */
+  var DONG_JOSA = ['에서', '에게', '으로', '까지', '부터', '에는', '에', '은', '는', '이', '가', '을', '를', '의', '도', '만', '로', '와', '과'];
+  /* 동 이름 꼬리 — 주소(…로) 이름 3개를 빼고는 동·읍·면·가로 끝난다. */
+  var DONG_TAIL = /[동읍면가]$/;
+
+  /* 한 문장에서 읍·면·동 이름을 찾는다.
+     정확한 토큰(3) > 조사 붙은 토큰(2) > 토큰 안에 든 이름(1) 순으로 보고, 같은 등급이면 긴 이름이 이긴다.
+     "보라동맛집"처럼 붙여 쓴 경우도 이름 뒤에 다른 낱말이 남을 때만 인정해 오인을 줄인다. */
+  function dongPick(text) {
+    if (!DONG.idx) return null;
+    var dict = DONG.idx.d;
+    var tokens = String(text == null ? '' : text).split(/[\s,.;:!?~·\"'“”‘’()\[\]{}<>\/\\|-]+/);
+    var best = null;
+    tokens.forEach(function (tk) {
+      var c = compactStr(tk);
+      if (c.length < 2) return;
+      var hit = '', tier = 0;
+      if (dict[c]) { hit = c; tier = 3; }
+      if (!hit) {
+        for (var i = 0; i < DONG_JOSA.length; i++) {
+          var j = DONG_JOSA[i];
+          if (c.length > j.length && c.slice(-j.length) === j && dict[c.slice(0, -j.length)]) {
+            hit = c.slice(0, -j.length); tier = 2; break;
+          }
+        }
+      }
+      if (!hit) {
+        for (var s = 0; s < c.length - 1 && !hit; s++) {
+          for (var e = c.length - s; e >= 2; e--) {
+            var sub = c.substr(s, e);
+            if (DONG_TAIL.test(sub) && dict[sub]) { hit = sub; tier = 1; break; }
+          }
+        }
+      }
+      if (!hit) return;
+      var w = tier * 100 + hit.length;
+      if (!best || w > best.w) best = { name: hit, token: tk, tier: tier, w: w };
+    });
+    if (!best) return null;
+    best.codes = (DONG.idx.d[best.name] || []).slice();
+    return best;
+  }
+
   function detectRegion(q) {
     var text = String(q == null ? '' : q);
     if (!text.trim() || !NAT.manifest) return null;
+    var dong = dongPick(text);
     var compact = compactStr(text);
     var hits = [];
     (NAT.manifest.sido || []).forEach(function (sd) {
@@ -426,7 +496,13 @@
         });
       });
     });
-    if (!hits.length) return null;
+    /* 동 이름이 확실한 토큰으로 들어왔는데 시·군·구 이름이 그 동 이름 안에서만 걸린 경우
+       (예: "성남동" 안의 "성남")에는 그 시·군·구 후보를 버린다 — 엉뚱한 지역으로 넘어가지 않게. */
+    if (dong && dong.tier >= 2) {
+      var dc = compactStr(dong.name);
+      hits = hits.filter(function (h) { return dc.indexOf(compactStr(h.form)) < 0; });
+    }
+    if (!hits.length) return dongOnly(dong, text);
     /* 가장 구체적인(긴) 이름이 이긴다. 같은 무게로 서로 다른 지역이 걸리면(예: 중구)
        시·도 이름이 함께 있는지로 가리고, 그래도 모호하면 지역을 바꾸지 않는다. */
     hits.sort(function (a, b) { return (b.w - a.w) || (b.form.length - a.form.length); });
@@ -440,12 +516,74 @@
       if (!narrowed.length) return { code: '', rest: text, token: pick.form, ambiguous: true, names: top.map(function (h) { return h.name; }) };
       pick = narrowed[0];
     }
-    var forms = [pick.form];
+    /* 지역명 토큰을 덜어낸다 — "용인시 기흥구 보라동 맛집"처럼 시·군·구를 나눠 쓴 경우까지
+       ("용인시", "기흥구") 지운다. */
+    var forms = [];
+    String(pick.name).split(/\s+/).forEach(function (p) {
+      if (p && forms.indexOf(p) < 0) forms.push(p);
+    });
+    if (forms.indexOf(pick.form) < 0) forms.push(pick.form);
     var side = sidoForms(pick.sido).map(function (f) { return compactStr(f.form); });
-    return {
+    var out = {
       code: pick.code, name: pick.name, sido: pick.sido, token: pick.form,
       rest: stripRegionTokens(text, forms.map(compactStr), side)
     };
+    /* 같은 문장에 그 시·군·구에 속한 동 이름도 있으면 행정동 필터까지 함께 건다
+       ("강남구 역삼동 맛집", "용인시 기흥구 보라동 맛집"). */
+    if (dong && dong.codes.indexOf(pick.code) >= 0) {
+      out.dong = dong.name;
+      out.dongToken = dong.token;
+      out.rest = stripDongTokens(out.rest, dong);
+    }
+    return out;
+  }
+
+  /* 시·군·구 이름이 없고 동 이름만 있는 경우 */
+  function dongOnly(dong, text) {
+    if (!dong) return null;
+    if (dong.codes.length === 1) {
+      var meta = (DONG.idx.r || {})[dong.codes[0]] || [];
+      return {
+        code: dong.codes[0], name: meta[1] || '', sido: meta[0] || '',
+        token: dong.token, dongToken: dong.token, dong: dong.name, byDong: true,
+        rest: stripDongTokens(text, dong)
+      };
+    }
+    /* 여러 시·군·구에 있는 동명(중앙동·신사동…) — 지금 보고 있는 지역에 그 동이 있으면
+       지역은 그대로 두고 동 필터만 건다. 없으면 섣불리 바꾸지 않는다(모호성 방지). */
+    var cur = resolveKey(state.active);
+    if (cur && dong.codes.indexOf(cur) >= 0) {
+      var rr = REGIONS[cur] || {};
+      return {
+        code: cur, name: (rr.short && rr.short[0]) || '', sido: (rr.sido && rr.sido[0]) || '',
+        token: dong.token, dongToken: dong.token, dong: dong.name, byDong: true, shared: true,
+        rest: stripDongTokens(text, dong)
+      };
+    }
+    return {
+      code: '', rest: text, token: dong.token, dong: '', ambiguous: true,
+      names: dong.codes.map(function (c) {
+        var m = (DONG.idx.r || {})[c] || [];
+        var nm = (m[1] || c);
+        return (m[0] && m[0] !== nm) ? (m[0] + ' ' + nm) : nm;
+      })
+    };
+  }
+
+  /* 동 이름만 덜어낸다 — "보라동 맛집" → "맛집", "보라동에서 맛집" → "맛집". */
+  function stripDongTokens(text, dong) {
+    var name = compactStr(dong && dong.name);
+    if (!name) return String(text == null ? '' : text).trim();
+    var out = [];
+    String(text == null ? '' : text).split(/\s+/).forEach(function (tk) {
+      if (!tk) return;
+      var c = compactStr(tk);
+      if (c.indexOf(name) < 0) { out.push(tk); return; }
+      c = c.split(name).join('');
+      if (!c || DONG_JOSA.indexOf(c) >= 0) return;
+      out.push(c);
+    });
+    return out.join(' ').trim();
   }
   /* 지역명 토큰만 덜어낸다 — "서울식당"처럼 다른 낱말 안에 든 시·도 이름은 건드리지 않는다. */
   function stripRegionTokens(text, forms, sideForms) {
@@ -712,10 +850,9 @@
     }
     mountTools();
     paint();
-    if (state.map && !((state.key || state.cat) && state.results.length)) {
-      try { state.map.flyToBounds(L.latLngBounds(state.bounds).pad(0.06), { duration: .7 }); } catch (e) {}
-      setTimeout(function () { try { state.map.invalidateSize(); } catch (e) {} }, 260);
-    }
+    /* 지도는 여기서 움직이지 않는다 — paint() 가 결과(또는 동·지역 경계)까지 한 번만 날아간다.
+       두 곳에서 각각 flyToBounds 하면 앞 애니메이션이 끊겨 "딱 끊겨 바뀌는" 것처럼 보였다. */
+    if (state.map) setTimeout(function () { try { state.map.invalidateSize(); } catch (e) {} }, 260);
   }
 
   function setRegion(key) {
@@ -817,6 +954,14 @@
         note.innerHTML = bits.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('');
       }
       if (more) more.hidden = res.list.length <= state.shown;
+      /* 검색어에서 동을 인식해 필터를 걸었으면 행정동 선택기도 같은 값으로 맞춘다. */
+      var selD = document.getElementById('ikDong');
+      if (selD) {
+        var want = state.dong || '', has = !want;
+        for (var oi = 0; oi < selD.options.length; oi++) { if (selD.options[oi].value === want) { has = true; break; } }
+        selD.value = has ? want : '';
+        if (!has) state.dong = '';  /* 이 지역 데이터에 없는 동이면 필터도 비운다 */
+      }
     }
 
     /* 지도: 검색 결과 핀 (조건이 있을 때만 — 초기 화면은 클러스터만) */
@@ -830,13 +975,48 @@
         m.on('click', function () { ensurePopupRoom(m); });
         state.hits.addLayer(m);
       });
-      if (active && state.zoomedKey !== state.key + '|' + state.cat + '|' + state.dong && res.list.length) {
-        state.zoomedKey = state.key + '|' + state.cat + '|' + state.dong;
-        try {
-          state.map.flyToBounds(L.latLngBounds(res.list.slice(0, 300).map(function (i) { return [i.lat, i.lng]; })).pad(0.18), { duration: .6, maxZoom: 16 });
-        } catch (e) {}
+      if (active) {
+        var zk = state.key + '|' + state.cat + '|' + state.dong;
+        if (state.zoomedKey !== zk) {
+          state.zoomedKey = zk;
+          flyActive();
+        }
+      } else if (state.regionFly !== state.active) {
+        /* 검색어 없이 지역만 바뀌 때(시·도 → 시·군·구, 지역 검색) 그 지역 전체로 부드럽게 이동 */
+        state.regionFly = state.active;
+        flyRegion();
       }
     }
+  }
+
+  /* ---------------- 부드러운 지도 이동 ----------------
+     구글 어스처럼 지금 보이는 위치에서 새 지역·동으로 날아가며 확대한다(약 1.2초).
+     지도 인스턴스는 그대로 두고 클러스터 레이어만 갈아 끼운 뒤 이 이동만 시킨다. */
+  var FLY_MS = 1200;
+  function flyToBounds(b, opts) {
+    if (!state.map || !b) return false;
+    var o = opts || {};
+    try {
+      state.map.flyToBounds(b, {
+        maxZoom: o.maxZoom || 15,
+        duration: (o.duration || FLY_MS) / 1000,
+        easeLinearity: 0.22
+      });
+      state.flyAt = Date.now();
+      return true;
+    } catch (e) { return false; }
+  }
+  /* 결과 핀 전체(없으면 지역 경계)로 이동 — "보라동 맛집"이면 보라동 매장이 꽉 차게. */
+  function flyActive() {
+    var list = state.results || [];
+    if (list.length) {
+      return flyToBounds(L.latLngBounds(list.slice(0, 300).map(function (i) { return [i.lat, i.lng]; })).pad(0.12), { maxZoom: 15 });
+    }
+    return flyRegion();
+  }
+  function flyRegion() {
+    if (!state.bounds) return false;
+    return flyToBounds(L.latLngBounds(state.bounds).pad(0.05), { maxZoom: 14 });
   }
 
   /* ---------------- scan ---------------- */
@@ -1434,6 +1614,8 @@
     ensureManifest().then(function () {
       if (REGIONS[target]) setRegion(target);
       else if (REGIONS[DEFAULT_CODE]) setRegion(DEFAULT_CODE);
+      /* 동 색인(79KB)은 첫 지역을 올린 뒤 미리 받아 둔다 — 첫 "보라동 맛집" 검색이 바로 인식되도록. */
+      ensureDongIndex();
     });
   }
 
@@ -1448,6 +1630,9 @@
     regionKeys: function () { return REGION_KEYS.slice(); },
     /* 검색어에 든 지역명 자동 인식 — {code, name, token, rest} 또는 null */
     detectRegion: detectRegion,
+    /* 읍·면·동 색인 — 앱이 먼저 읽어 두고, 아직이면 검색을 한 번 더 돌린다. */
+    ensureDongIndex: ensureDongIndex,
+    dongReady: function () { return !!DONG.idx; },
     /* 실증 매장이 있는 지역인가(익산시) — 아니면 실증 카드를 검색 결과에 올리지 않는다. */
     pilotHere: function () { return (LINKED[resolveKey(state.active)] || []).length > 0; },
     defaultCode: DEFAULT_CODE,
@@ -1456,13 +1641,17 @@
       state.key = q || '';
       /* 업종 칩은 실제 대분류 이름일 때만 적용하고, 아니면 이전 필터를 지운다 */
       state.cat = (typeof cat === 'string' && cat && state.byCatL && state.byCatL[cat]) ? cat : '';
+      /* 검색어에서 인식한 동 이름은 행정동 필터로 바로 건다("보라동 맛집" → 보라동만). */
+      state.dong = (typeof dong === 'string') ? dong : '';
       state.sit = sit || '';
       paint();
+      var selD = document.getElementById('ikDong');
+      if (selD && selD.value !== state.dong) selD.value = state.dong;
     },
-    matchCount: function (q, sit) {
+    matchCount: function (q, sit, dong) {
       if (!state.items) return 0;
       var saved = { key: state.key, cat: state.cat, dong: state.dong, sit: state.sit };
-      state.key = q || ''; state.cat = ''; state.dong = ''; state.sit = sit || '';
+      state.key = q || ''; state.cat = ''; state.dong = (typeof dong === 'string') ? dong : ''; state.sit = sit || '';
       var n = compute().list.length;
       state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit;
       return n;
