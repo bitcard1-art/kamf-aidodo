@@ -2606,6 +2606,7 @@
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' + plCardHours(d, st) + plCardStore(d) + '</div>' +
       '<div class="pl-sec" style="margin-top:16px">' + plDuo(d) + '</div>' +
+      '<section class="pl-sec" style="margin-top:18px"><div class="pl-card pl-rate-card">' + rateCard(d) + '</div></section>' +
       '<section class="pl-sec" style="margin-top:18px">' + plReviewCard(d) + '</section>' +
       '<section class="pl-sec" style="margin-top:18px">' +
         '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 바로 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '直接問 AI 店家管理者') + '</h2><p>' + L5('5개국어', '5 languages', '5 ngôn ngữ', '5言語', '5 種語言') + '</p></div>' +
@@ -2797,7 +2798,7 @@
     host.innerHTML = plCrumb(d) + plHero(d, st) + plTabs() + panel;
     renderPlChats();
     renderGuestChrome();
-    if (plTab === 'info' && d.country === 'kr' && window.KAMF_IKSAN && window.KAMF_IKSAN.mountLive) {
+    if ((plTab === 'home' || plTab === 'info') && d.country === 'kr' && window.KAMF_IKSAN && window.KAMF_IKSAN.mountLive) {
       window.KAMF_IKSAN.mountLive(document.getElementById('plLiveRateHost'), {
         name: d.name[0],
         address: String(d.addr[0]).replace(/\s*\([^)]*\)\s*$/, ''),
