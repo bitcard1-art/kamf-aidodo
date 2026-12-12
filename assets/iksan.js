@@ -690,7 +690,7 @@
      손님이 매장 상세를 열면 구글·네이버·카카오를 그 자리에서 조회해 KAMF까지 4칸으로 비교한다.
      원칙: 응답에 있는 확인된 값만 그린다. link_only·unavailable·오류는 수치 없이 “미확인 · 바로가기”.
      같은 매장은 6시간 동안 localStorage·메모리 캐시로 즉시 표시한다. */
-  var RATE_API = 'https://b2b-aidodo-api.onrender.com/v1/kamf/place-analyze';
+  var RATE_API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/place-analyze';
   var RATE_TTL = 6 * 60 * 60 * 1000;
   var RATE_TIMEOUT = 25000;
   var RATE_LS = 'kamf.rate.v3:';

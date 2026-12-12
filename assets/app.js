@@ -2251,10 +2251,14 @@
   let rvUrls = { google: '', naver: '' };
   let plReview = { rating: 0, note: '', draft: null, author: '', save: null, saving: false };
   let guestReviews = [];
-  /* KAMF 실서버 리뷰 저장·목록 (b2b-aidodo-api v1.4.0 · /v1/kamf/reviews) */
-  const KAMF_REVIEWS_API = 'https://b2b-aidodo-api.onrender.com/v1/kamf/reviews';
+  /* KAMF 실서버 리뷰 저장·목록 — api.aidodo.kr/v1/kamf/reviews (v1.8.0부터 작성자 member_id 기록)
+     로그인 상태(SSO 쿠키)로 저장하면 서버가 author_member_id 를 남기고, 본인 리뷰만 수정·삭제할 수 있다. */
+  const API_BASE = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '');
+  const KAMF_REVIEWS_API = API_BASE + '/v1/kamf/reviews';
+  const MY_REVIEWS_KEY = 'kamf.myreviews.v1';
   let plKamf = { key: '', count: null, avg: null, reviews: [], loading: false, error: '', at: 0 };
   let plRateForce = false; /* 저장 직후 실시간 평점 비교 카드의 KAMF 칸을 강제 재조회 */
+  let plEdit = null; /* 본인 리뷰 수정 중인 상태 {id, rating, content, saving} */
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2578,10 +2582,30 @@
       body = '<p class="pl-kamf-empty">' + L5('아직 등록된 KAMF 리뷰가 없습니다.', 'No KAMF reviews have been registered yet.', 'Chưa có đánh giá KAMF nào được đăng.', 'KAMFに登録された口コミはまだありません。', '目前還沒有登錄的 KAMF 評論。') + '</p>';
     } else {
       body = '<ul class="pl-kamf-ul">' + k.reviews.map(function (r) {
-        return '<li><div class="pl-kamf-rh"><b>★ ' + esc(r.rating) + '</b>' +
+        var mine = isMyReview(r.id);
+        var editor = plEdit && plEdit.id === r.id
+          ? '<div class="pl-kamf-edit" data-redit="' + esc(r.id) + '">' +
+              '<div class="pl-kamf-stars">' + [1,2,3,4,5].map(function (n) {
+                return '<button type="button" class="pl-kamf-star' + (n <= (plEdit.rating || 0) ? ' on' : '') + '" data-redstar="' + n + '" aria-label="' + n + ' / 5">★</button>';
+              }).join('') + '</div>' +
+              '<textarea data-redtext maxlength="500" rows="3">' + esc(plEdit.content || '') + '</textarea>' +
+              '<div class="pl-kamf-acts">' +
+                '<button type="button" class="pl-kamf-save" data-redsave="' + esc(r.id) + '"' + (plEdit.saving ? ' disabled' : '') + '>' + L5('저장', 'Save', 'Lưu', '保存', '儲存') + '</button>' +
+                '<button type="button" class="pl-kamf-cancel" data-redcancel>'
+                  + L5('취소', 'Cancel', 'Hủy', 'キャンセル', '取消') + '</button>' +
+              '</div>' +
+            '</div>'
+          : '<p>' + esc(r.content) + '</p>' +
+            (mine
+              ? '<div class="pl-kamf-acts">' +
+                  '<span class="pl-kamf-mine">' + L5('내 리뷰', 'My review', 'Đánh giá của tôi', '自分の口コミ', '我的評論') + '</span>' +
+                  '<button type="button" class="pl-kamf-editbtn" data-redit-open="' + esc(r.id) + '">' + L5('수정', 'Edit', 'Sửa', '編集', '修改') + '</button>' +
+                  '<button type="button" class="pl-kamf-delbtn" data-rdel="' + esc(r.id) + '">' + L5('삭제', 'Delete', 'Xóa', '削除', '刪除') + '</button>' +
+                '</div>'
+              : '');
+        return '<li data-rid="' + esc(r.id) + '"><div class="pl-kamf-rh"><b>★ ' + esc(r.rating) + '</b>' +
           '<span>' + esc(r.authorName || L5('방문 손님', 'Guest', 'Khách', 'お客様', '訪客')) + '</span>' +
-          '<time>' + esc(plTimeText(r.createdAt)) + '</time></div>' +
-          '<p>' + esc(r.content) + '</p></li>';
+          '<time>' + esc(plTimeText(r.createdAt)) + '</time></div>' + editor + '</li>';
       }).join('') + '</ul>' +
         (k.count != null && k.count > k.reviews.length
           ? '<p class="pl-kamf-empty">' + L5('최근 ' + k.reviews.length + '건을 보여 줍니다.', 'Showing the latest ' + k.reviews.length + '.', 'Hiển thị ' + k.reviews.length + ' mới nhất.', '最新' + k.reviews.length + '件を表示しています。', '顯示最新 ' + k.reviews.length + ' 則。') + '</p>'
@@ -2591,7 +2615,152 @@
   }
   function plKamfPaint() {
     const host = document.getElementById('plRvwList');
-    if (host) host.innerHTML = plKamfListHTML();
+    if (host) { host.innerHTML = plKamfListHTML(); plKamfBindList(); }
+  }
+
+  /* 내가 쓴 리뷰 id 기억 — 서버 GET 은 작성자를 내보내지 않으므로, 저장 응답의 id 를 이 기기에 남겼다가
+     목록에서 수정·삭제 버튼을 보여 준다(실제 권한 확인은 서버 PATCH/DELETE 가 한다). */
+  function myReviews() {
+    try {
+      const raw = localStorage.getItem(MY_REVIEWS_KEY);
+      const obj = raw ? JSON.parse(raw) : null;
+      return obj && typeof obj === 'object' && Array.isArray(obj.ids) ? obj : { ids: [] };
+    } catch (e) { return { ids: [] }; }
+  }
+  function isMyReview(id) {
+    if (!id) return false;
+    return myReviews().ids.indexOf(String(id)) >= 0;
+  }
+  function rememberReview(id, storeKey) {
+    if (!id) return;
+    const m = myReviews();
+    if (m.ids.indexOf(String(id)) < 0) m.ids.unshift(String(id));
+    m.ids = m.ids.slice(0, 100);
+    m.store = storeKey || m.store || null;
+    try { localStorage.setItem(MY_REVIEWS_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  function forgetReview(id) {
+    const m = myReviews();
+    m.ids = m.ids.filter(function (x) { return x !== String(id); });
+    try { localStorage.setItem(MY_REVIEWS_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+
+  function plEditStart(id) {
+    const r = (plKamf.reviews || []).filter(function (x) { return String(x.id) === String(id); })[0];
+    if (!r) return;
+    plEdit = { id: String(id), rating: Number(r.rating) || 5, content: r.content || '', saving: false };
+    plKamfPaint();
+    const el = document.querySelector('[data-redtext]');
+    if (el) { el.focus(); try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {} }
+  }
+  function plEditCancel() {
+    plEdit = null;
+    plKamfPaint();
+  }
+  function plEditSave(id) {
+    if (!plEdit || plEdit.saving) return;
+    const box = document.querySelector('[data-redit="' + id + '"]');
+    const ta = box ? box.querySelector('[data-redtext]') : null;
+    const content = String((ta && ta.value) || plEdit.content || '').trim();
+    if (content.replace(/\s/g, '').length < 2) { toast(plSaveErrorText(400, { error: 'content_too_short' })); return; }
+    plEdit.content = content;
+    plEdit.saving = true;
+    plKamfPaint();
+    fetch(KAMF_REVIEWS_API + '/' + encodeURIComponent(id), {
+      method: 'PATCH',
+      mode: 'cors',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ rating: plEdit.rating, content: content })
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }, function () { return { ok: r.ok, status: r.status, j: null }; }); })
+      .then(function (res) {
+        if (!res.ok || (res.j && res.j.ok === false)) {
+          plEdit.saving = false;
+          plKamfPaint();
+          toast(res.status === 403
+            ? L5('로그인한 계정의 리뷰만 수정할 수 있습니다.', 'Only reviews of the signed-in account can be edited.', 'Chỉ sửa được đánh giá của tài khoản đang đăng nhập.', 'ログイン中のアカウントの口コミだけ編集できます。', '只能修改目前登入帳戶的評論。')
+            : plSaveErrorText(res.status, res.j));
+          return;
+        }
+        const j = res.j || {};
+        plKamf = {
+          key: plKamf.key,
+          count: j.count != null ? j.count : plKamf.count,
+          avg: j.avgRating != null ? j.avgRating : plKamf.avg,
+          reviews: (plKamf.reviews || []).map(function (x) { return String(x.id) === String(id) ? j.review : x; }),
+          loading: false, error: '', at: 0
+        };
+        plEdit = null;
+        plRateForce = true;
+        plKamfPaint();
+        renderPlace(true);
+        plKamfLoad(true);
+        toast(L5('리뷰를 수정했습니다.', 'Review updated.', 'Đã sửa đánh giá.', '口コミを編集しました。', '已修改評論。'));
+      })
+      .catch(function () {
+        plEdit.saving = false;
+        plKamfPaint();
+        toast(plSaveErrorText(0, null));
+      });
+  }
+  function plDeleteReview(id) {
+    if (!window.confirm(L5('이 리뷰를 KAMF에서 삭제할까요?', 'Delete this review from KAMF?', 'Xóa đánh giá này khỏi KAMF?', 'この口コミをKAMFから削除しますか？', '要從 KAMF 刪除這則評論嗎？'))) return;
+    fetch(KAMF_REVIEWS_API + '/' + encodeURIComponent(id), { method: 'DELETE', mode: 'cors', credentials: 'include' })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }, function () { return { ok: r.ok, status: r.status, j: null }; }); })
+      .then(function (res) {
+        if (!res.ok || (res.j && res.j.ok === false)) {
+          toast(res.status === 403
+            ? L5('로그인한 계정의 리뷰만 삭제할 수 있습니다.', 'Only reviews of the signed-in account can be deleted.', 'Chỉ xóa được đánh giá của tài khoản đang đăng nhập.', 'ログイン中のアカウントの口コミだけ削除できます。', '只能刪除目前登入帳戶的評論。')
+            : plSaveErrorText(res.status, res.j));
+          return;
+        }
+        const j = res.j || {};
+        forgetReview(id);
+        plKamf = {
+          key: plKamf.key,
+          count: j.count != null ? j.count : Math.max(0, (plKamf.count || 1) - 1),
+          avg: j.avgRating != null ? j.avgRating : plKamf.avg,
+          reviews: (plKamf.reviews || []).filter(function (x) { return String(x.id) !== String(id); }),
+          loading: false, error: '', at: 0
+        };
+        plEdit = null;
+        plRateForce = true;
+        plKamfPaint();
+        renderPlace(true);
+        plKamfLoad(true);
+        toast(L5('리뷰를 삭제했습니다.', 'Review deleted.', 'Đã xóa đánh giá.', '口コミを削除しました。', '已刪除評論。'));
+      })
+      .catch(function () { toast(plSaveErrorText(0, null)); });
+  }
+
+  /* 목록의 수정·삭제 버튼 — 한 번만 위임으로 묶는다 */
+  function plKamfBindList() {
+    const host = document.getElementById('plRvwList');
+    if (!host || host.dataset.bound === '1') return;
+    host.dataset.bound = '1';
+    host.addEventListener('click', function (ev) {
+      const tgt = ev.target;
+      if (!tgt || !tgt.closest) return;
+      const open = tgt.closest('[data-redit-open]');
+      if (open) { plEditStart(open.getAttribute('data-redit-open')); return; }
+      const del = tgt.closest('[data-rdel]');
+      if (del) { plDeleteReview(del.getAttribute('data-rdel')); return; }
+      const save = tgt.closest('[data-redsave]');
+      if (save) { plEditSave(save.getAttribute('data-redsave')); return; }
+      const cancel = tgt.closest('[data-redcancel]');
+      if (cancel) { plEditCancel(); return; }
+      const star = tgt.closest('[data-redstar]');
+      if (star && plEdit) {
+        plEdit.rating = Number(star.getAttribute('data-redstar')) || 5;
+        const box = star.closest('[data-redit]');
+        if (box) {
+          Array.prototype.forEach.call(box.querySelectorAll('[data-redstar]'), function (b) {
+            b.classList.toggle('on', Number(b.getAttribute('data-redstar')) <= plEdit.rating);
+          });
+        }
+      }
+    });
   }
   function plKamfLoad(force) {
     const key = plKey();
@@ -2674,6 +2843,7 @@
     fetch(KAMF_REVIEWS_API, {
       method: 'POST',
       mode: 'cors',
+      credentials: 'include', /* SSO 쿠키 → 로그인 회원이면 서버가 author_member_id 를 남긴다 */
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     })
@@ -2688,6 +2858,7 @@
           return;
         }
         plReview.save = { ok: true, duplicate: !!j.duplicate, count: j.count, avg: j.avgRating, id: (j.review && j.review.id) || null };
+        if (plReview.save.id) rememberReview(plReview.save.id, plKey());
         plKamf = {
           key: plKey(),
           count: j.count != null ? j.count : plKamf.count,
@@ -3026,7 +3197,7 @@
       }, plRateForce);
       plRateForce = false;
     }
-    if (plTab === 'home' && document.getElementById('plRvwList')) plKamfLoad(false);
+    if (plTab === 'home' && document.getElementById('plRvwList')) { plKamfBindList(); plKamfLoad(false); }
     if (!keepScroll) { /* 탭 전환 시에도 스크롤 유지 */ }
   }
 
@@ -3722,9 +3893,23 @@
     let qMode = '';
     try { qMode = (new URLSearchParams(location.search).get('mode') || '').toLowerCase(); } catch (e) {}
     if (qMode === 'owner') {
-      if (mode !== 'owner') setMode('owner', { noHistory: true });
-      const v = HASH_VIEW[h] || 'owner';
-      if (v !== activeView) switchView(v, { noHash: true });
+      /* 비로그인 상태에서 주소만 쳐서 들어오는 우회를 막는다 — 로그인·권한 확인 후에만 사장님 화면을 연다. */
+      if (mode !== 'owner') {
+        if (ownerGate.allowed) {
+          setMode('owner', { noHistory: true });
+          const v = HASH_VIEW[h] || 'owner';
+          if (v !== activeView) switchView(v, { noHash: true });
+        } else {
+          openOwnerGate().then(function (ok) {
+            if (!ok) return;
+            const v = HASH_VIEW[h] || 'owner';
+            if (v !== activeView) switchView(v, { noHash: true });
+          });
+        }
+        return;
+      }
+      const v2 = HASH_VIEW[h] || 'owner';
+      if (v2 !== activeView) switchView(v2, { noHash: true });
       return;
     }
     if (mode === 'owner') setMode('guest', { keepTab: true, keepView: true, noHistory: true });
@@ -4215,8 +4400,15 @@
   function renderOwnerBanner() {
     const p = document.querySelector('#owBannerText');
     if (!p) return;
-    p.innerHTML = '<b>' + L5('체험용 사장님 모드', 'Demo owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式') + '</b> · ' +
-      L5('실제 로그인 전 화면입니다. 여기서 바꾼 내용은 이 브라우저 화면에만 반영되고 저장·전송되지 않습니다.', 'You are not signed in. Changes here stay in this browser view and are not saved or sent.', 'Chưa đăng nhập. Thay đổi chỉ ở trình duyệt này, không lưu hay gửi.', '実際のログイン前の画面です。変更内容はこのブラウザ表示だけで、保存・送信されません。', '這是尚未登入的畫面。變更只留在這個瀏覽器畫面，不會儲存或傳送。');
+    const s = aidodoSessionNow();
+    const signed = sessionAllowsOwner(s);
+    const who = (s && s.user && (s.user.name || s.user.email)) || '';
+    p.innerHTML = signed
+      ? '<b>' + L5('사장님 모드', 'Owner mode', 'Chế độ chủ quán', 'オーナーモード', '老闆模式') + '</b> · ' +
+        esc(who) + ' · ' +
+        L5('로그인된 계정으로 열렸습니다. 매장 정보·예약·정산 연동은 단계적으로 연결됩니다.', 'Opened with your signed-in account. Store details, bookings and settlement connect step by step.', 'Đã mở bằng tài khoản đăng nhập. Thông tin quán, đặt bàn và quyết toán sẽ nối dần.', 'ログイン中のアカウントで開きました。店舗情報・予約・精算の連携は段階的に進みます。', '已用登入的帳戶開啟。店家資訊、預約與結算會逐步串接。')
+      : '<b>' + L5('사장님 로그인 필요', 'Owner sign-in required', 'Cần đăng nhập chủ quán', 'オーナーログインが必要', '需要老闆登入') + '</b> · ' +
+        L5('로그인하면 사장님 화면이 열립니다.', 'Sign in to open the owner console.', 'Đăng nhập để mở màn hình chủ quán.', 'ログインするとオーナー画面が開きます。', '登入後即開啟老闆畫面。');
     /* 원점 복귀 — 사장님 모드 어디서든 첫 화면(매장 지도)으로 한 번에 */
     const acts = document.querySelector('.ow-banner-acts');
     if (acts) {
@@ -4666,8 +4858,39 @@
     if (!s) return false;
     const user = s.user || {};
     const roles = s.roles || [];
+    let testRole = '';
+    try { testRole = sessionStorage.getItem('aidodo.test.role') || ''; } catch (e) { testRole = ''; }
     return Boolean(user.isAdmin) || user.role === 'owner' || user.role === 'admin' ||
-      roles.indexOf('owner') >= 0 || roles.indexOf('admin') >= 0;
+      roles.indexOf('owner') >= 0 || roles.indexOf('admin') >= 0 ||
+      (Boolean(s.canTestAllRoles) && testRole === 'owner');
+  }
+
+  /* ?mode=owner 게이트 — 로그인한 사장님·관리자만 사장님 화면을 연다.
+     비로그인이거나 권한이 없으면 「사장님을 위한 KAMF 사용 설명서 + 로그인」을 먼저 띄운다. */
+  const ownerGate = { allowed: false, pending: false };
+  async function openOwnerGate() {
+    if (ownerGate.pending) return false;
+    ownerGate.pending = true;
+    let s = aidodoSessionNow();
+    const acc = window.aidodoAccount;
+    if (!s && acc && acc.refresh && acc.status && acc.status() !== 'guest') {
+      try {
+        const fresh = await acc.refresh();
+        if (fresh && fresh.authenticated) s = fresh;
+      } catch (e) { /* 확인 실패 → 설명서로 */ }
+    }
+    ownerGate.pending = false;
+    if (sessionAllowsOwner(s)) {
+      ownerGate.allowed = true;
+      setMode('owner', { noHistory: true });
+      renderOwnerBanner();
+      return true;
+    }
+    ownerGate.allowed = false;
+    if (mode === 'owner') setMode('guest', { keepView: true, noHistory: true });
+    renderLogin();
+    openModal('loginModal');
+    return false;
   }
   async function openLogin() {
     /* 이미 통합 로그인한 사장님·관리자면 설명 모달 없이 KAMF 사장님 관리 화면(?mode=owner)으로 바로 들어간다. */
@@ -5194,12 +5417,33 @@
     }
 
     if (wantMode === 'owner') {
+      /* 비로그인 ?mode=owner 우회 차단 — 세션 확인 후 사장님이면 열고, 아니면 설명서+로그인. */
       const startView = HASH_VIEW[(location.hash || '').toLowerCase()] || 'owner';
-      setMode('owner');
-      if (startView !== 'owner') switchView(startView, { noHash: true });
+      openOwnerGate().then(function (ok) {
+        if (!ok) return;
+        if (startView !== 'owner') switchView(startView, { noHash: true });
+      });
     } else {
       setMode('guest', { keepTab: true, keepView: true });
     }
+    /* 위젯이 늦게 로그인 상태를 확인해도 ?mode=owner 요청을 이어서 처리한다. */
+    document.addEventListener('aidodo:account', function (ev) {
+      const d = ev && ev.detail ? ev.detail : {};
+      let qm = '';
+      try { qm = (new URLSearchParams(location.search).get('mode') || '').toLowerCase(); } catch (e) {}
+      if (qm !== 'owner' || mode === 'owner' || ownerGate.pending) return;
+      const s = d.session && d.session.authenticated ? d.session : null;
+      if (d.status === 'member' && sessionAllowsOwner(s)) {
+        ownerGate.allowed = true;
+        syncFromLocation();
+      }
+    });
+    /* 위젯이 아예 없거나 실패해도 2.5초 뒤 한 번 더 확인한다. */
+    setTimeout(function () {
+      let qm = '';
+      try { qm = (new URLSearchParams(location.search).get('mode') || '').toLowerCase(); } catch (e) {}
+      if (qm === 'owner' && mode !== 'owner' && !ownerGate.pending) openOwnerGate();
+    }, 2500);
     if (location.hash === '#apply' || location.hash === '#data' || location.hash === '#aifirst') {
       const t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(() => t.scrollIntoView(), 80);
