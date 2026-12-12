@@ -3027,6 +3027,8 @@
 
   /* ---------------- 공개 소상공인 매장 디렉터리 (첫 화면) ---------------- */
   const DIR_ORDER = ['seoul', 'yenspa'];
+  /* 첫 화면 지도에서 한 매장을 열 때의 배율 — 반경 500m 안팎의 옆집이 한 화면에 들어온다 */
+  const DF_FOCUS_ZOOM = 16;
 
   function dirDaysText(b) {
     const dows = (b.hours.closedDow || []);
@@ -3388,6 +3390,8 @@
   let dfScanned = false;
   let dfScanInside = null;
   let dfProgramMove = false;
+  /* 첫 화면 지도로 돌아올 때 바로 이 매장 좌표로 줌인하기 위한 예약값 (plBackToDir → dfInitMap) */
+  let dfPendingFocus = null;
 
   function dfStatusPhrase(key) {
     const b = plDataFor(key);
@@ -3578,8 +3582,11 @@
         dfMarkers[key] = m;
         pts.push([b.lat, b.lng]);
       });
+      const focusKey = (dfPendingFocus && dfMarkers[dfPendingFocus]) ? dfPendingFocus : null;
+      dfPendingFocus = null;
       dfProgramMove = true;
-      if (pts.length) dfMap.setView(pts[0], 12);
+      if (focusKey) dfMap.setView([PLACE_DATA[focusKey].lat, PLACE_DATA[focusKey].lng], DF_FOCUS_ZOOM);
+      else if (pts.length) dfMap.setView(pts[0], 12);
       else dfMap.setView([20, 110], 2);
       dfMap.on('dragend', function () { dfMapEnableScan(); });
       dfMap.on('zoomend', function () { if (!dfProgramMove) dfMapEnableScan(); });
@@ -3589,6 +3596,23 @@
       dfMapFailHide();
       dfUpdatePins([]);
       try { window.KAMF_IKSAN && window.KAMF_IKSAN.attach(dfMap); } catch (e) {}
+      /* 검증용 읽기 전용 훅 — 지도 중심·배율만 돌려준다 */
+      window.KAMF_MAP_STATE = function () {
+        try { const c = dfMap.getCenter(); return { lat: c.lat, lng: c.lng, zoom: dfMap.getZoom() }; }
+        catch (e) { return null; }
+      };
+      /* 사장님 화면에서 「주변 매장 지도에서 보기」로 들어온 경우: 지도를 화면에 올리고 그 매장 핀을 연다 */
+      if (focusKey) {
+        dfHighlightCard(focusKey);
+        setTimeout(function () {
+          const el = document.getElementById('dfMap');
+          if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+          setTimeout(function () {
+            try { dfMap.invalidateSize(); } catch (e) {}
+            try { dfMarkers[focusKey].openPopup(); } catch (e) {}
+          }, 260);
+        }, 120);
+      }
     } catch (e) { dfMapFail(); }
   }
 
@@ -3682,11 +3706,51 @@
     return { view: 'dir' };
   }
 
+  /* 주소 하나로 화면을 맞춘다 — ?mode=owner → 사장님, #store-* → 매장 상세, 그 외 → 첫 화면(매장 지도).
+     뒤로가기·앞으로가기(popstate)와 해시 이동(hashchange)이 같이 올 때는 한 번만 처리한다. */
+  let lastSyncAt = 0;
+  function syncFromLocation() {
+    const now = Date.now();
+    if (now - lastSyncAt < 40) return;
+    lastSyncAt = now;
+    const h = (location.hash || '').toLowerCase();
+    let qMode = '';
+    try { qMode = (new URLSearchParams(location.search).get('mode') || '').toLowerCase(); } catch (e) {}
+    if (qMode === 'owner') {
+      if (mode !== 'owner') setMode('owner', { noHistory: true });
+      const v = HASH_VIEW[h] || 'owner';
+      if (v !== activeView) switchView(v, { noHash: true });
+      return;
+    }
+    if (mode === 'owner') setMode('guest', { keepTab: true, keepView: true, noHistory: true });
+    if (h === '#apply' || h === '#data' || h === '#aifirst') {
+      const t = document.getElementById(h.slice(1));
+      if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60);
+      return;
+    }
+    const r = plRoute();
+    if (r.view === 'store') {
+      plStore = r.store;
+      plView = 'store';
+      plTab = r.tab;
+      closePlaceDrawer();
+      renderGuest();
+      window.scrollTo(0, 0);
+      return;
+    }
+    if (plView !== 'dir') {
+      plView = 'dir';
+      closePlaceDrawer();
+      renderGuest();
+    }
+    window.scrollTo(0, 0);
+  }
+
   function plCrumb(d) {
     const other = plStore === 'seoul' ? 'yenspa' : 'seoul';
     const o = PLACE_DATA[other];
     return '<div class="pl-crumb">' +
-      '<button type="button" class="pl-crumb-back" data-pdirback>' + L5('← 매장 지도로 돌아가기', '← Back to the store map', '← Về bản đồ quán', '← 店舗マップに戻る', '← 回到店家地圖') + '</button>' +
+      '<button type="button" class="pl-crumb-back" data-pdirback>' + L5('← 첫 화면(매장 지도)', '← Home (store map)', '← Trang đầu (bản đồ quán)', '← 最初の画面（店舗マップ）', '← 首頁（店家地圖）') + '</button>' +
       '<span class="pl-crumb-now">' + esc(T(d.name)) + '</span>' +
       '<button type="button" class="pl-crumb-sw" data-pstore="' + other + '" title="' + esc(T(o.name)) + '">' + L5('다른 실증 매장', 'Other pilot store', 'Quán thí điểm khác', 'もう一つの実証店', '另一家實證店家') + ': ' + esc(T(o.name)) + ' →</button>' +
     '</div>';
@@ -4068,31 +4132,34 @@
     document.body.style.overflow = '';
   }
 
+  /* 사장님 로그인 = 「사장님을 위한 KAMF 사용 설명서」(4단계) + 통합 로그인 버튼.
+     SSO 위젯이 붙기 전까지는 비로그인 방문자에게 사장님 화면을 바로 열어 주지 않는다.
+     관리자 테스트용 ?mode=owner 직접 진입과 사장님 화면 자체는 그대로 두고,
+     1단계-2에서 SSO 위젯이 붙으면 아래 버튼 자리에 로그인 게이트를 연결한다. */
   function renderLogin() {
     const t = document.querySelector('#loginTitle');
     const lead = document.querySelector('#loginLead');
     const body = document.querySelector('#loginBody');
     if (!body) return;
-    if (t) t.textContent = L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入');
-    if (lead) lead.textContent = L5('매장 정보·메뉴·영업시간·예약은 사장님만 볼 수 있습니다.', 'Store details, menu, hours and bookings are visible to the owner only.', 'Thông tin quán, thực đơn, giờ và đặt bàn chỉ chủ quán xem được.', '店舗情報・メニュー・営業時間・予約はオーナーのみ閲覧できます。', '店家資訊、菜單、營業時間與訂位僅限老闆查看。');
+    if (t) t.textContent = L5('사장님을 위한 KAMF 사용 설명서', 'A KAMF guide for owners', 'Hướng dẫn KAMF cho chủ quán', 'オーナー向けKAMF使用説明書', '給老闆的 KAMF 使用說明');
+    if (lead) lead.textContent = L5('사장님 화면은 AIDODO 통합 로그인 후에 열립니다. 로그인 전에 무엇이 되는지 4단계로 정리했습니다.', 'The owner screens open after signing in to the AIDODO account. Here is what they do, in four steps.', 'Màn hình chủ quán mở sau khi đăng nhập tài khoản AIDODO. Bốn bước tóm tắt những gì bạn làm được.', 'オーナー画面はAIDODO統合ログイン後に開きます。ログイン前に何ができるかを4段階でまとめました。', '老闆畫面在 AIDODO 整合登入後開啟。以下 4 個步驟說明登入後能做的事。');
     body.innerHTML = '' +
       '<div class="lg-step">' +
-        '<p class="lg-t">' + PL_ICON.key + L5('AIDODO 통합 계정', 'AIDODO account', 'Tài khoản AIDODO', 'AIDODO 統合アカウント', 'AIDODO 整合帳號') + '</p>' +
-        '<p class="lg-d">' + L5('예약·정산·세금 연동이 같은 계정에서 이어집니다. 로그인은 cloud.aidodo.kr/account/에서 처리됩니다.', 'Bookings, settlement and tax connect under one account. Sign-in is handled at cloud.aidodo.kr/account/.', 'Đặt bàn, quyết toán và thuế nối trong cùng tài khoản. Đăng nhập tại cloud.aidodo.kr/account/.', '予約・精算・税の連携が同じアカウントでつながります。ログインは cloud.aidodo.kr/account/ で行います。', '訂位、結算與稅務整合都在同一帳號。登入於 cloud.aidodo.kr/account/ 處理。') + '</p>' +
-        '<a class="btn btn-primary btn-block" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">' + L5('통합 계정 페이지 열기', 'Open the account page', 'Mở trang tài khoản', '統合アカウントを開く', '開啟整合帳號頁面') + '</a>' +
-        '<p class="modal-note">' + L5('통합 로그인 연동은 준비 중입니다. 지금은 계정 페이지로 이동하며, 아래 체험 모드로 관리 화면을 먼저 확인하실 수 있습니다.', 'The single sign-in link is being prepared; for now this opens the account page. You can look around the owner screens with the demo mode below.', 'Liên kết đăng nhập đang được chuẩn bị; hiện tại sẽ mở trang tài khoản. Bạn có thể xem màn hình chủ quán bằng chế độ thử bên dưới.', '統合ログイン連携は準備中です。現在はアカウントページが開きます。下の体験モードでオーナー画面を先にご確認いただけます。', '整合登入連結正在準備中，目前會開啟帳號頁面。可用下方體驗模式先查看老闆畫面。') + '</p>' +
-      '</div>' +
-      '<div class="lg-step">' +
-        '<p class="lg-t">' + PL_ICON.store + L5('체험용 사장님 모드', 'Demo owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式') + '</p>' +
-        '<p class="lg-d">' + L5('실제 로그인 없이 사장님 화면을 먼저 봅니다. 여기서 바꾼 내용은 이 브라우저 화면에만 반영되고 저장·전송되지 않습니다.', 'Open the owner screens without signing in. Anything you change stays in this browser view and is not saved or sent.', 'Mở màn hình chủ quán mà không cần đăng nhập. Thay đổi chỉ ở trên trình duyệt này, không lưu hay gửi.', 'ログインせずにオーナー画面を先に確認します。変更内容はこのブラウザ表示だけで、保存・送信されません。', '不登入先查看老闆畫面。變更只留在這個瀏覽器畫面，不會儲存或傳送。') + '</p>' +
-        '<button type="button" class="btn btn-ghost btn-block" id="loginDemo">' + L5('체험용 사장님 모드로 보기', 'Open the demo owner mode', 'Xem chế độ chủ quán thử', '体験オーナーモードで見る', '以體驗老闆模式查看') + '</button>' +
+        '<p class="lg-t">' + PL_ICON.doc + L5('4단계로 보는 사장님 화면', 'The owner screens in four steps', 'Màn hình chủ quán qua bốn bước', '4つのステップで見るオーナー画面', '四個步驟看老闆畫面') + '</p>' +
+        '<ol class="lg-guide">' +
+          '<li><b>' + L5('① 손님 화면과 AI 노출 구조', '① The guest page and how AI reads it', '① Trang khách và cách AI đọc', '① お客様ページとAIの読み取り構造', '① 顧客頁面與 AI 讀取結構') + '</b>' +
+            '<span>' + L5('손님은 지도와 매장 페이지에서 보고, 손님의 AI 비서는 같은 값을 JSON-LD·llms.txt로 읽습니다. 상호·주소·영업시간·메뉴가 AI 검색의 기준이 됩니다.', 'Guests see the map and your store page; their AI assistants read the same facts from JSON-LD and llms.txt. Name, address, hours and menu become the basis of AI search.', 'Khách xem bản đồ và trang quán; trợ lý AI của khách đọc cùng dữ liệu từ JSON-LD và llms.txt. Tên, địa chỉ, giờ mở cửa và thực đơn là căn cứ để AI tìm thấy quán.', 'お客様は地図と店舗ページを見て、お客様のAI秘書は同じ値をJSON-LD・llms.txtから読みます。店名・住所・営業時間・メニューがAI検索の基準になります。', '客人看地圖與店家頁面，客人的 AI 助理從 JSON-LD、llms.txt 讀取同一份資料。店名、地址、營業時間、菜單成為 AI 搜尋的依據。') + '</span></li>' +
+          '<li><b>' + L5('② 주변 상권·옆집 10곳 실시간 비교', '② Your market and the 10 shops next door', '② Khu vực quanh quán và 10 quán bên cạnh', '② 周辺商圏と隣の店10店の比較', '② 周邊商圈與隔壁 10 家店家比較') + '</b>' +
+            '<span>' + L5('반경 500m·1km의 같은 업종 수와 가까운 옆집 10곳의 평점·리뷰를 실제 상가 데이터로 비교합니다.', 'Compare the number of same-category shops within 500 m and 1 km, and the ratings and reviews of the nearest ten, from the real shop dataset.', 'So sánh số quán cùng ngành trong 500 m·1 km và điểm, đánh giá của 10 quán gần nhất từ dữ liệu thật.', '半径500m・1kmの同業種数と、近い隣の店10店の評価・口コミを実際の商街データで比較します。', '以實際商街資料比較半徑 500 公尺、1 公里內的同業別數量，以及最近 10 家隔壁店家的評分與評論。') + '</span></li>' +
+          '<li><b>' + L5('③ 구글·네이버·카카오 평점·리뷰 통합 관리', '③ Google, Naver and Kakao ratings in one place', '③ Điểm, đánh giá Google·Naver·Kakao một chỗ', '③ Google・Naver・Kakaoの評価・口コミを一元管理', '③ Google、Naver、Kakao 評分與評論整合管理') + '</b>' +
+            '<span>' + L5('세 곳에 흩어진 공개 평점·리뷰를 한 화면에서 보고, 확인된 값만 숫자로 표시합니다.', 'See public ratings and reviews from all three in one screen; only values actually read are shown as numbers.', 'Xem điểm và đánh giá công khai của cả ba nơi trên một màn hình; chỉ hiển thị số đã đọc được.', '3か所に分かれた公開評価・口コミを1画面で確認し、取得できた値だけを数値で表示します。', '在一個畫面查看三處的公開評分與評論，只顯示實際讀取到的數值。') + '</span></li>' +
+          '<li><b>' + L5('④ 통합 로그인 및 무료 도입 신청', '④ One sign-in and a free start', '④ Đăng nhập hợp nhất và đăng ký miễn phí', '④ 統合ログインと無料導入申し込み', '④ 整合登入與免費導入申請') + '</b>' +
+            '<span>' + L5('AIDODO 통합 계정으로 로그인하면 예약·정산·세금 연동이 이어지고, 무료 도입 신청을 받습니다.', 'Signing in with the AIDODO account connects bookings, settlement and tax, and takes your free onboarding request.', 'Đăng nhập bằng tài khoản AIDODO để nối đặt bàn, quyết toán, thuế và gửi yêu cầu dùng miễn phí.', 'AIDODO統合アカウントでログインすると、予約・精算・税の連携がつながり、無料導入申し込みを受け付けます。', '以 AIDODO 整合帳號登入後，預約、結算與稅務整合會串接起來，並受理免費導入申請。') + '</span></li>' +
+        '</ol>' +
+        '<a class="btn btn-primary btn-block" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
+        '<p class="modal-note">' + L5('통합 로그인(SSO) 연동은 준비 중입니다. 지금은 AIDODO 계정 페이지로 이동합니다.', 'Single sign-on is being prepared; for now this opens the AIDODO account page.', 'Đăng nhập một lần (SSO) đang được chuẩn bị; hiện tại sẽ mở trang tài khoản AIDODO.', '統合ログイン（SSO）連携は準備中です。現在はAIDODOアカウントページが開きます。', '整合登入（SSO）串接正在準備中，目前會開啟 AIDODO 帳號頁面。') + '</p>' +
       '</div>' +
       '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 cs@krsys.net · 1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at cs@krsys.net · +82-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ cs@krsys.net · +82-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は cs@krsys.net · +82-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 cs@krsys.net · +82-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
-    const demo = document.querySelector('#loginDemo');
-    if (demo) demo.addEventListener('click', function () {
-      closeModal('loginModal');
-      setMode('owner');
-    });
   }
 
   /* ---------------- 사장님 모드 ---------------- */
@@ -4129,7 +4196,13 @@
     try {
       const u = new URL(location.href);
       if (m === 'owner') u.searchParams.set('mode', 'owner'); else u.searchParams.delete('mode');
-      history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+      const target = u.pathname + (u.search || '') + (u.hash || '');
+      const cur = location.pathname + location.search + location.hash;
+      /* 사용자가 직접 바꿀 때는 기록을 남겨 뒤로가기로 이전 모드(고객 화면 등)로 돌아가게 한다. */
+      if (target !== cur) {
+        if (opts.noHistory) history.replaceState(null, '', target);
+        else history.pushState({ kamf: 'mode', mode: m }, '', target);
+      }
     } catch (e) {}
     window.scrollTo(0, 0);
   }
@@ -4139,6 +4212,20 @@
     if (!p) return;
     p.innerHTML = '<b>' + L5('체험용 사장님 모드', 'Demo owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式') + '</b> · ' +
       L5('실제 로그인 전 화면입니다. 여기서 바꾼 내용은 이 브라우저 화면에만 반영되고 저장·전송되지 않습니다.', 'You are not signed in. Changes here stay in this browser view and are not saved or sent.', 'Chưa đăng nhập. Thay đổi chỉ ở trình duyệt này, không lưu hay gửi.', '実際のログイン前の画面です。変更内容はこのブラウザ表示だけで、保存・送信されません。', '這是尚未登入的畫面。變更只留在這個瀏覽器畫面，不會儲存或傳送。');
+    /* 원점 복귀 — 사장님 모드 어디서든 첫 화면(매장 지도)으로 한 번에 */
+    const acts = document.querySelector('.ow-banner-acts');
+    if (acts) {
+      let b = document.getElementById('owBannerBack');
+      if (!b) {
+        b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'owBannerBack';
+        b.className = 'ow-banner-back';
+        b.setAttribute('data-oback', '');
+        acts.insertBefore(b, acts.firstChild);
+      }
+      b.textContent = '← ' + L5('첫 화면(매장 지도)', 'Home (store map)', 'Trang đầu (bản đồ quán)', '最初の画面（店舗マップ）', '首頁（店家地圖）');
+    }
   }
 
   function owTag(text, kind) { return '<span class="ow-tag' + (kind ? ' ' + kind : '') + '">' + text + '</span>'; }
@@ -4299,6 +4386,7 @@
         '<p class="ow-why-d">' + L5('옆집은 이미 AI로 검색되고 있습니다. AI 밖에 있으면 손님 선택지에서 빠집니다. 상호·주소 확인과 동의만 하시면 연결은 저희가 챙깁니다.', 'The shop next door is already found by AI. A shop outside AI drops out of a guest’s choices. Confirm your name and address and consent — we handle the connections.', 'Quán bên cạnh đã được AI tìm thấy. Quán nằm ngoài AI sẽ rời khỏi lựa chọn của khách. Chỉ cần xác nhận tên, địa chỉ và đồng ý — phần kết nối để chúng tôi lo.', '隣の店はすでにAIで検索されています。AIの外にあると、お客様の選択肢から外れます。店名・住所の確認と同意だけで、接続はこちらで整えます。', '隔壁店家早已被 AI 搜尋到。站在 AI 之外，就會從客人的選擇中消失。只要確認店名、地址並同意，連結由我們處理。') + '</p>' +
         '<p class="ow-why-n">' + L5('AI 검색에 등록될 수 있게 정보를 구조화해 두는 것입니다. 노출 순위와 결과는 각 AI가 정하며, KAMF는 순위를 보장하지 않습니다.', 'This makes your information structured so that AI search can pick it up. Ranking and results are decided by each AI; KAMF does not guarantee placement.', 'Đây là việc cấu trúc thông tin để AI có thể tìm thấy. Thứ hạng và kết quả do từng AI quyết định; KAMF không bảo đảm thứ hạng.', 'AI検索が拾えるように情報を構造化しておくものです。表示順位や結果は各AIが決めるもので、KAMFは順位を保証しません。', '這是把資訊結構化，讓 AI 搜尋能夠收錄。曝光順序與結果由各 AI 決定，KAMF 不保證排名。') + '</p>' +
         '<div class="ow-acts">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-oback>← ' + L5('첫 화면(매장 지도)', 'Home (store map)', 'Trang đầu (bản đồ quán)', '最初の画面（店舗マップ）', '首頁（店家地圖）') + '</button>' +
           '<button type="button" class="btn btn-primary btn-sm" data-ow="guest">' + L5('고객용 페이지 보기', 'Open the guest page', 'Xem trang khách', 'お客様ページを見る', '查看顧客頁面') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="ai">' + L5('매장 운영 · AI 워크스페이스', 'Store operations · AI workspace', 'Vận hành · AI', '店舗運営 · AIワークスペース', '店家營運 · AI 工作區') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('매장 정보 편집', 'Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料') + '</button>' +
@@ -4335,9 +4423,9 @@
             : '<p class="ow-note">' + L5('익산시 공공데이터를 불러오는 중입니다…', 'Loading the Iksan public dataset…', 'Đang tải dữ liệu công khai Iksan…', '益山市の公共データを読み込み中…', '正在載入益山市公共資料…') + '</p>') +
           '<div class="pl-actions"><button type="button" class="pl-btn" data-ow="dir">' + L5('주변 매장 지도에서 보기', 'See nearby stores on the map', 'Xem quán quanh đây trên bản đồ', '周辺店舗を地図で見る', '在地圖看周邊店家') + '</button>' +
             (ik && ik.nearest.length ? '<button type="button" class="pl-btn" data-owrate-top="3">' + L5('위 3곳 한 번에 조회', 'Check the top 3', 'Tra cứu 3 quán đầu', '上位3店をまとめて取得', '一次查詢前 3 家') + '</button>' : '') +
-            '<a class="pl-btn" href="https://bigdata.sbiz.or.kr/#/hotplace/gis" target="_blank" rel="noopener">' + L5('소상공인365 동네 매출·유동인구 보기', 'Neighbourhood sales & foot traffic on SBIZ 365', 'Doanh thu & lưu lượng khách trên SBIZ 365', '商店街の売上・人流をSBIZ365で見る', '在 SBIZ 365 看商圈銷售與人流') + ' ↗</a>' +
+            '<a class="pl-btn" href="https://bigdata.sbiz.or.kr/" target="_blank" rel="noopener">' + L5('소상공인365 동네 매출·유동인구 보기', 'Neighbourhood sales & foot traffic on SBIZ 365', 'Doanh thu & lưu lượng khách trên SBIZ 365', '商店街の売上・人流をSBIZ365で見る', '在 SBIZ 365 看商圈銷售與人流') + ' ↗</a>' +
           '</div>' +
-          '<p class="ow-note ow-sbiz">' + L5('옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다.', 'A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency).', 'Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365.', '隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。', '隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。') + '</p>' +
+          '<p class="ow-note ow-sbiz">' + L5('옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다. 공공기관 사이트 특성상 해외 접속이나 점검 중에는 열리지 않을 수 있습니다.', 'A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency). As a public-agency site, it may not open from abroad or during maintenance.', 'Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365. Là trang của cơ quan công, có thể không mở được từ nước ngoài hoặc khi bảo trì.', '隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。公共機関のサイトのため、海外からの接続やメンテナンス中は開けないことがあります。', '隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。公共機構網站，海外連線或維護期間可能無法開啟。') + '</p>' +
         '</article>'
 
         '<article class="ow-card">' +
@@ -4597,18 +4685,27 @@
     closePlaceDrawer();
     renderGuest();
     try {
-      history.replaceState(null, '', location.pathname + location.search + '#store-' + id + (plTab === 'home' ? '' : '/' + plTab));
+      const target = location.pathname + location.search + '#store-' + id + (plTab === 'home' ? '' : '/' + plTab);
+      const cur = location.pathname + location.search + location.hash;
+      /* 매장 상세는 기록을 쌓아 뒤로가기로 매장 지도(원점)에 돌아오게 한다. */
+      if (target !== cur) history.pushState({ kamf: 'store', store: id }, '', target);
+      else history.replaceState({ kamf: 'store', store: id }, '', target);
     } catch (e) {}
     window.scrollTo(0, 0);
   }
 
-  function plBackToDir() {
+  /* 원점 = 고객용 첫 화면(매장 지도). opts.focus 에 매장 키를 주면 그 좌표로 줌인한다. */
+  function plBackToDir(opts) {
+    opts = opts || {};
+    const focusKey = (opts.focus && PLACE_DATA[opts.focus]) ? opts.focus : null;
     plView = 'dir';
+    dfPendingFocus = focusKey;
     closePlaceDrawer();
     if (mode === 'owner') setMode('guest', { keepView: true });
     else renderGuest();
     try { history.replaceState(null, '', location.pathname + location.search + '#directory'); } catch (e) {}
     setTimeout(function () {
+      if (focusKey) return;  /* 지도 쪽(dfInitMap)에서 지도로 스크롤한다 */
       const t = document.getElementById('dfFind');
       if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' });
       else window.scrollTo(0, 0);
@@ -4963,14 +5060,17 @@
         e.preventDefault();
         const v = owBtn.dataset.ow;
         closeDrawer();
-        if (v === 'guest') { setMode('guest'); return; }
+        /* 고객 화면·매장 디렉토리 = 고객용 첫 화면(매장 지도). 사장님 모드 안의 옛 샘플 뷰로 보내지 않는다. */
+        if (v === 'guest') { plBackToDir(); return; }
+        if (v === 'dir') { plBackToDir({ focus: plStore || 'seoul' }); return; }
         switchView(v, v === 'about' ? { scrollTo: 'apply' } : undefined);
         return;
       }
-      if (t.closest('#owExit')) { setMode('guest'); return; }
-      if (t.closest('#owGuestLink')) { closeDrawer(); setMode('guest'); return; }
+      if (t.closest('#owExit')) { plBackToDir(); return; }
+      if (t.closest('#owGuestLink')) { plBackToDir(); return; }
       if (t.closest('#owAiReadLink')) { closeDrawer(); openAiRead(); return; }
-      if (t.closest('#plBrand')) { e.preventDefault(); plBackToDir(); return; }
+      if (t.closest('[data-oback]')) { e.preventDefault(); plBackToDir(); return; }
+      if (t.closest('#plBrand') || t.closest('#owBrand')) { e.preventDefault(); plBackToDir(); return; }
     });
 
     document.addEventListener('input', function (e) {
@@ -5073,24 +5173,8 @@
       const t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(() => t.scrollIntoView(), 80);
     }
-    window.addEventListener('hashchange', () => {
-      if (mode === 'guest') {
-        if ((location.hash || '').toLowerCase() === '#apply' || (location.hash || '').toLowerCase() === '#data' || (location.hash || '').toLowerCase() === '#aifirst') return;
-        const r = plRoute();
-        if (r.view === 'store') {
-          plStore = r.store;
-          plView = 'store';
-          plTab = r.tab;
-          renderGuest();
-        } else if (plView !== 'dir') {
-          plView = 'dir';
-          renderGuest();
-        }
-        return;
-      }
-      const v = HASH_VIEW[(location.hash || '').toLowerCase()] || 'owner';
-      if (v !== activeView) switchView(v, { noHash: true });
-    });
+    window.addEventListener('popstate', function () { syncFromLocation(); });
+    window.addEventListener('hashchange', function () { syncFromLocation(); });
 
     // scroll reveal
     if ('IntersectionObserver' in window) {
