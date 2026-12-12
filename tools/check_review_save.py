@@ -4,6 +4,7 @@
 usage:
   python3 tools/check_review_save.py local 402   # 로컬 서버 + API 응답 스텁(버튼·저장흐름·목록·KAMF 칸)
   python3 tools/check_review_save.py live 410    # https://kamf.aidodo.kr 라이브(실제 POST/GET)
+  python3 tools/check_review_save.py after 408   # 정리 후 상태(0건) 확인 — 저장 없이 화면만
 
 검증 항목
   1. 초안을 만들지 않아도 「KAMF에 리뷰 저장」 버튼이 보인다.
@@ -22,6 +23,8 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else 'local'
 PREFIX = int(sys.argv[2]) if len(sys.argv) > 2 else 402
 PORT = int(os.environ.get('PORT', '8778'))
 BASE = f'http://127.0.0.1:{PORT}' if MODE == 'local' else 'https://kamf.aidodo.kr'
+if MODE not in ('local', 'live', 'after'):
+    MODE = 'local'
 STORE_HASH = '#store-seoul'
 
 OVERFLOW_JS = r"""
@@ -175,6 +178,15 @@ def view(b, w, h, lang, tag, do_save, rep):
     errs = []
     pg.on('console', lambda m: errs.append('CONSOLE ' + m.text[:260]) if m.type == 'error' else None)
     pg.on('pageerror', lambda e: errs.append('PAGEERROR ' + str(e)[:260]))
+
+    def on_resp(resp):
+        if '/v1/kamf/reviews' in resp.url and resp.request.method == 'POST':
+            try:
+                rep.setdefault('posts', []).append({'status': resp.status, 'body': resp.json()})
+            except Exception as e:
+                rep.setdefault('posts', []).append({'status': resp.status, 'err': str(e)[:120]})
+
+    pg.on('response', on_resp)
     state = rep['stub_state']
     if MODE == 'local':
         stub_api(pg, state)
@@ -182,6 +194,10 @@ def view(b, w, h, lang, tag, do_save, rep):
     q = '' if lang == 'ko' else '?lang=' + lang
     pg.goto(BASE + '/' + q + STORE_HASH, wait_until='load')
     pg.wait_for_selector('.pl-rvw', timeout=60000)
+    try:
+        pg.wait_for_selector('.ik-ratings .ik-rate-h', timeout=90000)
+    except Exception:
+        pass
     pg.evaluate("() => { const el = document.querySelector('.pl-rvw'); if (el) el.scrollIntoView({block:'start'}); }")
     pg.wait_for_timeout(1200)
     data = {'errs': errs, 'before': pg.evaluate(CARD_JS)}
@@ -226,7 +242,7 @@ def main():
            'note_text': '숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.'}
     with sync_playwright() as p:
         b = p.chromium.launch()
-        view(b, 1440, 950, 'ko', 'ko-1440', True, rep)
+        view(b, 1440, 950, 'ko', 'ko-1440', MODE in ('local', 'live'), rep)
         view(b, 390, 844, 'ko', 'ko-390', MODE == 'local', rep)
         for lang in ('en', 'vi', 'ja', 'zh'):
             view(b, 1440, 950, lang, lang + '-1440', False, rep)

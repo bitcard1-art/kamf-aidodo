@@ -1,5 +1,42 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-12 (13차) — 손님 AI 리뷰 카드에 「KAMF에 리뷰 저장」 실제 등록 · 등록 리뷰 목록 · 실시간 비교 KAMF 칸 실집계
+
+지시: `내 의견으로 AI 비서가 리뷰 쓰기`(`plReviewCard`)에 **실제 `KAMF에 리뷰 저장` 버튼**과 **저장된 리뷰 목록·카운트 연동**을 붙이고 배포·검증. 실서버 API는 `b2b-aidodo-api` v1.4.0 `POST/GET /v1/kamf/reviews`(Supabase `public.kamf_reviews`, CORS 허용). 검증용으로 넣은 더미 리뷰는 끝난 뒤 삭제해 `seoul` 실데이터를 원래대로 되돌린다.
+
+### 1. 바꾼 것
+- **저장 버튼이 초안 없이도 보인다** — `plReviewOut(d)`가 초안 유무와 무관하게 액션 줄을 그린다. 카드 안 순서: 별점 → `작성자 (선택)`(기본 placeholder `방문 손님`) → `한 줄 소감` → `AI 초안 만들기`(보조) → **`KAMF에 리뷰 저장`(강조·teal)**. 초안을 만들면 그 위에 초안 미리보기 + `초안 복사`가 붙고, 초안 없이 바로 저장해도 AI 초안과 같은 글이 만들어져 저장·표시된다(별점·소감이 없으면 토스트로 안내).
+- **실제 등록** — `POST https://b2b-aidodo-api.onrender.com/v1/kamf/reviews` `{store_key, store_name, rating, content, author_name}`. `store_key`는 `plKey()`(= `seoul`/`yenspa`, 그 외 `seoul`), `content`는 초안 머리줄(`서울식당 · ★5/5`)을 뺀 손님 문장(2~500자, 서버가 공백 정규화), `author_name`은 입력값 또는 `방문 손님`. 성공 시 `KAMF에 저장됐습니다 · ★5 · 리뷰 1건` 상태(초록), 10분 내 중복이면 `이미 저장된 리뷰입니다. KAMF에 그대로 있습니다.`, 실패는 `429 저장 요청이 잠시 몰렸습니다…`·`500자 초과`·`연결 실패`로 구분해 카드 안에 그대로 표시.
+- **등록된 KAMF 리뷰 목록** — 카드 하단 `.pl-kamf-reviews#plRvwList`가 `GET /v1/kamf/reviews?store_key=…&limit=20`으로 제목(`등록된 KAMF 리뷰`)·집계(`★5 · 리뷰 1건`)·행별 `★별점 · 작성자 · 2026-12-12 20:02 · 본문`을 그린다. 0건이면 `아직 등록된 KAMF 리뷰가 없습니다.`, 실패하면 `불러오지 못했습니다` 안내. 저장 직후 강제 재조회 + 카드 집계 즉시 갱신.
+- **실시간 비교 카드 KAMF 칸이 실집계** — `renderPlace`가 `mountLive(host, {...}, plRateForce)`로 `store_key: plKey()`를 넘기고, `iksan.js` `fetchRate`가 `/v1/kamf/place-analyze` 쿼리에 `store_key`를 포함. `kamfCell(data.kamf)`가 `reviewCount`·`rating`을 그대로 `★ 5.0 · 1건`(0건이면 기존 `리뷰 0건`), 아래 줄은 `KAMF에 등록된 손님 리뷰`/`손님 검증 리뷰 · 사장님 연동 전`으로 구분. 저장 성공 시 `plRateForce=true`로 6시간 캐시를 건너뛰고 그 자리에서 재조회한다.
+- **캐시 키** — `rateKey`에 `store_key`를 넣고 `kamf.rate.v2:` → **`kamf.rate.v3:`** 로 올려, KAMF 집계가 없던 옛 6시간 캐시를 한 번에 무효화.
+- **안내 문구 교체(5개국어)** — `체험 화면입니다. 초안은 어디에도 등록되지 않고…` → **`KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.`**(EN/VI/JA/ZH 동일 취지), 카드 상단 설명도 `초안을 확인한 뒤 KAMF에 저장하거나, 복사해 구글·네이버에 직접 올리세요.`로 맞춤.
+- 캐시 버스팅: `index.html` `app.js?v=20261212rvw1` · `iksan.js?v=20261212rvw1` · `place.css?v=20261212rvw1` · `sw.js` `kamf-v42-20261212review-save`. 커밋 `ad379a2` → `main` 푸시.
+
+### 2. 라이브 검증 (Chrome headless · https://kamf.aidodo.kr/#store-seoul · `tools/check_review_save.py live 406`)
+| 항목 | 1440 | 390 |
+|---|---|---|
+| 버튼(초안 전) | `AI 초안 만들기` + **`KAMF에 리뷰 저장`** 둘 다 노출 · 저장이 강조 | 동일 |
+| 초안 후 | 초안 `서울식당 · ★5/5 숯불 고기가…` + `초안 복사` + `KAMF에 리뷰 저장` | 동일 |
+| 저장(POST) | **201** `{ok:true, duplicate:false, review.id=bba4fbc8-5632-4a1c-ac53-f789eafa6670, count:1, avgRating:5}` | — |
+| 상태 표시 | `KAMF에 저장됐습니다. · ★ 5 · 리뷰 1건` | 동일(중복 시 `이미 저장된 리뷰…`) |
+| 등록 목록 | `등록된 KAMF 리뷰 ★ 5 · 리뷰 1건` → `★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. …` | 동일 |
+| 실시간 비교 KAMF 칸 | 저장 전 `리뷰 0건` → 저장 후 **`★ 5.0 · 1건`** (`실시간 조회 20:02` — 캐시 건너뜀) | 동일 |
+| 5개국어 | EN `1 review` · VI `1 đánh giá` · JA `1件` · ZH `1 則` + 각 언어 안내문 정상 | KO 동일 |
+| 레이아웃 | 가로 넘침 0(`docW=clientW=1440`) | 넘침 0(`390=390`) |
+| 콘솔·페이지 에러 | 0 | 0 |
+
+### 3. 검증 데이터 정리 (원상복구)
+- Supabase `public.kamf_reviews`에서 위 테스트 행 1건 삭제(`DELETE … /rest/v1/kamf_reviews?id=eq.bba4fbc8-…` → **204**). 삭제 후 테이블 `[]`·API `GET /v1/kamf/reviews?store_key=seoul` → `count:0, reviews:[]`.
+- 삭제 후 재확인(`tools/check_review_save.py after 408`): 목록 `아직 등록된 KAMF 리뷰가 없습니다.` · KAMF 칸 `리뷰 0건` · 콘솔 에러 0 · 넘침 0 — `seoul` 실데이터는 저장 전 상태 그대로.
+
+스크린샷: 라이브 `406-live-1440-review-save-ko.png`(+`-card`·`-rate`) · `406-live-1440-review-save-{en,vi,ja,zh}.png`(+`-card`·`-rate`) · `407-live-390-review-save-ko.png`(+`-card`·`-rate`) / 정리 후 `408-after-1440-…`(+`-card`·`-rate`) · `409-after-390-…`(+`-card`·`-rate`).
+
+### 4. 남은 일 / 참고
+- 저장 API는 **IP당 시간 10회** 제한(`reviewRateLimitPerHour`). 같은 손님이 10분 안에 같은 글을 다시 올리면 `duplicate:true`로 기존 리뷰를 돌려준다(중복 저장 없음).
+- 손님 화면의 `store_key`는 실증 두 매장(`seoul`·`yenspa`)만 쓴다. 공공데이터 매장은 아직 KAMF 리뷰 저장 대상이 아니고, `yenspa`는 국내(`country: 'kr'`)가 아니어서 실시간 비교 카드에 KAMF 칸이 뜨지 않는다(카드·목록은 저장·표시 가능).
+- 사장님 화면에서 손님이 남긴 KAMF 리뷰를 모아 보는 목록은 아직 없다(손님 매장 페이지·비교 카드 집계까지만).
+
 ## 2026-12-12 (12차) — 사장님 「옆집 10곳 실시간 리뷰·평점 비교」 + 소상공인365 동네 매출·유동인구 바로가기
 
 지시: 경쟁업체 고객 유입·매출을 물었고, 개별 매장 실매출은 비공개·소상공인365는 오픈API 미개방이라 **"옆집 10곳 실시간 리뷰·평점 비교부터 넣고 소상공인365 바로가기를 연결하자"**에 `"그러자"`로 확정.

@@ -1,0 +1,250 @@
+{
+ "mode": "after",
+ "base": "https://kamf.aidodo.kr",
+ "shots": [
+  "408-after-1440-review-save-ko.png",
+  "408-after-1440-review-save-ko-card.png",
+  "408-after-1440-review-save-ko-rate.png",
+  "409-after-390-review-save-ko.png",
+  "409-after-390-review-save-ko-card.png",
+  "409-after-390-review-save-ko-rate.png",
+  "408-after-1440-review-save-en.png",
+  "408-after-1440-review-save-en-card.png",
+  "408-after-1440-review-save-en-rate.png",
+  "408-after-1440-review-save-vi.png",
+  "408-after-1440-review-save-vi-card.png",
+  "408-after-1440-review-save-vi-rate.png",
+  "408-after-1440-review-save-ja.png",
+  "408-after-1440-review-save-ja-card.png",
+  "408-after-1440-review-save-ja-rate.png",
+  "408-after-1440-review-save-zh.png",
+  "408-after-1440-review-save-zh-card.png",
+  "408-after-1440-review-save-zh-rate.png"
+ ],
+ "views": {
+  "ko-1440": {
+   "errs": [],
+   "before": {
+    "sub": "별점과 한 줄 소감만 적으면 AI가 초안을 다듬어 드립니다. 손님이 쓴 내용만 쓰고, 없는 내용은 지어내지 않습니다. 초안을 확인한 뒤 KAMF에 저장하거나, 복사해 구글·네이버에 직접 올리세요.",
+    "heading": "내 의견으로 AI 비서가 리뷰 쓰기",
+    "starOn": 0,
+    "author": "",
+    "note": "",
+    "draft": "",
+    "buttons": [
+     {
+      "text": "AI 초안 만들기",
+      "primary": false,
+      "disabled": false
+     },
+     {
+      "text": "KAMF에 리뷰 저장",
+      "primary": true,
+      "disabled": false
+     }
+    ],
+    "hasSaveBeforeDraft": true,
+    "status": "",
+    "statusTone": "",
+    "listText": "등록된 KAMF 리뷰 아직 등록된 KAMF 리뷰가 없습니다.",
+    "listItems": [],
+    "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
+    "kamfCell": "KAMF 리뷰 0건 손님 검증 리뷰 · 사장님 연동 전",
+    "liveRate": "실시간 조회 20:02 · 확인된 값만 표시"
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   }
+  },
+  "ko-390": {
+   "errs": [],
+   "before": {
+    "sub": "별점과 한 줄 소감만 적으면 AI가 초안을 다듬어 드립니다. 손님이 쓴 내용만 쓰고, 없는 내용은 지어내지 않습니다. 초안을 확인한 뒤 KAMF에 저장하거나, 복사해 구글·네이버에 직접 올리세요.",
+    "heading": "내 의견으로 AI 비서가 리뷰 쓰기",
+    "starOn": 0,
+    "author": "",
+    "note": "",
+    "draft": "",
+    "buttons": [
+     {
+      "text": "AI 초안 만들기",
+      "primary": false,
+      "disabled": false
+     },
+     {
+      "text": "KAMF에 리뷰 저장",
+      "primary": true,
+      "disabled": false
+     }
+    ],
+    "hasSaveBeforeDraft": true,
+    "status": "",
+    "statusTone": "",
+    "listText": "등록된 KAMF 리뷰 아직 등록된 KAMF 리뷰가 없습니다.",
+    "listItems": [],
+    "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
+    "kamfCell": "KAMF 리뷰 0건 손님 검증 리뷰 · 사장님 연동 전",
+    "liveRate": "실시간 조회 20:02 · 확인된 값만 표시"
+   },
+   "overflow": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "offenders": []
+   }
+  },
+  "en-1440": {
+   "errs": [],
+   "before": {
+    "sub": "Add a rating and one line of your own and the AI tidies it into a draft. It uses only what you wrote and invents nothing; check the draft and save it to KAMF, or copy it and post it yourself on Google or Naver.",
+    "heading": "Let the AI assistant draft a review from your words",
+    "starOn": 0,
+    "author": "",
+    "note": "",
+    "draft": "",
+    "buttons": [
+     {
+      "text": "Draft it with AI",
+      "primary": false,
+      "disabled": false
+     },
+     {
+      "text": "Save the review to KAMF",
+      "primary": true,
+      "disabled": false
+     }
+    ],
+    "hasSaveBeforeDraft": true,
+    "status": "",
+    "statusTone": "",
+    "listText": "Reviews registered on KAMF No KAMF reviews have been registered yet.",
+    "listItems": [],
+    "cardNote": "Pressing “Save the review to KAMF” posts it to this store’s KAMF reviews. For Google or Naver, copy the draft and post it yourself.",
+    "kamfCell": "KAMF 0 reviews verified guest reviews · owner not linked",
+    "liveRate": "Live check 20:03 · verified values only"
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   }
+  },
+  "vi-1440": {
+   "errs": [],
+   "before": {
+    "sub": "Chỉ cần điểm và một dòng cảm nhận, AI sẽ chỉnh thành bản nháp. Chỉ dùng điều bạn viết, không bịa thêm; xem lại rồi lưu vào KAMF hoặc sao chép để tự đăng trên Google, Naver.",
+    "heading": "Để trợ lý AI viết đánh giá từ lời của bạn",
+    "starOn": 0,
+    "author": "",
+    "note": "",
+    "draft": "",
+    "buttons": [
+     {
+      "text": "Tạo bản nháp bằng AI",
+      "primary": false,
+      "disabled": false
+     },
+     {
+      "text": "Lưu đánh giá vào KAMF",
+      "primary": true,
+      "disabled": false
+     }
+    ],
+    "hasSaveBeforeDraft": true,
+    "status": "",
+    "statusTone": "",
+    "listText": "Đánh giá đã đăng trên KAMF Chưa có đánh giá KAMF nào được đăng.",
+    "listItems": [],
+    "cardNote": "Nhấn “Lưu đánh giá vào KAMF” để đăng thật vào mục đánh giá KAMF của quán. Với Google hay Naver, hãy sao chép bản nháp và tự đăng.",
+    "kamfCell": "KAMF 0 đánh giá đánh giá đã xác minh · chưa liên kết",
+    "liveRate": "Tra cứu trực tiếp 20:03 · chỉ giá trị đã xác nhận"
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   }
+  },
+  "ja-1440": {
+   "errs": [],
+   "before": {
+    "sub": "評価とひとことを入力すると下書きを整えます。書いた内容だけを使い、創作はしません。下書きを確認してKAMFに保存するか、コピーしてグーグル・ネイバーにご自身で投稿してください。",
+    "heading": "自分の感想からAI秘書が口コミを書く",
+    "starOn": 0,
+    "author": "",
+    "note": "",
+    "draft": "",
+    "buttons": [
+     {
+      "text": "AI下書きを作る",
+      "primary": false,
+      "disabled": false
+     },
+     {
+      "text": "KAMFに口コミを保存",
+      "primary": true,
+      "disabled": false
+     }
+    ],
+    "hasSaveBeforeDraft": true,
+    "status": "",
+    "statusTone": "",
+    "listText": "KAMFに登録された口コミ KAMFに登録された口コミはまだありません。",
+    "listItems": [],
+    "cardNote": "「KAMFに口コミを保存」を押すと、この店のKAMF口コミに実際に登録されます。Google・Naverへは下書きをコピーしてご自身で投稿してください。",
+    "kamfCell": "KAMF 口コミ0件 来店検証レビュー · オーナー未連携",
+    "liveRate": "リアルタイム取得 20:03 · 確認できた値のみ"
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   }
+  },
+  "zh-1440": {
+   "errs": [],
+   "before": {
+    "sub": "只要填評分與一句感想，AI 會整理成草稿。只使用您寫的內容、不憑空添加；確認草稿後可儲存到 KAMF，或複製後自行到 Google、Naver 發表。",
+    "heading": "用我的意見讓 AI 助理寫評論",
+    "starOn": 0,
+    "author": "",
+    "note": "",
+    "draft": "",
+    "buttons": [
+     {
+      "text": "用 AI 產出草稿",
+      "primary": false,
+      "disabled": false
+     },
+     {
+      "text": "將評論儲存到 KAMF",
+      "primary": true,
+      "disabled": false
+     }
+    ],
+    "hasSaveBeforeDraft": true,
+    "status": "",
+    "statusTone": "",
+    "listText": "已登錄的 KAMF 評論 目前還沒有登錄的 KAMF 評論。",
+    "listItems": [],
+    "cardNote": "按下「將評論儲存到 KAMF」就會實際登錄到這家店的 KAMF 評論。Google、Naver 請複製草稿後自行張貼。",
+    "kamfCell": "KAMF 評論 0 件 來店驗證評論 · 老闆未連結",
+    "liveRate": "即時查詢 20:03 · 僅顯示已確認值"
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   }
+  }
+ },
+ "stub_state": {},
+ "note_text": "숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
+}
