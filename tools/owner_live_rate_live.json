@@ -1,0 +1,1554 @@
+{
+ "mode": "live",
+ "base": "https://kamf.aidodo.kr",
+ "shots": [
+  "397-live-1440-owner-live-rate-ko.png",
+  "397-live-1440-owner-live-rate-ko-card.png",
+  "397-live-1440-owner-live-rate-ko-table.png",
+  "398-live-390-owner-live-rate-ko.png",
+  "398-live-390-owner-live-rate-ko-card.png",
+  "398-live-390-owner-live-rate-ko-table.png",
+  "397-live-1440-owner-live-rate-en.png",
+  "397-live-1440-owner-live-rate-en-card.png",
+  "397-live-1440-owner-live-rate-en-table.png",
+  "397-live-1440-owner-live-rate-vi.png",
+  "397-live-1440-owner-live-rate-vi-card.png",
+  "397-live-1440-owner-live-rate-vi-table.png",
+  "397-live-1440-owner-live-rate-ja.png",
+  "397-live-1440-owner-live-rate-ja-card.png",
+  "397-live-1440-owner-live-rate-ja-table.png",
+  "397-live-1440-owner-live-rate-zh.png",
+  "397-live-1440-owner-live-rate-zh-card.png",
+  "397-live-1440-owner-live-rate-zh-table.png"
+ ],
+ "views": {
+  "ko-1440": {
+   "errs": [],
+   "beforeClick": {
+    "title": "내 주변 상권 · 옆집 분석",
+    "head": [
+     "상호명",
+     "거리",
+     "세부 업종",
+     "평점·리뷰",
+     "AI 연동"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     }
+    ],
+    "acts": [
+     {
+      "text": "주변 매장 지도에서 보기",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "위 3곳 한 번에 조회",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "소상공인365 동네 매출·유동인구 보기 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다.",
+    "notes": [
+     "공공데이터에 등록된 값과, 사장님이 「실시간 조회」를 누른 매장의 구글·네이버·카카오 공개 평점·리뷰만 표시합니다. 확인하지 못한 값은 숫자 없이 「미확인」으로 두고, 없는 값을 지어내지 않습니다. 조회한 값은 6시간 동안 저장된 값으로 바로 보여 드립니다.",
+     "옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다."
+    ],
+    "apiCalled": 0
+   },
+   "apiHitsBeforeClick": 0,
+   "apiHits": 0,
+   "afterClick": {
+    "title": "내 주변 상권 · 옆집 분석",
+    "head": [
+     "상호명",
+     "거리",
+     "세부 업종",
+     "평점·리뷰",
+     "AI 연동"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 G ★4.2·10 N 리뷰 78 K 미등록 실시간 19:44 ↻ 미연동",
+      "btn": false,
+      "btnLabel": "",
+      "chips": [
+       "G★4.2·10 → https://maps.google.com/?cid=10824053245805693",
+       "N리뷰 78 → https://m.place.naver.com/restaurant/162187980",
+       "K미등록 → https://map.kakao.com/?q=%ED%98%B8%EB%A6%BC%EB"
+      ],
+      "foot": "실시간 19:44",
+      "cellText": "G ★4.2·10 N 리뷰 78 K 미등록 실시간 19:44 ↻"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 G 평점 없음 N 미등록 K 미등록 실시간 19:44 ↻ 미연동",
+      "btn": false,
+      "btnLabel": "",
+      "chips": [
+       "G평점 없음 → https://maps.google.com/?cid=12180809629360111",
+       "N미등록 → https://map.naver.com/p/search/%EC%95%BC%EC%BD",
+       "K미등록 → https://map.kakao.com/?q=%EC%95%BC%EC%BD%98%EB"
+      ],
+      "foot": "실시간 19:44",
+      "cellText": "G 평점 없음 N 미등록 K 미등록 실시간 19:44 ↻"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 G ★4.0·2 N 리뷰 31 K 미확인 실시간 19:44 ↻ 미연동",
+      "btn": false,
+      "btnLabel": "",
+      "chips": [
+       "G★4.0·2 → https://maps.google.com/?cid=10712500735429416",
+       "N리뷰 31 → https://m.place.naver.com/restaurant/135792650",
+       "K미확인 → https://place.map.kakao.com/1460733338"
+      ],
+      "foot": "실시간 19:44",
+      "cellText": "G ★4.0·2 N 리뷰 31 K 미확인 실시간 19:44 ↻"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     }
+    ],
+    "acts": [
+     {
+      "text": "주변 매장 지도에서 보기",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "위 3곳 한 번에 조회",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "소상공인365 동네 매출·유동인구 보기 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다.",
+    "notes": [
+     "공공데이터에 등록된 값과, 사장님이 「실시간 조회」를 누른 매장의 구글·네이버·카카오 공개 평점·리뷰만 표시합니다. 확인하지 못한 값은 숫자 없이 「미확인」으로 두고, 없는 값을 지어내지 않습니다. 조회한 값은 6시간 동안 저장된 값으로 바로 보여 드립니다.",
+     "옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다."
+    ],
+    "apiCalled": 0,
+    "apiHits": 0
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "ownerVisible": true,
+   "shot": "397-live-1440-owner-live-rate-ko.png"
+  },
+  "ko-390": {
+   "errs": [],
+   "beforeClick": {
+    "title": "내 주변 상권 · 옆집 분석",
+    "head": [
+     "상호명",
+     "거리",
+     "세부 업종",
+     "평점·리뷰",
+     "AI 연동"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     }
+    ],
+    "acts": [
+     {
+      "text": "주변 매장 지도에서 보기",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "위 3곳 한 번에 조회",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "소상공인365 동네 매출·유동인구 보기 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다.",
+    "notes": [
+     "공공데이터에 등록된 값과, 사장님이 「실시간 조회」를 누른 매장의 구글·네이버·카카오 공개 평점·리뷰만 표시합니다. 확인하지 못한 값은 숫자 없이 「미확인」으로 두고, 없는 값을 지어내지 않습니다. 조회한 값은 6시간 동안 저장된 값으로 바로 보여 드립니다.",
+     "옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다."
+    ],
+    "apiCalled": 0
+   },
+   "apiHitsBeforeClick": 0,
+   "apiHits": 0,
+   "afterClick": {
+    "title": "내 주변 상권 · 옆집 분석",
+    "head": [
+     "상호명",
+     "거리",
+     "세부 업종",
+     "평점·리뷰",
+     "AI 연동"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 실시간 조회 미연동",
+      "btn": true,
+      "btnLabel": "실시간 조회",
+      "chips": [],
+      "foot": "",
+      "cellText": "실시간 조회"
+     }
+    ],
+    "acts": [
+     {
+      "text": "주변 매장 지도에서 보기",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "위 3곳 한 번에 조회",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "소상공인365 동네 매출·유동인구 보기 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다.",
+    "notes": [
+     "공공데이터에 등록된 값과, 사장님이 「실시간 조회」를 누른 매장의 구글·네이버·카카오 공개 평점·리뷰만 표시합니다. 확인하지 못한 값은 숫자 없이 「미확인」으로 두고, 없는 값을 지어내지 않습니다. 조회한 값은 6시간 동안 저장된 값으로 바로 보여 드립니다.",
+     "옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다."
+    ],
+    "apiCalled": 0,
+    "apiHits": 0
+   },
+   "overflow": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "offenders": []
+   },
+   "ownerVisible": true,
+   "shot": "398-live-390-owner-live-rate-ko.png"
+  },
+  "en-1440": {
+   "errs": [],
+   "beforeClick": {
+    "title": "My market and the shop next door",
+    "head": [
+     "Shop",
+     "Distance",
+     "Sub-category",
+     "Ratings",
+     "AI link"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     }
+    ],
+    "acts": [
+     {
+      "text": "See nearby stores on the map",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "Check the top 3",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "Neighbourhood sales & foot traffic on SBIZ 365 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency).",
+    "notes": [
+     "Only values in the public shop dataset, plus the Google, Naver and Kakao ratings and reviews read live for the shops you checked, are shown. Anything not read stays unverified with no number, and nothing is invented. A checked shop keeps showing its saved value for six hours.",
+     "A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency)."
+    ],
+    "apiCalled": 0
+   },
+   "apiHitsBeforeClick": 0,
+   "apiHits": 0,
+   "afterClick": {
+    "title": "My market and the shop next door",
+    "head": [
+     "Shop",
+     "Distance",
+     "Sub-category",
+     "Ratings",
+     "AI link"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 G ★4.2·10 N rev. 78 K unlisted live 19:45 ↻ not linked",
+      "btn": false,
+      "btnLabel": "",
+      "chips": [
+       "G★4.2·10 → https://maps.google.com/?cid=10824053245805693",
+       "Nrev. 78 → https://m.place.naver.com/restaurant/162187980",
+       "Kunlisted → https://map.kakao.com/?q=%ED%98%B8%EB%A6%BC%EB"
+      ],
+      "foot": "live 19:45",
+      "cellText": "G ★4.2·10 N rev. 78 K unlisted live 19:45 ↻"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 Check live not linked",
+      "btn": true,
+      "btnLabel": "Check live",
+      "chips": [],
+      "foot": "",
+      "cellText": "Check live"
+     }
+    ],
+    "acts": [
+     {
+      "text": "See nearby stores on the map",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "Check the top 3",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "Neighbourhood sales & foot traffic on SBIZ 365 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency).",
+    "notes": [
+     "Only values in the public shop dataset, plus the Google, Naver and Kakao ratings and reviews read live for the shops you checked, are shown. Anything not read stays unverified with no number, and nothing is invented. A checked shop keeps showing its saved value for six hours.",
+     "A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency)."
+    ],
+    "apiCalled": 0,
+    "apiHits": 0
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "ownerVisible": true,
+   "shot": "397-live-1440-owner-live-rate-en.png"
+  },
+  "vi-1440": {
+   "errs": [],
+   "beforeClick": {
+    "title": "Khu vực quanh quán và quán bên cạnh",
+    "head": [
+     "Tên quán",
+     "Khoảng cách",
+     "Ngành nhỏ",
+     "Điểm · đánh giá",
+     "Liên kết AI"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     }
+    ],
+    "acts": [
+     {
+      "text": "Xem quán quanh đây trên bản đồ",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "Tra cứu 3 quán đầu",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "Doanh thu & lưu lượng khách trên SBIZ 365 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365.",
+    "notes": [
+     "Chỉ hiển thị giá trị trong dữ liệu công khai và điểm, đánh giá công khai của Google, Naver, Kakao đọc trực tiếp cho quán bạn đã bấm tra cứu. Giá trị không đọc được để “chưa xác nhận”, không tạo số. Quán đã tra cứu giữ giá trị đã lưu trong 6 giờ.",
+     "Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365."
+    ],
+    "apiCalled": 0
+   },
+   "apiHitsBeforeClick": 0,
+   "apiHits": 0,
+   "afterClick": {
+    "title": "Khu vực quanh quán và quán bên cạnh",
+    "head": [
+     "Tên quán",
+     "Khoảng cách",
+     "Ngành nhỏ",
+     "Điểm · đánh giá",
+     "Liên kết AI"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 Tra cứu ngay chưa liên kết",
+      "btn": true,
+      "btnLabel": "Tra cứu ngay",
+      "chips": [],
+      "foot": "",
+      "cellText": "Tra cứu ngay"
+     }
+    ],
+    "acts": [
+     {
+      "text": "Xem quán quanh đây trên bản đồ",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "Tra cứu 3 quán đầu",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "Doanh thu & lưu lượng khách trên SBIZ 365 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365.",
+    "notes": [
+     "Chỉ hiển thị giá trị trong dữ liệu công khai và điểm, đánh giá công khai của Google, Naver, Kakao đọc trực tiếp cho quán bạn đã bấm tra cứu. Giá trị không đọc được để “chưa xác nhận”, không tạo số. Quán đã tra cứu giữ giá trị đã lưu trong 6 giờ.",
+     "Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365."
+    ],
+    "apiCalled": 0,
+    "apiHits": 0
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "ownerVisible": true,
+   "shot": "397-live-1440-owner-live-rate-vi.png"
+  },
+  "ja-1440": {
+   "errs": [],
+   "beforeClick": {
+    "title": "周辺商圏と隣の店",
+    "head": [
+     "店名",
+     "距離",
+     "小分類",
+     "評価・口コミ",
+     "AI連携"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     }
+    ],
+    "acts": [
+     {
+      "text": "周辺店舗を地図で見る",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "上位3店をまとめて取得",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "商店街の売上・人流をSBIZ365で見る ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。",
+    "notes": [
+     "公共データに登録された値と、オーナーが「今すぐ取得」を押した店のGoogle・Naver・Kakao公開評価・口コミのみ表示します。確認できない値は数値を作らず「未確認」とし、ない値は作りません。取得した店は6時間、保存した値をそのまま表示します。",
+     "隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。"
+    ],
+    "apiCalled": 0
+   },
+   "apiHitsBeforeClick": 0,
+   "apiHits": 0,
+   "afterClick": {
+    "title": "周辺商圏と隣の店",
+    "head": [
+     "店名",
+     "距離",
+     "小分類",
+     "評価・口コミ",
+     "AI連携"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 今すぐ取得 未連携",
+      "btn": true,
+      "btnLabel": "今すぐ取得",
+      "chips": [],
+      "foot": "",
+      "cellText": "今すぐ取得"
+     }
+    ],
+    "acts": [
+     {
+      "text": "周辺店舗を地図で見る",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "上位3店をまとめて取得",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "商店街の売上・人流をSBIZ365で見る ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。",
+    "notes": [
+     "公共データに登録された値と、オーナーが「今すぐ取得」を押した店のGoogle・Naver・Kakao公開評価・口コミのみ表示します。確認できない値は数値を作らず「未確認」とし、ない値は作りません。取得した店は6時間、保存した値をそのまま表示します。",
+     "隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。"
+    ],
+    "apiCalled": 0,
+    "apiHits": 0
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "ownerVisible": true,
+   "shot": "397-live-1440-owner-live-rate-ja.png"
+  },
+  "zh-1440": {
+   "errs": [],
+   "beforeClick": {
+    "title": "我的周邊商圈與隔壁店家",
+    "head": [
+     "店名",
+     "距離",
+     "細類",
+     "評分 · 評論",
+     "AI 連結"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     }
+    ],
+    "acts": [
+     {
+      "text": "在地圖看周邊店家",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "一次查詢前 3 家",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "在 SBIZ 365 看商圈銷售與人流 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。",
+    "notes": [
+     "只顯示公共資料登録的值，以及老闆按下「即時查詢」的店家在 Google、Naver、Kakao 公開頁面上的評分與評論。未確認的項目不編造數字，保留「未確認」。已查詢的店家在 6 小時內直接顯示保存值。",
+     "隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。"
+    ],
+    "apiCalled": 0
+   },
+   "apiHitsBeforeClick": 0,
+   "apiHits": 0,
+   "afterClick": {
+    "title": "我的周邊商圈與隔壁店家",
+    "head": [
+     "店名",
+     "距離",
+     "細類",
+     "評分 · 評論",
+     "AI 連結"
+    ],
+    "rowCount": 10,
+    "rows": [
+     {
+      "text": "호림돈오리 신동 45m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "야콘본가 신동 47m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "까치골식당 신동 108m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "오복식당 신동 112m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "솜리보쌈 신동 123m 족발/보쌈 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "석경&신&이랑 신동 127m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "육식사관학교익산 신동 127m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "개성족발 신동 136m 족발/보쌈 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "밥물관 신동 140m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     },
+     {
+      "text": "임떡 신동 140m 백반/한정식 即時查詢 未連結",
+      "btn": true,
+      "btnLabel": "即時查詢",
+      "chips": [],
+      "foot": "",
+      "cellText": "即時查詢"
+     }
+    ],
+    "acts": [
+     {
+      "text": "在地圖看周邊店家",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "一次查詢前 3 家",
+      "href": "",
+      "target": "",
+      "rel": ""
+     },
+     {
+      "text": "在 SBIZ 365 看商圈銷售與人流 ↗",
+      "href": "https://bigdata.sbiz.or.kr/#/hotplace/gis",
+      "target": "_blank",
+      "rel": "noopener"
+     }
+    ],
+    "sbizNote": "隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。",
+    "notes": [
+     "只顯示公共資料登録的值，以及老闆按下「即時查詢」的店家在 Google、Naver、Kakao 公開頁面上的評分與評論。未確認的項目不編造數字，保留「未確認」。已查詢的店家在 6 小時內直接顯示保存值。",
+     "隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。"
+    ],
+    "apiCalled": 0,
+    "apiHits": 0
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "ownerVisible": true,
+   "shot": "397-live-1440-owner-live-rate-zh.png"
+  }
+ }
+}
