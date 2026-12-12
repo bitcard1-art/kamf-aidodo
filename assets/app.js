@@ -415,225 +415,6 @@
       ]
     },
 
-    yenspa: {
-      id: 'yenspa',
-      name: ['옌 스파 Nha Trang', 'Yen Spa Nha Trang', 'Yen Spa Nha Trang', 'イエン・スパ ニャチャン', 'Yen Spa 芽莊'],
-      initial: ['옌', 'Y', 'Y', 'イ', 'Y'],
-      sub: ['입장 설문부터 실방문 검증까지', 'From the intake survey to a verified visit', 'Từ khảo sát đầu vào đến xác minh lượt đến', '入店アンケートから実来店検証まで', '從入店問卷到到店驗證'],
-      posterImg: 'assets/nhatrang-spa.jpg',
-      poster: {
-        a: {
-          k: ['오늘 저녁,', 'TONIGHT,', 'TỐI NAY,', '今夜、', '今晚，'],
-          t: ['아로마 90분', '90-minute aroma massage', 'Aroma 90 phút', 'アロマ90分', '香氛按摩 90 分鐘'],
-          sub: ['250,000₫부터 · 후식 요거트', 'From ₫250,000 · yogurt after', 'Từ 250.000₫ · kèm sữa chua', '250,000₫から · 後にヨーグルト', '250,000₫ 起 · 附優格'],
-          foot: ['가격은 매장 확인 · 프로토타입 예시', 'Prices confirmed in store · prototype sample', 'Giá xem tại quán · ví dụ bản mẫu', '価格は店頭確認 · プロトタイプ例', '價格請見店內 · 原型範例']
-        },
-        b: {
-          k: ['예약하고 오시면,', 'BOOK AHEAD,', 'ĐẶT TRƯỚC,', 'ご予約なら、', '事先預約，'],
-          t: ['기다리지 않습니다', 'no waiting', 'không phải chờ', '待ちません', '不必等候'],
-          sub: ['QR 체크인 · 카카오톡 yenspa123', 'QR check-in · KakaoTalk yenspa123', 'Check-in QR · KakaoTalk yenspa123', 'QRチェックイン · カカオトーク yenspa123', 'QR 打卡 · KakaoTalk yenspa123'],
-          foot: ['예시 문구입니다 · 프로토타입', 'Sample copy · prototype', 'Nội dung ví dụ · bản mẫu', '例の文言 · プロトタイプ', '範例文案 · 原型']
-        }
-      },
-      info: [
-        { k: ['주소', 'Address', 'Địa chỉ', '住所', '地址'], v: ['132/23 Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa', '132/23 Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa', '132/23 Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa', '132/23 フン・ヴオン通り · ロック・トー, ニャチャン', '芽莊 祿壽 雄王路 132/23'] },
-        { k: ['영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'], v: ['매일 10:00–22:00', 'Daily 10:00–22:00', 'Hằng ngày 10:00–22:00', '毎日 10:00–22:00', '每日 10:00–22:00'] },
-        { k: ['연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡'], v: ['+84 905 072 018 · KakaoTalk yenspa123', '+84 905 072 018 · KakaoTalk yenspa123', '+84 905 072 018 · KakaoTalk yenspa123', '+84 905 072 018 · カカオトーク yenspa123', '+84 905 072 018 · KakaoTalk yenspa123'] },
-        { k: ['예약', 'Bookings', 'Đặt chỗ', '予約', '預約'], v: ['카카오톡 yenspa123 · 전화 · 현장 QR 체크인', 'KakaoTalk yenspa123 · phone · QR check-in at the door', 'KakaoTalk yenspa123 · điện thoại · check-in QR tại quán', 'カカオトーク yenspa123 · 電話 · 店内QRチェックイン', 'KakaoTalk yenspa123 · 電話 · 現場 QR 打卡'] },
-        { k: ['코스·가격', 'Courses · prices', 'Gói · giá', 'コース・価格', '課程 · 價格'], v: ['아로마 60분 250,000₫ · 90분 370,000₫ · 120분 480,000₫ · 핫스톤 60분 270,000₫ · 90분 400,000₫', 'Aroma 60 min ₫250,000 · 90 min ₫370,000 · 120 min ₫480,000 · Hot stone 60 min ₫270,000 · 90 min ₫400,000', 'Aroma 60 phút 250.000₫ · 90 phút 370.000₫ · 120 phút 480.000₫ · Đá nóng 60 phút 270.000₫ · 90 phút 400.000₫', 'アロマ60分 250,000₫ · 90分 370,000₫ · 120分 480,000₫ · ホットストーン60分 270,000₫ · 90分 400,000₫', '香氛 60 分 250,000₫ · 90 分 370,000₫ · 120 分 480,000₫ · 熱石 60 分 270,000₫ · 90 分 400,000₫'] },
-        { k: ['진행 방식', 'How it runs', 'Cách làm', '流れ', '流程'], v: ['입장 시 집중 부위·강도 설문 → 마사지 → 요거트와 유입 경로·품질 체크', 'Focus-and-pressure survey on arrival → massage → yogurt and the source-and-quality check', 'Khảo sát vùng tập trung và lực khi vào → massage → sữa chua và ghi nguồn khách, chất lượng', '入店時に重点部位・強さのアンケート → マッサージ → ヨーグルトと流入経路・品質チェック', '入店填寫重點部位與力道 → 按摩 → 優格與來源、品質勾選'] },
-        { k: ['언어', 'Languages', 'Ngôn ngữ', '対応言語', '服務語言'], v: ['Tiếng Việt · English · 한국어', 'Vietnamese · English · Korean', 'Tiếng Việt · English · 한국어', 'ベトナム語 · 英語 · 韓国語', '越南語 · 英語 · 韓語'] }
-      ],
-      chips: [
-        ['아로마 60분', 'Aroma 60 min', 'Aroma 60 phút', 'アロマ60分', '香氛 60 分'],
-        ['90분 370,000₫', '90 min ₫370,000', '90 phút 370.000₫', '90分 370,000₫', '90 分 370,000₫'],
-        ['핫스톤 90분', 'Hot stone 90 min', 'Đá nóng 90 phút', 'ホットストーン90分', '熱石 90 分'],
-        ['카카오 yenspa123', 'KakaoTalk yenspa123', 'KakaoTalk yenspa123', 'カカオ yenspa123', 'KakaoTalk yenspa123'],
-        ['QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡']
-      ],
-      proof: {
-        book: ['AI 비서 예약 확인 · Pickle AI 12/12 15:30', 'AI-assistant booking · Pickle AI 12 Dec 15:30', 'Đặt chỗ qua trợ lý AI · Pickle AI 12/12 15:30', 'AI秘書の予約確認 · Pickle AI 12/12 15:30', 'AI 助理預約確認 · Pickle AI 12/12 15:30'],
-        qr: ['현장 QR 체크인 · 15:41', 'Door QR check-in · 15:41', 'Check-in QR tại quán · 15:41', '店内QRチェックイン · 15:41', '現場 QR 打卡 · 15:41'],
-        extra: ['입장 설문 · 목·어깨 집중 / 중간 강도 · 15:43', 'Intake survey · neck and shoulders, medium pressure · 15:43', 'Khảo sát đầu vào · cổ-vai, lực vừa · 15:43', '入店アンケート · 首・肩を重点 / 中程度 · 15:43', '入店問卷 · 肩頸重點／中等力道 · 15:43']
-      },
-      verified: {
-        trace: '8F3C-2A91',
-        amount: ['370,000₫', '₫370,000', '370.000₫', '370,000₫', '370,000₫'],
-        quote: [
-          '“아로마 90분 압이 조금 약했고, 마친 뒤 15분을 기다렸어요. 요거트는 좋았습니다.”',
-          '“The 90-minute aroma was a little soft, and I waited 15 minutes afterwards. The yogurt was good.”',
-          '“Aroma 90 phút hơi nhẹ, sau khi xong phải chờ 15 phút. Sữa chua thì ngon.”',
-          '「アロマ90分の圧が少し弱めで、終わってから15分待ちました。ヨーグルトはよかったです。」',
-          '「香氛 90 分鐘力道偏輕，結束後等了 15 分鐘。優格很好。」'
-        ],
-        action: [
-          '“예약 간격을 10분으로 조정하고, 입장 설문 첫 5분에 압 조절을 다시 확인합니다.”',
-          '“Bookings are spaced 10 minutes apart now, and pressure is re-checked in the first five minutes of the intake survey.”',
-          '“Giãn lịch đặt cách 10 phút, và xác nhận lại lực ấn trong 5 phút đầu theo khảo sát.”',
-          '「予約間隔を10分に調整し、入店アンケートの最初の5分で圧を再確認します。」',
-          '「預約間隔改為 10 分鐘，並在入店問卷後的前 5 分鐘再次確認力道。」'
-        ],
-        def: { inflow: 'ai', service: 'weak', snack: 'good' }
-      },
-      panc: {
-        name: ['옌 스파', 'Yen Spa', 'Yen Spa', 'イエン・スパ', 'Yen Spa'],
-        role: ['Nha Trang · Lộc Thọ', 'Nha Trang · Lộc Thọ', 'Nha Trang · Lộc Thọ', 'ニャチャン · ロック・トー', '芽莊 · 祿壽'],
-        note: ['단체·제휴 문의는 카카오톡 yenspa123으로 바로 연결됩니다.', 'Group and partnership enquiries reach our KakaoTalk yenspa123 directly.', 'Đặt nhóm và hợp tác xin liên hệ KakaoTalk yenspa123.', '団体・提携のお問い合わせはカカオトーク yenspa123へ直接つながります。', '團體與合作洽詢會直接連到 KakaoTalk yenspa123。']
-      },
-      requests: [
-        {
-          src: ['피클 AI 비서', 'Pickle AI assistant', 'Trợ lý AI Pickle', 'Pickle AI秘書', 'Pickle AI 助理'],
-          when: ['23분 전', '23 min ago', '23 phút trước', '23分前', '23 分鐘前'],
-          text: [
-            '제 AI 비서가 12/12 15:30에 아로마 90분 2명을 예약했어요. 입장하면 집중 부위 설문부터 하는 게 맞나요? 다과는 요거트로 부탁드려요.',
-            'My AI assistant booked a 90-minute aroma massage for two at 15:30 on 12 Dec. Do we fill in the focus-area survey first when we arrive? Yogurt for the snack, please.',
-            'Trợ lý AI của tôi đã đặt aroma 90 phút cho 2 người lúc 15:30 ngày 12/12. Vào là điền khảo sát vùng tập trung trước phải không? Cho chúng tôi sữa chua nhé.',
-            '私のAI秘書が12/12 15:30にアロマ90分を2名で予約しました。入店したら重点部位のアンケートからで合っていますか？お茶はヨーグルトでお願いします。',
-            '我的 AI 助理預約了 12/12 15:30 的香氛 90 分鐘 2 位。入店後先填重點部位問卷嗎？茶點請給優格。'
-          ],
-          draft: [
-            '안녕하세요, 옌 스파 Nha Trang입니다. 15:30 아로마 90분 2명 예약을 확인했습니다. 입장하시면 집중 부위와 강도 설문을 먼저 드리고, 그대로 진행합니다. 마친 뒤 요거트를 드리고, 유입 경로와 서비스·다과 품질을 남겨 주시면 조작할 수 없는 실방문 기록이 만들어집니다.',
-            'Hello, this is Yen Spa Nha Trang. Your 15:30 aroma massage for two is confirmed. On arrival we hand you the focus-area and pressure survey first and follow it in the room. Yogurt comes after the session, and leaving the source plus the service and snack quality creates a proof-of-visit record that cannot be faked.',
-            'Chào anh/chị, Yen Spa Nha Trang đây. Đã xác nhận aroma 90 phút cho 2 người lúc 15:30. Khi vào, chúng tôi đưa phiếu khảo sát vùng tập trung và lực trước rồi làm theo phiếu. Sau buổi có sữa chua; anh/chị để lại nguồn khách cùng chất lượng dịch vụ và đồ uống sẽ tạo bản ghi lượt đến không thể làm giả.',
-            'こんにちは、イエン・スパ ニャチャンです。15:30からのアロマ90分2名様のご予約を確認しました。ご入店時に重点部位と強さのアンケートをお渡しし、そのとおりに施術します。終了後にヨーグルトをお出しし、流入経路とサービス・お茶の品質をお残しいただくと、偽造できない実来店記録になります。',
-            '您好，這裡是 Yen Spa 芽莊。已確認 12/12 15:30 香氛 90 分鐘 2 位。入店時我們先請您填寫重點部位與力道問卷，並依問卷施作。結束後提供優格，留下來源與服務、茶點品質，就會產生無法造假的到店紀錄。'
-          ]
-        },
-        {
-          src: ['KakaoTalk', 'KakaoTalk', 'KakaoTalk', 'カカオトーク', 'KakaoTalk'],
-          when: ['41분 전', '41 min ago', '41 phút trước', '41分前', '41 分鐘前'],
-          text: [
-            '오늘 17시에 2명 아로마 90분 가능할까요? 가격도 알려 주세요.',
-            'Could we have two for the 90-minute aroma at 17:00 today? And the price, please.',
-            'Hôm nay 17 giờ, 2 người aroma 90 phút còn không? Cho mình biết giá luôn nhé.',
-            '本日17時から2名でアロマ90分は可能ですか？料金も教えてください。',
-            '今天 17:00 兩位香氛 90 分鐘可以嗎？也請告知價格。'
-          ],
-          draft: [
-            '안녕하세요, 옌 스파 Nha Trang입니다. 오늘 17:00 아로마 90분 2명 가능합니다. 1인 370,000₫입니다. 도착하시면 입구 QR로 체크인해 주시고, 집중 부위·강도 설문을 먼저 받습니다. 마친 뒤 요거트를 드립니다.',
-            'Hello, Yen Spa Nha Trang here. Two for the 90-minute aroma at 17:00 today is available. It is ₫370,000 per person. Check in with the QR at the entrance and we will take the focus-area and pressure survey first. Yogurt is served afterwards.',
-            'Chào anh/chị, Yen Spa Nha Trang. 17:00 hôm nay còn 2 suất aroma 90 phút, giá 370.000₫/người. Đến nơi, anh/chị check-in QR ở cửa và điền khảo sát vùng tập trung, lực trước. Sau buổi có sữa chua.',
-            'こんにちは、イエン・スパ ニャチャンです。本日17時からアロマ90分2名様で承れます。お一人 370,000₫です。入口のQRでチェックインのうえ、重点部位と強さのアンケートにお答えください。終了後にヨーグルトをお出しします。',
-            '您好，這裡是 Yen Spa 芽莊。今天 17:00 香氛 90 分鐘 2 位可以，每人 370,000₫。請在門口 QR 打卡，並先填寫重點部位與力道問卷。結束後提供優格。'
-          ]
-        }
-      ],
-      schedule: [
-        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['Pickle AI · 2명 · 아로마 90분', 'Pickle AI · 2 guests · aroma 90 min', 'Pickle AI · 2 người · aroma 90 phút', 'Pickle AI · 2名 · アロマ90分', 'Pickle AI · 2 位 · 香氛 90 分'], meta: ['15:30 · AI 예약 · 후식 요거트', '15:30 · AI booking · yogurt after', '15:30 · đặt qua AI · sữa chua', '15:30 · AI予約 · 後にヨーグルト', '15:30 · AI 預約 · 附優格'], tag: 'wait' },
-        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['카카오 · 2명 · 아로마 90분', 'KakaoTalk · 2 guests · aroma 90 min', 'KakaoTalk · 2 người · aroma 90 phút', 'カカオ · 2名 · アロマ90分', 'KakaoTalk · 2 位 · 香氛 90 分'], meta: ['17:00 · 카카오톡 yenspa123', '17:00 · KakaoTalk yenspa123', '17:00 · KakaoTalk yenspa123', '17:00 · カカオ yenspa123', '17:00 · KakaoTalk yenspa123'], tag: 'ok' },
-        { d: '12', m: ['12월', 'Dec', 'Th12', '12月', '12月'], wd: ['토', 'Sat', 'T7', '土', '週六'], title: ['Anna · 1명 · 핫스톤 90분', 'Anna · 1 guest · hot stone 90 min', 'Anna · 1 người · đá nóng 90 phút', 'アンナ · 1名 · ホットストーン90分', 'Anna · 1 位 · 熱石 90 分'], meta: ['19:30 · 확정 · 400,000₫', '19:30 · confirmed · ₫400,000', '19:30 · đã xác nhận · 400.000₫', '19:30 · 確定 · 400,000₫', '19:30 · 已確認 · 400,000₫'], tag: 'ok' }
-      ],
-      intents: {
-        visit: {
-          user: ['이용 끝났어요. 검증 기록 만들어줘', 'Visit finished — make the verification record', 'Đã dùng xong — tạo bản ghi xác minh', '利用が終わりました。検証記録を作って', '用完了 —— 建立驗證紀錄'],
-          ai: [
-            '예약·QR 체크인·입장 설문(목·어깨 / 중간 강도)·결제 370,000₫이 모두 확인됐어요. 왼쪽 [검증 기록]에서 유입 경로와 서비스·다과(요거트) 품질을 골라 주세요. TRACE 해시로 봉인된 기록이 만들어지고, 손님 피드백과 사장님 조치 이력까지 함께 남습니다.',
-            'The booking, the QR check-in, the intake survey (neck and shoulders, medium pressure) and the ₫370,000 payment all check out. Choose the source and the service and yogurt quality in [Verification] on the left, and it is sealed with a TRACE hash — together with the guest feedback and what the owner fixed.',
-            'Đã xác nhận đặt chỗ, check-in QR, khảo sát đầu vào (cổ-vai, lực vừa) và thanh toán 370.000₫. Chọn nguồn khách cùng chất lượng dịch vụ và sữa chua ở [Bản ghi xác minh] bên trái — bản ghi sẽ được niêm phong bằng hash TRACE, kèm phản hồi của khách và việc chủ quán đã sửa.',
-            '予約・QRチェックイン・入店アンケート（首・肩／中程度）・決済 370,000₫がすべて確認できました。左の［検証記録］で流入経路とサービス・ヨーグルトの品質を選んでください。TRACEハッシュで封緘された記録ができ、お客様の声とオーナーの改善履歴も一緒に残ります。',
-            '預約、QR 打卡、入店問卷（肩頸／中等力道）與 370,000₫ 付款都確認過了。請在左側［驗證紀錄］選擇來源與服務、優格品質，就會產生以 TRACE 雜湊封存的紀錄，並留下客人回饋與老闆的改善歷程。'
-          ],
-          card: ['검증 기록 · Verified by KAMF', 'Verification · Verified by KAMF', 'Bản ghi xác minh · Verified by KAMF', '検証記録 · Verified by KAMF', '驗證紀錄 · Verified by KAMF'],
-          meta: ['배지 3종 · TRACE 봉인', '3 badges · TRACE sealed', '3 huy hiệu · niêm phong TRACE', '3種バッジ · TRACE封緘', '3 種徽章 · TRACE 封存']
-        },
-        requests: {
-          user: ['예약 문의 2건 확인', 'Check the 2 booking requests', 'Kiểm tra 2 yêu cầu đặt chỗ', '予約の問い合わせ2件を確認', '確認 2 筆預約詢問'],
-          ai: [
-            '예약 문의 2건을 확인했어요. AI 비서 예약 건은 QR 체크인으로 바로 연결되고, 17시 건은 90분 370,000₫으로 안내하면 됩니다. 둘 다 입장 설문과 후식 요거트를 안내 문구에 넣었습니다. 확정 카드를 오른쪽에 띄웠습니다.',
-            'Both requests are checked. The AI-assistant booking links straight to the QR check-in, and the 17:00 slot is quoted at ₫370,000 for 90 minutes. Both replies mention the intake survey and the yogurt. The confirmation card is on the right.',
-            'Đã kiểm tra 2 yêu cầu. Đơn do trợ lý AI đặt nối thẳng với check-in QR, còn suất 17:00 báo giá 370.000₫ cho 90 phút. Cả hai đều ghi khảo sát đầu vào và sữa chua. Thẻ xác nhận ở bên phải.',
-            '予約の問い合わせ2件を確認しました。AI秘書の予約はQRチェックインに直結し、17時の枠は90分 370,000₫で案内すれば大丈夫です。どちらも入店アンケートとヨーグルトに触れています。確定カードを右側に出しました。',
-            '兩筆預約詢問都確認過了。AI 助理預約會直接連到 QR 打卡，17:00 那筆以 90 分鐘 370,000₫ 回覆即可。兩封都寫入入店問卷與優格。確認卡已放在右側。'
-          ],
-          card: ['예약 확인 카드', 'Booking check card', 'Thẻ kiểm tra đặt chỗ', '予約確認カード', '預約確認卡'],
-          meta: ['2건 중 1건 확정 대기', '1 of 2 awaiting confirmation', '1/2 chờ xác nhận', '2件のうち1件が確定待ち', '2 件中 1 件待確認']
-        },
-        booking: {
-          user: ['내일 저녁 7시에 4명 예약 돼요?', 'Can I book four people tomorrow at 7pm?', 'Mai 19 giờ đặt cho 4 người được không?', '明日19時に4名で予約できますか？', '明天晚上 7 點 4 位可以預約嗎？'],
-          ai: [
-            '네, 예약 받습니다. 카카오톡 yenspa123 또는 전화 +84 905 072 018로 접수하시면 됩니다. 매일 10:00–22:00 영업하고 아로마 90분 370,000₫ · 60분 250,000₫ · 핫스톤 90분 400,000₫입니다. 도착하시면 현장 QR로 체크인하고 집중 부위·강도 설문을 먼저 받습니다. 인원이 많으면 시간대를 나눠 안내드리고, 확정 카드를 오른쪽에 띄웠습니다.',
-            'Yes, we take bookings — KakaoTalk yenspa123, phone +84 905 072 018, or right here. Open daily 10:00–22:00. Aroma 90 min ₫370,000 · 60 min ₫250,000 · hot stone 90 min ₫400,000. On arrival you check in with the QR at the door and fill in the focus-area and pressure survey first. For larger groups we split the times — the confirmation card is on the right.',
-            'Có, quán nhận đặt chỗ — KakaoTalk yenspa123, điện thoại +84 905 072 018 hoặc ngay tại đây. Mở hằng ngày 10:00–22:00. Aroma 90 phút 370.000₫ · 60 phút 250.000₫ · đá nóng 90 phút 400.000₫. Đến nơi, quý khách check-in QR tại cửa và điền khảo sát vùng tập trung, lực trước. Nhóm đông sẽ được chia khung giờ — thẻ xác nhận ở bên phải.',
-            'はい、予約を承ります。カカオトーク yenspa123、電話 +84 905 072 018、またはこの画面から承ります。毎日 10:00–22:00 営業、アロマ90分 370,000₫・60分 250,000₫・ホットストーン90分 400,000₫です。ご到着時は入口のQRでチェックインし、重点部位と強さのアンケートにお答えください。人数が多い場合は時間帯を分けてご案内します。確定カードを右側に出しました。',
-            '可以預約。KakaoTalk yenspa123、電話 +84 905 072 018 或直接在這裡預約。每日 10:00–22:00 營業，香氛 90 分 370,000₫ · 60 分 250,000₫ · 熱石 90 分 400,000₫。到店請用門口 QR 打卡，並先填寫重點部位與力道問卷。人數較多時會分時段安排，確認卡已放在右側。'
-          ],
-          card: ['예약 안내 · 영업시간 포함', 'Booking note · with hours', 'Thông tin đặt chỗ · kèm giờ mở', '予約案内 · 営業時間付き', '預約說明 · 附營業時間'],
-          meta: ['예약 채널 · 코스 가격 · 영업시간', 'Booking channel · prices · hours', 'Kênh đặt chỗ · giá · giờ mở', '予約経路・コース料金・営業時間', '預約方式 · 課程價格 · 營業時間']
-        },
-        parking: {
-          user: ['위치·오시는 길 안내', 'Location and directions', 'Vị trí và đường đến', '場所・行き方の案内', '位置與交通指引'],
-          ai: [
-            '주소와 영업시간, 연락처로 안내 문구를 만들었어요. 주소는 132/23 Hùng Vương, 6T Quân Trấn, Lộc Thọ이고 매일 10:00–22:00입니다. 오른쪽 문구를 카카오톡에 그대로 붙여 넣으시면 됩니다.',
-            'I made a directions note from the address, hours and contact. It is 132/23 Hùng Vương, 6T Quân Trấn, Lộc Thọ, open daily 10:00–22:00. Paste the text on the right straight into KakaoTalk.',
-            'Tôi soạn lời hướng dẫn từ địa chỉ, giờ mở cửa và liên hệ. Địa chỉ 132/23 Hùng Vương, 6T Quân Trấn, Lộc Thọ, mở 10:00–22:00 hằng ngày. Dán nội dung bên phải vào KakaoTalk là được.',
-            '住所・営業時間・連絡先から案内文を作りました。住所は 132/23 フン・ヴオン通り、ロック・トー、毎日 10:00–22:00です。右側の文面をカカオトークにそのまま貼れます。',
-            '我用地址、營業時間與聯絡方式做了指引內容。地址是 132/23 Hùng Vương, 6T Quân Trấn, 祿壽，每日 10:00–22:00。右側內容可直接貼到 KakaoTalk。'
-          ],
-          card: ['위치·오시는 길 안내 문구', 'Location and directions notice', 'Nội dung chỉ đường', '場所・行き方の案内文', '位置與交通說明'],
-          meta: ['텍스트 · 1개', 'Text · 1 item', 'Văn bản · 1 mục', 'テキスト · 1件', '文字 · 1 則']
-        },
-        poster: {
-          user: ['SNS 홍보물 만들어줘', 'Make an SNS post', 'Làm bài đăng SNS', 'SNS用の販促物を作って', '做 SNS 宣傳品'],
-          ai: [
-            '아로마 90분 370,000₫과 후식 요거트로 SNS 홍보물 초안을 만들었어요. 오른쪽에서 확인하시고, 문구가 마음에 안 들면 [수정 요청]을 눌러 주세요.',
-            'I drafted an SNS post around the 90-minute aroma at ₫370,000 and the yogurt afterwards. Check it on the right, and press [Request changes] if the copy does not feel right.',
-            'Tôi đã soạn bài đăng SNS cho aroma 90 phút 370.000₫ và sữa chua sau buổi. Xem ở bên phải, nhấn [Yêu cầu sửa] nếu muốn đổi lời.',
-            'アロマ90分 370,000₫とヨーグルトでSNS用の販促物の下書きを作りました。右側で確認し、文言が合わなければ［修正依頼］を押してください。',
-            '我用香氛 90 分鐘 370,000₫ 與優格做了 SNS 宣傳品草稿。請在右側確認，想改文案請按［要求修改］。'
-          ],
-          card: ['SNS 홍보물 초안', 'SNS post draft', 'Bản nháp bài SNS', 'SNS販促物の下書き', 'SNS 宣傳品草稿'],
-          meta: ['이미지 · 1장', 'Image · 1 file', 'Hình ảnh · 1 tệp', '画像 · 1枚', '圖片 · 1 張']
-        },
-        insight: {
-          user: ['이번 주 유입 경로·만족도 집계', 'This week’s source and satisfaction tally', 'Tổng hợp nguồn khách và mức hài lòng tuần này', '今週の流入経路・満足度の集計', '本週來源與滿意度統計'],
-          ai: [
-            '이번 주 검증 기록 37건을 집계했어요. AI 추천 18 · 지인 9 · 구글 6 · 지나가다 4, 만족 29 · 보통 6 · 아쉬움 2입니다. 아쉬움 2건은 대기 시간이었고, 예약 간격 조정 조치가 등록되어 있습니다. 오른쪽 표에서 확인하세요.',
-            'I tallied this week’s 37 verification records: AI recommendation 18 · friend 9 · Google 6 · walk-in 4, and good 29 · okay 6 · needs work 2. Both weak points were waiting time, and the spacing fix is on record. Check the table on the right.',
-            'Đã tổng hợp 37 bản ghi xác minh tuần này. AI gợi ý 18 · bạn giới thiệu 9 · Google 6 · đi ngang 4, hài lòng 29 · bình thường 6 · chưa ổn 2. Hai ca chưa ổn là do chờ lâu, và việc giãn lịch đã được ghi. Xem bảng bên phải.',
-            '今週の検証記録37件を集計しました。AIのおすすめ18 · 知人9 · Google6 · 通りがかり4、満足29 · ふつう6 · いまひとつ2です。いまひとつ2件は待ち時間で、予約間隔の調整が記録されています。右の表で確認してください。',
-            '本週 37 筆驗證紀錄統計完成：AI 推薦 18 · 朋友 9 · Google 6 · 路過 4，滿意 29 · 普通 6 · 待改善 2。待改善的 2 筆都是等候時間，調整預約間隔的改善已記錄。請看右側表格。'
-          ],
-          card: ['유입 경로·만족도 집계 (7일)', 'Sources and satisfaction (7 days)', 'Nguồn khách · hài lòng (7 ngày)', '流入経路・満足度の集計（7日）', '來源·滿意度統計（7 天）'],
-          meta: ['표 · 검증 기록 37건', 'Table · 37 records', 'Bảng · 37 bản ghi', '表 · 検証記録37件', '表格 · 37 筆紀錄']
-        },
-        vat: {
-          user: ['이번 주 매출·요금 정리', 'This week’s sales and bills', 'Doanh thu và hoá đơn tuần này', '今週の売上・料金の整理', '本週營收與費用整理'],
-          ai: [
-            '이번 주 매출, VAT 8%, POS 수수료, 전기·수도요금을 한 장으로 정리했어요. 숫자는 예시이니 신고 전 장부와 대조해 주세요. 오른쪽에서 확인하고 내려받으세요.',
-            'Weekly sales, 8% VAT, POS fees and utilities are on one sheet. The numbers are examples — reconcile with the books before filing. Check and download it on the right.',
-            'Doanh thu tuần, VAT 8%, phí POS và điện nước đã gom vào một bảng. Số liệu là ví dụ — đối chiếu sổ sách trước khi kê khai. Xem và tải ở bên phải.',
-            '今週の売上・VAT 8%・POS手数料・電気水道代を1枚にまとめました。数値は例ですので、申告前に帳簿と照合してください。右側で確認してダウンロードできます。',
-            '本週營收、VAT 8%、POS 手續費與水電費整理成一張表。數字為範例，申報前請與帳簿核對。請在右側查看並下載。'
-          ],
-          card: ['이번 주 매출·요금 (예상)', 'Weekly sales and bills (est.)', 'Doanh thu · hoá đơn tuần (ước tính)', '今週の売上・料金（見込み）', '本週營收·費用（預估）'],
-          meta: ['표 · 예시 수치', 'Table · sample figures', 'Bảng · số liệu ví dụ', '表 · 例の数値', '表格 · 範例數字']
-        }
-      },
-      insightRows: [
-        { k: ['AI 추천', 'AI recommendation', 'AI gợi ý', 'AIのおすすめ', 'AI 推薦'], v: ['18', '18', '18', '18', '18'] },
-        { k: ['지인 소개', 'Friend’s referral', 'Bạn giới thiệu', '知人の紹介', '朋友介紹'], v: ['9', '9', '9', '9', '9'] },
-        { k: ['구글 검색', 'Google search', 'Tìm trên Google', 'Google検索', 'Google 搜尋'], v: ['6', '6', '6', '6', '6'] },
-        { k: ['지나가다', 'Walk-in', 'Đi ngang qua', '通りがかり', '路過'], v: ['4', '4', '4', '4', '4'] },
-        { k: ['만족', 'Good', 'Hài lòng', '満足', '滿意'], v: ['29', '29', '29', '29', '29'] },
-        { k: ['보통', 'Okay', 'Bình thường', 'ふつう', '普通'], v: ['6', '6', '6', '6', '6'] },
-        { k: ['아쉬움', 'Needs work', 'Chưa ổn', 'いまひとつ', '待改善'], v: ['2', '2', '2', '2', '2'] },
-        { k: ['조치 완료', 'Fixed', 'Đã sửa', '改善済み', '已改善'], v: ['2', '2', '2', '2', '2'], total: true }
-      ],
-      parkingDoc: [
-        '옌 스파 Nha Trang — 위치와 오시는 길\\n\\n· 주소: 132/23, Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa\\n· 영업시간: 매일 10:00–22:00\\n· 예약·문의: +84 905 072 018 · 카카오톡 yenspa123\\n· 도착하시면 입구 QR로 체크인해 주세요 (예약과 자동 연결)\\n· 입장 시 집중 부위·강도 설문을 먼저 드립니다',
-        'Yen Spa Nha Trang — location and directions\\n\\n· Address: 132/23, Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa\\n· Hours: daily 10:00–22:00\\n· Bookings: +84 905 072 018 · KakaoTalk yenspa123\\n· Check in with the QR at the entrance on arrival (links to your booking)\\n· We take the focus-area and pressure survey first',
-        'Yen Spa Nha Trang — vị trí và đường đến\\n\\n· Địa chỉ: 132/23, Hùng Vương · 6T Quân Trấn, Lộc Thọ, Nha Trang, Khánh Hòa\\n· Giờ mở: 10:00–22:00 hằng ngày\\n· Đặt chỗ: +84 905 072 018 · KakaoTalk yenspa123\\n· Đến nơi, check-in QR ở cửa (tự nối với đặt chỗ)\\n· Chúng tôi hỏi khảo sát vùng tập trung và lực trước',
-        'イエン・スパ ニャチャン — 場所と行き方\\n\\n· 住所: 132/23 フン・ヴオン通り · ロック・トー, ニャチャン\\n· 営業時間: 毎日 10:00–22:00\\n· 予約: +84 905 072 018 · カカオトーク yenspa123\\n· ご到着時、入口のQRでチェックイン（予約と自動連携）\\n· 入店時に重点部位・強さのアンケートをお願いします',
-        'Yen Spa 芽莊 —— 位置與交通\\n\\n· 地址：132/23 Hùng Vương · 6T Quân Trấn, 祿壽, 芽莊, 慶和\\n· 營業時間：每日 10:00–22:00\\n· 預約：+84 905 072 018 · KakaoTalk yenspa123\\n· 到場請用門口 QR 打卡（自動連結預約）\\n· 入店先填重點部位與力道問卷'
-      ],
-      vatRows: [
-        { k: ['매출', 'Sales', 'Doanh thu', '売上', '營收'], v: ['268,000,000₫', '₫268,000,000', '268.000.000₫', '268,000,000₫', '268,000,000₫'] },
-        { k: ['VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%', 'VAT 8%'], v: ['21,440,000₫', '₫21,440,000', '21.440.000₫', '21,440,000₫', '21,440,000₫'] },
-        { k: ['Phí POS', 'POS fees', 'Phí POS', 'POS手数料', 'POS 手續費'], v: ['2,680,000₫', '₫2,680,000', '2.680.000₫', '2,680,000₫', '2,680,000₫'] },
-        { k: ['Điện · nước', 'Electricity · water', 'Điện · nước', '電気・水道', '水電費'], v: ['5,400,000₫', '₫5,400,000', '5.400.000₫', '5,400,000₫', '5,400,000₫'] },
-        { k: ['Ước tính còn lại', 'Estimated net', 'Ước tính còn lại', '残りの見込み', '預估剩餘'], v: ['238,480,000₫', '₫238,480,000', '238.480.000₫', '238,480,000₫', '238,480,000₫'], total: true }
-      ]
-    }
   };
 
   let storeId = 'seoul';
@@ -882,12 +663,7 @@
     if (head) {
       let badge = head.querySelector('.chat-lang');
       if (!badge) { badge = document.createElement('p'); badge.className = 'chat-lang'; head.appendChild(badge); }
-      if (storeId === 'yenspa' && lang !== 'vi') {
-        badge.hidden = false;
-        badge.textContent = L5('베트남어로 응대 · VI', 'Answers in Vietnamese · VI', 'Trả lời bằng tiếng Việt · VI', 'ベトナム語で応対 · VI', '以越南語應對 · VI');
-      } else {
-        badge.hidden = true;
-      }
+      badge.hidden = true;
     }
     $$('[data-shop-initial]').forEach(el => { el.textContent = T(s.initial); });
     $('#app').dataset.store = storeId;
@@ -912,13 +688,6 @@
       '予約の問い合わせ2件も確認が必要です。',
       '還有 2 筆訂位詢問需要確認。'
     ],
-    yenspa: [
-      '오늘 검증 기록 1건과 예약 문의 2건이 들어와 있어요.',
-      'One verification record and two booking requests came in today.',
-      'Hôm nay có 1 bản ghi xác minh và 2 yêu cầu đặt chỗ.',
-      '本日、検証記録1件と予約の問い合わせ2件が入っています。',
-      '今天有 1 筆驗證紀錄與 2 筆預約詢問。'
-    ]
   };
 
   function initialChat() {
@@ -1986,7 +1755,7 @@
     if (verCta) verCta.addEventListener('click', (e) => {
       e.preventDefault();
       switchView('ai');
-      switchStore('yenspa');
+      switchStore('seoul');
       renderPanel('visit');
     });
 
@@ -2133,75 +1902,6 @@
         { n: ['삼겹살', 'Samgyeopsal', 'Ba chỉ nướng', 'サムギョプサル', '五花肉'], p: 13000, cur: 'KRW', d: ['돼지고기 구이', 'Grilled pork belly', 'Thịt ba chỉ nướng', '豚バラ焼き', '烤五花肉'] },
         { n: ['제육볶음', 'Jeyuk bokkeum', 'Jeyuk bokkeum', 'ジェユクポックム', '辣炒豬肉'], p: 12000, cur: 'KRW', d: ['돼지고기 볶음', 'Stir-fried pork', 'Thịt heo xào', '豚肉炒め', '炒豬肉'] },
         { n: ['김치찌개', 'Kimchi jjigae', 'Kimchi jjigae', 'キムチチゲ', '泡菜鍋'], p: 10000, cur: 'KRW', d: ['김치로 끓인 찌개', 'Kimchi stew', 'Canh kimchi', 'キムチ鍋', '泡菜鍋'] }
-      ]
-    },
-    yenspa: {
-      type: 'spa',
-      tz: 'Asia/Ho_Chi_Minh',
-      lat: 12.2343741,
-      lng: 109.195319,
-      zoom: 16,
-      country: 'vn',
-      tags: ['spa'],
-      market: ['VN · 나트랑', 'VN · Nha Trang', 'VN · Nha Trang', 'VN · ニャチャン', 'VN · 芽莊'],
-      name: ['옌 스파 Nha Trang', 'Yen Spa Nha Trang', 'Yen Spa Nha Trang', 'イエン・スパ ニャチャン', 'Yen Spa 芽莊'],
-      initial: ['옌', 'Y', 'Y', 'イ', 'Y'],
-      kind: ['아로마 · 핫스톤 마사지', 'Aroma · hot stone massage', 'Aroma · đá nóng', 'アロマ・ホットストーン', '香氛 · 熱石按摩'],
-      area: ['베트남 나트랑 Lộc Thọ', 'Lộc Thọ, Nha Trang', 'Lộc Thọ, Nha Trang', 'ベトナム ニャチャン ロック・トー', '越南 芽莊 祿壽'],
-      tag: [
-        '나트랑 Lộc Thọ의 마사지샵 · 아로마 · 핫스톤 · 입장 설문',
-        'Massage shop in Lộc Thọ, Nha Trang · aroma, hot stone, intake survey',
-        'Tiệm massage ở Lộc Thọ, Nha Trang · aroma, đá nóng, khảo sát đầu vào',
-        'ニャチャン・ロック・トーのマッサージ店 · アロマ・ホットストーン・入店アンケート',
-        '芽莊祿壽的按摩店 · 香氛 · 熱石 · 入店問卷'
-      ],
-      phone: '+84 905 072 018',
-      addr: [
-        '132/23 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa',
-        '132/23 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa',
-        '132/23 Hùng Vương, Lộc Thọ, Nha Trang, Khánh Hòa',
-        '132/23 フン・ヴオン通り ロック・トー, ニャチャン, カイン・ホア',
-        '132/23 Hùng Vương, 祿壽, 芽莊, 慶和'
-      ],
-      addrShort: ['나트랑 Lộc Thọ', 'Lộc Thọ, Nha Trang', 'Lộc Thọ, Nha Trang', 'ニャチャン ロック・トー', '芽莊 祿壽'],
-      map: 'https://www.google.com/maps/search/?api=1&query=132%2F23%20Hung%20Vuong%20Loc%20Tho%20Nha%20Trang',
-      hours: { open: '10:00', close: '22:00', closedDow: [] },
-      tzLabel: ['베트남 시간(ICT)', 'Vietnam time (ICT)', 'giờ Việt Nam (ICT)', 'ベトナム時間（ICT）', '越南時間（ICT）'],
-      booking: ['카카오톡 yenspa123 · 전화 · 현장 QR 체크인', 'KakaoTalk yenspa123 · phone · QR check-in at the door', 'KakaoTalk yenspa123 · điện thoại · check-in QR tại quán', 'カカオトーク yenspa123 · 電話 · 店内QRチェックイン', 'KakaoTalk yenspa123 · 電話 · 現場 QR 打卡'],
-      process: [
-        '입장 시 집중 부위·강도 설문 → 마사지 → 요거트와 유입 경로·품질 체크',
-        'Focus-and-pressure survey on arrival → massage → yogurt and the source-and-quality check',
-        'Khảo sát vùng tập trung và lực khi vào → massage → sữa chua và ghi nguồn khách, chất lượng',
-        '入店時に重点部位・強さのアンケート → マッサージ → ヨーグルトと流入経路・品質チェック',
-        '入店填寫重點部位與力道 → 按摩 → 優格與來源、品質勾選'
-      ],
-      langs: ['Tiếng Việt · English · 한국어', 'Vietnamese · English · Korean', 'Tiếng Việt · English · 한국어', 'ベトナム語 · 英語 · 韓国語', '越南語 · 英語 · 韓語'],
-      menuTitle: ['코스와 가격', 'Courses and prices', 'Gói và giá', 'コースと価格', '課程與價格'],
-      menuSideTitle: ['이용 안내', 'How it works', 'Thông tin sử dụng', 'ご利用案内', '使用說明'],
-      comesLabel: ['진행 방식', 'How it runs', 'Cách làm', '流れ', '流程'],
-      comesWith: [
-        '입장 시 집중 부위·강도 설문 → 마사지 → 요거트와 유입 경로·품질 체크',
-        'Focus-and-pressure survey on arrival → massage → yogurt and the source-and-quality check',
-        'Khảo sát vùng tập trung và lực khi vào → massage → sữa chua và ghi nguồn khách, chất lượng',
-        '入店時に重点部位・強さのアンケート → マッサージ → ヨーグルトと流入経路・品質チェック',
-        '入店填寫重點部位與力道 → 按摩 → 優格與來源、品質勾選'
-      ],
-      features: [
-        ['아로마·핫스톤', 'aroma · hot stone', 'aroma · đá nóng', 'アロマ・ホットストーン', '香氛 · 熱石'],
-        ['3개국어 응대', '3 languages', '3 ngôn ngữ', '3言語対応', '3 種語言'],
-        ['입장 설문', 'intake survey', 'khảo sát đầu vào', '入店アンケート', '入店問卷']
-      ],
-      gallery: [
-        ['외관', 'Storefront', 'Mặt tiền', '外観', '外觀'],
-        ['실내', 'Inside', 'Bên trong', '店内', '室內'],
-        ['입구 QR 체크인', 'QR check-in at the door', 'Check-in QR tại cửa', '入口QRチェックイン', '門口 QR 打卡']
-      ],
-      menu: [
-        { n: ['아로마 60분', 'Aroma 60 min', 'Aroma 60 phút', 'アロマ60分', '香氛 60 分'], p: 250000, cur: 'VND', d: ['아로마 오일', 'Aroma oil', 'Tinh dầu', 'アロマオイル', '香氛精油'] },
-        { n: ['아로마 90분', 'Aroma 90 min', 'Aroma 90 phút', 'アロマ90分', '香氛 90 分'], p: 370000, cur: 'VND', d: ['아로마 오일', 'Aroma oil', 'Tinh dầu', 'アロマオイル', '香氛精油'] },
-        { n: ['아로마 120분', 'Aroma 120 min', 'Aroma 120 phút', 'アロマ120分', '香氛 120 分'], p: 480000, cur: 'VND', d: ['아로마 오일', 'Aroma oil', 'Tinh dầu', 'アロマオイル', '香氛精油'] },
-        { n: ['핫스톤 60분', 'Hot stone 60 min', 'Đá nóng 60 phút', 'ホットストーン60分', '熱石 60 分'], p: 270000, cur: 'VND', d: ['핫스톤', 'Hot stone', 'Đá nóng', 'ホットストーン', '熱石'] },
-        { n: ['핫스톤 90분', 'Hot stone 90 min', 'Đá nóng 90 phút', 'ホットストーン90分', '熱石 90 分'], p: 400000, cur: 'VND', d: ['핫스톤', 'Hot stone', 'Đá nóng', 'ホットストーン', '熱石'] }
       ]
     }
   };
@@ -2480,12 +2180,8 @@
 
   function plDuo(d) {
     const spa = !!(d && d.type === 'spa');
-    const aiLd = spa
-      ? L5('JSON-LD(DaySpa) — 이름·주소·전화·영업시간·코스 가격', 'JSON-LD (DaySpa) — name, address, phone, hours, course prices', 'JSON-LD (DaySpa) — tên, địa chỉ, điện thoại, giờ, giá gói', 'JSON-LD（DaySpa）— 名称・住所・電話・営業時間・コース価格', 'JSON-LD（DaySpa）— 名稱、地址、電話、營業時間、課程價格')
-      : L5('JSON-LD(Restaurant) — 이름·주소·전화·영업시간·메뉴 가격', 'JSON-LD (Restaurant) — name, address, phone, hours, menu prices', 'JSON-LD (Restaurant) — tên, địa chỉ, điện thoại, giờ, giá món', 'JSON-LD（Restaurant）— 名称・住所・電話・営業時間・メニュー価格', 'JSON-LD（Restaurant）— 名稱、地址、電話、營業時間、菜單價格');
-    const aiMgr = spa
-      ? L5('AI 매장 매니저 — 영업시간 확인·코스 안내·예약 문의 응답', 'AI store manager — checks hours, suggests courses, takes booking questions', 'AI quản lý quán — kiểm tra giờ, gợi ý gói, nhận câu hỏi đặt chỗ', 'AI店舗マネージャー — 営業時間の確認・コース案内・予約の問い合わせ対応', 'AI 店家管理者 — 查營業時間、推薦課程、回應預約詢問')
-      : L5('AI 매장 매니저 — 영업시간 확인·메뉴 추천·예약 문의 응답', 'AI store manager — checks hours, suggests menu, takes booking questions', 'AI quản lý quán — kiểm tra giờ, gợi ý món, nhận câu hỏi đặt bàn', 'AI店舗マネージャー — 営業時間の確認・メニュー提案・予約の問い合わせ対応', 'AI 店家管理者 — 查營業時間、推薦菜單、回應訂位詢問');
+    const aiLd = L5('JSON-LD(Restaurant) — 이름·주소·전화·영업시간·메뉴 가격', 'JSON-LD (Restaurant) — name, address, phone, hours, menu prices', 'JSON-LD (Restaurant) — tên, địa chỉ, điện thoại, giờ, giá món', 'JSON-LD（Restaurant）— 名称・住所・電話・営業時間・メニュー価格', 'JSON-LD（Restaurant）— 名稱、地址、電話、營業時間、菜單價格');
+    const aiMgr = L5('AI 매장 매니저 — 영업시간 확인·메뉴 추천·예약 문의 응답', 'AI store manager — checks hours, suggests menu, takes booking questions', 'AI quản lý quán — kiểm tra giờ, gợi ý món, nhận câu hỏi đặt bàn', 'AI店舗マネージャー — 営業時間の確認・メニュー提案・予約の問い合わせ対応', 'AI 店家管理者 — 查營業時間、推薦菜單、回應訂位詢問');
     return '<div class="pl-duo">' +
       '<div class="pl-duo-col">' +
         '<p class="pl-duo-h">' + PL_ICON.people + L5('사람이 보는 것', 'What people see', 'Người xem gì', '人が見るもの', '人看到的') + '</p>' +
@@ -3015,9 +2711,7 @@
     if (d.booking) rows.push(plKvRow(L5('예약', 'Bookings', 'Đặt chỗ', '予約', '預約'), esc(T(d.booking))));
     if (d.group) rows.push(plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)));
     if (d.langs) rows.push(plKvRow(L5('응대 언어', 'Languages', 'Ngôn ngữ', '対応言語', '服務語言'), esc(T(d.langs))));
-    const foot = spa
-      ? L5('이 코스와 가격은 매장에서 확인한 값입니다(2026-12 기준). 페이지의 JSON-LD(DaySpa)에는 이름·주소·전화·영업시간을 담았고, 코스 가격은 매장 확인 후 구조화 데이터에 추가합니다.', 'These courses and prices are as confirmed by the store (as of Dec 2026). The page’s JSON-LD (DaySpa) carries the name, address, phone and hours; course prices are added to the structured data after the store confirms them.', 'Các gói và giá này theo xác nhận của quán (12/2026). JSON-LD (DaySpa) của trang có tên, địa chỉ, điện thoại, giờ; giá gói sẽ thêm vào dữ liệu cấu trúc sau khi quán xác nhận.', 'このコースと価格は店舗確認済みの値です（2026年12月時点）。ページのJSON-LD（DaySpa）には名称・住所・電話・営業時間を入れ、コース価格は店舗確認後に構造化データへ追加します。', '這些課程與價格為店家確認值（2026 年 12 月）。頁面的 JSON-LD（DaySpa）包含名稱、地址、電話與營業時間；課程價格待店家確認後再加入結構化資料。')
-      : L5('이 메뉴와 가격은 페이지 안의 JSON-LD(hasMenu)에도 같은 값으로 들어 있어, AI 비서가 메뉴를 물어볼 때 같은 숫자로 답합니다.', 'These menu items and prices are also in the page’s JSON-LD (hasMenu), so an AI assistant answers with the same figures.', 'Thực đơn và giá này cũng nằm trong JSON-LD (hasMenu) của trang, nên trợ lý AI trả lời cùng con số.', 'このメニューと価格はページ内のJSON-LD（hasMenu）にも同じ値で入っており、AI秘書も同じ数字で答えます。', '這些菜單與價格也以相同數值寫在頁面的 JSON-LD（hasMenu）中，AI 助理會用同樣的數字回答。');
+    const foot = L5('이 메뉴와 가격은 페이지 안의 JSON-LD(hasMenu)에도 같은 값으로 들어 있어, AI 비서가 메뉴를 물어볼 때 같은 숫자로 답합니다.', 'These menu items and prices are also in the page’s JSON-LD (hasMenu), so an AI assistant answers with the same figures.', 'Thực đơn và giá này cũng nằm trong JSON-LD (hasMenu) của trang, nên trợ lý AI trả lời cùng con số.', 'このメニューと価格はページ内のJSON-LD（hasMenu）にも同じ値で入っており、AI秘書も同じ数字で答えます。', '這些菜單與價格也以相同數值寫在頁面的 JSON-LD（hasMenu）中，AI 助理會用同樣的數字回答。');
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' +
         '<div class="pl-card">' +
@@ -3055,12 +2749,8 @@
     if (d.group) rows.push(plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)));
     if (d.floors && d.floors.length) rows.push(plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), d.floors.map(function (f) { return T(f.t) + ' ' + T(f.d); }).join(' · ')));
     if (d.process) rows.push(plKvRow(L5('진행 방식', 'How it runs', 'Cách làm', '流れ', '流程'), esc(T(d.process))));
-    const note = spa
-      ? L5('예약은 카카오톡 yenspa123 또는 전화로 받습니다. 아래에서 인원·날짜·시간을 정하면 문의 내용을 정리해 드립니다.', 'Bookings come by KakaoTalk yenspa123 or phone. Set party, date and time below and we will put the request together.', 'Đặt chỗ qua KakaoTalk yenspa123 hoặc điện thoại. Chọn số người, ngày, giờ bên dưới để chúng tôi soạn nội dung hỏi.', '予約はカカオトーク yenspa123 または電話で承ります。下で人数・日付・時間を選ぶと問い合わせ内容をまとめます。', '預約由 KakaoTalk yenspa123 或電話受理。在下方選人數、日期、時間，我們會整理好詢問內容。')
-      : L5('예약은 매장에서 전화로 받습니다. 아래에서 인원·날짜·시간을 정하면 문의 내용을 정리해 드립니다.', 'The store takes bookings by phone. Set party, date and time below and we will put the request together for you.', 'Quán nhận đặt bàn qua điện thoại. Chọn số người, ngày, giờ bên dưới để chúng tôi soạn nội dung hỏi.', '予約は店舗が電話で承ります。下で人数・日付・時間を選ぶと問い合わせ内容をまとめます。', '訂位由店家以電話受理。在下方選人數、日期、時間，我們會整理好詢問內容。');
-    const memoPh = spa
-      ? L5('예: 아로마 90분 2명, 조용한 룸', 'e.g. aroma 90 min for two, a quiet room', 'Ví dụ: aroma 90 phút cho 2 người, phòng yên tĩnh', '例：アロマ90分2名、静かな部屋', '例：香氛 90 分鐘 2 位、安靜的房間')
-      : L5('예: 2층 루프탑 자리, 아이 2명', 'e.g. rooftop table, two children', 'Ví dụ: bàn sân thượng, 2 trẻ em', '例：屋上テラス席、子ども2名', '例：露台座位、2 位小孩');
+    const note = L5('예약은 매장에서 전화로 받습니다. 아래에서 인원·날짜·시간을 정하면 문의 내용을 정리해 드립니다.', 'The store takes bookings by phone. Set party, date and time below and we will put the request together for you.', 'Quán nhận đặt bàn qua điện thoại. Chọn số người, ngày, giờ bên dưới để chúng tôi soạn nội dung hỏi.', '予約は店舗が電話で承ります。下で人数・日付・時間を選ぶと問い合わせ内容をまとめます。', '訂位由店家以電話受理。在下方選人數、日期、時間，我們會整理好詢問內容。');
+    const memoPh = L5('예: 2층 루프탑 자리, 아이 2명', 'e.g. rooftop table, two children', 'Ví dụ: bàn sân thượng, 2 trẻ em', '例：屋上テラス席、子ども2名', '例：露台座位、2 位小孩');
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' +
         '<div class="pl-card">' +
@@ -3202,7 +2892,7 @@
   }
 
   /* ---------------- 공개 소상공인 매장 디렉터리 (첫 화면) ---------------- */
-  const DIR_ORDER = ['seoul', 'yenspa'];
+  const DIR_ORDER = ['seoul'];
   /* 첫 화면 지도에서 한 매장을 열 때의 배율 — 반경 500m 안팎의 옆집이 한 화면에 들어온다 */
   const DF_FOCUS_ZOOM = 16;
 
@@ -3230,7 +2920,7 @@
     const priceLine = T(m0.n) + ' ' + moneyText(m0) + (m1 ? ' · ' + T(m1.n) + ' ' + moneyText(m1) : '');
     const st = plStateFor(key);
     const ext = b.external || null;
-    const photoMap = { seoul: [['assets/seoul-table.jpg', '서울식당 2층 루프탑']], yenspa: [['assets/nhatrang-spa.jpg', 'Yen Spa']] };
+    const photoMap = { seoul: [['assets/seoul-table.jpg', '서울식당 2층 루프탑']] };
     const photos = photoMap[key] || [];
     const rateLine = (key === 'seoul')
       ? L5('Google 별점 없음 · NAVER 리뷰 91', 'no Google rating · 91 Naver reviews', 'Google không điểm · 91 đánh giá Naver', 'Google評価なし · Naver口コミ91', 'Google 無評分 · Naver 評論 91')
@@ -3276,8 +2966,8 @@
     const chips = [
       ['open', L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中')],
       ['group', L5('단체 가능', 'Groups OK', 'Nhận nhóm', '団体可', '可接團體')],
-      ['iksan', L5('익산', 'Iksan', 'Iksan', '益山', '益山')],
-      ['nhatrang', L5('나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊')]
+      ['음식', L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食')],
+      ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')]
     ];
     host.innerHTML = '' +
       '<section class="pl-hero df-hero">' +
@@ -3285,10 +2975,10 @@
           '<p class="pl-kicker">' +
             '<span>' + L5('KAMF · 소상공인 매장 디렉터리', 'KAMF · small-business store directory', 'KAMF · danh bạ cửa hàng hộ kinh doanh', 'KAMF・小規模事業者の店舗ディレクトリ', 'KAMF · 小微商家店家目錄') + '</span>' +
             '<span class="pl-dot" aria-hidden="true"></span>' +
-            '<span>' + L5('전국 17개 시·도 순차 수집', 'Collected province by province, 17 in all', 'Thu thập tuần tự 17 tỉnh thành', '全国17市・道を順次収集', '全國 17 個市·道依序收集') + '</span>' +
+            '<span>' + L5('전국 시·군·구 256개 전수 탑재', 'All 256 districts nationwide', 'Toàn bộ 256 quận/huyện toàn quốc', '全国256市区郡を全件搭載', '全國 256 個市郡區全數上圖') + '</span>' +
           '</p>' +
-          '<h1 class="pl-h1">' + L5('지도 위에서, 소상공인 매장을 찾습니다', 'Find small businesses on the map', 'Tìm cửa hàng hộ kinh doanh trên bản đồ', '地図の上で、小規模事業者の店を探す', '在地圖上找小微商家') + '</h1>' +
-          '<p class="pl-tag">' + L5('키워드로 찾거나 “지금 영업 중인 고기집”처럼 문장으로 물어보세요. 익산시 13,869곳과 용인시 기흥구 18,498곳, 두 지역 공공데이터 매장을 지도에 올렸습니다. 철물점·미용실·의원·학원까지 업종을 가리지 않고 전수이며, 영업시간·메뉴·전화는 사장님 연동 전이라 비워 둡니다.', 'Search by keyword, or ask in a sentence such as “a BBQ place open now”. 13,869 stores in Iksan and 18,498 in Giheung-gu, Yongin from the public dataset are on the map — every category from hardware shops to hair salons to clinics, with hours, menus and phone numbers left blank until the owner links the store.', 'Tìm bằng từ khoá hoặc hỏi bằng câu như “quán thịt nướng đang mở”. 13.869 quán Iksan và 18.498 quán Giheung-gu, Yongin từ dữ liệu công khai đã ở trên bản đồ — đủ ngành từ tiệm kim khí, làm tóc đến phòng khám; giờ, thực đơn, điện thoại để trống tới khi chủ quán liên kết.', 'キーワードで探すか、「今営業中の焼肉店」のように文章で聞いてください。益山市の公共データ店舗13,869店と龍仁市器興区18,498店を地図に載せました。金物店・美容室・医院・塾まで業種を問わず全件で、営業時間・メニュー・電話はオーナー連携前のため空欄です。', '可用關鍵字搜尋，或像「現在營業中的烤肉店」這樣用句子詢問。益山市公共資料店家 13,869 家與龍仁市器興區 18,498 家已上地圖，從五金行、美容院到診所、補習班全業別都在內；營業時間、菜單、電話在老闆連結前留空。') + '</p>' +
+          '<h1 class="pl-h1">' + L5('사람과 AI가 함께 찾고, 가게 AI 비서가 직접 응대하는 동네 지도', 'A neighbourhood map people and AI find together, with each shop’s own AI assistant answering', 'Bản đồ khu phố mà người và AI cùng tìm, trợ lý AI của quán trực tiếp trả lời', '人とAIがいっしょに探し、店のAIアシスタントが直接応対する街の地図', '人與 AI 一起尋找、由店家 AI 助理直接應答的街區地圖') + '</h1>' +
+          '<p class="pl-tag">' + L5('전국 275만 매장의 구글·네이버·카카오 평점 비교부터 상황별 찾기까지 한눈에 보고, 사장님은 내 가게 AI 비서가 손님과 AI의 문의·예약을 대신 응대합니다.', 'Compare Google, Naver and Kakao ratings across 2.75 million stores nationwide, find the right place for every situation at a glance, and let the shop’s AI assistant answer enquiries and bookings from guests and their AIs on the owner’s behalf.', 'So sánh điểm Google · Naver · Kakao của 2,75 triệu cửa hàng toàn quốc và tìm theo hoàn cảnh trong một màn hình; chủ quán để trợ lý AI của quán trả lời câu hỏi và đặt chỗ thay mình, từ khách và từ AI.', '全国275万店のGoogle・NAVER・カカオの評価比較から状況別検索まで一目で確認でき、オーナーはお店のAIアシスタントに、お客様とAIからの問い合わせ・予約の応対を任せられます。', '一眼比較全國 275 萬家店的 Google、Naver、Kakao 評分並依情境搜尋，老闆則由店家的 AI 助理代為回應顧客與 AI 的詢問與訂位。') + '</p>' +
         '</div>' +
       '</section>' +
 
@@ -3306,13 +2996,17 @@
           '</div>' +
           '<div class="ik-tools" id="ikTools"></div>' +
           '<div class="df-ainote" id="dfAiNote" hidden></div>' +
-          '<div class="df-situ ik-situ-above-map" role="group" aria-label="' + L5('누구랑 가나요?', 'Who are you going with?', 'Bạn đi cùng ai?', '誰と行きますか？', '和誰一起去？') + '">' +
-            '<span class="df-situ-k">' + L5('누구랑 가나요?', 'Who are you going with?', 'Bạn đi cùng ai?', '誰と行きますか？', '和誰一起去？') + '</span>' +
-            [['solo', L5('혼밥', 'eating alone', 'ăn một mình', '一人ごはん', '一個人吃')],
-             ['group', L5('8명 회식', 'group of 8', 'nhóm 8 người', '8名の会食', '8 人聚餐')],
-             ['foreign', L5('외국인 손님', 'foreign guests', 'khách nước ngoài', '外国人のお客様', '外國客人')],
-             ['parents', L5('부모님과', 'with parents', 'cùng bố mẹ', '親と一緒', '與父母同行')]].map(function (x) {
-              return '<button type="button" class="df-chip df-chip-sit" data-dsit="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>';
+          '<div class="df-situ ik-situ-above-map" role="group" aria-label="' + L5('누구랑, 어떤 분위기?', 'Who with, what mood?', 'Đi cùng ai, không khí nào?', '誰と、どんな雰囲気？', '和誰、什麼氣氛？') + '">' +
+            '<span class="df-situ-k">' + L5('누구랑, 어떤 분위기?', 'Who with, what mood?', 'Đi cùng ai, không khí nào?', '誰と、どんな雰囲気？', '和誰、什麼氣氛？') + '</span>' +
+            [['solo', L5('혼자', 'solo', 'một mình', 'ひとり', '一個人')],
+             ['couple', L5('둘이·데이트', 'two / date', 'hai người / hẹn hò', 'ふたり・デート', '兩人·約會')],
+             ['friends', L5('친구·모임', 'friends', 'bạn bè', '友人・集まり', '朋友·聚會')],
+             ['family', L5('가족·아이', 'family / kids', 'gia đình / trẻ em', '家族・子ども', '家庭·小孩')],
+             ['group', L5('단체·회식', 'group dinner', 'nhóm đông', '団体・宴会', '團體·聚餐')],
+             ['foreign', L5('외국인', 'foreign guests', 'khách nước ngoài', '外国人', '外國人')],
+             ['pet', L5('반려동물', 'with pets', 'thú cưng', 'ペット', '寵物')],
+             ['custom', L5('직접 입력 ✎', 'type your own ✎', 'tự nhập ✎', '自分で入力 ✎', '自行輸入 ✎')]].map(function (x) {
+              return '<button type="button" class="df-chip df-chip-sit' + (x[0] === 'custom' ? ' df-chip-own' : '') + '" data-dsit="' + x[0] + '" aria-pressed="false">' + x[1] + '</button>';
             }).join('') +
           '</div>' +
         '</div>' +
@@ -3321,7 +3015,7 @@
           '<div class="df-map-wrap" id="dfMapWrap">' +
             '<div class="df-map-bar">' +
               '<p id="dfScanHint">' + L5('지도를 옮기면 이 영역을 스캔할 수 있습니다', 'Move the map to scan that area', 'Di chuyển bản đồ để quét vùng đó', '地図を動かすとその範囲をスキャンできます', '移動地圖即可掃描該範圍') + '</p>' +
-              '<button type="button" class="df-scanbtn df-fitall" data-dfitall>' + PL_ICON.pin + L5('2곳 전체 보기', 'Show both', 'Xem cả 2 quán', '2店を全体表示', '看全部 2 家') + '</button>' +
+              '<button type="button" class="df-scanbtn df-fitall" data-dfitall>' + PL_ICON.pin + L5('실증 매장 위치로', 'Jump to the pilot store', 'Tới quán thí điểm', '実証店へ移動', '前往實證店家') + '</button>' +
               '<button type="button" class="df-scanbtn" data-dscan aria-disabled="true">' + PL_ICON.ai + L5('이 지도 안에서 AI 스캔', 'AI scan in this map', 'AI quét trong bản đồ này', 'この地図内をAIスキャン', '在此地圖內 AI 掃描') + '</button>' +
             '</div>' +
             '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('실증 매장 지도', 'Pilot store map', 'Bản đồ quán thí điểm', '実証店舗の地図', '實證店家地圖') + '"></div>' +
@@ -3335,19 +3029,19 @@
             '</div>' +
           '</div>' +
           '<aside class="df-results" aria-label="' + L5('매장 목록', 'Store list', 'Danh sách quán', '店舗一覧', '店家清單') + '">' +
-            '<div class="df-sec-h"><h2>' + L5('매장 카드', 'Store cards', 'Thẻ quán', '店舗カード', '店家卡片') + '</h2><p id="dirCount">' + dirCountText(total, total) + '</p></div>' +
+            '<div class="df-sec-h" id="dirPilotHead" hidden><h2>' + L5('검색 일치 실증 매장', 'Pilot store match', 'Quán thí điểm phù hợp', '検索一致の実証店', '符合的實證店家') + '</h2><p id="dirCount">' + dirCountText(total, total) + '</p></div>' +
             '<div class="df-grid" id="dirGrid">' + DIR_ORDER.map(function (k) { return dirCard(k, ''); }).join('') + '</div>' +
             '<div class="ik-results-head"><h2 id="ikResultsTitle">' + L5('공공데이터 매장', 'Public-dataset stores', 'Quán từ dữ liệu công khai', '公共データ店舗', '公共資料店家') + '</h2><p id="ikCount"></p></div>' +
             '<div class="ik-feed" id="ikGrid"></div>' +
             '<p class="ik-note" id="ikNote" hidden></p>' +
             '<button type="button" class="ik-more" id="ikMore" hidden>' + L5('20곳 더 보기', 'Show 20 more', 'Xem thêm 20', 'さらに20店を見る', '再看 20 家') + '</button>' +
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
-            '<p class="df-note">' + L5('지도와 카드에 나오는 매장은 확인이 끝난 실증 1호 2곳입니다. 나머지 소상공인 매장은 상가정보 수집과 사장님 확인 뒤에 들어옵니다.', 'The map and cards show the two confirmed pilot stores. Other small businesses join after collection and owner confirmation.', 'Bản đồ và thẻ hiển thị 2 quán thí điểm đã xác nhận. Các quán khác sẽ vào sau khi thu thập và chủ quán xác nhận.', '地図とカードに出るのは確認済みの実証1号店2店です。その他は収集とオーナー確認のあとに加わります。', '地圖與卡片僅顯示已確認的 2 家實證 1 號店。其他小微商家會在收集與老闆確認後加入。') + '</p>' +
+            '<p class="df-note">' + L5('실증 매장 카드는 검색어와 실제로 맞을 때만 나옵니다. 지도와 목록의 나머지 소상공인 매장은 상가정보 수집과 사장님 확인 뒤에 들어옵니다.', 'The map and cards show the two confirmed pilot stores. Other small businesses join after collection and owner confirmation.', 'Bản đồ và thẻ hiển thị 2 quán thí điểm đã xác nhận. Các quán khác sẽ vào sau khi thu thập và chủ quán xác nhận.', '地図とカードに出るのは確認済みの実証1号店2店です。その他は収集とオーナー確認のあとに加わります。', '地圖與卡片僅顯示已確認的 2 家實證 1 號店。其他小微商家會在收集與老闆確認後加入。') + '</p>' +
           '</aside>' +
         '</div>' +
         '<div class="df-scan-note" id="dfScanNote" hidden></div>' +
         '<div class="ik-scan" id="ikScan" hidden></div>' +
-        '<p class="df-map-note">' + L5('지도는 첫 실증 매장(서울식당·익산)에서 시작합니다. 2곳 전체 보기는 지도 위 버튼을 누르세요. © OpenStreetMap contributors · 타일을 불러오지 못하면 지도 대신 목록으로 안내합니다.', 'Map © OpenStreetMap contributors · if tiles cannot load, the list stands in for the map.', 'Bản đồ © OpenStreetMap contributors · nếu không tải được bản đồ, danh sách thay thế.', '地図 © OpenStreetMap contributors · タイルを読み込めない場合は一覧で案内します。', '地圖 © OpenStreetMap contributors · 若圖磚無法載入，以清單代替。') + '</p>' +
+        '<p class="df-map-note">' + L5('지도는 기본 지역(익산)에서 시작합니다. 위 시·도 → 시·군·구로 전국 어디든 바꿀 수 있습니다. © OpenStreetMap contributors · 타일을 불러오지 못하면 지도 대신 목록으로 안내합니다.', 'Map © OpenStreetMap contributors · if tiles cannot load, the list stands in for the map.', 'Bản đồ © OpenStreetMap contributors · nếu không tải được bản đồ, danh sách thay thế.', '地図 © OpenStreetMap contributors · タイルを読み込めない場合は一覧で案内します。', '地圖 © OpenStreetMap contributors · 若圖磚無法載入，以清單代替。') + '</p>' +
       '</section>' +
 
       '<section class="df-why">' +
@@ -3363,9 +3057,9 @@
           '<article class="df-stat"><p class="df-stat-n">247' + L5('개', '', ' ngành', '業種', ' 種') + '</p><p class="df-stat-t">' + L5('업종 (소분류)', 'Categories (sub-class)', 'Ngành (nhóm nhỏ)', '業種（小分類）', '業別（細類）') + '</p><p class="df-stat-d">' + L5('대분류 10 · 중분류 75 · 소분류 247', '10 major · 75 mid · 247 sub', '10 nhóm lớn · 75 nhóm vừa · 247 nhóm nhỏ', '大分類10・中分類75・小分類247', '大類 10 · 中類 75 · 細類 247') + '</p></article>' +
           '<article class="df-stat is-on"><p class="df-stat-n">13,869' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('익산시 실시간 지도 탑재', 'Iksan stores live on the map', 'Quán Iksan đang hiển thị', '益山市を地図に反映中', '益山市即時上圖') + '</p><p class="df-stat-d">' + L5('전북특별자치도 익산시 전수 · 대분류 10 · 소분류 239', 'All of Iksan, Jeollabuk-do · 10 major · 239 sub-categories', 'Toàn bộ Iksan · 10 nhóm lớn · 239 nhóm nhỏ', '全北益山市全件 · 大分類10 · 小分類239', '全北益山市全數 · 大類 10 · 細類 239') + '</p></article>' +
           '<article class="df-stat is-on"><p class="df-stat-n">18,498' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('용인시 기흥구 실시간 지도 탑재', 'Giheung-gu, Yongin live on the map', 'Giheung-gu, Yongin đang hiển thị', '龍仁市器興区を地図に反映中', '龍仁市器興區即時上圖') + '</p><p class="df-stat-d">' + L5('경기도 용인시 기흥구 전수 · 대분류 10 · 소분류 241', 'All of Giheung-gu, Yongin, Gyeonggi-do · 10 major · 241 sub-categories', 'Toàn bộ Giheung-gu, Yongin · 10 nhóm lớn · 241 nhóm nhỏ', '京畿道龍仁市器興区全件 · 大分類10 · 小分類241', '京畿道龍仁市器興區全數 · 大類 10 · 細類 241') + '</p></article>' +
-          '<article class="df-stat is-zero"><p class="df-stat-n">2,753,776' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 순차 수집 중', 'Nationwide collection in progress', 'Đang thu thập toàn quốc', '全国を順次収集中', '全國依序收集中') + '</p><p class="df-stat-d">' + L5('전북 97,942곳 · 경기 용인시 기흥구 18,498곳 적재 완료 · 매일 03:30 다음 시·도', 'Jeonbuk 97,942 · Giheung-gu, Yongin 18,498 loaded · next province daily at 03:30', 'Jeonbuk 97.942 · Giheung-gu, Yongin 18.498 đã nạp · tỉnh tiếp theo hằng ngày 03:30', '全北97,942店・京畿道龍仁市器興区18,498店 取込完了 · 毎日03:30に次の市・道', '全北 97,942 家 · 京畿道龍仁市器興區 18,498 家已載入 · 每日 03:30 下一市·道') + '</p></article>' +
+          '<article class="df-stat is-on"><p class="df-stat-n">2,753,778' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 시·군·구 지도 탑재 완료', 'Every district live on the map', 'Toàn bộ quận/huyện trên bản đồ', '全国の市区郡を地図に搭載完了', '全國市郡區已全數上圖') + '</p><p class="df-stat-d">' + L5('시·군·구 256개 전수 · 대분류 10 · 소분류 247', '256 districts · 10 major · 247 sub-categories', '256 quận/huyện · 10 nhóm lớn · 247 nhóm nhỏ', '市区郡256 · 大分類10 · 小分類247', '市郡區 256 · 大類 10 · 細類 247') + '</p></article>' +
         '</div>' +
-        '<p class="ik-dbsum">' + L5('익산시 13,869곳 · 용인시 기흥구 18,498곳 실시간 지도 탑재', 'Iksan 13,869 · Giheung-gu, Yongin 18,498 live on the map', 'Iksan 13.869 · Giheung-gu, Yongin 18.498 trên bản đồ', '益山市 13,869店 · 龍仁市器興区 18,498店 地図に反映中', '益山市 13,869 家 · 龍仁市器興區 18,498 家 即時上圖') + '</p>' +
+        '<p class="ik-dbsum">' + L5('전국 2,753,778곳 · 시·군·구 256개 실시간 지도 탑재', '2,753,778 stores · all 256 districts live on the map', '2.753.778 quán · 256 quận/huyện trên bản đồ', '全国2,753,778店 · 市区郡256を地図に反映中', '全國 2,753,778 家 · 市郡區 256 即時上圖') + '</p>' +
         '<p class="df-note">' + L5('익산시·용인시 기흥구 공공데이터 매장은 실증 1호 매장과 섞지 않고 “공공데이터 등록”으로 표시합니다. 영업시간·메뉴·전화는 사장님 연동 전이라 “미등록”이며, 확인되지 않은 값을 AI가 지어내지 않습니다.', 'Iksan and Giheung-gu, Yongin public-dataset stores are marked “public dataset” and never mixed with the pilot stores. Hours, menu and phone stay “not registered” until the owner links the store; the AI never invents an unconfirmed value.', 'Quán từ dữ liệu công khai (Iksan, Giheung-gu, Yongin) được ghi “dữ liệu công khai”, không trộn với quán thí điểm. Giờ, thực đơn, điện thoại là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận.', '益山市・龍仁市器興区の公共データ店舗は実証1号店と混ぜず「公共データ登録」と表示します。営業時間・メニュー・電話はオーナー未連携のため「未登録」で、確認できていない値をAIが作ることはありません。', '益山市、龍仁市器興區公共資料店家標示為「公共資料登録」，不與實證 1 號店混在一起。營業時間、菜單、電話在老闆連結前為「未登録」，AI 不會編造未確認的值。') + '</p>' +
       '</section>' +
 
@@ -3527,26 +3221,36 @@
       b.classList.toggle('is-on', !!on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(dirQuery, dirSit) : 0;
+    /* 실증(사장님 연동) 매장 카드 — 검색 중에는 '실제로 일치하는 실증 매장'만 남긴다.
+       일치가 없으면 카드 영역을 비우고, 결과는 아래 「공공데이터 매장」에서 보여 준다. */
     const grid = document.querySelector('#dirGrid');
     if (grid) {
-      const order = matchedKeys.concat(DIR_ORDER.filter(function (k) { return matchedKeys.indexOf(k) < 0; }));
-      grid.innerHTML = order.map(function (k) {
-        const hit = matched.filter(function (r) { return r.key === k; })[0];
-        return dirCard(k, hit ? hit.m.reasons.slice(0, 3).join(' · ') : '');
+      const hits = matched.filter(function (r) { return r.m.ok; });
+      /* 검색어가 있을 때만, 실제로 일치하는 실증 매장 카드를 보여 준다.
+         (기본 화면·칩만 눌렀을 때 특정 매장을 상단에 고정하지 않는다) */
+      const showPilot = !!(intent.text && hits.length);
+      const list = showPilot ? hits : [];
+      grid.hidden = !showPilot;
+      const head = document.getElementById('dirPilotHead');
+      if (head) head.hidden = !showPilot;
+      grid.innerHTML = list.map(function (r) {
+        return dirCard(r.key, r.m.reasons.slice(0, 3).join(' · '));
       }).join('');
       document.querySelectorAll('#dirGrid .df-card').forEach(function (card) {
-        const isHit = matchedKeys.indexOf(card.dataset.store) >= 0;
-        card.classList.toggle('is-dim', active && !isHit);
-        card.classList.toggle('is-match', active && isHit);
+        card.classList.toggle('is-dim', false);
+        card.classList.toggle('is-match', active);
       });
     }
     const cnt = document.querySelector('#dirCount');
     if (cnt) cnt.textContent = active
-      ? L5('조건에 맞는 매장 ' + matched.length + '곳 · 공개 ' + DIR_ORDER.length + '곳', matched.length + ' matching · ' + DIR_ORDER.length + ' published', matched.length + ' phù hợp · ' + DIR_ORDER.length + ' đã đăng', '条件一致 ' + matched.length + '店 · 公開' + DIR_ORDER.length + '店', '符合 ' + matched.length + ' 家 · 已公開 ' + DIR_ORDER.length + ' 家')
+      ? (matched.length
+        ? L5('조건 일치 실증 매장 ' + matched.length + '곳', matched.length + ' pilot store(s) match', matched.length + ' quán thí điểm phù hợp', '条件一致の実証店 ' + matched.length + '店', '符合的實證店家 ' + matched.length + ' 家')
+        : L5('조건 일치 실증 매장 없음 · 공공데이터 매장에서 확인', 'No pilot match · see the public-dataset stores', 'Không có quán thí điểm phù hợp · xem quán dữ liệu công khai', '条件一致の実証店なし · 公共データ店舗で確認', '無符合的實證店家 · 請看公共資料店家'))
       : dirCountText(DIR_ORDER.length, DIR_ORDER.length);
     const empty = document.querySelector('#dirEmpty');
-    if (empty) empty.hidden = !(active && !matched.length);
-    dfAiNote(intent, matched, all, active);
+    if (empty) empty.hidden = !(active && !matched.length && !ikCount);
+    dfAiNote(intent, matched, all, active, ikCount);
     if (dfScanned) dfScanArea(true, matchedKeys);
     else dfUpdatePins(active ? matchedKeys : []);
     try { window.KAMF_IKSAN && window.KAMF_IKSAN.run(dirQuery, dirChip, '', dirSit); } catch (e) {}
@@ -3589,6 +3293,9 @@
     (b.features || []).slice(0, 2).forEach(function (f) { parts.push(T(f)); });
     return parts.join(' · ');
   }
+  /* 실증(사장님 AI 연동) 매장은 확인된 속성으로만 매칭한다.
+     확인된 속성이 없는 동행·분위기 조건(couple·friends·family·pet 등)은
+     실증 매장을 끌어오지 않고 null 을 돌려준다 — 지어내지 않는다. */
   function dfSituationReason(key, sit) {
     const b = plDataFor(key);
     if (sit === 'solo') return b.solo ? T(b.solo) : null;
@@ -3601,9 +3308,13 @@
   }
   function dirSitLabel(k) {
     return {
-      solo: L5('혼밥', 'eating alone', 'ăn một mình', '一人ごはん', '一個人吃'),
-      group: L5('8명 회식', 'group of 8', 'nhóm 8 người', '8名の会食', '8 人聚餐'),
-      foreign: L5('외국인 손님', 'foreign guests', 'khách nước ngoài', '外国人のお客様', '外國客人'),
+      solo: L5('혼자', 'solo', 'một mình', 'ひとり', '一個人'),
+      couple: L5('둘이·데이트', 'two / date', 'hai người / hẹn hò', 'ふたり・デート', '兩人·約會'),
+      friends: L5('친구·모임', 'friends', 'bạn bè', '友人・集まり', '朋友·聚會'),
+      family: L5('가족·아이', 'family / kids', 'gia đình / trẻ em', '家族・子ども', '家庭·小孩'),
+      group: L5('단체·회식', 'group dinner', 'nhóm đông', '団体・宴会', '團體·聚餐'),
+      foreign: L5('외국인', 'foreign guests', 'khách nước ngoài', '外国人', '外國客人'),
+      pet: L5('반려동물', 'with pets', 'thú cưng', 'ペット', '寵物'),
       parents: L5('부모님과', 'with parents', 'cùng bố mẹ', '親と一緒', '與父母同行')
     }[k] || k;
   }
@@ -3792,23 +3503,31 @@
     } catch (e) { dfMapFail(); }
   }
 
-  function dfAiNote(intent, matched, all, active) {
+  /* AI 한 줄 요약 — 실증 매장과 공공데이터 매장을 같은 조건으로 설명한다.
+     일치가 없으면 서울식당 같은 실증 매장을 끌어오지 않고, 지역·업종 팁을 보여 준다. */
+  function dfAiNote(intent, matched, all, active, ikCount) {
     const box = document.querySelector('#dfAiNote');
     if (!box) return;
     if (!active) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     const label = dirSit ? dirSitLabel(dirSit) : dirChip ? dirChipLabel(dirChip) : intent.text;
-    const ikCount = (intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(dirQuery, dirSit) : 0;
+    const ik = (typeof ikCount === 'number') ? ikCount
+      : ((intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(dirQuery, dirSit) : 0);
+    const region = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : '';
     let body;
     if (matched.length) {
-      body = L5('“' + label + '” — 맞는 매장 ' + matched.length + '곳: ', '“' + label + '” — ' + matched.length + ' matching store(s): ', '“' + label + '” — ' + matched.length + ' quán phù hợp: ', '「' + label + '」 — 一致 ' + matched.length + '店: ', '「' + label + '」 — 符合 ' + matched.length + ' 家：') +
+      body = L5('“' + label + '” — 실증 매장 ' + matched.length + '곳: ', '“' + label + '” — ' + matched.length + ' pilot store(s): ', '“' + label + '” — ' + matched.length + ' quán thí điểm: ', '「' + label + '」 — 実証店 ' + matched.length + '店: ', '「' + label + '」 — 實證店家 ' + matched.length + ' 家：') +
         matched.map(function (r) { return esc(T(plDataFor(r.key).name)) + (r.m.reasons.length ? ' · ' + esc(r.m.reasons.slice(0, 3).join(' · ')) : ''); }).join(' / ') +
-        (ikCount ? L5(' · 공공데이터에도 ' + ikCount + '곳', ' · also ' + ikCount + ' in the public dataset', ' · thêm ' + ikCount + ' quán trong dữ liệu công khai', ' · 公共データにも' + ikCount + '店', ' · 公共資料也有 ' + ikCount + ' 家') : '');
-    } else if (ikCount) {
-      body = L5('“' + label + '” — 실증 매장에는 없고, 공공데이터에서 ' + ikCount + '곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — none among the pilot stores, but ' + ikCount + ' match in the public dataset. See the “Public-dataset stores” cards and map pins below.', '“' + label + '” — không có trong quán thí điểm, nhưng ' + ikCount + ' quán trong dữ liệu công khai. Xem thẻ và ghim bên dưới.', '「' + label + '」 — 実証店にはありませんが、公共データに' + ikCount + '店あります。下の「公共データ店舗」カードと地図ピンをご確認ください。', '「' + label + '」 — 實證店家沒有，但公共資料中有 ' + ikCount + ' 家符合。請看下方「公共資料店家」卡片與地圖標記。');
+        (ik ? L5(' · 공공데이터에도 ' + ik + '곳', ' · also ' + ik + ' in the public dataset', ' · thêm ' + ik + ' quán trong dữ liệu công khai', ' · 公共データにも' + ik + '店', ' · 公共資料也有 ' + ik + ' 家') : '');
+    } else if (ik) {
+      body = L5('“' + label + '” — 실증 매장에는 없고, ' + (region ? region + ' ' : '') + '공공데이터에서 ' + ik + '곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요.', '“' + label + '” — no pilot store matches, but ' + ik + ' store(s) in ' + (region ? region + ' ' : '') + 'public data do. See the “Public-dataset stores” cards and map pins below.', '“' + label + '” — không có quán thí điểm, nhưng ' + ik + ' quán trong dữ liệu công khai' + (region ? ' ở ' + region : '') + '. Xem thẻ và ghim bên dưới.', '「' + label + '」 — 実証店にはありませんが、' + (region ? region + 'の' : '') + '公共データに' + ik + '店あります。下のカードとピンをご確認ください。', '「' + label + '」 — 實證店家沒有，但' + (region ? region + '的' : '') + '公共資料中有 ' + ik + ' 家符合。請看下方卡片與地圖標記。');
     } else {
-      body = L5('“' + label + '” — 맞는 매장이 없습니다. ', '“' + label + '” — no store matches. ', '“' + label + '” — không có quán phù hợp. ', '「' + label + '」 — 一致する店舗がありません。 ', '「' + label + '」 — 沒有符合的店家。') +
-        all.map(function (r) { return esc(T(plDataFor(r.key).name)) + ': ' + esc(dfMismatch(r.key)); }).join(' / ');
+      body = L5('현재 지역' + (region ? '(' + region + ')' : '') + '에서 “' + label + '”에 맞는 매장을 찾지 못했습니다. ' +
+        '① 위 시·도 → 시·군·구에서 다른 지역을 골라 보세요. ② 업종·행정동 조건을 줄이거나 매장 이름 일부만 넣어 보세요. ③ 메뉴·분위기·애견동반처럼 상가정보에 없는 조건은 사장님 AI 연동 뒤에 확인됩니다.',
+        'No store in ' + (region ? region + ' ' : 'this district ') + 'matches “' + label + '”. Try another province/district above, or loosen the category/neighbourhood filters — conditions such as menu, mood or pets are not in the public data and appear after the owner links the store.',
+        'Không có quán nào' + (region ? ' ở ' + region : '') + ' phù hợp “' + label + '”. Hãy chọn tỉnh/quận khác ở trên, hoặc bỏ bớt điều kiện ngành/phường — điều kiện như thực đơn, không khí, thú cưng không có trong dữ liệu công khai.',
+        (region ? region + 'で' : 'この地域で') + '「' + label + '」に合う店舗が見つかりませんでした。上の市・道→市区郡で別の地域を選ぶか、業種・行政区の条件を減らしてください。メニュー・雰囲気・ペット可などは公共データにない条件です。',
+        (region ? region + '找不到' : '目前地區找不到') + '符合「' + label + '」的店家。請在上方改選市·道與市郡區，或減少業別、行政區條件。菜單、氣氛、寵物等條件不在公共資料中。');
     }
     const unknown = [];
     intent.terms.forEach(function (t) {
@@ -3821,18 +3540,17 @@
     box.innerHTML =
       '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
       '<p class="df-ai-body">' + body + '</p>' +
-      (unknown.length ? '<p class="df-ai-warn">' + L5('매장 확인 정보에 없는 조건: ', 'Conditions not in the store data: ', 'Điều kiện chưa có trong dữ liệu quán: ', '店舗確認情報にない条件: ', '店家確認資料中沒有的條件：') + esc(unknown.join(', ')) + '</p>' : '') +
-      (dirSit === 'solo' && matched.length ? '<p class="df-ai-note">' + L5('‘혼밥’ 근거는 매장 확인 정보입니다 — 서울식당은 김치찌개·제육볶음 등 1인 식사 메뉴가 확인되어 매칭했습니다. 공공데이터 매장은 이 속성이 없어 매칭하지 않습니다.', 'The “eating alone” basis is store-confirmed: Seoul Restaurant has single-serving dishes such as kimchi jjigae and jeyuk bokkeum. Public-dataset stores have no such attribute and are not matched.', 'Cơ sở “ăn một mình” là thông tin quán đã xác nhận: Nhà hàng Seoul có món một người như kimchi jjigae, jeyuk bokkeum. Quán từ dữ liệu công khai không có thuộc tính này nên không khớp.', '「一人ごはん」の根拠は店舗確認情報です。ソウル食堂はキムチチゲ・ジェユクポックムなどお一人様メニューが確認できたため一致としました。公共データの店舗はこの属性がないため対象外です。', '「一個人吃」的依據是店家確認資料：首爾食堂有泡菜鍋、辣炒豬肉等單人餐點，因此列為符合。公共資料店家沒有此屬性，故不列入。') + '</p>' : '') +
-      (dirSit === 'solo' && !matched.length ? '<p class="df-ai-warn">' + L5('‘혼밥’은 아직 확인된 매장 속성이 없습니다. 1인 메뉴·카운터석이 확인되면 표시합니다.', 'No store has a confirmed “eating alone” attribute yet. It appears once a single-serving menu or counter seating is confirmed.', 'Chưa quán nào có thuộc tính “ăn một mình” được xác nhận. Sẽ hiển thị khi có món một người hoặc quầy ngồi.', '「一人ごはん」はまだ確認済みの店舗属性がありません。1人メニューやカウンター席が確認できたら表示します。', '「一個人吃」尚無已確認的店家屬性。待確認有單人餐點或吧檯座位後再顯示。') + '</p>' : '') +
-      '<p class="df-ai-note">' + L5('입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 확인 정보(영업 상태·메뉴·단체·지역)로 바로 대조합니다.', 'Your sentence is not sent to an outside AI; it is checked here against the store-confirmed details (opening status, menu, groups, area).', 'Câu bạn nhập không gửi cho AI bên ngoài; được đối chiếu ngay tại đây với thông tin quán đã xác nhận (giờ, thực đơn, nhóm, khu vực).', '入力した文は外部AIに送らず、この画面で店舗確認情報（営業状態・メニュー・団体・地域）と照合します。', '輸入的句子不會送到外部 AI，而是在本頁直接與店家確認資料（營業狀態、菜單、團體、地區）比對。') + '</p>';
+      (unknown.length ? '<p class="df-ai-warn">' + L5('상가정보에 없는 조건: ', 'Conditions not in the store data: ', 'Điều kiện chưa có trong dữ liệu: ', '店舗データにない条件: ', '店家資料中沒有的條件：') + esc(unknown.join(', ')) + '</p>' : '') +
+      (dirSit ? '<p class="df-ai-note">' + L5('동행·분위기 속성은 상가정보(공공데이터)에 없습니다. 사장님 AI 연동 매장은 확인된 속성으로만 매칭하고, 미연동 매장은 업종·상호로 후보를 추린 추정임을 밝힙니다 — 애견동반·유아의자처럼 확인되지 않은 정보는 지어내지 않습니다.', 'Companions and mood are not in the public register. Linked stores match only on confirmed attributes; unlinked stores are ranked by category and name as an estimate — nothing such as pets or baby chairs is invented.', 'Đồng hành và không khí không có trong dữ liệu công khai. Quán đã liên kết chỉ khớp theo thuộc tính đã xác nhận; quán chưa liên kết chỉ là ước lượng theo ngành và tên — không bịa thông tin như thú cưng hay ghế em bé.', '同行・雰囲気の属性は公共データにありません。連携店は確認済み属性のみで照合し、未連携店は業種・店名による推定です — ペット可・ベビーチェアなど確認できない情報は作りません。', '同行與氣氛屬性不在公共資料中。已連結店家只依確認屬性比對，未連結店家僅以業別、店名推定 — 不臆造寵物可、嬰兒椅等未確認資訊。') + '</p>' : '') +
+      '<p class="df-ai-note">' + L5('입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.', 'Your sentence is not sent to an outside AI; it is checked here against store data (category, name, address, opening status).', 'Câu bạn nhập không gửi cho AI bên ngoài; được đối chiếu ngay tại đây với dữ liệu quán (ngành, tên, địa chỉ, giờ).', '入力した文は外部AIに送らず、この画面で店舗情報（業種・店名・住所・営業状態）と照合します。', '輸入的句子不會送到外部 AI，而是在本頁直接與店家資料（業別、店名、地址、營業狀態）比對。') + '</p>';
   }
 
   function dirChipLabel(k) {
     return {
       open: L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中'),
       group: L5('단체 가능', 'Groups OK', 'Nhận nhóm', '団体可', '可接團體'),
-      iksan: L5('익산', 'Iksan', 'Iksan', '益山', '益山'),
-      nhatrang: L5('나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊')
+      '음식': L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食'),
+      '비알코올': L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')
     }[k] || k;
   }
 
@@ -3937,12 +3655,9 @@
   }
 
   function plCrumb(d) {
-    const other = plStore === 'seoul' ? 'yenspa' : 'seoul';
-    const o = PLACE_DATA[other];
     return '<div class="pl-crumb">' +
       '<button type="button" class="pl-crumb-back" data-pdirback>' + L5('← 첫 화면(매장 지도)', '← Home (store map)', '← Trang đầu (bản đồ quán)', '← 最初の画面（店舗マップ）', '← 首頁（店家地圖）') + '</button>' +
       '<span class="pl-crumb-now">' + esc(T(d.name)) + '</span>' +
-      '<button type="button" class="pl-crumb-sw" data-pstore="' + other + '" title="' + esc(T(o.name)) + '">' + L5('다른 실증 매장', 'Other pilot store', 'Quán thí điểm khác', 'もう一つの実証店', '另一家實證店家') + ': ' + esc(T(o.name)) + ' →</button>' +
     '</div>';
   }
 
@@ -3970,85 +3685,10 @@
     return out;
   }
 
-  function plSaySpa(k, d, st, h) {
-    if (k === 'greet') {
-      return L5(
-        '안녕하세요, ' + T(d.name) + '입니다. 코스·영업시간·예약·위치·이용 절차를 바로 안내해 드립니다. 아래 버튼을 누르시거나 궁금한 것을 적어 주세요.',
-        'Hello, this is ' + T(d.name) + '. I can help with courses, opening hours, bookings, directions and how a visit runs. Tap a suggestion or type your question.',
-        'Xin chào, đây là ' + T(d.name) + '. Tôi có thể cho biết gói, giờ mở, đặt chỗ, đường đi và quy trình. Hãy nhấn gợi ý hoặc nhập câu hỏi.',
-        'こんにちは、' + T(d.name) + 'です。コース・営業時間・予約・場所・ご利用の流れをご案内します。下のボタンを押すか、ご質問を入力してください。',
-        '您好，這裡是' + T(d.name) + '。可為您說明課程、營業時間、預約、位置與使用流程。請按下方按鈕或直接輸入問題。'
-      );
-    }
-    if (k === 'reserveGreet') {
-      return L5(
-        '예약 문의를 도와드립니다. 인원·날짜·시간·코스를 알려 주시면 문의 내용을 정리해 드리고, 카카오톡 yenspa123 또는 전화(' + d.phone + ')로 바로 연결해 드립니다.',
-        'I can help with a booking. Tell me the party size, date, time and course and I will put the request together; the shop takes it on KakaoTalk yenspa123 or ' + d.phone + '.',
-        'Tôi hỗ trợ đặt chỗ. Cho tôi biết số người, ngày, giờ và gói, tôi sẽ soạn nội dung; quán nhận qua KakaoTalk yenspa123 hoặc ' + d.phone + '.',
-        '予約のご相談を承ります。人数・日付・時間・コースをお知らせいただければ内容をまとめ、カカオトーク yenspa123 または電話（' + d.phone + '）へつなぎます。',
-        '可協助預約。告訴人數、日期、時間與課程，我會整理好內容；店家以 KakaoTalk yenspa123 或電話 ' + d.phone + ' 受理。'
-      );
-    }
-    if (k === 'hours') {
-      return L5(
-        '지금은 ' + st.label + '입니다. 영업시간은 매일 ' + h.open + '–' + h.close + '이고, ' + closedDaysText() + '입니다. 베트남 시간(ICT) 기준입니다.',
-        'Right now: ' + st.label + '. Hours are daily ' + h.open + '–' + h.close + ', ' + closedDaysText() + '. Times are Vietnam time (ICT).',
-        'Bây giờ: ' + st.label + '. Giờ mở hằng ngày ' + h.open + '–' + h.close + ', ' + closedDaysText() + '. Theo giờ Việt Nam (ICT).',
-        '現在は' + st.label + 'です。営業は毎日 ' + h.open + '–' + h.close + '、' + closedDaysText() + 'です。ベトナム時間（ICT）基準です。',
-        '目前是' + st.label + '。營業時間每日 ' + h.open + '–' + h.close + '，' + closedDaysText() + '。以越南時間（ICT）為準。'
-      );
-    }
-    if (k === 'menu') {
-      const line = d.menu.map(function (m) { return T(m.n) + ' ' + moneyText(m); }).join(' · ');
-      return L5(
-        '코스는 ' + line + '입니다. 가격과 구성은 \'메뉴\' 탭에서도 볼 수 있어요.',
-        'The courses: ' + line + '. You can also see them on the Menu tab.',
-        'Các gói: ' + line + '. Bạn xem thêm ở tab Thực đơn.',
-        'コースは ' + line + ' です。メニュータブでもご覧いただけます。',
-        '課程為 ' + line + '。也可在「菜單」分頁查看。'
-      );
-    }
-    if (k === 'reserve') {
-      return L5(
-        '예약은 카카오톡 yenspa123 또는 전화 ' + d.phone + '로 받습니다. 매일 ' + h.open + '–' + h.close + ' 영업하고, 코스는 아로마 60·90·120분과 핫스톤 60·90분입니다. 이용 절차는 ' + T(d.process) + ' 순서입니다.',
-        'Bookings come on KakaoTalk yenspa123 or by phone at ' + d.phone + '. Open daily ' + h.open + '–' + h.close + '; courses are aroma 60, 90 and 120 minutes and hot stone 60 and 90. A visit runs: ' + T(d.process) + '.',
-        'Đặt chỗ qua KakaoTalk yenspa123 hoặc điện thoại ' + d.phone + '. Mở hằng ngày ' + h.open + '–' + h.close + '; gói gồm aroma 60, 90, 120 phút và đá nóng 60, 90. Quy trình: ' + T(d.process) + '.',
-        '予約はカカオトーク yenspa123 または電話 ' + d.phone + ' で承ります。毎日 ' + h.open + '–' + h.close + ' 営業、コースはアロマ60・90・120分とホットストーン60・90分です。流れは ' + T(d.process) + ' です。',
-        '預約請用 KakaoTalk yenspa123 或電話 ' + d.phone + '。每日 ' + h.open + '–' + h.close + ' 營業，課程為香氛 60／90／120 分與熱石 60／90 分。流程為 ' + T(d.process) + '。'
-      );
-    }
-    if (k === 'location') {
-      return L5(
-        '주소는 ' + T(d.addr) + '입니다. \'정보\' 탭의 지도 링크로 바로 길찾기하실 수 있습니다.',
-        'We are at ' + T(d.addr) + '. The Info tab has a map link for directions.',
-        'Địa chỉ: ' + T(d.addr) + '. Tab Thông tin có liên kết bản đồ để chỉ đường.',
-        '住所は ' + T(d.addr) + ' です。「情報」タブの地図リンクから経路をご確認いただけます。',
-        '地址是 ' + T(d.addr) + '。可在「資訊」分頁點地圖連結查路線。'
-      );
-    }
-    if (k === 'process') {
-      return L5(
-        '이용 절차는 ' + T(d.process) + ' 입니다. 예약은 카카오톡 yenspa123 또는 전화 ' + d.phone + '로 받고, 도착하시면 입구 QR로 체크인해 주세요.',
-        'A visit runs: ' + T(d.process) + '. Bookings come on KakaoTalk yenspa123 or ' + d.phone + '; on arrival check in with the QR at the door.',
-        'Quy trình: ' + T(d.process) + '. Đặt chỗ qua KakaoTalk yenspa123 hoặc ' + d.phone + '; đến nơi check-in QR tại cửa.',
-        '流れは ' + T(d.process) + ' です。予約はカカオトーク yenspa123 または電話 ' + d.phone + '、ご到着時は入口のQRでチェックインしてください。',
-        '流程為 ' + T(d.process) + '。預約請用 KakaoTalk yenspa123 或電話 ' + d.phone + '；到店請用門口 QR 打卡。'
-      );
-    }
-    return L5(
-      '확인된 매장 정보로는 그 질문에 답하기 어렵습니다. 카카오톡 yenspa123 또는 전화 ' + d.phone + '로 문의하시면 정확히 안내받으실 수 있습니다. 코스·영업시간·예약·위치·이용 절차는 바로 답해 드립니다.',
-      'I cannot answer that from the store details I have. The shop can help on KakaoTalk yenspa123 or ' + d.phone + '. I can answer right away on courses, hours, bookings, directions and how a visit runs.',
-      'Tôi chưa trả lời được từ thông tin quán đã xác nhận. Quán hỗ trợ qua KakaoTalk yenspa123 hoặc ' + d.phone + '. Tôi trả lời ngay về gói, giờ, đặt chỗ, đường đi và quy trình.',
-      '確認済みの店舗情報ではその質問に答えられません。カカオトーク yenspa123 または電話 ' + d.phone + ' へお問い合わせください。コース・営業時間・予約・場所・流れはすぐにご案内します。',
-      '依已確認的店家資訊無法回答這個問題。請洽 KakaoTalk yenspa123 或電話 ' + d.phone + '。課程、營業時間、預約、位置與流程可立即回答。'
-    );
-  }
-
   function plSayBase(k) {
     const d = plData();
     const st = plState();
     const h = d.hours;
-    if (d.type === 'spa') return plSaySpa(k, d, st, h);
     if (k === 'greet') {
       return L5(
         '안녕하세요, ' + T(d.name) + '입니다. 메뉴·영업시간·예약·위치·단체석을 바로 안내해 드립니다. 아래 버튼을 누르시거나 궁금한 것을 적어 주세요.',
@@ -4266,9 +3906,9 @@
       for (let i = 0; i < nodes.length; i++) {
         const data = JSON.parse(nodes[i].textContent);
         const graph = data['@graph'] || (Array.isArray(data) ? data : [data]);
-        const wantType = (plData().type === 'spa') ? 'DaySpa' : 'Restaurant';
+        const wantType = 'Restaurant';
         const hit = graph.filter(function (n) { return n && n['@type'] === wantType; })[0]
-          || graph.filter(function (n) { return n && (n['@type'] === 'Restaurant' || n['@type'] === 'DaySpa'); })[0];
+          || graph.filter(function (n) { return n && n['@type'] === 'Restaurant'; })[0];
         if (hit) return hit;
       }
     } catch (e) {}
@@ -5138,7 +4778,17 @@
       const sitBtn = t.closest('[data-dsit]');
       if (sitBtn) {
         e.preventDefault();
-        dirSit = (dirSit === sitBtn.dataset.dsit) ? '' : sitBtn.dataset.dsit;
+        const sitKey = sitBtn.dataset.dsit;
+        if (sitKey === 'custom') {
+          const input = document.getElementById('dirSearch');
+          if (input) {
+            input.placeholder = L5('누구랑, 어떤 분위기? 예: “엄마랑 조용한 백반”, “강아지랑 갈 카페”', 'Who with, what mood? e.g. “quiet Korean set menu with mum”, “cafe I can bring my dog”', 'Đi cùng ai, không khí nào? vd: “cơm Hàn yên tĩnh với mẹ”, “quán cà phê cho chó”', '誰と、どんな雰囲気？例：「母と静かな定食」「犬と行けるカフェ」', '和誰、什麼氣氛？例：「和媽媽吃安靜的韓式定食」「能帶狗的咖啡店」');
+            input.focus();
+            try { input.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { input.scrollIntoView(); }
+          }
+          return;
+        }
+        dirSit = (dirSit === sitKey) ? '' : sitKey;
         dfRunSearch(true);
         return;
       }

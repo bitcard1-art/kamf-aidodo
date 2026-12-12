@@ -4,7 +4,7 @@
    - data/giheung-merchants.json     (경기도 용인시 기흥구 18,498곳)
    - 공공데이터포털 상가(상권)정보 20260930 · 지역 선택 시 해당 파일만 지연 로드
    - Leaflet.markercluster 기반 클러스터 · 검색 · 영역 스캔 · 상세 모달
-   - 실증 1호 매장(서울식당·옌 스파)과 섞지 않고 "공공데이터 등록"으로 구분
+   - 실증 1호 매장(서울식당)과 섞지 않고 "공공데이터 등록"으로 구분
    - 언어 순서: 0 KO, 1 EN, 2 VI, 3 JA, 4 ZH(繁)
    ============================================================ */
 (function () {
@@ -51,6 +51,11 @@
     }
   };
   var REGION_KEYS = ['iksan', 'giheung'];
+
+  /* 전국 시·군·구(256개) — data/regions/manifest.json 을 읽어 REGIONS 에 등록한다.
+     익산·기흥 두 지역은 기존 파일(data/*-merchants.json) 그대로 두고,
+     나머지 시·군·구는 manifest 의 code 를 키로 data/regions/{code}.json 을 지연 로드한다. */
+  var NAT = { manifest: null, loading: null, sido: '', byLabel: {}, err: '' };
 
   /* KAMF에 실제로 연동된 매장(실증 1호). 공공데이터 행과 이름·도로명주소로 대조해 표시한다. */
   var LINKED = {
@@ -109,7 +114,21 @@
     { match: ['화장품', 'cosmetic', 'mỹ phẩm', '化粧品', '化妝品'],
       test: function (it) { return /화장품/.test(it.catS); } }
   ];
+  /* 동행·분위기 조건 — 상가정보에는 없는 속성이다.
+     미연동 매장은 업종·상호로 후보만 추리고(추정), 한계를 화면에 밝힌다. 지어내지 않는다. */
+  var SIT_HEUR = {
+    solo: /김밥|분식|만두|백반|한정식|국밥|덮밥|패스트푸드|버거|토스트|라면|카페|커피/,
+    couple: /카페|커피|양식|파스타|스테이크|일식|초밥|디저트|베이커리|제과|와인|바|주점/,
+    friends: /주점|생맥주|요리 주점|호프|고기|구이|치킨|포차|분식/,
+    family: /뷔페|구내식당|백반|한정식|돈까스|피자|파스타|카페|제과|베이커리/,
+    group: /고기|구이|삼겹|한정식|뷔페|회|초밥|주점|생맥주|요리 주점/,
+    foreign: /일식|중식|양식|파스타|스테이크|초밥|쌀국수|베트남|태국|인도|멕시코/,
+    pet: /카페|애견|펫|동물/,
+    parents: /백반|한정식|국밥|돈까스|카페|커피/
+  };
   var STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', '오늘', '현재', '근처', '주변', '동네',
+    '갈', '갈만한', '만한', '할', '수', '있는', '없는', '싶은', '하고', '데', '때', '분위기', '조용히', '조용한', '깔끔한', '가성비', '친절한', '아이랑', '아이와', '애기랑', '어린이랑',
+    '마실', '마시러', '마시', '먹을', '먹으러', '혼자', '혼밥', '데이트', '친구', '가족', '아이', '단체', '회식', '외국인', '반려동물', '애견', '강아지', '부모님', '엄마', '아빠',
     'the', 'a', 'an', 'in', 'near', 'around', 'for', 'with', 'and', 'of', 'to', 'any', 'some', 'that', 'where', 'can', 'i', 'my', 'we', 'you', 'is', 'are',
     'store', 'stores', 'shop', 'shops', 'place', 'places', 'now', 'today', 'good', 'best',
     'quán', 'cửa', 'hàng', 'gần', 'đây', 'nào', 'có', 'không',
@@ -167,22 +186,28 @@
     return [''];
   }
 
+  /* 결과 0건 안내 — 엉뚱한 매장을 대신 띄우지 않고 지역·업종 팁을 준다. */
+  function emptyLine() {
+    var q = (state.key || '').trim();
+    var region = RN(state.active, 0);
+    var cond = q ? '“' + q + '”' : (state.dong || state.cat || '');
+    return [
+      '현재 지역(' + region + ')에서 ' + cond + '에 맞는 매장을 찾지 못했습니다. 위 시·도 → 시·군·구에서 다른 지역을 고르거나, 업종·행정동 조건을 줄여 보세요.',
+      'No store in ' + RN(state.active, 1) + ' matches ' + (q ? '“' + q + '”' : 'these filters') + '. Pick another province/district above, or loosen the category and neighbourhood filters.',
+      'Không có quán nào ở ' + RN(state.active, 2) + ' phù hợp ' + (q ? '“' + q + '”' : 'bộ lọc này') + '. Hãy chọn tỉnh/quận khác ở trên hoặc bớt điều kiện ngành/phường.',
+      RN(state.active, 3) + 'で ' + cond + ' に合う店舗が見つかりませんでした。上の市·道→市区郡で別の地域を選ぶか、業種・行政区の条件を減らしてください。',
+      RN(state.active, 4) + '找不到符合 ' + cond + ' 的店家。請在上方改選市·道與市郡區，或減少業別、行政區條件。'
+    ];
+  }
+
   function countOf(key) {
     var c = state.cache[key];
     return c ? c.items.length : (REGIONS[key] ? REGIONS[key].count : 0);
   }
 
   /* ---------------- data ---------------- */
-  function build(j, key) {
-    var linked = LINKED[key] || [];
-    var it = j.items.map(function (r) {
-      return {
-        id: r[0], name: r[1], catL: r[2], catM: r[3], catS: r[4], dong: r[5], addr: r[6],
-        lat: r[7], lng: r[8], flags: r[9], floor: r[10] || '',
-        ai: linked.some(function (l) { return x_name(r[1]) === l.name && String(r[6]).indexOf(l.road) >= 0; }),
-        s: [r[1], r[2], r[3], r[4], r[5], r[6]].join(' ').toLowerCase()
-      };
-    });
+  /* 레코드 집계(동·업종 분포·경계) — 기존 포맷/전국 v2 포맷 공통 */
+  function store(key, j, it) {
     var byDong = {}, byCatL = {};
     var minLat = 90, minLng = 180, maxLat = -90, maxLng = -180;
     it.forEach(function (x) {
@@ -197,6 +222,44 @@
     if (j.count && REGIONS[key]) REGIONS[key].count = j.count;
     state.cache[key] = { meta: j, items: it, byDong: byDong, byCatL: byCatL, bounds: bounds };
     return it;
+  }
+
+  function build(j, key) {
+    if (j && j.v === 2) return buildNation(j, key);
+    var linked = LINKED[key] || [];
+    var it = j.items.map(function (r) {
+      return {
+        id: r[0], name: r[1], catL: r[2], catM: r[3], catS: r[4], dong: r[5], addr: r[6],
+        lat: r[7], lng: r[8], flags: r[9], floor: r[10] || '',
+        ai: linked.some(function (l) { return x_name(r[1]) === l.name && String(r[6]).indexOf(l.road) >= 0; }),
+        s: [r[1], r[2], r[3], r[4], r[5], r[6]].join(' ').toLowerCase()
+      };
+    });
+    return store(key, j, it);
+  }
+
+  /* 전국 시·군·구 파일(v2) — 파일 안 사전(L/M/S/D/P)으로 압축된 배열 레코드를 푼다.
+     items 레코드: [pidx, idend, name, branch, li, mi, si, di, addr, lat, lng, floor, ho, tags]
+     addr 은 "시·도 시·군·구 " 접두가 제거돼 있다(예외는 접두가 붙은 채로 저장). */
+  function buildNation(j, key) {
+    var L = j.L || [], M = j.M || [], S = j.S || [], D = j.D || [], P = j.P || [];
+    var linked = LINKED[key] || [];
+    var pre = j.sido + ' ' + j.sigungu + ' ';
+    var it = j.items.map(function (r) {
+      var a = r[8] || '';
+      var addr = a.indexOf(j.sido) === 0 ? a : pre + a;
+      var name = r[2];
+      var catL = L[r[4]] || '', catM = M[r[5]] || '', catS = S[r[6]] || '', dong = D[r[7]] || '';
+      return {
+        id: (P[r[0]] || '') + r[1], name: name, branch: r[3] || '',
+        catL: catL, catM: catM, catS: catS, dong: dong, addr: addr,
+        lat: r[9], lng: r[10], flags: r[13] || 0, floor: r[11] || '', ho: r[12] || '',
+        sido: j.sido, sigungu: j.sigungu,
+        ai: linked.some(function (l) { return x_name(name) === l.name && addr.indexOf(l.road) >= 0; }),
+        s: [name, catL, catM, catS, dong, addr].join(' ').toLowerCase()
+      };
+    });
+    return store(key, j, it);
   }
 
   function applyCache(key) {
@@ -229,6 +292,91 @@
     return state.pending[k];
   }
 
+  /* ---------------- 전국 시·군·구 색인(manifest) ---------------- */
+  function ensureManifest() {
+    if (NAT.manifest) return Promise.resolve(NAT.manifest);
+    if (NAT.loading) return NAT.loading;
+    NAT.loading = fetch('data/regions/manifest.json', { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); })
+      .then(function (m) {
+        NAT.loading = null;
+        NAT.err = '';
+        registerNation(m);
+        return m;
+      })
+      .catch(function () {
+        NAT.loading = null;
+        NAT.err = 'manifest';
+        return null;
+      });
+    return NAT.loading;
+  }
+
+  /* manifest 의 시·도→시·군·구를 REGIONS 에 등록한다(코드가 키, 파일은 지연 로드). */
+  function registerNation(m) {
+    NAT.manifest = m;
+    var byLabel = {};
+    (m.sido || []).forEach(function (sd) {
+      (sd.sigungu || []).forEach(function (sg) {
+        var full = (sd.name === sg.name) ? sd.name : (sd.name + ' ' + sg.name);
+        var nm = [full, full, full, full, full];
+        var short = [sg.name, sg.name, sg.name, sg.name, sg.name];
+        var sd5 = [sd.name, sd.name, sd.name, sd.name, sd.name];
+        REGIONS[sg.code] = {
+          key: sg.code, file: sg.file, count: sg.count, dyn: true,
+          name: nm, short: short, sido: sd5, catS: 0, catM: 0
+        };
+        byLabel[sd.name + ' ' + sg.name] = sg.code;
+      });
+    });
+    NAT.byLabel = byLabel;
+  }
+
+  /* 전국 시·도 → 시·군·구 선택기 + 시·군·구 검색 */
+  function nationHTML() {
+    var m = NAT.manifest;
+    var label = TT(['전국 시·군·구', 'Nationwide district', 'Quận/huyện toàn quốc', '全国の市区郡', '全國市郡區']);
+    var head = '<span class="ik-nation-k">' + esc(label) + '</span>';
+    if (!m) {
+      var msg = NAT.err
+        ? TT(['시·군·구 목록을 불러오지 못했습니다', 'Could not load the district list', 'Không tải được danh sách quận/huyện', '市区郡リストを読み込めませんでした', '無法載入市郡區清單'])
+        : TT(['불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…']);
+      return '<div class="ik-nation" role="group" aria-label="' + esc(label) + '">' + head +
+        '<span class="ik-nation-s">' + esc(msg) + '</span></div>';
+    }
+    var cur = REGIONS[state.active] || null;
+    var sido = NAT.sido || (cur && cur.sido ? cur.sido[0] : '');
+    var box = null;
+    (m.sido || []).forEach(function (s) { if (s.name === sido) box = s; });
+    var sgs = box ? box.sigungu : [];
+    var curCode = state.active;
+    if (cur && !cur.dyn) {
+      sgs.forEach(function (sg) { if (sg.name === cur.name[0]) curCode = sg.code; });
+    }
+    var sidoOpts = (m.sido || []).map(function (s) {
+      return '<option value="' + esc(s.name) + '"' + (s.name === sido ? ' selected' : '') + '>' +
+        esc(s.name) + ' (' + nfmt(s.count) + ')</option>';
+    }).join('');
+    var sgOpts = sgs.length
+      ? sgs.map(function (sg) {
+        return '<option value="' + esc(sg.code) + '"' + (sg.code === curCode ? ' selected' : '') + '>' +
+          esc(sg.name) + ' (' + nfmt(sg.count) + ')</option>';
+      }).join('')
+      : '<option value="">' + TT(['시·도를 먼저 선택', 'Choose a province first', 'Chọn tỉnh trước', 'まず市·道を選択', '請先選市·道']) + '</option>';
+    var all = Object.keys(NAT.byLabel).map(function (k) {
+      return '<option value="' + esc(k) + '"></option>';
+    }).join('');
+    return '<div class="ik-nation" role="group" aria-label="' + esc(label) + '">' + head +
+      '<label class="ik-sel"><span>' + TT(['시·도', 'Province', 'Tỉnh', '市·道', '市·道']) + '</span>' +
+        '<select id="ikSido"><option value="">' + TT(['전체', 'All', 'Tất cả', '全体', '全部']) + '</option>' + sidoOpts + '</select></label>' +
+      '<label class="ik-sel"><span>' + TT(['시·군·구', 'District', 'Quận/huyện', '市·郡·区', '市·郡·區']) + '</span>' +
+        '<select id="ikSigungu">' + sgOpts + '</select></label>' +
+      '<input id="ikNationFind" class="ik-find" type="search" list="ikNationAll" autocomplete="off"' +
+        ' placeholder="' + esc(TT(['지역 검색 (예: 강남구)', 'Find a district (e.g. Gangnam-gu)', 'Tìm quận/huyện (vd: Gangnam-gu)', '地域検索（例：江南区）', '地區搜尋（例：江南區）'])) + '"' +
+        ' aria-label="' + esc(TT(['시·군·구 검색', 'Search districts', 'Tìm quận/huyện', '市区郡検索', '搜尋市郡區'])) + '">' +
+      '<datalist id="ikNationAll">' + all + '</datalist></div>';
+  }
+
   /* ---------------- matching ---------------- */
   function terms(q) {
     var low = String(q || '').toLowerCase().replace(/[,.!?~·"'“”‘’()\[\]{}]/g, ' ');
@@ -247,6 +395,20 @@
   }
   function itemTextHit(it, t) { return it.s.indexOf(t) >= 0; }
 
+  /* 한 단어가 매장과 얼마나 맞는지(0이면 불일치). 상호 > 업종 > 동 > 주소 순. */
+  function termScore(it, t, rules) {
+    var nm = String(it.name || '').toLowerCase();
+    if (nm === t) return 9;
+    if (nm.indexOf(t) === 0) return 6;
+    if (nm.indexOf(t) >= 0) return 4;
+    if (String(it.catS || '').toLowerCase().indexOf(t) >= 0) return 3;
+    if (String(it.catM || '').toLowerCase().indexOf(t) >= 0) return 2;
+    if (String(it.dong || '').toLowerCase().indexOf(t) >= 0) return 3;
+    if (String(it.addr || '').toLowerCase().indexOf(t) >= 0) return 1;
+    if (rules) for (var r = 0; r < rules.length; r++) { if (rules[r].test(it)) return 2; }
+    return 0;
+  }
+
   function compute() {
     var q = state.key;
     var ts = terms(q);
@@ -258,29 +420,23 @@
       if (rules) ruleMap[t] = rules;
     });
     var items = state.items || [];
+    var sitRule = state.sit ? SIT_HEUR[state.sit] : null;
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (state.cat && it.catL !== state.cat) continue;
       if (state.dong && it.dong !== state.dong) continue;
-      var ok = true, score = 0;
+      /* 동행·분위기 조건: 상가정보에 속성이 없으므로 업종·상호로 후보만 추린다(추정). */
+      if (sitRule && !sitRule.test(String(it.name || '') + ' ' + String(it.catS || '') + ' ' + String(it.catM || ''))) continue;
+      /* 여러 단어 중 하나라도 실제로 맞으면 결과에 남기고, 많이 맞을수록 위로 올린다.
+         (예전에는 한 단어라도 안 맞으면 전부 버려서 자연어 질문이 늘 0건이었다) */
+      var hitTerms = 0, score = 0;
       for (var k = 0; k < ts.length; k++) {
         var t = ts[k];
-        var made = false;
-        if (it.name.toLowerCase() === t) { made = true; score += 9; }
-        else if (it.name.toLowerCase().indexOf(t) === 0) { made = true; score += 6; }
-        else if (it.name.toLowerCase().indexOf(t) >= 0) { made = true; score += 4; }
-        else if (it.catS.toLowerCase().indexOf(t) >= 0) { made = true; score += 3; }
-        else if (it.catM.toLowerCase().indexOf(t) >= 0) { made = true; score += 2; }
-        else if (it.dong.toLowerCase().indexOf(t) >= 0) { made = true; score += 3; }
-        else if (it.addr.toLowerCase().indexOf(t) >= 0) { made = true; score += 1; }
-        if (!made && ruleMap[t]) {
-          for (var r = 0; r < ruleMap[t].length; r++) {
-            if (ruleMap[t][r].test(it)) { made = true; score += 2; break; }
-          }
-        }
-        if (!made) { ok = false; break; }
+        var sc = termScore(it, t, ruleMap[t]);
+        if (sc > 0) { hitTerms += 1; score += sc; }
       }
-      if (!ok) continue;
+      if (ts.length && hitTerms === 0) continue;
+      if (ts.length) score += hitTerms * 6;
       /* 관련도: 이름 일치 > 업종 일치. 백년가게/소공인은 살짝 우선 */
       if (it.flags & 1) score += 2;
       else if (it.flags & 2) score += 1;
@@ -390,6 +546,9 @@
   function mountTools() {
     var host = document.getElementById('ikTools');
     if (!host) return;
+    if (!NAT.manifest && !NAT.loading && !NAT.err) {
+      ensureManifest().then(function () { mountTools(); });
+    }
     var sec = document.getElementById('ikResultsTitle');
     if (sec) sec.textContent = TT(regionLine(state.active, 'section', 0));
     var cats = Object.keys(state.byCatL || {}).sort(function (a, b) { return state.byCatL[b] - state.byCatL[a]; });
@@ -412,6 +571,7 @@
             '<span class="ik-region-c">' + esc(TT(regionLine(k, 'count', countOf(k)))) + '</span></button>';
         }).join('') +
       '</div>' +
+      nationHTML() +
       '<div class="ik-filters">' +
         '<label class="ik-sel"><span>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</span><select id="ikCat">' +
           '<option value="">' + TT(['전체 업종', 'All categories', 'Tất cả ngành', '全業種', '全部業別']) + '</option>' +
@@ -428,6 +588,22 @@
     var selC = document.getElementById('ikCat'), selD = document.getElementById('ikDong');
     if (selC) selC.addEventListener('change', function () { state.cat = selC.value; state.shown = 20; paint(); });
     if (selD) selD.addEventListener('change', function () { state.dong = selD.value; state.shown = 20; paint(); });
+
+    /* 전국 시·도 → 시·군·구 */
+    var selS = document.getElementById('ikSido');
+    var selG = document.getElementById('ikSigungu');
+    var find = document.getElementById('ikNationFind');
+    if (selS) selS.addEventListener('change', function () { NAT.sido = selS.value; mountTools(); });
+    if (selG) selG.addEventListener('change', function () { if (selG.value) setRegion(selG.value); });
+    if (find) find.addEventListener('change', function () {
+      var v = (find.value || '').trim();
+      var code = v ? NAT.byLabel[v] : '';
+      if (!code && v) {
+        var hits = Object.keys(NAT.byLabel).filter(function (k) { return k.indexOf(v) >= 0; });
+        if (hits.length === 1) code = NAT.byLabel[hits[0]];
+      }
+      if (code) setRegion(code); else find.value = '';
+    });
   }
 
   /* ---------------- 지역 전환 ---------------- */
@@ -459,6 +635,9 @@
     state.dong = '';
     state.shown = 20;
     state.zoomedKey = '';
+    var r = REGIONS[key];
+    if (r && r.sido && r.sido[0]) NAT.sido = r.sido[0];
+    syncUrl(key);
     if (state.cache[key]) {
       if (state.cat && !state.cache[key].byCatL[state.cat]) state.cat = '';
       applyRegion(key);
@@ -539,8 +718,8 @@
       if (note) {
         var bits = [];
         if (res.unknown.length) bits.push(TT(['공공데이터에 없는 조건: ', 'Conditions not in the public data: ', 'Điều kiện không có trong dữ liệu: ', '公共データにない条件: ', '公共資料中沒有的條件：']) + res.unknown.join(', '));
-        if (state.sit) bits.push(TT(['‘누구랑 가나요?’ 조건은 공공데이터에 없습니다 — 사장님 연동 뒤 확인됩니다.', 'The “who are you going with” attributes are not in the public data — they appear after the owner links the store.', 'Thuộc tính “đi cùng ai” không có trong dữ liệu công khai — sẽ có sau khi chủ quán liên kết.', '「誰と行くか」の属性は公共データにありません — オーナー連携後に表示されます。', '「和誰去」屬性不在公共資料中 — 老闆連結後才會顯示。']));
-        if (!res.list.length) bits.push(TT(regionLine(state.active, 'empty', 0)));
+        if (state.sit) bits.push(TT(['동행·분위기 조건은 상가정보에 없습니다. 공공데이터 매장은 업종·상호로 후보를 추린 추정이고, 사장님 AI 연동 매장만 확인된 속성으로 매칭합니다.', 'Companions and mood are not in the public register. Public-data stores here are an estimate from category and name; only linked stores match on confirmed attributes.', 'Đồng hành và không khí không có trong dữ liệu công khai. Quán dữ liệu công khai chỉ là ước lượng theo ngành và tên; chỉ quán đã liên kết mới khớp theo thuộc tính đã xác nhận.', '同行・雰囲気は公共データにありません。公共データ店舗は業種・店名からの推定で、連携店のみ確認済み属性で照合します。', '同行與氣氛不在公共資料中。公共資料店家僅以業別、店名推定，只有已連結店家依確認屬性比對。']));
+        if (!res.list.length) bits.push(TT(emptyLine()));
         note.hidden = !bits.length;
         note.innerHTML = bits.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('');
       }
@@ -1140,17 +1319,41 @@
     if (t.closest('#ikMore')) { state.shown += 20; paint(); }
   });
 
+  /* ---------------- 주소 연동(?region=) ----------------
+     기본(익산)은 지금처럼 파라미터 없이 열리고, 다른 시·군·구는 ?region=<키> 로 공유된다. */
+  function syncUrl(key) {
+    try {
+      var u = new URL(location.href);
+      if (!key || key === 'iksan') u.searchParams.delete('region');
+      else u.searchParams.set('region', key);
+      var next = u.pathname + u.search + u.hash;
+      if (next !== location.pathname + location.search + location.hash) {
+        history.replaceState(history.state, '', next);
+      }
+    } catch (e) {}
+  }
+
+  function initNation() {
+    var code = '';
+    try { code = (new URLSearchParams(location.search).get('region') || '').trim(); } catch (e) {}
+    if (!code) { ensureManifest(); return; }
+    if (REGIONS[code]) { setRegion(code); return; }
+    ensureManifest().then(function () { if (REGIONS[code]) setRegion(code); });
+  }
+
   /* ---------------- public API ---------------- */
   window.KAMF_IKSAN = {
     load: load,
     attach: attach,
     setRegion: setRegion,
     region: function () { return state.active; },
+    regionName: function () { return REGIONS[state.active] ? RN(state.active, 0) : ''; },
     regionKeys: function () { return REGION_KEYS.slice(); },
     countOf: countOf,
     run: function (q, cat, dong, sit) {
       state.key = q || '';
-      if (typeof cat === 'string' && cat && state.byCatL && state.byCatL[cat]) state.cat = cat;
+      /* 업종 칩은 실제 대분류 이름일 때만 적용하고, 아니면 이전 필터를 지운다 */
+      state.cat = (typeof cat === 'string' && cat && state.byCatL && state.byCatL[cat]) ? cat : '';
       state.sit = sit || '';
       paint();
     },
@@ -1190,6 +1393,12 @@
     ownerStats: ownerStats,
     linkInfo: function (regionKey) { return (LINKED[regionKey || state.active] || []).length; },
     count: function () { return state.items ? state.items.length : 0; },
-    ready: function () { return !!(state.items && state.items.length); }
+    ready: function () { return !!(state.items && state.items.length); },
+    nation: function () { return NAT.manifest; },
+    ensureNation: ensureManifest,
+    setSido: function (name) { NAT.sido = name || ''; mountTools(); }
   };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initNation);
+  else initNation();
 })();

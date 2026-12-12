@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KAMF · 소상공인 매장 디렉터리 — 전국 상가정보 275만 곳, 실증 매장 2곳 | kamf.aidodo.kr</title>
-<meta name="description" content="익산시 13,869곳과 용인시 기흥구 18,498곳, 소상공인 상가(상권)정보를 지도에 전수 탑재했습니다(공공데이터 2026-09-30). 전국 2,753,776곳·247개 업종은 매일 03:30 시·도별로 순차 수집 중입니다. 공개된 실증 1호 매장은 2곳 — 익산 신동 서울식당, 나트랑 옌 스파. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.">
+<meta name="description" content="전국 시·군·구 256개, 소상공인 상가(상권)정보 2,753,778곳을 지도에 전수 탑재했습니다(공공데이터 2026-09-30). 시·도와 시·군·구를 골라 전국 어디든 바로 조회합니다. 공개된 실증 1호 매장은 익산 신동 서울식당 1곳입니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.">
 <meta name="author" content="주식회사 케이알시스 (KRSYS Inc.)">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kamf.aidodo.kr/">
@@ -22,14 +22,14 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:title" content="KAMF · 소상공인 매장 디렉터리 — 전국 상가정보 275만 곳">
-<meta property="og:description" content="익산시 13,869곳 · 용인시 기흥구 18,498곳을 지도에 전수 탑재(상가정보 2,753,776곳·247개 업종, 매일 03:30 순차 수집). 공개된 실증 1호 매장 2곳 — 익산 신동 서울식당 · 나트랑 옌 스파. 매장을 누르면 메뉴·영업시간·예약·AI 매장 매니저가 있는 손님용 플레이스로 들어갑니다.">
+<meta property="og:description" content="전국 시·군·구 256개 상가(상권)정보 2,753,778곳을 지도에 전수 탑재. 시·도 → 시·군·구 선택 또는 지역 검색. 공개된 실증 1호 매장은 익산 신동 서울식당 1곳입니다. 매장을 누르면 메뉴·영업시간·예약·AI 매장 매니저가 있는 손님용 플레이스로 들어갑니다.">
 <meta property="og:url" content="https://kamf.aidodo.kr/">
 <meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KAMF · 소상공인 매장 디렉터리">
-<meta name="twitter:description" content="전국 소상공인 상가정보 2,753,776곳 기준 순차 수집(현재 0건). 공개된 실증 매장 2곳에서 메뉴·영업시간·예약·AI 매장 매니저를 확인하세요.">
+<meta name="twitter:description" content="전국 소상공인 상가정보 2,753,778곳(시·군·구 256개) 전수 탑재. 공개된 실증 매장에서 메뉴·영업시간·예약·AI 매장 매니저를 확인하세요.">
 <meta name="twitter:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta name="theme-color" content="#0E5B52">
 <meta name="color-scheme" content="only light">
@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261212az">
-<link rel="stylesheet" href="assets/place.css?v=20261212n1">
+<link rel="stylesheet" href="assets/place.css?v=20261212r3">
 <style>
 /* 전국 소상공인 DB 수치 라벨 — 모노 자간을 줄여 자릿수 가독성 확보 (2026-12-12) */
 #data .step-no{font-size:15px;letter-spacing:-.01em;font-weight:800;color:var(--teal-2,#0E5B52);font-variant-numeric:tabular-nums;display:block;margin-bottom:2px;}
@@ -68,14 +68,13 @@
       "@id": "https://kamf.aidodo.kr/#directory",
       "name": "KAMF 소상공인 매장 디렉터리",
       "url": "https://kamf.aidodo.kr/",
-      "description": "익산시 13,869곳과 용인시 기흥구 18,498곳의 소상공인 상가(상권)정보를 지도에 전수 탑재했습니다(공공데이터 2026-09-30). 전국 2,753,776곳(247개 업종)은 매일 03:30부터 시·도별로 순차 수집 중입니다. 공개된 실증 1호 매장은 2곳(익산 신동 서울식당, 나트랑 옌 스파)입니다. 기업·해외 바이어 DB는 https://aidodo.kr/directory/ 에서 봅니다.",
+      "description": "전국 시·군·구 256개 소상공인 상가(상권)정보 2,753,778곳을 지도에 전수 탑재했습니다(공공데이터 2026-09-30). 시·도와 시·군·구를 골라 전국 어디든 바로 조회합니다. 공개된 실증 1호 매장은 익산 신동 서울식당 1곳입니다. 기업·해외 바이어 DB는 https://aidodo.kr/directory/ 에서 봅니다.",
       "isPartOf": {"@id": "https://kamf.aidodo.kr/#website"},
       "mainEntity": {
         "@type": "ItemList",
         "numberOfItems": 2,
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "item": {"@id": "https://kamf.aidodo.kr/#store-seoul"}},
-          {"@type": "ListItem", "position": 2, "item": {"@id": "https://kamf.aidodo.kr/#store-yenspa"}}
         ]
       }
     },
@@ -138,34 +137,7 @@
       "publicAccess": true,
       "description": "KAMF 실증 1호 매장(국내). 사장님이 동의한 항목만 외부 AI가 읽고 답합니다. 브레이크타임 14:00–17:00, 라스트오더 21:20, 매주 일요일 휴무, 1층 실내·2층 야외 루프탑.",
       "isPartOf": {"@id": "https://kamf.aidodo.kr/#website"}
-    },
-    {
-      "@type": "DaySpa",
-      "@id": "https://kamf.aidodo.kr/#store-yenspa",
-      "name": "Yen Spa Nha Trang",
-      "alternateName": "옌 스파 나트랑",
-      "url": "https://kamf.aidodo.kr/#store-yenspa",
-      "telephone": "+84-905-072-018",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Nha Trang",
-        "streetAddress": "132/23 Hùng Vương, Lộc Thọ",
-        "addressRegion": "Khánh Hòa",
-        "addressCountry": "VN"
-      },
-      "geo": {"@type": "GeoCoordinates", "latitude": 12.2343741, "longitude": 109.195319},
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "10:00",
-          "closes": "22:00"
-        }
-      ],
-      "acceptsReservations": "True",
-      "description": "KAMF 실증 1호 매장(베트남, 나트랑). 아로마·핫스톤 마사지. 코스 가격과 예약 방법은 매장 확인 값입니다.",
-      "isPartOf": {"@id": "https://kamf.aidodo.kr/#website"}
-    }
+     }
   ]
 }
 </script>
@@ -216,10 +188,9 @@
     <noscript>
       <div class="container" style="padding:24px 20px 48px">
         <h1 style="font-size:26px;margin:0 0 10px">KAMF · 소상공인 매장 디렉터리</h1>
-        <p style="margin:0 0 6px">전국 소상공인 상가(상권)정보 2,753,776곳 · 247개 업종(2026-09-30 기준). 매일 03:30부터 순차 수집 예정이며, 현재 수집 완료는 0건입니다.</p>
-        <p style="margin:0 0 6px"><b>공개된 실증 1호 매장 2곳</b></p>
+        <p style="margin:0 0 6px">전국 소상공인 상가(상권)정보 2,753,778곳 · 247개 업종 · 시·군·구 256개 전수 탑재(2026-09-30 기준). 시·도와 시·군·구를 골라 지도에서 바로 조회합니다.</p>
+        <p style="margin:0 0 6px"><b>공개된 실증 1호 매장</b></p>
         <p style="margin:0 0 6px">서울식당 — 전북특별자치도 익산시 동서로33길 76 (신동 811-1) · 0507-1340-2450 · 월~토 10:30–22:00(브레이크 14:00–17:00) · 일요일 휴무 · 삼겹살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원</p>
-        <p style="margin:0 0 6px">Yen Spa Nha Trang — 132/23 Hùng Vương, Lộc Thọ, Nha Trang · +84 905 072 018 · 매일 10:00–22:00 · 아로마 60분 250,000₫ · 아로마 90분 370,000₫ · 핫스톤 90분 400,000₫</p>
         <p style="margin:0">기업·해외 바이어 DB는 <a href="https://aidodo.kr/directory/">aidodo.kr/directory/</a> 에서 봅니다. 매장 관리는 사장님 로그인 후입니다.</p>
       </div>
     </noscript>
@@ -313,7 +284,7 @@
     </button>
     <button type="button" class="dw-item" data-view="dir">
       <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/><path d="M9.5 20v-5.5h5V20"/></svg></span>
-      <span class="dw-txt"><b data-i18n="viewDir">매장 디렉토리 (동의 데모)</b><em data-i18n="viewDirSub">샘플 15곳 · 동의 1클릭</em></span>
+      <span class="dw-txt"><b data-i18n="viewDir">매장 디렉토리 (동의 데모)</b><em data-i18n="viewDirSub">샘플 14곳 · 동의 1클릭</em></span>
     </button>
     <button type="button" class="dw-item" data-view="verified">
       <span class="dw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg></span>
@@ -526,7 +497,7 @@
           Verified by KAMF
         </span>
         <span class="vs-use" data-i18n="verBadgeUse">실이용 검증</span>
-        <p class="vs-title" data-i18n="verSampleTitle">검증 기록 예시 · 옌 스파 Nha Trang</p>
+        <p class="vs-title" data-i18n="verSampleTitle">검증 기록 예시 · 서울식당</p>
       </div>
       <div class="vs-left">
       <ul class="vs-proofs">
@@ -572,7 +543,7 @@
     <div class="sec-head rv">
       <p class="eyebrow" data-i18n="dirEyebrow">매장 디렉토리</p>
       <h2 data-i18n="dirH2">이미 깔린 매장 DB, 이제 동의만 남았습니다</h2>
-      <p data-i18n-html="dirLead">한국 6곳, 베트남 나트랑 5곳, 일본 2곳, 대만 2곳 — 총 15곳을 담았습니다. 옌 스파 Nha Trang과 서울식당은 <b>실증 1호</b> 매장입니다. 검색해 보고, <b>[내 가게 AI 활성화 동의]</b>를 눌러 어떤 정보가 외부 AI에 공개되는지 확인해 보세요.</p>
+      <p data-i18n-html="dirLead">한국 6곳, 베트남 나트랑 5곳, 일본 2곳, 대만 2곳 — 총 14곳을 담았습니다. 서울식당은 <b>실증 1호</b> 매장입니다. 검색해 보고, <b>[내 가게 AI 활성화 동의]</b>를 눌러 어떤 정보가 외부 AI에 공개되는지 확인해 보세요.</p>
     </div>
 
     <div class="dir-tools">
@@ -592,7 +563,7 @@
         <button type="button" class="fbtn" data-filter="spa" data-i18n="fSpa">스파</button>
       </div>
     </div>
-    <p class="dir-count" id="dirCount">샘플 15곳 중 15곳</p>
+    <p class="dir-count" id="dirCount">샘플 14곳 중 14곳</p>
 
     <div class="dir-grid" id="dirGrid">
 
@@ -667,15 +638,6 @@
         </div>
       </article>
 
-      <article class="store" data-country="vn" data-tags="spa" data-name="yen spa nha trang 옌 스파">
-        <div class="store-img"><span class="store-flag" data-region="nhatrang">VN · Nha Trang</span><img src="assets/nhatrang-spa-thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="store-pilot" data-i18n="pilotBadge">실증 1호</span></div>
-        <div class="store-body">
-          <div class="store-top"><div><h3 class="store-name">Yen Spa Nha Trang</h3><p class="store-cat"><span data-i18n="st15cat">아로마·핫스톤 마사지</span> · <span>Nha Trang · Lộc Thọ</span></p></div><span class="state on" data-state><i aria-hidden="true"></i><span data-i18n="stateOn">AI 켜짐</span></span></div>
-          <p class="store-desc" data-i18n="st15desc">132/23 Hùng Vương, Lộc Thọ의 마사지샵. 아로마·핫스톤과 입장 설문, 후식 요거트까지 안내합니다.</p>
-          <div class="store-facts"><span data-i18n="st15f1">아로마 60분 250,000₫</span><span data-i18n="st15f2">핫스톤 90분 400,000₫</span><span data-i18n="st15f3">10–22시</span></div>
-          <div class="store-btn"><button type="button" data-consent="Yen Spa Nha Trang" disabled data-i18n="consentOn">AI 매니저 켜짐</button></div>
-        </div>
-      </article>
 
       <article class="store" data-country="vn" data-tags="spa" data-name="nha trang beach spa">
         <div class="store-img"><span class="store-flag" data-region="nhatrang">VN · Nha Trang</span><img src="assets/nhatrang-spa-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
@@ -748,7 +710,7 @@
       </article>
 
     </div>
-    <p class="dir-note" data-i18n="dirNote">옌 스파 Nha Trang과 서울식당은 실증 1호 매장입니다. 옌 스파의 주소·영업시간·코스 가격과 서울식당(전북 익산)의 주소·전화·영업시간·대표 메뉴는 매장에서 확인한 실제 정보이고, 예약·검증 기록·세금 수치는 화면 예시입니다. 나머지 13곳은 공공데이터 형식을 참고한 샘플이며, 실제 사업장의 정보나 동의가 아닙니다.</p>
+    <p class="dir-note" data-i18n="dirNote">서울식당은 실증 1호 매장입니다. 서울식당(전북 익산)의 주소·전화·영업시간·대표 메뉴는 매장에서 확인한 실제 정보이고, 예약·검증 기록은 실제 방문 기록으로만 채웁니다. 나머지 예시 카드는 동의 화면을 보여 주기 위한 샘플이며, 검색·동의 데모에만 쓰입니다.</p>
   </div>
 </section>
 
@@ -823,11 +785,11 @@
     <div class="sec-head rv">
       <p class="eyebrow" data-i18n="dtEyebrow">전국 소상공인 DB · 순차 구축 중</p>
       <h2 data-i18n="dtH2">맛집·카페·스파만이 아닙니다. 전국 275만+ 소상공인, 247개 전 업종.</h2>
-      <p data-i18n="dtLead">KAMF는 음식점·카페·숙박·뷰티만 다루지 않습니다. 철물점·수리·설비·소매·세탁·생활서비스까지, 소상공인시장진흥공단 상가(상권)정보의 247개 업종 전부를 AI 매니저로 연결합니다. 기준 규모는 전국 영업 중 상가업소 2,753,776곳이며, 전국 17개 시·도를 순차 적재 중입니다. 아직 구축 완료가 아니므로 그렇게 적지 않습니다.</p>
+      <p data-i18n="dtLead">KAMF는 음식점·카페·숙박·뷰티만 다루지 않습니다. 철물점·수리·설비·소매·세탁·생활서비스까지, 소상공인시장진흥공단 상가(상권)정보의 247개 업종 전부를 AI 매니저로 연결합니다. 기준 규모는 전국 영업 중 상가업소 2,753,778곳이며, 전국 17개 시·도를 순차 적재 중입니다. 아직 구축 완료가 아니므로 그렇게 적지 않습니다.</p>
     </div>
     <div class="step-grid">
       <article class="step rv">
-        <p class="step-no" data-i18n="dt1n">2,753,776곳</p>
+        <p class="step-no" data-i18n="dt1n">2,753,778곳</p>
         <h3 data-i18n="dt1t">전국 영업 중 상가업소</h3>
         <p data-i18n="dt1p">소상공인시장진흥공단 상가(상권)정보(2026-09-30 기준). 업종은 대분류 10개·중분류 75개·소분류 247개로 나뉩니다.</p>
       </article>
@@ -1242,12 +1204,12 @@
   </div>
 </div>
 
-<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212bw2" defer></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
 <script src="assets/i18n.js?v=20261212be"></script>
 <script src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script src="assets/qrcode.min.js?v=20261212az"></script>
-<script src="assets/app.js?v=20261212n1"></script>
-<script src="assets/iksan.js?v=20261212n1"></script>
+<script src="assets/app.js?v=20261212r3"></script>
+<script src="assets/iksan.js?v=20261212r3"></script>
 </body>
 </html>

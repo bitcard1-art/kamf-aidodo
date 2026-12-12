@@ -283,10 +283,10 @@
     ],
     verBadgeUse: ['Verified use', 'Đã dùng thật', '実利用検証', '實用驗證'],
     verSampleTitle: [
-      'Sample record · Yen Spa Nha Trang',
-      'Bản ghi mẫu · Yen Spa Nha Trang',
-      '検証記録の例 · イエン・スパ ニャチャン',
-      '驗證紀錄範例 · Yen Spa 芽莊'
+      'Sample record · Seoul Restaurant',
+      'Bản ghi mẫu · Nhà hàng Seoul',
+      '検証記録の例 · ソウル食堂',
+      '驗證紀錄範例 · 首爾食堂'
     ],
     verSampleBook: [
       'AI-assistant booking · Pickle AI 12 Dec 15:30',
@@ -345,10 +345,10 @@
     demoEyebrow: ['Demo · As designed', 'Trải nghiệm · Đúng bản thiết kế', 'デモ · デザインどおり', '體驗區 · 依設計原樣'],
     demoH2: ['Try the Seoul Restaurant AI manager yourself', 'Tự mình bấm thử AI quản lý Nhà hàng Seoul', 'ソウル食堂のAIマネージャーを押して試してください', '親自按按看首爾食堂的 AI 管理者'],
     demoLead: [
-      'Pick a task on the left, talk in the middle, check the result on the right. Switch between the two pilot stores — Seoul Restaurant (Korea #1) and Yen Spa Nha Trang (Vietnam #1) — and test both the outside-AI side and the in-house assistant for real.',
-      'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Chuyển giữa hai quán thí điểm — Nhà hàng Seoul (Hàn Quốc số 1) và Yen Spa Nha Trang (Việt Nam số 1) — để thử cả phía AI bên ngoài lẫn trợ lý nội bộ.',
-      '左で業務を選び、中央で会話し、右で結果を確認します。上の実証店舗タブで韓国1号のソウル食堂とベトナム1号のイエン・スパ ニャチャンを行き来しながら、外部AI対応と社内アシスタントの両方を実際のように試せます。',
-      '在左側選擇工作、中間對話、右側查看結果。用上方的實證店家切換韓國 1 號首爾食堂與越南 1 號 Yen Spa 芽莊，外部 AI 應對與內部助理工作都能實際測試。'
+      'Pick a task on the left, talk in the middle, check the result on the right. The demo runs on the pilot store, Seoul Restaurant in Iksan (Korea #1), and shows both the outside-AI side and the in-house assistant side for real.',
+      'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Bản thử chạy trên quán thí điểm Nhà hàng Seoul (Iksan, Hàn Quốc số 1), cho thấy cả phía AI bên ngoài lẫn trợ lý nội bộ.',
+      '左で業務を選び、中央で会話し、右で結果を確認します。実証店舗の韓国1号ソウル食堂（益山）で、外部AI対応と社内アシスタントの両方を試せます。',
+      '在左側選擇工作、中間對話、右側查看結果。以實證店家韓國 1 號首爾食堂（益山）示範，外部 AI 應對與內部助理工作都能實際測試。'
     ],
     dnote1: ['Tap a suggestion and both the chat and the result change', 'Nhấn gợi ý là cả hội thoại và kết quả đổi theo', '例のチップを押すと会話と結果が一緒に変わります', '按下範例提示，對話與結果會一起更新'],
     dnote2: ['Posters download as a real PNG', 'Ấn phẩm tải về thành PNG thật', '販促物は実際のPNGでダウンロードできます', '宣傳物可以下載成真正的 PNG'],
@@ -361,7 +361,6 @@
       '用完後勾選來源與品質，就會產生 Verified by KAMF 紀錄'
     ],
     shop1: ['Seoul Restaurant', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
-    shop3: ['Yen Spa Nha Trang', 'Yen Spa Nha Trang', 'イエン・スパ ニャチャン', 'Yen Spa 芽莊'],
     pilotBadge: ['Pilot #1', 'Thí điểm số 1', '実証1号', '實證 1 號'],
     ariaPilotSwitch: ['Switch pilot store', 'Chuyển quán thí điểm', '実証店舗の切り替え', '切換實證店家'],
     demoOwner: ['Owner', 'Chủ quán', 'オーナー', '老闆'],
@@ -389,10 +388,10 @@
     dirEyebrow: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
     dirH2: ['The store database is ready — only consent is missing', 'Cơ sở dữ liệu đã sẵn sàng — chỉ còn thiếu sự đồng ý', 'すでに整った店舗DB、あとは同意だけです', '店家資料庫早已就位，只差一個同意'],
     dirLead: [
-      'Six stores in Korea, five in Nha Trang, Vietnam, two in Japan and two in Taiwan — fifteen in all. Yen Spa Nha Trang and Seoul Restaurant are the <b>pilot #1</b> stores. Search, then press <b>[Consent to turn on my store AI]</b> to see which fields are published to outside AIs.',
-      'Sáu quán ở Hàn Quốc, năm ở Nha Trang, Việt Nam, hai ở Nhật Bản và hai ở Đài Loan — tổng cộng mười lăm quán. Yen Spa Nha Trang và Nhà hàng Seoul là quán <b>thí điểm số 1</b>. Hãy tìm thử rồi nhấn <b>[Đồng ý bật AI cho quán tôi]</b> để xem mục nào được công khai cho AI bên ngoài.',
-      '韓国6店、ベトナム・ニャチャン5店、日本2店、台湾2店 — 合計15店です。イエン・スパ ニャチャンとソウル食堂が<b>実証1号</b>店舗です。検索して、<b>［自店のAI有効化に同意］</b>を押すと、どの情報が外部AIに公開されるか確認できます。',
-      '韓國 6 家、越南芽莊 5 家、日本 2 家、台灣 2 家 —— 共 15 家。Yen Spa 芽莊與首爾食堂是<b>實證 1 號</b>店家。搜尋看看，按下 <b>［同意啟用我的店家 AI］</b>，就能確認哪些資訊會公開給外部 AI。'
+      'Six stores in Korea, four in Nha Trang, Vietnam, two in Japan and two in Taiwan — fourteen in all. Seoul Restaurant is the <b>pilot #1</b> store. Search, then press <b>[Consent to turn on my store AI]</b> to see which fields are published to outside AIs.',
+      'Sáu quán ở Hàn Quốc, bốn ở Nha Trang, Việt Nam, hai ở Nhật Bản và hai ở Đài Loan — tổng cộng mười bốn quán. Nhà hàng Seoul là quán <b>thí điểm số 1</b>. Hãy tìm thử rồi nhấn <b>[Đồng ý bật AI cho quán tôi]</b> để xem mục nào được công khai cho AI bên ngoài.',
+      '韓国6店、ベトナム・ニャチャン4店、日本2店、台湾2店 — 合計14店です。ソウル食堂が<b>実証1号</b>店舗です。検索して、<b>［自店のAI有効化に同意］</b>を押すと、どの情報が外部AIに公開されるか確認できます。',
+      '韓國 6 家、越南芽莊 4 家、日本 2 家、台灣 2 家 —— 共 14 家。首爾食堂是<b>實證 1 號</b>店家。搜尋看看，按下 <b>［同意啟用我的店家 AI］</b>，就能確認哪些資訊會公開給外部 AI。'
     ],
     dirSearch: ['Search by name, area or category', 'Tìm theo tên, khu vực, ngành', '店名・地域・業種で検索', '以店名、地區、業別搜尋'],
     fAll: ['All', 'Tất cả', 'すべて', '全部'],
@@ -534,10 +533,10 @@
     consentBtn: ['Consent to turn on my store AI', 'Đồng ý bật AI cho quán tôi', '自店のAI有効化に同意', '同意啟用我的店家 AI'],
     consentOn: ['AI manager is on', 'AI quản lý đang bật', 'AIマネージャー稼働中', 'AI 管理者已開啟'],
     dirNote: [
-      'Yen Spa Nha Trang and Seoul Restaurant are the pilot #1 stores. The address, phone, hours and signature menu for Seoul Restaurant in Iksan, Korea, and the address, hours and course prices for Yen Spa, are the real details the stores confirmed; bookings, verification records and tax figures are screen samples. The other thirteen are samples based on public-data formats, not real businesses or real consent.',
-      'Yen Spa Nha Trang và Nhà hàng Seoul là quán thí điểm số 1. Địa chỉ, điện thoại, giờ mở và món chính của Nhà hàng Seoul ở Iksan, Hàn Quốc, cùng địa chỉ, giờ mở và giá gói của Yen Spa là thông tin thật do quán xác nhận; đặt bàn, bản ghi xác minh và số thuế là ví dụ trên màn hình. Mười ba quán còn lại là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật.',
-      'イエン・スパ ニャチャンとソウル食堂は実証1号店舗です。韓国・益山のソウル食堂の住所・電話・営業時間・看板メニューと、イエン・スパの住所・営業時間・コース料金は店舗が確認した実際の情報で、予約・検証記録・税金の数値は画面の例です。残り13店は公共データの形式を参考にしたサンプルで、実際の事業者や同意ではありません。',
-      'Yen Spa 芽莊與首爾食堂是實證 1 號店家。韓國益山首爾食堂的地址、電話、營業時間與招牌菜色，以及 Yen Spa 的地址、營業時間與課程價格，都是店家確認的實際資訊；訂位、驗證紀錄與稅金數字為畫面範例。其餘 13 家是參考公開資料格式的範例，並非實際店家或實際同意。'
+      'Seoul Restaurant is the pilot #1 store. Its address, phone, hours and signature menu in Iksan, Korea are the real details the store confirmed; bookings, verification records and tax figures are screen samples. The other thirteen are samples based on public-data formats, not real businesses or real consent.',
+      'Nhà hàng Seoul là quán thí điểm số 1. Địa chỉ, điện thoại, giờ mở và món chính của quán ở Iksan, Hàn Quốc là thông tin thật do quán xác nhận; đặt bàn, bản ghi xác minh và số thuế là ví dụ trên màn hình. Mười ba quán còn lại là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật.',
+      'ソウル食堂が実証1号店舗です。韓国・益山のソウル食堂の住所・電話・営業時間・看板メニューは店舗が確認した実際の情報で、予約・検証記録・税金の数値は画面の例です。残り13店は公共データの形式を参考にしたサンプルで、実際の事業者や同意ではありません。',
+      '首爾食堂是實證 1 號店家。韓國益山首爾食堂的地址、電話、營業時間與招牌菜色，都是店家確認的實際資訊；訂位、驗證紀錄與稅金數字為畫面範例。其餘 13 家是參考公開資料格式的範例，並非實際店家或實際同意。'
     ],
 
     /* apply */
@@ -740,23 +739,23 @@
   const META = {
     ko: {
       title: 'KAMF · 소상공인 매장 디렉터리 — 전국 상가정보 275만 곳, 실증 매장 2곳 | kamf.aidodo.kr',
-      desc: '익산시 13,869곳과 용인시 기흥구 18,498곳, 두 지역 소상공인 상가(상권)정보를 지도에 전수 탑재했습니다(공공데이터 2026-09-30 · 익산 대분류 10·소분류 239 · 기흥구 대분류 10·소분류 241). 전국 2,753,776곳은 매일 03:30 시·도별로 순차 수집 중이며 전북 97,942곳·경기 용인시 기흥구 18,498곳 적재 완료. 실증 1호 2곳 — 익산 신동 서울식당, 나트랑 옌 스파. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
+      desc: '전국 시·군·구 256개, 소상공인 상가(상권)정보 2,753,778곳을 지도에 전수 탑재했습니다(공공데이터 2026-09-30 · 업종 247개). 시·도와 시·군·구를 골라 전국 어디든 바로 조회합니다. 실증 1호 매장 — 익산 신동 서울식당. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
     },
     en: {
       title: 'KAMF · Small-business store directory — 2.75M shops nationwide, 2 pilot stores',
-      desc: 'All 13,869 Iksan shops and 18,498 Giheung-gu (Yongin) shops from the public shop dataset are on the map (as of 30 Sep 2026; 10 major and 239 sub-categories for Iksan, 10 and 241 for Giheung-gu). The nationwide set of 2,753,776 shops is collected province by province daily from 03:30; Jeonbuk (97,942) and Giheung-gu, Yongin (18,498) are loaded. Two pilot stores are published: Seoul Sikdang in Sin-dong, Iksan and Yen Spa Nha Trang. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
+      desc: 'All 2,753,778 shops across 256 districts nationwide from the public shop dataset are on the map (as of 30 Sep 2026; 247 categories). Pick a province and district to search any part of Korea. Pilot #1 store: Seoul Sikdang in Sin-dong, Iksan. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
     },
     vi: {
       title: 'KAMF · Danh bạ cửa hàng hộ kinh doanh — 2,75 triệu cửa hàng toàn quốc, 2 quán thí điểm',
-      desc: 'Toàn bộ 13.869 quán Iksan và 18.498 quán Giheung-gu (Yongin) từ dữ liệu công khai đã ở trên bản đồ (dữ liệu 30/09/2026; 10 nhóm lớn, 239 nhóm nhỏ với Iksan và 241 với Giheung-gu). Dữ liệu toàn quốc 2.753.776 quán được thu thập từng tỉnh hằng ngày từ 03:30; Jeonbuk (97.942) và Giheung-gu, Yongin (18.498) đã nạp. Hiện công bố 2 quán thí điểm: Seoul Sikdang (Iksan) và Yen Spa Nha Trang. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
+      desc: 'Toàn bộ 2.753.778 quán ở 256 quận/huyện toàn quốc từ dữ liệu công khai đã ở trên bản đồ (dữ liệu 30/09/2026; 247 ngành). Chọn tỉnh và quận/huyện để tra bất kỳ nơi nào. Quán thí điểm số 1: Nhà hàng Seoul (Iksan). Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
     },
     ja: {
       title: 'KAMF · 小規模事業者の店舗ディレクトリ — 全国275万店の商街情報、実証2店',
-      desc: '益山市の商街情報13,869店と龍仁市器興区18,498店を地図に全件載せました（公共データ2026-09-30。大分類10・小分類は益山239、器興区241）。全国2,753,776店は毎日03:30に市・道ごとに順次収集中で、全北97,942店・京畿道龍仁市器興区18,498店は取込完了です。公開中の実証1号店は2店 — 益山新洞のソウル食堂、ニャチャンのイエン・スパ。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
+      desc: '全国256市区郡の商街情報2,753,778店を地図に全件載せました（公共データ2026-09-30・業種247）。市・道と市区郡を選んで全国どこでも検索できます。実証1号店 — 益山新洞のソウル食堂。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
     },
     zh: {
       title: 'KAMF · 小微商家店家目錄 — 全國 275 萬家商街資訊、2 家實證店家',
-      desc: '益山市商街資訊 13,869 家與龍仁市器興區 18,498 家已全部上地圖（公共資料 2026-09-30；大類 10、細類 239（益山）與 241（器興區））。全國 2,753,776 家每日 03:30 依市·道收集，全北 97,942 家、京畿道龍仁市器興區 18,498 家已載入。目前公開 2 家實證 1 號店：益山新洞首爾食堂、芽莊 Yen Spa。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
+      desc: '全國 256 個市郡區的商街資訊 2,753,778 家已全數上地圖（公共資料 2026-09-30、業別 247）。選市·道與市郡區即可查詢全國任何地區。實證 1 號店 — 益山新洞首爾食堂。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
     }
   };
 
