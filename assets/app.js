@@ -631,7 +631,7 @@
     '#ai': 'ai', '#demo': 'ai',
     '#directory': 'dir', '#dir': 'dir',
     '#verified': 'verified',
-    '#about': 'about', '#concept': 'about', '#apply': 'about'
+    '#about': 'about', '#concept': 'about', '#apply': 'about', '#data': 'about'
   };
   let activeView = 'ai';
 
@@ -1993,8 +1993,8 @@
     // 첫 화면은 매장 AI. 주소의 #해시가 있으면 그 뷰로 바로.
     const startView = HASH_VIEW[(location.hash || '').toLowerCase()] || 'ai';
     switchView(startView, { noHash: true });
-    if (location.hash === '#apply') {
-      const t = document.getElementById('apply');
+    if (location.hash === '#apply' || location.hash === '#data') {
+      const t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(() => t.scrollIntoView(), 80);
     }
     window.addEventListener('hashchange', () => {
