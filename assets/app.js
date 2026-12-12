@@ -2423,7 +2423,7 @@
       '<div class="pl-grid">' + plCardHours(d, st) + plCardStore(d) + '</div>' +
       '<div class="pl-sec" style="margin-top:16px">' + plDuo() + '</div>' +
       '<section class="pl-sec" style="margin-top:18px">' + plReviewCard(d) + '</section>' +
-      '<section class="pl-sec" style="margin-top:18px">' + +
+      '<section class="pl-sec" style="margin-top:18px">' +
         '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 바로 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '直接問 AI 店家管理者') + '</h2><p>' + L5('5개국어', '5 languages', '5 ngôn ngữ', '5言語', '5 種語言') + '</p></div>' +
         '<p class="pl-sec-lead">' + L5('메뉴·영업시간·예약·위치·단체석을 바로 답합니다. 손님의 AI 비서도 같은 매장 정보를 읽습니다.', 'Answers on the menu, hours, bookings, directions and group seating. Guests’ AI assistants read the same store facts.', 'Trả lời về thực đơn, giờ mở, đặt bàn, đường đi và chỗ nhóm. Trợ lý AI của khách cũng đọc cùng thông tin.', 'メニュー・営業時間・予約・場所・団体席にすぐ答えます。お客様のAI秘書も同じ店舗情報を読みます。', '可回答菜單、營業時間、訂位、位置與團體座位。客人的 AI 助理也讀取同一份資訊。') + '</p>' +
         plChatHTML('home', plChipsHome()) +
