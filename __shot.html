@@ -8,16 +8,22 @@
 </head>
 <body>
 <iframe id="f" title="shot"></iframe>
-<p style="position:fixed;left:0;bottom:0;margin:0;font:12px sans-serif"><a id="pop" href="/?lang=ko" target="_blank" style="display:inline-block;padding:6px 10px;background:#0E5B52;color:#fff">open popup</a></p>
 <script>
 (function () {
   var p = new URLSearchParams(location.search);
   var w = parseInt(p.get('w') || '1440', 10), h = parseInt(p.get('h') || '900', 10);
+  var printMode = p.get('print') === '1';
   var f = document.getElementById('f');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
-  var s = Math.min(1, (window.innerWidth - 2) / w, (window.innerHeight - 2) / h);
-  f.style.transform = 'scale(' + s + ')';
+  if (printMode) {
+    var st = document.createElement('style');
+    st.textContent = '@page{size:' + w + 'px ' + h + 'px;margin:0}html,body{width:' + w + 'px;height:' + h + 'px}';
+    document.head.appendChild(st);
+  } else {
+    var s = Math.min(1, (window.innerWidth - 2) / w, (window.innerHeight - 2) / h);
+    f.style.transform = 'scale(' + s + ')';
+  }
   var q = [];
   if (p.get('lang')) q.push('lang=' + p.get('lang'));
   if (p.get('mode')) q.push('mode=' + p.get('mode'));
@@ -27,7 +33,7 @@
     try {
       if (y) { f.contentDocument.documentElement.style.scrollBehavior = 'auto'; f.contentWindow.scrollTo(0, y); }
     } catch (e) {}
-    document.title = 'shot ' + w + 'x' + h + ' y' + y + ' s' + s.toFixed(3);
+    document.title = 'shot ' + w + 'x' + h + ' y' + y + (printMode ? ' print' : '');
   });
   f.src = url;
 })();
