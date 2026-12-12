@@ -800,3 +800,5 @@
 @media (prefers-reduced-motion:reduce){
   .ik-spin,.ik-sk{animation:none;}
 }
+.pl-rate-card .ik-live-host{margin:0;}
+.pl-rate-card .ik-live-host .ik-ratings{margin:0;border:0;background:none;padding:0;}

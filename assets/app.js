@@ -2710,6 +2710,13 @@
     '</div>';
   }
 
+  /* 평점·리뷰 카드 — 국내 매장은 b2b-aidodo-api 실시간 조회(구글·네이버·카카오·KAMF), 해외 매장은 연동 상태 카드 */
+  function rateCard(d) {
+    if (!window.KAMF_IKSAN) return '';
+    if (d.country === 'kr') return '<div class="ik-live-host" id="plLiveRateHost"></div>';
+    return window.KAMF_IKSAN.ratingBlock(d.external || null);
+  }
+
   function plPanelInfo(d, st) {
     const h = d.hours;
     const spa = d.type === 'spa';
@@ -2775,8 +2782,7 @@
           '<p class="pl-sub">' + L5('이 페이지의 매장 정보는 JSON-LD와 llms.txt로도 공개되어, 손님의 AI 비서가 같은 값을 읽습니다.', 'The store facts on this page are also published as JSON-LD and llms.txt, so guests’ AI assistants read the same values.', 'Thông tin trên trang cũng được công bố qua JSON-LD và llms.txt để trợ lý AI của khách đọc cùng giá trị.', 'このページの店舗情報はJSON-LDとllms.txtでも公開され、お客様のAI秘書が同じ値を読みます。', '本頁的店家資訊也以 JSON-LD 與 llms.txt 公開，客人的 AI 助理會讀到相同內容。') + '</p>' +
           '<div class="pl-actions"><button type="button" class="pl-btn p" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button></div>' +
         '</div>' +
-        '<div class="pl-card pl-rate-card">' + (window.KAMF_IKSAN ? window.KAMF_IKSAN.ratingBlock(d.external || null) : '') +
-          (d.country === 'kr' ? '<div class="ik-live-host" id="plLiveRateHost"></div>' : '') + '</div>' +
+        '<div class="pl-card pl-rate-card">' + rateCard(d) + '</div>' +
       '</div>' +
       '<p class="pl-footnote">' + footWord + L5('는 매장에서 확인한 정보입니다. 예약·검증 기록 같은 화면 예시와 구분해 두었습니다.', ' are confirmed by the store. Screen examples such as bookings or verification records are kept separate.', ' do quán xác nhận. Các ví dụ trên màn hình như đặt bàn hay bản ghi xác minh được tách riêng.', 'は店舗確認済みの情報です。予約や検証記録などの画面例とは区別しています。', '為店家確認的資訊，與訂位、驗證紀錄等畫面範例分開標示。') + '</p>' +
     '</div>';
