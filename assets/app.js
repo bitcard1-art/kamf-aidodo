@@ -2244,8 +2244,12 @@
   let plRules = [];
   let rvDemo = { google: false, naver: false };
   let rvUrls = { google: '', naver: '' };
-  let plReview = { rating: 0, note: '', draft: null };
+  let plReview = { rating: 0, note: '', draft: null, author: '', save: null, saving: false };
   let guestReviews = [];
+  /* KAMF 실서버 리뷰 저장·목록 (b2b-aidodo-api v1.4.0 · /v1/kamf/reviews) */
+  const KAMF_REVIEWS_API = 'https://b2b-aidodo-api.onrender.com/v1/kamf/reviews';
+  let plKamf = { key: '', count: null, avg: null, reviews: [], loading: false, error: '', at: 0 };
+  let plRateForce = false; /* 저장 직후 실시간 평점 비교 카드의 KAMF 칸을 강제 재조회 */
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2518,13 +2522,218 @@
       '</div></div>';
   }
 
+  function plKey() { return PLACE_DATA[plStore] ? plStore : 'seoul'; }
+
+  /* 리뷰 카드의 입력값을 상태로 읽어 둔다(별점 클릭·초안·저장 모두 같은 값을 쓰게). */
+  function plReviewRead() {
+    const ta = document.querySelector('[data-rvwnote]');
+    if (ta) plReview.note = ta.value;
+    const au = document.querySelector('[data-rvwauthor]');
+    if (au) plReview.author = au.value.trim();
+    return plReview;
+  }
+  function plComposeDraft(d) {
+    return T(d.name) + ' · ★' + plReview.rating + '/5\n' + plPolish(plReview.note);
+  }
+  /* 카드 안의 초안·저장 영역만 다시 그린다(전체 재렌더 없이). */
+  function plPaintReview() {
+    const out = document.querySelector('#plRvwOut');
+    if (out) out.innerHTML = plReviewOut(plData());
+  }
+
+  function plAvgText(v) {
+    const n = Number(v);
+    if (v == null || !isFinite(n)) return '';
+    return String(Math.round(n * 10) / 10);
+  }
+  function plCountText(n, avg) {
+    const unit = L5('리뷰 ' + n + '건', n + (Number(n) === 1 ? ' review' : ' reviews'), n + ' đánh giá', '口コミ ' + n + '件', n + ' 則評論');
+    const a = plAvgText(avg);
+    return a ? '★ ' + a + ' · ' + unit : unit;
+  }
+  function plTimeText(iso) {
+    const t = new Date(iso);
+    if (isNaN(t.getTime())) return '';
+    const p = function (n) { return ('0' + n).slice(-2); };
+    return t.getFullYear() + '-' + p(t.getMonth() + 1) + '-' + p(t.getDate()) + ' ' + p(t.getHours()) + ':' + p(t.getMinutes());
+  }
+
+  /* 등록된 KAMF 리뷰 목록 (GET /v1/kamf/reviews) */
+  function plKamfListHTML() {
+    const k = plKamf;
+    const same = k.key === plKey();
+    const head = '<div class="pl-kamf-h"><b>' + L5('등록된 KAMF 리뷰', 'Reviews registered on KAMF', 'Đánh giá đã đăng trên KAMF', 'KAMFに登録された口コミ', '已登錄的 KAMF 評論') + '</b>' +
+      (same && k.count > 0 ? '<span>' + esc(plCountText(k.count, k.avg)) + '</span>' : '') + '</div>';
+    let body;
+    if (!same || (k.loading && !k.reviews.length)) {
+      body = '<p class="pl-kamf-empty">' + L5('등록된 리뷰를 불러오는 중입니다…', 'Loading the reviews…', 'Đang tải đánh giá…', '口コミを読み込んでいます…', '正在載入評論…') + '</p>';
+    } else if (k.error) {
+      body = '<p class="pl-kamf-empty">' + esc(k.error) + '</p>';
+    } else if (!k.reviews.length) {
+      body = '<p class="pl-kamf-empty">' + L5('아직 등록된 KAMF 리뷰가 없습니다.', 'No KAMF reviews have been registered yet.', 'Chưa có đánh giá KAMF nào được đăng.', 'KAMFに登録された口コミはまだありません。', '目前還沒有登錄的 KAMF 評論。') + '</p>';
+    } else {
+      body = '<ul class="pl-kamf-ul">' + k.reviews.map(function (r) {
+        return '<li><div class="pl-kamf-rh"><b>★ ' + esc(r.rating) + '</b>' +
+          '<span>' + esc(r.authorName || L5('방문 손님', 'Guest', 'Khách', 'お客様', '訪客')) + '</span>' +
+          '<time>' + esc(plTimeText(r.createdAt)) + '</time></div>' +
+          '<p>' + esc(r.content) + '</p></li>';
+      }).join('') + '</ul>' +
+        (k.count != null && k.count > k.reviews.length
+          ? '<p class="pl-kamf-empty">' + L5('최근 ' + k.reviews.length + '건을 보여 줍니다.', 'Showing the latest ' + k.reviews.length + '.', 'Hiển thị ' + k.reviews.length + ' mới nhất.', '最新' + k.reviews.length + '件を表示しています。', '顯示最新 ' + k.reviews.length + ' 則。') + '</p>'
+          : '');
+    }
+    return head + body;
+  }
+  function plKamfPaint() {
+    const host = document.getElementById('plRvwList');
+    if (host) host.innerHTML = plKamfListHTML();
+  }
+  function plKamfLoad(force) {
+    const key = plKey();
+    const prev = plKamf;
+    const same = prev.key === key;
+    if (!force && same && prev.at && (Date.now() - prev.at) < 60 * 1000) return;
+    if (prev.loading && same) return;
+    plKamf = {
+      key: key,
+      count: same ? prev.count : null,
+      avg: same ? prev.avg : null,
+      reviews: same ? prev.reviews : [],
+      loading: true,
+      error: '',
+      at: same ? prev.at : 0
+    };
+    plKamfPaint();
+    fetch(KAMF_REVIEWS_API + '?store_key=' + encodeURIComponent(key) + '&limit=20', { mode: 'cors', cache: 'no-store' })
+      .then(function (r) { if (!r.ok) { const e = new Error('http_' + r.status); e.status = r.status; throw e; } return r.json(); })
+      .then(function (j) {
+        if (!j || j.ok !== true) throw new Error('api');
+        if (plKey() !== key) return; /* 그새 매장이 바뀌었으면 버린다 */
+        plKamf = { key: key, count: j.count, avg: j.avgRating, reviews: j.reviews || [], loading: false, error: '', at: Date.now() };
+        plKamfPaint();
+      })
+      .catch(function () {
+        if (plKey() !== key) return;
+        plKamf = {
+          key: key, count: plKamf.count, avg: plKamf.avg, reviews: plKamf.reviews,
+          loading: false,
+          error: L5('등록된 KAMF 리뷰를 불러오지 못했습니다. 잠시 후 다시 열어 주세요.', 'Could not load the KAMF reviews. Please try again shortly.', 'Không tải được đánh giá KAMF. Vui lòng mở lại sau.', 'KAMFの口コミを読み込めませんでした。しばらくして再度お試しください。', '無法載入 KAMF 評論，請稍後再試。'),
+          at: 0
+        };
+        plKamfPaint();
+      });
+  }
+
+  function plSaveErrorText(status, j) {
+    const code = (j && j.error) || '';
+    if (status === 429 || code === 'rate_limited') return L5('저장 요청이 잠시 몰렸습니다. 1시간 뒤 다시 시도해 주세요.', 'Too many saves from this connection. Try again in an hour.', 'Quá nhiều lượt lưu từ kết nối này. Thử lại sau một giờ.', '保存が集中しています。1時間後に再度お試しください。', '儲存請求過多，請於一小時後再試。');
+    if (code === 'content_too_long') return L5('내용이 500자를 넘습니다. 조금 줄여 주세요.', 'The text is over 500 characters. Please shorten it.', 'Nội dung vượt 500 ký tự. Vui lòng rút ngắn.', '本文が500文字を超えています。短くしてください。', '內容超過 500 字，請縮短。');
+    if (code === 'rating_out_of_range') return L5('별점은 1~5 사이로 골라 주세요.', 'Choose a rating between 1 and 5.', 'Chọn điểm từ 1 đến 5.', '評価は1〜5で選んでください。', '請選擇 1 到 5 的評分。');
+    if (code === 'content_required' || code === 'content_too_short') return L5('한 줄 소감을 2자 이상 적어 주세요.', 'Write at least 2 characters.', 'Viết ít nhất 2 ký tự.', '2文字以上で入力してください。', '請至少寫 2 個字。');
+    return L5('KAMF 저장에 실패했습니다. 연결을 확인하고 다시 눌러 주세요.', 'Saving to KAMF failed. Check the connection and press again.', 'Lưu vào KAMF thất bại. Kiểm tra kết nối và thử lại.', 'KAMFへの保存に失敗しました。接続を確認して再度押してください。', '儲存到 KAMF 失敗，請確認連線後再按一次。');
+  }
+
+  function plSaveContent(d) {
+    const raw = String(plReview.draft || plComposeDraft(d));
+    const head = T(d.name) + ' · ★' + plReview.rating + '/5\n';
+    let body = raw.indexOf(head) === 0 ? raw.slice(head.length) : raw;
+    body = body.trim();
+    if (body.replace(/\s/g, '').length < 2) body = raw.trim();
+    return body.slice(0, 500);
+  }
+
+  /* POST /v1/kamf/reviews — 실제 KAMF 매장 리뷰로 등록 */
+  function plSaveReview() {
+    const d = plData();
+    plReviewRead();
+    plReview.note = String(plReview.note || '').trim();
+    if (!plReview.rating) {
+      toast(L5('별점을 먼저 골라 주세요.', 'Choose a rating first.', 'Chọn điểm trước.', '先に評価を選んでください。', '請先選擇評分。'));
+      return;
+    }
+    if (!plReview.note) {
+      toast(L5('한 줄 소감을 적어 주세요. AI는 내용을 지어내지 않습니다.', 'Write one line first — the AI does not invent content.', 'Hãy viết một dòng trước — AI không bịa nội dung.', 'ひとことを先に入力してください。AIは内容を創作しません。', '請先寫一句感想，AI 不會憑空生成內容。'));
+      return;
+    }
+    if (!plReview.draft) plReview.draft = plComposeDraft(d);
+    plReview.saving = true;
+    plReview.save = null;
+    plPaintReview();
+    const body = {
+      store_key: plKey(),
+      store_name: T(d.name),
+      rating: plReview.rating,
+      content: plSaveContent(d),
+      author_name: plReview.author || L5('방문 손님', 'Guest', 'Khách', 'お客様', '訪客')
+    };
+    fetch(KAMF_REVIEWS_API, {
+      method: 'POST',
+      mode: 'cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }, function () { return { ok: r.ok, status: r.status, j: null }; }); })
+      .then(function (res) {
+        const j = res.j || {};
+        plReview.saving = false;
+        if (!res.ok || j.ok === false) {
+          plReview.save = { error: plSaveErrorText(res.status, j) };
+          plPaintReview();
+          toast(plReview.save.error);
+          return;
+        }
+        plReview.save = { ok: true, duplicate: !!j.duplicate, count: j.count, avg: j.avgRating, id: (j.review && j.review.id) || null };
+        plKamf = {
+          key: plKey(),
+          count: j.count != null ? j.count : plKamf.count,
+          avg: j.avgRating != null ? j.avgRating : plKamf.avg,
+          reviews: plKamf.reviews,
+          loading: plKamf.loading,
+          error: '',
+          at: 0
+        };
+        plRateForce = true; /* 실시간 비교 카드 KAMF 칸 즉시 최신화 */
+        renderPlace(true);
+        plKamfLoad(true);
+        toast(j.duplicate
+          ? L5('이미 KAMF에 저장된 리뷰입니다.', 'This review is already saved on KAMF.', 'Đánh giá này đã có trên KAMF.', 'すでにKAMFに保存されています。', '這則評論已儲存在 KAMF。')
+          : L5('KAMF에 저장됐습니다.', 'Saved to KAMF.', 'Đã lưu vào KAMF.', 'KAMFに保存しました。', '已儲存到 KAMF。'));
+      })
+      .catch(function () {
+        plReview.saving = false;
+        plReview.save = { error: plSaveErrorText(0, null) };
+        plPaintReview();
+        toast(plReview.save.error);
+      });
+  }
+
   function plReviewOut(d) {
-    if (!plReview.draft) return '';
-    return '<div class="pl-summary" id="plRvwText">' + esc(plReview.draft) + '</div>' +
-      '<div class="pl-actions"><button type="button" class="pl-btn" data-rvwcopy>' + PL_ICON.copy +
-        L5('초안 복사', 'Copy draft', 'Sao chép bản nháp', '下書きをコピー', '複製草稿') + '</button></div>' +
-      showcasePrompt(d) +
-      '<p class="pl-note">' + L5('손님이 쓴 내용만 사용했습니다. 등록 전에 직접 읽고 고쳐 주세요.', 'Only your own words were used. Please read and edit it before posting.', 'Chỉ dùng nội dung bạn viết. Hãy đọc và sửa trước khi đăng.', '書いた内容だけを使っています。投稿前にご自身で読み直してください。', '只使用您寫的內容。發布前請自行閱讀修改。') + '</p>';
+    const sv = plReview.save;
+    let html = '';
+    if (plReview.draft) {
+      html += '<div class="pl-summary" id="plRvwText">' + esc(plReview.draft) + '</div>' +
+        '<div class="pl-actions"><button type="button" class="pl-btn" data-rvwcopy>' + PL_ICON.copy +
+          L5('초안 복사', 'Copy draft', 'Sao chép bản nháp', '下書きをコピー', '複製草稿') + '</button></div>';
+    }
+    html += '<div class="pl-actions"><button type="button" class="pl-btn p" data-rvwsave' +
+      (plReview.saving ? ' disabled aria-busy="true"' : '') + '>' + PL_ICON.send +
+      L5('KAMF에 리뷰 저장', 'Save the review to KAMF', 'Lưu đánh giá vào KAMF', 'KAMFに口コミを保存', '將評論儲存到 KAMF') + '</button></div>';
+    if (plReview.saving) {
+      html += '<p class="pl-note pl-rvw-status" data-rvwstatus>' + L5('KAMF에 저장하는 중입니다…', 'Saving to KAMF…', 'Đang lưu vào KAMF…', 'KAMFに保存しています…', '正在儲存到 KAMF…') + '</p>';
+    } else if (sv && sv.error) {
+      html += '<p class="pl-note pl-rvw-status bad" data-rvwstatus role="alert">' + esc(sv.error) + '</p>';
+    } else if (sv && sv.ok) {
+      html += '<p class="pl-note pl-rvw-status good" data-rvwstatus role="status">' +
+        (sv.duplicate
+          ? L5('이미 저장된 리뷰입니다. KAMF에 그대로 있습니다.', 'Already saved — it is on KAMF.', 'Đã lưu — đánh giá có trên KAMF.', 'すでに保存済みです。KAMFに残っています。', '已儲存過，評論就在 KAMF 上。')
+          : L5('KAMF에 저장됐습니다.', 'Saved to KAMF.', 'Đã lưu vào KAMF.', 'KAMFに保存しました。', '已儲存到 KAMF。')) +
+        (sv.count != null ? ' · ' + esc(plCountText(sv.count, sv.avg)) : '') + '</p>';
+    }
+    if (plReview.draft) {
+      html += showcasePrompt(d) +
+        '<p class="pl-note">' + L5('손님이 쓴 내용만 사용했습니다. 등록 전에 직접 읽고 고쳐 주세요.', 'Only your own words were used. Please read and edit it before posting.', 'Chỉ dùng nội dung bạn viết. Hãy đọc và sửa trước khi đăng.', '書いた内容だけを使っています。投稿前にご自身で読み直してください。', '只使用您寫的內容。發布前請自行閱讀修改。') + '</p>';
+    }
+    return html;
   }
 
   function plReviewCard(d) {
@@ -2534,18 +2743,22 @@
     }).join('');
     return '<div class="pl-card pl-rvw">' +
       '<h3>' + PL_ICON.ai + L5('내 의견으로 AI 비서가 리뷰 쓰기', 'Let the AI assistant draft a review from your words', 'Để trợ lý AI viết đánh giá từ lời của bạn', '自分の感想からAI秘書が口コミを書く', '用我的意見讓 AI 助理寫評論') + '</h3>' +
-      '<p class="pl-sub">' + L5('별점과 한 줄 소감만 적으면 AI가 초안을 다듬어 드립니다. 손님이 쓴 내용만 쓰고, 없는 내용은 지어내지 않습니다. 등록은 확인하신 뒤 손님이 직접 합니다.', 'Add a rating and one line of your own and the AI tidies it into a draft. It uses only what you wrote and invents nothing; you post it yourself after checking.', 'Chỉ cần điểm và một dòng cảm nhận, AI sẽ chỉnh thành bản nháp. Chỉ dùng điều bạn viết, không bịa thêm; bạn tự đăng sau khi kiểm tra.', '評価とひとことを入力すると下書きを整えます。書いた内容だけを使い、創作はしません。投稿は確認後にご自身で行います。', '只要填評分與一句感想，AI 會整理成草稿。只使用您寫的內容、不憑空添加；確認後由您自行發布。') + '</p>' +
+      '<p class="pl-sub">' + L5('별점과 한 줄 소감만 적으면 AI가 초안을 다듬어 드립니다. 손님이 쓴 내용만 쓰고, 없는 내용은 지어내지 않습니다. 초안을 확인한 뒤 KAMF에 저장하거나, 복사해 구글·네이버에 직접 올리세요.', 'Add a rating and one line of your own and the AI tidies it into a draft. It uses only what you wrote and invents nothing; check the draft and save it to KAMF, or copy it and post it yourself on Google or Naver.', 'Chỉ cần điểm và một dòng cảm nhận, AI sẽ chỉnh thành bản nháp. Chỉ dùng điều bạn viết, không bịa thêm; xem lại rồi lưu vào KAMF hoặc sao chép để tự đăng trên Google, Naver.', '評価とひとことを入力すると下書きを整えます。書いた内容だけを使い、創作はしません。下書きを確認してKAMFに保存するか、コピーしてグーグル・ネイバーにご自身で投稿してください。', '只要填評分與一句感想，AI 會整理成草稿。只使用您寫的內容、不憑空添加；確認草稿後可儲存到 KAMF，或複製後自行到 Google、Naver 發表。') + '</p>' +
       '<div class="pl-stars" role="group" aria-label="' + L5('별점', 'Rating', 'Điểm', '評価', '評分') + '">' + stars +
         '<span class="pl-stars-t">' + (r ? '★ ' + r + ' / 5' : L5('별점을 골라 주세요', 'Choose a rating', 'Chọn điểm', '評価を選んでください', '請選擇評分')) + '</span></div>' +
+      '<label class="pl-field" style="margin-top:10px">' + L5('작성자 (선택)', 'Name shown with the review (optional)', 'Tên hiển thị (không bắt buộc)', 'お名前（任意）', '署名（選填）') +
+        '<input type="text" data-rvwauthor maxlength="40" value="' + esc(plReview.author) + '" placeholder="' + L5('방문 손님', 'Guest', 'Khách', 'お客様', '訪客') + '">' +
+      '</label>' +
       '<label class="pl-field" style="margin-top:10px">' + L5('한 줄 소감', 'One line in your words', 'Một dòng cảm nhận', 'ひとこと', '一句感想') +
         '<textarea data-rvwnote maxlength="200" placeholder="' + (d && d.type === 'spa'
           ? L5('예: 아로마 90분 시원했고, 입장 설문이 편했어요', 'e.g. The 90-minute aroma was relaxing and the intake survey helped', 'Ví dụ: Aroma 90 phút dễ chịu, phiếu khảo sát đầu vào tiện', '例：アロマ90分が気持ちよかった、入店アンケートも助かった', '例：香氛 90 分鐘很放鬆，入店問卷很有幫助')
           : L5('예: 고기 맛있고 루프탑 좋아요, 브레이크타임만 헷갈림', 'e.g. Great meat and a nice rooftop; only the break time was confusing', 'Ví dụ: Thịt ngon, sân thượng đẹp, chỉ nhầm giờ nghỉ', '例：肉がおいしく屋上もよかった、休憩時間だけ分かりにくい', '例：肉好吃、露台不錯，只是休息時間讓人混淆')) + '">' + esc(plReview.note) + '</textarea>' +
       '</label>' +
-      '<div class="pl-actions"><button type="button" class="pl-btn p" data-rvwdraft>' + PL_ICON.doc +
+      '<div class="pl-actions"><button type="button" class="pl-btn" data-rvwdraft>' + PL_ICON.doc +
         L5('AI 초안 만들기', 'Draft it with AI', 'Tạo bản nháp bằng AI', 'AI下書きを作る', '用 AI 產出草稿') + '</button></div>' +
       '<div id="plRvwOut">' + plReviewOut(d) + '</div>' +
-      '<p class="pl-note">' + L5('체험 화면입니다. 초안은 어디에도 등록되지 않고, 복사해서 손님이 직접 구글·네이버에 올립니다.', 'This is a demo. The draft is not posted anywhere — copy it and post it yourself on Google or Naver.', 'Đây là màn hình thử. Bản nháp không được đăng ở đâu; hãy sao chép và tự đăng trên Google hoặc Naver.', '体験画面です。下書きはどこにも投稿されません。コピーしてご自身でグーグル・ネイバーに投稿してください。', '這是體驗畫面。草稿不會被發布到任何地方，請複製後自行到 Google 或 Naver 發表。') + '</p>' +
+      '<div class="pl-kamf-reviews" id="plRvwList">' + plKamfListHTML() + '</div>' +
+      '<p class="pl-note">' + L5('KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.', 'Pressing “Save the review to KAMF” posts it to this store’s KAMF reviews. For Google or Naver, copy the draft and post it yourself.', 'Nhấn “Lưu đánh giá vào KAMF” để đăng thật vào mục đánh giá KAMF của quán. Với Google hay Naver, hãy sao chép bản nháp và tự đăng.', '「KAMFに口コミを保存」を押すと、この店のKAMF口コミに実際に登録されます。Google・Naverへは下書きをコピーしてご自身で投稿してください。', '按下「將評論儲存到 KAMF」就會實際登錄到這家店的 KAMF 評論。Google、Naver 請複製草稿後自行張貼。') + '</p>' +
     '</div>';
   }
 
@@ -2803,9 +3016,12 @@
         name: d.name[0],
         address: String(d.addr[0]).replace(/\s*\([^)]*\)\s*$/, ''),
         dong: d.area && d.area[0] ? d.area[0].split(' ').pop() : '',
-        lat: d.lat, lng: d.lng
-      });
+        lat: d.lat, lng: d.lng,
+        store_key: plKey()
+      }, plRateForce);
+      plRateForce = false;
     }
+    if (plTab === 'home' && document.getElementById('plRvwList')) plKamfLoad(false);
     if (!keepScroll) { /* 탭 전환 시에도 스크롤 유지 */ }
   }
 
@@ -4376,7 +4592,7 @@
     plStore = id;
     plView = 'store';
     plTab = (tab && PL_TAB_KEYS.indexOf(tab) >= 0) ? tab : 'home';
-    plReview = { rating: 0, note: '', draft: null };
+    plReview = { rating: 0, note: '', draft: null, author: '', save: null, saving: false };
     resetPlChats();
     closePlaceDrawer();
     renderGuest();
@@ -4623,17 +4839,23 @@
       const star = t.closest('[data-rvwstar]');
       if (star) {
         e.preventDefault();
-        const ta = document.querySelector('[data-rvwnote]');
-        if (ta) plReview.note = ta.value;
+        plReviewRead();
         plReview.rating = parseInt(star.dataset.rvwstar, 10) || 0;
         plReview.draft = null;
+        plReview.save = null;
         renderPlace(true);
+        return;
+      }
+      if (t.closest('[data-rvwsave]')) {
+        e.preventDefault();
+        plSaveReview();
         return;
       }
       if (t.closest('[data-rvwdraft]')) {
         e.preventDefault();
-        const ta = document.querySelector('[data-rvwnote]');
-        plReview.note = (ta ? ta.value : '').trim();
+        plReviewRead();
+        plReview.note = String(plReview.note || '').trim();
+        plReview.save = null;
         if (!plReview.rating) {
           toast(L5('별점을 먼저 골라 주세요.', 'Choose a rating first.', 'Chọn điểm trước.', '先に評価を選んでください。', '請先選擇評分。'));
           return;
@@ -4642,12 +4864,11 @@
           toast(L5('한 줄 소감을 적어 주세요. AI는 내용을 지어내지 않습니다.', 'Write one line first — the AI does not invent content.', 'Hãy viết một dòng trước — AI không bịa nội dung.', 'ひとことを先に入力してください。AIは内容を創作しません。', '請先寫一句感想，AI 不會憑空生成內容。'));
           return;
         }
-        plReview.draft = T(plData().name) + ' · ★' + plReview.rating + '/5\n' + plPolish(plReview.note);
+        plReview.draft = plComposeDraft(plData());
         guestReviews.unshift({ rating: plReview.rating, note: plReview.note, draft: plReview.draft, at: new Date().toISOString() });
         if (guestReviews.length > 5) guestReviews.length = 5;
-        const out = document.querySelector('#plRvwOut');
-        if (out) out.innerHTML = plReviewOut(plData());
-        toast(L5('초안을 만들었습니다. 손님이 확인한 뒤 직접 등록합니다.', 'Draft ready. The guest checks it and posts it themselves.', 'Đã có bản nháp. Khách kiểm tra rồi tự đăng.', '下書きを作成しました。お客様が確認後にご自身で投稿します。', '已產出草稿。客人確認後自行發布。'));
+        plPaintReview();
+        toast(L5('초안을 만들었습니다. 확인한 뒤 KAMF에 저장하거나 복사해 직접 올리세요.', 'Draft ready. Check it, then save it to KAMF or copy it and post it yourself.', 'Đã có bản nháp. Xem lại rồi lưu vào KAMF hoặc sao chép để tự đăng.', '下書きを作成しました。確認してKAMFに保存するか、コピーしてご自身で投稿してください。', '已產出草稿。確認後可儲存到 KAMF，或複製後自行張貼。'));
         return;
       }
       if (t.closest('[data-rvwcopy]')) {
@@ -4757,6 +4978,19 @@
         dirQuery = e.target.value || '';
         clearTimeout(dirDebounce);
         dirDebounce = setTimeout(function () { dfRunSearch(false); }, 160);
+        return;
+      }
+      if (e.target && e.target.matches && e.target.matches('[data-rvwnote]')) {
+        plReview.note = e.target.value;
+        if (plReview.save && plReview.save.ok) {
+          plReview.save = null;
+          const s = document.querySelector('[data-rvwstatus]');
+          if (s) s.remove();
+        }
+        return;
+      }
+      if (e.target && e.target.matches && e.target.matches('[data-rvwauthor]')) {
+        plReview.author = e.target.value.trim();
       }
     });
 

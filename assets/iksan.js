@@ -693,11 +693,11 @@
   var RATE_API = 'https://b2b-aidodo-api.onrender.com/v1/kamf/place-analyze';
   var RATE_TTL = 6 * 60 * 60 * 1000;
   var RATE_TIMEOUT = 25000;
-  var RATE_LS = 'kamf.rate.v2:';
+  var RATE_LS = 'kamf.rate.v3:';
   var RATE_MEM = {}, RATE_INFLIGHT = {}, LIVE_HOSTS = [], lastOpenedId = '';
 
   function rateKey(o) {
-    return [o.id || '', x_name(o.name), x_name(o.address || '')].join('|');
+    return [o.id || '', x_name(o.name), x_name(o.address || ''), o.store_key || ''].join('|');
   }
   function rateCacheGet(key) {
     var m = RATE_MEM[key];
@@ -754,6 +754,7 @@
     add('dong', o.dong);
     add('lat', o.lat);
     add('lng', o.lng);
+    add('store_key', o.store_key);
     if (force) add('refresh', '1');
     var url = RATE_API + (qs.length ? '?' + qs.join('&') : '');
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -791,6 +792,8 @@
     ratingsN: ['평점 참여 ', 'ratings ', 'lượt chấm ', '評価', '評分'],
     found: ['확인', 'found', 'đã thấy', '確認', '已確認'],
     kamfReview: ['리뷰 0건', '0 reviews', '0 đánh giá', '口コミ0件', '評論 0 件'],
+    kamfUnit: ['건', 'reviews', 'đánh giá', '件', '則'],
+    kamfNoteN: ['KAMF에 등록된 손님 리뷰', 'guest reviews registered on KAMF', 'đánh giá khách đã đăng trên KAMF', 'KAMFに登録された来店客の口コミ', '已登錄到 KAMF 的客人評論'],
     kamfNote: ['손님 검증 리뷰 · 사장님 연동 전', 'verified guest reviews · owner not linked', 'đánh giá đã xác minh · chưa liên kết', '来店検証レビュー · オーナー未連携', '來店驗證評論 · 老闆未連結'],
     sum: ['KAMF 한 줄 요약', 'KAMF summary', 'Tóm tắt KAMF', 'KAMFの一行要約', 'KAMF 一行摘要'],
     sources: ['원본 페이지: ', 'Source pages: ', 'Trang nguồn: ', '原本ページ: ', '來源頁面：'],
@@ -872,10 +875,29 @@
       (kw ? '<p class="ik-rate-kw">' + kw + '</p>' : '') +
       '<a class="ik-rate-go" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(RL('open')) + '</a></article>';
   }
-  function kamfCell() {
-    return '<article class="ik-rate kk"><p class="ik-rate-h">KAMF</p>' +
-      '<p class="ik-rate-v">' + esc(RL('kamfReview')) + '</p>' +
-      '<p class="ik-rate-n">' + esc(RL('kamfNote')) + '</p></article>';
+  function kamfCountLabel(n) {
+    var l = curLang();
+    if (l === 'en') return nfmt(n) + (Number(n) === 1 ? ' review' : ' reviews');
+    if (l === 'vi') return nfmt(n) + ' đánh giá';
+    if (l === 'ja') return nfmt(n) + '件';
+    if (l === 'zh') return nfmt(n) + ' 則';
+    return nfmt(n) + '건';
+  }
+
+  /* KAMF 칸 — place-analyze 의 kamf 실집계(reviewCount·rating)를 그대로 표시한다. */
+  function kamfCell(k) {
+    var n = (k && typeof k.reviewCount === 'number') ? k.reviewCount : null;
+    var r = (k && k.rating != null && isFinite(Number(k.rating))) ? Number(k.rating) : null;
+    var body, note;
+    if (!n) {
+      body = '<p class="ik-rate-v">' + esc(RL('kamfReview')) + '</p>';
+      note = RL('kamfNote');
+    } else {
+      body = '<p class="ik-rate-v">' + esc((r != null ? '★ ' + ratingText(r) + ' · ' : '') + kamfCountLabel(n)) + '</p>';
+      note = RL('kamfNoteN');
+    }
+    return '<article class="ik-rate kk"><p class="ik-rate-h">KAMF</p>' + body +
+      '<p class="ik-rate-n">' + esc(note) + '</p></article>';
   }
   function summaryLine(data) {
     var p = (data && data.platforms) || {};
@@ -911,7 +933,7 @@
         rateCell('google', p.google, fb.google) +
         rateCell('naver', p.naver, fb.naver) +
         rateCell('kakao', p.kakao, fb.kakao) +
-        kamfCell() +
+        kamfCell(data.kamf) +
       '</div>' +
       '<p class="ik-rate-sum"><b>' + esc(RL('sum')) + '</b> ' + esc(summaryLine(data)) + '</p>' +
       '<p class="ik-rate-links"><span>' + esc(RL('sources')) + '</span>' +

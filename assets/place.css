@@ -316,6 +316,24 @@
 .rv-guest li p{margin:7px 0 0;font-size:12.8px;line-height:1.6;color:#26362F;white-space:pre-line;}
 .rv-guest li small{display:block;margin-top:6px;font-size:10.6px;color:var(--muted-2);}
 
+/* ---------- KAMF 리뷰 저장·등록 목록 ---------- */
+.pl-rvw-status{padding:8px 11px;border-radius:10px;border:1px solid var(--line-2);background:#FBFDFC;font-size:12px;font-weight:660;}
+.pl-rvw-status.good{border-color:var(--mint-2);background:#F1F9F4;color:var(--teal-ink);}
+.pl-rvw-status.bad{border-color:#EFD3C8;background:#FDF4F1;color:#8B3E24;}
+.pl-kamf-reviews{margin:16px 0 0;padding:13px 14px 4px;border:1px solid var(--line);border-radius:14px;background:#fff;}
+.pl-kamf-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 10px;padding-bottom:9px;border-bottom:1px solid var(--line-2);}
+.pl-kamf-h b{font-size:12.6px;font-weight:790;color:var(--ink);letter-spacing:-.02em;}
+.pl-kamf-h span{font-size:11.8px;font-weight:700;color:var(--teal-ink);}
+.pl-kamf-empty{margin:10px 0;font-size:11.8px;color:var(--muted-2);line-height:1.6;}
+.pl-kamf-ul{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;}
+.pl-kamf-ul li{padding:10px 0;border-top:1px solid var(--line-2);}
+.pl-kamf-ul li:first-child{border-top:0;}
+.pl-kamf-rh{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 9px;}
+.pl-kamf-rh b{font-size:12.2px;font-weight:790;color:#8A6524;white-space:nowrap;}
+.pl-kamf-rh span{font-size:12.2px;font-weight:700;color:#3B4C47;min-width:0;}
+.pl-kamf-rh time{margin-left:auto;font-size:10.8px;color:var(--muted-2);white-space:nowrap;}
+.pl-kamf-ul li p{margin:6px 0 0;font-size:12.7px;line-height:1.6;color:#26362F;white-space:pre-line;word-break:break-word;}
+
 /* ---------- 반응형 ---------- */
 @media (max-width:900px){
   .pl-grid,.pl-grid.three,.pl-duo,.ow-grid,.ow-duo{grid-template-columns:1fr;}
