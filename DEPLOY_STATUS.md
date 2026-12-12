@@ -2,7 +2,7 @@
 
 ## 2026-12-12 (5차) — 서울식당 실정보(전북 익산 신동) 반영 · 5개국어 동기화 · 홈 화면에 추가(PWA)
 
-- 커밋: `e8b8da5`(서울식당 실정보·PWA), `fa03e57`(검증용 임시 프레임, 검증 후 삭제)
+- 커밋: `e8b8da5`(서울식당 실정보·PWA), `fa03e57`(검증용 임시 프레임), `40f41a7`(기록·스크린샷, 프레임 삭제), `027dcf8`(디렉토리 지역 라벨 `익산` 번역), `f40c2d0`(자산 네트워크 우선·SW v3)
 - **서울식당 실제 정보로 교체**(2026-12-12 Google Maps·다이닝코드·공공데이터 확인)
   - 주소 `전북특별자치도 익산시 동서로33길 76 (신동 811-1)` · 전화 `0507-1340-2450` · 인허가일 2020-06-24
   - 영업 `월~토 10:30–22:00`, 브레이크 `14:00–17:00`, 라스트오더 `21:20`, **매주 일요일 정기휴무**
@@ -13,10 +13,11 @@
 - **5개국어 동기화**: `data-i18n*` 318키 × EN·VI·JA·ZH 누락 0, `STORES`의 5개 언어 배열 누락 0(검사 스크립트로 확인). 디렉토리 카드 `KR · 익산`, `한식·고기 · 전북 익산 신동`, hero 질문(`익산 신동 삼겹살집, 오늘 몇 시까지 해요?`), meta/og/twitter 설명, `llms.txt`·`README` 동시 갱신
 - **홈 화면에 추가(PWA)**
   - `manifest.webmanifest`: `display: standalone`, `start_url: /`, `theme_color #0E5B52`, 아이콘 `192`·`512`·`maskable 512`, 바로가기 2개(체험존·디렉토리)
-  - `sw.js`: 셸(`/`, `index.html`, `manifest`, `styles.css`, `app.js`, `i18n.js`, 아이콘) 사전 캐시, 내비게이션 네트워크 우선·오프라인 셸 폴백, 자산 캐시 우선 + 백그라운드 갱신(버전 `kamf-v1-20261212`)
+  - `sw.js`: 셸(`/`, `index.html`, `manifest`, `styles.css`, `app.js`, `i18n.js`, 아이콘) 사전 캐시, 내비게이션·자산 모두 **네트워크 우선**·오프라인에서만 캐시 폴백(배포 직후 옛 파일이 보이지 않게). 캐시 버전 `kamf-v3-20261212ad`
   - 아이콘: `assets/icon-192.png`, `assets/icon-512.png`, `assets/icon-maskable-512.png`, `assets/apple-touch-icon.png` (브랜드 4각 별·#0E5B52)
   - `index.html`에 manifest·apple-touch-icon·apple-mobile-web-app 메타, `app.js`에서 `navigator.serviceWorker.register('/sw.js')`
-  - 자산 캐시 버전 `v=20261212ab`
+  - 자산 캐시 버전 `v=20261212ad`
+- **언어 전환 보정**: 디렉토리 카드 지역 라벨을 `data-region="iksan"` + `REGION.iksan`으로 옮겨 EN·VI·JA·ZH에서도 `Iksan·益山`으로 표시(기존에는 한국어 `익산`이 남았음)
 
 ### 이번 배포 검증 (라이브 https://kamf.aidodo.kr/)
 
