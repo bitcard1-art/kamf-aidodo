@@ -788,7 +788,7 @@ body.dw-open{overflow:hidden;}
   section[id]{scroll-margin-top:66px;}
   .dir,.apply,.steps{padding-top:52px;}
   .view-ai{padding-top:0;}
-  .app-switch{margin-left:0;flex:1 1 auto;min-width:0;flex-wrap:nowrap;gap:5px;}
+  .app-switch{margin-left:0;flex:1 1 0;min-width:0;flex-wrap:nowrap;gap:5px;}
   .shop-pill{flex:1 1 0;justify-content:center;min-width:0;overflow:hidden;}
   .shop-pill .sp-name{overflow:hidden;text-overflow:ellipsis;min-width:0;}
   .app-body{height:min(70vh,660px);}
