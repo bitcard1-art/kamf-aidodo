@@ -1,8 +1,8 @@
 # KAMF · 읍·면·동(보라동·신갈동) 자동 전환 + 행정동 필터 + 부드러운 지도 이동 — 완료 보고
 
-- 배포: https://kamf.aidodo.kr/ · `main` 커밋 `4bb9781` + 후속 `r6` (GitHub Pages `built`)
+- 배포: https://kamf.aidodo.kr/ · `main` 커밋 `4bb9781` → `85dfb80`(r6) → r7 (GitHub Pages `built`)
 - 검증: 라이브 Playwright 1440×900 / 390×844 — **콘솔 에러 0건, 가로 넘침 0px**(양쪽)
-- 검증 스크립트: `tools/probe_dong_autoswitch.py`(라이브·로컬), `tools/probe_dong_guard.py`(오인 방지), `tools/dev_detect_check.py`(인식 함수 단위), `tools/dev_lang_check.py`(5개국어)
+- 검증 스크립트: `tools/probe_dong_autoswitch.py`(라이브·로컬), `tools/probe_dong_guard.py`(오인 방지), `tools/dev_detect_check.py`(인식 함수 단위), `tools/dev_lang_check.py`(5개국어), `tools/dev_offline_dong.py`(색인 차단 시 복원력)
 - 원본 리포트: `screenshots/live-report.json`, `screenshots/dong-report.json`
 
 ## 1) 무엇이 안 됐고 어떻게 고쳤나
@@ -35,8 +35,8 @@
   지금 보이는 위치에서 새 지역·동으로 날아가며 확대. 결과가 0건이면 지역 경계로, 지역만 바꾸면 지역 경계로 이동.
 - **지도 인스턴스는 그대로 두고 클러스터 레이어만 교체**합니다. 검증 중 `#dfMap` 의 Leaflet id 가
   검색을 거쳐도 동일(데스크톱 55, 모바일 43) — 지도를 `remove()` 후 재생성하지 않음을 확인했습니다.
-- 실측 애니메이션(라이브, 프레임 샘플): 보라동 **1.17~1.23초** · 신갈동 **1.12~1.13초** · 익산→강남구 **0.99~3.01초**
-  (강남구는 12,305건·66,722곳 클러스터 생성이 겹쳐 프레임이 밀린 경우로, 이동은 끊기지 않고 이어짐)
+- 실측 애니메이션(라이브, 프레임 샘플): 보라동 **1.16~1.67초** · 신갈동 **1.12~1.14초** · 익산→강남구 **1.06~3.25초**
+  (목표 1.2초. 강남구처럼 결과 1만 건 이상·클러스터 6만 곳을 새로 만드는 순간에는 타일·클러스터 생성으로 프레임이 밀려 길어지지만, 이동이 끊기거나 순간이동하지는 않음)
 
 ## 3) 라이브 검증 결과
 
@@ -62,10 +62,15 @@
 | `안동 맛집` | 시·군·구 우선 | 경상북도 안동시(47170) · 3,183곳 |
 | `명동 맛집` | 겹치는 동명 → 전환 없음 | 안동시 유지 · `명동곰탕` 등 검색 |
 
+### 색인을 못 읽는 상황(오프라인·차단)
+
+`data/dong-index.json` 요청을 끊고 3회 검색해 확인 — 요청 **1회**만 발생(반복 없음), 화면은 익산시 그대로 정상 검색,
+콘솔 에러는 네트워크 실패 1건뿐(`tools/dev_offline_dong.py`). 읽지 못하면 기존(시·군·구만 인식) 동작으로 돌아갑니다.
+
 ## 4) 캐시 갱신
 
-- `sw.js` VERSION `kamf-v51-20261212r6` · `SHELL` 에 `/data/dong-index.json` 추가(오프라인에서도 동 인식)
-- `index.html` 에셋 쿼리 `app.js?v=20261212r6`, `iksan.js?v=20261212r6`
+- `sw.js` VERSION `kamf-v52-20261212r7` · `SHELL` 에 `/data/dong-index.json` 추가(오프라인에서도 동 인식)
+- `index.html` 에셋 쿼리 `app.js?v=20261212r7`, `iksan.js?v=20261212r7`
 
 ## 스크린샷 (`screenshots/`)
 
