@@ -4672,9 +4672,11 @@
   async function openLogin() {
     /* 이미 통합 로그인한 사장님·관리자면 설명 모달 없이 KAMF 사장님 관리 화면(?mode=owner)으로 바로 들어간다. */
     let s = aidodoSessionNow();
-    if (!s && window.aidodoAccount && window.aidodoAccount.refresh) {
+    const acc = window.aidodoAccount;
+    /* 위젯이 아직 확인 중일 때만 새로 조회한다(이미 미로그인으로 확인됐으면 기다리지 않고 모달). */
+    if (!s && acc && acc.refresh && acc.status && acc.status() === 'loading') {
       try {
-        const fresh = await window.aidodoAccount.refresh();
+        const fresh = await acc.refresh();
         if (fresh && fresh.authenticated) s = fresh;
       } catch (e) { /* 로그인 확인 실패 → 설명 모달로 */ }
     }
