@@ -2655,7 +2655,7 @@
       toast(L5('한 줄 소감을 적어 주세요. AI는 내용을 지어내지 않습니다.', 'Write one line first — the AI does not invent content.', 'Hãy viết một dòng trước — AI không bịa nội dung.', 'ひとことを先に入力してください。AIは内容を創作しません。', '請先寫一句感想，AI 不會憑空生成內容。'));
       return;
     }
-    if (!plReview.draft) plReview.draft = plComposeDraft(d);
+    plReview.draft = plComposeDraft(d); /* 입력한 소감·별점으로 저장 직전에 다시 맞춘다 */
     plReview.saving = true;
     plReview.save = null;
     plPaintReview();

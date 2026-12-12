@@ -211,6 +211,11 @@ def view(b, w, h, lang, tag, do_save, rep):
         pg.click('[data-rvwdraft]')
         pg.wait_for_timeout(500)
         data['drafted'] = pg.evaluate(CARD_JS)
+        if MODE == 'local' and w == 1440:
+            # 초안을 만든 뒤 소감을 고치면, 저장되는 글이 고친 글과 같아야 한다
+            pg.fill('[data-rvwnote]', rep['note_text2'])
+            pg.wait_for_timeout(300)
+            data['edited'] = pg.evaluate(CARD_JS)
         pg.click('[data-rvwsave]')
         try:
             pg.wait_for_selector('.pl-rvw-status.good', timeout=90000)
@@ -239,7 +244,8 @@ def main():
     httpd = serve() if MODE == 'local' else None
     from playwright.sync_api import sync_playwright
     rep = {'mode': MODE, 'base': BASE, 'shots': [], 'views': {}, 'stub_state': {},
-           'note_text': '숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.'}
+           'note_text': '숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.',
+           'note_text2': '고치기: 김치찌개가 진하고 사장님이 친절했어요. KAMF 자동 검증용 둘째 줄입니다.'}
     with sync_playwright() as p:
         b = p.chromium.launch()
         view(b, 1440, 950, 'ko', 'ko-1440', MODE in ('local', 'live'), rep)
