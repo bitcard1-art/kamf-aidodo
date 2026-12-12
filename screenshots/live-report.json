@@ -1,0 +1,953 @@
+{
+ "base": "https://kamf.aidodo.kr",
+ "detect": [
+  {
+   "q": "보라동 맛집",
+   "d": {
+    "code": "41463",
+    "name": "용인시 기흥구",
+    "sido": "경기도",
+    "token": "보라동",
+    "dongToken": "보라동",
+    "dong": "보라동",
+    "byDong": true,
+    "rest": "맛집"
+   }
+  },
+  {
+   "q": "신갈동 맛집",
+   "d": {
+    "code": "41463",
+    "name": "용인시 기흥구",
+    "sido": "경기도",
+    "token": "신갈동",
+    "dongToken": "신갈동",
+    "dong": "신갈동",
+    "byDong": true,
+    "rest": "맛집"
+   }
+  },
+  {
+   "q": "보라동",
+   "d": {
+    "code": "41463",
+    "name": "용인시 기흥구",
+    "sido": "경기도",
+    "token": "보라동",
+    "dongToken": "보라동",
+    "dong": "보라동",
+    "byDong": true,
+    "rest": ""
+   }
+  },
+  {
+   "q": "역삼동 카페",
+   "d": {
+    "code": "11680",
+    "name": "강남구",
+    "sido": "서울특별시",
+    "token": "역삼동",
+    "dongToken": "역삼동",
+    "dong": "역삼동",
+    "byDong": true,
+    "rest": "카페"
+   }
+  },
+  {
+   "q": "강남구 맛집",
+   "d": {
+    "code": "11680",
+    "name": "강남구",
+    "sido": "서울특별시",
+    "token": "강남구",
+    "rest": "맛집"
+   }
+  },
+  {
+   "q": "강남구 역삼동 카페",
+   "d": {
+    "code": "11680",
+    "name": "강남구",
+    "sido": "서울특별시",
+    "token": "강남구",
+    "rest": "카페",
+    "dong": "역삼동",
+    "dongToken": "역삼동"
+   }
+  },
+  {
+   "q": "서현동 맛집",
+   "d": {
+    "code": "41135",
+    "name": "성남시 분당구",
+    "sido": "경기도",
+    "token": "서현동",
+    "dongToken": "서현동",
+    "dong": "서현동",
+    "byDong": true,
+    "rest": "맛집"
+   }
+  },
+  {
+   "q": "중앙동 맛집",
+   "d": {
+    "code": "",
+    "rest": "중앙동 맛집",
+    "token": "중앙동",
+    "dong": "",
+    "ambiguous": true,
+    "names": [
+     "전남광주통합특별시 여수시",
+     "전남광주통합특별시 순천시",
+     "전남광주통합특별시 나주시",
+     "경기도 성남시 중원구",
+     "경기도 과천시",
+     "경상북도 포항시 북구",
+     "경상남도 창원시 성산구",
+     "경상남도 창원시 진해구",
+     "경상남도 통영시",
+     "강원특별자치도 원주시",
+     "강원특별자치도 속초시"
+    ]
+   }
+  },
+  {
+   "q": "중구 맛집",
+   "d": {
+    "code": "",
+    "rest": "중구 맛집",
+    "token": "중구",
+    "ambiguous": true,
+    "names": [
+     "중구",
+     "중구",
+     "중구",
+     "중구",
+     "중구"
+    ]
+   }
+  },
+  {
+   "q": "서울 맛집",
+   "d": null
+  },
+  {
+   "q": "서울식당",
+   "d": null
+  },
+  {
+   "q": "성남동 맛집",
+   "d": {
+    "code": "",
+    "rest": "성남동 맛집",
+    "token": "성남동",
+    "dong": "",
+    "ambiguous": true,
+    "names": [
+     "대전광역시 동구",
+     "울산광역시 중구",
+     "경기도 성남시 중원구",
+     "경기도 안성시",
+     "충청북도 충주시",
+     "강원특별자치도 강릉시",
+     "강원특별자치도 삼척시"
+    ]
+   }
+  },
+  {
+   "q": "보라동에서 맛집",
+   "d": {
+    "code": "41463",
+    "name": "용인시 기흥구",
+    "sido": "경기도",
+    "token": "보라동에서",
+    "dongToken": "보라동에서",
+    "dong": "보라동",
+    "byDong": true,
+    "rest": "맛집"
+   }
+  },
+  {
+   "q": "보라동맛집",
+   "d": {
+    "code": "41463",
+    "name": "용인시 기흥구",
+    "sido": "경기도",
+    "token": "보라동맛집",
+    "dongToken": "보라동맛집",
+    "dong": "보라동",
+    "byDong": true,
+    "rest": "맛집"
+   }
+  },
+  {
+   "q": "분당 치킨",
+   "d": {
+    "code": "41135",
+    "name": "성남시 분당구",
+    "sido": "경기도",
+    "token": "분당",
+    "rest": "치킨"
+   }
+  },
+  {
+   "q": "제주시 약국",
+   "d": {
+    "code": "50110",
+    "name": "제주시",
+    "sido": "제주특별자치도",
+    "token": "제주시",
+    "rest": "약국"
+   }
+  },
+  {
+   "q": "해운대구 카페",
+   "d": {
+    "code": "26350",
+    "name": "해운대구",
+    "sido": "부산광역시",
+    "token": "해운대구",
+    "rest": "카페"
+   }
+  }
+ ],
+ "results": [
+  {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "dongSel": "",
+   "dongInCount": "전북특별자치도 익산시 매장 13,869곳",
+   "ikCount": "전북특별자치도 익산시 매장 13,869곳",
+   "cards": [
+    "대한서림",
+    "대한체육사",
+    "모성",
+    "무진장갈비촌",
+    "물머리집",
+    "백제가든"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "",
+   "sigunguSel": "52140",
+   "mapElId": 55,
+   "map": {
+    "lat": 35.95911138558121,
+    "lng": 126.96401596069337,
+    "zoom": 12
+   },
+   "overflow": 0,
+   "step": "init-iksan",
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-00-init.png"
+  },
+  {
+   "region": "41463",
+   "regionName": "경기도 용인시 기흥구",
+   "dongSel": "보라동",
+   "dongInCount": "경기도 용인시 기흥구 매장 220곳 · 보라동",
+   "ikCount": "경기도 용인시 기흥구 매장 220곳 · 보라동",
+   "cards": [
+    "다원맛집",
+    "24시누름돌생고기김치찌개",
+    "3.5CM왕소금구이",
+    "60계치킨",
+    "640철판",
+    "7%칠백식당용인기흥"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 동 이름 인식: “보라동” → 경기도 용인시 기흥구 보라동 “맛집” — 경기도 용인시 기흥구 보라동 공공데이터에서 220곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "41463",
+   "mapElId": 55,
+   "map": {
+    "lat": 37.25332934316384,
+    "lng": 127.11245050000002,
+    "zoom": 15
+   },
+   "overflow": 0,
+   "query": "보라동 맛집",
+   "samples": {
+    "n": 105,
+    "movedFrames": 73,
+    "animMs": 1229,
+    "start": {
+     "t": 4672,
+     "lat": 35.959111,
+     "lng": 126.964016,
+     "z": 12
+    },
+    "end": {
+     "t": 6938,
+     "lat": 37.253329,
+     "lng": 127.112451,
+     "z": 15
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-01-boradong.png",
+   "mapShot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-01-boradong-map.png",
+   "aiShot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-01-boradong-ainote.png",
+   "toolsShot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-01-boradong-selector.png"
+  },
+  {
+   "region": "41463",
+   "regionName": "경기도 용인시 기흥구",
+   "dongSel": "신갈동",
+   "dongInCount": "경기도 용인시 기흥구 매장 299곳 · 신갈동",
+   "ikCount": "경기도 용인시 기흥구 매장 299곳 · 신갈동",
+   "cards": [
+    "진영맛집",
+    "1번지",
+    "24시전주명가콩나물국밥",
+    "88제육",
+    "가마치통닭용인",
+    "가온커피"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 동 이름 인식: “신갈동” → 경기도 용인시 기흥구 신갈동 “맛집” — 경기도 용인시 기흥구 신갈동 공공데이터에서 299곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "41463",
+   "mapElId": 55,
+   "map": {
+    "lat": 37.279958945091884,
+    "lng": 127.105266,
+    "zoom": 14
+   },
+   "overflow": 0,
+   "query": "신갈동 맛집",
+   "samples": {
+    "n": 103,
+    "movedFrames": 65,
+    "animMs": 1119,
+    "start": {
+     "t": 8155,
+     "lat": 37.25416,
+     "lng": 127.112226,
+     "z": 14.806898291365119
+    },
+    "end": {
+     "t": 9905,
+     "lat": 37.279959,
+     "lng": 127.105266,
+     "z": 14
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-02-singal.png",
+   "mapShot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-02-singal-map.png"
+  },
+  {
+   "region": "11680",
+   "regionName": "서울특별시 강남구",
+   "dongSel": "",
+   "dongInCount": "서울특별시 강남구 매장 12,305곳",
+   "ikCount": "서울특별시 강남구 매장 12,305곳",
+   "cards": [
+    "강남맛집백년가교동짬뽕",
+    "걸신맛집",
+    "나주곰탕우정집",
+    "다인맛집",
+    "미로정",
+    "베이징덕"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 지역명 인식: “강남구” → 서울특별시 강남구 “맛집” — 서울특별시 강남구 공공데이터에서 12305곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "11680",
+   "mapElId": 55,
+   "map": {
+    "lat": 37.27069973721959,
+    "lng": 127.11529450000002,
+    "zoom": 12
+   },
+   "overflow": 0,
+   "query": "강남구 맛집",
+   "samples": {
+    "n": 20,
+    "movedFrames": 15,
+    "animMs": 3014,
+    "start": {
+     "t": 10988,
+     "lat": 37.279959,
+     "lng": 127.105266,
+     "z": 14
+    },
+    "end": {
+     "t": 14121,
+     "lat": 37.279148,
+     "lng": 127.106145,
+     "z": 13.385921336766032
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-03-gangnam.png"
+  },
+  {
+   "region": "11680",
+   "regionName": "서울특별시 강남구",
+   "dongSel": "역삼동",
+   "dongInCount": "서울특별시 강남구 매장 681곳 · 역삼동",
+   "ikCount": "서울특별시 강남구 매장 681곳 · 역삼동",
+   "cards": [
+    "카페114",
+    "카페2",
+    "카페2.15",
+    "카페24창업센터",
+    "카페749",
+    "카페7그램"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 동 이름 인식: “역삼동” → 서울특별시 강남구 역삼동 “카페” — 서울특별시 강남구 역삼동 공공데이터에서 681곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "11680",
+   "mapElId": 55,
+   "map": {
+    "lat": 37.50021447006292,
+    "lng": 127.03856900000001,
+    "zoom": 14
+   },
+   "overflow": 0,
+   "query": "강남구 역삼동 카페",
+   "samples": {
+    "n": 101,
+    "movedFrames": 68,
+    "animMs": 1150,
+    "start": {
+     "t": 15027,
+     "lat": 37.28378,
+     "lng": 127.111071,
+     "z": 11.759213144703564
+    },
+    "end": {
+     "t": 16721,
+     "lat": 37.500214,
+     "lng": 127.038569,
+     "z": 14
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-04-gangnam-yeoksam.png"
+  },
+  {
+   "region": "11680",
+   "regionName": "서울특별시 강남구",
+   "dongSel": "",
+   "dongInCount": "서울특별시 강남구 매장 12,306곳",
+   "ikCount": "서울특별시 강남구 매장 12,306곳",
+   "cards": [
+    "중앙동물메디컬센터",
+    "강남맛집백년가교동짬뽕",
+    "걸신맛집",
+    "나주곰탕우정집",
+    "다인맛집",
+    "미로정"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 “중앙동 맛집” — 서울특별시 강남구 공공데이터에서 12306곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "11680",
+   "mapElId": 55,
+   "map": {
+    "lat": 37.49733505188778,
+    "lng": 127.06355649999999,
+    "zoom": 12
+   },
+   "overflow": 0,
+   "query": "중앙동 맛집",
+   "samples": {
+    "n": 100,
+    "movedFrames": 63,
+    "animMs": 1182,
+    "start": {
+     "t": 17706,
+     "lat": 37.5002,
+     "lng": 127.038691,
+     "z": 13.94582048871474
+    },
+    "end": {
+     "t": 19504,
+     "lat": 37.497335,
+     "lng": 127.063556,
+     "z": 12
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-05-jungang-ambiguous.png"
+  },
+  {
+   "region": "11680",
+   "regionName": "서울특별시 강남구",
+   "dongSel": "",
+   "dongInCount": "서울특별시 강남구 매장 12,306곳",
+   "ikCount": "서울특별시 강남구 매장 12,306곳",
+   "cards": [
+    "중앙동물메디컬센터",
+    "강남맛집백년가교동짬뽕",
+    "걸신맛집",
+    "나주곰탕우정집",
+    "다인맛집",
+    "미로정"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 “중앙동 맛집” — 서울특별시 강남구 공공데이터에서 12306곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "11680",
+   "mapElId": 55,
+   "map": {
+    "lat": 37.49733505188778,
+    "lng": 127.06355649999999,
+    "zoom": 12
+   },
+   "overflow": 0,
+   "step": "ambiguous-no-switch"
+  },
+  {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "dongSel": "",
+   "dongInCount": "전북특별자치도 익산시 매장 1곳",
+   "ikCount": "전북특별자치도 익산시 매장 1곳",
+   "cards": [
+    "서울식당"
+   ],
+   "pilot": [
+    "서울식당"
+   ],
+   "seoulInPage": true,
+   "seoulInGrid": true,
+   "aiNote": "AI 한 줄 요약 “서울식당” — 실증 매장 1곳: 서울식당 · 한식 · 고기 · “서울식당” · 공공데이터에도 1곳 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "52140",
+   "mapElId": 55,
+   "map": {
+    "lat": 35.9590134,
+    "lng": 126.9641655,
+    "zoom": 15
+   },
+   "overflow": 0,
+   "query": "서울식당",
+   "samples": {
+    "n": 99,
+    "movedFrames": 60,
+    "animMs": 1001,
+    "start": {
+     "t": 22288,
+     "lat": 35.983825,
+     "lng": 127.004201,
+     "z": 11.238420712440625
+    },
+    "end": {
+     "t": 23938,
+     "lat": 35.959013,
+     "lng": 126.964165,
+     "z": 15
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-06-iksan-seouldang.png"
+  },
+  {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "dongSel": "",
+   "dongInCount": "전북특별자치도 익산시 매장 4,504곳",
+   "ikCount": "전북특별자치도 익산시 매장 4,504곳",
+   "cards": [
+    "맛집",
+    "영빈회관",
+    "강정오빠",
+    "골목식당",
+    "기영이숯불두마리치킨익산",
+    "기차역밥집"
+   ],
+   "pilot": [
+    "서울식당"
+   ],
+   "seoulInPage": true,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 “중앙동 맛집” — 실증 매장 1곳: 서울식당 · 한식 · 고기 · “중앙동” · “맛집” · 공공데이터에도 4504곳 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "52140",
+   "mapElId": 55,
+   "map": {
+    "lat": 35.9590134,
+    "lng": 126.9641655,
+    "zoom": 15
+   },
+   "overflow": 0,
+   "query": "중앙동 맛집",
+   "samples": {
+    "n": 98,
+    "movedFrames": 55,
+    "animMs": 1069,
+    "start": {
+     "t": 24871,
+     "lat": 35.959056,
+     "lng": 126.964234,
+     "z": 14.78824870053515
+    },
+    "end": {
+     "t": 26654,
+     "lat": 35.959013,
+     "lng": 126.964165,
+     "z": 15
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-1440-07-iksan-jungang.png"
+  },
+  {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "dongSel": "",
+   "dongInCount": "전북특별자치도 익산시 매장 13,869곳",
+   "ikCount": "전북특별자치도 익산시 매장 13,869곳",
+   "cards": [
+    "대한서림",
+    "대한체육사",
+    "모성",
+    "무진장갈비촌",
+    "물머리집",
+    "백제가든"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "",
+   "sigunguSel": "52140",
+   "mapElId": 43,
+   "map": {
+    "lat": 35.95911138558121,
+    "lng": 126.96418762207033,
+    "zoom": 12
+   },
+   "overflow": 0,
+   "step": "init-iksan",
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-00-init.png"
+  },
+  {
+   "region": "41463",
+   "regionName": "경기도 용인시 기흥구",
+   "dongSel": "보라동",
+   "dongInCount": "경기도 용인시 기흥구 매장 220곳 · 보라동",
+   "ikCount": "경기도 용인시 기흥구 매장 220곳 · 보라동",
+   "cards": [
+    "다원맛집",
+    "24시누름돌생고기김치찌개",
+    "3.5CM왕소금구이",
+    "60계치킨",
+    "640철판",
+    "7%칠백식당용인기흥"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 동 이름 인식: “보라동” → 경기도 용인시 기흥구 보라동 “맛집” — 경기도 용인시 기흥구 보라동 공공데이터에서 220곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "41463",
+   "mapElId": 43,
+   "map": {
+    "lat": 37.25332934316384,
+    "lng": 127.11245050000002,
+    "zoom": 14
+   },
+   "overflow": 0,
+   "query": "보라동 맛집",
+   "samples": {
+    "n": 104,
+    "movedFrames": 70,
+    "animMs": 1170,
+    "start": {
+     "t": 5070,
+     "lat": 35.960928,
+     "lng": 126.964394,
+     "z": 11.50339988653576
+    },
+    "end": {
+     "t": 6799,
+     "lat": 37.253329,
+     "lng": 127.112451,
+     "z": 14
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-01-boradong.png",
+   "mapShot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-01-boradong-map.png",
+   "aiShot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-01-boradong-ainote.png",
+   "toolsShot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-01-boradong-selector.png"
+  },
+  {
+   "region": "41463",
+   "regionName": "경기도 용인시 기흥구",
+   "dongSel": "신갈동",
+   "dongInCount": "경기도 용인시 기흥구 매장 299곳 · 신갈동",
+   "ikCount": "경기도 용인시 기흥구 매장 299곳 · 신갈동",
+   "cards": [
+    "진영맛집",
+    "1번지",
+    "24시전주명가콩나물국밥",
+    "88제육",
+    "가마치통닭용인",
+    "가온커피"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 동 이름 인식: “신갈동” → 경기도 용인시 기흥구 신갈동 “맛집” — 경기도 용인시 기흥구 신갈동 공공데이터에서 299곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "41463",
+   "mapElId": 43,
+   "map": {
+    "lat": 37.279958945091884,
+    "lng": 127.105266,
+    "zoom": 13
+   },
+   "overflow": 0,
+   "query": "신갈동 맛집",
+   "samples": {
+    "n": 103,
+    "movedFrames": 67,
+    "animMs": 1133,
+    "start": {
+     "t": 7932,
+     "lat": 37.254141,
+     "lng": 127.112232,
+     "z": 13.84362755889542
+    },
+    "end": {
+     "t": 9666,
+     "lat": 37.279959,
+     "lng": 127.105266,
+     "z": 13
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-02-singal.png",
+   "mapShot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-02-singal-map.png"
+  },
+  {
+   "region": "11680",
+   "regionName": "서울특별시 강남구",
+   "dongSel": "",
+   "dongInCount": "서울특별시 강남구 매장 12,305곳",
+   "ikCount": "서울특별시 강남구 매장 12,305곳",
+   "cards": [
+    "강남맛집백년가교동짬뽕",
+    "걸신맛집",
+    "나주곰탕우정집",
+    "다인맛집",
+    "미로정",
+    "베이징덕"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 지역명 인식: “강남구” → 서울특별시 강남구 “맛집” — 서울특별시 강남구 공공데이터에서 12305곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "11680",
+   "mapElId": 43,
+   "map": {
+    "lat": 37.49733505188778,
+    "lng": 127.06355649999999,
+    "zoom": 11
+   },
+   "overflow": 0,
+   "query": "강남구 맛집",
+   "samples": {
+    "n": 106,
+    "movedFrames": 59,
+    "animMs": 993,
+    "start": {
+     "t": 10616,
+     "lat": 37.279959,
+     "lng": 127.105266,
+     "z": 13
+    },
+    "end": {
+     "t": 15115,
+     "lat": 37.497335,
+     "lng": 127.063556,
+     "z": 11
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-03-gangnam.png"
+  },
+  {
+   "region": "11680",
+   "regionName": "서울특별시 강남구",
+   "dongSel": "역삼동",
+   "dongInCount": "서울특별시 강남구 매장 681곳 · 역삼동",
+   "ikCount": "서울특별시 강남구 매장 681곳 · 역삼동",
+   "cards": [
+    "카페114",
+    "카페2",
+    "카페2.15",
+    "카페24창업센터",
+    "카페749",
+    "카페7그램"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 동 이름 인식: “역삼동” → 서울특별시 강남구 역삼동 “카페” — 서울특별시 강남구 역삼동 공공데이터에서 681곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "11680",
+   "mapElId": 43,
+   "map": {
+    "lat": 37.50021447006292,
+    "lng": 127.03856900000001,
+    "zoom": 13
+   },
+   "overflow": 0,
+   "query": "강남구 역삼동 카페",
+   "samples": {
+    "n": 101,
+    "movedFrames": 67,
+    "animMs": 1134,
+    "start": {
+     "t": 15932,
+     "lat": 37.497872,
+     "lng": 127.058893,
+     "z": 11.133005451930849
+    },
+    "end": {
+     "t": 17632,
+     "lat": 37.500214,
+     "lng": 127.038569,
+     "z": 13
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-04-gangnam-yeoksam.png"
+  },
+  {
+   "region": "11680",
+   "regionName": "서울특별시 강남구",
+   "dongSel": "",
+   "dongInCount": "서울특별시 강남구 매장 12,306곳",
+   "ikCount": "서울특별시 강남구 매장 12,306곳",
+   "cards": [
+    "중앙동물메디컬센터",
+    "강남맛집백년가교동짬뽕",
+    "걸신맛집",
+    "나주곰탕우정집",
+    "다인맛집",
+    "미로정"
+   ],
+   "pilot": [],
+   "seoulInPage": false,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 “중앙동 맛집” — 서울특별시 강남구 공공데이터에서 12306곳이 맞습니다. 아래 「공공데이터 매장」 카드와 지도 핀에서 확인하세요. 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "11680",
+   "mapElId": 43,
+   "map": {
+    "lat": 37.49733505188778,
+    "lng": 127.06355649999999,
+    "zoom": 11
+   },
+   "overflow": 0,
+   "query": "중앙동 맛집",
+   "samples": {
+    "n": 102,
+    "movedFrames": 65,
+    "animMs": 1184,
+    "start": {
+     "t": 18484,
+     "lat": 37.500199,
+     "lng": 127.038704,
+     "z": 12.941258646949219
+    },
+    "end": {
+     "t": 20282,
+     "lat": 37.497335,
+     "lng": 127.063556,
+     "z": 11
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-05-jungang-ambiguous.png"
+  },
+  {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "dongSel": "",
+   "dongInCount": "전북특별자치도 익산시 매장 1곳",
+   "ikCount": "전북특별자치도 익산시 매장 1곳",
+   "cards": [
+    "서울식당"
+   ],
+   "pilot": [
+    "서울식당"
+   ],
+   "seoulInPage": true,
+   "seoulInGrid": true,
+   "aiNote": "AI 한 줄 요약 “서울식당” — 실증 매장 1곳: 서울식당 · 한식 · 고기 · “서울식당” · 공공데이터에도 1곳 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "52140",
+   "mapElId": 43,
+   "map": {
+    "lat": 35.96248082555285,
+    "lng": 126.96414470672609,
+    "zoom": 15
+   },
+   "overflow": 0,
+   "query": "서울식당",
+   "samples": {
+    "n": 98,
+    "movedFrames": 75,
+    "animMs": 1250,
+    "start": {
+     "t": 23081,
+     "lat": 35.984371,
+     "lng": 127.005083,
+     "z": 11.177177661725947
+    },
+    "end": {
+     "t": 24715,
+     "lat": 35.962481,
+     "lng": 126.964145,
+     "z": 15
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-06-iksan-seouldang.png"
+  },
+  {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "dongSel": "",
+   "dongInCount": "전북특별자치도 익산시 매장 4,504곳",
+   "ikCount": "전북특별자치도 익산시 매장 4,504곳",
+   "cards": [
+    "맛집",
+    "영빈회관",
+    "강정오빠",
+    "골목식당",
+    "기영이숯불두마리치킨익산",
+    "기차역밥집"
+   ],
+   "pilot": [
+    "서울식당"
+   ],
+   "seoulInPage": true,
+   "seoulInGrid": false,
+   "aiNote": "AI 한 줄 요약 “중앙동 맛집” — 실증 매장 1곳: 서울식당 · 한식 · 고기 · “중앙동” · “맛집” · 공공데이터에도 4504곳 입력한 문장은 외부 AI로 보내지 않고, 이 화면에서 매장 정보(업종·이름·주소·영업 상태)로 바로 대조합니다.",
+   "sigunguSel": "52140",
+   "mapElId": 43,
+   "map": {
+    "lat": 35.96248082555285,
+    "lng": 126.96414470672609,
+    "zoom": 15
+   },
+   "overflow": 0,
+   "query": "중앙동 맛집",
+   "samples": {
+    "n": 101,
+    "movedFrames": 77,
+    "animMs": 1317,
+    "start": {
+     "t": 25515,
+     "lat": 35.962501,
+     "lng": 126.964195,
+     "z": 14.79743331841166
+    },
+    "end": {
+     "t": 27231,
+     "lat": 35.962481,
+     "lng": 126.964145,
+     "z": 15
+    }
+   },
+   "shot": "/workspace/work/kamf-aidodo/tools/../screenshots/live-390-07-iksan-jungang.png"
+  }
+ ],
+ "console_errors": []
+}
