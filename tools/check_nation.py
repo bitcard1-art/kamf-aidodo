@@ -15,7 +15,8 @@ import functools, http.server, json, os, socketserver, sys, threading, time, url
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 SHOTS = os.path.join(REPO, 'screenshots')
 PORT = 8799
-BASE = 'http://127.0.0.1:%d' % PORT
+LIVE = os.environ.get('BASE_LIVE', '')
+BASE = LIVE or ('http://127.0.0.1:%d' % PORT)
 
 OVERFLOW_JS = r"""
 () => {
@@ -207,7 +208,7 @@ def main():
     queries = ['카페', '치킨', '미용실', '약국', '서울식당', '파스타', '혼자 조용히 커피 마실 곳']
     chips = [('solo', '혼자'), ('couple', '둘이'), ('friends', '친구'), ('family', '가족'),
              ('group', '단체'), ('foreign', '외국인'), ('pet', '반려동물'), ('custom', '직접 입력')]
-    httpd = serve()
+    httpd = None if LIVE else serve()
     out = {}
     try:
         out['text_scan'] = text_scan()
@@ -217,7 +218,8 @@ def main():
         if only != '1440':
             out['390'] = run(390, 844, '390', 200, regions[:3], queries[:4], chips[:4])
     finally:
-        httpd.shutdown()
+        if httpd:
+            httpd.shutdown()
     with open(os.path.join(REPO, 'tools', 'nation_check.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
     print(json.dumps(out, ensure_ascii=False, indent=1)[:60000])
