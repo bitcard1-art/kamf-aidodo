@@ -30,6 +30,7 @@
   var q = [];
   if (p.get('lang')) q.push('lang=' + p.get('lang'));
   if (p.get('mode')) q.push('mode=' + p.get('mode'));
+  if (p.get('cb')) q.push('cb=' + p.get('cb'));
   var url = '/' + (q.length ? '?' + q.join('&') : '') + (p.get('hash') ? '#' + p.get('hash') : '');
   f.addEventListener('load', function () {
     var y = parseInt(p.get('y') || '0', 10);
