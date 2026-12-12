@@ -52,6 +52,58 @@
       'NAVERプレイスやGoogleマップのように<b>すでに整った店舗DB</b>に、オーナーが<b>ワンタップで同意</b>するだけで、ChatGPT・Claude・Pickleなどの外部AIが直接訪ねてきて<b>メニュー・駐車場・予約</b>を尋ね、オーナーは同じAIを<b>社内業務のアシスタント</b>として販促物・税金・精算の整理まで使えます。',
       '店家早已存在於 Naver Place、Google 地圖這類<b>公開的店家資料庫</b>中。老闆只要<b>一鍵同意</b>，ChatGPT、Claude、Pickle 等外部 AI 就會直接上門詢問<b>菜單、停車、訂位</b>，而老闆可以用同一個 AI 當<b>內部工作助理</b>，處理宣傳物、稅務與結算。'
     ],
+    dtEyebrow: ['Nationwide small-business DB · being built', 'CSDL hộ kinh doanh toàn quốc · đang xây dựng', '全国小規模事業者DB · 順次構築中', '全國小微商家資料庫 · 逐步建置中'],
+    dtH2: [
+      'Not only restaurants, cafés and spas. 2.75M+ small businesses across all 247 categories.',
+      'Không chỉ quán ăn, cà phê, spa. Hơn 2,75 triệu hộ kinh doanh, đủ 247 ngành.',
+      '飲食店・カフェ・スパだけではありません。全国275万+の小規模事業者、247業種すべて。',
+      '不只餐廳、咖啡店、SPA。全國275萬+小微商家、247個業別全部。'
+    ],
+    dtLead: [
+      'KAMF does not cover only restaurants, cafés, lodging and beauty. Hardware stores, repair, installation, retail, laundries and everyday services — all 247 categories in the KOSME commercial-district dataset can connect to an AI manager. The reference scale is 2,753,776 storefronts open nationwide, and the 17 provinces are being loaded one by one. It is not complete, so we do not write that it is.',
+      'KAMF không chỉ dành cho quán ăn, cà phê, lưu trú và làm đẹp. Cửa hàng kim khí, sửa chữa, lắp đặt, bán lẻ, giặt là và dịch vụ đời sống — toàn bộ 247 ngành trong dữ liệu khu thương mại của KOSME đều gắn được trợ lý AI. Quy mô tham chiếu là 2.753.776 cửa hàng đang hoạt động toàn quốc, 17 tỉnh thành đang được nạp lần lượt. Chưa hoàn tất nên chúng tôi không ghi là đã hoàn tất.',
+      'KAMFは飲食・カフェ・宿泊・美容だけを扱いません。金物店・修理・設備・小売・クリーニング・生活サービスまで、小商工人市場振興公団の商街(商圏)情報にある247業種すべてをAIマネージャーにつなぎます。基準規模は全国の営業中店舗2,753,776件、全国17市・道を順次取り込み中です。まだ完成ではないので、完成とは書きません。',
+      'KAMF不只處理餐廳、咖啡店、住宿與美容。五金行、修理、設備、零售、洗衣與生活服務，小商工人市場振興公團商圈資料中的247個業別全部都能接上 AI 管理者。基準規模為全國營業中店家2,753,776家，正依序載入全國17個市·道。尚未建置完成，因此不寫成已完成。'
+    ],
+    dt1n: ['2,753,776', '2.753.776', '2,753,776', '2,753,776'],
+    dt1t: ['Storefronts open nationwide', 'Cửa hàng đang hoạt động toàn quốc', '全国の営業中店舗', '全國營業中店家'],
+    dt1p: [
+      'KOSME commercial-district data as of 2026-09-30, split into 10 top, 75 mid and 247 sub-categories.',
+      'Dữ liệu khu thương mại KOSME đến 2026-09-30, chia 10 nhóm lớn, 75 nhóm vừa, 247 nhóm nhỏ.',
+      '小商工人市場振興公団の商街(商圏)情報（2026-09-30基準）。大分類10・中分類75・小分類247に分かれます。',
+      '小商工人市場振興公團商圈資料（2026-09-30 基準），分為大類10、中類75、小類247。'
+    ],
+    dt2n: ['247 categories', '247 ngành', '247業種', '247個業別'],
+    dt2t: ['Every category, not only food and retail', 'Mọi ngành, không chỉ ăn uống và bán lẻ', '飲食・小売だけでなく全業種', '不只餐飲與零售，而是全業別'],
+    dt2p: [
+      'Food 29.6% · retail 23.6% · repair and personal services 12.0% · science and technology 10.7%, and more. Hardware, repair, installation, laundry, real estate and everyday services get the same AI manager.',
+      'Ăn uống 29,6% · bán lẻ 23,6% · sửa chữa và dịch vụ cá nhân 12,0% · khoa học kỹ thuật 10,7%... Kim khí, sửa chữa, lắp đặt, giặt là, bất động sản đều có cùng trợ lý AI.',
+      '飲食29.6%・小売23.6%・修理／個人サービス12.0%・科学技術10.7%など。金物店・修理・設備・クリーニング・不動産・生活サービスにも同じAIマネージャーが付きます。',
+      '餐飲29.6% · 零售23.6% · 修理與個人服務12.0% · 科學技術10.7% 等。五金、修理、設備、洗衣、不動產與生活服務都接上同一個 AI 管理者。'
+    ],
+    dt3n: ['17 provinces', '17 tỉnh thành', '17市・道', '17個市·道'],
+    dt3t: ['Loaded province by province', 'Nạp dần theo từng tỉnh', '市・道単位で順次取り込み', '依市·道逐步載入'],
+    dt3p: [
+      'Since December 2026 one province is loaded and normalised each day. The stores on this screen are pilot stores; the nationwide database is still being built.',
+      'Từ tháng 12/2026, mỗi ngày nạp và làm sạch một tỉnh. Các cửa hàng trên màn hình này là cửa hàng thí điểm; CSDL toàn quốc vẫn đang xây dựng.',
+      '2026年12月から毎日1つの市・道を取り込み・整備します。この画面の店舗はパイロット店舗で、全国DBは構築中です。',
+      '2026年12月起每天載入並整理一個市·道。本畫面中的店家為試點店家，全國資料庫仍在建置中。'
+    ],
+    dt4n: ['1,511 + 1,007', '1.511 + 1.007', '1,511 + 1,007', '1,511 + 1,007'],
+    dt4t: ['Century shops · Century small manufacturers', 'Quán trăm năm · Hộ sản xuất nhỏ trăm năm', '百年店・百年小商工人', '百年店家 · 百年小商工人'],
+    dt4p: [
+      'The 1,511 Baeknyeon Gage (century shops) and 1,007 Baeknyeon Sogongin are loaded with their own quality tag, so long-running businesses reach AI first.',
+      '1.511 quán trăm năm và 1.007 hộ sản xuất nhỏ trăm năm được nạp kèm thẻ chất lượng riêng, để cơ sở lâu năm đến với AI trước.',
+      '全国の百年店1,511件と百年小商工人1,007件は別の品質タグとして一緒に取り込みます。長く続く店の情報が先にAIに届きます。',
+      '全國百年店家1,511家與百年小商工人1,007家以獨立品質標籤一併載入，讓長年經營的店更快被 AI 看見。'
+    ],
+    dtNote: [
+      'Figures follow the public dataset. KAMF connects stores in the order owner consent is confirmed, and AI does not read anything not consented. Personal contact details are not published.',
+      'Số liệu theo dữ liệu công khai. KAMF kết nối theo thứ tự khi chủ cửa hàng xác nhận đồng ý, AI không đọc mục chưa đồng ý. Không công bố liên hệ cá nhân.',
+      '数値は公共データポータルの原本基準です。KAMFはオーナーの同意が確認できた店舗から順に接続し、同意していない項目はAIが読みません。個人の連絡先は公開しません。',
+      '數值以公共資料入口原始資料為準。KAMF 依店家同意確認的順序連接，未同意的項目 AI 不讀取。不公開個人聯絡方式。'
+    ],
+
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],
     ctaApply: ['Request a pilot', 'Đăng ký dùng thử', 'パイロットを申し込む', '申請導入'],
     ctaPanc: ['Owner-direct · B2B (PANC)', 'Liên hệ chủ quán · B2B (PANC)', 'オーナー直通 · B2B提携（PANC）', '老闆直通 · B2B 合作（PANC）'],
