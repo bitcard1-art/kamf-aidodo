@@ -4328,6 +4328,12 @@
     const ik = (window.KAMF_IKSAN && window.KAMF_IKSAN.ready())
       ? window.KAMF_IKSAN.ownerStats(PLACE_DATA.seoul.lat, PLACE_DATA.seoul.lng, '한식')
       : null;
+    if (!ik && window.KAMF_IKSAN && !window.__ikReviewsLoading) {
+      window.__ikReviewsLoading = true;
+      window.KAMF_IKSAN.load('iksan').then(function () {
+        if (window.KAMF_IKSAN.ready() && mode === 'owner' && activeView === 'reviews') renderOwnerReviews();
+      });
+    }
     host.innerHTML = '' +
       '<div class="ow-head">' +
         '<p class="eyebrow">' + L5('평점 · 리뷰 분석', 'Ratings and review analysis', 'Điểm và phân tích đánh giá', '評価・口コミ分析', '評分 · 評論分析') + '</p>' +

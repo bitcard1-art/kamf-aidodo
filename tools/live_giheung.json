@@ -1,0 +1,119 @@
+{
+ "base": "https://kamf.aidodo.kr",
+ "shots": [
+  "330-live-1440-region-iksan-ko.png",
+  "331-live-1440-region-giheung-ko.png",
+  "332-live-1440-giheung-search-ko.png",
+  "333-live-1440-giheung-aiscan-ko.png",
+  "334-live-390-region-giheung-ko.png",
+  "335-live-1440-owner-market-ko.png",
+  "336-live-390-owner-market-ko.png",
+  "337-live-1440-owner-market-en.png"
+ ],
+ "views": {
+  "1440": {
+   "version": [
+    "https://kamf.aidodo.kr/assets/iksan.js?v=20261212bd"
+   ],
+   "buttons": [
+    "익산시 13,869곳:true",
+    "용인시 기흥구 18,498곳:false"
+   ],
+   "iksan_count": 13869,
+   "iksan_total": "익산시 공공데이터 매장 13,869곳 · 실시간 지도 탑재",
+   "dbsum": "익산시 13,869곳 · 용인시 기흥구 18,498곳 실시간 지도 탑재",
+   "giheung": {
+    "n": 18498,
+    "title": "용인시 기흥구 매장",
+    "total": "용인시 기흥구 공공데이터 매장 18,498곳 · 실시간 지도 탑재",
+    "cards": 20,
+    "clusters": 17,
+    "pins": 0
+   },
+   "search": {
+    "count": "용인시 기흥구 매장 984곳",
+    "cards": 20,
+    "pins": 300,
+    "more": true
+   },
+   "scan": "이 지도 안 공공데이터 매장 18,498곳 · 용인시 기흥구 |  | 음식 3,908 · 과학·기술 3,878 · 소매 3,551 · 교육 2,066 |  | 동네: 구갈동 3,225 · 중동 3,153 · 영덕동 2,047 |  | 공공데이터 기준입니다. 영업시간·메뉴는 사장님 연동 전이라 표시하지 않습니다.",
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "errs": []
+  },
+  "390": {
+   "buttons": [
+    "익산시 13,869곳 w=144",
+    "용인시 기흥구 18,498곳 w=181"
+   ],
+   "giheung": {
+    "n": 18498,
+    "cards": 20,
+    "title": "용인시 기흥구 매장"
+   },
+   "search": {
+    "count": "용인시 기흥구 매장 488곳",
+    "cards": 20
+   },
+   "overflow": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "offenders": []
+   },
+   "errs": []
+  },
+  "owner1440": {
+   "market": {
+    "title": "내 주변 상권 · 옆집 분석",
+    "lines": [
+     "반경 500m 한식 70곳 전체 497곳 중",
+     "반경 1km 한식 274곳 전체 2,221곳 중"
+    ],
+    "rows2": [
+     "같은 업종 500m 70곳 AI 연동 0 미연동 70",
+     "전체 500m 497곳 AI 연동 1(내 가게) 미연동 496"
+    ],
+    "nei": 10,
+    "row1": "호림돈오리 신동 \t45m\t백반/한정식\t미연동",
+    "order": [
+     "내 주변 상권 · 옆집 분석",
+     "지금 매장 상태"
+    ]
+   },
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   },
+   "errs": []
+  },
+  "owner390": {
+   "overflow": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "offenders": []
+   },
+   "errs": [],
+   "nei": 10
+  },
+  "owner_en": {
+   "title": "My market and the shop next door",
+   "lines": [
+    "500 m Korean 70 of 497 shops",
+    "1 km Korean 274 of 2,221 shops"
+   ],
+   "rows2": [
+    "Same category, 500 m: 70 AI-linked 0 not linked 70",
+    "All shops, 500 m: 497 AI-linked 1 (my shop) not linked 496"
+   ],
+   "errs": []
+  }
+ }
+}
