@@ -801,6 +801,9 @@
     err429: ['요청이 잠시 몰렸습니다. 1분 뒤 다시 시도해 주세요.', 'Too many requests. Try again in a minute.', 'Quá nhiều yêu cầu. Thử lại sau một phút.', 'リクエストが集中しています。1分後に再度お試しください。', '請求過多，請於一分鐘後再試。'],
     errNet: ['서버 응답이 없습니다. 잠시 후 다시 시도해 주세요.', 'No response from the server. Try again shortly.', 'Máy chủ không phản hồi. Thử lại sau.', 'サーバーから応答がありません。しばらくして再度お試しください。', '伺服器無回應，請稍後再試。'],
     errOther: ['값을 읽지 못했습니다. 아래 링크에서 직접 확인하실 수 있습니다.', 'Could not read the values. You can check them on the links below.', 'Không đọc được giá trị. Bạn có thể xem qua liên kết bên dưới.', '値を読み取れませんでした。下のリンクでご確認ください。', '未能讀取值，可透過下方連結確認。'],
+    noRatingYet: ['평점 없음 · 바로가기', 'No rating yet · open page', 'Chưa có điểm · mở trang', '評価なし · ページを開く', '尚無評分 · 前往頁面'],
+    reasonNoRating: ['매장은 확인했지만 평점·리뷰가 아직 없습니다.', 'The place is confirmed but has no rating or reviews yet.', 'Đã xác nhận quán nhưng chưa có điểm hay đánh giá.', '店舗は確認できましたが、評価・口コミはまだありません。', '已確認店家，但尚無評分或評論。'],
+    reasonUpstream: ['플랫폼 응답이 지연되었습니다. 링크에서 확인하세요.', 'The platform responded slowly. Check the link.', 'Nền tảng phản hồi chậm. Xem liên kết.', 'プラットフォームの応答が遅れています。リンクでご確認ください。', '平台回應延遲，請透過連結確認。'],
     reasonNoMatch: ['이 상호·주소로 등록된 매장을 찾지 못했습니다.', 'No place registered under this name and address.', 'Không tìm thấy quán với tên và địa chỉ này.', 'この店名・住所で登録された店舗が見つかりませんでした。', '找不到以此店名與地址登錄的店家。'],
     reasonGoogleKey: ['구글 지도는 서버에서 평점을 읽지 못합니다. 지도에서 직접 확인하세요.', 'Google Maps ratings are not readable server-side. Check them on the map.', 'Máy chủ không đọc được điểm trên Google Maps. Hãy xem trên bản đồ.', 'Googleマップの評価はサーバーから読めません。地図でご確認ください。', '伺服器無法讀取 Google 地圖評分，請在地圖確認。'],
     reasonOther: ['값을 읽지 못했습니다. 링크에서 직접 확인하세요.', 'Could not read a value. Check the linked page.', 'Không đọc được giá trị. Xem trên trang liên kết.', '値を読み取れませんでした。リンク先でご確認ください。', '無法讀取值，請在連結頁面確認。']
@@ -811,6 +814,8 @@
     var r = p && p.reason;
     if (r === 'no_match') return RL('reasonNoMatch');
     if (r === 'google_api_key_missing') return RL('reasonGoogleKey');
+    if (r === 'no_rating_on_place') return RL('reasonNoRating');
+    if (r === 'upstream_error' || r === 'timeout') return RL('reasonUpstream');
     return RL('reasonOther');
   }
   function countLine(p) {
@@ -851,7 +856,7 @@
         '<p class="ik-rate-n">' + esc(RL('errOther')) + '</p></article>';
     }
     if (p.status !== 'ok') {
-      var head = (p.status === 'link_only') ? RL('unverified') : RL('notListed');
+      var head = (p.reason === 'no_rating_on_place') ? RL('noRatingYet') : (p.status === 'link_only') ? RL('unverified') : RL('notListed');
       return '<article class="' + cls + '"><p class="ik-rate-h">' + label + '</p>' +
         '<a class="ik-rate-v await" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(head) + '</a>' +
         '<p class="ik-rate-n">' + esc(reasonText(p)) + '</p></article>';
@@ -885,6 +890,7 @@
         if (x.reviewCount != null) return nm + ' ' + RL('reviews').trim() + ' ' + nfmt(x.reviewCount);
         return nm + ' ' + RL('found');
       }
+      if (x.reason === 'no_rating_on_place') return nm + ' ' + TT(['평점 없음', 'no rating', 'chưa có điểm', '評価なし', '尚無評分']);
       return nm + ' ' + (x.status === 'link_only' ? TT(['미확인(링크)', 'unverified (link)', 'chưa xác nhận (link)', '未確認（リンク）', '未確認（連結）']) : TT(['미등록', 'not listed', 'chưa đăng ký', '未登録', '未登錄']));
     }
     return [part('google'), part('naver'), part('kakao')].join(' · ');
