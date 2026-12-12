@@ -1,0 +1,87 @@
+{
+ "ok": true,
+ "version": "1.0.0",
+ "query": {
+  "name": "야콘본가",
+  "address": "전북특별자치도 익산시 무왕로12길 24",
+  "dong": "신동",
+  "lat": 35.959118,
+  "lng": 126.964671
+ },
+ "fetchedAt": "2026-12-12T12:41:21.775Z",
+ "elapsedMs": 1038,
+ "cached": false,
+ "platforms": {
+  "google": {
+   "platform": "google",
+   "status": "link_only",
+   "reason": "no_rating_on_place",
+   "placeId": "ChIJoRdTilcVcDUR5b6qOtLtCqk",
+   "name": "24",
+   "category": null,
+   "address": "전북특별자치도 익산시 무왕로12길 24",
+   "url": "https://maps.google.com/?cid=12180809629360111333&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "rating": null,
+   "ratingScale": null,
+   "reviewCount": null,
+   "keywords": [],
+   "source": "google_places_api",
+   "match": {
+    "confidence": "low",
+    "score": 55,
+    "evidence": [
+     "도로명 일치(무왕로12길)",
+     "건물번호 일치(24)",
+     "좌표 근접(3m)"
+    ]
+   },
+   "checkedAt": "2026-12-12T12:41:20.963Z"
+  },
+  "naver": {
+   "platform": "naver",
+   "status": "unavailable",
+   "reason": "no_match",
+   "url": "https://map.naver.com/p/search/%EC%95%BC%EC%BD%98%EB%B3%B8%EA%B0%80%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EB%AC%B4%EC%99%95%EB%A1%9C12%EA%B8%B8%2024",
+   "searchUrl": "https://m.map.naver.com/search?query=%EC%95%BC%EC%BD%98%EB%B3%B8%EA%B0%80%20%EC%8B%A0%EB%8F%99",
+   "rating": null,
+   "reviewCount": null,
+   "keywords": [],
+   "source": "naver_mobile_search",
+   "note": "네이버 플레이스에서 이 상호·주소의 매장을 찾지 못했습니다. 등록명이 다를 수 있어 링크로 확인해 주세요.",
+   "checkedAt": "2026-12-12T12:41:21.656Z"
+  },
+  "kakao": {
+   "platform": "kakao",
+   "status": "unavailable",
+   "reason": "no_match",
+   "url": "https://map.kakao.com/?q=%EC%95%BC%EC%BD%98%EB%B3%B8%EA%B0%80%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EB%AC%B4%EC%99%95%EB%A1%9C12%EA%B8%B8%2024",
+   "searchUrl": "https://search.daum.net/search?w=tot&q=%EC%95%BC%EC%BD%98%EB%B3%B8%EA%B0%80%20%EC%8B%A0%EB%8F%99",
+   "rating": null,
+   "reviewCount": null,
+   "keywords": [],
+   "source": "daum_search_place_card",
+   "note": "카카오맵에서 이 상호·주소의 매장을 찾지 못했습니다.",
+   "checkedAt": "2026-12-12T12:41:21.774Z"
+  }
+ },
+ "kamf_summary": "구글 미확인(링크만) · 네이버 미등록·미확인 · 카카오 미등록·미확인",
+ "summary": {
+  "google": "구글 미확인(링크만)",
+  "naver": "네이버 미등록·미확인",
+  "kakao": "카카오 미등록·미확인"
+ },
+ "links": {
+  "google": "https://maps.google.com/?cid=12180809629360111333&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "naver": "https://map.naver.com/p/search/%EC%95%BC%EC%BD%98%EB%B3%B8%EA%B0%80%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EB%AC%B4%EC%99%95%EB%A1%9C12%EA%B8%B8%2024",
+  "kakao": "https://map.kakao.com/?q=%EC%95%BC%EC%BD%98%EB%B3%B8%EA%B0%80%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EB%AC%B4%EC%99%95%EB%A1%9C12%EA%B8%B8%2024"
+ },
+ "sources": [
+  "google_places_api",
+  "naver_mobile_search",
+  "daum_search_place_card"
+ ],
+ "notes": [
+  "평점·리뷰 수·키워드는 조회 시점에 공개 페이지에서 확인된 값입니다. 확인하지 못한 값은 null 로 두고, 상태(status)로 구분합니다.",
+  "status: ok(값 확인) · link_only(매장은 찾았지만 평점을 읽지 못함, 링크 제공) · unavailable(그 플랫폼에서 찾지 못함)."
+ ]
+}

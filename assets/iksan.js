@@ -1051,7 +1051,8 @@
     out.nearest = near500same.slice(0, 10).map(function (n) {
       return {
         id: n.it.id, name: n.it.name, dist: Math.round(n.d), catS: n.it.catS, catM: n.it.catM,
-        dong: n.it.dong, addr: n.it.addr, ai: !!n.it.ai, floor: n.it.floor || ''
+        dong: n.it.dong, addr: n.it.addr, ai: !!n.it.ai, floor: n.it.floor || '',
+        lat: n.it.lat, lng: n.it.lng
       };
     });
     var near = items.filter(function (it) { return dist(lat, lng, it.lat, it.lng) <= 400; });
@@ -1153,6 +1154,16 @@
     openDetail: openDetail,
     ratingBlock: ratingBlock,
     mountLive: mountRate,
+    /* 사장님 화면 등 다른 곳에서 같은 6시간 캐시로 실시간 조회를 재사용할 때 */
+    rateCache: function (o) {
+      if (!o || !o.name) return null;
+      var e = rateCacheGet(rateKey(o));
+      return e ? { at: e.at, data: e.data } : null;
+    },
+    rateGet: function (o, force) {
+      if (!o || !o.name) return Promise.reject(new Error('no_name'));
+      return fetchRate(o, !!force);
+    },
     refreshLang: refreshLang,
     ownerStats: ownerStats,
     linkInfo: function (regionKey) { return (LINKED[regionKey || state.active] || []).length; },

@@ -1,0 +1,186 @@
+{
+ "ok": true,
+ "version": "1.0.0",
+ "query": {
+  "name": "호림돈오리",
+  "address": "전북특별자치도 익산시 인북로64길 20-1",
+  "dong": "신동",
+  "lat": 35.959109,
+  "lng": 126.963674
+ },
+ "fetchedAt": "2026-12-12T12:39:51.542Z",
+ "elapsedMs": 1684,
+ "cached": true,
+ "platforms": {
+  "google": {
+   "platform": "google",
+   "status": "ok",
+   "reason": null,
+   "placeId": "ChIJLWqo61cVcDURuIgpKhTDNpY",
+   "name": "호림돈오리",
+   "category": "음식점",
+   "address": "대한민국 익산시",
+   "url": "https://maps.google.com/?cid=10824053245805693112&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "rating": 4.2,
+   "ratingScale": 5,
+   "reviewCount": 10,
+   "keywords": [],
+   "source": "google_places_api",
+   "match": {
+    "confidence": "high",
+    "score": 60,
+    "evidence": [
+     "상호명 일치",
+     "좌표 근접(4m)"
+    ]
+   },
+   "checkedAt": "2026-12-12T12:39:50.171Z"
+  },
+  "naver": {
+   "platform": "naver",
+   "status": "ok",
+   "reason": null,
+   "placeId": "1621879801",
+   "name": "호림돈오리",
+   "category": "오리요리",
+   "address": "전북 익산시 인북로64길 20-1",
+   "lotAddress": "전북 익산시 신동 810-2",
+   "url": "https://m.place.naver.com/restaurant/1621879801/home",
+   "searchUrl": "https://m.map.naver.com/search?query=%ED%98%B8%EB%A6%BC%EB%8F%88%EC%98%A4%EB%A6%AC%20%EC%8B%A0%EB%8F%99",
+   "rating": null,
+   "ratingScale": null,
+   "reviewCount": 78,
+   "reviewCounts": {
+    "visitor": 73,
+    "blog": 5,
+    "rating": 50,
+    "image": 2,
+    "authors": 9,
+    "total": 78
+   },
+   "keywords": [
+    {
+     "label": "음식이 맛있어요",
+     "count": 40,
+     "code": "food_good"
+    },
+    {
+     "label": "친절해요",
+     "count": 8,
+     "code": "kind"
+    },
+    {
+     "label": "재료가 신선해요",
+     "count": 6,
+     "code": "fresh"
+    },
+    {
+     "label": "양이 많아요",
+     "count": 6,
+     "code": "large"
+    },
+    {
+     "label": "가성비가 좋아요",
+     "count": 6,
+     "code": "price_cheap"
+    },
+    {
+     "label": "고기 질이 좋아요",
+     "count": 4,
+     "code": "meat_good"
+    },
+    {
+     "label": "매장이 넓어요",
+     "count": 4,
+     "code": "spacious"
+    },
+    {
+     "label": "특별한 메뉴가 있어요",
+     "count": 4,
+     "code": "special_menu"
+    },
+    {
+     "label": "단체모임 하기 좋아요",
+     "count": 3,
+     "code": "together"
+    },
+    {
+     "label": "혼밥하기 좋아요",
+     "count": 2,
+     "code": "eat_alone"
+    }
+   ],
+   "themes": [
+    {
+     "label": "맛",
+     "count": 9
+    },
+    {
+     "label": "만족도",
+     "count": 8
+    }
+   ],
+   "menus": [
+    {
+     "label": "고기",
+     "count": 1
+    },
+    {
+     "label": "오리",
+     "count": 1
+    },
+    {
+     "label": "오리로스",
+     "count": 1
+    }
+   ],
+   "source": "naver_mobile_place",
+   "match": {
+    "confidence": "high",
+    "score": 95,
+    "evidence": [
+     "상호명 일치",
+     "도로명 일치(인북로64길)",
+     "건물번호 일치(20-1)",
+     "좌표 근접(9m)"
+    ]
+   },
+   "note": "이 매장 페이지에는 별점이 표시되지 않아 별점 없이 리뷰 수·키워드만 표시합니다.",
+   "checkedAt": "2026-12-12T12:39:51.542Z"
+  },
+  "kakao": {
+   "platform": "kakao",
+   "status": "unavailable",
+   "reason": "no_match",
+   "url": "https://map.kakao.com/?q=%ED%98%B8%EB%A6%BC%EB%8F%88%EC%98%A4%EB%A6%AC%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%9D%B8%EB%B6%81%EB%A1%9C64%EA%B8%B8%2020-1",
+   "searchUrl": "https://search.daum.net/search?w=tot&q=%ED%98%B8%EB%A6%BC%EB%8F%88%EC%98%A4%EB%A6%AC%20%EC%8B%A0%EB%8F%99",
+   "rating": null,
+   "reviewCount": null,
+   "keywords": [],
+   "source": "daum_search_place_card",
+   "note": "카카오맵에서 이 상호·주소의 매장을 찾지 못했습니다.",
+   "checkedAt": "2026-12-12T12:39:50.968Z"
+  }
+ },
+ "kamf_summary": "구글 ★4.2(10) · 네이버 방문자리뷰 73·블로그리뷰 5·별점 미표시 · 카카오 미등록·미확인",
+ "summary": {
+  "google": "구글 ★4.2(10)",
+  "naver": "네이버 방문자리뷰 73·블로그리뷰 5·별점 미표시",
+  "kakao": "카카오 미등록·미확인"
+ },
+ "links": {
+  "google": "https://maps.google.com/?cid=10824053245805693112&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "naver": "https://m.place.naver.com/restaurant/1621879801/home",
+  "kakao": "https://map.kakao.com/?q=%ED%98%B8%EB%A6%BC%EB%8F%88%EC%98%A4%EB%A6%AC%20%EC%A0%84%EB%B6%81%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%9D%B5%EC%82%B0%EC%8B%9C%20%EC%9D%B8%EB%B6%81%EB%A1%9C64%EA%B8%B8%2020-1"
+ },
+ "sources": [
+  "google_places_api",
+  "naver_mobile_place",
+  "daum_search_place_card"
+ ],
+ "notes": [
+  "평점·리뷰 수·키워드는 조회 시점에 공개 페이지에서 확인된 값입니다. 확인하지 못한 값은 null 로 두고, 상태(status)로 구분합니다.",
+  "status: ok(값 확인) · link_only(매장은 찾았지만 평점을 읽지 못함, 링크 제공) · unavailable(그 플랫폼에서 찾지 못함)."
+ ],
+ "cachedAt": "2026-12-12T12:39:51.542Z"
+}

@@ -3936,6 +3936,126 @@
     }).join('');
   }
 
+  /* ---------------- 옆집 실시간 평점·리뷰 (사장님 상권 카드) ----------------
+     b2b-aidodo-api /v1/kamf/place-analyze · 손님 화면과 같은 6시간 캐시(KAMF_IKSAN)를 공유한다.
+     원칙: 페이지 진입 시 10곳을 자동 호출하지 않는다 — 사장님이 행의 「실시간 조회」를 누른 한 곳만.
+     캐시가 있으면 버튼 대신 값을 즉시 보여 주고, 확인된 값만 그린다(미확인·미등록은 숫자 없이). */
+  const owRate = {};
+  let owNeiList = [];
+
+  function owRateOpt(n) {
+    return { id: n.id, name: n.name, address: n.addr, dong: n.dong, lat: n.lat, lng: n.lng };
+  }
+  function owRateFb(n) {
+    const q = String(n.name || '') + ' ' + String(n.addr || '');
+    return {
+      google: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q),
+      naver: 'https://map.naver.com/p/search/' + encodeURIComponent(q),
+      kakao: 'https://map.kakao.com/?q=' + encodeURIComponent(q)
+    };
+  }
+  function owStar(v) {
+    const x = Number(v);
+    if (!isFinite(x)) return String(v);
+    return (Math.round(x * 10) / 10).toFixed(1);
+  }
+  function owRateChip(kind, p, url) {
+    const mark = kind === 'g' ? 'G' : kind === 'n' ? 'N' : 'K';
+    const full = kind === 'g' ? 'Google' : kind === 'n' ? 'NAVER' : 'Kakao';
+    let txt, cls = '';
+    if (!p) {
+      txt = L5('미확인', 'unverified', 'chưa rõ', '未確認', '未確認'); cls = ' wait';
+    } else if (p.status === 'ok') {
+      if (p.rating != null) txt = '★' + owStar(p.rating) + (p.reviewCount != null ? '·' + nf(p.reviewCount) : '');
+      else if (p.reviewCount != null) txt = L5('리뷰 ', 'rev. ', 'đg ', '口コミ ', '評論 ') + nf(p.reviewCount);
+      else txt = L5('확인', 'found', 'thấy', '確認', '已確認');
+    } else if (p.reason === 'no_rating_on_place') {
+      txt = L5('평점 없음', 'no rating', 'chưa có điểm', '評価なし', '尚無評分'); cls = ' wait';
+    } else if (p.status === 'link_only') {
+      txt = L5('미확인', 'unverified', 'chưa rõ', '未確認', '未確認'); cls = ' wait';
+    } else {
+      txt = L5('미등록', 'unlisted', 'chưa có', '未登録', '未登錄'); cls = ' wait';
+    }
+    return '<a class="ow-lr ' + kind + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + full + '"><b>' + mark + '</b>' + esc(txt) + '</a>';
+  }
+  function owRateTime(ms) {
+    try {
+      const d = new Date(ms);
+      return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    } catch (e) { return ''; }
+  }
+  function owRateCellHTML(n) {
+    const s = owRate[n.id];
+    if (!s) return '<button type="button" class="ow-live" data-owrate="' + esc(n.id) + '">' + L5('실시간 조회', 'Check live', 'Tra cứu ngay', '今すぐ取得', '即時查詢') + '</button>';
+    if (s.state === 'load') return '<span class="ow-live is-wait" aria-busy="true">' + L5('조회 중…', 'Checking…', 'Đang tra cứu…', '取得中…', '查詢中…') + '</span>';
+    if (s.state === 'err') return '<button type="button" class="ow-live is-err" data-owrate="' + esc(n.id) + '" title="' + esc(s.msg || '') + '">' + L5('다시 조회', 'Retry', 'Thử lại', '再取得', '重試') + '</button>';
+    const p = (s.data && s.data.platforms) || {};
+    const fb = owRateFb(n);
+    const when = (s.live
+      ? L5('실시간 ', 'live ', 'trực tiếp ', '取得 ', '即時 ')
+      : L5('저장값 ', 'saved ', 'đã lưu ', '保存 ', '已存 ')) + owRateTime(s.at);
+    return '<span class="ow-lrs">' +
+        owRateChip('g', p.google, (p.google && p.google.url) || fb.google) +
+        owRateChip('n', p.naver, (p.naver && p.naver.url) || fb.naver) +
+        owRateChip('k', p.kakao, (p.kakao && p.kakao.url) || fb.kakao) +
+      '</span>' +
+      '<span class="ow-lr-foot"><small>' + esc(when) + '</small>' +
+        '<button type="button" class="ow-lr-re" data-owrate="' + esc(n.id) + '" aria-label="' + L5('다시 조회', 'Refresh', 'Làm mới', '再取得', '重新查詢') + '">↻</button></span>';
+  }
+  function owRatePaint(n) {
+    const cell = document.querySelector('[data-owcell="' + n.id + '"]');
+    if (cell) cell.innerHTML = owRateCellHTML(n);
+  }
+  function owRateFetch(n, force) {
+    const I = window.KAMF_IKSAN;
+    if (!I || !I.rateGet) return Promise.resolve(null);
+    if (owRate[n.id] && owRate[n.id].state === 'load') return Promise.resolve(null);
+    owRate[n.id] = { state: 'load' };
+    owRatePaint(n);
+    return I.rateGet(owRateOpt(n), !!force).then(function (j) {
+      owRate[n.id] = { state: 'done', data: j, at: Date.now(), live: true };
+      owRatePaint(n);
+      return j;
+    }, function (err) {
+      const st = err && err.status;
+      const msg = st === 429
+        ? L5('요청이 잠시 몰렸습니다. 1분 뒤 다시 시도해 주세요.', 'Too many requests. Try again in a minute.', 'Quá nhiều yêu cầu. Thử lại sau một phút.', 'リクエストが集中しています。1分後に再度お試しください。', '請求過多，請於一分鐘後再試。')
+        : L5('값을 읽지 못했습니다. 원문 링크에서 확인하실 수 있습니다.', 'Could not read the values. You can check the source pages.', 'Không đọc được giá trị. Xem trên trang nguồn.', '値を読み取れませんでした。原本ページでご確認ください。', '未能讀取值，可透過來源頁面確認。');
+      owRate[n.id] = { state: 'err', msg: msg };
+      if (st === 429) toast(msg);
+      owRatePaint(n);
+      return null;
+    });
+  }
+  function owRatePrime() {
+    const I = window.KAMF_IKSAN;
+    if (!I || !I.rateCache) return;
+    owNeiList.forEach(function (n) {
+      if (owRate[n.id]) return;
+      const e = I.rateCache(owRateOpt(n));
+      if (e) owRate[n.id] = { state: 'done', data: e.data, at: e.at, live: false };
+    });
+  }
+  /* 위 N곳만 순서대로 조회 — 10곳 동시 호출 금지, 첫 실패에서 멈춘다 */
+  function owRateTop(limit) {
+    const list = owNeiList.slice(0, limit).filter(function (n) {
+      return !owRate[n.id] || owRate[n.id].state === 'err';
+    });
+    if (!list.length) {
+      toast(L5('이미 조회한 값이 있습니다.', 'These are already checked.', 'Đã tra cứu rồi.', 'すでに取得済みです。', '已查詢過。'));
+      return;
+    }
+    let i = 0;
+    function next() {
+      if (i >= list.length) return;
+      const n = list[i++];
+      owRateFetch(n, false).then(function (j) {
+        if (j) setTimeout(next, 400);
+      });
+    }
+    next();
+  }
+
   function renderOwnerHome() {
     const host = document.querySelector('#ownerHome');
     if (!host) return;
@@ -3950,6 +4070,8 @@
         if (window.KAMF_IKSAN.ready() && mode === 'owner' && activeView === 'owner') renderOwnerHome();
       });
     }
+    owNeiList = (ik && ik.nearest) ? ik.nearest : [];
+    owRatePrime();
     const s = STORES.seoul;
     const openReq = s.requests.filter(function (_, i) { return !answered[i]; }).length;
     const pending = s.schedule.filter(function (r, i) { return !confirmed[i] && r.tag !== 'closed'; }).length;
@@ -3986,16 +4108,20 @@
               '</div>' +
               '<h4 class="ow-mkt-h">' + L5('③ 옆집 — 반경 500m 같은 업종 가까운 순 ' + nf(ik.nearest.length) + '곳', '③ Next door — nearest ' + nf(ik.nearest.length) + ' same-category shops within 500 m', '③ Quán bên cạnh — ' + nf(ik.nearest.length) + ' quán cùng ngành gần nhất trong 500 m', '③ 隣の店 — 半径500mの同業種で近い順 ' + nf(ik.nearest.length) + '店', '③ 隔壁店家 — 半徑 500 公尺內同業別最近 ' + nf(ik.nearest.length) + ' 家') + '</h4>' +
               (ik.nearest.length
-                ? '<div class="rv-table-wrap"><table class="rv-table ow-nei"><thead><tr><th>' + L5('상호명', 'Shop', 'Tên quán', '店名', '店名') + '</th><th>' + L5('거리', 'Distance', 'Khoảng cách', '距離', '距離') + '</th><th>' + L5('세부 업종', 'Sub-category', 'Ngành nhỏ', '小分類', '細類') + '</th><th>' + L5('AI 연동', 'AI link', 'Liên kết AI', 'AI連携', 'AI 連結') + '</th></tr></thead><tbody>' +
+                ? '<div class="rv-table-wrap"><table class="rv-table ow-nei"><thead><tr><th>' + L5('상호명', 'Shop', 'Tên quán', '店名', '店名') + '</th><th>' + L5('거리', 'Distance', 'Khoảng cách', '距離', '距離') + '</th><th>' + L5('세부 업종', 'Sub-category', 'Ngành nhỏ', '小分類', '細類') + '</th><th>' + L5('평점·리뷰', 'Ratings', 'Điểm · đánh giá', '評価・口コミ', '評分 · 評論') + '</th><th>' + L5('AI 연동', 'AI link', 'Liên kết AI', 'AI連携', 'AI 連結') + '</th></tr></thead><tbody>' +
                     ik.nearest.map(function (n) {
-                      return '<tr><td><b>' + esc(n.name) + '</b><small>' + esc(n.dong) + '</small></td><td>' + nf(n.dist) + 'm</td><td>' + esc(n.catS || n.catM) + '</td><td>' + (n.ai ? '<span class="ow-tag">' + L5('AI 연동', 'AI-linked', 'đã liên kết', 'AI連携', 'AI 已連結') + '</span>' : '<span class="ow-tag wait">' + L5('미연동', 'not linked', 'chưa liên kết', '未連携', '未連結') + '</span>') + '</td></tr>';
+                      return '<tr><td class="ow-nn"><b>' + esc(n.name) + '</b><small>' + esc(n.dong) + '</small></td><td class="ow-nd">' + nf(n.dist) + 'm</td><td class="ow-nc">' + esc(n.catS || n.catM) + '</td><td class="ow-nr" data-owcell="' + esc(n.id) + '">' + owRateCellHTML(n) + '</td><td class="ow-na">' + (n.ai ? '<span class="ow-tag">' + L5('AI 연동', 'AI-linked', 'đã liên kết', 'AI連携', 'AI 已連結') + '</span>' : '<span class="ow-tag wait">' + L5('미연동', 'not linked', 'chưa liên kết', '未連携', '未連結') + '</span>') + '</td></tr>';
                     }).join('') +
                   '</tbody></table></div>'
                 : '<p class="ow-note">' + L5('반경 500m에 같은 업종 매장이 없습니다.', 'No same-category shop within 500 m.', 'Không có quán cùng ngành trong 500 m.', '半径500mに同業種の店舗はありません。', '半徑 500 公尺內沒有同業別店家。') + '</p>') +
-              '<p class="ow-note">' + L5('공공데이터에 등록된 값만 씁니다. 옆집의 영업시간·메뉴·평점은 사장님 연동 전이라 비어 있고, 없는 값을 지어내지 않습니다.', 'Only values in the public dataset are used. Hours, menus and ratings for the shops next door stay empty until their owners link, and nothing is invented.', 'Chỉ dùng giá trị có trong dữ liệu công khai. Giờ, thực đơn, điểm của quán bên cạnh để trống tới khi chủ quán liên kết; không bịa giá trị.', '公共データに登録された値のみを使います。隣の店の営業時間・メニュー・評価はオーナー未連携のため空欄で、ない値は作りません。', '只使用公共資料登録的值。隔壁店家的營業時間、菜單、評分在老闆連結前為空白，不會編造。') + '</p>'
+              '<p class="ow-note">' + L5('공공데이터에 등록된 값과, 사장님이 「실시간 조회」를 누른 매장의 구글·네이버·카카오 공개 평점·리뷰만 표시합니다. 확인하지 못한 값은 숫자 없이 「미확인」으로 두고, 없는 값을 지어내지 않습니다. 조회한 값은 6시간 동안 저장된 값으로 바로 보여 드립니다.', 'Only values in the public shop dataset, plus the Google, Naver and Kakao ratings and reviews read live for the shops you checked, are shown. Anything not read stays unverified with no number, and nothing is invented. A checked shop keeps showing its saved value for six hours.', 'Chỉ hiển thị giá trị trong dữ liệu công khai và điểm, đánh giá công khai của Google, Naver, Kakao đọc trực tiếp cho quán bạn đã bấm tra cứu. Giá trị không đọc được để “chưa xác nhận”, không tạo số. Quán đã tra cứu giữ giá trị đã lưu trong 6 giờ.', '公共データに登録された値と、オーナーが「今すぐ取得」を押した店のGoogle・Naver・Kakao公開評価・口コミのみ表示します。確認できない値は数値を作らず「未確認」とし、ない値は作りません。取得した店は6時間、保存した値をそのまま表示します。', '只顯示公共資料登録的值，以及老闆按下「即時查詢」的店家在 Google、Naver、Kakao 公開頁面上的評分與評論。未確認的項目不編造數字，保留「未確認」。已查詢的店家在 6 小時內直接顯示保存值。') + '</p>'
             : '<p class="ow-note">' + L5('익산시 공공데이터를 불러오는 중입니다…', 'Loading the Iksan public dataset…', 'Đang tải dữ liệu công khai Iksan…', '益山市の公共データを読み込み中…', '正在載入益山市公共資料…') + '</p>') +
-          '<div class="pl-actions"><button type="button" class="pl-btn" data-ow="dir">' + L5('주변 매장 지도에서 보기', 'See nearby stores on the map', 'Xem quán quanh đây trên bản đồ', '周辺店舗を地図で見る', '在地圖看周邊店家') + '</button></div>' +
-        '</article>' +
+          '<div class="pl-actions"><button type="button" class="pl-btn" data-ow="dir">' + L5('주변 매장 지도에서 보기', 'See nearby stores on the map', 'Xem quán quanh đây trên bản đồ', '周辺店舗を地図で見る', '在地圖看周邊店家') + '</button>' +
+            (ik && ik.nearest.length ? '<button type="button" class="pl-btn" data-owrate-top="3">' + L5('위 3곳 한 번에 조회', 'Check the top 3', 'Tra cứu 3 quán đầu', '上位3店をまとめて取得', '一次查詢前 3 家') + '</button>' : '') +
+            '<a class="pl-btn" href="https://bigdata.sbiz.or.kr/#/hotplace/gis" target="_blank" rel="noopener">' + L5('소상공인365 동네 매출·유동인구 보기', 'Neighbourhood sales & foot traffic on SBIZ 365', 'Doanh thu & lưu lượng khách trên SBIZ 365', '商店街の売上・人流をSBIZ365で見る', '在 SBIZ 365 看商圈銷售與人流') + ' ↗</a>' +
+          '</div>' +
+          '<p class="ow-note ow-sbiz">' + L5('옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다.', 'A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency).', 'Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365.', '隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。', '隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。') + '</p>' +
+        '</article>'
 
         '<article class="ow-card">' +
           '<h3>' + PL_ICON.clock + L5('지금 매장 상태', 'Store status now', 'Trạng thái hiện tại', '現在の店舗状況', '目前店家狀態') + '</h3>' +
@@ -4595,6 +4721,19 @@
         renderOwnerReviews();
         renderPlChats();
         toast(L5('고객용 AI 매장 매니저 답변 규칙에 반영했습니다(체험).', 'Added to the guest AI manager’s answer rules (demo).', 'Đã thêm vào quy tắc trả lời của AI trên trang khách (thử).', 'お客様向けAI店舗マネージャーの回答ルールに反映しました（体験）。', '已加入顧客端 AI 店家管理者的回覆規則（體驗）。'));
+        return;
+      }
+      const owr = t.closest('[data-owrate]');
+      if (owr) {
+        const id = owr.getAttribute('data-owrate');
+        const n = owNeiList.filter(function (x) { return x.id === id; })[0];
+        if (n) owRateFetch(n, !!(owRate[id] && owRate[id].state === 'done'));
+        return;
+      }
+      const owTop = t.closest('[data-owrate-top]');
+      if (owTop) {
+        toast(L5('옆집을 한 곳씩 순서대로 조회합니다. 잠시만 기다려 주세요.', 'Checking the shops one at a time. One moment.', 'Tra cứu từng quán một. Vui lòng chờ.', '隣の店を1店ずつ順に取得します。少々お待ちください。', '將依序查詢鄰近店家，請稍候。'));
+        owRateTop(parseInt(owTop.getAttribute('data-owrate-top'), 10) || 3);
         return;
       }
       const owBtn = t.closest('[data-ow]');

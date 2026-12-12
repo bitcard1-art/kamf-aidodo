@@ -1,0 +1,178 @@
+{
+ "ok": true,
+ "version": "1.0.0",
+ "query": {
+  "name": "까치골식당",
+  "address": "전북특별자치도 익산시 인북로64길 14",
+  "dong": "신동",
+  "lat": 35.959343,
+  "lng": 126.963042
+ },
+ "fetchedAt": "2026-12-12T12:41:23.228Z",
+ "elapsedMs": 1221,
+ "cached": false,
+ "platforms": {
+  "google": {
+   "platform": "google",
+   "status": "ok",
+   "reason": null,
+   "placeId": "ChIJqwsyE1gVcDURH5ZhX6lyqpQ",
+   "name": "까치골분식",
+   "category": "음식점",
+   "address": "전북특별자치도 익산시 인북로64길 14",
+   "url": "https://maps.google.com/?cid=10712500735429416479&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+   "rating": 4,
+   "ratingScale": 5,
+   "reviewCount": 2,
+   "keywords": [],
+   "source": "google_places_api",
+   "match": {
+    "confidence": "low",
+    "score": 55,
+    "evidence": [
+     "도로명 일치(인북로64길)",
+     "건물번호 일치(14)",
+     "좌표 근접(2m)"
+    ]
+   },
+   "checkedAt": "2026-12-12T12:41:22.264Z"
+  },
+  "naver": {
+   "platform": "naver",
+   "status": "ok",
+   "reason": null,
+   "placeId": "1357926508",
+   "name": "까치골",
+   "category": "한식",
+   "address": "전북 익산시 인북로64길 14",
+   "lotAddress": "전북 익산시 신동 809-1",
+   "url": "https://m.place.naver.com/restaurant/1357926508/home",
+   "searchUrl": "https://m.map.naver.com/search?query=%EA%B9%8C%EC%B9%98%EA%B3%A8%EC%8B%9D%EB%8B%B9%20%EC%8B%A0%EB%8F%99",
+   "rating": null,
+   "ratingScale": null,
+   "reviewCount": 31,
+   "reviewCounts": {
+    "visitor": 26,
+    "blog": 5,
+    "rating": 15,
+    "image": 3,
+    "authors": 2,
+    "total": 31
+   },
+   "keywords": [
+    {
+     "label": "음식이 맛있어요",
+     "count": 16,
+     "code": "food_good"
+    },
+    {
+     "label": "재료가 신선해요",
+     "count": 8,
+     "code": "fresh"
+    },
+    {
+     "label": "양이 많아요",
+     "count": 7,
+     "code": "large"
+    },
+    {
+     "label": "가성비가 좋아요",
+     "count": 7,
+     "code": "price_cheap"
+    },
+    {
+     "label": "친절해요",
+     "count": 6,
+     "code": "kind"
+    },
+    {
+     "label": "혼밥하기 좋아요",
+     "count": 3,
+     "code": "eat_alone"
+    },
+    {
+     "label": "특별한 메뉴가 있어요",
+     "count": 3,
+     "code": "special_menu"
+    },
+    {
+     "label": "매장이 청결해요",
+     "count": 1,
+     "code": "store_clean"
+    }
+   ],
+   "themes": [
+    {
+     "label": "만족도",
+     "count": 2
+    },
+    {
+     "label": "메뉴",
+     "count": 1
+    },
+    {
+     "label": "맛",
+     "count": 1
+    }
+   ],
+   "menus": [],
+   "source": "naver_mobile_place",
+   "match": {
+    "confidence": "high",
+    "score": 80,
+    "evidence": [
+     "상호명 포함",
+     "도로명 일치(인북로64길)",
+     "건물번호 일치(14)",
+     "좌표 근접(7m)"
+    ]
+   },
+   "note": "이 매장 페이지에는 별점이 표시되지 않아 별점 없이 리뷰 수·키워드만 표시합니다.",
+   "checkedAt": "2026-12-12T12:41:23.228Z"
+  },
+  "kakao": {
+   "platform": "kakao",
+   "status": "link_only",
+   "reason": "no_match",
+   "placeId": "1460733338",
+   "name": "신동 까치골",
+   "address": "전북특별자치도 익산시 인북로64길 14 1층",
+   "url": "https://place.map.kakao.com/1460733338",
+   "searchUrl": "https://search.daum.net/search?w=tot&q=%EA%B9%8C%EC%B9%98%EA%B3%A8%EC%8B%9D%EB%8B%B9%20%EC%8B%A0%EB%8F%99",
+   "rating": null,
+   "reviewCount": null,
+   "keywords": [],
+   "source": "daum_search_place_card",
+   "match": {
+    "confidence": "low",
+    "score": 35,
+    "evidence": [
+     "도로명 일치(인북로64길)",
+     "건물번호 일치(14)"
+    ]
+   },
+   "note": "같은 이름의 다른 지점일 수 있어 자동으로 확정하지 않았습니다. 링크에서 매장을 확인해 주세요.",
+   "checkedAt": "2026-12-12T12:41:22.826Z"
+  }
+ },
+ "kamf_summary": "구글 ★4(2) · 네이버 방문자리뷰 26·블로그리뷰 5·별점 미표시 · 카카오 링크만(동일 매장 확정 못 함)",
+ "summary": {
+  "google": "구글 ★4(2)",
+  "naver": "네이버 방문자리뷰 26·블로그리뷰 5·별점 미표시",
+  "kakao": "카카오 링크만(동일 매장 확정 못 함)"
+ },
+ "links": {
+  "google": "https://maps.google.com/?cid=10712500735429416479&g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA",
+  "naver": "https://m.place.naver.com/restaurant/1357926508/home",
+  "kakao": "https://place.map.kakao.com/1460733338"
+ },
+ "sources": [
+  "google_places_api",
+  "naver_mobile_place",
+  "daum_search_place_card"
+ ],
+ "notes": [
+  "평점·리뷰 수·키워드는 조회 시점에 공개 페이지에서 확인된 값입니다. 확인하지 못한 값은 null 로 두고, 상태(status)로 구분합니다.",
+  "status: ok(값 확인) · link_only(매장은 찾았지만 평점을 읽지 못함, 링크 제공) · unavailable(그 플랫폼에서 찾지 못함)."
+ ]
+}
