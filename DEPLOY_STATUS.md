@@ -11,7 +11,8 @@
 - **실시간 비교 카드 KAMF 칸이 실집계** — `renderPlace`가 `mountLive(host, {...}, plRateForce)`로 `store_key: plKey()`를 넘기고, `iksan.js` `fetchRate`가 `/v1/kamf/place-analyze` 쿼리에 `store_key`를 포함. `kamfCell(data.kamf)`가 `reviewCount`·`rating`을 그대로 `★ 5.0 · 1건`(0건이면 기존 `리뷰 0건`), 아래 줄은 `KAMF에 등록된 손님 리뷰`/`손님 검증 리뷰 · 사장님 연동 전`으로 구분. 저장 성공 시 `plRateForce=true`로 6시간 캐시를 건너뛰고 그 자리에서 재조회한다.
 - **캐시 키** — `rateKey`에 `store_key`를 넣고 `kamf.rate.v2:` → **`kamf.rate.v3:`** 로 올려, KAMF 집계가 없던 옛 6시간 캐시를 한 번에 무효화.
 - **안내 문구 교체(5개국어)** — `체험 화면입니다. 초안은 어디에도 등록되지 않고…` → **`KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.`**(EN/VI/JA/ZH 동일 취지), 카드 상단 설명도 `초안을 확인한 뒤 KAMF에 저장하거나, 복사해 구글·네이버에 직접 올리세요.`로 맞춤.
-- 캐시 버스팅: `index.html` `app.js?v=20261212rvw1` · `iksan.js?v=20261212rvw1` · `place.css?v=20261212rvw1` · `sw.js` `kamf-v42-20261212review-save`. 커밋 `ad379a2` → `main` 푸시.
+- **초안 뒤에 소감을 고치면 고친 글이 저장된다** — 저장 직전 `plReview.draft = plComposeDraft(d)`로 별점·소감에서 다시 만든다(초안은 화면 표시용이라 편집 대상이 아님). `sw.js` `kamf-v42-20261212review-save-r2`로 재배포(커밋 `bfc3e3e`).
+- 캐시 버스팅: `index.html` `app.js?v=20261212rvw2` · `iksan.js?v=20261212rvw2` · `place.css?v=20261212rvw2` · `sw.js` `kamf-v42-20261212review-save-r2`(1차 `rvw1`/`kamf-v42-20261212review-save`, 커밋 `ad379a2`).
 
 ### 2. 라이브 검증 (Chrome headless · https://kamf.aidodo.kr/#store-seoul · `tools/check_review_save.py live 406`)
 | 항목 | 1440 | 390 |
@@ -27,10 +28,11 @@
 | 콘솔·페이지 에러 | 0 | 0 |
 
 ### 3. 검증 데이터 정리 (원상복구)
+- 배포본 `r2`에서 저장 흐름을 한 번 더 실측(`tools/check_review_save.py live 414`): **201** `review.id=c6f00ba3-d1ef-4a13-b3a3-d9bece11c009` · `count:1` · 목록·`★ 5.0 · 1건` 동일 → 같은 행 삭제(**204**) 후 `tools/check_review_save.py after 416`로 0건·에러 0 확인.
 - Supabase `public.kamf_reviews`에서 위 테스트 행 1건 삭제(`DELETE … /rest/v1/kamf_reviews?id=eq.bba4fbc8-…` → **204**). 삭제 후 테이블 `[]`·API `GET /v1/kamf/reviews?store_key=seoul` → `count:0, reviews:[]`.
 - 삭제 후 재확인(`tools/check_review_save.py after 408`): 목록 `아직 등록된 KAMF 리뷰가 없습니다.` · KAMF 칸 `리뷰 0건` · 콘솔 에러 0 · 넘침 0 — `seoul` 실데이터는 저장 전 상태 그대로.
 
-스크린샷: 라이브 `406-live-1440-review-save-ko.png`(+`-card`·`-rate`) · `406-live-1440-review-save-{en,vi,ja,zh}.png`(+`-card`·`-rate`) · `407-live-390-review-save-ko.png`(+`-card`·`-rate`) / 정리 후 `408-after-1440-…`(+`-card`·`-rate`) · `409-after-390-…`(+`-card`·`-rate`).
+스크린샷: 라이브 `406-live-1440-review-save-ko.png`(+`-card`·`-rate`) · `406-live-1440-review-save-{en,vi,ja,zh}.png`(+`-card`·`-rate`) · `407-live-390-review-save-ko.png`(+`-card`·`-rate`) / 정리 후 `408-after-1440-…`(+`-card`·`-rate`) · `409-after-390-…`(+`-card`·`-rate`) / 최종 배포본(`r2`) `414-live-1440-review-save-…` · `415-live-390-review-save-ko.png` / 정리 후 `416-after-1440-…` · `417-after-390-…`(`412`·`413`은 r2 배포 직후 0건 확인).
 
 ### 4. 남은 일 / 참고
 - 저장 API는 **IP당 시간 10회** 제한(`reviewRateLimitPerHour`). 같은 손님이 10분 안에 같은 글을 다시 올리면 `duplicate:true`로 기존 리뷰를 돌려준다(중복 저장 없음).

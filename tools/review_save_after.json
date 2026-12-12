@@ -2,24 +2,24 @@
  "mode": "after",
  "base": "https://kamf.aidodo.kr",
  "shots": [
-  "408-after-1440-review-save-ko.png",
-  "408-after-1440-review-save-ko-card.png",
-  "408-after-1440-review-save-ko-rate.png",
-  "409-after-390-review-save-ko.png",
-  "409-after-390-review-save-ko-card.png",
-  "409-after-390-review-save-ko-rate.png",
-  "408-after-1440-review-save-en.png",
-  "408-after-1440-review-save-en-card.png",
-  "408-after-1440-review-save-en-rate.png",
-  "408-after-1440-review-save-vi.png",
-  "408-after-1440-review-save-vi-card.png",
-  "408-after-1440-review-save-vi-rate.png",
-  "408-after-1440-review-save-ja.png",
-  "408-after-1440-review-save-ja-card.png",
-  "408-after-1440-review-save-ja-rate.png",
-  "408-after-1440-review-save-zh.png",
-  "408-after-1440-review-save-zh-card.png",
-  "408-after-1440-review-save-zh-rate.png"
+  "416-after-1440-review-save-ko.png",
+  "416-after-1440-review-save-ko-card.png",
+  "416-after-1440-review-save-ko-rate.png",
+  "417-after-390-review-save-ko.png",
+  "417-after-390-review-save-ko-card.png",
+  "417-after-390-review-save-ko-rate.png",
+  "416-after-1440-review-save-en.png",
+  "416-after-1440-review-save-en-card.png",
+  "416-after-1440-review-save-en-rate.png",
+  "416-after-1440-review-save-vi.png",
+  "416-after-1440-review-save-vi-card.png",
+  "416-after-1440-review-save-vi-rate.png",
+  "416-after-1440-review-save-ja.png",
+  "416-after-1440-review-save-ja-card.png",
+  "416-after-1440-review-save-ja-rate.png",
+  "416-after-1440-review-save-zh.png",
+  "416-after-1440-review-save-zh-card.png",
+  "416-after-1440-review-save-zh-rate.png"
  ],
  "views": {
   "ko-1440": {
@@ -50,7 +50,7 @@
     "listItems": [],
     "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
     "kamfCell": "KAMF 리뷰 0건 손님 검증 리뷰 · 사장님 연동 전",
-    "liveRate": "실시간 조회 20:02 · 확인된 값만 표시"
+    "liveRate": "실시간 조회 20:06 · 확인된 값만 표시"
    },
    "overflow": {
     "vw": 1440,
@@ -87,7 +87,7 @@
     "listItems": [],
     "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
     "kamfCell": "KAMF 리뷰 0건 손님 검증 리뷰 · 사장님 연동 전",
-    "liveRate": "실시간 조회 20:02 · 확인된 값만 표시"
+    "liveRate": "실시간 조회 20:06 · 확인된 값만 표시"
    },
    "overflow": {
     "vw": 390,
@@ -124,7 +124,7 @@
     "listItems": [],
     "cardNote": "Pressing “Save the review to KAMF” posts it to this store’s KAMF reviews. For Google or Naver, copy the draft and post it yourself.",
     "kamfCell": "KAMF 0 reviews verified guest reviews · owner not linked",
-    "liveRate": "Live check 20:03 · verified values only"
+    "liveRate": "Live check 20:06 · verified values only"
    },
    "overflow": {
     "vw": 1440,
@@ -161,7 +161,7 @@
     "listItems": [],
     "cardNote": "Nhấn “Lưu đánh giá vào KAMF” để đăng thật vào mục đánh giá KAMF của quán. Với Google hay Naver, hãy sao chép bản nháp và tự đăng.",
     "kamfCell": "KAMF 0 đánh giá đánh giá đã xác minh · chưa liên kết",
-    "liveRate": "Tra cứu trực tiếp 20:03 · chỉ giá trị đã xác nhận"
+    "liveRate": "Tra cứu trực tiếp 20:06 · chỉ giá trị đã xác nhận"
    },
    "overflow": {
     "vw": 1440,
@@ -198,7 +198,7 @@
     "listItems": [],
     "cardNote": "「KAMFに口コミを保存」を押すと、この店のKAMF口コミに実際に登録されます。Google・Naverへは下書きをコピーしてご自身で投稿してください。",
     "kamfCell": "KAMF 口コミ0件 来店検証レビュー · オーナー未連携",
-    "liveRate": "リアルタイム取得 20:03 · 確認できた値のみ"
+    "liveRate": "リアルタイム取得 20:06 · 確認できた値のみ"
    },
    "overflow": {
     "vw": 1440,
@@ -235,7 +235,7 @@
     "listItems": [],
     "cardNote": "按下「將評論儲存到 KAMF」就會實際登錄到這家店的 KAMF 評論。Google、Naver 請複製草稿後自行張貼。",
     "kamfCell": "KAMF 評論 0 件 來店驗證評論 · 老闆未連結",
-    "liveRate": "即時查詢 20:03 · 僅顯示已確認值"
+    "liveRate": "即時查詢 20:06 · 僅顯示已確認值"
    },
    "overflow": {
     "vw": 1440,
@@ -246,5 +246,6 @@
   }
  },
  "stub_state": {},
- "note_text": "숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
+ "note_text": "숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
+ "note_text2": "고치기: 김치찌개가 진하고 사장님이 친절했어요. KAMF 자동 검증용 둘째 줄입니다."
 }

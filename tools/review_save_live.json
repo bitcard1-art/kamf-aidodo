@@ -2,24 +2,24 @@
  "mode": "live",
  "base": "https://kamf.aidodo.kr",
  "shots": [
-  "406-live-1440-review-save-ko.png",
-  "406-live-1440-review-save-ko-card.png",
-  "406-live-1440-review-save-ko-rate.png",
-  "407-live-390-review-save-ko.png",
-  "407-live-390-review-save-ko-card.png",
-  "407-live-390-review-save-ko-rate.png",
-  "406-live-1440-review-save-en.png",
-  "406-live-1440-review-save-en-card.png",
-  "406-live-1440-review-save-en-rate.png",
-  "406-live-1440-review-save-vi.png",
-  "406-live-1440-review-save-vi-card.png",
-  "406-live-1440-review-save-vi-rate.png",
-  "406-live-1440-review-save-ja.png",
-  "406-live-1440-review-save-ja-card.png",
-  "406-live-1440-review-save-ja-rate.png",
-  "406-live-1440-review-save-zh.png",
-  "406-live-1440-review-save-zh-card.png",
-  "406-live-1440-review-save-zh-rate.png"
+  "414-live-1440-review-save-ko.png",
+  "414-live-1440-review-save-ko-card.png",
+  "414-live-1440-review-save-ko-rate.png",
+  "415-live-390-review-save-ko.png",
+  "415-live-390-review-save-ko-card.png",
+  "415-live-390-review-save-ko-rate.png",
+  "414-live-1440-review-save-en.png",
+  "414-live-1440-review-save-en-card.png",
+  "414-live-1440-review-save-en-rate.png",
+  "414-live-1440-review-save-vi.png",
+  "414-live-1440-review-save-vi-card.png",
+  "414-live-1440-review-save-vi-rate.png",
+  "414-live-1440-review-save-ja.png",
+  "414-live-1440-review-save-ja-card.png",
+  "414-live-1440-review-save-ja-rate.png",
+  "414-live-1440-review-save-zh.png",
+  "414-live-1440-review-save-zh-card.png",
+  "414-live-1440-review-save-zh-rate.png"
  ],
  "views": {
   "ko-1440": {
@@ -49,8 +49,8 @@
     "listText": "등록된 KAMF 리뷰 아직 등록된 KAMF 리뷰가 없습니다.",
     "listItems": [],
     "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
-    "kamfCell": "",
-    "liveRate": ""
+    "kamfCell": "KAMF 리뷰 0건 손님 검증 리뷰 · 사장님 연동 전",
+    "liveRate": "실시간 조회 20:05 · 확인된 값만 표시"
    },
    "typed": {
     "sub": "별점과 한 줄 소감만 적으면 AI가 초안을 다듬어 드립니다. 손님이 쓴 내용만 쓰고, 없는 내용은 지어내지 않습니다. 초안을 확인한 뒤 KAMF에 저장하거나, 복사해 구글·네이버에 직접 올리세요.",
@@ -77,8 +77,8 @@
     "listText": "등록된 KAMF 리뷰 아직 등록된 KAMF 리뷰가 없습니다.",
     "listItems": [],
     "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
-    "kamfCell": "",
-    "liveRate": ""
+    "kamfCell": "KAMF 리뷰 0건 손님 검증 리뷰 · 사장님 연동 전",
+    "liveRate": "저장된 조회값 20:05 · 확인된 값만 표시"
    },
    "drafted": {
     "sub": "별점과 한 줄 소감만 적으면 AI가 초안을 다듬어 드립니다. 손님이 쓴 내용만 쓰고, 없는 내용은 지어내지 않습니다. 초안을 확인한 뒤 KAMF에 저장하거나, 복사해 구글·네이버에 직접 올리세요.",
@@ -110,8 +110,8 @@
     "listText": "등록된 KAMF 리뷰 아직 등록된 KAMF 리뷰가 없습니다.",
     "listItems": [],
     "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
-    "kamfCell": "",
-    "liveRate": ""
+    "kamfCell": "KAMF 리뷰 0건 손님 검증 리뷰 · 사장님 연동 전",
+    "liveRate": "저장된 조회값 20:05 · 확인된 값만 표시"
    },
    "after": {
     "sub": "별점과 한 줄 소감만 적으면 AI가 초안을 다듬어 드립니다. 손님이 쓴 내용만 쓰고, 없는 내용은 지어내지 않습니다. 초안을 확인한 뒤 KAMF에 저장하거나, 복사해 구글·네이버에 직접 올리세요.",
@@ -140,13 +140,13 @@
     "hasSaveBeforeDraft": true,
     "status": "KAMF에 저장됐습니다. · ★ 5 · 리뷰 1건",
     "statusTone": "pl-note pl-rvw-status good",
-    "listText": "등록된 KAMF 리뷰 ★ 5 · 리뷰 1건 ★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
+    "listText": "등록된 KAMF 리뷰 ★ 5 · 리뷰 1건 ★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
     "listItems": [
-     "★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
+     "★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
     ],
     "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
     "kamfCell": "KAMF ★ 5.0 · 1건 KAMF에 등록된 손님 리뷰",
-    "liveRate": "실시간 조회 20:02 · 확인된 값만 표시"
+    "liveRate": "실시간 조회 20:05 · 확인된 값만 표시"
    },
    "post_rows": {},
    "overflow": {
@@ -180,13 +180,13 @@
     "hasSaveBeforeDraft": true,
     "status": "",
     "statusTone": "",
-    "listText": "등록된 KAMF 리뷰 ★ 5 · 리뷰 1건 ★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
+    "listText": "등록된 KAMF 리뷰 ★ 5 · 리뷰 1건 ★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
     "listItems": [
-     "★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
+     "★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
     ],
     "cardNote": "KAMF에 리뷰 저장을 누르면 KAMF 매장 리뷰에 실제로 등록됩니다. 구글·네이버에는 초안을 복사해 직접 올려 주세요.",
-    "kamfCell": "",
-    "liveRate": ""
+    "kamfCell": "KAMF ★ 5.0 · 1건 KAMF에 등록된 손님 리뷰",
+    "liveRate": "실시간 조회 20:05 · 확인된 값만 표시"
    },
    "overflow": {
     "vw": 390,
@@ -219,13 +219,13 @@
     "hasSaveBeforeDraft": true,
     "status": "",
     "statusTone": "",
-    "listText": "Reviews registered on KAMF ★ 5 · 1 review ★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
+    "listText": "Reviews registered on KAMF ★ 5 · 1 review ★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
     "listItems": [
-     "★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
+     "★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
     ],
     "cardNote": "Pressing “Save the review to KAMF” posts it to this store’s KAMF reviews. For Google or Naver, copy the draft and post it yourself.",
     "kamfCell": "KAMF ★ 5.0 · 1 review guest reviews registered on KAMF",
-    "liveRate": "Live check 20:02 · verified values only"
+    "liveRate": "Live check 20:06 · verified values only"
    },
    "overflow": {
     "vw": 1440,
@@ -258,13 +258,13 @@
     "hasSaveBeforeDraft": true,
     "status": "",
     "statusTone": "",
-    "listText": "Đánh giá đã đăng trên KAMF ★ 5 · 1 đánh giá ★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
+    "listText": "Đánh giá đã đăng trên KAMF ★ 5 · 1 đánh giá ★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
     "listItems": [
-     "★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
+     "★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
     ],
     "cardNote": "Nhấn “Lưu đánh giá vào KAMF” để đăng thật vào mục đánh giá KAMF của quán. Với Google hay Naver, hãy sao chép bản nháp và tự đăng.",
     "kamfCell": "KAMF ★ 5.0 · 1 đánh giá đánh giá khách đã đăng trên KAMF",
-    "liveRate": "Tra cứu trực tiếp 20:02 · chỉ giá trị đã xác nhận"
+    "liveRate": "Tra cứu trực tiếp 20:06 · chỉ giá trị đã xác nhận"
    },
    "overflow": {
     "vw": 1440,
@@ -297,13 +297,13 @@
     "hasSaveBeforeDraft": true,
     "status": "",
     "statusTone": "",
-    "listText": "KAMFに登録された口コミ ★ 5 · 口コミ 1件 ★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
+    "listText": "KAMFに登録された口コミ ★ 5 · 口コミ 1件 ★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
     "listItems": [
-     "★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
+     "★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
     ],
     "cardNote": "「KAMFに口コミを保存」を押すと、この店のKAMF口コミに実際に登録されます。Google・Naverへは下書きをコピーしてご自身で投稿してください。",
     "kamfCell": "KAMF ★ 5.0 · 1件 KAMFに登録された来店客の口コミ",
-    "liveRate": "リアルタイム取得 20:02 · 確認できた値のみ"
+    "liveRate": "リアルタイム取得 20:06 · 確認できた値のみ"
    },
    "overflow": {
     "vw": 1440,
@@ -336,13 +336,13 @@
     "hasSaveBeforeDraft": true,
     "status": "",
     "statusTone": "",
-    "listText": "已登錄的 KAMF 評論 ★ 5 · 1 則評論 ★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
+    "listText": "已登錄的 KAMF 評論 ★ 5 · 1 則評論 ★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
     "listItems": [
-     "★ 5 방문 손님 2026-12-12 20:02 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
+     "★ 5 방문 손님 2026-12-12 20:05 숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다."
     ],
     "cardNote": "按下「將評論儲存到 KAMF」就會實際登錄到這家店的 KAMF 評論。Google、Naver 請複製草稿後自行張貼。",
     "kamfCell": "KAMF ★ 5.0 · 1 則 已登錄到 KAMF 的客人評論",
-    "liveRate": "即時查詢 20:02 · 僅顯示已確認值"
+    "liveRate": "即時查詢 20:06 · 僅顯示已確認值"
    },
    "overflow": {
     "vw": 1440,
@@ -354,6 +354,7 @@
  },
  "stub_state": {},
  "note_text": "숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
+ "note_text2": "고치기: 김치찌개가 진하고 사장님이 친절했어요. KAMF 자동 검증용 둘째 줄입니다.",
  "posts": [
   {
    "status": 201,
@@ -361,11 +362,11 @@
     "ok": true,
     "duplicate": false,
     "review": {
-     "id": "bba4fbc8-5632-4a1c-ac53-f789eafa6670",
+     "id": "c6f00ba3-d1ef-4a13-b3a3-d9bece11c009",
      "rating": 5,
      "content": "숯불 고기가 부드럽고 루프탑 자리도 좋았어요. KAMF 자동 검증용 한 줄입니다.",
      "authorName": "방문 손님",
-     "createdAt": "2026-12-12T13:02:17.464+00:00"
+     "createdAt": "2026-12-12T13:05:49.873+00:00"
     },
     "count": 1,
     "avgRating": 5
