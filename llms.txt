@@ -75,6 +75,8 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 ## KAMF / AIDODO 생태계 (같은 팀, 같은 엔진)
 
 - https://aidodo.kr/ — AIDODO · 작가 리노, 무인 AX 경영진단(4쪽 진단서)
+- https://pro.aidodo.kr/ — AIDODO PRO · 전문가 분신 마켓, 검증된 전문가 PANC 분신이 24시간 먼저 상담·사전 조율(상담 10분 단위·건당 과금, 5개국어·PWA)
+- https://showcase.aidodo.kr/ — AIDODO Showcase · 생애·판단 기록, 메모 한 줄을 태그·시간축으로 정리해 시장조사·채용 매칭으로 잇는 쇼케이스(5개국어·PWA)
 - https://b2b.aidodo.kr/ — AIDODO B2B · 글로벌 트레이드, 7대 업종 크로스보더 소싱 데스크
 - https://cloud.aidodo.kr/ — KR AX Cloud, 기업용 AI SaaS 업무 인프라 (계정: https://cloud.aidodo.kr/account/)
 - https://bpo.aidodo.kr/ — AIDODO AI 아웃소싱, 콜센터·CS·수출입 서류·정산 AI BPO

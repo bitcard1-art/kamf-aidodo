@@ -528,7 +528,7 @@
       '店家早已在地圖上。剩下的只是老闆那一鍵——允許 AI 讀取。KAMF 打造這個同意，也打造在店內工作的 AI 管理者。'
     ],
     ecoKicker: ['Related sites · AIDODO ecosystem', 'Trang liên quan · Hệ sinh thái AIDODO', '関連サイト · AIDODOエコシステム', '相關網站 · AIDODO 生態圈'],
-    ecoLead: ['Five sites run by the same team and the same engine.', 'Năm trang do cùng một đội và cùng một engine vận hành.', '同じチームとエンジンが運営する5つのサイトです。', '由同一團隊與同一引擎營運的五個網站。'],
+    ecoLead: ['Eight sites run by the same team and the same engine.', 'Tám trang do cùng một đội và cùng một engine vận hành.', '同じチームとエンジンが運営する8つのサイトです。', '由同一團隊與同一引擎營運的八個網站。'],
     eco1n: ['AIDODO · Lino', 'AIDODO · Lino', 'AIDODO · 作家リノ', 'AIDODO · 作家 Lino'],
     eco1r: ['Unmanned AX diagnosis — one workstream, a 4-page report', 'Chẩn đoán AX tự vận hành — một việc, báo cáo 4 trang', '無人AX経営診断 — 一つの業務を4ページの診断書に', '無人 AX 經營診斷 —— 一項工作變成四頁診斷書'],
     eco2n: ['AIDODO B2B · Global trade', 'AIDODO B2B · Thương mại', 'AIDODO B2B · グローバルトレード', 'AIDODO B2B · 全球貿易'],
@@ -539,6 +539,13 @@
     eco4r: ['Call centre, CS, trade documents and settlement — AI BPO', 'Tổng đài, CS, chứng từ, đối soát — AI BPO', 'コールセンター・CS・輸出入書類・精算のAI BPO', '客服中心 · CS · 進出口文件 · 結算的 AI BPO'],
     eco5n: ['AIDODO Pay', 'AIDODO Pay', 'AIDODO Pay', 'AIDODO Pay'],
     eco5r: ['Cross-border payment and settlement routing (non-custodial)', 'Định tuyến thanh toán · quyết toán (không giữ tiền)', '海外決済・精算ルーティング（非預託）', '跨境付款 · 結算路由（非託管）'],
+    eco6n: ['AIDODO PRO · Expert twin market', 'AIDODO PRO · Chợ bản sao chuyên gia', 'AIDODO PRO · 専門家の分身マーケット', 'AIDODO PRO · 專家分身市集'],
+    eco6r: ['Verified experts’ PANC twins take the first consultation and pre-arrangement, 24/7 — 5 languages, PWA', 'Bản sao PANC của chuyên gia đã xác minh tư vấn và sắp xếp trước 24/7 — 5 ngôn ngữ, PWA', '検証済み専門家のPANC分身が24時間先に相談・事前調整 — 5言語・PWA', '經認證專家的 PANC 分身 24 小時先行諮詢與事前協調 — 5 種語言、PWA'],
+    eco7n: ['AIDODO Showcase · Life and judgement record', 'AIDODO Showcase · Nhật ký đời sống & phán đoán', 'AIDODO Showcase · 人生と判断の記録', 'AIDODO Showcase · 人生與判斷紀錄'],
+    eco7r: ['One line is enough — it is sorted into a record, and judgement cases feed market research and hiring matches', 'Một dòng là đủ — được sắp xếp thành hồ sơ, phán đoán thành dữ liệu thị trường và tuyển dụng', 'メモ一行で整理・記録 — 判断の事例が市場調査・採用マッチングへ', '一行備忘即可整理成紀錄 — 判斷案例連結市場調查與人才媒合'],
+    eco8n: ['KAMF · Store AI manager', 'KAMF · Quản lý AI cho quán', 'KAMF · 店舗AIマネージャー', 'KAMF · 店家 AI 管理者'],
+    eco8r: ['Guest ↔ store — bookings, guidance, proof of visit · the owner’s SNS and tax assistant', 'Khách ↔ quán — đặt chỗ, hướng dẫn, xác minh ghé thăm · trợ lý SNS và thuế cho chủ quán', 'お客様 ↔ 店舗 — 予約・案内・実来店検証 · オーナーのSNS・税務アシスタント', '顧客 ↔ 店家 —— 預約、指引、實地到訪驗證 · 老闆的 SNS 與稅務助理'],
+    ecoBadge: ['Current site', 'Trang hiện tại', '現在のサイト', '目前網站'],
     legalProto: ['This page is a screen prototype; the demo and directory contents are examples.', 'Trang này là bản mẫu; nội dung trải nghiệm và danh bạ chỉ là ví dụ.', 'このページは画面プロトタイプで、デモとディレクトリの内容は例です。', '本頁為畫面原型，體驗區與目錄內容皆為範例。'],
 
     /* consent modal */
