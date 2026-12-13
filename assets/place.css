@@ -468,6 +468,25 @@
 .df-stat.is-zero{border-color:#EFE3CE;background:#FDFAF3;}
 .df-stat.is-zero .df-stat-n{color:#8A6524;}
 .df-stat.is-on{border-color:var(--mint-2);background:linear-gradient(180deg,#F6FBF8,#fff);}
+/* 권역별 카드 — 해외 95개 도시를 권역으로 묶어 보여 준다 */
+.df-dbregions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:10px 0 0;}
+.df-dbregion{display:flex;flex-direction:column;gap:2px;min-width:0;margin:0;padding:11px 12px 10px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);text-align:left;font:inherit;color:inherit;cursor:pointer;}
+.df-dbregion:hover{border-color:var(--mint-2);background:#F8FCFA;}
+.df-dbregion-k{font-size:11.6px;font-weight:780;color:var(--muted-2);letter-spacing:-.01em;}
+.df-dbregion-n{font-size:16px;font-weight:820;color:var(--teal-ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.2;}
+.df-dbregion-c{font-size:10.8px;font-weight:700;color:var(--ink);}
+.df-dbregion-d{font-size:10.4px;line-height:1.45;color:var(--muted-2);word-break:keep-all;overflow:hidden;text-overflow:ellipsis;}
+/* 해외 도시 전체 목록(권역별 칩) */
+.df-dbcities{margin:12px 0 0;display:grid;gap:10px;}
+.df-dbgroup{min-width:0;padding:11px 12px 10px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow-sm);}
+.df-dbgroup-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 8px;}
+.df-dbgroup-h b{font-size:12.8px;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.df-dbgroup-h span{font-size:10.9px;font-weight:650;color:var(--muted-2);}
+.df-dbchips{display:flex;flex-wrap:wrap;gap:6px;min-width:0;}
+.df-dbcity{display:inline-flex;align-items:baseline;gap:5px;margin:0;padding:6px 9px;border:1px solid var(--line);border-radius:999px;background:#FBFAF7;font:inherit;color:var(--ink);cursor:pointer;max-width:100%;}
+.df-dbcity:hover{border-color:var(--mint-2);background:#F2FAF6;}
+.df-dbcity b{font-size:11.8px;font-weight:760;letter-spacing:-.02em;white-space:nowrap;}
+.df-dbcity span{font-size:10.4px;font-weight:700;color:var(--teal-ink);font-variant-numeric:tabular-nums;}
 .df-note{margin:11px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);}
 
 /* 검색·필터 */
@@ -522,6 +541,7 @@
 
 @media (max-width:900px){
   .df-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .df-dbregions{grid-template-columns:repeat(3,minmax(0,1fr));}
   .df-why{grid-template-columns:1fr;}
 }
 @media (max-width:760px){
@@ -531,6 +551,10 @@
 }
 @media (max-width:470px){
   .df-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  .df-dbregions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+  .df-dbregion{padding:9px 10px 8px;border-radius:12px;}
+  .df-dbgroup{padding:10px 10px 9px;border-radius:14px;}
+  .df-dbcity{padding:5px 8px;}
   .df-stat{padding:12px 12px 11px;border-radius:14px;}
   .df-stat-n{font-size:18px;}
   .df-stat-d{font-size:10.6px;}

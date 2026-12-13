@@ -590,6 +590,7 @@
     renderPreview();
     syncConsentedStates();
     renderGuest();
+    if (document.getElementById('dfDbStats')) dfRenderIntlDb();
     if (mode === 'owner') {
       renderOwnerBanner();
       if (activeView === 'owner') renderOwnerHome();
@@ -2965,6 +2966,142 @@
     return L5('등록 매장 ' + total + '곳 중 ' + shown + '곳', shown + ' of ' + total + ' published stores', shown + ' trên ' + total + ' quán đã đăng', '登録' + total + '店のうち' + shown + '店', '已登錄 ' + total + ' 家中的 ' + shown + ' 家');
   }
 
+  /* ---------------- 전국 · 글로벌 소상공인 DB 현황 ----------------
+     한국 공공데이터 수치와 함께, 해외 95개 도시는 assets/intl-regions.js(window.KAMF_INTL)에서
+     그대로 읽어 권역별로 묶어 보여 준다. 도시 수·매장 수는 데이터에서 합산하므로
+     도시가 늘면 목록과 합계가 함께 바뀐다(스크립트에 숫자를 박지 않는다). */
+  const DF_KR_DISTRICTS = 256;
+  const DF_KR_STORES = 2753778;
+  const DF_KR_SOURCE = 2753776;
+  const DF_KR_CATS = 247;
+  /* window.KAMF_INTL.groups(37개 국가 묶음)를 큰 권역으로 다시 묶는다. */
+  const DF_INTL_MACRO = [
+    { key: 'jp', groups: ['EXTJP'], label: ['일본', 'Japan', 'Nhật Bản', '日本', '日本'] },
+    { key: 'tw', groups: ['EXTTW', 'EXTHK'], label: ['대만·홍콩', 'Taiwan · Hong Kong', 'Đài Loan · Hồng Kông', '台湾・香港', '台灣·香港'] },
+    { key: 'cn', groups: ['EXTCN'], label: ['중국', 'China', 'Trung Quốc', '中国', '中國'] },
+    { key: 'sea', groups: ['EXTVN', 'EXTTH', 'EXTSG', 'EXTMY', 'EXTID', 'EXTPH'], label: ['동남아', 'Southeast Asia', 'Đông Nam Á', '東南アジア', '東南亞'] },
+    { key: 'in', groups: ['EXTIN'], label: ['인도', 'India', 'Ấn Độ', 'インド', '印度'] },
+    { key: 'eu-w', groups: ['EXTFR', 'EXTNL', 'EXTBE', 'EXTGB', 'EXTIE'], label: ['서유럽', 'Western Europe', 'Tây Âu', '西ヨーロッパ', '西歐'] },
+    { key: 'eu-sw', groups: ['EXTES', 'EXTPT', 'EXTIT', 'EXTGR', 'EXTTR'], label: ['서남유럽', 'South-west Europe', 'Tây Nam Âu', '西南ヨーロッパ', '西南歐'] },
+    { key: 'eu-cne', groups: ['EXTDE', 'EXTAT', 'EXTCH', 'EXTCZ', 'EXTHU', 'EXTPL', 'EXTSE', 'EXTDK'], label: ['중북동유럽', 'Central & north-east Europe', 'Trung – Đông Bắc Âu', '中北東ヨーロッパ', '中北東歐'] },
+    { key: 'na', groups: ['EXTUS', 'EXTCA', 'EXTMX'], label: ['북미', 'North America', 'Bắc Mỹ', '北米', '北美'] },
+    { key: 'sa', groups: ['EXTBR', 'EXTAR', 'EXTCL', 'EXTCO', 'EXTPE'], label: ['남미', 'South America', 'Nam Mỹ', '南米', '南美'] }
+  ];
+  function dfIntlRegionList() {
+    const I = window.KAMF_INTL;
+    if (!I || !I.cities) return null;
+    const codes = Object.keys(I.cities);
+    const byGroup = {};
+    (I.groups || []).forEach(function (g) { if (g && g.key) byGroup[g.key] = g; });
+    const used = {};
+    const out = DF_INTL_MACRO.map(function (m) {
+      const cities = [];
+      let sum = 0;
+      m.groups.forEach(function (gk) {
+        const g = byGroup[gk];
+        const list = (g && g.codes && g.codes.length) ? g.codes : codes.filter(function (c) { return (I.cities[c] || {}).group === gk; });
+        list.forEach(function (code) {
+          const c = I.cities[code];
+          if (!c || used[code]) return;
+          used[code] = 1;
+          cities.push({ code: code, name: T(c.short || c.name), count: Number(c.count) || 0 });
+          sum += Number(c.count) || 0;
+        });
+      });
+      cities.sort(function (a, b) { return b.count - a.count; });
+      return { key: m.key, label: T(m.label), cities: cities, count: cities.length, sum: sum };
+    });
+    /* 권역 묶음에 아직 들어가지 않은 도시가 생겨도 빠뜨리지 않는다. */
+    const rest = codes.filter(function (c) { return !used[c]; });
+    if (rest.length) {
+      let sum = 0;
+      const cities = rest.map(function (code) {
+        const c = I.cities[code] || {};
+        sum += Number(c.count) || 0;
+        return { code: code, name: T(c.short || c.name), count: Number(c.count) || 0 };
+      });
+      cities.sort(function (a, b) { return b.count - a.count; });
+      out.push({ key: 'etc', label: L5('그 밖의 도시', 'Other cities', 'Thành phố khác', 'その他の都市', '其他城市'), cities: cities, count: cities.length, sum: sum });
+    }
+    return {
+      regions: out,
+      cities: out.reduce(function (a, r) { return a + r.count; }, 0),
+      total: out.reduce(function (a, r) { return a + r.sum; }, 0)
+    };
+  }
+  function dfRenderIntlDb() {
+    const stats = document.getElementById('dfDbStats');
+    const regs = document.getElementById('dfDbRegions');
+    const cityBox = document.getElementById('dfDbCities');
+    const sumEl = document.getElementById('dfDbSum');
+    if (!stats && !regs && !cityBox) return;
+    const data = dfIntlRegionList();
+    const intlTotal = data ? data.total : ((window.KAMF_INTL && window.KAMF_INTL.total) || 0);
+    const intlCities = data ? data.cities : 0;
+    const grand = DF_KR_STORES + intlTotal;
+
+    if (stats) {
+      stats.innerHTML =
+        '<article class="df-stat is-on"><p class="df-stat-n">' + nf(DF_KR_STORES) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('한국 ' + DF_KR_DISTRICTS + '개 시·군·구', 'Korea — ' + DF_KR_DISTRICTS + ' districts', 'Hàn Quốc — ' + DF_KR_DISTRICTS + ' quận/huyện', '韓国 ' + DF_KR_DISTRICTS + '市区郡', '韓國 ' + DF_KR_DISTRICTS + ' 市郡區') + '</p><p class="df-stat-d">' + L5('공공데이터 원본 ' + nf(DF_KR_SOURCE) + '곳 (2026.09.30)', 'public dataset ' + nf(DF_KR_SOURCE) + ' (30 Sep 2026)', 'dữ liệu công khai ' + nf(DF_KR_SOURCE) + ' (30/09/2026)', '公共データ原本 ' + nf(DF_KR_SOURCE) + '店（2026.09.30）', '公共資料原樣 ' + nf(DF_KR_SOURCE) + ' 家（2026.09.30）') + '</p></article>' +
+        '<article class="df-stat is-on"><p class="df-stat-n">' + nf(intlTotal) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('해외 ' + intlCities + '개 도시', 'Abroad — ' + intlCities + ' cities', 'Nước ngoài — ' + intlCities + ' thành phố', '海外 ' + intlCities + '都市', '海外 ' + intlCities + ' 城市') + '</p><p class="df-stat-d">' + L5('OpenStreetMap(ODbL) 등록 매장 · 권역 ' + (data ? data.regions.length : 0) + '개', 'OpenStreetMap (ODbL) stores · ' + (data ? data.regions.length : 0) + ' regions', 'quán trên OpenStreetMap (ODbL) · ' + (data ? data.regions.length : 0) + ' khu vực', 'OpenStreetMap（ODbL）登録店舗 · ' + (data ? data.regions.length : 0) + ' 地域', 'OpenStreetMap（ODbL）登録店家 · ' + (data ? data.regions.length : 0) + ' 個區域') + '</p></article>' +
+        '<article class="df-stat"><p class="df-stat-n">' + nf(grand) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('한국 + 해외 통합', 'Korea + abroad', 'Hàn Quốc + nước ngoài', '韓国＋海外', '韓國 ＋ 海外') + '</p><p class="df-stat-d">' + L5('모두 실시간 지도 탑재', 'all live on the map', 'tất cả trên bản đồ', 'すべて地図に反映', '全部即時上圖') + '</p></article>' +
+        '<article class="df-stat"><p class="df-stat-n">' + DF_KR_CATS + L5('개', '', ' ngành', '業種', ' 種') + '</p><p class="df-stat-t">' + L5('업종 (소분류)', 'Categories (sub-class)', 'Ngành (nhóm nhỏ)', '業種（小分類）', '業別（細類）') + '</p><p class="df-stat-d">' + L5('대분류 10 · 중분류 75 · 소분류 247', '10 major · 75 mid · 247 sub', '10 nhóm lớn · 75 nhóm vừa · 247 nhóm nhỏ', '大分類10・中分類75・小分類247', '大類 10 · 中類 75 · 細類 247') + '</p></article>';
+    }
+
+    if (regs) {
+      regs.innerHTML = (data ? data.regions : []).map(function (r) {
+        const names = r.cities.slice(0, 4).map(function (c) { return c.name; }).join(' · ');
+        return '<button type="button" class="df-dbregion" data-dbgo="' + esc(r.key) + '" title="' + esc(L5('아래 도시 목록에서 ' + r.label + ' 보기', 'See the ' + r.label + ' cities below', 'Xem các thành phố ' + r.label + ' ở dưới', '下の都市一覧で' + r.label + 'を見る', '在下方城市清單查看' + r.label)) + '">' +
+          '<span class="df-dbregion-k">' + esc(r.label) + '</span>' +
+          '<b class="df-dbregion-n">' + nf(r.sum) + L5('곳', '', ' quán', '店', ' 家') + '</b>' +
+          '<span class="df-dbregion-c">' + r.count + L5('개 도시', ' cities', ' thành phố', '都市', ' 城市') + '</span>' +
+          (names ? '<span class="df-dbregion-d">' + esc(names) + (r.cities.length > 4 ? ' …' : '') + '</span>' : '') +
+        '</button>';
+      }).join('');
+    }
+
+    if (cityBox) {
+      cityBox.innerHTML = (data ? data.regions : []).map(function (r) {
+        return '<div class="df-dbgroup" id="dfDbGroup-' + esc(r.key) + '">' +
+          '<div class="df-dbgroup-h"><b>' + esc(r.label) + '</b><span>' + r.count + L5('개 도시 · ', ' cities · ', ' thành phố · ', '都市 · ', ' 城市 · ') + nf(r.sum) + L5('곳', '', ' quán', '店', ' 家') + '</span></div>' +
+          '<div class="df-dbchips">' + r.cities.map(function (c) {
+            return '<button type="button" class="df-dbcity" data-dbcity="' + esc(c.code) + '" title="' + esc(L5(c.name + ' 지도로 이동', 'Open the map for ' + c.name, 'Mở bản đồ ' + c.name, c.name + ' の地図へ', '移到 ' + c.name + ' 地圖')) + '">' +
+              '<b>' + esc(c.name) + '</b><span>' + nf(c.count) + '</span></button>';
+          }).join('') + '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    if (sumEl) {
+      sumEl.textContent = L5(
+        '한국 ' + DF_KR_DISTRICTS + '개 시·군·구 ' + nf(DF_KR_STORES) + '곳 + 해외 ' + intlCities + '개 도시 ' + nf(intlTotal) + '곳 = ' + nf(grand) + '곳 · 도시 이름을 누르면 그 도시 지도로 바로 이동합니다.',
+        DF_KR_STORES.toLocaleString('en-US') + ' stores in all ' + DF_KR_DISTRICTS + ' Korean districts + ' + intlTotal.toLocaleString('en-US') + ' in ' + intlCities + ' cities abroad = ' + grand.toLocaleString('en-US') + ' in all. Tap a city to open its map.',
+        nf(DF_KR_STORES) + ' quán ở ' + DF_KR_DISTRICTS + ' quận/huyện Hàn Quốc + ' + nf(intlTotal) + ' quán ở ' + intlCities + ' thành phố nước ngoài = ' + nf(grand) + ' quán. Nhấn tên thành phố để mở bản đồ.',
+        '韓国' + DF_KR_DISTRICTS + '市区郡' + nf(DF_KR_STORES) + '店＋海外' + intlCities + '都市' + nf(intlTotal) + '店＝' + nf(grand) + '店。都市名を押すとその都市の地図へ移動します。',
+        '韓國 ' + DF_KR_DISTRICTS + ' 市郡區 ' + nf(DF_KR_STORES) + ' 家 ＋ 海外 ' + intlCities + ' 城市 ' + nf(intlTotal) + ' 家 ＝ ' + nf(grand) + ' 家。點城市名稱即跳到該城市地圖。'
+      );
+    }
+  }
+  /* 해외 도시 칩 → 그 도시 지역으로 전환하고 지도로 이동한다. */
+  function dfGoCity(code) {
+    const I = window.KAMF_IKSAN;
+    if (!I || !I.setRegion || !code) return;
+    /* 이전 검색어·업종·상황 조건을 지우고 그 도시 전체를 보여 준다. */
+    dirQuery = ''; dirChip = ''; dirSit = '';
+    const input = document.getElementById('dirSearch');
+    if (input) input.value = '';
+    const done = function () {
+      try { dfSyncPilotMarkers(); } catch (e) {}
+      dfRunSearch(false);
+      const el = document.getElementById('dfMap');
+      if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      toast(L5(I.regionName ? I.regionName() + ' 지도로 이동했습니다.' : '도시 지도로 이동했습니다.', 'Moved to the map for ' + (I.regionName ? I.regionName() : 'the city') + '.', 'Đã tới bản đồ ' + (I.regionName ? I.regionName() : 'thành phố') + '.', (I.regionName ? I.regionName() : '都市') + 'の地図へ移動しました。', '已移到 ' + (I.regionName ? I.regionName() : '該城市') + ' 地圖。'));
+    };
+    try {
+      Promise.resolve(I.setRegion(code)).then(done, done);
+    } catch (e) { done(); }
+  }
+
   function renderDirFront() {
     const host = document.querySelector('#dirFront');
     if (!host) return;
@@ -3065,10 +3202,7 @@
             '<div class="df-map-fallback" id="dfMapFallback" hidden>' +
               '<p class="df-map-fb-t">' + L5('지도를 불러오지 못했습니다.', 'The map could not be loaded.', 'Không tải được bản đồ.', '地図を読み込めませんでした。', '無法載入地圖。') + '</p>' +
               '<p class="df-map-fb-d">' + L5('아래 목록에서 매장을 바로 열 수 있습니다.', 'You can still open the stores from the list.', 'Bạn vẫn mở được quán từ danh sách.', '下の一覧から直接開けます。', '仍可從下方清單直接開啟。') + '</p>' +
-              '<div class="df-map-fb-list">' + DIR_ORDER.map(function (k) {
-                const b = plDataFor(k);
-                return '<button type="button" class="df-map-fb-item" data-pstore="' + k + '"><b>' + esc(T(b.name)) + '</b><span>' + esc(T(b.addr)) + '</span></button>';
-              }).join('') + '</div>' +
+              '<div class="df-map-fb-list" id="dfMapFbList"></div>' +
             '</div>' +
           '</div>' +
           '<aside class="df-results" aria-label="' + L5('매장 목록', 'Store list', 'Danh sách quán', '店舗一覧', '店家清單') + '">' +
@@ -3094,19 +3228,12 @@
       '</section>' +
 
       '<section class="df-db" id="dfDb">' +
-        '<div class="df-sec-h"><h2>' + L5('전국 소상공인 DB 현황', 'Nationwide small-business database', 'CSDL hộ kinh doanh toàn quốc', '全国小規模事業者DB', '全國小微商家資料庫') + '</h2><p>' + L5('공공데이터 기준 · 수집 전 매장은 올리지 않습니다', 'Public dataset · no store listed before collection', 'Dữ liệu công khai · không đăng trước khi thu thập', '公共データ基準 · 収集前の店舗は載せません', '公共資料為準 · 收集前不先放店家') + '</p></div>' +
-        '<div class="df-stats">' +
-          '<article class="df-stat"><p class="df-stat-n">2,753,776' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 영업 중 상가업소', 'Active shops nationwide', 'Cửa hàng đang hoạt động toàn quốc', '全国の営業中店舗', '全國營業中店家') + '</p><p class="df-stat-d">' + L5('소상공인시장진흥공단 상가(상권)정보 · 2026-09-30 기준', 'Small Enterprise Market Service shop dataset · as of 30 Sep 2026', 'Dữ liệu cửa hàng của SEMAS · tính đến 30/09/2026', '小商工人市場振興公団の商街情報 · 2026-09-30基準', '小商工人市場振興公團商街資訊 · 2026-09-30 為準') + '</p></article>' +
-          '<article class="df-stat"><p class="df-stat-n">247' + L5('개', '', ' ngành', '業種', ' 種') + '</p><p class="df-stat-t">' + L5('업종 (소분류)', 'Categories (sub-class)', 'Ngành (nhóm nhỏ)', '業種（小分類）', '業別（細類）') + '</p><p class="df-stat-d">' + L5('대분류 10 · 중분류 75 · 소분류 247', '10 major · 75 mid · 247 sub', '10 nhóm lớn · 75 nhóm vừa · 247 nhóm nhỏ', '大分類10・中分類75・小分類247', '大類 10 · 中類 75 · 細類 247') + '</p></article>' +
-          '<article class="df-stat is-on"><p class="df-stat-n">13,869' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('익산시 실시간 지도 탑재', 'Iksan stores live on the map', 'Quán Iksan đang hiển thị', '益山市を地図に反映中', '益山市即時上圖') + '</p><p class="df-stat-d">' + L5('전북특별자치도 익산시 전수 · 대분류 10 · 소분류 239', 'All of Iksan, Jeollabuk-do · 10 major · 239 sub-categories', 'Toàn bộ Iksan · 10 nhóm lớn · 239 nhóm nhỏ', '全北益山市全件 · 大分類10 · 小分類239', '全北益山市全數 · 大類 10 · 細類 239') + '</p></article>' +
-          '<article class="df-stat is-on"><p class="df-stat-n">18,498' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('용인시 기흥구 실시간 지도 탑재', 'Giheung-gu, Yongin live on the map', 'Giheung-gu, Yongin đang hiển thị', '龍仁市器興区を地図に反映中', '龍仁市器興區即時上圖') + '</p><p class="df-stat-d">' + L5('경기도 용인시 기흥구 전수 · 대분류 10 · 소분류 241', 'All of Giheung-gu, Yongin, Gyeonggi-do · 10 major · 241 sub-categories', 'Toàn bộ Giheung-gu, Yongin · 10 nhóm lớn · 241 nhóm nhỏ', '京畿道龍仁市器興区全件 · 大分類10 · 小分類241', '京畿道龍仁市器興區全數 · 大類 10 · 細類 241') + '</p></article>' +
-          '<article class="df-stat is-on"><p class="df-stat-n">2,753,778' + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('전국 시·군·구 지도 탑재 완료', 'Every district live on the map', 'Toàn bộ quận/huyện trên bản đồ', '全国の市区郡を地図に搭載完了', '全國市郡區已全數上圖') + '</p><p class="df-stat-d">' + L5('시·군·구 256개 전수 · 대분류 10 · 소분류 247', '256 districts · 10 major · 247 sub-categories', '256 quận/huyện · 10 nhóm lớn · 247 nhóm nhỏ', '市区郡256 · 大分類10 · 小分類247', '市郡區 256 · 大類 10 · 細類 247') + '</p></article>' +
-          '<article class="df-stat is-on"><p class="df-stat-n">1,003' + L5('곳', '', ' quán', '店', ' 家') + '</p><p class="df-stat-t">' + L5('베트남 나트랑 지도 탑재', 'Nha Trang, Vietnam live on the map', 'Nha Trang, Việt Nam trên bản đồ', 'ベトナム・ニャチャンを地図に反映', '越南芽莊即時上圖') + '</p><p class="df-stat-d">' + L5('해외 확장 1호 거점 · OpenStreetMap(ODbL) 등록 매장', 'First overseas hub · stores recorded in OpenStreetMap (ODbL)', 'Cơ sở quốc tế đầu tiên · quán có trên OpenStreetMap (ODbL)', '海外展開1号拠点 · OpenStreetMap（ODbL）登録店舗', '海外拓展 1 號據點 · OpenStreetMap（ODbL）登録店家') + '</p></article>' +
-          '<article class="df-stat is-on"><p class="df-stat-n">430,449' + L5('곳', '', ' places', '店', ' 家') + '</p><p class="df-stat-t">' + L5('해외 95개 도시 지도 탑재', '95 cities abroad live on the map', '95 thành phố nước ngoài trên bản đồ', '海外95都市を地図に反映', '海外 95 城市即時上圖') + '</p><p class="df-stat-d">' + L5('도쿄·오사카·교토·타이베이·방콕·싱가포르·파리·뉴욕·베를린·이스탄불·상파울루·상하이·선전 등 · OpenStreetMap(ODbL)·대만 관광서 등록 매장', 'Tokyo, Osaka, Kyoto, Taipei, Bangkok, Singapore, Paris, New York, Berlin, Istanbul, São Paulo, Shanghai, Shenzhen and more · OpenStreetMap (ODbL) and Taiwan Tourism Bureau stores', 'Tokyo, Osaka, Kyoto, Đài Bắc, Bangkok, Singapore, Paris, New York, Berlin, Istanbul, São Paulo, Thượng Hải, Thâm Quyến… · quán trên OpenStreetMap (ODbL) và Cục Du lịch Đài Loan', '東京・大阪・京都・台北・バンコク・シンガポール・パリ・ニューヨーク・ベルリン・イスタンブール・サンパウロ・上海・深圳など · OpenStreetMap（ODbL）・台湾観光署登録店舗', '東京、大阪、京都、台北、曼谷、新加坡、巴黎、紐約、柏林、伊斯坦堡、聖保羅、上海、深圳等 · OpenStreetMap（ODbL）與台灣觀光署登録店家') + '</p></article>' +
-          '<article class="df-stat is-on"><p class="df-stat-n">36,688' + L5('곳', '', ' places', '店', ' 家') + '</p><p class="df-stat-t">' + L5('일본 도쿄 지도 탑재', 'Tokyo, Japan live on the map', 'Tokyo, Nhật Bản trên bản đồ', '日本・東京を地図に反映', '日本東京即時上圖') + '</p><p class="df-stat-d">' + L5('시부야·신주쿠·긴자·도쿄역·롯폰기 + 아사쿠사·우에노·이케부쿠로·시나가와·메구로·혼고 11개 구 · OpenStreetMap(ODbL) 등록 매장', 'Shibuya, Shinjuku, Ginza, Tokyo Station, Roppongi + Asakusa, Ueno, Ikebukuro, Shinagawa, Meguro, Hongo — 11 wards · stores recorded in OpenStreetMap (ODbL)', '11 quận Shibuya·Shinjuku·Ginza·Tokyo·Roppongi·Asakusa·Ueno·Ikebukuro·Shinagawa·Meguro·Hongo · quán có trên OpenStreetMap (ODbL)', '渋谷・新宿・銀座・東京駅・六本木＋浅草・上野・池袋・品川・目黒・本郷の11区 · OpenStreetMap（ODbL）登録店舗', '澀谷、新宿、銀座、東京駅、六本木＋淺草、上野、池袋、品川、目黒、本郷 11 區 · OpenStreetMap（ODbL）登録店家') + '</p></article>' +
-          '<article class="df-stat is-on"><p class="df-stat-n">26,162' + L5('곳', '', ' places', '店', ' 家') + '</p><p class="df-stat-t">' + L5('대만 타이베이 지도 탑재', 'Taipei, Taiwan live on the map', 'Taipei, Đài Loan trên bản đồ', '台湾・台北を地図に反映', '台灣台北即時上圖') + '</p><p class="df-stat-d">' + L5('다안·중산·중정·완화·신이·쑹산·다퉁 + 스린·베이터우·네이후·원산 11개 구 · OpenStreetMap(ODbL) + 대만 관광서', '11 districts — Da’an, Zhongshan, Zhongzheng, Wanhua, Xinyi, Songshan, Datong + Shilin, Beitou, Neihu, Wenshan · OpenStreetMap (ODbL) + Taiwan Tourism Bureau', '11 quận · OpenStreetMap (ODbL) + Cục Du lịch Đài Loan', '11区 · OpenStreetMap（ODbL）＋台湾観光署', '11 區 · OpenStreetMap（ODbL）＋台灣觀光署') + '</p></article>' +
-        '</div>' +
-        '<p class="ik-dbsum">' + L5('전국 2,753,778곳 · 시·군·구 256개 + 해외 95개 도시 430,449곳 = 3,184,227곳 실시간 지도 탑재', '2,753,778 stores · all 256 Korean districts plus 430,449 in 95 cities abroad — 3,184,227 in all, live on the map', '2.753.778 quán · 256 quận/huyện Hàn Quốc và 430.449 quán ở 95 thành phố nước ngoài — tổng 3.184.227 quán trên bản đồ', '全国2,753,778店 · 市区郡256＋海外95都市430,449店＝3,184,227店を地図に反映中', '全國 2,753,778 家 · 市郡區 256 ＋ 海外 95 城市 430,449 家 ＝ 3,184,227 家即時上圖') + '</p>' +
+        '<div class="df-sec-h"><h2>' + L5('전국 · 글로벌 소상공인 DB 현황', 'Nationwide & global small-business database', 'CSDL hộ kinh doanh toàn quốc & toàn cầu', '全国・グローバル小規模事業者DB', '全國 · 全球小微商家資料庫') + '</h2><p>' + L5('한국 공공데이터 + 해외 OpenStreetMap(ODbL) 기준 · 수집 전 매장은 올리지 않습니다', 'Korean public dataset + OpenStreetMap (ODbL) abroad · no store listed before collection', 'Dữ liệu công khai Hàn Quốc + OpenStreetMap (ODbL) nước ngoài · không đăng trước khi thu thập', '韓国公共データ＋海外OpenStreetMap（ODbL）基準 · 収集前の店舗は載せません', '韓國公共資料 ＋ 海外 OpenStreetMap（ODbL）為準 · 收集前不先放店家') + '</p></div>' +
+        /* 숫자·권역·도시 목록은 아래 dfRenderIntlDb()가 window.KAMF_INTL 에서 읽어 그린다. */
+        '<div class="df-stats" id="dfDbStats"></div>' +
+        '<div class="df-dbregions" id="dfDbRegions"></div>' +
+        '<div class="df-dbcities" id="dfDbCities"></div>' +
+        '<p class="ik-dbsum" id="dfDbSum"></p>' +
         '<p class="df-note">' + L5('전국 256개 시·군·구 공공데이터 매장은 실증 1호 매장과 섞지 않고 “공공데이터 등록”으로 표시합니다. 영업시간·메뉴·전화는 사장님 연동 전이라 “미등록”이며, 확인되지 않은 값을 AI가 지어내지 않습니다. 해외 95개 도시는 OpenStreetMap(ODbL)·대만 관광서 등록값만 보여 주고, 한국어 이름이 없으면 영어·현지 상호로 표기합니다.', 'Public-dataset stores in all 256 Korean districts are marked “public dataset” and never mixed with the pilot store. Hours, menu and phone stay “not registered” until the owner links the store; the AI never invents an unconfirmed value. For the 95 cities abroad only OpenStreetMap (ODbL) and Taiwan Tourism Bureau values are shown; where a Korean name is missing the English or local name is used.', 'Quán từ dữ liệu công khai ở 256 quận/huyện Hàn Quốc được ghi “dữ liệu công khai”, không trộn với quán thí điểm. Giờ, thực đơn, điện thoại là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận. 95 thành phố nước ngoài chỉ hiển thị giá trị trên OpenStreetMap (ODbL) và Cục Du lịch Đài Loan; thiếu tên tiếng Hàn thì dùng tên tiếng Anh hoặc bản địa.', '韓国256市区郡の公共データ店舗は実証1号店と混ぜず「公共データ登録」と表示します。営業時間・メニュー・電話はオーナー未連携のため「未登録」で、確認できていない値をAIが作ることはありません。海外95都市はOpenStreetMap（ODbL）・台湾観光署の登録値のみ表示し、韓国語名がなければ英語・現地の店名で表記します。', '韓國 256 個市郡區的公共資料店家標示為「公共資料登録」，不與實證 1 號店混在一起。營業時間、菜單、電話在老闆連結前為「未登録」，AI 不會編造未確認的值。海外 95 城市只顯示 OpenStreetMap（ODbL）與台灣觀光署登録值，缺韓文名稱時以英文或當地店名標示。') + '</p>' +
       '</section>' +
 
@@ -3131,6 +3258,8 @@
           '<button type="button" class="pl-btn" data-plogin>' + L5('내 매장 AI 연결 신청', 'Link my store to AI', 'Đăng ký liên kết quán với AI', '自店のAI連携を申し込む', '申請我的店家 AI 連結') + '</button>' +
         '</div>' +
       '</section>';
+    dfRenderIntlDb();
+    dfRenderMapFallback();
     dfInitMap();
     dfRunSearch(false);
     dfLoadStats();
@@ -3598,6 +3727,11 @@
   function dfRunSearch(animate) {
     /* 검색어에 지역명(강남구·해운대구·제주시…)이 있으면 그 지역으로 넘어간 뒤 다시 돈다. */
     if (!dfRegionGuard(animate)) return;
+    /* 이전 지역에서 열려 있던 실증 매장 핀·팝업을 먼저 걷어낸다 — 다른 지역 검색에 익산 매장이 섞이지 않게. */
+    if (dfMap) {
+      dfSyncPilotMarkers();
+      if (!dfPilotHere()) { try { dfMap.closePopup(); } catch (e) {} }
+    }
     const eff = dfEffQuery();
     const intent = dfIntent(eff);
     /* 검색어에서 동을 인식했고 이미 그 시·군·구에 있으면 행정동 필터로 걸어 "그 동 매장"만 남긴다. */
@@ -3759,6 +3893,42 @@
   /* 실증 매장 핀은 '조건에 실제로 맞는 매장'만 또렷하게 둔다.
      forceFilter 가 true 인데 맞는 매장이 하나도 없으면 전부 흐리게 한다 —
      예전에는 빈 목록을 "조건 없음"으로 읽어 "익산 카페" 검색에도 서울식당 핀이 남았다. */
+  /* 실증(사장님 연동) 매장은 그 지역에 연동 매장이 있을 때만 지도에 올린다.
+     익산시(52140)를 벗어나면 「서울식당」 핀·팝업을 지도에서 완전히 뺀다 —
+     다른 지역 목록 옆에 익산 매장이 남아 있으면 그 지역 매장처럼 보이기 때문이다. */
+  function dfPilotHere() {
+    try { return !!(window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere()); }
+    catch (e) { return false; }
+  }
+  function dfAddPilotMarker(key) {
+    if (!dfMap || dfMarkers[key]) return dfMarkers[key] || null;
+    const b = PLACE_DATA[key];
+    if (!b || !b.lat) return null;
+    const m = L.marker([b.lat, b.lng], { icon: dfIcon(''), title: T(b.name), keyboard: true, riseOnHover: true }).addTo(dfMap);
+    m.bindPopup(dfPopupHTML(key), { maxWidth: 270, minWidth: 200, closeButton: true, autoPanPadding: [24, 24] });
+    m.bindTooltip(dfTooltipLine(key), { permanent: true, direction: 'auto', offset: [0, 0], className: 'df-pin-tip', opacity: 1 });
+    m.on('click', function () { dfHighlightCard(key); });
+    dfMarkers[key] = m;
+    return m;
+  }
+  /* 지역이 바뀌거나 다른 지역을 검색할 때 — 연동 지역이 아니면 핀·팝업을 지도에서 빼고,
+     다시 연동 지역(익산시)으로 돌아오면 조건에 맞는 핀만 다시 올린다. */
+  function dfSyncPilotMarkers() {
+    if (!dfMap) return;
+    const here = dfPilotHere();
+    DIR_ORDER.forEach(function (key) {
+      if (!here) {
+        const m = dfMarkers[key];
+        if (!m) return;
+        try { m.closePopup(); } catch (e) {}
+        try { m.closeTooltip(); } catch (e) {}
+        try { if (dfMap.hasLayer(m)) dfMap.removeLayer(m); } catch (e) {}
+        delete dfMarkers[key];
+        return;
+      }
+      dfAddPilotMarker(key);
+    });
+  }
   function dfUpdatePins(matched, forceFilter) {
     if (!dfMap) return;
     const list = matched || [];
@@ -3774,7 +3944,7 @@
       const el = m.getElement ? m.getElement() : null;
       if (el) { el.classList.toggle('is-dim', !isMatch); el.classList.toggle('is-match', isMatch); }
       if (isMatch) { try { m.setTooltipContent(dfTooltipLine(k)); m.openTooltip(); } catch (e) {} }
-      else { try { m.closeTooltip(); } catch (e) {} }
+      else { try { m.closeTooltip(); } catch (e) {} try { m.closePopup(); } catch (e) {} }
     });
   }
   function dfHighlightCard(key) {
@@ -3858,7 +4028,20 @@
     setTimeout(function () { dfProgramMove = false; }, 800);
     dfUpdatePins([], !!(dirQuery || dirChip || dirSit));
   }
+  /* 지도를 못 불러왔을 때의 대체 목록 — 실증 매장은 그 지역에 있을 때만 보여 준다.
+     다른 지역에서 「서울식당」이 목록에 남으면 그 지역 매장처럼 보이기 때문이다. */
+  function dfRenderMapFallback() {
+    const host = document.getElementById('dfMapFbList');
+    if (!host) return;
+    if (!dfPilotHere()) { host.innerHTML = ''; host.hidden = true; return; }
+    host.hidden = false;
+    host.innerHTML = DIR_ORDER.map(function (k) {
+      const b = plDataFor(k);
+      return '<button type="button" class="df-map-fb-item" data-pstore="' + k + '"><b>' + esc(T(b.name)) + '</b><span>' + esc(T(b.addr)) + '</span></button>';
+    }).join('');
+  }
   function dfMapFail() {
+    dfRenderMapFallback();
     const wrap = document.getElementById('dfMapWrap');
     const fb = document.getElementById('dfMapFallback');
     if (wrap) wrap.classList.add('is-down');
@@ -3918,22 +4101,21 @@
       tiles.on('tileerror', function () { badTiles++; if (!okTiles && badTiles >= 3) dfMapFail(); });
       tiles.addTo(dfMap);
       const pts = [];
-      DIR_ORDER.forEach(function (key) {
-        const b = PLACE_DATA[key];
-        if (!b || !b.lat) return;
-        const m = L.marker([b.lat, b.lng], { icon: dfIcon(''), title: T(b.name), keyboard: true, riseOnHover: true }).addTo(dfMap);
-        m.bindPopup(dfPopupHTML(key), { maxWidth: 270, minWidth: 200, closeButton: true, autoPanPadding: [24, 24] });
-        m.bindTooltip(dfTooltipLine(key), { permanent: true, direction: 'auto', offset: [0, 0], className: 'df-pin-tip', opacity: 1 });
-        m.on('click', function () { dfHighlightCard(key); });
-        dfMarkers[key] = m;
-        pts.push([b.lat, b.lng]);
+      /* 실증 매장 핀은 그 지역에 연동 매장이 있을 때만 올린다(익산시). */
+      const pilotHere0 = dfPilotHere();
+      if (pilotHere0) DIR_ORDER.forEach(function (key) {
+        const m = dfAddPilotMarker(key);
+        if (m) pts.push([PLACE_DATA[key].lat, PLACE_DATA[key].lng]);
       });
       const focusKey = (dfPendingFocus && dfMarkers[dfPendingFocus]) ? dfPendingFocus : null;
       dfPendingFocus = null;
       dfProgramMove = true;
+      /* 실증 매장이 없는 지역이면 익산 좌표가 아니라 지금 지역 경계(없으면 전국)에서 시작한다. */
+      const homeBounds = pilotHere0 ? null : ((window.KAMF_IKSAN && window.KAMF_IKSAN.regionBounds) ? window.KAMF_IKSAN.regionBounds() : null);
       if (focusKey) dfMap.setView([PLACE_DATA[focusKey].lat, PLACE_DATA[focusKey].lng], DF_FOCUS_ZOOM);
+      else if (homeBounds && homeBounds.length === 2) dfMap.fitBounds(L.latLngBounds(homeBounds).pad(0.03), { maxZoom: 12, animate: false });
       else if (pts.length) dfMap.setView(pts[0], 12);
-      else dfMap.setView([20, 110], 2);
+      else dfMap.setView([36.4, 127.8], 6);
       dfMap.on('dragend', function () { dfMapEnableScan(); });
       dfMap.on('zoomend', function () { if (!dfProgramMove) dfMapEnableScan(); });
       dfMap.on('moveend', function () { if (dfScanned && !dfProgramMove) dfScanArea(true, []); });
@@ -5274,9 +5456,44 @@
       }
       dfRunSearch(false);
     });
+    /* 지역(시·군·구·해외 도시)이 바뀌면 — 열려 있던 팝업을 닫고, 실증 매장 핀을 새 지역 기준으로 맞추고,
+       지도가 이전 지역(익산)에 머물러 있으면 새 지역으로 옮긴다. */
+    document.addEventListener('kamf:ikregion', function () {
+      dfRenderMapFallback();
+      if (!dfMap) return;
+      try { dfMap.closePopup(); } catch (e) {}
+      dfSyncPilotMarkers();
+      dfUpdatePins([]);
+      try {
+        const b = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionBounds) ? window.KAMF_IKSAN.regionBounds() : null;
+        if (b && b.length === 2) {
+          const box = L.latLngBounds(b);
+          if (!box.contains(dfMap.getCenter())) {
+            dfProgramMove = true;
+            dfMap.flyToBounds(box.pad(0.03), { maxZoom: 12, duration: 0.8 });
+            setTimeout(function () { dfProgramMove = false; }, 900);
+          }
+        }
+      } catch (e) {}
+    });
     document.addEventListener('click', function (e) {
       const t = e.target;
       if (!t || !t.closest) return;
+
+      /* 해외 95개 도시 목록 — 도시 이름을 누르면 그 도시 지도로, 권역 카드를 누르면 그 권역 도시 목록으로. */
+      const cityBtn = t.closest('[data-dbcity]');
+      if (cityBtn) {
+        e.preventDefault();
+        dfGoCity(cityBtn.getAttribute('data-dbcity'));
+        return;
+      }
+      const goBtn = t.closest('[data-dbgo]');
+      if (goBtn) {
+        e.preventDefault();
+        const el = document.getElementById('dfDbGroup-' + goBtn.getAttribute('data-dbgo'));
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        return;
+      }
 
       if (t.closest('[data-dnear]')) {
         e.preventDefault();

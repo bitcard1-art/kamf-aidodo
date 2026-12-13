@@ -643,7 +643,7 @@
     eco1r: ['Unmanned AX diagnosis — one workstream, a 4-page report', 'Chẩn đoán AX tự vận hành — một việc, báo cáo 4 trang', '無人AX経営診断 — 一つの業務を4ページの診断書に', '無人 AX 經營診斷 —— 一項工作變成四頁診斷書'],
     eco2n: ['AIDODO B2B · Global trade', 'AIDODO B2B · Thương mại', 'AIDODO B2B · グローバルトレード', 'AIDODO B2B · 全球貿易'],
     eco2r: ['Cross-border sourcing desk across seven verticals', 'Bàn nguồn hàng xuyên biên giới 7 ngành', '7業種の越境ソーシング・貿易仲介デスク', '七大類跨境採購 · 貿易仲介服務'],
-    eco3n: ['KR AX Cloud', 'KR AX Cloud', 'KR AX Cloud', 'KR AX Cloud'],
+    eco3n: ['AX Cloud', 'AX Cloud', 'AX Cloud', 'AX Cloud'],
     eco3r: ['The same engine inside your company — enterprise AI work infrastructure', 'Cùng engine cho doanh nghiệp bạn — hạ tầng AI', '同じエンジンを自社に — 企業向けAI業務インフラ', '把同一引擎帶進你的公司 —— 企業 AI 工作基礎設施'],
     eco4n: ['AIDODO AI Outsourcing', 'AIDODO AI Outsourcing', 'AIDODO AIアウトソーシング', 'AIDODO AI 委外'],
     eco4r: ['Call centre, CS, trade documents and settlement — AI BPO', 'Tổng đài, CS, chứng từ, đối soát — AI BPO', 'コールセンター・CS・輸出入書類・精算のAI BPO', '客服中心 · CS · 進出口文件 · 結算的 AI BPO'],

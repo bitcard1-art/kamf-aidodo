@@ -1370,6 +1370,9 @@
     }
     mountTools();
     paint();
+    /* 지역이 바뀌었음을 앱에 알린다 — 앱은 이때 열린 팝업을 닫고, 실증 매장(익산) 핀을
+       새 지역 기준으로 맞추고, 지도가 이전 지역에 남아 있으면 새 지역으로 옮긴다. */
+    try { document.dispatchEvent(new CustomEvent('kamf:ikregion', { detail: { code: state.active, pilot: (LINKED[resolveKey(state.active)] || []).length > 0 } })); } catch (e) {}
     /* 지도는 여기서 움직이지 않는다 — paint() 가 결과(또는 동·지역 경계)까지 한 번만 날아간다.
        두 곳에서 각각 flyToBounds 하면 앞 애니메이션이 끊겨 "딱 끊겨 바뀌는" 것처럼 보였다. */
     if (state.map) setTimeout(function () { try { state.map.invalidateSize(); } catch (e) {} }, 260);
@@ -1379,6 +1382,9 @@
     var k = resolveKey(key);
     if (!REGIONS[k]) return Promise.resolve([]);
     key = k;
+    /* 지역을 바꾸기 전에 지도에 열려 있던 팝업(이전 지역 매장)을 닫는다 —
+       새 지역 목록 옆에 이전 지역 매장 팝업이 남지 않게. */
+    if (state.map) { try { state.map.closePopup(); } catch (e) {} }
     state.active = key;
     state.err = '';
     state.loading = '';
