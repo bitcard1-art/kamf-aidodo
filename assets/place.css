@@ -781,8 +781,8 @@
   .ik-filters{width:100%;}
   .ik-sel{flex:1 1 auto;justify-content:space-between;}
   .ik-sel select{max-width:100%;}
-  .ik-nation .ik-sel{flex:1 1 calc(50% - 3px);}
-  .ik-nation .ik-sel select{max-width:100%;}
+  .ik-nation .ik-sel{flex:1 1 100%;}
+  .ik-nation .ik-sel select{max-width:100%;min-width:0;}
   .ik-find{flex:1 1 100%;max-width:100%;}
   .ik-kv > div{grid-template-columns:76px 1fr;}
 }

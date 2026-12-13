@@ -40,75 +40,42 @@
   var REGIONS = {};
   var REGION_KEYS = [];  /* 옛 지역 버튼 제거 — 전국 선택기 하나로 통일 */
 
-  /* ---------------- 해외 거점(베트남 나트랑) ----------------
-     한국 256개 시·군·구와 똑같은 v2 포맷(data/nhatrang-merchants.json)을 쓴다.
-     manifest(한국 256개)는 그대로 두고 이 파일만 따로 등록한다 — 전국 통계와
+  /* ---------------- 해외 거점(전 세계 36개 도시 213,829곳) ----------------
+     한국 256개 시·군·구와 똑같은 v2 포맷(data/<도시>-merchants.json)을 쓴다.
+     manifest(한국 256개)는 그대로 두고 이 파일들만 따로 등록한다 — 전국 통계와
      시·군·구 인식이 256이라는 기준을 흔들지 않기 위해서다.
-     데이터 출처는 OpenStreetMap(ODbL)이고, 있는 값(전화·홈페이지·영업시간)만 보여 준다. */
-  var EXT = {
-    NT: {
-      code: 'NT', group: 'EXT',
-      file: 'data/nhatrang-merchants.json',
-      count: 1003,
+     도시·국가(시·도)·구(區) 이름과 검색 별칭은 tools/build_intl_all.py 가 만든
+     assets/intl-regions.js(window.KAMF_INTL)에서 그대로 읽는다 — 도시를 늘릴 때
+     이 파일만 다시 만들면 된다. 데이터 출처는 OpenStreetMap(ODbL)·대만 관광서이고,
+     있는 값(전화·홈페이지·영업시간)만 보여 준다. */
+  var INTL = (typeof window !== 'undefined' && window.KAMF_INTL) || null;
+  var EXT = {};
+  var EXT_GROUPS = [];
+  var EXT_CODES = [];
+  if (INTL && INTL.cities) {
+    EXT_GROUPS = INTL.groups || [];
+    EXT_CODES = EXT_GROUPS.length
+      ? EXT_GROUPS.reduce(function (a, g) { return a.concat(g.codes || []); }, [])
+      : Object.keys(INTL.cities);
+    EXT_CODES.forEach(function (k) { if (INTL.cities[k]) EXT[k] = INTL.cities[k]; });
+  }
+  /* intl-regions.js 를 못 읽어도 나트랑(?region=NT)은 그대로 열린다. */
+  if (!EXT.NT) {
+    EXT.NT = {
+      code: 'NT', group: 'EXTVN',
+      file: 'data/nhatrang-merchants.json', count: 1003,
       name: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       short: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       sign: ['나트랑 (Nha Trang)', 'Nha Trang', 'Nha Trang', 'ニャチャン (Nha Trang)', '芽莊 (Nha Trang)'],
       sido: ['베트남', 'Vietnam', 'Việt Nam', 'ベトナム', '越南'],
       aliases: ['나트랑', '냐짱', 'nhatrang', 'nha trang', 'ニャチャン', '芽莊'],
       sidoAliases: ['베트남', 'vietnam', 'việt nam', 'ベトナム', '越南'],
-      center: [12.2388, 109.1967],
-      wards: []
-    },
-    JP_TOKYO: {
-      code: 'JP_TOKYO', group: 'EXTJP',
-      file: 'data/tokyo-merchants.json',
-      count: 21314,
-      name: ['도쿄', 'Tokyo', 'Tokyo', '東京', '東京'],
-      short: ['도쿄', 'Tokyo', 'Tokyo', '東京', '東京'],
-      sign: ['도쿄 (Tokyo 5구)', 'Tokyo (5 wards)', 'Tokyo (5 quận)', '東京（5区）', '東京（5 區）'],
-      sido: ['일본', 'Japan', 'Nhật Bản', '日本', '日本'],
-      aliases: ['도쿄', '동경', 'tokyo', 'とうきょう', '東京', '도쿄도'],
-      sidoAliases: ['일본', 'japan', 'nhật bản', 'にほん', '日本'],
-      center: [35.678566, 139.734027],
-      /* 구(행정구) 이름으로 들어와도 그 구만 걸러 볼 수 있게 한다 — 데이터의 dong 값과 짝. */
-      wards: [
-        { dong: '渋谷区', ko: '시부야구', forms: ['시부야', '시부야구', 'shibuya', '渋谷', '하라주쿠', 'omotesando', '오모테산도', '에비스', 'ebisu'] },
-        { dong: '新宿区', ko: '신주쿠구', forms: ['신주쿠', '신주쿠구', 'shinjuku', '新宿', '가부키초', 'kabukicho'] },
-        { dong: '中央区', ko: '주오구', forms: ['긴자', '긴자구', 'ginza', '銀座', '니혼바시', 'nihonbashi', '주오구', 'chuo'] },
-        { dong: '港区', ko: '미나토구', forms: ['롯폰기', '롯폰기힐스', 'roppongi', '六本木', '미나토', '미나토구', 'minato', '신바시', 'shinbashi', '아자부', 'azabu', '시로카네'] },
-        { dong: '千代田区', ko: '지요다구', forms: ['도쿄역', 'tokyo station', '지요다', '지요다구', 'chiyoda', '千代田', '아키하바라', 'akihabara', '오테마치', 'otemachi'] }
-      ]
-    },
-    TW_TAIPEI: {
-      code: 'TW_TAIPEI', group: 'EXTTW',
-      file: 'data/taipei-merchants.json',
-      count: 17441,
-      name: ['타이베이', 'Taipei', 'Taipei', '台北', '台北'],
-      short: ['타이베이', 'Taipei', 'Taipei', '台北', '台北'],
-      sign: ['타이베이 (Taipei)', 'Taipei', 'Taipei', '台北 (Taipei)', '台北 (Taipei)'],
-      sido: ['대만', 'Taiwan', 'Đài Loan', '台湾', '台灣'],
-      aliases: ['타이베이', '타이페이', '타이뻬이', 'taipei', 'tai pei', '台北', '대만'],
-      sidoAliases: ['대만', '타이완', 'taiwan', 'đài loan', '台湾', '台灣'],
-      center: [25.042983, 121.533775],
-      wards: [
-        { dong: '中正區', ko: '중정구', forms: ['중정', '중정구', 'zhongzheng', '中正', '중정기념당', 'chiang kai-shek'] },
-        { dong: '萬華區', ko: '완화구', forms: ['완화', '완화구', 'wanhua', '萬華', '룽산', 'longshan', '용산사', '시먼딩', '시먼', 'ximending', '西門'] },
-        { dong: '大安區', ko: '다안구', forms: ['다안', '다안구', 'daan', 'da-an', '大安', '딩타이펑', 'din tai fung'] },
-        { dong: '信義區', ko: '신이구', forms: ['신이', '신이구', 'xinyi', '信義', '타이베이101', '타이베이 101', 'taipei 101'] },
-        { dong: '中山區', ko: '중산구', forms: ['중산', '중산구', 'zhongshan', '中山', '린선', 'linshen'] },
-        { dong: '松山區', ko: '쑹산구', forms: ['쑹산', '쑹산구', 'songshan', '松山', '라오허', 'raohe'] },
-        { dong: '大同區', ko: '다퉁구', forms: ['다퉁', '다퉁구', 'datong', '大同', '디화제', 'dihua'] }
-      ]
-    }
-  };
-  var EXT_CODES = ['NT', 'JP_TOKYO', 'TW_TAIPEI'];
-  /* 시·도 선택기에 넣는 해외 지역 묶음 — 한국 manifest(256개)는 건드리지 않는다. */
-  var EXT_GROUPS = [
-    { key: 'EXT', label: ['베트남 · 나트랑 (Nha Trang)', 'Vietnam · Nha Trang', 'Việt Nam · Nha Trang', 'ベトナム・ニャチャン', '越南 · 芽莊'], codes: ['NT'] },
-    { key: 'EXTJP', label: ['일본 · 도쿄 (Tokyo 5구)', 'Japan · Tokyo (5 wards)', 'Nhật Bản · Tokyo (5 quận)', '日本・東京（5区）', '日本 · 東京（5 區）'], codes: ['JP_TOKYO'] },
-    { key: 'EXTTW', label: ['대만 · 타이베이 (Taipei)', 'Taiwan · Taipei', 'Đài Loan · Taipei', '台湾・台北', '台灣 · 台北'], codes: ['TW_TAIPEI'] }
-  ];
-  var EXT_SIDO = ['베트남', 'Vietnam', 'Việt Nam', 'ベトナム', '越南'];
+      center: [12.2388, 109.1967], wards: []
+    };
+    EXT_CODES.push('NT');
+    EXT_GROUPS.push({ key: 'EXTVN', label: ['베트남', 'Vietnam', 'Việt Nam', 'ベトナム', '越南'], codes: ['NT'] });
+  }
+  var EXT_SIDO = (EXT_GROUPS[0] && EXT_GROUPS[0].label) || [''];
   EXT_CODES.forEach(function (k) {
     var e = EXT[k];
     REGIONS[k] = { key: k, file: e.file, count: e.count, dyn: true, ext: true,
@@ -135,9 +102,9 @@
 
   /* 검색어 → 업종 조건 (공공데이터 업종 분류에 실제로 있는 값만 사용) */
   var SYN = [
-    { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '국밥', '찌개', '고기', '삼겹살', '제육', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'đồ ăn', 'レストラン', '料理', '食事', '餐廳', '美食'],
+    { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '국밥', '찌개', '고기', '삼겹살', '제육', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
       test: function (it) { return it.catL === '음식'; } },
-    { match: ['카페', '커피', '디저트', '베이커리', '빵', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'カフェ', '喫茶', '咖啡', '甜點', '버블티'],
+    { match: ['카페', '커피', '디저트', '베이커리', '빵', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'càphê', 'coffeeshop', 'カフェ', '喫茶', '咖啡', '甜點', '버블티'],
       test: function (it) { return it.catM === '비알코올' || it.catM === '카페' || /카페|커피|제과|베이커리|디저트|아이스크림|버블티|찻집/.test(it.catS); } },
     { match: ['술집', '주점', '호프', '포차', '맥주', 'bar', 'pub', 'beer', 'quán nhậu', '居酒屋', '술'],
       test: function (it) { return it.catM === '주점'; } },
@@ -154,10 +121,12 @@
     { match: ['철물', '공구', '건재', '건설자재', 'hardware', 'tool', 'đinh', '金物', '五金'],
       test: function (it) { return /철물|건설자재|공구|건재/.test(it.catS + ' ' + it.catM); } },
     { match: ['미용실', '헤어', '미용', '이발', '네일', '뷰티', 'hair', 'salon', 'beauty', 'tóc', '美容', '理髮', '美髮'],
-      test: function (it) { return it.catM === '이용·미용' && !/스파|마사지/.test(it.catS); } },
+      test: function (it) { return it.catM === '이용·미용' && !/스파|마사지/.test(it.catS + ' ' + it.catM); } },
     /* 스파·마사지 — 한국 상가정보에는 없는 업종이라 해외(나트랑) 데이터에서만 값이 있다. */
-    { match: ['스파', '마사지', '아로마', '핫스톤', 'spa', 'massage', 'aroma', 'hot stone', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
-      test: function (it) { return /스파|마사지/.test(it.catS); } },
+    /* 스파·마사지는 해외 데이터에서 중분류(catM) '마사지·스파'로 들어오고 소분류는 비어 있다 —
+       중분류까지 함께 본다("방콕 마사지"가 상호 일치로 새지 않도록). */
+    { match: ['스파', '마사지', '아로마', '핫스톤', 'spa', 'massage', 'aroma', 'hot stone', 'hotstone', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
+      test: function (it) { return /스파|마사지/.test(it.catS + ' ' + it.catM); } },
     { match: ['여행사', '투어', 'travel agency', 'travel_agent', 'tour', 'excursion', 'ツアー', '旅行', '旅行社'],
       test: function (it) { return /여행사|여행·티켓/.test(it.catS); } },
     { match: ['세탁', '빨래', 'laundry', 'giặt', '洗濯', '洗衣'],
@@ -506,16 +475,21 @@
         byLabel[sd.name + ' ' + sg.name] = sg.code;
       });
     });
-    /* 지역 검색 입력창에서도 해외 거점을 바로 찾을 수 있게 한다. */
-    byLabel['나트랑'] = 'NT';
-    byLabel['베트남 나트랑'] = 'NT';
-    byLabel['Nha Trang'] = 'NT';
-    byLabel['도쿄'] = 'JP_TOKYO';
-    byLabel['일본 도쿄'] = 'JP_TOKYO';
-    byLabel['Tokyo'] = 'JP_TOKYO';
-    byLabel['타이베이'] = 'TW_TAIPEI';
-    byLabel['대만 타이베이'] = 'TW_TAIPEI';
-    byLabel['Taipei'] = 'TW_TAIPEI';
+    /* 지역 검색 입력창에서도 해외 도시를 바로 찾을 수 있게 한다 — 도시 이름·국가+도시·영문/일문/중문 이름. */
+    EXT_CODES.forEach(function (k) {
+      var e = EXT[k] || {};
+      var nm = (e.name || [])[0] || k;
+      var sd = (e.sido || [])[0] || '';
+      byLabel[nm] = k;
+      if (sd) byLabel[sd + ' ' + nm] = k;
+      (e.name || []).slice(1).forEach(function (v) {
+        if (v && !byLabel[v]) byLabel[v] = k;
+      });
+      (e.aliases || []).forEach(function (a) {
+        var t = String(a || '').trim();
+        if (t && t.length >= 2 && /[a-zA-Z가-힣]/.test(t) && !byLabel[t]) byLabel[t] = k;
+      });
+    });
     NAT.byLabel = byLabel;
   }
 
@@ -688,25 +662,37 @@
     return best;
   }
 
-  /* 해외 거점 이름(한국어·영어·베트남어·일본어·중국어)을 먼저 본다. */
+  /* 해외 도시 이름(한국어·영어·현지어·일본어·중국어)을 먼저 본다.
+     36개 도시로 늘면서 2~3글자 라틴 약칭(LA 등)이 다른 낱말 안에서 걸리는 일이 생겼다 —
+     그런 약칭은 낱말 하나로 들어왔을 때만 인정한다("plaza"의 "la" 오인 방지). */
   function extPick(text) {
-    var c = compactStr(text), best = null;
+    var raw = String(text == null ? '' : text);
+    var c = compactStr(raw), best = null;
+    var tokens = raw.toLowerCase().split(/[^0-9a-z\u00c0-\u024f\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff]+/)
+      .filter(function (t) { return !!t; });
     EXT_CODES.forEach(function (k) {
       var e = EXT[k];
       (e.aliases || []).forEach(function (a) {
         var f = compactStr(a);
-        if (!f || c.indexOf(f) < 0) return;
+        if (!f) return;
+        var shortLatin = /^[a-z]{1,3}$/.test(f);
+        var hit = shortLatin ? tokens.indexOf(f) >= 0 : c.indexOf(f) >= 0;
+        if (!hit) return;
         if (!best || f.length > best.w) best = { code: k, w: f.length, form: a };
       });
     });
     return best;
   }
 
-  /* 해외 거점 이름을 문장에서 덜어낸다 — "Nha Trang"처럼 띄어 쓴 이름도 통째로 지운다. */
+  /* 해외 거점 이름을 문장에서 덜어낸다 — "Nha Trang"처럼 띄어 쓴 이름도 통째로 지운다.
+     2~3글자 라틴 약칭(LA)은 낱말 경계에서만 지운다("salad" → "sad" 방지). */
   function stripExtName(text, e) {
     var out = String(text == null ? '' : text);
     (e.aliases || []).forEach(function (a) {
-      var re = new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig');
+      var f = compactStr(a);
+      var body = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      var re = /^[a-z]{1,3}$/.test(f) ? new RegExp('\\b' + body + '\\b', 'ig')
+        : new RegExp(body, 'ig');
       out = out.replace(re, ' ');
     });
     out = stripRegionTokens(out, [], (e.sidoAliases || []).map(compactStr));
@@ -714,15 +700,19 @@
   }
 
   /* 해외 도시의 구(행정구) 이름 — "시부야 맛집"처럼 구 이름만으로도 그 도시로 넘어간다.
-     도시 이름(도쿄·타이베이)과 함께 들어오면 그 구만 걸러 본다. */
-  function extWardPick(text) {
+     도시 이름(도쿄·타이베이)과 함께 들어오면 그 구만 걸러 본다.
+     도시를 지정하지 않았을 때는 일반명(中央区·Chinatown·소호…)을 쓰지 않는다 —
+     같은 이름이 여러 도시에 있어 엉뚱한 도시로 넘어가기 때문이다. */
+  function extWardPick(text, onlyCode) {
     var c = compactStr(text), best = null;
-    EXT_CODES.forEach(function (k) {
+    var codes = onlyCode ? [onlyCode] : EXT_CODES;
+    codes.forEach(function (k) {
       var e = EXT[k];
       (e.wards || []).forEach(function (w) {
+        if (!onlyCode && w.g) return;
         (w.forms || []).forEach(function (a) {
           var f = compactStr(a);
-          if (!f || c.indexOf(f) < 0) return;
+          if (f.length < 2 || c.indexOf(f) < 0) return;
           if (!best || f.length > best.w) best = { code: k, ward: w, w: f.length, form: a };
         });
       });
@@ -741,7 +731,7 @@
   function detectRegion(q) {
     var text = String(q == null ? '' : q);
     var ext = extPick(text);
-    var ward = extWardPick(text);
+    var ward = ext ? extWardPick(text, ext.code) : extWardPick(text, null);
     if (ext) {
       var e = EXT[ext.code];
       /* "도쿄역 카페"처럼 구 이름이 도시 이름을 품고 있으면 구 이름을 먼저 덜어낸다. */
@@ -884,8 +874,18 @@
   }
 
   /* ---------------- matching ---------------- */
+  /* 여러 낱말로 된 업종말(베트남어 cà phê·quán ăn, 영어 hot stone…)은 낱말로 쪼개지기 전에
+     한 덩어리로 붙여 둔다 — 쪼개지면 사전에 없는 낱말이 되어 업종 조건이 걸리지 않는다. */
+  var PHRASE = [
+    [/cà\s+phê/g, 'càphê'], [/quán\s+ăn/g, 'quánăn'], [/nhà\s+hàng/g, 'nhàhàng'],
+    [/coffee\s+shops?/g, 'coffeeshop'], [/hot\s+stone/g, 'hotstone']
+  ];
   function terms(q) {
-    var low = String(q || '').toLowerCase().replace(/[,.!?~·"'“”‘’()\[\]{}]/g, ' ');
+    var low = String(q || '');
+    if (low.normalize) low = low.normalize('NFC');
+    low = low.toLowerCase();
+    PHRASE.forEach(function (r) { low = low.replace(r[0], r[1]); });
+    low = low.replace(/[,.!?~·"'“”‘’()\[\]{}]/g, ' ');
     var raw = low.split(/\s+/);
     var out = [];
     raw.forEach(function (w) {
@@ -895,9 +895,25 @@
     });
     return out;
   }
+  /* 라틴 낱말의 복수형(restaurants·cafes·shops)을 업종 사전에 맞춰 준다.
+     정확히 맞는 낱말이 없을 때만 시도하므로 기존 한국어 검색 결과는 바뀌지 않는다. */
+  function stemLatin(t) {
+    var out = [];
+    if (!/^[a-z][a-z'-]*$/.test(t)) return out;
+    if (/ies$/.test(t)) out.push(t.slice(0, -3) + 'y');
+    if (/es$/.test(t)) out.push(t.slice(0, -2));
+    if (/s$/.test(t) && !/ss$/.test(t)) out.push(t.slice(0, -1));
+    return out;
+  }
   function tokenTest(t) {
     var rules = SYN.filter(function (r) { return r.match.indexOf(t) >= 0; });
-    return rules.length ? rules : null;
+    if (rules.length) return rules;
+    var stems = stemLatin(t);
+    for (var i = 0; i < stems.length; i++) {
+      var r2 = SYN.filter(function (r) { return r.match.indexOf(stems[i]) >= 0; });
+      if (r2.length) return r2;
+    }
+    return null;
   }
   function itemTextHit(it, t) { return it.s.indexOf(t) >= 0; }
 
