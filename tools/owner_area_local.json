@@ -1,0 +1,516 @@
+{
+ "mode": "local",
+ "shots": [
+  "504-mobile-390-menu.png",
+  "502-desktop-1440-en.png",
+  "503-mobile-390-vi.png"
+ ],
+ "runs": {
+  "mobile-390-menu": {
+   "errs": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8791' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "wait": "oa-col timeout Page.wait_for_selector: Timeout 120000ms exceeded.\nCall log:\n  - waiting for locator(\".oa-col\") to be visible\n",
+   "wait_batch": "batch timeout Page.wait_for_function: Timeout 60000ms exceeded.",
+   "viewShown": false,
+   "hash": "#owner",
+   "regionOpts": 0,
+   "cols": [],
+   "matrix": [],
+   "summary": [],
+   "batchNote": "",
+   "notes": [],
+   "viewAreaInMenu": "주변 상권 비교내 동네 vs 옆 동네 · 전국·해외",
+   "overflow": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "offenders": []
+   },
+   "menu_click": "#area",
+   "after_menu": {
+    "viewShown": true,
+    "hash": "#area",
+    "regionOpts": 876,
+    "cols": [
+     {
+      "badge": "기준 상권",
+      "region": "52140",
+      "regionText": "익산시 · 13,869",
+      "dong": "신동",
+      "dongOptions": 52,
+      "ref": "기준점: 내 매장 위치(익산시 신동) — 이 점에서 반경 500m·1km를 셉니다.",
+      "kpis": [
+       "총 매장 13,869 전북특별자치도",
+       "한식 1,887 13.6%",
+       "AI 연동 1 0.0%"
+      ],
+      "radius": [
+       "500m 70곳 전체 497곳 중",
+       "1km 274곳 전체 2,221곳 중"
+      ],
+      "dongline": "선택 행정동 신동 · 1,151곳 · 한식 169곳",
+      "bars": [
+       "백반/한정식 1,062",
+       "돼지고기 구이/찜 271",
+       "국/탕/찌개류 171",
+       "국수/칼국수 104",
+       "해산물 구이/찜 65"
+      ],
+      "mapTiles": 4,
+      "mapCircles": 46,
+      "near": [
+       "호림돈오리 45m · 백반/한정식",
+       "야콘본가 47m · 백반/한정식",
+       "까치골식당 108m · 백반/한정식",
+       "오복식당 112m · 백반/한정식",
+       "솜리보쌈 123m · 족발/보쌈",
+       "석경&신&이랑 127m · 백반/한정식"
+      ],
+      "reps": [
+       "호림돈오리 45m 미확인 미확인 미확인 미확인",
+       "야콘본가 47m 미확인 미확인 미확인 미확인",
+       "까치골식당 108m 미확인 미확인 미확인 미확인"
+      ]
+     },
+     {
+      "badge": "비교 상권 1",
+      "region": "11680",
+      "regionText": "강남구 · 66,722",
+      "dong": "역삼동",
+      "dongOptions": 15,
+      "ref": "기준점: 역삼동 중심(매장 좌표 평균) — 이 점에서 반경 500m·1km를 셉니다.",
+      "kpis": [
+       "총 매장 66,722 서울특별시",
+       "한식 4,393 6.6%",
+       "AI 연동 0 0.0%"
+      ],
+      "radius": [
+       "500m 409곳 전체 5,293곳 중",
+       "1km 1,130곳 전체 15,411곳 중"
+      ],
+      "dongline": "선택 행정동 역삼동 · 17,787곳 · 한식 1,238곳",
+      "bars": [
+       "백반/한정식 2,679",
+       "돼지고기 구이/찜 571",
+       "국/탕/찌개류 318",
+       "국수/칼국수 223",
+       "횟집 152"
+      ],
+      "mapTiles": 4,
+      "mapCircles": 46,
+      "near": [
+       "브알라 43m · 백반/한정식",
+       "속초코다리냉면 43m · 국수/칼국수",
+       "솔솥GFC몰점 43m · 백반/한정식",
+       "썬앳푸드모던샤브하우스강남파이낸스센터 43m · 백반/한정식",
+       "정희GFC몰점 43m · 백반/한정식",
+       "주시브로스GFC점 43m · 백반/한정식"
+      ],
+      "reps": [
+       "브알라 43m 미확인 미확인 미확인 미확인",
+       "속초코다리냉면 43m 미확인 미확인 미확인 미확인",
+       "솔솥GFC몰점 43m 미확인 미확인 미확인 미확인"
+      ]
+     },
+     {
+      "badge": "비교 상권 2",
+      "region": "26350",
+      "regionText": "해운대구 · 17,477",
+      "dong": "우동",
+      "dongOptions": 9,
+      "ref": "기준점: 우동 중심(매장 좌표 평균) — 이 점에서 반경 500m·1km를 셉니다.",
+      "kpis": [
+       "총 매장 17,477 부산광역시",
+       "한식 2,080 11.9%",
+       "AI 연동 0 0.0%"
+      ],
+      "radius": [
+       "500m 20곳 전체 231곳 중",
+       "1km 88곳 전체 1,446곳 중"
+      ],
+      "dongline": "선택 행정동 우동 · 5,102곳 · 한식 403곳",
+      "bars": [
+       "백반/한정식 1,049",
+       "돼지고기 구이/찜 274",
+       "횟집 161",
+       "국/탕/찌개류 134",
+       "국수/칼국수 128"
+      ],
+      "mapTiles": 4,
+      "mapCircles": 46,
+      "near": [
+       "오미오미 81m · 백반/한정식",
+       "외식일번가 117m · 돼지고기 구이/찜",
+       "세일식당 234m · 백반/한정식",
+       "동부식당 284m · 백반/한정식",
+       "월포식당 284m · 백반/한정식",
+       "정자네식당 284m · 백반/한정식"
+      ],
+      "reps": [
+       "오미오미 81m 미확인 미확인 미확인 미확인",
+       "외식일번가 117m 미확인 미확인 미확인 미확인",
+       "세일식당 234m 미확인 미확인 미확인 미확인"
+      ]
+     }
+    ],
+    "matrix": [
+     "총 매장 13,869 66,722 17,477",
+     "한식 매장 1,887 13.6% 4,393 6.6% 2,080 11.9%",
+     "선택 행정동 1,151 한식 169 17,787 한식 1,238 5,102 한식 403",
+     "500m 동종 / 전체 70 / 497 409 / 5,293 20 / 231",
+     "1km 동종 / 전체 274 / 2,221 1,130 / 15,411 88 / 1,446",
+     "AI 연동 1 0.0% 0 0.0% 0 0.0%",
+     "KAMF 점수 평균 미확인 미확인 미확인",
+     "평균 평점 미확인 미확인 미확인"
+    ],
+    "summary": [
+     "지역 전체 매장 익산시 13,869 · 강남구 66,722 · 해운대구 17,477",
+     "한식 비중 익산시 13.6% · 강남구 6.6% · 해운대구 11.9% 가장 높음 · 익산시",
+     "반경 500m 같은 업종 익산시 70곳 · 강남구 409곳 · 해운대구 20곳 가장 조밀 · 강남구 ×5.8",
+     "세부 업종 1위 익산시 백반/한정식 56.3% · 강남구 백반/한정식 61.0% · 해운대구 백반/한정식 50.4%",
+     "AI 연동 비중 익산시 1곳 · 0.0% · 강남구 0곳 · 0.0% · 해운대구 0곳 · 0.0% 가장 높음 · 익산시",
+     "조회된 대표 매장 평균 평점 실시간 조회에서 확인된 평점이 없어 점수 비교는 하지 않았습니다."
+    ],
+    "batchNote": "실시간 조회에 실패했습니다 — 값은 「미확인」으로 둡니다.",
+    "notes": [
+     "매장 수·업종 구성: 탑재된 상가(상권)정보 원본(국내 2,753,778곳 · 256개 시·군·구, 해외 213,829곳 · 36개 도시)을 이 화면에서 다시 센 값입니다. 행정동은 국내 3,941개입니다.",
+     "KAMF 점수·3사 평점·리뷰: 대표 매장 3곳씩 /v1/kamf/places-batch-score로 실시간 조회한 응답만 표시합니다. 확인되지 않은 값은 숫자 없이 「미확인」입니다.",
+     "유동인구·매출은 이 화면에서 추정하지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365에서 직접 확인하실 수 있습니다. 소상공인365 ↗",
+     "AI 연동 수는 KAMF에 실제로 연동된 매장 수입니다. 공공데이터만 있는 매장은 연동으로 세지 않습니다."
+    ],
+    "viewAreaInMenu": "주변 상권 비교내 동네 vs 옆 동네 · 전국·해외"
+   }
+  },
+  "desktop-1440-en": {
+   "errs": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8791' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "viewShown": true,
+   "hash": "#owner",
+   "regionOpts": 876,
+   "cols": [
+    {
+     "badge": "Base market",
+     "region": "52140",
+     "regionText": "익산시 · 13,869",
+     "dong": "신동",
+     "dongOptions": 52,
+     "ref": "Reference: my store (신동, 익산시) — 500 m and 1 km are counted from here.",
+     "kpis": [
+      "Stores 13,869 전북특별자치도",
+      "한식 1,887 13.6%",
+      "AI linked 1 0.0%"
+     ],
+     "radius": [
+      "500m 70 of 497",
+      "1km 274 of 2,221"
+     ],
+     "dongline": "Neighbourhood 신동 · 1,151 · 한식 169",
+     "bars": [
+      "백반/한정식 1,062",
+      "돼지고기 구이/찜 271",
+      "국/탕/찌개류 171",
+      "국수/칼국수 104",
+      "해산물 구이/찜 65"
+     ],
+     "mapTiles": 4,
+     "mapCircles": 46,
+     "near": [
+      "호림돈오리 45m · 백반/한정식",
+      "야콘본가 47m · 백반/한정식",
+      "까치골식당 108m · 백반/한정식",
+      "오복식당 112m · 백반/한정식",
+      "솜리보쌈 123m · 족발/보쌈",
+      "석경&신&이랑 127m · 백반/한정식"
+     ],
+     "reps": [
+      "호림돈오리 45m n/a n/a n/a n/a",
+      "야콘본가 47m n/a n/a n/a n/a",
+      "까치골식당 108m n/a n/a n/a n/a"
+     ]
+    },
+    {
+     "badge": "Compare 1",
+     "region": "11680",
+     "regionText": "강남구 · 66,722",
+     "dong": "역삼동",
+     "dongOptions": 15,
+     "ref": "Reference: centre of 역삼동 (mean of store coordinates) — counted from here.",
+     "kpis": [
+      "Stores 66,722 서울특별시",
+      "한식 4,393 6.6%",
+      "AI linked 0 0.0%"
+     ],
+     "radius": [
+      "500m 409 of 5,293",
+      "1km 1,130 of 15,411"
+     ],
+     "dongline": "Neighbourhood 역삼동 · 17,787 · 한식 1,238",
+     "bars": [
+      "백반/한정식 2,679",
+      "돼지고기 구이/찜 571",
+      "국/탕/찌개류 318",
+      "국수/칼국수 223",
+      "횟집 152"
+     ],
+     "mapTiles": 4,
+     "mapCircles": 46,
+     "near": [
+      "브알라 43m · 백반/한정식",
+      "속초코다리냉면 43m · 국수/칼국수",
+      "솔솥GFC몰점 43m · 백반/한정식",
+      "썬앳푸드모던샤브하우스강남파이낸스센터 43m · 백반/한정식",
+      "정희GFC몰점 43m · 백반/한정식",
+      "주시브로스GFC점 43m · 백반/한정식"
+     ],
+     "reps": [
+      "브알라 43m n/a n/a n/a n/a",
+      "속초코다리냉면 43m n/a n/a n/a n/a",
+      "솔솥GFC몰점 43m n/a n/a n/a n/a"
+     ]
+    },
+    {
+     "badge": "Compare 2",
+     "region": "26350",
+     "regionText": "해운대구 · 17,477",
+     "dong": "우동",
+     "dongOptions": 9,
+     "ref": "Reference: centre of 우동 (mean of store coordinates) — counted from here.",
+     "kpis": [
+      "Stores 17,477 부산광역시",
+      "한식 2,080 11.9%",
+      "AI linked 0 0.0%"
+     ],
+     "radius": [
+      "500m 20 of 231",
+      "1km 88 of 1,446"
+     ],
+     "dongline": "Neighbourhood 우동 · 5,102 · 한식 403",
+     "bars": [
+      "백반/한정식 1,049",
+      "돼지고기 구이/찜 274",
+      "횟집 161",
+      "국/탕/찌개류 134",
+      "국수/칼국수 128"
+     ],
+     "mapTiles": 4,
+     "mapCircles": 46,
+     "near": [
+      "오미오미 81m · 백반/한정식",
+      "외식일번가 117m · 돼지고기 구이/찜",
+      "세일식당 234m · 백반/한정식",
+      "동부식당 284m · 백반/한정식",
+      "월포식당 284m · 백반/한정식",
+      "정자네식당 284m · 백반/한정식"
+     ],
+     "reps": [
+      "오미오미 81m n/a n/a n/a n/a",
+      "외식일번가 117m n/a n/a n/a n/a",
+      "세일식당 234m n/a n/a n/a n/a"
+     ]
+    }
+   ],
+   "matrix": [
+    "Total stores 13,869 66,722 17,477",
+    "한식 stores 1,887 13.6% 4,393 6.6% 2,080 11.9%",
+    "Neighbourhood 1,151 한식 169 17,787 한식 1,238 5,102 한식 403",
+    "500 m same / all 70 / 497 409 / 5,293 20 / 231",
+    "1 km same / all 274 / 2,221 1,130 / 15,411 88 / 1,446",
+    "AI linked 1 0.0% 0 0.0% 0 0.0%",
+    "KAMF score avg n/a n/a n/a",
+    "Rating avg n/a n/a n/a"
+   ],
+   "summary": [
+    "Stores in the district 익산시 13,869 · 강남구 66,722 · 해운대구 17,477",
+    "한식 share 익산시 13.6% · 강남구 6.6% · 해운대구 11.9% highest · 익산시",
+    "Same category within 500 m 익산시 70 · 강남구 409 · 해운대구 20 most dense · 강남구 ×5.8",
+    "Top sub-category 익산시 백반/한정식 56.3% · 강남구 백반/한정식 61.0% · 해운대구 백반/한정식 50.4%",
+    "AI link share 익산시 1 · 0.0% · 강남구 0 · 0.0% · 해운대구 0 · 0.0% highest · 익산시",
+    "Rating avg of checked stores No rating could be confirmed live, so no score comparison is made."
+   ],
+   "batchNote": "The live check failed — values stay as “n/a”.",
+   "notes": [
+    "Store counts and category mix are recounted here from the loaded shop register (Korea: 2,753,778 shops in 256 districts; abroad: 213,829 in 36 cities). Korea has 3,941 neighbourhoods.",
+    "KAMF score and Google/Naver/Kakao ratings: only the live response from /v1/kamf/places-batch-score for three representative stores per market. Anything unconfirmed stays “n/a” with no number.",
+    "Foot traffic and sales are not estimated here. Monthly average estimated sales by district and category, and foot traffic, are on SBIZ 365. 소상공인365 ↗",
+    "The AI-linked count is stores actually linked to KAMF. Stores known only from the public dataset are not counted as linked."
+   ],
+   "viewAreaInMenu": "Nearby market compareMy area vs next town · Korea & abroad",
+   "overflow": {
+    "vw": 1440,
+    "docW": 1440,
+    "clientW": 1440,
+    "offenders": []
+   }
+  },
+  "mobile-390-vi": {
+   "errs": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8791' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "viewShown": true,
+   "hash": "#owner",
+   "regionOpts": 876,
+   "cols": [
+    {
+     "badge": "Khu gốc",
+     "region": "52140",
+     "regionText": "익산시 · 13,869",
+     "dong": "신동",
+     "dongOptions": 52,
+     "ref": "Mốc: vị trí quán tôi (익산시 신동) — đếm 500 m và 1 km từ đây.",
+     "kpis": [
+      "Tổng quán 13,869 전북특별자치도",
+      "한식 1,887 13.6%",
+      "AI liên kết 1 0.0%"
+     ],
+     "radius": [
+      "500m 70 quán trong 497",
+      "1km 274 quán trong 2,221"
+     ],
+     "dongline": "Phường đã chọn 신동 · 1,151 quán · 한식 169 quán",
+     "bars": [
+      "백반/한정식 1,062",
+      "돼지고기 구이/찜 271",
+      "국/탕/찌개류 171",
+      "국수/칼국수 104",
+      "해산물 구이/찜 65"
+     ],
+     "mapTiles": 4,
+     "mapCircles": 46,
+     "near": [
+      "호림돈오리 45m · 백반/한정식",
+      "야콘본가 47m · 백반/한정식",
+      "까치골식당 108m · 백반/한정식",
+      "오복식당 112m · 백반/한정식",
+      "솜리보쌈 123m · 족발/보쌈",
+      "석경&신&이랑 127m · 백반/한정식"
+     ],
+     "reps": [
+      "호림돈오리 45m chưa rõ chưa rõ chưa rõ chưa rõ",
+      "야콘본가 47m chưa rõ chưa rõ chưa rõ chưa rõ",
+      "까치골식당 108m chưa rõ chưa rõ chưa rõ chưa rõ"
+     ]
+    },
+    {
+     "badge": "So sánh 1",
+     "region": "11680",
+     "regionText": "강남구 · 66,722",
+     "dong": "역삼동",
+     "dongOptions": 15,
+     "ref": "Mốc: tâm 역삼동 (trung bình toạ độ quán) — đếm từ đây.",
+     "kpis": [
+      "Tổng quán 66,722 서울특별시",
+      "한식 4,393 6.6%",
+      "AI liên kết 0 0.0%"
+     ],
+     "radius": [
+      "500m 409 quán trong 5,293",
+      "1km 1,130 quán trong 15,411"
+     ],
+     "dongline": "Phường đã chọn 역삼동 · 17,787 quán · 한식 1,238 quán",
+     "bars": [
+      "백반/한정식 2,679",
+      "돼지고기 구이/찜 571",
+      "국/탕/찌개류 318",
+      "국수/칼국수 223",
+      "횟집 152"
+     ],
+     "mapTiles": 4,
+     "mapCircles": 46,
+     "near": [
+      "브알라 43m · 백반/한정식",
+      "속초코다리냉면 43m · 국수/칼국수",
+      "솔솥GFC몰점 43m · 백반/한정식",
+      "썬앳푸드모던샤브하우스강남파이낸스센터 43m · 백반/한정식",
+      "정희GFC몰점 43m · 백반/한정식",
+      "주시브로스GFC점 43m · 백반/한정식"
+     ],
+     "reps": [
+      "브알라 43m chưa rõ chưa rõ chưa rõ chưa rõ",
+      "속초코다리냉면 43m chưa rõ chưa rõ chưa rõ chưa rõ",
+      "솔솥GFC몰점 43m chưa rõ chưa rõ chưa rõ chưa rõ"
+     ]
+    },
+    {
+     "badge": "So sánh 2",
+     "region": "26350",
+     "regionText": "해운대구 · 17,477",
+     "dong": "우동",
+     "dongOptions": 9,
+     "ref": "Mốc: tâm 우동 (trung bình toạ độ quán) — đếm từ đây.",
+     "kpis": [
+      "Tổng quán 17,477 부산광역시",
+      "한식 2,080 11.9%",
+      "AI liên kết 0 0.0%"
+     ],
+     "radius": [
+      "500m 20 quán trong 231",
+      "1km 88 quán trong 1,446"
+     ],
+     "dongline": "Phường đã chọn 우동 · 5,102 quán · 한식 403 quán",
+     "bars": [
+      "백반/한정식 1,049",
+      "돼지고기 구이/찜 274",
+      "횟집 161",
+      "국/탕/찌개류 134",
+      "국수/칼국수 128"
+     ],
+     "mapTiles": 4,
+     "mapCircles": 46,
+     "near": [
+      "오미오미 81m · 백반/한정식",
+      "외식일번가 117m · 돼지고기 구이/찜",
+      "세일식당 234m · 백반/한정식",
+      "동부식당 284m · 백반/한정식",
+      "월포식당 284m · 백반/한정식",
+      "정자네식당 284m · 백반/한정식"
+     ],
+     "reps": [
+      "오미오미 81m chưa rõ chưa rõ chưa rõ chưa rõ",
+      "외식일번가 117m chưa rõ chưa rõ chưa rõ chưa rõ",
+      "세일식당 234m chưa rõ chưa rõ chưa rõ chưa rõ"
+     ]
+    }
+   ],
+   "matrix": [
+    "Tổng quán 13,869 66,722 17,477",
+    "한식 quán 1,887 13.6% 4,393 6.6% 2,080 11.9%",
+    "Phường 1,151 한식 169 17,787 한식 1,238 5,102 한식 403",
+    "500 m cùng ngành / tổng 70 / 497 409 / 5,293 20 / 231",
+    "1 km cùng ngành / tổng 274 / 2,221 1,130 / 15,411 88 / 1,446",
+    "AI liên kết 1 0.0% 0 0.0% 0 0.0%",
+    "KAMF điểm TB chưa rõ chưa rõ chưa rõ",
+    "Điểm sao TB chưa rõ chưa rõ chưa rõ"
+   ],
+   "summary": [
+    "Tổng quán toàn khu 익산시 13,869 · 강남구 66,722 · 해운대구 17,477",
+    "한식 tỷ trọng 익산시 13.6% · 강남구 6.6% · 해운대구 11.9% cao nhất · 익산시",
+    "Cùng ngành trong 500 m 익산시 70 quán · 강남구 409 quán · 해운대구 20 quán dày nhất · 강남구 ×5.8",
+    "Ngành nhỏ số 1 익산시 백반/한정식 56.3% · 강남구 백반/한정식 61.0% · 해운대구 백반/한정식 50.4%",
+    "AI tỷ lệ liên kết 익산시 1 quán · 0.0% · 강남구 0 quán · 0.0% · 해운대구 0 quán · 0.0% cao nhất · 익산시",
+    "Điểm TB của quán đã tra Không xác nhận được điểm nào nên không so sánh điểm."
+   ],
+   "batchNote": "Truy vấn trực tiếp thất bại — giữ “chưa rõ”.",
+   "notes": [
+    "Số quán và cơ cấu ngành được đếm lại từ dữ liệu gốc (Hàn Quốc 2,753,778 quán · 256 quận/huyện; nước ngoài 213,829 · 36 thành phố). Hàn Quốc có 3.941 phường.",
+    "Điểm KAMF và điểm/đánh giá 3 nền tảng: chỉ hiển thị phản hồi trực tiếp từ /v1/kamf/places-batch-score cho 3 quán đại diện mỗi khu. Giá trị chưa xác nhận để “chưa rõ”.",
+    "Lưu lượng khách và doanh thu không được ước tính ở đây. Doanh thu ước tính theo phường, ngành và lưu lượng khách có trên SBIZ 365. 소상공인365 ↗",
+    "Số liên kết AI là số quán thực sự liên kết KAMF. Quán chỉ có trong dữ liệu công khai không tính là đã liên kết."
+   ],
+   "viewAreaInMenu": "So sánh khu vực lân cậnKhu tôi vs khu bên cạnh · Hàn Quốc & nước ngoài",
+   "overflow": {
+    "vw": 390,
+    "docW": 390,
+    "clientW": 390,
+    "offenders": []
+   }
+  }
+ }
+}

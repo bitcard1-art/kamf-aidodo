@@ -434,13 +434,14 @@
   const PANC_URL = 'https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
-  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'dir', 'verified', 'about'];
-  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', dir: '#directory', verified: '#verified', about: '#about' };
+  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'area', 'dir', 'verified', 'about'];
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', area: '#area', dir: '#directory', verified: '#verified', about: '#about' };
   const HASH_VIEW = {
     '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
     '#edit': 'edit',
     '#reviews': 'reviews', '#review': 'reviews',
+    '#area': 'area', '#market': 'area',
     '#directory': 'dir', '#dir': 'dir',
     '#verified': 'verified',
     '#about': 'about', '#concept': 'about', '#apply': 'about', '#data': 'about', '#aifirst': 'about'
@@ -471,6 +472,7 @@
     if (name === 'owner') renderOwnerHome();
     if (name === 'edit') renderOwnerEdit();
     if (name === 'reviews') renderOwnerReviews();
+    if (name === 'area' && window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
     if (opts.scrollTo) {
       const t = document.querySelector(opts.scrollTo.charAt(0) === '#' ? opts.scrollTo : '#' + opts.scrollTo);
       if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -593,6 +595,7 @@
       if (activeView === 'owner') renderOwnerHome();
       if (activeView === 'edit') renderOwnerEdit();
       if (activeView === 'reviews') renderOwnerReviews();
+      if (activeView === 'area' && window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
     }
     const langSel = $('#plLangSel');
     if (langSel) langSel.value = l;
@@ -4406,6 +4409,7 @@
           '<button type="button" class="btn btn-primary btn-sm" data-ow="guest">' + L5('고객용 페이지 보기', 'Open the guest page', 'Xem trang khách', 'お客様ページを見る', '查看顧客頁面') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="ai">' + L5('매장 운영 · AI 워크스페이스', 'Store operations · AI workspace', 'Vận hành · AI', '店舗運営 · AIワークスペース', '店家營運 · AI 工作區') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('매장 정보 편집', 'Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="area">' + L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực lân cận', '周辺商圏の比較', '周邊商圈比較') + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="ow-grid">' +
@@ -4437,7 +4441,8 @@
                 : '<p class="ow-note">' + L5('반경 500m에 같은 업종 매장이 없습니다.', 'No same-category shop within 500 m.', 'Không có quán cùng ngành trong 500 m.', '半径500mに同業種の店舗はありません。', '半徑 500 公尺內沒有同業別店家。') + '</p>') +
               '<p class="ow-note">' + L5('공공데이터에 등록된 값과, 사장님이 「실시간 조회」를 누른 매장의 구글·네이버·카카오 공개 평점·리뷰만 표시합니다. 확인하지 못한 값은 숫자 없이 「미확인」으로 두고, 없는 값을 지어내지 않습니다. 조회한 값은 6시간 동안 저장된 값으로 바로 보여 드립니다.', 'Only values in the public shop dataset, plus the Google, Naver and Kakao ratings and reviews read live for the shops you checked, are shown. Anything not read stays unverified with no number, and nothing is invented. A checked shop keeps showing its saved value for six hours.', 'Chỉ hiển thị giá trị trong dữ liệu công khai và điểm, đánh giá công khai của Google, Naver, Kakao đọc trực tiếp cho quán bạn đã bấm tra cứu. Giá trị không đọc được để “chưa xác nhận”, không tạo số. Quán đã tra cứu giữ giá trị đã lưu trong 6 giờ.', '公共データに登録された値と、オーナーが「今すぐ取得」を押した店のGoogle・Naver・Kakao公開評価・口コミのみ表示します。確認できない値は数値を作らず「未確認」とし、ない値は作りません。取得した店は6時間、保存した値をそのまま表示します。', '只顯示公共資料登録的值，以及老闆按下「即時查詢」的店家在 Google、Naver、Kakao 公開頁面上的評分與評論。未確認的項目不編造數字，保留「未確認」。已查詢的店家在 6 小時內直接顯示保存值。') + '</p>'
             : '<p class="ow-note">' + L5('익산시 공공데이터를 불러오는 중입니다…', 'Loading the Iksan public dataset…', 'Đang tải dữ liệu công khai Iksan…', '益山市の公共データを読み込み中…', '正在載入益山市公共資料…') + '</p>') +
-          '<div class="pl-actions"><button type="button" class="pl-btn" data-ow="dir">' + L5('주변 매장 지도에서 보기', 'See nearby stores on the map', 'Xem quán quanh đây trên bản đồ', '周辺店舗を地図で見る', '在地圖看周邊店家') + '</button>' +
+          '<div class="pl-actions"><button type="button" class="pl-btn p" data-ow="area">' + L5('주변 상권 비교 — 옆 동네·타 도시와', 'Compare markets — next town or another city', 'So sánh khu vực — khu bên cạnh, thành phố khác', '周辺商圏の比較 — 隣町・他都市と', '周邊商圈比較 — 與隔壁、其他城市') + '</button>' +
+            '<button type="button" class="pl-btn" data-ow="dir">' + L5('주변 매장 지도에서 보기', 'See nearby stores on the map', 'Xem quán quanh đây trên bản đồ', '周辺店舗を地図で見る', '在地圖看周邊店家') + '</button>' +
             (ik && ik.nearest.length ? '<button type="button" class="pl-btn" data-owrate-top="3">' + L5('위 3곳 한 번에 조회', 'Check the top 3', 'Tra cứu 3 quán đầu', '上位3店をまとめて取得', '一次查詢前 3 家') + '</button>' : '') +
             '<a class="pl-btn" href="https://bigdata.sbiz.or.kr/" target="_blank" rel="noopener">' + L5('소상공인365 동네 매출·유동인구 보기', 'Neighbourhood sales & foot traffic on SBIZ 365', 'Doanh thu & lưu lượng khách trên SBIZ 365', '商店街の売上・人流をSBIZ365で見る', '在 SBIZ 365 看商圈銷售與人流') + ' ↗</a>' +
           '</div>' +
@@ -4931,6 +4936,7 @@
           '<li><b>' + L5('강점', 'Strength', 'Điểm mạnh', '強み', '優點') + '</b> ' + L5('사람과 AI 비서가 같은 매장 정보를 읽는 구조(JSON-LD·llms.txt·robots)를 갖췄습니다. 주변 매장은 이 준비도가 아직 확인되지 않았습니다.', 'The store already publishes the same facts for people and AI assistants (JSON-LD, llms.txt, robots). Nearby stores are not yet verified on that readiness.', 'Quán đã công bố cùng thông tin cho người và trợ lý AI (JSON-LD, llms.txt, robots). Các quán quanh đây chưa được xác nhận.', '人とAI秘書が同じ情報を読める構造（JSON-LD・llms.txt・robots）を備えています。周辺店舗は未確認です。', '已具備讓人與 AI 助理讀同一份資訊的結構（JSON-LD、llms.txt、robots）。周邊店家尚未確認。') + '</li>' +
           '<li><b>' + L5('보완', 'To improve', 'Cần bổ sung', '補完', '待補強') + '</b> ' + L5('브레이크타임 안내를 답변 첫 줄로, 단체·루프탑 예약 키워드 보강, 주차 안내 명확화.', 'Lead answers with the break time, strengthen group and rooftop booking keywords, make parking guidance explicit.', 'Đưa giờ nghỉ lên đầu câu trả lời, bổ sung từ khoá nhóm và sân thượng, nói rõ về đỗ xe.', '休憩時間を回答の最初に、団体・屋上予約のキーワード補強、駐車案内の明確化。', '把休息時間放在回覆最前、補強團體與露台訂位關鍵字、明確說明停車。') + '</li>' +
         '</ul>' +
+        '<div class="pl-actions"><button type="button" class="pl-btn p" data-ow="area">' + L5('전국·해외 상권과 비교', 'Compare with any market nationwide or abroad', 'So sánh với khu khác toàn quốc, nước ngoài', '全国・海外の商圏と比較', '與全國、海外商圈比較') + '</button></div>' +
         '<p class="ow-note">' + L5('주변 점포 수는 상가정보 실시간 집계입니다. 주변 매장의 평점·리뷰는 사장님 연동 전이라 수집하지 않아 표에 넣지 않았습니다.', 'The nearby shop counts are live from the shop dataset. Ratings and reviews of nearby shops are not collected before their owners link, so they are left out of the table.', 'Số quán quanh đây là thống kê trực tiếp từ dữ liệu cửa hàng. Điểm và đánh giá của quán lân cận chưa được thu thập nên không đưa vào bảng.', '周辺店舗数は商街情報の実集計です。周辺店舗の評価・口コミはオーナー未連携のため収集しておらず、表には入れていません。', '周邊店家數為商街資料即時統計。周邊店家的評分與評論尚未收集，因此未放入表內。') + '</p>' +
       '</article>';
   }
