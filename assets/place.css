@@ -1056,3 +1056,111 @@
   .oa-bar .ow-f{flex:1 1 100%;max-width:none;}
   .oa-map{height:170px;}
 }
+
+/* ============================================================
+   첫 화면 간소화 · 내 주변 · 실전 지표 (2026-12-13 24차)
+   타이틀 + 검색 + 빠른 칩 + 지도가 첫 화면에 들어오게 한다.
+   긴 설명은 「이 지도에 대하여 — 자세히 보기」 안으로 접는다.
+   ============================================================ */
+.df-hero-lite{padding:18px 0 0;}
+.df-hero-lite .pl-hero-in{padding:18px 20px 16px;border-radius:20px;}
+.df-oneline{margin:9px 0 0;font-size:13.6px;line-height:1.6;color:#3D4E49;max-width:74ch;}
+.df-about-btn{display:inline-flex;align-items:center;gap:6px;margin:9px 0 0;padding:0;border:0;background:none;font-family:inherit;font-size:12.2px;font-weight:780;color:var(--teal-ink);cursor:pointer;}
+.df-about-btn:hover{color:var(--teal);text-decoration:underline;text-underline-offset:3px;}
+.df-about-i{font-size:10px;color:var(--muted-2);}
+.df-about{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line-2);border-radius:14px;background:#FBFDFC;display:flex;flex-direction:column;gap:9px;}
+.df-about[hidden]{display:none;}
+.df-about .pl-tag{margin:0;font-size:13.2px;line-height:1.62;}
+.df-about .df-mode{margin:0;padding:8px 10px;background:#fff;}
+.df-about .df-examples{margin:0;}
+
+/* 검색창 안 「내 주변」 — 위치 허용 시 가장 가까운 시·군·구로 이동 */
+.df-near{display:inline-flex;align-items:center;gap:5px;height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:#FBFDFC;color:var(--teal-ink);font-family:inherit;font-size:12.6px;font-weight:780;cursor:pointer;white-space:nowrap;flex:none;transition:.16s;}
+.df-near svg{width:14px;height:14px;color:var(--teal-3);}
+.df-near:hover{border-color:var(--mint-2);background:var(--mint);}
+.df-near.is-on{background:var(--teal);border-color:var(--teal);color:#fff;}
+.df-near.is-on svg{color:#fff;}
+.df-near.is-busy{opacity:.62;cursor:progress;}
+
+/* 한 줄 안내 — 긴 설명은 접힌 패널로 옮겼다 */
+.df-hint-one{font-size:12px;line-height:1.55;color:var(--muted);}
+
+/* 「누구랑, 어떤 분위기?」 — 지도 위 한 줄 접기 */
+.df-situ-wrap{margin:2px 0 0;border:1px solid var(--line-2);border-radius:12px;background:#FBFDFC;}
+.df-situ-wrap > summary{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;}
+.df-situ-wrap > summary::-webkit-details-marker{display:none;}
+.df-situ-wrap > summary::after{content:"▾";margin-left:auto;font-size:10px;color:var(--muted-2);}
+.df-situ-wrap[open] > summary::after{content:"▴";}
+.df-situ-wrap .ik-situ-above-map{margin:0;border:0;border-top:1px solid var(--line-2);border-radius:0 0 12px 12px;background:#FBFDFC;}
+.df-situ-c{font-size:11.2px;font-weight:700;color:var(--muted-2);}
+
+/* 지도 안내 바 — 실시간 지표 */
+.df-livestats{flex:1 1 100%;width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:2px 0 7px;border-bottom:1px dashed var(--line-2);margin-bottom:2px;}
+.df-ls-live{width:7px;height:7px;border-radius:50%;background:#17A673;box-shadow:0 0 0 3px rgba(23,166,115,.16);flex:none;}
+.df-ls{display:inline-flex;align-items:baseline;gap:5px;font-size:11.6px;line-height:1.4;color:var(--muted);white-space:nowrap;}
+.df-ls-k{font-weight:740;color:var(--muted-2);}
+.df-ls b{font-size:14px;font-weight:820;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums;}
+.df-ls.is-consent b{color:#0B6B4F;}
+.df-ls.is-ai b{color:var(--teal-ink);}
+.df-ls-u{font-size:10.8px;font-weight:700;color:var(--muted-2);}
+.df-ls-at{font-size:10.6px;font-weight:680;color:var(--muted-2);}
+.df-ls-at.is-err{color:#8A6524;}
+
+@media (max-width:900px){
+  .df-oneline{font-size:13px;}
+  .df-hero-lite .pl-hero-in{padding:16px 16px 14px;border-radius:18px;}
+}
+@media (max-width:600px){
+  .df-hero-lite{padding:12px 0 0;}
+  .df-hero-lite .pl-h1{font-size:21px;line-height:1.24;margin-top:9px;}
+  .df-oneline{font-size:12.6px;margin-top:7px;}
+  .df-about-btn{font-size:11.8px;}
+  .df-near{height:38px;padding:0 9px;font-size:11.8px;gap:4px;}
+  .df-near svg{width:13px;height:13px;}
+  .df-livestats{gap:3px 10px;}
+  .df-ls b{font-size:13px;}
+  .df-ls-at{flex:1 1 100%;}
+  /* 지역·업종 선택기는 한 줄씩 가로 스크롤로 — 지도가 첫 화면에 들어오게 */
+  .ik-tools{gap:5px;}
+  .ik-nation-k,.ik-total{display:none;}
+  .ik-nation{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;}
+  .ik-nation::-webkit-scrollbar{display:none;}
+  .ik-nation .ik-sel{flex:none;height:34px;padding:0 8px;font-size:11.6px;}
+  .ik-nation .ik-sel select{font-size:11.8px;max-width:150px;}
+  .ik-find{flex:0 0 auto;min-width:132px;height:34px;font-size:11.6px;padding:0 9px;}
+  .ik-filters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;}
+  .ik-filters::-webkit-scrollbar{display:none;}
+  .ik-filters .ik-sel{flex:none;height:34px;padding:0 8px;}
+  .ik-filters .ik-sel select{font-size:11.8px;max-width:132px;}
+}
+
+/* 지역·업종 선택기는 지도 카드 안으로 — 지도와 같은 조건임을 보이게 (2026-12-13 24차) */
+.df-map-tools{padding:8px 10px;background:#fff;border-bottom:1px solid var(--line-2);}
+.df-map-tools:empty{display:none;}
+.df-map-tools .ik-tools{margin:0;}
+@media (max-width:600px){
+  .df-map-tools{padding:6px 8px;}
+  .df-map-tools .ik-tools{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;}
+  .df-map-tools .ik-tools::-webkit-scrollbar{display:none;}
+  .df-map-tools .ik-nation{width:auto;flex:none;margin:0;}
+  .df-map-tools .ik-filters{width:auto;flex:none;flex-wrap:nowrap;overflow:visible;}
+  .df-map-tools .ik-sel{flex:none;height:32px;padding:0 8px;}
+  .df-map-tools .ik-sel select{font-size:11.6px;max-width:136px;}
+  .df-map-tools .ik-find{flex:0 0 120px;min-width:0;height:32px;font-size:11.4px;}
+  /* 지도 안내 바 — 안내 문장은 숨기고 지표 + 두 버튼만 (지도가 첫 화면에) */
+  .df-map-bar{padding:7px 8px;}
+  .df-map-bar #dfScanHint{display:none;}
+  .df-map-bar .df-scanbtn{width:auto;flex:1 1 0;min-width:0;justify-content:center;font-size:11.4px;height:32px;padding:0 8px;gap:4px;}
+  .df-livestats{padding:1px 0 6px;margin-bottom:1px;}
+}
+
+/* 지도 안내 바 — 지표는 한 줄 전체, 안내문과 버튼은 다음 줄 (2026-12-13 24차) */
+.df-map-wrap .df-map-bar{flex-wrap:wrap;}
+.df-map-wrap .df-map-bar .df-scanbtn{flex:none;}
+@media (min-width:601px){
+  .df-map-bar p{flex:1 1 220px;}
+}
+
+/* 지도 안내 바 — 안내문은 한 줄 전체, 버튼은 그 아래 한 줄 (2026-12-13 24차) */
+.df-map-bar p{flex:1 1 100%;}
+.df-map-bar .df-scanbtn{flex:1 1 0;}

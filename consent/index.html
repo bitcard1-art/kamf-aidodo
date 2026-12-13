@@ -90,6 +90,8 @@ h2{margin:0 0 10px;font-size:16.5px;line-height:1.4;letter-spacing:-.01em}
 .center{text-align:center}
 .receipt{margin:14px 0 0;border:1px dashed #C3CFCB;border-radius:12px;padding:12px;background:#FAFBFA}
 .receipt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:0;font-size:13px}
+#contact.is-bad{border-color:#C2410C;box-shadow:0 0 0 3px rgba(194,65,12,.12)}
+.tiny.req{color:#C2410C;font-weight:700;margin:6px 0 0}
 .receipt dt{color:var(--muted)}
 .receipt dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;font-size:14.5px}
@@ -171,10 +173,11 @@ footer a{color:inherit}
         <label class="cbox"><input type="checkbox" id="cb2"><span><b data-i="cb2t">공개 디렉토리 · 지도 노출</b><em data-i="cb2d">kamf.aidodo.kr 지도와 매장 페이지에 매장을 표시합니다.</em></span></label>
         <label class="cbox opt"><input type="checkbox" id="cb3"><span><b data-i="cb3t">(선택) 새 기능·소식 안내 받기</b><em data-i="cb3d">고르지 않으셔도 동의에는 영향이 없습니다.</em></span></label>
         <label class="field" for="contact">
-          <span data-i="contactL">연락처 (선택)</span>
-          <input type="text" id="contact" autocomplete="email" inputmode="email" placeholder="이메일 또는 전화번호" data-i-ph="contactP">
+          <span data-i="contactL">연락처 (필수)</span>
+          <input type="text" id="contact" autocomplete="email" inputmode="email" placeholder="이메일 또는 전화번호" data-i-ph="contactP" aria-describedby="contactReq">
         </label>
-        <p class="tiny" data-i="contactNote">연락처는 담당자가 매장 정보를 확인할 때만 사용합니다.</p>
+        <p class="tiny req hide" id="contactReq" role="alert"></p>
+        <p class="tiny" data-i="contactNote">동의 확인과 AI 연결 안내에만 쓰고, 다른 곳에는 쓰지 않습니다.</p>
         <button type="button" class="primary" id="btn" disabled data-i="btn">동의하고 매장 AI 연결 시작</button>
         <p class="tiny" data-i="tiny">동의는 언제든 철회할 수 있고, 이 화면에서 결제는 일어나지 않습니다.</p>
         <button type="button" class="linkbtn" id="later" data-i="later">지금은 하지 않겠습니다</button>
@@ -209,6 +212,7 @@ footer a{color:inherit}
             <dt data-i="rItems">동의 항목</dt><dd id="rItems">—</dd>
           </dl>
         </div>
+        <p class="tiny hide" id="rDup" data-i="dupNote">이 매장은 24시간 안에 이미 접수된 동의가 있어 같은 접수번호를 보여 드립니다.</p>
         <ol class="next">
           <li data-i="n1">담당자가 매장 정보(상호·주소·영업시간)를 확인합니다.</li>
           <li data-i="n2">구글 지도·홈페이지 등 공개 정보를 연결합니다.</li>
@@ -313,8 +317,10 @@ footer a{color:inherit}
       cb1t:"매장 정보 등록 · AI 응대 연결",cb1d:"공개된 매장 정보를 KAMF에 연결하고, AI가 확인된 정보로 손님에게 안내할 수 있게 합니다.",
       cb2t:"공개 디렉토리 · 지도 노출",cb2d:"kamf.aidodo.kr 지도와 매장 페이지에 매장을 표시합니다.",
       cb3t:"(선택) 새 기능·소식 안내 받기",cb3d:"고르지 않으셔도 동의에는 영향이 없습니다.",
-      contactL:"연락처 (선택)",contactP:"이메일 또는 전화번호",
-      contactNote:"연락처는 담당자가 매장 정보를 확인할 때만 사용합니다.",
+      contactL:"연락처 (필수)",contactP:"이메일 또는 전화번호",
+      contactNote:"동의 확인과 AI 연결 안내에만 쓰고, 다른 곳에는 쓰지 않습니다.",
+      contactReq:"연락처를 적어 주세요. 동의 확인과 AI 연결 안내에 필요합니다.",contactBad:"이메일 주소나 전화번호 형식을 확인해 주세요.",
+      dupNote:"이 매장은 24시간 안에 이미 접수된 동의가 있어 같은 접수번호를 보여 드립니다.",
       btn:"동의하고 매장 AI 연결 시작",btnBusy:"보내는 중…",busyNote:"잠시만 기다려 주세요. 창을 닫지 마세요.",
       tiny:"동의는 언제든 철회할 수 있고, 이 화면에서 결제는 일어나지 않습니다.",
       later:"지금은 하지 않겠습니다",laterT:"동의하지 않으셔도 괜찮습니다",
@@ -325,8 +331,9 @@ footer a{color:inherit}
       n3:"연결이 끝나면 이 매장은 AI가 확인된 정보로 안내할 수 있게 됩니다.",
       mapBtn:"지도에서 매장 보기",printBtn:"이 화면 인쇄·저장",withdraw:"동의 철회",
       errT:"동의를 보내지 못했습니다",errP:"연결이 잠시 끊겼습니다. 다시 시도해 주세요.",
+      errReject:"동의 내용을 접수하지 못했습니다. 연락처와 동의 항목을 확인한 뒤 다시 시도해 주세요.",errRate:"짧은 시간에 여러 번 접수되었습니다. 잠시 뒤 다시 시도해 주세요.",
       retry:"다시 시도",mailBtn:"메일로 동의 내용 보내기",errFoot:"메일로 보내시면 담당자가 같은 내용으로 접수합니다.",
-      selftestNote:"자체 점검 모드입니다. 이 화면에서 보내는 동의는 실제 접수·메일 발송 없이 서버 응답만 확인합니다.",
+      selftestNote:"자체 점검 모드입니다. 이 화면에서 보내면 실제 동의 1건으로 원장에 기록되니, 시험 뒤에는 「동의 철회」로 알려 주세요.",
       itemsAll:"매장 정보 등록·AI 응대 연결 / 공개 디렉토리 노출",itemsOpt:" / 소식 수신",
       withdrawSubject:"KAMF 동의 철회 요청",mailSubject:"KAMF 동의 (메일 접수)",
       noCode:"접수번호 미발급", items2:""
@@ -345,8 +352,10 @@ footer a{color:inherit}
       cb1t:"Store details and AI reception",cb1d:"Connect the public store information to KAMF so AI can answer with confirmed details.",
       cb2t:"Public directory and map listing",cb2d:"Show the shop on the kamf.aidodo.kr map and store page.",
       cb3t:"(Optional) Product news",cb3d:"Skipping this does not affect your consent.",
-      contactL:"Contact (optional)",contactP:"Email or phone",
-      contactNote:"Used only when our staff check your store details.",
+      contactL:"Contact (required)",contactP:"Email or phone",
+      contactNote:"Used only to confirm this consent and to reach you about the AI connection.",
+      contactReq:"Please add a contact — we need it to confirm the consent and to reach you about the AI connection.",contactBad:"Please check the email address or phone number format.",
+      dupNote:"This store already has a consent received in the last 24 hours, so the same reference is shown.",
       btn:"Consent and start the store AI connection",btnBusy:"Sending…",busyNote:"Please wait a moment. Don't close this window.",
       tiny:"You can withdraw consent anytime. No payment happens on this screen.",
       later:"Not now",laterT:"That's fine — nothing happens",
@@ -357,8 +366,9 @@ footer a{color:inherit}
       n3:"Once connected, the store can be introduced by AI with confirmed details.",
       mapBtn:"See the store on the map",printBtn:"Print or save this page",withdraw:"Withdraw consent",
       errT:"We could not send your consent",errP:"The connection dropped. Please try again.",
+      errReject:"The consent was not accepted. Please check the contact and the consent items, then try again.",errRate:"Too many submissions in a short time. Please try again later.",
       retry:"Try again",mailBtn:"Send the same content by email",errFoot:"If you send it by email, our staff will register the same content.",
-      selftestNote:"Self-test mode. Consent sent from this screen checks the server response only — nothing is recorded and no email is sent.",
+      selftestNote:"Self-test mode. A submission here is recorded as one real consent in the ledger; after testing, tell us with “withdraw consent”.",
       itemsAll:"Store details and AI reception / public directory listing",itemsOpt:" / product news",
       withdrawSubject:"KAMF consent withdrawal",mailSubject:"KAMF consent (by email)",
       noCode:"No reference issued"
@@ -377,8 +387,10 @@ footer a{color:inherit}
       cb1t:"Thông tin quán và kết nối AI",cb1d:"Kết nối thông tin công khai của quán với KAMF để AI trả lời bằng dữ liệu đã xác nhận.",
       cb2t:"Hiển thị trên danh bạ và bản đồ",cb2d:"Hiển thị quán trên bản đồ kamf.aidodo.kr và trang quán.",
       cb3t:"(Tùy chọn) Nhận tin về tính năng mới",cb3d:"Không chọn cũng không ảnh hưởng đến việc đồng ý.",
-      contactL:"Liên hệ (tùy chọn)",contactP:"Email hoặc số điện thoại",
-      contactNote:"Chỉ dùng khi nhân viên của chúng tôi kiểm tra thông tin quán.",
+      contactL:"Liên hệ (bắt buộc)",contactP:"Email hoặc số điện thoại",
+      contactNote:"Chỉ dùng để xác nhận đồng ý và liên hệ về việc kết nối AI.",
+      contactReq:"Vui lòng nhập liên hệ — cần để xác nhận đồng ý và liên hệ về kết nối AI.",contactBad:"Vui lòng kiểm tra định dạng email hoặc số điện thoại.",
+      dupNote:"Quán này đã có đồng ý được nhận trong 24 giờ qua nên hiển thị cùng mã tiếp nhận.",
       btn:"Đồng ý và bắt đầu kết nối AI",btnBusy:"Đang gửi…",busyNote:"Vui lòng chờ. Đừng đóng cửa sổ này.",
       tiny:"Bạn có thể rút lại đồng ý bất cứ lúc nào. Màn hình này không có thanh toán.",
       later:"Để sau",laterT:"Không đồng ý cũng không sao",
@@ -389,8 +401,9 @@ footer a{color:inherit}
       n3:"Sau khi kết nối, AI có thể giới thiệu quán bằng thông tin đã xác nhận.",
       mapBtn:"Xem quán trên bản đồ",printBtn:"In hoặc lưu trang này",withdraw:"Rút lại đồng ý",
       errT:"Chưa gửi được đồng ý",errP:"Kết nối bị ngắt. Vui lòng thử lại.",
+      errReject:"Đồng ý chưa được tiếp nhận. Vui lòng kiểm tra liên hệ và mục đồng ý rồi thử lại.",errRate:"Gửi quá nhiều lần trong thời gian ngắn. Vui lòng thử lại sau.",
       retry:"Thử lại",mailBtn:"Gửi nội dung qua email",errFoot:"Nếu gửi qua email, nhân viên sẽ ghi nhận cùng nội dung.",
-      selftestNote:"Chế độ tự kiểm tra. Đồng ý gửi từ màn hình này chỉ kiểm tra phản hồi của máy chủ — không ghi nhận, không gửi email.",
+      selftestNote:"Chế độ tự kiểm tra. Gửi ở đây sẽ được ghi nhận là một đồng ý thật trong sổ; sau khi thử, hãy báo “rút đồng ý”.",
       itemsAll:"Thông tin quán và kết nối AI / hiển thị danh bạ công khai",itemsOpt:" / nhận tin",
       withdrawSubject:"Yêu cầu rút lại đồng ý KAMF",mailSubject:"KAMF consent (by email)",
       noCode:"Không có mã tiếp nhận"
@@ -409,8 +422,10 @@ footer a{color:inherit}
       cb1t:"店舗情報の登録・AI応答の接続",cb1d:"公開されている店舗情報をKAMFにつなぎ、AIが確認済みの情報で案内できるようにします。",
       cb2t:"公開ディレクトリ・地図への表示",cb2d:"kamf.aidodo.kr の地図と店舗ページに店舗を表示します。",
       cb3t:"（任意）新機能・お知らせの受信",cb3d:"選ばなくても同意には影響しません。",
-      contactL:"ご連絡先（任意）",contactP:"メールまたは電話番号",
-      contactNote:"担当が店舗情報を確認するときにのみ使用します。",
+      contactL:"ご連絡先（必須）",contactP:"メールまたは電話番号",
+      contactNote:"同意の確認とAI接続のご連絡にのみ使用し、他の用途には使いません。",
+      contactReq:"ご連絡先を入力してください。同意の確認とAI接続のご連絡に必要です。",contactBad:"メールアドレスまたは電話番号の形式をご確認ください。",
+      dupNote:"この店舗は24時間以内に同意を受け付けているため、同じ受付番号を表示しています。",
       btn:"同意して店舗AIの接続をはじめる",btnBusy:"送信中…",busyNote:"そのままお待ちください。画面を閉じないでください。",
       tiny:"同意はいつでも取り消せます。この画面で決済は発生しません。",
       later:"今はしない",laterT:"同意されなくても大丈夫です",
@@ -421,8 +436,9 @@ footer a{color:inherit}
       n3:"接続が終わると、確認済みの情報でAIが案内できるようになります。",
       mapBtn:"地図で店舗を見る",printBtn:"この画面を印刷・保存",withdraw:"同意を取り消す",
       errT:"同意を送信できませんでした",errP:"通信が切れました。もう一度お試しください。",
+      errReject:"同意を受け付けできませんでした。ご連絡先と同意項目をご確認のうえ、もう一度お試しください。",errRate:"短時間に何度も送信されました。しばらくしてからお試しください。",
       retry:"もう一度試す",mailBtn:"同じ内容をメールで送る",errFoot:"メールでお送りいただければ、担当が同じ内容で受け付けます。",
-      selftestNote:"自己点検モードです。この画面から送る同意は、実際の受付・メール送信を行わずサーバー応答のみを確認します。",
+      selftestNote:"自己点検モードです。ここから送ると実際の同意1件として台帳に記録されるため、試験後は「同意を取り消す」でお知らせください。",
       itemsAll:"店舗情報の登録・AI応答の接続 / 公開ディレクトリへの表示",itemsOpt:" / お知らせ受信",
       withdrawSubject:"KAMF 同意の取り消し",mailSubject:"KAMF consent (by email)",
       noCode:"受付番号なし"
@@ -441,8 +457,10 @@ footer a{color:inherit}
       cb1t:"店家資訊登記與 AI 應答連結",cb1d:"將公開的店家資訊連結到 KAMF，讓 AI 用確認過的資訊回答。",
       cb2t:"公開目錄與地圖顯示",cb2d:"在 kamf.aidodo.kr 地圖與店家頁面顯示這家店。",
       cb3t:"（選填）接收新功能通知",cb3d:"不勾選也不影響同意。",
-      contactL:"聯絡方式（選填）",contactP:"電子郵件或電話",
-      contactNote:"僅在同仁確認店家資訊時使用。",
+      contactL:"聯絡方式（必填）",contactP:"電子郵件或電話",
+      contactNote:"只用於確認同意與聯繫 AI 連結事宜，不作其他用途。",
+      contactReq:"請填寫聯絡方式，確認同意與聯繫 AI 連結時需要。",contactBad:"請確認電子郵件或電話號碼格式。",
+      dupNote:"這家店 24 小時內已有受理的同意，因此顯示相同的受理編號。",
       btn:"同意並開始店家 AI 連結",btnBusy:"傳送中…",busyNote:"請稍候，不要關閉這個視窗。",
       tiny:"同意可隨時撤回，這個畫面不會發生任何付款。",
       later:"現在先不要",laterT:"不同意也沒關係",
@@ -453,8 +471,9 @@ footer a{color:inherit}
       n3:"連結完成後，AI 就能用確認過的資訊介紹這家店。",
       mapBtn:"在地圖上看這家店",printBtn:"列印或儲存本頁",withdraw:"撤回同意",
       errT:"同意沒有送出去",errP:"連線中斷了，請再試一次。",
+      errReject:"同意沒有受理成功。請確認聯絡方式與同意項目後再試一次。",errRate:"短時間內送出多次，請稍後再試。",
       retry:"再試一次",mailBtn:"用電子郵件寄出同樣內容",errFoot:"用郵件寄來，同仁會以同樣內容受理。",
-      selftestNote:"自我檢查模式。此畫面送出的同意只確認伺服器回應，不會實際受理，也不會寄出郵件。",
+      selftestNote:"自我檢查模式。在此送出會以真實的一筆同意記入名冊，測試後請用「撤回同意」告知我們。",
       itemsAll:"店家資訊登記與 AI 應答連結 / 公開目錄顯示",itemsOpt:" / 接收通知",
       withdrawSubject:"KAMF 撤回同意",mailSubject:"KAMF consent (by email)",
       noCode:"未取得受理編號"
@@ -491,8 +510,8 @@ footer a{color:inherit}
 
   var storeKey="v1|"+(storeId||(cityCode+"|"+storeNameRaw));
   var apiBase=(window.AIDODO_API_BASE||"https://api.aidodo.kr").replace(/\/+$/,"");
-  /* 접수 메일은 운영자 수신함으로만 간다(사장님께 다른 성격의 확인 메일이 가지 않도록). */
-  var OPERATOR_MAIL="bitcard1+kamf-consent@gmail.com";
+  /* 접수는 전용 원장(/v1/kamf/consents)에만 기록한다 — 운영자 메일은 보내지 않는다.
+     CONTACT_MAIL 은 철회·문의·메일 대체 경로에만 쓴다. */
   var CONTACT_MAIL="ydlee@krsys.net";
 
   function t(k){return (I18N[lang]||I18N.en)[k];}
@@ -573,14 +592,6 @@ footer a{color:inherit}
         {year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
     }catch(e){return d.toISOString();}
   }
-  function makeCode(){
-    var A="ABCDEFGHJKMNPQRSTUVWXYZ23456789", s1="",s2="";
-    var buf=new Uint8Array(8);
-    (window.crypto||{}).getRandomValues ? crypto.getRandomValues(buf) : buf.forEach(function(_,i){buf[i]=Math.floor(Math.random()*256);});
-    for(var i=0;i<4;i++) s1+=A[buf[i]%A.length];
-    for(var j=4;j<8;j++) s2+=A[buf[j]%A.length];
-    return "KAMF-"+s1+"-"+s2;
-  }
   function lsGet(){
     try{var raw=localStorage.getItem("kamf.consent.v1");return raw?JSON.parse(raw):{};}catch(e){return {};}
   }
@@ -605,7 +616,7 @@ footer a{color:inherit}
     L.push("화면 언어: "+lang);
     L.push(isWithdraw?"철회 항목: 매장 정보 등록·AI 응대 연결":"동의 항목: "+itemsLine());
     var ct=document.getElementById("contact").value.trim();
-    if(ct) L.push("사장님 연락처(선택): "+ct);
+    if(ct) L.push("사장님 연락처: "+ct);
     if(isWithdraw) L.push("접수 코드: "+((done&&done.code)||"-"));
     else L.push("접수 시각: "+isoLocal(new Date())+" / "+new Date().toISOString());
     L.push("동의 화면: "+location.href);
@@ -620,39 +631,54 @@ footer a{color:inherit}
     window.scrollTo(0,0);
   }
 
-  function payload(){
+  /* 전용 동의 원장 API — POST /v1/kamf/consents
+     운영자 메일 2통 대신 이 한 건이 원장(consents)에 기록되고 접수 코드(KMC-YYYYMMDD-XXXX)를 돌려준다. */
+  function apiPayload(){
     var ct=document.getElementById("contact").value.trim();
-    var cityLabel=(cityName()||cityRaw||"")+(citySido()?(" / "+citySido()):"");
-    return {
-      role:"KAMF Store Owner",
-      company:("[KAMF 동의] "+(storeNameRaw||t("unknownStore"))+" · "+(cityName()||cityCode||"")).slice(0,200),
-      name:"",
-      email:OPERATOR_MAIL,
-      market:(cityLabel||"").slice(0,120),
-      category:(catRaw||"").slice(0,120),
-      quantity:"",
-      message:consentBody(false).slice(0,5000),
-      vertical:"KAMF Global Store Directory",
-      source:(location.pathname+location.search).slice(0,300),
-      lang:(lang==="ko"?"ko":"en"),
-      at:new Date().toISOString(),
-      website:(SELFTEST?"kamf-selftest":"")
+    var isEmail=/@/.test(ct);
+    var out={
+      store_name:(storeNameRaw||t("unknownStore")).slice(0,200),
+      city:((cityName()||cityRaw||"")||undefined),
+      country:(citySido()||undefined),
+      category:(catRaw||undefined),
+      language:lang,
+      memo:consentBody(false).slice(0,1900),
+      consent_ai_reply:!!document.getElementById("cb1").checked,
+      consent_directory:!!document.getElementById("cb2").checked,
+      source:"kamf.aidodo.kr/consent/"
     };
+    if(storeId) out.store_id=storeId.slice(0,120);
+    if(ct){ out.contact_value=ct.slice(0,200); out.contact_channel=isEmail?"email":"phone"; }
+    if(isEmail) out.email=ct.slice(0,160);
+    return out;
+  }
+
+  function contactOk(){
+    var inp=document.getElementById("contact");
+    var ct=(inp.value||"").trim();
+    var req=document.getElementById("contactReq");
+    var bad=!ct || (/@/.test(ct) ? !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ct) : !/^[+\d][\d\s()-]{5,}$/.test(ct));
+    inp.classList.toggle("is-bad",bad);
+    if(req){
+      req.textContent = !ct ? t("contactReq") : t("contactBad");
+      req.classList.toggle("hide",!bad);
+    }
+    return !bad;
   }
 
   function submit(){
     if(!document.getElementById("cb1").checked||!document.getElementById("cb2").checked){
       document.getElementById("btn").disabled=true;return;
     }
+    if(!contactOk()){ document.getElementById("contact").focus(); return; }
     document.getElementById("btn").disabled=true;
     show("viewBusy");
     var ctrl=("AbortController" in window)?new AbortController():null;
     var timer=ctrl?setTimeout(function(){ctrl.abort();},20000):null;
-    var code=makeCode();
-    fetch(apiBase+"/api/rfq",{
+    fetch(apiBase+"/v1/kamf/consents",{
       method:"POST",
       headers:{"content-type":"application/json"},
-      body:JSON.stringify(payload()),
+      body:JSON.stringify(apiPayload()),
       signal:ctrl?ctrl.signal:undefined
     }).then(function(res){
       if(timer) clearTimeout(timer);
@@ -665,14 +691,15 @@ footer a{color:inherit}
         throw {kind:"reject",msg:Object.keys(fields).length?(Object.keys(fields).map(function(k){return k+": "+fields[k];}).join(", ")):(b.error||("HTTP "+r.status))};
       }
       if(!b.ok) throw {kind:"reject",msg:b.error||"response"};
+      if(!b.receipt_code) throw {kind:"reject",msg:"receipt_code"};
       var rec={
-        code: (b.id? String(b.id).slice(0,8).toUpperCase() : code),
-        fullId: b.id||null,
+        code: String(b.receipt_code),
         at: Date.now(),
         items: itemsLine(),
         lang: lang,
         store: storeNameRaw||t("unknownStore"),
-        city: cityName()||cityCode||""
+        city: cityName()||cityCode||"",
+        duplicate: !!b.duplicate
       };
       if(!SELFTEST) lsSet(rec);
       done=rec;
@@ -681,7 +708,8 @@ footer a{color:inherit}
     }).catch(function(err){
       if(timer) clearTimeout(timer);
       var msg=t("errP");
-      if(err&&err.kind==="reject") msg=err.msg+" — "+t("errP");
+      if(err&&err.kind==="reject") msg=t("errReject");
+      if(err&&err.kind==="rate") msg=t("errRate");
       document.getElementById("errMsg").textContent=msg;
       bindLinks();
       show("viewErr");
@@ -690,9 +718,11 @@ footer a{color:inherit}
 
   function renderDone(rec){
     document.getElementById("rStore").textContent=rec.store+(rec.city?(" · "+rec.city):"");
-    document.getElementById("rCode").textContent=rec.fullId?rec.code:t("noCode");
+    document.getElementById("rCode").textContent=rec.code||t("noCode");
     document.getElementById("rAt").textContent=isoLocal(new Date(rec.at));
     document.getElementById("rItems").textContent=rec.items;
+    var dup=document.getElementById("rDup");
+    if(dup) dup.classList.toggle("hide",!(rec&&rec.duplicate));
     bindLinks();
   }
 
@@ -703,6 +733,11 @@ footer a{color:inherit}
     document.getElementById("btn").disabled=!(document.getElementById("cb1").checked&&document.getElementById("cb2").checked);
   }
   document.getElementById("btn").addEventListener("click",submit);
+  document.getElementById("contact").addEventListener("input",function(){
+    var req=document.getElementById("contactReq");
+    if(req) req.classList.add("hide");
+    this.classList.remove("is-bad");
+  });
   document.getElementById("later").addEventListener("click",function(){
     var p=document.getElementById("laterPanel");
     p.classList.toggle("hide");
