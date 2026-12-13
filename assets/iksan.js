@@ -47,23 +47,72 @@
      데이터 출처는 OpenStreetMap(ODbL)이고, 있는 값(전화·홈페이지·영업시간)만 보여 준다. */
   var EXT = {
     NT: {
-      code: 'NT',
+      code: 'NT', group: 'EXT',
       file: 'data/nhatrang-merchants.json',
       count: 1003,
       name: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       short: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
+      sign: ['나트랑 (Nha Trang)', 'Nha Trang', 'Nha Trang', 'ニャチャン (Nha Trang)', '芽莊 (Nha Trang)'],
       sido: ['베트남', 'Vietnam', 'Việt Nam', 'ベトナム', '越南'],
       aliases: ['나트랑', '냐짱', 'nhatrang', 'nha trang', 'ニャチャン', '芽莊'],
       sidoAliases: ['베트남', 'vietnam', 'việt nam', 'ベトナム', '越南'],
-      center: [12.2388, 109.1967]
+      center: [12.2388, 109.1967],
+      wards: []
+    },
+    JP_TOKYO: {
+      code: 'JP_TOKYO', group: 'EXTJP',
+      file: 'data/tokyo-merchants.json',
+      count: 21314,
+      name: ['도쿄', 'Tokyo', 'Tokyo', '東京', '東京'],
+      short: ['도쿄', 'Tokyo', 'Tokyo', '東京', '東京'],
+      sign: ['도쿄 (Tokyo 5구)', 'Tokyo (5 wards)', 'Tokyo (5 quận)', '東京（5区）', '東京（5 區）'],
+      sido: ['일본', 'Japan', 'Nhật Bản', '日本', '日本'],
+      aliases: ['도쿄', '동경', 'tokyo', 'とうきょう', '東京', '도쿄도'],
+      sidoAliases: ['일본', 'japan', 'nhật bản', 'にほん', '日本'],
+      center: [35.678566, 139.734027],
+      /* 구(행정구) 이름으로 들어와도 그 구만 걸러 볼 수 있게 한다 — 데이터의 dong 값과 짝. */
+      wards: [
+        { dong: '渋谷区', ko: '시부야구', forms: ['시부야', '시부야구', 'shibuya', '渋谷', '하라주쿠', 'omotesando', '오모테산도', '에비스', 'ebisu'] },
+        { dong: '新宿区', ko: '신주쿠구', forms: ['신주쿠', '신주쿠구', 'shinjuku', '新宿', '가부키초', 'kabukicho'] },
+        { dong: '中央区', ko: '주오구', forms: ['긴자', '긴자구', 'ginza', '銀座', '니혼바시', 'nihonbashi', '주오구', 'chuo'] },
+        { dong: '港区', ko: '미나토구', forms: ['롯폰기', '롯폰기힐스', 'roppongi', '六本木', '미나토', '미나토구', 'minato', '신바시', 'shinbashi', '아자부', 'azabu', '시로카네'] },
+        { dong: '千代田区', ko: '지요다구', forms: ['도쿄역', 'tokyo station', '지요다', '지요다구', 'chiyoda', '千代田', '아키하바라', 'akihabara', '오테마치', 'otemachi'] }
+      ]
+    },
+    TW_TAIPEI: {
+      code: 'TW_TAIPEI', group: 'EXTTW',
+      file: 'data/taipei-merchants.json',
+      count: 17441,
+      name: ['타이베이', 'Taipei', 'Taipei', '台北', '台北'],
+      short: ['타이베이', 'Taipei', 'Taipei', '台北', '台北'],
+      sign: ['타이베이 (Taipei)', 'Taipei', 'Taipei', '台北 (Taipei)', '台北 (Taipei)'],
+      sido: ['대만', 'Taiwan', 'Đài Loan', '台湾', '台灣'],
+      aliases: ['타이베이', '타이페이', '타이뻬이', 'taipei', 'tai pei', '台北', '대만'],
+      sidoAliases: ['대만', '타이완', 'taiwan', 'đài loan', '台湾', '台灣'],
+      center: [25.042983, 121.533775],
+      wards: [
+        { dong: '中正區', ko: '중정구', forms: ['중정', '중정구', 'zhongzheng', '中正', '중정기념당', 'chiang kai-shek'] },
+        { dong: '萬華區', ko: '완화구', forms: ['완화', '완화구', 'wanhua', '萬華', '룽산', 'longshan', '용산사', '시먼딩', '시먼', 'ximending', '西門'] },
+        { dong: '大安區', ko: '다안구', forms: ['다안', '다안구', 'daan', 'da-an', '大安', '딩타이펑', 'din tai fung'] },
+        { dong: '信義區', ko: '신이구', forms: ['신이', '신이구', 'xinyi', '信義', '타이베이101', '타이베이 101', 'taipei 101'] },
+        { dong: '中山區', ko: '중산구', forms: ['중산', '중산구', 'zhongshan', '中山', '린선', 'linshen'] },
+        { dong: '松山區', ko: '쑹산구', forms: ['쑹산', '쑹산구', 'songshan', '松山', '라오허', 'raohe'] },
+        { dong: '大同區', ko: '다퉁구', forms: ['다퉁', '다퉁구', 'datong', '大同', '디화제', 'dihua'] }
+      ]
     }
   };
-  var EXT_CODES = ['NT'];
+  var EXT_CODES = ['NT', 'JP_TOKYO', 'TW_TAIPEI'];
+  /* 시·도 선택기에 넣는 해외 지역 묶음 — 한국 manifest(256개)는 건드리지 않는다. */
+  var EXT_GROUPS = [
+    { key: 'EXT', label: ['베트남 · 나트랑 (Nha Trang)', 'Vietnam · Nha Trang', 'Việt Nam · Nha Trang', 'ベトナム・ニャチャン', '越南 · 芽莊'], codes: ['NT'] },
+    { key: 'EXTJP', label: ['일본 · 도쿄 (Tokyo 5구)', 'Japan · Tokyo (5 wards)', 'Nhật Bản · Tokyo (5 quận)', '日本・東京（5区）', '日本 · 東京（5 區）'], codes: ['JP_TOKYO'] },
+    { key: 'EXTTW', label: ['대만 · 타이베이 (Taipei)', 'Taiwan · Taipei', 'Đài Loan · Taipei', '台湾・台北', '台灣 · 台北'], codes: ['TW_TAIPEI'] }
+  ];
   var EXT_SIDO = ['베트남', 'Vietnam', 'Việt Nam', 'ベトナム', '越南'];
   EXT_CODES.forEach(function (k) {
     var e = EXT[k];
     REGIONS[k] = { key: k, file: e.file, count: e.count, dyn: true, ext: true,
-      name: e.name, short: e.short, sido: e.sido, center: e.center };
+      name: e.name, short: e.short, sign: e.sign, sido: e.sido, center: e.center, group: e.group };
   });
 
   /* 전국 시·군·구(256개) — data/regions/manifest.json 을 읽어 REGIONS 에 등록한다.
@@ -88,8 +137,8 @@
   var SYN = [
     { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '국밥', '찌개', '고기', '삼겹살', '제육', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'đồ ăn', 'レストラン', '料理', '食事', '餐廳', '美食'],
       test: function (it) { return it.catL === '음식'; } },
-    { match: ['카페', '커피', '디저트', '베이커리', '빵', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'カフェ', '喫茶', '咖啡', '甜點'],
-      test: function (it) { return it.catM === '비알코올' || /카페|커피|제과|베이커리|디저트|아이스크림/.test(it.catS); } },
+    { match: ['카페', '커피', '디저트', '베이커리', '빵', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'カフェ', '喫茶', '咖啡', '甜點', '버블티'],
+      test: function (it) { return it.catM === '비알코올' || it.catM === '카페' || /카페|커피|제과|베이커리|디저트|아이스크림|버블티|찻집/.test(it.catS); } },
     { match: ['술집', '주점', '호프', '포차', '맥주', 'bar', 'pub', 'beer', 'quán nhậu', '居酒屋', '술'],
       test: function (it) { return it.catM === '주점'; } },
     { match: ['한식', 'korean', 'hàn quốc', '韓国', '韓式', '한식당'],
@@ -120,7 +169,9 @@
     { match: ['약국', 'pharmacy', 'nhà thuốc', '薬局', '藥局'],
       test: function (it) { return /약국/.test(it.catS); } },
     { match: ['마트', '편의점', '슈퍼', 'market', 'mart', 'chợ', 'スーパー', '超市'],
-      test: function (it) { return /슈퍼마켓|편의점|마트|종합 소매/.test(it.catS + ' ' + it.catM); } },
+      test: function (it) { return /슈퍼마켓|편의점|마트|종합 소매|종합소매/.test(it.catS + ' ' + it.catM); } },
+    { match: ['관광', '명소', '여행지', 'sightseeing', 'attraction', '観光', '観光地', '景點', '景点'],
+      test: function (it) { return it.catL === '관광·여가' || /관광지|명소/.test(it.catS); } },
     { match: ['숙박', '호텔', '모텔', '펜션', '여관', 'hotel', 'motel', 'khách sạn', 'ホテル', '旅館', '飯店'],
       test: function (it) { return it.catL === '숙박'; } },
     { match: ['학원', '교육', 'academy', 'school', 'giáo dục', '塾', '教育', '補習'],
@@ -195,6 +246,35 @@
     var r = REGIONS[resolveKey(key)] || REGIONS[DEFAULT_CODE] || {};
     var a = r.name || [];
     return (i >= 0 && a[i] != null) ? a[i] : (a[0] || '');
+  }
+  /* 행정구(동) 표기 — 해외 데이터는 현지 표기와 한국어 이름을 함께 쓴다.
+     (渋谷区 · 시부야구 → 한국어 화면에서는 시부야구, 현지어 화면에서는 渋谷区) */
+  function dispDong(it) {
+    if (!it) return '';
+    return (curLang() === 'ko' && it.dongKo) ? it.dongKo : (it.dong || '');
+  }
+  function dongPair(it) {
+    if (!it) return '';
+    if (it.dongKo && it.dongKo !== it.dong) return it.dongKo + ' (' + it.dong + ')';
+    return it.dong || '';
+  }
+  /* 업종 한 줄 — 비어 있는 칸은 빼고 "카페 · 시부야구"처럼 붙인다. */
+  function catLine(it) {
+    return [it.catM, it.catS, dispDong(it)].filter(function (v) { return !!v; }).join(' · ');
+  }
+  /* 필터 목록의 행정동 이름 — 해외 데이터는 현지 표기와 한국어 이름을 같이 적는다. */
+  function dongLabel(d) {
+    var dk = (state.meta && state.meta.dongKo) || {};
+    var ko = dk[d];
+    return (ko && ko !== d) ? d + ' (' + ko + ')' : d;
+  }
+  /* 출처 배지 — OpenStreetMap / 대만 관광서 / 공공데이터 */
+  function srcBadge(it, short) {
+    var s = it && it.src;
+    if (s === 'tw_tourism') return short ? '대만 관광서' : TT(['대만 관광서 등록', 'Taiwan Tourism Bureau', 'Cục Du lịch Đài Loan', '台湾観光署登録', '台灣觀光署 登録']);
+    if (s === 'osm+tw_tourism') return short ? 'OSM + 대만 관광서' : TT(['OpenStreetMap · 대만 관광서', 'OpenStreetMap · Taiwan Tourism', 'OpenStreetMap · Cục Du lịch Đài Loan', 'OpenStreetMap・台湾観光署', 'OpenStreetMap · 台灣觀光署']);
+    if (s === 'osm' || (it && /^osm:/.test(it.id || ''))) return short ? 'OpenStreetMap' : TT(['OpenStreetMap 등록', 'OpenStreetMap', 'OpenStreetMap', 'OpenStreetMap登録', 'OpenStreetMap 登録']);
+    return short ? '공공데이터' : TT(['공공데이터 등록', 'Public dataset', 'Dữ liệu công khai', '公共データ登録', '公共資料登録']);
   }
   function regionLine(key, kind, n) {
     var ex = isExt(key);
@@ -311,28 +391,43 @@
   /* 전국 시·군·구 파일(v2) — 파일 안 사전(L/M/S/D/P)으로 압축된 배열 레코드를 푼다.
      items 레코드: [pidx, idend, name, branch, li, mi, si, di, addr, lat, lng, floor, ho, tags]
      addr 은 "시·도 시·군·구 " 접두가 제거돼 있다(예외는 접두가 붙은 채로 저장). */
+  /* v2 파일의 extra 에 담긴 다른 이름·출처를 아이템으로 펼치는 공용 함수.
+     해외 데이터는 한국어 이름(name_ko)이 13%뿐이라, 화면 언어에 따라
+     name_ko → name_en → 원본(현지어) 순으로 자연스럽게 고른다. */
+  function namePick(raw, ex) {
+    var lk = curLang();
+    if (!ex) return raw;
+    if (lk === 'ko') return ex.ko || ex.en || raw;
+    if (lk === 'en') return ex.en || raw;
+    if (lk === 'ja' || lk === 'zh') return ex.local || ex.en || raw;
+    return raw;
+  }
+
   function buildNation(j, key) {
     var L = j.L || [], M = j.M || [], S = j.S || [], D = j.D || [], P = j.P || [];
     var linked = LINKED[key] || [];
     /* 해외 데이터는 주소에 "베트남 나트랑" 접두를 붙이지 않는다(noaddrpre) — OSM 주소 그대로. */
     var pre = j.noaddrpre ? '' : (j.sido + ' ' + j.sigungu + ' ');
     var EX = j.extra || {};
+    var DK = j.dongKo || {};
     var it = j.items.map(function (r) {
       var a = r[8] || '';
       var addr = j.noaddrpre ? a : (a.indexOf(j.sido) === 0 ? a : pre + a);
-      var name = r[2];
+      var name0 = r[2];
       var id = (P[r[0]] || '') + r[1];
       var ex = EX[id] || {};
+      var name = namePick(name0, ex);
       var catL = L[r[4]] || '', catM = M[r[5]] || '', catS = S[r[6]] || '', dong = D[r[7]] || '';
       return {
-        id: id, name: name, branch: r[3] || '',
-        catL: catL, catM: catM, catS: catS, dong: dong, addr: addr,
+        id: id, name: name, nameLocal: name0, branch: r[3] || '',
+        catL: catL, catM: catM, catS: catS, dong: dong, dongKo: DK[dong] || '', addr: addr,
         lat: r[9], lng: r[10], flags: r[13] || 0, floor: r[11] || '', ho: r[12] || '',
         sido: j.sido, sigungu: j.sigungu,
         phone: ex.phone || '', website: ex.website || '', hours: ex.hours || '',
-        nameEn: ex.en || '', nameVi: ex.vi || '', nameKo: ex.ko || '', cuisine: ex.cuisine || '',
-        ai: linked.some(function (l) { return x_name(name) === l.name && addr.indexOf(l.road) >= 0; }),
-        s: [name, catL, catM, catS, dong, addr, ex.en || '', ex.vi || '', ex.ko || ''].join(' ').toLowerCase()
+        nameEn: ex.en || '', nameKo: ex.ko || '', nameVi: ex.vi || '', cuisine: '',
+        line: ex.line || '', wa: ex.wa || '', src: ex.src || '',
+        ai: linked.some(function (l) { return x_name(name0) === l.name && addr.indexOf(l.road) >= 0; }),
+        s: [name, name0, catL, catM, catS, dong, DK[dong] || '', addr, ex.en || '', ex.ko || '', ex.vi || '', ex.al || ''].join(' ').toLowerCase()
       };
     });
     return store(key, j, it);
@@ -415,6 +510,12 @@
     byLabel['나트랑'] = 'NT';
     byLabel['베트남 나트랑'] = 'NT';
     byLabel['Nha Trang'] = 'NT';
+    byLabel['도쿄'] = 'JP_TOKYO';
+    byLabel['일본 도쿄'] = 'JP_TOKYO';
+    byLabel['Tokyo'] = 'JP_TOKYO';
+    byLabel['타이베이'] = 'TW_TAIPEI';
+    byLabel['대만 타이베이'] = 'TW_TAIPEI';
+    byLabel['Taipei'] = 'TW_TAIPEI';
     NAT.byLabel = byLabel;
   }
 
@@ -459,16 +560,16 @@
     var cur = REGIONS[resolveKey(state.active)] || null;
     var sido = NAT.sido || (cur && cur.sido ? cur.sido[0] : '');
     /* 해외 거점은 한국 시·도 목록 뒤에 한 줄로 붙인다 — manifest(256개)는 건드리지 않는다. */
-    var extBox = extProvince();
-    var allSido = (m.sido || []).concat([extBox]);
+    var extBox = extProvinces();
+    var allSido = (m.sido || []).concat(extBox);
     var box = null;
     allSido.forEach(function (s) { if (s.name === sido || s.key === sido) box = s; });
     var sgs = box ? box.sigungu : [];
     var curCode = resolveKey(state.active);
     var sidoOpts = allSido.map(function (s) {
-      var v = s.key === 'EXT' ? 'EXT' : s.name;
+      var v = s.ext ? s.key : s.name;
       return '<option value="' + esc(v) + '"' + ((s.name === sido || s.key === sido) ? ' selected' : '') + '>' +
-        esc(s.key === 'EXT' ? TT(['베트남 · 나트랑 (Nha Trang)', 'Vietnam · Nha Trang', 'Việt Nam · Nha Trang', 'ベトナム・ニャチャン', '越南 · 芽莊']) : s.name) +
+        esc(s.ext ? TT(s.label) : s.name) +
         ' (' + nfmt(s.count) + ')</option>';
     }).join('');
     var sgOpts = sgs.length
@@ -491,18 +592,18 @@
       '<datalist id="ikNationAll">' + all + '</datalist></div>';
   }
 
-  /* 해외 거점을 시·도 선택기에 넣기 위한 가상 시·도 — 한국 시·도와 같은 모양으로 만든다. */
-  function extProvince() {
-    var sgs = EXT_CODES.map(function (k) {
-      var e = EXT[k];
-      return {
-        code: e.code, count: e.count, file: e.file, ext: true,
-        name: TT(['나트랑 (Nha Trang)', 'Nha Trang', 'Nha Trang', 'ニャチャン (Nha Trang)', '芽莊 (Nha Trang)'])
-      };
+  /* 해외 거점을 시·도 선택기에 넣기 위한 가상 시·도 — 한국 시·도와 같은 모양으로 만든다.
+     한 나라(시·도) 안에 여러 도시가 들어올 수 있어 묶음별로 만든다. */
+  function extProvinces() {
+    return EXT_GROUPS.map(function (g) {
+      var sgs = g.codes.map(function (k) {
+        var e = EXT[k];
+        return { code: e.code, count: e.count, file: e.file, ext: true, name: TT(e.sign || e.name) };
+      });
+      var total = 0;
+      sgs.forEach(function (s) { total += s.count || 0; });
+      return { key: g.key, name: g.key, label: g.label, ext: true, count: total, sigungu: sgs };
     });
-    var total = 0;
-    sgs.forEach(function (s) { total += s.count || 0; });
-    return { key: 'EXT', name: 'EXT', ext: true, count: total, sigungu: sgs };
   }
 
   /* ---------------- 검색어 안의 지역명 인식 ----------------
@@ -612,14 +713,57 @@
     return out.replace(/\s+/g, ' ').trim();
   }
 
+  /* 해외 도시의 구(행정구) 이름 — "시부야 맛집"처럼 구 이름만으로도 그 도시로 넘어간다.
+     도시 이름(도쿄·타이베이)과 함께 들어오면 그 구만 걸러 본다. */
+  function extWardPick(text) {
+    var c = compactStr(text), best = null;
+    EXT_CODES.forEach(function (k) {
+      var e = EXT[k];
+      (e.wards || []).forEach(function (w) {
+        (w.forms || []).forEach(function (a) {
+          var f = compactStr(a);
+          if (!f || c.indexOf(f) < 0) return;
+          if (!best || f.length > best.w) best = { code: k, ward: w, w: f.length, form: a };
+        });
+      });
+    });
+    return best;
+  }
+  function stripWardName(text, ward) {
+    var out = String(text == null ? '' : text);
+    (ward.forms || []).forEach(function (a) {
+      var re = new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'ig');
+      out = out.replace(re, ' ');
+    });
+    return out.replace(/\s+/g, ' ').trim();
+  }
+
   function detectRegion(q) {
     var text = String(q == null ? '' : q);
     var ext = extPick(text);
+    var ward = extWardPick(text);
     if (ext) {
       var e = EXT[ext.code];
-      return {
+      /* "도쿄역 카페"처럼 구 이름이 도시 이름을 품고 있으면 구 이름을 먼저 덜어낸다. */
+      var body = text;
+      if (ward && ward.code === ext.code) body = stripWardName(body, ward.ward);
+      var out = {
         code: ext.code, name: TT(e.name), sido: TT(e.sido), token: ext.form, ext: true,
-        rest: stripExtName(text, e)
+        rest: stripExtName(body, e)
+      };
+      if (ward && ward.code === ext.code) {
+        out.dong = ward.ward.dong;
+        out.dongKo = ward.ward.ko;
+        out.dongToken = ward.form;
+      }
+      return out;
+    }
+    if (ward) {
+      var e2 = EXT[ward.code];
+      return {
+        code: ward.code, name: TT(e2.name), sido: TT(e2.sido), token: ward.form, ext: true,
+        dong: ward.ward.dong, dongKo: ward.ward.ko, dongToken: ward.form,
+        rest: stripWardName(text, ward.ward)
       };
     }
     if (!text.trim() || !NAT.manifest) return null;
@@ -933,7 +1077,7 @@
     var flags = [];
     if (it.flags & 1) flags.push(TT(['백년가게', '100-year store', 'quán 100 năm', '百年店', '百年老店']));
     if (it.flags & 2) flags.push(TT(['백년소공인', '100-year small maker', 'cơ sở 100 năm', '百年小工人', '百年小工匠']));
-    var alt = it.nameEn || it.nameVi || it.nameKo || '';
+    var alt = [it.nameEn, it.nameKo, it.nameLocal].filter(function (v, i, a) { return v && v !== it.name && a.indexOf(v) === i; }).join(' · ');
     var real = [];
     if (it.phone) real.push(it.phone);
     if (it.hours) real.push(it.hours);
@@ -943,10 +1087,10 @@
         : TT(['사장님 연동 전 · 전화·영업시간 미등록', 'Owner not linked · phone, hours not registered', 'Chưa liên kết chủ quán · điện thoại, giờ chưa có', 'オーナー未連携 · 電話・営業時間は未登録', '老闆未連結 · 電話、營業時間未登録']))
       : TT(['사장님 연동 전 · 영업시간·메뉴·전화 미등록', 'Owner not linked · hours, menu, phone not registered', 'Chưa liên kết chủ quán · giờ, thực đơn, điện thoại chưa có', 'オーナー未連携 · 営業時間・メニュー・電話は未登録', '老闆未連結 · 營業時間、菜單、電話未登録']);
     return '<div class="ik-pop">' +
-      '<span class="ik-badge">' + (ex ? TT(['OpenStreetMap 등록', 'OpenStreetMap', 'OpenStreetMap', 'OpenStreetMap登録', 'OpenStreetMap 登録']) : TT(['공공데이터 등록', 'Public dataset', 'Dữ liệu công khai', '公共データ登録', '公共資料登録'])) + '</span>' +
+      '<span class="ik-badge">' + srcBadge(it) + '</span>' +
       '<b>' + esc(it.name) + '</b>' +
       (alt ? '<span class="ik-pop-alt">' + esc(alt) + '</span>' : '') +
-      '<span class="ik-pop-cat">' + esc(it.catS) + ' · ' + esc(it.catM) + ' · ' + esc(it.dong) + '</span>' +
+      '<span class="ik-pop-cat">' + esc(catLine(it)) + '</span>' +
       '<p class="ik-pop-addr">' + esc(it.addr) + (real.length ? '<br>' + esc(real.join(' · ')) : '') + '</p>' +
       '<p class="ik-pop-note">' + note + '</p>' +
       (flags.length ? '<p class="ik-pop-flags">' + esc(flags.join(' · ')) + '</p>' : '') +
@@ -1020,7 +1164,7 @@
         '<label class="ik-sel"><span>' + TT(['행정동', 'Neighbourhood', 'Phường', '行政洞', '行政區']) + '</span><select id="ikDong">' +
           '<option value="">' + TT(['전체 동', 'All areas', 'Tất cả phường', '全地域', '全部區域']) + '</option>' +
           dongs.map(function (d) {
-            return '<option value="' + esc(d) + '"' + (state.dong === d ? ' selected' : '') + '>' + esc(d) + ' (' + nfmt(state.byDong[d]) + ')</option>';
+            return '<option value="' + esc(d) + '"' + (state.dong === d ? ' selected' : '') + '>' + esc(dongLabel(d)) + ' (' + nfmt(state.byDong[d]) + ')</option>';
           }).join('') + '</select></label>' +
       '</div>' +
       '<p class="ik-total">' + total + '</p>';
@@ -1076,7 +1220,7 @@
     state.shown = 20;
     state.zoomedKey = '';
     var r = REGIONS[key];
-    if (r && r.ext) NAT.sido = 'EXT';
+    if (r && r.ext) NAT.sido = r.group || 'EXT';
     else if (r && r.sido && r.sido[0]) NAT.sido = r.sido[0];
     syncUrl(key);
     if (state.cache[key]) {
@@ -1104,16 +1248,14 @@
     else if (it.flags & 2) badge = '<span class="ik-tag gold">' + TT(['백년소공인', '100-yr maker', 'cơ sở 100 năm', '百年小工人', '百年工匠']) + '</span>';
     return '<article class="ik-card" data-ikid="' + esc(it.id) + '">' +
       '<div class="ik-name-row"><h3 class="ik-name"><button type="button" class="ik-name-btn" data-ikopen="' + esc(it.id) + '">' + esc(it.name) + '</button></h3>' +
-        '<span class="ik-cat-inline">' + esc(it.catS) + '</span></div>' +
-      '<p class="ik-stat">' + (ex
-        ? TT(['OpenStreetMap 등록 · 평점·리뷰 실시간 조회', 'OpenStreetMap · live ratings on demand', 'OpenStreetMap · xem điểm trực tiếp', 'OpenStreetMap登録 · 評価をリアルタイム取得', 'OpenStreetMap 登録 · 即時查詢評分'])
-        : TT(['공공데이터 등록 · 평점·리뷰 실시간 조회', 'Public dataset · live ratings on demand', 'Dữ liệu công khai · xem điểm trực tiếp', '公共データ登録 · 評価をリアルタイム取得', '公共資料登録 · 即時查詢評分'])) + '</p>' +
+        '<span class="ik-cat-inline">' + esc(it.catS || it.catM) + '</span></div>' +
+      '<p class="ik-stat">' + esc(srcBadge(it)) + ' · ' + TT(['평점·리뷰 실시간 조회', 'live ratings on demand', 'xem điểm trực tiếp', '評価をリアルタイム取得', '即時查詢評分']) + '</p>' +
       '<div class="ik-badges">' +
         '<span class="ik-pill">' + esc(it.catL) + '</span>' +
-        '<span class="ik-pill wait">' + esc(it.dong) + '</span>' +
+        '<span class="ik-pill wait">' + esc(dispDong(it)) + '</span>' +
         '<span class="ik-pill wait">' + TT(['메뉴 미등록', 'menu not registered', 'thực đơn chưa có', 'メニュー未登録', '菜單未登錄']) + '</span>' +
         badge + '</div>' +
-      '<p class="ik-menu">' + esc(it.catM) + ' · ' + esc(it.catS) + ' · ' + esc(it.dong) + '</p>' +
+      '<p class="ik-menu">' + esc(catLine(it)) + '</p>' +
       '<p class="ik-photo-note">' + TT(['사진 — 사장님 동의 시 매장 사진 연결', 'Photos — connected when the owner consents', 'Ảnh — liên kết khi chủ quán đồng ý', '写真 — オーナー同意後に店舗写真を連携', '照片 — 老闆同意後連結店家照片']) + '</p>' +
       '<p class="ik-coupon"><span class="ik-coupon-k">' + TT(['쿠폰 혜택', 'Coupon', 'Ưu đãi', 'クーポン', '優惠券']) + '</span>' + TT(['등록된 쿠폰·혜택 없음 (사장님 연동 대기)', 'No coupon or offer registered (awaiting owner)', 'Chưa có ưu đãi (chờ chủ quán)', '登録クーポン・特典なし（オーナー連携待ち）', '尚無優惠券（待老闆連結）']) + '</p>' +
       '<div class="ik-chips">' +
@@ -1132,7 +1274,7 @@
     var n = res.list.length;
     var txt = TT(regionLine(state.active, 'head', n));
     if (state.cat) txt += ' · ' + catLabel(state.cat);
-    if (state.dong) txt += ' · ' + state.dong;
+    if (state.dong) txt += ' · ' + dongLabel(state.dong);
     if (state.sit) txt += ' · ' + sitLabel(state.sit);
     return txt;
   }
@@ -1313,35 +1455,37 @@
     lastOpenedId = id;
     var el = modal();
     document.getElementById('ikModalTitle').textContent = it.name;
-    var alt = [it.nameEn, it.nameKo, it.nameVi].filter(function (v, i, a) { return v && v !== it.name && a.indexOf(v) === i; }).join(' · ');
-    document.getElementById('ikModalSub').textContent = (alt ? alt + ' · ' : '') + it.catS + ' · ' + it.catM + ' · ' + it.dong;
+    var alt = [it.nameEn, it.nameKo, it.nameVi, it.nameLocal].filter(function (v, i, a) { return v && v !== it.name && a.indexOf(v) === i; }).join(' · ');
+    document.getElementById('ikModalSub').textContent = (alt ? alt + ' · ' : '') + catLine(it);
     var flags = [];
     if (it.flags & 1) flags.push(TT(['백년가게', '100-year store', 'quán 100 năm', '百年店', '百年老店']));
     if (it.flags & 2) flags.push(TT(['백년소공인', '100-year small maker', 'cơ sở 100 năm', '百年小工人', '百年小工匠']));
+    var waNum = String(it.wa || '').replace(/[^0-9]/g, '');
     document.getElementById('ikModalBody').innerHTML =
-      '<div class="ik-m-badges"><span class="ik-badge">' + (ex
-        ? TT(['OpenStreetMap 등록', 'OpenStreetMap', 'OpenStreetMap', 'OpenStreetMap登録', 'OpenStreetMap 登録'])
-        : TT(['공공데이터 등록', 'Public dataset', 'Dữ liệu công khai', '公共データ登録', '公共資料登録'])) + '</span>' +
+      '<div class="ik-m-badges"><span class="ik-badge">' + srcBadge(it) + '</span>' +
         flags.map(function (f) { return '<span class="ik-tag gold">' + esc(f) + '</span>'; }).join('') + '</div>' +
       '<dl class="ik-kv">' +
         '<div><dt>' + TT(['주소', 'Address', 'Địa chỉ', '住所', '地址']) + '</dt><dd>' + esc(it.addr) + '</dd></div>' +
-        '<div><dt>' + TT(['행정동', 'Area', 'Phường', '行政洞', '行政區']) + '</dt><dd>' + esc(it.dong) + '</dd></div>' +
-        '<div><dt>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</dt><dd>' + esc(it.catL) + ' · ' + esc(it.catM) + ' · ' + esc(it.catS) + '</dd></div>' +
+        '<div><dt>' + TT(['행정동', 'Area', 'Phường', '行政洞', '行政區']) + '</dt><dd>' + esc(dongPair(it)) + '</dd></div>' +
+        '<div><dt>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</dt><dd>' + esc([it.catL, it.catM, it.catS].filter(Boolean).join(' · ')) + '</dd></div>' +
         (it.phone ? '<div><dt>' + TT(['전화', 'Phone', 'Điện thoại', '電話', '電話']) + '</dt><dd>' + esc(it.phone) + '</dd></div>' : '') +
         (it.hours ? '<div><dt>' + TT(['영업시간', 'Hours', 'Giờ mở cửa', '営業時間', '營業時間']) + '</dt><dd>' + esc(it.hours) + '</dd></div>' : '') +
         (it.website ? '<div><dt>' + TT(['홈페이지', 'Website', 'Trang web', 'サイト', '網站']) + '</dt><dd><a href="' + esc(it.website.indexOf('http') === 0 ? it.website : 'http://' + it.website) + '" target="_blank" rel="noopener">' + esc(it.website) + ' ↗</a></dd></div>' : '') +
-        '<div><dt>' + (ex ? 'OSM ID' : TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號'])) + '</dt><dd>' + esc(it.id) + '</dd></div>' +
+        (it.line ? '<div><dt>LINE</dt><dd>' + esc(it.line) + '</dd></div>' : '') +
+        (it.wa ? '<div><dt>WhatsApp</dt><dd>' + (waNum ? '<a href="https://wa.me/' + esc(waNum) + '" target="_blank" rel="noopener">' + esc(it.wa) + ' ↗</a>' : esc(it.wa)) + '</dd></div>' : '') +
+        '<div><dt>' + TT(['출처', 'Source', 'Nguồn', '出典', '來源']) + '</dt><dd>' + esc(srcBadge(it)) + '</dd></div>' +
+        '<div><dt>' + (/^osm:/.test(it.id) ? 'OSM ID' : (ex ? TT(['데이터 ID', 'Data ID', 'Mã dữ liệu', 'データID', '資料編號']) : TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號']))) + '</dt><dd>' + esc(it.id) + '</dd></div>' +
         (it.floor ? '<div><dt>' + TT(['층', 'Floor', 'Tầng', '階', '樓層']) + '</dt><dd>' + esc(it.floor) + '</dd></div>' : '') +
       '</dl>' +
       '<p class="ik-m-warn">' + (ex
-        ? TT(['이 매장은 OpenStreetMap(ODbL)에 등록된 정보만 표시합니다. 전화·영업시간·홈페이지는 OSM에 기록된 값만 그대로 보여 주며, 없는 값은 채우지 않습니다. 평점·리뷰는 아래에서 구글 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'Only what is recorded in OpenStreetMap (ODbL) is shown. Phone, hours and website appear exactly as recorded in OSM; missing values are never filled in. Ratings below are read live from the public Google page, verified values only.', 'Chỉ hiển thị thông tin có trên OpenStreetMap (ODbL). Điện thoại, giờ và trang web là giá trị ghi trên OSM; giá trị thiếu không được điền. Điểm bên dưới chỉ đọc trực tiếp từ trang Google công khai.', 'OpenStreetMap（ODbL）に登録された情報のみ表示します。電話・営業時間・サイトはOSM記録値のままで、ない値は埋めません。評価は下記でGoogle公開ページをリアルタイムに確認した値のみ表示します。', '僅顯示 OpenStreetMap（ODbL）登録的資訊。電話、營業時間、網站只顯示 OSM 記錄值，缺少的值不補。下方評分只顯示從 Google 公開頁面即時確認到的值。'])
+        ? TT(['이 매장은 OpenStreetMap(ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? '과 대만 교통부 관광서 관광정보' : '') + '에 등록된 정보만 표시합니다. 전화·영업시간·홈페이지·SNS는 기록된 값만 그대로 보여 주며, 없는 값은 채우지 않습니다. 평점·리뷰는 아래에서 구글 공개 페이지를 실시간으로 확인한 값만 보여 드립니다. 네이버·카카오에는 이 매장이 등록되어 있지 않아 미등록으로 표시됩니다.', 'Only what is recorded in OpenStreetMap (ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? ' and the Taiwan Tourism Bureau dataset' : '') + ' is shown. Phone, hours, website and social links appear exactly as recorded; missing values are never filled in. Ratings below are read live from the public Google page, verified values only. Naver and Kakao have no listing for this store, so they are shown as not registered.', 'Chỉ hiển thị thông tin có trên OpenStreetMap (ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? ' và dữ liệu Cục Du lịch Đài Loan' : '') + '. Điện thoại, giờ, trang web, SNS là giá trị đã ghi; giá trị thiếu không được điền. Điểm bên dưới chỉ đọc trực tiếp từ trang Google công khai. Naver và Kakao không có quán này nên hiển thị là chưa đăng ký.', 'OpenStreetMap（ODbL）' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? 'と台湾交通部観光署の観光情報' : '') + 'に登録された情報のみ表示します。電話・営業時間・サイト・SNSは記録値のままで、ない値は埋めません。評価は下記でGoogle公開ページをリアルタイムに確認した値のみ表示します。Naver・Kakaoにはこの店舗の登録がないため「未登録」と表示します。', '僅顯示 OpenStreetMap（ODbL）' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? '與台灣交通部觀光署觀光資訊' : '') + ' 登録的資訊。電話、營業時間、網站、社群只顯示記錄值，缺少的值不補。下方評分只顯示從 Google 公開頁面即時確認到的值。Naver、Kakao 沒有這家店的登錄，顯示為未登錄。'])
         : TT(['이 매장은 공공데이터(상가·상권정보)에 등록된 정보만 표시합니다. 영업시간·메뉴·전화·사진은 사장님 연동 전이라 비어 있으며, 확인되지 않은 값은 채우지 않습니다. 평점·리뷰는 아래에서 구글·네이버·카카오 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'Only what the public shop dataset records is shown. Hours, menu, phone and photos are empty until the owner links the store; unconfirmed values are never filled in. Ratings and reviews below are read live from the public Google, Naver and Kakao pages, verified values only.', 'Chỉ hiển thị thông tin có trong dữ liệu công khai. Giờ, thực đơn, điện thoại, ảnh để trống tới khi chủ quán liên kết; không điền giá trị chưa xác nhận. Điểm và đánh giá bên dưới chỉ hiển thị giá trị đọc trực tiếp từ trang công khai Google, Naver, Kakao.', '公共データ（商街情報）に登録された情報のみ表示します。営業時間・メニュー・電話・写真はオーナー未連携のため空欄で、未確認の値は埋めることはしません。評価・口コミは下記でGoogle・Naver・Kakaoの公開ページをリアルタイムに確認し、確認できた値のみ表示します。', '僅顯示公共資料（商街資訊）登錄的內容。營業時間、菜單、電話、照片在老闆連結前為空白，未確認的值不會填入。下方評分與評論只顯示從 Google、Naver、Kakao 公開頁面即時確認到的值。'])) + '</p>' +
       '<div class="ik-live-host" id="ikRateHost"></div>' +
       '<div class="ik-m-acts">' +
         '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님입니다 — AI 연결 동의', 'I own this store — consent to AI linking', 'Tôi là chủ quán — đồng ý liên kết AI', 'この店舗のオーナーです — AI連携に同意', '我是這家店老闆 — 同意 AI 連結']) + '</button>' +
-        (ex
+        (/^osm:/.test(it.id)
           ? '<a class="ik-btn" href="https://www.openstreetmap.org/' + esc(it.id.replace(/^osm:/, '')) + '" target="_blank" rel="noopener">' + TT(['OpenStreetMap에서 보기', 'Open in OpenStreetMap', 'Mở trên OpenStreetMap', 'OpenStreetMapで見る', '在 OpenStreetMap 查看']) + ' ↗</a>'
-          : '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>') +
+          : (ex ? '' : '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>')) +
         '<a class="ik-btn" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
       '</div>';
     el.hidden = false;
