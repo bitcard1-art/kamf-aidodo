@@ -1,0 +1,848 @@
+{
+ "base": "https://kamf.aidodo.kr/",
+ "errors": [],
+ "results": {
+  "intl37-m390": {
+   "front": {
+    "title": "KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 81개 도시 39만 | kamf.aidodo.kr",
+    "kicker": [
+     "KAMF · 소상공인 매장 디렉터리",
+     "한국 256개 시·군·구 + 해외 81개 도시"
+    ],
+    "tag": "한국 275만 + 해외 39만, 모두 315만 매장을 지역·업종·동으로 찾고, 카드를 열면 구글·네이버·카카오 평점을 실시간으로 조회합니다. 사장님은 내 가게 AI 비서로 손님·AI의 문의와 예약 응대를 연결해 가며, 예약·결제 연동은 준비 중입니다.",
+    "hint": "“강남구 카페”처럼 지역명을 함께 넣으면 그 지역으로 지도가 이동합니다. 사장님은 아래 ② 「내 매장 AI 연결」에서 동의 1클릭.",
+    "dbsum": "전국 2,753,778곳 · 시·군·구 256개 + 해외 81개 도시 394,772곳 = 3,148,550곳 실시간 지도 탑재",
+    "cards": [
+     "2,753,776곳",
+     "247개",
+     "13,869곳",
+     "18,498곳",
+     "2,753,778곳",
+     "1,003곳",
+     "394,772곳",
+     "36,688곳",
+     "26,162곳"
+    ],
+    "intlTotal": 394772,
+    "intlCities": 81,
+    "intlGroups": 35
+   },
+   "initial": {
+    "region": "52140",
+    "count": 13869,
+    "name": "",
+    "center": [
+     35.95911138558121,
+     126.96418762207033
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 64,
+    "ctext": "전북특별자치도 익산시 매장 13,869곳",
+    "overflow": 0
+   },
+   "cases": {
+    "berlin": {
+     "region": "DE_BERLIN",
+     "count": 13067,
+     "name": "",
+     "center": [
+      52.51505213713233,
+      13.36906249999999
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 308,
+     "ctext": "베를린 매장 1,362곳",
+     "overflow": 0,
+     "query": "베를린 카페",
+     "match": true,
+     "expected_count": 13067,
+     "count_ok": true
+    },
+    "munich": {
+     "region": "DE_MUNICH",
+     "count": 6439,
+     "name": "",
+     "center": [
+      48.14699934682623,
+      11.567351000000025
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "뮌헨 매장 6,439곳",
+     "overflow": 0,
+     "query": "뮌헨",
+     "match": true,
+     "expected_count": 6439,
+     "count_ok": true
+    },
+    "frankfurt": {
+     "region": "DE_FRANKFURT",
+     "count": 3515,
+     "name": "",
+     "center": [
+      50.11483593706764,
+      8.675001000000002
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "프랑크푸르트 매장 3,515곳",
+     "overflow": 0,
+     "query": "프랑크푸르트",
+     "match": true,
+     "expected_count": 3515,
+     "count_ok": true
+    },
+    "rome": {
+     "region": "IT_ROME",
+     "count": 4065,
+     "name": "",
+     "center": [
+      41.89594242779094,
+      12.475014500000034
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "로마 매장 4,065곳",
+     "overflow": 0,
+     "query": "로마",
+     "match": true,
+     "expected_count": 4065,
+     "count_ok": true
+    },
+    "milan": {
+     "region": "IT_MILAN",
+     "count": 6366,
+     "name": "",
+     "center": [
+      45.46851041060809,
+      9.187424999999987
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "밀라노 매장 6,366곳",
+     "overflow": 0,
+     "query": "밀라노",
+     "match": true,
+     "expected_count": 6366,
+     "count_ok": true
+    },
+    "madrid": {
+     "region": "ES_MADRID",
+     "count": 7096,
+     "name": "",
+     "center": [
+      40.42149294446218,
+      -3.693983999999995
+     ],
+     "zoom": 13,
+     "cards": 20,
+     "pins": 9,
+     "ctext": "마드리드 매장 7,096곳",
+     "overflow": 0,
+     "query": "마드리드",
+     "match": true,
+     "expected_count": 7096,
+     "count_ok": true
+    },
+    "amsterdam": {
+     "region": "NL_AMSTERDAM",
+     "count": 5209,
+     "name": "",
+     "center": [
+      52.36748667672968,
+      4.887543500000008
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "암스테르담 매장 5,209곳",
+     "overflow": 0,
+     "query": "암스테르담",
+     "match": true,
+     "expected_count": 5209,
+     "count_ok": true
+    },
+    "brussels": {
+     "region": "BE_BRUSSELS",
+     "count": 5385,
+     "name": "",
+     "center": [
+      50.84051646459657,
+      4.3608659999999775
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 8,
+     "ctext": "브뤼셀 매장 5,385곳",
+     "overflow": 0,
+     "query": "브뤼셀",
+     "match": true,
+     "expected_count": 5385,
+     "count_ok": true
+    },
+    "lisbon": {
+     "region": "PT_LISBON",
+     "count": 3299,
+     "name": "",
+     "center": [
+      38.70830285956008,
+      -9.168785999999995
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "리스본 매장 3,299곳",
+     "overflow": 0,
+     "query": "리스본",
+     "match": true,
+     "expected_count": 3299,
+     "count_ok": true
+    },
+    "zurich": {
+     "region": "CH_ZURICH",
+     "count": 3083,
+     "name": "",
+     "center": [
+      47.37517098974863,
+      8.533002499999995
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 4,
+     "ctext": "취리히 매장 3,083곳",
+     "overflow": 0,
+     "query": "취리히",
+     "match": true,
+     "expected_count": 3083,
+     "count_ok": true
+    },
+    "vienna": {
+     "region": "AT_VIENNA",
+     "count": 6974,
+     "name": "",
+     "center": [
+      48.20800082237145,
+      16.367459
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "빈 매장 6,974곳",
+     "overflow": 0,
+     "query": "빈",
+     "match": true,
+     "expected_count": 6974,
+     "count_ok": true
+    },
+    "prague": {
+     "region": "CZ_PRAGUE",
+     "count": 4627,
+     "name": "",
+     "center": [
+      50.08319719012861,
+      14.428517000000012
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "프라하 매장 4,627곳",
+     "overflow": 0,
+     "query": "프라하",
+     "match": true,
+     "expected_count": 4627,
+     "count_ok": true
+    },
+    "budapest": {
+     "region": "HU_BUDAPEST",
+     "count": 5214,
+     "name": "",
+     "center": [
+      47.500001328692896,
+      19.05402200000003
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "부다페스트 매장 5,214곳",
+     "overflow": 0,
+     "query": "부다페스트",
+     "match": true,
+     "expected_count": 5214,
+     "count_ok": true
+    },
+    "warsaw": {
+     "region": "PL_WARSAW",
+     "count": 3776,
+     "name": "",
+     "center": [
+      52.241501204238496,
+      21.012479500000033
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "바르샤바 매장 3,776곳",
+     "overflow": 0,
+     "query": "바르샤바",
+     "match": true,
+     "expected_count": 3776,
+     "count_ok": true
+    },
+    "stockholm": {
+     "region": "SE_STOCKHOLM",
+     "count": 3490,
+     "name": "",
+     "center": [
+      59.329019413160935,
+      18.062463500000007
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "스톡홀름 매장 3,490곳",
+     "overflow": 0,
+     "query": "스톡홀름",
+     "match": true,
+     "expected_count": 3490,
+     "count_ok": true
+    },
+    "copenhagen": {
+     "region": "DK_COPENHAGEN",
+     "count": 3956,
+     "name": "",
+     "center": [
+      55.678997962366154,
+      12.5591475
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 8,
+     "ctext": "코펜하겐 매장 3,956곳",
+     "overflow": 0,
+     "query": "코펜하겐",
+     "match": true,
+     "expected_count": 3956,
+     "count_ok": true
+    },
+    "dublin": {
+     "region": "IE_DUBLIN",
+     "count": 2045,
+     "name": "",
+     "center": [
+      53.341133800760204,
+      -6.255518000000006
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "더블린 매장 2,045곳",
+     "overflow": 0,
+     "query": "더블린",
+     "match": true,
+     "expected_count": 2045,
+     "count_ok": true
+    },
+    "athens": {
+     "region": "GR_ATHENS",
+     "count": 3624,
+     "name": "",
+     "center": [
+      37.978999496653984,
+      23.72582000000002
+     ],
+     "zoom": 13,
+     "cards": 20,
+     "pins": 7,
+     "ctext": "아테네 매장 3,624곳",
+     "overflow": 0,
+     "query": "아테네",
+     "match": true,
+     "expected_count": 3624,
+     "count_ok": true
+    },
+    "istanbul": {
+     "region": "TR_ISTANBUL",
+     "count": 6497,
+     "name": "",
+     "center": [
+      41.01801011423653,
+      28.99798749999997
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "이스탄불 매장 6,497곳",
+     "overflow": 0,
+     "query": "이스탄불",
+     "match": true,
+     "expected_count": 6497,
+     "count_ok": true
+    },
+    "saopaulo": {
+     "region": "BR_SAOPAULO",
+     "count": 3848,
+     "name": "",
+     "center": [
+      -23.55946831811192,
+      -46.66468099999999
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 7,
+     "ctext": "상파울루 매장 3,848곳",
+     "overflow": 0,
+     "query": "상파울루",
+     "match": true,
+     "expected_count": 3848,
+     "count_ok": true
+    },
+    "rio": {
+     "region": "BR_RIO",
+     "count": 2626,
+     "name": "",
+     "center": [
+      -22.941169125010063,
+      -43.195993
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 3,
+     "ctext": "리우데자네이루 매장 2,626곳",
+     "overflow": 0,
+     "query": "리우데자네이루",
+     "match": true,
+     "expected_count": 2626,
+     "count_ok": true
+    },
+    "buenosaires": {
+     "region": "AR_BUENOSAIRES",
+     "count": 7091,
+     "name": "",
+     "center": [
+      -34.5881312168972,
+      -58.401416999999995
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 7,
+     "ctext": "부에노스아이레스 매장 7,091곳",
+     "overflow": 0,
+     "query": "부에노스아이레스",
+     "match": true,
+     "expected_count": 7091,
+     "count_ok": true
+    },
+    "santiago": {
+     "region": "CL_SANTIAGO",
+     "count": 4820,
+     "name": "",
+     "center": [
+      -33.423951917059455,
+      -70.612991
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 9,
+     "ctext": "산티아고 매장 4,820곳",
+     "overflow": 0,
+     "query": "산티아고",
+     "match": true,
+     "expected_count": 4820,
+     "count_ok": true
+    },
+    "bogota": {
+     "region": "CO_BOGOTA",
+     "count": 2601,
+     "name": "",
+     "center": [
+      4.669224597207587,
+      -74.0453975
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "보고타 매장 2,601곳",
+     "overflow": 0,
+     "query": "보고타",
+     "match": true,
+     "expected_count": 2601,
+     "count_ok": true
+    },
+    "lima": {
+     "region": "PE_LIMA",
+     "count": 2723,
+     "name": "",
+     "center": [
+      -12.121239753661653,
+      -77.030635
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 7,
+     "ctext": "리마 매장 2,723곳",
+     "overflow": 0,
+     "query": "리마",
+     "match": true,
+     "expected_count": 2723,
+     "count_ok": true
+    },
+    "medellin": {
+     "region": "CO_MEDELLIN",
+     "count": 1730,
+     "name": "",
+     "center": [
+      6.224759334509389,
+      -75.5824335
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 7,
+     "ctext": "메데인 매장 1,730곳",
+     "overflow": 0,
+     "query": "메데인",
+     "match": true,
+     "expected_count": 1730,
+     "count_ok": true
+    },
+    "jakarta": {
+     "region": "ID_JAKARTA",
+     "count": 5649,
+     "name": "",
+     "center": [
+      -6.212619866782619,
+      106.86017299999999
+     ],
+     "zoom": 10,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "자카르타 매장 5,649곳",
+     "overflow": 0,
+     "query": "자카르타",
+     "match": true,
+     "expected_count": 5649,
+     "count_ok": true
+    },
+    "surabaya": {
+     "region": "ID_SURABAYA",
+     "count": 2221,
+     "name": "",
+     "center": [
+      -7.277495682493052,
+      112.72891249999999
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 7,
+     "ctext": "수라바야 매장 2,221곳",
+     "overflow": 0,
+     "query": "수라바야",
+     "match": true,
+     "expected_count": 2221,
+     "count_ok": true
+    },
+    "bandung": {
+     "region": "ID_BANDUNG",
+     "count": 3513,
+     "name": "",
+     "center": [
+      -6.920255084324944,
+      107.60854499999999
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "반둥 매장 3,513곳",
+     "overflow": 0,
+     "query": "반둥",
+     "match": true,
+     "expected_count": 3513,
+     "count_ok": true
+    },
+    "penang": {
+     "region": "MY_PENANG",
+     "count": 2644,
+     "name": "",
+     "center": [
+      5.382241842992141,
+      100.31248600000004
+     ],
+     "zoom": 10,
+     "cards": 20,
+     "pins": 4,
+     "ctext": "페낭 매장 2,644곳",
+     "overflow": 0,
+     "query": "페낭",
+     "match": true,
+     "expected_count": 2644,
+     "count_ok": true
+    },
+    "johor": {
+     "region": "MY_JOHOR",
+     "count": 1129,
+     "name": "",
+     "center": [
+      1.5405953072988627,
+      103.7116145
+     ],
+     "zoom": 10,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "조호르바루 매장 1,129곳",
+     "overflow": 0,
+     "query": "조호르바루",
+     "match": true,
+     "expected_count": 1129,
+     "count_ok": true
+    },
+    "kotakinabalu": {
+     "region": "MY_KOTAKINABALU",
+     "count": 943,
+     "name": "",
+     "center": [
+      5.969915148315644,
+      116.09512749999998
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "코타키나발루 매장 943곳",
+     "overflow": 0,
+     "query": "코타키나발루",
+     "match": true,
+     "expected_count": 943,
+     "count_ok": true
+    },
+    "mumbai": {
+     "region": "IN_MUMBAI",
+     "count": 3505,
+     "name": "",
+     "center": [
+      19.02553672074534,
+      72.8700945
+     ],
+     "zoom": 10,
+     "cards": 20,
+     "pins": 4,
+     "ctext": "뭄바이 매장 3,505곳",
+     "overflow": 0,
+     "query": "뭄바이",
+     "match": true,
+     "expected_count": 3505,
+     "count_ok": true
+    },
+    "delhi": {
+     "region": "IN_DELHI",
+     "count": 3917,
+     "name": "",
+     "center": [
+      28.59231140004605,
+      77.1874545
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 7,
+     "ctext": "델리 매장 3,917곳",
+     "overflow": 0,
+     "query": "델리",
+     "match": true,
+     "expected_count": 3917,
+     "count_ok": true
+    },
+    "bengaluru": {
+     "region": "IN_BENGALURU",
+     "count": 7492,
+     "name": "",
+     "center": [
+      12.95715338143471,
+      77.66172400000002
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "벵갈루루 매장 7,492곳",
+     "overflow": 0,
+     "query": "벵갈루루",
+     "match": true,
+     "expected_count": 7492,
+     "count_ok": true
+    },
+    "hyderabad": {
+     "region": "IN_HYDERABAD",
+     "count": 2058,
+     "name": "",
+     "center": [
+      17.407534917484817,
+      78.43115500000003
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "하이데라바드 매장 2,058곳",
+     "overflow": 0,
+     "query": "하이데라바드",
+     "match": true,
+     "expected_count": 2058,
+     "count_ok": true
+    },
+    "manila": {
+     "region": "PH_MANILA",
+     "count": 10455,
+     "name": "",
+     "center": [
+      14.590196814043194,
+      121.02499050000002
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 4,
+     "ctext": "마닐라 매장 10,455곳",
+     "overflow": 0,
+     "query": "마닐라",
+     "match": true,
+     "expected_count": 10455,
+     "count_ok": true
+    },
+    "osaka_regress": {
+     "region": "JP_OSAKA",
+     "count": 12951,
+     "name": "",
+     "center": [
+      34.678941945771946,
+      135.4996775
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 303,
+     "ctext": "오사카 매장 7,267곳",
+     "overflow": 0,
+     "query": "오사카 맛집",
+     "match": true,
+     "expected_count": 12951,
+     "count_ok": true
+    },
+    "bangkok_regress": {
+     "region": "TH_BANGKOK",
+     "count": 7543,
+     "name": "",
+     "center": [
+      13.74123551311499,
+      100.539171
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 250,
+     "ctext": "방콕 매장 243곳",
+     "overflow": 0,
+     "query": "방콕 마사지",
+     "match": true,
+     "expected_count": 7543,
+     "count_ok": true
+    }
+   },
+   "sel": {
+    "EXTDE": {
+     "options": [
+      "베를린 (Berlin) (13,067)",
+      "뮌헨 (Munich) (6,439)",
+      "프랑크푸르트 (Frankfurt) (3,515)"
+     ],
+     "state": {
+      "region": "DE_BERLIN",
+      "count": 13067,
+      "name": "",
+      "center": [
+       52.51522204366757,
+       13.37095449999998
+      ],
+      "zoom": 11,
+      "cards": 20,
+      "pins": 126,
+      "ctext": "베를린 매장 118곳",
+      "overflow": 0
+     }
+    },
+    "EXTTR": {
+     "options": [
+      "이스탄불 (Istanbul) (6,497)"
+     ],
+     "state": {
+      "region": "TR_ISTANBUL",
+      "count": 6497,
+      "name": "",
+      "center": [
+       41.01713104220207,
+       28.999751000000003
+      ],
+      "zoom": 12,
+      "cards": 10,
+      "pins": 15,
+      "ctext": "이스탄불 매장 10곳",
+      "overflow": 0
+     }
+    },
+    "EXTBR": {
+     "options": [
+      "상파울루 (São Paulo) (3,848)",
+      "리우데자네이루 (Rio de Janeiro) (2,626)"
+     ],
+     "state": {
+      "region": "BR_SAOPAULO",
+      "count": 3848,
+      "name": "",
+      "center": [
+       -23.57068560806516,
+       -46.661300499999996
+      ],
+      "zoom": 14,
+      "cards": 2,
+      "pins": 55,
+      "ctext": "상파울루 매장 2곳",
+      "overflow": 0
+     }
+    },
+    "EXTIN": {
+     "options": [
+      "뭄바이 (Mumbai) (3,505)",
+      "델리 (Delhi) (3,917)",
+      "벵갈루루 (Bengaluru) (7,492)",
+      "하이데라바드 (Hyderabad) (2,058)"
+     ],
+     "state": {
+      "region": "IN_MUMBAI",
+      "count": 3505,
+      "name": "",
+      "center": [
+       19.027039332015338,
+       72.82439100000002
+      ],
+      "zoom": 10,
+      "cards": 6,
+      "pins": 10,
+      "ctext": "뭄바이 매장 6곳",
+      "overflow": 0
+     }
+    }
+   },
+   "deeplink_istanbul": {
+    "region": "TR_ISTANBUL",
+    "count": 6497,
+    "name": "",
+    "center": [
+     41.01801011423653,
+     28.99798749999997
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 5,
+    "ctext": "이스탄불 매장 6,497곳",
+    "overflow": 0
+   }
+  }
+ }
+}

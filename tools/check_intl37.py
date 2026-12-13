@@ -210,8 +210,8 @@ def main():
     print('\nCONSOLE_ERRORS=%d' % len(errors))
     for e in errors[:20]:
         print('  ', e[:240])
-    with open(os.path.join(OUT, 'verify-local.json' if local else 'verify-live.json'), 'w',
-              encoding='utf-8') as f:
+    out_name = ('verify-local' if local else 'verify-live') + '-' + '-'.join(str(s[0]) for s in sizes) + '.json'
+    with open(os.path.join(OUT, out_name), 'w', encoding='utf-8') as f:
         json.dump({'base': base, 'errors': errors, 'results': results}, f, ensure_ascii=False, indent=1)
     if srv:
         srv.shutdown()
