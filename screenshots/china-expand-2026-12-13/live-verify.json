@@ -1,0 +1,486 @@
+{
+ "base": "https://kamf.aidodo.kr/",
+ "results": {
+  "cn-d1440": {
+   "front": {
+    "title": "KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 46개 도시 23만 | kamf.aidodo.kr",
+    "kicker": [
+     "KAMF · 소상공인 매장 디렉터리",
+     "한국 256개 시·군·구 + 해외 46개 도시"
+    ],
+    "h1": "사람과 AI가 함께 찾고, 가게 AI 비서가 직접 응대하는 동네 지도",
+    "tag": "한국 275만 + 해외 23만, 모두 298만 매장을 지역·업종·동으로 찾고, 카드를 열면 구글·네이버·카카오 평점을 실시간으로 조회합니다. 사장님은 내 가게 AI 비서로 손님·AI의 문의와 예약 응대를 연결해 가며, 예약·결제 연동은 준비 중입니다.",
+    "hint": "“강남구 카페”처럼 지역명을 함께 넣으면 그 지역으로 지도가 이동합니다. 사장님은 아래 ② 「내 매장 AI 연결」에서 동의 1클릭.",
+    "dbsum": "전국 2,753,778곳 · 시·군·구 256개 + 해외 46개 도시 228,080곳 = 2,981,858곳 실시간 지도 탑재",
+    "cards": [
+     "2,753,776곳",
+     "247개",
+     "13,869곳",
+     "18,498곳",
+     "2,753,778곳",
+     "1,003곳",
+     "228,080곳",
+     "36,688곳",
+     "26,162곳"
+    ],
+    "intlTotal": 228080,
+    "intlCities": 44
+   },
+   "initial": {
+    "region": "52140",
+    "count": 13869,
+    "center": [
+     35.95911138558121,
+     126.96401596069337
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 78,
+    "ctext": "전북특별자치도 익산시 매장 13,869곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0
+   },
+   "shanghai": {
+    "region": "CN_SHANGHAI",
+    "count": 4422,
+    "center": [
+     31.21336551966324,
+     121.4702825
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 311,
+    "ctext": "상하이 매장 2,273곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6069,
+    "query": "상하이 맛집"
+   },
+   "beijing": {
+    "region": "CN_BEIJING",
+    "count": 2979,
+    "center": [
+     39.93127419925021,
+     116.3890755
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 309,
+    "ctext": "베이징 매장 1,511곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6051,
+    "query": "베이징 맛집"
+   },
+   "guangzhou": {
+    "region": "CN_GUANGZHOU",
+    "count": 2079,
+    "center": [
+     23.117672686598265,
+     113.30761700000001
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 326,
+    "ctext": "광저우 매장 976곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6045,
+    "query": "광저우 맛집"
+   },
+   "shenzhen": {
+    "region": "CN_SHENZHEN",
+    "count": 1783,
+    "center": [
+     22.53237635530226,
+     114.025109
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 307,
+    "ctext": "선전 매장 858곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6040,
+    "query": "선전 맛집"
+   },
+   "hangzhou": {
+    "region": "CN_HANGZHOU",
+    "count": 1131,
+    "center": [
+     30.252763557918662,
+     120.15481999999999
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 308,
+    "ctext": "항저우 매장 482곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6054,
+    "query": "항저우 맛집"
+   },
+   "chengdu": {
+    "region": "CN_CHENGDU",
+    "count": 1781,
+    "center": [
+     30.650308507429127,
+     104.07507399999999
+    ],
+    "zoom": 13,
+    "cards": 20,
+    "pins": 330,
+    "ctext": "청두 매장 736곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6033,
+    "query": "청두 맛집"
+   },
+   "chongqing": {
+    "region": "CN_CHONGQING",
+    "count": 314,
+    "center": [
+     29.566472531287854,
+     106.55910099999998
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 155,
+    "ctext": "충칭 매장 146곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6049,
+    "query": "충칭 맛집"
+   },
+   "nanjing": {
+    "region": "CN_NANJING",
+    "count": 986,
+    "center": [
+     32.05084884350248,
+     118.81529700000002
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 323,
+    "ctext": "난징 매장 462곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6040,
+    "query": "난징 맛집"
+   },
+   "suzhou": {
+    "region": "CN_SUZHOU",
+    "count": 495,
+    "center": [
+     31.310597249461903,
+     120.644181
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 251,
+    "ctext": "쑤저우 매장 245곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6037,
+    "query": "쑤저우 맛집"
+   },
+   "xian": {
+    "region": "CN_XIAN",
+    "count": 991,
+    "center": [
+     34.26364485798084,
+     108.93477800000001
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 319,
+    "ctext": "시안 매장 385곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6055,
+    "query": "시안 맛집"
+   },
+   "cn_options": [
+    "상하이 (Shanghai) (4,422)",
+    "베이징 (Beijing) (2,979)",
+    "광저우 (Guangzhou) (2,079)",
+    "선전 (Shenzhen) (1,783)",
+    "항저우 (Hangzhou) (1,131)",
+    "청두 (Chengdu) (1,781)",
+    "충칭 (Chongqing) (314)",
+    "난징 (Nanjing) (986)",
+    "쑤저우 (Suzhou) (495)",
+    "시안 (Xi'an) (991)"
+   ],
+   "select_guangzhou": {
+    "region": "CN_GUANGZHOU",
+    "count": 2079,
+    "center": [
+     23.117672686598265,
+     113.30761700000001
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 326,
+    "ctext": "광저우 매장 976곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0
+   },
+   "deeplink_shenzhen": {
+    "region": "CN_SHENZHEN",
+    "count": 1783,
+    "center": [
+     22.532533866723924,
+     114.02519900000001
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 7,
+    "ctext": "선전 매장 1,783곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0
+   }
+  },
+  "cn-m390": {
+   "front": {
+    "title": "KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 46개 도시 23만 | kamf.aidodo.kr",
+    "kicker": [
+     "KAMF · 소상공인 매장 디렉터리",
+     "한국 256개 시·군·구 + 해외 46개 도시"
+    ],
+    "h1": "사람과 AI가 함께 찾고, 가게 AI 비서가 직접 응대하는 동네 지도",
+    "tag": "한국 275만 + 해외 23만, 모두 298만 매장을 지역·업종·동으로 찾고, 카드를 열면 구글·네이버·카카오 평점을 실시간으로 조회합니다. 사장님은 내 가게 AI 비서로 손님·AI의 문의와 예약 응대를 연결해 가며, 예약·결제 연동은 준비 중입니다.",
+    "hint": "“강남구 카페”처럼 지역명을 함께 넣으면 그 지역으로 지도가 이동합니다. 사장님은 아래 ② 「내 매장 AI 연결」에서 동의 1클릭.",
+    "dbsum": "전국 2,753,778곳 · 시·군·구 256개 + 해외 46개 도시 228,080곳 = 2,981,858곳 실시간 지도 탑재",
+    "cards": [
+     "2,753,776곳",
+     "247개",
+     "13,869곳",
+     "18,498곳",
+     "2,753,778곳",
+     "1,003곳",
+     "228,080곳",
+     "36,688곳",
+     "26,162곳"
+    ],
+    "intlTotal": 228080,
+    "intlCities": 44
+   },
+   "initial": {
+    "region": "52140",
+    "count": 13869,
+    "center": [
+     35.95911138558121,
+     126.96418762207033
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 64,
+    "ctext": "전북특별자치도 익산시 매장 13,869곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0
+   },
+   "shanghai": {
+    "region": "CN_SHANGHAI",
+    "count": 4422,
+    "center": [
+     31.21336551966324,
+     121.4702825
+    ],
+    "zoom": 10,
+    "cards": 20,
+    "pins": 304,
+    "ctext": "상하이 매장 2,273곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6062,
+    "query": "상하이 맛집"
+   },
+   "beijing": {
+    "region": "CN_BEIJING",
+    "count": 2979,
+    "center": [
+     39.93127419925021,
+     116.3890755
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 309,
+    "ctext": "베이징 매장 1,511곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6054,
+    "query": "베이징 맛집"
+   },
+   "guangzhou": {
+    "region": "CN_GUANGZHOU",
+    "count": 2079,
+    "center": [
+     23.117672686598265,
+     113.30761700000001
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 309,
+    "ctext": "광저우 매장 976곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6044,
+    "query": "광저우 맛집"
+   },
+   "shenzhen": {
+    "region": "CN_SHENZHEN",
+    "count": 1783,
+    "center": [
+     22.53237635530226,
+     114.025109
+    ],
+    "zoom": 10,
+    "cards": 20,
+    "pins": 304,
+    "ctext": "선전 매장 858곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6039,
+    "query": "선전 맛집"
+   },
+   "hangzhou": {
+    "region": "CN_HANGZHOU",
+    "count": 1131,
+    "center": [
+     30.252763557918662,
+     120.15481999999999
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 308,
+    "ctext": "항저우 매장 482곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6039,
+    "query": "항저우 맛집"
+   },
+   "chengdu": {
+    "region": "CN_CHENGDU",
+    "count": 1781,
+    "center": [
+     30.650308507429127,
+     104.07507399999999
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 309,
+    "ctext": "청두 매장 736곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6038,
+    "query": "청두 맛집"
+   },
+   "chongqing": {
+    "region": "CN_CHONGQING",
+    "count": 314,
+    "center": [
+     29.566472531287854,
+     106.55910099999998
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 149,
+    "ctext": "충칭 매장 146곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6050,
+    "query": "충칭 맛집"
+   },
+   "nanjing": {
+    "region": "CN_NANJING",
+    "count": 986,
+    "center": [
+     32.05084884350248,
+     118.81529700000002
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 309,
+    "ctext": "난징 매장 462곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6040,
+    "query": "난징 맛집"
+   },
+   "suzhou": {
+    "region": "CN_SUZHOU",
+    "count": 495,
+    "center": [
+     31.310597249461903,
+     120.644181
+    ],
+    "zoom": 10,
+    "cards": 20,
+    "pins": 248,
+    "ctext": "쑤저우 매장 245곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6080,
+    "query": "쑤저우 맛집"
+   },
+   "xian": {
+    "region": "CN_XIAN",
+    "count": 991,
+    "center": [
+     34.26364485798084,
+     108.93477800000001
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 307,
+    "ctext": "시안 매장 385곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0,
+    "ms": 6057,
+    "query": "시안 맛집"
+   },
+   "cn_options": [
+    "상하이 (Shanghai) (4,422)",
+    "베이징 (Beijing) (2,979)",
+    "광저우 (Guangzhou) (2,079)",
+    "선전 (Shenzhen) (1,783)",
+    "항저우 (Hangzhou) (1,131)",
+    "청두 (Chengdu) (1,781)",
+    "충칭 (Chongqing) (314)",
+    "난징 (Nanjing) (986)",
+    "쑤저우 (Suzhou) (495)",
+    "시안 (Xi'an) (991)"
+   ],
+   "select_guangzhou": {
+    "region": "CN_GUANGZHOU",
+    "count": 2079,
+    "center": [
+     23.117672686598265,
+     113.30761700000001
+    ],
+    "zoom": 11,
+    "cards": 20,
+    "pins": 309,
+    "ctext": "광저우 매장 976곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0
+   },
+   "deeplink_shenzhen": {
+    "region": "CN_SHENZHEN",
+    "count": 1783,
+    "center": [
+     22.532533866723924,
+     114.02519900000001
+    ],
+    "zoom": 10,
+    "cards": 20,
+    "pins": 4,
+    "ctext": "선전 매장 1,783곳",
+    "lsTotal": "2,967,607",
+    "overflow": 0
+   }
+  }
+ },
+ "errors": []
+}
