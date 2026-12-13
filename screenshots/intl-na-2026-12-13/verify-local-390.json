@@ -1,0 +1,635 @@
+{
+ "base": "http://127.0.0.1:8766/",
+ "errors": [
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED",
+  "na-m390 console:error:Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8766' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+  "na-m390 console:error:Failed to load resource: net::ERR_FAILED"
+ ],
+ "results": {
+  "na-m390": {
+   "front": {
+    "title": "KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 95개 도시 43만 | kamf.aidodo.kr",
+    "kicker": [
+     "KAMF · 소상공인 매장 디렉터리",
+     "한국 256개 시·군·구 + 해외 95개 도시"
+    ],
+    "tag": "한국 275만 + 해외 43만, 모두 318만 매장을 지역·업종·동으로 찾고, 카드를 열면 구글·네이버·카카오 평점을 실시간으로 조회합니다. 사장님은 내 가게 AI 비서로 손님·AI의 문의와 예약 응대를 연결해 가며, 예약·결제 연동은 준비 중입니다.",
+    "hint": "“강남구 카페”처럼 지역명을 함께 넣으면 그 지역으로 지도가 이동합니다. 사장님은 아래 ② 「내 매장 AI 연결」에서 동의 1클릭.",
+    "dbsum": "전국 2,753,778곳 · 시·군·구 256개 + 해외 95개 도시 430,449곳 = 3,184,227곳 실시간 지도 탑재",
+    "oneline": "3,184,227곳을 지역·업종·동으로 찾고, 카드를 열면 지도·평점·AI 안내까지 — 사장님은 동의 1클릭으로 내 가게 AI를 연결합니다.",
+    "cards": [
+     "2,753,776곳",
+     "247개",
+     "13,869곳",
+     "18,498곳",
+     "2,753,778곳",
+     "1,003곳",
+     "430,449곳",
+     "36,688곳",
+     "26,162곳"
+    ],
+    "statT": [
+     "전국 영업 중 상가업소",
+     "업종 (소분류)",
+     "익산시 실시간 지도 탑재",
+     "용인시 기흥구 실시간 지도 탑재",
+     "전국 시·군·구 지도 탑재 완료",
+     "베트남 나트랑 지도 탑재",
+     "해외 95개 도시 지도 탑재",
+     "일본 도쿄 지도 탑재",
+     "대만 타이베이 지도 탑재"
+    ],
+    "intlTotal": 430449,
+    "intlCities": 95,
+    "intlGroups": 37
+   },
+   "initial": {
+    "region": "52140",
+    "count": 13869,
+    "name": "",
+    "center": [
+     35.95911138558121,
+     126.96418762207033
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 64,
+    "ctext": "전북특별자치도 익산시 매장 13,869곳",
+    "overflow": 0
+   },
+   "cases": {
+    "sanfrancisco": {
+     "region": "US_SANFRANCISCO",
+     "count": 4547,
+     "name": "",
+     "center": [
+      37.778867584180915,
+      -122.4088255
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "샌프란시스코 매장 4,547곳",
+     "overflow": 0,
+     "query": "샌프란시스코",
+     "match": true,
+     "expected_count": 4547,
+     "count_ok": true
+    },
+    "chicago": {
+     "region": "US_CHICAGO",
+     "count": 3742,
+     "name": "",
+     "center": [
+      41.859156405244356,
+      -87.635836
+     ],
+     "zoom": 10,
+     "cards": 20,
+     "pins": 3,
+     "ctext": "시카고 매장 3,742곳",
+     "overflow": 0,
+     "query": "시카고",
+     "match": true,
+     "expected_count": 3742,
+     "count_ok": true
+    },
+    "seattle": {
+     "region": "US_SEATTLE",
+     "count": 3106,
+     "name": "",
+     "center": [
+      47.63836606147411,
+      -122.34880349999999
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 4,
+     "ctext": "시애틀 매장 3,106곳",
+     "overflow": 0,
+     "query": "시애틀",
+     "match": true,
+     "expected_count": 3106,
+     "count_ok": true
+    },
+    "boston": {
+     "region": "US_BOSTON",
+     "count": 2116,
+     "name": "",
+     "center": [
+      42.359062365304354,
+      -71.08150150000002
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 7,
+     "ctext": "보스턴 매장 2,116곳",
+     "overflow": 0,
+     "query": "보스턴",
+     "match": true,
+     "expected_count": 2116,
+     "count_ok": true
+    },
+    "miami": {
+     "region": "US_MIAMI",
+     "count": 1439,
+     "name": "",
+     "center": [
+      25.76703599632395,
+      -80.1872885
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "마이애미 매장 1,439곳",
+     "overflow": 0,
+     "query": "마이애미",
+     "match": true,
+     "expected_count": 1439,
+     "count_ok": true
+    },
+    "lasvegas": {
+     "region": "US_LASVEGAS",
+     "count": 1622,
+     "name": "",
+     "center": [
+      36.13609266433173,
+      -115.17325899999999
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 3,
+     "ctext": "라스베이거스 매장 1,622곳",
+     "overflow": 0,
+     "query": "라스베이거스",
+     "match": true,
+     "expected_count": 1622,
+     "count_ok": true
+    },
+    "austin": {
+     "region": "US_AUSTIN",
+     "count": 1210,
+     "name": "",
+     "center": [
+      30.32303488364311,
+      -97.735957
+     ],
+     "zoom": 10,
+     "cards": 20,
+     "pins": 3,
+     "ctext": "오스틴 매장 1,210곳",
+     "overflow": 0,
+     "query": "오스틴",
+     "match": true,
+     "expected_count": 1210,
+     "count_ok": true
+    },
+    "honolulu": {
+     "region": "US_HONOLULU",
+     "count": 1608,
+     "name": "",
+     "center": [
+      21.29226358603201,
+      -157.83413449999998
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "호놀룰루 매장 1,608곳",
+     "overflow": 0,
+     "query": "호놀룰루",
+     "match": true,
+     "expected_count": 1608,
+     "count_ok": true
+    },
+    "toronto": {
+     "region": "CA_TORONTO",
+     "count": 4358,
+     "name": "",
+     "center": [
+      43.65335252120903,
+      -79.39084499999998
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "토론토 매장 4,358곳",
+     "overflow": 0,
+     "query": "토론토",
+     "match": true,
+     "expected_count": 4358,
+     "count_ok": true
+    },
+    "vancouver": {
+     "region": "CA_VANCOUVER",
+     "count": 3296,
+     "name": "",
+     "center": [
+      49.276136935110024,
+      -123.1179725
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 4,
+     "ctext": "밴쿠버 매장 3,296곳",
+     "overflow": 0,
+     "query": "밴쿠버",
+     "match": true,
+     "expected_count": 3296,
+     "count_ok": true
+    },
+    "montreal": {
+     "region": "CA_MONTREAL",
+     "count": 3259,
+     "name": "",
+     "center": [
+      45.51368422216165,
+      -73.576025
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 6,
+     "ctext": "몬트리올 매장 3,259곳",
+     "overflow": 0,
+     "query": "몬트리올",
+     "match": true,
+     "expected_count": 3259,
+     "count_ok": true
+    },
+    "mexicocity": {
+     "region": "MX_MEXICOCITY",
+     "count": 4248,
+     "name": "",
+     "center": [
+      19.392375004593603,
+      -99.16160450000001
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 3,
+     "ctext": "멕시코시티 매장 4,248곳",
+     "overflow": 0,
+     "query": "멕시코시티",
+     "match": true,
+     "expected_count": 4248,
+     "count_ok": true
+    },
+    "cancun": {
+     "region": "MX_CANCUN",
+     "count": 575,
+     "name": "",
+     "center": [
+      21.132659768090623,
+      -86.79009199999999
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "칸쿤 매장 575곳",
+     "overflow": 0,
+     "query": "칸쿤",
+     "match": true,
+     "expected_count": 575,
+     "count_ok": true
+    },
+    "monterrey": {
+     "region": "MX_MONTERREY",
+     "count": 551,
+     "name": "",
+     "center": [
+      25.671164332730168,
+      -100.31498800000001
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 5,
+     "ctext": "몬테레이 매장 551곳",
+     "overflow": 0,
+     "query": "몬테레이",
+     "match": true,
+     "expected_count": 551,
+     "count_ok": true
+    },
+    "w_union": {
+     "region": "US_SANFRANCISCO",
+     "count": 4547,
+     "name": "",
+     "center": [
+      37.78780148868449,
+      -122.40752200000001
+     ],
+     "zoom": 13,
+     "cards": 20,
+     "pins": 319,
+     "ctext": "샌프란시스코 매장 1,396곳 · 유니언 스퀘어",
+     "overflow": 0,
+     "query": "유니언 스퀘어",
+     "match": true,
+     "expected_count": 4547,
+     "count_ok": true
+    },
+    "w_loop": {
+     "region": "US_CHICAGO",
+     "count": 3742,
+     "name": "",
+     "center": [
+      41.88197878575967,
+      -87.63056499999999
+     ],
+     "zoom": 13,
+     "cards": 20,
+     "pins": 326,
+     "ctext": "시카고 매장 1,249곳 · 더 루프",
+     "overflow": 0,
+     "query": "더 루프",
+     "match": true,
+     "expected_count": 3742,
+     "count_ok": true
+    },
+    "w_waikiki": {
+     "region": "US_HONOLULU",
+     "count": 1608,
+     "name": "",
+     "center": [
+      21.280702857345972,
+      -157.8286505
+     ],
+     "zoom": 13,
+     "cards": 20,
+     "pins": 313,
+     "ctext": "호놀룰루 매장 999곳 · 와이키키",
+     "overflow": 0,
+     "query": "와이키키",
+     "match": true,
+     "expected_count": 1608,
+     "count_ok": true
+    },
+    "w_plateau": {
+     "region": "CA_MONTREAL",
+     "count": 3259,
+     "name": "",
+     "center": [
+      45.52328875421943,
+      -73.584819
+     ],
+     "zoom": 13,
+     "cards": 20,
+     "pins": 316,
+     "ctext": "몬트리올 매장 996곳 · 플라토",
+     "overflow": 0,
+     "query": "플라토",
+     "match": true,
+     "expected_count": 3259,
+     "count_ok": true
+    },
+    "w_zocalo": {
+     "region": "MX_MEXICOCITY",
+     "count": 4248,
+     "name": "",
+     "center": [
+      19.432601138798812,
+      -99.1332525
+     ],
+     "zoom": 13,
+     "cards": 20,
+     "pins": 317,
+     "ctext": "멕시코시티 매장 1,061곳 · 소칼로",
+     "overflow": 0,
+     "query": "소칼로",
+     "match": true,
+     "expected_count": 4248,
+     "count_ok": true
+    },
+    "w_kensington": {
+     "region": "CA_TORONTO",
+     "count": 4358,
+     "name": "",
+     "center": [
+      43.65518750362624,
+      -79.4023875
+     ],
+     "zoom": 14,
+     "cards": 20,
+     "pins": 342,
+     "ctext": "토론토 매장 775곳 · 켄싱턴 마켓",
+     "overflow": 0,
+     "query": "켄싱턴 마켓",
+     "match": true,
+     "expected_count": 4358,
+     "count_ok": true
+    },
+    "osaka_regress": {
+     "region": "JP_OSAKA",
+     "count": 12951,
+     "name": "",
+     "center": [
+      34.678941945771946,
+      135.4996775
+     ],
+     "zoom": 11,
+     "cards": 20,
+     "pins": 303,
+     "ctext": "오사카 매장 7,267곳",
+     "overflow": 0,
+     "query": "오사카 맛집",
+     "match": true,
+     "expected_count": 12951,
+     "count_ok": true
+    },
+    "bangkok_regress": {
+     "region": "TH_BANGKOK",
+     "count": 7543,
+     "name": "",
+     "center": [
+      13.74123551311499,
+      100.539171
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 250,
+     "ctext": "방콕 매장 243곳",
+     "overflow": 0,
+     "query": "방콕 마사지",
+     "match": true,
+     "expected_count": 7543,
+     "count_ok": true
+    },
+    "newyork_regress": {
+     "region": "US_NEWYORK",
+     "count": 5250,
+     "name": "",
+     "center": [
+      40.74324629460936,
+      -73.98526700000001
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 4,
+     "ctext": "뉴욕 매장 5,250곳",
+     "overflow": 0,
+     "query": "뉴욕",
+     "match": true,
+     "expected_count": 5250,
+     "count_ok": true
+    },
+    "la_regress": {
+     "region": "US_LOSANGELES",
+     "count": 2305,
+     "name": "",
+     "center": [
+      34.05560708940885,
+      -118.36795850000003
+     ],
+     "zoom": 10,
+     "cards": 20,
+     "pins": 4,
+     "ctext": "LA 매장 2,305곳",
+     "overflow": 0,
+     "query": "로스앤젤레스",
+     "match": true,
+     "expected_count": 2305,
+     "count_ok": true
+    },
+    "paris_regress": {
+     "region": "FR_PARIS",
+     "count": 15214,
+     "name": "",
+     "center": [
+      48.862804610176724,
+      2.3329889999999858
+     ],
+     "zoom": 12,
+     "cards": 20,
+     "pins": 308,
+     "ctext": "파리 매장 1,188곳",
+     "overflow": 0,
+     "query": "파리 카페",
+     "match": true,
+     "expected_count": 15214,
+     "count_ok": true
+    }
+   },
+   "sel": {
+    "EXTUS": {
+     "options": [
+      "뉴욕 (New York) (5,250)",
+      "LA (Los Angeles) (2,305)",
+      "샌프란시스코 (San Francisco) (4,547)",
+      "시카고 (Chicago) (3,742)",
+      "시애틀 (Seattle) (3,106)",
+      "보스턴 (Boston) (2,116)",
+      "마이애미 (Miami) (1,439)",
+      "라스베이거스 (Las Vegas) (1,622)",
+      "오스틴 (Austin) (1,210)",
+      "호놀룰루 (Honolulu) (1,608)"
+     ],
+     "state": {
+      "region": "US_SANFRANCISCO",
+      "count": 4547,
+      "name": "",
+      "center": [
+       37.779072155555035,
+       -122.4101435
+      ],
+      "zoom": 12,
+      "cards": 20,
+      "pins": 306,
+      "ctext": "샌프란시스코 매장 439곳",
+      "overflow": 0
+     }
+    },
+    "EXTCA": {
+     "options": [
+      "토론토 (Toronto) (4,358)",
+      "밴쿠버 (Vancouver) (3,296)",
+      "몬트리올 (Montreal) (3,259)"
+     ],
+     "state": {
+      "region": "CA_TORONTO",
+      "count": 4358,
+      "name": "",
+      "center": [
+       43.65391447689299,
+       -79.3929685
+      ],
+      "zoom": 12,
+      "cards": 20,
+      "pins": 306,
+      "ctext": "토론토 매장 460곳",
+      "overflow": 0
+     }
+    },
+    "EXTMX": {
+     "options": [
+      "멕시코시티 (Mexico City) (4,248)",
+      "칸쿤 (Cancún) (575)",
+      "몬테레이 (Monterrey) (551)"
+     ],
+     "state": {
+      "region": "MX_MEXICOCITY",
+      "count": 4248,
+      "name": "",
+      "center": [
+       19.393769206052394,
+       -99.164502
+      ],
+      "zoom": 11,
+      "cards": 20,
+      "pins": 303,
+      "ctext": "멕시코시티 매장 552곳",
+      "overflow": 0
+     }
+    }
+   },
+   "deeplink_toronto": {
+    "region": "CA_TORONTO",
+    "count": 4358,
+    "name": "",
+    "center": [
+     43.65335252120903,
+     -79.39084499999998
+    ],
+    "zoom": 12,
+    "cards": 20,
+    "pins": 6,
+    "ctext": "토론토 매장 4,358곳",
+    "overflow": 0
+   }
+  }
+ }
+}
