@@ -528,6 +528,7 @@ footer a{color:inherit}
     }
     renderStore();
     renderLater();
+    if(document.getElementById("foot")) renderFoot();
     if(done) renderDone(done);
     bindLinks();
     try{history.replaceState(null,"",urlWithLang());}catch(e){}
@@ -544,8 +545,8 @@ footer a{color:inherit}
     document.getElementById("storeName").textContent=name;
     var parts=[];
     var cn=cityName(), cs=citySido();
-    if(cn) parts.push(cn);
     if(cs) parts.push(cs);
+    if(cn) parts.push(cn);
     if(catRaw) parts.push(catRaw);
     if(addrRaw) parts.push(addrRaw);
     var meta=parts.join(" · ");
@@ -717,18 +718,27 @@ footer a{color:inherit}
 
   if(preEmail){ document.getElementById("contact").value=preEmail; }
 
+  /* 푸터(언어별) */
+  var FOOT={
+    ko:{who:"<b>KAMF</b> · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",reg:"사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",addr:"경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)",prv:"개인정보처리방침",trm:"이용약관"},
+    en:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · CEO Youngdo Lee",reg:"Business registration 214-87-82859 · E-commerce licence 2014-Gyeonggi-Gwangmyeong-0064",addr:"B-1008, 60 Haan-ro, Gwangmyeong, Gyeonggi-do, Korea",prv:"Privacy policy",trm:"Terms"},
+    ja:{who:"<b>KAMF</b> · AIDODO — 株式会社KRSYS · 代表取締役 イ・ヨンド",reg:"事業者登録番号 214-87-82859 · 通信販売業届 第2014-京畿光明-0064号",addr:"韓国 京畿道光明市ハアン路60, B棟1008号",prv:"プライバシーポリシー",trm:"利用規約"},
+    zh:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · 代表 李英道",reg:"營業登記號 214-87-82859 · 通訊販售業申報 第2014-京畿光明-0064號",addr:"韓國 京畿道光明市漢安路60, B棟1008號",prv:"隱私權政策",trm:"服務條款"},
+    vi:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · Tổng giám đốc Lee Youngdo",reg:"Mã số doanh nghiệp 214-87-82859 · Giấy phép bán hàng 2014-Gyeonggi-Gwangmyeong-0064",addr:"B-1008, 60 Haan-ro, Gwangmyeong, Gyeonggi-do, Hàn Quốc",prv:"Chính sách riêng tư",trm:"Điều khoản"}
+  };
+  function renderFoot(){
+    var f=FOOT[lang]||FOOT.en;
+    document.getElementById("foot").innerHTML=
+      '<p>'+f.who+'</p><p>'+f.reg+'</p><p>'+f.addr+'</p>'+
+      '<p><a href="https://kamf.aidodo.kr/">kamf.aidodo.kr</a> · <a href="https://aidodo.kr/">aidodo.kr</a> · <a href="https://www.krsys.net/">krsys.net</a> · ydlee@krsys.net · 02-1544-7668</p>'+
+      '<p><a href="https://kamf.aidodo.kr/privacy.html">'+f.prv+'</a> · <a href="https://kamf.aidodo.kr/terms.html">'+f.trm+'</a></p>';
+  }
+
   /* 이미 동의한 기록이 있으면 그 상태로 연다 */
   var prior=lsGet()[storeKey];
   applyLang(lang);
   if(prior&&prior.code){ done=prior; renderDone(prior); show("viewDone"); }
 
-  /* 푸터 */
-  document.getElementById("foot").innerHTML=
-    '<p><b>KAMF</b> · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도</p>'+
-    '<p>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호</p>'+
-    '<p>경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)</p>'+
-    '<p><a href="https://kamf.aidodo.kr/">kamf.aidodo.kr</a> · <a href="https://aidodo.kr/">aidodo.kr</a> · <a href="https://www.krsys.net/">krsys.net</a> · ydlee@krsys.net · 02-1544-7668</p>'+
-    '<p><a href="https://kamf.aidodo.kr/privacy.html">개인정보처리방침</a> · <a href="https://kamf.aidodo.kr/terms.html">이용약관</a></p>';
 })();
 </script>
 </body>
