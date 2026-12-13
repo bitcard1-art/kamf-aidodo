@@ -634,7 +634,11 @@
       '店家早已在地圖上。剩下的只是老闆那一鍵——允許 AI 讀取。KAMF 打造這個同意，也打造在店內工作的 AI 管理者。'
     ],
     ecoKicker: ['Related sites · AIDODO ecosystem', 'Trang liên quan · Hệ sinh thái AIDODO', '関連サイト · AIDODOエコシステム', '相關網站 · AIDODO 生態圈'],
-    ecoLead: ['Eight sites run by the same team and the same engine.', 'Tám trang do cùng một đội và cùng một engine vận hành.', '同じチームとエンジンが運営する8つのサイトです。', '由同一團隊與同一引擎營運的八個網站。'],
+    ecoLead: ['Ten sites run by the same team and the same engine.', 'Mười trang do cùng một đội và cùng một engine vận hành.', '同じチームとエンジンが運営する10のサイトです。', '由同一團隊與同一引擎營運的十個網站。'],
+    ecoAxcN: ['AXC · Hands-on AX consulting', 'AXC · Tư vấn AX thực chiến', 'AXC · 実践AXコンサルティング', 'AXC · 實戰 AX 顧問'],
+    ecoAxcR: ['From AX diagnosis to execution — the entry point for a company', 'Từ chẩn đoán AX đến thực thi — cửa vào AX của doanh nghiệp', 'AX経営診断から実行まで — 企業AXの入口', '從 AX 診斷到落地執行 —— 企業 AX 的入口'],
+    ecoGeoN: ['AIDODO GEO · AI search audit', 'AIDODO GEO · Đo lường tìm kiếm AI', 'AIDODO GEO · AI検索実測診断', 'AIDODO GEO · AI 搜尋實測'],
+    ecoGeoR: ['Does ChatGPT or Gemini read your shop or company? Score and fixes', 'ChatGPT · Gemini có đọc được quán/công ty bạn? Điểm số và cách sửa', 'ChatGPT・Geminiが読めているか実測し、点数と改善策を出す', 'ChatGPT、Gemini 讀得到你的店或公司嗎？實測分數與改善處方'],
     eco1n: ['AIDODO · Lino', 'AIDODO · Lino', 'AIDODO · 作家リノ', 'AIDODO · 作家 Lino'],
     eco1r: ['Unmanned AX diagnosis — one workstream, a 4-page report', 'Chẩn đoán AX tự vận hành — một việc, báo cáo 4 trang', '無人AX経営診断 — 一つの業務を4ページの診断書に', '無人 AX 經營診斷 —— 一項工作變成四頁診斷書'],
     eco2n: ['AIDODO B2B · Global trade', 'AIDODO B2B · Thương mại', 'AIDODO B2B · グローバルトレード', 'AIDODO B2B · 全球貿易'],
@@ -745,7 +749,7 @@
   const META = {
     ko: {
       title: 'KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 95개 도시 43만 | kamf.aidodo.kr',
-      desc: '한국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등)을 지도에 탑재했습니다. 시·도 → 시·군·구를 고르거나 “오사카 맛집”처럼 지역명을 검색하면 지도가 그 도시로 이동합니다. 실증 1호 매장 — 익산 신동 서울식당. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
+      desc: '한국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳, 모두 318만 곳을 지도에 탑재했습니다. 실증 매장 1호(익산 신동 서울식당)도 이 안에 함께 있습니다. 「내 주변」을 누르거나 “오사카 맛집”처럼 도시 이름을 검색하면 지도가 그곳으로 바로 전환합니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
     },
     en: {
       title: 'KAMF · Small-business store directory — 2.75M shops in Korea + 430,449 in 95 cities abroad',

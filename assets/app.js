@@ -599,6 +599,8 @@
     }
     const langSel = $('#plLangSel');
     if (langSel) langSel.value = l;
+    const owLangSel = $('#owLangSel');
+    if (owLangSel) owLangSel.value = l;
     if (window.KAMF_IKSAN && window.KAMF_IKSAN.refreshLang) {
       try { window.KAMF_IKSAN.refreshLang(); } catch (e) {}
     }
@@ -1697,8 +1699,11 @@
   }
 
   function wire() {
-    // language
+    // language — 한 칸 드롭다운(🌐 KO ▾). 헤더가 둘(고객·사장님)이므로 모든 선택기를 같은 applyLang 에 연결한다.
     $$('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+    $$('.pl-langsel').forEach(function (s) {
+      s.addEventListener('change', function () { applyLang(s.value); });
+    });
 
     // view switching — any [data-view] outside the view sections
     document.addEventListener('click', (e) => {
@@ -2979,7 +2984,7 @@
             '<span>' + L5('한국 256개 시·군·구 + 해외 95개 도시', 'All 256 Korean districts + 95 cities abroad', '256 quận/huyện Hàn Quốc + 95 thành phố nước ngoài', '韓国256市区郡＋海外95都市', '韓國 256 市郡區 ＋ 海外 95 城市') + '</span>' +
           '</p>' +
           '<h1 class="pl-h1">' + L5('사람과 AI가 함께 찾고, 가게 AI 비서가 직접 응대하는 동네 지도', 'A neighbourhood map people and AI find together, with each shop’s own AI assistant answering', 'Bản đồ khu phố mà người và AI cùng tìm, trợ lý AI của quán trực tiếp trả lời', '人とAIがいっしょに探し、店のAIアシスタントが直接応対する街の地図', '人與 AI 一起尋找、由店家 AI 助理直接應答的街區地圖') + '</h1>' +
-          '<p class="df-oneline">' + L5('3,184,227곳을 지역·업종·동으로 찾고, 카드를 열면 지도·평점·AI 안내까지 — 사장님은 동의 1클릭으로 내 가게 AI를 연결합니다.', 'Find any of 3,184,227 stores by area, category or neighbourhood — each card opens the map, live ratings and what AI can answer. Owners link their store’s AI with one consent click.', 'Tìm 3.184.227 cửa hàng theo khu vực, ngành, phường — mở thẻ để xem bản đồ, điểm trực tiếp và điều AI có thể trả lời. Chủ quán liên kết AI của quán bằng một lần đồng ý.', '3,184,227店を地域・業種・行政区で探し、カードを開けば地図・評価・AIが答えられる情報まで。オーナーは同意1クリックで自店のAIをつなぎます。', '3,184,227 家店依地區、業別、行政區尋找，打開卡片即可看地圖、即時評分與 AI 能回答的資訊。老闆以一次同意點擊連結店家 AI。') + '</p>' +
+          '<p class="df-oneline">' + L5('실증 매장 1호(익산 서울식당)를 포함해 전국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳 — 모두 3,184,227곳을 지역·업종·동으로 찾습니다. 「내 주변」이나 도시 이름 검색으로 바로 전환하고, 카드를 열면 지도·평점·AI 안내까지 보입니다.', 'All 3,184,227 stores — 2,753,778 across 256 Korean districts and 430,449 in 95 cities abroad, with pilot store #1 (Seoul Sikdang in Iksan) among them. Switch straight to “Near me” or search a city name; each card opens the map, live ratings and what AI can answer.', 'Toàn bộ 3.184.227 quán — 2.753.778 ở 256 quận/huyện Hàn Quốc và 430.449 ở 95 thành phố nước ngoài, gồm quán thí điểm số 1 (Nhà hàng Seoul, Iksan). Chuyển ngay sang “Quanh đây” hoặc tìm tên thành phố; mở thẻ để xem bản đồ, điểm trực tiếp và điều AI trả lời được.', '実証店1号（益山ソウル食堂）を含め、韓国256市区郡2,753,778店と海外95都市430,449店 — 計3,184,227店を地域・業種・行政区で探せます。「近く」や都市名検索ですぐ切り替わり、カードを開けば地図・評価・AI案内まで見えます。', '包含實證 1 號店（益山首爾食堂），全韓國 256 個市郡區 2,753,778 家與海外 95 城市 430,449 家 —— 共 3,184,227 家，依地區、業別、行政區尋找。用「附近」或城市名搜尋即可立刻切換；打開卡片可看地圖、即時評分與 AI 說明。') + '</p>' +
           '<button type="button" class="df-about-btn" id="dfAboutBtn" aria-expanded="false" aria-controls="dfAbout">' +
             '<span class="df-about-t">' + L5('이 지도에 대하여 — 자세히 보기', 'About this map — details', 'Về bản đồ này — chi tiết', 'この地図について — 詳しく', '關於此地圖 — 詳細') + '</span>' +
             '<span class="df-about-i" aria-hidden="true">▾</span>' +
@@ -3053,10 +3058,10 @@
                 '<span class="df-ls-at" id="dfLsAt"></span>' +
               '</div>' +
               '<p id="dfScanHint">' + L5('「AI 스캔」을 누르면 지금 보이는 영역의 매장을 업종·동별로 집계합니다', 'Press “AI scan” to count the stores in the area you see now, by category and neighbourhood', 'Nhấn “AI quét” để đếm quán trong vùng đang thấy, theo ngành và phường', '「AIスキャン」を押すと、いま見えている範囲の店舗を業種・地域別に集計します', '按「AI 掃描」會統計目前可見範圍內的店家（依業別、區域）') + '</p>' +
-              '<button type="button" class="df-scanbtn df-fitall" data-dfitall>' + PL_ICON.pin + L5('실증 매장 위치로', 'Jump to the pilot store', 'Tới quán thí điểm', '実証店へ移動', '前往實證店家') + '</button>' +
+              '<button type="button" class="df-scanbtn df-fitall" data-dnear title="' + L5('위치를 허용하시면 지금 계신 곳으로, 허용하지 않으시면 지금 고른 지역(기본 익산시) 중심으로 지도를 옮깁니다.', 'Allow location and the map moves to where you are; without it, to the centre of the area you have selected (Iksan by default).', 'Cho phép vị trí để bản đồ tới chỗ bạn đang ở; nếu không, tới trung tâm khu vực đang chọn (Iksan mặc định).', '位置情報を許可すると現在地へ、許可しない場合は選択中の地域（既定は益山市）の中心へ地図を移します。', '允許定位就移到您所在的位置；不允許則移到目前所選地區（預設益山市）的中心。') + '">' + PL_ICON.pin + L5('내 주변으로', 'Near me', 'Quanh đây', '近くへ', '移到附近') + '</button>' +
               '<button type="button" class="df-scanbtn is-ready" data-dscan title="' + L5('지금 화면에 보이는 지도 영역의 매장을 업종·동별로 집계합니다. 지도를 옮기면 그 영역을 다시 집계합니다.', 'Counts the stores in the map area you see now, by category and neighbourhood. Move the map to count another area.', 'Đếm quán trong vùng bản đồ đang thấy, theo ngành và phường. Di chuyển bản đồ để đếm vùng khác.', 'いま画面に見えている地図範囲の店舗を業種・地域別に集計します。地図を動かすとその範囲を集計し直します。', '統計目前畫面可見地圖範圍內的店家（依業別、區域）。移動地圖後會重新統計該範圍。') + '">' + PL_ICON.ai + L5('이 지도 안에서 AI 스캔', 'AI scan in this map', 'AI quét trong bản đồ này', 'この地図内をAIスキャン', '在此地圖內 AI 掃描') + '</button>' +
             '</div>' +
-            '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('실증 매장 지도', 'Pilot store map', 'Bản đồ quán thí điểm', '実証店舗の地図', '實證店家地圖') + '"></div>' +
+            '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('매장 지도 — 전국·해외 318만 곳', 'Store map — 3.18M shops in Korea and abroad', 'Bản đồ quán — 3,18 triệu ở Hàn Quốc và nước ngoài', '店舗地図 — 韓国・海外318万店', '店家地圖 — 全韓與海外 318 萬家') + '"></div>' +
             '<div class="df-map-fallback" id="dfMapFallback" hidden>' +
               '<p class="df-map-fb-t">' + L5('지도를 불러오지 못했습니다.', 'The map could not be loaded.', 'Không tải được bản đồ.', '地図を読み込めませんでした。', '無法載入地圖。') + '</p>' +
               '<p class="df-map-fb-d">' + L5('아래 목록에서 매장을 바로 열 수 있습니다.', 'You can still open the stores from the list.', 'Bạn vẫn mở được quán từ danh sách.', '下の一覧から直接開けます。', '仍可從下方清單直接開啟。') + '</p>' +
@@ -3301,6 +3306,19 @@
     setTimeout(function () { dfProgramMove = false; }, 900);
   }
 
+  /* 위치를 쓸 수 없을 때의 대체 동작 — 지금 고른 지역의 경계(없으면 중심)로 지도를 옮긴다. */
+  function dfCenterRegion() {
+    if (!dfMap) return false;
+    const b = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionBounds) ? window.KAMF_IKSAN.regionBounds() : null;
+    dfProgramMove = true;
+    try {
+      if (b && b.length === 2) dfMap.flyToBounds(L.latLngBounds(b).pad(0.03), { maxZoom: 12, duration: 0.7 });
+      else return false;
+    } catch (e) { return false; }
+    setTimeout(function () { dfProgramMove = false; }, 800);
+    return true;
+  }
+
   function dfApplyMyLocation(lat, lng, manual) {
     const near = dfNearestRegion(lat, lng);
     if (!near) {
@@ -3346,7 +3364,10 @@
 
   function dfMyLocation(manual) {
     if (!navigator.geolocation) {
-      if (manual) toast(L5('이 브라우저에서는 위치를 쓸 수 없습니다. 시·도 → 시·군·구에서 지역을 골라 주세요.', 'This browser cannot use location. Pick a district above.', 'Trình duyệt này không dùng được vị trí. Hãy chọn quận/huyện ở trên.', 'このブラウザでは位置情報を使えません。上の市·道→市区郡で選んでください。', '此瀏覽器無法使用定位，請在上方選擇市郡區。'));
+      if (manual) {
+        dfCenterRegion();
+        toast(L5('이 브라우저에서는 위치를 쓸 수 없습니다. 지금 고른 지역 중심으로 지도를 옮렸습니다 — 시·도 → 시·군·구에서 바꿀 수 있습니다.', 'This browser cannot use location, so the map moved to the centre of the area you have selected — change it with Province → District above.', 'Trình duyệt này không dùng được vị trí nên bản đồ đã chuyển về trung tâm khu vực đang chọn — đổi ở Tỉnh → Quận/huyện phía trên.', 'このブラウザでは位置情報を使えないため、選択中の地域の中心へ地図を移しました。上の市·道→市区郡で変えられます。', '此瀏覽器無法使用定位，已將地圖移到目前所選地區的中心 —— 可在上方市·道 → 市郡區更改。'));
+      }
       return;
     }
     if (dfGeoBusy) return;
@@ -3356,8 +3377,11 @@
     const fail = function () {
       dfGeoBusy = false;
       on();
-      /* 위치를 거부·차단·실패해도 화면은 그대로 둔다 — 기본 지역 유지. */
-      if (manual) toast(L5('위치를 확인할 수 없어 기본 지역(익산시)을 그대로 둡니다. 시·도 → 시·군·구에서 지역을 고르실 수 있습니다.', 'Location could not be read, so the default area (Iksan) stays. You can pick a district above.', 'Không đọc được vị trí nên giữ khu vực mặc định (Iksan). Bạn có thể chọn quận/huyện ở trên.', '位置を確認できないため、既定の地域（益山市）のままにします。上の市·道→市区郡で選べます。', '無法確認位置，維持預設地區（益山市）。可在上方選擇市郡區。'));
+      /* 위치를 거부·차단·실패해도 화면은 그대로 둔다 — 대신 지금 고른 지역 중심으로 지도를 옮긴다. */
+      if (manual) {
+        dfCenterRegion();
+        toast(L5('위치를 확인할 수 없어 지금 고른 지역 중심으로 지도를 옮겼습니다. 시·도 → 시·군·구에서 지역을 바꿀 수 있습니다.', 'Location could not be read, so the map moved to the centre of the area you have selected. Change the area above with Province → District.', 'Không đọc được vị trí nên bản đồ đã chuyển về trung tâm khu vực đang chọn. Đổi ở Tỉnh → Quận/huyện phía trên.', '位置を確認できないため、選択中の地域の中心へ地図を移しました。上の市·道→市区郡で変えられます。', '無法確認位置，已將地圖移到目前所選地區的中心。可在上方市·道 → 市郡區更改。'));
+      }
     };
     try {
       navigator.geolocation.getCurrentPosition(function (pos) {
@@ -3648,8 +3672,8 @@
     const empty = document.querySelector('#dirEmpty');
     if (empty) empty.hidden = !(active && !pilotHits.length && !ikCount);
     dfAiNote(intent, pilotHits, all, active, ikCount, eff, pilotHere, wantDong);
-    if (dfScanned) dfScanArea(true, pilotKeys);
-    else dfUpdatePins(active ? pilotKeys : []);
+    if (dfScanned) dfScanArea(true, pilotKeys, active);
+    else dfUpdatePins(active ? pilotKeys : [], active);
     try { window.KAMF_IKSAN && window.KAMF_IKSAN.run(eff, dirChip, wantDong, dirSit); } catch (e) {}
     if (animate && dfMap) {
       if (pilotKeys.length === 1) dfMapFocus(pilotKeys[0], true);
@@ -3732,12 +3756,16 @@
       '<button type="button" class="pl-btn p" data-pstore="' + key + '">' + L5('매장 페이지 열기', 'Open the store page', 'Mở trang quán', '店舗ページを開く', '開啟店家頁') + ' →</button>' +
     '</div>';
   }
-  function dfUpdatePins(matched) {
+  /* 실증 매장 핀은 '조건에 실제로 맞는 매장'만 또렷하게 둔다.
+     forceFilter 가 true 인데 맞는 매장이 하나도 없으면 전부 흐리게 한다 —
+     예전에는 빈 목록을 "조건 없음"으로 읽어 "익산 카페" 검색에도 서울식당 핀이 남았다. */
+  function dfUpdatePins(matched, forceFilter) {
     if (!dfMap) return;
     const list = matched || [];
+    const filtering = !!forceFilter || list.length > 0;
     Object.keys(dfMarkers).forEach(function (k) {
       const m = dfMarkers[k];
-      const isMatch = !list.length || list.indexOf(k) >= 0;
+      const isMatch = !filtering || list.indexOf(k) >= 0;
       try {
         const badge = (dfScanned && dfScanInside && dfScanInside.indexOf(k) >= 0) ? dfStatusPhrase(k) : '';
         m.setIcon(dfIcon(badge));
@@ -3778,13 +3806,19 @@
     const hint = document.querySelector('#dfScanHint');
     if (hint) hint.textContent = L5('이 영역을 다시 스캔할 수 있습니다', 'This area can be scanned again', 'Có thể quét lại khu vực này', 'この範囲をもう一度スキャンできます', '可以重新掃描這個範圍');
   }
-  function dfScanArea(quiet, matched) {
+  function dfScanArea(quiet, matched, filtered) {
     if (!dfMap) return;
     const bounds = dfMap.getBounds();
-    const inside = DIR_ORDER.filter(function (k) { return PLACE_DATA[k] && PLACE_DATA[k].lat && bounds.contains([PLACE_DATA[k].lat, PLACE_DATA[k].lng]); });
+    const inside = DIR_ORDER.filter(function (k) {
+      if (!PLACE_DATA[k] || !PLACE_DATA[k].lat) return false;
+      if (!bounds.contains([PLACE_DATA[k].lat, PLACE_DATA[k].lng])) return false;
+      /* 업종·검색 조건이 걸려 있으면 그 조건에 맞는 실증 매장만 센다. */
+      if (filtered && (!matched || matched.indexOf(k) < 0)) return false;
+      return true;
+    });
     dfScanned = true;
     dfScanInside = inside;
-    dfUpdatePins(matched && matched.length ? matched : []);
+    dfUpdatePins(matched && matched.length ? matched : [], !!filtered);
     document.querySelectorAll('#dirGrid .df-card').forEach(function (card) {
       const k = card.dataset.store;
       const el = card.querySelector('[data-dstatus]');
@@ -5213,6 +5247,22 @@
 
   /* ---------------- 배선 ---------------- */
   function wirePlace() {
+    /* 업종 선택기(#ikCat)를 바꾸면 빠른 조건 칩과 같은 상태로 맞춘다 — 다음 검색에도 유지된다.
+       검색어에 남은 업종 낱말(카페·맛집)은 검색칸에서 덜어내 선택기 하나만 조건으로 남긴다. */
+    document.addEventListener('kamf:ikcat', function (e) {
+      const v = (e && e.detail && e.detail.cat) || '';
+      dirChip = v;
+      let q = dirQuery;
+      try {
+        if (window.KAMF_IKSAN && window.KAMF_IKSAN.stripCatWords) q = window.KAMF_IKSAN.stripCatWords(dirQuery);
+      } catch (err) {}
+      if (q !== dirQuery) {
+        dirQuery = q;
+        const input = document.getElementById('dirSearch');
+        if (input) input.value = q;
+      }
+      dfRunSearch(false);
+    });
     document.addEventListener('click', function (e) {
       const t = e.target;
       if (!t || !t.closest) return;
@@ -5301,7 +5351,7 @@
           toast(scanBtn.title || L5('지금은 AI 스캔을 쓸 수 없습니다.', 'AI scan is unavailable right now.', 'Hiện không dùng được AI quét.', '現在はAIスキャンを使えません。', '目前無法使用 AI 掃描。'));
           return;
         }
-        dfScanArea(false, null);
+        dfScanArea(false, null, !!(dirQuery || dirChip || dirSit));
         return;
       }
       if (t.closest('[data-dfitall]')) {
@@ -5529,6 +5579,8 @@
 
     const sel = document.querySelector('#plLangSel');
     if (sel) sel.addEventListener('change', function () { applyLang(sel.value); });
+    const owSel = document.querySelector('#owLangSel');
+    if (owSel) owSel.addEventListener('change', function () { applyLang(owSel.value); });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {

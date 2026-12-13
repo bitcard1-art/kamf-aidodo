@@ -100,12 +100,19 @@
     '부동산': '#2C8FA8', '숙박': '#7B5A2E', '보건의료': '#B2352A'
   };
 
+  /* 업종 조건 한 벌 — 검색어(SYN)·칩(CAT_CHIP)·업종 선택기가 **같은 함수**를 써야
+     요약·목록·지도 핀·업종 표시가 100% 같아진다. (예전에는 카페 조건이 세 곳에서 미세하게 달랐다) */
+  function CAFE_TEST(it) {
+    return it.catM === '비알코올' || it.catM === '카페' || /카페|커피|제과|베이커리|디저트|아이스크림|버블티|찻집/.test(String(it.catS || ''));
+  }
+  function FOOD_TEST(it) { return it.catL === '음식'; }
+
   /* 검색어 → 업종 조건 (공공데이터 업종 분류에 실제로 있는 값만 사용) */
   var SYN = [
     { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '국밥', '찌개', '고기', '삼겹살', '제육', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
-      test: function (it) { return it.catL === '음식'; } },
+      test: FOOD_TEST },
     { match: ['카페', '커피', '디저트', '베이커리', '빵', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'càphê', 'coffeeshop', 'カフェ', '喫茶', '咖啡', '甜點', '버블티'],
-      test: function (it) { return it.catM === '비알코올' || it.catM === '카페' || /카페|커피|제과|베이커리|디저트|아이스크림|버블티|찻집/.test(it.catS); } },
+      test: CAFE_TEST },
     { match: ['술집', '주점', '호프', '포차', '맥주', 'bar', 'pub', 'beer', 'quán nhậu', '居酒屋', '술'],
       test: function (it) { return it.catM === '주점'; } },
     { match: ['한식', 'korean', 'hàn quốc', '韓国', '韓式', '한식당'],
@@ -160,11 +167,39 @@
   var CAT_CHIP = {};
   (function () {
     function rule(test) { return { test: test }; }
-    var cafe = rule(function (it) { return it.catM === '비알코올' || /카페|커피|제과|베이커리|디저트|아이스크림/.test(it.catS); });
-    var food = rule(function (it) { return it.catL === '음식'; });
+    var cafe = rule(CAFE_TEST);
+    var food = rule(FOOD_TEST);
     CAT_CHIP['비알코올'] = cafe; CAT_CHIP['카페'] = cafe; CAT_CHIP['커피'] = cafe;
     CAT_CHIP['음식'] = food; CAT_CHIP['맛집'] = food;
   })();
+  /* 업종 선택기 값 — 카페는 대분류가 아니라 중분류(비알코올)라 선택기에도 이 별칭을 넣는다. */
+  var CAT_CHIP_VALUE = { '카페': '비알코올', '커피': '비알코올', '맛집': '음식' };
+  function catSelValue() {
+    var c = state.cat || '';
+    return CAT_CHIP_VALUE[c] || c;
+  }
+  /* 검색어 전체가 한 업종 낱말("카페"·"맛집")이면 그 별칭을 돌려준다 — 업종 선택기와 같은 조건으로 묶기 위해. */
+  function chipKeyForQuery(q) {
+    var ts = terms(q || '');
+    if (!ts.length) return '';
+    var keys = Object.keys(CAT_CHIP);
+    for (var i = 0; i < keys.length; i++) {
+      var test = CAT_CHIP[keys[i]].test, all = true;
+      for (var j = 0; j < ts.length; j++) {
+        var rules = tokenTest(ts[j]);
+        if (!rules || !rules.some(function (r) { return r.test === test; })) { all = false; break; }
+      }
+      if (all) return keys[i];
+    }
+    return '';
+  }
+  /* 업종 낱말만 남은 검색어에서 그 낱말을 덜어낸다 — 선택기를 바꾸면 검색어가 다시 걸리지 않게. */
+  function stripChipTerms(q) {
+    return terms(q).filter(function (t) {
+      var rules = tokenTest(t);
+      return !rules || !rules.some(function (r) { return r.test === CAFE_TEST || r.test === FOOD_TEST; });
+    }).join(' ').trim();
+  }
   var CAT_CHIP_LABEL = {
     '비알코올': ['카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'],
     '카페': ['카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'],
@@ -338,9 +373,23 @@
       if (x.lng > maxLng) maxLng = x.lng;
     });
     var bounds = (j.bounds && j.bounds.length === 2) ? j.bounds : (it.length ? [[minLat, minLng], [maxLat, maxLng]] : [[35, 127], [36, 128]]);
-    if (j.count && REGIONS[key]) REGIONS[key].count = j.count;
+    /* 중복을 덜어낸 뒤의 실제 매장 수로 지역 라벨을 맞춘다(원본 count 는 중복 행 포함). */
+    if (REGIONS[key]) REGIONS[key].count = it.length || j.count || REGIONS[key].count;
     state.cache[key] = { meta: j, items: it, byDong: byDong, byCatL: byCatL, bounds: bounds };
     return it;
+  }
+
+  /* 같은 매장이 두 번 들어 있는 데이터(상호·주소·업종·좌표가 모두 같음)를 한 번만 보여 준다.
+     id 는 달라도 사람에게는 같은 가게다. 업종·좌표가 다르면 같은 건물의 다른 업소일 수 있어 남긴다. */
+  function dedupeItems(it) {
+    var seen = {}, out = [];
+    (it || []).forEach(function (x) {
+      var k = [x.name, x.addr, x.catS || '', Math.round((x.lat || 0) * 100000), Math.round((x.lng || 0) * 100000)].join('|');
+      if (seen[k]) return;
+      seen[k] = 1;
+      out.push(x);
+    });
+    return out;
   }
 
   function build(j, key) {
@@ -354,7 +403,7 @@
         s: [r[1], r[2], r[3], r[4], r[5], r[6]].join(' ').toLowerCase()
       };
     });
-    return store(key, j, it);
+    return store(key, j, dedupeItems(it));
   }
 
   /* 전국 시·군·구 파일(v2) — 파일 안 사전(L/M/S/D/P)으로 압축된 배열 레코드를 푼다.
@@ -399,7 +448,7 @@
         s: [name, name0, catL, catM, catS, dong, DK[dong] || '', addr, ex.en || '', ex.ko || '', ex.vi || '', ex.al || ''].join(' ').toLowerCase()
       };
     });
-    return store(key, j, it);
+    return store(key, j, dedupeItems(it));
   }
 
   function applyCache(key) {
@@ -548,8 +597,9 @@
     }).join('');
     var sgOpts = sgs.length
       ? sgs.map(function (sg) {
+        var c = state.cache[sg.code];
         return '<option value="' + esc(sg.code) + '"' + (sg.code === curCode ? ' selected' : '') + '>' +
-          esc(sg.name) + ' (' + nfmt(sg.count) + ')</option>';
+          esc(sg.name) + ' (' + nfmt(c ? c.items.length : sg.count) + ')</option>';
       }).join('')
       : '<option value="">' + TT(['시·도를 먼저 선택', 'Choose a province first', 'Chọn tỉnh trước', 'まず市·道を選択', '請先選市·道']) + '</option>';
     var all = Object.keys(NAT.byLabel).map(function (k) {
@@ -1030,14 +1080,19 @@
   }
 
   /* ---------------- map ---------------- */
-  function pinIcon(color, big) {
+  function pinIcon(color, big, extra) {
     var size = big ? 16 : 13;
     return L.divIcon({
-      className: 'ik-pinwrap',
+      className: 'ik-pinwrap' + (extra ? ' ' + extra : ''),
       html: '<span class="ik-pin" style="background:' + color + '"></span>',
       iconSize: [size, size], iconAnchor: [size / 2, size / 2],
       popupAnchor: [0, -size / 2 - 2]
     });
+  }
+  /* 카페(중분류 비알코올)는 대분류가 음식이라 식당과 같은 색으로 찍혔다 — 카페를 찾을 땐 카페 색으로 보여 준다. */
+  function hitColor(it) {
+    if (it.catM === '비알코올' || it.catM === '카페') return '#8A5A1F';
+    return CAT_COLOR[it.catL] || '#0E5B52';
   }
 
   /* 조건 검색 중에는 조건에 맞는 핀(state.hits)만 보이게 지역 전체 클러스터를 시각적으로 감춘다.
@@ -1061,7 +1116,7 @@
       : (L.markerClusterGroup ? L.markerClusterGroup(opts) : L.layerGroup());
     var markers = state.items.map(function (it) {
       var m = L.marker([it.lat, it.lng], {
-        icon: pinIcon(CAT_COLOR[it.catL] || '#0E5B52', false),
+        icon: pinIcon(CAT_COLOR[it.catL] || '#0E5B52', false, 'ik-basepin'),
         keyboard: false, title: it.name, riseOnHover: true
       });
       m.__ik = it.id;
@@ -1122,7 +1177,17 @@
     state.map = map;
     state.zoomedKey = '';
     if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} state.hits = null; }
-    state.hits = L.layerGroup().addTo(map);
+    /* 조건 핀도 클러스터로 묶어 수백 곳이 겹치지 않게 한다(확대하면 개별 카페 핀).
+       기본 클러스터(. marker-cluster)와 구분되는 아이콘 클래스를 써서 필터 클래스의 숨김 규칙에 걸리지 않는다. */
+    state.hits = (L.markerClusterGroup) ? L.markerClusterGroup({
+      disableClusteringAtZoom: 15, maxClusterRadius: 46, showCoverageOnHover: false,
+      spiderfyOnMaxZoom: true, animate: false, chunkedLoading: false,
+      iconCreateFunction: function (c) {
+        var n = c.getChildCount();
+        var size = n < 10 ? 34 : (n < 100 ? 42 : 48);
+        return L.divIcon({ html: '<span>' + n + '</span>', className: 'ik-hitcluster' + (n < 10 ? ' sm' : (n < 100 ? ' md' : ' lg')), iconSize: [size, size] });
+      }
+    }).addTo(map) : L.layerGroup().addTo(map);
     var key = state.active;
     load(key).then(function (items) {
       if (state.map !== map) return;  /* 그 사이 지도가 새로 만들어졌으면 이 콜백은 버린다 */
@@ -1149,6 +1214,22 @@
   }
 
   /* ---------------- tools (지역 전환 · 업종·행정동 필터) ---------------- */
+  /* 업종 선택기 옵션 — 대분류(catL) 목록 + 카페(중분류 별칭)를 함께 둔다.
+     카페는 catL 이 아니라 catM(비알코올)이라 예전 선택기에는 아예 없었다 → 「익산 카페」에서 전체 업종으로 남던 원인. */
+  function catOptionsHTML() {
+    var cats = Object.keys(state.byCatL || {}).sort(function (a, b) { return state.byCatL[b] - state.byCatL[a]; });
+    var cur = catSelValue();
+    var out = '';
+    var cafeN = 0;
+    (state.items || []).forEach(function (it) { if (CAFE_TEST(it)) cafeN++; });
+    if (cats.indexOf('비알코올') < 0) {
+      out += '<option value="비알코올"' + (cur === '비알코올' ? ' selected' : '') + '>' + TT(CAT_CHIP_LABEL['카페']) + ' (' + nfmt(cafeN) + ')</option>';
+    }
+    cats.forEach(function (c) {
+      out += '<option value="' + esc(c) + '"' + (cur === c ? ' selected' : '') + '>' + esc(c) + ' (' + nfmt(state.byCatL[c]) + ')</option>';
+    });
+    return out;
+  }
   function mountTools() {
     var host = document.getElementById('ikTools');
     if (!host) return;
@@ -1174,9 +1255,8 @@
       '<div class="ik-filters">' +
         '<label class="ik-sel"><span>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</span><select id="ikCat">' +
           '<option value="">' + TT(['전체 업종', 'All categories', 'Tất cả ngành', '全業種', '全部業別']) + '</option>' +
-          cats.map(function (c) {
-            return '<option value="' + esc(c) + '"' + (state.cat === c ? ' selected' : '') + '>' + esc(c) + ' (' + nfmt(state.byCatL[c]) + ')</option>';
-          }).join('') + '</select></label>' +
+          catOptionsHTML() +
+        '</select></label>' +
         '<label class="ik-sel"><span>' + TT(['행정동', 'Neighbourhood', 'Phường', '行政洞', '行政區']) + '</span><select id="ikDong">' +
           '<option value="">' + TT(['전체 동', 'All areas', 'Tất cả phường', '全地域', '全部區域']) + '</option>' +
           dongs.map(function (d) {
@@ -1185,7 +1265,16 @@
       '</div>' +
       '<p class="ik-total">' + total + '</p>';
     var selC = document.getElementById('ikCat'), selD = document.getElementById('ikDong');
-    if (selC) selC.addEventListener('change', function () { state.cat = selC.value; state.shown = 20; paint(); });
+    if (selC) {
+      selC.value = catSelValue();
+      selC.addEventListener('change', function () {
+        state.cat = selC.value;
+        state.shown = 20;
+        paint();
+        /* 빠른 조건 칩과 같은 상태를 쓰도록 앱에 알린다 — 다음 검색에서도 선택이 유지된다. */
+        try { document.dispatchEvent(new CustomEvent('kamf:ikcat', { detail: { cat: selC.value } })); } catch (e) {}
+      });
+    }
     if (selD) selD.addEventListener('change', function () { state.dong = selD.value; state.shown = 20; paint(); });
 
     /* 전국 시·도 → 시·군·구 */
@@ -1339,6 +1428,13 @@
         }
       }
       if (more) more.hidden = res.list.length <= state.shown;
+      /* 업종 선택기 표시를 실제로 걸린 조건과 맞춘다 — "익산 카페"에서 전체 업종으로 남지 않게. */
+      var selC = document.getElementById('ikCat');
+      if (selC) {
+        var wantC = catSelValue(), hasC = !wantC;
+        for (var ci = 0; ci < selC.options.length; ci++) { if (selC.options[ci].value === wantC) { hasC = true; break; } }
+        selC.value = hasC ? wantC : '';
+      }
       /* 검색어에서 동을 인식해 필터를 걸었으면 행정동 선택기도 같은 값으로 맞춘다. */
       var selD = document.getElementById('ikDong');
       if (selD) {
@@ -1356,9 +1452,12 @@
     setClusterVisible(!active);
     if (state.map && state.hits) {
       state.hits.clearLayers();
-      var cap = active ? res.list.slice(0, 300) : [];
+      /* 결과가 많지 않으면(800곳 이하) 결과 전체를 핀으로 찍어 목록과 핀 수를 맞춘다.
+         800곳을 넘으면 지도 성능을 위해 앞 300곳만 찍고, 목록은 더 보기로 이어진다. */
+      var capN = active ? (res.list.length <= 800 ? res.list.length : 300) : 0;
+      var cap = res.list.slice(0, capN);
       cap.forEach(function (it) {
-        var m = L.marker([it.lat, it.lng], { icon: pinIcon(CAT_COLOR[it.catL] || '#0E5B52', true), keyboard: false, title: it.name })
+        var m = L.marker([it.lat, it.lng], { icon: pinIcon(hitColor(it), true, 'ik-hitpin'), keyboard: false, title: it.name })
           .bindPopup(popupHTML(it), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [18, 18] });
         m.__ik = it.id;
         m.on('click', function () { ensurePopupRoom(m); });
@@ -2404,6 +2503,13 @@
     if (f && state.map) {
       var item = findItem(f.getAttribute('data-ikfocus'));
       if (item) {
+        /* 모바일에서는 지도가 목록 위(또는 아래)에 있어 flyTo 만 하면 화면은 그대로다.
+           지도 칸을 먼저 화면 가운데로 올린 뒤 그 안에서 매장으로 날아가 팝업을 연다. */
+        var mapEl = document.getElementById('dfMap') || document.getElementById('ikMap') || document.getElementById('dfMapWrap');
+        if (mapEl) {
+          try { mapEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+          catch (e) { try { mapEl.scrollIntoView(); } catch (e2) {} }
+        }
         state.map.flyTo([item.lat, item.lng], 17, { duration: .6 });
         setTimeout(function () {
           var found = null;
@@ -2411,7 +2517,11 @@
           try {
             if (state.hits) state.hits.eachLayer(function (l) { if (l.__ik === item.id) found = l; });
           } catch (err) {}
-          if (found) { found.openPopup(); return; }
+          if (found) {
+            if (state.hits.zoomToShowLayer) state.hits.zoomToShowLayer(found, function () { found.openPopup(); });
+            else found.openPopup();
+            return;
+          }
           try {
             state.cluster.eachLayer(function (l) { if (l.__ik === item.id) found = l; });
           } catch (err) {}
@@ -2486,11 +2596,19 @@
     pilotHere: function () { return (LINKED[resolveKey(state.active)] || []).length > 0; },
     defaultCode: DEFAULT_CODE,
     countOf: countOf,
+    /* 업종 낱말만 있는 검색어에서 그 낱말을 빼는 공개 함수(업종 선택기와 함께 쓳) */
+    stripCatWords: stripChipTerms,
     run: function (q, cat, dong, sit) {
       state.key = q || '';
       /* 업종 칩은 대분류 이름(catL)이거나 칩 별칭(비알코올·카페·맛집)일 때만 적용하고, 아니면 이전 필터를 지운다.
          별칭을 받아 주지 않으면 「카페」 칩이 아무것도 거르지 않아 요약·목록·지도가 어긋났다. */
       state.cat = (typeof cat === 'string' && cat && ((state.byCatL && state.byCatL[cat]) || CAT_CHIP[cat])) ? cat : '';
+      /* "익산 카페"처럼 검색어 전체가 업종 낱말이면 같은 조건을 업종 선택기에도 옮긴다.
+         이렇게 해야 목록·지도 핀·업종 표시가 같은 조건으로 남고, 선택기를 바꾸면 검색어가 다시 걸리지 않는다. */
+      if (!state.cat) {
+        var chipQ = chipKeyForQuery(state.key);
+        if (chipQ) { state.cat = chipQ; state.key = stripChipTerms(state.key); }
+      }
       if ((q || '') !== state.lastQuery) state.showNameOnly = false;
       state.lastQuery = q || '';
       /* 검색어에서 인식한 동 이름은 행정동 필터로 바로 건다("보라동 맛집" → 보라동만). */
@@ -2543,18 +2661,30 @@
     /* 검증용 — 지도 중심·줌(화면에는 영향 없음) */
     mapCenter: function () { return state.map ? [state.map.getCenter().lat, state.map.getCenter().lng] : null; },
     mapZoom: function () { return state.map ? state.map.getZoom() : null; },
+    /* 검증·내 주변 복귀용 — 현재 지역의 경계 */
+    regionBounds: function () { return state.bounds || null; },
     refreshLang: refreshLang,
     ownerStats: ownerStats,
     linkInfo: function (regionKey) { return (LINKED[resolveKey(regionKey) || state.active] || []).length; },
     count: function () { return state.items ? state.items.length : 0; },
     /* 검증용 — 조건 검색 결과 수·상호만 일치해 분리한 다른 업종 수·지도 핀 수 */
     stats: function () {
+      var pins = [], pinCats = {};
+      try {
+        if (state.hits) state.hits.eachLayer(function (l) {
+          var it = l.__ik ? findItem(l.__ik) : null;
+          if (it) { pins.push(it.name); pinCats[it.catL] = (pinCats[it.catL] || 0) + 1; }
+        });
+      } catch (e) {}
       return {
         results: (state.results || []).length,
         shown: document.querySelectorAll('#ikGrid .ik-card').length,
         nameOnly: state.lastNameOnly || 0,
         catIntent: !!state.lastCatIntent,
+        cat: state.cat || '',
+        catSel: (function () { var s = document.getElementById('ikCat'); return s ? s.value : ''; })(),
         hiddenPins: state.hits ? state.hits.getLayers().length : 0,
+        pinCats: pinCats,
         filtering: !!(document.getElementById('dfMap') || {}).classList && document.getElementById('dfMap').classList.contains('ik-filtering')
       };
     },

@@ -19,9 +19,15 @@
 .pl-menu{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none;}
 .pl-menu svg{width:18px;height:18px;}
 .pl-menu:hover{background:var(--mint);border-color:var(--mint-2);}
-.pl-langsel{display:none;font-family:inherit;font-size:12.5px;font-weight:760;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:#fff;height:36px;padding:0 26px 0 9px;appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236C7C77' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 6px center;background-size:14px;}
+/* 언어 — 다섯 개 가로 버튼 대신 한 칸 드롭다운(🌐 KO ▾). 헤더 요소와 겹치지 않게 폭을 고정한다. */
+.langsel{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 8px 0 9px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;flex:none;}
+.langsel:hover,.langsel:focus-within{border-color:var(--mint-2);background:var(--mint);}
+.langsel-globe{font-size:12.5px;line-height:1;flex:none;}
+.langsel-caret{font-size:9.5px;line-height:1;color:var(--muted);flex:none;margin-left:-1px;}
+.pl-langsel{display:inline-block;font-family:inherit;font-size:12.5px;font-weight:760;letter-spacing:.02em;color:var(--ink);border:0;border-radius:0;background:transparent;height:34px;padding:0;appearance:none;-webkit-appearance:none;cursor:pointer;min-width:34px;text-align:center;text-align-last:center;}
+.pl-langsel:focus{outline:none;}
+.hdr-right .langsel{height:34px;}
+.hdr-right .pl-langsel{height:32px;font-size:12px;min-width:32px;}
 
 /* ---------- 페이지 골격 ---------- */
 .pl{max-width:1080px;margin:0 auto;padding:0 20px 72px;}
@@ -365,7 +371,11 @@
   .ow-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (max-width:760px){
-  .pl{padding:0 16px 60px;}
+  /* 하단에 겹치는 브라우저·앱 바(고정 바)에 목록 끝·더 보기·푸터가 가리지 않도록 여백을 둠 */
+  .pl{padding:0 16px calc(96px + env(safe-area-inset-bottom));}
+  .ow{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+  .foot{padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+  html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom));}
   .pl-hdr-in{padding:0 16px;}
   .ow-chip{display:none;}
   .pl-hero-in{padding:20px 16px 17px;border-radius:18px;}
@@ -381,8 +391,13 @@
   .ow{padding:20px 0 60px;}
 }
 @media (max-width:600px){
-  .pl-hdr .lang{display:none;}
-  .pl-langsel{display:inline-block;}
+  /* 단일 드롭다운으로 통일 — 좁은 화면에서도 글러브·화살표가 겹치지 않게 폭을 줄인다. */
+  .langsel{height:38px;padding:0 7px 0 8px;gap:3px;}
+  .pl-langsel{height:36px;font-size:12px;min-width:30px;}
+  .langsel-globe{font-size:11.5px;}
+  .langsel-caret{font-size:8.5px;}
+  .pl-hdr-r{gap:6px;}
+  .pl-login{padding:0 10px;}
 }
 /* 옆집 표: 좁은 화면에서는 한 매장을 두 줄 블록으로 (가로 넘침 0) */
 @media (max-width:640px){
@@ -577,6 +592,16 @@
 /* 조건 검색 중에는 지역 전체 클러스터를 감추고 조건에 맞는 핀만 보인다(요약·목록·지도 동일 조건) */
 #dfMap.ik-filtering .marker-cluster{display:none!important;}
 #dfMap.ik-filtering .leaflet-marker-icon.marker-cluster{opacity:0!important;pointer-events:none!important;}
+/* 확대(줌 16 이상)하면 클러스터가 개별 핀으로 풀려 지역 전체 매장이 다시 찍혔다.
+   조건 검색 중에는 조건 핀(.ik-hitpin) 외의 기본 핀을 모두 감춘다 — "카페" 검색 지도에 식당·PC방 핀이 남지 않게. */
+#dfMap.ik-filtering .ik-basepin{display:none!important;opacity:0!important;pointer-events:none!important;}
+/* 조건 핀 클러스터 — 개별 핀(갈색)과 같은 색조로 묶어 준다. */
+.ik-hitcluster{background:#fff;border:2px solid #8A5A1F;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18);}
+.ik-hitcluster span{font-size:11.5px;font-weight:800;color:#6B4415;line-height:1;font-variant-numeric:tabular-nums;}
+.ik-hitcluster.sm span{font-size:11.5px;}
+.ik-hitcluster.md span{font-size:12px;}
+.ik-hitcluster.lg span{font-size:12.5px;}
+.ik-hitcluster:hover{border-color:#5E3A10;background:#FDF6EC;}
 .df-map-wrap.is-down .df-map-bar,.df-map-wrap.is-down .df-map-canvas{display:none;}
 .df-map-fallback{padding:16px 15px;background:#fff;}
 .df-map-fb-t{margin:0;font-size:13.6px;font-weight:780;color:var(--ink);}
@@ -604,7 +629,7 @@
 .df-pin-dot{width:8px;height:8px;border-radius:50%;background:#fff;}
 .df-pinwrap.is-match .df-pin{background:var(--teal-3);}
 .df-pinwrap.is-match .df-pin::after{animation:dfpulse 2.2s ease-out infinite;border-color:rgba(19,122,108,.5);}
-.df-pinwrap.is-dim{opacity:.45;}
+.df-pinwrap.is-dim{display:none;pointer-events:none;}
 .df-pin-badge{position:absolute;top:25px;left:50%;transform:translateX(-50%);background:#fff;color:var(--teal-ink);border:1px solid var(--mint-2);border-radius:999px;padding:2px 7px;font-size:10px;font-weight:790;white-space:nowrap;box-shadow:0 2px 6px rgba(12,31,28,.16);}
 @keyframes dfpulse{0%{transform:scale(.9);opacity:.85;}70%{transform:scale(1.4);opacity:0;}100%{opacity:0;}}
 .df-pin-tip{background:#0C1F1C;color:#fff;border:0;border-radius:999px;padding:4px 10px;font-family:var(--font);font-size:11.3px;font-weight:750;letter-spacing:-.01em;box-shadow:0 6px 16px rgba(12,31,28,.28);white-space:nowrap;}
