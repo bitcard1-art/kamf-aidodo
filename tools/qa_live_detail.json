@@ -1,0 +1,67 @@
+{
+ "header": {
+  "widgetDisplay": "none",
+  "widgetState": "guest",
+  "loginBtns": [
+   {
+    "t": "사장님 로그인로그인",
+    "vis": true
+   }
+  ],
+  "footLegal": "© 2026 주식회사 케이알시스 · KRSYS Inc. · ydlee@krsys.net · 02-1544-7668 · www.krsys.net\n\nllms.txt · robots.txt · 본 페이지는 화면 프로토타입이며, 체험존·디렉토리의 내용은 예시입니다.",
+  "examples": [
+   "강남구 카페",
+   "나트랑 스파",
+   "익산 서울식당"
+  ]
+ },
+ "cafe114": {
+  "stats": {
+   "results": 1,
+   "shown": 1,
+   "nameOnly": 0,
+   "catIntent": false,
+   "hiddenPins": 1,
+   "filtering": true
+  },
+  "top": [
+   "카페114"
+  ],
+  "count": "서울특별시 강남구 매장 1곳"
+ },
+ "before": {
+  "stats": {
+   "results": 2417,
+   "shown": 20,
+   "nameOnly": 175,
+   "catIntent": true,
+   "hiddenPins": 300,
+   "filtering": true
+  },
+  "note": "상호에 같은 글자가 들어간 다른 업종 175곳은 업종이 달라 목록·지도·집계에서 빼 두었습니다.\n\n이름만 일치하는 175곳 보기"
+ },
+ "after": {
+  "stats": {
+   "results": 2592,
+   "shown": 20,
+   "nameOnly": 175,
+   "catIntent": true,
+   "hiddenPins": 300,
+   "filtering": true
+  },
+  "note": "상호에 같은 글자가 들어간 다른 업종 175곳은 업종이 달라 목록·지도·집계에서 빼 두었습니다.\n\n이름만 일치하는 175곳 다시 숨기기"
+ },
+ "qparam": {
+  "input": "나트랑 스파",
+  "region": "NT",
+  "stats": {
+   "results": 5,
+   "shown": 5,
+   "nameOnly": 0,
+   "catIntent": true,
+   "hiddenPins": 5,
+   "filtering": true
+  }
+ },
+ "errors": []
+}
