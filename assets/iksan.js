@@ -106,11 +106,65 @@
     return it.catM === '비알코올' || it.catM === '카페' || /카페|커피|제과|베이커리|디저트|아이스크림|버블티|찻집/.test(String(it.catS || ''));
   }
   function FOOD_TEST(it) { return it.catL === '음식'; }
+  function HANGUK_TEST(it) { return it.catM === '한식'; }
+
+  /* 구체 음식 검색어 — "삼겹살"을 찾았는데 치킨·중식·분식이 전부 나오지 않도록,
+     상호·소분류·중분류에 그 음식(고기·구이·갈비…)이 실제로 있는 매장만 먼저 고른다. */
+  function textOf(it) { return String(it.name || '') + ' ' + String(it.catS || '') + ' ' + String(it.catM || ''); }
+  function MEAT_TEST(it) {
+    if (it.catL !== '음식') return false;
+    var nm = String(it.name || ''), cs = String(it.catS || '');
+    /* 상호에 고기·삼겹·갈비 같은 말이 있으면 그대로 인정 */
+    if (/삼겹|고기|갈비|족발|보쌈|숯불|육회|정육|바베큐|bbq|곱창/i.test(nm)) return true;
+    /* 해산물구이·치킨처럼 ‘구이’만 같은 다른 음식은 빼고, 고기 구이/찜 업종만 */
+    if (/해산물|횟집|회\/초밥|치킨/.test(cs)) return false;
+    return /돼지고기|소고기|닭\/오리고기|족발|보쌈|곱창|구이\/찜/.test(cs);
+  }
+  /* "구이"는 해산물구이도 포함할 수 있게 넓게 — 삼겹살·고기와 구분한다. */
+  function GRILL_TEST(it) {
+    return it.catL === '음식' && (/구이\/찜/.test(String(it.catS || '')) || /구이|숯불/.test(textOf(it)));
+  }
+  /* 구체 음식어 하나를 그 낱말로 잡는 규칙 — "부대찌개"를 찾을 때 국·탕·찌개류 전체가 나오지 않게,
+     상호·소분류에 그 음식 이름이 실제로 있는 매장만 고른다(없으면 compute()가 한식으로 넓힌다). */
+  function dishTest(re) {
+    return function (it) { return it.catL === '음식' && re.test(textOf(it)); };
+  }
+  /* 구체 음식 매장이 한 곳도 없을 때만 한식 전체로 넓히는 fallback */
+  var DISH_FALLBACK = {};
+  ;['삼겹살', '고기', '구이', '갈비', '족발', '보쌈', '숯불', '육회', '바베큐', 'bbq', '고깃집', '국밥', '순대국', '순댓국', '설렁탕', '곰탕', '해장국', '국수', '칼국수', '찌개', '김치찌개', '된장찌개', '부대찌개', '순두부', '제육', '제육볶음'].forEach(function (w) { DISH_FALLBACK[w] = true; });
 
   /* 검색어 → 업종 조건 (공공데이터 업종 분류에 실제로 있는 값만 사용) */
   var SYN = [
-    { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '국밥', '찌개', '고기', '삼겹살', '제육', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
+    { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
       test: FOOD_TEST },
+    { match: ['삼겹살', '고기', '갈비', '족발', '보쌈', '숯불', '육회', '바베큐', 'bbq', '고깃집'],
+      test: MEAT_TEST },
+    { match: ['구이'],
+      test: GRILL_TEST },
+    { match: ['국밥'],
+      test: dishTest(/국밥/) },
+    { match: ['순대국', '순댓국'],
+      test: dishTest(/순대국|순댓국/) },
+    { match: ['설렁탕'],
+      test: dishTest(/설렁탕/) },
+    { match: ['곰탕'],
+      test: dishTest(/곰탕/) },
+    { match: ['해장국'],
+      test: dishTest(/해장국/) },
+    { match: ['국수', '칼국수'],
+      test: dishTest(/국수|칼국수|냉면|밀면/) },
+    { match: ['찌개'],
+      test: dishTest(/찌개/) },
+    { match: ['김치찌개'],
+      test: dishTest(/김치찌개/) },
+    { match: ['된장찌개'],
+      test: dishTest(/된장찌개/) },
+    { match: ['부대찌개'],
+      test: dishTest(/부대찌개/) },
+    { match: ['순두부'],
+      test: dishTest(/순두부/) },
+    { match: ['제육', '제육볶음'],
+      test: dishTest(/제육/) },
     { match: ['카페', '커피', '디저트', '베이커리', '빵', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'càphê', 'coffeeshop', 'カフェ', '喫茶', '咖啡', '甜點', '버블티'],
       test: CAFE_TEST },
     { match: ['술집', '주점', '호프', '포차', '맥주', 'bar', 'pub', 'beer', 'quán nhậu', '居酒屋', '술'],
@@ -1013,6 +1067,13 @@
       var rules = tokenTest(t);
       if (rules) ruleMap[t] = rules;
     });
+    /* 구체 음식어(삼겹살·국밥·찌개)는 그 음식 매장이 이 지역에 한 곳도 없을 때만 한식 전체로 넓힌다. */
+    var dishFallback = false;
+    ts.forEach(function (t) {
+      if (!DISH_FALLBACK[t] || !ruleMap[t]) return;
+      var any = (state.items || []).some(function (it) { return ruleHit(it, ruleMap[t]); });
+      if (!any) { ruleMap[t] = [{ test: HANGUK_TEST }]; dishFallback = true; }
+    });
     /* 검색어가 전부 업종 단어("카페", "강남구 카페" → "카페")면 업종 검색으로 본다.
        이때 업종이 다른 상호 일치(카페114 등)는 목록·지도·요약에서 빼고 아래에 따로 알린다. */
     var catTerms = ts.filter(function (t) { return ruleMap[t]; });
@@ -1076,7 +1137,7 @@
       var any = items.some(function (it) { return itemTextHit(it, t); });
       if (!any && unknown.indexOf(t) < 0) unknown.push(t);
     });
-    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent };
+    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback };
   }
 
   /* ---------------- map ---------------- */
@@ -1414,6 +1475,7 @@
         if (res.unknown.length) bits.push(TT(['공공데이터에 없는 조건: ', 'Conditions not in the public data: ', 'Điều kiện không có trong dữ liệu: ', '公共データにない条件: ', '公共資料中沒有的條件：']) + res.unknown.join(', '));
         if (state.sit) bits.push(TT(['동행·분위기 조건은 상가정보에 없습니다. 공공데이터 매장은 업종·상호로 후보를 추린 추정이고, 사장님 AI 연동 매장만 확인된 속성으로 매칭합니다.', 'Companions and mood are not in the public register. Public-data stores here are an estimate from category and name; only linked stores match on confirmed attributes.', 'Đồng hành và không khí không có trong dữ liệu công khai. Quán dữ liệu công khai chỉ là ước lượng theo ngành và tên; chỉ quán đã liên kết mới khớp theo thuộc tính đã xác nhận.', '同行・雰囲気は公共データにありません。公共データ店舗は業種・店名からの推定で、連携店のみ確認済み属性で照合します。', '同行與氣氛不在公共資料中。公共資料店家僅以業別、店名推定，只有已連結店家依確認屬性比對。']));
         if (res.catIntent && res.nameOnly) bits.push(TT(['상호에 같은 글자가 들어간 다른 업종 ' + nfmt(res.nameOnly) + '곳은 업종이 달라 목록·지도·집계에서 빼 두었습니다.', nfmt(res.nameOnly) + ' shop(s) with the same word in the name but another category are left out of the list, map and count.', nfmt(res.nameOnly) + ' quán có cùng chữ trong tên nhưng khác ngành đã được tách khỏi danh sách, bản đồ và số đếm.', '店名に同じ文字が入る別業種 ' + nfmt(res.nameOnly) + '店は、業種が違うため一覧・地図・集計から外しました。', '店名含相同字詞但業別不同的 ' + nfmt(res.nameOnly) + ' 家，已從清單、地圖與計數中排除。']));
+        if (res.dishFallback) bits.push(TT(['이 지역에 “' + (state.key || '') + '” 전용 매장이 없어 한식 매장 전체를 보여 줍니다. 지역을 넓히거나 다른 음식으로 찾아보세요.', 'No dedicated “' + (state.key || '') + '” shop in this area, so all Korean-food shops are shown. Widen the area or try another dish.', 'Không có quán chuyên “' + (state.key || '') + '” ở khu vực này nên hiển thị toàn bộ quán món Hàn. Hãy mở rộng khu vực hoặc thử món khác.', 'この地域に「' + (state.key || '') + '」専門店がないため、韓食店全体を表示します。地域を広げるか別の料理でお試しください。', '此地區沒有「' + (state.key || '') + '」專門店，因此顯示韓式店家全部。請擴大範圍或改找其他料理。']));
         if (!res.list.length) bits.push(TT(emptyLine()));
         note.hidden = !bits.length;
         note.innerHTML = bits.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('');
