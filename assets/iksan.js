@@ -1378,6 +1378,7 @@
   function headText(res) {
     var n = res.list.length;
     var txt = TT(regionLine(state.active, 'head', n));
+    if (state.key) txt += ' · “' + state.key + '”';
     if (state.cat) txt += ' · ' + catLabel(state.cat);
     if (state.dong) txt += ' · ' + dongLabel(state.dong);
     if (state.sit) txt += ' · ' + sitLabel(state.sit);

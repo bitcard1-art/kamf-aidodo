@@ -3837,7 +3837,7 @@
           inside.map(function (k) { return esc(T(plDataFor(k).name)) + ' · ' + esc(dfStatusPhrase(k)); }).join(' / ') + '</span>';
       } else {
         note.className = 'df-scan-note is-empty';
-        note.innerHTML = '<span>' + L5('현재 지도 영역에 등록된 실증 매장이 없습니다', 'No pilot store is registered in this map area', 'Không có quán thí điểm nào trong vùng bản đồ này', '現在の地図範囲に登録された実証店はありません', '目前地圖範圍內沒有已登錄的實證店家') + '</span><button type="button" class="pl-btn" data-dfitall>' + L5('전체 매장 보기', 'Show all stores', 'Xem tất cả quán', '全店舗を見る', '查看所有店家') + '</button>';
+        note.innerHTML = '<span>' + L5('현재 지도 영역에 등록된 실증 매장이 없습니다', 'No pilot store is registered in this map area', 'Không có quán thí điểm nào trong vùng bản đồ này', '現在の地図範囲に登録された実証店はありません', '目前地圖範圍內沒有已登錄的實證店家') + '</span><button type="button" class="pl-btn" data-dfitall>' + L5('지역 전체 보기', 'Show the whole area', 'Xem toàn khu vực', '地域全体を見る', '查看整個地區') + '</button>';
       }
     }
     if (inside.length === 1 && !quiet) dfMapFocus(inside[0], false);
@@ -3845,18 +3845,18 @@
   }
   function dfFitAll() {
     if (!dfMap) return;
-    const pts = DIR_ORDER.filter(function (k) { return PLACE_DATA[k].lat; }).map(function (k) { return [PLACE_DATA[k].lat, PLACE_DATA[k].lng]; });
     dfScanned = false; dfScanInside = null;
     document.querySelectorAll('#dirGrid [data-dstatus]').forEach(function (el) { el.hidden = true; el.textContent = ''; });
     const note = document.querySelector('#dfScanNote');
     if (note) note.hidden = true;
     dfProgramMove = true;
+    /* "전체 매장 보기"는 실증 매장 한 곳이 아니라 지금 고른 지역 전체로 돌아간다. */
+    const rb = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionBounds) ? window.KAMF_IKSAN.regionBounds() : null;
     try {
-      if (pts.length > 1) dfMap.flyToBounds(L.latLngBounds(pts).pad(0.45), { duration: 0.6 });
-      else if (pts.length) dfMap.flyTo(pts[0], 15, { duration: 0.6 });
+      if (rb && rb.length === 2) dfMap.flyToBounds(L.latLngBounds(rb).pad(0.03), { maxZoom: 12, duration: 0.6 });
     } catch (e) {}
     setTimeout(function () { dfProgramMove = false; }, 800);
-    dfUpdatePins([]);
+    dfUpdatePins([], !!(dirQuery || dirChip || dirSit));
   }
   function dfMapFail() {
     const wrap = document.getElementById('dfMapWrap');
