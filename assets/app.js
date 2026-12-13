@@ -3897,7 +3897,18 @@
     dfScanInside = null;
     if (typeof L === 'undefined' || !L.map) { dfMapFail(); return; }
     try {
-      dfMap = L.map(host, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
+      /* 모바일에서는 손가락이 지도 위에 닿으면 페이지 스크롤이 잡혀 "지도가 먹통"처럼 느껴졌다.
+         처음에는 한 손가락 드래그를 꺼 두어 목록 스크롤이 지나가고, 지도를 한 번 누르면 드래그를 켠다. */
+      const touchFirst = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+      dfMap = L.map(host, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, dragging: !touchFirst });
+      if (touchFirst) {
+        const enableDrag = function () {
+          try { if (!dfMap || dfMap.dragging.enabled()) return; dfMap.dragging.enable(); } catch (e) { return; }
+          toast(L5('이제 지도를 손가락으로 움직일 수 있습니다. 목록을 내리려면 지도 밖을 밀어 주세요.', 'You can now move the map with your finger. To scroll the list, swipe outside the map.', 'Giờ bạn có thể di chuyển bản đồ bằng ngón tay. Muốn cuộn danh sách, hãy vuốt ra ngoài bản đồ.', '地図を指で動かせるようになりました。一覧をスクロールするときは地図の外をスワイプしてください。', '現在可以用手指移動地圖了。要捲動清單，請在地圖外滑動。'));
+          try { dfMap.off('click', enableDrag); } catch (e) {}
+        };
+        dfMap.on('click', enableDrag);
+      }
       const tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
