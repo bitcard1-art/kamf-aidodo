@@ -859,3 +859,10 @@
 
 - Render `ALLOWED_ORIGINS` 에 `https://kamf.aidodo.kr` 추가 → 1차 JSON 경로 활성화(권장, 선택)
 - PANC 명함 링크는 대표님 실제 명함이다. 실제 매장 도입 시 각 사장님 명함으로 교체 필요.
+
+## 2026-12-13 — AI 고객센터 임베드 챗봇 (cs.aidodo.kr)
+
+- `index.html` 끝에 한 줄: `<script src="https://cs.aidodo.kr/widget.js" data-site="kamf" defer></script>` — 우측 하단 「AI 상담」 → KAMF 상담 AI(09) 인사 → 상담 접수·전체 화면(`https://cs.aidodo.kr/?site=kamf`).
+- 라이브 검증(Playwright 1440×900 · 390×844): 위젯 노출·전담 에이전트 인사말·콘솔 에러 0·페이지 오류 0·가로 넘침 0px(`scrollWidth == innerWidth`).
+- `data-pos` 미지정 → 위젯이 kamf 를 자동 `high` 로 배치(`bottom` 104px 데스크톱·84px 모바일). 지도 줌(+/-)·leaflet 컨트롤·하단 요소와 겹침 0 확인. `sw.js` `kamf-v73-20261213cs` 로 캐시 갱신.
+- 스크린샷: `work/cs-aidodo/.qa/embed8/kamf-*.png`
