@@ -113,9 +113,11 @@ footer a{color:inherit}
   .status li{font-size:13.5px}
 }
 @media print{
-  .top,.acts,.linkbtn,.primary,footer .no-print{display:none !important}
   body{background:#fff}
-  .card{box-shadow:none;border:1px solid #ccc}
+  .langs{display:none !important}
+  .card{box-shadow:none;border:1px solid #d8dee6;break-inside:avoid;page-break-inside:avoid}
+  footer .no-print{display:none !important}
+  a{text-decoration:none}
 }
 </style>
 </head>
