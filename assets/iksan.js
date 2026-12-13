@@ -2581,8 +2581,12 @@
             if (state.hits) state.hits.eachLayer(function (l) { if (l.__ik === item.id) found = l; });
           } catch (err) {}
           if (found) {
-            if (state.hits.zoomToShowLayer) state.hits.zoomToShowLayer(found, function () { found.openPopup(); });
-            else found.openPopup();
+            /* 지도가 이미 그 배율(개별 핀)이면 바로 팝업을 연다. 아직 묶여 있으면 풀린 뒤 연다. */
+            var vis = null;
+            try { vis = state.hits.getVisibleParent ? state.hits.getVisibleParent(found) : found; } catch (err) { vis = found; }
+            if (vis === found) { try { found.openPopup(); } catch (err) {} }
+            else if (state.hits.zoomToShowLayer) state.hits.zoomToShowLayer(found, function () { try { found.openPopup(); } catch (err) {} });
+            else { try { found.openPopup(); } catch (err) {} }
             return;
           }
           try {
