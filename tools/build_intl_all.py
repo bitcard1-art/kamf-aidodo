@@ -442,6 +442,26 @@ def clean(v):
     return '' if v is None else str(v).strip()
 
 
+# ---------------------------------------------------------------- 신규 도시 메타(37개)
+# 긴 목록은 tools/intl_city_meta.json 에 두고 여기서 합친다(_make_intl_meta.py 가 만든다).
+# 항목: key·code·group·src(v2 원본)·out·ko·en·vi·ja·zh·aliases·forms(상권 별칭)·dongko
+META = os.path.join(HERE, 'intl_city_meta.json')
+if os.path.exists(META):
+    _m = json.load(open(META, encoding='utf-8'))
+    for _g in _m['groups']:
+        GROUPS.append((_g['key'], _g['label']))
+        GROUP_ALIASES[_g['key']] = _g['aliases']
+    GROUP_LABEL = dict(GROUPS)
+    for _c in _m['cities']:
+        CITIES.append(dict(key=_c['key'], code=_c['code'], group=_c['group'], srcs=[], v2=_c['src'],
+                           out=_c['out'], ko=_c['ko'], en=_c['en'], vi=_c['vi'], ja=_c['ja'], zh=_c['zh'],
+                           aliases=_c['aliases']))
+        if _c.get('dongko'):
+            DONGKO[_c['code']] = _c['dongko']
+        if _c.get('forms'):
+            FORMS[_c['code']] = _c['forms']
+
+
 def s_label(raw, catM):
     v = CATS.get(clean(raw), '')
     m = clean(catM)
@@ -658,6 +678,18 @@ def main():
     docs = {}
     for cfg in CITIES:
         if cfg['code'] == 'NT':
+            continue
+        if cfg.get('v2'):
+            # 이미 v2 포맷으로 만들어진 수집 결과 — 그대로 복사하고 메타만 붙인다.
+            src = os.path.join(SRCDB, cfg['v2'])
+            doc = json.load(open(src, encoding='utf-8'))
+            out = os.path.join(OUT, cfg['out'])
+            with open(out, 'w', encoding='utf-8') as f:
+                json.dump(doc, f, ensure_ascii=False, separators=(',', ':'))
+            docs[cfg['code']] = doc
+            print('%-14s %-14s %-26s %7s items  (v2 복사)  %5.2f MB  wards %2s'
+                  % (cfg['key'], cfg['code'], cfg['out'], f"{doc['count']:,}",
+                     os.path.getsize(out) / 1048576, len(doc['D'])))
             continue
         docs[cfg['code']] = convert(cfg)
     build_js(docs)

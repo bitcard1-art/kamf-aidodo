@@ -1,0 +1,2366 @@
+{
+ "groups": [
+  {
+   "key": "EXTDE",
+   "label": [
+    "독일",
+    "Germany",
+    "Germany",
+    "ドイツ",
+    "德國"
+   ],
+   "aliases": [
+    "독일",
+    "germany",
+    "deutschland",
+    "ドイツ",
+    "德國"
+   ]
+  },
+  {
+   "key": "EXTIT",
+   "label": [
+    "이탈리아",
+    "Italy",
+    "Italy",
+    "イタリア",
+    "義大利"
+   ],
+   "aliases": [
+    "이탈리아",
+    "italy",
+    "italia",
+    "イタリア",
+    "義大利"
+   ]
+  },
+  {
+   "key": "EXTNL",
+   "label": [
+    "네덜란드",
+    "Netherlands",
+    "Netherlands",
+    "オランダ",
+    "荷蘭"
+   ],
+   "aliases": [
+    "네덜란드",
+    "netherlands",
+    "holland",
+    "オランダ",
+    "荷蘭"
+   ]
+  },
+  {
+   "key": "EXTBE",
+   "label": [
+    "벨기에",
+    "Belgium",
+    "Belgium",
+    "ベルギー",
+    "比利時"
+   ],
+   "aliases": [
+    "벨기에",
+    "belgium",
+    "belgique",
+    "ベルギー",
+    "比利時"
+   ]
+  },
+  {
+   "key": "EXTPT",
+   "label": [
+    "포르투갈",
+    "Portugal",
+    "Portugal",
+    "ポルトガル",
+    "葡萄牙"
+   ],
+   "aliases": [
+    "포르투갈",
+    "portugal",
+    "ポルトガル",
+    "葡萄牙"
+   ]
+  },
+  {
+   "key": "EXTAT",
+   "label": [
+    "오스트리아",
+    "Austria",
+    "Austria",
+    "オーストリア",
+    "奧地利"
+   ],
+   "aliases": [
+    "오스트리아",
+    "austria",
+    "österreich",
+    "オーストリア",
+    "奧地利"
+   ]
+  },
+  {
+   "key": "EXTCZ",
+   "label": [
+    "체코",
+    "Czechia",
+    "Czechia",
+    "チェコ",
+    "捷克"
+   ],
+   "aliases": [
+    "체코",
+    "czechia",
+    "czech",
+    "チェコ",
+    "捷克"
+   ]
+  },
+  {
+   "key": "EXTHU",
+   "label": [
+    "헝가리",
+    "Hungary",
+    "Hungary",
+    "ハンガリー",
+    "匈牙利"
+   ],
+   "aliases": [
+    "헝가리",
+    "hungary",
+    "ハンガリー",
+    "匈牙利"
+   ]
+  },
+  {
+   "key": "EXTPL",
+   "label": [
+    "폴란드",
+    "Poland",
+    "Poland",
+    "ポーランド",
+    "波蘭"
+   ],
+   "aliases": [
+    "폴란드",
+    "poland",
+    "ポーランド",
+    "波蘭"
+   ]
+  },
+  {
+   "key": "EXTSE",
+   "label": [
+    "스웨덴",
+    "Sweden",
+    "Sweden",
+    "スウェーデン",
+    "瑞典"
+   ],
+   "aliases": [
+    "스웨덴",
+    "sweden",
+    "スウェーデン",
+    "瑞典"
+   ]
+  },
+  {
+   "key": "EXTDK",
+   "label": [
+    "덴마크",
+    "Denmark",
+    "Denmark",
+    "デンマーク",
+    "丹麥"
+   ],
+   "aliases": [
+    "덴마크",
+    "denmark",
+    "デンマーク",
+    "丹麥"
+   ]
+  },
+  {
+   "key": "EXTIE",
+   "label": [
+    "아일랜드",
+    "Ireland",
+    "Ireland",
+    "アイルランド",
+    "愛爾蘭"
+   ],
+   "aliases": [
+    "아일랜드",
+    "ireland",
+    "アイルランド",
+    "愛爾蘭"
+   ]
+  },
+  {
+   "key": "EXTGR",
+   "label": [
+    "그리스",
+    "Greece",
+    "Greece",
+    "ギリシャ",
+    "希臘"
+   ],
+   "aliases": [
+    "그리스",
+    "greece",
+    "hellas",
+    "ギリシャ",
+    "希臘"
+   ]
+  },
+  {
+   "key": "EXTTR",
+   "label": [
+    "튀르키예",
+    "Türkiye",
+    "Türkiye",
+    "トルコ",
+    "土耳其"
+   ],
+   "aliases": [
+    "튀르키예",
+    "터키",
+    "turkiye",
+    "türkiye",
+    "turkey",
+    "トルコ",
+    "土耳其"
+   ]
+  },
+  {
+   "key": "EXTCH",
+   "label": [
+    "스위스",
+    "Switzerland",
+    "Switzerland",
+    "スイス",
+    "瑞士"
+   ],
+   "aliases": [
+    "스위스",
+    "switzerland",
+    "schweiz",
+    "スイス",
+    "瑞士"
+   ]
+  },
+  {
+   "key": "EXTBR",
+   "label": [
+    "브라질",
+    "Brazil",
+    "Brazil",
+    "ブラジル",
+    "巴西"
+   ],
+   "aliases": [
+    "브라질",
+    "brazil",
+    "brasil",
+    "ブラジル",
+    "巴西"
+   ]
+  },
+  {
+   "key": "EXTAR",
+   "label": [
+    "아르헨티나",
+    "Argentina",
+    "Argentina",
+    "アルゼンチン",
+    "阿根廷"
+   ],
+   "aliases": [
+    "아르헨티나",
+    "argentina",
+    "アルゼンチン",
+    "阿根廷"
+   ]
+  },
+  {
+   "key": "EXTCL",
+   "label": [
+    "칠레",
+    "Chile",
+    "Chile",
+    "チリ",
+    "智利"
+   ],
+   "aliases": [
+    "칠레",
+    "chile",
+    "チリ",
+    "智利"
+   ]
+  },
+  {
+   "key": "EXTCO",
+   "label": [
+    "콜롬비아",
+    "Colombia",
+    "Colombia",
+    "コロンビア",
+    "哥倫比亞"
+   ],
+   "aliases": [
+    "콜롬비아",
+    "colombia",
+    "コロンビア",
+    "哥倫比亞"
+   ]
+  },
+  {
+   "key": "EXTPE",
+   "label": [
+    "페루",
+    "Peru",
+    "Peru",
+    "ペルー",
+    "秘魯"
+   ],
+   "aliases": [
+    "페루",
+    "peru",
+    "ペルー",
+    "秘魯"
+   ]
+  },
+  {
+   "key": "EXTIN",
+   "label": [
+    "인도",
+    "India",
+    "Ấn Độ",
+    "インド",
+    "印度"
+   ],
+   "aliases": [
+    "인도",
+    "india",
+    "インド",
+    "印度"
+   ]
+  }
+ ],
+ "cities": [
+  {
+   "key": "berlin",
+   "code": "DE_BERLIN",
+   "group": "EXTDE",
+   "src": "intl-europe-west/berlin-merchants.json",
+   "out": "berlin-merchants.json",
+   "ko": "베를린",
+   "en": "Berlin",
+   "vi": "Berlin",
+   "ja": "ベルリン",
+   "zh": "柏林",
+   "aliases": [
+    "베를린",
+    "베를린시",
+    "berlin",
+    "ベルリン",
+    "柏林",
+    "미테"
+   ],
+   "forms": {
+    "노이쾰른": [
+     "neukolln",
+     "neukölln"
+    ],
+    "미테": [
+     "mitte"
+    ],
+    "샤를로텐부르크": [
+     "charlottenburg"
+    ],
+    "크로이츠베르크": [
+     "kreuzberg"
+    ],
+    "프렌츨라우어베르크": [
+     "prenzlauer berg",
+     "prenzlauerberg"
+    ]
+   },
+   "count": 13067,
+   "center": [
+    52.511191,
+    13.384356
+   ],
+   "wards": [
+    "노이쾰른",
+    "미테",
+    "샤를로텐부르크",
+    "크로이츠베르크",
+    "프렌츨라우어베르크"
+   ]
+  },
+  {
+   "key": "munich",
+   "code": "DE_MUNICH",
+   "group": "EXTDE",
+   "src": "intl-europe-west/munich-merchants.json",
+   "out": "munich-merchants.json",
+   "ko": "뮌헨",
+   "en": "Munich",
+   "vi": "Munich",
+   "ja": "ミュンヘン",
+   "zh": "慕尼黑",
+   "aliases": [
+    "뮌헨",
+    "뮌헨시",
+    "munich",
+    "münchen",
+    "muenchen",
+    "ミュンヘン",
+    "慕尼黑"
+   ],
+   "forms": {
+    "루트비히스포어슈타트": [
+     "ludwigsvorstadt"
+    ],
+    "막스포어슈타트": [
+     "maxvorstadt"
+    ],
+    "슈바빙": [
+     "schwabing"
+    ],
+    "알트슈타트": [
+     "altstadt",
+     "altstadt-lehel"
+    ]
+   },
+   "count": 6439,
+   "center": [
+    48.143192,
+    11.569855
+   ],
+   "wards": [
+    "루트비히스포어슈타트",
+    "막스포어슈타트",
+    "슈바빙",
+    "알트슈타트"
+   ]
+  },
+  {
+   "key": "frankfurt",
+   "code": "DE_FRANKFURT",
+   "group": "EXTDE",
+   "src": "intl-europe-west/frankfurt-merchants.json",
+   "out": "frankfurt-merchants.json",
+   "ko": "프랑크푸르트",
+   "en": "Frankfurt",
+   "vi": "Frankfurt",
+   "ja": "フランクフルト",
+   "zh": "法蘭克福",
+   "aliases": [
+    "프랑크푸르트",
+    "프랑크푸르트암마인",
+    "frankfurt",
+    "frankfurt am main",
+    "フランクフルト",
+    "法蘭克福"
+   ],
+   "forms": {
+    "노르트엔트": [
+     "nordend"
+    ],
+    "반호프스피어텔": [
+     "bahnhofsviertel"
+    ],
+    "베스트엔트": [
+     "westend"
+    ],
+    "인넨슈타트": [
+     "innenstadt"
+    ],
+    "작센하우젠": [
+     "sachsenhausen"
+    ]
+   },
+   "count": 3515,
+   "center": [
+    50.113951,
+    8.678483
+   ],
+   "wards": [
+    "노르트엔트",
+    "반호프스피어텔",
+    "베스트엔트",
+    "인넨슈타트",
+    "작센하우젠"
+   ]
+  },
+  {
+   "key": "rome",
+   "code": "IT_ROME",
+   "group": "EXTIT",
+   "src": "intl-europe-west/rome-merchants.json",
+   "out": "rome-merchants.json",
+   "ko": "로마",
+   "en": "Rome",
+   "vi": "Rome",
+   "ja": "ローマ",
+   "zh": "羅馬",
+   "aliases": [
+    "로마",
+    "rome",
+    "roma",
+    "ローマ",
+    "羅馬"
+   ],
+   "forms": {
+    "몬티": [
+     "monti"
+    ],
+    "센트로 스토리코": [
+     "centro storico"
+    ],
+    "테스타치오": [
+     "testaccio"
+    ],
+    "트라스테베레": [
+     "trastevere"
+    ],
+    "프라티": [
+     "prati"
+    ]
+   },
+   "count": 4065,
+   "center": [
+    41.899474,
+    12.47778
+   ],
+   "wards": [
+    "몬티",
+    "센트로 스토리코",
+    "테스타치오",
+    "트라스테베레",
+    "프라티"
+   ]
+  },
+  {
+   "key": "milan",
+   "code": "IT_MILAN",
+   "group": "EXTIT",
+   "src": "intl-europe-west/milan-merchants.json",
+   "out": "milan-merchants.json",
+   "ko": "밀라노",
+   "en": "Milan",
+   "vi": "Milan",
+   "ja": "ミラノ",
+   "zh": "米蘭",
+   "aliases": [
+    "밀라노",
+    "milan",
+    "milano",
+    "ミラノ",
+    "米蘭"
+   ],
+   "forms": {
+    "나빌리": [
+     "navigli"
+    ],
+    "두오모·브레라": [
+     "duomo",
+     "brera"
+    ],
+    "포르타 로마나": [
+     "porta romana"
+    ],
+    "포르타누오바": [
+     "porta nuova"
+    ]
+   },
+   "count": 6366,
+   "center": [
+    45.466202,
+    9.188952
+   ],
+   "wards": [
+    "나빌리",
+    "두오모·브레라",
+    "포르타 로마나",
+    "포르타누오바"
+   ]
+  },
+  {
+   "key": "madrid",
+   "code": "ES_MADRID",
+   "group": "EXTES",
+   "src": "intl-europe-west/madrid-merchants.json",
+   "out": "madrid-merchants.json",
+   "ko": "마드리드",
+   "en": "Madrid",
+   "vi": "Madrid",
+   "ja": "マドリード",
+   "zh": "馬德里",
+   "aliases": [
+    "마드리드",
+    "madrid",
+    "マドリード",
+    "馬德里"
+   ],
+   "forms": {
+    "라 라티나": [
+     "la latina"
+    ],
+    "살라망카": [
+     "salamanca"
+    ],
+    "솔·센트로": [
+     "sol",
+     "centro"
+    ],
+    "추에카": [
+     "chueca"
+    ]
+   },
+   "count": 7096,
+   "center": [
+    40.42016,
+    -3.698334
+   ],
+   "wards": [
+    "라 라티나",
+    "살라망카",
+    "솔·센트로",
+    "추에카"
+   ]
+  },
+  {
+   "key": "amsterdam",
+   "code": "NL_AMSTERDAM",
+   "group": "EXTNL",
+   "src": "intl-europe-west/amsterdam-merchants.json",
+   "out": "amsterdam-merchants.json",
+   "ko": "암스테르담",
+   "en": "Amsterdam",
+   "vi": "Amsterdam",
+   "ja": "アムステルダム",
+   "zh": "阿姆斯特丹",
+   "aliases": [
+    "암스테르담",
+    "amsterdam",
+    "アムステルダム",
+    "阿姆斯特丹"
+   ],
+   "forms": {
+    "더 파이프": [
+     "de pijp",
+     "pijp"
+    ],
+    "센트룸": [
+     "centrum"
+    ],
+    "요르단": [
+     "jordaan"
+    ],
+    "주트": [
+     "zuid"
+    ]
+   },
+   "count": 5209,
+   "center": [
+    52.368192,
+    4.890268
+   ],
+   "wards": [
+    "더 파이프",
+    "센트룸",
+    "요르단",
+    "주트"
+   ]
+  },
+  {
+   "key": "brussels",
+   "code": "BE_BRUSSELS",
+   "group": "EXTBE",
+   "src": "intl-europe-west/brussels-merchants.json",
+   "out": "brussels-merchants.json",
+   "ko": "브뤼셀",
+   "en": "Brussels",
+   "vi": "Brussels",
+   "ja": "ブリュッセル",
+   "zh": "布魯塞爾",
+   "aliases": [
+    "브뤼셀",
+    "브뤼셀시",
+    "brussels",
+    "bruxelles",
+    "brussel",
+    "ブリュッセル",
+    "布魯塞爾"
+   ],
+   "forms": {
+    "EU지구": [
+     "eu quarter",
+     "european quarter"
+    ],
+    "브뤼셀 중심가": [
+     "grand place",
+     "centrum"
+    ],
+    "생질": [
+     "saint-gilles",
+     "st gilles"
+    ],
+    "이셀": [
+     "ixelles"
+    ]
+   },
+   "count": 5385,
+   "center": [
+    50.840918,
+    4.356428
+   ],
+   "wards": [
+    "EU지구",
+    "브뤼셀 중심가",
+    "생질",
+    "이셀"
+   ]
+  },
+  {
+   "key": "lisbon",
+   "code": "PT_LISBON",
+   "group": "EXTPT",
+   "src": "intl-europe-west/lisbon-merchants.json",
+   "out": "lisbon-merchants.json",
+   "ko": "리스본",
+   "en": "Lisbon",
+   "vi": "Lisbon",
+   "ja": "リスボン",
+   "zh": "里斯本",
+   "aliases": [
+    "리스본",
+    "lisbon",
+    "lisboa",
+    "リスボン",
+    "里斯本"
+   ],
+   "forms": {
+    "바이루 알투": [
+     "bairro alto"
+    ],
+    "바이샤·시아두": [
+     "baixa",
+     "chiado"
+    ],
+    "벨렝": [
+     "belem",
+     "belém"
+    ],
+    "알파마": [
+     "alfama"
+    ],
+    "카이스 두 소드레": [
+     "cais do sodre",
+     "cais do sodré"
+    ],
+    "프린시피 레알": [
+     "principe real",
+     "príncipe real"
+    ]
+   },
+   "count": 3299,
+   "center": [
+    38.712219,
+    -9.147751
+   ],
+   "wards": [
+    "바이루 알투",
+    "바이샤·시아두",
+    "벨렝",
+    "알파마",
+    "카이스 두 소드레",
+    "프린시피 레알"
+   ]
+  },
+  {
+   "key": "zurich",
+   "code": "CH_ZURICH",
+   "group": "EXTCH",
+   "src": "intl-europe-east-north/zurich-merchants.json",
+   "out": "zurich-merchants.json",
+   "ko": "취리히",
+   "en": "Zurich",
+   "vi": "Zurich",
+   "ja": "チューリッヒ",
+   "zh": "蘇黎世",
+   "aliases": [
+    "취리히",
+    "zurich",
+    "zürich",
+    "zuerich",
+    "チューリッヒ",
+    "蘇黎世"
+   ],
+   "forms": {
+    "니더도르프": [
+     "niederdorf"
+    ],
+    "랑슈트라세": [
+     "langstrasse"
+    ],
+    "알트슈타트·반호프": [
+     "altstadt",
+     "bahnhof"
+    ],
+    "에셔비스": [
+     "escher wyss",
+     "escherwyss"
+    ],
+    "제펠트": [
+     "seefeld"
+    ]
+   },
+   "count": 3083,
+   "center": [
+    47.374807,
+    8.536245
+   ],
+   "wards": [
+    "니더도르프",
+    "랑슈트라세",
+    "알트슈타트·반호프",
+    "에셔비스",
+    "제펠트"
+   ]
+  },
+  {
+   "key": "vienna",
+   "code": "AT_VIENNA",
+   "group": "EXTAT",
+   "src": "intl-europe-east-north/vienna-merchants.json",
+   "out": "vienna-merchants.json",
+   "ko": "빈",
+   "en": "Vienna",
+   "vi": "Vienna",
+   "ja": "ウィーン",
+   "zh": "維也納",
+   "aliases": [
+    "빈",
+    "비엔나",
+    "vienna",
+    "wien",
+    "ウィーン",
+    "維也納"
+   ],
+   "forms": {
+    "나슈마르크트·비덴": [
+     "naschmarkt",
+     "wieden"
+    ],
+    "노이바우": [
+     "neubau"
+    ],
+    "레오폴트슈타트": [
+     "leopoldstadt"
+    ],
+    "마리아힐프": [
+     "mariahilf"
+    ],
+    "인네레 슈타트": [
+     "innere stadt"
+    ]
+   },
+   "count": 6974,
+   "center": [
+    48.205831,
+    16.362489
+   ],
+   "wards": [
+    "나슈마르크트·비덴",
+    "노이바우",
+    "레오폴트슈타트",
+    "마리아힐프",
+    "인네레 슈타트"
+   ]
+  },
+  {
+   "key": "prague",
+   "code": "CZ_PRAGUE",
+   "group": "EXTCZ",
+   "src": "intl-europe-east-north/prague-merchants.json",
+   "out": "prague-merchants.json",
+   "ko": "프라하",
+   "en": "Prague",
+   "vi": "Prague",
+   "ja": "プラハ",
+   "zh": "布拉格",
+   "aliases": [
+    "프라하",
+    "prague",
+    "praha",
+    "プラハ",
+    "布拉格"
+   ],
+   "forms": {
+    "노베 메스토": [
+     "nove mesto",
+     "nové město"
+    ],
+    "말라 스트라나": [
+     "mala strana",
+     "malá strana"
+    ],
+    "비노흐라디": [
+     "vinohrady"
+    ],
+    "스타레 메스토": [
+     "stare mesto",
+     "staré město",
+     "old town"
+    ],
+    "카를린": [
+     "karlin",
+     "karlín"
+    ]
+   },
+   "count": 4627,
+   "center": [
+    50.082415,
+    14.430291
+   ],
+   "wards": [
+    "노베 메스토",
+    "말라 스트라나",
+    "비노흐라디",
+    "스타레 메스토",
+    "카를린"
+   ]
+  },
+  {
+   "key": "budapest",
+   "code": "HU_BUDAPEST",
+   "group": "EXTHU",
+   "src": "intl-europe-east-north/budapest-merchants.json",
+   "out": "budapest-merchants.json",
+   "ko": "부다페스트",
+   "en": "Budapest",
+   "vi": "Budapest",
+   "ja": "ブダペスト",
+   "zh": "布達佩斯",
+   "aliases": [
+    "부다페스트",
+    "budapest",
+    "ブダペスト",
+    "布達佩斯"
+   ],
+   "forms": {
+    "벨바로시": [
+     "belvaros",
+     "belváros"
+    ],
+    "부다 성": [
+     "buda castle",
+     "budai var"
+    ],
+    "에르제베트바로시": [
+     "erzsebetvaros",
+     "erzsébetváros"
+    ],
+    "요제프바로시": [
+     "jozsefvaros",
+     "józsefváros"
+    ],
+    "테레즈바로시": [
+     "terezvaros",
+     "terézváros"
+    ]
+   },
+   "count": 5214,
+   "center": [
+    47.498819,
+    19.060475
+   ],
+   "wards": [
+    "벨바로시",
+    "부다 성",
+    "에르제베트바로시",
+    "요제프바로시",
+    "테레즈바로시"
+   ]
+  },
+  {
+   "key": "warsaw",
+   "code": "PL_WARSAW",
+   "group": "EXTPL",
+   "src": "intl-europe-east-north/warsaw-merchants.json",
+   "out": "warsaw-merchants.json",
+   "ko": "바르샤바",
+   "en": "Warsaw",
+   "vi": "Warsaw",
+   "ja": "ワルシャワ",
+   "zh": "華沙",
+   "aliases": [
+    "바르샤바",
+    "warsaw",
+    "warszawa",
+    "ワルシャワ",
+    "華沙"
+   ],
+   "forms": {
+    "볼라": [
+     "wola"
+    ],
+    "스루드미에시치에": [
+     "srodmiescie",
+     "śródmieście"
+    ],
+    "스타레 미아스토": [
+     "stare miasto",
+     "old town"
+    ],
+    "포비실레": [
+     "powisle",
+     "powiśle"
+    ],
+    "프라가": [
+     "praga"
+    ]
+   },
+   "count": 3776,
+   "center": [
+    52.236281,
+    21.012018
+   ],
+   "wards": [
+    "볼라",
+    "스루드미에시치에",
+    "스타레 미아스토",
+    "포비실레",
+    "프라가"
+   ]
+  },
+  {
+   "key": "stockholm",
+   "code": "SE_STOCKHOLM",
+   "group": "EXTSE",
+   "src": "intl-europe-east-north/stockholm-merchants.json",
+   "out": "stockholm-merchants.json",
+   "ko": "스톡홀름",
+   "en": "Stockholm",
+   "vi": "Stockholm",
+   "ja": "ストックホルム",
+   "zh": "斯德哥爾摩",
+   "aliases": [
+    "스톡홀름",
+    "stockholm",
+    "ストックホルム",
+    "斯德哥爾摩"
+   ],
+   "forms": {
+    "감라 스탄": [
+     "gamla stan",
+     "old town"
+    ],
+    "노르말름": [
+     "norrmalm"
+    ],
+    "바사스탄": [
+     "vasastan"
+    ],
+    "쇠데르말름": [
+     "sodermalm",
+     "södermalm"
+    ],
+    "외스테르말름": [
+     "ostermalm",
+     "östermalm"
+    ]
+   },
+   "count": 3490,
+   "center": [
+    59.331447,
+    18.064916
+   ],
+   "wards": [
+    "감라 스탄",
+    "노르말름",
+    "바사스탄",
+    "쇠데르말름",
+    "외스테르말름"
+   ]
+  },
+  {
+   "key": "copenhagen",
+   "code": "DK_COPENHAGEN",
+   "group": "EXTDK",
+   "src": "intl-europe-east-north/copenhagen-merchants.json",
+   "out": "copenhagen-merchants.json",
+   "ko": "코펜하겐",
+   "en": "Copenhagen",
+   "vi": "Copenhagen",
+   "ja": "コペンハーゲン",
+   "zh": "哥本哈根",
+   "aliases": [
+    "코펜하겐",
+    "copenhagen",
+    "københavn",
+    "kobenhavn",
+    "コペンハーゲン",
+    "哥本哈根"
+   ],
+   "forms": {
+    "네레브로": [
+     "norrebro",
+     "nørrebro"
+    ],
+    "베스테르브로": [
+     "vesterbro"
+    ],
+    "인드레 뷔": [
+     "indre by"
+    ],
+    "크리스티안스하운": [
+     "christianshavn"
+    ],
+    "프레데릭스베르": [
+     "frederiksberg"
+    ]
+   },
+   "count": 3956,
+   "center": [
+    55.67903,
+    12.565328
+   ],
+   "wards": [
+    "네레브로",
+    "베스테르브로",
+    "인드레 뷔",
+    "크리스티안스하운",
+    "프레데릭스베르"
+   ]
+  },
+  {
+   "key": "dublin",
+   "code": "IE_DUBLIN",
+   "group": "EXTIE",
+   "src": "intl-europe-east-north/dublin-merchants.json",
+   "out": "dublin-merchants.json",
+   "ko": "더블린",
+   "en": "Dublin",
+   "vi": "Dublin",
+   "ja": "ダブリン",
+   "zh": "都柏林",
+   "aliases": [
+    "더블린",
+    "dublin",
+    "ダブリン",
+    "都柏林"
+   ],
+   "forms": {
+    "그라프턴·시티센터": [
+     "grafton",
+     "city centre",
+     "city center"
+    ],
+    "도크랜즈": [
+     "docklands"
+    ],
+    "스미스필드": [
+     "smithfield"
+    ],
+    "스티븐스 그린": [
+     "st stephens green"
+    ],
+    "템플 바": [
+     "temple bar"
+    ],
+    "포토벨로": [
+     "portobello"
+    ],
+    "헨리·캐펄 스트리트": [
+     "henry street",
+     "capel street"
+    ]
+   },
+   "count": 2045,
+   "center": [
+    53.343709,
+    -6.263062
+   ],
+   "wards": [
+    "그라프턴·시티센터",
+    "도크랜즈",
+    "스미스필드",
+    "스티븐스 그린",
+    "템플 바",
+    "포토벨로",
+    "헨리·캐펄 스트리트"
+   ]
+  },
+  {
+   "key": "athens",
+   "code": "GR_ATHENS",
+   "group": "EXTGR",
+   "src": "intl-europe-east-north/athens-merchants.json",
+   "out": "athens-merchants.json",
+   "ko": "아테네",
+   "en": "Athens",
+   "vi": "Athens",
+   "ja": "アテネ",
+   "zh": "雅典",
+   "aliases": [
+    "아테네",
+    "athens",
+    "athina",
+    "athína",
+    "アテネ",
+    "雅典"
+   ],
+   "forms": {
+    "가지·케라메이코스": [
+     "gazi",
+     "kerameikos"
+    ],
+    "모나스티라키·프시리": [
+     "monastiraki",
+     "psiri",
+     "psyrri"
+    ],
+    "신타그마·콜로나키": [
+     "syntagma",
+     "kolonaki"
+    ],
+    "엑사르히아": [
+     "exarchia",
+     "exarcheia"
+    ],
+    "플라카": [
+     "plaka"
+    ]
+   },
+   "count": 3624,
+   "center": [
+    37.979272,
+    23.730685
+   ],
+   "wards": [
+    "가지·케라메이코스",
+    "모나스티라키·프시리",
+    "신타그마·콜로나키",
+    "엑사르히아",
+    "플라카"
+   ]
+  },
+  {
+   "key": "istanbul",
+   "code": "TR_ISTANBUL",
+   "group": "EXTTR",
+   "src": "intl-europe-east-north/istanbul-merchants.json",
+   "out": "istanbul-merchants.json",
+   "ko": "이스탄불",
+   "en": "Istanbul",
+   "vi": "Istanbul",
+   "ja": "イスタンブール",
+   "zh": "伊斯坦堡",
+   "aliases": [
+    "이스탄불",
+    "이스탄부르",
+    "istanbul",
+    "i̇stanbul",
+    "イスタンブール",
+    "伊斯坦堡",
+    "伊斯坦布爾"
+   ],
+   "forms": {
+    "갈라타·카라쾨이": [
+     "galata",
+     "karakoy",
+     "karaköy"
+    ],
+    "니샨타쉬": [
+     "nisantasi",
+     "nişantaşı"
+    ],
+    "술탄아흐메트": [
+     "sultanahmet"
+    ],
+    "에미뇌뉴·그랜드바자르": [
+     "eminonu",
+     "eminönü",
+     "grand bazaar"
+    ],
+    "카드쾨이": [
+     "kadikoy",
+     "kadıköy"
+    ],
+    "탁심·베이욜루": [
+     "taksim",
+     "beyoglu",
+     "beyoğlu"
+    ]
+   },
+   "count": 6497,
+   "center": [
+    41.014761,
+    28.987151
+   ],
+   "wards": [
+    "갈라타·카라쾨이",
+    "니샨타쉬",
+    "술탄아흐메트",
+    "에미뇌뉴·그랜드바자르",
+    "카드쾨이",
+    "탁심·베이욜루"
+   ]
+  },
+  {
+   "key": "saopaulo",
+   "code": "BR_SAOPAULO",
+   "group": "EXTBR",
+   "src": "intl-latam/saopaulo-merchants.json",
+   "out": "saopaulo-merchants.json",
+   "ko": "상파울루",
+   "en": "São Paulo",
+   "vi": "São Paulo",
+   "ja": "サンパウロ",
+   "zh": "聖保羅",
+   "aliases": [
+    "상파울루",
+    "상파울로",
+    "saopaulo",
+    "são paulo",
+    "sao paulo",
+    "サンパウロ",
+    "聖保羅"
+   ],
+   "forms": {
+    "아베니다 파울리스타": [
+     "avenida paulista",
+     "paulista"
+    ],
+    "자르딩스": [
+     "jardins"
+    ],
+    "빌라 마달레나": [
+     "vila madalena"
+    ],
+    "피녜이루스": [
+     "pinheiros"
+    ],
+    "센트루": [
+     "centro"
+    ]
+   },
+   "count": 3848,
+   "center": [
+    -23.559466,
+    -46.664681
+   ],
+   "wards": [
+    "아베니다 파울리스타",
+    "자르딩스",
+    "빌라 마달레나",
+    "피녜이루스",
+    "센트루"
+   ]
+  },
+  {
+   "key": "rio",
+   "code": "BR_RIO",
+   "group": "EXTBR",
+   "src": "intl-latam/rio-merchants.json",
+   "out": "rio-merchants.json",
+   "ko": "리우데자네이루",
+   "en": "Rio de Janeiro",
+   "vi": "Rio de Janeiro",
+   "ja": "リオデジャネイロ",
+   "zh": "里約熱內盧",
+   "aliases": [
+    "리우데자네이루",
+    "리우",
+    "rio",
+    "riodejaneiro",
+    "rio de janeiro",
+    "リオデジャネイロ",
+    "里約熱內盧"
+   ],
+   "forms": {
+    "코파카바나": [
+     "copacabana"
+    ],
+    "이파네마": [
+     "ipanema"
+    ],
+    "보타포구": [
+     "botafogo"
+    ],
+    "센트루": [
+     "centro"
+    ]
+   },
+   "count": 2626,
+   "center": [
+    -22.94116,
+    -43.195993
+   ],
+   "wards": [
+    "코파카바나",
+    "이파네마",
+    "보타포구",
+    "센트루"
+   ]
+  },
+  {
+   "key": "buenosaires",
+   "code": "AR_BUENOSAIRES",
+   "group": "EXTAR",
+   "src": "intl-latam/buenosaires-merchants.json",
+   "out": "buenosaires-merchants.json",
+   "ko": "부에노스아이레스",
+   "en": "Buenos Aires",
+   "vi": "Buenos Aires",
+   "ja": "ブエノスアイレス",
+   "zh": "布宜諾斯艾利斯",
+   "aliases": [
+    "부에노스아이레스",
+    "부에노스",
+    "buenosaires",
+    "buenos aires",
+    "ブエノスアイレス",
+    "布宜諾斯艾利斯"
+   ],
+   "forms": {
+    "팔레르모": [
+     "palermo"
+    ],
+    "레콜레타": [
+     "recoleta"
+    ],
+    "미크로센트루": [
+     "microcentro"
+    ],
+    "푸에르토 마데로": [
+     "puerto madero"
+    ]
+   },
+   "count": 7091,
+   "center": [
+    -34.588122,
+    -58.401417
+   ],
+   "wards": [
+    "팔레르모",
+    "레콜레타",
+    "미크로센트루",
+    "푸에르토 마데로"
+   ]
+  },
+  {
+   "key": "santiago",
+   "code": "CL_SANTIAGO",
+   "group": "EXTCL",
+   "src": "intl-latam/santiago-merchants.json",
+   "out": "santiago-merchants.json",
+   "ko": "산티아고",
+   "en": "Santiago",
+   "vi": "Santiago",
+   "ja": "サンティアゴ",
+   "zh": "聖地牙哥",
+   "aliases": [
+    "산티아고",
+    "santiago",
+    "サンティアゴ",
+    "聖地牙哥"
+   ],
+   "forms": {
+    "프로비덴시아": [
+     "providencia"
+    ],
+    "라스 콘데스": [
+     "las condes"
+    ],
+    "센트루": [
+     "centro"
+    ]
+   },
+   "count": 4820,
+   "center": [
+    -33.423946,
+    -70.612991
+   ],
+   "wards": [
+    "프로비덴시아",
+    "라스 콘데스",
+    "센트루"
+   ]
+  },
+  {
+   "key": "bogota",
+   "code": "CO_BOGOTA",
+   "group": "EXTCO",
+   "src": "intl-latam/bogota-merchants.json",
+   "out": "bogota-merchants.json",
+   "ko": "보고타",
+   "en": "Bogotá",
+   "vi": "Bogotá",
+   "ja": "ボゴタ",
+   "zh": "波哥大",
+   "aliases": [
+    "보고타",
+    "보고따",
+    "bogota",
+    "bogotá",
+    "ボゴタ",
+    "波哥大"
+   ],
+   "forms": {
+    "소나 로사": [
+     "zona rosa"
+    ],
+    "차피네로": [
+     "chapinero"
+    ],
+    "우사켄": [
+     "usaquen",
+     "usaquén"
+    ]
+   },
+   "count": 2601,
+   "center": [
+    4.669223,
+    -74.045398
+   ],
+   "wards": [
+    "소나 로사",
+    "차피네로",
+    "우사켄"
+   ]
+  },
+  {
+   "key": "lima",
+   "code": "PE_LIMA",
+   "group": "EXTPE",
+   "src": "intl-latam/lima-merchants.json",
+   "out": "lima-merchants.json",
+   "ko": "리마",
+   "en": "Lima",
+   "vi": "Lima",
+   "ja": "リマ",
+   "zh": "利馬",
+   "aliases": [
+    "리마",
+    "lima",
+    "リマ",
+    "利馬"
+   ],
+   "forms": {
+    "미라플로레스": [
+     "miraflores"
+    ],
+    "바랑코": [
+     "barranco"
+    ],
+    "산 이시드로": [
+     "san isidro"
+    ]
+   },
+   "count": 2723,
+   "center": [
+    -12.121237,
+    -77.030635
+   ],
+   "wards": [
+    "미라플로레스",
+    "바랑코",
+    "산 이시드로"
+   ]
+  },
+  {
+   "key": "medellin",
+   "code": "CO_MEDELLIN",
+   "group": "EXTCO",
+   "src": "intl-latam/medellin-merchants.json",
+   "out": "medellin-merchants.json",
+   "ko": "메데인",
+   "en": "Medellín",
+   "vi": "Medellín",
+   "ja": "メデジン",
+   "zh": "麥德林",
+   "aliases": [
+    "메데인",
+    "메데진",
+    "medellin",
+    "medellín",
+    "メデジン",
+    "麥德林"
+   ],
+   "forms": {
+    "엘 포블라도": [
+     "el poblado"
+    ],
+    "로렐레스": [
+     "laureles"
+    ]
+   },
+   "count": 1730,
+   "center": [
+    6.224757,
+    -75.582433
+   ],
+   "wards": [
+    "엘 포블라도",
+    "로렐레스"
+   ]
+  },
+  {
+   "key": "jakarta",
+   "code": "ID_JAKARTA",
+   "group": "EXTID",
+   "src": "intl-sea-india/jakarta-merchants.json",
+   "out": "jakarta-merchants.json",
+   "ko": "자카르타",
+   "en": "Jakarta",
+   "vi": "Jakarta",
+   "ja": "ジャカルタ",
+   "zh": "雅加達",
+   "aliases": [
+    "자카르타",
+    "jakarta",
+    "ジャカルタ",
+    "雅加達",
+    "코타투아",
+    "kota tua",
+    "수디르만",
+    "sudirman"
+   ],
+   "dongko": {
+    "Kota Tua·Glodok": "코타투아·글로독",
+    "Menteng": "멘텡",
+    "Sudirman·Senayan": "수디르만·스나얀",
+    "Kuningan·Setiabudi": "쿠닝안·스티아부디",
+    "Kemang": "크망",
+    "Kelapa Gading": "켈라파가딩"
+   },
+   "forms": {
+    "Kota Tua·Glodok": [
+     "코타투아",
+     "글로독",
+     "kota tua",
+     "glodok",
+     "차이나타운",
+     "chinatown"
+    ],
+    "Menteng": [
+     "cikini",
+     "치키니"
+    ],
+    "Sudirman·Senayan": [
+     "수디르만",
+     "스나얀",
+     "sudirman",
+     "senayan",
+     "scbd",
+     "타남아방",
+     "tanah abang"
+    ],
+    "Kuningan·Setiabudi": [
+     "쿠닝안",
+     "스티아부디",
+     "kuningan",
+     "setiabudi"
+    ]
+   },
+   "count": 5649,
+   "center": [
+    -6.206423,
+    106.831389
+   ],
+   "wards": [
+    "Kota Tua·Glodok",
+    "Menteng",
+    "Sudirman·Senayan",
+    "Kuningan·Setiabudi",
+    "Kemang",
+    "Kelapa Gading"
+   ]
+  },
+  {
+   "key": "surabaya",
+   "code": "ID_SURABAYA",
+   "group": "EXTID",
+   "src": "intl-sea-india/surabaya-merchants.json",
+   "out": "surabaya-merchants.json",
+   "ko": "수라바야",
+   "en": "Surabaya",
+   "vi": "Surabaya",
+   "ja": "スラバヤ",
+   "zh": "泗水",
+   "aliases": [
+    "수라바야",
+    "surabaya",
+    "スラバヤ",
+    "泗水",
+    "툰중안",
+    "tunjungan"
+   ],
+   "dongko": {
+    "Tunjungan·Genteng": "툰중안·겐텡",
+    "Gubeng·Sukolilo": "구벵·수콜릴로",
+    "Darmo·Wonokromo": "다르모·워노크로모",
+    "Pakuwon·Wiyung": "파쿠원·위융"
+   },
+   "forms": {
+    "Tunjungan·Genteng": [
+     "툰중안",
+     "겐텡",
+     "tunjungan",
+     "genteng"
+    ],
+    "Gubeng·Sukolilo": [
+     "구벵",
+     "수콜릴로",
+     "gubeng",
+     "sukolilo"
+    ],
+    "Darmo·Wonokromo": [
+     "다르모",
+     "워노크로모",
+     "darmo",
+     "wonokromo"
+    ],
+    "Pakuwon·Wiyung": [
+     "파쿠원",
+     "위융",
+     "pakuwon",
+     "wiyung",
+     "ptc"
+    ]
+   },
+   "count": 2221,
+   "center": [
+    -7.276284,
+    112.735023
+   ],
+   "wards": [
+    "Tunjungan·Genteng",
+    "Gubeng·Sukolilo",
+    "Darmo·Wonokromo",
+    "Pakuwon·Wiyung"
+   ]
+  },
+  {
+   "key": "bandung",
+   "code": "ID_BANDUNG",
+   "group": "EXTID",
+   "src": "intl-sea-india/bandung-merchants.json",
+   "out": "bandung-merchants.json",
+   "ko": "반둥",
+   "en": "Bandung",
+   "vi": "Bandung",
+   "ja": "バンドン",
+   "zh": "萬隆",
+   "aliases": [
+    "반둥",
+    "bandung",
+    "バンドン",
+    "萬隆",
+    "브라가",
+    "braga",
+    "다고",
+    "dago"
+   ],
+   "dongko": {
+    "Braga·Asia Afrika": "브라가·아시아아프리카",
+    "Dago": "다고",
+    "Cihampelas·Setiabudi": "치함펠라스·스티아부디",
+    "Buah Batu": "부아바투",
+    "Pasteur·Sukajadi": "파스퇴르·수카자디"
+   },
+   "forms": {
+    "Braga·Asia Afrika": [
+     "브라가",
+     "아시아아프리카",
+     "braga",
+     "asia afrika",
+     "알룬알룬",
+     "alun-alun"
+    ],
+    "Cihampelas·Setiabudi": [
+     "치함펠라스",
+     "스티아부디",
+     "cihampelas",
+     "setiabudi"
+    ],
+    "Pasteur·Sukajadi": [
+     "파스퇴르",
+     "수카자디",
+     "pasteur",
+     "sukajadi"
+    ]
+   },
+   "count": 3513,
+   "center": [
+    -6.904618,
+    107.612063
+   ],
+   "wards": [
+    "Braga·Asia Afrika",
+    "Dago",
+    "Cihampelas·Setiabudi",
+    "Buah Batu",
+    "Pasteur·Sukajadi"
+   ]
+  },
+  {
+   "key": "penang",
+   "code": "MY_PENANG",
+   "group": "EXTMY",
+   "src": "intl-sea-india/penang-merchants.json",
+   "out": "penang-merchants.json",
+   "ko": "페낭",
+   "en": "Penang",
+   "vi": "Penang",
+   "ja": "ペナン",
+   "zh": "檳城",
+   "aliases": [
+    "페낭",
+    "penang",
+    "ペナン",
+    "檳城",
+    "조지타운",
+    "george town",
+    "바투페링기",
+    "batu ferringhi"
+   ],
+   "dongko": {
+    "George Town": "조지타운",
+    "Tanjung Tokong·Gurney": "탄중토콩·거니",
+    "Batu Ferringhi": "바투페링기",
+    "Bayan Lepas·Bayan Baru": "바얀레파스",
+    "Butterworth": "버터워스",
+    "Ayer Itam": "아이르이탐"
+   },
+   "forms": {
+    "George Town": [
+     "georgetown",
+     "콤타",
+     "komtar"
+    ],
+    "Tanjung Tokong·Gurney": [
+     "탄중토콩",
+     "거니",
+     "tanjung tokong",
+     "gurney"
+    ],
+    "Bayan Lepas·Bayan Baru": [
+     "바얀바루",
+     "bayan lepas",
+     "bayan baru",
+     "공항",
+     "airport"
+    ],
+    "Ayer Itam": [
+     "극락사",
+     "kek lok si"
+    ]
+   },
+   "count": 2644,
+   "center": [
+    5.409161,
+    100.320819
+   ],
+   "wards": [
+    "George Town",
+    "Tanjung Tokong·Gurney",
+    "Batu Ferringhi",
+    "Bayan Lepas·Bayan Baru",
+    "Butterworth",
+    "Ayer Itam"
+   ]
+  },
+  {
+   "key": "johor",
+   "code": "MY_JOHOR",
+   "group": "EXTMY",
+   "src": "intl-sea-india/johorbahru-merchants.json",
+   "out": "johorbahru-merchants.json",
+   "ko": "조호르바루",
+   "en": "Johor Bahru",
+   "vi": "Johor Bahru",
+   "ja": "ジョホールバル",
+   "zh": "新山",
+   "aliases": [
+    "조호르바루",
+    "johor bahru",
+    "johorbahru",
+    "ジョホールバル",
+    "新山",
+    "jb",
+    "이스칸다르푸테리",
+    "iskandar puteri",
+    "레고랜드",
+    "legoland"
+   ],
+   "dongko": {
+    "JB City Centre": "JB 시내",
+    "Tebrau": "트브라우",
+    "Skudai": "스쿠다이",
+    "Iskandar Puteri": "이스칸다르푸테리",
+    "Permas Jaya": "페르마스자야",
+    "Kulai": "쿨라이"
+   },
+   "forms": {
+    "JB City Centre": [
+     "jb시내",
+     "jb city",
+     "johor bahru city",
+     "시티스퀘어",
+     "city square"
+    ],
+    "Iskandar Puteri": [
+     "누사자야",
+     "nusajaya"
+    ]
+   },
+   "count": 1129,
+   "center": [
+    1.499826,
+    103.736351
+   ],
+   "wards": [
+    "JB City Centre",
+    "Tebrau",
+    "Skudai",
+    "Iskandar Puteri",
+    "Permas Jaya",
+    "Kulai"
+   ]
+  },
+  {
+   "key": "kotakinabalu",
+   "code": "MY_KOTAKINABALU",
+   "group": "EXTMY",
+   "src": "intl-sea-india/kotakinabalu-merchants.json",
+   "out": "kotakinabalu-merchants.json",
+   "ko": "코타키나발루",
+   "en": "Kota Kinabalu",
+   "vi": "Kota Kinabalu",
+   "ja": "コタキナバル",
+   "zh": "亞庇",
+   "aliases": [
+    "코타키나발루",
+    "kota kinabalu",
+    "コタキナバル",
+    "亞庇",
+    "kk",
+    "가야스트리트",
+    "gaya street",
+    "탄중아루",
+    "tanjung aru"
+   ],
+   "dongko": {
+    "KK City Centre": "KK 시내",
+    "Likas·Damai": "리카스·다마이",
+    "Penampang": "페남팡",
+    "Inanam": "이나남",
+    "Tanjung Aru": "탄중아루",
+    "Menggatal": "멩가탈"
+   },
+   "forms": {
+    "KK City Centre": [
+     "kk시내",
+     "kota kinabalu city",
+     "가야스트리트",
+     "gaya street"
+    ],
+    "Likas·Damai": [
+     "리카스",
+     "다마이",
+     "likas",
+     "damai"
+    ]
+   },
+   "count": 943,
+   "center": [
+    5.980082,
+    116.082411
+   ],
+   "wards": [
+    "KK City Centre",
+    "Likas·Damai",
+    "Penampang",
+    "Inanam",
+    "Tanjung Aru",
+    "Menggatal"
+   ]
+  },
+  {
+   "key": "mumbai",
+   "code": "IN_MUMBAI",
+   "group": "EXTIN",
+   "src": "intl-sea-india/mumbai-merchants.json",
+   "out": "mumbai-merchants.json",
+   "ko": "뭄바이",
+   "en": "Mumbai",
+   "vi": "Mumbai",
+   "ja": "ムンバイ",
+   "zh": "孟買",
+   "aliases": [
+    "뭄바이",
+    "mumbai",
+    "bombay",
+    "봄베이",
+    "ムンバイ",
+    "孟買",
+    "콜라바",
+    "colaba",
+    "반드라",
+    "bandra",
+    "인도문",
+    "gateway of india"
+   ],
+   "dongko": {
+    "Colaba·Fort": "콜라바·포트",
+    "Bandra": "반드라",
+    "Andheri West": "안드헤리",
+    "Juhu·Vile Parle": "주후·빌레팔레",
+    "Powai·Vikhroli": "포와이",
+    "Dadar·Prabhadevi": "다다르·프라바데비",
+    "Lower Parel·Worli": "로어파렐·월리"
+   },
+   "forms": {
+    "Colaba·Fort": [
+     "콜라바",
+     "포트",
+     "colaba",
+     "fort",
+     "인도문",
+     "gateway of india"
+    ],
+    "Bandra": [
+     "linking road"
+    ],
+    "Andheri West": [
+     "andheri"
+    ],
+    "Juhu·Vile Parle": [
+     "주후",
+     "빌레팔레",
+     "juhu",
+     "vile parle"
+    ],
+    "Powai·Vikhroli": [
+     "비크롤리",
+     "powai",
+     "vikhroli"
+    ],
+    "Dadar·Prabhadevi": [
+     "다다르",
+     "프라바데비",
+     "dadar",
+     "prabhadevi"
+    ],
+    "Lower Parel·Worli": [
+     "로어파렐",
+     "월리",
+     "lower parel",
+     "worli"
+    ]
+   },
+   "count": 3505,
+   "center": [
+    19.060614,
+    72.844218
+   ],
+   "wards": [
+    "Colaba·Fort",
+    "Bandra",
+    "Andheri West",
+    "Juhu·Vile Parle",
+    "Powai·Vikhroli",
+    "Dadar·Prabhadevi",
+    "Lower Parel·Worli"
+   ]
+  },
+  {
+   "key": "delhi",
+   "code": "IN_DELHI",
+   "group": "EXTIN",
+   "src": "intl-sea-india/delhi-merchants.json",
+   "out": "delhi-merchants.json",
+   "ko": "델리",
+   "en": "Delhi",
+   "vi": "Delhi",
+   "ja": "デリー",
+   "zh": "德里",
+   "aliases": [
+    "델리",
+    "delhi",
+    "new delhi",
+    "뉴델리",
+    "デリー",
+    "德里",
+    "컨노트플레이스",
+    "connaught place"
+   ],
+   "dongko": {
+    "Connaught Place": "컨노트 플레이스",
+    "Chandni Chowk": "찬드니 초크",
+    "Karol Bagh": "카롤 바그",
+    "Hauz Khas·Green Park": "하우즈 카스",
+    "Lajpat Nagar": "라즈팟 나가르",
+    "Saket·Malviya Nagar": "사케트",
+    "Rajouri Garden": "라조리 가든"
+   },
+   "forms": {
+    "Connaught Place": [
+     "컨노트플레이스"
+    ],
+    "Chandni Chowk": [
+     "찬드니초크",
+     "레드포트",
+     "red fort"
+    ],
+    "Karol Bagh": [
+     "카롤바그"
+    ],
+    "Hauz Khas·Green Park": [
+     "하우즈카스",
+     "그린파크",
+     "hauz khas",
+     "green park"
+    ],
+    "Lajpat Nagar": [
+     "라즈팟나가르"
+    ],
+    "Saket·Malviya Nagar": [
+     "말비야나가르",
+     "saket",
+     "malviya nagar"
+    ],
+    "Rajouri Garden": [
+     "라조리가든"
+    ]
+   },
+   "count": 3917,
+   "center": [
+    28.592799,
+    77.216227
+   ],
+   "wards": [
+    "Connaught Place",
+    "Chandni Chowk",
+    "Karol Bagh",
+    "Hauz Khas·Green Park",
+    "Lajpat Nagar",
+    "Saket·Malviya Nagar",
+    "Rajouri Garden"
+   ]
+  },
+  {
+   "key": "bengaluru",
+   "code": "IN_BENGALURU",
+   "group": "EXTIN",
+   "src": "intl-sea-india/bengaluru-merchants.json",
+   "out": "bengaluru-merchants.json",
+   "ko": "벵갈루루",
+   "en": "Bengaluru",
+   "vi": "Bengaluru",
+   "ja": "ベンガルール",
+   "zh": "班加羅爾",
+   "aliases": [
+    "벵갈루루",
+    "벵가루루",
+    "bengaluru",
+    "bangalore",
+    "バンガロール",
+    "バンガルール",
+    "班加羅爾",
+    "인디라나가르",
+    "indiranagar"
+   ],
+   "dongko": {
+    "MG Road·Brigade": "MG로드",
+    "Indiranagar": "인디라나가르",
+    "Koramangala": "코라망갈라",
+    "Jayanagar·JP Nagar": "자야나가르",
+    "Whitefield": "화이트필드",
+    "HSR Layout": "HSR 레이아웃",
+    "Malleshwaram": "말레스와람"
+   },
+   "forms": {
+    "MG Road·Brigade": [
+     "브리게이드",
+     "mg road",
+     "brigade road"
+    ],
+    "Indiranagar": [
+     "100 feet road"
+    ],
+    "Jayanagar·JP Nagar": [
+     "제이피나가르",
+     "jayanagar",
+     "jp nagar"
+    ],
+    "HSR Layout": [
+     "hsr"
+    ]
+   },
+   "count": 7492,
+   "center": [
+    12.95734,
+    77.622966
+   ],
+   "wards": [
+    "MG Road·Brigade",
+    "Indiranagar",
+    "Koramangala",
+    "Jayanagar·JP Nagar",
+    "Whitefield",
+    "HSR Layout",
+    "Malleshwaram"
+   ]
+  },
+  {
+   "key": "hyderabad",
+   "code": "IN_HYDERABAD",
+   "group": "EXTIN",
+   "src": "intl-sea-india/hyderabad-merchants.json",
+   "out": "hyderabad-merchants.json",
+   "ko": "하이데라바드",
+   "en": "Hyderabad",
+   "vi": "Hyderabad",
+   "ja": "ハイデラバード",
+   "zh": "海德拉巴",
+   "aliases": [
+    "하이데라바드",
+    "hyderabad",
+    "ハイデラバード",
+    "海德拉巴",
+    "하이테크시티",
+    "hitec city",
+    "차르미나르",
+    "charminar"
+   ],
+   "dongko": {
+    "Banjara Hills": "반자라힐스",
+    "Jubilee Hills": "주빌리힐스",
+    "HITEC City·Madhapur": "하이테크시티",
+    "Gachibowli": "가치보울리",
+    "Charminar·Laad Bazaar": "차르미나르",
+    "Secunderabad": "세컨더라바드",
+    "Ameerpet·SR Nagar": "아미르펫"
+   },
+   "forms": {
+    "HITEC City·Madhapur": [
+     "마드하푸르",
+     "hitec city",
+     "madhapur"
+    ],
+    "Charminar·Laad Bazaar": [
+     "라드바자르",
+     "charminar",
+     "laad bazaar"
+    ],
+    "Ameerpet·SR Nagar": [
+     "에스알나가르",
+     "ameerpet",
+     "sr nagar"
+    ]
+   },
+   "count": 2058,
+   "center": [
+    17.431658,
+    78.422986
+   ],
+   "wards": [
+    "Banjara Hills",
+    "Jubilee Hills",
+    "HITEC City·Madhapur",
+    "Gachibowli",
+    "Charminar·Laad Bazaar",
+    "Secunderabad",
+    "Ameerpet·SR Nagar"
+   ]
+  },
+  {
+   "key": "manila",
+   "code": "PH_MANILA",
+   "group": "EXTPH",
+   "src": "intl-sea-india/manila-merchants.json",
+   "out": "manila-merchants.json",
+   "ko": "마닐라",
+   "en": "Manila",
+   "vi": "Manila",
+   "ja": "マニラ",
+   "zh": "馬尼拉",
+   "aliases": [
+    "마닐라",
+    "manila",
+    "マニラ",
+    "馬尼拉",
+    "마카티",
+    "makati",
+    "bgc",
+    "타기그",
+    "taguig"
+   ],
+   "dongko": {
+    "Makati CBD": "마카티",
+    "Ermita·Malate": "에르미타·말라테",
+    "Binondo·Quiapo": "비논도·키아포",
+    "Ortigas": "오르티가스",
+    "Quezon City·Cubao": "쿠바오"
+   },
+   "forms": {
+    "Makati CBD": [
+     "makati",
+     "아얄라",
+     "ayala"
+    ],
+    "BGC": [
+     "타기그",
+     "taguig",
+     "보니파시오글로벌시티"
+    ],
+    "Ermita·Malate": [
+     "에르미타",
+     "말라테",
+     "ermita",
+     "malate"
+    ],
+    "Binondo·Quiapo": [
+     "비논도",
+     "키아포",
+     "binondo",
+     "quiapo",
+     "차이나타운",
+     "chinatown"
+    ],
+    "Ortigas": [
+     "파식",
+     "pasig"
+    ],
+    "Quezon City·Cubao": [
+     "퀘존시티",
+     "cubao",
+     "quezon city"
+    ]
+   },
+   "count": 10455,
+   "center": [
+    14.589248,
+    121.024502
+   ],
+   "wards": [
+    "Makati CBD",
+    "BGC",
+    "Ermita·Malate",
+    "Binondo·Quiapo",
+    "Ortigas",
+    "Quezon City·Cubao"
+   ]
+  }
+ ]
+}
