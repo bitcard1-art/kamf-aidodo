@@ -34,6 +34,7 @@
     });
   }
   function nf(n) { return String(n == null ? 0 : n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function subName(n) { return n || LT('미분류', 'uncategorized', 'chưa phân loại', '未分類', '未分類'); }
   function pct(n, d) { return d ? (Math.round(n / d * 1000) / 10).toFixed(1) + '%' : '—'; }
   function one(n) { return String(Math.round(n * 10) / 10); }
   function q(n) { return nf(Math.round(n)); }
@@ -452,7 +453,7 @@
 
     var subMax = c.sub.length ? c.sub[0].n : 1;
     var bars = c.sub.slice(0, 5).map(function (s) {
-      return '<div class="oa-bar-row"><span>' + esc(s.name) + '</span>' +
+      return '<div class="oa-bar-row"><span>' + esc(subName(s.name)) + '</span>' +
         '<i style="width:' + Math.max(3, Math.round(s.n / subMax * 100)) + '%"></i><b>' + nf(s.n) + '</b></div>';
     }).join('');
 
@@ -571,7 +572,9 @@
     });
     out.push('<li><b>' + esc(LT('세부 업종 1위', 'Top sub-category', 'Ngành nhỏ số 1', '小分類1位', '細類第一')) + '</b><span>' +
       topSub.map(function (x) {
-        return esc(x.c.meta.short) + ' ' + (x.s ? esc(x.s.name) + ' ' + pct(x.s.n, x.c.cat) : '—');
+        if (!x.s) return esc(x.c.meta.short) + ' —';
+        return esc(x.c.meta.short) + ' ' + esc(subName(x.s.name)) +
+          (x.s.name ? ' ' + pct(x.s.n, x.c.cat) : ' ' + nf(x.s.n) + esc(LT('곳', '', ' quán', '店', ' 家')));
       }).join(' · ') + '</span></li>');
 
     var aiTop = cols.slice().sort(function (a, b) { return (b.ai / (b.total || 1)) - (a.ai / (a.total || 1)); })[0];
