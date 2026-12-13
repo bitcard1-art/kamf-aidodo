@@ -1164,3 +1164,12 @@
 /* 지도 안내 바 — 안내문은 한 줄 전체, 버튼은 그 아래 한 줄 (2026-12-13 24차) */
 .df-map-bar p{flex:1 1 100%;}
 .df-map-bar .df-scanbtn{flex:1 1 0;}
+
+/* 「내 주변」— 빠른 칩 줄의 첫 버튼 (검색창은 입력 폭을 지키고) 2026-12-13 24차 */
+.df-nearchip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--teal);background:#F2FBF7;font-family:inherit;font-size:12.4px;font-weight:790;color:var(--teal-ink);cursor:pointer;white-space:nowrap;flex:none;transition:.16s;}
+.df-nearchip svg{width:13px;height:13px;color:var(--teal-3);}
+.df-nearchip:hover{background:var(--mint);}
+.df-nearchip.is-on{background:var(--teal);border-color:var(--teal);color:#fff;}
+.df-nearchip.is-on svg{color:#fff;}
+.df-nearchip.is-busy{opacity:.6;cursor:progress;}
+@media (max-width:600px){.df-nearchip{height:32px;font-size:11.8px;padding:0 10px;}}
