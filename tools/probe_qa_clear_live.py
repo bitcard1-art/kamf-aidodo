@@ -1,0 +1,25 @@
+import os
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b = p.chromium.launch(headless=True)
+    pg = b.new_page(viewport={'width': 1440, 'height': 900})
+    errs = []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('console', lambda m: errs.append('console:' + m.text) if m.type == 'error' else None)
+    pg.goto('https://kamf.aidodo.kr/', wait_until='domcontentloaded')
+    pg.wait_for_function("()=>window.KAMF_IKSAN&&KAMF_IKSAN.ready()", timeout=90000)
+    pg.wait_for_timeout(1500)
+    pg.click('[data-dchip="음식"]')
+    pg.wait_for_timeout(2500)
+    print('음식chip', pg.evaluate("()=>[KAMF_IKSAN.stats(), (document.getElementById('ikCount')||{}).textContent]"))
+    pg.click('[data-dchip="음식"]')
+    pg.wait_for_timeout(1200)
+    pg.fill('#dirSearch', '강남구 카페'); pg.press('#dirSearch', 'Enter')
+    pg.wait_for_function("()=>KAMF_IKSAN.region()==='11680'", timeout=90000)
+    pg.wait_for_timeout(4000)
+    print('filtered', pg.evaluate("()=>[KAMF_IKSAN.stats(), document.getElementById('dfMap').classList.contains('ik-filtering')]"))
+    pg.fill('#dirSearch', ''); pg.press('#dirSearch', 'Enter')
+    pg.wait_for_timeout(2500)
+    print('cleared', pg.evaluate("()=>[KAMF_IKSAN.stats(), document.getElementById('dfMap').classList.contains('ik-filtering'), (document.getElementById('ikCount')||{}).textContent]"))
+    print('errors', errs)
+    b.close()
