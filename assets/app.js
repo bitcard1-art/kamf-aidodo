@@ -79,11 +79,11 @@
       (id) => `<b>已受理。</b>${id ? `受理編號 ${id}。` : ''}確認信會寄到您填寫的電子郵件。負責人確認店家資訊後會回覆您。`
     ],
     formNet: [
-      '접수 요청을 보냈습니다. 입력하신 이메일로 확인 메일이 오면 접수된 것입니다. 메일이 오지 않으면 cs@krsys.net 로 알려 주세요.',
-      'Your request has been sent. If a confirmation email reaches you, it is registered. If not, please tell us at cs@krsys.net.',
-      'Yêu cầu đã được gửi. Nếu bạn nhận được email xác nhận là đã tiếp nhận. Nếu không, xin báo cs@krsys.net.',
-      '受付リクエストを送信しました。ご入力のメールアドレスに確認メールが届けば受理されています。届かない場合は cs@krsys.net までお知らせください。',
-      '已送出受理請求。若您填寫的信箱收到確認信，即代表已受理。若未收到，請來信 cs@krsys.net。'
+      '접수 요청을 보냈습니다. 입력하신 이메일로 확인 메일이 오면 접수된 것입니다. 메일이 오지 않으면 ydlee@krsys.net 로 알려 주세요.',
+      'Your request has been sent. If a confirmation email reaches you, it is registered. If not, please tell us at ydlee@krsys.net.',
+      'Yêu cầu đã được gửi. Nếu bạn nhận được email xác nhận là đã tiếp nhận. Nếu không, xin báo ydlee@krsys.net.',
+      '受付リクエストを送信しました。ご入力のメールアドレスに確認メールが届けば受理されています。届かない場合は ydlee@krsys.net までお知らせください。',
+      '已送出受理請求。若您填寫的信箱收到確認信，即代表已受理。若未收到，請來信 ydlee@krsys.net。'
     ],
     formBad: [
       '입력하지 않았거나 형식이 맞지 않는 항목이 있습니다. 표시된 곳을 확인해 주세요.',
@@ -1610,18 +1610,18 @@
         status.innerHTML = `<b>${L5('확인해 주세요', 'Please check', 'Vui lòng kiểm tra', 'ご確認ください', '請確認')}</b>${T(S.formBad)}`;
       } else {
         status.className = 'form-status err on';
-        status.innerHTML = `<b>${L5('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận', '受け付けられませんでした', '未能受理')}</b>${T(S.formNet)} <a href="mailto:cs@krsys.net?subject=KAMF%20store%20AI%20pilot">cs@krsys.net</a>`;
+        status.innerHTML = `<b>${L5('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận', '受け付けられませんでした', '未能受理')}</b>${T(S.formNet)} <a href="mailto:ydlee@krsys.net?subject=KAMF%20store%20AI%20pilot">ydlee@krsys.net</a>`;
       }
     } catch (err) {
       if (err && err.name === 'AbortError') {
         /* 시간 초과: 접수되었는지 알 수 없으므로 다시 보내지 않는다. */
         status.className = 'form-status err on';
-        status.innerHTML = `<b>${L5('확인이 필요합니다', 'Please check', 'Cần kiểm tra', '確認が必要です', '需要確認')}</b>${T(S.formNet)} <a href="mailto:cs@krsys.net?subject=KAMF%20store%20AI%20pilot">cs@krsys.net</a>`;
+        status.innerHTML = `<b>${L5('확인이 필요합니다', 'Please check', 'Cần kiểm tra', '確認が必要です', '需要確認')}</b>${T(S.formNet)} <a href="mailto:ydlee@krsys.net?subject=KAMF%20store%20AI%20pilot">ydlee@krsys.net</a>`;
       } else {
         /* CORS·네트워크로 응답을 읽을 수 없을 때: 실제 접수되는 form POST로 한 번 더 보낸다. */
         const sent = await postViaHiddenForm(payload);
         status.className = 'form-status ok on';
-        status.innerHTML = `<b>${L5('접수 요청 완료', 'Request sent', 'Đã gửi yêu cầu', '受付リクエスト完了', '已送出受理請求')}</b>${T(S.formNet)} <a href="mailto:cs@krsys.net?subject=KAMF%20store%20AI%20pilot">cs@krsys.net</a>`;
+        status.innerHTML = `<b>${L5('접수 요청 완료', 'Request sent', 'Đã gửi yêu cầu', '受付リクエスト完了', '已送出受理請求')}</b>${T(S.formNet)} <a href="mailto:ydlee@krsys.net?subject=KAMF%20store%20AI%20pilot">ydlee@krsys.net</a>`;
         if (sent) $('#rfqForm').reset();
       }
     } finally {
@@ -2976,11 +2976,12 @@
             '<span>' + L5('전국 시·군·구 256개 전수 탑재', 'All 256 districts nationwide', 'Toàn bộ 256 quận/huyện toàn quốc', '全国256市区郡を全件搭載', '全國 256 個市郡區全數上圖') + '</span>' +
           '</p>' +
           '<h1 class="pl-h1">' + L5('사람과 AI가 함께 찾고, 가게 AI 비서가 직접 응대하는 동네 지도', 'A neighbourhood map people and AI find together, with each shop’s own AI assistant answering', 'Bản đồ khu phố mà người và AI cùng tìm, trợ lý AI của quán trực tiếp trả lời', '人とAIがいっしょに探し、店のAIアシスタントが直接応対する街の地図', '人與 AI 一起尋找、由店家 AI 助理直接應答的街區地圖') + '</h1>' +
-          '<p class="pl-tag">' + L5('전국 275만 매장의 구글·네이버·카카오 평점 비교부터 상황별 찾기까지 한눈에 보고, 사장님은 내 가게 AI 비서가 손님과 AI의 문의·예약을 대신 응대합니다.', 'Compare Google, Naver and Kakao ratings across 2.75 million stores nationwide, find the right place for every situation at a glance, and let the shop’s AI assistant answer enquiries and bookings from guests and their AIs on the owner’s behalf.', 'So sánh điểm Google · Naver · Kakao của 2,75 triệu cửa hàng toàn quốc và tìm theo hoàn cảnh trong một màn hình; chủ quán để trợ lý AI của quán trả lời câu hỏi và đặt chỗ thay mình, từ khách và từ AI.', '全国275万店のGoogle・NAVER・カカオの評価比較から状況別検索まで一目で確認でき、オーナーはお店のAIアシスタントに、お客様とAIからの問い合わせ・予約の応対を任せられます。', '一眼比較全國 275 萬家店的 Google、Naver、Kakao 評分並依情境搜尋，老闆則由店家的 AI 助理代為回應顧客與 AI 的詢問與訂位。') + '</p>' +
+          '<p class="pl-tag">' + L5('전국 275만 매장을 지역·업종·동으로 찾고, 카드를 열면 구글·네이버·카카오 평점을 실시간으로 조회합니다. 사장님은 내 가게 AI 비서로 손님·AI의 문의와 예약 응대를 연결해 가며, 예약·결제 연동은 준비 중입니다.', 'Find any of 2.75 million stores by area, category or neighbourhood, and open a card to look up Google, Naver and Kakao ratings live. Owners connect their store’s AI assistant to answer enquiries and bookings from guests and their AIs; booking and payment links are in preparation.', 'Tìm 2,75 triệu cửa hàng theo khu vực, ngành, phường và mở thẻ để tra điểm Google · Naver · Kakao trực tiếp. Chủ quán kết nối trợ lý AI của quán để trả lời câu hỏi, đặt chỗ; liên kết đặt chỗ và thanh toán đang chuẩn bị.', '全国275万店を地域・業種・地域で探し、カードを開くとGoogle・NAVER・カカオの評価をリアルタイムで照会します。オーナーは店のAIアシスタントでお客様・AIからの問い合わせと予約応対をつないでいき、予約・決済連携は準備中です。', '依地區、業別、行政區尋找全國 275 萬家店，打開卡片即時查詢 Google、Naver、Kakao 評分。老闆以店家的 AI 助理串接顧客與 AI 的詢問、訂位；訂位與付款串接準備中。') + '</p>' +
         '</div>' +
       '</section>' +
 
       '<section class="df-main" id="dfFind">' +
+        '<p class="df-mode"><b>' + L5('① 손님 — 매장 찾기', '① Guest — find a store', '① Khách — tìm quán', '① お客様 — 店舗を探す', '① 顧客 — 找店家') + '</b><span>' + L5('지역·업종·상호로 찾고 지도·평점을 봅니다. 사장님 신청은 아래 ②에서 합니다.', 'Search by area, category or name, with map and ratings. Owner sign-up is ② below.', 'Tìm theo khu vực, ngành, tên; xem bản đồ và điểm. Đăng ký chủ quán ở ② bên dưới.', '地域・業種・店名で探し、地図・評価を見ます。オーナー申請は下の②です。', '依地區、業別、店名尋找並看地圖與評分。老闆申請在下方 ②。') + '</span></p>' +
         '<div class="df-searchwrap">' +
           '<div class="df-searchbig">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
@@ -2992,6 +2993,24 @@
               return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>';
             }).join('') +
           '</div>' +
+          '<p class="df-searchhint" id="dfSearchHint">' +
+            L5('전국 256개 시·군·구 2,753,778곳 + 베트남 나트랑 1,003곳을 검색합니다. 기본 지역은 익산시입니다 — “강남구 카페”처럼 지역명을 함께 넣으면 그 지역으로 바로 이동합니다. 요약·목록·지도가 같은 조건으로 함께 걸립니다.',
+               'Searching 2,753,778 stores in all 256 Korean districts plus 1,003 in Nha Trang, Vietnam. The map opens on Iksan — add an area to the search such as “Gangnam cafe” (in Korean, 강남구 카페) and it moves there. The summary, list and map always use the same condition.',
+               'Tìm trong 2.753.778 cửa hàng ở 256 quận/huyện Hàn Quốc và 1.003 quán ở Nha Trang, Việt Nam. Bản đồ mở ở Iksan — nhập kèm khu vực như “강남구 카페” để chuyển tới đó. Phần tóm tắt, danh sách và bản đồ luôn dùng cùng điều kiện.',
+               '全国256市区郡 2,753,778店＋ベトナム・ニャチャン1,003店を検索します。初期表示は益山市です — 「강남구 카페」のように地域名を一緒に入れるとその地域へ移動します。要約・一覧・地図は同じ条件で動きます。',
+               '搜尋全國 256 個市郡區 2,753,778 家與越南芽莊 1,003 家。預設地區為益山市 — 像「강남구 카페」一樣加上地區名就會移到該地。摘要、清單與地圖永遠使用同一條件。') +
+          '</p>' +
+          '<div class="df-examples" role="group" aria-label="' + L5('예시 검색', 'Example searches', 'Tìm ví dụ', '検索例', '搜尋範例') + '">' +
+            '<span class="df-ex-k">' + L5('바로 검색', 'Try', 'Thử', 'すぐ検索', '直接搜尋') + '</span>' +
+            ['강남구 카페', '나트랑 스파', '익산 서울식당'].map(function (q) {
+              return '<button type="button" class="df-ex" data-dexample="' + q + '">' + q + '</button>';
+            }).join('') +
+          '</div>' +
+          '<p class="df-searchhint df-searchready">' + L5('지금 되는 것: 검색 · 지도 · 업종/동 필터 · 3사 평점 조회   |   준비 중: 예약·결제 연동, 사장님 AI 자동 응대',
+            'Working now: search · map · category/neighbourhood filters · 3-source ratings   |   In preparation: booking and payment links, automatic owner AI replies',
+            'Đang chạy: tìm kiếm · bản đồ · lọc ngành/phường · điểm 3 nguồn   |   Đang chuẩn bị: liên kết đặt chỗ, thanh toán, AI chủ quán tự trả lời',
+            '現在できること: 検索・地図・業種/行政区フィルター・3サイト評価の照会   |   準備中: 予約・決済連携、オーナーAIの自動応答',
+            '目前可用：搜尋 · 地圖 · 業別/行政區篩選 · 三來源評分查詢   |   準備中：訂位與付款串接、老闆 AI 自動回覆') + '</p>' +
           '<div class="ik-tools" id="ikTools"></div>' +
           '<div class="df-ainote" id="dfAiNote" hidden></div>' +
           '<div class="df-situ ik-situ-above-map" role="group" aria-label="' + L5('누구랑, 어떤 분위기?', 'Who with, what mood?', 'Đi cùng ai, không khí nào?', '誰と、どんな雰囲気？', '和誰、什麼氣氛？') + '">' +
@@ -3012,9 +3031,9 @@
         '<div class="df-split">' +
           '<div class="df-map-wrap" id="dfMapWrap">' +
             '<div class="df-map-bar">' +
-              '<p id="dfScanHint">' + L5('지도를 옮기면 이 영역을 스캔할 수 있습니다', 'Move the map to scan that area', 'Di chuyển bản đồ để quét vùng đó', '地図を動かすとその範囲をスキャンできます', '移動地圖即可掃描該範圍') + '</p>' +
+              '<p id="dfScanHint">' + L5('「AI 스캔」을 누르면 지금 보이는 영역의 매장을 업종·동별로 집계합니다', 'Press “AI scan” to count the stores in the area you see now, by category and neighbourhood', 'Nhấn “AI quét” để đếm quán trong vùng đang thấy, theo ngành và phường', '「AIスキャン」を押すと、いま見えている範囲の店舗を業種・地域別に集計します', '按「AI 掃描」會統計目前可見範圍內的店家（依業別、區域）') + '</p>' +
               '<button type="button" class="df-scanbtn df-fitall" data-dfitall>' + PL_ICON.pin + L5('실증 매장 위치로', 'Jump to the pilot store', 'Tới quán thí điểm', '実証店へ移動', '前往實證店家') + '</button>' +
-              '<button type="button" class="df-scanbtn" data-dscan aria-disabled="true">' + PL_ICON.ai + L5('이 지도 안에서 AI 스캔', 'AI scan in this map', 'AI quét trong bản đồ này', 'この地図内をAIスキャン', '在此地圖內 AI 掃描') + '</button>' +
+              '<button type="button" class="df-scanbtn is-ready" data-dscan title="' + L5('지금 화면에 보이는 지도 영역의 매장을 업종·동별로 집계합니다. 지도를 옮기면 그 영역을 다시 집계합니다.', 'Counts the stores in the map area you see now, by category and neighbourhood. Move the map to count another area.', 'Đếm quán trong vùng bản đồ đang thấy, theo ngành và phường. Di chuyển bản đồ để đếm vùng khác.', 'いま画面に見えている地図範囲の店舗を業種・地域別に集計します。地図を動かすとその範囲を集計し直します。', '統計目前畫面可見地圖範圍內的店家（依業別、區域）。移動地圖後會重新統計該範圍。') + '">' + PL_ICON.ai + L5('이 지도 안에서 AI 스캔', 'AI scan in this map', 'AI quét trong bản đồ này', 'この地図内をAIスキャン', '在此地圖內 AI 掃描') + '</button>' +
             '</div>' +
             '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('실증 매장 지도', 'Pilot store map', 'Bản đồ quán thí điểm', '実証店舗の地図', '實證店家地圖') + '"></div>' +
             '<div class="df-map-fallback" id="dfMapFallback" hidden>' +
@@ -3034,7 +3053,7 @@
             '<p class="ik-note" id="ikNote" hidden></p>' +
             '<button type="button" class="ik-more" id="ikMore" hidden>' + L5('20곳 더 보기', 'Show 20 more', 'Xem thêm 20', 'さらに20店を見る', '再看 20 家') + '</button>' +
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
-            '<p class="df-note">' + L5('실증 매장 카드는 검색어와 실제로 맞을 때만 나옵니다. 지도와 목록의 나머지 소상공인 매장은 상가정보 수집과 사장님 확인 뒤에 들어옵니다.', 'The map and cards show the two confirmed pilot stores. Other small businesses join after collection and owner confirmation.', 'Bản đồ và thẻ hiển thị 2 quán thí điểm đã xác nhận. Các quán khác sẽ vào sau khi thu thập và chủ quán xác nhận.', '地図とカードに出るのは確認済みの実証1号店2店です。その他は収集とオーナー確認のあとに加わります。', '地圖與卡片僅顯示已確認的 2 家實證 1 號店。其他小微商家會在收集與老闆確認後加入。') + '</p>' +
+            '<p class="df-note">' + L5('지도와 목록의 공공데이터 매장은 상가(상권)정보 원본 그대로입니다. 메뉴·영업시간·예약은 사장님 연동 전이라 “미등록”으로 표시하고, 확인되지 않은 값을 AI가 지어내지 않습니다. 실증 1호 서울식당 카드는 검색어와 실제로 맞을 때만 나옵니다.', 'Public-dataset stores on the map and in the list are shown as the shop register has them. Menu, hours and booking stay “not registered” until the owner links the store, and the AI never invents an unconfirmed value. The pilot store card (Seoul Sikdang) appears only when the search really matches it.', 'Quán từ dữ liệu công khai trên bản đồ và danh sách giữ nguyên như dữ liệu gốc. Thực đơn, giờ và đặt chỗ là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận. Thẻ quán thí điểm (Seoul Sikdang) chỉ hiện khi tìm đúng.', '地図と一覧の公共データ店舗は商街情報の原本どおりです。メニュー・営業時間・予約はオーナー連携前のため「未登録」と表示し、確認できない値をAIが作ることはありません。実証1号店（ソウル食堂）のカードは検索が実際に一致したときだけ出ます。', '地圖與清單中的公共資料店家為商街資訊原樣。菜單、營業時間、訂位在老闆連結前標示為「未登錄」，AI 不會編造未確認的值。實證 1 號店家（서울식당）卡片只在搜尋實際符合時出現。') + '</p>' +
           '</aside>' +
         '</div>' +
         '<div class="df-scan-note" id="dfScanNote" hidden></div>' +
@@ -3073,7 +3092,7 @@
 
       '<section class="df-owner">' +
         '<div>' +
-          '<p class="df-owner-k">' + L5('사장님이신가요?', 'Are you the owner?', 'Bạn là chủ quán?', 'オーナーの方ですか？', '您是老闆嗎？') + '</p>' +
+          '<p class="df-owner-k">' + L5('② 사장님 — 내 매장 AI 연결', '② Owner — link my store to AI', '② Chủ quán — liên kết quán với AI', '② オーナー — 自店のAI連携', '② 老闆 — 串接我的店家 AI') + '</p>' +
           '<h2 class="df-owner-h">' + L5('AI로 검색되지 않으면, 없는 가게와 같습니다', 'If AI cannot find you, it is the same as not being there', 'Nếu AI không tìm thấy, cũng như quán không tồn tại', 'AIで検索されなければ、ない店と同じです', 'AI 搜尋不到，就等於沒有這家店') + '</h2>' +
           '<p>' + L5('고객도 옆집 경쟁 매장도 이미 AI로 묻고 찾고 있습니다. 사장님만 AI 밖에 서 있으면 손님 선택지에서도 뒤처집니다. 상호·주소 확인 후 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 대신 챙깁니다.', 'Customers — and the shop next door — already ask and search with AI. A shop that stays outside AI falls behind in the choices a guest sees. Once the name and address are confirmed and you consent, we take care of the Google, Naver and AI-assistant connections for you.', 'Khách và cả quán bên cạnh đã hỏi và tìm bằng AI. Quán đứng ngoài AI sẽ bị bỏ lại trong lựa chọn của khách. Sau khi xác nhận tên, địa chỉ và đồng ý, chúng tôi lo phần kết nối Google, Naver và trợ lý AI thay bạn.', 'お客様も隣の競合店も、すでにAIで尋ねて探しています。AIの外にいる店は、お客様の選択肢から外れていきます。店名・住所の確認と同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。', '客人與隔壁競爭店家早已用 AI 詢問、搜尋。站在 AI 之外的店家，會在客人的選擇裡落後。確認店名與地址並同意後，Google、Naver 與 AI 助理的連結由我們代為處理。') + '</p>' +
           '<p class="df-owner-n">' + L5('AI 검색이 읽을 수 있게 정보를 구조화해 둡니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.', 'The information is structured so AI search can read it. Ranking is decided by each AI; KAMF does not guarantee it.', 'Thông tin được cấu trúc để AI đọc được. Thứ hạng do từng AI quyết định; KAMF không bảo đảm.', 'AI検索が読めるよう情報を構造化します。表示順位は各AIが決め、KAMFは保証しません。', '把資訊結構化讓 AI 搜尋讀得到。曝光順序由各 AI 決定，KAMF 不保證。') + '</p>' +
@@ -3108,6 +3127,7 @@
 
   function dfTermCoveredByFilter(t, intent, b) {
     const catWords = ['한식', '고기', '삼겹살', '제육', '김치찌개', '스파', '마사지', '아로마', '핫스톤', 'bbq', 'korean', 'grill', 'pork', 'spa', 'massage', 'aroma', '烤肉', '韓国', '韩式', '香氛',
+      '카페', '커피', '디저트', 'cafe', 'coffee', 'dessert', 'カフェ', '咖啡',
       '맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '맛있는', 'restaurant', 'food', 'eat', 'meal', 'レストラン', '料理', '餐廳', '美食'];
     if (intent.cats.length && catWords.some(function (w) { return t.indexOf(w) >= 0 || w.indexOf(t) >= 0; })) return true;
     if (intent.cats.indexOf('food') >= 0 && b.type === 'restaurant') return true;
@@ -3136,6 +3156,7 @@
     if (has(['한식', '고기', '삼겹살', '제육', '김치찌개', 'bbq', 'korean', 'grill', 'pork', '韓国', '韩式', '烤肉', '한식당'])) intent.cats.push('korean');
     if (has(['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '맛있는', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'ăn', 'レストラン', '料理', '食事', '餐廳', '美食'])) intent.cats.push('food');
     if (has(['스파', '마사지', 'spa', 'massage', 'マッサージ', '按摩', '아로마', '핫스톤', 'aroma', 'hot stone', 'đá nóng', '香氛', '熱石'])) intent.cats.push('spa');
+    if (has(['카페', '커피', '디저트', '베이커리', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'カフェ', '喫茶', '咖啡', '甜點'])) intent.cats.push('cafe');
     const raw = low.replace(/[,.!?~·"'“”‘’()\[\]{}]/g, ' ').split(/\s+/);
     raw.forEach(function (w) {
       if (w.length < 2) return;
@@ -3175,6 +3196,7 @@
     }
     if (intent.cats.length) {
       const hit = intent.cats.some(function (c) {
+        if (c === 'cafe') return b.tags.indexOf('cafe') >= 0 || /카페|커피|베이커리|디저트/.test(String(T(b.kind)));
         return b.tags.indexOf(c) >= 0 || (c === 'food' && b.type === 'restaurant') || (c === 'food' && b.tags.indexOf('korean') >= 0);
       });
       if (hit) { score += 2; reasons.push(T(b.kind)); } else { ok = false; }
@@ -3283,6 +3305,18 @@
     const ikRegion = (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? window.KAMF_IKSAN.region() : '';
     const wantDong = (det && det.code && det.dong && ikRegion === det.code) ? det.dong : '';
     const all = DIR_ORDER.map(function (k) { return { key: k, m: dfMatch(k, intent) }; });
+    /* 업종 칩(카페·맛집)도 실증 매장 카드에 같은 조건으로 건다 — 「카페」에서 한식당이 실증 매장으로 뜨지 않게. */
+    if (dirChip) {
+      all.forEach(function (r) {
+        const b = plDataFor(r.key);
+        let ok = true;
+        if (dirChip === '비알코올') ok = b.tags.indexOf('cafe') >= 0 || /카페|커피|베이커리|디저트/.test(String(T(b.kind)));
+        else if (dirChip === '음식') ok = b.type === 'restaurant';
+        else if (dirChip === 'open') ok = plStateFor(r.key).kind === 'open';
+        else if (dirChip === 'group') ok = !!b.groupNum;
+        if (!ok) r.m.ok = false;
+      });
+    }
     if (dirSit) {
       all.forEach(function (r) {
         const reason = dfSituationReason(r.key, dirSit);
@@ -3303,7 +3337,7 @@
       b.classList.toggle('is-on', !!on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(eff, dirSit, wantDong) : 0;
+    const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(eff, dirSit, wantDong, dirChip) : 0;
     /* 실증 매장(서울식당)은 익산시에서만 보인다. 다른 지역에서는 목록·검색·AI 요약 어디에도 올리지 않는다. */
     const pilotHere = !!(window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere());
     /* 실증(사장님 연동) 매장 카드 — 검색 중에는 '실제로 일치하는 실증 매장'만 남긴다.
@@ -3466,7 +3500,7 @@
     const btn = document.querySelector('[data-dscan]');
     if (btn) { btn.classList.add('is-ready'); btn.removeAttribute('aria-disabled'); }
     const hint = document.querySelector('#dfScanHint');
-    if (hint) hint.textContent = L5('이 영역을 스캔할 수 있습니다', 'This area can be scanned', 'Có thể quét khu vực này', 'この範囲をスキャンできます', '可以掃描這個範圍');
+    if (hint) hint.textContent = L5('이 영역을 다시 스캔할 수 있습니다', 'This area can be scanned again', 'Có thể quét lại khu vực này', 'この範囲をもう一度スキャンできます', '可以重新掃描這個範圍');
   }
   function dfScanArea(quiet, matched) {
     if (!dfMap) return;
@@ -3519,6 +3553,15 @@
     const fb = document.getElementById('dfMapFallback');
     if (wrap) wrap.classList.add('is-down');
     if (fb) fb.hidden = false;
+    /* 지도가 없으면 AI 스캔은 쓸 수 없다 — 이유를 버튼과 안내줄에 그대로 적는다(눌리지 않는 버튼을 두지 않는다). */
+    const sb = document.querySelector('[data-dscan]');
+    if (sb) {
+      sb.classList.remove('is-ready');
+      sb.setAttribute('aria-disabled', 'true');
+      sb.setAttribute('title', L5('지도를 불러오지 못해 AI 스캔을 쓸 수 없습니다. 아래 목록에서 매장을 확인하세요.', 'The map did not load, so AI scan is unavailable. Use the list below.', 'Không tải được bản đồ nên không dùng được AI quét. Hãy xem danh sách bên dưới.', '地図を読み込めないためAIスキャンは使えません。下の一覧をご利用ください。', '無法載入地圖，因此無法使用 AI 掃描。請看下方清單。'));
+    }
+    const hb = document.getElementById('dfScanHint');
+    if (hb) hb.textContent = L5('지도를 불러오지 못해 AI 스캔을 쓸 수 없습니다. 목록에서 매장을 확인하세요.', 'The map did not load, so AI scan is unavailable. Use the list below.', 'Không tải được bản đồ nên không dùng được AI quét. Hãy xem danh sách.', '地図を読み込めないためAIスキャンは使えません。一覧をご利用ください。', '無法載入地圖，因此無法使用 AI 掃描。請看下方清單。');
     if (dfMap) {
       try { window.KAMF_IKSAN && window.KAMF_IKSAN.detach && window.KAMF_IKSAN.detach(dfMap); } catch (e) {}
       try { dfMap.remove(); } catch (e) {}
@@ -3608,7 +3651,7 @@
     box.hidden = false;
     const label = dirSit ? dirSitLabel(dirSit) : dirChip ? dirChipLabel(dirChip) : intent.text;
     const ik = (typeof ikCount === 'number') ? ikCount
-      : ((intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(effQ, dirSit, dongFilter) : 0);
+      : ((intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(effQ, dirSit, dongFilter, dirChip) : 0);
     const region = ((window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : '') +
       (dongFilter ? ' ' + dongFilter : '');
     /* 해외 거점(나트랑)은 출처가 OpenStreetMap 이므로 문구를 바꾼다. */
@@ -4106,7 +4149,7 @@
         '<a class="btn btn-primary btn-block" href="' + KAMF_LOGIN_URL + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
         '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면(?mode=owner)이 열립니다. 한 번 로그인하면 aidodo.kr의 8개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens (?mode=owner). One sign-in covers all eight aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán (?mode=owner) sẽ mở. Một lần đăng nhập áp dụng cho cả 8 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面（?mode=owner）が開きます。1回のログインでaidodo.krの8サイトに適用されます.', '登入後會立即回到本頁並開啟老闆管理畫面（?mode=owner）。一次登入即套用於 aidodo.kr 的 8 個網站。') + '</p>' +
       '</div>' +
-      '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 cs@krsys.net · 1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at cs@krsys.net · +82-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ cs@krsys.net · +82-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は cs@krsys.net · +82-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 cs@krsys.net · +82-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
+      '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 ydlee@krsys.net · 02-1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at ydlee@krsys.net · +82-2-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ ydlee@krsys.net · +82-2-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は ydlee@krsys.net · +82-2-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 ydlee@krsys.net · +82-2-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
   }
 
   /* ---------------- 사장님 모드 ---------------- */
@@ -4453,7 +4496,7 @@
           '<p class="ow-sub">' + L5('예약 장부·정산·세금 연동은 AIDODO 통합 계정에서 이어집니다.', 'The booking ledger, settlement and tax connections run through the AIDODO account.', 'Sổ đặt bàn, quyết toán và thuế nối qua tài khoản AIDODO.', '予約台帳・精算・税の連携はAIDODO統合アカウントでつながります。', '訂位帳、結算與稅務整合都在 AIDODO 整合帳號。') + '</p>' +
           '<dl class="ow-rows"><div><dt>' + L5('계정', 'Account', 'Tài khoản', 'アカウント', '帳號') + '</dt><dd><a href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">cloud.aidodo.kr/account/</a></dd></div>' +
             '<div><dt>' + L5('상태', 'Status', 'Trạng thái', '状態', '狀態') + '</dt><dd>' + owTag(L5('체험 모드 · 로그인 전', 'demo mode · not signed in', 'chế độ thử · chưa đăng nhập', '体験モード · 未ログイン', '體驗模式 · 未登入'), 'wait') + '</dd></div>' +
-            '<div><dt>' + L5('문의', 'Contact', 'Liên hệ', 'お問い合わせ', '洽詢') + '</dt><dd><a href="mailto:cs@krsys.net">cs@krsys.net</a> · 1544-7668</dd></div>' +
+            '<div><dt>' + L5('문의', 'Contact', 'Liên hệ', 'お問い合わせ', '洽詢') + '</dt><dd><a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · 02-1544-7668</dd></div>' +
           '</dl>' +
         '</article>' +
 
@@ -4572,7 +4615,7 @@
             '<a class="dw-link" href="' + d.phoneHref + '"><span>' + esc(d.phone) + '</span><span aria-hidden="true">☎</span></a>'
           : '<a class="dw-link" href="https://aidodo.kr/directory/" target="_blank" rel="noopener"><span>' + L5('기업·해외 바이어 (B2B)', 'Companies and overseas buyers (B2B)', 'Doanh nghiệp · người mua nước ngoài (B2B)', '企業・海外バイヤー（B2B）', '企業與海外買家（B2B）') + '</span><span aria-hidden="true">↗</span></a>') +
         '<button type="button" class="dw-link" id="drawerLogin"><span>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + '</span><span aria-hidden="true">→</span></button>' +
-        '<a class="dw-link" href="mailto:cs@krsys.net"><span>cs@krsys.net</span><span aria-hidden="true">↗</span></a>' +
+        '<a class="dw-link" href="mailto:ydlee@krsys.net"><span>ydlee@krsys.net</span><span aria-hidden="true">↗</span></a>' +
         '<a class="dw-link" href="llms.txt"><span>llms.txt</span></a>' +
         '<p class="dw-copy">© 2026 KRSYS Inc.</p>';
       const dl = document.querySelector('#drawerLogin');
@@ -4602,6 +4645,17 @@
     if (b) b.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('dw-open');
   }
+
+  /* 상단 로그인 진입은 하나로 — SSO 위젯과 「사장님 로그인」이 둘 다 로그인 링크를 보이면 중복이라,
+     위젯은 로그인한 뒤(이름·계정 메뉴)에만 보이고 로그인 전에는 사장님 로그인 버튼 하나로 안내한다.
+     (위젯은 open shadow root 로 그려져 페이지 CSS 로 못 가리므로 호스트를 감춘다 — 상태는 이벤트로 받는다.) */
+  function tidyAccountWidget(member) {
+    const host = document.getElementById('aidodoAccount');
+    if (!host) return;
+    host.style.display = member ? '' : 'none';
+    host.setAttribute('data-kamf-login', member ? 'member' : 'guest');
+  }
+  tidyAccountWidget(false);
 
   /* AIDODO 통합 로그인 상태 — 상단 위젯(window.aidodoAccount)의 SSO 세션을 읽는다. */
   function aidodoSessionNow() {
@@ -4885,6 +4939,19 @@
         plBackToDir();
         return;
       }
+      const exBtn = t.closest('[data-dexample]');
+      if (exBtn) {
+        e.preventDefault();
+        const q = exBtn.dataset.dexample || '';
+        dirQuery = q;
+        dirChip = '';
+        dirSit = '';
+        dfRegionTried = '';
+        const input = document.getElementById('dirSearch');
+        if (input) input.value = q;
+        dfRunSearch(true);
+        return;
+      }
       const chipBtn = t.closest('[data-dchip]');
       if (chipBtn) {
         e.preventDefault();
@@ -4911,6 +4978,12 @@
       }
       if (t.closest('[data-dscan]')) {
         e.preventDefault();
+        const scanBtn = t.closest('[data-dscan]');
+        /* 눌리지 않는 상태라면 왜 눌리지 않는지 그 자리에서 말해 준다. */
+        if (scanBtn.getAttribute('aria-disabled') === 'true') {
+          toast(scanBtn.title || L5('지금은 AI 스캔을 쓸 수 없습니다.', 'AI scan is unavailable right now.', 'Hiện không dùng được AI quét.', '現在はAIスキャンを使えません。', '目前無法使用 AI 掃描。'));
+          return;
+        }
         dfScanArea(false, null);
         return;
       }
@@ -5165,6 +5238,12 @@
     const urlLang = raw === 'zh-tw' || raw === 'zh-hant' || raw === 'tw' ? 'zh' : (raw === 'jp' || raw === 'ja-jp' ? 'ja' : raw.split('-')[0]);
     const start = (urlLang && LI[urlLang] !== undefined) ? urlLang : (saved && LI[saved] !== undefined ? saved : 'ko');
 
+    /* ?q=강남구 카페 — 404·공유 링크에서 검색어를 받아 첫 화면에서 바로 찾는다. */
+    try {
+      const qp = new URLSearchParams(location.search).get('q');
+      if (qp) dirQuery = qp;
+    } catch (e) {}
+
     chatState = initialChat();
     previewState = { type: 'poster', variant: 0 };
     resetPlChats();
@@ -5197,6 +5276,7 @@
     /* 위젯이 늦게 로그인 상태를 확인해도 ?mode=owner 요청을 이어서 처리한다. */
     document.addEventListener('aidodo:account', function (ev) {
       const d = ev && ev.detail ? ev.detail : {};
+      tidyAccountWidget(d.status === 'member');   /* 로그인 전에는 위젯 로그인 링크를 숨겨 진입을 하나로 */
       let qm = '';
       try { qm = (new URLSearchParams(location.search).get('mode') || '').toLowerCase(); } catch (e) {}
       if (qm !== 'owner' || mode === 'owner' || ownerGate.pending) return;
@@ -5206,6 +5286,14 @@
         syncFromLocation();
       }
     });
+    /* 위젯 상태를 이벤트로 못 받았을 때를 대비해 한 번 더 읽는다(로그인 전이면 계속 숨김). */
+    setTimeout(function () {
+      try {
+        const acc = window.aidodoAccount;
+        const s2 = acc && acc.getSession ? acc.getSession() : null;
+        tidyAccountWidget(!!(s2 && s2.authenticated));
+      } catch (e) {}
+    }, 1600);
     /* 위젯이 아예 없거나 실패해도 2.5초 뒤 한 번 더 확인한다. */
     setTimeout(function () {
       let qm = '';
@@ -5215,6 +5303,24 @@
     if (location.hash === '#apply' || location.hash === '#data' || location.hash === '#aifirst') {
       const t = document.getElementById(location.hash.slice(1));
       if (t) setTimeout(() => t.scrollIntoView(), 80);
+    }
+    /* ?q= 또는 새로고침 직후 — 지역 목록·기본 지역 로딩과 겹쳐 첫 검색이 기본 지역에서 돌 수 있다.
+       로딩이 끝난 뒤에도 검색어의 지역과 보고 있는 지역이 다르면 한 번 더 맞춘다(최대 6회, 스스로 멈춘다). */
+    if (dirQuery) {
+      let qTries = 0;
+      const qTimer = setInterval(function () {
+        qTries += 1;
+        const I = window.KAMF_IKSAN;
+        const d = dfDetect();
+        const region = (I && I.region) ? I.region() : '';
+        if (qTries > 6 || !I || !I.ready || !I.ready() || !d || !d.code || region === d.code) {
+          clearInterval(qTimer);
+          if (d && d.code && region === d.code) dfRunSearch(false);
+          return;
+        }
+        dfRegionTried = '';
+        dfRunSearch(false);
+      }, 700);
     }
     window.addEventListener('popstate', function () { syncFromLocation(); });
     window.addEventListener('hashchange', function () { syncFromLocation(); });

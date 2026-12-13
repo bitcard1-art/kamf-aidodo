@@ -134,6 +134,25 @@
     { match: ['화장품', 'cosmetic', 'mỹ phẩm', '化粧品', '化妝品'],
       test: function (it) { return /화장품/.test(it.catS); } }
   ];
+  /* 첫 화면 칩 이름 → 업종 조건.
+     '비알코올'은 대분류(catL)가 아니라 중분류라 예전에는 칩을 눌러도 필터가 걸리지 않았다(카페 필터 불일치).
+     대분류 이름은 그대로 catL 로 거르고, 카페·맛집 칩은 SYN 의 업종 규칙으로 거른다 — 요약·목록·지도가 같은 조건을 쓴다. */
+  var CAT_CHIP = {};
+  (function () {
+    function rule(test) { return { test: test }; }
+    var cafe = rule(function (it) { return it.catM === '비알코올' || /카페|커피|제과|베이커리|디저트|아이스크림/.test(it.catS); });
+    var food = rule(function (it) { return it.catL === '음식'; });
+    CAT_CHIP['비알코올'] = cafe; CAT_CHIP['카페'] = cafe; CAT_CHIP['커피'] = cafe;
+    CAT_CHIP['음식'] = food; CAT_CHIP['맛집'] = food;
+  })();
+  var CAT_CHIP_LABEL = {
+    '비알코올': ['카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'],
+    '카페': ['카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'],
+    '커피': ['카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'],
+    '음식': ['맛집', 'Food', 'Món ăn', 'グルメ', '美食'],
+    '맛집': ['맛집', 'Food', 'Món ăn', 'グルメ', '美食']
+  };
+  function catLabel(key) { var a = CAT_CHIP_LABEL[key]; return a ? TT(a) : String(key || ''); }
   /* 동행·분위기 조건 — 상가정보에는 없는 속성이다.
      미연동 매장은 업종·상호로 후보만 추리고(추정), 한계를 화면에 밝힌다. 지어내지 않는다. */
   var SIT_HEUR = {
@@ -160,6 +179,8 @@
     map: null, cluster: null, hits: null,
     results: [], shown: 20, key: '', cat: '', dong: '', sit: '', zoomedKey: '',
     flyAt: 0, regionFly: DEFAULT_CODE,
+    /* 업종 검색에서 상호만 일치한 다른 업종을 사용자가 직접 펼쳤는지 · 몇 곳이었는지 */
+    showNameOnly: false, lastNameOnly: 0, lastCatIntent: false, lastQuery: '',
     mounted: false, mountedHost: null
   };
 
@@ -236,11 +257,11 @@
     var region = RN(state.active, 0);
     var cond = q ? '“' + q + '”' : (state.dong || state.cat || '');
     return [
-      '현재 지역(' + region + ')에서 ' + cond + '에 맞는 매장을 찾지 못했습니다. 위 시·도 → 시·군·구에서 다른 지역을 고르거나, 업종·행정동 조건을 줄여 보세요.',
-      'No store in ' + RN(state.active, 1) + ' matches ' + (q ? '“' + q + '”' : 'these filters') + '. Pick another province/district above, or loosen the category and neighbourhood filters.',
-      'Không có quán nào ở ' + RN(state.active, 2) + ' phù hợp ' + (q ? '“' + q + '”' : 'bộ lọc này') + '. Hãy chọn tỉnh/quận khác ở trên hoặc bớt điều kiện ngành/phường.',
-      RN(state.active, 3) + 'で ' + cond + ' に合う店舗が見つかりませんでした。上の市·道→市区郡で別の地域を選ぶか、業種・行政区の条件を減らしてください。',
-      RN(state.active, 4) + '找不到符合 ' + cond + ' 的店家。請在上方改選市·道與市郡區，或減少業別、行政區條件。'
+      '현재 지역(' + region + ')에서 ' + cond + '에 맞는 매장을 찾지 못했습니다. ① 위 시·도 → 시·군·구에서 다른 지역을 고르거나 ② “강남구 카페”, “나트랑 스파”처럼 지역명을 함께 넣어 보세요. ③ 업종·행정동 조건을 줄이면 결과가 넓어집니다.',
+      'No store in ' + RN(state.active, 1) + ' matches ' + (q ? '“' + q + '”' : 'these filters') + '. Pick another district above, or include the area in the search, such as “Gangnam cafe” or “Nha Trang spa”. Loosening the category and neighbourhood filters also widens the results.',
+      'Không có quán nào ở ' + RN(state.active, 2) + ' phù hợp ' + (q ? '“' + q + '”' : 'bộ lọc này') + '. Hãy chọn quận/huyện khác ở trên, hoặc nhập kèm khu vực như “quán cà phê Gangnam”, “spa Nha Trang”. Bỏ bớt điều kiện ngành/phường cũng sẽ mở rộng kết quả.',
+      RN(state.active, 3) + 'で ' + cond + ' に合う店舗が見つかりませんでした。上の市区郡で別の地域を選ぶか、「江南カフェ」「ニャチャンスパ」のように地域名を一緒に入れてください。業種・行政区の条件を減らすと結果が広がります。',
+      RN(state.active, 4) + '找不到符合 ' + cond + ' 的店家。請在上方改選市郡區，或像「江南咖啡」「芽莊 Spa」一樣把地區名一起輸入。減少業別、行政區條件也會擴大結果。'
     ];
   }
 
@@ -736,17 +757,39 @@
   }
   function itemTextHit(it, t) { return it.s.indexOf(t) >= 0; }
 
-  /* 한 단어가 매장과 얼마나 맞는지(0이면 불일치). 상호 > 업종 > 동 > 주소 순. */
+  function ruleHit(it, rules) {
+    if (!rules) return false;
+    for (var r = 0; r < rules.length; r++) { if (rules[r].test(it)) return true; }
+    return false;
+  }
+
+  /* 한 단어가 매장과 얼마나 맞는지(0이면 불일치).
+     업종 단어(카페·약국·치킨…)는 **업종 일치를 상호 부분 일치보다 위에** 둔다 —
+     상호에만 같은 글자가 든 다른 업종(카페114 광고대행업 등)이 카페보다 위로 올라오던 문제를 막는다.
+     업종이 다른 상호 일치는 1점으로 낮추고 compute()가 목록·지도·집계에서 분리한다. */
   function termScore(it, t, rules) {
     var nm = String(it.name || '').toLowerCase();
+    var cs = String(it.catS || '').toLowerCase(), cm = String(it.catM || '').toLowerCase();
+    if (rules) {
+      if (ruleHit(it, rules)) {
+        /* 스터디카페·만화카페·키즈카페처럼 '카페'가 붙은 다른 성격의 업종은 실제 카페보다 아래에 둔다. */
+        var weak = /스터디|독서실|만화|PC방|키즈|아이스크림/.test(String(it.catS || ''));
+        return nm.indexOf(t) >= 0 ? (weak ? 8 : 12) : (weak ? 6 : 10);
+      }
+      if (cs.indexOf(t) >= 0 || cm.indexOf(t) >= 0) return 9;           /* 업종명에 그 글자가 든 경우 */
+      if (nm === t) return 5;                                           /* 이름이 정확히 같은 다른 업종 — 직접 조회 */
+      if (nm.indexOf(t) >= 0) return 1;                                 /* 상호에만 든 다른 업종 — 하위 분리 */
+      if (String(it.dong || '').toLowerCase().indexOf(t) >= 0) return 3;
+      if (String(it.addr || '').toLowerCase().indexOf(t) >= 0) return 1;
+      return 0;
+    }
     if (nm === t) return 9;
     if (nm.indexOf(t) === 0) return 6;
     if (nm.indexOf(t) >= 0) return 4;
-    if (String(it.catS || '').toLowerCase().indexOf(t) >= 0) return 3;
-    if (String(it.catM || '').toLowerCase().indexOf(t) >= 0) return 2;
+    if (cs.indexOf(t) >= 0) return 3;
+    if (cm.indexOf(t) >= 0) return 2;
     if (String(it.dong || '').toLowerCase().indexOf(t) >= 0) return 3;
     if (String(it.addr || '').toLowerCase().indexOf(t) >= 0) return 1;
-    if (rules) for (var r = 0; r < rules.length; r++) { if (rules[r].test(it)) return 2; }
     return 0;
   }
 
@@ -760,14 +803,30 @@
       var rules = tokenTest(t);
       if (rules) ruleMap[t] = rules;
     });
+    /* 검색어가 전부 업종 단어("카페", "강남구 카페" → "카페")면 업종 검색으로 본다.
+       이때 업종이 다른 상호 일치(카페114 등)는 목록·지도·요약에서 빼고 아래에 따로 알린다. */
+    var catTerms = ts.filter(function (t) { return ruleMap[t]; });
+    var catIntent = ts.length > 0 && catTerms.length === ts.length;
     var items = state.items || [];
+    var chipRule = state.cat ? CAT_CHIP[state.cat] : null;
     var sitRule = state.sit ? SIT_HEUR[state.sit] : null;
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      if (state.cat && it.catL !== state.cat) continue;
+      if (state.cat) {
+        if (chipRule) { if (!chipRule.test(it)) continue; }
+        else if (it.catL !== state.cat) continue;
+      }
       if (state.dong && it.dong !== state.dong) continue;
       /* 동행·분위기 조건: 상가정보에 속성이 없으므로 업종·상호로 후보만 추린다(추정). */
       if (sitRule && !sitRule.test(String(it.name || '') + ' ' + String(it.catS || '') + ' ' + String(it.catM || ''))) continue;
+      /* 업종 검색이면 업종 조건을 실제로 만족하는지 먼저 본다. */
+      var offcat = false;
+      if (catIntent) {
+        offcat = false;
+        for (var ct = 0; ct < catTerms.length; ct++) {
+          if (!ruleHit(it, ruleMap[catTerms[ct]])) { offcat = true; break; }
+        }
+      }
       /* 여러 단어 중 하나라도 실제로 맞으면 결과에 남기고, 많이 맞을수록 위로 올린다.
          (예전에는 한 단어라도 안 맞으면 전부 버려서 자연어 질문이 늘 0건이었다) */
       var hitTerms = 0, score = 0;
@@ -783,18 +842,31 @@
       else if (it.flags & 2) score += 1;
       if (!ts.length) score += 1;
       it._score = score;
+      it._offcat = offcat;
       out.push(it);
     }
     out.sort(function (a, b) {
       if (b._score !== a._score) return b._score - a._score;
       return String(a.name).localeCompare(String(b.name), 'ko');
     });
+    /* 업종 일치가 하나라도 있으면 상호만 같은 다른 업종은 기본으로 숨기고(사용자가 원하면 다시 보이게),
+       업종 일치가 전혀 없을 때만 상호 일치 결과를 보여 준다 — "카페"로 찾았는데 다른 업종이 먼저 나오지 않게. */
+    var nameOnly = 0;
+    if (catIntent) {
+      var onCat = out.filter(function (x) { return !x._offcat; });
+      var offCat = out.filter(function (x) { return x._offcat; });
+      nameOnly = offCat.length;
+      if (onCat.length) out = state.showNameOnly ? onCat.concat(offCat) : onCat;
+      else state.showNameOnly = false;
+    }
+    state.lastNameOnly = nameOnly;
+    state.lastCatIntent = catIntent;
     ts.forEach(function (t) {
       if (ruleMap[t]) return;
       var any = items.some(function (it) { return itemTextHit(it, t); });
       if (!any && unknown.indexOf(t) < 0) unknown.push(t);
     });
-    return { list: out, terms: ts, unknown: unknown };
+    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent };
   }
 
   /* ---------------- map ---------------- */
@@ -808,8 +880,16 @@
     });
   }
 
-  function buildCluster() {
-    if (state.cluster || !state.items) return;
+  /* 조건 검색 중에는 조건에 맞는 핀(state.hits)만 보이게 지역 전체 클러스터를 시각적으로 감춘다.
+     레이어를 map 에서 빼면 다시 넣을 때 markercluster 내부(_map)가 null 이 되어 오류가 나므로
+     레이어는 그대로 두고 지도 컨테이너에 클래스를 걸어 클러스터 아이콘만 숨긴다. */
+  function setClusterVisible(v) {
+    var host = document.getElementById('dfMap');
+    if (!host) return;
+    host.classList.toggle('ik-filtering', !v);
+  }
+
+  function buildCluster() {    if (state.cluster || !state.items) return;
     var opts = {
       chunkedLoading: true, chunkInterval: 140, chunkDelay: 40,
       disableClusteringAtZoom: 16, maxClusterRadius: 58,
@@ -1000,7 +1080,7 @@
     else if (r && r.sido && r.sido[0]) NAT.sido = r.sido[0];
     syncUrl(key);
     if (state.cache[key]) {
-      if (state.cat && !state.cache[key].byCatL[state.cat]) state.cat = '';
+      if (state.cat && !state.cache[key].byCatL[state.cat] && !CAT_CHIP[state.cat]) state.cat = '';
       applyRegion(key);
       return Promise.resolve(state.cache[key].items);
     }
@@ -1010,7 +1090,7 @@
       if (state.active !== key) return items;
       state.loading = '';
       if (!items || !items.length) { mountTools(); return items; }
-      if (state.cat && !state.cache[key].byCatL[state.cat]) state.cat = '';
+      if (state.cat && !state.cache[key].byCatL[state.cat] && !CAT_CHIP[state.cat]) state.cat = '';
       applyRegion(key);
       return items;
     });
@@ -1051,7 +1131,7 @@
   function headText(res) {
     var n = res.list.length;
     var txt = TT(regionLine(state.active, 'head', n));
-    if (state.cat) txt += ' · ' + state.cat;
+    if (state.cat) txt += ' · ' + catLabel(state.cat);
     if (state.dong) txt += ' · ' + state.dong;
     if (state.sit) txt += ' · ' + sitLabel(state.sit);
     return txt;
@@ -1085,9 +1165,20 @@
         var bits = [];
         if (res.unknown.length) bits.push(TT(['공공데이터에 없는 조건: ', 'Conditions not in the public data: ', 'Điều kiện không có trong dữ liệu: ', '公共データにない条件: ', '公共資料中沒有的條件：']) + res.unknown.join(', '));
         if (state.sit) bits.push(TT(['동행·분위기 조건은 상가정보에 없습니다. 공공데이터 매장은 업종·상호로 후보를 추린 추정이고, 사장님 AI 연동 매장만 확인된 속성으로 매칭합니다.', 'Companions and mood are not in the public register. Public-data stores here are an estimate from category and name; only linked stores match on confirmed attributes.', 'Đồng hành và không khí không có trong dữ liệu công khai. Quán dữ liệu công khai chỉ là ước lượng theo ngành và tên; chỉ quán đã liên kết mới khớp theo thuộc tính đã xác nhận.', '同行・雰囲気は公共データにありません。公共データ店舗は業種・店名からの推定で、連携店のみ確認済み属性で照合します。', '同行與氣氛不在公共資料中。公共資料店家僅以業別、店名推定，只有已連結店家依確認屬性比對。']));
+        if (res.catIntent && res.nameOnly) bits.push(TT(['상호에 같은 글자가 들어간 다른 업종 ' + nfmt(res.nameOnly) + '곳은 업종이 달라 목록·지도·집계에서 빼 두었습니다.', nfmt(res.nameOnly) + ' shop(s) with the same word in the name but another category are left out of the list, map and count.', nfmt(res.nameOnly) + ' quán có cùng chữ trong tên nhưng khác ngành đã được tách khỏi danh sách, bản đồ và số đếm.', '店名に同じ文字が入る別業種 ' + nfmt(res.nameOnly) + '店は、業種が違うため一覧・地図・集計から外しました。', '店名含相同字詞但業別不同的 ' + nfmt(res.nameOnly) + ' 家，已從清單、地圖與計數中排除。']));
         if (!res.list.length) bits.push(TT(emptyLine()));
         note.hidden = !bits.length;
         note.innerHTML = bits.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('');
+        if (res.catIntent && res.nameOnly) {
+          var nb = document.createElement('button');
+          nb.type = 'button';
+          nb.className = 'ik-nameonly-btn';
+          nb.setAttribute('data-iknameonly', '');
+          nb.textContent = state.showNameOnly
+            ? TT(['이름만 일치하는 ' + nfmt(res.nameOnly) + '곳 다시 숨기기', 'Hide the ' + nfmt(res.nameOnly) + ' name-only matches again', 'Ẩn lại ' + nfmt(res.nameOnly) + ' quán chỉ trùng tên', '店名一致のみ ' + nfmt(res.nameOnly) + '店を再び隠す', '再次隱藏僅店名相符的 ' + nfmt(res.nameOnly) + ' 家'])
+            : TT(['이름만 일치하는 ' + nfmt(res.nameOnly) + '곳 보기', 'Show the ' + nfmt(res.nameOnly) + ' name-only matches', 'Xem ' + nfmt(res.nameOnly) + ' quán chỉ trùng tên', '店名一致のみ ' + nfmt(res.nameOnly) + '店を見る', '查看僅店名相符的 ' + nfmt(res.nameOnly) + ' 家']);
+          note.appendChild(nb);
+        }
       }
       if (more) more.hidden = res.list.length <= state.shown;
       /* 검색어에서 동을 인식해 필터를 걸었으면 행정동 선택기도 같은 값으로 맞춘다. */
@@ -1101,13 +1192,17 @@
     }
 
     /* 지도: 검색 결과 핀 (조건이 있을 때만 — 초기 화면은 클러스터만) */
-    var active = !!(state.key || state.cat || state.dong);
+    var active = !!(state.key || state.cat || state.dong || state.sit);
+    /* 조건이 걸리면 지도에는 그 조건에 맞는 핀만 남긴다 — 지역 전체 클러스터를 내려서
+       "카페"를 찾았을 때 지도에도 카페만 보이게 한다(요약·목록·지도 동일 조건). */
+    setClusterVisible(!active);
     if (state.map && state.hits) {
       state.hits.clearLayers();
       var cap = active ? res.list.slice(0, 300) : [];
       cap.forEach(function (it) {
         var m = L.marker([it.lat, it.lng], { icon: pinIcon(CAT_COLOR[it.catL] || '#0E5B52', true), keyboard: false, title: it.name })
           .bindPopup(popupHTML(it), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [18, 18] });
+        m.__ik = it.id;
         m.on('click', function () { ensurePopupRoom(m); });
         state.hits.addLayer(m);
       });
@@ -2152,14 +2247,24 @@
         state.map.flyTo([item.lat, item.lng], 17, { duration: .6 });
         setTimeout(function () {
           var found = null;
+          /* 조건 검색 중에는 지도에 조건 핀(state.hits)만 있으므로 그곳을 먼저 본다. */
           try {
-            state.cluster.eachLayer(function (l) {
-              if (l.__ik === item.id) found = l;
-            });
+            if (state.hits) state.hits.eachLayer(function (l) { if (l.__ik === item.id) found = l; });
           } catch (err) {}
-          if (found) { if (state.cluster.zoomToShowLayer) state.cluster.zoomToShowLayer(found, function () { found.openPopup(); }); else found.openPopup(); }
+          if (found) { found.openPopup(); return; }
+          try {
+            state.cluster.eachLayer(function (l) { if (l.__ik === item.id) found = l; });
+          } catch (err) {}
+          if (found) { if (state.cluster.zoomToShowLayer && state.map.hasLayer(state.cluster)) state.cluster.zoomToShowLayer(found, function () { found.openPopup(); }); else found.openPopup(); }
         }, 700);
       }
+    }
+    var nb = t.closest('[data-iknameonly]');
+    if (nb) {
+      state.showNameOnly = !state.showNameOnly;
+      state.shown = 20;
+      paint();
+      return;
     }
     if (t.closest('#ikMore')) { state.shown += 20; paint(); }
   });
@@ -2189,8 +2294,13 @@
       ensureDongIndex();
       return;
     }
-    /* 지역 목록(manifest)을 먼저 읽고 기본 지역(익산시)을 올린다. */
+    /* 지역 목록(manifest)을 먼저 읽고 기본 지역(익산시)을 올린다.
+       단, 목록을 읽는 사이에 검색어가 지역을 먼저 바꿨다면(=state.active 가 기본이 아니면) 덮어쓰지 않는다. */
     ensureManifest().then(function () {
+      if (state.active && state.active !== target && state.active !== DEFAULT_CODE && REGIONS[state.active]) {
+        ensureDongIndex();
+        return;
+      }
       if (REGIONS[target]) setRegion(target);
       else if (REGIONS[DEFAULT_CODE]) setRegion(DEFAULT_CODE);
       /* 동 색인(79KB)은 첫 지역을 올린 뒤 미리 받아 둔다 — 첫 "보라동 맛집" 검색이 바로 인식되도록. */
@@ -2218,8 +2328,11 @@
     countOf: countOf,
     run: function (q, cat, dong, sit) {
       state.key = q || '';
-      /* 업종 칩은 실제 대분류 이름일 때만 적용하고, 아니면 이전 필터를 지운다 */
-      state.cat = (typeof cat === 'string' && cat && state.byCatL && state.byCatL[cat]) ? cat : '';
+      /* 업종 칩은 대분류 이름(catL)이거나 칩 별칭(비알코올·카페·맛집)일 때만 적용하고, 아니면 이전 필터를 지운다.
+         별칭을 받아 주지 않으면 「카페」 칩이 아무것도 거르지 않아 요약·목록·지도가 어긋났다. */
+      state.cat = (typeof cat === 'string' && cat && ((state.byCatL && state.byCatL[cat]) || CAT_CHIP[cat])) ? cat : '';
+      if ((q || '') !== state.lastQuery) state.showNameOnly = false;
+      state.lastQuery = q || '';
       /* 검색어에서 인식한 동 이름은 행정동 필터로 바로 건다("보라동 맛집" → 보라동만). */
       state.dong = (typeof dong === 'string') ? dong : '';
       state.sit = sit || '';
@@ -2227,12 +2340,16 @@
       var selD = document.getElementById('ikDong');
       if (selD && selD.value !== state.dong) selD.value = state.dong;
     },
-    matchCount: function (q, sit, dong) {
+    matchCount: function (q, sit, dong, cat) {
       if (!state.items) return 0;
-      var saved = { key: state.key, cat: state.cat, dong: state.dong, sit: state.sit };
-      state.key = q || ''; state.cat = ''; state.dong = (typeof dong === 'string') ? dong : ''; state.sit = sit || '';
+      var saved = { key: state.key, cat: state.cat, dong: state.dong, sit: state.sit, show: state.showNameOnly };
+      state.key = q || '';
+      state.cat = (typeof cat === 'string' && cat && ((state.byCatL && state.byCatL[cat]) || CAT_CHIP[cat])) ? cat : '';
+      state.dong = (typeof dong === 'string') ? dong : '';
+      state.sit = sit || '';
+      state.showNameOnly = false;
       var n = compute().list.length;
-      state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit;
+      state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit; state.showNameOnly = saved.show;
       return n;
     },
     termHit: function (t) {
@@ -2270,6 +2387,17 @@
     ownerStats: ownerStats,
     linkInfo: function (regionKey) { return (LINKED[resolveKey(regionKey) || state.active] || []).length; },
     count: function () { return state.items ? state.items.length : 0; },
+    /* 검증용 — 조건 검색 결과 수·상호만 일치해 분리한 다른 업종 수·지도 핀 수 */
+    stats: function () {
+      return {
+        results: (state.results || []).length,
+        shown: document.querySelectorAll('#ikGrid .ik-card').length,
+        nameOnly: state.lastNameOnly || 0,
+        catIntent: !!state.lastCatIntent,
+        hiddenPins: state.hits ? state.hits.getLayers().length : 0,
+        filtering: !!(document.getElementById('dfMap') || {}).classList && document.getElementById('dfMap').classList.contains('ik-filtering')
+      };
+    },
     ready: function () { return !!(state.items && state.items.length); },
     nation: function () { return NAT.manifest; },
     ensureNation: ensureManifest,

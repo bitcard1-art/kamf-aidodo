@@ -545,6 +545,18 @@
 .df-situ-k{font-size:11px;font-weight:790;letter-spacing:.04em;color:var(--muted-2);text-transform:uppercase;margin-right:3px;}
 .df-chip-sit{background:#FBFDFC;}
 .df-ainote{margin:4px 0 0;padding:12px 14px;border:1px solid var(--mint-2);border-radius:14px;background:#F6FBF8;}
+/* 검색 안내 · 예시 칩 (2026-12-13 T15) — 무엇이 되는지, 기본 지역이 어디인지 먼저 밝힌다 */
+.df-mode{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 10px;padding:9px 12px;border:1px solid var(--line-2);border-radius:12px;background:#FBFDFC;}
+.df-mode b{font-size:12.6px;font-weight:790;color:var(--teal-ink);}
+.df-mode span{font-size:11.6px;line-height:1.5;color:var(--muted);}
+.df-searchhint{margin:0;font-size:11.6px;line-height:1.6;color:var(--muted);}
+.df-searchready{font-size:11px;color:var(--muted-2);}
+.df-examples{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.df-examples .df-ex-k{font-size:10.9px;line-height:1.5;font-weight:720;color:var(--muted-2);}
+.df-ex{display:inline-flex;align-items:center;height:28px;padding:0 10px;border-radius:999px;border:1px dashed var(--line);background:#fff;font-family:inherit;font-size:11.6px;font-weight:760;color:var(--teal-ink);cursor:pointer;white-space:nowrap;transition:.15s;}
+.df-ex:hover{border-color:var(--mint-2);background:var(--mint);border-style:solid;}
+.ik-nameonly-btn{display:inline-flex;align-items:center;height:28px;margin:2px 0 0;padding:0 10px;border-radius:999px;border:1px solid #E6D3B2;background:#fff;font-family:inherit;font-size:11.2px;font-weight:760;color:#8A6524;cursor:pointer;}
+.ik-nameonly-btn:hover{background:#FDFAF3;}
 .df-ai-head{display:flex;align-items:center;gap:6px;color:var(--teal-ink);font-size:11.4px;font-weight:790;letter-spacing:.03em;text-transform:uppercase;}
 .df-ai-head svg{width:14px;height:14px;color:var(--teal);}
 .df-ai-body{margin:6px 0 0;font-size:13px;line-height:1.62;color:#22352F;}
@@ -562,6 +574,9 @@
 .df-scanbtn.is-ready{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 6px 16px -8px rgba(14,91,82,.7);}
 .df-scanbtn.is-ready svg{color:#fff;}
 .df-map-canvas{height:540px;width:100%;position:relative;z-index:0;}
+/* 조건 검색 중에는 지역 전체 클러스터를 감추고 조건에 맞는 핀만 보인다(요약·목록·지도 동일 조건) */
+#dfMap.ik-filtering .marker-cluster{display:none!important;}
+#dfMap.ik-filtering .leaflet-marker-icon.marker-cluster{opacity:0!important;pointer-events:none!important;}
 .df-map-wrap.is-down .df-map-bar,.df-map-wrap.is-down .df-map-canvas{display:none;}
 .df-map-fallback{padding:16px 15px;background:#fff;}
 .df-map-fb-t{margin:0;font-size:13.6px;font-weight:780;color:var(--ink);}
