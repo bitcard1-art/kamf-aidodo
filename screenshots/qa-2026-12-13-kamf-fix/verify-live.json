@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-13",
+  "target": "https://kamf.aidodo.kr/",
+  "viewport": "390x844 (mobile, hasTouch) + 1440x900 desktop",
+  "build": "20261213qa2 (SW v68)",
+  "playwright": "chromium headless shell",
+  "checks": {
+    "1_language_dropdown": {
+      "mobile_header": "single label.langsel (64x38) with globe + select#plLangSel (30x36), overlaps []",
+      "desktop_header": "single label.langsel (74x36) with select#plLangSel (34x34), .lang-btn count 0",
+      "owner_header": "single select#owLangSel, .lang-btn count 0, no overlap at 390/1440",
+      "switch": {
+        "en": {"htmlLang": "en", "h1": "A neighbourhood map people and AI find together…", "url": "https://kamf.aidodo.kr/?lang=en"},
+        "vi": {"htmlLang": "vi"},
+        "ja": {"htmlLang": "ja"},
+        "zh": {"htmlLang": "zh-Hant", "h1": "人與 AI 一起尋找…", "ecoLead": "由同一團隊與同一引擎營運的十個網站。"},
+        "back_to_ko": {"htmlLang": "ko", "select": "ko"}
+      },
+      "filter_kept_after_language_switch": {"en_count": "705 stores in 전북특별자치도 익산시 · Cafe", "catSel": "비알코올"}
+    },
+    "2_filter_map_pins_select": {
+      "query": "익산 카페",
+      "summary_list": "전북특별자치도 익산시 매장 705곳 · 카페",
+      "stats": {"results": 705, "hiddenPins": 705, "cat": "비알코올", "catSel": "비알코올", "filtering": true},
+      "map": {"hitClusterBubbles": 10, "clusterSum": [2,4,16,5,16,5,4,8,42,603], "clusterSumTotal": 705, "visibleBasePins": 0},
+      "pin_categories_catL": {"음식": 653, "예술·스포츠": 52, "note": "음식 653 = 중분류 비알코올 카페, 예술·스포츠 52 = 스터디카페(중분류 도서관·사적지)"},
+      "category_select": {"value": "비알코올", "label": "카페 (705)"},
+      "chip_cafe": {"count": "705곳 · 카페", "catSel": "비알코올", "pins": 705},
+      "chip_off": {"count": "13,760곳", "catSel": ""},
+      "select_소매": {"count": "4,216곳 · 소매", "pins": 4216, "pinCats": {"소매": 300}, "note": "4,216곳은 핀 300개 상한"},
+      "url_q_share": {"input": "익산 카페", "count": "705곳 · 카페", "catSel": "비알코올"}
+    },
+    "3_show_on_map": {
+      "before": {"mapTop": 940, "viewport": 844},
+      "after_click": {"mapTop": 224, "scrollY": 716, "popupOpen": true, "zoom": 17, "popupText": "공공데이터 등록 / 가비 / 비알코올 · 카페 · 영등동 / 전북특별자치도 익산시 선화로49길 29-2"},
+      "result": "지도가 뷰포트 안(상단 224px)으로 올라오고 해당 카페 팝업이 열림"
+    },
+    "4_bottom_bar_clearance": {
+      "pageOwnFixedBars": "없음(실측 position:fixed 요소 0, sticky 헤더만)",
+      "mobile_pl_padding_bottom": "96px (+ env(safe-area-inset-bottom))",
+      "footer_padding_bottom": "84px + safe-area",
+      "html_scroll_padding_bottom": "96px",
+      "at_page_bottom": {"bizInfoBottom": 757, "viewport": 844, "clearance": 87},
+      "result": "문서 끝에서 마지막 사업자 정보/약관이 뷰포트 바닥에서 87px 위 — 56~64px 앱·브라우저 하단 바가 겹쳐도 가리지 않음"
+    },
+    "5_duplicate_stores": {
+      "dedupe_rule": "상호+주소+소분류+좌표(소수 5자리) 동일 행만 1개로",
+      "iksan": {"raw_rows": 13869, "unique": 13760, "removed": 109},
+      "cafe_search": {"raw": 708, "unique": 705, "removed": 3},
+      "rendered_140_cards_duplicates": [],
+      "nationwide_duplicate_rows": 23897,
+      "region_label_after_load": "익산시 (13,760)"
+    },
+    "6_pilot_and_ecosystem": {
+      "hero_line": "실증 매장 1호(익산 서울식당)를 포함해 … 모두 3,184,227곳을 지역·업종·동으로 찾습니다. 「내 주변」이나 도시 이름 검색으로 바로 전환…",
+      "map_bar_button": {"text": "내 주변으로", "data_dnear": true, "data_dfitall": false},
+      "near_me_denied": {"toast": "위치를 확인할 수 없어 지금 고른 지역 중심으로 지도를 옮겼습니다…", "map_after": {"lat": 36.0228, "lng": 127.0011, "zoom": 10}},
+      "eco_sites": ["aidodo.kr", "axc.aidodo.kr", "pro.aidodo.kr", "showcase.aidodo.kr", "b2b.aidodo.kr", "cloud.aidodo.kr", "bpo.aidodo.kr", "pay.aidodo.kr", "geo.aidodo.kr", "kamf.aidodo.kr"],
+      "eco_lead": "같은 팀과 같은 엔진이 운영하는 열 개의 사이트입니다.",
+      "contact": ["ydlee@krsys.net", "02-1544-7668", "www.krsys.net"]
+    },
+    "7_mobile_map_touch": {
+      "before_tap": {"leaflet-touch-drag": false, "touch-action": "pan-x pan-y", "note": "지도 위에서도 페이지 스크롤이 통과"},
+      "after_tap": {"leaflet-touch-drag": true, "toast": "이제 지도를 손가락으로 움직일 수 있습니다…"}
+    },
+    "console_errors": {"mobile": [], "desktop": []},
+    "horizontal_overflow": {"390": [390, 390], "1440": [1440, 1440]}
+  },
+  "screenshots": [
+    "live-390-01-first-screen.png",
+    "live-390-02-cafe-map-cluster.png",
+    "live-390-03-cafe-filters.png",
+    "live-390-04-map-focus.png",
+    "live-390-05-bottom.png",
+    "live-390-06-lang-zh.png",
+    "live-390-07-map-drag-on.png",
+    "live-390-08-en-after-cafe.png",
+    "live-1440-01-first-screen.png"
+  ]
+}
