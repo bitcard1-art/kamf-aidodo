@@ -3658,17 +3658,26 @@
       (dongFilter ? ' ' + dongFilter : '');
     /* 해외 거점(나트랑)은 출처가 OpenStreetMap 이므로 문구를 바꾼다. */
     const extNow = !!(window.KAMF_IKSAN && window.KAMF_IKSAN.isExt && window.KAMF_IKSAN.isExt());
-    const srcName = extNow ? 'OpenStreetMap'
-      : L5('공공데이터', 'public data', 'dữ liệu công khai', '公共データ', '公共資料');
+    /* 해외는 행정동이 아니라 구(区·區) 단위라 문구를 바꾼다. */
+    const areaWord = extNow
+      ? L5('구 이름 인식', 'Ward detected', 'Nhận ra quận', '区名を認識', '辨識區名')
+      : L5('동 이름 인식', 'Neighbourhood detected', 'Nhận ra phường', '行政洞を認識', '辨識行政區');
+    const areaWhole = extNow
+      ? L5(' · 이 구 전체 보기', ' · showing the whole ward', ' · xem toàn quận', ' · この区全体を表示', ' · 顯示此區全部')
+      : L5(' · 이 동 전체 보기', ' · showing the whole neighbourhood', ' · xem toàn phường', ' · この洞全体を表示', ' · 顯示此行政區全部');
     const cardName = extNow ? L5('매장', 'store', 'quán', '店舗', '店家')
       : L5('공공데이터 매장', 'Public-dataset stores', 'quán dữ liệu công khai', '公共データ店舗', '公共資料店家');
+    const srcName = extNow ? 'OpenStreetMap'
+      : L5('공공데이터', 'public data', 'dữ liệu công khai', '公共データ', '公共資料');
     const here = (pilotHere != null) ? pilotHere : !!(window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere());
     /* 검색어에서 지역명·동 이름을 찾아 다른 지역(행정동)으로 넘어온 경우 그 사실을 먼저 밝힌다. */
     const hit0 = dfDetect();
     const moved = !!(hit0 && hit0.code && window.KAMF_IKSAN && window.KAMF_IKSAN.region() === hit0.code && (hit0.rest || '') !== dirQuery.trim());
     /* "보라동 맛집" → 동 이름 인식: “보라동” → 경기도 용인시 기흥구 보라동 */
+    const regionArea = ((window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : '') +
+      ' ' + ((hit0 && (hit0.dongKo || hit0.dong)) || dongFilter || '');
     const dongNote = (moved && hit0.dong && dongFilter === hit0.dong)
-      ? '<p class="df-ai-reg">' + L5('동 이름 인식: “' + hit0.dongToken + '” → ' + region + (hit0.rest ? '' : ' · 이 동 전체 보기'), 'Neighbourhood detected: “' + hit0.dongToken + '” → ' + region + (hit0.rest ? '' : ' · showing the whole neighbourhood'), 'Nhận ra phường: “' + hit0.dongToken + '” → ' + region + (hit0.rest ? '' : ' · xem toàn phường'), '行政洞を認識: 「' + hit0.dongToken + '」→ ' + region + (hit0.rest ? '' : ' · この洞全体を表示'), '辨識行政區：「' + hit0.dongToken + '」→ ' + region + (hit0.rest ? '' : ' · 顯示此行政區全部')) + '</p>'
+      ? '<p class="df-ai-reg">' + areaWord + ': “' + esc(hit0.dongToken) + '” → ' + esc(regionArea) + (hit0.rest ? '' : areaWhole) + '</p>'
       : '';
     const regNote = (moved && !hit0.byDong && !(hit0.dong && dongFilter === hit0.dong))
       ? '<p class="df-ai-reg">' + L5('지역명 인식: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · 이 지역 전체 보기'), 'District detected: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · showing the whole district'), 'Nhận ra khu vực: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · xem toàn khu vực'), '地域名を認識: 「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · この地域全体を表示'), '辨識地區名：「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · 顯示此地區全部')) + '</p>'
