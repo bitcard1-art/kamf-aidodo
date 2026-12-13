@@ -205,7 +205,7 @@
       dongCount[it.dong] = (dongCount[it.dong] || 0) + 1;
       if (it.catM === catM) {
         cat++;
-        var s = it.catS || '—';
+        var s = it.catS || '';
         sub[s] = (sub[s] || 0) + 1;
       }
       if (it.ai) ai++;

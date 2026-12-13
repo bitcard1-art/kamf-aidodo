@@ -102,7 +102,7 @@ def main():
                 on: function () {}, off: function () {}
               };
             """)
-            ctx.route('https://cloud.aidodo.kr/**', lambda route: route.abort())
+            ctx.route('https://cloud.aidodo.kr/**', lambda route: route.fulfill(status=200, content_type='application/javascript', body=''))
             pg = ctx.new_page()
             errs = []
             pg.on('console', lambda m: errs.append(m.text[:300]) if m.type == 'error' else None)
@@ -149,6 +149,23 @@ def main():
             d['after_menu'] = pg.evaluate(STATE_JS)
             pg.screenshot(path=os.path.join(SHOTS, f'{prefix}-desktop-1440-after-menu.png'), full_page=True)
 
+        # 해외 도시(도쿄) 비교 — 36개 도시 경로 실측
+        def tokyo(pg, d, tag, prefix):
+            try:
+                pg.select_option('[data-oa-reg="2"]', 'JP_TOKYO')
+                pg.wait_for_timeout(1200)
+                pg.wait_for_function(
+                    "() => { const rows=[...document.querySelectorAll('[data-oa-col=\"2\"] [data-oa-rep] [data-oa-s]')];"
+                    " return rows.length>0 && rows.every(td => td.innerText.trim() && td.innerText.trim() !== '—'); }",
+                    timeout=60000)
+            except Exception as e:
+                d['tokyo_err'] = str(e)[:160]
+            pg.wait_for_timeout(1500)
+            d['tokyo'] = pg.evaluate(STATE_JS)
+            pg.screenshot(path=os.path.join(SHOTS, f'{prefix}-{tag}.png'), full_page=True)
+            rep['shots'].append(f'{prefix}-{tag}.png')
+
+        run(1440, 900, f'{BASE}/?mode=owner#area', 'desktop-1440-tokyo', 600, tokyo)
         run(1440, 900, f'{BASE}/?mode=owner#area', 'desktop-1440', 500)
         run(390, 844, f'{BASE}/?mode=owner#area', 'mobile-390', 501)
         run(390, 844, f'{BASE}/?mode=owner#owner', 'mobile-390-menu', 504, via_menu)
