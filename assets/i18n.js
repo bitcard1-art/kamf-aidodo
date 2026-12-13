@@ -109,16 +109,16 @@
 
     dtEyebrow: ['256 Korean districts + 46 cities abroad · small-business DB', '256 quận/huyện Hàn Quốc + 46 thành phố nước ngoài · CSDL hộ kinh doanh', '韓国256市区郡＋海外46都市 · 小規模事業者DB', '韓國 256 市郡區 ＋ 海外 46 城市 · 小微商家資料庫'],
     dtH2: [
-      'Not only restaurants, cafés and spas. 2.75M small businesses in Korea plus 226,779 in 46 cities abroad.',
-      'Không chỉ quán ăn, cà phê, spa. 2,75 triệu hộ kinh doanh ở Hàn Quốc và 226.779 ở 46 thành phố nước ngoài.',
-      '飲食店・カフェ・スパだけではありません。韓国275万＋海外46都市22万の小規模事業者。',
-      '不只餐廳、咖啡店、SPA。韓國 275 萬＋海外 46 城市 22 萬小微商家。'
+      'Not only restaurants, cafés and spas. 2.75M small businesses in Korea plus 228,080 in 46 cities abroad.',
+      'Không chỉ quán ăn, cà phê, spa. 2,75 triệu hộ kinh doanh ở Hàn Quốc và 228.080 ở 46 thành phố nước ngoài.',
+      '飲食店・カフェ・スパだけではありません。韓国275万＋海外46都市23万の小規模事業者。',
+      '不只餐廳、咖啡店、SPA。韓國 275 萬＋海外 46 城市 23 萬小微商家。'
     ],
     dtLead: [
-      'KAMF does not cover only restaurants, cafés, lodging and beauty. Hardware stores, repair, installation, retail, laundries and everyday services — all 247 categories in the KOSME commercial-district dataset can connect to an AI manager. Korea is complete: 2,753,778 stores across all 256 districts. Abroad, 226,779 stores in 46 cities — Tokyo, Osaka, Taipei, Bangkok, Paris, New York and more — come from OpenStreetMap (ODbL) and the Taiwan Tourism Bureau. Together that is 2.97 million stores.',
-      'KAMF không chỉ dành cho quán ăn, cà phê, lưu trú và làm đẹp. Cửa hàng kim khí, sửa chữa, lắp đặt, bán lẻ, giặt là và dịch vụ đời sống — toàn bộ 247 ngành trong dữ liệu khu thương mại của KOSME đều gắn được trợ lý AI. Hàn Quốc đã đủ 2.753.778 cửa hàng ở 256 quận/huyện; nước ngoài có 226.779 quán ở 46 thành phố (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…) từ OpenStreetMap (ODbL) và Cục Du lịch Đài Loan. Tổng cộng 2,97 triệu cửa hàng.',
-      'KAMFは飲食・カフェ・宿泊・美容だけを扱いません。金物店・修理・設備・小売・クリーニング・生活サービスまで、小商工人市場振興公団の商街(商圏)情報にある247業種すべてをAIマネージャーにつなぎます。韓国は256市区郡2,753,778店を全件搭載し、海外は東京・大阪・台北・バンコク・パリ・ニューヨークなど46都市226,779店をOpenStreetMap（ODbL）・台湾観光署の登録値で載せました。合わせて297万店です。',
-      'KAMF不只處理餐廳、咖啡店、住宿與美容。五金行、修理、設備、零售、洗衣與生活服務，小商工人市場振興公團商圈資料中的247個業別全部都能接上 AI 管理者。韓國 256 個市郡區 2,753,778 家已全數上圖；海外 46 城市 226,779 家（東京、大阪、台北、曼谷、巴黎、紐約、上海、深圳等）取自 OpenStreetMap（ODbL）與台灣觀光署。合計 297 萬家。'
+      'KAMF does not cover only restaurants, cafés, lodging and beauty. Hardware stores, repair, installation, retail, laundries and everyday services — all 247 categories in the KOSME commercial-district dataset can connect to an AI manager. Korea is complete: 2,753,778 stores across all 256 districts. Abroad, 228,080 stores in 46 cities — Tokyo, Osaka, Taipei, Bangkok, Paris, New York and more — come from OpenStreetMap (ODbL) and the Taiwan Tourism Bureau. Together that is 2.97 million stores.',
+      'KAMF không chỉ dành cho quán ăn, cà phê, lưu trú và làm đẹp. Cửa hàng kim khí, sửa chữa, lắp đặt, bán lẻ, giặt là và dịch vụ đời sống — toàn bộ 247 ngành trong dữ liệu khu thương mại của KOSME đều gắn được trợ lý AI. Hàn Quốc đã đủ 2.753.778 cửa hàng ở 256 quận/huyện; nước ngoài có 228.080 quán ở 46 thành phố (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…) từ OpenStreetMap (ODbL) và Cục Du lịch Đài Loan. Tổng cộng 2,97 triệu cửa hàng.',
+      'KAMFは飲食・カフェ・宿泊・美容だけを扱いません。金物店・修理・設備・小売・クリーニング・生活サービスまで、小商工人市場振興公団の商街(商圏)情報にある247業種すべてをAIマネージャーにつなぎます。韓国は256市区郡2,753,778店を全件搭載し、海外は東京・大阪・台北・バンコク・パリ・ニューヨークなど46都市228,080店をOpenStreetMap（ODbL）・台湾観光署の登録値で載せました。合わせて297万店です。',
+      'KAMF不只處理餐廳、咖啡店、住宿與美容。五金行、修理、設備、零售、洗衣與生活服務，小商工人市場振興公團商圈資料中的247個業別全部都能接上 AI 管理者。韓國 256 個市郡區 2,753,778 家已全數上圖；海外 46 城市 228,080 家（東京、大阪、台北、曼谷、巴黎、紐約、上海、深圳等）取自 OpenStreetMap（ODbL）與台灣觀光署。合計 297 萬家。'
     ],
     dt1n: ['2,753,776', '2.753.776', '2,753,776', '2,753,776'],
     dt1t: ['Storefronts open nationwide', 'Cửa hàng đang hoạt động toàn quốc', '全国の営業中店舗', '全國營業中店家'],
@@ -139,10 +139,10 @@
     dt3n: ['46 cities', '46 thành phố', '46都市', '46 城市'],
     dt3t: ['Cities abroad — OpenStreetMap', 'Thành phố nước ngoài — OpenStreetMap', '海外拠点 — OpenStreetMap', '海外據點 — OpenStreetMap'],
     dt3p: [
-      'Tokyo 36,688 · Osaka 12,951 · Taipei 26,162 · Bangkok 7,543 · Paris 15,214 · New York 5,250 and more — 226,779 stores in 46 cities. The source is OpenStreetMap (ODbL) and the Taiwan Tourism Bureau; only the values that exist (phone, website, hours) are shown and missing ones stay empty.',
-      'Tokyo 36.688 · Osaka 12.951 · Đài Bắc 26.162 · Bangkok 7.543 · Paris 15.214 · New York 5.250… — 226.779 quán ở 46 thành phố. Nguồn là OpenStreetMap (ODbL) và Cục Du lịch Đài Loan; chỉ hiển thị giá trị có thật (điện thoại, website, giờ mở) và để trống giá trị thiếu.',
-      '東京36,688・大阪12,951・台北26,162・バンコク7,543・パリ15,214・ニューヨーク5,250など46都市226,779店。出典はOpenStreetMap（ODbL）・台湾観光署で、ある値（電話・ホームページ・営業時間）だけを表示し、ない値は空欄にします。',
-      '東京 36,688、大阪 12,951、台北 26,162、曼谷 7,543、巴黎 15,214、紐約 5,250 等 46 城市 226,779 家。來源為 OpenStreetMap（ODbL）與台灣觀光署，只顯示實際存在的值（電話、網站、營業時間），沒有的留空。'
+      'Tokyo 36,688 · Osaka 12,951 · Taipei 26,162 · Bangkok 7,543 · Paris 15,214 · New York 5,250 and more — 228,080 stores in 46 cities. The source is OpenStreetMap (ODbL) and the Taiwan Tourism Bureau; only the values that exist (phone, website, hours) are shown and missing ones stay empty.',
+      'Tokyo 36.688 · Osaka 12.951 · Đài Bắc 26.162 · Bangkok 7.543 · Paris 15.214 · New York 5.250… — 228.080 quán ở 46 thành phố. Nguồn là OpenStreetMap (ODbL) và Cục Du lịch Đài Loan; chỉ hiển thị giá trị có thật (điện thoại, website, giờ mở) và để trống giá trị thiếu.',
+      '東京36,688・大阪12,951・台北26,162・バンコク7,543・パリ15,214・ニューヨーク5,250など46都市228,080店。出典はOpenStreetMap（ODbL）・台湾観光署で、ある値（電話・ホームページ・営業時間）だけを表示し、ない値は空欄にします。',
+      '東京 36,688、大阪 12,951、台北 26,162、曼谷 7,543、巴黎 15,214、紐約 5,250 等 46 城市 228,080 家。來源為 OpenStreetMap（ODbL）與台灣觀光署，只顯示實際存在的值（電話、網站、營業時間），沒有的留空。'
     ],
     dt4n: ['1,511 + 1,007', '1.511 + 1.007', '1,511 + 1,007', '1,511 + 1,007'],
     dt4t: ['Century shops · Century small manufacturers', 'Quán trăm năm · Hộ sản xuất nhỏ trăm năm', '百年店・百年小商工人', '百年店家 · 百年小商工人'],
@@ -744,24 +744,24 @@
   /* meta per language */
   const META = {
     ko: {
-      title: 'KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 46개 도시 22만 | kamf.aidodo.kr',
-      desc: '한국 256개 시·군·구 2,753,778곳과 해외 46개 도시 226,779곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등)을 지도에 탑재했습니다. 시·도 → 시·군·구를 고르거나 “오사카 맛집”처럼 지역명을 검색하면 지도가 그 도시로 이동합니다. 실증 1호 매장 — 익산 신동 서울식당. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
+      title: 'KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 46개 도시 23만 | kamf.aidodo.kr',
+      desc: '한국 256개 시·군·구 2,753,778곳과 해외 46개 도시 228,080곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등)을 지도에 탑재했습니다. 시·도 → 시·군·구를 고르거나 “오사카 맛집”처럼 지역명을 검색하면 지도가 그 도시로 이동합니다. 실증 1호 매장 — 익산 신동 서울식당. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
     },
     en: {
       title: 'KAMF · Small-business store directory — 2.75M shops in Korea + 210,000 in 46 cities abroad',
-      desc: '2,753,778 shops across all 256 Korean districts plus 226,779 in 46 cities abroad (Tokyo, Osaka, Taipei, Bangkok, Paris, New York, Shanghai, Shenzhen and more) are on the map. Pick a province and district, or search an area name such as “Osaka food”, and the map flies there. Pilot #1 store: Seoul Sikdang in Sin-dong, Iksan. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
+      desc: '2,753,778 shops across all 256 Korean districts plus 228,080 in 46 cities abroad (Tokyo, Osaka, Taipei, Bangkok, Paris, New York, Shanghai, Shenzhen and more) are on the map. Pick a province and district, or search an area name such as “Osaka food”, and the map flies there. Pilot #1 store: Seoul Sikdang in Sin-dong, Iksan. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
     },
     vi: {
       title: 'KAMF · Danh bạ cửa hàng hộ kinh doanh — 2,75 triệu ở Hàn Quốc + 210.000 ở 46 thành phố',
-      desc: 'Toàn bộ 2.753.778 quán ở 256 quận/huyện Hàn Quốc và 226.779 quán ở 46 thành phố nước ngoài (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…) đã ở trên bản đồ. Chọn tỉnh và quận/huyện, hoặc nhập khu vực như “오사카 맛집” để bản đồ bay tới. Quán thí điểm số 1: Nhà hàng Seoul (Iksan). Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
+      desc: 'Toàn bộ 2.753.778 quán ở 256 quận/huyện Hàn Quốc và 228.080 quán ở 46 thành phố nước ngoài (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…) đã ở trên bản đồ. Chọn tỉnh và quận/huyện, hoặc nhập khu vực như “오사카 맛집” để bản đồ bay tới. Quán thí điểm số 1: Nhà hàng Seoul (Iksan). Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
     },
     ja: {
-      title: 'KAMF · 小規模事業者の店舗ディレクトリ — 韓国275万＋海外46都市22万店',
-      desc: '韓国256市区郡の2,753,778店と海外46都市226,779店（東京・大阪・台北・バンコク・パリ・ニューヨーク・上海・深圳など）を地図に載せました。市・道と市区郡を選ぶか、「오사카 맛집」のように地域名を入れると地図がその都市へ移動します。実証1号店 — 益山新洞のソウル食堂。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
+      title: 'KAMF · 小規模事業者の店舗ディレクトリ — 韓国275万＋海外46都市23万店',
+      desc: '韓国256市区郡の2,753,778店と海外46都市228,080店（東京・大阪・台北・バンコク・パリ・ニューヨーク・上海・深圳など）を地図に載せました。市・道と市区郡を選ぶか、「오사카 맛집」のように地域名を入れると地図がその都市へ移動します。実証1号店 — 益山新洞のソウル食堂。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
     },
     zh: {
-      title: 'KAMF · 小微商家店家目錄 — 韓國 275 萬＋海外 46 城市 22 萬家',
-      desc: '韓國 256 個市郡區的 2,753,778 家與海外 46 城市 226,779 家（東京、大阪、台北、曼谷、巴黎、紐約、上海、深圳等）已上地圖。選市·道與市郡區，或像「오사카 맛집」一樣輸入地區名，地圖就會飛到該城市。實證 1 號店 — 益山新洞首爾食堂。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
+      title: 'KAMF · 小微商家店家目錄 — 韓國 275 萬＋海外 46 城市 23 萬家',
+      desc: '韓國 256 個市郡區的 2,753,778 家與海外 46 城市 228,080 家（東京、大阪、台北、曼谷、巴黎、紐約、上海、深圳等）已上地圖。選市·道與市郡區，或像「오사카 맛집」一樣輸入地區名，地圖就會飛到該城市。實證 1 號店 — 益山新洞首爾食堂。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
     }
   };
 
