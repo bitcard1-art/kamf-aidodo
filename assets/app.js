@@ -3654,8 +3654,15 @@
     const label = dirSit ? dirSitLabel(dirSit) : dirChip ? dirChipLabel(dirChip) : intent.text;
     const ik = (typeof ikCount === 'number') ? ikCount
       : ((intent.text && window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(effQ, dirSit, dongFilter, dirChip) : 0);
+    /* 지역 이름 — 해외는 구(区) 이름을 한국어 표기로 덧붙인다(도쿄 시부야구). */
+    const dongKoOf = (function () {
+      try {
+        const d = window.KAMF_IKSAN && window.KAMF_IKSAN.detectRegion ? window.KAMF_IKSAN.detectRegion(dirQuery) : null;
+        return (d && d.dong === dongFilter && d.dongKo) ? d.dongKo : '';
+      } catch (e) { return ''; }
+    })();
     const region = ((window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : '') +
-      (dongFilter ? ' ' + dongFilter : '');
+      (dongFilter ? ' ' + (dongKoOf || dongFilter) : '');
     /* 해외 거점(나트랑)은 출처가 OpenStreetMap 이므로 문구를 바꾼다. */
     const extNow = !!(window.KAMF_IKSAN && window.KAMF_IKSAN.isExt && window.KAMF_IKSAN.isExt());
     /* 해외는 행정동이 아니라 구(区·區) 단위라 문구를 바꾼다. */
