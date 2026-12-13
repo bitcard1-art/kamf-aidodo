@@ -347,6 +347,39 @@
     "インド",
     "印度"
    ]
+  },
+  {
+   "key": "EXTCA",
+   "label": [
+    "캐나다",
+    "Canada",
+    "Canada",
+    "カナダ",
+    "加拿大"
+   ],
+   "aliases": [
+    "캐나다",
+    "canada",
+    "カナダ",
+    "加拿大"
+   ]
+  },
+  {
+   "key": "EXTMX",
+   "label": [
+    "멕시코",
+    "Mexico",
+    "México",
+    "メキシコ",
+    "墨西哥"
+   ],
+   "aliases": [
+    "멕시코",
+    "mexico",
+    "méxico",
+    "メキシコ",
+    "墨西哥"
+   ]
   }
  ],
  "cities": [
@@ -2360,6 +2393,700 @@
     "Binondo·Quiapo",
     "Ortigas",
     "Quezon City·Cubao"
+   ]
+  },
+  {
+   "key": "sanfrancisco",
+   "code": "US_SANFRANCISCO",
+   "group": "EXTUS",
+   "src": "intl-namerica/sanfrancisco-merchants.json",
+   "out": "sanfrancisco-merchants.json",
+   "ko": "샌프란시스코",
+   "en": "San Francisco",
+   "vi": "Xan Phranxixcô",
+   "ja": "サンフランシスコ",
+   "zh": "舊金山",
+   "aliases": [
+    "샌프란시스코",
+    "sanfrancisco",
+    "san francisco",
+    "sf",
+    "サンフランシスコ",
+    "舊金山",
+    "샌프란"
+   ],
+   "forms": {
+    "차이나타운": [
+     "Chinatown"
+    ],
+    "유니언 스퀘어": [
+     "Union Square"
+    ],
+    "피셔맨스 워프": [
+     "Fisherman's Wharf"
+    ],
+    "소마": [
+     "SoMa"
+    ],
+    "미션 디스트릭트": [
+     "Mission District"
+    ]
+   },
+   "count": 4547,
+   "center": [
+    37.778859,
+    -122.408826
+   ],
+   "wards": [
+    "차이나타운",
+    "유니언 스퀘어",
+    "피셔맨스 워프",
+    "소마",
+    "미션 디스트릭트"
+   ]
+  },
+  {
+   "key": "chicago",
+   "code": "US_CHICAGO",
+   "group": "EXTUS",
+   "src": "intl-namerica/chicago-merchants.json",
+   "out": "chicago-merchants.json",
+   "ko": "시카고",
+   "en": "Chicago",
+   "vi": "Chicago",
+   "ja": "シカゴ",
+   "zh": "芝加哥",
+   "aliases": [
+    "시카고",
+    "chicago",
+    "シカゴ",
+    "芝加哥"
+   ],
+   "forms": {
+    "더 루프": [
+     "The Loop"
+    ],
+    "리버 노스": [
+     "River North"
+    ],
+    "링컨 파크": [
+     "Lincoln Park"
+    ],
+    "위커 파크": [
+     "Wicker Park"
+    ],
+    "차이나타운": [
+     "Chinatown"
+    ],
+    "하이드 파크": [
+     "Hyde Park"
+    ]
+   },
+   "count": 3742,
+   "center": [
+    41.859103,
+    -87.635836
+   ],
+   "wards": [
+    "더 루프",
+    "리버 노스",
+    "링컨 파크",
+    "위커 파크",
+    "차이나타운",
+    "하이드 파크"
+   ]
+  },
+  {
+   "key": "seattle",
+   "code": "US_SEATTLE",
+   "group": "EXTUS",
+   "src": "intl-namerica/seattle-merchants.json",
+   "out": "seattle-merchants.json",
+   "ko": "시애틀",
+   "en": "Seattle",
+   "vi": "Seattle",
+   "ja": "シアトル",
+   "zh": "西雅圖",
+   "aliases": [
+    "시애틀",
+    "seattle",
+    "シアトル",
+    "西雅圖"
+   ],
+   "forms": {
+    "파이크 플레이스": [
+     "Pike Place Market"
+    ],
+    "다운타운": [
+     "Downtown"
+    ],
+    "캐피톨 힐": [
+     "Capitol Hill"
+    ],
+    "발라드": [
+     "Ballard"
+    ],
+    "유니버시티 디스트릭트": [
+     "University District"
+    ]
+   },
+   "count": 3106,
+   "center": [
+    47.638346,
+    -122.348804
+   ],
+   "wards": [
+    "파이크 플레이스",
+    "다운타운",
+    "캐피톨 힐",
+    "발라드",
+    "유니버시티 디스트릭트"
+   ]
+  },
+  {
+   "key": "boston",
+   "code": "US_BOSTON",
+   "group": "EXTUS",
+   "src": "intl-namerica/boston-merchants.json",
+   "out": "boston-merchants.json",
+   "ko": "보스턴",
+   "en": "Boston",
+   "vi": "Boston",
+   "ja": "ボストン",
+   "zh": "波士頓",
+   "aliases": [
+    "보스턴",
+    "boston",
+    "ボストン",
+    "波士頓"
+   ],
+   "forms": {
+    "노스 엔드": [
+     "North End"
+    ],
+    "시포트": [
+     "Seaport District"
+    ],
+    "다운타운": [
+     "Downtown / Financial District",
+     "Downtown",
+     "Financial District"
+    ],
+    "백 베이": [
+     "Back Bay"
+    ],
+    "하버드 스퀘어": [
+     "Harvard Square"
+    ]
+   },
+   "count": 2116,
+   "center": [
+    42.359059,
+    -71.081502
+   ],
+   "wards": [
+    "노스 엔드",
+    "시포트",
+    "다운타운",
+    "백 베이",
+    "하버드 스퀘어"
+   ]
+  },
+  {
+   "key": "miami",
+   "code": "US_MIAMI",
+   "group": "EXTUS",
+   "src": "intl-namerica/miami-merchants.json",
+   "out": "miami-merchants.json",
+   "ko": "마이애미",
+   "en": "Miami",
+   "vi": "Miami",
+   "ja": "マイアミ",
+   "zh": "邁阿密",
+   "aliases": [
+    "마이애미",
+    "miami",
+    "マイアミ",
+    "邁阿密",
+    "마이애미비치",
+    "miami beach"
+   ],
+   "forms": {
+    "사우스 비치": [
+     "South Beach"
+    ],
+    "브리클": [
+     "Brickell"
+    ],
+    "윈우드": [
+     "Wynwood"
+    ],
+    "리틀 하바나": [
+     "Little Havana"
+    ],
+    "코코넛 그로브": [
+     "Coconut Grove"
+    ]
+   },
+   "count": 1439,
+   "center": [
+    25.767027,
+    -80.187288
+   ],
+   "wards": [
+    "사우스 비치",
+    "브리클",
+    "윈우드",
+    "리틀 하바나",
+    "코코넛 그로브"
+   ]
+  },
+  {
+   "key": "lasvegas",
+   "code": "US_LASVEGAS",
+   "group": "EXTUS",
+   "src": "intl-namerica/lasvegas-merchants.json",
+   "out": "lasvegas-merchants.json",
+   "ko": "라스베이거스",
+   "en": "Las Vegas",
+   "vi": "Las Vegas",
+   "ja": "ラスベガス",
+   "zh": "拉斯維加斯",
+   "aliases": [
+    "라스베이거스",
+    "라스베가스",
+    "lasvegas",
+    "las vegas",
+    "vegas",
+    "ラスベガス",
+    "拉斯維加斯"
+   ],
+   "forms": {
+    "아츠 디스트릭트": [
+     "Arts District"
+    ],
+    "다운타운": [
+     "Downtown / Fremont",
+     "Downtown",
+     "Fremont"
+    ],
+    "라스베이거스 스트립": [
+     "Las Vegas Strip"
+    ],
+    "차이나타운": [
+     "Chinatown (Spring Mountain)"
+    ]
+   },
+   "count": 1622,
+   "center": [
+    36.136078,
+    -115.173259
+   ],
+   "wards": [
+    "아츠 디스트릭트",
+    "다운타운",
+    "라스베이거스 스트립",
+    "차이나타운"
+   ]
+  },
+  {
+   "key": "austin",
+   "code": "US_AUSTIN",
+   "group": "EXTUS",
+   "src": "intl-namerica/austin-merchants.json",
+   "out": "austin-merchants.json",
+   "ko": "오스틴",
+   "en": "Austin",
+   "vi": "Austin",
+   "ja": "オースティン",
+   "zh": "奧斯汀",
+   "aliases": [
+    "오스틴",
+    "austin",
+    "オースティン",
+    "奧斯汀"
+   ],
+   "forms": {
+    "다운타운": [
+     "Downtown / Congress Ave",
+     "Downtown",
+     "Congress Ave"
+    ],
+    "이스트 오스틴": [
+     "East Austin"
+    ],
+    "사우스 콩그레스": [
+     "South Congress"
+    ],
+    "더 도메인": [
+     "The Domain"
+    ]
+   },
+   "count": 1210,
+   "center": [
+    30.322992,
+    -97.735957
+   ],
+   "wards": [
+    "다운타운",
+    "이스트 오스틴",
+    "사우스 콩그레스",
+    "더 도메인"
+   ]
+  },
+  {
+   "key": "honolulu",
+   "code": "US_HONOLULU",
+   "group": "EXTUS",
+   "src": "intl-namerica/honolulu-merchants.json",
+   "out": "honolulu-merchants.json",
+   "ko": "호놀룰루",
+   "en": "Honolulu",
+   "vi": "Honolulu",
+   "ja": "ホノルル",
+   "zh": "檀香山",
+   "aliases": [
+    "호놀룰루",
+    "honolulu",
+    "하와이",
+    "hawaii",
+    "ホノルル",
+    "檀香山"
+   ],
+   "forms": {
+    "와이키키": [
+     "Waikiki"
+    ],
+    "알라 모아나": [
+     "Ala Moana"
+    ],
+    "다운타운": [
+     "Downtown / Chinatown",
+     "Downtown",
+     "Chinatown"
+    ],
+    "카이무키": [
+     "Kaimuki"
+    ]
+   },
+   "count": 1608,
+   "center": [
+    21.292261,
+    -157.834135
+   ],
+   "wards": [
+    "와이키키",
+    "알라 모아나",
+    "다운타운",
+    "카이무키"
+   ]
+  },
+  {
+   "key": "toronto",
+   "code": "CA_TORONTO",
+   "group": "EXTCA",
+   "src": "intl-namerica/toronto-merchants.json",
+   "out": "toronto-merchants.json",
+   "ko": "토론토",
+   "en": "Toronto",
+   "vi": "Toronto",
+   "ja": "トロント",
+   "zh": "多倫多",
+   "aliases": [
+    "토론토",
+    "toronto",
+    "トロント",
+    "多倫多"
+   ],
+   "forms": {
+    "영·던다스": [
+     "Yonge-Dundas"
+    ],
+    "파이낸셜 디스트릭트": [
+     "Financial District"
+    ],
+    "켄싱턴 마켓": [
+     "Kensington Market"
+    ],
+    "퀸 웨스트": [
+     "Queen West"
+    ],
+    "디스틸러리 디스트릭트": [
+     "Distillery District"
+    ],
+    "코리아타운": [
+     "Koreatown"
+    ]
+   },
+   "count": 4358,
+   "center": [
+    43.65335,
+    -79.390845
+   ],
+   "wards": [
+    "영·던다스",
+    "파이낸셜 디스트릭트",
+    "켄싱턴 마켓",
+    "퀸 웨스트",
+    "디스틸러리 디스트릭트",
+    "코리아타운"
+   ]
+  },
+  {
+   "key": "vancouver",
+   "code": "CA_VANCOUVER",
+   "group": "EXTCA",
+   "src": "intl-namerica/vancouver-merchants.json",
+   "out": "vancouver-merchants.json",
+   "ko": "밴쿠버",
+   "en": "Vancouver",
+   "vi": "Vancouver",
+   "ja": "バンクーバー",
+   "zh": "溫哥華",
+   "aliases": [
+    "밴쿠버",
+    "vancouver",
+    "バンクーバー",
+    "溫哥華"
+   ],
+   "forms": {
+    "개스타운": [
+     "Gastown / Chinatown",
+     "Gastown",
+     "Chinatown"
+    ],
+    "예일타운": [
+     "Yaletown"
+    ],
+    "그랜빌 아일랜드": [
+     "Granville Island"
+    ],
+    "다운타운": [
+     "Downtown / Robson",
+     "Downtown",
+     "Robson"
+    ],
+    "커머셜 드라이브": [
+     "Commercial Drive"
+    ],
+    "키칠라노": [
+     "Kitsilano"
+    ]
+   },
+   "count": 3296,
+   "center": [
+    49.276134,
+    -123.117973
+   ],
+   "wards": [
+    "개스타운",
+    "예일타운",
+    "그랜빌 아일랜드",
+    "다운타운",
+    "커머셜 드라이브",
+    "키칠라노"
+   ]
+  },
+  {
+   "key": "montreal",
+   "code": "CA_MONTREAL",
+   "group": "EXTCA",
+   "src": "intl-namerica/montreal-merchants.json",
+   "out": "montreal-merchants.json",
+   "ko": "몬트리올",
+   "en": "Montreal",
+   "vi": "Montréal",
+   "ja": "モントリオール",
+   "zh": "蒙特婁",
+   "aliases": [
+    "몬트리올",
+    "몬트리얼",
+    "montreal",
+    "montréal",
+    "モントリオール",
+    "蒙特婁"
+   ],
+   "forms": {
+    "구시가지": [
+     "Old Montreal"
+    ],
+    "카르티에 데 스펙타클": [
+     "Quartier des Spectacles"
+    ],
+    "마일 엔드": [
+     "Mile End"
+    ],
+    "다운타운": [
+     "Downtown / Ste-Catherine",
+     "Downtown",
+     "Ste-Catherine"
+    ],
+    "플라토": [
+     "Plateau Mont-Royal"
+    ]
+   },
+   "count": 3259,
+   "center": [
+    45.51368,
+    -73.576025
+   ],
+   "wards": [
+    "구시가지",
+    "카르티에 데 스펙타클",
+    "마일 엔드",
+    "다운타운",
+    "플라토"
+   ]
+  },
+  {
+   "key": "mexicocity",
+   "code": "MX_MEXICOCITY",
+   "group": "EXTMX",
+   "src": "intl-namerica/mexicocity-merchants.json",
+   "out": "mexicocity-merchants.json",
+   "ko": "멕시코시티",
+   "en": "Mexico City",
+   "vi": "Thành phố México",
+   "ja": "メキシコシティ",
+   "zh": "墨西哥城",
+   "aliases": [
+    "멕시코시티",
+    "mexicocity",
+    "mexico city",
+    "cdmx",
+    "メキシコシティ",
+    "墨西哥城"
+   ],
+   "forms": {
+    "소칼로": [
+     "Zócalo / Centro Histórico",
+     "Zócalo",
+     "Centro Histórico"
+    ],
+    "소나 로사": [
+     "Zona Rosa"
+    ],
+    "로마·콘데사": [
+     "Roma / Condesa",
+     "Roma",
+     "Condesa"
+    ],
+    "폴랑코": [
+     "Polanco"
+    ],
+    "코요아칸": [
+     "Coyoacán"
+    ]
+   },
+   "count": 4248,
+   "center": [
+    19.392365,
+    -99.161604
+   ],
+   "wards": [
+    "소칼로",
+    "소나 로사",
+    "로마·콘데사",
+    "폴랑코",
+    "코요아칸"
+   ]
+  },
+  {
+   "key": "cancun",
+   "code": "MX_CANCUN",
+   "group": "EXTMX",
+   "src": "intl-namerica/cancun-merchants.json",
+   "out": "cancun-merchants.json",
+   "ko": "칸쿤",
+   "en": "Cancún",
+   "vi": "Cancún",
+   "ja": "カンクン",
+   "zh": "坎昆",
+   "aliases": [
+    "칸쿤",
+    "캉쿤",
+    "cancun",
+    "cancún",
+    "カンクン",
+    "坎昆"
+   ],
+   "forms": {
+    "소나 호텔레라": [
+     "Zona Hotelera"
+    ],
+    "칸쿤 센트로": [
+     "Cancún Centro"
+    ],
+    "푸에르토 칸쿤": [
+     "Puerto Cancún"
+    ]
+   },
+   "count": 575,
+   "center": [
+    21.132653,
+    -86.790092
+   ],
+   "wards": [
+    "소나 호텔레라",
+    "칸쿤 센트로",
+    "푸에르토 칸쿤"
+   ]
+  },
+  {
+   "key": "monterrey",
+   "code": "MX_MONTERREY",
+   "group": "EXTMX",
+   "src": "intl-namerica/monterrey-merchants.json",
+   "out": "monterrey-merchants.json",
+   "ko": "몬테레이",
+   "en": "Monterrey",
+   "vi": "Monterrey",
+   "ja": "モンテレイ",
+   "zh": "蒙特雷",
+   "aliases": [
+    "몬테레이",
+    "monterrey",
+    "モンテレイ",
+    "蒙特雷"
+   ],
+   "forms": {
+    "바리오 안티구오": [
+     "Barrio Antiguo"
+    ],
+    "센트로": [
+     "Centro / Macroplaza",
+     "Centro",
+     "Macroplaza"
+    ],
+    "산페드로": [
+     "San Pedro / Valle Oriente",
+     "San Pedro",
+     "Valle Oriente"
+    ],
+    "델 바예": [
+     "Del Valle / Calzada San Pedro",
+     "Del Valle",
+     "Calzada San Pedro"
+    ],
+    "과달루페": [
+     "Guadalupe"
+    ],
+    "쿰브레스": [
+     "Cumbres"
+    ]
+   },
+   "count": 551,
+   "center": [
+    25.671158,
+    -100.314988
+   ],
+   "wards": [
+    "바리오 안티구오",
+    "센트로",
+    "산페드로",
+    "델 바예",
+    "과달루페",
+    "쿰브레스"
    ]
   }
  ]

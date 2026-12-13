@@ -2,7 +2,7 @@
    kamf.aidodo.kr — 사장님 「주변 상권 비교」 (4번째 전용 화면, #view-area)
    ------------------------------------------------------------
    · 기준 상권(내 동네) + 비교 상권 1~2곳을 같은 기준으로 나란히 비교
-   · 선택 범위: 국내 256개 시·군·구(3,941개 행정동) · 해외 81개 도시(상권/구)
+   · 선택 범위: 국내 256개 시·군·구(3,941개 행정동) · 해외 95개 도시(상권/구)
    · 매장 수·업종 구성 = data/regions/*.json · data/<도시>-merchants.json 실측 집계
      (window.KAMF_IKSAN.load(code) 로 탑재된 원본을 그대로 읽는다)
    · KAMF 추천 점수·구글/네이버/카카오 평점·리뷰 = /v1/kamf/places-batch-score 실시간 응답만 사용
@@ -601,15 +601,15 @@
     var m = nation();
     var kr = (m && m.total) ? nf(m.total) : '2,753,778';
     var I = window.KAMF_INTL;
-    var ext = (I && I.total) ? nf(I.total) : '394,772';
+    var ext = (I && I.total) ? nf(I.total) : '430,449';
     return '<article class="ow-card oa-notes">' +
       '<h3>' + esc(LT('수치의 출처와 한계', 'Where the numbers come from', 'Nguồn số liệu và giới hạn', '数値の出所と限界', '數字來源與限制')) + '</h3>' +
       '<ul>' +
-      '<li>' + esc(LT('매장 수·업종 구성: 탑재된 상가(상권)정보 원본(국내 ' + kr + '곳 · 256개 시·군·구, 해외 ' + ext + '곳 · 81개 도시)을 이 화면에서 다시 센 값입니다. 행정동은 국내 3,941개입니다.',
-        'Store counts and category mix are recounted here from the loaded shop register (Korea: ' + kr + ' shops in 256 districts; abroad: ' + ext + ' in 81 cities). Korea has 3,941 neighbourhoods.',
-        'Số quán và cơ cấu ngành được đếm lại từ dữ liệu gốc (Hàn Quốc ' + kr + ' quán · 256 quận/huyện; nước ngoài ' + ext + ' · 81 thành phố). Hàn Quốc có 3.941 phường.',
-        '店舗数・業種構成は搭載した商街情報の原本（韓国 ' + kr + '店・256市区郡、海外 ' + ext + '店・81都市）からこの画面で数え直した値です。韓国の行政区は3,941です。',
-        '店家數與業別結構為在本畫面從已載入的商街資料原樣（韓國 ' + kr + ' 家 · 256 個市郡區、海外 ' + ext + ' 家 · 81 城市）重算的值。韓國行政區共 3,941 個。')) + '</li>' +
+      '<li>' + esc(LT('매장 수·업종 구성: 탑재된 상가(상권)정보 원본(국내 ' + kr + '곳 · 256개 시·군·구, 해외 ' + ext + '곳 · 95개 도시)을 이 화면에서 다시 센 값입니다. 행정동은 국내 3,941개입니다.',
+        'Store counts and category mix are recounted here from the loaded shop register (Korea: ' + kr + ' shops in 256 districts; abroad: ' + ext + ' in 95 cities). Korea has 3,941 neighbourhoods.',
+        'Số quán và cơ cấu ngành được đếm lại từ dữ liệu gốc (Hàn Quốc ' + kr + ' quán · 256 quận/huyện; nước ngoài ' + ext + ' · 95 thành phố). Hàn Quốc có 3.941 phường.',
+        '店舗数・業種構成は搭載した商街情報の原本（韓国 ' + kr + '店・256市区郡、海外 ' + ext + '店・95都市）からこの画面で数え直した値です。韓国の行政区は3,941です。',
+        '店家數與業別結構為在本畫面從已載入的商街資料原樣（韓國 ' + kr + ' 家 · 256 個市郡區、海外 ' + ext + ' 家 · 95 城市）重算的值。韓國行政區共 3,941 個。')) + '</li>' +
       '<li>' + esc(LT('KAMF 점수·3사 평점·리뷰: 대표 매장 3곳씩 /v1/kamf/places-batch-score로 실시간 조회한 응답만 표시합니다. 확인되지 않은 값은 숫자 없이 「미확인」입니다.',
         'KAMF score and Google/Naver/Kakao ratings: only the live response from /v1/kamf/places-batch-score for three representative stores per market. Anything unconfirmed stays “n/a” with no number.',
         'Điểm KAMF và điểm/đánh giá 3 nền tảng: chỉ hiển thị phản hồi trực tiếp từ /v1/kamf/places-batch-score cho 3 quán đại diện mỗi khu. Giá trị chưa xác nhận để “chưa rõ”.',
