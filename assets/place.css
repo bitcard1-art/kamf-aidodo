@@ -1179,3 +1179,14 @@
   .df-quickchips::-webkit-scrollbar{display:none;}
   .df-quickchips > *{flex:none;}
 }
+/* 세로가 짧은 휴대폰(예: 360×640)에서도 지도가 첫 화면에 — 1줄 요약·상황 칩 줄은 접는다 */
+@media (max-width:600px) and (max-height:720px){
+  .df-oneline{display:none;}
+  .df-situ-wrap{display:none;}
+  .df-hero-lite .pl-h1{font-size:19px;}
+}
+@media (max-width:600px) and (max-height:720px){
+  .df-hero-lite .pl-hero-in{padding:12px 14px 11px;}
+  .df-hero-lite .pl-kicker{display:none;}
+  .df-about-btn{margin-top:6px;}
+}

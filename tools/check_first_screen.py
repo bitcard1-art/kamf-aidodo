@@ -98,7 +98,7 @@ def collect(pg, errs):
 def part_layout(out):
     for w in SIZES:
         for lang in LANGS:
-            h = 900 if w >= 1000 else 844
+            h = int(os.environ.get("HEIGHT", "900" if w >= 1000 else "844"))
             with sync_playwright() as p:
                 b = p.chromium.launch()
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1)
