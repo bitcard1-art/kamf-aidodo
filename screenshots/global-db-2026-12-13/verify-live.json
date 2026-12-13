@@ -1,0 +1,214 @@
+{
+ "base": "https://kamf.aidodo.kr",
+ "shots": [
+  "live-1440-01-first-screen.png",
+  "live-1440-02-giheung-samgyeopsal.png",
+  "live-1440-03-iksan-popup.png",
+  "live-1440-04-after-switch-giheung.png",
+  "live-1440-05-db-view.png",
+  "live-1440-06-db-section.png",
+  "live-1440-07-tokyo.png",
+  "live-390-01-first-screen.png",
+  "live-390-02-db-section.png"
+ ],
+ "assets": {
+  "app": [
+   "assets/app.js?v=20261213qa6"
+  ],
+  "sw": null
+ },
+ "giheung_load": {
+  "center": {
+   "lat": 37.27046586173051,
+   "lng": 127.1188015,
+   "zoom": 12
+  },
+  "region": "41463",
+  "pilotHere": false,
+  "seoulPins": 0,
+  "popups": [],
+  "mapDown": false,
+  "fbSeoul": 0
+ },
+ "giheung_overflow": {
+  "vw": 1440,
+  "docW": 1440,
+  "offenders": []
+ },
+ "footer_ax": {
+  "krLeft": 0,
+  "axCloud": 1
+ },
+ "giheung_search": {
+  "count": "경기도 용인시 기흥구 매장 407곳 · “삼겹살”",
+  "samgyeop": true,
+  "cards": [
+   "할매솥뚜껑삼겹살기흥",
+   "최고집솥뚜껑삼겹살",
+   "대한민국삼겹살기흥",
+   "꽃돼지삼겹살",
+   "동백돌오리삼겹살"
+  ],
+  "seoulCard": false
+ },
+ "giheung_search_map": {
+  "center": {
+   "lat": 37.27095735411618,
+   "lng": 127.11529450000002,
+   "zoom": 12
+  },
+  "region": "41463",
+  "pilotHere": false,
+  "seoulPins": 0,
+  "popups": [],
+  "mapDown": false,
+  "fbSeoul": 0
+ },
+ "iksan_back": {
+  "center": {
+   "lat": 36.02284195377633,
+   "lng": 127.0010525,
+   "zoom": 11
+  },
+  "region": "52140",
+  "pilotHere": true,
+  "seoulPins": 1,
+  "popups": [],
+  "mapDown": false,
+  "fbSeoul": 1
+ },
+ "iksan_popup_open": {
+  "center": {
+   "lat": 36.02284195377633,
+   "lng": 127.0010525,
+   "zoom": 11
+  },
+  "region": "52140",
+  "pilotHere": true,
+  "seoulPins": 1,
+  "popups": [
+   "서울식당\n한식 · 고기 · 전북 익산 신동\n\n휴무 · 단체 8명 · 5개국어 AI\n\n전북특별자치도 익산시 동"
+  ],
+  "mapDown": false,
+  "fbSeoul": 1
+ },
+ "after_switch": {
+  "center": {
+   "lat": 37.27046586173051,
+   "lng": 127.1188015,
+   "zoom": 12
+  },
+  "region": "41463",
+  "pilotHere": false,
+  "seoulPins": 0,
+  "popups": [],
+  "mapDown": false,
+  "fbSeoul": 0
+ },
+ "db_section": {
+  "title": "전국 · 글로벌 소상공인 DB 현황",
+  "cityChips": 95,
+  "regions": 10,
+  "regionCards": [
+   "일본 | 69,365곳 | 8개 도시 | 도쿄 · 오사카 · 교토 · 나고야 …",
+   "대만·홍콩 | 61,169곳 | 9개 도시 | 타이베이 · 신베이 · 타이중 · 홍콩 …",
+   "중국 | 16,961곳 | 10개 도시 | 상하이 · 베이징 · 광저우 · 선전 …",
+   "동남아 | 71,374곳 | 19개 도시 | 마닐라 · 방콕 · 하노이 · 발리 …",
+   "인도 | 16,972곳 | 4개 도시 | 벵갈루루 · 델리 · 뭄바이 · 하이데라바드",
+   "서유럽 | 30,748곳 | 5개 도시 | 파리 · 브뤼셀 · 암스테르담 · 런던 …",
+   "서남유럽 | 41,048곳 | 7개 도시 | 바르셀로나 · 마드리드 · 이스탄불 · 밀라노 …",
+   "중북동유럽 | 54,141곳 | 10개 도시 | 베를린 · 빈 · 뮌헨 · 부다페스트 …",
+   "북미 | 43,232곳 | 16개 도시 | 뉴욕 · 샌프란시스코 · 토론토 · 멕시코시티 …",
+   "남미 | 25,439곳 | 7개 도시 | 부에노스아이레스 · 산티아고 · 상파울루 · 리마 …"
+  ],
+  "groups": [
+   "일본 8개 도시 · 69,365곳",
+   "대만·홍콩 9개 도시 · 61,169곳",
+   "중국 10개 도시 · 16,961곳",
+   "동남아 19개 도시 · 71,374곳",
+   "인도 4개 도시 · 16,972곳",
+   "서유럽 5개 도시 · 30,748곳",
+   "서남유럽 7개 도시 · 41,048곳",
+   "중북동유럽 10개 도시 · 54,141곳",
+   "북미 16개 도시 · 43,232곳",
+   "남미 7개 도시 · 25,439곳"
+  ],
+  "stats": [
+   "2,753,778곳",
+   "430,449곳",
+   "3,184,227곳",
+   "247개"
+  ],
+  "sum": "한국 256개 시·군·구 2,753,778곳 + 해외 95개 도시 430,449곳 = 3,184,227곳 · 도시 이름을 누르면 그 도시 지도로 바로 이동합니다.",
+  "chipSum": 430449
+ },
+ "db_overflow_1440": {
+  "vw": 1440,
+  "docW": 1440,
+  "offenders": []
+ },
+ "after_city_click": {
+  "center": {
+   "lat": 35.6666486353132,
+   "lng": 139.74931049999998,
+   "zoom": 11
+  },
+  "region": "JP_TOKYO",
+  "pilotHere": false,
+  "seoulPins": 0,
+  "popups": [],
+  "mapDown": false,
+  "fbSeoul": 0
+ },
+ "after_city_click_ui": {
+  "url": "?region=JP_TOKYO",
+  "title": "도쿄 매장"
+ },
+ "errors_1440": [],
+ "errors_1440_all": [],
+ "m390_load": {
+  "center": {
+   "lat": 37.27046586173051,
+   "lng": 127.1188015,
+   "zoom": 11
+  },
+  "region": "41463",
+  "pilotHere": false,
+  "seoulPins": 0,
+  "popups": [],
+  "mapDown": false,
+  "fbSeoul": 0
+ },
+ "m390_overflow_top": {
+  "vw": 390,
+  "docW": 390,
+  "offenders": []
+ },
+ "m390_search": {
+  "count": "경기도 용인시 기흥구 매장 407곳 · “삼겹살”",
+  "samgyeop": true
+ },
+ "m390_search_map": {
+  "center": {
+   "lat": 37.27095735411618,
+   "lng": 127.11529450000002,
+   "zoom": 11
+  },
+  "region": "41463",
+  "pilotHere": false,
+  "seoulPins": 0,
+  "popups": [],
+  "mapDown": false,
+  "fbSeoul": 0
+ },
+ "m390_db": {
+  "chips": 95,
+  "regions": 10
+ },
+ "m390_overflow_db": {
+  "vw": 390,
+  "docW": 390,
+  "offenders": []
+ },
+ "errors_390": []
+}
