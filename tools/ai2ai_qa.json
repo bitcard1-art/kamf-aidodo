@@ -1,0 +1,866 @@
+{
+ "m390-ko": {
+  "overflow_before": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "대기",
+   "lines": [],
+   "vals": [
+    "유입 경로 · — · AI 교신 대기",
+    "서비스 품질 · — · AI 교신 대기",
+    "다과·음료 품질 · — · AI 교신 대기"
+   ],
+   "btn": "손님 AI 비서에게 자동 기록 요청하기",
+   "traceRows": [
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "교신 중",
+   "lines": [
+    "매장 AI → 손님 AI 비서 / 안녕하세요, 서울식당 매장 AI입니다. 오늘 16:54 이용이 끝나 유입 경로와 서비스·다과 만족도를 여쭤봅니다.",
+    "손님 AI 비서 → 매장 AI / 답변을 기다리는 중"
+   ],
+   "vals": [
+    "유입 경로 · — · AI 교신 대기",
+    "서비스 품질 · — · AI 교신 대기",
+    "다과·음료 품질 · — · AI 교신 대기"
+   ],
+   "btn": "교신 중…",
+   "traceRows": [
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "수신 완료",
+   "lines": [
+    "매장 AI → 손님 AI 비서 / 안녕하세요, 서울식당 매장 AI입니다. 오늘 16:54 이용이 끝나 유입 경로와 서비스·다과 만족도를 여쭤봅니다.",
+    "손님 AI 비서 → 매장 AI / 안녕하세요, 손님의 AI 비서입니다. 손님이 허용한 범위 안에서만 답변드리고, 개인정보는 주고받지 않습니다.",
+    "손님 AI 비서 → 매장 AI / 카카오 AI 추천으로 방문했고, 서비스 만족 · 음식 좋았음으로 기록해 주세요.",
+    "매장 AI / 유입 경로 = AI 추천 · 서비스 = 만족 · 다과·음료 = 좋았어요 — 그대로 받아 적었습니다.",
+    "TRACE / TRACE 해시 봉인 완료 · #CDE7-CD2D"
+   ],
+   "vals": [
+    "유입 경로 · AI 추천 · AI가 받아 적음",
+    "서비스 품질 · 만족 · AI가 받아 적음",
+    "다과·음료 품질 · 좋았어요 · AI가 받아 적음"
+   ],
+   "btn": "다시 요청하기",
+   "traceRows": [
+    "#CDE7-CD2D · AI 비서 자동 수신 · 16:54 · AI 추천 · 만족 · 좋았어요",
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": true,
+   "manualNote": "손님 AI 비서가 없거나 연동되지 않은 경우에만 사장님이 직접 고릅니다.",
+   "logW": 290
+  },
+  "overflow_after": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "state_rerun": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "수신 완료",
+   "lines": [
+    "매장 AI → 손님 AI 비서 / 안녕하세요, 서울식당 매장 AI입니다. 오늘 16:54 이용이 끝나 유입 경로와 서비스·다과 만족도를 여쭤봅니다.",
+    "손님 AI 비서 → 매장 AI / 안녕하세요, 손님의 AI 비서입니다. 손님이 허용한 범위 안에서만 답변드리고, 개인정보는 주고받지 않습니다.",
+    "손님 AI 비서 → 매장 AI / 카카오 AI 추천으로 방문했고, 서비스 만족 · 음식 좋았음으로 기록해 주세요.",
+    "매장 AI / 유입 경로 = AI 추천 · 서비스 = 만족 · 다과·음료 = 좋았어요 — 그대로 받아 적었습니다.",
+    "TRACE / TRACE 해시 봉인 완료 · #2108-2EC7"
+   ],
+   "vals": [
+    "유입 경로 · AI 추천 · AI가 받아 적음",
+    "서비스 품질 · 만족 · AI가 받아 적음",
+    "다과·음료 품질 · 좋았어요 · AI가 받아 적음"
+   ],
+   "btn": "다시 요청하기",
+   "traceRows": [
+    "#2108-2EC7 · AI 비서 자동 수신 · 16:54 · AI 추천 · 만족 · 좋았어요",
+    "#CDE7-CD2D · AI 비서 자동 수신 · 16:54 · AI 추천 · 만족 · 좋았어요",
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": true,
+   "manualNote": "손님 AI 비서가 없거나 연동되지 않은 경우에만 사장님이 직접 고릅니다.",
+   "logW": 290
+  },
+  "errs": []
+ },
+ "m390-en": {
+  "overflow_before": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "When a guest finishes and leaves, the store AI manager messages the guest’s own AI assistant (Pickle, Kakao AI, ChatGPT and others) to collect how they found the store and how satisfied they were, then files what the two assistants agree on into TRACE automatically.",
+   "state": "standby",
+   "lines": [],
+   "vals": [
+    "How did they find you · — · awaiting AI",
+    "Service quality · — · awaiting AI",
+    "Drinks and snacks · — · awaiting AI"
+   ],
+   "btn": "Ask the guest’s AI assistant for the record",
+   "traceRows": [
+    "#5D1A-77C2 · from booking and check-in · Google search · Okay · Good"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "When a guest finishes and leaves, the store AI manager messages the guest’s own AI assistant (Pickle, Kakao AI, ChatGPT and others) to collect how they found the store and how satisfied they were, then files what the two assistants agree on into TRACE automatically.",
+   "state": "in session",
+   "lines": [
+    "Store AI → guest’s AI / Hello, this is the Seoul Restaurant store AI. The guest’s visit ended at 16:54 today — may I ask how they found us and how the service and drinks were?",
+    "Guest’s AI → store AI / waiting for the reply"
+   ],
+   "vals": [
+    "How did they find you · — · awaiting AI",
+    "Service quality · — · awaiting AI",
+    "Drinks and snacks · — · awaiting AI"
+   ],
+   "btn": "in session…",
+   "traceRows": [
+    "#5D1A-77C2 · from booking and check-in · Google search · Okay · Good"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "When a guest finishes and leaves, the store AI manager messages the guest’s own AI assistant (Pickle, Kakao AI, ChatGPT and others) to collect how they found the store and how satisfied they were, then files what the two assistants agree on into TRACE automatically.",
+   "state": "received",
+   "lines": [
+    "Store AI → guest’s AI / Hello, this is the Seoul Restaurant store AI. The guest’s visit ended at 16:54 today — may I ask how they found us and how the service and drinks were?",
+    "Guest’s AI → store AI / Hello, I am the guest’s AI assistant. I answer only within what the guest allowed, and no personal data is exchanged.",
+    "Guest’s AI → store AI / They came on a Kakao AI recommendation; please record service as good and the food as good.",
+    "Store AI / Source = AI recommendation · service = good · drinks = good — written down as received.",
+    "TRACE / TRACE hash sealed · #2381-1459"
+   ],
+   "vals": [
+    "How did they find you · AI recommendation · recorded by AI",
+    "Service quality · Good · recorded by AI",
+    "Drinks and snacks · Good · recorded by AI"
+   ],
+   "btn": "Request again",
+   "traceRows": [
+    "#2381-1459 · AI-to-AI received · 16:54 · AI recommendation · Good · Good",
+    "#5D1A-77C2 · from booking and check-in · Google search · Okay · Good"
+   ],
+   "manualOpen": true,
+   "manualNote": "The owner picks these only when the guest has no connected AI assistant.",
+   "logW": 290
+  },
+  "overflow_after": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "errs": []
+ },
+ "m390-vi": {
+  "overflow_before": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "Khi khách dùng xong và rời đi, AI của quán tự liên hệ trợ lý AI của khách (Pickle, Kakao AI, ChatGPT…) để ghi lại nguồn khách và mức độ hài lòng, rồi tự động lưu bản ghi hai AI đã thống nhất vào TRACE.",
+   "state": "chờ",
+   "lines": [],
+   "vals": [
+    "Nguồn khách đến · — · chờ AI",
+    "Chất lượng dịch vụ · — · chờ AI",
+    "Đồ uống · bánh ngọt · — · chờ AI"
+   ],
+   "btn": "Yêu cầu trợ lý AI của khách gửi bản ghi",
+   "traceRows": [
+    "#5D1A-77C2 · theo đặt chỗ · check-in · Tìm trên Google · Bình thường · Ngon"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "Khi khách dùng xong và rời đi, AI của quán tự liên hệ trợ lý AI của khách (Pickle, Kakao AI, ChatGPT…) để ghi lại nguồn khách và mức độ hài lòng, rồi tự động lưu bản ghi hai AI đã thống nhất vào TRACE.",
+   "state": "đang kết nối",
+   "lines": [
+    "AI quán → trợ lý AI của khách / Xin chào, tôi là AI của quán Nhà hàng Seoul. Lượt dùng hôm nay kết thúc lúc 16:54 — cho tôi hỏi nguồn khách và mức độ hài lòng về dịch vụ, đồ uống.",
+    "Trợ lý AI của khách → AI quán / đang chờ phản hồi"
+   ],
+   "vals": [
+    "Nguồn khách đến · — · chờ AI",
+    "Chất lượng dịch vụ · — · chờ AI",
+    "Đồ uống · bánh ngọt · — · chờ AI"
+   ],
+   "btn": "đang kết nối…",
+   "traceRows": [
+    "#5D1A-77C2 · theo đặt chỗ · check-in · Tìm trên Google · Bình thường · Ngon"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "Khi khách dùng xong và rời đi, AI của quán tự liên hệ trợ lý AI của khách (Pickle, Kakao AI, ChatGPT…) để ghi lại nguồn khách và mức độ hài lòng, rồi tự động lưu bản ghi hai AI đã thống nhất vào TRACE.",
+   "state": "đã nhận",
+   "lines": [
+    "AI quán → trợ lý AI của khách / Xin chào, tôi là AI của quán Nhà hàng Seoul. Lượt dùng hôm nay kết thúc lúc 16:54 — cho tôi hỏi nguồn khách và mức độ hài lòng về dịch vụ, đồ uống.",
+    "Trợ lý AI của khách → AI quán / Xin chào, tôi là trợ lý AI của khách. Tôi chỉ trả lời trong phạm vi khách đã cho phép và không trao đổi dữ liệu cá nhân.",
+    "Trợ lý AI của khách → AI quán / Khách đến nhờ Kakao AI gợi ý; hãy ghi dịch vụ hài lòng và món ăn ngon.",
+    "AI quán / Nguồn = AI gợi ý · dịch vụ = hài lòng · đồ uống = ngon — đã ghi lại nguyên văn.",
+    "TRACE / Đã niêm phong hash TRACE · #DC18-9C5A"
+   ],
+   "vals": [
+    "Nguồn khách đến · AI gợi ý · AI đã ghi lại",
+    "Chất lượng dịch vụ · Hài lòng · AI đã ghi lại",
+    "Đồ uống · bánh ngọt · Ngon · AI đã ghi lại"
+   ],
+   "btn": "Yêu cầu lại",
+   "traceRows": [
+    "#DC18-9C5A · nhận tự động AI-AI · 16:54 · AI gợi ý · Hài lòng · Ngon",
+    "#5D1A-77C2 · theo đặt chỗ · check-in · Tìm trên Google · Bình thường · Ngon"
+   ],
+   "manualOpen": true,
+   "manualNote": "Chủ quán chỉ tự chọn khi khách không có trợ lý AI đã kết nối.",
+   "logW": 290
+  },
+  "overflow_after": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "errs": []
+ },
+ "m390-ja": {
+  "overflow_before": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "お客様が食事・利用を終えて店を出ると、店舗AIがお客様側のAI秘書（Pickle・Kakao AI・ChatGPTなど）に自動で連絡し、流入経路と満足度を受け取って記録し、AIどうしで合意した検証記録をTRACEに自動で残します。",
+   "state": "待機",
+   "lines": [],
+   "vals": [
+    "流入経路 · — · AI交信待ち",
+    "サービスの品質 · — · AI交信待ち",
+    "お茶・ドリンクの品質 · — · AI交信待ち"
+   ],
+   "btn": "お客様のAI秘書に自動記録を依頼する",
+   "traceRows": [
+    "#5D1A-77C2 · 予約・チェックイン基準 · Google検索 · ふつう · よかった"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "お客様が食事・利用を終えて店を出ると、店舗AIがお客様側のAI秘書（Pickle・Kakao AI・ChatGPTなど）に自動で連絡し、流入経路と満足度を受け取って記録し、AIどうしで合意した検証記録をTRACEに自動で残します。",
+   "state": "交信中",
+   "lines": [
+    "店舗AI → お客様のAI秘書 / こんにちは、ソウル食堂の店舗AIです。本日16:55にご利用が終わりましたので、流入経路とサービス・お茶の満足度をお伺いします。",
+    "お客様のAI秘書 → 店舗AI / 返答を待っています"
+   ],
+   "vals": [
+    "流入経路 · — · AI交信待ち",
+    "サービスの品質 · — · AI交信待ち",
+    "お茶・ドリンクの品質 · — · AI交信待ち"
+   ],
+   "btn": "交信中…",
+   "traceRows": [
+    "#5D1A-77C2 · 予約・チェックイン基準 · Google検索 · ふつう · よかった"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "お客様が食事・利用を終えて店を出ると、店舗AIがお客様側のAI秘書（Pickle・Kakao AI・ChatGPTなど）に自動で連絡し、流入経路と満足度を受け取って記録し、AIどうしで合意した検証記録をTRACEに自動で残します。",
+   "state": "受信完了",
+   "lines": [
+    "店舗AI → お客様のAI秘書 / こんにちは、ソウル食堂の店舗AIです。本日16:55にご利用が終わりましたので、流入経路とサービス・お茶の満足度をお伺いします。",
+    "お客様のAI秘書 → 店舗AI / こんにちは、お客様のAI秘書です。お客様が許可した範囲内でのみ回答し、個人情報のやり取りはしません。",
+    "お客様のAI秘書 → 店舗AI / Kakao AIのおすすめで来店、サービスは満足・料理はおいしかった、と記録してください。",
+    "店舗AI / 流入経路＝AIのおすすめ · サービス＝満足 · お茶＝よかった — そのまま記録しました。",
+    "TRACE / TRACEハッシュを封緘しました · #5FD4-5976"
+   ],
+   "vals": [
+    "流入経路 · AIのおすすめ · AIが記録",
+    "サービスの品質 · 満足 · AIが記録",
+    "お茶・ドリンクの品質 · よかった · AIが記録"
+   ],
+   "btn": "もう一度依頼",
+   "traceRows": [
+    "#5FD4-5976 · AI秘書から自動受信 · 16:55 · AIのおすすめ · 満足 · よかった",
+    "#5D1A-77C2 · 予約・チェックイン基準 · Google検索 · ふつう · よかった"
+   ],
+   "manualOpen": true,
+   "manualNote": "お客様に連携されたAI秘書がない場合だけ、オーナーが直接選びます。",
+   "logW": 290
+  },
+  "overflow_after": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "errs": []
+ },
+ "m390-zh": {
+  "overflow_before": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "客人用餐、使用結束離店後，店家 AI 會自動聯絡客人自己的 AI 助理（Pickle、Kakao AI、ChatGPT 等），接收並記下來源與滿意度，把兩個 AI 議定的驗證紀錄自動寫進 TRACE。",
+   "state": "待機",
+   "lines": [],
+   "vals": [
+    "來源 · — · 等待 AI",
+    "服務品質 · — · 等待 AI",
+    "茶點·飲品品質 · — · 等待 AI"
+   ],
+   "btn": "請客人 AI 助理自動回傳紀錄",
+   "traceRows": [
+    "#5D1A-77C2 · 依預約·打卡 · Google 搜尋 · 普通 · 很好"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "客人用餐、使用結束離店後，店家 AI 會自動聯絡客人自己的 AI 助理（Pickle、Kakao AI、ChatGPT 等），接收並記下來源與滿意度，把兩個 AI 議定的驗證紀錄自動寫進 TRACE。",
+   "state": "通訊中",
+   "lines": [
+    "店家 AI → 客人 AI 助理 / 您好，這裡是首爾食堂的店家 AI。今天 16:55 的用餐已結束，想請教來源與服務、茶點的滿意度。",
+    "客人 AI 助理 → 店家 AI / 等待回覆中"
+   ],
+   "vals": [
+    "來源 · — · 等待 AI",
+    "服務品質 · — · 等待 AI",
+    "茶點·飲品品質 · — · 等待 AI"
+   ],
+   "btn": "通訊中…",
+   "traceRows": [
+    "#5D1A-77C2 · 依預約·打卡 · Google 搜尋 · 普通 · 很好"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 290
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "客人用餐、使用結束離店後，店家 AI 會自動聯絡客人自己的 AI 助理（Pickle、Kakao AI、ChatGPT 等），接收並記下來源與滿意度，把兩個 AI 議定的驗證紀錄自動寫進 TRACE。",
+   "state": "已接收",
+   "lines": [
+    "店家 AI → 客人 AI 助理 / 您好，這裡是首爾食堂的店家 AI。今天 16:55 的用餐已結束，想請教來源與服務、茶點的滿意度。",
+    "客人 AI 助理 → 店家 AI / 您好，我是客人的 AI 助理。僅在客人允許的範圍內回答，不交換個人資料。",
+    "客人 AI 助理 → 店家 AI / 客人是透過 Kakao AI 推薦來的，服務滿意、餐點好吃，請這樣記錄。",
+    "店家 AI / 來源＝AI 推薦 · 服務＝滿意 · 茶點＝很好 — 已照實記下。",
+    "TRACE / TRACE 雜湊已封存 · #0823-3F68"
+   ],
+   "vals": [
+    "來源 · AI 推薦 · AI 記錄",
+    "服務品質 · 滿意 · AI 記錄",
+    "茶點·飲品品質 · 很好 · AI 記錄"
+   ],
+   "btn": "再次請求",
+   "traceRows": [
+    "#0823-3F68 · AI 助理自動接收 · 16:55 · AI 推薦 · 滿意 · 很好",
+    "#5D1A-77C2 · 依預約·打卡 · Google 搜尋 · 普通 · 很好"
+   ],
+   "manualOpen": true,
+   "manualNote": "僅在客人沒有已串接的 AI 助理時，才由老闆自行選擇。",
+   "logW": 290
+  },
+  "overflow_after": {
+   "vw": 390,
+   "docW": 390,
+   "clientW": 390,
+   "offenders": []
+  },
+  "errs": []
+ },
+ "d1440-ko": {
+  "overflow_before": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "대기",
+   "lines": [],
+   "vals": [
+    "유입 경로 · — · AI 교신 대기",
+    "서비스 품질 · — · AI 교신 대기",
+    "다과·음료 품질 · — · AI 교신 대기"
+   ],
+   "btn": "손님 AI 비서에게 자동 기록 요청하기",
+   "traceRows": [
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "교신 중",
+   "lines": [
+    "매장 AI → 손님 AI 비서 / 안녕하세요, 서울식당 매장 AI입니다. 오늘 16:55 이용이 끝나 유입 경로와 서비스·다과 만족도를 여쭤봅니다.",
+    "손님 AI 비서 → 매장 AI / 답변을 기다리는 중"
+   ],
+   "vals": [
+    "유입 경로 · — · AI 교신 대기",
+    "서비스 품질 · — · AI 교신 대기",
+    "다과·음료 품질 · — · AI 교신 대기"
+   ],
+   "btn": "교신 중…",
+   "traceRows": [
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "수신 완료",
+   "lines": [
+    "매장 AI → 손님 AI 비서 / 안녕하세요, 서울식당 매장 AI입니다. 오늘 16:55 이용이 끝나 유입 경로와 서비스·다과 만족도를 여쭤봅니다.",
+    "손님 AI 비서 → 매장 AI / 안녕하세요, 손님의 AI 비서입니다. 손님이 허용한 범위 안에서만 답변드리고, 개인정보는 주고받지 않습니다.",
+    "손님 AI 비서 → 매장 AI / 카카오 AI 추천으로 방문했고, 서비스 만족 · 음식 좋았음으로 기록해 주세요.",
+    "매장 AI / 유입 경로 = AI 추천 · 서비스 = 만족 · 다과·음료 = 좋았어요 — 그대로 받아 적었습니다.",
+    "TRACE / TRACE 해시 봉인 완료 · #4847-90F4"
+   ],
+   "vals": [
+    "유입 경로 · AI 추천 · AI가 받아 적음",
+    "서비스 품질 · 만족 · AI가 받아 적음",
+    "다과·음료 품질 · 좋았어요 · AI가 받아 적음"
+   ],
+   "btn": "다시 요청하기",
+   "traceRows": [
+    "#4847-90F4 · AI 비서 자동 수신 · 16:55 · AI 추천 · 만족 · 좋았어요",
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": true,
+   "manualNote": "손님 AI 비서가 없거나 연동되지 않은 경우에만 사장님이 직접 고릅니다.",
+   "logW": 474
+  },
+  "overflow_after": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "state_rerun": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "수신 완료",
+   "lines": [
+    "매장 AI → 손님 AI 비서 / 안녕하세요, 서울식당 매장 AI입니다. 오늘 16:55 이용이 끝나 유입 경로와 서비스·다과 만족도를 여쭤봅니다.",
+    "손님 AI 비서 → 매장 AI / 안녕하세요, 손님의 AI 비서입니다. 손님이 허용한 범위 안에서만 답변드리고, 개인정보는 주고받지 않습니다.",
+    "손님 AI 비서 → 매장 AI / 카카오 AI 추천으로 방문했고, 서비스 만족 · 음식 좋았음으로 기록해 주세요.",
+    "매장 AI / 유입 경로 = AI 추천 · 서비스 = 만족 · 다과·음료 = 좋았어요 — 그대로 받아 적었습니다.",
+    "TRACE / TRACE 해시 봉인 완료 · #3C3E-3B96"
+   ],
+   "vals": [
+    "유입 경로 · AI 추천 · AI가 받아 적음",
+    "서비스 품질 · 만족 · AI가 받아 적음",
+    "다과·음료 품질 · 좋았어요 · AI가 받아 적음"
+   ],
+   "btn": "다시 요청하기",
+   "traceRows": [
+    "#3C3E-3B96 · AI 비서 자동 수신 · 16:55 · AI 추천 · 만족 · 좋았어요",
+    "#4847-90F4 · AI 비서 자동 수신 · 16:55 · AI 추천 · 만족 · 좋았어요",
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": true,
+   "manualNote": "손님 AI 비서가 없거나 연동되지 않은 경우에만 사장님이 직접 고릅니다.",
+   "logW": 474
+  },
+  "errs": []
+ },
+ "d1440-en": {
+  "overflow_before": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "When a guest finishes and leaves, the store AI manager messages the guest’s own AI assistant (Pickle, Kakao AI, ChatGPT and others) to collect how they found the store and how satisfied they were, then files what the two assistants agree on into TRACE automatically.",
+   "state": "standby",
+   "lines": [],
+   "vals": [
+    "How did they find you · — · awaiting AI",
+    "Service quality · — · awaiting AI",
+    "Drinks and snacks · — · awaiting AI"
+   ],
+   "btn": "Ask the guest’s AI assistant for the record",
+   "traceRows": [
+    "#5D1A-77C2 · from booking and check-in · Google search · Okay · Good"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "When a guest finishes and leaves, the store AI manager messages the guest’s own AI assistant (Pickle, Kakao AI, ChatGPT and others) to collect how they found the store and how satisfied they were, then files what the two assistants agree on into TRACE automatically.",
+   "state": "in session",
+   "lines": [
+    "Store AI → guest’s AI / Hello, this is the Seoul Restaurant store AI. The guest’s visit ended at 16:55 today — may I ask how they found us and how the service and drinks were?",
+    "Guest’s AI → store AI / waiting for the reply"
+   ],
+   "vals": [
+    "How did they find you · — · awaiting AI",
+    "Service quality · — · awaiting AI",
+    "Drinks and snacks · — · awaiting AI"
+   ],
+   "btn": "in session…",
+   "traceRows": [
+    "#5D1A-77C2 · from booking and check-in · Google search · Okay · Good"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "When a guest finishes and leaves, the store AI manager messages the guest’s own AI assistant (Pickle, Kakao AI, ChatGPT and others) to collect how they found the store and how satisfied they were, then files what the two assistants agree on into TRACE automatically.",
+   "state": "received",
+   "lines": [
+    "Store AI → guest’s AI / Hello, this is the Seoul Restaurant store AI. The guest’s visit ended at 16:55 today — may I ask how they found us and how the service and drinks were?",
+    "Guest’s AI → store AI / Hello, I am the guest’s AI assistant. I answer only within what the guest allowed, and no personal data is exchanged.",
+    "Guest’s AI → store AI / They came on a Kakao AI recommendation; please record service as good and the food as good.",
+    "Store AI / Source = AI recommendation · service = good · drinks = good — written down as received.",
+    "TRACE / TRACE hash sealed · #CC0D-6D91"
+   ],
+   "vals": [
+    "How did they find you · AI recommendation · recorded by AI",
+    "Service quality · Good · recorded by AI",
+    "Drinks and snacks · Good · recorded by AI"
+   ],
+   "btn": "Request again",
+   "traceRows": [
+    "#CC0D-6D91 · AI-to-AI received · 16:55 · AI recommendation · Good · Good",
+    "#5D1A-77C2 · from booking and check-in · Google search · Okay · Good"
+   ],
+   "manualOpen": true,
+   "manualNote": "The owner picks these only when the guest has no connected AI assistant.",
+   "logW": 474
+  },
+  "overflow_after": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "errs": []
+ },
+ "d1440-vi": {
+  "overflow_before": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "Khi khách dùng xong và rời đi, AI của quán tự liên hệ trợ lý AI của khách (Pickle, Kakao AI, ChatGPT…) để ghi lại nguồn khách và mức độ hài lòng, rồi tự động lưu bản ghi hai AI đã thống nhất vào TRACE.",
+   "state": "chờ",
+   "lines": [],
+   "vals": [
+    "Nguồn khách đến · — · chờ AI",
+    "Chất lượng dịch vụ · — · chờ AI",
+    "Đồ uống · bánh ngọt · — · chờ AI"
+   ],
+   "btn": "Yêu cầu trợ lý AI của khách gửi bản ghi",
+   "traceRows": [
+    "#5D1A-77C2 · theo đặt chỗ · check-in · Tìm trên Google · Bình thường · Ngon"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "Khi khách dùng xong và rời đi, AI của quán tự liên hệ trợ lý AI của khách (Pickle, Kakao AI, ChatGPT…) để ghi lại nguồn khách và mức độ hài lòng, rồi tự động lưu bản ghi hai AI đã thống nhất vào TRACE.",
+   "state": "đang kết nối",
+   "lines": [
+    "AI quán → trợ lý AI của khách / Xin chào, tôi là AI của quán Nhà hàng Seoul. Lượt dùng hôm nay kết thúc lúc 16:56 — cho tôi hỏi nguồn khách và mức độ hài lòng về dịch vụ, đồ uống.",
+    "Trợ lý AI của khách → AI quán / đang chờ phản hồi"
+   ],
+   "vals": [
+    "Nguồn khách đến · — · chờ AI",
+    "Chất lượng dịch vụ · — · chờ AI",
+    "Đồ uống · bánh ngọt · — · chờ AI"
+   ],
+   "btn": "đang kết nối…",
+   "traceRows": [
+    "#5D1A-77C2 · theo đặt chỗ · check-in · Tìm trên Google · Bình thường · Ngon"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "Khi khách dùng xong và rời đi, AI của quán tự liên hệ trợ lý AI của khách (Pickle, Kakao AI, ChatGPT…) để ghi lại nguồn khách và mức độ hài lòng, rồi tự động lưu bản ghi hai AI đã thống nhất vào TRACE.",
+   "state": "đã nhận",
+   "lines": [
+    "AI quán → trợ lý AI của khách / Xin chào, tôi là AI của quán Nhà hàng Seoul. Lượt dùng hôm nay kết thúc lúc 16:56 — cho tôi hỏi nguồn khách và mức độ hài lòng về dịch vụ, đồ uống.",
+    "Trợ lý AI của khách → AI quán / Xin chào, tôi là trợ lý AI của khách. Tôi chỉ trả lời trong phạm vi khách đã cho phép và không trao đổi dữ liệu cá nhân.",
+    "Trợ lý AI của khách → AI quán / Khách đến nhờ Kakao AI gợi ý; hãy ghi dịch vụ hài lòng và món ăn ngon.",
+    "AI quán / Nguồn = AI gợi ý · dịch vụ = hài lòng · đồ uống = ngon — đã ghi lại nguyên văn.",
+    "TRACE / Đã niêm phong hash TRACE · #7F3E-B708"
+   ],
+   "vals": [
+    "Nguồn khách đến · AI gợi ý · AI đã ghi lại",
+    "Chất lượng dịch vụ · Hài lòng · AI đã ghi lại",
+    "Đồ uống · bánh ngọt · Ngon · AI đã ghi lại"
+   ],
+   "btn": "Yêu cầu lại",
+   "traceRows": [
+    "#7F3E-B708 · nhận tự động AI-AI · 16:56 · AI gợi ý · Hài lòng · Ngon",
+    "#5D1A-77C2 · theo đặt chỗ · check-in · Tìm trên Google · Bình thường · Ngon"
+   ],
+   "manualOpen": true,
+   "manualNote": "Chủ quán chỉ tự chọn khi khách không có trợ lý AI đã kết nối.",
+   "logW": 474
+  },
+  "overflow_after": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "errs": []
+ },
+ "d1440-ja": {
+  "overflow_before": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "お客様が食事・利用を終えて店を出ると、店舗AIがお客様側のAI秘書（Pickle・Kakao AI・ChatGPTなど）に自動で連絡し、流入経路と満足度を受け取って記録し、AIどうしで合意した検証記録をTRACEに自動で残します。",
+   "state": "待機",
+   "lines": [],
+   "vals": [
+    "流入経路 · — · AI交信待ち",
+    "サービスの品質 · — · AI交信待ち",
+    "お茶・ドリンクの品質 · — · AI交信待ち"
+   ],
+   "btn": "お客様のAI秘書に自動記録を依頼する",
+   "traceRows": [
+    "#5D1A-77C2 · 予約・チェックイン基準 · Google検索 · ふつう · よかった"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "お客様が食事・利用を終えて店を出ると、店舗AIがお客様側のAI秘書（Pickle・Kakao AI・ChatGPTなど）に自動で連絡し、流入経路と満足度を受け取って記録し、AIどうしで合意した検証記録をTRACEに自動で残します。",
+   "state": "交信中",
+   "lines": [
+    "店舗AI → お客様のAI秘書 / こんにちは、ソウル食堂の店舗AIです。本日16:56にご利用が終わりましたので、流入経路とサービス・お茶の満足度をお伺いします。",
+    "お客様のAI秘書 → 店舗AI / 返答を待っています"
+   ],
+   "vals": [
+    "流入経路 · — · AI交信待ち",
+    "サービスの品質 · — · AI交信待ち",
+    "お茶・ドリンクの品質 · — · AI交信待ち"
+   ],
+   "btn": "交信中…",
+   "traceRows": [
+    "#5D1A-77C2 · 予約・チェックイン基準 · Google検索 · ふつう · よかった"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "お客様が食事・利用を終えて店を出ると、店舗AIがお客様側のAI秘書（Pickle・Kakao AI・ChatGPTなど）に自動で連絡し、流入経路と満足度を受け取って記録し、AIどうしで合意した検証記録をTRACEに自動で残します。",
+   "state": "受信完了",
+   "lines": [
+    "店舗AI → お客様のAI秘書 / こんにちは、ソウル食堂の店舗AIです。本日16:56にご利用が終わりましたので、流入経路とサービス・お茶の満足度をお伺いします。",
+    "お客様のAI秘書 → 店舗AI / こんにちは、お客様のAI秘書です。お客様が許可した範囲内でのみ回答し、個人情報のやり取りはしません。",
+    "お客様のAI秘書 → 店舗AI / Kakao AIのおすすめで来店、サービスは満足・料理はおいしかった、と記録してください。",
+    "店舗AI / 流入経路＝AIのおすすめ · サービス＝満足 · お茶＝よかった — そのまま記録しました。",
+    "TRACE / TRACEハッシュを封緘しました · #6FD1-9009"
+   ],
+   "vals": [
+    "流入経路 · AIのおすすめ · AIが記録",
+    "サービスの品質 · 満足 · AIが記録",
+    "お茶・ドリンクの品質 · よかった · AIが記録"
+   ],
+   "btn": "もう一度依頼",
+   "traceRows": [
+    "#6FD1-9009 · AI秘書から自動受信 · 16:56 · AIのおすすめ · 満足 · よかった",
+    "#5D1A-77C2 · 予約・チェックイン基準 · Google検索 · ふつう · よかった"
+   ],
+   "manualOpen": true,
+   "manualNote": "お客様に連携されたAI秘書がない場合だけ、オーナーが直接選びます。",
+   "logW": 474
+  },
+  "overflow_after": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "errs": []
+ },
+ "d1440-zh": {
+  "overflow_before": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "state_before": {
+   "pane": true,
+   "sub": "客人用餐、使用結束離店後，店家 AI 會自動聯絡客人自己的 AI 助理（Pickle、Kakao AI、ChatGPT 等），接收並記下來源與滿意度，把兩個 AI 議定的驗證紀錄自動寫進 TRACE。",
+   "state": "待機",
+   "lines": [],
+   "vals": [
+    "來源 · — · 等待 AI",
+    "服務品質 · — · 等待 AI",
+    "茶點·飲品品質 · — · 等待 AI"
+   ],
+   "btn": "請客人 AI 助理自動回傳紀錄",
+   "traceRows": [
+    "#5D1A-77C2 · 依預約·打卡 · Google 搜尋 · 普通 · 很好"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "midrun": {
+   "pane": true,
+   "sub": "客人用餐、使用結束離店後，店家 AI 會自動聯絡客人自己的 AI 助理（Pickle、Kakao AI、ChatGPT 等），接收並記下來源與滿意度，把兩個 AI 議定的驗證紀錄自動寫進 TRACE。",
+   "state": "通訊中",
+   "lines": [
+    "店家 AI → 客人 AI 助理 / 您好，這裡是首爾食堂的店家 AI。今天 16:56 的用餐已結束，想請教來源與服務、茶點的滿意度。",
+    "客人 AI 助理 → 店家 AI / 等待回覆中"
+   ],
+   "vals": [
+    "來源 · — · 等待 AI",
+    "服務品質 · — · 等待 AI",
+    "茶點·飲品品質 · — · 等待 AI"
+   ],
+   "btn": "通訊中…",
+   "traceRows": [
+    "#5D1A-77C2 · 依預約·打卡 · Google 搜尋 · 普通 · 很好"
+   ],
+   "manualOpen": false,
+   "manualNote": "",
+   "logW": 474
+  },
+  "state_after": {
+   "pane": true,
+   "sub": "客人用餐、使用結束離店後，店家 AI 會自動聯絡客人自己的 AI 助理（Pickle、Kakao AI、ChatGPT 等），接收並記下來源與滿意度，把兩個 AI 議定的驗證紀錄自動寫進 TRACE。",
+   "state": "已接收",
+   "lines": [
+    "店家 AI → 客人 AI 助理 / 您好，這裡是首爾食堂的店家 AI。今天 16:56 的用餐已結束，想請教來源與服務、茶點的滿意度。",
+    "客人 AI 助理 → 店家 AI / 您好，我是客人的 AI 助理。僅在客人允許的範圍內回答，不交換個人資料。",
+    "客人 AI 助理 → 店家 AI / 客人是透過 Kakao AI 推薦來的，服務滿意、餐點好吃，請這樣記錄。",
+    "店家 AI / 來源＝AI 推薦 · 服務＝滿意 · 茶點＝很好 — 已照實記下。",
+    "TRACE / TRACE 雜湊已封存 · #AAB2-2787"
+   ],
+   "vals": [
+    "來源 · AI 推薦 · AI 記錄",
+    "服務品質 · 滿意 · AI 記錄",
+    "茶點·飲品品質 · 很好 · AI 記錄"
+   ],
+   "btn": "再次請求",
+   "traceRows": [
+    "#AAB2-2787 · AI 助理自動接收 · 16:56 · AI 推薦 · 滿意 · 很好",
+    "#5D1A-77C2 · 依預約·打卡 · Google 搜尋 · 普通 · 很好"
+   ],
+   "manualOpen": true,
+   "manualNote": "僅在客人沒有已串接的 AI 助理時，才由老闆自行選擇。",
+   "logW": 474
+  },
+  "overflow_after": {
+   "vw": 1440,
+   "docW": 1440,
+   "clientW": 1440,
+   "offenders": []
+  },
+  "errs": []
+ },
+ "manual": {
+  "state": {
+   "pane": true,
+   "sub": "손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.",
+   "state": "대기",
+   "lines": [],
+   "vals": [
+    "유입 경로 · — · AI 교신 대기",
+    "서비스 품질 · — · AI 교신 대기",
+    "다과·음료 품질 · — · AI 교신 대기"
+   ],
+   "btn": "손님 AI 비서에게 자동 기록 요청하기",
+   "traceRows": [
+    "#326A-9FED · 직접 입력 · 16:56 · 지인 소개 · 보통 · 보통",
+    "#5D1A-77C2 · 예약·체크인 기준 · 구글 검색 · 보통 · 좋았어요"
+   ],
+   "manualOpen": true,
+   "manualNote": "손님 AI 비서가 없거나 연동되지 않은 경우에만 사장님이 직접 고릅니다.",
+   "logW": 474
+  },
+  "errs": []
+ }
+}

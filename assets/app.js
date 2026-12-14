@@ -129,12 +129,100 @@
     /* ---- Verified by KAMF: guest check-in flow ---- */
     paneVisitTitle: ['검증 기록 · TRACE', 'Verification · TRACE', 'Bản ghi xác minh · TRACE', '検証記録 · TRACE', '驗證紀錄 · TRACE'],
     paneVisitSub: [
-      '이용이 끝난 손님이 유입 경로와 품질을 남기면, 예약·체크인·결제 기록과 묶여 조작할 수 없는 검증 기록이 됩니다.',
-      'When a guest who has finished their visit leaves the source and quality, it is sealed with the booking, check-in and payment into a record that cannot be faked.',
-      'Khi khách đã dùng xong để lại nguồn khách và chất lượng, thông tin được gộp với đặt chỗ, check-in và thanh toán thành bản ghi không thể làm giả.',
-      '利用が終わったお客様が流入経路と品質を残すと、予約・チェックイン・決済の記録と結びつき、偽造できない検証記録になります。',
-      '用畢的客人留下來源與品質後，就會與預約、打卡、付款紀錄綁在一起，成為無法造假的驗證紀錄。'
+      '손님이 식사·이용을 마치고 나가면, 매장 AI 매니저가 손님 측 AI 비서(피클·카카오 AI·ChatGPT 등)에게 자동으로 연락해 유입 경로와 만족도를 받아 적고, AI끼리 합의한 검증 기록을 TRACE에 자동으로 남깁니다.',
+      'When a guest finishes and leaves, the store AI manager messages the guest’s own AI assistant (Pickle, Kakao AI, ChatGPT and others) to collect how they found the store and how satisfied they were, then files what the two assistants agree on into TRACE automatically.',
+      'Khi khách dùng xong và rời đi, AI của quán tự liên hệ trợ lý AI của khách (Pickle, Kakao AI, ChatGPT…) để ghi lại nguồn khách và mức độ hài lòng, rồi tự động lưu bản ghi hai AI đã thống nhất vào TRACE.',
+      'お客様が食事・利用を終えて店を出ると、店舗AIがお客様側のAI秘書（Pickle・Kakao AI・ChatGPTなど）に自動で連絡し、流入経路と満足度を受け取って記録し、AIどうしで合意した検証記録をTRACEに自動で残します。',
+      '客人用餐、使用結束離店後，店家 AI 會自動聯絡客人自己的 AI 助理（Pickle、Kakao AI、ChatGPT 等），接收並記下來源與滿意度，把兩個 AI 議定的驗證紀錄自動寫進 TRACE。'
     ],
+
+    /* ---- AI-to-AI 자동 기록 수신 ---- */
+    ai2aiHead: ['🤖 AI 비서 간 자동 기록 수신 (AI-to-AI)', '🤖 Automatic record collection between AI assistants (AI-to-AI)', '🤖 Trợ lý AI tự động thu thập bản ghi (AI-to-AI)', '🤖 AI秘書どうしの自動記録収集（AI-to-AI）', '🤖 AI 助理之間自動接收紀錄（AI-to-AI）'],
+    ai2aiStateReady: ['대기', 'standby', 'chờ', '待機', '待機'],
+    ai2aiStateLive: ['교신 중', 'in session', 'đang kết nối', '交信中', '通訊中'],
+    ai2aiStateDone: ['수신 완료', 'received', 'đã nhận', '受信完了', '已接收'],
+    ai2aiSub: [
+      '손님이 버튼을 누를 필요 없이, 매장 AI가 먼저 연락해 받아 적습니다. 사장님은 받아 적힌 값만 확인하면 됩니다.',
+      'The guest does not press anything — the store AI reaches out first and writes it down. The owner only checks what came back.',
+      'Khách không cần nhấn gì — AI của quán chủ động liên hệ và ghi lại. Chủ quán chỉ xem lại giá trị đã nhận.',
+      'お客様は何も押しません。店舗AIが先に連絡して記録し、オーナーは受け取った値を確認するだけです。',
+      '客人不必按任何按鈕 — 店家 AI 主動聯絡並記下，老闆只要確認收回來的值。'
+    ],
+    ai2aiBtn: ['손님 AI 비서에게 자동 기록 요청하기', 'Ask the guest’s AI assistant for the record', 'Yêu cầu trợ lý AI của khách gửi bản ghi', 'お客様のAI秘書に自動記録を依頼する', '請客人 AI 助理自動回傳紀錄'],
+    ai2aiBtnAgain: ['다시 요청하기', 'Request again', 'Yêu cầu lại', 'もう一度依頼', '再次請求'],
+    ai2aiIdle: [
+      '아직 교신 전입니다. 버튼을 누르면 AI끼리 주고받는 기록이 한 줄씩 찍힙니다.',
+      'No exchange yet. Press the button and the AI-to-AI record prints line by line.',
+      'Chưa có trao đổi. Nhấn nút để bản ghi AI-AI hiện dần từng dòng.',
+      'まだ交信前です。ボタンを押すとAIどうしの記録が一行ずつ表示されます。',
+      '尚未通訊。按下按鈕，AI 之間的紀錄會逐行出現。'
+    ],
+    ai2aiTyping: ['답변을 기다리는 중', 'waiting for the reply', 'đang chờ phản hồi', '返答を待っています', '等待回覆中'],
+    ai2aiFlow1: ['[매장 AI → 손님 AI 비서] 후기·유입경로 문의', '[Store AI → guest AI] ask for the source and review', '[AI quán → trợ lý AI] hỏi nguồn khách và đánh giá', '[店舗AI → お客様のAI秘書] 流入経路・感想を質問', '[店家 AI → 客人 AI 助理] 詢問來源與感想'],
+    ai2aiFlow2: ['[손님 AI 비서 → 매장 AI] 응답 수신', '[Guest AI → store AI] reply received', '[Trợ lý AI → AI quán] nhận phản hồi', '[お客様のAI秘書 → 店舗AI] 回答を受信', '[客人 AI 助理 → 店家 AI] 收到回覆'],
+    ai2aiFlow3: ['TRACE 해시 봉인 완료', 'TRACE hash sealed', 'đã niêm phong hash TRACE', 'TRACEハッシュ封緘完了', 'TRACE 雜湊已封存'],
+    ai2aiWaitTag: ['AI 교신 대기', 'awaiting AI', 'chờ AI', 'AI交信待ち', '等待 AI'],
+    ai2aiTag: ['AI가 받아 적음', 'recorded by AI', 'AI đã ghi lại', 'AIが記録', 'AI 記錄'],
+    ai2aiTraceLabel: ['AI 비서 자동 수신', 'AI-to-AI received', 'nhận tự động AI-AI', 'AI秘書から自動受信', 'AI 助理自動接收'],
+    ai2aiBaseLabel: ['예약·체크인 기준', 'from booking and check-in', 'theo đặt chỗ · check-in', '予約・チェックイン基準', '依預約·打卡'],
+    ai2aiToast: ['AI 비서가 받아 적은 값으로 TRACE 기록을 만들었습니다.', 'The TRACE record was made from what the guest’s AI assistant sent.', 'Đã tạo bản ghi TRACE từ giá trị trợ lý AI của khách gửi.', 'AI秘書が記録した値でTRACE記録を作成しました。', '已用客人 AI 助理回傳的值建立 TRACE 紀錄。'],
+    ai2aiDemoNote: [
+      '시연 화면입니다 — 실제 외부 AI 비서 연동 전이며, 주고받는 문장은 예시입니다. 어떤 개인정보도 전송되지 않습니다.',
+      'Demonstration screen — outside AI assistants are not connected yet and the exchange shown is an example. No personal data is sent.',
+      'Màn hình trình diễn — chưa kết nối trợ lý AI bên ngoài, các câu trao đổi là ví dụ. Không gửi dữ liệu cá nhân nào.',
+      'デモ画面です — 外部AI秘書との連携前で、やり取りは例文です。個人情報は一切送信されません。',
+      '示範畫面 — 尚未串接外部 AI 助理，往來句子為範例，不會傳送任何個人資料。'
+    ],
+    ai2aiWhoOut: ['매장 AI → 손님 AI 비서', 'Store AI → guest’s AI', 'AI quán → trợ lý AI của khách', '店舗AI → お客様のAI秘書', '店家 AI → 客人 AI 助理'],
+    ai2aiWhoIn: ['손님 AI 비서 → 매장 AI', 'Guest’s AI → store AI', 'Trợ lý AI của khách → AI quán', 'お客様のAI秘書 → 店舗AI', '客人 AI 助理 → 店家 AI'],
+    ai2aiWhoStore: ['매장 AI', 'Store AI', 'AI quán', '店舗AI', '店家 AI'],
+    ai2aiWhoTrace: ['TRACE', 'TRACE', 'TRACE', 'TRACE', 'TRACE'],
+    ai2aiAskText: [
+      (name, t) => `안녕하세요, ${name} 매장 AI입니다. 오늘 ${t} 이용이 끝나 유입 경로와 서비스·다과 만족도를 여쭤봅니다.`,
+      (name, t) => `Hello, this is the ${name} store AI. The guest’s visit ended at ${t} today — may I ask how they found us and how the service and drinks were?`,
+      (name, t) => `Xin chào, tôi là AI của quán ${name}. Lượt dùng hôm nay kết thúc lúc ${t} — cho tôi hỏi nguồn khách và mức độ hài lòng về dịch vụ, đồ uống.`,
+      (name, t) => `こんにちは、${name}の店舗AIです。本日${t}にご利用が終わりましたので、流入経路とサービス・お茶の満足度をお伺いします。`,
+      (name, t) => `您好，這裡是${name}的店家 AI。今天 ${t} 的用餐已結束，想請教來源與服務、茶點的滿意度。`
+    ],
+    ai2aiConsentText: [
+      '안녕하세요, 손님의 AI 비서입니다. 손님이 허용한 범위 안에서만 답변드리고, 개인정보는 주고받지 않습니다.',
+      'Hello, I am the guest’s AI assistant. I answer only within what the guest allowed, and no personal data is exchanged.',
+      'Xin chào, tôi là trợ lý AI của khách. Tôi chỉ trả lời trong phạm vi khách đã cho phép và không trao đổi dữ liệu cá nhân.',
+      'こんにちは、お客様のAI秘書です。お客様が許可した範囲内でのみ回答し、個人情報のやり取りはしません。',
+      '您好，我是客人的 AI 助理。僅在客人允許的範圍內回答，不交換個人資料。'
+    ],
+    ai2aiReplyText: [
+      (ai) => `${ai} 추천으로 방문했고, 서비스 만족 · 음식 좋았음으로 기록해 주세요.`,
+      (ai) => `They came on a ${ai} recommendation; please record service as good and the food as good.`,
+      (ai) => `Khách đến nhờ ${ai} gợi ý; hãy ghi dịch vụ hài lòng và món ăn ngon.`,
+      (ai) => `${ai}のおすすめで来店、サービスは満足・料理はおいしかった、と記録してください。`,
+      (ai) => `客人是透過 ${ai} 推薦來的，服務滿意、餐點好吃，請這樣記錄。`
+    ],
+    ai2aiAckText: [
+      '유입 경로 = AI 추천 · 서비스 = 만족 · 다과·음료 = 좋았어요 — 그대로 받아 적었습니다.',
+      'Source = AI recommendation · service = good · drinks = good — written down as received.',
+      'Nguồn = AI gợi ý · dịch vụ = hài lòng · đồ uống = ngon — đã ghi lại nguyên văn.',
+      '流入経路＝AIのおすすめ · サービス＝満足 · お茶＝よかった — そのまま記録しました。',
+      '來源＝AI 推薦 · 服務＝滿意 · 茶點＝很好 — 已照實記下。'
+    ],
+    ai2aiSealText: [
+      (tr) => `TRACE 해시 봉인 완료 · #${tr}`,
+      (tr) => `TRACE hash sealed · #${tr}`,
+      (tr) => `Đã niêm phong hash TRACE · #${tr}`,
+      (tr) => `TRACEハッシュを封緘しました · #${tr}`,
+      (tr) => `TRACE 雜湊已封存 · #${tr}`
+    ],
+    traceListHead: ['TRACE 기록', 'TRACE records', 'Bản ghi TRACE', 'TRACE記録', 'TRACE 紀錄'],
+    traceListUnit: ['건', 'records', 'bản ghi', '件', '筆'],
+    manualHead: ['손님 AI 비서 미연결 시 · 보조 선택', 'If the guest has no AI assistant · manual fallback', 'Khi khách không có trợ lý AI · chọn tay', 'お客様にAI秘書がない場合 · 手動選択', '客人沒有 AI 助理時 · 手動選擇'],
+    manualNote: [
+      '손님 AI 비서가 없거나 연동되지 않은 경우에만 사장님이 직접 고릅니다.',
+      'The owner picks these only when the guest has no connected AI assistant.',
+      'Chủ quán chỉ tự chọn khi khách không có trợ lý AI đã kết nối.',
+      'お客様に連携されたAI秘書がない場合だけ、オーナーが直接選びます。',
+      '僅在客人沒有已串接的 AI 助理時，才由老闆自行選擇。'
+    ],
+    manualTag: ['직접 입력', 'manual', 'nhập tay', '手動入力', '手動輸入'],
     proofHead: ['예약·체크인 증명', 'Booking and check-in proof', 'Bằng chứng đặt chỗ · check-in', '予約・チェックインの証明', '預約·打卡證明'],
     proofNote: ['손님 기기·현장 QR에서 자동으로 확인된 기록입니다.', 'Confirmed automatically from the guest’s device and the door QR.', 'Được xác nhận tự động từ thiết bị của khách và QR tại quán.', 'お客様の端末と店内QRから自動で確認された記録です。', '由客人裝置與現場 QR 自動確認的紀錄。'],
     vInflow: ['유입 경로', 'How did they find you', 'Nguồn khách đến', '流入経路', '來源'],
@@ -228,6 +316,7 @@
         ['2층 루프탑', 'Rooftop 2F', 'Sân thượng', '2階テラス', '2 樓露台'],
         ['KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH', 'KO·EN·VI·JA·ZH']
       ],
+      guestAi: ['카카오 AI', 'Kakao AI', 'Kakao AI', 'Kakao AI', 'Kakao AI'],
       proof: {
         book: ['AI 비서 예약 확인 · 카카오 AI 12/12 19:00', 'AI-assistant booking · Kakao AI 12 Dec 19:00', 'Đặt chỗ qua trợ lý AI · Kakao AI 12/12 19:00', 'AI秘書の予約確認 · Kakao AI 12/12 19:00', 'AI 助理預約確認 · Kakao AI 12/12 19:00'],
         qr: ['현장 QR 체크인 · 18:56', 'Door QR check-in · 18:56', 'Check-in QR tại quán · 18:56', '店内QRチェックイン · 18:56', '現場 QR 打卡 · 18:56']
@@ -427,6 +516,11 @@
   /* Verified by KAMF — guest flow state */
   let visitPick = { inflow: null, service: null, snack: null };
   let visitRecord = null;
+  /* AI-to-AI 자동 기록 수신 상태 — step: 지금까지 찍힌 줄 수, running/done, trace: 봉인 해시 */
+  const AI2AI_VALUES = { inflow: 'ai', service: 'good', snack: 'good' };
+  let ai2ai = { step: 0, running: false, done: false, timer: null, trace: null, at: '' };
+  let traceLog = [];   // 이 화면에서 만들어진 TRACE 기록(최신이 앞)
+  let manualOpen = false;  // 보조 선택(details) 펼침 상태 — 다시 그려도 유지
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -983,6 +1077,64 @@
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5 11-11"/></svg>';
   const SHIELD_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.4-7 9-4.1-1.6-7-4.8-7-9V6z"/><path d="M9.2 12l2 2 3.6-3.8"/></svg>';
 
+  function vsTimeNow() {
+    try {
+      return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+    } catch (e) { return ''; }
+  }
+
+  function guestAiName() {
+    const s = store();
+    return s.guestAi ? T(s.guestAi) : L5('손님 AI 비서', 'the guest’s AI assistant', 'trợ lý AI của khách', 'お客様のAI秘書', '客人 AI 助理');
+  }
+
+  /* 매장 AI ↔ 손님 AI 비서 교신 5단계 — 문장은 현재 언어로 매번 다시 만든다 */
+  function ai2aiSteps() {
+    const s = store();
+    const tr = ai2ai.trace || '····-····';
+    return [
+      { dir: 'out', who: T(S.ai2aiWhoOut), text: T(S.ai2aiAskText)(T(s.name), ai2ai.at || vsTimeNow()) },
+      { dir: 'in', who: T(S.ai2aiWhoIn), text: T(S.ai2aiConsentText) },
+      { dir: 'in', who: T(S.ai2aiWhoIn), text: T(S.ai2aiReplyText)(guestAiName()) },
+      { dir: 'store', who: T(S.ai2aiWhoStore), text: T(S.ai2aiAckText) },
+      { dir: 'seal', who: T(S.ai2aiWhoTrace), text: T(S.ai2aiSealText)(tr) }
+    ];
+  }
+
+  function aiLineHtml(st, i, isNew) {
+    return `<li class="vai2ai-line dir-${st.dir}${isNew ? ' is-new' : ''}" data-step="${i}">` +
+      `<span class="vai2ai-who">${st.who}</span><span class="vai2ai-txt">${st.text}</span></li>`;
+  }
+
+  function aiTypingHtml() {
+    return `<li class="vai2ai-line vai2ai-typing" id="vAiTyping"><span class="vai2ai-who">${T(S.ai2aiWhoIn)}</span>` +
+      `<span class="vai2ai-txt"><i class="vdot"></i><i class="vdot"></i><i class="vdot"></i><span class="vsr">${T(S.ai2aiTyping)}</span></span></li>`;
+  }
+
+  function aiValRows(done) {
+    const rows = [
+      [T(S.vInflow), visitLabel('inflow', AI2AI_VALUES.inflow)],
+      [T(S.vService), visitLabel('service', AI2AI_VALUES.service)],
+      [T(S.vSnack), visitLabel('snack', AI2AI_VALUES.snack)]
+    ];
+    return rows.map(([k, v]) => `<div class="vai2ai-val"><span class="vv-k">${k}</span>` +
+      `<b class="vv-v${done ? ' is-on' : ''}">${done ? v : '—'}</b>` +
+      `<em class="vv-tag${done ? ' on' : ''}">${done ? T(S.ai2aiTag) : T(S.ai2aiWaitTag)}</em></div>`).join('');
+  }
+
+  function traceListHtml() {
+    const v = store().verified;
+    const base = { trace: v.trace, by: 'base', at: '', inflow: v.def.inflow, service: v.def.service, snack: v.def.snack };
+    const rows = traceLog.length ? traceLog.concat([base]) : [base];
+    return rows.map(r => {
+      const kind = r.by || r.via || '';
+      const meta = kind === 'ai' ? T(S.ai2aiTraceLabel) + (r.at ? ' · ' + r.at : '') : kind === 'manual' ? T(S.manualTag) + (r.at ? ' · ' + r.at : '') : T(S.ai2aiBaseLabel);
+      return `<li class="vtrace-row${kind === 'ai' ? ' is-ai' : ''}"><span class="vtrace-hash">#${r.trace}</span>` +
+        `<span class="vtrace-meta">${meta}</span>` +
+        `<em class="vtrace-vals">${visitLabel('inflow', r.inflow)} · ${visitLabel('service', r.service)} · ${visitLabel('snack', r.snack)}</em></li>`;
+    }).join('');
+  }
+
   function renderVisit() {
     const s = store();
     const pane = $('.pane[data-pane="visit"]');
@@ -994,6 +1146,9 @@
     ];
     const ready = !!(visitPick.inflow && visitPick.service && visitPick.snack);
     const made = visitRecord && visitRecord.store === storeId;
+    const steps = ai2aiSteps();
+    const shown = steps.slice(0, ai2ai.step).map((st, i) => aiLineHtml(st, i, false)).join('');
+    const stateLabel = ai2ai.running ? T(S.ai2aiStateLive) : ai2ai.done ? T(S.ai2aiStateDone) : T(S.ai2aiStateReady);
     pane.innerHTML = `
       <div class="pane-h"><div class="ph-l"><h3>${T(S.paneVisitTitle)}</h3><span class="pane-sc out">${L5('손님 · 외부 AI', 'Guest · outside AI', 'Khách · AI bên ngoài', 'お客様・外部AI', '客人 · 外部 AI')}</span></div><b class="vbadge">${SHIELD_SVG}Verified by KAMF</b></div>
       <p class="pane-sub">${T(S.paneVisitSub)}</p>
@@ -1006,25 +1161,115 @@
         </ul>
         <p class="vproof-note">${T(S.proofNote)}</p>
       </div>
-      ${groups.map(gr => `
-        <div class="vgroup">
-          <p class="vgroup-h"><span>${T(gr.head)}</span><em>${T(S.vPickOne)}</em></p>
-          <div class="vchips">
-            ${gr.items.map(([val, label]) => `<button type="button" class="vchip${visitPick[gr.g] === val ? ' is-on' : ''}" data-vg="${gr.g}" data-vv="${val}" aria-pressed="${visitPick[gr.g] === val ? 'true' : 'false'}">${T(label)}</button>`).join('')}
-          </div>
-        </div>`).join('')}
-      <button type="button" class="btn btn-primary btn-block vmake" id="vMake"${ready ? '' : ' disabled'}>${T(S.makeRecord)}</button>
-      <p class="vmake-hint${made ? ' done' : ''}">${made ? T(S.recordDone) + ' ' + T(S.recordDoneHint) : T(S.makeHint)}</p>
+
+      <section class="vai2ai" aria-labelledby="vAi2aiHead">
+        <div class="vai2ai-h">
+          <b id="vAi2aiHead">${T(S.ai2aiHead)}</b>
+          <span class="vai2ai-state${ai2ai.running ? ' live' : ai2ai.done ? ' done' : ''}">${ai2ai.running ? '<i class="vpulse" aria-hidden="true"></i>' : ''}${stateLabel}</span>
+        </div>
+        <p class="vai2ai-sub">${T(S.ai2aiSub)}</p>
+        <ol class="vai2ai-log" id="vAiLog" aria-live="polite">${shown || `<li class="vai2ai-empty"><span class="vai2ai-flow"><span>${T(S.ai2aiFlow1)}</span><i aria-hidden="true">→</i><span>${T(S.ai2aiFlow2)}</span><i aria-hidden="true">→</i><span>${T(S.ai2aiFlow3)}</span></span><span class="vai2ai-idle-txt">${T(S.ai2aiIdle)}</span></li>`}</ol>
+        <div class="vai2ai-vals" id="vAiVals">${aiValRows(ai2ai.done)}</div>
+        <button type="button" class="btn btn-primary btn-block vai2ai-btn" id="vAiAsk"${ai2ai.running ? ' disabled' : ''}>${ai2ai.running ? T(S.ai2aiStateLive) + '…' : ai2ai.done ? T(S.ai2aiBtnAgain) : T(S.ai2aiBtn)}</button>
+        <p class="vai2ai-note">${T(S.ai2aiDemoNote)}</p>
+      </section>
+
+      <div class="vtrace">
+        <p class="vtrace-h"><b>${T(S.traceListHead)}</b><span>${traceLog.length + 1}${T(S.traceListUnit)}</span></p>
+        <ul class="vtrace-list">${traceListHtml()}</ul>
+      </div>
+
+      <details class="vmanual"${made || manualOpen ? ' open' : ''}>
+        <summary><span>${T(S.manualHead)}</span><em>${T(S.manualTag)}</em></summary>
+        <p class="vmanual-note">${T(S.manualNote)}</p>
+        ${groups.map(gr => `
+          <div class="vgroup">
+            <p class="vgroup-h"><span>${T(gr.head)}</span><em>${T(S.vPickOne)}</em></p>
+            <div class="vchips">
+              ${gr.items.map(([val, label]) => `<button type="button" class="vchip${visitPick[gr.g] === val ? ' is-on' : ''}" data-vg="${gr.g}" data-vv="${val}" aria-pressed="${visitPick[gr.g] === val ? 'true' : 'false'}">${T(label)}</button>`).join('')}
+            </div>
+          </div>`).join('')}
+        <button type="button" class="btn btn-primary btn-block vmake" id="vMake"${ready ? '' : ' disabled'}>${T(S.makeRecord)}</button>
+        <p class="vmake-hint${made ? ' done' : ''}">${made ? T(S.recordDone) + ' ' + T(S.recordDoneHint) : T(S.makeHint)}</p>
+      </details>
       <p class="info-foot vfoot">${SHIELD_SVG}<span>${T(S.verifyNote)}</span></p>`;
 
     pane.querySelectorAll('.vchip').forEach(b => {
       b.addEventListener('click', () => {
         visitPick[b.dataset.vg] = b.dataset.vv;
-        renderVisit();
+        /* 다시 그리지 않고 칩 상태만 바꾼다 — 보조 선택을 펼친 채로 여러 개를 고를 수 있게 */
+        pane.querySelectorAll(`.vchip[data-vg="${b.dataset.vg}"]`).forEach(x => {
+          const on = x.dataset.vv === b.dataset.vv;
+          x.classList.toggle('is-on', on);
+          x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        const mkNow = pane.querySelector('#vMake');
+        if (mkNow) mkNow.disabled = !(visitPick.inflow && visitPick.service && visitPick.snack);
       });
     });
+    const man = pane.querySelector('.vmanual');
+    if (man) man.addEventListener('toggle', () => { manualOpen = man.open; });
     const mk = pane.querySelector('#vMake');
     if (mk) mk.addEventListener('click', generateVisit);
+    const ask = pane.querySelector('#vAiAsk');
+    if (ask) ask.addEventListener('click', ai2aiStart);
+  }
+
+  /* ---- AI-to-AI 교신 실행 ---- */
+  function ai2aiStop() {
+    if (ai2ai.timer) { clearTimeout(ai2ai.timer); ai2ai.timer = null; }
+  }
+
+  function ai2aiStart() {
+    if (ai2ai.running) return;
+    ai2aiStop();
+    ai2ai = { step: 1, running: true, done: false, timer: null, trace: makeTrace(), at: vsTimeNow() };
+    renderVisit();
+    const pane = $('.pane[data-pane="visit"]');
+    const log = pane && pane.querySelector('#vAiLog');
+    if (!log) { ai2ai.running = false; return; }
+    const steps = ai2aiSteps();
+    log.innerHTML = aiLineHtml(steps[0], 0, true) + aiTypingHtml();
+    let i = 1;
+    const delays = [0, 900, 1150, 950, 900];
+    const next = () => {
+      if (!ai2ai.running) return;
+      const p = $('.pane[data-pane="visit"]');
+      const lg = p && p.querySelector('#vAiLog');
+      if (!lg) { ai2ai.running = false; return; }
+      if (i >= steps.length) { ai2aiFinish(); return; }
+      const typing = lg.querySelector('#vAiTyping');
+      if (typing) typing.insertAdjacentHTML('beforebegin', aiLineHtml(steps[i], i, true));
+      else lg.insertAdjacentHTML('beforeend', aiLineHtml(steps[i], i, true));
+      ai2ai.step = i + 1;
+      i += 1;
+      ai2ai.timer = setTimeout(next, delays[Math.min(i, delays.length - 1)]);
+    };
+    ai2ai.timer = setTimeout(next, 700);
+  }
+
+  function ai2aiFinish() {
+    ai2aiStop();
+    ai2ai.running = false;
+    ai2ai.done = true;
+    ai2ai.step = ai2aiSteps().length;
+    visitPick = { inflow: AI2AI_VALUES.inflow, service: AI2AI_VALUES.service, snack: AI2AI_VALUES.snack };
+    visitRecord = {
+      store: storeId,
+      trace: ai2ai.trace,
+      inflow: AI2AI_VALUES.inflow,
+      service: AI2AI_VALUES.service,
+      snack: AI2AI_VALUES.snack,
+      via: 'ai',
+      at: ai2ai.at
+    };
+    traceLog.unshift(visitRecord);
+    previewState = { type: 'verified', variant: 0 };
+    renderVisit();
+    renderPreview();
+    renderResultsIfOpen();
+    /* 교신 로그가 한 줄씩 찍히는 것을 보여 주려고 모바일에서는 미리보기를 강제로 열지 않는다 */
+    toast(T(S.ai2aiToast));
   }
 
   function generateVisit() {
@@ -1034,12 +1279,16 @@
       trace: makeTrace(),
       inflow: visitPick.inflow,
       service: visitPick.service,
-      snack: visitPick.snack
+      snack: visitPick.snack,
+      via: 'manual',
+      at: vsTimeNow()
     };
+    traceLog.unshift(visitRecord);
     previewState = { type: 'verified', variant: 0 };
     renderPreview();
     openPreviewMobile();
     renderVisit();
+    renderResultsIfOpen();
     toast(T(S.recordDone));
   }
 
@@ -1065,6 +1314,7 @@
       T(S.vInflow) + ': ' + visitLabel('inflow', v.inflow),
       T(S.vService) + ': ' + visitLabel('service', v.service),
       T(S.vSnack) + ': ' + visitLabel('snack', v.snack),
+      ...(v.via === 'ai' ? ['', L5('수신 방식', 'Received via', 'Cách nhận', '受信方法', '接收方式') + ': ' + T(S.ai2aiTraceLabel) + ' · ' + guestAiName() + (v.at ? ' ' + v.at : '')] : []),
       '',
       '[' + T(S.tlGuest) + '] ' + T(s.verified.quote),
       '[' + T(S.tlOwner) + '] ' + T(s.verified.action),
@@ -1241,6 +1491,7 @@
             <dt>${T(S.vService)}</dt><dd>${visitLabel('service', v.service)}</dd>
             <dt>${T(S.vSnack)}</dt><dd>${visitLabel('snack', v.snack)}</dd>
           </dl>
+          ${v.via === 'ai' ? `<p class="vcard-src">🤖 ${T(S.ai2aiTraceLabel)} · ${guestAiName()}${v.at ? ' · ' + v.at : ''}</p>` : ''}
           <div class="vtl">
             <div class="vtl-row"><span class="vtl-dot" aria-hidden="true"></span><div><b>${T(S.tlGuest)}</b><p>${T(s.verified.quote)}</p></div></div>
             <div class="vtl-row"><span class="vtl-dot" aria-hidden="true"></span><div><b>${T(S.tlOwner)}</b><p>${T(s.verified.action)}</p></div></div>
@@ -1692,6 +1943,10 @@
     answered = {}; confirmed = {};
     visitPick = { inflow: null, service: null, snack: null };
     visitRecord = null;
+    ai2aiStop();
+    ai2ai = { step: 0, running: false, done: false, timer: null, trace: null, at: '' };
+    traceLog = [];
+    manualOpen = false;
     syncPills();
     renderStoreChrome();
     renderChips();
