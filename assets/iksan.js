@@ -782,10 +782,25 @@
   /* 해외 도시 이름(한국어·영어·현지어·일본어·중국어)을 먼저 본다.
      95개 도시로 늘면서 2~3글자 라틴 약칭(LA 등)이 다른 낱말 안에서 걸리는 일이 생겼다 —
      그런 약칭은 낱말 하나로 들어왔을 때만 인정한다("plaza"의 "la" 오인 방지). */
+  /* 도시 이름이 다른 낱말 안에 우연히 들어 있는 경우를 걸러낸다 —
+     "아로마"(스파) 안의 "로마"(Rome), "카페로마" 같은 상호가 로마로 넘어가던 문제.
+     낱말 첫머리에서 시작할 때만 도시명으로 본다("나트랑맛집"·"부산 카페"는 그대로 인식). */
+  var WORD_CH = /[0-9a-z\u00c0-\u024f\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff]/;
+  function atTokenStart(rawLow, alias) {
+    var a = String(alias == null ? '' : alias).toLowerCase();
+    if (!a) return false;
+    var i = rawLow.indexOf(a);
+    while (i >= 0) {
+      if (i === 0 || !WORD_CH.test(rawLow.charAt(i - 1))) return true;
+      i = rawLow.indexOf(a, i + 1);
+    }
+    return false;
+  }
   function extPick(text) {
     var raw = String(text == null ? '' : text);
+    var rawLow = raw.toLowerCase();
     var c = compactStr(raw), best = null;
-    var tokens = raw.toLowerCase().split(/[^0-9a-z\u00c0-\u024f\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff]+/)
+    var tokens = rawLow.split(/[^0-9a-z\u00c0-\u024f\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff]+/)
       .filter(function (t) { return !!t; });
     EXT_CODES.forEach(function (k) {
       var e = EXT[k];
@@ -793,7 +808,7 @@
         var f = compactStr(a);
         if (!f) return;
         var shortLatin = /^[a-z]{1,3}$/.test(f);
-        var hit = shortLatin ? tokens.indexOf(f) >= 0 : c.indexOf(f) >= 0;
+        var hit = shortLatin ? tokens.indexOf(f) >= 0 : (c.indexOf(f) >= 0 && atTokenStart(rawLow, a));
         if (!hit) return;
         if (!best || f.length > best.w) best = { code: k, w: f.length, form: a };
       });
