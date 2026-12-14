@@ -3421,7 +3421,8 @@
       if (!r.ok || !j || j.ok === false) throw new Error('audit ' + ((j && j.error) || r.status));
       return j;
     })).then((j) => {
-      if (j.site && j.site.reachable === false) return { status: 'unreachable', host: host };
+      if (!j.site) return { status: 'nosite', host: host };
+      if (j.site.reachable === false) return { status: 'unreachable', host: host };
       const sc = j.score || {};
       const items = (sc.breakdown || []).map((b) => ({ key: b.key, got: b.points, max: b.max, status: b.status }));
       if (!items.length) throw new Error('audit empty');
@@ -3629,12 +3630,15 @@
     }
     const working = g.status === 'loading' || g.status === 'idle';
     const unreach = g.status === 'unreachable';
+    const nosite = g.status === 'nosite';
     const msg = working
       ? L5('geo.aidodo.kr 실측 엔진이 공개 페이지를 읽고 있습니다. 보통 3~5초 걸립니다.', 'The geo.aidodo.kr engine is reading the public site. This usually takes 3–5 seconds.', 'Công cụ geo.aidodo.kr đang đọc trang công khai. Thường 3–5 giây.', 'geo.aidodo.kr の実測エンジンが公開ページを読み込んでいます。通常3〜5秒です。', 'geo.aidodo.kr 实测引擎正在读取公开网站，通常需要 3–5 秒。')
       : unreach
         ? L5('공개 페이지에 접속하지 못했습니다. 도메인 철자를 확인하거나 geo.aidodo.kr에서 직접 진단해 주세요.', 'The public page could not be reached. Check the domain spelling, or run the audit at geo.aidodo.kr.', 'Không truy cập được trang công khai. Hãy kiểm tra tên miền hoặc đo trực tiếp tại geo.aidodo.kr.', '公開ページに接続できませんでした。ドメインの綴りを確認するか、geo.aidodo.kr で直接診断してください。', '无法访问公开页面。请检查域名拼写，或直接在 geo.aidodo.kr 诊断。')
+      : nosite
+        ? L5('이 이름으로 공개 홈페이지를 찾지 못했습니다. 홈페이지 주소를 함께 넣으면 바로 실측합니다.', 'No public website was found for that name. Add the website address and it is measured right away.', 'Không tìm thấy trang web công khai với tên này. Nhập địa chỉ website để đo ngay.', 'この名前では公開ホームページが見つかりませんでした。ホームページのURLを入れると実測します。', '未找到该名称的公开网站。填入网站地址即可实测。')
       : L5('실측 응답을 받지 못했습니다. geo.aidodo.kr에서 직접 진단해 주세요.', 'No measurement response. Please run the audit at geo.aidodo.kr.', 'Không có phản hồi đo. Hãy đo trực tiếp tại geo.aidodo.kr.', '実測応答がありません。geo.aidodo.kr で直接診断してください。', '未收到实测响应。请直接在 geo.aidodo.kr 诊断。');
-    return '<p class="sec-demo-k">' + kGeo + '<span class="sec-demo-e wait">' + (working ? L5('실측 중', 'measuring', 'đang đo', '実測中', '实测中') : unreach ? L5('접속 확인 필요', 'check domain', 'kiểm tra domain', '接続の確認が必要', '需确认域名') : L5('측정 대기', 'no result', 'chờ đo', '測定待ち', '等待实测')) + '</span></p>' +
+    return '<p class="sec-demo-k">' + kGeo + '<span class="sec-demo-e wait">' + (working ? L5('실측 중', 'measuring', 'đang đo', '実測中', '实测中') : unreach ? L5('접속 확인 필요', 'check domain', 'kiểm tra domain', '接続の確認が必要', '需确认域名') : nosite ? L5('주소 필요', 'address needed', 'cần địa chỉ', 'URLが必要', '需要网址') : L5('측정 대기', 'no result', 'chờ đo', '測定待ち', '等待实测')) + '</span></p>' +
       '<p class="sec-geo-n">—<span>/100</span></p>' +
       '<p class="sec-demo-n">' + msg + '</p>' +
       (working ? '' : '<p class="sec-demo-n"><a href="https://geo.aidodo.kr/" target="_blank" rel="noopener">geo.aidodo.kr ↗</a></p>');
@@ -3650,7 +3654,7 @@
     paint();
     geoMeasure().then((v) => {
       if (tick !== geoTick) return;
-      dfEntSample.geo = (v && v.status === 'ok') ? v : { status: (v && v.status === 'unreachable') ? 'unreachable' : 'fail' };
+      dfEntSample.geo = (v && v.status === 'ok') ? v : { status: (v && v.status && v.status !== 'ok') ? v.status : 'fail' };
       paint();
     }, () => {
       if (tick !== geoTick) return;
