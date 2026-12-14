@@ -7715,6 +7715,8 @@
         renderOwnerBanner();
         renderOwnerHome();
         renderOwnerEdit();
+        /* 고른 매장이 바뀌면 홍보물 미리보기·대화도 그 매장 기준으로 다시 그린다 (2026-12-14) */
+        resetDemo();
         return;
       }
       const owAnchorBtn = t.closest('[data-owanchor]');
