@@ -2171,7 +2171,9 @@
       '<section class="pl-hero">' +
         '<div class="pl-hero-in">' +
           '<p class="pl-kicker">' +
-            '<span>' + L5('KAMF Place · 실증 1호 매장', 'KAMF Place · Pilot store #1', 'KAMF Place · Quán thí điểm số 1', 'KAMF Place · 実証1号店', 'KAMF Place · 實證 1 號店') + '</span>' +
+            '<span>' + (plKey() === 'seoul'
+              ? L5('KAMF Place · 실증 1호 매장', 'KAMF Place · Pilot store #1', 'KAMF Place · Quán thí điểm số 1', 'KAMF Place · 実証1号店', 'KAMF Place · 實證 1 號店')
+              : L5('KAMF Place · 실증 매장', 'KAMF Place · Pilot store', 'KAMF Place · Quán thí điểm', 'KAMF Place · 実証店', 'KAMF Place · 實證店家')) + '</span>' +
             '<span class="pl-dot" aria-hidden="true"></span>' +
             '<span>' + T(d.kind) + ' · ' + T(d.area) + '</span>' +
             '<button type="button" class="pl-badge-ai" data-aitalk="' + esc(plKey()) + '" title="' + esc(AI_TALK_TIP()) + '">' + PL_ICON.ai + L5('내 AI 비서와 대화', 'Talk with my AI assistant', 'Trò chuyện với trợ lý AI', '自分のAI秘書と話す', '與我的 AI 助理對話') + '</button>' +
@@ -3806,16 +3808,20 @@
 
   /* 매장 이름으로 지역까지 넘어간다 — 다른 도시에서 “옌 스파”·“서울식당”을 쳐도 그 매장 지역으로 이동. */
   let dfStoreJumpTried = '';
+  let dfStoreJumpLock = '';
   function dfStoreNameJump(animate) {
     const q = String(dirQuery || '').toLowerCase().replace(/\s+/g, '');
     if (q.length < 3) return false;
+    /* 같은 검색어로는 한 번만 넘어간다 — 지역↔지역을 오가며 멈추지 않게. */
+    if (dfStoreJumpLock === dirQuery) return false;
     const I = window.KAMF_IKSAN;
     if (!I || !I.setRegion) return false;
     const cur = dfCurRegion();
     for (let i = 0; i < DIR_ORDER.length; i++) {
       const k = DIR_ORDER[i];
       const b = PLACE_DATA[k];
-      if (!b || !b.region || b.region === cur) continue;
+      /* 손님이 직접 등록한 매장은 지역 이동 기준으로 쓰지 않는다(같은 이름이 다른 도시에 있을 수 있다). */
+      if (!b || b.user || !b.region || b.region === cur) continue;
       const forms = [String(b.name[0])].concat(b.aliases || []).map(function (x) {
         return String(x).toLowerCase().replace(/\s+/g, '');
       });
@@ -3823,6 +3829,7 @@
       if (!hit) continue;
       if (dfStoreJumpTried === k + '|' + dirQuery) return false;
       dfStoreJumpTried = k + '|' + dirQuery;
+      dfStoreJumpLock = dirQuery;
       Promise.resolve(I.setRegion(b.region)).then(function () { dfRunSearch(animate); }, function () {});
       return true;
     }
@@ -5059,7 +5066,7 @@
             '<a class="pl-btn" href="https://bigdata.sbiz.or.kr/" target="_blank" rel="noopener">' + L5('소상공인365 동네 매출·유동인구 보기', 'Neighbourhood sales & foot traffic on SBIZ 365', 'Doanh thu & lưu lượng khách trên SBIZ 365', '商店街の売上・人流をSBIZ365で見る', '在 SBIZ 365 看商圈銷售與人流') + ' ↗</a>' +
           '</div>' +
           '<p class="ow-note ow-sbiz">' + L5('옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다. 공공기관 사이트 특성상 해외 접속이나 점검 중에는 열리지 않을 수 있습니다.', 'A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency). As a public-agency site, it may not open from abroad or during maintenance.', 'Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365. Là trang của cơ quan công, có thể không mở được từ nước ngoài hoặc khi bảo trì.', '隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。公共機関のサイトのため、海外からの接続やメンテナンス中は開けないことがあります。', '隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。公共機構網站，海外連線或維護期間可能無法開啟。') + '</p>' +
-        '</article>'
+        '</article>' +
 
         '<article class="ow-card" id="owPromo">' +
           '<h3>' + PL_ICON.cam + L5('인스타그램 · 홍보물 제작', 'Instagram and promo material', 'Instagram và ấn phẩm quảng bá', 'Instagram・販促物づくり', 'Instagram · 宣傳物製作') + '</h3>' +
@@ -5426,7 +5433,7 @@
       const b = PLACE_DATA[known];
       out.name = b.name[0]; out.addr = b.addr[0]; out.lat = b.lat; out.lng = b.lng;
       out.kind = b.type === 'spa' ? 'spa' : b.type === 'cafe' ? 'cafe' : 'food';
-      out.areaLabel = b.area[0]; out.known = known;
+      out.areaLabel = b.area[0]; out.known = known; out.region = b.region || '';
       return out;
     }
 
@@ -5499,6 +5506,8 @@
         '<input type="hidden" name="lat" value="' + (p.lat != null ? p.lat : '') + '">' +
         '<input type="hidden" name="lng" value="' + (p.lng != null ? p.lng : '') + '">' +
         '<input type="hidden" name="map" value="' + esc(p.map || p.url || '') + '">' +
+        '<input type="hidden" name="region" value="' + esc(p.region || '') + '">' +
+        '<input type="hidden" name="area" value="' + esc(p.areaLabel || '') + '">' +
         '<div class="qr-form-acts">' +
           '<button type="submit" class="btn btn-primary">' + L5('이 매장 바로 등록', 'Register this store', 'Đăng ký quán này', 'この店舗を登録', '立即登録此店家') + '</button>' +
           '<span class="qr-hint">' + L5('이 브라우저에만 저장됩니다. 지도 핀·검색·카드에 바로 나옵니다.', 'Saved in this browser only. It appears on the map, in search and on a card right away.', 'Chỉ lưu trên trình duyệt này. Hiện ngay trên bản đồ, tìm kiếm và thẻ quán.', 'このブラウザにのみ保存されます。地図・検索・カードにすぐ出ます。', '僅儲存於此瀏覽器，會立即出現在地圖、搜尋與卡片。') + '</span>' +
@@ -5521,6 +5530,8 @@
       if (data.lat != null) f.lat.value = data.lat;
       if (data.lng != null) f.lng.value = data.lng;
       if (data.url) f.map.value = data.url;
+      if (data.region && f.region) f.region.value = data.region;
+      if (data.areaLabel && f.area) f.area.value = data.areaLabel;
       try { f.name.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
     }
     function readLink() {
@@ -5574,12 +5585,12 @@
         if (dfMap) { const c = dfMap.getCenter(); lat = c.lat; lng = c.lng; }
         else { lat = 36.4; lng = 127.8; }
       }
-      const region = dfCurRegion() || '52140';
+      const region = (form.region && form.region.value) ? form.region.value : (dfCurRegion() || '52140');
       const rec = {
         name: name, addr: (form.addr.value || '').trim(), kind: form.kind.value,
         phone: (form.phone.value || '').trim(), open: form.open.value || '10:00', close: form.close.value || '22:00',
         lat: lat, lng: lng, map: (form.map.value || '').trim(), region: region,
-        areaLabel: (function () {
+        areaLabel: (form.area && form.area.value) ? form.area.value : (function () {
           try { return (window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : ''; } catch (e) { return ''; }
         })(),
         mapLink: (form.map.value || '').trim(),
@@ -5591,9 +5602,21 @@
       closeModal('qrModal');
       if (mode === 'owner') setMode('guest', { keepView: true });
       dirQuery = name;
+      /* 방금 등록한 이름으로 다른 도시 매장에 끌려가지 않게 한 번 잠근다. */
+      dfStoreJumpLock = name;
+      dfStoreJumpTried = '';
       dirChip = '';
       dirSit = '';
-      plBackToDir({ focus: key });
+      /* 다른 도시 매장이면 그 도시로 먼저 옮긴 뒤 지도·카드를 그린다 — 핀이 화면 밖에 남지 않게. */
+      const goBack = function () { plBackToDir({ focus: key }); };
+      try {
+        const I = window.KAMF_IKSAN;
+        if (I && I.setRegion && rec.region && rec.region !== dfCurRegion()) {
+          Promise.resolve(I.setRegion(rec.region)).then(goBack, goBack);
+        } else {
+          goBack();
+        }
+      } catch (e) { goBack(); }
       toast(L5('‘' + name + '’ 매장을 등록했습니다. 지도 핀과 카드로 바로 나옵니다.', 'Registered “' + name + '”. It now appears as a map pin and a card.', 'Đã đăng ký “' + name + '”. Hiện ngay trên bản đồ và thẻ quán.', '「' + name + '」を登録しました。地図ピンとカードにすぐ出ます。', '已登録「' + name + '」，會立即出現在地圖與卡片。'));
     });
   }
@@ -5732,7 +5755,7 @@
       ['🤖', L5('AI 학습자료 & 노출 설정', 'AI material and exposure settings', 'Tư liệu AI và thiết lập hiển thị', 'AI教材・表示設定', 'AI 教材 & 曝光設定'), L5('JSON-LD · llms.txt · robots', 'JSON-LD · llms.txt · robots', 'JSON-LD · llms.txt · robots', 'JSON-LD・llms.txt・robots', 'JSON-LD · llms.txt · robots'), 'owAiStudy']
     ];
     nav.innerHTML = rows.map(function (r) {
-      return '<button type="button" class="dw-item" data-owanchor="' + r[4] + '">' +
+      return '<button type="button" class="dw-item" data-owanchor="' + r[3] + '">' +
         '<span class="dw-emo" aria-hidden="true">' + r[0] + '</span>' +
         '<span class="dw-txt"><b>' + r[1] + '</b><em>' + r[2] + '</em></span></button>';
     }).join('') +
@@ -6106,6 +6129,7 @@
       try { dfMap.closePopup(); } catch (e) {}
       dfSyncPilotMarkers();
       dfUpdatePins([]);
+      if (dirQuery) dfRunSearch(false);
       try {
         const b = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionBounds) ? window.KAMF_IKSAN.regionBounds() : null;
         if (b && b.length === 2) {
