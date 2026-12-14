@@ -3196,9 +3196,635 @@
     } catch (e) { done(); }
   }
 
+  /* ══════════════════════════════════════════════════════════
+     정문 3단 구조 — 🏪 동네 매장(소상공인) · 🏢 기업 · 🏛️ 지자체·공공
+     확정 설계(2026-12-14): CAMP(KAMF)이 전체의 정문이고, 소상공인은 정문에서
+     바로 처리하며, 기업·공공은 정문 뒤에 엔터프라이즈·퍼블릭이 붙는다.
+     신원 인증(8대 통합회원 SSO)·위임 권한(dt_ 위임 토큰)·접속 기록(TRACE)은 세 영역 공통.
+     구조·연결 대상은 실제 서비스 주소만 쓰고, 수치·실시간 값은 지어내지 않는다.
+     ══════════════════════════════════════════════════════════ */
+  let dfSector = 'local';
+  let dfEntDemo = 'req';
+  let dfPubDept = 'tax';
+  let dfPubQ = 0;
+  let dfPubApproved = false;
+  const DF_ENT_PRESETS = [
+    { k: 'krsys', name: '케이알시스' },
+    { k: 'cosme', name: '코스메카코리아' }
+  ];
+  let dfEntSample = { q: '', shown: false, approved: false };
+
+  function dfSectorFromHash() {
+    const m = (location.hash || '').toLowerCase().match(/sector=(local|enterprise|public)/);
+    return m ? m[1] : null;
+  }
+
+  function dfSectorMeta() {
+    return {
+      local: {
+        icon: '🏪',
+        tab: L5('동네 매장', 'Local shops', 'Quán quanh đây', '近所の店', '附近店家'),
+        tabSub: L5('소상공인', 'Small business', 'Hộ kinh doanh', '小規模事業者', '小微商家'),
+        h1: L5('동네 매장 찾기', 'Find local shops', 'Tìm quán quanh đây', '近所の店を探す', '找附近店家'),
+        lead: L5(
+          '소상공인은 정문에서 바로 처리합니다 — 검색·지도·사장님 동의·AI 매니저까지. 사장님이 동의하면 AI 매니저가 문의·예약·주문을 대신 받습니다.',
+          'Small businesses are handled right here at the front door — search, map, owner consent and the AI manager. Once the owner consents, the AI manager takes the enquiries, bookings and orders.',
+          'Hộ kinh doanh được xử lý ngay tại cổng chính — tìm kiếm, bản đồ, đồng ý của chủ quán và trợ lý AI. Khi chủ quán đồng ý, trợ lý AI nhận câu hỏi, đặt chỗ và đơn hàng.',
+          '小規模事業者は正面玄関でそのまま処理します — 検索・地図・オーナー同意・AIマネージャーまで。同意があればAIマネージャーが問い合わせ・予約・注文を引き受けます。',
+          '小微商家在入口直接處理 — 搜尋、地圖、老闆同意與 AI 經理。老闆同意後，AI 經理代為處理詢問、訂位與訂單。'
+        )
+      },
+      enterprise: {
+        icon: '🏢',
+        tab: L5('기업', 'Companies', 'Doanh nghiệp', '企業', '企業'),
+        tabSub: L5('견적·계약·CS', 'Quotes · contracts · CS', 'Báo giá · hợp đồng · CS', '見積・契約・CS', '報價 · 合約 · 客服'),
+        h1: L5('기업 AI 매니저의 정문', 'The front door for a company AI manager', 'Cổng chính cho trợ lý AI doanh nghiệp', '企業AIマネージャーの正面玄関', '企業 AI 經理的入口'),
+        lead: L5(
+          '기업의 AI 매니저가 견적·계약·고객센터 같은 내부 에이전트와 연결해 일합니다. 정문이 신원과 위임 범위를 확인한 뒤 업무를 넘깁니다.',
+          'The company AI manager works through in-house agents for quotes, contracts and customer service. The front door checks identity and delegation scope first, then hands the work over.',
+          'Trợ lý AI của doanh nghiệp làm việc qua các agent nội bộ: báo giá, hợp đồng, chăm sóc khách hàng. Cổng chính kiểm tra danh tính và phạm vi uỷ quyền rồi chuyển việc.',
+          '企業のAIマネージャーが、見積・契約・カスタマーサービスを担う社内エージェントとつながって働きます。玄関が身元と委任範囲を確認してから仕事を渡します。',
+          '企業 AI 經理透過內部代理處理報價、合約與客服。入口先確認身分與委派範圍，再把工作交出去。'
+        )
+      },
+      public: {
+        icon: '🏛️',
+        tab: L5('지자체·공공', 'Government · public', 'Chính quyền · công', '自治体・公共', '地方政府 · 公共'),
+        tabSub: L5('민원·지방세·상하수도', 'Civil service · tax · utilities', 'Hành chính · thuế · cấp thoát nước', '住民窓口・地方税・上下水道', '民政 · 地方稅 · 上下水道'),
+        h1: L5('시민 AI가 들어오는 공공 창구', 'The public counter a citizen AI walks into', 'Quầy công vụ cho trợ lý AI của người dân', '市民のAIが入る公共窓口', '市民 AI 進入的公共窗口'),
+        lead: L5(
+          '시민의 AI 비서가 정문으로 들어오면 일반 민원·지방세·상하수도 담당 부서의 AI 창구로 연결됩니다. 지자체는 부서별 창구와 공개 범위를 자기 규칙대로 열어 둡니다.',
+          'When a citizen AI assistant comes in through the front door it is routed to the AI counter of the right department — civil service, local tax or water and sewer. Each municipality opens its counters and disclosure scope under its own rules.',
+          'Khi trợ lý AI của người dân vào cổng chính, hệ thống chuyển tới quầy AI của phòng ban phụ trách — hành chính, thuế địa phương hoặc cấp thoát nước. Mỗi địa phương mở quầy và phạm vi công bố theo quy định của mình.',
+          '市民のAI秘書が正面玄関に入ると、住民窓口・地方税・上下水道の担当課のAI窓口へつなぎます。自治体は課ごとの窓口と公開範囲を自らの規程で開いておきます。',
+          '市民的 AI 助理從入口進來後，會轉到一般民政、地方稅或上下水道承辦課的 AI 窗口。各地方政府依自己的規定開放窗口與公開範圍。'
+        )
+      }
+    };
+  }
+
+  function dfSectorTabsHtml() {
+    const M = dfSectorMeta();
+    return ['local', 'enterprise', 'public'].map(function (k) {
+      const m = M[k];
+      const on = k === dfSector;
+      return '<button type="button" class="sec-tab' + (on ? ' is-on' : '') + '" role="tab" id="secTab-' + k + '"' +
+        ' data-sector-tab="' + k + '" aria-selected="' + (on ? 'true' : 'false') + '"' +
+        ' aria-controls="' + (k === 'local' ? 'dfLocalBody' : 'secPanel-' + k) + '">' +
+        '<span class="sec-tab-i" aria-hidden="true">' + m.icon + '</span>' +
+        '<span class="sec-tab-t"><b>' + m.tab + '</b><em>' + m.tabSub + '</em></span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function secHid(k) { return dfSector === k ? '' : ' hidden'; }
+
+  /* 표시만 바꾼다 — 지도(#dfMap)는 그대로 두고 숨기기만 하므로, 돌아올 때 크기만 다시 맞춘다.
+     (지도를 없앴다 다시 그리면 타일을 다시 받고 보던 지역이 초기화된다.) */
+  function dfApplySector() {
+    const host = document.querySelector('#dirFront');
+    if (!host) return;
+    const M = dfSectorMeta();
+    const cur = M[dfSector] || M.local;
+    host.querySelectorAll('[data-sector-tab]').forEach(function (b) {
+      const on = b.getAttribute('data-sector-tab') === dfSector;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    host.querySelectorAll('[data-sector-only]').forEach(function (el) {
+      el.hidden = el.getAttribute('data-sector-only') !== dfSector;
+    });
+    const h1 = host.querySelector('#secH1');
+    if (h1) h1.textContent = cur.h1;
+    const lead = host.querySelector('#secLead');
+    if (lead) lead.textContent = cur.lead;
+    if (dfSector === 'local' && dfMap) {
+      setTimeout(function () { try { dfMap.invalidateSize(); } catch (e) {} }, 90);
+    }
+  }
+
+  function dfSetSector(s, opts) {
+    if (['local', 'enterprise', 'public'].indexOf(s) < 0) return;
+    dfSector = s;
+    try {
+      const base = location.pathname + location.search;
+      history.replaceState(null, '', s === 'local' ? base : base + '#sector=' + s);
+    } catch (e) {}
+    const scrollToGate = function () {
+      if (!opts || !opts.scroll) return;
+      const el = document.querySelector('#secGate');
+      if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); } }
+      else window.scrollTo(0, 0);
+    };
+    if (plView !== 'dir') {
+      plView = 'dir';
+      closePlaceDrawer();
+      renderGuest();
+      scrollToGate();
+      return;
+    }
+    dfApplySector();
+    scrollToGate();
+  }
+
+  /* 시범 샘플 점수 — 회사 이름에서 나오는 '예시' 값이다. 실제 측정값이 아니며,
+     화면에서도 항상 '예시'로 표시한다. 실제 GEO 진단은 geo.aidodo.kr 에서 잰다. */
+  function dfSampleScore(seed) {
+    const s = String(seed || '');
+    let h = 7;
+    for (let i = 0; i < s.length; i += 1) h = (h * 37 + s.charCodeAt(i)) % 99991;
+    const items = [48 + (h % 26), 44 + ((h >> 3) % 31), 52 + ((h >> 6) % 27), 40 + ((h >> 9) % 33)];
+    let sum = 0;
+    for (let i = 0; i < items.length; i += 1) sum += items[i];
+    return { items: items, total: Math.round(sum / items.length) };
+  }
+
+  /* ── 🏢 기업 패널 ─────────────────────────────────────────── */
+  function dfEnterpriseHtml() {
+    const flow = [
+      [L5('요청 도착', 'Request arrives', 'Yêu cầu đến', '依頼の到着', '請求抵達'),
+       L5('외부 AI·바이어·고객 AI가 견적·계약·고객센터 문의를 정문으로 보냅니다.', 'An outside AI, a buyer or a customer AI sends a quote, contract or support request to the front door.', 'AI bên ngoài, người mua hoặc AI của khách gửi yêu cầu báo giá, hợp đồng, hỗ trợ tới cổng chính.', '外部AI・バイヤー・顧客AIが、見積・契約・サポートの依頼を正面玄関へ送ります。', '外部 AI、買家或客戶 AI 把報價、合約、客服請求送到入口。')],
+      [L5('신원·위임 확인', 'Identity and delegation', 'Danh tính và uỷ quyền', '身元・委任の確認', '身分與委派確認'),
+       L5('8대 통합회원 SSO와 dt_ 위임 토큰으로 누가 어디까지 맡겼는지 확인합니다.', 'Single sign-on across the eight AIDODO sites plus a dt_ delegation token show who delegated what, and how far.', 'SSO 8 trang AIDODO và token uỷ quyền dt_ cho biết ai uỷ quyền việc gì, tới đâu.', 'AIDODO 8サイト共通のSSOとdt_委任トークンで、誰がどこまで任せたかを確認します。', '以 AIDODO 八站整合 SSO 與 dt_ 委派權杖確認誰委派了什麼、到哪裡。')],
+      [L5('내부 에이전트 라우팅', 'Routed to in-house agents', 'Chuyển tới agent nội bộ', '社内エージェントへ振り分け', '轉交內部代理'),
+       L5('견적(RFQ)·계약·고객센터·사내 도구를 맡은 에이전트로 일을 넘깁니다.', 'The work goes to the agent that owns quotes (RFQ), contracts, customer service or an internal tool.', 'Công việc được giao cho agent phụ trách báo giá (RFQ), hợp đồng, CS hoặc công cụ nội bộ.', '見積（RFQ）・契約・カスタマーサービス・社内ツールを担当するエージェントへ渡します。', '交給負責報價（RFQ）、合約、客服或內部工具的代理。')],
+      [L5('TRACE 기록', 'TRACE record', 'Bản ghi TRACE', 'TRACE記録', 'TRACE 紀錄'),
+       L5('요청·위임·실행·차단이 원장에 남습니다. 결제·계약 서명은 사람 승인 없이 넘지 않습니다.', 'Request, delegation, execution and any block are written to the ledger. Payments and contract signatures never pass without a human approval.', 'Yêu cầu, uỷ quyền, thực thi và chặn đều được ghi vào sổ. Thanh toán và ký hợp đồng không vượt qua nếu không có người duyệt.', '依頼・委任・実行・遮断が台帳に残ります。決済・契約署名は人の承認なしには通りません。', '請求、委派、執行與阻擋都寫入帳本。付款與合約簽署未經人工核准不會通過。')]
+    ];
+    return '<section class="sec-panel" id="secPanel-enterprise" role="tabpanel" aria-labelledby="secTab-enterprise" data-sector-only="enterprise"' + secHid('enterprise') + '>' +
+      '<div class="sec-ph">' +
+        '<p class="sec-k">' + L5('🏢 기업용 KAMF · ENTERPRISE', '🏢 KAMF for companies · ENTERPRISE', '🏢 KAMF cho doanh nghiệp · ENTERPRISE', '🏢 企業向けKAMF · ENTERPRISE', '🏢 企業版 KAMF · ENTERPRISE') + '</p>' +
+        '<h2 class="sec-h2">' + L5('기업의 AI 매니저가 견적·계약·고객센터까지 내부 에이전트로 일을 넘깁니다', 'The company AI manager hands quotes, contracts and customer service to in-house agents', 'Trợ lý AI doanh nghiệp chuyển báo giá, hợp đồng, CS cho agent nội bộ', '企業のAIマネージャーが、見積・契約・カスタマーサービスまで社内エージェントへ渡します', '企業 AI 經理把報價、合約、客服交給內部代理') + '</h2>' +
+        '<p class="sec-d">' + L5('CAMP(정문)이 먼저 신원과 위임 범위를 확인하고, 실제 업무는 뒤에 붙은 엔터프라이즈 서비스가 처리합니다. 외부 AI·바이어·고객 AI의 요청도 같은 정문으로 들어옵니다.', 'CAMP — the front door — checks identity and delegation scope first; the enterprise services behind it do the work. Requests from outside AIs, buyers and customer AIs come through the same door.', 'CAMP (cổng chính) kiểm tra danh tính và phạm vi uỷ quyền trước; dịch vụ doanh nghiệp phía sau xử lý công việc. Yêu cầu từ AI bên ngoài, người mua và AI của khách cũng vào cùng cổng này.', 'CAMP（正面玄関）が身元と委任範囲を先に確認し、実務は後ろに付くエンタープライズが処理します。外部AI・バイヤー・顧客AIの依頼も同じ玄関から入ります。', 'CAMP（入口）先確認身分與委派範圍，實際工作由後方的企業服務處理。外部 AI、買家、客戶 AI 的請求也走同一個入口。') + '</p>' +
+      '</div>' +
+      dfStrengthsHtml() +
+      dfEntSampleHtml() +
+      '<ol class="sec-flow">' + flow.map(function (f, i) {
+        return '<li><span class="sec-flow-n">' + (i + 1) + '</span><b>' + f[0] + '</b><span>' + f[1] + '</span></li>';
+      }).join('') + '</ol>' +
+      '<div class="sec-tech">' +
+        '<div class="sec-tech-h"><b>' + L5('정문이 실제로 주고받는 것', 'What the front door actually exchanges', 'Cổng chính thực sự trao đổi gì', '玄関が実際にやり取りするもの', '入口實際交換的內容') + '</b>' +
+          '<div class="sec-tech-tabs">' +
+            '<button type="button" class="sec-tech-tab' + (dfEntDemo === 'req' ? ' is-on' : '') + '" data-ent-demo="req">' + L5('요청', 'Request', 'Yêu cầu', 'リクエスト', '請求') + '</button>' +
+            '<button type="button" class="sec-tech-tab' + (dfEntDemo === 'dt' ? ' is-on' : '') + '" data-ent-demo="dt">' + L5('위임 토큰', 'Delegation token', 'Token uỷ quyền', '委任トークン', '委派權杖') + '</button>' +
+            '<button type="button" class="sec-tech-tab' + (dfEntDemo === 'trace' ? ' is-on' : '') + '" data-ent-demo="trace">' + L5('TRACE 기록', 'TRACE record', 'Bản ghi TRACE', 'TRACE記録', 'TRACE 紀錄') + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="dfEntDemo"></div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  /* AIDODO 4대 특화 경쟁력 — 기업 대표·임원이 첫눈에 보는 자랑거리.
+     네 가지가 KAMF 정문 하나로 묶여 같은 신원·위임·기록 위에서 돈다는 점을 함께 보여 준다.
+     수치는 실제로 확인된 DB 값만 쓰고(기업 108,358 · 바이어 32,379 · 법인 31,693), 응대율 같은 지어낸 값은 쓰지 않는다. */
+  function dfStrengthsHtml() {
+    const S = [
+      {
+        n: '01', icon: '🌐',
+        k: L5('GEO · AI 검색 최적화', 'GEO · AI search optimisation', 'GEO · tối ưu tìm kiếm AI', 'GEO · AI検索最適化', 'GEO · AI 搜尋最佳化'),
+        h: L5('ChatGPT·Claude·Gemini·Perplexity가 우리 회사를 먼저 찾아 읽게', 'ChatGPT, Claude, Gemini and Perplexity find and cite the company first', 'ChatGPT, Claude, Gemini, Perplexity tìm và trích dẫn công ty trước', 'ChatGPT・Claude・Gemini・Perplexityが自社を先に読みに来る', '讓 ChatGPT、Claude、Gemini、Perplexity 先找到並引用我們公司'),
+        li: [
+          L5('12항목 GEO 자동 진단 — AI가 읽는 구조를 항목별로 채점', '12-point automatic GEO check — the structure AI reads, scored item by item', 'Chẩn đoán GEO 12 mục tự động — chấm điểm cấu trúc AI đọc', '12項目のGEO自動診断 — AIが読む構造を項目別に採点', '12 項 GEO 自動診斷 — 逐項為 AI 讀取的結構評分'),
+          L5('llms.txt · JSON-LD 자동 생성 — 사람과 AI가 같은 값을 읽습니다', 'llms.txt and JSON-LD generated for you — people and AI read the same values', 'Tạo llms.txt và JSON-LD tự động — người và AI đọc cùng giá trị', 'llms.txt・JSON-LDを自動生成 — 人とAIが同じ値を読みます', '自動產生 llms.txt 與 JSON-LD — 人與 AI 讀到相同內容'),
+          L5('인용 모니터링 — 어느 AI가 어디서 우리를 인용했는지', 'Citation monitoring — which AI cited us, and where', 'Theo dõi trích dẫn — AI nào trích dẫn ở đâu', '引用モニタリング — どのAIがどこで引用したか', '引用監測 — 哪個 AI 在哪裡引用了我們')
+        ],
+        links: [['geo.aidodo.kr', 'https://geo.aidodo.kr']]
+      },
+      {
+        n: '02', icon: '📞',
+        k: L5('24시간 AI 고객센터 · CS/BPO', '24-hour AI help desk · CS/BPO', 'Tổng đài AI 24/7 · CS/BPO', '24時間AI窓口 · CS/BPO', '24 小時 AI 客服 · CS/BPO'),
+        h: L5('자정에도 끊기지 않는 상담 — 전화·채팅을 AI가 먼저 받습니다', 'Support that does not stop at midnight — AI answers the phone and chat first', 'Hỗ trợ không ngắt lúc nửa đêm — AI nghe điện thoại và chat trước', '深夜も途切れない応対 — 電話・チャットをAIが先に受けます', '半夜也不中斷的服務 — 電話、聊天由 AI 先接'),
+        li: [
+          L5('24시간 실시간 응대 — 사람은 넘겨받은 건만 봅니다', 'Answers around the clock — people only take what is handed over', 'Trả lời 24/7 — người chỉ xử lý việc được chuyển', '24時間リアルタイム応対 — 人は引き継いだ案件だけ', '24 小時即時應對 — 人工只處理轉來的案件'),
+          L5('전화·채팅 BPO 자동화 — EDC 콜센터 실증 모델', 'Phone and chat BPO automated — built on the EDC contact-centre model', 'Tự động BPO điện thoại và chat — theo mô hình tổng đài EDC', '電話・チャットBPO自動化 — EDCコンタクトセンター実証モデル', '電話、聊天 BPO 自動化 — 依 EDC 客服中心實證模型'),
+          L5('상담 기록이 TRACE에 남아 품질을 되짚을 수 있습니다', 'Every conversation stays in TRACE so quality can be traced back', 'Mọi cuộc trao đổi lưu trong TRACE để truy lại chất lượng', '応対記録がTRACEに残り、品質を後から検証できます', '對話紀錄留在 TRACE，可回溯品質')
+        ],
+        links: [['cs.aidodo.kr', 'https://cs.aidodo.kr'], ['bpo.aidodo.kr', 'https://bpo.aidodo.kr']]
+      },
+      {
+        n: '03', icon: '📈',
+        k: L5('영업기획 · 수주 에이전트', 'Sales planning · order agent', 'Kế hoạch bán hàng · agent nhận đơn', '営業企画・受注エージェント', '業務規劃 · 接單代理'),
+        h: L5('문의가 들어온 순간 가견적·결재선·파이프라인까지 한 번에', 'The moment an enquiry lands: draft quote, approval line and pipeline together', 'Ngay khi có yêu cầu: báo giá nháp, tuyến phê duyệt và pipeline', '問い合わせが来た瞬間に仮見積・決裁ライン・パイプラインまで', '詢問進來的那一刻：暫定報價、簽核線與案件流程一次完成'),
+        li: [
+          L5('문의 즉시 가견적 초안 — 규격·수량·납기를 문서로', 'A draft quote at once — specification, quantity and lead time in a document', 'Báo giá nháp ngay — quy cách, số lượng, thời gian giao trong tài liệu', '問い合わせ直後に仮見積ドラフト — 仕様・数量・納期を文書で', '詢問即產生暫定報價草稿 — 規格、數量、交期成文'),
+          L5('사내 결재 승인선 연결 — 결제·계약은 사람이 눌러야 넘어갑니다', 'Wired into the internal approval line — payment and contracts move only when a person presses', 'Nối với tuyến phê duyệt nội bộ — thanh toán, hợp đồng chỉ chuyển khi người bấm', '社内決裁ラインと接続 — 決済・契約は人が押して初めて進みます', '串接內部簽核線 — 付款、合約要人按下才前進'),
+          L5('수주 파이프라인 자동 정리 — 어디까지 왔는지 한눈에', 'The order pipeline stays sorted — see where every deal stands', 'Pipeline đơn hàng tự sắp — thấy ngay mỗi đơn tới đâu', '受注パイプラインを自動整理 — どこまで進んだか一目で', '接單流程自動整理 — 一眼看出每筆進度')
+        ],
+        links: [['bpo.aidodo.kr/consult/', 'https://bpo.aidodo.kr/consult/'], ['cloud.aidodo.kr/admin/#sales', 'https://cloud.aidodo.kr/admin/#sales']]
+      },
+      {
+        n: '04', icon: '🌏',
+        k: L5('글로벌 바이어 매칭 · B2B', 'Global buyer matching · B2B', 'Ghép người mua toàn cầu · B2B', 'グローバルバイヤー・マッチング · B2B', '全球買家媒合 · B2B'),
+        h: L5('전 세계 양방향 소싱 — 바이어와 공급사가 같은 정문에서 만납니다', 'Two-way sourcing across the world — buyers and suppliers meet at the same door', 'Tìm nguồn hai chiều toàn cầu — người mua và nhà cung cấp gặp ở cùng cổng', '世界の双方向ソーシング — バイヤーと供給元が同じ玄関で出会う', '全球雙向採購 — 買家與供應商在同一個入口相遇'),
+        li: [
+          L5('국내 기업 108,358곳 · 해외 바이어 32,379곳(190개국) DB', '108,358 Korean companies and 32,379 overseas buyers in 190 countries', '108.358 doanh nghiệp Hàn Quốc và 32.379 người mua ở 190 quốc gia', '韓国企業108,358社・海外バイヤー32,379社（190か国）のDB', '韓國企業 108,358 家、190 國海外買家 32,379 家'),
+          L5('무역 RFQ 매칭 — 요청과 견적을 AI가 서로 맞춰 봅니다', 'Trade RFQ matching — AI lines requests up with quotes', 'Ghép RFQ thương mại — AI đối chiếu yêu cầu với báo giá', '貿易RFQマッチング — 依頼と見積をAIが突き合わせます', '貿易 RFQ 媒合 — AI 把需求與報價對上'),
+          L5('해외 진출 법인 31,693건까지 함께 봅니다', 'And 31,693 overseas entities alongside them', 'Cùng với 31.693 pháp nhân ở nước ngoài', '海外進出法人31,693件も一緒に見ます', '同時納入 31,693 件海外法人')
+        ],
+        links: [['b2b.aidodo.kr', 'https://b2b.aidodo.kr']]
+      }
+    ];
+    return '<section class="sec-strength">' +
+      '<div class="sec-strength-h">' +
+        '<p class="sec-k">' + L5('AIDODO 4대 특화 경쟁력', 'Four strengths only AIDODO has', 'Bốn thế mạnh riêng của AIDODO', 'AIDODO 4つの特化した強み', 'AIDODO 四大專屬優勢') + '</p>' +
+        '<h2 class="sec-h2">' + L5('AI 시대에 회사가 먼저 갖춰야 할 네 가지를, 정문 하나에 묶었습니다', 'The four things a company needs first in the AI era, tied to one front door', 'Bốn điều doanh nghiệp cần trước tiên trong kỷ nguyên AI, gói trong một cổng chính', 'AI時代に企業がまず備えるべき4つを、ひとつの玄関にまとめました', '企業在 AI 時代最先要具備的四件事，綁在同一個入口') + '</h2>' +
+        '<p class="sec-d">' + L5('따로 도입하면 비싸고 서로 끊깁니다. 정문 하나로 붙이면 같은 신원 인증·위임 토큰·TRACE 기록 위에서 네 가지가 같이 돕니다.', 'Bought separately these are costly and disconnected. Tied to one front door, all four run on the same identity, delegation token and TRACE record.', 'Mua riêng thì đắt và rời rạc. Gắn vào một cổng chính, cả bốn chạy trên cùng xác minh danh tính, token uỷ quyền và bản ghi TRACE.', '別々に導入すると高く、つながりません。ひとつの玄関に付ければ、同じ身元認証・委任トークン・TRACE記録の上で4つが一緒に動きます。', '分開採購昂貴且彼此斷裂。綁在同一個入口，四項就運行在同一套身分驗證、委派權杖與 TRACE 紀錄上。') + '</p>' +
+      '</div>' +
+      '<div class="sec-str-grid">' + S.map(function (c) {
+        return '<article class="sec-str">' +
+          '<div class="sec-str-top"><span class="sec-str-n">' + c.n + '</span>' +
+            '<span class="sec-str-k">' + c.icon + ' ' + c.k + '</span></div>' +
+          '<h3 class="sec-str-h">' + c.h + '</h3>' +
+          '<ul class="sec-str-l">' + c.li.map(function (t) {
+            return '<li>' + t + '</li>';
+          }).join('') + '</ul>' +
+          '<div class="sec-str-a">' + c.links.map(function (l) {
+            return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + ' ↗</a>';
+          }).join('') + '</div>' +
+        '</article>';
+      }).join('') + '</div>' +
+      '<p class="sec-str-band">' + L5('네 가지 모두 KAMF 정문 하나로 — ① 신원 인증 · ② dt_ 위임 토큰 · ③ TRACE 접속 기록 위에서 안전하게 돕니다.', 'All four through one KAMF front door — running safely on ① identity, ② dt_ delegation token and ③ TRACE records.', 'Cả bốn qua một cổng chính KAMF — chạy an toàn trên ① danh tính, ② token uỷ quyền dt_ và ③ bản ghi TRACE.', '4つとも KAMF 玄関ひとつで — ① 身元認証・② dt_委任トークン・③ TRACEアクセス記録の上で安全に動きます。', '四項都走同一個 KAMF 入口 — 在 ① 身分驗證、② dt_ 委派權杖、③ TRACE 存取紀錄上安全運作。') + '</p>' +
+    '</section>';
+  }
+
+  /* 「기업 샘플 고객센터 미리보기」 — DB 확보 → 샘플 제시 → 대표 승인 → 정식 연동.
+     샘플은 공개 홈페이지 기반 시범본이며, 승인 전에는 대외 비공개·공식 제휴 아님을 항상 함께 표시한다. */
+  function dfEntBadge() {
+    return '<span class="sec-badge-warn">' + L5('공개 홈페이지 기반 시범 샘플 · 승인 전 대외 비공개(공식 제휴 아님)', 'Sample built from the public website · not for outside use before approval (not an official partnership)', 'Bản mẫu từ trang web công khai · chưa dùng bên ngoài khi chưa duyệt (không phải đối tác chính thức)', '公開ホームページに基づく試作サンプル · 承認前は対外非公開（公式提携ではありません）', '依公開網站製作的示範樣本 · 核准前不對外使用（非官方合作）') + '</span>';
+  }
+
+  function dfProcHtml(koEn) {
+    return '<ol class="sec-proc">' + koEn.map(function (s, i) {
+      return '<li><span class="sec-proc-n">' + (i + 1) + '</span>' + s + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  function dfEntSampleHtml() {
+    const proc = [
+      L5('DB 확보', 'Data ready', 'Có dữ liệu', 'DB確保', '取得資料'),
+      L5('샘플 제시', 'Sample shown', 'Trình bản mẫu', 'サンプル提示', '提供樣本'),
+      L5('대표 승인', 'CEO approval', 'Đại diện duyệt', '代表承認', '代表核准'),
+      L5('정식 연동', 'Go live', 'Liên kết chính thức', '正式連携', '正式串接')
+    ];
+    return '<div class="sec-sample">' +
+      '<div class="sec-sample-h">' +
+        '<div class="sec-sample-ht">' +
+          '<p class="sec-k">' + L5('🏢 기업 샘플 고객센터 미리보기', '🏢 Company sample help desk preview', '🏢 Bản mẫu tổng đài doanh nghiệp', '🏢 企業サンプル窓口プレビュー', '🏢 企業示範客服預覽') + '</p>' +
+          '<h3 class="sec-sample-t">' + L5('회사 이름을 넣으면 정문·AI 고객센터·GEO 진단을 한 화면으로 보여 드립니다', 'Type a company name and the front door, AI help desk and GEO check appear as one screen', 'Nhập tên công ty để xem cổng chính, tổng đài AI và chẩn đoán GEO trên một màn hình', '会社名を入れると、玄関・AI窓口・GEO診断を1画面で表示します', '輸入公司名稱，即可看到入口、AI 客服與 GEO 診斷的整合畫面') + '</h3>' +
+        '</div>' +
+        dfEntBadge() +
+      '</div>' +
+      dfProcHtml(proc) +
+      '<div class="sec-sample-form">' +
+        '<input id="dfEntSampleName" class="sec-sample-in" type="text" value="' + esc(dfEntSample.q) + '" ' +
+          'placeholder="' + L5('기업명 또는 홈페이지 주소', 'Company name or website address', 'Tên công ty hoặc địa chỉ website', '企業名またはホームページのURL', '公司名稱或網站網址') + '" ' +
+          'aria-label="' + L5('기업명 또는 홈페이지 주소', 'Company name or website address', 'Tên công ty hoặc địa chỉ website', '企業名またはホームページのURL', '公司名稱或網站網址') + '">' +
+        '<button type="button" class="pl-btn p sec-sample-go" data-ent-sample-go>' + L5('미리보기', 'Preview', 'Xem trước', 'プレビュー', '預覽') + '</button>' +
+      '</div>' +
+      '<div class="sec-presets"><span>' + L5('샘플 예시', 'Examples', 'Ví dụ', '例', '範例') + '</span>' +
+        DF_ENT_PRESETS.map(function (p) {
+          return '<button type="button" class="sec-preset" data-ent-preset="' + p.k + '">' + p.name + '</button>';
+        }).join('') +
+        '<span class="sec-presets-n">' + L5('직접 입력도 됩니다', 'or type your own', 'hoặc tự nhập', '自分の入力も可', '也可自行輸入') + '</span>' +
+      '</div>' +
+      '<div id="dfEntSampleBox"></div>' +
+    '</div>';
+  }
+
+  function dfRenderEntSample() {
+    const box = document.getElementById('dfEntSampleBox');
+    if (!box) return;
+    if (!dfEntSample.shown) {
+      box.innerHTML = '<p class="sec-sample-empty">' + L5('회사 이름을 넣고 [미리보기]를 누르면, 이 회사의 정문·CS·GEO 샘플 화면이 여기에 나옵니다.', 'Enter a company name and press Preview — its front door, CS and GEO sample appears here.', 'Nhập tên công ty và bấm Xem trước — cổng chính, CS và GEO mẫu xuất hiện ở đây.', '会社名を入れて［プレビュー］を押すと、この会社の玄関・CS・GEOのサンプルがここに出ます。', '輸入公司名稱並按「預覽」，該公司的入口、客服與 GEO 樣本會顯示在這裡。') + '</p>';
+      return;
+    }
+    const name = esc(dfEntSample.q);
+    const sc = dfSampleScore(dfEntSample.q);
+    const items = [
+      L5('AI 검색 인용', 'Cited by AI search', 'Được AI trích dẫn', 'AI検索での引用', 'AI 搜尋引用'),
+      L5('구조화 데이터(JSON-LD)', 'Structured data (JSON-LD)', 'Dữ liệu cấu trúc (JSON-LD)', '構造化データ（JSON-LD）', '結構化資料（JSON-LD）'),
+      L5('llms.txt · robots', 'llms.txt · robots', 'llms.txt · robots', 'llms.txt・robots', 'llms.txt · robots'),
+      L5('FAQ · 상담 문서', 'FAQ and support documents', 'FAQ và tài liệu hỗ trợ', 'FAQ・問い合わせ文書', 'FAQ · 客服文件')
+    ];
+    const bars = items.map(function (t, i) {
+      return '<li><span>' + t + '</span><i style="--w:' + sc.items[i] + '%"></i><b>' + sc.items[i] + '</b></li>';
+    }).join('');
+    const approval = dfEntSample.approved ? dfEntApprovalBox() : '';
+    box.innerHTML =
+      '<div class="sec-demo-wrap">' +
+        '<p class="sec-demo-sub">' + L5('‘', '‘', '‘', '「', '「') + '<b>' + name + '</b>' + L5('’ 시범 샘플', '’ sample', '” bản mẫu', '」サンプル', '」示範樣本') + '</p>' +
+        '<div class="sec-demo3">' +
+          '<div class="sec-demo-c">' +
+            '<p class="sec-demo-k">' + L5('GEO 진단', 'GEO check', 'Chẩn đoán GEO', 'GEO診断', 'GEO 診斷') + '<span class="sec-demo-e">' + L5('예시 값', 'example', 'giá trị ví dụ', '例示値', '範例值') + '</span></p>' +
+            '<p class="sec-geo-n">' + sc.total + '<span>/100</span></p>' +
+            '<ul class="sec-geo-list">' + bars + '</ul>' +
+            '<p class="sec-demo-n">' + L5('실제 측정이 아닙니다. 정식 진단은 geo.aidodo.kr 에서 이 회사 도메인으로 잽니다.', 'Not a real measurement. The official check runs on this company domain at geo.aidodo.kr.', 'Không phải đo thật. Chẩn đoán chính thức chạy trên tên miền công ty tại geo.aidodo.kr.', '実際の測定ではありません。正式な診断は geo.aidodo.kr でこの会社のドメインに対して行います。', '這不是實際測量。正式診斷會在 geo.aidodo.kr 以該公司網域進行。') + '</p>' +
+          '</div>' +
+          '<div class="sec-demo-c">' +
+            '<p class="sec-demo-k">' + L5('AI 고객센터 (CS)', 'AI help desk (CS)', 'Tổng đài AI (CS)', 'AI窓口（CS）', 'AI 客服（CS）') + '</p>' +
+            '<div class="sec-cs">' +
+              '<p class="sec-cs-q">' + L5('고객 · “납기랑 최소 주문량이 어떻게 되나요?”', 'Customer · “What are the lead time and minimum order?”', 'Khách · “Thời gian giao và số lượng tối thiểu là bao nhiêu?”', 'お客様 · 「納期と最小発注量は？」', '客戶 · 「交期與最小訂購量是多少？」') + '</p>' +
+              '<p class="sec-cs-a">' + L5('AI · 정문에서 신원 확인을 마친 문의입니다. 공개된 자료에 있는 값만 안내하고, 확인이 필요한 값은 담당자에게 넘깁니다.', 'AI · This came through the front door with identity checked. It answers only from published material and passes anything unconfirmed to a person.', 'AI · Yêu cầu đã qua xác minh danh tính tại cổng chính. Chỉ trả lời theo tài liệu công khai, giá trị chưa xác nhận thì chuyển cho người phụ trách.', 'AI · 玄関で身元確認を終えた問い合わせです。公開資料にある値だけを案内し、確認が必要な値は担当者へ渡します。', 'AI · 這是已於入口完成身分確認的詢問。只依公開資料回答，需確認的值轉給承辦人。') + '</p>' +
+              '<p class="sec-cs-h">' + L5('담당자 · 확인 후 1영업일 안에 회신', 'Staff · reply within one business day after checking', 'Phụ trách · phản hồi trong 1 ngày làm việc', '担当者 · 確認後1営業日以内に返信', '承辦人 · 確認後 1 個工作日內回覆') + '</p>' +
+            '</div>' +
+            '<p class="sec-demo-n">' + L5('대화 예시입니다. 실제 응답은 정식 연동 뒤 이 회사 자료로만 만들어집니다.', 'An example conversation. Real replies are made only from this company material after go-live.', 'Hội thoại ví dụ. Phản hồi thật chỉ sinh ra từ tài liệu công ty sau khi liên kết chính thức.', '会話例です。実際の応答は正式連携後にこの会社の資料からのみ作られます。', '對話範例。實際回應在正式串接後只依該公司資料產生。') + '</p>' +
+          '</div>' +
+          '<div class="sec-demo-c">' +
+            '<p class="sec-demo-k">' + L5('KAMF 정문', 'KAMF front door', 'Cổng chính KAMF', 'KAMF 玄関', 'KAMF 入口') + '</p>' +
+            '<ul class="sec-gate3">' +
+              '<li><b>①</b>' + L5('신원 인증 · 8대 통합회원 SSO', 'identity · eight-site SSO', 'danh tính · SSO 8 trang', '身元認証 · 8サイトSSO', '身分驗證 · 八站 SSO') + '</li>' +
+              '<li><b>②</b>' + L5('위임 · dt_ 위임 토큰(응대 범위)', 'delegation · dt_ token (support scope)', 'uỷ quyền · token dt_ (phạm vi hỗ trợ)', '委任 · dt_トークン（応対範囲）', '委派 · dt_ 權杖（應對範圍）') + '</li>' +
+              '<li><b>③</b>' + L5('기록 · TRACE 원장', 'record · TRACE ledger', 'bản ghi · sổ TRACE', '記録 · TRACE台帳', '紀錄 · TRACE 帳本') + '</li>' +
+            '</ul>' +
+            '<p class="sec-gate-route">' + L5('→ CS AI · 견적 데스크로 라우팅', '→ routed to CS AI and the quote desk', '→ chuyển tới CS AI và bàn báo giá', '→ CS AI・見積デスクへ振り分け', '→ 轉至客服 AI 與報價台') + '</p>' +
+            '<p class="sec-demo-n">' + L5('정문은 세 영역이 같이 씁니다 — 소상공인 매장도 같은 인증·위임·기록을 씁니다.', 'All three areas share this door — small shops use the same identity, delegation and records.', 'Cả ba lĩnh vực dùng chung cổng này — quán nhỏ cũng dùng cùng xác minh, uỷ quyền, bản ghi.', '玄関は3領域共通です — 小規模店舗も同じ認証・委任・記録を使います。', '入口由三領域共用 — 小微店家也用同一套驗證、委派與紀錄。') + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sec-approve">' +
+          '<button type="button" class="pl-btn p" data-ent-approve>' + (dfEntSample.approved
+            ? L5('승인 요청서 접기', 'Close the approval request', 'Thu gọn yêu cầu duyệt', '承認依頼を閉じる', '收起核准申請')
+            : L5('대표 승인 및 정식 연동 신청', 'CEO approval and go-live request', 'Đại diện duyệt và yêu cầu liên kết chính thức', '代表承認・正式連携の申し込み', '代表核准與正式串接申請')) + '</button>' +
+          '<p class="sec-approve-n">' + L5('승인 전에는 이 샘플을 대외에 쓰지 않습니다. 승인 뒤에 도메인 확인 → 자료 정리 → 공개 범위 설정 순서로 정식 연동합니다.', 'Before approval the sample is not used outside. After approval: domain check, material clean-up, then disclosure scope, then go-live.', 'Trước khi duyệt, bản mẫu không dùng ra ngoài. Sau khi duyệt: xác minh tên miền, sắp xếp tài liệu, đặt phạm vi công bố rồi liên kết chính thức.', '承認前はこのサンプルを対外利用しません。承認後はドメイン確認→資料整理→公開範囲設定の順で正式連携します。', '核准前不對外使用此樣本。核准後依網域確認、資料整理、公開範圍設定的順序正式串接。') + '</p>' +
+          approval +
+        '</div>' +
+      '</div>';
+  }
+
+  function dfEntApprovalBox() {
+    const nm = dfEntSample.q || '';
+    const subj = '[KAMF] ' + nm + ' 정식 연동 승인 요청';
+    const body = '기업명: ' + nm + '\n요청: KAMF 정문 · AI 고객센터 정식 연동 승인\n연락처:\n';
+    const href = 'mailto:ydlee@krsys.net?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    return '<div class="sec-approve-box">' +
+      '<p class="sec-approve-t">' + L5('승인 요청서', 'Approval request', 'Yêu cầu phê duyệt', '承認依頼書', '核准申請書') + '</p>' +
+      '<ul class="sec-approve-l">' +
+        '<li>' + L5('기업', 'Company', 'Công ty', '企業', '公司') + ' · <b>' + esc(nm) + '</b></li>' +
+        '<li>' + L5('범위', 'Scope', 'Phạm vi', '範囲', '範圍') + ' · ' + L5('KAMF 정문 · CS AI · GEO 진단', 'KAMF front door · CS AI · GEO check', 'Cổng chính KAMF · CS AI · GEO', 'KAMF玄関・CS AI・GEO診断', 'KAMF 入口 · 客服 AI · GEO 診斷') + '</li>' +
+        '<li>' + L5('공개', 'Disclosure', 'Công bố', '公開', '公開') + ' · ' + L5('승인 전 대외 비공개', 'not public before approval', 'chưa công khai khi chưa duyệt', '承認前は対外非公開', '核准前不對外公開') + '</li>' +
+      '</ul>' +
+      '<div class="sec-approve-acts">' +
+        '<a class="pl-btn p" href="' + href + '">' + L5('승인 요청서 보내기', 'Send the approval request', 'Gửi yêu cầu phê duyệt', '承認依頼書を送る', '送出核准申請書') + ' ↗</a>' +
+        '<a class="pl-btn" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + L5('상담으로 문의', 'Ask by chat', 'Hỏi qua tư vấn', 'チャットで相談', '線上洽詢') + ' ↗</a>' +
+      '</div>' +
+      '<p class="sec-approve-n2">' + L5('이 화면은 예시라 자동 접수되지 않습니다. 위 버튼은 메일 앱이나 상담 창을 여는 실제 연결입니다.', 'This screen is an example and does not submit by itself. The buttons open your mail app or the support chat.', 'Màn hình này là ví dụ, không tự gửi. Các nút mở ứng dụng mail hoặc cửa sổ tư vấn.', 'この画面は例で自動受付はありません。ボタンはメールアプリや相談窓口を開きます。', '此畫面為範例，不會自動送出。按鈕會開啟郵件程式或線上洽詢。') + '</p>' +
+    '</div>';
+  }
+
+  function dfSetEntDemo(k) {
+    dfEntDemo = k;
+    document.querySelectorAll('[data-ent-demo]').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-ent-demo') === k);
+    });
+    dfRenderEntDemo();
+  }
+
+  function dfRunEntSample(name) {
+    const el = document.getElementById('dfEntSampleName');
+    const q = String(name != null ? name : (el ? el.value : '')).trim();
+    dfEntSample.q = q || L5('샘플 기업', 'Sample company', 'Công ty mẫu', 'サンプル企業', '示範公司');
+    dfEntSample.shown = true;
+    dfEntSample.approved = false;
+    const input = document.getElementById('dfEntSampleName');
+    if (input && q) input.value = q;
+    dfRenderEntSample();
+    const box = document.getElementById('dfEntSampleBox');
+    if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+  }
+
+  function dfRenderEntDemo() {
+    const box = document.getElementById('dfEntDemo');
+    if (!box) return;
+    const note = '<p class="sec-tech-n">' + L5('형식 예시입니다. 실제 값·응답은 연동된 기업 계정에서만 만들어집니다.', 'This shows the shape of the exchange. Real values and replies are produced only in a linked company account.', 'Đây là ví dụ về hình thức. Giá trị và phản hồi thật chỉ sinh ra trong tài khoản doanh nghiệp đã liên kết.', '形式の例です。実際の値・応答は連携した企業アカウントでのみ作られます。', '這是格式範例。實際值與回應只在已連結的企業帳號中產生。') + '</p>';
+    let body = '';
+    if (dfEntDemo === 'dt') {
+      const rows = [
+        [L5('발급', 'Issued by', 'Cấp bởi', '発行', '核發'), L5('기업 관리자 → 사내 AI 매니저', 'The company admin → the in-house AI manager', 'Quản trị viên → trợ lý AI nội bộ', '企業管理者 → 社内AIマネージャー', '企業管理者 → 內部 AI 經理')],
+        [L5('범위', 'Scope', 'Phạm vi', '範囲', '範圍'), L5('견적 요청 · 계약 초안 · 고객센터 1차 응대', 'quote requests · contract drafts · first-line support', 'yêu cầu báo giá · nháp hợp đồng · CS cấp 1', '見積依頼・契約ドラフト・一次対応', '報價請求 · 合約草稿 · 客服一線')],
+        [L5('제외', 'Excluded', 'Loại trừ', '除外', '排除'), L5('결제 실행 · 계약 서명 · 대외 발송 — 사람 승인 필요', 'taking payment · signing contracts · external sending — needs a human approval', 'thanh toán · ký hợp đồng · gửi ra ngoài — cần người duyệt', '決済実行・契約署名・外部送信 — 人の承認が必要', '付款執行 · 合約簽署 · 對外發送 — 需人工核准')],
+        [L5('만료', 'Expiry', 'Hết hạn', '失効', '到期'), L5('정한 시간이 지나면 스스로 멈춥니다', 'it stops by itself when the set time passes', 'tự dừng khi hết thời gian đặt trước', '定めた時間が過ぎれば自動で止まります', '設定時間一到就自動停止')],
+        [L5('기록', 'Record', 'Bản ghi', '記録', '紀錄'), L5('발급·사용·차단이 TRACE 원장에 남습니다', 'issue, use and block all stay in the TRACE ledger', 'cấp, dùng, chặn đều lưu trong sổ TRACE', '発行・使用・遮断がTRACE台帳に残ります', '核發、使用、阻擋都留在 TRACE 帳本')]
+      ];
+      body = '<div class="sec-kv">' + rows.map(function (r) {
+        return '<div class="sec-kv-r"><b>' + r[0] + '</b><span>' + r[1] + '</span></div>';
+      }).join('') + '</div>';
+    } else if (dfEntDemo === 'trace') {
+      const rows = [
+        ['12:01:07', L5('요청', 'Request', 'Yêu cầu', '依頼', '請求'), L5('buyer-agent가 견적 요청을 정문으로 보냄', 'buyer-agent sends a quote request to the front door', 'buyer-agent gửi yêu cầu báo giá tới cổng chính', 'buyer-agentが見積依頼を玄関へ送信', 'buyer-agent 把報價請求送到入口')],
+        ['12:01:07', L5('위임', 'Delegation', 'Uỷ quyền', '委任', '委派'), L5('dt_ 위임 토큰 확인 — 견적 범위', 'dt_ delegation token checked — quote scope', 'kiểm tra token dt_ — phạm vi báo giá', 'dt_委任トークン確認 — 見積範囲', '確認 dt_ 委派權杖 — 報價範圍')],
+        ['12:01:08', L5('라우팅', 'Routing', 'Định tuyến', '振り分け', '路由'), L5('b2b.aidodo.kr 견적 데스크로 넘김', 'handed to the quote desk at b2b.aidodo.kr', 'chuyển tới bàn báo giá b2b.aidodo.kr', 'b2b.aidodo.kr 見積デスクへ', '轉交 b2b.aidodo.kr 報價台')],
+        ['12:01:12', L5('회신', 'Reply', 'Phản hồi', '返信', '回覆'), L5('견적 초안 3건 회신', 'three draft quotes returned', 'trả 3 bản nháp báo giá', '見積ドラフト3件を返信', '回覆 3 份報價草稿')],
+        ['12:01:12', L5('봉인', 'Sealed', 'Niêm phong', '封緘', '封存'), L5('TRACE 해시로 기록', 'written with a TRACE hash', 'ghi bằng hash TRACE', 'TRACEハッシュで記録', '以 TRACE 雜湊寫入')]
+      ];
+      body = '<div class="sec-log">' + rows.map(function (r) {
+        return '<div class="sec-log-r"><time>' + r[0] + '</time><b>' + r[1] + '</b><span>' + r[2] + '</span></div>';
+      }).join('') + '</div>';
+    } else {
+      body = '<pre class="sec-mono">POST https://api.aidodo.kr/mcp\nAuthorization: Bearer dt_…\nContent-Type: application/json\n\n{\n  "jsonrpc": "2.0",\n  "method": "tools/call",\n  "params": {\n    "name": "&lt;tool&gt;",\n    "arguments": { "intent": "rfq.quote" }\n  }\n}</pre>';
+    }
+    box.innerHTML = body + note;
+  }
+
+  /* ── 🏛️ 지자체·공공 패널 ──────────────────────────────────── */
+  function dfPublicDept(key) {
+    const D = {
+      civil: {
+        icon: '🏛️',
+        name: L5('일반 민원', 'Civil service', 'Hành chính', '住民窓口', '一般民政'),
+        desc: L5('전입·주민등록·증명서·민원 신청', 'Moving-in, resident register, certificates, applications', 'Chuyển hộ, sổ hộ khẩu, giấy chứng nhận, đơn xin', '転入・住民登録・証明書・申請', '遷入、戶籍、證明書、申請'),
+        desk: L5('민원지원과 민원실', 'Civil service desk', 'Phòng hành chính', '住民課 窓口', '民政課 窗口'),
+        scope: L5('본인 확인 · 증명서 발급 신청 (읽기·발급)', 'identity check · certificate issue (read and issue)', 'xác minh danh tính · cấp giấy chứng nhận (đọc và cấp)', '本人確認・証明書交付申請（閲覧・交付）', '本人確認 · 證明書核發申請（讀取、核發）'),
+        reply: L5('필요 서류와 처리 기간을 안내하고, 발급·신청은 본인 확인 뒤에 접수합니다.', 'Explains the papers and processing time; issue and applications are accepted after the identity check.', 'Hướng dẫn giấy tờ và thời gian xử lý; việc cấp và nộp đơn nhận sau khi xác minh danh tính.', '必要書類と処理期間を案内し、交付・申請は本人確認の後に受け付けます。', '說明所需文件與處理時間；核發與申請在本人確認後受理。'),
+        qs: [
+          L5('전입신고 서류가 뭐예요?', 'What do I need to report a move?', 'Chuyển hộ cần giấy tờ gì?', '転入届に必要な書類は？', '遷入申報要準備什麼？'),
+          L5('주민등록등본 떼고 싶어요', 'I need a resident register copy', 'Tôi cần bản sổ hộ khẩu', '住民登録謄本がほしい', '我想申請戶籍謄本'),
+          L5('도로 파손을 신고하고 싶어요', 'I want to report road damage', 'Tôi muốn báo đường hỏng', '道路の損傷を届けたい', '我想通報道路損壞')
+        ]
+      },
+      tax: {
+        icon: '🧾',
+        name: L5('지방세', 'Local tax', 'Thuế địa phương', '地方税', '地方稅'),
+        desc: L5('취득세·재산세·자동차세·지방소득세', 'Acquisition, property, vehicle and local income tax', 'Thuế mua, tài sản, xe, thu nhập địa phương', '取得税・財産税・自動車税・地方所得税', '取得稅、財產稅、汽車稅、地方所得稅'),
+        desk: L5('세무과 지방세팀', 'Tax office · local tax team', 'Phòng thuế · tổ thuế địa phương', '税務課 地方税係', '稅務課 地方稅組'),
+        scope: L5('지방세 고지·납부 내역 (읽기 전용)', 'local tax notices and payments (read only)', 'thông báo và nộp thuế địa phương (chỉ đọc)', '地方税の通知・納付履歴（閲覧のみ）', '地方稅通知、繳納紀錄（僅讀取）'),
+        reply: L5('고지서의 과세표준·세율 변동 근거로 설명합니다. 금액은 기관 고지서 값으로만 답합니다.', 'Explains it from the tax base and rate changes on the notice. Amounts are answered only from the authority notice.', 'Giải thích theo căn cứ tính thuế và thay đổi thuế suất trên thông báo. Số tiền chỉ trả lời theo thông báo của cơ quan.', '通知書の課税標準・税率の変動根拠で説明します。金額は機関の通知書の値のみで答えます。', '依通知書的課稅標準與稅率變動說明。金額只依機關通知書的值回答。'),
+        qs: [
+          L5('재산세 왜 올랐어요?', 'Why did my property tax go up?', 'Sao thuế tài sản tăng?', '財産税はなぜ上がった？', '財產稅為什麼漲了？'),
+          L5('자동차세 연납하면 싸요?', 'Is prepaying vehicle tax cheaper?', 'Nộp trước thuế xe có rẻ hơn?', '自動車税の前納は安くなる？', '汽車稅預繳比較便宜嗎？'),
+          L5('취득세 얼마 나와요?', 'How much acquisition tax will I pay?', 'Thuế mua là bao nhiêu?', '取得税はいくら？', '取得稅要繳多少？')
+        ]
+      },
+      water: {
+        icon: '💧',
+        name: L5('상하수도', 'Water and sewer', 'Cấp thoát nước', '上下水道', '上下水道'),
+        desc: L5('요금·누수 신고·개전/폐전', 'Bills, leak reports, new or closed supply', 'Hoá đơn, báo rò, mở/đóng nước', '料金・漏水届・開栓/閉栓', '水費、漏水通報、開栓/停水'),
+        desk: L5('상하수도과 요금팀', 'Waterworks billing team', 'Phòng cấp thoát nước · tổ thu phí', '上下水道課 料金係', '上下水道課 計費組'),
+        scope: L5('요금 고지·검침 이력 (읽기) · 누수 신고 접수', 'bills and meter readings (read) · leak report intake', 'hoá đơn và lịch ghi số (đọc) · nhận báo rò', '料金通知・検針履歴（閲覧）・漏水届の受付', '水費通知、抄表紀錄（讀取） · 漏水通報受理'),
+        reply: L5('검침 이력과 고지서를 대조해 설명하고, 누수 신고는 접수번호를 받아 부서로 넘깁니다.', 'Checks the readings against the bill, and a leak report gets a receipt number and goes to the team.', 'Đối chiếu lịch ghi số với hoá đơn; báo rò được cấp số tiếp nhận và chuyển cho tổ phụ trách.', '検針履歴と通知書を照合して説明し、漏水届は受付番号を取って担当へ渡します。', '比對抄表紀錄與帳單說明；漏水通報取得受理號碼後轉交承辦。'),
+        qs: [
+          L5('이번 달 수도요금이 이상해요', 'This month water bill looks odd', 'Hoá đơn nước tháng này lạ', '今月の水道料金がおかしい', '這個月水費怪怪的'),
+          L5('누수 신고는 어디에 해요?', 'Where do I report a leak?', 'Báo rò ở đâu?', '漏水はどこへ届ける？', '漏水要跟誰通報？'),
+          L5('개전 신청하고 싶어요', 'I want to open a water supply', 'Tôi muốn mở nước', '開栓を申し込みたい', '我想申請開栓')
+        ]
+      }
+    };
+    return D[key] || D.tax;
+  }
+
+  function dfPublicHtml() {
+    const depts = ['civil', 'tax', 'water'];
+    const flow = [
+      [L5('시민 AI 도착', 'Citizen AI arrives', 'AI người dân đến', '市民AIの到着', '市民 AI 抵達'),
+       L5('시민의 AI 비서가 “재산세 왜 올랐어요” 같은 질문을 정문으로 가져옵니다.', 'The citizen AI assistant brings a question such as “why did my property tax go up” to the front door.', 'Trợ lý AI của người dân mang câu hỏi như “sao thuế tài sản tăng” tới cổng chính.', '市民のAI秘書が「財産税はなぜ上がった」といった質問を玄関へ持ってきます。', '市民的 AI 助理把「財產稅為什麼漲了」這類問題帶到入口。')],
+      [L5('신원·위임 확인', 'Identity and delegation', 'Danh tính và uỷ quyền', '身元・委任の確認', '身分與委派確認'),
+       L5('본인 확인과 열람 범위를 한 번만 확인합니다 — 8대 통합회원 SSO · dt_ 위임 토큰.', 'Identity and read scope are checked once — eight-site SSO and a dt_ delegation token.', 'Xác minh danh tính và phạm vi đọc một lần — SSO 8 trang và token dt_.', '本人確認と閲覧範囲を一度だけ確認します — AIDODO 8サイトSSO・dt_委任トークン。', '本人確認與讀取範圍只確認一次 — AIDODO 八站 SSO、dt_ 委派權杖。')],
+      [L5('부서 창구 연결', 'Routed to the right desk', 'Chuyển tới quầy phụ trách', '担当窓口へ接続', '轉接承辦窗口'),
+       L5('일반 민원·지방세·상하수도 담당 부서의 AI 창구로 넘깁니다.', 'Handed to the AI counter of the civil service, local tax or water team.', 'Chuyển tới quầy AI của phòng hành chính, thuế địa phương hoặc cấp thoát nước.', '住民窓口・地方税・上下水道の担当課のAI窓口へ渡します。', '交給一般民政、地方稅或上下水道承辦課的 AI 窗口。')],
+      [L5('TRACE 기록', 'TRACE record', 'Bản ghi TRACE', 'TRACE記録', 'TRACE 紀錄'),
+       L5('누가 무엇을 열람하고 어떤 답을 받았는지 원장에 봉인합니다.', 'The ledger seals who read what and which answer came back.', 'Sổ ghi lại ai đọc gì và nhận câu trả lời nào, có niêm phong.', '誰が何を閲覧しどんな回答を得たかを台帳に封緘します。', '把誰讀了什麼、得到什麼答覆封存在帳本。')]
+    ];
+    const proc = [
+      L5('공개 자료 확인', 'Public data check', 'Kiểm tra dữ liệu công khai', '公開資料の確認', '確認公開資料'),
+      L5('부서 샘플 제시', 'Department sample', 'Bản mẫu phòng ban', '課サンプル提示', '提供課室樣本'),
+      L5('담당 부서 승인', 'Department approval', 'Phòng ban phê duyệt', '担当課の承認', '承辦課核准'),
+      L5('정식 연동', 'Go live', 'Liên kết chính thức', '正式連携', '正式串接')
+    ];
+    const badge = '<span class="sec-badge-warn">' + L5('공개 자료 기반 시범 샘플 · 담당 부서 승인 전 대외 비공개(공식 위탁 아님)', 'Sample built from public data · not for outside use before the department approves (not an official commission)', 'Bản mẫu từ dữ liệu công khai · chưa dùng bên ngoài khi phòng ban chưa duyệt (không phải uỷ thác chính thức)', '公開資料に基づく試作サンプル · 担当課の承認前は対外非公開（公式委託ではありません）', '依公開資料製作的示範樣本 · 承辦課核准前不對外使用（非官方委託）') + '</span>';
+    return '<section class="sec-panel" id="secPanel-public" role="tabpanel" aria-labelledby="secTab-public" data-sector-only="public"' + secHid('public') + '>' +
+      '<div class="sec-ph">' +
+        '<p class="sec-k">' + L5('🏛️ 지자체·공공 KAMF · PUBLIC', '🏛️ KAMF for government · PUBLIC', '🏛️ KAMF cho chính quyền · PUBLIC', '🏛️ 自治体・公共向けKAMF · PUBLIC', '🏛️ 地方政府 · 公共版 KAMF · PUBLIC') + '</p>' +
+        '<h2 class="sec-h2">' + L5('시민의 AI가 정문으로 들어오면, 담당 부서 창구로 연결됩니다', 'When a citizen AI comes in through the front door, it reaches the right department counter', 'Khi AI của người dân vào cổng chính, hệ thống nối tới quầy của phòng ban phụ trách', '市民のAIが正面玄関に入ると、担当課の窓口へつながります', '市民 AI 從入口進來後，會接到承辦課窗口') + '</h2>' +
+        '<p class="sec-d">' + L5('민원·지방세·상하수도는 부서마다 창구와 규칙이 다릅니다. 정문이 신원과 위임을 한 번만 확인하고, 시민의 AI를 그 부서 창구로 데려다줍니다. 지자체는 부서별 창구와 공개 범위를 자기 규칙대로 열어 둡니다.', 'Civil service, local tax and water each have their own counter and rules. The front door checks identity and delegation once and walks the citizen AI to that counter. Every municipality opens its counters and disclosure scope under its own rules.', 'Hành chính, thuế địa phương và cấp thoát nước mỗi nơi có quầy và quy định riêng. Cổng chính xác minh danh tính và uỷ quyền một lần rồi dẫn AI của người dân tới đúng quầy. Mỗi địa phương mở quầy và phạm vi công bố theo quy định của mình.', '住民窓口・地方税・上下水道は、課ごとに窓口も規程も違います。玄関が身元と委任を一度だけ確認し、市民のAIをその課の窓口へ連れて行きます。自治体は課ごとの窓口と公開範囲を自らの規程で開いておきます。', '民政、地方稅、上下水道各有窗口與規則。入口只確認一次身分與委派，再把市民 AI 帶到該課窗口。各地方政府依自己的規定開放窗口與公開範圍。') + '</p>' +
+      '</div>' +
+      '<ol class="sec-flow">' + flow.map(function (f, i) {
+        return '<li><span class="sec-flow-n">' + (i + 1) + '</span><b>' + f[0] + '</b><span>' + f[1] + '</span></li>';
+      }).join('') + '</ol>' +
+      '<div class="sec-sample">' +
+        '<div class="sec-sample-h">' +
+          '<div class="sec-sample-ht">' +
+            '<p class="sec-k">' + L5('🏛️ 지자체 민원 AI 샘플 미리보기', '🏛️ Municipal civil-service AI sample', '🏛️ Bản mẫu AI hành chính địa phương', '🏛️ 自治体窓口AIサンプル', '🏛️ 地方政府民政 AI 樣本') + '</p>' +
+            '<h3 class="sec-sample-t">' + L5('부서를 고르면 그 창구의 샘플이 바로 나옵니다', 'Pick a department and its counter sample appears', 'Chọn phòng ban để xem bản mẫu quầy đó', '担当課を選ぶとその窓口のサンプルが出ます', '選擇承辦課，即顯示該窗口樣本') + '</h3>' +
+          '</div>' +
+          badge +
+        '</div>' +
+        dfProcHtml(proc) +
+        '<div class="sec-depts" role="group" aria-label="' + L5('부서 선택', 'Choose a department', 'Chọn phòng ban', '担当課を選ぶ', '選擇承辦課') + '">' +
+          depts.map(function (k) {
+            const d = dfPublicDept(k);
+            const on = k === dfPubDept;
+            return '<button type="button" class="sec-dept' + (on ? ' is-on' : '') + '" data-pub-dept="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+              '<span class="sec-dept-i" aria-hidden="true">' + d.icon + '</span>' +
+              '<b>' + d.name + '</b><em>' + d.desc + '</em></button>';
+          }).join('') +
+        '</div>' +
+        '<div class="sec-pub" id="dfPubDemo"></div>' +
+        '<div class="sec-approve" id="dfPubApprove"></div>' +
+      '</div>' +
+      '<p class="sec-note">' + L5('화면 예시입니다. 실제 연결은 지자체별 협약 뒤에 열리고, 여기서 누른 질의는 어디로도 전송·저장되지 않습니다.', 'This is a screen example. Real connections open after an agreement with each municipality, and nothing you press here is sent or stored.', 'Đây là ví dụ trên màn hình. Kết nối thật mở sau thoả thuận với từng địa phương; nội dung bạn bấm ở đây không được gửi hay lưu.', '画面例です。実際の接続は自治体ごとの協定の後に開き、ここで押した内容はどこにも送信・保存されません。', '畫面範例。實際連線在各地方政府簽約後開放，這裡點按的內容不會傳送或儲存。') + '</p>' +
+    '</section>';
+  }
+
+  function dfPubApprovalBox() {
+    const d = dfPublicDept(dfPubDept);
+    const subj = '[KAMF] 지자체 민원 AI 정식 연동 승인 요청';
+    const body = '요청: KAMF 정문 · ' + d.name + ' 창구 정식 연동 승인\n담당 부서:\n연락처:\n';
+    const href = 'mailto:ydlee@krsys.net?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    return '<div class="sec-approve-box">' +
+      '<p class="sec-approve-t">' + L5('승인 요청서', 'Approval request', 'Yêu cầu phê duyệt', '承認依頼書', '核准申請書') + '</p>' +
+      '<ul class="sec-approve-l">' +
+        '<li>' + L5('창구', 'Counter', 'Quầy', '窓口', '窗口') + ' · <b>' + d.desk + '</b></li>' +
+        '<li>' + L5('범위', 'Scope', 'Phạm vi', '範囲', '範圍') + ' · ' + d.scope + '</li>' +
+        '<li>' + L5('공개', 'Disclosure', 'Công bố', '公開', '公開') + ' · ' + L5('승인 전 대외 비공개', 'not public before approval', 'chưa công khai khi chưa duyệt', '承認前は対外非公開', '核准前不對外公開') + '</li>' +
+      '</ul>' +
+      '<div class="sec-approve-acts">' +
+        '<a class="pl-btn p" href="' + href + '">' + L5('승인 요청서 보내기', 'Send the approval request', 'Gửi yêu cầu phê duyệt', '承認依頼書を送る', '送出核准申請書') + ' ↗</a>' +
+        '<a class="pl-btn" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + L5('상담으로 문의', 'Ask by chat', 'Hỏi qua tư vấn', 'チャットで相談', '線上洽詢') + ' ↗</a>' +
+      '</div>' +
+      '<p class="sec-approve-n2">' + L5('이 화면은 예시라 자동 접수되지 않습니다. 위 버튼은 메일 앱이나 상담 창을 여는 실제 연결입니다.', 'This screen is an example and does not submit by itself. The buttons open your mail app or the support chat.', 'Màn hình này là ví dụ, không tự gửi. Các nút mở ứng dụng mail hoặc cửa sổ tư vấn.', 'この画面は例で自動受付はありません。ボタンはメールアプリや相談窓口を開きます。', '此畫面為範例，不會自動送出。按鈕會開啟郵件程式或線上洽詢。') + '</p>' +
+    '</div>';
+  }
+
+  function dfRenderPubApprove() {
+    const box = document.getElementById('dfPubApprove');
+    if (!box) return;
+    box.innerHTML =
+      '<button type="button" class="pl-btn p" data-pub-approve>' + (dfPubApproved
+        ? L5('승인 요청서 접기', 'Close the approval request', 'Thu gọn yêu cầu duyệt', '承認依頼を閉じる', '收起核准申請')
+        : L5('담당 부서 승인 요청', 'Request department approval', 'Yêu cầu phòng ban phê duyệt', '担当課へ承認を依頼', '向承辦課提出核准申請')) + '</button>' +
+      '<p class="sec-approve-n">' + L5('승인 전에는 이 샘플을 대외에 쓰지 않습니다. 담당 부서 확인 → 창구·공개 범위 설정 → 3개월 시범 순서로 정식 연동합니다.', 'Before approval the sample is not used outside. After approval: department check, counter and disclosure scope, then a three-month pilot.', 'Trước khi duyệt, bản mẫu không dùng ra ngoài. Sau khi duyệt: phòng ban kiểm tra, đặt quầy và phạm vi công bố, chạy thí điểm 3 tháng.', '承認前はこのサンプルを対外利用しません。承認後は担当課確認→窓口・公開範囲設定→3か月パイロットの順で正式連携します。', '核准前不對外使用此樣本。核准後依承辦課確認、窗口與公開範圍設定、三個月試辦的順序正式串接。') + '</p>' +
+      (dfPubApproved ? dfPubApprovalBox() : '');
+  }
+
+  function dfRenderPubDemo() {
+    const box = document.getElementById('dfPubDemo');
+    if (!box) return;
+    const d = dfPublicDept(dfPubDept);
+    const qs = d.qs || [];
+    const qi = Math.max(0, Math.min(dfPubQ, qs.length - 1));
+    const q = qs[qi] || '';
+    const steps = [
+      [L5('시민 AI', 'Citizen AI', 'AI người dân', '市民AI', '市民 AI'), '“' + q + '”'],
+      [L5('① 정문', '① Front door', '① Cổng chính', '① 玄関', '① 入口'), L5('신원 확인 — 본인·세대주 (8대 통합회원 SSO)', 'identity check — the person or householder (eight-site SSO)', 'xác minh danh tính — bản thân hoặc chủ hộ (SSO 8 trang)', '本人確認 — 本人・世帯主（AIDODO 8サイトSSO）', '本人確認 — 本人、戶長（八站 SSO）')],
+      [L5('② 위임', '② Delegation', '② Uỷ quyền', '② 委任', '② 委派'), d.scope],
+      [L5('③ 연결', '③ Routed', '③ Kết nối', '③ 接続', '③ 轉接'), d.desk + L5(' 창구', ' counter', ' quầy', ' 窓口', ' 窗口')],
+      [L5('④ 기록', '④ Record', '④ Bản ghi', '④ 記録', '④ 紀錄'), L5('TRACE — 질의·열람·회신을 봉인', 'TRACE — the question, the read and the reply are sealed', 'TRACE — câu hỏi, lượt đọc và phản hồi được niêm phong', 'TRACE — 質問・閲覧・返信を封緘', 'TRACE — 封存提問、讀取與回覆')],
+      [L5('회신', 'Reply', 'Phản hồi', '返信', '回覆'), d.reply]
+    ];
+    box.innerHTML =
+      '<div class="sec-pub-h"><b>' + d.icon + ' ' + d.name + '</b><span>' + d.desk + '</span><span class="sec-demo-e">' + L5('시범 샘플', 'sample', 'bản mẫu', '試作サンプル', '示範樣本') + '</span></div>' +
+      '<div class="sec-pub-q">' + qs.map(function (s, i) {
+        return '<button type="button" class="sec-qbtn' + (i === qi ? ' is-on' : '') + '" data-pub-q="' + i + '" aria-pressed="' + (i === qi ? 'true' : 'false') + '">' + s + '</button>';
+      }).join('') + '</div>' +
+      '<div class="sec-chain">' + steps.map(function (s) {
+        return '<div class="sec-step"><span class="sec-step-k">' + s[0] + '</span><span class="sec-step-v">' + s[1] + '</span></div>';
+      }).join('') + '</div>';
+  }
+
+  function dfSetPubDept(k) {
+    if (['civil', 'tax', 'water'].indexOf(k) < 0) return;
+    dfPubDept = k;
+    dfPubQ = 0;
+    dfPubApproved = false;
+    document.querySelectorAll('[data-pub-dept]').forEach(function (b) {
+      const on = b.getAttribute('data-pub-dept') === k;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    dfRenderPubDemo();
+    dfRenderPubApprove();
+  }
+
+  /* ── 공통 3대 인프라 (세 영역 공통) ───────────────────────── */
+  function dfInfraHtml() {
+    const items = [
+      ['①',
+       L5('신원 인증', 'Identity', 'Danh tính', '身元認証', '身分驗證'),
+       L5('8대 통합회원 · SSO. 소상공인·기업 담당자·공공 창구가 같은 계정 체계로 확인합니다.', 'Eight-site integrated account and SSO — the small business, the company staff and the public counter are checked on one account system.', 'Tài khoản tích hợp 8 trang và SSO — hộ kinh doanh, nhân viên doanh nghiệp và quầy công vụ xác minh trên cùng hệ thống.', 'AIDODO 8サイト統合会員・SSO。小規模事業者・企業担当者・公共窓口を同じアカウント体系で確認します。', '八站整合會員與 SSO。小微商家、企業人員、公共窗口以同一帳號體系確認。'),
+       'https://cloud.aidodo.kr/account/', L5('내 계정', 'My account', 'Tài khoản', 'マイアカウント', '我的帳號')],
+      ['②',
+       L5('위임 권한', 'Delegated authority', 'Quyền uỷ quyền', '委任権限', '委派權限'),
+       L5('dt_ 위임 토큰과 가드레일. AI가 사람 대신 결제·계약에 서명하지 못하도록 범위를 정해 넘깁니다.', 'A dt_ delegation token and guardrails — the scope is set so an AI cannot pay or sign a contract in place of a person.', 'Token uỷ quyền dt_ và rào chắn — đặt phạm vi để AI không thể thanh toán hay ký hợp đồng thay người.', 'dt_委任トークンとガードレール。AIが人の代わりに決済・契約署名をしないよう範囲を定めて渡します。', 'dt_ 委派權杖與護欄。設定範圍，讓 AI 不能代替人付款或簽約。'),
+       'https://aidodo.kr/mcp/', L5('위임·MCP 안내', 'Delegation and MCP', 'Uỷ quyền · MCP', '委任・MCP案内', '委派 · MCP 說明')],
+      ['③',
+       L5('접속 기록', 'Access record', 'Bản ghi truy cập', 'アクセス記録', '存取紀錄'),
+       L5('TRACE 원장. 누가 무엇을 위임해 무엇이 실행됐는지 해시로 봉인해 남깁니다.', 'The TRACE ledger — who delegated what and what ran is sealed with a hash and kept.', 'Sổ TRACE — ai uỷ quyền gì, việc gì đã chạy, được niêm phong bằng hash.', 'TRACE台帳。誰が何を委任し何が実行されたかをハッシュで封緘して残します。', 'TRACE 帳本。以雜湊封存誰委派了什麼、執行了什麼。'),
+       'https://cs.aidodo.kr/', L5('기록 열람·문의', 'Records and support', 'Xem bản ghi · hỗ trợ', '記録閲覧・問い合わせ', '紀錄查閱 · 洽詢')]
+    ];
+    return '<section class="sec-infra" aria-label="' + L5('세 영역 공통 인프라', 'Infrastructure shared by all three', 'Hạ tầng chung cho cả ba', '3領域共通インフラ', '三領域共用基礎') + '">' +
+      '<p class="sec-infra-k">' + L5('세 영역 공통 — 정문 아래에서 같이 도는 3대 인프라', 'Shared by all three — the three systems running under the front door', 'Dùng chung cho cả ba — ba hệ thống chạy dưới cổng chính', '3領域共通 — 玄関の下で一緒に動く3つの基盤', '三領域共用 — 在入口下一起運作的三大基礎') + '</p>' +
+      '<div class="sec-infra-g">' + items.map(function (it) {
+        return '<div class="sec-inf"><b><span class="sec-inf-n" aria-hidden="true">' + it[0] + '</span>' + it[1] + '</b>' +
+          '<span>' + it[2] + '</span>' +
+          '<a href="' + it[3] + '" target="_blank" rel="noopener">' + it[4] + ' ↗</a></div>';
+      }).join('') + '</div>' +
+    '</section>';
+  }
+
   function renderDirFront() {
     const host = document.querySelector('#dirFront');
     if (!host) return;
+    const hs = dfSectorFromHash();
+    if (hs) dfSector = hs;
     const total = DIR_ORDER.length;
     const chips = [
       ['open', L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中')],
@@ -3207,10 +3833,13 @@
       ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')]
     ];
     host.innerHTML = '' +
-      '<section class="pl-hero df-hero df-hero-lite df-hero-slim">' +
+      '<section class="pl-hero df-hero df-hero-lite df-hero-slim sec-hero" id="secGate">' +
         '<div class="pl-hero-in">' +
-          '<h1 class="pl-h1 pl-h1-slim">' + L5('동네 매장 찾기', 'Find local shops', 'Tìm quán quanh đây', '近所の店を探す', '找附近店家') + '</h1>' +
-          '<div class="df-ai-banner" role="note">' +
+          '<p class="sec-gate-k">' + L5('KAMF 정문 · 하나의 관문, 세 개의 문', 'KAMF front door · one gate, three doors', 'Cổng chính KAMF · một cổng, ba lối', 'KAMF 正面玄関 · ひとつの玄関、三つの扉', 'KAMF 入口 · 一個門，三道門') + '</p>' +
+          '<div class="sec-tabs" role="tablist" aria-label="' + L5('정문 선택', 'Choose a front door', 'Chọn cổng chính', '玄関を選ぶ', '選擇入口') + '">' + dfSectorTabsHtml() + '</div>' +
+          '<h1 class="pl-h1 pl-h1-slim" id="secH1">' + (dfSectorMeta()[dfSector] || dfSectorMeta().local).h1 + '</h1>' +
+          '<p class="sec-lead" id="secLead">' + (dfSectorMeta()[dfSector] || dfSectorMeta().local).lead + '</p>' +
+          '<div class="df-ai-banner" role="note" data-sector-only="local"' + secHid('local') + '>' +
             '<p class="df-ai-banner-k">' + PL_ICON.ai + L5('광고 없음 · 내 AI 비서가 가게 AI와 직접 소통하는 매장 디렉토리', 'No ads · a store directory where your AI assistant talks to the store AI directly', 'Không quảng cáo · danh bạ nơi trợ lý AI của bạn nói trực tiếp với AI của quán', '広告なし・自分のAI秘書が店舗AIと直接やり取りする店舗ディレクトリ', '無廣告 · 您的 AI 助理與店家 AI 直接對話的店家目錄') + '</p>' +
             '<p class="df-ai-banner-d">' + L5('내 비서(피클·ChatGPT 등)에게 말만 하세요. AI끼리 메뉴·영업시간·예약을 바로 확인합니다.', 'Just tell your assistant (Pickle, ChatGPT and so on). The assistants check the menu, hours and booking between themselves.', 'Chỉ cần nói với trợ lý của bạn (Pickle, ChatGPT…). Các trợ lý tự kiểm tra thực đơn, giờ mở và đặt chỗ.', '自分のAI秘書（Pickle・ChatGPTなど）に言うだけ。AI同士がメニュー・営業時間・予約をすぐ確認します。', '只要告訴您的助理（Pickle、ChatGPT 等），AI 之間就會直接確認菜單、營業時間與訂位。') + '</p>' +
             '<button type="button" class="df-ai-banner-btn" data-aidiff>' + L5('AI 비서에게 말하는 방법 보기', 'See how to ask your assistant', 'Xem cách nói với trợ lý', 'AI秘書への伝え方を見る', '查看如何對您的助理說') + ' →</button>' +
@@ -3218,6 +3847,7 @@
         '</div>' +
       '</section>' +
 
+      '<div id="dfLocalBody" role="tabpanel" aria-labelledby="secTab-local" data-sector-only="local"' + secHid('local') + '>' +
       '<section class="df-main" id="dfFind">' +
         '<div class="df-searchwrap">' +
           '<div class="df-searchbig">' +
@@ -3330,7 +3960,15 @@
         '</div>' +
       '</section>' +
         '</div>' +
-      '</details>';
+      '</details>' +
+      '</div>' +
+      dfEnterpriseHtml() +
+      dfPublicHtml() +
+      dfInfraHtml();
+    dfRenderEntDemo();
+    dfRenderEntSample();
+    dfRenderPubDemo();
+    dfRenderPubApprove();
     dfRenderIntlDb();
     dfRenderMapFallback();
     dfInitMap();
@@ -4430,6 +5068,23 @@
       return;
     }
     if (mode === 'owner') setMode('guest', { keepTab: true, keepView: true, noHistory: true });
+    const secM = h.match(/^#sector=(local|enterprise|public)$/);
+    if (secM) {
+      dfSector = secM[1];
+      if (plView !== 'dir') {
+        plView = 'dir';
+        closePlaceDrawer();
+        renderGuest();
+      } else {
+        dfApplySector();
+      }
+      window.scrollTo(0, 0);
+      return;
+    }
+    if ((h === '' || h === '#') && dfSector !== 'local') {
+      dfSector = 'local';
+      if (plView === 'dir') dfApplySector();
+    }
     if (h === '#apply' || h === '#data' || h === '#aifirst') {
       const t = document.getElementById(h.slice(1));
       if (t) setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 60);
@@ -5671,6 +6326,7 @@
   /* 첫 화면에서 내린 설명(지도 안내·매장 통계·매장 등록) — ☰ 메뉴에서 연다. */
   function openDfMore(targetSel) {
     closePlaceDrawer();
+    if (dfSector !== 'local') dfSetSector('local');
     const box = document.querySelector('#dfMore');
     if (!box) return;
     box.open = true;
@@ -5701,6 +6357,11 @@
     if (nav) {
       const stores = DIR_ORDER.filter(function (k) { return PLACE_DATA[k] && !PLACE_DATA[k].user; });
       let html = '';
+      html += '<p class="dw-kicker">' + L5('정문 · 들어갈 곳', 'Front door · where to go', 'Cổng chính · lối vào', '正面玄関 · 入る場所', '入口 · 前往') + '</p>';
+      html += dwRow('🏪', L5('동네 매장 (소상공인)', 'Local shops (small business)', 'Quán quanh đây (hộ kinh doanh)', '近所の店（小規模事業者）', '附近店家（小微商家）'), L5('검색·지도·사장님 등록', 'Search, map, owner sign-up', 'Tìm kiếm, bản đồ, đăng ký chủ quán', '検索・地図・オーナー登録', '搜尋、地圖、老闆註冊'), 'data-sector-go="local"');
+      html += dwRow('🏢', L5('기업', 'Companies', 'Doanh nghiệp', '企業', '企業'), L5('견적·계약·고객센터', 'Quotes, contracts, support', 'Báo giá, hợp đồng, CS', '見積・契約・カスタマーサービス', '報價、合約、客服'), 'data-sector-go="enterprise"');
+      html += dwRow('🏛️', L5('지자체·공공', 'Government and public', 'Chính quyền và công', '自治体・公共', '地方政府與公共'), L5('민원·지방세·상하수도', 'Civil service, local tax, utilities', 'Hành chính, thuế, cấp thoát nước', '住民窓口・地方税・上下水道', '民政、地方稅、上下水道'), 'data-sector-go="public"');
+      html += '<p class="dw-kicker">' + L5('매장', 'Stores', 'Cửa hàng', '店舗', '店家') + '</p>';
       html += dwRow('📍', L5('매장 찾기', 'Find stores', 'Tìm quán', 'お店を探す', '找店家'), L5('전국·글로벌 지도', 'Nationwide and global map', 'Bản đồ toàn quốc và toàn cầu', '全国・グローバル地図', '全國 · 全球地圖'), 'data-pdirback');
       html += '<p class="dw-kicker">' + L5('실증 1호 매장', 'Pilot stores', 'Quán thí điểm', '実証1号店', '實證店家') + '</p>';
       stores.forEach(function (k) {
@@ -6145,9 +6806,75 @@
         }
       } catch (e) {}
     });
+    document.addEventListener('keydown', function (e) {
+      const t = e.target;
+      if (!t || t.id !== 'dfEntSampleName') return;
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      dfRunEntSample(null);
+    });
     document.addEventListener('click', function (e) {
       const t = e.target;
       if (!t || !t.closest) return;
+
+      /* ── 정문 3단 전환 · 기업/공공 샘플 미리보기 · 승인 전환 ── */
+      const secTabBtn = t.closest('[data-sector-tab]');
+      if (secTabBtn) {
+        e.preventDefault();
+        dfSetSector(secTabBtn.getAttribute('data-sector-tab'), { scroll: true });
+        return;
+      }
+      const secGoBtn = t.closest('[data-sector-go]');
+      if (secGoBtn) {
+        e.preventDefault();
+        closePlaceDrawer();
+        dfSetSector(secGoBtn.getAttribute('data-sector-go'), { scroll: true });
+        return;
+      }
+      const entDemoBtn = t.closest('[data-ent-demo]');
+      if (entDemoBtn) {
+        e.preventDefault();
+        dfSetEntDemo(entDemoBtn.getAttribute('data-ent-demo'));
+        return;
+      }
+      const entPresetBtn = t.closest('[data-ent-preset]');
+      if (entPresetBtn) {
+        e.preventDefault();
+        const pk = entPresetBtn.getAttribute('data-ent-preset');
+        const pre = DF_ENT_PRESETS.filter(function (x) { return x.k === pk; })[0];
+        dfRunEntSample(pre ? pre.name : '');
+        return;
+      }
+      if (t.closest('[data-ent-sample-go]')) {
+        e.preventDefault();
+        dfRunEntSample(null);
+        return;
+      }
+      if (t.closest('[data-ent-approve]')) {
+        e.preventDefault();
+        dfEntSample.approved = !dfEntSample.approved;
+        dfRenderEntSample();
+        return;
+      }
+      const pubDeptBtn = t.closest('[data-pub-dept]');
+      if (pubDeptBtn) {
+        e.preventDefault();
+        dfSetPubDept(pubDeptBtn.getAttribute('data-pub-dept'));
+        return;
+      }
+      const pubQBtn = t.closest('[data-pub-q]');
+      if (pubQBtn) {
+        e.preventDefault();
+        dfPubQ = Number(pubQBtn.getAttribute('data-pub-q')) || 0;
+        dfRenderPubDemo();
+        return;
+      }
+      if (t.closest('[data-pub-approve]')) {
+        e.preventDefault();
+        dfPubApproved = !dfPubApproved;
+        dfRenderPubApprove();
+        return;
+      }
 
       /* 해외 95개 도시 목록 — 도시 이름을 누르면 그 도시 지도로, 권역 카드를 누르면 그 권역 도시 목록으로. */
       const cityBtn = t.closest('[data-dbcity]');
