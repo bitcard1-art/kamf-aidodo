@@ -1,0 +1,107 @@
+{
+ "ko": {
+  "first": {
+   "search": 130,
+   "card": 767,
+   "vh": 844,
+   "overflow": 0,
+   "tabs": [
+    "동네 매장",
+    "기업",
+    "지자체·공공"
+   ]
+  },
+  "help": {
+   "open": true,
+   "chips": 5,
+   "lead": "사용법·AI 비서 연결·무료 등록을 바로 답합니다",
+   "ans": "검색창에 매장명·지역·업종을 넣거나 “지금 영업 중인 고기집”처럼 문장으로 물어보세요. 지도 핀을 누르면 메",
+   "overflow": 0
+  },
+  "errors": []
+ },
+ "en": {
+  "first": {
+   "search": 130,
+   "card": 808,
+   "vh": 844,
+   "overflow": 0,
+   "tabs": [
+    "Local shops",
+    "Companies",
+    "Government · public"
+   ]
+  },
+  "help": {
+   "open": true,
+   "chips": 5,
+   "lead": "How to use it, connecting your AI assistant, free owner sign-up",
+   "ans": "Type a store name, area or category — or ask in a sentence s",
+   "overflow": 0
+  },
+  "errors": []
+ },
+ "vi": {
+  "first": {
+   "search": 130,
+   "card": 788,
+   "vh": 844,
+   "overflow": 0,
+   "tabs": [
+    "Quán quanh đây",
+    "Doanh nghiệp",
+    "Chính quyền · công"
+   ]
+  },
+  "help": {
+   "open": true,
+   "chips": 5,
+   "lead": "Cách dùng, kết nối trợ lý AI, đăng ký miễn phí",
+   "ans": "Nhập tên quán, khu vực, ngành — hoặc hỏi cả câu như “quán th",
+   "overflow": 0
+  },
+  "errors": []
+ },
+ "ja": {
+  "first": {
+   "search": 130,
+   "card": 788,
+   "vh": 844,
+   "overflow": 0,
+   "tabs": [
+    "近所の店",
+    "企業",
+    "自治体・公共"
+   ]
+  },
+  "help": {
+   "open": true,
+   "chips": 5,
+   "lead": "使い方・AI秘書の接続・無料登録をすぐ案内します",
+   "ans": "店名・地域・業種を入れるか、「今営業中の焼肉店」のように文章で聞いてください。地図のピンを押すと、メニュー・営業時間・予",
+   "overflow": 0
+  },
+  "errors": []
+ },
+ "zh": {
+  "first": {
+   "search": 130,
+   "card": 788,
+   "vh": 844,
+   "overflow": 0,
+   "tabs": [
+    "附近店家",
+    "企業",
+    "地方政府 · 公共"
+   ]
+  },
+  "help": {
+   "open": true,
+   "chips": 5,
+   "lead": "使用方式、AI 助理連接、免費登錄，立即回答",
+   "ans": "在搜尋框輸入店名、地區、業別，或用「現在營業中的烤肉店」這樣的句子詢問。點地圖圖釘即可開啟菜單、營業時間、訂位與店家 A",
+   "overflow": 0
+  },
+  "errors": []
+ }
+}

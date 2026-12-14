@@ -6560,9 +6560,11 @@
   }
 
   function renderHelp() {
+    const ttl = document.querySelector('#helpTitle');
     const lead = document.querySelector('#helpLead');
     const body = document.querySelector('#helpBody');
     if (!body) return;
+    if (ttl) ttl.textContent = L5('이용 안내 · AI 상담', 'How to use it · AI support', 'Hướng dẫn · tư vấn AI', 'ご利用案内・AI相談', '使用說明 · AI 諮詢');
     if (lead) lead.textContent = L5('사용법·AI 비서 연결·무료 등록을 바로 답합니다', 'How to use it, connecting your AI assistant, free owner sign-up', 'Cách dùng, kết nối trợ lý AI, đăng ký miễn phí', '使い方・AI秘書の接続・無料登録をすぐ案内します', '使用方式、AI 助理連接、免費登錄，立即回答');
     const cur = helpTopicById(helpTopic);
     body.innerHTML = '' +
