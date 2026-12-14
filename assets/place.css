@@ -570,7 +570,7 @@
 /* ============================================================
    통합 검색 + 지도 3단 (2026-12-12)
    ============================================================ */
-.df-main{margin:22px 0 0;}
+.df-main{margin:12px 0 0;}
 .df-searchwrap{display:flex;flex-direction:column;gap:9px;}
 .df-searchbig{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:var(--shadow-sm);}
 .df-searchbig > svg{width:18px;height:18px;color:var(--muted-2);flex:none;}
@@ -686,7 +686,7 @@
   .df-searchbig{padding:5px 5px 5px 12px;}
   .df-searchbig input{font-size:14px;height:42px;}
   .df-aifind{height:38px;padding:0 11px;font-size:12.3px;}
-  .df-map-canvas{height:300px;}
+  .df-map-canvas{height:220px;}
   .df-map-bar{flex-wrap:wrap;}
   .df-map-bar p{flex:1 1 100%;}
   .df-scanbtn{width:100%;justify-content:center;}
@@ -1187,6 +1187,10 @@
 .df-map-tools{padding:8px 10px;background:#fff;border-bottom:1px solid var(--line-2);}
 .df-map-tools:empty{display:none;}
 .df-map-tools .ik-tools{margin:0;}
+/* 검색 바로 아래 지역 선택 바 — 지도 카드와 분리해 첫 화면 위쪽에 붙인다 */
+.df-region-bar{margin:10px 0 0;padding:6px 8px;border:1px solid var(--line);border-radius:13px;background:#fff;box-shadow:var(--shadow-sm);}
+.df-region-bar:empty{display:none;}
+.df-region-bar .ik-tools{margin:0;}
 @media (max-width:600px){
   .df-map-tools{padding:6px 8px;}
   .df-map-tools .ik-tools{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;}
@@ -1196,6 +1200,15 @@
   .df-map-tools .ik-sel{flex:none;height:32px;padding:0 8px;}
   .df-map-tools .ik-sel select{font-size:11.6px;max-width:136px;}
   .df-map-tools .ik-find{flex:0 0 120px;min-width:0;height:32px;font-size:11.4px;}
+  /* 지역 선택 바도 모바일에서는 한 줄 가로 스크롤로 — 첫 화면을 밑으로 늘리지 않는다 */
+  .df-region-bar{padding:5px 7px;border-radius:11px;margin-top:8px;}
+  .df-region-bar .ik-tools{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;}
+  .df-region-bar .ik-tools::-webkit-scrollbar{display:none;}
+  .df-region-bar .ik-nation{width:auto;flex:none;margin:0;}
+  .df-region-bar .ik-filters{width:auto;flex:none;flex-wrap:nowrap;overflow:visible;}
+  .df-region-bar .ik-sel{flex:none;height:32px;padding:0 8px;}
+  .df-region-bar .ik-sel select{font-size:11.6px;max-width:136px;}
+  .df-region-bar .ik-find{flex:0 0 110px;min-width:0;height:32px;font-size:11.4px;}
   /* 지도 안내 바 — 안내 문장은 숨기고 지표 + 두 버튼만 (지도가 첫 화면에) */
   .df-map-bar{padding:7px 8px;}
   .df-map-bar #dfScanHint{display:none;}
@@ -1375,6 +1388,10 @@ body{padding-bottom:env(safe-area-inset-bottom,0px);}
 /* ── 정문 탭 ── */
 .sec-hero{padding:12px 0 0;}
 .sec-gate-k{margin:0 0 8px;font-size:10.4px;font-weight:790;letter-spacing:.07em;text-transform:uppercase;color:var(--teal-3);}
+/* 첫 화면 — 설명 문단 없이 콤팩트 3단 탭만 (2026-12-14) */
+.sec-gate{padding:10px 0 0;}
+.sec-gate-in{display:flex;flex-direction:column;gap:0;}
+.sec-h1-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
 .sec-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;border:1px solid var(--line);border-radius:13px;background:#F1F7F4;}
 .sec-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:44px;padding:6px 8px;
   border:1px solid transparent;border-radius:9px;background:transparent;font-family:inherit;color:var(--muted);
@@ -1562,10 +1579,12 @@ body{padding-bottom:env(safe-area-inset-bottom,0px);}
   .sec-demo3{grid-template-columns:1fr;}
 }
 @media (max-width:640px){
-  .sec-tab{flex-direction:column;gap:3px;min-height:54px;padding:6px 4px;text-align:center;}
+  .sec-tab{flex-direction:row;gap:5px;min-height:38px;padding:5px 4px;text-align:center;}
   .sec-tab-t{align-items:center;}
-  .sec-tab-t b{font-size:11.8px;}
-  .sec-tab-t em{font-size:9.2px;}
+  .sec-tab-t b{font-size:11.4px;}
+  .sec-tab-t em{display:none;}
+  .sec-gate{padding:7px 0 0;}
+  .sec-tabs{gap:3px;padding:3px;border-radius:11px;}
   .sec-hero .pl-h1-slim{margin:11px 0 0;font-size:19px;}
   .sec-lead{font-size:12px;line-height:1.6;}
   .sec-h2{font-size:19px;}
@@ -1630,3 +1649,47 @@ body{padding-bottom:env(safe-area-inset-bottom,0px);}
   .sec-str-l li{font-size:11.5px;}
   .sec-str-band{font-size:11px;}
 }
+
+/* ============================================================
+   이용 안내 · AI 상담 패널 (2026-12-14)
+   첫 화면에서 뺀 설명은 여기서 바로 답한다. 질문 칩 → 답 → 자유 질문 → AI 상담원.
+   ============================================================ */
+.help-q{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;}
+.help-chip{display:inline-flex;align-items:center;min-height:34px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;
+  font-family:inherit;font-size:12.3px;font-weight:760;color:#33415C;cursor:pointer;transition:.15s;}
+.help-chip:hover{border-color:var(--mint-2);background:var(--mint);}
+.help-chip.is-on{border-color:var(--teal);background:var(--teal);color:#fff;}
+.help-ans{margin:0;padding:13px 14px;border:1px solid var(--mint-2);border-radius:14px;background:linear-gradient(135deg,#F2FAF6 0%,#FBFDFC 70%);
+  font-size:13.4px;line-height:1.72;color:#22352F;}
+.help-act{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;}
+.help-form{display:flex;gap:8px;margin:14px 0 0;}
+.help-form input{flex:1;min-width:0;height:44px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;font-size:13.4px;color:var(--ink);}
+.help-form input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,91,82,.1);}
+.help-form button{flex:none;height:44px;padding:0 16px;border:1px solid var(--teal);border-radius:12px;background:var(--teal);color:#fff;font-family:inherit;font-size:13px;font-weight:780;cursor:pointer;}
+.help-form button:hover{background:var(--teal-2);border-color:var(--teal-2);}
+.help-note{margin:9px 0 0;font-size:11.6px;line-height:1.6;color:var(--muted-2);}
+.help-foot{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line-2);}
+.help-foot .pl-btn{height:40px;font-size:12.6px;}
+@media (max-width:560px){
+  .help-chip{font-size:11.6px;min-height:32px;padding:5px 10px;}
+  .help-ans{font-size:12.6px;line-height:1.66;padding:12px;}
+  .help-form{margin-top:12px;}
+}
+/* 매장 실제 사진 타일 — 갤러리·카드 */
+.pl-photo{margin:0;padding:0;border:0;background:#F1F6F4;overflow:hidden;display:block;}
+.pl-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+.pl-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 9px 7px;font-size:10.6px;font-weight:740;color:#fff;
+  background:linear-gradient(180deg,rgba(6,26,24,0),rgba(6,26,24,.68));text-align:left;}
+
+/* 접히는 「자세히 보기」 — 장황한 소개 문단은 접어 두고 입력·버튼·카드만 남긴다 (2026-12-14) */
+.sec-more{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:#FBFDFC;}
+.sec-more > summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;cursor:pointer;list-style:none;
+  font-size:12.6px;font-weight:770;color:var(--teal-ink);}
+.sec-more > summary::-webkit-details-marker{display:none;}
+.sec-more > summary::after{content:"▾";margin-left:auto;font-size:11px;color:var(--muted-2);transition:transform .15s;}
+.sec-more[open] > summary::after{transform:rotate(180deg);}
+.sec-more[open] > summary{border-bottom:1px solid var(--line-2);}
+.sec-more-in{padding:12px 14px 14px;}
+.sec-more-in .sec-flow{margin-top:0;}
+.ow-more{margin-top:10px;background:#fff;}
+.ow-more .ow-why-d{margin-top:0;}

@@ -793,11 +793,25 @@
     ],
   };
 
+  /* 홍보물 예시는 음식점 고정이 아니라 지금 고른 매장 기준으로 (2026-12-14) */
+  const OW_SEOUL_NAMES = ['서울식당', 'Seoul Restaurant', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'];
+  function owSwapName(arr) {
+    if (!Array.isArray(arr)) return arr;
+    const ps = posterStore();
+    const nm = T(ps.name);
+    if (!plStore || plStore === 'seoul') return arr;
+    return arr.map(function (line) {
+      let out = String(line == null ? '' : line);
+      OW_SEOUL_NAMES.forEach(function (n) { out = out.split(n).join(nm); });
+      return out;
+    });
+  }
+
   function initialChat() {
     const s = store();
     return [
       { role: 'me', arr: s.intents.poster.user },
-      { role: 'ai', arr: s.intents.poster.ai, card: { arr: s.intents.poster.card, metaArr: s.intents.poster.meta, img: s.posterImg, preview: 'poster' } },
+      { role: 'ai', arr: owSwapName(s.intents.poster.ai), card: { arr: s.intents.poster.card, metaArr: s.intents.poster.meta, img: posterStore().img, preview: 'poster' } },
       { role: 'ai', arr: SECOND_LINE[storeId] }
     ];
   }
@@ -1396,6 +1410,36 @@
   }
 
   /* ---------------- demo: preview ---------------- */
+  /* 홍보물 미리보기가 음식점(서울식당) 예시로만 고정돼 있었다(2026-12-14 제보).
+     사장님이 지금 고른 매장이 다른 실증 매장이면 그 매장의 이름·사진·메뉴·영업시간으로 홍보물을 만든다. */
+  function posterStore() {
+    const base = store();
+    const d = (plStore && plStore !== 'seoul') ? PLACE_DATA[plStore] : null;
+    if (!d) return { name: base.name, img: base.posterImg, a: base.poster.a, b: base.poster.b };
+    const m0 = d.menu && d.menu[0];
+    const m1 = d.menu && d.menu[1];
+    const hours = (d.hours ? d.hours.open + '–' + d.hours.close : '');
+    const foot = (hours ? hours + ' · ' : '') + T(d.area) + L5(' · 가격·영업시간은 매장 확인', ' · prices and hours confirmed by the store', ' · giá và giờ mở do quán xác nhận', ' · 価格・営業時間は店舗確認', ' · 價格與營業時間以店家確認' );
+    const subA = m0 ? T(m0.n) + ' ' + moneyText(m0) : T(d.tag);
+    const subB = m1 ? T(m1.n) + ' ' + moneyText(m1) : T(d.kind);
+    return {
+      name: d.name,
+      img: (d.photos && d.photos[0] ? d.photos[0].src : base.posterImg),
+      a: {
+        k: ['이번 주말,', 'THIS WEEKEND,', 'CUỐI TUẦN NÀY,', '今週末、', '這週末，'],
+        t: [T(d.name) + '에서', T(d.name), 'Tại ' + T(d.name), T(d.name) + 'で', '在 ' + T(d.name)],
+        sub: [subA, subA, subA, subA, subA],
+        foot: [foot, foot, foot, foot, foot]
+      },
+      b: {
+        k: ['지금 예약하면,', 'BOOK AHEAD,', 'ĐẶT TRƯỚC,', 'ご予約は、', '現在預約，'],
+        t: d.name,
+        sub: [subB, subB, subB, subB, subB],
+        foot: [foot, foot, foot, foot, foot]
+      }
+    };
+  }
+
   function renderPreview() {
     const body = $('#pvBody');
     if (!body) return;
@@ -1407,7 +1451,10 @@
     }
 
     if (previewState.type === 'poster') {
-      const v = previewState.variant ? s.poster.b : s.poster.a;
+      const ps = posterStore();
+      const v = previewState.variant ? ps.b : ps.a;
+      const nm = T(ps.name);
+      const meta = L5(nm + ' 기준 예시 · 실제 매장 사진으로 교체됩니다', 'Sample for ' + nm + ' · replaced with your own photo', 'Mẫu cho ' + nm + ' · sẽ thay bằng ảnh quán', nm + ' 基準の例 · 実際の店舗写真に差し替わります', nm + ' 範例 · 會換成店家實際照片');
       body.innerHTML = `
         <div class="pv-doc">
           <div class="poster${previewState.variant ? ' dark' : ''}" id="posterEl">
@@ -1417,11 +1464,11 @@
               <div class="poster-rule"></div>
               <p class="poster-sub">${T(v.sub)}</p>
             </div>
-            <img src="${s.posterImg}" alt="${T(s.name)} poster preview" width="1200" height="960">
+            <img src="${ps.img}" alt="${T(ps.name)} poster preview" width="1200" height="960">
             <div class="poster-foot">${T(v.foot)}</div>
           </div>
         </div>
-        <p class="pv-meta">${L5('예시 이미지 · 실제 매장 사진으로 교체됩니다', 'Sample image · replaced with your own photo', 'Hình mẫu · sẽ thay bằng ảnh quán', '例の画像 · 実際の店舗写真に差し替わります', '範例圖片 · 會換成店家實際照片')}</p>
+        <p class="pv-meta">${meta}</p>
         <div class="pv-acts">
           <button type="button" class="btn btn-ghost" id="pvEdit">${L5('수정 요청', 'Request changes', 'Yêu cầu sửa', '修正を依頼', '要求修改')}</button>
           <button type="button" class="btn btn-primary" id="pvDl">${L5('다운로드', 'Download', 'Tải xuống', 'ダウンロード', '下載')}</button>
@@ -1612,8 +1659,8 @@
   }
 
   function downloadPoster() {
-    const s = store();
-    const v = previewState.variant ? s.poster.b : s.poster.a;
+    const s = posterStore();
+    const v = previewState.variant ? s.b : s.a;
     const W = 1080, H = 1350;
     const c = document.createElement('canvas');
     c.width = W; c.height = H;
@@ -1664,7 +1711,7 @@
         if (!blob) return toast(L5('이미지를 만들지 못했습니다.', 'Could not build the image.', 'Không tạo được ảnh.', '画像を作成できませんでした。', '無法產生圖片。'));
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `${storeId}-poster-${lang}.png`;
+        a.download = `${(plStore || storeId)}-poster-${lang}.png`;
         document.body.appendChild(a);
         a.click();
         setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
@@ -1672,7 +1719,7 @@
       }, 'image/png');
     };
     img.onerror = () => toast(L5('이미지를 불러오지 못했습니다.', 'Could not load the image.', 'Không tải được ảnh.', '画像を読み込めませんでした。', '無法載入圖片。'));
-    img.src = s.posterImg;
+    img.src = s.img;
   }
 
   function wrapText(ctx, text, x, y, maxW, lh) {
@@ -2176,6 +2223,9 @@
         ['5개국어 AI', '5-language AI', 'AI 5 ngôn ngữ', '5言語AI', '5 語言 AI'],
         ['1·2층', 'two floors', '2 tầng', '1・2階', '1、2 樓']
       ],
+      photos: [
+        { src: 'assets/seoul-table.jpg', alt: ['서울식당 2층 루프탑', 'Seoul Restaurant rooftop (2F)', 'Sân thượng Nhà hàng Seoul (tầng 2)', 'ソウル食堂 2階屋上テラス', '首爾食堂 2 樓露台'] }
+      ],
       gallery: [
         ['외관', 'Storefront', 'Mặt tiền', '外観', '外觀'],
         ['1층 실내 홀', 'Indoor hall 1F', 'Sảnh tầng 1', '1階店内ホール', '1 樓室內座位'],
@@ -2241,6 +2291,11 @@
         ['아로마 60분', 'aroma 60 min', 'aroma 60 phút', 'アロマ60分', '香氛 60 分'],
         ['핫스톤 90분', 'hot stone 90 min', 'đá nóng 90 phút', 'ホットストーン90分', '熱石 90 分'],
         ['카카오 예약', 'KakaoTalk booking', 'đặt qua KakaoTalk', 'カカオ予約', 'KakaoTalk 預約']
+      ],
+      /* 사장님이 보내 준 실제 매장 사진(2026-12-14) — 카드 스트립과 매장 상세 갤러리에 그대로 쓴다. */
+      photos: [
+        { src: 'assets/yenspa-1.jpg', thumb: 'assets/yenspa-1-thumb.jpg', alt: ['접수 카운터 · Yên Spa 로고', 'Reception counter · Yên Spa sign', 'Quầy lễ tân · bảng hiệu Yên Spa', '受付カウンター · Yên Spa ロゴ', '接待櫃台 · Yên Spa 招牌'] },
+        { src: 'assets/yenspa-2.jpg', thumb: 'assets/yenspa-2-thumb.jpg', alt: ['매장 입구 · 정원', 'Entrance and garden', 'Lối vào và khu vườn', '入口・庭', '入口與庭院'] }
       ],
       gallery: [
         ['외관', 'Storefront', 'Mặt tiền', '外観', '外觀'],
@@ -2480,10 +2535,17 @@
 
   function plGallery(d) {
     const items = (d && d.gallery) ? d.gallery : [];
-    return '<div class="pl-gallery">' + items.map(function (t) {
+    const photos = (d && d.photos) ? d.photos : [];
+    /* 사장님이 보낸 실제 사진이 있으면 그 사진을 먼저 보여 주고, 남은 자리는 예전처럼 빈 칸으로 둔다. */
+    const rest = items.slice(photos.length);
+    return '<div class="pl-gallery">' + photos.map(function (p) {
+      return '<figure class="pl-ph pl-photo"><img src="' + p.src + '" alt="' + esc(T(p.alt)) + '" loading="lazy" width="960" height="1280"><figcaption>' + esc(T(p.alt)) + '</figcaption></figure>';
+    }).join('') + rest.map(function (t) {
       return '<div class="pl-ph">' + PL_ICON.cam + '<b>' + T(t) + '</b><em>' + L5('사진 준비 중', 'photo coming', 'đang chuẩn bị ảnh', '写真準備中', '照片準備中') + '</em></div>';
     }).join('') + '</div>' +
-      '<p class="pl-galnote">' + L5('사장님이 실제 매장 사진을 등록하면 이 자리에 표시됩니다. 지금은 예시 이미지 대신 빈 자리로 둡니다.', 'Real photos appear here once the owner adds them. Until then these stay empty rather than using sample images.', 'Ảnh thật sẽ hiện ở đây khi chủ quán tải lên. Hiện tại để trống thay vì dùng ảnh mẫu.', 'オーナーが実際の写真を登録するとここに表示されます。現在はサンプル画像を使わず空欄にしています。', '老闆上傳實際照片後會顯示在這裡。目前先留白，不使用範例圖片。') + '</p>';
+      (photos.length
+        ? '<p class="pl-galnote">' + L5('사장님이 보내 주신 실제 매장 사진입니다.', 'Real photos sent by the owner.', 'Ảnh thật do chủ quán gửi.', 'オーナーから届いた実際の店内写真です。', '老闆提供的實際店面照片。') + '</p>'
+        : '<p class="pl-galnote">' + L5('사장님이 실제 매장 사진을 등록하면 이 자리에 표시됩니다. 지금은 예시 이미지 대신 빈 자리로 둡니다.', 'Real photos appear here once the owner adds them. Until then these stay empty rather than using sample images.', 'Ảnh thật sẽ hiện ở đây khi chủ quán tải lên. Hiện tại để trống thay vì dùng ảnh mẫu.', 'オーナーが実際の写真を登録するとここに表示されます。現在はサンプル画像を使わず空欄にしています。', '老闆上傳實際照片後會顯示在這裡。目前先留白，不使用範例圖片。') + '</p>');
   }
 
   function plTabs() {
@@ -3292,7 +3354,10 @@
       : L5('메뉴는 매장 확인 후 등록', 'Menu added once the store confirms', 'Thực đơn sẽ cập nhật sau khi quán xác nhận', 'メニューは店舗確認後に登録', '菜單待店家確認後登録');
     const st = plStateFor(key);
     const ext = b.external || null;
-    const photoMap = { seoul: [['assets/seoul-table.jpg', '서울식당 2층 루프탑']] };
+    const photoMap = {
+      seoul: [['assets/seoul-table.jpg', '서울식당 2층 루프탑']],
+      yenspa: [['assets/yenspa-1-thumb.jpg', '옌 스파 접수 카운터'], ['assets/yenspa-2-thumb.jpg', '옌 스파 입구']]
+    };
     const photos = photoMap[key] || [];
     const rateLine = (key === 'seoul')
       ? L5('KAMF 리뷰 91건 · 별점 없음', 'KAMF reviews 91 · no star score', 'Đánh giá KAMF 91 · chưa có điểm sao', 'KAMF口コミ91件 · 星評価なし', 'KAMF 評論 91 · 無星等')
@@ -3739,15 +3804,18 @@
     ];
     return '<section class="sec-panel" id="secPanel-enterprise" role="tabpanel" aria-labelledby="secTab-enterprise" data-sector-only="enterprise"' + secHid('enterprise') + '>' +
       '<div class="sec-ph">' +
-        '<p class="sec-k">' + L5('🏢 기업용 KAMF · ENTERPRISE', '🏢 KAMF for companies · ENTERPRISE', '🏢 KAMF cho doanh nghiệp · ENTERPRISE', '🏢 企業向けKAMF · ENTERPRISE', '🏢 企業版 KAMF · ENTERPRISE') + '</p>' +
         '<h2 class="sec-h2">' + L5('기업의 AI 매니저가 견적·계약·고객센터까지 내부 에이전트로 일을 넘깁니다', 'The company AI manager hands quotes, contracts and customer service to in-house agents', 'Trợ lý AI doanh nghiệp chuyển báo giá, hợp đồng, CS cho agent nội bộ', '企業のAIマネージャーが、見積・契約・カスタマーサービスまで社内エージェントへ渡します', '企業 AI 經理把報價、合約、客服交給內部代理') + '</h2>' +
-        '<p class="sec-d">' + L5('CAMP(정문)이 먼저 신원과 위임 범위를 확인하고, 실제 업무는 뒤에 붙은 엔터프라이즈 서비스가 처리합니다. 외부 AI·바이어·고객 AI의 요청도 같은 정문으로 들어옵니다.', 'CAMP — the front door — checks identity and delegation scope first; the enterprise services behind it do the work. Requests from outside AIs, buyers and customer AIs come through the same door.', 'CAMP (cổng chính) kiểm tra danh tính và phạm vi uỷ quyền trước; dịch vụ doanh nghiệp phía sau xử lý công việc. Yêu cầu từ AI bên ngoài, người mua và AI của khách cũng vào cùng cổng này.', 'CAMP（正面玄関）が身元と委任範囲を先に確認し、実務は後ろに付くエンタープライズが処理します。外部AI・バイヤー・顧客AIの依頼も同じ玄関から入ります。', 'CAMP（入口）先確認身分與委派範圍，實際工作由後方的企業服務處理。外部 AI、買家、客戶 AI 的請求也走同一個入口。') + '</p>' +
       '</div>' +
-      dfStrengthsHtml() +
       dfEntSampleHtml() +
-      '<ol class="sec-flow">' + flow.map(function (f, i) {
-        return '<li><span class="sec-flow-n">' + (i + 1) + '</span><b>' + f[0] + '</b><span>' + f[1] + '</span></li>';
-      }).join('') + '</ol>' +
+      '<details class="sec-more">' +
+        '<summary>' + L5('KAMF가 하는 일 · 정문 처리 순서 보기', 'What KAMF does · the front-door steps', 'KAMF làm gì · các bước tại cổng', 'KAMFの役割・玄関での流れを見る', 'KAMF 做什麼 · 入口處理流程') + '</summary>' +
+        '<div class="sec-more-in">' +
+          dfStrengthsHtml() +
+          '<ol class="sec-flow">' + flow.map(function (f, i) {
+            return '<li><span class="sec-flow-n">' + (i + 1) + '</span><b>' + f[0] + '</b><span>' + f[1] + '</span></li>';
+          }).join('') + '</ol>' +
+        '</div>' +
+      '</details>' +
       '<div class="sec-tech">' +
         '<div class="sec-tech-h"><b>' + L5('정문이 실제로 주고받는 것', 'What the front door actually exchanges', 'Cổng chính thực sự trao đổi gì', '玄関が実際にやり取りするもの', '入口實際交換的內容') + '</b>' +
           '<div class="sec-tech-tabs">' +
@@ -4122,13 +4190,16 @@
     const badge = '<span class="sec-badge-warn">' + L5('공개 자료 기반 시범 샘플 · 담당 부서 승인 전 대외 비공개(공식 위탁 아님)', 'Sample built from public data · not for outside use before the department approves (not an official commission)', 'Bản mẫu từ dữ liệu công khai · chưa dùng bên ngoài khi phòng ban chưa duyệt (không phải uỷ thác chính thức)', '公開資料に基づく試作サンプル · 担当課の承認前は対外非公開（公式委託ではありません）', '依公開資料製作的示範樣本 · 承辦課核准前不對外使用（非官方委託）') + '</span>';
     return '<section class="sec-panel" id="secPanel-public" role="tabpanel" aria-labelledby="secTab-public" data-sector-only="public"' + secHid('public') + '>' +
       '<div class="sec-ph">' +
-        '<p class="sec-k">' + L5('🏛️ 지자체·공공 KAMF · PUBLIC', '🏛️ KAMF for government · PUBLIC', '🏛️ KAMF cho chính quyền · PUBLIC', '🏛️ 自治体・公共向けKAMF · PUBLIC', '🏛️ 地方政府 · 公共版 KAMF · PUBLIC') + '</p>' +
         '<h2 class="sec-h2">' + L5('시민의 AI가 정문으로 들어오면, 담당 부서 창구로 연결됩니다', 'When a citizen AI comes in through the front door, it reaches the right department counter', 'Khi AI của người dân vào cổng chính, hệ thống nối tới quầy của phòng ban phụ trách', '市民のAIが正面玄関に入ると、担当課の窓口へつながります', '市民 AI 從入口進來後，會接到承辦課窗口') + '</h2>' +
-        '<p class="sec-d">' + L5('민원·지방세·상하수도는 부서마다 창구와 규칙이 다릅니다. 정문이 신원과 위임을 한 번만 확인하고, 시민의 AI를 그 부서 창구로 데려다줍니다. 지자체는 부서별 창구와 공개 범위를 자기 규칙대로 열어 둡니다.', 'Civil service, local tax and water each have their own counter and rules. The front door checks identity and delegation once and walks the citizen AI to that counter. Every municipality opens its counters and disclosure scope under its own rules.', 'Hành chính, thuế địa phương và cấp thoát nước mỗi nơi có quầy và quy định riêng. Cổng chính xác minh danh tính và uỷ quyền một lần rồi dẫn AI của người dân tới đúng quầy. Mỗi địa phương mở quầy và phạm vi công bố theo quy định của mình.', '住民窓口・地方税・上下水道は、課ごとに窓口も規程も違います。玄関が身元と委任を一度だけ確認し、市民のAIをその課の窓口へ連れて行きます。自治体は課ごとの窓口と公開範囲を自らの規程で開いておきます。', '民政、地方稅、上下水道各有窗口與規則。入口只確認一次身分與委派，再把市民 AI 帶到該課窗口。各地方政府依自己的規定開放窗口與公開範圍。') + '</p>' +
       '</div>' +
-      '<ol class="sec-flow">' + flow.map(function (f, i) {
-        return '<li><span class="sec-flow-n">' + (i + 1) + '</span><b>' + f[0] + '</b><span>' + f[1] + '</span></li>';
-      }).join('') + '</ol>' +
+      '<details class="sec-more">' +
+        '<summary>' + L5('정문 처리 순서 보기', 'The front-door steps', 'Các bước tại cổng', '玄関での流れを見る', '入口處理流程') + '</summary>' +
+        '<div class="sec-more-in">' +
+          '<ol class="sec-flow">' + flow.map(function (f, i) {
+            return '<li><span class="sec-flow-n">' + (i + 1) + '</span><b>' + f[0] + '</b><span>' + f[1] + '</span></li>';
+          }).join('') + '</ol>' +
+        '</div>' +
+      '</details>' +
       '<div class="sec-sample">' +
         '<div class="sec-sample-h">' +
           '<div class="sec-sample-ht">' +
@@ -4263,17 +4334,11 @@
       ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')]
     ];
     host.innerHTML = '' +
-      '<section class="pl-hero df-hero df-hero-lite df-hero-slim sec-hero" id="secGate">' +
-        '<div class="pl-hero-in">' +
-          '<p class="sec-gate-k">' + L5('KAMF 정문 · 하나의 관문, 세 개의 문', 'KAMF front door · one gate, three doors', 'Cổng chính KAMF · một cổng, ba lối', 'KAMF 正面玄関 · ひとつの玄関、三つの扉', 'KAMF 入口 · 一個門，三道門') + '</p>' +
+      /* 첫 화면 — 설명 문단 없이 콤팩트 3단 탭만. 이용 안내는 ☰ 메뉴의 「이용 안내 · AI 상담」으로 옮겼다. */
+      '<section class="sec-gate" id="secGate">' +
+        '<div class="sec-gate-in">' +
+          '<h1 class="sec-h1-sr" id="secH1">' + (dfSectorMeta()[dfSector] || dfSectorMeta().local).h1 + '</h1>' +
           '<div class="sec-tabs" role="tablist" aria-label="' + L5('정문 선택', 'Choose a front door', 'Chọn cổng chính', '玄関を選ぶ', '選擇入口') + '">' + dfSectorTabsHtml() + '</div>' +
-          '<h1 class="pl-h1 pl-h1-slim" id="secH1">' + (dfSectorMeta()[dfSector] || dfSectorMeta().local).h1 + '</h1>' +
-          '<p class="sec-lead" id="secLead">' + (dfSectorMeta()[dfSector] || dfSectorMeta().local).lead + '</p>' +
-          '<div class="df-ai-banner" role="note" data-sector-only="local"' + secHid('local') + '>' +
-            '<p class="df-ai-banner-k">' + PL_ICON.ai + L5('광고 없음 · 내 AI 비서가 가게 AI와 직접 소통하는 매장 디렉토리', 'No ads · a store directory where your AI assistant talks to the store AI directly', 'Không quảng cáo · danh bạ nơi trợ lý AI của bạn nói trực tiếp với AI của quán', '広告なし・自分のAI秘書が店舗AIと直接やり取りする店舗ディレクトリ', '無廣告 · 您的 AI 助理與店家 AI 直接對話的店家目錄') + '</p>' +
-            '<p class="df-ai-banner-d">' + L5('내 비서(피클·ChatGPT 등)에게 말만 하세요. AI끼리 메뉴·영업시간·예약을 바로 확인합니다.', 'Just tell your assistant (Pickle, ChatGPT and so on). The assistants check the menu, hours and booking between themselves.', 'Chỉ cần nói với trợ lý của bạn (Pickle, ChatGPT…). Các trợ lý tự kiểm tra thực đơn, giờ mở và đặt chỗ.', '自分のAI秘書（Pickle・ChatGPTなど）に言うだけ。AI同士がメニュー・営業時間・予約をすぐ確認します。', '只要告訴您的助理（Pickle、ChatGPT 等），AI 之間就會直接確認菜單、營業時間與訂位。') + '</p>' +
-            '<button type="button" class="df-ai-banner-btn" data-aidiff>' + L5('AI 비서에게 말하는 방법 보기', 'See how to ask your assistant', 'Xem cách nói với trợ lý', 'AI秘書への伝え方を見る', '查看如何對您的助理說') + ' →</button>' +
-          '</div>' +
         '</div>' +
       '</section>' +
 
@@ -4310,9 +4375,11 @@
           '<div class="df-ainote" id="dfAiNote" hidden></div>' +
         '</div>' +
 
+        /* 지역(시·도 → 시·군·구) 선택은 지도 카드 밖 검색 바로 아래로 올렸다 — 검색·조건·지역이 한 줄로 이어진다. */
+        '<div class="df-region-bar" id="dfRegionBar"><div class="ik-tools" id="ikTools"></div></div>' +
+
         '<div class="df-split">' +
           '<div class="df-map-wrap" id="dfMapWrap">' +
-            '<div class="df-map-tools"><div class="ik-tools" id="ikTools"></div></div>' +
             '<div class="df-map-bar">' +
               '<div class="df-livestats" id="dfLiveStats" role="status" aria-live="polite" title="' + L5('api.aidodo.kr/v1/kamf/stats 에서 60초마다 읽습니다. 실제로 접수된 사장님 동의와 AI 응대만 세고, 0이면 0으로 표시합니다.', 'Read from api.aidodo.kr/v1/kamf/stats every 60 seconds. Only real owner consents and AI replies are counted; 0 stays 0.', 'Đọc từ api.aidodo.kr/v1/kamf/stats mỗi 60 giây. Chỉ đếm đồng ý của chủ quán và lượt AI trả lời thật; 0 thì hiển thị 0.', 'api.aidodo.kr/v1/kamf/stats を60秒ごとに読みます。実際に受け付けたオーナー同意とAI応答だけを数え、0は0と表示します。', '每 60 秒讀取 api.aidodo.kr/v1/kamf/stats。只計真實收到的老闆同意與 AI 回覆，0 就顯示 0。') + '">' +
                 '<span class="df-ls-live" aria-hidden="true"></span>' +
@@ -6109,8 +6176,12 @@
           ? '<p class="ow-note">' + L5('상권·평점·리뷰 수치는 서울식당(전북 익산) 기준 예시입니다. 옌 스파 화면은 매장명·주소만 이 매장으로 바뀌고, 상권 데이터는 지역 연동 후 채워집니다.', 'The market and review figures are the Seoul Restaurant (Iksan) example. For Yen Spa only the store name and address switch; its market data is filled once the region is linked.', 'Số liệu khu vực và đánh giá là ví dụ của Nhà hàng Seoul (Iksan). Với Yen Spa chỉ đổi tên và địa chỉ; dữ liệu khu vực sẽ có sau khi liên kết vùng.', '商圏・評価・口コミの数値はソウル食堂（益山）の例です。イエン・スパは店名と住所だけが切り替わり、商圏データは地域連携後に埋まります。', '商圈、評分、評論數為首爾食堂（益山）的範例。Yen Spa 僅切換店名與地址，商圈資料待地區串接後補齊。') + '</p>'
           : '') +
         '<h2 class="ow-why-h">' + L5('AI로 검색되지 않으면, 없는 가게와 같습니다', 'If AI cannot find you, it is the same as not being there', 'Nếu AI không tìm thấy, cũng như quán không tồn tại', 'AIで検索されなければ、ない店と同じです', 'AI 搜尋不到，就等於沒有這家店') + '</h2>' +
+        '<details class="sec-more ow-more">' +
+          '<summary>' + L5('왜 필요한지 자세히', 'Why this matters', 'Vì sao cần', 'なぜ必要か', '為何需要') + '</summary>' +
+          '<div class="sec-more-in">' +
         '<p class="ow-why-d">' + L5('옆집은 이미 AI로 검색되고 있습니다. AI 밖에 있으면 손님 선택지에서 빠집니다. 상호·주소 확인과 동의만 하시면 연결은 저희가 챙깁니다.', 'The shop next door is already found by AI. A shop outside AI drops out of a guest’s choices. Confirm your name and address and consent — we handle the connections.', 'Quán bên cạnh đã được AI tìm thấy. Quán nằm ngoài AI sẽ rời khỏi lựa chọn của khách. Chỉ cần xác nhận tên, địa chỉ và đồng ý — phần kết nối để chúng tôi lo.', '隣の店はすでにAIで検索されています。AIの外にあると、お客様の選択肢から外れます。店名・住所の確認と同意だけで、接続はこちらで整えます。', '隔壁店家早已被 AI 搜尋到。站在 AI 之外，就會從客人的選擇中消失。只要確認店名、地址並同意，連結由我們處理。') + '</p>' +
         '<p class="ow-why-n">' + L5('AI 검색에 등록될 수 있게 정보를 구조화해 두는 것입니다. 노출 순위와 결과는 각 AI가 정하며, KAMF는 순위를 보장하지 않습니다.', 'This makes your information structured so that AI search can pick it up. Ranking and results are decided by each AI; KAMF does not guarantee placement.', 'Đây là việc cấu trúc thông tin để AI có thể tìm thấy. Thứ hạng và kết quả do từng AI quyết định; KAMF không bảo đảm thứ hạng.', 'AI検索が拾えるように情報を構造化しておくものです。表示順位や結果は各AIが決めるもので、KAMFは順位を保証しません。', '這是把資訊結構化，讓 AI 搜尋能夠收錄。曝光順序與結果由各 AI 決定，KAMF 不保證排名。') + '</p>' +
+        '</div></details>' +
         '<div class="ow-acts">' +
           '<button type="button" class="btn btn-ghost btn-sm" data-oback>← ' + L5('첫 화면(매장 지도)', 'Home (store map)', 'Trang đầu (bản đồ quán)', '最初の画面（店舗マップ）', '首頁（店家地圖）') + '</button>' +
           '<button type="button" class="btn btn-primary btn-sm" data-ow="guest">' + L5('고객용 페이지 보기', 'Open the guest page', 'Xem trang khách', 'お客様ページを見る', '查看顧客頁面') + '</button>' +
@@ -6386,6 +6457,142 @@
     renderAiTalk(key);
     openModal('aiTalkModal');
   }
+
+  /* ══════════════════════════════════════════════════════════
+     이용 안내 · AI 상담 (2026-12-14)
+     첫 화면에 두었던 설명(정문 3단·광고 없음·AI 비서 연결법)을 이 패널로 옮겼다.
+     궁금한 점은 여기서 바로 답하고, 패널 밖의 질문은 기존 AI 상담(cs.aidodo.kr 위젯)으로 넘긴다.
+     답은 이 사이트에서 확인된 사실만 쓴다 — 광고 없음·등록비 0원·순위 미보장.
+     ══════════════════════════════════════════════════════════ */
+  const HELP_FAQ = [
+    {
+      id: 'use',
+      chip: ['KAMF 사용법', 'How KAMF works', 'Cách dùng KAMF', 'KAMFの使い方', 'KAMF 使用方法'],
+      kw: ['사용', '쓰', '찾', '검색', '메뉴', 'how', 'use', 'search', 'find', 'cách', 'tìm', '使い', '探', '使用', '搜'],
+      a: [
+        '검색창에 매장명·지역·업종을 넣거나 “지금 영업 중인 고기집”처럼 문장으로 물어보세요. 지도 핀을 누르면 메뉴·영업시간·예약·AI 매장 매니저가 바로 열립니다.',
+        'Type a store name, area or category — or ask in a sentence such as “a BBQ place open now”. Tap a map pin to open the menu, opening hours, booking and the store AI manager.',
+        'Nhập tên quán, khu vực, ngành — hoặc hỏi cả câu như “quán thịt nướng đang mở”. Nhấn ghim trên bản đồ để mở thực đơn, giờ mở, đặt chỗ và trợ lý AI của quán.',
+        '店名・地域・業種を入れるか、「今営業中の焼肉店」のように文章で聞いてください。地図のピンを押すと、メニュー・営業時間・予約・店舗AIマネージャーが開きます。',
+        '在搜尋框輸入店名、地區、業別，或用「現在營業中的烤肉店」這樣的句子詢問。點地圖圖釘即可開啟菜單、營業時間、訂位與店家 AI 經理。'
+      ]
+    },
+    {
+      id: 'ai',
+      chip: ['AI 비서 연결', 'Connect my AI assistant', 'Kết nối trợ lý AI', 'AI秘書の接続', '連接 AI 助理'],
+      kw: ['ai', '비서', '피클', 'chatgpt', '제미나이', 'gemini', 'gpt', '연결', 'assistant', 'pickle', 'trợ lý', '秘書', '助理', '연동'],
+      a: [
+        '내 AI 비서(피클·ChatGPT 등)에게 “KAMF에서 ○○ 매장 예약해 줘”라고 말만 하세요. 가게 AI가 메뉴·영업시간·예약을 직접 확인해 답합니다. 지금 화면 아래 [내 AI 비서와 대화]로 예시를 볼 수 있습니다.',
+        'Just tell your assistant (Pickle, ChatGPT and so on) “book me a table at ○○ on KAMF”. The store AI checks the menu, hours and booking itself. Press [Talk with my AI assistant] on this screen to see an example.',
+        'Chỉ cần nói với trợ lý (Pickle, ChatGPT…) “đặt bàn ○○ trên KAMF”. AI của quán tự kiểm tra thực đơn, giờ mở và đặt chỗ. Nhấn [Trò chuyện với trợ lý AI] để xem ví dụ.',
+        '自分のAI秘書（Pickle・ChatGPTなど）に「KAMFで○○を予約して」と言うだけ。店舗AIがメニュー・営業時間・予約を直接確認して答えます。画面の［自分のAI秘書と話す］で例を見られます。',
+        '只要告訴您的助理（Pickle、ChatGPT 等）「在 KAMF 幫我訂○○」，店家 AI 會自行確認菜單、營業時間與訂位。按［與我的 AI 助理對話］可看範例。'
+      ],
+      act: 'aitalk'
+    },
+    {
+      id: 'owner',
+      chip: ['사장님 무료 등록', 'Free owner sign-up', 'Đăng ký chủ quán miễn phí', 'オーナー無料登録', '老闆免費登錄'],
+      kw: ['사장', '등록', '무료', '가입', '오너', 'owner', 'register', 'free', 'sign', 'chủ quán', 'đăng ký', 'miễn phí', 'オーナー', '登録', '無料', '老闆', '登錄', '免費'],
+      a: [
+        '등록비 0원입니다. 사장님 로그인 → 상호·주소 확인 → 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 챙깁니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
+        'There is no sign-up fee. Owner sign-in, confirm the shop name and address, then consent — we handle the Google, Naver and AI-assistant connections. Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Miễn phí đăng ký. Đăng nhập chủ quán → xác nhận tên, địa chỉ → đồng ý; phần kết nối Google, Naver và trợ lý AI chúng tôi lo. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        '登録料は0円です。オーナーログイン→店名・住所の確認→同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。表示順位は各AIが決め、KAMFは保証しません。',
+        '登錄費 0 元。老闆登入 → 確認店名、地址 → 同意，Google、Naver 與 AI 助理的連結由我們處理。曝光順序由各 AI 決定，KAMF 不保證。'
+      ],
+      act: 'login'
+    },
+    {
+      id: 'ads',
+      chip: ['광고·비용', 'Ads and cost', 'Quảng cáo · chi phí', '広告・費用', '廣告與費用'],
+      kw: ['광고', '비용', '가격', '돈', '유료', 'ad', 'ads', 'cost', 'price', 'quảng cáo', 'chi phí', 'giá', '広告', '費用', '料金', '廣告', '費用'],
+      a: [
+        '손님은 무료로 씁니다. KAMF는 광고비를 받고 순위를 올려 주는 곳이 아니라, 가게 정보를 AI가 읽고 확인할 수 있는 형태로 갖추는 일을 합니다. 광고비 없이도 읽히는 구조입니다.',
+        'It is free for guests. KAMF does not sell ranking — it makes the shop’s information readable and checkable by AI. The point is to be read without paying for ads.',
+        'Khách dùng miễn phí. KAMF không bán thứ hạng — KAMF làm cho thông tin quán đọc được và kiểm chứng được bởi AI, không cần trả tiền quảng cáo.',
+        'お客様は無料です。KAMFは広告費で順位を上げる場所ではなく、店舗情報をAIが読める形に整える仕事をします。広告費なしでも読まれる構造です。',
+        '客人免費使用。KAMF 不是收廣告費提高排名的地方，而是把店家資訊整理成 AI 能讀取、能核對的形式，不用廣告費也讀得到。'
+      ]
+    },
+    {
+      id: 'map',
+      chip: ['지도·지역', 'Map and area', 'Bản đồ · khu vực', '地図・地域', '地圖與地區'],
+      kw: ['지도', '지역', '위치', '내 주변', 'map', 'area', 'location', 'near', 'bản đồ', 'khu vực', '地図', '地域', '地圖', '地區'],
+      a: [
+        '시·도 → 시·군·구로 전국 256곳과 해외 95개 도시를 옮겨 다닐 수 있습니다. [내 주변]을 누르면 지금 계신 곳에서 가장 가까운 지역으로 지도가 이동합니다.',
+        'Use province → district to move across 256 Korean districts and 95 cities abroad. Press [Near me] and the map moves to the closest area to where you are.',
+        'Dùng tỉnh → quận/huyện để đi khắp 256 quận/huyện Hàn Quốc và 95 thành phố nước ngoài. Nhấn [Quanh đây] để bản đồ chuyển tới khu vực gần bạn nhất.',
+        '市・道→市区郡で韓国256か所と海外95都市を移動できます。［近く］を押すと、今いる場所に一番近い地域へ地図が移ります。',
+        '用市·道 → 市郡區可切換韓國 256 處與海外 95 城市。按［附近］地圖會移到離您最近的地區。'
+      ]
+    }
+  ];
+
+  let helpTopic = 'use';
+
+  function helpTopicById(id) {
+    return HELP_FAQ.filter(function (f) { return f.id === id; })[0] || HELP_FAQ[0];
+  }
+
+  /* 자유 입력 — 위 항목의 낱말과 맞으면 그 답을, 아니면 AI 상담원에게 넘긴다. */
+  function helpMatch(text) {
+    const q = String(text || '').toLowerCase();
+    if (!q.trim()) return null;
+    let best = null;
+    HELP_FAQ.forEach(function (f) {
+      const hit = f.kw.some(function (k) { return q.indexOf(k) >= 0; });
+      if (hit && !best) best = f;
+    });
+    return best;
+  }
+
+  function openCsChat(question) {
+    const q = question || '';
+    try {
+      if (window.AIDODOCS && typeof window.AIDODOCS.open === 'function') {
+        window.AIDODOCS.open();
+        if (q && typeof window.AIDODOCS.ask === 'function') setTimeout(function () { window.AIDODOCS.ask(q); }, 260);
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function renderHelp() {
+    const lead = document.querySelector('#helpLead');
+    const body = document.querySelector('#helpBody');
+    if (!body) return;
+    if (lead) lead.textContent = L5('사용법·AI 비서 연결·무료 등록을 바로 답합니다', 'How to use it, connecting your AI assistant, free owner sign-up', 'Cách dùng, kết nối trợ lý AI, đăng ký miễn phí', '使い方・AI秘書の接続・無料登録をすぐ案内します', '使用方式、AI 助理連接、免費登錄，立即回答');
+    const cur = helpTopicById(helpTopic);
+    body.innerHTML = '' +
+      '<div class="help-q" role="group" aria-label="' + L5('자주 묻는 질문', 'Common questions', 'Câu hỏi thường gặp', 'よくある質問', '常見問題') + '">' +
+        HELP_FAQ.map(function (f) {
+          return '<button type="button" class="help-chip' + (f.id === cur.id ? ' is-on' : '') + '" data-help-q="' + f.id + '">' + esc(T(f.chip)) + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="help-ans" id="helpAns">' + esc(T(cur.a)) + '</div>' +
+      '<div class="help-act">' +
+        (cur.act === 'aitalk' ? '<button type="button" class="pl-btn p" data-aitalk="' + esc(plStore) + '">' + L5('내 AI 비서와 대화', 'Talk with my AI assistant', 'Trò chuyện với trợ lý AI', '自分のAI秘書と話す', '與我的 AI 助理對話') + ' →</button>' : '') +
+        (cur.act === 'login' ? '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 설명서 보기 · 무료 등록', 'Owner guide · free sign-up', 'Hướng dẫn chủ quán · đăng ký miễn phí', 'オーナー説明書・無料登録', '老闆說明 · 免費登錄') + ' →</button>' : '') +
+      '</div>' +
+      '<form class="help-form" data-help-form>' +
+        '<input type="text" id="helpInput" placeholder="' + L5('궁금한 점을 적어 주세요', 'Type your question', 'Nhập câu hỏi', 'ご質問をどうぞ', '請輸入問題') + '" aria-label="' + L5('궁금한 점', 'Your question', 'Câu hỏi', 'ご質問', '問題') + '">' +
+        '<button type="submit">' + L5('묻기', 'Ask', 'Hỏi', '聞く', '詢問') + '</button>' +
+      '</form>' +
+      '<p class="help-note" id="helpNote">' + L5('여기 없는 질문은 AI 상담원이 바로 받습니다.', 'Anything not covered here goes straight to the AI support agent.', 'Câu hỏi khác sẽ do tư vấn AI trả lời ngay.', 'ここにない質問はAI相談員がすぐ受けます。', '這裡沒有的問題會直接由 AI 諮詢員接手。') + '</p>' +
+      '<div class="help-foot">' +
+        '<button type="button" class="pl-btn p" data-csopen>' + PL_ICON.ai + L5('AI 상담원에게 묻기', 'Ask the AI support agent', 'Hỏi tư vấn AI', 'AI相談員に聞く', '詢問 AI 諮詢員') + '</button>' +
+        '<a class="pl-btn" href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener">' + L5('상담 기록·전체 화면', 'Full support screen', 'Màn hình tư vấn đầy đủ', '相談の全画面', '諮詢全螢幕') + ' ↗</a>' +
+      '</div>';
+  }
+
+  function openHelp(topic) {
+    helpTopic = topic || helpTopic || 'use';
+    renderHelp();
+    openModal('helpModal');
+  }
+
 
   /* 기업·해외 바이어 — Android WebView(Capacitor)에서 target="_blank" 가 먹통이 되므로
      같은 창 이동을 기본으로 하고, 데스크톱에서만 새 탭을 시도한다. */
@@ -6793,6 +7000,7 @@
       html += dwRow('🏛️', L5('지자체·공공', 'Government and public', 'Chính quyền và công', '自治体・公共', '地方政府與公共'), L5('민원·지방세·상하수도', 'Civil service, local tax, utilities', 'Hành chính, thuế, cấp thoát nước', '住民窓口・地方税・上下水道', '民政、地方稅、上下水道'), 'data-sector-go="public"');
       html += '<p class="dw-kicker">' + L5('매장', 'Stores', 'Cửa hàng', '店舗', '店家') + '</p>';
       html += dwRow('📍', L5('매장 찾기', 'Find stores', 'Tìm quán', 'お店を探す', '找店家'), L5('전국·글로벌 지도', 'Nationwide and global map', 'Bản đồ toàn quốc và toàn cầu', '全国・グローバル地図', '全國 · 全球地圖'), 'data-pdirback');
+      html += dwRow('💬', L5('이용 안내 · AI 상담', 'How to use it · AI support', 'Hướng dẫn · tư vấn AI', 'ご利用案内・AI相談', '使用說明 · AI 諮詢'), L5('사용법 · AI 비서 연결 · 사장님 무료 등록', 'How it works · assistant connection · free owner sign-up', 'Cách dùng · kết nối trợ lý AI · đăng ký miễn phí', '使い方・AI秘書接続・オーナー無料登録', '使用方式 · AI 助理連接 · 老闆免費登錄'), 'data-help="use"');
       html += '<p class="dw-kicker">' + L5('실증 1호 매장', 'Pilot stores', 'Quán thí điểm', '実証1号店', '實證店家') + '</p>';
       stores.forEach(function (k) {
         const b = PLACE_DATA[k];
@@ -7199,6 +7407,29 @@
 
   /* ---------------- 배선 ---------------- */
   function wirePlace() {
+    /* 이용 안내 패널의 자유 질문 — 아는 항목이면 그 자리에서 답하고, 모르면 AI 상담원에게 바로 넘긴다. */
+    document.addEventListener('submit', function (e) {
+      const f = e.target && e.target.closest ? e.target.closest('[data-help-form]') : null;
+      if (!f) return;
+      e.preventDefault();
+      const inp = document.querySelector('#helpInput');
+      const q = inp ? inp.value.trim() : '';
+      const hit = helpMatch(q);
+      const note = document.querySelector('#helpNote');
+      if (hit) {
+        helpTopic = hit.id;
+        renderHelp();
+        const inp2 = document.querySelector('#helpInput');
+        if (inp2) inp2.value = '';
+        return;
+      }
+      if (note) note.textContent = L5('적어 주신 질문은 AI 상담원에게 그대로 전달합니다.', 'Your question goes straight to the AI support agent.', 'Câu hỏi của bạn được chuyển thẳng cho tư vấn AI.', 'ご質問はそのままAI相談員へお渡しします。', '您的問題會直接交給 AI 諮詢員。');
+      if (openCsChat(q)) {
+        closeModal('helpModal');
+      } else {
+        toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 ydlee@krsys.net 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or ydlee@krsys.net.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc ydlee@krsys.net.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または ydlee@krsys.net へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 ydlee@krsys.net。'));
+      }
+    });
     /* 업종 선택기(#ikCat)를 바꾸면 빠른 조건 칩과 같은 상태로 맞춘다 — 다음 검색에도 유지된다.
        검색어에 남은 업종 낱말(카페·맛집)은 검색칸에서 덜어내 선택기 하나만 조건으로 남긴다. */
     document.addEventListener('kamf:ikcat', function (e) {
@@ -7603,6 +7834,29 @@
         return;
       }
       if (t.closest('[data-arclose]')) { closeModal('aiReadModal'); return; }
+      if (t.closest('[data-hclose]')) { closeModal('helpModal'); return; }
+      if (t.closest('[data-help]')) {
+        e.preventDefault();
+        closePlaceDrawer();
+        openHelp(t.closest('[data-help]').getAttribute('data-help') || 'use');
+        return;
+      }
+      const helpQ = t.closest('[data-help-q]');
+      if (helpQ) {
+        e.preventDefault();
+        helpTopic = helpQ.getAttribute('data-help-q');
+        renderHelp();
+        return;
+      }
+      if (t.closest('[data-csopen]')) {
+        e.preventDefault();
+        const inp = document.querySelector('#helpInput');
+        const q = inp && inp.value ? inp.value.trim() : '';
+        if (!openCsChat(q)) toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 ydlee@krsys.net 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or ydlee@krsys.net.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc ydlee@krsys.net.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または ydlee@krsys.net へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 ydlee@krsys.net。'));
+        return;
+      }
+      const helpForm = t.closest('[data-help-form]');
+      if (helpForm && !t.closest('button')) { e.preventDefault(); return; }
       if (t.closest('[data-lclose]')) { closeModal('loginModal'); return; }
       if (t.closest('[data-qclose]')) { closeModal('qrModal'); return; }
       if (t.closest('[data-atclose]')) { closeModal('aiTalkModal'); return; }
@@ -7775,6 +8029,10 @@
     else {
       try { wantMode = sessionStorage.getItem('kamf.mode') === 'owner' ? 'owner' : 'guest'; } catch (e) {}
     }
+
+    /* #store-yenspa 같은 매장 딥링크는 사장님 로그인 상태여도 손님 매장 상세로 연다.
+       (2026-12-14 제보: 로그인 상태에서 ?region=NT&lang=vi#store-yenspa 를 열면 사장님 홍보물 예시가 떴다.) */
+    if (route.view === 'store') wantMode = 'guest';
 
     if (wantMode === 'owner') {
       /* 비로그인 ?mode=owner 우회 차단 — 세션 확인 후 사장님이면 열고, 아니면 설명서+로그인. */

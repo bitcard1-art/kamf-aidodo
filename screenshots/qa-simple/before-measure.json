@@ -1,0 +1,60 @@
+{
+ "390": {
+  "hdr": 65,
+  "tabs": 118,
+  "tabsH": 67,
+  "search": 482,
+  "searchH": 54,
+  "chips": 545,
+  "chipsH": 46,
+  "tools": 662,
+  "toolsH": 32,
+  "stats": 708,
+  "map": 806,
+  "results": 1121,
+  "firstCard": null,
+  "grid": 1121,
+  "docW": 390,
+  "clientW": 390,
+  "scrollH": 10165,
+  "vh": 844,
+  "offenders": [],
+  "errors": [
+   "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:46847' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header ",
+   "Failed to load resource: net::ERR_FAILED",
+   "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:46847' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on",
+   "Failed to load resource: net::ERR_FAILED",
+   "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:46847' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ },
+ "1440": {
+  "hdr": 61,
+  "tabs": 114,
+  "tabsH": 54,
+  "search": 402,
+  "searchH": 60,
+  "chips": 471,
+  "chipsH": 34,
+  "tools": 578,
+  "toolsH": 154,
+  "stats": 749,
+  "map": 860,
+  "results": 569,
+  "firstCard": null,
+  "grid": 569,
+  "docW": 1440,
+  "clientW": 1440,
+  "scrollH": 8266,
+  "vh": 900,
+  "offenders": [],
+  "errors": [
+   "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:46847' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header ",
+   "Failed to load resource: net::ERR_FAILED",
+   "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:46847' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on",
+   "Failed to load resource: net::ERR_FAILED",
+   "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:46847' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on",
+   "Failed to load resource: net::ERR_FAILED"
+  ]
+ }
+}

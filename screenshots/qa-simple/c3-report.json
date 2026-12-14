@@ -1,0 +1,164 @@
+{
+ "first.no_explainer": {
+  "ok": true,
+  "detail": {
+   "gateK": false,
+   "banner": false,
+   "lead": false,
+   "h1Visible": false,
+   "tabs": 72,
+   "search": 130,
+   "chips": 193,
+   "tools": 303,
+   "grid": 697,
+   "map": 462,
+   "card": 767,
+   "vh": 844,
+   "overflow": 0
+  }
+ },
+ "first.search_top": {
+  "ok": true,
+  "detail": 130
+ },
+ "first.store_in_view": {
+  "ok": true,
+  "detail": 767
+ },
+ "first.overflow0": {
+  "ok": true,
+  "detail": 0
+ },
+ "deep.guest_store": {
+  "ok": true,
+  "detail": true
+ },
+ "deep.yenspa_title": {
+  "ok": true,
+  "detail": "Yen Spa Nha Trang"
+ },
+ "deep.yenspa_photos": {
+  "ok": true,
+  "detail": [
+   "assets/yenspa-1.jpg",
+   "assets/yenspa-2.jpg"
+  ]
+ },
+ "deep.no_owner_poster": {
+  "ok": true,
+  "detail": false
+ },
+ "deep.overflow0": {
+  "ok": true,
+  "detail": 0
+ },
+ "card.yenspa_photos": {
+  "ok": true,
+  "detail": {
+   "found": true,
+   "strip": [
+    "assets/yenspa-1-thumb.jpg",
+    "assets/yenspa-2-thumb.jpg"
+   ]
+  }
+ },
+ "drawer.help_item": {
+  "ok": true,
+  "detail": null
+ },
+ "help.opens": {
+  "ok": true,
+  "detail": {
+   "open": true,
+   "chips": 5,
+   "ans": "검색창에 매장명·지역·업종을 넣거나 “지금 영업 중인 고기집”처럼 문장으로 물어보세요. 지도 핀을 누르면 메뉴·영업시간·예약·AI 매장 매니저가 바로 열립니다.",
+   "w": 390
+  }
+ },
+ "help.answer_ai": {
+  "ok": true,
+  "detail": "내 AI 비서(피클·ChatGPT 등)에게 “KAMF에서 ○○ 매장 예약해 줘”라고 말만 하세요. 가게 AI가 메뉴·영업시간·예약을 직접 확인해"
+ },
+ "help.free_q_owner": {
+  "ok": true,
+  "detail": "등록비 0원입니다. 사장님 로그인 → 상호·주소 확인 → 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 챙깁니다. 노출 순위는 각 AI가 "
+ },
+ "help.no_overflow": {
+  "ok": true,
+  "detail": null
+ },
+ "help.closed": {
+  "ok": true,
+  "detail": null
+ },
+ "sector.enterprise": {
+  "ok": true,
+  "detail": {
+   "shown": true,
+   "h2": "기업의 AI 매니저가 견적·계약·고객센터까지 내부 에이전트로 일을 넘깁니다",
+   "lead": false,
+   "k": false,
+   "details": 1,
+   "sample": true
+  }
+ },
+ "sector.public": {
+  "ok": true,
+  "detail": {
+   "shown": true,
+   "h2": "시민의 AI가 정문으로 들어오면, 담당 부서 창구로 연결됩니다",
+   "lead": false,
+   "depts": 3
+  }
+ },
+ "sector.back_local": {
+  "ok": true,
+  "detail": null
+ },
+ "aitalk.opens": {
+  "ok": true,
+  "detail": "옌 스파 Nha Trang\n이용·미용 · 마사지 · 스파 · 나트랑 Lộc Thọ\n1\n내 비서(피클·ChatGPT·Gemini 등)에게 아래 문"
+ },
+ "_errors_390": [
+  "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' ",
+  "Failed to load resource: net::ERR_FAILED",
+  "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' ",
+  "Failed to load resource: net::ERR_FAILED",
+  "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-A",
+  "Failed to load resource: net::ERR_FAILED",
+  "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-A",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "owner.opens_with_stub": {
+  "ok": true,
+  "detail": {
+   "mode": true,
+   "ownerHidden": false,
+   "hasAsk": false
+  }
+ },
+ "_errors_owner": [
+  "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-A",
+  "Failed to load resource: net::ERR_FAILED",
+  "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' ",
+  "Failed to load resource: net::ERR_FAILED"
+ ],
+ "pc.first_screen": {
+  "ok": true,
+  "detail": {
+   "search": 137,
+   "map": 533,
+   "card": 483,
+   "overflow": 0,
+   "vh": 900
+  }
+ },
+ "_errors_1440": [
+  "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' ",
+  "Failed to load resource: net::ERR_FAILED",
+  "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' ",
+  "Failed to load resource: net::ERR_FAILED",
+  "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:42119' has been blocked by CORS policy: No 'Access-Control-A",
+  "Failed to load resource: net::ERR_FAILED"
+ ]
+}
