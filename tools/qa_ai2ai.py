@@ -75,11 +75,18 @@ def open_visit(pg, mobile):
     pg.wait_for_timeout(700)
 
 
+TAGS = [t for t in (os.environ.get('QA_TAGS') or 'm390,d1440').split(',') if t]
+LANGS = [l for l in (os.environ.get('QA_LANGS') or 'ko,en,vi,ja,zh').split(',') if l]
+DO_MANUAL = (os.environ.get('QA_MANUAL') or '1') == '1'
+OUT_JSON = os.environ.get('QA_OUT') or os.path.join(ROOT, 'tools', 'ai2ai_qa.json')
+DIMS = {'m390': (390, 844), 'd1440': (1440, 900)}
+
 with sync_playwright() as p:
     b = p.chromium.launch()
     rep = {}
-    for w, h, tag in [(390, 844, 'm390'), (1440, 900, 'd1440')]:
-        for lang in ['ko', 'en', 'vi', 'ja', 'zh']:
+    for tag in TAGS:
+        w, h = DIMS[tag]
+        for lang in LANGS:
             key = f'{tag}-{lang}'
             ctx = b.new_context(viewport={'width': w, 'height': h}, locale='ko-KR')
             ctx.add_init_script(STUB)
@@ -140,27 +147,28 @@ with sync_playwright() as p:
             ctx.close()
 
     # 수동 보조 선택 동작 확인 (ko, 1440)
-    ctx = b.new_context(viewport={'width': 1440, 'height': 900}, locale='ko-KR')
-    ctx.add_init_script(STUB)
-    ctx.route('https://cloud.aidodo.kr/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=''))
-    ctx.route('https://api.aidodo.kr/**', lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
-    pg = ctx.new_page(); errs = []
-    pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:300]))
-    pg.goto(f'{BASE}/?mode=owner&lang=ko', wait_until='load'); pg.wait_for_timeout(2600)
-    pg.click('[data-ow="ai"]', timeout=8000); pg.wait_for_timeout(900)
-    open_visit(pg, False)
-    pg.click('.vmanual summary', timeout=5000); pg.wait_for_timeout(300)
-    for g,v in [('inflow','friend'),('service','ok'),('snack','ok')]:
-        pg.click(f'.vchip[data-vg="{g}"][data-vv="{v}"]', timeout=5000); pg.wait_for_timeout(200)
-    pg.click('#vMake', timeout=5000); pg.wait_for_timeout(1200)
-    rep['manual'] = {'state': pg.evaluate(STATE_JS), 'errs': errs}
-    pg.screenshot(path=os.path.join(OUT, 'manual-d1440.png'), full_page=True)
-    print('manual:', [x[:30] for x in rep['manual']['state']['traceRows']], 'errs:', errs[:2])
-    ctx.close()
+    if DO_MANUAL:
+      ctx = b.new_context(viewport={'width': 1440, 'height': 900}, locale='ko-KR')
+      ctx.add_init_script(STUB)
+      ctx.route('https://cloud.aidodo.kr/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=''))
+      ctx.route('https://api.aidodo.kr/**', lambda r: r.fulfill(status=200, content_type='application/json', body='{}'))
+      pg = ctx.new_page(); errs = []
+      pg.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)[:300]))
+      pg.goto(f'{BASE}/?mode=owner&lang=ko', wait_until='load'); pg.wait_for_timeout(2600)
+      pg.click('[data-ow="ai"]', timeout=8000); pg.wait_for_timeout(900)
+      open_visit(pg, False)
+      pg.click('.vmanual summary', timeout=5000); pg.wait_for_timeout(300)
+      for g,v in [('inflow','friend'),('service','ok'),('snack','ok')]:
+          pg.click(f'.vchip[data-vg="{g}"][data-vv="{v}"]', timeout=5000); pg.wait_for_timeout(200)
+      pg.click('#vMake', timeout=5000); pg.wait_for_timeout(1200)
+      rep['manual'] = {'state': pg.evaluate(STATE_JS), 'errs': errs}
+      pg.screenshot(path=os.path.join(OUT, 'manual-d1440.png'), full_page=True)
+      print('manual:', [x[:30] for x in rep['manual']['state']['traceRows']], 'errs:', errs[:2])
+      ctx.close()
     b.close()
 
-with open(os.path.join(ROOT, 'tools', 'ai2ai_qa.json'), 'w', encoding='utf-8') as f:
+with open(OUT_JSON, 'w', encoding='utf-8') as f:
     json.dump(rep, f, ensure_ascii=False, indent=1)
 if srv:
     srv.shutdown()
-print('saved tools/ai2ai_qa.json')
+print('saved', OUT_JSON)
