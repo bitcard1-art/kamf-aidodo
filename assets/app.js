@@ -593,6 +593,7 @@
     if (document.getElementById('dfDbStats')) dfRenderIntlDb();
     if (mode === 'owner') {
       renderOwnerBanner();
+      renderOwnerDrawer();
       if (activeView === 'owner') renderOwnerHome();
       if (activeView === 'edit') renderOwnerEdit();
       if (activeView === 'reviews') renderOwnerReviews();
@@ -2173,7 +2174,9 @@
             '<span>' + L5('KAMF Place · 실증 1호 매장', 'KAMF Place · Pilot store #1', 'KAMF Place · Quán thí điểm số 1', 'KAMF Place · 実証1号店', 'KAMF Place · 實證 1 號店') + '</span>' +
             '<span class="pl-dot" aria-hidden="true"></span>' +
             '<span>' + T(d.kind) + ' · ' + T(d.area) + '</span>' +
-            '<button type="button" class="pl-badge-ai" data-aropen>' + PL_ICON.ai + L5('사람 + AI 비서 공용', 'For people + AI assistants', 'Cho người và trợ lý AI', '人とAI秘書の共用', '人與 AI 助理共用') + '</button>' +
+            '<button type="button" class="pl-badge-ai" data-aitalk="' + esc(plKey()) + '" title="' + esc(AI_TALK_TIP()) + '">' + PL_ICON.ai + L5('내 AI 비서와 대화', 'Talk with my AI assistant', 'Trò chuyện với trợ lý AI', '自分のAI秘書と話す', '與我的 AI 助理對話') + '</button>' +
+            '<span class="pl-badge-ready" title="' + esc(AI_TALK_TIP()) + '">' + L5('AI 비서 노출 완비', 'AI-assistant ready', 'Sẵn sàng cho trợ lý AI', 'AI秘書対応済み', 'AI 助理可讀') + '</span>' +
+            '<button type="button" class="pl-badge-ai ghost" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</button>' +
           '</p>' +
           '<h1 class="pl-h1">' + T(d.name) + '</h1>' +
           '<p class="pl-tag">' + T(d.tag) + '</p>' +
@@ -3205,6 +3208,11 @@
       '<section class="pl-hero df-hero df-hero-lite df-hero-slim">' +
         '<div class="pl-hero-in">' +
           '<h1 class="pl-h1 pl-h1-slim">' + L5('동네 매장 찾기', 'Find local shops', 'Tìm quán quanh đây', '近所の店を探す', '找附近店家') + '</h1>' +
+          '<div class="df-ai-banner" role="note">' +
+            '<p class="df-ai-banner-k">' + PL_ICON.ai + L5('광고 없음 · 내 AI 비서가 가게 AI와 직접 소통하는 매장 디렉토리', 'No ads · a store directory where your AI assistant talks to the store AI directly', 'Không quảng cáo · danh bạ nơi trợ lý AI của bạn nói trực tiếp với AI của quán', '広告なし・自分のAI秘書が店舗AIと直接やり取りする店舗ディレクトリ', '無廣告 · 您的 AI 助理與店家 AI 直接對話的店家目錄') + '</p>' +
+            '<p class="df-ai-banner-d">' + L5('내 비서(피클·ChatGPT 등)에게 말만 하세요. AI끼리 메뉴·영업시간·예약을 바로 확인합니다.', 'Just tell your assistant (Pickle, ChatGPT and so on). The assistants check the menu, hours and booking between themselves.', 'Chỉ cần nói với trợ lý của bạn (Pickle, ChatGPT…). Các trợ lý tự kiểm tra thực đơn, giờ mở và đặt chỗ.', '自分のAI秘書（Pickle・ChatGPTなど）に言うだけ。AI同士がメニュー・営業時間・予約をすぐ確認します。', '只要告訴您的助理（Pickle、ChatGPT 等），AI 之間就會直接確認菜單、營業時間與訂位。') + '</p>' +
+            '<button type="button" class="df-ai-banner-btn" data-aidiff>' + L5('AI 비서에게 말하는 방법 보기', 'See how to ask your assistant', 'Xem cách nói với trợ lý', 'AI秘書への伝え方を見る', '查看如何對您的助理說') + ' →</button>' +
+          '</div>' +
         '</div>' +
       '</section>' +
 
@@ -3304,7 +3312,7 @@
           '<h2>' + L5('기업·해외 바이어를 찾으시나요?', 'Looking for companies or overseas buyers?', 'Bạn tìm doanh nghiệp hoặc người mua nước ngoài?', '企業・海外バイヤーをお探しですか？', '在找企業或海外買家嗎？') + '</h2>' +
           '<p>' + L5('이 화면은 소상공인·매장 탐색입니다. 국내 기업·해외 바이어 DB는 AIDODO 사람 디렉터리에서 봅니다 — 국내 기업 108,358곳 · 해외 바이어 32,379곳(190개국) · 해외 진출 법인 31,693건, 2026-12-12 기준 실제 DB 조회 수치입니다.', 'This screen is for small businesses and stores. Company and overseas-buyer data lives in the AIDODO people directory — 108,358 Korean companies, 32,379 overseas buyers in 190 countries and 31,693 overseas entities, queried live on 12 Dec 2026.', 'Màn hình này dành cho hộ kinh doanh và cửa hàng. Dữ liệu doanh nghiệp và người mua nước ngoài ở danh bạ AIDODO — 108.358 doanh nghiệp Hàn Quốc, 32.379 người mua ở 190 quốc gia, 31.693 pháp nhân nước ngoài, truy vấn ngày 12/12/2026.', 'この画面は小規模事業者・店舗の探索です。企業・海外バイヤーのDBはAIDODOの人物ディレクトリにあります — 韓国企業108,358社・海外バイヤー32,379社（190か国）・海外進出法人31,693件、2026年12月12日時点の実DB照会値です。', '此畫面為小微商家與店家探索。企業與海外買家資料在 AIDODO 人物目錄 — 韓國企業 108,358 家、海外買家 32,379 家（190 國）、海外法人 31,693 件，為 2026-12-12 實際資料庫查詢值。') + '</p>' +
         '</div>' +
-        '<a class="pl-btn p" href="https://aidodo.kr/directory/" target="_blank" rel="noopener">' + L5('aidodo.kr/directory 열기', 'Open aidodo.kr/directory', 'Mở aidodo.kr/directory', 'aidodo.kr/directory を開く', '開啟 aidodo.kr/directory') + ' ↗</a>' +
+        '<button type="button" class="pl-btn p" data-b2b>' + L5('b2b.aidodo.kr 열기', 'Open b2b.aidodo.kr', 'Mở b2b.aidodo.kr', 'b2b.aidodo.kr を開く', '開啟 b2b.aidodo.kr') + ' ↗</button>' +
       '</section>' +
 
       '<section class="df-owner">' +
@@ -3796,6 +3804,31 @@
     return false;
   }
 
+  /* 매장 이름으로 지역까지 넘어간다 — 다른 도시에서 “옌 스파”·“서울식당”을 쳐도 그 매장 지역으로 이동. */
+  let dfStoreJumpTried = '';
+  function dfStoreNameJump(animate) {
+    const q = String(dirQuery || '').toLowerCase().replace(/\s+/g, '');
+    if (q.length < 3) return false;
+    const I = window.KAMF_IKSAN;
+    if (!I || !I.setRegion) return false;
+    const cur = dfCurRegion();
+    for (let i = 0; i < DIR_ORDER.length; i++) {
+      const k = DIR_ORDER[i];
+      const b = PLACE_DATA[k];
+      if (!b || !b.region || b.region === cur) continue;
+      const forms = [String(b.name[0])].concat(b.aliases || []).map(function (x) {
+        return String(x).toLowerCase().replace(/\s+/g, '');
+      });
+      const hit = forms.some(function (f) { return f && (q.indexOf(f) >= 0 || (f.length >= 4 && f.indexOf(q) >= 0 && q.length >= 4)); });
+      if (!hit) continue;
+      if (dfStoreJumpTried === k + '|' + dirQuery) return false;
+      dfStoreJumpTried = k + '|' + dirQuery;
+      Promise.resolve(I.setRegion(b.region)).then(function () { dfRunSearch(animate); }, function () {});
+      return true;
+    }
+    return false;
+  }
+
   function dfRunSearch(animate) {
     /* 삼성 키보드 등 한글 조합 중에는 input 이벤트가 늦거나 값이 비어 있다 —
        ‘AI로 찾기’를 눌렀을 때도 검색칸 값을 직접 읽어 조합 중 입력을 놓치지 않는다. */
@@ -3804,6 +3837,8 @@
       const liveVal = liveInput.value;
       if (liveVal && liveVal !== dirQuery) { dirQuery = liveVal; dfRegionTried = ''; }
     }
+    /* 매장 이름이 다른 도시 매장이면 그 도시로 먼저 이동한다. */
+    if (dfStoreNameJump(animate)) return;
     /* 검색어에 지역명(강남구·해운대구·제주시…)이 있으면 그 지역으로 넘어간 뒤 다시 돈다. */
     if (!dfRegionGuard(animate)) return;
     /* 이전 지역에서 열려 있던 실증 매장 핀·팝업을 먼저 걷어낸다 — 다른 지역 검색에 익산 매장이 섞이지 않게. */
@@ -4348,7 +4383,7 @@
 
   function plRoute() {
     const h = (location.hash || '').toLowerCase();
-    const m = h.match(/^#store-([a-z]+)(?:\/(menu|reserve|info|home))?$/);
+    const m = h.match(/^#store-([a-z0-9]+)(?:\/(menu|reserve|info|home))?$/);
     if (m && PLACE_DATA[m[1]]) return { view: 'store', store: m[1], tab: m[2] || 'home' };
     if (h === '#directory' || h === '#find' || h === '#stores' || h === '#dir' || h === '') return { view: 'dir' };
     if (['#menu', '#reserve', '#book', '#booking', '#info', '#place-info', '#home', '#place'].indexOf(h) >= 0) {
@@ -4991,7 +5026,7 @@
       '</div>' +
       '<div class="ow-grid">' +
 
-        '<article class="ow-card ow-market">' +
+        '<article class="ow-card ow-market" id="owMarket">' +
           '<h3>' + PL_ICON.chart + L5('내 주변 상권 · 옆집 분석', 'My market and the shop next door', 'Khu vực quanh quán và quán bên cạnh', '周辺商圏と隣の店', '我的周邊商圈與隔壁店家') + '</h3>' +
           '<p class="ow-sub">' + L5('반경 500m·1km 실제 상가 데이터로 같은 업종과 옆집을 셉니다. 익산시 공공데이터(2026-09-30)를 지금 다시 계산한 값입니다.', 'Same-category shops and the shops next door, counted from the real shop dataset within 500 m and 1 km — recalculated now from the Iksan public dataset (30 Sep 2026).', 'Đếm quán cùng ngành và quán bên cạnh từ dữ liệu thật trong 500 m và 1 km — tính lại ngay từ dữ liệu công khai Iksan (30/09/2026).', '半径500m・1kmの実際の商街データで同業種と隣の店を数えます。益山市の公共データ（2026-09-30）を今すぐ再計算した値です。', '以半徑 500 公尺、1 公里的實際商街資料計算同業別與隔壁店家，為益山市公共資料（2026-09-30）即時重算值。') + '</p>' +
           (ik
@@ -5025,6 +5060,33 @@
           '</div>' +
           '<p class="ow-note ow-sbiz">' + L5('옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다. 공공기관 사이트 특성상 해외 접속이나 점검 중에는 열리지 않을 수 있습니다.', 'A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency). As a public-agency site, it may not open from abroad or during maintenance.', 'Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365. Là trang của cơ quan công, có thể không mở được từ nước ngoài hoặc khi bảo trì.', '隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。公共機関のサイトのため、海外からの接続やメンテナンス中は開けないことがあります。', '隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。公共機構網站，海外連線或維護期間可能無法開啟。') + '</p>' +
         '</article>'
+
+        '<article class="ow-card" id="owPromo">' +
+          '<h3>' + PL_ICON.cam + L5('인스타그램 · 홍보물 제작', 'Instagram and promo material', 'Instagram và ấn phẩm quảng bá', 'Instagram・販促物づくり', 'Instagram · 宣傳物製作') + '</h3>' +
+          '<p class="ow-sub">' + L5('매장 정보와 메뉴로 SNS 게시물·포스터 문안 초안을 만듭니다. 올리기 전에 사장님이 확인합니다.', 'Drafts SNS posts and poster copy from your store details and menu. You check it before posting.', 'Tạo bản nháp bài SNS và poster từ thông tin quán và thực đơn. Bạn kiểm tra trước khi đăng.', '店舗情報とメニューからSNS投稿・ポスター文案の下書きを作ります。投稿前にオーナーが確認します。', '以店家資訊與菜單產生 SNS 貼文、海報文案草稿，發布前由老闆確認。') + '</p>' +
+          '<div class="ow-promo" id="owPromoOut"><p class="ow-note">' + L5('아래 버튼을 누르면 지금 매장 정보로 초안을 만듭니다.', 'Press the button below to draft from your current store details.', 'Bấm nút dưới để tạo bản nháp từ thông tin quán hiện tại.', '下のボタンを押すと、今の店舗情報で下書きを作ります。', '按下下方按鈕，即用目前店家資訊產生草稿。') + '</p></div>' +
+          '<div class="pl-actions">' +
+            '<button type="button" class="pl-btn p" data-owpromo>' + PL_ICON.ai + L5('SNS 홍보문구 만들기', 'Draft an SNS post', 'Tạo bài SNS', 'SNS投稿文を作る', '產生 SNS 貼文') + '</button>' +
+            '<button type="button" class="pl-btn" data-owpromo-copy>' + PL_ICON.copy + L5('문구 복사', 'Copy the text', 'Sao chép', '文案をコピー', '複製文案') + '</button>' +
+          '</div>' +
+          '<p class="ow-note">' + L5('초안은 매장 정보로 만든 문장입니다. 게시·광고 집행은 사장님이 직접 하시고, KAMF는 대신 올리지 않습니다.', 'The draft is built from your store details. Posting and advertising are done by you; KAMF never posts on your behalf.', 'Bản nháp được tạo từ thông tin quán. Việc đăng và quảng cáo do bạn làm; KAMF không đăng thay.', '下書きは店舗情報から作った文章です。投稿・広告出稿はオーナーが行い、KAMFが代わりに投稿することはありません。', '草稿是依店家資訊生成的文字。發布與投放廣告由老闆自行進行，KAMF 不會代為發布。') + '</p>' +
+        '</article>' +
+
+        '<article class="ow-card" id="owTax">' +
+          '<h3>' + PL_ICON.doc + L5('세금(부가세) · 매출 정리', 'Tax (VAT) and sales', 'Thuế (VAT) và doanh thu', '税金（消費税）・売上の整理', '稅務（營業稅） · 營收整理') + '</h3>' +
+          '<p class="ow-sub">' + L5('예약·결제가 연동되면 월 매출과 부가세 예상, 공과금을 한곳에서 봅니다. 연동 전에는 숫자를 만들지 않습니다.', 'Once bookings and payments are linked, monthly sales, estimated VAT and utility bills are seen in one place. Before that, no figures are invented.', 'Khi đặt chỗ và thanh toán được nối, doanh thu tháng, VAT ước tính và hoá đơn tiện ích xem tại một nơi. Trước đó không tạo số.', '予約・決済が連携されると、月の売上・消費税の見込み・公共料金を1か所で見ます。連携前は数値を作りません。', '訂位與付款串接後，可在同一處查看月營收、預估營業稅與公用事業費。串接前不編造數字。') + '</p>' +
+          '<dl class="ow-rows">' +
+            '<div><dt>' + L5('월 매출', 'Monthly sales', 'Doanh thu tháng', '月間売上', '月營收') + '</dt><dd>' + L5('예약·결제 연동 전', 'before booking/payment link', 'trước khi nối đặt chỗ/thanh toán', '予約・決済連携前', '訂位、付款串接前') + ' ' + owTag(L5('준비 중', 'pending', 'đang chuẩn bị', '準備中', '準備中'), 'wait') + '</dd></div>' +
+            '<div><dt>' + L5('부가세(예상)', 'VAT (estimated)', 'VAT (ước tính)', '消費税（見込み）', '營業稅（預估）') + '</dt><dd>' + L5('매출 연동 후 자동 계산', 'calculated once sales are linked', 'tính tự động khi nối doanh thu', '売上連携後に自動計算', '營收串接後自動計算') + '</dd></div>' +
+            '<div><dt>' + L5('공과금', 'Utility bills', 'Hoá đơn tiện ích', '公共料金', '公用事業費') + '</dt><dd>' + L5('전기·수도·가스 고지서 연결 예정', 'electricity, water and gas bills to be linked', 'sẽ nối hoá đơn điện, nước, gas', '電気・水道・ガスの連携予定', '預計串接電費、水費、瓦斯帳單') + '</dd></div>' +
+            '<div><dt>' + L5('신고 자료', 'Filing papers', 'Hồ sơ khai thuế', '申告資料', '申報資料') + '</dt><dd>' + L5('홈택스·지방세 포털에서 확인', 'check on Hometax and the local-tax portal', 'xem trên Hometax và cổng thuế địa phương', 'ホームテックス・地方税ポータルで確認', '於 Hometax 與地方稅入口確認') + '</dd></div>' +
+          '</dl>' +
+          '<p class="ow-note">' + L5('세금 숫자는 제휴 세무사의 최종 검증 전 예상치입니다. 신고 전 홈택스·지방세 포털 자료와 대조해 주세요.', 'Tax figures are estimates before partner-accountant review. Before filing, compare them with Hometax and local-tax portal records.', 'Số thuế là ước tính trước khi kế toán đối tác xác nhận. Trước khi khai, hãy đối chiếu với Hometax và cổng thuế địa phương.', '税額は提携会計士の最終確認前の見込み値です。申告前にホームテックス・地方税ポータルの資料と照合してください。', '稅額為合作會計師最終驗證前的預估值。申報前請與 Hometax、地方稅入口資料核對。') + '</p>' +
+          '<div class="pl-actions">' +
+            '<a class="pl-btn" href="https://www.hometax.go.kr/" target="_blank" rel="noopener">' + L5('홈택스 열기', 'Open Hometax', 'Mở Hometax', 'ホームテックスを開く', '開啟 Hometax') + ' ↗</a>' +
+            '<button type="button" class="pl-btn" data-ow="edit">' + L5('매출 항목·영업시간 정리', 'Set sales items and hours', 'Thiết lập mục doanh thu, giờ mở', '売上項目・営業時間を整える', '整理營收項目與營業時間') + '</button>' +
+          '</div>' +
+        '</article>' +
 
         '<article class="ow-card">' +
           '<h3>' + PL_ICON.clock + L5('지금 매장 상태', 'Store status now', 'Trạng thái hiện tại', '現在の店舗状況', '目前店家狀態') + '</h3>' +
@@ -5068,7 +5130,7 @@
           '<div class="pl-actions"><button type="button" class="pl-btn" data-ow="ai">' + L5('예약·일정 열기', 'Open bookings', 'Mở đặt bàn', '予約・日程を開く', '開啟訂位行程') + '</button></div>' +
         '</article>' +
 
-        '<article class="ow-card">' +
+        '<article class="ow-card" id="owAiStudy">' +
           '<h3>' + PL_ICON.chart + L5('AI 학습자료 · 노출 현황', 'AI material · exposure status', 'Tư liệu AI · hiển thị', 'AI教材・表示状況', 'AI 教材 · 曝光狀態') + '</h3>' +
           '<dl class="ow-rows">' +
             '<div><dt>JSON-LD</dt><dd>' + L5('적용 · Restaurant(서울식당)', 'Applied · Restaurant (Seoul Sikdang)', 'Đã áp dụng · Restaurant', '適用 · Restaurant（ソウル食堂）', '已套用 · Restaurant（首爾食堂）') + ' ' + owTag('Schema.org') + '</dd></div>' +
@@ -5080,7 +5142,7 @@
           '<div class="pl-actions"><button type="button" class="pl-btn" data-aropen>' + PL_ICON.doc + L5('AI가 읽는 정보 보기', 'See what AI reads', 'Xem thông tin AI đọc', 'AIが読む情報を見る', '查看 AI 讀取的資訊') + '</button></div>' +
         '</article>' +
 
-        '<article class="ow-card">' +
+        '<article class="ow-card" id="owReviews">' +
           '<h3>' + PL_ICON.chart + L5('평점·리뷰 분석', 'Ratings and review analysis', 'Điểm và phân tích đánh giá', '評価・口コミ分析', '評分 · 評論分析') + '</h3>' +
           '<dl class="ow-rows">' +
             '<div><dt>Google Place</dt><dd>' + L5('등록 확인 · 별점·리뷰 표시 없음', 'listed · no rating or reviews shown', 'đã có · không hiển thị điểm/đánh giá', '掲載確認 · 評価・口コミ表示なし', '已登錄 · 未顯示評分與評論') + ' ' + owTag(L5('AI 연결 완료', 'AI linked', 'AI đã kết nối', 'AI連携済み', 'AI 已連結')) + '</dd></div>' +
@@ -5652,6 +5714,78 @@
     }
   }
 
+  /* 사장님 모드 서랍 — 상권·평점·홍보물·세금·AI 학습자료와 손님 화면 복귀만.
+     (손님용 메뉴는 #placeDrawer 가 따로 갖는다 — 두 모드의 메뉴를 섞지 않는다.) */
+  function renderOwnerDrawer() {
+    const nav = document.querySelector('#owDrawerNav');
+    const title = document.querySelector('#drawerTitle');
+    const sub = document.querySelector('#drawerSub');
+    const d = plData();
+    if (title) title.textContent = L5('사장님 관리 모드', 'Owner console', 'Chế độ chủ quán', 'オーナー管理モード', '老闆管理模式');
+    if (sub) sub.innerHTML = L5('매장명', 'Store', 'Tên quán', '店名', '店名') + ' · <b>' + esc(T(d.name)) + '</b>';
+    if (!nav) return;
+    const rows = [
+      ['📊', L5('내 주변 상권 · 옆집 10곳 분석', 'My market and the ten shops next door', 'Khu vực quanh quán · 10 quán bên cạnh', '周辺商圏・隣の店10店分析', '周邊商圈 · 隔壁 10 家分析'), L5('반경 500m~1km 같은 업종·옆집 비교', 'Same category and neighbours within 500 m–1 km', 'Cùng ngành, quán bên cạnh trong 500 m–1 km', '半径500m〜1kmの同業種・隣店比較', '半徑 500 公尺至 1 公里同業別、隔壁比較'), 'owMarket'],
+      ['⭐', L5('구글 · 네이버 · 카카오 평점/리뷰', 'Google, Naver and Kakao ratings', 'Điểm · đánh giá Google, Naver, Kakao', 'Google・Naver・Kakaoの評価・口コミ', 'Google、Naver、Kakao 評分、評論'), L5('세 곳 통합 · AI 요약', 'All three in one · AI summary', 'Ba nơi một chỗ · AI tóm tắt', '3か所統合・AI要約', '三處整合 · AI 摘要'), 'owReviews'],
+      ['🎨', L5('인스타그램 · 홍보물 제작', 'Instagram and promo material', 'Instagram và ấn phẩm quảng bá', 'Instagram・販促物づくり', 'Instagram · 宣傳物製作'), L5('AI 포스터 · SNS 홍보문구', 'AI poster and SNS copy', 'Poster AI · nội dung SNS', 'AIポスター・SNS文案', 'AI 海報 · SNS 文案'), 'owPromo'],
+      ['💰', L5('세금(부가세) · 매출 정리', 'Tax (VAT) and sales', 'Thuế (VAT) và doanh thu', '税金（消費税）・売上の整理', '稅務（營業稅） · 營收整理'), L5('월 예상 매출 · 부가세 · 공과금', 'Monthly sales, VAT and utility bills', 'Doanh thu tháng, VAT, hoá đơn', '月見込み売上・消費税・公共料金', '月預估營收、營業稅、公用事業費'), 'owTax'],
+      ['🤖', L5('AI 학습자료 & 노출 설정', 'AI material and exposure settings', 'Tư liệu AI và thiết lập hiển thị', 'AI教材・表示設定', 'AI 教材 & 曝光設定'), L5('JSON-LD · llms.txt · robots', 'JSON-LD · llms.txt · robots', 'JSON-LD · llms.txt · robots', 'JSON-LD・llms.txt・robots', 'JSON-LD · llms.txt · robots'), 'owAiStudy']
+    ];
+    nav.innerHTML = rows.map(function (r) {
+      return '<button type="button" class="dw-item" data-owanchor="' + r[4] + '">' +
+        '<span class="dw-emo" aria-hidden="true">' + r[0] + '</span>' +
+        '<span class="dw-txt"><b>' + r[1] + '</b><em>' + r[2] + '</em></span></button>';
+    }).join('') +
+      '<div class="dw-sep" role="separator"></div>' +
+      '<p class="dw-kicker">' + L5('실증 매장 전환', 'Switch pilot store', 'Chuyển quán thí điểm', '実証店の切替', '切換實證店家') + '</p>' +
+      DIR_ORDER.filter(function (k) { return PLACE_DATA[k] && !PLACE_DATA[k].user; }).map(function (k) {
+        const b = PLACE_DATA[k];
+        return '<button type="button" class="dw-item' + (k === plStore ? ' is-on' : '') + '" data-owstore="' + k + '">' +
+          '<span class="dw-emo" aria-hidden="true">' + (b.type === 'spa' ? '🧖' : '🏪') + '</span>' +
+          '<span class="dw-txt"><b>' + esc(T(b.name)) + '</b><em>' + esc(T(b.area)) + '</em></span></button>';
+      }).join('') +
+      '<div class="dw-sep" role="separator"></div>' +
+      '<button type="button" class="dw-item" data-setguest>' +
+        '<span class="dw-emo" aria-hidden="true">↩</span>' +
+        '<span class="dw-txt"><b>' + L5('손님 화면(지도)으로 나가기', 'Back to the guest map', 'Về màn hình khách (bản đồ)', 'お客様画面（地図）に戻る', '回到顧客畫面（地圖）') + '</b></span></button>';
+  }
+
+  /* 사장님 홍보물 초안 — 매장 정보로 만든 문장. 게시는 사장님이 직접 한다. */
+  function owPromoText() {
+    const d = plData();
+    const nm = T(d.name);
+    const menu = (d.menu || []).slice(0, 2).map(function (m) { return T(m.n) + ' ' + moneyText(m); }).join(' · ');
+    return L5(
+      '[' + nm + '] ' + T(d.area) + '\n' +
+      (menu ? menu + '\n' : '') +
+      T(d.hours.open) + '–' + T(d.hours.close) + ' · ' + d.phone + '\n' +
+      'AI 비서에게 물어보면 메뉴·영업시간·예약을 바로 확인합니다. KAMF(kamf.aidodo.kr)에서 보세요.',
+      '[' + nm + '] ' + T(d.area) + '\n' +
+      (menu ? menu + '\n' : '') +
+      T(d.hours.open) + '–' + T(d.hours.close) + ' · ' + d.phone + '\n' +
+      'Ask your AI assistant and it checks the menu, hours and booking right away. See it on KAMF (kamf.aidodo.kr).',
+      '[' + nm + '] ' + T(d.area) + '\n' +
+      (menu ? menu + '\n' : '') +
+      T(d.hours.open) + '–' + T(d.hours.close) + ' · ' + d.phone + '\n' +
+      'Hỏi trợ lý AI để kiểm tra thực đơn, giờ mở và đặt chỗ ngay. Xem trên KAMF (kamf.aidodo.kr).',
+      '[' + nm + '] ' + T(d.area) + '\n' +
+      (menu ? menu + '\n' : '') +
+      T(d.hours.open) + '–' + T(d.hours.close) + ' · ' + d.phone + '\n' +
+      'AI秘書に聞くとメニュー・営業時間・予約をすぐ確認できます。KAMF（kamf.aidodo.kr）でご覧ください。',
+      '[' + nm + '] ' + T(d.area) + '\n' +
+      (menu ? menu + '\n' : '') +
+      T(d.hours.open) + '–' + T(d.hours.close) + ' · ' + d.phone + '\n' +
+      '問您的 AI 助理，就能立即確認菜單、營業時間與訂位。請在 KAMF（kamf.aidodo.kr）查看。');
+  }
+  function owPromoPaint() {
+    const out = document.getElementById('owPromoOut');
+    if (!out) return '';
+    const txt = owPromoText();
+    out.innerHTML = '<pre class="ow-promo-pre" data-owpromo-text="' + esc(txt) + '">' + esc(txt) + '</pre>' +
+      '<p class="ow-note">' + L5('인스타그램·네이버 블로그·문자에 붙여 넣어 쓰세요.', 'Paste it into Instagram, a Naver blog post or a text message.', 'Dán vào Instagram, blog Naver hoặc tin nhắn.', 'Instagram・Naverブログ・メッセージに貼り付けてお使いください。', '可貼到 Instagram、Naver 部落格或訊息使用。') + '</p>';
+    return txt;
+  }
+
   function openPlaceDrawer() {
     const dr = document.querySelector('#placeDrawer');
     const v = document.querySelector('#placeVeil');
@@ -6118,6 +6252,82 @@
         openLogin();
         return;
       }
+      const talkBtn = t.closest('[data-aitalk]');
+      if (talkBtn) {
+        e.preventDefault();
+        closePlaceDrawer();
+        openAiTalk(talkBtn.getAttribute('data-aitalk'));
+        return;
+      }
+      if (t.closest('[data-aidiff]')) {
+        e.preventDefault();
+        closePlaceDrawer();
+        openAiTalk(plStore);
+        return;
+      }
+      if (t.closest('[data-qrreg]')) {
+        e.preventDefault();
+        closePlaceDrawer();
+        openQrRegister();
+        return;
+      }
+      if (t.closest('[data-b2b]')) {
+        e.preventDefault();
+        openB2B();
+        return;
+      }
+      const talkCopy = t.closest('[data-aitalk-copy]');
+      if (talkCopy) {
+        e.preventDefault();
+        copyText(talkCopy.getAttribute('data-aitalk-copy') || '');
+        toast(L5('문장을 복사했습니다. 내 AI 비서에게 붙여넣으세요.', 'Copied. Paste it into your AI assistant.', 'Đã sao chép. Dán vào trợ lý AI của bạn.', '文をコピーしました。AI秘書に貼り付けてください。', '已複製句子，請貼到您的 AI 助理。'));
+        return;
+      }
+      if (t.closest('[data-setguest]')) {
+        e.preventDefault();
+        closeDrawer();
+        setMode('guest');
+        return;
+      }
+      const owStoreBtn = t.closest('[data-owstore]');
+      if (owStoreBtn) {
+        e.preventDefault();
+        plStore = owStoreBtn.getAttribute('data-owstore');
+        closeDrawer();
+        renderOwnerDrawer();
+        renderOwnerBanner();
+        renderOwnerHome();
+        renderOwnerEdit();
+        return;
+      }
+      const owAnchorBtn = t.closest('[data-owanchor]');
+      if (owAnchorBtn) {
+        e.preventDefault();
+        const id = owAnchorBtn.getAttribute('data-owanchor');
+        closeDrawer();
+        if (activeView !== 'owner') switchView('owner');
+        setTimeout(function () {
+          const el = document.getElementById(id);
+          if (el) {
+            try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (err) { el.scrollIntoView(); }
+          }
+        }, 90);
+        return;
+      }
+      if (t.closest('[data-owpromo]')) {
+        e.preventDefault();
+        const txt = owPromoPaint();
+        if (txt) toast(L5('홍보문구 초안을 만들었습니다. 확인하고 복사해 쓰세요.', 'Drafted the SNS copy. Check it and copy it.', 'Đã tạo bản nháp. Kiểm tra và sao chép.', 'SNS文案の下書きを作りました。確認してコピーしてください。', '已產生 SNS 文案草稿，請確認並複製。'));
+        return;
+      }
+      if (t.closest('[data-owpromo-copy]')) {
+        e.preventDefault();
+        const pre = document.querySelector('[data-owpromo-text]');
+        const txt = pre ? pre.getAttribute('data-owpromo-text') : owPromoText();
+        copyText(txt);
+        toast(L5('홍보문구를 복사했습니다.', 'Copied the promo text.', 'Đã sao chép nội dung.', '販促文案をコピーしました。', '已複製宣傳文案。'));
+        return;
+      }
       const tabBtn = t.closest('[data-ptab],[data-pltab]');
       if (tabBtn) {
         e.preventDefault();
@@ -6210,6 +6420,8 @@
       }
       if (t.closest('[data-arclose]')) { closeModal('aiReadModal'); return; }
       if (t.closest('[data-lclose]')) { closeModal('loginModal'); return; }
+      if (t.closest('[data-qclose]')) { closeModal('qrModal'); return; }
+      if (t.closest('[data-atclose]')) { closeModal('aiTalkModal'); return; }
       if (t.closest('[data-sclose]')) { closeModal('shareModal'); return; }
       const rvDemoBtn = t.closest('[data-rvdemo]');
       if (rvDemoBtn) {
@@ -6362,6 +6574,8 @@
     chatState = initialChat();
     previewState = { type: 'poster', variant: 0 };
     resetPlChats();
+    /* 손님이 QR·링크로 등록한 매장 복원 — 지도 핀·검색·카드에 바로 나오게 한다. */
+    umLoad();
     const route = plRoute();
     plView = route.view;
     if (route.view === 'store') { plStore = route.store; plTab = route.tab; }

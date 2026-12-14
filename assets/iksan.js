@@ -63,7 +63,7 @@
   if (!EXT.NT) {
     EXT.NT = {
       code: 'NT', group: 'EXTVN',
-      file: 'data/nhatrang-merchants.json', count: 1003,
+      file: 'data/nhatrang-merchants.json', count: 1004,
       name: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       short: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       sign: ['나트랑 (Nha Trang)', 'Nha Trang', 'Nha Trang', 'ニャチャン (Nha Trang)', '芽莊 (Nha Trang)'],
@@ -91,7 +91,9 @@
   /* KAMF에 실제로 연동된 매장(실증 1호). 공공데이터 행과 이름·도로명주소로 대조해 표시한다.
      지역 코드별로만 인정한다 — 다른 지역에서는 이 카드가 검색·목록·AI 요약에 나오지 않는다. */
   var LINKED = {
-    '52140': [{ name: '서울식당', road: '동서로33길 76' }]
+    '52140': [{ name: '서울식당', road: '동서로33길 76' }],
+    /* 실증 2호 — 옌 스파 Nha Trang (나트랑 NT). 검색 목록에서도 “AI 연동”으로 표시된다. */
+    'NT': [{ name: '옌 스파 Nha Trang', road: 'Hùng Vương' }]
   };
 
   var CAT_COLOR = {
