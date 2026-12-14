@@ -1416,12 +1416,12 @@
     const base = store();
     const d = (plStore && plStore !== 'seoul') ? PLACE_DATA[plStore] : null;
     if (!d) return { name: base.name, img: base.posterImg, a: base.poster.a, b: base.poster.b };
-    const m0 = d.menu && d.menu[0];
-    const m1 = d.menu && d.menu[1];
+    const m0 = menuTopList(d)[0];
+    const m1 = menuTopList(d)[1];
     const hours = (d.hours ? d.hours.open + '–' + d.hours.close : '');
     const foot = (hours ? hours + ' · ' : '') + T(d.area) + L5(' · 가격·영업시간은 매장 확인', ' · prices and hours confirmed by the store', ' · giá và giờ mở do quán xác nhận', ' · 価格・営業時間は店舗確認', ' · 價格與營業時間以店家確認' );
-    const subA = m0 ? T(m0.n) + ' ' + moneyText(m0) : T(d.tag);
-    const subB = m1 ? T(m1.n) + ' ' + moneyText(m1) : T(d.kind);
+    const subA = m0 ? T(m0.n) + ' ' + menuFirst(m0) : T(d.tag);
+    const subB = m1 ? T(m1.n) + ' ' + menuFirst(m1) : T(d.kind);
     return {
       name: d.name,
       img: (d.photos && d.photos[0] ? d.photos[0].src : base.posterImg),
@@ -2302,12 +2302,65 @@
         ['마사지 룸', 'Massage room', 'Phòng massage', 'マッサージルーム', '按摩室'],
         ['요거트', 'Yogurt after', 'Sữa chua sau buổi', '終了後のヨーグルト', '結束後優格']
       ],
+      /* 매장 메뉴판(2026-12-14 사장님 촬영 7장)의 17개 코스 전체 — 이름·시간·가격은 메뉴판 그대로.
+         durs 는 [분, 동(VND)] 이고 p 는 가장 낮은 가격(카드·홍보물 요약용)입니다. */
       menu: [
-        { n: ['아로마 마사지 60분', 'Aroma massage 60 min', 'Massage aroma 60 phút', 'アロママッサージ60分', '香氛按摩 60 分'], p: 250000, cur: 'VND', d: ['전신 아로마 오일', 'Full-body aroma oil', 'Aroma toàn thân', '全身アロマオイル', '全身香氛精油'] },
-        { n: ['아로마 마사지 90분', 'Aroma massage 90 min', 'Massage aroma 90 phút', 'アロママッサージ90分', '香氛按摩 90 分'], p: 370000, cur: 'VND', d: ['전신 아로마 오일', 'Full-body aroma oil', 'Aroma toàn thân', '全身アロマオイル', '全身香氛精油'] },
-        { n: ['아로마 마사지 120분', 'Aroma massage 120 min', 'Massage aroma 120 phút', 'アロママッサージ120分', '香氛按摩 120 分'], p: 480000, cur: 'VND', d: ['전신 아로마 오일', 'Full-body aroma oil', 'Aroma toàn thân', '全身アロマオイル', '全身香氛精油'] },
-        { n: ['핫스톤 마사지 60분', 'Hot stone massage 60 min', 'Massage đá nóng 60 phút', 'ホットストーンマッサージ60分', '熱石按摩 60 分'], p: 270000, cur: 'VND', d: ['온열 스톤', 'Warm stone', 'Đá nóng', '温かい石', '溫熱石'] },
-        { n: ['핫스톤 마사지 90분', 'Hot stone massage 90 min', 'Massage đá nóng 90 phút', 'ホットストーンマッサージ90分', '熱石按摩 90 分'], p: 400000, cur: 'VND', d: ['온열 스톤', 'Warm stone', 'Đá nóng', '温かい石', '溫熱石'] }
+        { g: L5('RELAX COMBO · 마사지 패키지', 'RELAX COMBO · massage package', 'RELAX COMBO · gói thư giãn', 'RELAX COMBO · マッサージパッケージ', 'RELAX COMBO · 放鬆套餐'),
+          n: ['아로마 오일 마사지 & 얼굴 피부 케어', 'Aroma Massage & Face Care', 'Massage tinh dầu & chăm sóc da mặt', 'アロマオイルマッサージ＆フェイシャルケア', '精油按摩＆面部護理'],
+          d: ['아로마 오일 + 얼굴 피부 케어', 'Aroma oil + face care', 'Tinh dầu + chăm sóc da mặt', 'アロマオイル＋フェイシャル', '精油＋面部護理'],
+          p: 400000, cur: 'VND', durs: [[90, 400000], [120, 530000]] },
+        { n: ['아로마 오일 마사지 & 각질 제거', 'Aroma Massage & Scrub', 'Massage tinh dầu & tẩy tế bào chết', 'アロマオイルマッサージ＆スクラブ', '精油按摩＆去角質'],
+          d: ['아로마 오일 + 전신 각질 제거', 'Aroma oil + body scrub', 'Tinh dầu + tẩy tế bào chết toàn thân', 'アロマオイル＋全身スクラブ', '精油＋全身去角質'],
+          p: 400000, cur: 'VND', durs: [[90, 400000], [120, 530000]] },
+        { n: ['아로마 오일 마사지 & 얼굴 피부 케어 & 각질 제거', 'Aroma Massage & Face Care & Scrub', 'Massage tinh dầu & chăm sóc da mặt & tẩy tế bào chết', 'アロマオイル＆フェイシャル＆スクラブ', '精油按摩＆面部護理＆去角質'],
+          d: ['아로마 + 얼굴 케어 + 각질 제거', 'Aroma + face care + scrub', 'Tinh dầu + da mặt + tẩy tế bào chết', 'アロマ＋フェイシャル＋スクラブ', '精油＋面部護理＋去角質'],
+          p: 600000, cur: 'VND', durs: [[120, 600000]] },
+        { n: ['아로마 오일 마사지 & 얼굴 피부 케어 & 발 마사지', 'Aroma Massage & Face Care & Foot', 'Massage tinh dầu & chăm sóc da mặt & massage chân', 'アロマオイル＆フェイシャル＆フット', '精油按摩＆面部護理＆足部按摩'],
+          d: ['아로마 + 얼굴 케어 + 발 마사지', 'Aroma + face care + foot', 'Tinh dầu + da mặt + massage chân', 'アロマ＋フェイシャル＋フット', '精油＋面部護理＋足部按摩'],
+          p: 570000, cur: 'VND', durs: [[120, 570000]] },
+        { n: ['아로마 오일 마사지 & 영양 샴푸', 'Aroma Massage & Nourishing Shampoo', 'Massage tinh dầu & gội đầu dưỡng sinh', 'アロマオイルマッサージ＆栄養シャンプー', '精油按摩＆滋養洗髮'],
+          d: ['아로마 오일 + 영양 샴푸', 'Aroma oil + nourishing shampoo', 'Tinh dầu + gội đầu dưỡng sinh', 'アロマオイル＋栄養シャンプー', '精油＋滋養洗髮'],
+          p: 400000, cur: 'VND', durs: [[90, 400000], [120, 530000]] },
+        { n: ['목·어깨 마사지 & 영양 샴푸 콤보', 'Neck and Shoulder Massage & Hair Wash Combo', 'Massage cổ vai gáy & gội đầu dưỡng sinh', '首・肩マッサージ＆ヘアウォッシュ', '頸部肩部按摩＆洗髮組合'],
+          d: ['목·어깨 + 영양 샴푸', 'Neck, shoulder + hair wash', 'Cổ vai gáy + gội đầu', '首・肩＋ヘアウォッシュ', '頸肩＋洗髮'],
+          p: 250000, cur: 'VND', durs: [[60, 250000]] },
+        { n: ['임산부 마사지', 'Massage for Pregnant Women', 'Massage đặc biệt cho mẹ bầu', '妊婦さまマッサージ', '孕婦按摩'],
+          d: ['임산부 전용 (매장 상담 후)', 'For mothers-to-be (after a word with the store)', 'Dành cho mẹ bầu (trao đổi trước với quán)', '妊婦さま専用（店舗にご相談のうえ）', '孕婦專用（先與店家確認）'],
+          p: 250000, cur: 'VND', durs: [[60, 250000], [90, 370000]] },
+        { n: ['어린이 마사지', 'Baby Massage', 'Massage trẻ em', 'ベビーマッサージ', '兒童按摩'],
+          d: ['어린이 (보호자 동반)', 'For children (with a guardian)', 'Cho trẻ em (có người giám hộ)', 'お子さま（保護者同伴）', '兒童（需家長陪同）'],
+          p: 250000, cur: 'VND', durs: [[60, 250000], [90, 370000]] },
+
+        { g: L5('BODY RELAX · 전신 마사지', 'BODY RELAX · body massage', 'BODY RELAX · massage toàn thân', 'BODY RELAX · 全身マッサージ', 'BODY RELAX · 全身按摩'),
+          n: ['아로마 오일 마사지', 'Aroma Massage', 'Massage tinh dầu', 'アロマオイルマッサージ', '精油按摩'],
+          d: ['전신 아로마 오일', 'Full-body aroma oil', 'Aroma toàn thân', '全身アロマオイル', '全身精油'],
+          p: 250000, cur: 'VND', top: 1, durs: [[60, 250000], [90, 370000], [120, 480000]] },
+        { n: ['뜨거운 돌 마사지 (핫스톤)', 'Hotstone Massage', 'Massage đá nóng', 'ホットストーンマッサージ', '熱石按摩'],
+          d: ['온열 스톤으로 전신', 'Warm stones over the body', 'Đá nóng toàn thân', '温かい石で全身', '溫熱石全身'],
+          p: 270000, cur: 'VND', top: 2, durs: [[60, 270000], [90, 400000], [120, 520000]] },
+        { n: ['태국식 오일 마사지', 'Thai Massage with Oil', 'Massage thái với tinh dầu', 'タイ式オイルマッサージ', '泰式精油按摩'],
+          d: ['태국식 스트레칭 + 오일', 'Thai stretching with oil', 'Kéo giãn kiểu Thái + tinh dầu', 'タイ式ストレッチ＋オイル', '泰式拉伸＋精油'],
+          p: 270000, cur: 'VND', durs: [[60, 270000], [90, 400000], [120, 520000]] },
+        { n: ['태국식 뜨거운 돌 마사지', 'Thai Massage with Hotstone', 'Massage thái với đá nóng', 'タイ式ホットストーンマッサージ', '泰式熱石按摩'],
+          d: ['태국식 스트레칭 + 온열 스톤', 'Thai stretching with warm stones', 'Kéo giãn kiểu Thái + đá nóng', 'タイ式ストレッチ＋温石', '泰式拉伸＋溫熱石'],
+          p: 290000, cur: 'VND', durs: [[60, 290000], [90, 420000], [120, 560000]] },
+        { n: ['태국식 마사지 (오일 없음)', 'Thai Massage No Oil', 'Massage thái (không tinh dầu)', 'タイ式マッサージ（オイルなし）', '泰式按摩（無精油）'],
+          d: ['태국식 스트레칭만', 'Thai stretching only', 'Chỉ kéo giãn kiểu Thái', 'タイ式ストレッチのみ', '僅泰式拉伸'],
+          p: 300000, cur: 'VND', durs: [[60, 300000], [90, 450000]] },
+        { n: ['등·어깨 마사지', 'Back, Neck & Shoulder', 'Massage lưng và vai', '背中・肩マッサージ', '背部肩部按摩'],
+          d: ['등·어깨·목 집중', 'Focus on back, neck and shoulders', 'Tập trung lưng, cổ, vai', '背中・首・肩を集中', '集中背部、頸部、肩部'],
+          p: 250000, cur: 'VND', durs: [[60, 250000], [90, 370000]] },
+        { n: ['전신 각질 제거', 'Body Scrub', 'Tẩy tế bào chết toàn thân', '全身スクラブ', '全身去角質'],
+          d: ['전신 각질 제거', 'Full-body scrub', 'Tẩy tế bào chết toàn thân', '全身の角質除去', '全身去角質'],
+          p: 250000, cur: 'VND', durs: [[60, 250000]] },
+
+        { g: L5('FOOT RELAX · 발 마사지', 'FOOT RELAX · foot massage', 'FOOT RELAX · massage chân', 'FOOT RELAX · フットマッサージ', 'FOOT RELAX · 足部按摩'),
+          n: ['뜨거운 돌 발 마사지', 'Foot Massage with Hotstone', 'Massage chân với đá nóng', 'ホットストーン足マッサージ', '熱石足部按摩'],
+          d: ['발 마사지 + 온열 스톤', 'Foot massage with warm stones', 'Massage chân + đá nóng', 'フットマッサージ＋温石', '足部按摩＋溫熱石'],
+          p: 250000, cur: 'VND', durs: [[60, 250000], [90, 370000]] },
+        { n: ['뜨거운 돌 발 반사요법', 'Foot Reflexology with Hot Stones', 'Bấm huyệt chân với đá nóng', 'ホットストーン足裏リフレクソロジー', '熱石足部反射療法'],
+          d: ['발 반사요법 + 온열 스톤', 'Foot reflexology with warm stones', 'Bấm huyệt chân + đá nóng', '足裏反射療法＋温石', '足部反射療法＋溫熱石'],
+          p: 250000, cur: 'VND', durs: [[60, 250000], [90, 370000]] }
       ]
     }
   };
@@ -2409,13 +2462,43 @@
       addr: addrText,
       hours: hours,
       menu: b.menu.map(function (m, i) {
-        return Object.assign({}, m, { p: (o.prices && o.prices[i] != null) ? o.prices[i] : m.p });
+        var p = (o.prices && o.prices[i] != null) ? o.prices[i] : m.p;
+        /* 체험 모드 가격 수정은 그 코스의 첫 시간(예: 60분) 가격에 반영한다. */
+        var durs = m.durs ? m.durs.map(function (x, j) { return [x[0], j === 0 ? p : x[1]]; }) : null;
+        return Object.assign({}, m, { p: p, durs: durs });
       })
     });
   }
   function plData() { return plDataFor(plStore); }
+  function vndText(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '₫';
+  }
+  function moneyNum(n, cur) {
+    return cur === 'VND' ? vndText(n) : priceText(n);
+  }
   function moneyText(m) {
-    return m && m.cur === 'VND' ? String(m.p).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '₫' : priceText(m ? m.p : 0);
+    return moneyNum(m ? m.p : 0, m ? m.cur : null);
+  }
+  /* 코스 하나에 시간이 여럿이면(예: 90분 400K / 120분 530K) 시간-가격을 함께 보여 준다. */
+  function durName(min) {
+    return lang === 'ko' ? min + '분' : lang === 'vi' ? min + ' phút' : lang === 'ja' ? min + '分' : lang === 'zh' ? min + ' 分' : min + ' min';
+  }
+  function menuPrice(m) {
+    if (m && m.durs && m.durs.length) {
+      return m.durs.map(function (d) { return durName(d[0]) + ' ' + moneyNum(d[1], m.cur); }).join(' · ');
+    }
+    return moneyText(m);
+  }
+  /* 카드·홍보물에는 가장 짧은 코스 한 줄만 쓴다. */
+  function menuFirst(m) {
+    if (!m) return '';
+    if (m.durs && m.durs.length) return durName(m.durs[0][0]) + ' ' + moneyNum(m.durs[0][1], m.cur);
+    return moneyText(m);
+  }
+  function menuTopList(d) {
+    var all = (d && d.menu) || [];
+    var tops = all.filter(function (m) { return m.top; }).sort(function (a, b) { return a.top - b.top; });
+    return tops.concat(all.filter(function (m) { return !m.top; }));
   }
 
   function closedDaysText() {
@@ -3118,6 +3201,20 @@
     '</div>';
   }
 
+  /* 코스 목록 — 매장 메뉴판의 묶음(RELAX COMBO / BODY RELAX / FOOT RELAX)을 그대로 살린다. */
+  function plMenuRows(items) {
+    var html = '', last = '';
+    items.forEach(function (m) {
+      var g = m.g ? T(m.g) : '';
+      if (g && g !== last) {
+        html += '<div class="pl-mi-g">' + esc(g) + '</div>';
+        last = g;
+      }
+      html += '<div class="pl-mi"><div class="pl-mi-b"><b>' + T(m.n) + '</b><span>' + T(m.d) + '</span></div><span class="pl-mi-p">' + menuPrice(m) + '</span></div>';
+    });
+    return html;
+  }
+
   function plPanelMenu(d) {
     const spa = d.type === 'spa';
     const rows = [plKvRow(L5('영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'), hoursLine())];
@@ -3133,11 +3230,11 @@
       '<div class="pl-grid">' +
         '<div class="pl-card">' +
           '<h3>' + PL_ICON.store + T(d.menuTitle) + '</h3>' +
-          '<div class="pl-menu-list">' + (d.menu.length ? d.menu.map(function (m) {
-            return '<div class="pl-mi"><div class="pl-mi-b"><b>' + T(m.n) + '</b><span>' + T(m.d) + '</span></div><span class="pl-mi-p">' + moneyText(m) + '</span></div>';
-          }).join('') : '<p class="pl-note">' + L5('메뉴·가격은 아직 등록되지 않았습니다. 아래 “내 AI 비서와 대화”로 물어보시면 비서가 매장 AI에 바로 확인합니다.', 'No menu or prices registered yet. Ask through “Talk with my AI assistant” below and your assistant checks with the store AI directly.', 'Chưa có thực đơn, giá. Hãy hỏi qua “Trò chuyện với trợ lý AI” bên dưới, trợ lý sẽ hỏi thẳng AI của quán.', 'メニュー・価格はまだ登録されていません。下の「自分のAI秘書と話す」から聞くと、AI秘書が店舗AIに直接確認します。', '菜單與價格尚未登録。可用下方「與我的 AI 助理對話」，助理會直接向店家 AI 確認。') + '</p>') + '</div>' +
+          '<div class="pl-menu-list">' + (d.menu.length ? plMenuRows(d.menu) : '<p class="pl-note">' + L5('메뉴·가격은 아직 등록되지 않았습니다. 아래 “내 AI 비서와 대화”로 물어보시면 비서가 매장 AI에 바로 확인합니다.', 'No menu or prices registered yet. Ask through “Talk with my AI assistant” below and your assistant checks with the store AI directly.', 'Chưa có thực đơn, giá. Hãy hỏi qua “Trò chuyện với trợ lý AI” bên dưới, trợ lý sẽ hỏi thẳng AI của quán.', 'メニュー・価格はまだ登録されていません。下の「自分のAI秘書と話す」から聞くと、AI秘書が店舗AIに直接確認します。', '菜單與價格尚未登録。可用下方「與我的 AI 助理對話」，助理會直接向店家 AI 確認。') + '</p>') + '</div>' +
           '<p class="pl-note">' + (d.menu.length
-            ? L5('가격은 매장에서 확인한 값입니다(2026-12 기준). 여기에 없는 항목은 매장 확인 후 추가합니다.', 'Prices are as confirmed by the store (as of Dec 2026). Other items are added once the store confirms them.', 'Giá theo xác nhận của quán (12/2026). Mục khác sẽ thêm sau khi quán xác nhận.', '価格は店舗確認済みの値です（2026年12月時点）。未掲載の項目は確認後に追加します。', '價格為店家確認值（2026 年 12 月）。其他項目待店家確認後補上。')
+            ? (d.type === 'spa'
+              ? L5('가격은 매장 메뉴판(2026-12-14)에 적힌 값입니다. 메뉴판의 400K는 400,000₫입니다.', 'Prices are as printed on the store’s own menu (14 Dec 2026). 400K on the board means ₫400,000.', 'Giá theo bảng giá của quán (14/12/2026). 400K trên bảng là 400.000₫.', '価格は店舗のメニュー表（2026年12月14日）の表示どおりです。400K は 400,000₫ です。', '價格為店家菜單板（2026-12-14）上的標示。板上的 400K 即 400,000₫。')
+              : L5('가격은 매장에 확인한 값입니다(2026-12 기준). 여기에 없는 항목은 매장 확인 후 추가합니다.', 'Prices are as confirmed by the store (as of Dec 2026). Other items are added once the store confirms them.', 'Giá theo xác nhận của quán (12/2026). Mục khác sẽ thêm sau khi quán xác nhận.', '価格は店舗確認済みの値です（2026年12月時点）。未掲載の項目は確認後に追加します。', '價格為店家確認值（2026 年 12 月）。其他項目待店家確認後補上。'))
             : L5('확인되지 않은 메뉴·가격은 지어내지 않습니다. 사장님이 등록하면 이 자리에 표시됩니다.', 'Unconfirmed menu items and prices are never invented. They appear here once the owner registers them.', 'Không tạo món hay giá chưa xác nhận. Chúng hiện ở đây khi chủ quán đăng ký.', '確認できていないメニュー・価格は作りません。オーナーが登録するとここに表示されます。', '不編造未確認的菜單與價格，老闆登録後即顯示於此。')) + '</p>' +
         '</div>' +
         '<div class="pl-card">' +
@@ -3348,9 +3445,9 @@
 
   function dirCard(key, reason) {
     const b = plDataFor(key);
-    const m0 = b.menu[0], m1 = b.menu[1];
+    const m0 = menuTopList(b)[0], m1 = menuTopList(b)[1];
     const priceLine = m0
-      ? T(m0.n) + ' ' + moneyText(m0) + (m1 ? ' · ' + T(m1.n) + ' ' + moneyText(m1) : '')
+      ? T(m0.n) + ' ' + menuFirst(m0) + (m1 ? ' · ' + T(m1.n) + ' ' + menuFirst(m1) : '')
       : L5('메뉴는 매장 확인 후 등록', 'Menu added once the store confirms', 'Thực đơn sẽ cập nhật sau khi quán xác nhận', 'メニューは店舗確認後に登録', '菜單待店家確認後登録');
     const st = plStateFor(key);
     const ext = b.external || null;
@@ -4752,7 +4849,7 @@
   function dfStoreText(key) {
     const b = plDataFor(key);
     const parts = [T(b.name), T(b.kind), T(b.area), T(b.tag), T(b.addr), T(b.market), T(b.name).toLowerCase(), key];
-    (b.menu || []).forEach(function (m) { parts.push(T(m.n), T(m.d)); });
+    (b.menu || []).forEach(function (m) { parts.push(T(m.n), T(m.d)); if (m.g) parts.push(T(m.g)); });
     if (b.group) parts.push(T(b.group));
     if (b.process) parts.push(T(b.process));
     if (b.booking) parts.push(T(b.booking));
@@ -5659,6 +5756,16 @@
       );
     }
     if (k === 'hours') {
+      if (d.type === 'spa') {
+        const lastH = String(Math.max(0, parseInt(h.close.slice(0, 2), 10) - 1)).padStart(2, '0') + ':' + h.close.slice(3);
+        return L5(
+          '지금은 ' + st.label + '입니다. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' 운영하고, ' + closedDaysText() + '은 휴무입니다. 마지막 예약은 ' + lastH + '까지 받습니다.',
+          'Right now: ' + st.label + '. We are open ' + openDaysText() + ' ' + h.open + '–' + h.close + ', closed ' + closedDaysText() + '. The last booking starts at ' + lastH + '.',
+          'Bây giờ: ' + st.label + '. Mở ' + openDaysText() + ' ' + h.open + '–' + h.close + ', nghỉ ' + closedDaysText() + '. Lượt đặt cuối bắt đầu lúc ' + lastH + '.',
+          '現在は' + st.label + 'です。' + openDaysText() + ' ' + h.open + '–' + h.close + ' 営業、定休日は' + closedDaysText() + 'です。最終予約は ' + lastH + ' 開始です。',
+          '目前是' + st.label + '。' + openDaysText() + ' ' + h.open + '–' + h.close + ' 營業，' + closedDaysText() + '公休。最後預約為 ' + lastH + ' 開始。'
+        );
+      }
       return L5(
         '지금은 ' + st.label + '입니다. 영업시간은 ' + openDaysText() + ' ' + h.open + '–' + h.close + ', 브레이크타임 ' + h.breakStart + '–' + h.breakEnd + ', 라스트오더 ' + h.last + '이고, ' + closedDaysText() + '은 휴무입니다.',
         'Right now: ' + st.label + '. Hours are ' + openDaysText() + ' ' + h.open + '–' + h.close + ', break ' + h.breakStart + '–' + h.breakEnd + ', last order ' + h.last + ', closed ' + closedDaysText() + '.',
@@ -5668,7 +5775,30 @@
       );
     }
     if (k === 'menu') {
-      const line = d.menu.map(function (m) { return T(m.n) + ' ' + priceText(m.p); }).join(' · ');
+      if (d.type === 'spa') {
+        /* 코스가 많아 전부 읽지 않고, 묶음 이름·개수와 가장 싼/비싼 코스만 짚어 준다. */
+        const gs = [];
+        let lo = null, hi = null;
+        d.menu.forEach(function (m) {
+          if (m.g) gs.push({ g: m.g, n: 0 });
+          if (gs.length) gs[gs.length - 1].n += 1;
+          (m.durs || [[0, m.p]]).forEach(function (x) {
+            if (!lo || x[1] < lo[1][1]) lo = [m, x];
+            if (!hi || x[1] > hi[1][1]) hi = [m, x];
+          });
+        });
+        const list = gs.map(function (x) {
+          return T(x.g) + ' ' + x.n + L5('코스', ' courses', ' gói', 'コース', ' 課程');
+        }).join(' · ');
+        return L5(
+          '코스는 모두 ' + d.menu.length + '개입니다. ' + list + '. 가장 낮은 코스는 ' + T(lo[0].n) + ' ' + durName(lo[1][0]) + ' ' + moneyNum(lo[1][1], lo[0].cur) + ', 가장 높은 코스는 ' + T(hi[0].n) + ' ' + durName(hi[1][0]) + ' ' + moneyNum(hi[1][1], hi[0].cur) + '입니다. 코스마다 되는 시간이 다르니 \'메뉴\' 탭에서 전체를 봐 주세요.',
+          'There are ' + d.menu.length + ' courses in all. ' + list + '. The lowest is ' + T(lo[0].n) + ' ' + durName(lo[1][0]) + ' at ' + moneyNum(lo[1][1], lo[0].cur) + ' and the highest is ' + T(hi[0].n) + ' ' + durName(hi[1][0]) + ' at ' + moneyNum(hi[1][1], hi[0].cur) + '. Times differ by course — the Menu tab has them all.',
+          'Tất cả có ' + d.menu.length + ' gói. ' + list + '. Gói thấp nhất là ' + T(lo[0].n) + ' ' + durName(lo[1][0]) + ' giá ' + moneyNum(lo[1][1], lo[0].cur) + ', cao nhất là ' + T(hi[0].n) + ' ' + durName(hi[1][0]) + ' giá ' + moneyNum(hi[1][1], hi[0].cur) + '. Mỗi gói có thời lượng khác nhau — xem đủ ở tab Thực đơn.',
+          'コースは全部で' + d.menu.length + 'つです。' + list + '。いちばん安いのは ' + T(lo[0].n) + ' ' + durName(lo[1][0]) + ' ' + moneyNum(lo[1][1], lo[0].cur) + '、いちばん高いのは ' + T(hi[0].n) + ' ' + durName(hi[1][0]) + ' ' + moneyNum(hi[1][1], hi[0].cur) + ' です。コースごとに時間が違うので、メニュータブで全体をご覧ください。',
+          '共有 ' + d.menu.length + ' 種課程。' + list + '。最低價為 ' + T(lo[0].n) + ' ' + durName(lo[1][0]) + ' ' + moneyNum(lo[1][1], lo[0].cur) + '，最高價為 ' + T(hi[0].n) + ' ' + durName(hi[1][0]) + ' ' + moneyNum(hi[1][1], hi[0].cur) + '。各課程時長不同，請在「菜單」分頁查看全部。'
+        );
+      }
+      const line = d.menu.map(function (m) { return T(m.n) + ' ' + moneyText(m); }).join(' · ');
       return L5(
         '메뉴는 ' + line + '입니다. ' + T(d.comesWith) + '가 기본으로 나옵니다. 가격과 구성은 \'메뉴\' 탭에서도 볼 수 있어요.',
         'The menu: ' + line + '. It comes with ' + T(d.comesWith) + '. You can also see it on the Menu tab.',
@@ -5678,6 +5808,15 @@
       );
     }
     if (k === 'reserve') {
+      if (d.type === 'spa') {
+        return L5(
+          '예약은 ' + T(d.booking) + ' ' + d.phone + '로 받습니다. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' 운영하고, ' + closedDaysText() + '은 휴무입니다. 원하시는 코스·인원·날짜·시간을 알려 주시면 예약 내용을 정리해 드릴게요.',
+          'Bookings are by ' + T(d.booking) + ' or phone ' + d.phone + '. Open ' + openDaysText() + ' ' + h.open + '–' + h.close + ', closed ' + closedDaysText() + '. Tell me the course, party, date and time and I will put the request together.',
+          'Đặt chỗ qua ' + T(d.booking) + ' hoặc điện thoại ' + d.phone + '. Mở ' + openDaysText() + ' ' + h.open + '–' + h.close + ', nghỉ ' + closedDaysText() + '. Cho tôi biết gói, số người, ngày và giờ để tôi soạn nội dung.',
+          '予約は ' + T(d.booking) + ' または電話 ' + d.phone + ' で承ります。' + openDaysText() + ' ' + h.open + '–' + h.close + ' 営業、定休日は' + closedDaysText() + 'です。ご希望のコース・人数・日付・時間をお知らせください。',
+          '預約可透過 ' + T(d.booking) + ' 或電話 ' + d.phone + '。' + openDaysText() + ' ' + h.open + '–' + h.close + ' 營業，' + closedDaysText() + '公休。告訴我課程、人數、日期與時間，我會整理好預約內容。'
+        );
+      }
       return L5(
         '예약은 전화 ' + d.phone + '로 받습니다. ' + openDaysText() + ' ' + h.open + '–' + h.close + '(브레이크 ' + h.breakStart + '–' + h.breakEnd + '), ' + closedDaysText() + '은 휴무입니다. ' + T(d.group) + ' 가능하고 2층 야외 루프탑 자리도 있습니다. 인원·날짜·시간을 알려 주시면 문의 내용을 정리해 드릴게요.',
         'Bookings are by phone at ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (break ' + h.breakStart + '–' + h.breakEnd + '), closed ' + closedDaysText() + '. ' + T(d.group) + ', and there is an outdoor rooftop on 2F. Tell me the party, date and time and I will put the request together.',
@@ -5695,7 +5834,29 @@
         '地址是 ' + T(d.addr) + '。可在「資訊」分頁點地圖連結查路線；停車請洽店家 ' + d.phone + '。'
       );
     }
+    if (k === 'process') {
+      if (d.type === 'spa') {
+        return L5(
+          '이용 순서는 이렇습니다: ' + T(d.comesWith) + '. 코스는 \'메뉴\' 탭에서 고르시고, 예약은 ' + T(d.booking) + ' ' + d.phone + '로 하시면 됩니다.',
+          'It runs like this: ' + T(d.comesWith) + '. Pick a course on the Menu tab and book by ' + T(d.booking) + ' or phone ' + d.phone + '.',
+          'Quy trình: ' + T(d.comesWith) + '. Chọn gói ở tab Thực đơn và đặt qua ' + T(d.booking) + ' hoặc điện thoại ' + d.phone + '.',
+          'ご利用の流れ：' + T(d.comesWith) + '。コースはメニュータブでお選びいただき、予約は ' + T(d.booking) + ' または電話 ' + d.phone + ' で承ります。',
+          '使用流程：' + T(d.comesWith) + '。課程可在「菜單」分頁挑選，預約請用 ' + T(d.booking) + ' 或電話 ' + d.phone + '。'
+        );
+      }
+      return L5('이용 절차는 매장에 문의해 주세요. 전화 ' + d.phone + '로 정확히 안내받으실 수 있습니다.', 'Please ask the store about how it runs — they can explain on ' + d.phone + '.', 'Vui lòng hỏi quán về quy trình — quán giải thích qua ' + d.phone + '.', 'ご利用の流れは店舗（' + d.phone + '）へお問い合わせください。', '使用流程請洽店家 ' + d.phone + '。');
+    }
     if (k === 'seating') {
+      if (d.type === 'spa') {
+        const fl = (d.floors || []).map(function (f) { return T(f.t) + ' ' + T(f.d); }).join(' · ');
+        return L5(
+          fl + '으로 되어 있습니다. 코스는 예약하실 때 고르시면 됩니다.',
+          'The space is laid out as ' + fl + '. You pick the course when you book.',
+          'Không gian gồm ' + fl + '. Bạn chọn gói khi đặt chỗ.',
+          '店内は ' + fl + ' です。コースは予約時にご選択ください。',
+          '店內為 ' + fl + '。課程可在預約時選擇。'
+        );
+      }
       return L5(
         '1층은 실내 홀, 2층은 야외 루프탑입니다. 루프탑 자리는 예약하실 때 함께 요청하실 수 있습니다.',
         '1F is an indoor hall and 2F is an outdoor rooftop. Rooftop seats can be requested when you book.',
@@ -6365,7 +6526,7 @@
           '<label class="ow-f">' + L5('브레이크 끝', 'Break end', 'Nghỉ đến', '休憩終了', '休息結束') + '<input name="breakEnd" type="time" value="' + h.breakEnd + '"></label>' +
           '<label class="ow-f">' + L5('휴무', 'Closing day', 'Ngày nghỉ', '定休日', '公休') + '<select name="closed"><option value="1"' + (closedOn ? ' selected' : '') + '>' + L5('매주 일요일', 'Sundays', 'Chủ nhật', '毎週日曜日', '每週日') + '</option><option value=""' + (closedOn ? '' : ' selected') + '>' + L5('휴무 없음', 'No closing day', 'Không nghỉ', '定休日なし', '無公休') + '</option></select></label>' +
           d.menu.map(function (m, i) {
-            return '<label class="ow-f">' + T(m.n) + ' (' + L5('원', 'KRW', 'KRW', 'ウォン', '韓元') + ')<input name="p' + i + '" type="number" min="0" step="500" value="' + m.p + '"></label>';
+            return '<label class="ow-f">' + T(m.n) + (m.durs ? ' · ' + durName(m.durs[0][0]) : '') + ' (' + (m.cur === 'VND' ? '₫' : L5('원', 'KRW', 'KRW', 'ウォン', '韓元')) + ')<input name="p' + i + '" type="number" min="0" step="' + (m.cur === 'VND' ? 10000 : 500) + '" value="' + m.p + '"></label>';
           }).join('') +
         '</div>' +
         '<div class="ow-form-acts">' +
@@ -7081,7 +7242,7 @@
   function owPromoText() {
     const d = plData();
     const nm = T(d.name);
-    const menu = (d.menu || []).slice(0, 2).map(function (m) { return T(m.n) + ' ' + moneyText(m); }).join(' · ');
+    const menu = menuTopList(d).slice(0, 2).map(function (m) { return T(m.n) + ' ' + menuFirst(m); }).join(' · ');
     return L5(
       '[' + nm + '] ' + T(d.area) + '\n' +
       (menu ? menu + '\n' : '') +
