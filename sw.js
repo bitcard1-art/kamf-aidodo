@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v82-20261214ai2ai2';
+const VERSION = 'kamf-v83-20261214ai2ai3';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 

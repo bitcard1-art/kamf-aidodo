@@ -1215,6 +1215,19 @@
     if (ask) ask.addEventListener('click', ai2aiStart);
   }
 
+  function aiScrollToLine(line, nearTop) {
+    const p = $('.pane[data-pane="visit"]');
+    if (!p || !line) return;
+    const pr = p.getBoundingClientRect();
+    const lr = line.getBoundingClientRect();
+    if (nearTop) {
+      p.scrollTop += Math.round(lr.top - pr.top - 10);
+      return;
+    }
+    const over = Math.round(lr.bottom - pr.bottom);
+    if (over > -24) p.scrollTop += over + 64;
+  }
+
   /* ---- AI-to-AI 교신 실행 ---- */
   function ai2aiStop() {
     if (ai2ai.timer) { clearTimeout(ai2ai.timer); ai2ai.timer = null; }
@@ -1230,6 +1243,7 @@
     if (!log) { ai2ai.running = false; return; }
     const steps = ai2aiSteps();
     log.innerHTML = aiLineHtml(steps[0], 0, true) + aiTypingHtml();
+    aiScrollToLine(log.querySelector('.vai2ai-line[data-step="0"]'), true);
     let i = 1;
     const delays = [0, 900, 1150, 950, 900];
     const next = () => {
@@ -1241,6 +1255,7 @@
       const typing = lg.querySelector('#vAiTyping');
       if (typing) typing.insertAdjacentHTML('beforebegin', aiLineHtml(steps[i], i, true));
       else lg.insertAdjacentHTML('beforeend', aiLineHtml(steps[i], i, true));
+      aiScrollToLine(lg.querySelector(`.vai2ai-line[data-step="${i}"]`), false);
       ai2ai.step = i + 1;
       i += 1;
       ai2ai.timer = setTimeout(next, delays[Math.min(i, delays.length - 1)]);
