@@ -1179,7 +1179,7 @@
         <ul class="vtrace-list">${traceListHtml()}</ul>
       </div>
 
-      <details class="vmanual"${made || manualOpen ? ' open' : ''}>
+      <details class="vmanual"${manualOpen ? ' open' : ''}>
         <summary><span>${T(S.manualHead)}</span><em>${T(S.manualTag)}</em></summary>
         <p class="vmanual-note">${T(S.manualNote)}</p>
         ${groups.map(gr => `
