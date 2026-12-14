@@ -133,6 +133,10 @@
   var DISH_FALLBACK = {};
   ;['삼겹살', '고기', '구이', '갈비', '족발', '보쌈', '숯불', '육회', '바베큐', 'bbq', '고깃집', '국밥', '순대국', '순댓국', '설렁탕', '곰탕', '해장국', '국수', '칼국수', '찌개', '김치찌개', '된장찌개', '부대찌개', '순두부', '제육', '제육볶음'].forEach(function (w) { DISH_FALLBACK[w] = true; });
 
+  /* 상호에 spa·massage 가 든 매장(소분류가 '뷰티'인 Sen Spa·Champa Spa 등) — 스파·마사지로 본다.
+     숙박(호텔)·음식(카페)은 상호에 spa 가 들어가도 스파 매장이 아니므로 중분류 '이용·미용'에서만 적용한다. */
+  var SPA_NAME = /spa|massage|массаж|マッサージ|按摩/i;
+
   /* 검색어 → 업종 조건 (공공데이터 업종 분류에 실제로 있는 값만 사용) */
   var SYN = [
     { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
@@ -182,12 +186,13 @@
     { match: ['철물', '공구', '건재', '건설자재', 'hardware', 'tool', 'đinh', '金物', '五金'],
       test: function (it) { return /철물|건설자재|공구|건재/.test(it.catS + ' ' + it.catM); } },
     { match: ['미용실', '헤어', '미용', '이발', '네일', '뷰티', 'hair', 'salon', 'beauty', 'tóc', '美容', '理髮', '美髮'],
-      test: function (it) { return it.catM === '이용·미용' && !/스파|마사지/.test(it.catS + ' ' + it.catM); } },
+      test: function (it) { return it.catM === '이용·미용' && !/스파|마사지/.test(it.catS + ' ' + it.catM) && !SPA_NAME.test(String(it.name || '')); } },
     /* 스파·마사지 — 한국 상가정보에는 없는 업종이라 해외(나트랑) 데이터에서만 값이 있다. */
-    /* 스파·마사지는 해외 데이터에서 중분류(catM) '마사지·스파'로 들어오고 소분류는 비어 있다 —
-       중분류까지 함께 본다("방콕 마사지"가 상호 일치로 새지 않도록). */
-    { match: ['스파', '마사지', '아로마', '핫스톤', 'spa', 'massage', 'aroma', 'hot stone', 'hotstone', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
-      test: function (it) { return /스파|마사지/.test(it.catS + ' ' + it.catM); } },
+    /* 스파·마사지는 해외 데이터에서 중분류(catM) '이용·미용'에 소분류 스파·마사지·뷰티로 들어온다 —
+       소분류·중분류를 함께 보고('방콕 마사지'가 상호 일치로 새지 않도록),
+       소분류가 '뷰티'여도 상호에 spa·massage 가 있으면 스파·마사지 매장으로 본다(Sen Spa·Champa Spa 등). */
+    { match: ['스파', '마사지', '마시지', '마시사지', '맛사지', '마싸지', '마사쥐', '아로마', '아로마테라피', '핫스톤', '타이마사지', '오일마사지', 'spa', 'massage', 'aroma', 'hot stone', 'hotstone', 'массаж', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
+      test: function (it) { return /스파|마사지/.test(it.catS + ' ' + it.catM) || (it.catM === '이용·미용' && SPA_NAME.test(String(it.name || ''))); } },
     { match: ['여행사', '투어', 'travel agency', 'travel_agent', 'tour', 'excursion', 'ツアー', '旅行', '旅行社'],
       test: function (it) { return /여행사|여행·티켓/.test(it.catS); } },
     { match: ['세탁', '빨래', 'laundry', 'giặt', '洗濯', '洗衣'],
@@ -274,13 +279,18 @@
     pet: /카페|애견|펫|동물/,
     parents: /백반|한정식|국밥|돈까스|카페|커피/
   };
+  /* 상호·업종과 무관한 일상 수식어 — 검색어에서 덜어낸다.
+     "마사지 잘하는 곳"처럼 형용사가 붙으면 그 낱말이 필수 조건으로 남아 매장이 0곳이 되던 문제. */
+  var QUAL = ['잘하는', '잘하는곳', '잘하는데', '잘하고', '잘한', '좋은', '좋은곳', '괜찮은', '괜찮은곳', '유명한', '유명', '인기', '인기있는', '핫플', '깨끗한', '청결한', '위생적인', '저렴한', '싼', '비싼', '최고', '최고의', '맛있는', '추천하는', '가까운', '가까운곳', '제일', '가장', '진짜', '정말', '너무', '아주', '매우', '그냥', '어디', '어딘가', '어떤', '꼭', '한번', '한군데', '아무', '조용히', '깔끔한', '가성비', '친절한',
+    'nice', 'great', 'cheap', 'clean', 'quiet', 'comfortable', 'popular', 'famous', 'friendly', 'recommended', 'nearby',
+    'おすすめ', '人気', '有名', '静か', '清潔', '安い', '推荐', '推薦', '便宜', '乾淨', '安靜'];
   var STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', '오늘', '현재', '근처', '주변', '동네',
     '갈', '갈만한', '만한', '할', '수', '있는', '없는', '싶은', '하고', '데', '때', '분위기', '조용히', '조용한', '깔끔한', '가성비', '친절한', '아이랑', '아이와', '애기랑', '어린이랑',
     '마실', '마시러', '마시', '먹을', '먹으러', '혼자', '혼밥', '데이트', '친구', '가족', '아이', '단체', '회식', '외국인', '반려동물', '애견', '강아지', '부모님', '엄마', '아빠',
     'the', 'a', 'an', 'in', 'near', 'around', 'for', 'with', 'and', 'of', 'to', 'any', 'some', 'that', 'where', 'can', 'i', 'my', 'we', 'you', 'is', 'are',
     'store', 'stores', 'shop', 'shops', 'place', 'places', 'now', 'today', 'good', 'best',
     'quán', 'cửa', 'hàng', 'gần', 'đây', 'nào', 'có', 'không',
-    '店', 'お店', '近く', 'どこ', '店家', '附近', '哪裡'];
+    '店', 'お店', '近く', 'どこ', '店家', '附近', '哪裡'].concat(QUAL);
 
   var state = {
     active: DEFAULT_CODE, cache: {}, pending: {}, loading: '', err: '',
@@ -419,6 +429,9 @@
     var byDong = {}, byCatL = {};
     var minLat = 90, minLng = 180, maxLat = -90, maxLng = -180;
     it.forEach(function (x) {
+      /* 띄어쓰기를 무시한 문자열 — "Yenspa"처럼 붙여 써도 "Yen Spa" 매장이 걸린다. */
+      x.sc = String(x.s || '').replace(/\s+/g, '');
+      x.ns = [x.name, x.nameLocal, x.nameEn, x.nameKo, x.nameVi].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, '');
       byDong[x.dong] = (byDong[x.dong] || 0) + 1;
       byCatL[x.catL] = (byCatL[x.catL] || 0) + 1;
       if (x.lat < minLat) minLat = x.lat;
@@ -984,6 +997,34 @@
     [/cà\s+phê/g, 'càphê'], [/quán\s+ăn/g, 'quánăn'], [/nhà\s+hàng/g, 'nhàhàng'],
     [/coffee\s+shops?/g, 'coffeeshop'], [/hot\s+stone/g, 'hotstone']
   ];
+  /* 흔한 오타·구어 표기를 사전 낱말로 되돌린다(마시사지·맛사지→마사지, masage→massage). */
+  var TYPO = {
+    '마시사지': '마사지', '마시지': '마사지', '마사쥐': '마사지', '맛사지': '마사지', '마싸지': '마사지',
+    '마사지이': '마사지', '마사지방': '마사지', '마사지샵': '마사지', '마사지숍': '마사지', '마싸쥐': '마사지',
+    '스빠': '스파', '스파샵': '스파', '스파숍': '스파', '스파아': '스파',
+    'masage': 'massage', 'masssage': 'massage', 'massge': 'massage', 'mssage': 'massage', 'masaje': 'massage',
+    'spaa': 'spa', 'масаж': 'массаж', 'マサージ': 'マッサージ'
+  };
+  /* 토큰 끝의 조사(마사지를·스파에서·카페가)를 떼어 사전 낱말로 맞춘다 —
+     뗀 낱말이 사전(STOP·SYN)에 실제로 있을 때만 바꾸므로 다른 낱말은 건드리지 않는다. */
+  var JOSA = ['에서는', '에서도', '에서', '에게', '한테', '으로', '부터', '까지', '이랑', '이나', '하고', '보다', '처럼', '로', '을', '를', '이', '가', '은', '는', '의', '에', '도', '만', '와', '과'];
+  function dictHas(t) {
+    if (STOP.indexOf(t) >= 0) return true;
+    for (var i = 0; i < SYN.length; i++) { if (SYN[i].match.indexOf(t) >= 0) return true; }
+    return false;
+  }
+  function canon(w) {
+    if (TYPO[w]) return TYPO[w];
+    for (var i = 0; i < JOSA.length; i++) {
+      var j = JOSA[i];
+      if (w.length <= j.length) continue;
+      if (w.slice(-j.length) !== j) continue;
+      var b = w.slice(0, -j.length);
+      if (TYPO[b]) return TYPO[b];
+      if (dictHas(b)) return b;
+    }
+    return w;
+  }
   function terms(q) {
     var low = String(q || '');
     if (low.normalize) low = low.normalize('NFC');
@@ -994,6 +1035,7 @@
     var out = [];
     raw.forEach(function (w) {
       if (!w || w.length < 1) return;
+      w = canon(w);
       if (STOP.indexOf(w) >= 0) return;
       if (out.indexOf(w) < 0) out.push(w);
     });
@@ -1019,7 +1061,19 @@
     }
     return null;
   }
-  function itemTextHit(it, t) { return it.s.indexOf(t) >= 0; }
+  function itemTextHit(it, t) {
+    if (it.s.indexOf(t) >= 0) return true;
+    var c = compactQ(t);
+    return !!c && String(it.sc || '').indexOf(c) >= 0;
+  }
+  /* 검색어·상호를 공백 없이 비교할 때 쓰는 형태 ("Yen Spa" ↔ "Yenspa"). */
+  function compactQ(t) { return String(t == null ? '' : t).toLowerCase().replace(/\s+/g, ''); }
+  function nameHit(it, t) {
+    var nm = String(it.name || '').toLowerCase();
+    if (nm.indexOf(t) >= 0) return true;
+    var c = compactQ(t);
+    return !!c && !!it.ns && it.ns.indexOf(c) >= 0;
+  }
 
   function ruleHit(it, rules) {
     if (!rules) return false;
@@ -1034,22 +1088,23 @@
   function termScore(it, t, rules) {
     var nm = String(it.name || '').toLowerCase();
     var cs = String(it.catS || '').toLowerCase(), cm = String(it.catM || '').toLowerCase();
+    var nameOk = nameHit(it, t);
     if (rules) {
       if (ruleHit(it, rules)) {
         /* 스터디카페·만화카페·키즈카페처럼 '카페'가 붙은 다른 성격의 업종은 실제 카페보다 아래에 둔다. */
         var weak = /스터디|독서실|만화|PC방|키즈|아이스크림/.test(String(it.catS || ''));
-        return nm.indexOf(t) >= 0 ? (weak ? 8 : 12) : (weak ? 6 : 10);
+        return nameOk ? (weak ? 8 : 12) : (weak ? 6 : 10);
       }
       if (cs.indexOf(t) >= 0 || cm.indexOf(t) >= 0) return 9;           /* 업종명에 그 글자가 든 경우 */
-      if (nm === t) return 5;                                           /* 이름이 정확히 같은 다른 업종 — 직접 조회 */
-      if (nm.indexOf(t) >= 0) return 1;                                 /* 상호에만 든 다른 업종 — 하위 분리 */
+      if (nm === t || (it.ns && it.ns === compactQ(t))) return 5;       /* 이름이 정확히 같은 다른 업종 — 직접 조회 */
+      if (nameOk) return 1;                                            /* 상호에만 든 다른 업종 — 하위 분리 */
       if (String(it.dong || '').toLowerCase().indexOf(t) >= 0) return 3;
       if (String(it.addr || '').toLowerCase().indexOf(t) >= 0) return 1;
       return 0;
     }
-    if (nm === t) return 9;
+    if (nm === t || (it.ns && it.ns === compactQ(t))) return 9;
     if (nm.indexOf(t) === 0) return 6;
-    if (nm.indexOf(t) >= 0) return 4;
+    if (nameOk) return 4;
     if (cs.indexOf(t) >= 0) return 3;
     if (cm.indexOf(t) >= 0) return 2;
     if (String(it.dong || '').toLowerCase().indexOf(t) >= 0) return 3;

@@ -3526,7 +3526,11 @@
     return parts.join(' ').toLowerCase();
   }
 
-  const DF_STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '되는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', '지금은', '오늘', '현재', 'the', 'a', 'an', 'in', 'near', 'around', 'for', 'with', 'and', 'of', 'to', 'any', 'some', 'that', 'where', 'can', 'i', 'my', 'we', 'you', 'is', 'are', 'store', 'stores', 'shop', 'shops', 'place', 'places', 'restaurant', 'restaurants', 'food', 'eat', 'eating', 'meal', 'good', 'best', 'now', 'today', 'tonight', 'currently'];
+  /* 상호·업종과 무관한 일상 수식어 — iksan.js 의 QUAL 과 같은 목록을 유지한다. */
+  const DF_QUAL = ['잘하는', '잘하는곳', '잘하는데', '잘하고', '잘한', '좋은', '좋은곳', '괜찮은', '괜찮은곳', '유명한', '유명', '인기', '인기있는', '핫플', '깨끗한', '청결한', '위생적인', '저렴한', '싼', '비싼', '최고', '최고의', '맛있는', '추천하는', '가까운', '가까운곳', '제일', '가장', '진짜', '정말', '너무', '아주', '매우', '그냥', '어디', '어딘가', '어떤', '꼭', '한번', '한군데', '아무', '조용히', '깔끔한', '가성비', '친절한',
+    'nice', 'great', 'cheap', 'clean', 'quiet', 'comfortable', 'popular', 'famous', 'friendly', 'recommended', 'nearby',
+    'おすすめ', '人気', '有名', '静か', '清潔', '安い', '推荐', '推薦', '便宜', '乾淨', '安靜'];
+  const DF_STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '되는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', '지금은', '오늘', '현재', '근처', '주변', '동네', 'the', 'a', 'an', 'in', 'near', 'around', 'for', 'with', 'and', 'of', 'to', 'any', 'some', 'that', 'where', 'can', 'i', 'my', 'we', 'you', 'is', 'are', 'store', 'stores', 'shop', 'shops', 'place', 'places', 'restaurant', 'restaurants', 'food', 'eat', 'eating', 'meal', 'good', 'best', 'now', 'today', 'tonight', 'currently'].concat(DF_QUAL);
 
   function dfTermCoveredByFilter(t, intent, b) {
     const catWords = ['한식', '고기', '삼겹살', '제육', '김치찌개', '스파', '마사지', '아로마', '핫스톤', 'bbq', 'korean', 'grill', 'pork', 'spa', 'massage', 'aroma', '烤肉', '韓国', '韩式', '香氛',
@@ -3558,13 +3562,13 @@
     if (has(['나트랑', 'nha trang', 'ニャチャン', '芽莊'])) intent.regions.push('nhatrang');
     if (has(['한식', '고기', '삼겹살', '제육', '김치찌개', 'bbq', 'korean', 'grill', 'pork', '韓国', '韩式', '烤肉', '한식당'])) intent.cats.push('korean');
     if (has(['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '맛있는', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'ăn', 'レストラン', '料理', '食事', '餐廳', '美食'])) intent.cats.push('food');
-    if (has(['스파', '마사지', 'spa', 'massage', 'マッサージ', '按摩', '아로마', '핫스톤', 'aroma', 'hot stone', 'đá nóng', '香氛', '熱石'])) intent.cats.push('spa');
+    if (has(['스파', '마사지', '마시지', '마시사지', '맛사지', '마싸지', '마사쥐', '스빠', '아로마', '아로마테라피', '핫스톤', '타이마사지', '오일마사지', 'spa', 'massage', 'masage', 'aroma', 'hot stone', 'массаж', 'マッサージ', 'スパ', '按摩', 'đá nóng', '香氛', '熱石'])) intent.cats.push('spa');
     if (has(['카페', '커피', '디저트', '베이커리', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'カフェ', '喫茶', '咖啡', '甜點'])) intent.cats.push('cafe');
     const raw = low.replace(/[,.!?~·"'“”‘’()\[\]{}]/g, ' ').split(/\s+/);
     raw.forEach(function (w) {
       if (w.length < 2) return;
       if (DF_STOP.indexOf(w) >= 0) return;
-      if (['iksan', '익산', '나트랑', 'nha trang', '스파', 'spa', '마사지', 'massage', '한식', '고기', '삼겹살', '제육', '김치찌개', '아로마', '핫스톤', 'aroma'].indexOf(w) >= 0) return;
+      if (['iksan', '익산', '나트랑', 'nha trang', '스파', '마사지', '마시지', '마시사지', '맛사지', '마싸지', '마사쥐', '스빠', 'spa', 'massage', 'masage', '한식', '고기', '삼겹살', '제육', '김치찌개', '아로마', '아로마테라피', '핫스톤', 'aroma'].indexOf(w) >= 0) return;
       if (intent.terms.indexOf(w) < 0) intent.terms.push(w);
     });
     return intent;
@@ -3605,9 +3609,12 @@
       if (hit) { score += 2; reasons.push(T(b.kind)); } else { ok = false; }
     }
     const text = dfStoreText(key);
+    /* 띄어쓰기를 무시한 비교 — "Yenspa"처럼 붙여 써도 "Yen Spa" 매장이 걸린다. */
+    const textC = text.replace(/\s+/g, '');
     let termHits = 0;
     intent.terms.forEach(function (t) {
-      if (text.indexOf(t) >= 0 || dfTermCoveredByFilter(t, intent, b)) { termHits += 1; score += 1; if (reasons.length < 3) reasons.push('“' + t + '”'); }
+      const tc = t.replace(/\s+/g, '');
+      if (text.indexOf(t) >= 0 || (tc && textC.indexOf(tc) >= 0) || dfTermCoveredByFilter(t, intent, b)) { termHits += 1; score += 1; if (reasons.length < 3) reasons.push('“' + t + '”'); }
     });
     const hasStructural = intent.open || intent.group || intent.regions.length > 0 || intent.cats.length > 0;
     if (intent.terms.length && termHits === 0 && !hasStructural) ok = false;
@@ -3699,6 +3706,13 @@
   }
 
   function dfRunSearch(animate) {
+    /* 삼성 키보드 등 한글 조합 중에는 input 이벤트가 늦거나 값이 비어 있다 —
+       ‘AI로 찾기’를 눌렀을 때도 검색칸 값을 직접 읽어 조합 중 입력을 놓치지 않는다. */
+    const liveInput = document.getElementById('dirSearch');
+    if (liveInput && typeof liveInput.value === 'string') {
+      const liveVal = liveInput.value;
+      if (liveVal && liveVal !== dirQuery) { dirQuery = liveVal; dfRegionTried = ''; }
+    }
     /* 검색어에 지역명(강남구·해운대구·제주시…)이 있으면 그 지역으로 넘어간 뒤 다시 돈다. */
     if (!dfRegionGuard(animate)) return;
     /* 이전 지역에서 열려 있던 실증 매장 핀·팝업을 먼저 걷어낸다 — 다른 지역 검색에 익산 매장이 섞이지 않게. */
@@ -5786,6 +5800,16 @@
         clearTimeout(dirDebounce);
         dfRunSearch(true);
       }
+    });
+
+    /* 한글 조합(삼성 키보드 등)이 끝나는 순간 바로 검색한다 —
+       조합 중 input 이벤트만으로는 마지막 글자가 검색어에 안 들어오거나, Enter 없이 결과가 안 나오던 문제. */
+    document.addEventListener('compositionend', function (e) {
+      if (!e.target || e.target.id !== 'dirSearch') return;
+      if ((e.target.value || '') !== dirQuery) dfRegionTried = '';
+      dirQuery = e.target.value || '';
+      clearTimeout(dirDebounce);
+      dfRunSearch(false);
     });
 
     document.addEventListener('submit', function (e) {
