@@ -160,8 +160,17 @@ with sync_playwright() as pw:
     p5.wait_for_timeout(2500)
     body = p5.inner_text("body")
     if MODE == "live":
-        ok("review_text_live", "힘 있게 마사지 잘합니다." in body, body[:0])
-        ok("review_stars_live", "5.0" in body or "별점 5" in body, "")
+        ok("review_text_live", "힘 있게 마사지 잘합니다." in body, "")
+        lst = p5.locator("#plRvwList")
+        lt = lst.first.inner_text() if lst.count() else ""
+        ok("review_list_header", "★ 5" in lt and "리뷰 1건" in lt, lt[:120])
+        ok("review_author", "이영도" in lt, "")
+        cell = p5.locator(".ik-ratings .ik-rate.k .ik-rate-v")
+        ct = cell.first.inner_text() if cell.count() else ""
+        ok("rate_card_kamf", "★ 5" in ct and "1건" in ct, ct)
+        lst.first.scroll_into_view_if_needed()
+        p5.wait_for_timeout(300)
+        lst.first.screenshot(path=os.path.join(OUT, "%s-390-ko-review-list.png" % TAG))
     ok("no_errors_review", not e5, e5[:3])
     p5.screenshot(path=os.path.join(OUT, "%s-390-ko-review.png" % TAG))
 

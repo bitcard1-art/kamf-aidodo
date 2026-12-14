@@ -2812,6 +2812,7 @@
   function plKamfPaint() {
     const host = document.getElementById('plRvwList');
     if (host) { host.innerHTML = plKamfListHTML(); plKamfBindList(); }
+    plKamfRateSync();
   }
 
   /* 내가 쓴 리뷰 id 기억 — 서버 GET 은 작성자를 내보내지 않으므로, 저장 응답의 id 를 이 기기에 남겼다가
@@ -3307,10 +3308,29 @@
   }
 
   /* 평점·리뷰 카드 — 국내 매장은 b2b-aidodo-api 실시간 조회(구글·네이버·카카오·KAMF), 해외 매장은 연동 상태 카드 */
+  /* 3사 비교 카드의 KAMF 칸 — 등록된 KAMF 리뷰(GET /v1/kamf/reviews)와 같은 숫자를 쓴다.
+     (2026-12-14: 리뷰가 1건인데 카드에는 "0건"으로 남아 있던 것을 맞춤) */
+  function plKamfRateValue() {
+    const same = plKamf && plKamf.key === plKey();
+    if (!same || plKamf.count == null) {
+      return plKamf && plKamf.error
+        ? L5('리뷰 확인 실패', 'Reviews unavailable', 'Không tải được đánh giá', '口コミ取得できず', '評論載入失敗')
+        : L5('리뷰 확인 중…', 'Checking reviews…', 'Đang kiểm tra đánh giá…', '口コミ確認中…', '正在確認評論…');
+    }
+    if (!plKamf.count) return L5('아직 등록된 리뷰 없음', 'No reviews yet', 'Chưa có đánh giá', 'まだ口コミなし', '尚無評論');
+    return plCountText(plKamf.count, plKamf.avg);
+  }
+  function plKamfRateSync() {
+    const cell = document.querySelector('.ik-ratings .ik-rate.k .ik-rate-v');
+    if (cell) cell.textContent = plKamfRateValue();
+  }
+
   function rateCard(d) {
     if (!window.KAMF_IKSAN) return '';
     if (d.country === 'kr') return '<div class="ik-live-host" id="plLiveRateHost"></div>';
-    return window.KAMF_IKSAN.ratingBlock(d.external || null);
+    const ext = Object.assign({}, d.external || {});
+    ext.kamf = { value: plKamfRateValue() };
+    return window.KAMF_IKSAN.ratingBlock(ext);
   }
 
   function plPanelInfo(d, st) {
