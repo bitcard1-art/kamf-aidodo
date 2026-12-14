@@ -1665,7 +1665,7 @@ body{padding-bottom:env(safe-area-inset-bottom,0px);}
 .help-form{display:flex;gap:8px;margin:14px 0 0;}
 .help-form input{flex:1;min-width:0;height:44px;padding:0 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-family:inherit;font-size:13.4px;color:var(--ink);}
 .help-form input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,91,82,.1);}
-.help-form button{flex:none;height:44px;padding:0 16px;border:1px solid var(--teal);border-radius:12px;background:var(--teal);color:#fff;font-family:inherit;font-size:13px;font-weight:780;cursor:pointer;}
+.help-form button{flex:none;height:44px;padding:0 16px;border:1px solid var(--teal);border-radius:12px;background:var(--teal);color:#fff;font-family:inherit;font-size:13px;font-weight:780;cursor:pointer;white-space:nowrap;}
 .help-form button:hover{background:var(--teal-2);border-color:var(--teal-2);}
 .help-note{margin:9px 0 0;font-size:11.6px;line-height:1.6;color:var(--muted-2);}
 .help-foot{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:12px 0 0;border-top:1px solid var(--line-2);}
