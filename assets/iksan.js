@@ -429,9 +429,9 @@
     var byDong = {}, byCatL = {};
     var minLat = 90, minLng = 180, maxLat = -90, maxLng = -180;
     it.forEach(function (x) {
-      /* 띄어쓰기를 무시한 문자열 — "Yenspa"처럼 붙여 써도 "Yen Spa" 매장이 걸린다. */
-      x.sc = String(x.s || '').replace(/\s+/g, '');
-      x.ns = [x.name, x.nameLocal, x.nameEn, x.nameKo, x.nameVi].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, '');
+      /* 띄어쓰기·구두점을 무시한 문자열 — "Yenspa"·"Yens"로 붙여 써도 "Yen Spa"·"Yen's" 매장이 걸린다. */
+      x.sc = compactQ(x.s);
+      x.ns = compactQ([x.name, x.nameLocal, x.nameEn, x.nameKo, x.nameVi].filter(Boolean).join(' '));
       byDong[x.dong] = (byDong[x.dong] || 0) + 1;
       byCatL[x.catL] = (byCatL[x.catL] || 0) + 1;
       if (x.lat < minLat) minLat = x.lat;
@@ -1081,8 +1081,8 @@
     var c = compactQ(t);
     return !!c && String(it.sc || '').indexOf(c) >= 0;
   }
-  /* 검색어·상호를 공백 없이 비교할 때 쓰는 형태 ("Yen Spa" ↔ "Yenspa"). */
-  function compactQ(t) { return String(t == null ? '' : t).toLowerCase().replace(/\s+/g, ''); }
+  /* 검색어·상호를 공백·구두점 없이 비교할 때 쓰는 형태 ("Yen Spa" ↔ "Yenspa", "Yen's" ↔ "Yens"). */
+  function compactQ(t) { return String(t == null ? '' : t).toLowerCase().replace(/[\s'’"“”`&.,·\-_/\\]+/g, ''); }
   function nameHit(it, t) {
     var nm = String(it.name || '').toLowerCase();
     if (nm.indexOf(t) >= 0) return true;
