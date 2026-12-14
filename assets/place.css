@@ -1239,3 +1239,60 @@
   .df-hero-lite .pl-kicker{display:none;}
   .df-about-btn{margin-top:6px;}
 }
+
+/* ═══════════════════════════════════════════════════════════
+   2026-12-14 · 첫 화면 슬림 히어로 · 접이식 '지도 안내' · 폰 가독성/터치 · 앱 안전영역
+   ═══════════════════════════════════════════════════════════ */
+
+/* 히어로 — 한 줄 제목만 (긴 설명·통계는 ☰ 메뉴 → 지도 안내) */
+.df-hero-slim{padding:12px 0 0;}
+.df-hero-slim .pl-hero-in{padding:14px 18px;background:#fff;border:1px solid var(--line-2);border-radius:16px;}
+.pl-h1-slim{margin:0;font-size:clamp(18px,2.4vw,22px);line-height:1.36;letter-spacing:-.03em;}
+
+/* 접이식 '지도 안내 · 매장 통계 · 매장 등록' */
+.df-more{margin:26px 0 0;border:1px solid var(--line-2);border-radius:16px;background:#FBFDFC;overflow:hidden;}
+.df-more-s{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:14px 16px;
+  cursor:pointer;list-style:none;font-size:14px;font-weight:760;color:var(--ink);letter-spacing:-.01em;}
+.df-more-s::-webkit-details-marker{display:none;}
+.df-more-i{font-size:11px;color:var(--muted-2);transition:transform .2s;}
+.df-more[open] .df-more-i{transform:rotate(180deg);}
+.df-more-in{padding:2px 16px 18px;}
+
+/* 앱 안전영역 — 상태바·내비게이션바가 헤더/하단을 덮지 않게 (0px 이면 무영향) */
+.pl-hdr{padding-top:env(safe-area-inset-top,0px);}
+body{padding-bottom:env(safe-area-inset-bottom,0px);}
+.site-drawer{padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));}
+.dw-open [data-aidodo-cs]{display:none!important;}
+
+@media (max-width:640px){
+  /* 1) 본문·보조 문구 1~2px 확대 */
+  body{font-size:16.5px;}
+  .df-searchhint,.df-note,.df-map-note{font-size:12.6px;}
+  .df-chip{font-size:13.5px;min-height:44px;}
+  .df-nearchip{min-height:44px;font-size:13.5px;}
+  .df-ls-k{font-size:12px;}
+  .df-card-n,.ik-card-n{font-size:15px;}
+  .store-cat,.df-card-c{font-size:12.6px;}
+  .df-more-s{font-size:15px;}
+
+  /* 2) 헤더 터치 48px — 메뉴·언어·로그인 */
+  .pl-hdr-in{padding:0 12px;height:auto;min-height:64px;gap:8px;}
+  .pl-menu{width:48px;height:48px;border-radius:13px;}
+  .pl-menu svg{width:21px;height:21px;}
+  .langsel{height:46px;min-width:52px;padding:0 9px;border-radius:12px;}
+  .pl-langsel{height:44px;font-size:13px;min-width:34px;}
+  .langsel-globe{font-size:13.5px;}
+  .pl-login{height:46px;padding:0 13px;font-size:14px;border-radius:12px;}
+  .pl-login svg{width:17px;height:17px;}
+  .pl-brand-t b{font-size:17.5px;}
+  .pl-brand-t em{font-size:11px;letter-spacing:.06em;line-height:1.3;}
+  .pl-logo{width:38px;height:38px;font-size:16px;}
+
+  /* 3) 서랍(☰) — 큼직한 터치 */
+  .dw-item{min-height:60px;padding:12px 12px;}
+  .dw-item .dw-txt b{font-size:15.5px;}
+  .dw-item .dw-txt em{font-size:12.5px;}
+  .dw-ic{width:38px;height:38px;}
+  .dw-link{min-height:48px;font-size:14px;}
+  .dw-x{min-width:46px;min-height:46px;}
+}

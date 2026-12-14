@@ -823,3 +823,8 @@ body.dw-open{overflow:hidden;}
   .ws-menu-btn span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
   .ws-menu-btn{padding:0 9px;}
 }
+
+/* 앱 챗봇 버튼이 서랍(☰) 항목을 가리지 않게 — 서랍이 열려 있는 동안만 숨긴다 */
+body:has(.side-drawer.is-open) [data-aidodo-cs],
+body:has(.drawer.is-open) [data-aidodo-cs],
+body:has(.site-drawer.on) [data-aidodo-cs]{display:none!important}

@@ -3113,41 +3113,9 @@
       ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')]
     ];
     host.innerHTML = '' +
-      '<section class="pl-hero df-hero df-hero-lite">' +
+      '<section class="pl-hero df-hero df-hero-lite df-hero-slim">' +
         '<div class="pl-hero-in">' +
-          '<p class="pl-kicker">' +
-            '<span>' + L5('KAMF · 소상공인 매장 디렉터리', 'KAMF · small-business store directory', 'KAMF · danh bạ cửa hàng hộ kinh doanh', 'KAMF・小規模事業者の店舗ディレクトリ', 'KAMF · 小微商家店家目錄') + '</span>' +
-            '<span class="pl-dot" aria-hidden="true"></span>' +
-            '<span>' + L5('한국 256개 시·군·구 + 해외 95개 도시', 'All 256 Korean districts + 95 cities abroad', '256 quận/huyện Hàn Quốc + 95 thành phố nước ngoài', '韓国256市区郡＋海外95都市', '韓國 256 市郡區 ＋ 海外 95 城市') + '</span>' +
-          '</p>' +
-          '<h1 class="pl-h1">' + L5('사람과 AI가 함께 찾고, 가게 AI 비서가 직접 응대하는 동네 지도', 'A neighbourhood map people and AI find together, with each shop’s own AI assistant answering', 'Bản đồ khu phố mà người và AI cùng tìm, trợ lý AI của quán trực tiếp trả lời', '人とAIがいっしょに探し、店のAIアシスタントが直接応対する街の地図', '人與 AI 一起尋找、由店家 AI 助理直接應答的街區地圖') + '</h1>' +
-          '<p class="df-oneline">' + L5('실증 매장 1호(익산 서울식당)를 포함해 전국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳 — 모두 3,184,227곳을 지역·업종·동으로 찾습니다. 「내 주변」이나 도시 이름 검색으로 바로 전환하고, 카드를 열면 지도·평점·AI 안내까지 보입니다.', 'All 3,184,227 stores — 2,753,778 across 256 Korean districts and 430,449 in 95 cities abroad, with pilot store #1 (Seoul Sikdang in Iksan) among them. Switch straight to “Near me” or search a city name; each card opens the map, live ratings and what AI can answer.', 'Toàn bộ 3.184.227 quán — 2.753.778 ở 256 quận/huyện Hàn Quốc và 430.449 ở 95 thành phố nước ngoài, gồm quán thí điểm số 1 (Nhà hàng Seoul, Iksan). Chuyển ngay sang “Quanh đây” hoặc tìm tên thành phố; mở thẻ để xem bản đồ, điểm trực tiếp và điều AI trả lời được.', '実証店1号（益山ソウル食堂）を含め、韓国256市区郡2,753,778店と海外95都市430,449店 — 計3,184,227店を地域・業種・行政区で探せます。「近く」や都市名検索ですぐ切り替わり、カードを開けば地図・評価・AI案内まで見えます。', '包含實證 1 號店（益山首爾食堂），全韓國 256 個市郡區 2,753,778 家與海外 95 城市 430,449 家 —— 共 3,184,227 家，依地區、業別、行政區尋找。用「附近」或城市名搜尋即可立刻切換；打開卡片可看地圖、即時評分與 AI 說明。') + '</p>' +
-          '<button type="button" class="df-about-btn" id="dfAboutBtn" aria-expanded="false" aria-controls="dfAbout">' +
-            '<span class="df-about-t">' + L5('이 지도에 대하여 — 자세히 보기', 'About this map — details', 'Về bản đồ này — chi tiết', 'この地図について — 詳しく', '關於此地圖 — 詳細') + '</span>' +
-            '<span class="df-about-i" aria-hidden="true">▾</span>' +
-          '</button>' +
-          '<div class="df-about" id="dfAbout" hidden>' +
-            '<p class="pl-tag">' + L5('한국 275만 + 해외 43만, 모두 318만 매장을 지역·업종·동으로 찾고, 카드를 열면 구글·네이버·카카오 평점을 실시간으로 조회합니다. 사장님은 내 가게 AI 비서로 손님·AI의 문의와 예약 응대를 연결해 가며, 예약·결제 연동은 준비 중입니다.', 'Find any of 3.18 million stores — 2.75 million in Korea and 430,449 across 95 cities abroad — by area, category or neighbourhood, and open a card to look up Google, Naver and Kakao ratings live. Owners connect their store’s AI assistant to answer enquiries and bookings from guests and their AIs; booking and payment links are in preparation.', 'Tìm 2,97 triệu cửa hàng — 2,75 triệu ở Hàn Quốc và 430.449 ở 95 thành phố nước ngoài — theo khu vực, ngành, phường và mở thẻ để tra điểm Google · Naver · Kakao trực tiếp. Chủ quán kết nối trợ lý AI của quán để trả lời câu hỏi, đặt chỗ; liên kết đặt chỗ và thanh toán đang chuẩn bị.', '韓国275万＋海外39万、計318万店を地域・業種・地域で探し、カードを開くとGoogle・NAVER・カカオの評価をリアルタイムで照会します。オーナーは店のAIアシスタントでお客様・AIからの問い合わせと予約応対をつないでいき、予約・決済連携は準備中です。', '韓國 275 萬＋海外 43 萬、共 297 萬家店，依地區、業別、行政區尋找，打開卡片即時查詢 Google、Naver、Kakao 評分。老闆以店家的 AI 助理串接顧客與 AI 的詢問、訂位；訂位與付款串接準備中。') + '</p>' +
-            '<p class="df-mode"><b>' + L5('① 손님 — 매장 찾기', '① Guest — find a store', '① Khách — tìm quán', '① お客様 — 店舗を探す', '① 顧客 — 找店家') + '</b><span>' + L5('지역·업종·상호로 찾고 지도·평점을 봅니다. 사장님 신청은 아래 ②에서 합니다.', 'Search by area, category or name, with map and ratings. Owner sign-up is ② below.', 'Tìm theo khu vực, ngành, tên; xem bản đồ và điểm. Đăng ký chủ quán ở ② bên dưới.', '地域・業種・店名で探し、地図・評価を見ます。オーナー申請は下の②です。', '依地區、業別、店名尋找並看地圖與評分。老闆申請在下方 ②。') + '</span></p>' +
-            '<p class="df-searchhint">' +
-              L5('전국 256개 시·군·구 2,753,778곳 + 해외 95개 도시 430,449곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등)을 검색합니다. 기본 지역은 익산시입니다 — “강남구 카페”나 “오사카 맛집”처럼 지역명을 함께 넣으면 그 지역으로 지도가 이동합니다. 요약·목록·지도가 같은 조건으로 함께 걸립니다.',
-                 'Searching 2,753,778 stores in all 256 Korean districts plus 430,449 in 95 cities abroad (Tokyo, Osaka, Taipei, Bangkok, Paris, New York, Shanghai, Shenzhen and more). The map opens on Iksan — add an area to the search, such as “Gangnam cafe” or “Osaka food” (in Korean, 강남구 카페 · 오사카 맛집), and it moves there. The summary, list and map always use the same condition.',
-                 'Tìm trong 2.753.778 cửa hàng ở 256 quận/huyện Hàn Quốc và 430.449 quán ở 95 thành phố nước ngoài (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…). Bản đồ mở ở Iksan — nhập kèm khu vực như “강남구 카페”, “오사카 맛집” để chuyển tới đó. Tóm tắt, danh sách và bản đồ luôn dùng cùng điều kiện.',
-                 '全国256市区郡 2,753,778店＋海外95都市430,449店（東京・大阪・台北・バンコク・パリ・ニューヨーク・上海・深圳など）を検索します。初期表示は益山市です — 「강남구 카페」「오사카 맛집」のように地域名を一緒に入れるとその地域へ地図が移動します。要約・一覧・地図は同じ条件で絞ります。',
-                 '搜尋全國 256 個市郡區 2,753,778 家與海外 95 城市 430,449 家（東京、大阪、台北、曼谷、巴黎、紐約、上海、深圳等）。預設地區為益山市 — 像「강남구 카페」「오사카 맛집」一樣加上地區名，地圖就會移到該地。摘要、清單與地圖使用同一條件。') +
-            '</p>' +
-            '<div class="df-examples" role="group" aria-label="' + L5('예시 검색', 'Example searches', 'Tìm ví dụ', '検索例', '搜尋範例') + '">' +
-              '<span class="df-ex-k">' + L5('바로 검색', 'Try', 'Thử', 'すぐ検索', '直接搜尋') + '</span>' +
-              ['강남구 카페', '신갈동 맛집', '도쿄 카페', '오사카 맛집', '방콕 마사지', '파리 카페'].map(function (q) {
-                return '<button type="button" class="df-ex" data-dexample="' + q + '">' + q + '</button>';
-              }).join('') +
-            '</div>' +
-            '<p class="df-searchhint df-searchready">' + L5('지금 되는 것: 검색 · 지도 · 업종/동 필터 · 3사 평점 조회   |   준비 중: 예약·결제 연동, 사장님 AI 자동 응대',
-              'Working now: search · map · category/neighbourhood filters · 3-source ratings   |   In preparation: booking and payment links, automatic owner AI replies',
-              'Đang chạy: tìm kiếm · bản đồ · lọc ngành/phường · điểm 3 nguồn   |   Đang chuẩn bị: liên kết đặt chỗ, thanh toán, AI chủ quán tự trả lời',
-              '現在できること: 検索・地図・業種/行政区フィルター・3サイト評価の照会   |   準備中: 予約・決済連携、オーナーAIの自動応答',
-              '目前可用：搜尋 · 地圖 · 業別/行政區篩選 · 三來源評分查詢   |   準備中：訂位與付款串接、老闆 AI 自動回覆') + '</p>' +
-          '</div>' +
+          '<h1 class="pl-h1 pl-h1-slim">' + L5('동네 매장 찾기', 'Find local shops', 'Tìm quán quanh đây', '近所の店を探す', '找附近店家') + '</h1>' +
         '</div>' +
       '</section>' +
 
@@ -3164,7 +3132,7 @@
               return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>';
             }).join('') +
           '</div>' +
-          '<p class="df-searchhint df-hint-one" id="dfSearchHint">' + L5('“강남구 카페”처럼 지역명을 함께 넣으면 그 지역으로 지도가 이동합니다. 사장님은 아래 ② 「내 매장 AI 연결」에서 동의 1클릭.', 'Add an area such as “Gangnam cafe” and the map moves there. Owners link their store from ② “Link my store to AI” below — one consent click.', 'Thêm khu vực như “quán cà phê Gangnam” để bản đồ chuyển tới đó. Chủ quán liên kết quán ở ② “Liên kết quán với AI” bên dưới — một lần đồng ý.', '「江南カフェ」のように地域名を一緒に入れると、その地域へ地図が移動します。オーナーは下の②「自店のAI連携」から同意1クリックです。', '像「江南咖啡」一樣加上地區名，地圖就會移到該地。老闆在下方 ②「申請我的店家 AI 連結」一次同意即可。') + '</p>' +
+          '<p class="df-searchhint df-hint-one" id="dfSearchHint" hidden></p>' +
           '<details class="df-situ-wrap">' +
             '<summary><span class="df-situ-k">' + L5('누구랑, 어떤 분위기?', 'Who with, what mood?', 'Đi cùng ai, không khí nào?', '誰と、どんな雰囲気？', '和誰、什麼氣氛？') + '</span><span class="df-situ-c">' + L5('조건 더 넣기', 'Add a condition', 'Thêm điều kiện', '条件を追加', '增加條件') + '</span></summary>' +
             '<div class="df-situ ik-situ-above-map" role="group" aria-label="' + L5('누구랑, 어떤 분위기?', 'Who with, what mood?', 'Đi cùng ai, không khí nào?', '誰と、どんな雰囲気？', '和誰、什麼氣氛？') + '">' +
@@ -3221,6 +3189,10 @@
         '<p class="df-map-note">' + L5('지도는 기본 지역(익산)에서 시작합니다. 위 시·도 → 시·군·구로 전국과 해외 95개 도시 어디든 바꿀 수 있습니다. © OpenStreetMap contributors · 타일을 불러오지 못하면 지도 대신 목록으로 안내합니다. 해외 95개 도시 매장 데이터 © OpenStreetMap contributors (ODbL), 타이베이·가오슝·타이중·타이난·신베이·타오위안·화롄 일부 © 대만 교통부 관광서.', 'The map opens on the default area (Iksan). Use Province → District above to move anywhere in Korea or to one of the 95 cities abroad. Map © OpenStreetMap contributors · if tiles cannot load, the list stands in for the map. Store data for the 81 overseas cities © OpenStreetMap contributors (ODbL); part of Taipei, Kaohsiung, Taichung, Tainan, New Taipei, Taoyuan and Hualien © Taiwan Tourism Bureau.', 'Bản đồ mở ở khu vực mặc định (Iksan). Dùng Tỉnh → Quận/huyện ở trên để chuyển tới bất kỳ đâu ở Hàn Quốc hoặc 95 thành phố nước ngoài. Bản đồ © OpenStreetMap contributors · nếu không tải được bản đồ, danh sách thay thế. Dữ liệu quán 95 thành phố nước ngoài © OpenStreetMap contributors (ODbL); một phần Đài Bắc, Cao Hùng, Đài Trung, Đài Nam, Tân Bắc, Đào Viên, Hoa Liên © Cục Du lịch Đài Loan.', '地図は初期地域（益山）から始まります。上の市·道→市区郡で韓国全国と海外95都市のどこへでも変えられます。地図 © OpenStreetMap contributors · タイルを読み込めない場合は一覧で案内します。海外95都市の店舗データ © OpenStreetMap contributors（ODbL）、台北・高雄・台中・台南・新北・桃園・花蓮の一部 © 台湾交通部観光署。', '地圖從預設地區（益山）開始。用上方市·道→市郡區可切換韓國全國與海外 95 城市任何一處。地圖 © OpenStreetMap contributors · 若圖磚無法載入，以清單代替。海外 95 城市店家資料 © OpenStreetMap contributors（ODbL），台北、高雄、台中、台南、新北、桃園、花蓮部分 © 台灣交通部觀光署。') + '</p>' +
       '</section>' +
 
+      '<details class="df-more" id="dfMore">' +
+        '<summary class="df-more-s"><span>' + L5('지도 안내 · 매장 통계 · 매장 등록', 'About the map · store data · owner sign-up', 'Về bản đồ · dữ liệu quán · đăng ký chủ quán', '地図の説明・店舗統計・店舗登録', '地圖說明 · 店家統計 · 店家註冊') + '</span>' +
+          '<span class="df-more-i" aria-hidden="true">▾</span></summary>' +
+        '<div class="df-more-in">' +
       '<section class="df-why">' +
         '<div><b>' + L5('사람에게는', 'For people', 'Cho người', '人には', '對人') + '</b><span>' + L5('매장 플레이스 — 메뉴·영업시간·예약·정보', 'a store place page — menu, hours, bookings, info', 'trang quán — thực đơn, giờ, đặt chỗ, thông tin', '店舗プレイス — メニュー・営業時間・予約・情報', '店家頁 — 菜單、營業時間、訂位、資訊') + '</span></div>' +
         '<div><b>' + L5('AI 비서에게는', 'For AI assistants', 'Cho trợ lý AI', 'AI秘書には', '對 AI 助理') + '</b><span>' + L5('JSON-LD·llms.txt — 같은 값을 읽습니다', 'JSON-LD and llms.txt — the same values', 'JSON-LD và llms.txt — cùng giá trị', 'JSON-LD・llms.txt — 同じ値を読みます', 'JSON-LD 與 llms.txt — 讀到相同內容') + '</span></div>' +
@@ -3257,7 +3229,9 @@
           '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' →</button>' +
           '<button type="button" class="pl-btn" data-plogin>' + L5('내 매장 AI 연결 신청', 'Link my store to AI', 'Đăng ký liên kết quán với AI', '自店のAI連携を申し込む', '申請我的店家 AI 連結') + '</button>' +
         '</div>' +
-      '</section>';
+      '</section>' +
+        '</div>' +
+      '</details>';
     dfRenderIntlDb();
     dfRenderMapFallback();
     dfInitMap();
@@ -5094,6 +5068,22 @@
   }
 
   /* ---------------- 고객용 드로어 ---------------- */
+  /* 첫 화면에서 내린 설명(지도 안내·매장 통계·매장 등록) — ☰ 메뉴에서 연다. */
+  function openDfMore(targetSel) {
+    closePlaceDrawer();
+    const box = document.querySelector('#dfMore');
+    if (!box) return;
+    box.open = true;
+    const target = (targetSel && box.querySelector(targetSel)) || box;
+    /* 목록·지도가 늦게 그려져 위치가 밀리므로 두 번 맞춘다. */
+    [80, 700, 1500].forEach(function (ms) {
+      setTimeout(function () {
+        try { target.scrollIntoView({ behavior: ms > 100 ? 'smooth' : 'auto', block: 'start' }); }
+        catch (e) { target.scrollIntoView(); }
+      }, ms);
+    });
+  }
+
   function renderPlaceDrawer() {
     const nav = document.querySelector('#placeDrawerNav');
     const foot = document.querySelector('#placeDrawerFoot');
@@ -5135,12 +5125,18 @@
             '<button type="button" class="dw-link" data-aropen><span>' + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</span><span aria-hidden="true">→</span></button>' +
             '<a class="dw-link" href="' + d.phoneHref + '"><span>' + esc(d.phone) + '</span><span aria-hidden="true">☎</span></a>'
           : '<a class="dw-link" href="https://aidodo.kr/directory/" target="_blank" rel="noopener"><span>' + L5('기업·해외 바이어 (B2B)', 'Companies and overseas buyers (B2B)', 'Doanh nghiệp · người mua nước ngoài (B2B)', '企業・海外バイヤー（B2B）', '企業與海外買家（B2B）') + '</span><span aria-hidden="true">↗</span></a>') +
+        '<button type="button" class="dw-link" data-dfmore><span>' + L5('지도 안내 · 매장 통계', 'About the map · store data', 'Về bản đồ · dữ liệu quán', '地図の説明・店舗統計', '地圖說明 · 店家統計') + '</span><span aria-hidden="true">→</span></button>' +
+        '<button type="button" class="dw-link" data-dfowner><span>' + L5('매장 등록 · AI 비서 연결', 'Register a store · link AI', 'Đăng ký quán · liên kết AI', '店舗登録・AI連携', '店家註冊 · 串接 AI') + '</span><span aria-hidden="true">→</span></button>' +
         '<button type="button" class="dw-link" id="drawerLogin"><span>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + '</span><span aria-hidden="true">→</span></button>' +
         '<a class="dw-link" href="mailto:ydlee@krsys.net"><span>ydlee@krsys.net</span><span aria-hidden="true">↗</span></a>' +
         '<a class="dw-link" href="llms.txt"><span>llms.txt</span></a>' +
         '<p class="dw-copy">© 2026 KRSYS Inc.</p>';
       const dl = document.querySelector('#drawerLogin');
       if (dl) dl.addEventListener('click', function () { closePlaceDrawer(); openLogin(); });
+      const more = document.querySelector('[data-dfmore]');
+      if (more) more.addEventListener('click', function () { openDfMore(); });
+      const owner = document.querySelector('[data-dfowner]');
+      if (owner) owner.addEventListener('click', function () { openDfMore('.df-owner'); });
     }
   }
 
