@@ -1501,6 +1501,21 @@ body{padding-bottom:env(safe-area-inset-bottom,0px);}
 .sec-cs-q{margin:0;padding:8px 10px;border-radius:10px 10px 10px 3px;background:#F1F5F3;font-size:11.4px;line-height:1.55;color:#2C3D38;}
 .sec-cs-a{margin:0;padding:8px 10px;border-radius:10px 10px 3px 10px;background:var(--mint);font-size:11.4px;line-height:1.55;color:var(--teal-ink);}
 .sec-cs-h{margin:0;padding:6px 10px;border-radius:9px;border:1px dashed var(--mint-2);font-size:10.6px;font-weight:740;color:var(--teal-3);}
+/* AI 고객센터(CS) 실제 연결 — cs.aidodo.kr 샘플 링크·인라인 체험 */
+.sec-cs-open,.sec-cs-inline{justify-content:center;text-align:center;width:100%;margin-top:2px;text-decoration:none;}
+.sec-cs-inline{min-height:36px;}
+.sec-cs-live{margin:12px 0 0;}
+.sec-cs-frame-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin:0 0 7px;}
+.sec-cs-frame-h b{font-size:12.6px;font-weight:800;color:var(--ink);letter-spacing:-.02em;}
+.sec-cs-frame-h a{font-size:11.4px;font-weight:760;color:var(--teal-ink);text-decoration:none;border-bottom:1px solid var(--mint-2);}
+.sec-cs-frame{display:block;width:100%;height:min(72vh,620px);min-height:420px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);}
+.sec-pub-cs{margin:12px 0 0;padding:11px 12px 12px;border:1px solid var(--line-2);border-radius:12px;background:#FCFEFD;}
+.sec-cs-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin:0 0 6px;}
+.sec-cs-form2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;}
+.sec-cs-form input{min-width:0;min-height:36px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  font-family:inherit;font-size:12.6px;color:var(--ink);}
+.sec-cs-form input:focus{outline:2px solid var(--mint-2);outline-offset:1px;}
+@media (max-width:560px){.sec-cs-form,.sec-cs-form2{grid-template-columns:1fr;}.sec-cs-form .pl-btn{width:100%;justify-content:center;}.sec-cs-frame{height:min(70vh,560px);min-height:380px;}}
 .sec-gate3{margin:0;padding:0;list-style:none;display:grid;gap:5px;}
 .sec-gate3 li{display:flex;align-items:baseline;gap:6px;font-size:11.4px;line-height:1.5;color:#3D4E49;}
 .sec-gate3 b{flex:none;font-size:10px;font-weight:800;color:var(--teal);}

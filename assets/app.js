@@ -3660,6 +3660,9 @@
   let dfSector = 'local';
   let dfEntDemo = 'req';
   let dfPubDept = 'tax';
+  /* 지자체 AI 민원 창구 샘플을 열 때 쓰는 기관명 — cs.aidodo.kr/sample/?type=public 로 넘긴다. */
+  let dfPubCsName = '전주시청';
+  let dfPubCsUrl = 'https://www.jeonju.go.kr';
   let dfPubQ = 0;
   let dfPubApproved = false;
   const DF_ENT_PRESETS = [
@@ -3907,6 +3910,51 @@
     return DF_ENT_DOMAINS[s.toLowerCase().replace(/\s+/g, '')] || '';
   }
 
+  /* cs.aidodo.kr/sample/ — 기업·기관 이름을 넘기면 그 이름으로 만든 AI 고객센터 샘플이 열린다.
+     (파라미터: name·url·type(corp|public|store)·sector·geo·lang) */
+  function dfCsUrl(o) {
+    const p = new URLSearchParams();
+    p.set('name', (o && o.name) || 'AIDODO');
+    if (o && o.url) p.set('url', o.url);
+    p.set('type', o && o.type === 'public' ? 'public' : 'corp');
+    if (o && o.sector) p.set('sector', o.sector);
+    if (o && o.geo) p.set('geo', o.geo);
+    p.set('lang', (typeof lang === 'string' && ['ko', 'en', 'ja', 'vi', 'zh'].indexOf(lang) >= 0) ? lang : 'ko');
+    return 'https://cs.aidodo.kr/sample/?' + p.toString();
+  }
+
+  /* 인라인 CS 체험 — 실제 cs.aidodo.kr 샘플을 이 화면 안 iframe 으로 띄운다(같은 창에서 대화 가능). */
+  let dfCsOpen = {};
+  function dfCsPanel(hostId, o) {
+    const host = document.getElementById(hostId);
+    if (!host) return;
+    const url = dfCsUrl(o);
+    if (dfCsOpen[hostId]) {
+      dfCsOpen[hostId] = false;
+      host.hidden = true;
+      host.innerHTML = '';
+      document.querySelectorAll('[data-cs-toggle="' + hostId + '"]').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        b.textContent = b.getAttribute('data-cs-label') || b.textContent;
+      });
+      return;
+    }
+    dfCsOpen[hostId] = true;
+    host.hidden = false;
+    host.innerHTML =
+      '<div class="sec-cs-frame-h">' +
+        '<b>' + esc((o && o.name) || 'AIDODO') + ' ' + L5('AI 고객센터', 'AI help desk', 'Tổng đài AI', 'AI窓口', 'AI 客服') + '</b>' +
+        '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + L5('새 창으로 열기', 'Open in a new window', 'Mở cửa sổ mới', '新しい窓で開く', '另開視窗') + ' ↗</a>' +
+      '</div>' +
+      '<iframe class="sec-cs-frame" src="' + esc(url) + '" title="' + esc((o && o.name) || 'AIDODO') + ' AI CS" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
+      '<p class="sec-demo-n">' + L5('cs.aidodo.kr의 실제 AI 고객센터(승인 전 시범 샘플)입니다. 여기서 나눈 대화는 그 샘플 화면 안에서만 돌고, 이 페이지에는 저장되지 않습니다.', 'This is the live AI help desk sample at cs.aidodo.kr (a pre-approval sample). The conversation runs inside that sample and is not stored on this page.', 'Đây là tổng đài AI thật ở cs.aidodo.kr (bản mẫu trước khi duyệt). Hội thoại chạy trong bản mẫu đó, không lưu trên trang này.', 'cs.aidodo.kr の実際のAI窓口（承認前の試作サンプル）です。会話はそのサンプル内で動き、このページには保存されません。', '這是 cs.aidodo.kr 的實際 AI 客服（核准前示範樣本）。對話只在該樣本內運作，不會儲存在此頁面。') + '</p>';
+    document.querySelectorAll('[data-cs-toggle="' + hostId + '"]').forEach(function (b) {
+      if (!b.getAttribute('data-cs-label')) b.setAttribute('data-cs-label', b.textContent);
+      b.setAttribute('aria-expanded', 'true');
+    });
+    host.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
   /* ── 🏢 기업 패널 ─────────────────────────────────────────── */
   function dfEnterpriseHtml() {
     const flow = [
@@ -4133,13 +4181,17 @@
         '<div class="sec-demo3">' +
           '<div class="sec-demo-c" id="dfEntGeoCol">' + dfEntGeoCard() + '</div>' +
           '<div class="sec-demo-c">' +
-            '<p class="sec-demo-k">' + L5('AI 고객센터 (CS)', 'AI help desk (CS)', 'Tổng đài AI (CS)', 'AI窓口（CS）', 'AI 客服（CS）') + '</p>' +
+            '<p class="sec-demo-k">' + L5('AI 고객센터 (CS)', 'AI help desk (CS)', 'Tổng đài AI (CS)', 'AI窓口（CS）', 'AI 客服（CS）') +
+              '<span class="sec-demo-e live">' + L5('실제 연결', 'live', 'đã nối', '実接続', '已連結') + '</span></p>' +
             '<div class="sec-cs">' +
               '<p class="sec-cs-q">' + L5('고객 · “납기랑 최소 주문량이 어떻게 되나요?”', 'Customer · “What are the lead time and minimum order?”', 'Khách · “Thời gian giao và số lượng tối thiểu là bao nhiêu?”', 'お客様 · 「納期と最小発注量は？」', '客戶 · 「交期與最小訂購量是多少？」') + '</p>' +
               '<p class="sec-cs-a">' + L5('AI · 정문에서 신원 확인을 마친 문의입니다. 공개된 자료에 있는 값만 안내하고, 확인이 필요한 값은 담당자에게 넘깁니다.', 'AI · This came through the front door with identity checked. It answers only from published material and passes anything unconfirmed to a person.', 'AI · Yêu cầu đã qua xác minh danh tính tại cổng chính. Chỉ trả lời theo tài liệu công khai, giá trị chưa xác nhận thì chuyển cho người phụ trách.', 'AI · 玄関で身元確認を終えた問い合わせです。公開資料にある値だけを案内し、確認が必要な値は担当者へ渡します。', 'AI · 這是已於入口完成身分確認的詢問。只依公開資料回答，需確認的值轉給承辦人。') + '</p>' +
               '<p class="sec-cs-h">' + L5('담당자 · 확인 후 1영업일 안에 회신', 'Staff · reply within one business day after checking', 'Phụ trách · phản hồi trong 1 ngày làm việc', '担当者 · 確認後1営業日以内に返信', '承辦人 · 確認後 1 個工作日內回覆') + '</p>' +
+              '<a class="pl-btn p sec-cs-open" href="' + esc(dfCsUrl({ name: dfEntSample.q, url: dfEntSample.url, type: 'corp' })) + '" target="_blank" rel="noopener" data-ent-cs-open>' +
+                L5('이 기업 AI 고객센터 열기', 'Open this company’s AI help desk', 'Mở tổng đài AI của công ty này', 'この企業のAI窓口を開く', '開啟該公司 AI 客服') + ' ↗</a>' +
+              '<button type="button" class="pl-btn sec-cs-inline" data-cs-toggle="dfEntCsLive" aria-expanded="false" data-cs-label="' + L5('여기서 바로 체험', 'Try it right here', 'Thử ngay tại đây', 'ここで試す', '在此試用') + '">' + L5('여기서 바로 체험', 'Try it right here', 'Thử ngay tại đây', 'ここで試す', '在此試用') + '</button>' +
             '</div>' +
-            '<p class="sec-demo-n">' + L5('대화 예시입니다. 실제 응답은 정식 연동 뒤 이 회사 자료로만 만들어집니다.', 'An example conversation. Real replies are made only from this company material after go-live.', 'Hội thoại ví dụ. Phản hồi thật chỉ sinh ra từ tài liệu công ty sau khi liên kết chính thức.', '会話例です。実際の応答は正式連携後にこの会社の資料からのみ作られます。', '對話範例。實際回應在正式串接後只依該公司資料產生。') + '</p>' +
+            '<p class="sec-demo-n">' + L5('위 두 줄은 예시 대화입니다. 버튼을 누르면 cs.aidodo.kr의 이 기업 AI 고객센터(승인 전 시범 샘플)가 새 창이나 이 화면 안에서 바로 열립니다.', 'The two lines above are an example. The buttons open this company’s AI help desk at cs.aidodo.kr (a pre-approval sample) in a new window or right here.', 'Hai dòng trên là hội thoại ví dụ. Các nút mở tổng đài AI của công ty tại cs.aidodo.kr (bản mẫu trước khi duyệt) ở cửa sổ mới hoặc ngay tại đây.', '上の2行は会話例です。ボタンを押すと、cs.aidodo.kr のこの企業のAI窓口（承認前の試作サンプル）が新しい窓またはこの画面内で開きます。', '上方兩行是示範對話。按下按鈕會在另開視窗或此畫面內開啟 cs.aidodo.kr 的該公司 AI 客服（核准前示範樣本）。') + '</p>' +
           '</div>' +
           '<div class="sec-demo-c">' +
             '<p class="sec-demo-k">' + L5('KAMF 정문', 'KAMF front door', 'Cổng chính KAMF', 'KAMF 玄関', 'KAMF 入口') + '</p>' +
@@ -4152,6 +4204,7 @@
             '<p class="sec-demo-n">' + L5('정문은 세 영역이 같이 씁니다 — 소상공인 매장도 같은 인증·위임·기록을 씁니다.', 'All three areas share this door — small shops use the same identity, delegation and records.', 'Cả ba lĩnh vực dùng chung cổng này — quán nhỏ cũng dùng cùng xác minh, uỷ quyền, bản ghi.', '玄関は3領域共通です — 小規模店舗も同じ認証・委任・記録を使います。', '入口由三領域共用 — 小微店家也用同一套驗證、委派與紀錄。') + '</p>' +
           '</div>' +
         '</div>' +
+        '<div id="dfEntCsLive" class="sec-cs-live" hidden></div>' +
         '<div class="sec-approve">' +
           '<button type="button" class="pl-btn p" data-ent-approve>' + (dfEntSample.approved
             ? L5('승인 요청서 접기', 'Close the approval request', 'Thu gọn yêu cầu duyệt', '承認依頼を閉じる', '收起核准申請')
@@ -4395,7 +4448,23 @@
       }).join('') + '</div>' +
       '<div class="sec-chain">' + steps.map(function (s) {
         return '<div class="sec-step"><span class="sec-step-k">' + s[0] + '</span><span class="sec-step-v">' + s[1] + '</span></div>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' +
+      '<div class="sec-pub-cs">' +
+        '<p class="sec-demo-k">' + L5('AI 고객센터 (CS)', 'AI help desk (CS)', 'Tổng đài AI (CS)', 'AI窓口（CS）', 'AI 客服（CS）') +
+          '<span class="sec-demo-e live">' + L5('실제 연결', 'live', 'đã nối', '実接続', '已連結') + '</span></p>' +
+        '<form class="sec-cs-form sec-cs-form2" data-pub-cs-form>' +
+          '<input id="dfPubCsInst" type="text" name="inst" maxlength="40" value="' + esc(dfPubCsName) + '" ' +
+            'placeholder="' + L5('기관명 (예: 전주시청)', 'Authority name (e.g. Jeonju City)', 'Tên cơ quan (ví dụ: Jeonju)', '機関名（例：全州市庁）', '機關名稱（例：全州市廳）') + '" ' +
+            'aria-label="' + L5('기관명', 'Authority name', 'Tên cơ quan', '機関名', '機關名稱') + '">' +
+          '<input id="dfPubCsUrl" type="text" name="site" maxlength="120" value="' + esc(dfPubCsUrl) + '" ' +
+            'placeholder="' + L5('홈페이지 주소 (선택)', 'Website (optional)', 'Trang web (tuỳ chọn)', 'ホームページ（任意）', '網站（選填）') + '" ' +
+            'aria-label="' + L5('홈페이지 주소', 'Website address', 'Địa chỉ website', 'ホームページURL', '網站網址') + '">' +
+          '<button type="submit" class="pl-btn p">' + L5('지자체 AI 민원 창구 열기', 'Open the authority AI desk', 'Mở quầy AI hành chính', '自治体AI窓口を開く', '開啟地方政府 AI 窗口') + ' ↗</button>' +
+        '</form>' +
+        '<button type="button" class="pl-btn" data-cs-toggle="dfPubCsLive" aria-expanded="false" data-cs-label="' + L5('여기서 바로 체험', 'Try it right here', 'Thử ngay tại đây', 'ここで試す', '在此試用') + '">' + L5('여기서 바로 체험', 'Try it right here', 'Thử ngay tại đây', 'ここで試す', '在此試用') + '</button>' +
+        '<p class="sec-demo-n">' + L5('기관 이름을 넣으면 cs.aidodo.kr에서 그 기관의 AI 민원 창구 샘플(type=public)이 실제로 열립니다. 위 부서 예시는 화면 설명이고, 이 버튼이 실제 AI 고객센터로 가는 길입니다.', 'Enter an authority and cs.aidodo.kr opens that authority’s AI civil-service desk (type=public). The department arrows above explain the screen; these buttons are the real way into the AI help desk.', 'Nhập tên cơ quan để cs.aidodo.kr mở quầy AI hành chính của cơ quan đó (type=public). Các bước phía trên chỉ giải thích màn hình; nút này là đường vào tổng đài AI thật.', '機関名を入れると、cs.aidodo.kr でその機関のAI住民窓口サンプル（type=public）が実際に開きます。上の部署の流れは画面の説明で、このボタンが実際のAI窓口への入り口です。', '輸入機關名稱，cs.aidodo.kr 會開啟該機關的 AI 民政窗口樣本（type=public）。上方課室流程是畫面說明，這個按鈕才是實際進入 AI 客服的入口。') + '</p>' +
+      '</div>' +
+      '<div id="dfPubCsLive" class="sec-cs-live" hidden></div>';
   }
 
   function dfSetPubDept(k) {
@@ -7657,6 +7726,22 @@
       e.preventDefault();
       dfRunEntSample(null);
     });
+    /* 지자체 AI 민원 창구 — 기관명을 넣고 누르면 cs.aidodo.kr 샘플(type=public)을 새 창으로 연다. */
+    document.addEventListener('submit', function (e) {
+      const f = e.target;
+      if (!f || !f.matches || !f.matches('[data-pub-cs-form]')) return;
+      e.preventDefault();
+      const inp = document.getElementById('dfPubCsInst');
+      const uin = document.getElementById('dfPubCsUrl');
+      const nm = (inp && inp.value.trim()) || dfPubCsName;
+      const site = (uin && uin.value.trim()) || '';
+      dfPubCsName = nm;
+      dfPubCsUrl = site;
+      const url = dfCsUrl({ name: nm, url: site, type: 'public', sector: '공공·지자체', geo: '대한민국' });
+      window.open(url, '_blank', 'noopener');
+      toast(L5(nm + ' AI 민원 창구를 새 창에서 열었습니다.', 'Opened the AI desk for ' + nm + ' in a new window.', 'Đã mở quầy AI của ' + nm + ' ở cửa sổ mới.', nm + ' のAI窓口を新しい窓で開きました。', '已在新視窗開啟 ' + nm + ' 的 AI 窗口。'));
+    });
+
     document.addEventListener('click', function (e) {
       const t = e.target;
       if (!t || !t.closest) return;
@@ -7698,6 +7783,24 @@
         e.preventDefault();
         dfEntSample.approved = !dfEntSample.approved;
         dfRenderEntSample();
+        return;
+      }
+      /* AI 고객센터(CS) — cs.aidodo.kr 샘플을 이 화면 안에서 바로 연다. */
+      const csToggle = t.closest('[data-cs-toggle]');
+      if (csToggle) {
+        e.preventDefault();
+        const cid = csToggle.getAttribute('data-cs-toggle');
+        if (cid === 'dfPubCsLive') {
+          const inp = document.getElementById('dfPubCsInst');
+          const uin = document.getElementById('dfPubCsUrl');
+          const nm = (inp && inp.value.trim()) || dfPubCsName;
+          const site = (uin && uin.value.trim()) || '';
+          dfPubCsName = nm;
+          dfPubCsUrl = site;
+          dfCsPanel(cid, { name: nm, url: site, type: 'public', sector: '공공·지자체', geo: '대한민국' });
+        } else {
+          dfCsPanel(cid, { name: dfEntSample.q, url: dfEntSample.url, type: 'corp' });
+        }
         return;
       }
       const pubDeptBtn = t.closest('[data-pub-dept]');

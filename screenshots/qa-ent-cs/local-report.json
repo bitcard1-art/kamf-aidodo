@@ -1,0 +1,74 @@
+{
+ "cs_link_exists": {
+  "ok": true,
+  "detail": null
+ },
+ "cs_link_url": {
+  "ok": true,
+  "detail": "https://cs.aidodo.kr/sample/?name=AIDODO&url=https%3A%2F%2Faidodo.kr&type=corp&lang=ko"
+ },
+ "cs_link_blank": {
+  "ok": true,
+  "detail": "_blank"
+ },
+ "cs_inline_btn": {
+  "ok": true,
+  "detail": null
+ },
+ "cs_iframe_shown": {
+  "ok": true,
+  "detail": null
+ },
+ "cs_iframe_src": {
+  "ok": true,
+  "detail": "https://cs.aidodo.kr/sample/?name=AIDODO&url=https%3A%2F%2Faidodo.kr&type=corp&lang=ko"
+ },
+ "cs_iframe_content": {
+  "ok": true,
+  "detail": "시범 샘플\n공개 홈페이지 기반 자동 생성 시범 샘플 · 대표/담당자 승인 전 대외 비공개 · 공식 제휴 아님\nAI\nAIDODO · cs.aidodo.kr\n🌐\nKO\nEN\nJA\nVI\nZH\n기업\nAIDODO AI 고객센터 샘플\n기업 일반\n대한민국\n공개 홈페이지 기준 자동 구성 · 실계약 아님"
+ },
+ "no_errors_ent": {
+  "ok": true,
+  "detail": []
+ },
+ "pub_input_exists": {
+  "ok": true,
+  "detail": null
+ },
+ "pub_input_default": {
+  "ok": true,
+  "detail": "전주시청"
+ },
+ "pub_popup_url": {
+  "ok": true,
+  "detail": "https://cs.aidodo.kr/sample/?name=%EC%A0%84%EC%A3%BC%EC%8B%9C%EC%B2%AD&url=https%3A%2F%2Fwww.jeonju.go.kr&type=public&sector=%EA%B3%B5%EA%B3%B5%C2%B7%EC%A7%80%EC%9E%90%EC%B2%B4&geo=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD&lang=ko"
+ },
+ "pub_popup_content": {
+  "ok": true,
+  "detail": "시범 샘플\n공개 홈페이지 기반 자동 생성 시범 샘플 · 대표/담당자 승인 전 대외 비공개 · 공식 제휴 아님\nAI\nAIDODO · cs.aidodo.kr\n🌐\nKO\nEN\nJA\nVI\nZH\n공공기관\n전주시청 AI 고객센터 샘플\n공공·지자체\n대한민국\n공개 홈"
+ },
+ "pub_iframe_shown": {
+  "ok": true,
+  "detail": null
+ },
+ "pub_iframe_src": {
+  "ok": true,
+  "detail": "https://cs.aidodo.kr/sample/?name=%EC%A0%84%EC%A3%BC%EC%8B%9C%EC%B2%AD&url=https%3A%2F%2Fwww.jeonju.go.kr&type=public&sector=%EA%B3%B5%EA%B3%B5%C2%B7%EC%A7%80%EC%9E%90%EC%B2%B4&geo=%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD&lang=ko"
+ },
+ "no_errors_pub": {
+  "ok": true,
+  "detail": []
+ },
+ "cs_iframe_1440": {
+  "ok": true,
+  "detail": null
+ },
+ "cs_iframe_1440_name": {
+  "ok": true,
+  "detail": "https://cs.aidodo.kr/sample/?name=%EC%BC%80%EC%9D%B4%EC%95%8C%EC%8B%9C%EC%8A%A4&url=https%3A%2F%2Fwww.krsys.net&type=corp&lang=ko"
+ },
+ "no_errors_1440": {
+  "ok": true,
+  "detail": []
+ }
+}

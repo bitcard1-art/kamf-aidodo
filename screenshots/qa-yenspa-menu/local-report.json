@@ -51,8 +51,8 @@
   "ok": true,
   "detail": []
  },
- "info_090 507 2018": {
-  "ok": false,
+ "info_+84 905 072 018": {
+  "ok": true,
   "detail": null
  },
  "info_132/23 Hùng Vương": {
@@ -130,14 +130,6 @@
  "no_errors_1440": {
   "ok": true,
   "detail": []
- },
- "review_text_live": {
-  "ok": false,
-  "detail": ""
- },
- "review_count_live": {
-  "ok": false,
-  "detail": ""
  },
  "no_errors_review": {
   "ok": true,

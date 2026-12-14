@@ -135,9 +135,17 @@
   "ok": true,
   "detail": ""
  },
- "review_stars_live": {
-  "ok": false,
+ "review_list_header": {
+  "ok": true,
+  "detail": "등록된 KAMF 리뷰\n★ 5 · 리뷰 1건\n★ 5\n이영도\n2026-12-14 19:54\n\n힘 있게 마사지 잘합니다."
+ },
+ "review_author": {
+  "ok": true,
   "detail": ""
+ },
+ "rate_card_kamf": {
+  "ok": true,
+  "detail": "★ 5 · 리뷰 1건"
  },
  "no_errors_review": {
   "ok": true,
