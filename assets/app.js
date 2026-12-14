@@ -591,6 +591,8 @@
     syncConsentedStates();
     renderGuest();
     if (document.getElementById('dfDbStats')) dfRenderIntlDb();
+    /* 기업 샘플 미리보기는 L5로 그려지므로 언어를 바꾸면 다시 그린다(측정값은 캐시에서 바로) */
+    if (document.getElementById('dfEntSampleBox') && dfEntSample.shown) dfRenderEntSample();
     if (mode === 'owner') {
       renderOwnerBanner();
       renderOwnerDrawer();
@@ -3209,10 +3211,17 @@
   let dfPubQ = 0;
   let dfPubApproved = false;
   const DF_ENT_PRESETS = [
-    { k: 'krsys', name: '케이알시스' },
-    { k: 'cosme', name: '코스메카코리아' }
+    { k: 'aidodo', name: 'AIDODO', url: 'https://aidodo.kr' },
+    { k: 'krsys', name: '케이알시스', url: 'https://www.krsys.net' },
+    { k: 'cosme', name: '코스메카코리아', url: 'https://www.cosmecca.com' }
   ];
-  let dfEntSample = { q: '', shown: false, approved: false };
+  /* 이름으로 들어온 입력을 주소로 바꿔 주는 표준 목록 — 니가 이름만 넣었을 때 실측 대상 도메인을 확정한다. */
+  const DF_ENT_DOMAINS = {
+    'aidodo': 'https://aidodo.kr', '에이아이도도': 'https://aidodo.kr', 'ai도도': 'https://aidodo.kr',
+    '케이알시스': 'https://www.krsys.net', 'krsys': 'https://www.krsys.net',
+    '코스메카코리아': 'https://www.cosmecca.com', 'cosmecca': 'https://www.cosmecca.com'
+  };
+  let dfEntSample = { q: '', url: '', shown: false, approved: false, geo: { status: 'idle' } };
 
   function dfSectorFromHash() {
     const m = (location.hash || '').toLowerCase().match(/sector=(local|enterprise|public)/);
@@ -3327,16 +3336,122 @@
     scrollToGate();
   }
 
-  /* 시범 샘플 점수 — 회사 이름에서 나오는 '예시' 값이다. 실제 측정값이 아니며,
-     화면에서도 항상 '예시'로 표시한다. 실제 GEO 진단은 geo.aidodo.kr 에서 잰다. */
-  function dfSampleScore(seed) {
-    const s = String(seed || '');
-    let h = 7;
-    for (let i = 0; i < s.length; i += 1) h = (h * 37 + s.charCodeAt(i)) % 99991;
-    const items = [48 + (h % 26), 44 + ((h >> 3) % 31), 52 + ((h >> 6) % 27), 40 + ((h >> 9) % 33)];
-    let sum = 0;
-    for (let i = 0; i < items.length; i += 1) sum += items[i];
-    return { items: items, total: Math.round(sum / items.length) };
+  /* ── GEO 실측 — geo.aidodo.kr ─────────────────────────────────────────
+     AIDODO 패밀리 10개 사이트는 geo.aidodo.kr 자동 점검 결과(data/geo-monitor.json, 매일 06:00 KST)를,
+     그 밖의 회사 도메인은 geo.aidodo.kr 진단 엔진(api.aidodo.kr/v1/geo/audit)이 공개 페이지를 직접 읽어 16항목 실측한다.
+     읽지 못한 항목은 0점으로 남기고, 점수를 지어내지 않는다. */
+  const GEO_MON = 'https://geo.aidodo.kr/data/geo-monitor.json';
+  const GEO_API = 'https://api.aidodo.kr/v1/geo/audit';
+  const GEO_FAMILY = { 'aidodo.kr': 'aidodo', 'pro.aidodo.kr': 'pro', 'b2b.aidodo.kr': 'b2b', 'bpo.aidodo.kr': 'bpo', 'kamf.aidodo.kr': 'kamf', 'cs.aidodo.kr': 'cs', 'cloud.aidodo.kr': 'cloud', 'pay.aidodo.kr': 'pay', 'showcase.aidodo.kr': 'showcase', 'geo.aidodo.kr': 'geo' };
+  /* 항목 이름 5개국어 (ko, en, vi, ja, zh) */
+  const GEO_ITEMS = {
+    robots: ['robots.txt', 'robots.txt', 'robots.txt', 'robots.txt', 'robots.txt'],
+    crawler: ['AI 크롤러 허용', 'AI crawlers', 'Bot AI được phép', 'AIクローラー許可', '允许 AI 爬虫'],
+    ai_crawlers: ['AI 크롤러 허용', 'AI crawlers', 'Bot AI được phép', 'AIクローラー許可', '允许 AI 爬虫'],
+    sitemap: ['sitemap.xml', 'sitemap.xml', 'sitemap.xml', 'sitemap.xml', 'sitemap.xml'],
+    llms: ['llms.txt', 'llms.txt', 'llms.txt', 'llms.txt', 'llms.txt'],
+    llms_full: ['llms-full.txt', 'llms-full.txt', 'llms-full.txt', 'llms-full.txt', 'llms-full.txt'],
+    jsonld: ['JSON-LD 구조화', 'JSON-LD data', 'Dữ liệu JSON-LD', 'JSON-LD構造化', 'JSON-LD 结构化'],
+    jsonld_entity: ['구조화(조직)', 'Entity data', 'Dữ liệu tổ chức', '構造化（組織）', '结构化（组织）'],
+    faq: ['FAQ 구조화', 'FAQ data', 'Dữ liệu FAQ', 'FAQ構造化', 'FAQ 结构化'],
+    jsonld_faq: ['FAQ 구조화', 'FAQ data', 'Dữ liệu FAQ', 'FAQ構造化', 'FAQ 结构化'],
+    meta: ['제목·설명·OG', 'Title · desc · OG', 'Tiêu đề · mô tả · OG', 'タイトル・説明・OG', '标题 · 描述 · OG'],
+    og: ['공유 미리보기', 'Open Graph', 'Open Graph', 'OGP', 'Open Graph'],
+    title: ['페이지 제목', 'Page title', 'Tiêu đề trang', 'ページタイトル', '页面标题'],
+    description: ['메타 설명', 'Meta description', 'Mô tả meta', 'メタ説明', '元描述'],
+    h1: ['대표 제목(H1)', 'H1 heading', 'Tiêu đề H1', 'H1見出し', 'H1 标题'],
+    canonical: ['canonical', 'canonical', 'canonical', 'canonical', 'canonical'],
+    body: ['본문 정보량', 'Body content', 'Lượng nội dung', '本文情報量', '正文信息量'],
+    contact: ['연락처·주소', 'Contact details', 'Liên hệ · địa chỉ', '連絡先・住所', '联系方式 · 地址'],
+    lang: ['언어 선언', 'Language tag', 'Khai báo ngôn ngữ', '言語宣言', '语言声明'],
+    hreflang: ['다국어 hreflang', 'hreflang', 'hreflang', 'hreflang', 'hreflang']
+  };
+  const geoCache = Object.create(null);
+  let geoMonPromise = null;
+  let geoTick = 0;
+
+  function geoLabel(key) {
+    const v = GEO_ITEMS[key];
+    if (!v) return key;
+    const i = LI[lang];
+    return v[i == null ? 0 : i] || v[0];
+  }
+  function geoHost(u) {
+    try { return new URL(u).host.toLowerCase().replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+  function geoWhen(iso) {
+    if (!iso) return '—';
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso);
+      const p = (n) => (n < 10 ? '0' + n : '' + n);
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    } catch (e) { return String(iso); }
+  }
+  function geoMon() {
+    if (!geoMonPromise) {
+      geoMonPromise = fetch(GEO_MON + '?t=' + Date.now(), { cache: 'no-store' }).then((r) => {
+        if (!r.ok) throw new Error('monitor ' + r.status);
+        return r.json();
+      });
+    }
+    return geoMonPromise;
+  }
+  function geoCacheGet(h) {
+    const c = geoCache[h];
+    return c && (Date.now() - c.t) < 30 * 60 * 1000 ? c.v : null;
+  }
+  function geoCacheSet(h, v) { geoCache[h] = { t: Date.now(), v: v }; return v; }
+
+  function geoAuto(host) {
+    return geoMon().then((d) => {
+      const s = (d.sites || []).filter((x) => x.host === host)[0];
+      if (!s) throw new Error('no site');
+      return geoCacheSet(host, {
+        status: 'ok', src: 'auto', at: d.generated_at, host: host, score: s.score, grade: s.grade,
+        items: (s.items || []).map((i) => ({ key: i.key, got: i.got, max: i.weight, status: i.status }))
+      });
+    });
+  }
+  function geoLive(target, ckey, host) {
+    return fetch(GEO_API, {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ url_or_name: target, business_type: 'company', lang: lang })
+    }).then((r) => r.json().then((j) => {
+      if (!r.ok || !j || j.ok === false) throw new Error('audit ' + ((j && j.error) || r.status));
+      return j;
+    })).then((j) => {
+      if (j.site && j.site.reachable === false) return { status: 'unreachable', host: host };
+      const sc = j.score || {};
+      const items = (sc.breakdown || []).map((b) => ({ key: b.key, got: b.points, max: b.max, status: b.status }));
+      if (!items.length) throw new Error('audit empty');
+      const rhost = j.site && j.site.url ? geoHost(j.site.url) : host;
+      return geoCacheSet(ckey, {
+        status: 'ok', src: 'live', at: j.at || new Date().toISOString(),
+        host: rhost || host, resolved: (j.resolution && j.resolution.matched) ? (j.resolution.website || '') : '',
+        score: sc.value, grade: sc.grade, items: items
+      });
+    });
+  }
+  function geoMeasure() {
+    const url = dfEntSample.url || '';
+    const target = url || dfEntSample.q;
+    const host = geoHost(url);
+    const ckey = host || ('name:' + String(dfEntSample.q || '').toLowerCase());
+    if (!target) return Promise.resolve({ status: 'nourl' });
+    const hit = geoCacheGet(ckey);
+    if (hit) return Promise.resolve(hit);
+    if (host && GEO_FAMILY[host]) {
+      return geoAuto(host).catch(() => geoLive(target, ckey, host)).catch(() => ({ status: 'fail', host: host }));
+    }
+    return geoLive(target, ckey, host).catch(() => ({ status: 'fail', host: host }));
+  }
+  function dfEntUrlFor(q) {
+    const s = String(q || '').trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    if (/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}(\/.*)?$/i.test(s)) return 'https://' + s;
+    return DF_ENT_DOMAINS[s.toLowerCase().replace(/\s+/g, '')] || '';
   }
 
   /* ── 🏢 기업 패널 ─────────────────────────────────────────── */
@@ -3492,6 +3607,58 @@
     '</div>';
   }
 
+  /* GEO 진단 카드 — 실측값만 표시한다. 읽지 못하면 숫자를 비우고 [측정 대기]로 남긴다. */
+  function dfEntGeoCard() {
+    const g = dfEntSample.geo || { status: 'idle' };
+    const kGeo = L5('GEO 진단', 'GEO check', 'Chẩn đoán GEO', 'GEO診断', 'GEO 诊断');
+    const n = g.items ? g.items.length : 0;
+    if (g.status === 'ok') {
+      const pass = (g.items || []).filter((i) => i.status === 'pass').length;
+      const rows = (g.items || []).map((it) => {
+        const cls = it.status === 'pass' ? 'ok' : it.status === 'partial' ? 'part' : 'fail';
+        return '<span class="gi ' + cls + '"><em>' + esc(geoLabel(it.key)) + '</em><b>' + it.got + '/' + it.max + '</b></span>';
+      }).join('');
+      const note = g.src === 'auto'
+        ? L5('geo.aidodo.kr 자동 점검이 {at}에 읽은 값입니다({n}항목).', 'Read by the geo.aidodo.kr automatic scan at {at} ({n} items).', 'Bản quét tự động của geo.aidodo.kr đọc lúc {at} ({n} mục).', 'geo.aidodo.kr の自動点検が {at} に読み取った値です（{n}項目）。', 'geo.aidodo.kr 自动扫描于 {at} 读取的值（{n} 项）。')
+        : L5('geo.aidodo.kr 진단 엔진이 {at}에 직접 읽어 계산했습니다({n}항목). 읽지 못한 항목은 0점입니다.', 'Measured by the geo.aidodo.kr engine at {at} ({n} items). Items it could not read stay at zero.', 'Công cụ geo.aidodo.kr đo lúc {at} ({n} mục). Mục không đọc được vẫn 0 điểm.', 'geo.aidodo.kr の診断エンジンが {at} に直接読んで算出しました（{n}項目）。読めなかった項目は0点です。', 'geo.aidodo.kr 诊断引擎于 {at} 直接读取计算（{n} 项），读不到的项保持 0 分。');
+      return '<p class="sec-demo-k">' + kGeo + '<span class="sec-demo-e live">' + L5('실측 결과', 'measured', 'kết quả đo', '実測結果', '实测结果') + '</span></p>' +
+        '<p class="sec-geo-n">' + g.score + '<span>/100</span><b class="sec-geo-g">' + esc(g.grade) + '</b></p>' +
+        '<div class="sec-geo-grid">' + rows + '</div>' +
+        '<p class="sec-geo-sum">' + L5('{n}개 항목 중 {p}개 통과', '{p} of {n} items passed', 'Đạt {p}/{n} mục', '{n}項目中{p}項目合格', '{n} 项中通过 {p} 项').replace('{n}', n).replace('{p}', pass) + '</p>' +
+        '<p class="sec-demo-n">' + note.replace('{at}', geoWhen(g.at)).replace('{n}', n) + (g.host ? ' · ' + esc(g.host) : '') + '</p>';
+    }
+    const working = g.status === 'loading' || g.status === 'idle';
+    const unreach = g.status === 'unreachable';
+    const msg = working
+      ? L5('geo.aidodo.kr 실측 엔진이 공개 페이지를 읽고 있습니다. 보통 3~5초 걸립니다.', 'The geo.aidodo.kr engine is reading the public site. This usually takes 3–5 seconds.', 'Công cụ geo.aidodo.kr đang đọc trang công khai. Thường 3–5 giây.', 'geo.aidodo.kr の実測エンジンが公開ページを読み込んでいます。通常3〜5秒です。', 'geo.aidodo.kr 实测引擎正在读取公开网站，通常需要 3–5 秒。')
+      : unreach
+        ? L5('공개 페이지에 접속하지 못했습니다. 도메인 철자를 확인하거나 geo.aidodo.kr에서 직접 진단해 주세요.', 'The public page could not be reached. Check the domain spelling, or run the audit at geo.aidodo.kr.', 'Không truy cập được trang công khai. Hãy kiểm tra tên miền hoặc đo trực tiếp tại geo.aidodo.kr.', '公開ページに接続できませんでした。ドメインの綴りを確認するか、geo.aidodo.kr で直接診断してください。', '无法访问公开页面。请检查域名拼写，或直接在 geo.aidodo.kr 诊断。')
+      : L5('실측 응답을 받지 못했습니다. geo.aidodo.kr에서 직접 진단해 주세요.', 'No measurement response. Please run the audit at geo.aidodo.kr.', 'Không có phản hồi đo. Hãy đo trực tiếp tại geo.aidodo.kr.', '実測応答がありません。geo.aidodo.kr で直接診断してください。', '未收到实测响应。请直接在 geo.aidodo.kr 诊断。');
+    return '<p class="sec-demo-k">' + kGeo + '<span class="sec-demo-e wait">' + (working ? L5('실측 중', 'measuring', 'đang đo', '実測中', '实测中') : unreach ? L5('접속 확인 필요', 'check domain', 'kiểm tra domain', '接続の確認が必要', '需确认域名') : L5('측정 대기', 'no result', 'chờ đo', '測定待ち', '等待实测')) + '</span></p>' +
+      '<p class="sec-geo-n">—<span>/100</span></p>' +
+      '<p class="sec-demo-n">' + msg + '</p>' +
+      (working ? '' : '<p class="sec-demo-n"><a href="https://geo.aidodo.kr/" target="_blank" rel="noopener">geo.aidodo.kr ↗</a></p>');
+  }
+
+  function dfStartGeo() {
+    const tick = ++geoTick;
+    dfEntSample.geo = { status: 'loading' };
+    const paint = () => {
+      const col = document.getElementById('dfEntGeoCol');
+      if (col) col.innerHTML = dfEntGeoCard();
+    };
+    paint();
+    geoMeasure().then((v) => {
+      if (tick !== geoTick) return;
+      dfEntSample.geo = (v && v.status === 'ok') ? v : { status: (v && v.status === 'unreachable') ? 'unreachable' : 'fail' };
+      paint();
+    }, () => {
+      if (tick !== geoTick) return;
+      dfEntSample.geo = { status: 'fail' };
+      paint();
+    });
+  }
+
   function dfRenderEntSample() {
     const box = document.getElementById('dfEntSampleBox');
     if (!box) return;
@@ -3500,27 +3667,12 @@
       return;
     }
     const name = esc(dfEntSample.q);
-    const sc = dfSampleScore(dfEntSample.q);
-    const items = [
-      L5('AI 검색 인용', 'Cited by AI search', 'Được AI trích dẫn', 'AI検索での引用', 'AI 搜尋引用'),
-      L5('구조화 데이터(JSON-LD)', 'Structured data (JSON-LD)', 'Dữ liệu cấu trúc (JSON-LD)', '構造化データ（JSON-LD）', '結構化資料（JSON-LD）'),
-      L5('llms.txt · robots', 'llms.txt · robots', 'llms.txt · robots', 'llms.txt・robots', 'llms.txt · robots'),
-      L5('FAQ · 상담 문서', 'FAQ and support documents', 'FAQ và tài liệu hỗ trợ', 'FAQ・問い合わせ文書', 'FAQ · 客服文件')
-    ];
-    const bars = items.map(function (t, i) {
-      return '<li><span>' + t + '</span><i style="--w:' + sc.items[i] + '%"></i><b>' + sc.items[i] + '</b></li>';
-    }).join('');
     const approval = dfEntSample.approved ? dfEntApprovalBox() : '';
     box.innerHTML =
       '<div class="sec-demo-wrap">' +
         '<p class="sec-demo-sub">' + L5('‘', '‘', '‘', '「', '「') + '<b>' + name + '</b>' + L5('’ 시범 샘플', '’ sample', '” bản mẫu', '」サンプル', '」示範樣本') + '</p>' +
         '<div class="sec-demo3">' +
-          '<div class="sec-demo-c">' +
-            '<p class="sec-demo-k">' + L5('GEO 진단', 'GEO check', 'Chẩn đoán GEO', 'GEO診断', 'GEO 診斷') + '<span class="sec-demo-e">' + L5('예시 값', 'example', 'giá trị ví dụ', '例示値', '範例值') + '</span></p>' +
-            '<p class="sec-geo-n">' + sc.total + '<span>/100</span></p>' +
-            '<ul class="sec-geo-list">' + bars + '</ul>' +
-            '<p class="sec-demo-n">' + L5('실제 측정이 아닙니다. 정식 진단은 geo.aidodo.kr 에서 이 회사 도메인으로 잽니다.', 'Not a real measurement. The official check runs on this company domain at geo.aidodo.kr.', 'Không phải đo thật. Chẩn đoán chính thức chạy trên tên miền công ty tại geo.aidodo.kr.', '実際の測定ではありません。正式な診断は geo.aidodo.kr でこの会社のドメインに対して行います。', '這不是實際測量。正式診斷會在 geo.aidodo.kr 以該公司網域進行。') + '</p>' +
-          '</div>' +
+          '<div class="sec-demo-c" id="dfEntGeoCol">' + dfEntGeoCard() + '</div>' +
           '<div class="sec-demo-c">' +
             '<p class="sec-demo-k">' + L5('AI 고객센터 (CS)', 'AI help desk (CS)', 'Tổng đài AI (CS)', 'AI窓口（CS）', 'AI 客服（CS）') + '</p>' +
             '<div class="sec-cs">' +
@@ -3582,12 +3734,16 @@
   function dfRunEntSample(name) {
     const el = document.getElementById('dfEntSampleName');
     const q = String(name != null ? name : (el ? el.value : '')).trim();
-    dfEntSample.q = q || L5('샘플 기업', 'Sample company', 'Công ty mẫu', 'サンプル企業', '示範公司');
+    /* 빈 입력은 AIDODO 로 — 이름만 넣어도 DB/프리셋으로 도메인을 찾아 실측한다. */
+    const target = q || 'AIDODO';
+    dfEntSample.q = target;
+    dfEntSample.url = dfEntUrlFor(target);
     dfEntSample.shown = true;
     dfEntSample.approved = false;
     const input = document.getElementById('dfEntSampleName');
     if (input && q) input.value = q;
     dfRenderEntSample();
+    dfStartGeo();
     const box = document.getElementById('dfEntSampleBox');
     if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
   }
