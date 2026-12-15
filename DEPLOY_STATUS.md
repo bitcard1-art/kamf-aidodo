@@ -21,7 +21,8 @@
 ### 화면(출처를 섞지 않음)
 - 카드·상세 배지 **Google Places 등록**, 상세 안내문을 OSM 문구와 분리("Google Places 공개 정보를 그대로 옮겨 적재, 없는 값은 채우지 않음").
 - 지역 요약·AI 한 줄 요약의 출처 표기를 `OpenStreetMap·Google Places` 로 (구글 매장이 있는 지역에서만).
-- 캐시 — `app.js?v=20261215ntkorean2`, `iksan.js?v=20261215ntkorean2`, `sw.js kamf-v100-20261215ntkorean2`.
+- 지도 말풍선 안내문도 `Google Places 등록 정보 · 사장님 연동 전` 으로(OSM 문구 하드코딩 제거).
+- 캐시 — `app.js?v=20261215ntkorean2`, `iksan.js?v=20261215ntkorean3`, `sw.js kamf-v101-20261215ntkorean3`.
 
 ### 검증 (배포 전 로컬 · `tools/_korean_fix_check.py`)
 | 검색 | 나트랑 |

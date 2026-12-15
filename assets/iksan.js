@@ -1416,9 +1416,10 @@
     var real = [];
     if (it.phone) real.push(it.phone);
     if (it.hours) real.push(it.hours);
+    var srcKo = srcBadge(it, true);
     var note = ex
       ? (real.length
-        ? TT(['OpenStreetMap 등록 정보 · 사장님 연동 전', 'From OpenStreetMap · owner not linked', 'Từ OpenStreetMap · chưa liên kết chủ quán', 'OpenStreetMap登録情報 · オーナー未連携', 'OpenStreetMap 登録資訊 · 老闆未連結'])
+        ? TT([srcKo + ' 등록 정보 · 사장님 연동 전', 'From ' + srcKo + ' · owner not linked', 'Từ ' + srcKo + ' · chưa liên kết chủ quán', srcKo + '登録情報 · オーナー未連携', srcKo + ' 登録資訊 · 老闆未連結'])
         : TT(['사장님 연동 전 · 전화·영업시간 미등록', 'Owner not linked · phone, hours not registered', 'Chưa liên kết chủ quán · điện thoại, giờ chưa có', 'オーナー未連携 · 電話・営業時間は未登録', '老闆未連結 · 電話、營業時間未登録']))
       : TT(['사장님 연동 전 · 영업시간·메뉴·전화 미등록', 'Owner not linked · hours, menu, phone not registered', 'Chưa liên kết chủ quán · giờ, thực đơn, điện thoại chưa có', 'オーナー未連携 · 営業時間・メニュー・電話は未登録', '老闆未連結 · 營業時間、菜單、電話未登録']);
     return '<div class="ik-pop">' +
