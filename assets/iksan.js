@@ -105,14 +105,18 @@
   /* 업종 조건 한 벌 — 검색어(SYN)·칩(CAT_CHIP)·업종 선택기가 **같은 함수**를 써야
      요약·목록·지도 핀·업종 표시가 100% 같아진다. (예전에는 카페 조건이 세 곳에서 미세하게 달랐다) */
   function CAFE_TEST(it) {
-    return it.catM === '비알코올' || it.catM === '카페' || /카페|커피|제과|베이커리|디저트|아이스크림|버블티|찻집/.test(String(it.catS || ''));
+    if (it.catM === '비알코올' || it.catM === '카페') return true;
+    if (/카페|커피|제과|제과제빵|베이커리|디저트|아이스크림|버블티|찻집|주스/.test(String(it.catS || ''))) return true;
+    /* 해외 데이터는 중분류가 '기타음식'이거나 비어 있어 상호·소분류로 카페를 알아본다(국내 결과 불변). */
+    if (!isExt(state.active) || it.catL !== '음식') return false;
+    return /카페|커피|제과|베이커리|디저트|cafe|cà\s*phê|ca\s*phe|coffee|espresso|roastery|bakery|tea\s*house|찻집|아이스크림|ice\s*cream|gelato|버블티|bubble\s*tea|주스|juice|도넛|donut|디저트/i.test(textOf(it));
   }
   function FOOD_TEST(it) { return it.catL === '음식'; }
   /* 한식 — 국내 공공데이터는 중분류 '한식'이 있지만, 해외(OpenStreetMap) 데이터에는
      '한식' 중분류가 아예 없는 도시가 있다(나트랑·푸꾸옥 등). 그런 도시에서는 상호·소분류에
      남은 한국어 표기(korean·seoul·김치·삼겹…)나 한글 상호로 한식당을 잡는다.
      국내 지역은 catM '한식'이 그대로 있어 이 확장이 걸리지 않는다(기존 결과 불변). */
-  var KOREAN_WORD = /한식|한국|korean|korea|hàn\s*quốc|han quoc|韓国|韓式|kimchi|김치|bibimbap|비빔밥|bulgogi|불고기|삼겹|갈비|gogi|seoul|서울|busan|부산|떡볶이|국밥|냉면|분식/;
+  var KOREAN_WORD = /한식|한국|korean|korea|hàn\s*quốc|han quoc|韓国|韓式|kimchi|김치|bibimbap|비빔밥|bulgogi|불고기|삼겹|갈비|gogi|seoul|서울|busan|부산|gangnam|강남|떡볶이|국밥|냉면|분식/;
   function HANGUK_TEST(it) {
     if (it.catM === '한식') return true;
     if (!isExt(state.active) || it.catL !== '음식') return false;
@@ -132,9 +136,21 @@
   /* 중국·일본·서양 음식 — 해외 데이터는 중분류가 '일반 음식점'으로만 적힌 경우가 많아
      상호·소분류의 요리 이름으로도 잡는다(국내 지역은 중분류가 세분화돼 있어 그대로). */
   function cuisineTest(cm, re) {
+    var cms = typeof cm === 'string' ? [cm] : cm;
     return function (it) {
-      if (it.catM === cm) return true;
+      if (cms.indexOf(it.catM) >= 0) return true;
+      /* 소분류(catS)에 그 요리가 적힌 매장도 같은 업종으로 본다 — 해외 데이터는 중분류가
+         '일반 음식점'·'기타음식'으로만 적혀 있고 요리는 소분류·상호에 있다.
+         국내 데이터는 중분류가 세분화돼 있어 이 확장을 쓰지 않는다(기존 결과 불변). */
       if (!isExt(state.active) || it.catL !== '음식') return false;
+      return re.test(textOf(it));
+    };
+  }
+  /* 상호·소분류·중분류 어디에든 그 요리 이름이 있으면 그 업종 — 해외 데이터 전용(국내 결과 불변). */
+  function nameTest(re, catSRe) {
+    return function (it) {
+      if (it.catL !== '음식') return false;
+      if (!isExt(state.active)) return !!(catSRe && catSRe.test(String(it.catS || '') + ' ' + String(it.catM || '')));
       return re.test(textOf(it));
     };
   }
@@ -168,6 +184,9 @@
      숙박(호텔)·음식(카페)은 상호에 spa 가 들어가도 스파 매장이 아니므로 중분류 '이용·미용'에서만 적용한다. */
   var SPA_NAME = /spa|massage|массаж|マッサージ|按摩/i;
 
+  /* 구체 요리(피자·파스타·스테이크)는 그 요리 매장이 이 지역에 한 곳도 없을 때만 서양식 전체로 넓힌다 —
+     빈 화면 대신 경양식집·이탈리안 식당을 보여 주기 위해서다. */
+  var CUISINE_WIDE = { '피자': '양식', '파스타': '양식', '스테이크': '양식', '이탈리안': '양식' };
   /* 검색어 → 업종 조건 (공공데이터 업종 분류에 실제로 있는 값만 사용) */
   var SYN = [
     { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
@@ -206,12 +225,35 @@
       test: function (it) { return it.catM === '주점'; } },
     { match: ['한식', 'korean', 'korea', 'hàn quốc', '韓国', '韓式', '한식당', '한식집', '한국음식', '한국요리'],
       test: HANGUK_TEST },
-    { match: ['중식', '중국', '짜장', 'chinese', 'trung quốc', '中華', '中餐'],
-      test: cuisineTest('중식', /중식|중국|china|chinese|trung quốc|中華|中餐|dim sum|딤섬|마라|짜장|짬뽕/) },
-    { match: ['일식', '초밥', '스시', '라멘', 'japanese', 'sushi', 'nhật', '日本', '寿司', '日式'],
-      test: cuisineTest('일식', /일식|일본|japan|japanese|sushi|스시|초밥|ramen|라멘|nhật|日本|寿司|udon|우동|돈코츠|야키토리|yakitori/) },
-    { match: ['양식', '파스타', '피자', 'western', 'pasta', 'pizza', 'ý', '洋食', '西餐'],
-      test: cuisineTest('서양식', /서양식|western|italian|이탈리안|pasta|파스타|pizza|피자|steak|스테이크|french|프랑스|burger|버거|american|미국식|러시아|그리스|mexican|멕시코/) },
+    { match: ['중식', '중국', '짜장', '짬뽕', '마라', '탕수육', 'chinese', 'china', 'trung quốc', '中華', '中餐', '딤섬', 'dim sum', '훠궈', 'hot pot'],
+      test: cuisineTest('중식', /중식|중국|중화|china|chinese|trung quốc|中華|中餐|中菜|dim\s*sum|딤섬|마라|짜장|짬뽕|탕수육|훠궈|hot\s*pot|만두|dumpling/) },
+    { match: ['일식', '초밥', '스시', '라멘', '사시미', '회', '이자카야', '우동', '돈카츠', '돈까스', '규동', '소바', 'japanese', 'sushi', 'sashimi', 'ramen', 'izakaya', 'nhật', '日本', '寿司', '日式'],
+      test: cuisineTest('일식', /일식|일본|japan|japanese|sushi|스시|초밥|사시미|sashimi|ramen|라멘|nhật|nhật bản|日本|寿司|刺身|udon|우동|돈코츠|돈카츠|돈까스|야키토리|yakitori|izakaya|이자카야|규동|소바|soba|가라아게/) },
+    { match: ['피자', 'pizza'],
+      test: nameTest(/피자|pizza|pizzeria/i, /피자/) },
+    { match: ['파스타', '스파게티', '이탈리안', '리조또', 'pasta', 'spaghetti', 'italian'],
+      test: nameTest(/파스타|pasta|spaghetti|스파게티|이탈리안|italian|리조또|risotto/i, /파스타|이탈리아|경양식/) },
+    { match: ['스테이크', 'steak'],
+      test: nameTest(/스테이크|steak/i, /스테이크/) },
+    { match: ['양식', '프렌치', 'western', 'french', 'bistro', 'ý', '洋食', '西餐'],
+      test: cuisineTest(['서양식', '양식'], /서양식|양식|western|italian|이탈리안|pasta|파스타|spaghetti|스파게티|리조또|risotto|pizza|피자|steak|스테이크|french|프랑스|burger|버거|american|미국식|러시아|그리스|mexican|멕시코|bistro|비스트로|grill/) },
+    { match: ['베트남', '베트남식', '베트남요리', '쌀국수', '분짜', '반미', '월남쌈', 'vietnamese', 'pho', 'phở', 'banh mi', 'bun cha', 'việt'],
+      test: cuisineTest(['동남아시아'], /베트남|vietnam|việt|phở|\bpho\b|bún|bun\s*cha|banh\s*mi|반미|분짜|쌀국수|월남쌈/) },
+    { match: ['태국', '태국식', '태국요리', '팟타이', '똠얌', '쏨땀', 'thai', 'pad thai'],
+      test: cuisineTest([], /태국|thai|thái|팟타이|pad\s*thai|똠얌|tom\s*yam|쏨땀|쏨탐/) },
+    { match: ['인도', '인도식', '인도요리', '커리', '카레', '인도네시아', 'indian', 'curry'],
+      test: function (it) {
+        /* '인도'가 '인도네시아'를 잡지 않게 앞뒤를 살핀다. */
+        var re = /인도(?!네시아)|indian|india(?!nesian)|커리|카레|curry|탄두리|tandoori/i;
+        if (it.catL !== '음식') return false;
+        if (re.test(String(it.catS || '') + ' ' + String(it.catM || ''))) return true;
+        if (!isExt(state.active)) return false;
+        return re.test(textOf(it));
+      } },
+    { match: ['해산물', '해물', '수산', '횟집', '조개구이', 'seafood', 'hải sản', 'hai san', 'oyster'],
+      test: nameTest(/해산물|해물|수산|seafood|hải\s*sản|hai\s*san|fish|조개|굴|oyster|sashimi|회\s*전문|횟집/i, /해산물|해물|수산|횟집|조개|해조/) },
+    { match: ['치킨', '닭강정', '프라이드치킨', '통닭', 'chicken', 'fried chicken', 'gà rán', 'karaage', '가라아게'],
+      test: nameTest(/치킨|chicken|gà\s*rán|ga\s*ran|karaage|가라아게|닭강정|통닭|치킨집/i, /치킨|통닭|닭강정|닭\/오리고기/) },
     { match: ['분식', '김밥', '떡볶이', '만두', 'snack', 'bánh', 'スナック', '小吃'],
       test: function (it) {
         if (/분식|김밥|떡볶이|만두|패스트푸드|간이/.test(it.catS + ' ' + it.catM)) return true;
@@ -221,13 +263,27 @@
     { match: ['철물', '공구', '건재', '건설자재', 'hardware', 'tool', 'đinh', '金物', '五金'],
       test: function (it) { return /철물|건설자재|공구|건재/.test(it.catS + ' ' + it.catM); } },
     { match: ['미용실', '헤어', '미용', '이발', '네일', '뷰티', 'hair', 'salon', 'beauty', 'tóc', '美容', '理髮', '美髮'],
-      test: function (it) { return it.catM === '이용·미용' && !/스파|마사지/.test(it.catS + ' ' + it.catM) && !SPA_NAME.test(String(it.name || '')); } },
+      test: function (it) {
+        var nm = String(it.name || '');
+        if (it.catM === '이용·미용' && !/스파|마사지/.test(it.catS + ' ' + it.catM) && !SPA_NAME.test(nm)) return true;
+        if (!isExt(state.active)) return false;
+        /* 해외 데이터: 중분류가 '뷰티·미용'이고 소분류·상호가 미용실·헤어·네일인 매장 */
+        return /이용·미용|뷰티·미용|미용/.test(it.catM) && !SPA_NAME.test(nm) && /미용실|헤어|이발|네일|beauty|hair|salon|nail|barber|타투|tattoo/i.test(textOf(it));
+      } },
     /* 스파·마사지 — 한국 상가정보에는 없는 업종이라 해외(나트랑) 데이터에서만 값이 있다. */
     /* 스파·마사지는 해외 데이터에서 중분류(catM) '이용·미용'에 소분류 스파·마사지·뷰티로 들어온다 —
        소분류·중분류를 함께 보고('방콕 마사지'가 상호 일치로 새지 않도록),
        소분류가 '뷰티'여도 상호에 spa·massage 가 있으면 스파·마사지 매장으로 본다(Sen Spa·Champa Spa 등). */
     { match: ['스파', '마사지', '마시지', '마시사지', '맛사지', '마싸지', '마사쥐', '아로마', '아로마테라피', '핫스톤', '타이마사지', '오일마사지', 'spa', 'massage', 'aroma', 'hot stone', 'hotstone', 'массаж', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
-      test: function (it) { return /스파|마사지/.test(it.catS + ' ' + it.catM) || (it.catM === '이용·미용' && SPA_NAME.test(String(it.name || ''))); } },
+      test: function (it) {
+        var nm = String(it.name || '');
+        if (/스파|마사지/.test(it.catS + ' ' + it.catM)) return true;
+        if (it.catM === '이용·미용' && SPA_NAME.test(nm)) return true;
+        if (!isExt(state.active)) return false;
+        /* 해외 데이터: 중분류가 '마사지·스파'·'뷰티·미용'·'기타 개인서비스'로 적히거나
+           상호·소분류에 spa·massage·aroma·사우나가 있는 매장을 스파·마사지로 본다. */
+        return /\bspa\b|massage|массаж|マッサージ|按摩|スパ|aroma|아로마|온천|사우나|sauna|hot\s*spring|herbal|foot\s*massage|body\s*massage|thai\s*massage|네일|nail/i.test(textOf(it));
+      } },
     { match: ['여행사', '투어', 'travel agency', 'travel_agent', 'tour', 'excursion', 'ツアー', '旅行', '旅行社'],
       test: function (it) { return /여행사|여행·티켓/.test(it.catS); } },
     { match: ['세탁', '빨래', 'laundry', 'giặt', '洗濯', '洗衣'],
@@ -1179,6 +1235,16 @@
       var any = (state.items || []).some(function (it) { return ruleHit(it, ruleMap[t]); });
       if (!any) { ruleMap[t] = [{ test: HANGUK_TEST }]; dishFallback = true; }
     });
+    /* 피자·파스타·스테이크 — 그 요리 매장이 이 지역에 한 곳도 없으면 서양식 전체로 넓힌다. */
+    var wideFallback = '';
+    ts.forEach(function (t) {
+      if (!CUISINE_WIDE[t] || !ruleMap[t] || wideFallback) return;
+      var any = (state.items || []).some(function (it) { return ruleHit(it, ruleMap[t]); });
+      if (any) return;
+      var target = null;
+      for (var wi = 0; wi < SYN.length; wi++) { if (SYN[wi].match.indexOf(CUISINE_WIDE[t]) >= 0) { target = SYN[wi]; break; } }
+      if (target) { ruleMap[t] = [target]; wideFallback = t; }
+    });
     /* '한식' 검색 — 이 지역에 한식으로 등록된 매장이 거의 없으면(해외 OpenStreetMap 데이터에
        '한식' 업종이 없거나 1~2곳뿐인 도시) 빈 화면·한 줄 대신 바비큐·아시아 음식처럼 결이 가까운
        업종을 함께 보여 준다. 한식 등록 매장은 목록 위에 그대로 남긴다.
@@ -1265,7 +1331,7 @@
       var any = items.some(function (it) { return itemTextHit(it, t); });
       if (!any && unknown.indexOf(t) < 0) unknown.push(t);
     });
-    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback, cuisineFallback: cuisineFallback, hanCount: hanCount };
+    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback, cuisineFallback: cuisineFallback, hanCount: hanCount, wideFallback: wideFallback };
   }
 
   /* ---------------- map ---------------- */
@@ -1611,6 +1677,12 @@
         if (res.catIntent && res.nameOnly) bits.push(TT(['상호에 같은 글자가 들어간 다른 업종 ' + nfmt(res.nameOnly) + '곳은 업종이 달라 목록·지도·집계에서 빼 두었습니다.', nfmt(res.nameOnly) + ' shop(s) with the same word in the name but another category are left out of the list, map and count.', nfmt(res.nameOnly) + ' quán có cùng chữ trong tên nhưng khác ngành đã được tách khỏi danh sách, bản đồ và số đếm.', '店名に同じ文字が入る別業種 ' + nfmt(res.nameOnly) + '店は、業種が違うため一覧・地図・集計から外しました。', '店名含相同字詞但業別不同的 ' + nfmt(res.nameOnly) + ' 家，已從清單、地圖與計數中排除。']));
         if (res.dishFallback) bits.push(TT(['이 지역에 “' + (state.key || '') + '” 전용 매장이 없어 한식 매장 전체를 보여 줍니다. 지역을 넓히거나 다른 음식으로 찾아보세요.', 'No dedicated “' + (state.key || '') + '” shop in this area, so all Korean-food shops are shown. Widen the area or try another dish.', 'Không có quán chuyên “' + (state.key || '') + '” ở khu vực này nên hiển thị toàn bộ quán món Hàn. Hãy mở rộng khu vực hoặc thử món khác.', 'この地域に「' + (state.key || '') + '」専門店がないため、韓食店全体を表示します。地域を広げるか別の料理でお試しください。', '此地區沒有「' + (state.key || '') + '」專門店，因此顯示韓式店家全部。請擴大範圍或改找其他料理。']));
         /* 해외 도시에서 '한식' 등록 매장이 없거나 1~2곳뿐일 때 — 가까운 업종을 함께 보여 준 이유를 밝힌다. */
+        /* 피자·파스타 전용 매장이 없는 지역 — 서양식 전체로 넓혀 보여 준 이유를 밝힌다. */
+        if (res.wideFallback) bits.push(TT(['이 지역에 “' + (res.wideFallback || '') + '” 전용 매장이 없어, 서양식 매장 ' + nfmt(res.list.length) + '곳을 대신 보여 줍니다.',
+          'No dedicated “' + (res.wideFallback || '') + '” shop in this area, so ' + nfmt(res.list.length) + ' Western restaurants are shown instead.',
+          'Khu vực này không có quán chuyên “' + (res.wideFallback || '') + '”, nên tạm hiển thị ' + nfmt(res.list.length) + ' quán món Âu.',
+          'この地域に「' + (res.wideFallback || '') + '」専門店がないため、代わりに洋食 ' + nfmt(res.list.length) + '店を表示します。',
+          '此地區沒有「' + (res.wideFallback || '') + '」專門店，因此改為顯示西式店家 ' + nfmt(res.list.length) + ' 家。']));
         if (res.cuisineFallback) {
           var hanN = nfmt(res.hanCount || 0);
           var allN = nfmt(res.list.length);
