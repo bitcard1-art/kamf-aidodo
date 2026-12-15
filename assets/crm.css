@@ -1,0 +1,212 @@
+/* KAMF · 손님 사전 문진 (/crm/) — 모바일 우선, 390px~1440px, 5개 언어 공통 */
+:root{
+  --teal:#0E5B52;
+  --teal-2:#12786C;
+  --teal-3:#E6F3F1;
+  --ink:#16211F;
+  --ink-2:#43524F;
+  --ink-3:#6C7B78;
+  --line:#DFE7E5;
+  --line-2:#EDF2F1;
+  --bg:#F6F8F8;
+  --card:#FFFFFF;
+  --warn:#B4471F;
+  --warn-bg:#FBEEE7;
+  --ok:#137A4B;
+  --gold:#C9932A;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(16,40,36,.05), 0 10px 26px rgba(16,40,36,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,"Helvetica Neue",Arial,"Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none}
+a:hover{text-decoration:underline}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:99}
+
+/* ── 상단 ─────────────────────────── */
+.kc-top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+.kc-top-in{max-width:900px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;min-height:56px}
+.kc-brand{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:var(--teal);letter-spacing:.02em;flex:0 0 auto}
+.kc-brand:hover{text-decoration:none}
+.kc-brand-mark{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--teal);color:#fff;font-size:13px}
+.kc-brand-txt{font-size:15px}
+.kc-store{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.kc-store b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-store span{font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc-langs{display:flex;gap:4px;flex:0 0 auto}
+.kc-langs button{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  font-size:11.5px;font-weight:700;padding:5px 7px;border-radius:8px;cursor:pointer;line-height:1;
+}
+.kc-langs button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.kc-langs button:focus-visible{outline:2px solid var(--teal-2);outline-offset:2px}
+
+/* ── 본문 ─────────────────────────── */
+.kc-main{max-width:720px;margin:0 auto;padding:18px 16px 40px}
+.kc-loading{padding:48px 0;text-align:center;color:var(--ink-3);font-size:14px}
+.kc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.kc-error h1{font-size:19px;margin:0 0 8px}
+.kc-error p{color:var(--ink-2);font-size:14px;margin:0 0 16px}
+
+.kc-step{animation:kcIn .22s ease-out}
+@keyframes kcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.kc-progress{display:flex;gap:6px;margin-bottom:12px}
+.kc-progress i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.kc-progress i.on{background:var(--teal)}
+.kc-progress i.done{background:var(--teal-2);opacity:.55}
+.kc-eyebrow{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--teal-2);text-transform:uppercase}
+.kc-h1{font-size:21px;line-height:1.35;margin:0 0 8px;letter-spacing:-.01em}
+.kc-lead{margin:0 0 16px;color:var(--ink-2);font-size:14.5px}
+.kc-h3{font-size:14px;font-weight:800;margin:0 0 8px}
+.kc-note{font-size:12px;color:var(--ink-3);margin:10px 0 0;line-height:1.5}
+.kc-alert{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--warn-bg);color:var(--warn);font-size:13px;font-weight:600}
+
+/* ── 신체 그림 ─────────────────────── */
+.kc-bodymap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;margin-bottom:14px}
+.kc-bm-tabs{display:flex;gap:6px;margin-bottom:8px}
+.kc-bm-tabs button{
+  flex:1;border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:10px;padding:9px 6px;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.kc-bm-tabs button.on{background:var(--teal-3);border-color:#BBDDD7;color:var(--teal)}
+.kc-bm-stage{position:relative;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FAFCFC,#F2F7F6);border-radius:12px;padding:8px 0 4px}
+#kcFigure{width:100%;max-width:240px;height:auto;display:block;touch-action:manipulation}
+.kc-part{cursor:pointer;transition:fill .12s,stroke .12s}
+.kc-part:hover{fill:rgba(18,120,108,.22)}
+.kc-part:focus{outline:none}
+.kc-part:focus-visible{stroke:#0B4A43;stroke-width:3}
+.kc-part.sel{fill:#12786C;stroke:#0B4A43;stroke-width:1.6}
+.kc-part.sel + .kc-part{stroke:#0B4A43}
+.kc-bm-hint{margin:6px 0 2px;font-size:11.5px;color:var(--ink-3);text-align:center}
+.kc-bm-badge{font-size:9px;font-weight:800;fill:#fff;pointer-events:none}
+
+.kc-picked{margin:0 0 16px}
+.kc-picked-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.kc-picked-list li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.kc-picked-list .kc-pname{flex:1 1 auto;font-size:13.5px;font-weight:700}
+.kc-picked-list .kc-px{border:none;background:none;color:var(--ink-3);font-size:16px;cursor:pointer;padding:2px 6px}
+.kc-lvl{display:flex;gap:3px}
+.kc-lvl button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line);background:#fff;font-size:11.5px;font-weight:800;color:var(--ink-2);cursor:pointer;line-height:1}
+.kc-lvl button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* ── 입력 ─────────────────────────── */
+.kc-field{display:block;margin:0 0 14px}
+.kc-label{display:block;font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:6px;letter-spacing:.01em}
+.kc-field input[type=text],.kc-field textarea,.kc-field select{
+  width:100%;font:inherit;font-size:15px;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-height:46px;
+}
+.kc-field textarea{resize:vertical;min-height:84px;line-height:1.5}
+.kc-field input:focus,.kc-field textarea:focus,.kc-field select:focus{outline:none;border-color:var(--teal-2);box-shadow:0 0 0 3px rgba(18,120,108,.12)}
+.kc-field input::placeholder,.kc-field textarea::placeholder{color:#9AA7A4}
+.kc-row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kc-bday{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kc-consents{margin:6px 0 4px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;gap:10px}
+.kc-check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink);cursor:pointer;line-height:1.45}
+.kc-check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--teal);flex:0 0 auto}
+.kc-check.sub{color:var(--ink-2);padding-left:30px;position:relative}
+.kc-check.sub::before{content:"↳";position:absolute;left:12px;color:var(--ink-3)}
+.kc-check input:disabled + span{color:#9AA7A4}
+
+/* ── 버튼 ─────────────────────────── */
+.kc-actions{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.kc-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font:inherit;font-size:15px;font-weight:800;line-height:1.2;
+  padding:14px 18px;min-height:50px;border-radius:13px;border:1px solid transparent;cursor:pointer;
+  text-decoration:none;
+}
+.kc-btn:hover{text-decoration:none}
+.kc-btn.primary{background:var(--teal);color:#fff;box-shadow:0 6px 16px rgba(14,91,82,.18)}
+.kc-btn.primary:hover{background:#0B4A43}
+.kc-btn.ghost{background:#fff;border-color:var(--line);color:var(--ink-2)}
+.kc-btn.ghost:hover{border-color:#C7D6D3}
+.kc-btn.big{width:100%;min-height:54px;font-size:16px}
+.kc-btn:disabled{opacity:.55;cursor:progress}
+
+/* ── 유입 경로 ─────────────────────── */
+.kc-sources{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.kc-sources button{
+  display:flex;align-items:center;gap:9px;text-align:left;
+  background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px 12px;
+  font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer;line-height:1.3;min-height:56px;
+}
+.kc-sources button .kc-src-ico{font-size:17px;line-height:1}
+.kc-sources button.on{border-color:var(--teal);background:var(--teal-3);box-shadow:inset 0 0 0 1px var(--teal)}
+.kc-sources button:focus-visible{outline:2px solid var(--teal-2);outline-offset:2px}
+
+/* ── 완료 ─────────────────────────── */
+.kc-done{text-align:center;padding-top:8px}
+.kc-done-mark{width:56px;height:56px;margin:6px auto 12px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:26px;font-weight:800}
+.kc-done .kc-lead{margin-bottom:14px}
+.kc-done-box{text-align:left;background:#FFF9EC;border:1px solid #F0E1BC;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.kc-done-box p{margin:0;font-size:13px;color:#6B5320;line-height:1.55}
+.kc-done-box .kc-h3{color:#7A5B12;margin-bottom:4px}
+
+/* ── 만족도 ───────────────────────── */
+.kc-stars{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}
+.kc-stars button{
+  width:56px;height:56px;border-radius:14px;border:1px solid var(--line);background:#fff;
+  font-size:26px;line-height:1;color:#D8DEDC;cursor:pointer;transition:transform .1s, border-color .1s;
+}
+.kc-stars button.on{color:var(--gold);border-color:#EBD49B;background:#FFFBF2;transform:translateY(-2px)}
+.kc-stars button:focus-visible{outline:2px solid var(--teal-2);outline-offset:2px}
+.kc-star-hint{text-align:center;font-size:12px;color:var(--ink-3);margin:2px 0 14px}
+.kc-internal,.kc-review{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.kc-review{text-align:center}
+.kc-review p{font-size:13.5px;color:var(--ink-2)}
+
+/* ── 쿠폰 ─────────────────────────── */
+.kc-coupon-card{
+  margin:8px 0 12px;padding:22px 18px;border-radius:18px;text-align:center;color:#fff;
+  background:linear-gradient(135deg,#0E5B52,#12786C 55%,#1A9C8B);
+  box-shadow:0 14px 30px rgba(14,91,82,.22);
+  position:relative;overflow:hidden;
+}
+.kc-coupon-card::after{
+  content:"";position:absolute;inset:8px;border:1px dashed rgba(255,255,255,.35);border-radius:12px;pointer-events:none;
+}
+.kc-coupon-store{margin:0;font-size:13px;opacity:.9}
+.kc-coupon-code{margin:10px 0 6px;font-size:30px;font-weight:900;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.kc-coupon-value{margin:0;font-size:19px;font-weight:800}
+.kc-coupon-until{margin:8px 0 0;font-size:12.5px;opacity:.92}
+.kc-coupon-terms{margin:6px 0 0;font-size:11.5px;opacity:.85}
+.kc-coupon-status{margin:12px 0 0;font-size:12.5px;font-weight:800;background:rgba(255,255,255,.18);display:inline-block;padding:5px 12px;border-radius:999px}
+.kc-coupon-card.is-redeemed{filter:grayscale(.25)}
+.kc-coupon-card.is-redeemed .kc-coupon-status{background:rgba(0,0,0,.28)}
+
+/* ── 하단 ─────────────────────────── */
+.kc-foot{max-width:720px;margin:0 auto;padding:0 16px 28px;color:var(--ink-3);font-size:11.5px}
+.kc-foot p{margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kc-foot a{color:var(--ink-3);text-decoration:underline}
+
+/* ── 넓은 화면 ─────────────────────── */
+@media (min-width:760px){
+  .kc-main{max-width:820px;padding:26px 24px 56px}
+  .kc-h1{font-size:25px}
+  .kc-lead{font-size:15.5px}
+  .kc-bodymap{padding:16px}
+  #kcFigure{max-width:330px}
+  .kc-sources{grid-template-columns:repeat(3,1fr)}
+  .kc-actions{flex-direction:row-reverse;justify-content:flex-start}
+  .kc-actions .kc-btn{min-width:190px}
+  .kc-actions .kc-note{order:2;margin:0;align-self:center}
+  .kc-stars button{width:64px;height:64px;font-size:30px}
+}
+@media (max-width:370px){
+  .kc-row2{grid-template-columns:1fr}
+  .kc-sources{grid-template-columns:1fr}
+  .kc-langs button{padding:5px 5px;font-size:11px}
+}
+@media (prefers-reduced-motion:reduce){
+  .kc-step{animation:none}
+  .kc-stars button{transition:none}
+}

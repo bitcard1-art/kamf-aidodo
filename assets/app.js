@@ -528,13 +528,14 @@
   const PANC_URL = 'https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
-  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'area', 'dir', 'verified', 'about'];
-  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', area: '#area', dir: '#directory', verified: '#verified', about: '#about' };
+  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'area', 'dir', 'verified', 'about'];
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', area: '#area', dir: '#directory', verified: '#verified', about: '#about' };
   const HASH_VIEW = {
     '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
     '#edit': 'edit',
     '#reviews': 'reviews', '#review': 'reviews',
+    '#crm': 'crm', '#ledger': 'crm',
     '#area': 'area', '#market': 'area',
     '#directory': 'dir', '#dir': 'dir',
     '#verified': 'verified',
@@ -566,6 +567,7 @@
     if (name === 'owner') renderOwnerHome();
     if (name === 'edit') renderOwnerEdit();
     if (name === 'reviews') renderOwnerReviews();
+    if (name === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey(), lang: lang, force: false });
     if (name === 'area' && window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
     if (opts.scrollTo) {
       const t = document.querySelector(opts.scrollTo.charAt(0) === '#' ? opts.scrollTo : '#' + opts.scrollTo);
@@ -693,6 +695,7 @@
       if (activeView === 'owner') renderOwnerHome();
       if (activeView === 'edit') renderOwnerEdit();
       if (activeView === 'reviews') renderOwnerReviews();
+      if (activeView === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey(), lang: lang });
       if (activeView === 'area' && window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
     }
     const langSel = $('#plLangSel');
@@ -6437,6 +6440,7 @@
           '<button type="button" class="btn btn-primary btn-sm" data-ow="guest">' + L5('고객용 페이지 보기', 'Open the guest page', 'Xem trang khách', 'お客様ページを見る', '查看顧客頁面') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="ai">' + L5('매장 운영 · AI 워크스페이스', 'Store operations · AI workspace', 'Vận hành · AI', '店舗運営 · AIワークスペース', '店家營運 · AI 工作區') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('매장 정보 편집', 'Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料') + '</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-ow="crm">' + L5('자동 CRM — 손님 장부·안부·생일 쿠폰', 'Automatic CRM — guests, hello messages, birthday coupons', 'CRM tự động — sổ khách, hỏi thăm, mã sinh nhật', '自動CRM — お客様台帳・ご挨拶・誕生日クーポン', '自動 CRM — 客人帳本、問候、生日優惠券') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="area">' + L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực lân cận', '周辺商圏の比較', '周邊商圈比較') + '</button>' +
         '</div>' +
       '</div>' +
@@ -7314,6 +7318,11 @@
         '<span class="dw-txt"><b>' + r[1] + '</b><em>' + r[2] + '</em></span></button>';
     }).join('') +
       '<div class="dw-sep" role="separator"></div>' +
+      '<button type="button" class="dw-item" data-ow="crm">' +
+        '<span class="dw-emo" aria-hidden="true">🗂️</span>' +
+        '<span class="dw-txt"><b>' + L5('자동 CRM — 손님 장부·안부', 'Automatic CRM — guests and hello messages', 'CRM tự động — sổ khách, hỏi thăm', '自動CRM — お客様台帳・ご挨拶', '自動 CRM — 客人帳本、問候') + '</b>' +
+        '<em>' + L5('사전 문진 · 만족도 분기 · 생일 쿠폰', 'Intake · review routing · birthday coupons', 'Phiếu · đánh giá · mã sinh nhật', '問診・満足度分岐・誕生日クーポン', '問診、滿意度分流、生日優惠券') + '</em></span></button>' +
+      '<div class="dw-sep" role="separator"></div>' +
       '<p class="dw-kicker">' + L5('실증 매장 전환', 'Switch pilot store', 'Chuyển quán thí điểm', '実証店の切替', '切換實證店家') + '</p>' +
       DIR_ORDER.filter(function (k) { return PLACE_DATA[k] && !PLACE_DATA[k].user; }).map(function (k) {
         const b = PLACE_DATA[k];
@@ -8001,6 +8010,7 @@
         renderOwnerEdit();
         /* 고른 매장이 바뀌면 홍보물 미리보기·대화도 그 매장 기준으로 다시 그린다 (2026-12-14) */
         resetDemo();
+        if (activeView === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.setStore(plStore);
         return;
       }
       const owAnchorBtn = t.closest('[data-owanchor]');

@@ -46,6 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261214ai2ai">
 <link rel="stylesheet" href="assets/place.css?v=20261214cs1">
+<link rel="stylesheet" href="assets/owner-crm.css?v=20261215a">
 <style>
 /* 전국 소상공인 DB 수치 라벨 — 모노 자간을 줄여 자릿수 가독성 확보 (2026-12-12) */
 #data .step-no{font-size:15px;letter-spacing:-.01em;font-weight:800;color:var(--teal-2,#0E5B52);font-variant-numeric:tabular-nums;display:block;margin-bottom:2px;}
@@ -1382,6 +1383,13 @@
   <div class="container ow" id="ownerReviews"></div>
 </section>
 
+<!-- ═══════════ 뷰 0-3b. 자동 CRM (손님 장부·안부 인사·생일 쿠폰) ═══════════ -->
+<section class="view view-crm" id="view-crm" data-view="crm" hidden>
+  <div class="container ow">
+    <div id="crmBody"></div>
+  </div>
+</section>
+
 <!-- ═══════════ 뷰 0-4. 주변 상권 비교 (국내 256 시·군·구 · 해외 95개 도시) ═══════════ -->
 <section class="view view-area" id="view-area" data-view="area" hidden>
   <div class="container ow">
@@ -1617,10 +1625,11 @@
 <script src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script src="assets/qrcode.min.js?v=20261212az"></script>
 <script src="assets/jsqr.min.js?v=20261214ai1"></script>
-<script src="assets/app.js?v=20261214cs1"></script>
+<script src="assets/app.js?v=20261215crm"></script>
 <script src="assets/intl-regions.js?v=20261213qa6"></script>
 <script src="assets/iksan.js?v=20261214ai1"></script>
 <script src="assets/owner-area.js?v=20261213qa6"></script>
+<script src="assets/owner-crm.js?v=20261215a"></script>
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js" data-site="kamf" defer></script>
 </body>

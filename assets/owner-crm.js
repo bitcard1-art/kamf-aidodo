@@ -1,0 +1,847 @@
+/* ============================================================
+   kamf.aidodo.kr — 사장님 「자동 CRM」 (5번째 전용 화면, #view-crm)
+   ------------------------------------------------------------
+   · 손님 장부 : 방문·문진 이력, 선호/주의 메모, 유입 경로 통계
+   · 만족도    : 4~5점은 구글 리뷰로, 1~3점은 여기(내부 피드백)에만
+   · 안부 인사 : 국내 30·60·90일 + 생일 / 외국인 연 2회(생일+반기)
+                 → 모국어 초안 자동 생성 → 미리보기·승인 (발송은 사장님이)
+   · 생일 쿠폰 : 생일 초안에 BDAY-XXXXX 자동 발급, 매장에서 사용(Redeem) 처리
+   · 매장 격리 : 통합 로그인(SSO) 회원 = 그 매장 소유자일 때만 열린다.
+   API: https://api.aidodo.kr/v1/kamf/crm (쿠키 세션 · credentials: include)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  var ORDER = ['ko', 'en', 'vi', 'ja', 'zh'];
+  function curLang() {
+    var l = document.documentElement.lang || 'ko';
+    if (l === 'zh-Hant' || l === 'zh-hant') return 'zh';
+    var i = ORDER.indexOf(String(l).split('-')[0]);
+    return i >= 0 ? l.split('-')[0] : 'ko';
+  }
+  function L5(ko, en, vi, ja, zh) {
+    var a = [ko, en, vi, ja, zh];
+    var i = ORDER.indexOf(curLang());
+    return (i >= 0 && a[i] != null) ? a[i] : ko;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function nf(n) { return String(n == null ? 0 : n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+
+  var API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/crm';
+  var GUEST_BASE = 'https://kamf.aidodo.kr/crm/';
+
+  var SRC_LABEL = {
+    google_map: ['구글 지도', 'Google Maps', 'Google Maps', 'Googleマップ', 'Google 地圖'],
+    naver_map: ['네이버·카카오', 'Naver·Kakao', 'Naver·Kakao', 'Naver・カカオ', 'Naver、Kakao'],
+    sns: ['SNS', 'Social', 'Mạng xã hội', 'SNS', '社群'],
+    friend: ['지인 소개', 'A friend', 'Bạn giới thiệu', '知人紹介', '朋友介紹'],
+    ai_search: ['AI 검색', 'AI search', 'Tìm kiếm AI', 'AI検索', 'AI 搜尋'],
+    walkin: ['지나가다', 'Walk-in', 'Đi ngang', '通りがかり', '路過'],
+    other: ['기타', 'Other', 'Khác', 'その他', '其他']
+  };
+  var RULE_LABEL = {
+    birthday: ['생일', 'Birthday', 'Sinh nhật', '誕生日', '生日'],
+    dn30: ['30일 안부', '30-day', '30 ngày', '30日', '30 天'],
+    dn60: ['60일 안부', '60-day', '60 ngày', '60日', '60 天'],
+    dn90: ['90일 안부', '90-day', '90 ngày', '90日', '90 天'],
+    semiannual: ['반기 안부', 'Half-year', 'Nửa năm', '半期', '半年'],
+    revisit: ['재방문', 'Come back', 'Quay lại', '再訪', '回訪']
+  };
+  var PART_LABEL_KO = {
+    head: '머리', face: '얼굴', neck: '목 앞', neck_back: '목 뒤', shoulder_l: '어깨(왼)', shoulder_r: '어깨(오른)',
+    chest: '가슴', abdomen: '배', upper_back: '등 위', mid_back: '등 가운데', lower_back: '허리',
+    hip_l: '엉덩이(왼)', hip_r: '엉덩이(오른)', arm_l: '팔(왼)', arm_r: '팔(오른)',
+    arm_l_back: '팔 뒤(왼)', arm_r_back: '팔 뒤(오른)', hand_l: '손(왼)', hand_r: '손(오른)',
+    thigh_l: '허벅지(왼)', thigh_r: '허벅지(오른)', thigh_l_back: '허벅지 뒤(왼)', thigh_r_back: '허벅지 뒤(오른)',
+    knee_l: '무릎(왼)', knee_r: '무릎(오른)', shin_l: '정강이(왼)', shin_r: '정강이(오른)',
+    calf_l: '종아리(왼)', calf_r: '종아리(오른)', foot_l: '발(왼)', foot_r: '발(오른)',
+    foot_l_back: '발 뒤(왼)', foot_r_back: '발 뒤(오른)'
+  };
+
+  var state = {
+    storeKey: 'seoul',
+    lang: 'ko',
+    tab: 'ledger',
+    data: null,
+    loading: false,
+    error: null,
+    notice: null,
+    selectedCustomer: null,
+    detail: null,
+    editStore: false,
+    busy: false
+  };
+
+  function t5(arr) {
+    var i = ORDER.indexOf(curLang());
+    return arr[i >= 0 ? i : 0];
+  }
+
+  function api(path, opts) {
+    var o = opts || {};
+    return fetch(API + path, {
+      method: o.method || 'GET',
+      credentials: 'include',
+      headers: { 'content-type': 'application/json' },
+      body: o.body ? JSON.stringify(o.body) : undefined,
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        return { status: res.status, data: data };
+      });
+    });
+  }
+
+  function qStore() { return 'store=' + encodeURIComponent(state.storeKey); }
+
+  /* ---------------- 데이터 ---------------- */
+  function load(silent) {
+    if (state.loading) return Promise.resolve();
+    state.loading = true;
+    if (!silent) { state.error = null; render(); }
+    return api('/console?' + qStore())
+      .then(function (r) {
+        state.loading = false;
+        if (r.status === 401) { state.error = 'login'; state.data = null; render(); return; }
+        if (r.status === 403) { state.error = 'other_owner'; state.data = null; render(); return; }
+        if (r.status !== 200 || !r.data.ok) { state.error = 'failed'; render(); return; }
+        state.error = null;
+        state.data = r.data;
+        render();
+      })
+      .catch(function () {
+        state.loading = false;
+        state.error = 'network';
+        render();
+      });
+  }
+
+  function act(path, opts) {
+    if (state.busy) return Promise.resolve(null);
+    state.busy = true;
+    return api(path, opts).then(function (r) {
+      state.busy = false;
+      if (r.data && r.data.notice) state.notice = r.data.notice;
+      else if (r.data && r.data.error) state.notice = errText(r.data.error);
+      return r;
+    }).catch(function () {
+      state.busy = false;
+      state.notice = L5('연결이 잠시 안 됩니다. 다시 시도해 주세요.', 'Connection hiccup. Please try again.', 'Kết nối gián đoạn. Vui lòng thử lại.', '接続が不安定です。もう一度お試しください。', '連線不穩，請再試一次。');
+      return null;
+    });
+  }
+
+  function errText(code) {
+    var map = {
+      store_owned_by_another_member: L5('다른 계정이 소유한 매장입니다.', 'This store belongs to another account.', 'Quán này thuộc tài khoản khác.', '別のアカウントの店舗です。', '此店屬於其他帳號。'),
+      coupon_expired: L5('기간이 지난 쿠폰입니다.', 'This coupon has expired.', 'Mã đã hết hạn.', '期限切れのクーポンです。', '優惠券已過期。'),
+      already_redeemed: L5('이미 사용 처리된 쿠폰입니다.', 'This coupon is already used.', 'Mã đã được dùng.', '使用済みのクーポンです。', '此券已使用。'),
+      not_authenticated: L5('로그인이 필요합니다.', 'Please sign in.', 'Cần đăng nhập.', 'ログインが必要です。', '需要登入。'),
+      validation_failed: L5('입력값을 확인해 주세요.', 'Please check the values.', 'Vui lòng kiểm tra lại.', '入力値を確認してください。', '請確認輸入值。')
+    };
+    return map[code] || code;
+  }
+
+  /* ---------------- 공통 조각 ---------------- */
+  function kpi(label, value, sub) {
+    return '<div class="kcrm-kpi"><p class="kcrm-kpi-k">' + esc(label) + '</p>' +
+      '<p class="kcrm-kpi-v">' + value + '</p>' +
+      (sub ? '<p class="kcrm-kpi-s">' + esc(sub) + '</p>' : '') + '</div>';
+  }
+
+  function fmtDate(iso, withTime) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso);
+    var base = d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+    return withTime ? base + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) : base;
+  }
+  function fmtDay(value) {
+    if (!value) return '—';
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value));
+    return m ? m[1] + '.' + m[2] + '.' + m[3] : String(value);
+  }
+  function bdayText(md) {
+    if (!md) return L5('미등록', 'not set', 'chưa có', '未登録', '未填');
+    var p = String(md).split('-');
+    return p[1] + L5('월 ', '/', '/', '月', ' 月') + p[0] + L5('일', '', '', '日', ' 日');
+  }
+  function partsText(map) {
+    if (!map) return '';
+    var out = [];
+    ['front', 'back'].forEach(function (side) {
+      (map[side] || []).forEach(function (p) {
+        out.push((PART_LABEL_KO[p.part] || p.part) + ' ' + (p.intensity || 3));
+      });
+    });
+    return out.join(' · ');
+  }
+  function greetingCta() {
+    return '<a class="kcrm-btn ghost" href="' + esc(GUEST_BASE + '?store=' + encodeURIComponent(state.storeKey) + '&lang=' + curLang()) + '" target="_blank" rel="noopener">' +
+      L5('손님 문진 화면 열기', 'Open the guest form', 'Mở trang khách', 'お客様フォームを開く', '開啟顧客表單') + ' ↗</a>';
+  }
+
+  /* ---------------- 화면 ---------------- */
+  function render() {
+    var host = document.getElementById('crmBody');
+    if (!host) return;
+    var d = state.data;
+    var head = '' +
+      '<div class="ow-head kcrm-head">' +
+        '<p class="eyebrow">' + L5('자동 CRM', 'Automatic CRM', 'CRM tự động', '自動CRM', '自動 CRM') + '</p>' +
+        '<h2>' + L5('손님을 기억하는 장부 — 문진·만족도·안부·생일 쿠폰', 'A ledger that remembers guests — intake, feedback, hello messages, birthday coupons', 'Sổ ghi nhớ khách — phiếu khám, đánh giá, hỏi thăm, mã sinh nhật', 'お客様を覚える台帳 — 問診・満足度・ご挨拶・誕生日クーポン', '記住客人的帳本 — 問診、滿意度、問候、生日優惠券') + '</h2>' +
+        '<p class="ow-lead">' + L5(
+          '손님이 QR로 사전 문진을 쓰면 이 화면에 쌓입니다. 시술 뒤 만족도(4~5점)는 구글 리뷰로, 아쉬움(1~3점)은 공개 리뷰 대신 여기로만 들어옵니다. 단골에게는 30·60·90일과 생일에, 외국인 손님에게는 연 2회(생일·안부) 모국어 인사 초안이 만들어지고, 생일 손님에게는 할인 쿠폰이 자동 발급됩니다.',
+          'When a guest fills the QR intake, it lands here. After the service, 4–5 stars lead to a Google review while 1–3 stars come only here instead of a public review. Regulars get hello drafts at 30/60/90 days and on their birthday; foreign guests get two a year (birthday and a hello), in their own language, and birthday guests receive a discount coupon automatically.',
+          'Khi khách điền phiếu bằng QR, dữ liệu về đây. Sau khi làm, 4–5 sao dẫn tới đánh giá Google, 1–3 sao chỉ vào đây. Khách quen nhận lời hỏi thăm sau 30/60/90 ngày và vào sinh nhật; khách nước ngoài nhận 2 lần/năm bằng tiếng của họ, kèm mã giảm giá sinh nhật tự động.',
+          'お客様がQRで問診を書くとここに貯まります。施術後の4〜5はGoogleクチコミへ、1〜3は公開クチコミではなくここにだけ届きます。常連には30・60・90日と誕生日に、外国のお客様には年2回（誕生日・ご挨拶）母語の下書きを作り、誕生日のお客様には割引クーポンを自動発行します。',
+          '客人用 QR 填寫問診後會累積在這裡。服務後 4～5 星引導到 Google 評論，1～3 星只會進到這裡。常客在 30／60／90 天與生日收到問候，外國客一年兩次（生日、問候）以母語草稿呈現，生日客人自動獲得折扣券。'
+        ) + '</p>' +
+        '<div class="ow-acts kcrm-acts">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-crm-go="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-crm-refresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-crm-gen>' + L5('안부 초안 만들기', 'Create hello drafts', 'Tạo lời hỏi thăm', 'ご挨拶の下書きを作る', '建立問候草稿') + '</button>' +
+          greetingCta() +
+        '</div>' +
+      '</div>';
+
+    var body = '';
+    if (state.error === 'login') {
+      body = '<article class="ow-card kcrm-empty"><h3>' + L5('로그인이 필요합니다', 'Please sign in', 'Cần đăng nhập', 'ログインが必要です', '需要登入') + '</h3>' +
+        '<p class="ow-sub">' + L5('통합 로그인 후 이 화면으로 돌아오면 사장님 매장의 장부가 열립니다.', 'Sign in with the AIDODO account and come back — your store ledger opens.', 'Đăng nhập AIDODO rồi quay lại — sổ của quán sẽ mở.', 'AIDODOにログインして戻ると、店舗の台帳が開きます。', '登入 AIDODO 後回來，就會開啟店家的帳本。') + '</p>' +
+        '<a class="btn btn-primary btn-sm" href="https://cloud.aidodo.kr/account/?next=' + encodeURIComponent('https://kamf.aidodo.kr/?mode=owner#crm') + '">' + L5('통합 로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入') + '</a></article>';
+    } else if (state.error === 'other_owner') {
+      body = '<article class="ow-card kcrm-empty"><h3>' + L5('다른 계정이 소유한 매장입니다', 'This store belongs to another account', 'Quán này thuộc tài khoản khác', '別のアカウントの店舗です', '此店屬於其他帳號') + '</h3>' +
+        '<p class="ow-sub">' + L5('매장 소유자 계정으로 로그인해야 손님 정보(연락처·생일)를 볼 수 있습니다.', 'Sign in with the store owner account to see guest details.', 'Đăng nhập bằng tài khoản chủ quán để xem thông tin khách.', '店舗オーナーのアカウントでログインするとお客様情報が見られます。', '請用店家擁有者帳號登入才能查看客人資料。') + '</p></article>';
+    } else if (state.error) {
+      body = '<article class="ow-card kcrm-empty"><h3>' + L5('장부를 불러오지 못했습니다', 'Could not load the ledger', 'Không tải được sổ', '台帳を読み込めませんでした', '無法載入帳本') + '</h3>' +
+        '<p class="ow-sub">' + L5('잠시 뒤 새로고침을 눌러 주세요.', 'Please press refresh in a moment.', 'Vui lòng làm mới sau ít phút.', 'しばらくして更新してください。', '請稍後按重新整理。') + '</p>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-crm-refresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button></article>';
+    } else if (state.loading && !d) {
+      body = '<article class="ow-card kcrm-empty"><p class="ow-sub">' + L5('장부를 불러오는 중…', 'Loading the ledger…', 'Đang tải sổ…', '台帳を読み込み中…', '正在載入帳本…') + '</p></article>';
+    } else if (d && d.claimed === false) {
+      body = claimCard(d);
+    } else if (d) {
+      body = tabs(d) + '<!--tab-->' + tabBody(d);
+    }
+
+    host.innerHTML = head + (state.notice ? '<p class="kcrm-notice" role="status">' + esc(state.notice) + '</p>' : '') + body;
+    if (state.notice) setTimeout(function () { var n = $('.kcrm-notice'); if (n) n.textContent = ''; }, 4200);
+    state.notice = null;
+    if (state.selectedCustomer && state.detail) host.insertAdjacentHTML('beforeend', detailModal());
+  }
+
+  function claimCard(d) {
+    var s = (d && d.store) || {};
+    return '' +
+      '<article class="ow-card kcrm-claim">' +
+        '<h3>' + L5('이 매장을 내 매장으로 등록', 'Register this store to my account', 'Đăng ký quán này cho tài khoản của tôi', 'この店舗を私のアカウントに登録', '將此店登記到我的帳號') + '</h3>' +
+        '<p class="ow-sub">' + L5(
+          '아직 소유자가 등록되지 않은 매장입니다. 아래 매장 정보를 저장하면 이 계정이 소유자로 연결되고, 손님 장부·안부·쿠폰을 쓸 수 있습니다.',
+          'No owner is registered for this store yet. Saving the details below links this account as the owner and unlocks the guest ledger, hello drafts and coupons.',
+          'Quán chưa có chủ sở hữu. Lưu thông tin bên dưới để liên kết tài khoản này làm chủ quán và mở sổ khách, lời hỏi thăm, mã giảm giá.',
+          'まだオーナーが登録されていません。下の店舗情報を保存すると、このアカウントがオーナーとして紐づき、台帳・ご挨拶・クーポンが使えます。',
+          '此店尚未登記擁有者。儲存下方店家資料後，這個帳號會成為擁有者，即可使用客人帳本、問候與優惠券。'
+        ) + '</p>' +
+        storeForm(s, true) +
+      '</article>';
+  }
+
+  function tabs(d) {
+    var items = [
+      ['ledger', L5('장부 요약', 'Ledger', 'Tổng quan', '台帳サマリー', '帳本摘要')],
+      ['customers', L5('손님 장부', 'Guests', 'Khách', 'お客様', '客人')],
+      ['greetings', L5('안부 · 쿠폰', 'Hello & coupons', 'Hỏi thăm · Mã', 'ご挨拶・クーポン', '問候 · 優惠券')],
+      ['settings', L5('매장 설정', 'Store settings', 'Cài đặt quán', '店舗設定', '店家設定')]
+    ];
+    var pending = (d.stats && d.stats.greetings_draft) || 0;
+    var internal = (d.stats && d.stats.feedback_internal) || 0;
+    return '<div class="kcrm-tabs" role="tablist">' + items.map(function (it) {
+      var badge = '';
+      if (it[0] === 'greetings' && pending) badge = '<em class="kcrm-badge">' + nf(pending) + '</em>';
+      if (it[0] === 'ledger' && internal) badge = '<em class="kcrm-badge warn">' + nf(internal) + '</em>';
+      return '<button type="button" role="tab" data-crm-tab="' + it[0] + '" class="' + (state.tab === it[0] ? 'is-on' : '') + '" aria-selected="' + (state.tab === it[0] ? 'true' : 'false') + '">' + esc(it[1]) + badge + '</button>';
+    }).join('') + '</div>';
+  }
+
+  function tabBody(d) {
+    if (state.tab === 'customers') return customersTab(d);
+    if (state.tab === 'greetings') return greetingsTab(d);
+    if (state.tab === 'settings') return settingsTab(d);
+    return ledgerTab(d);
+  }
+
+  /* ── 장부 요약 ── */
+  function ledgerTab(d) {
+    var s = d.stats || {};
+    var src = d.sources || [];
+    var maxSrc = src.reduce(function (m, x) { return Math.max(m, x.visits); }, 1);
+    var kpis = '<div class="kcrm-kpis">' +
+      kpi(L5('오늘 방문', 'Today', 'Hôm nay', '本日の来店', '今日到店'), nf(s.visits_today || 0)) +
+      kpi(L5('최근 30일', 'Last 30 days', '30 ngày', '直近30日', '近 30 天'), nf(s.visits_30d || 0)) +
+      kpi(L5('단골 (2회+)', 'Regulars (2+)', 'Khách quen (2+)', '常連（2回以上）', '常客（2 次以上）'), nf(s.repeat_customers || 0) + '<small> / ' + nf(s.customers_total || 0) + '</small>') +
+      kpi(L5('만족도 (4~5점)', 'Happy (4–5)', 'Hài lòng (4–5)', '満足（4〜5）', '滿意（4～5）'), (s.happy_rate == null ? '—' : s.happy_rate + '%'), (s.feedback_total ? nf(s.feedback_happy) + ' / ' + nf(s.feedback_total) : L5('아직 평가 없음', 'no ratings yet', 'chưa có đánh giá', 'まだ評価なし', '尚無評價'))) +
+      kpi(L5('수신 동의 손님', 'Consented', 'Đã đồng ý', '受信同意', '已同意'), nf(s.consented_customers || 0), L5('안부를 보낼 수 있는 손님', 'guests we may greet', 'khách có thể nhận', 'ご挨拶できるお客様', '可發問候的客人')) +
+      '</div>';
+
+    var srcRows = src.length
+      ? src.map(function (x) {
+          return '<li><span class="kcrm-src-n">' + esc(t5(SRC_LABEL[x.source] || SRC_LABEL.other)) + '</span>' +
+            '<span class="kcrm-src-bar"><i style="width:' + Math.max(4, Math.round((x.visits / maxSrc) * 100)) + '%"></i></span>' +
+            '<b>' + nf(x.visits) + '</b><em>' + x.share + '%</em></li>';
+        }).join('')
+      : '<li class="kcrm-none">' + L5('아직 문진이 없습니다. 손님께 QR을 보여 주세요.', 'No intake yet. Show the QR to a guest.', 'Chưa có phiếu. Hãy đưa QR cho khách.', 'まだ問診がありません。QRをお客様に。', '尚無問診。請讓客人掃 QR。') + '</li>';
+
+    var visits = (d.recent_visits || []).slice(0, 12);
+    var visitRows = visits.length
+      ? '<div class="rv-table-wrap"><table class="rv-table kcrm-table"><thead><tr>' +
+        '<th>' + L5('일시', 'When', 'Thời gian', '日時', '時間') + '</th>' +
+        '<th>' + L5('손님', 'Guest', 'Khách', 'お客様', '客人') + '</th>' +
+        '<th>' + L5('문진', 'Intake', 'Phiếu', '問診', '問診') + '</th>' +
+        '<th>' + L5('유입', 'Source', 'Nguồn', '流入', '來源') + '</th>' +
+        '<th>' + L5('만족도', 'Rating', 'Đánh giá', '満足度', '滿意度') + '</th>' +
+        '</tr></thead><tbody>' + visits.map(function (v) {
+          var rate = v.rating ? '★ ' + v.rating : '—';
+          var fb = v.feedback_route === 'internal' ? '<span class="kcrm-tag warn">' + L5('내부', 'internal', 'nội bộ', '内部', '內部') + '</span>' : v.feedback_route === 'review' ? '<span class="kcrm-tag">' + L5('리뷰', 'review', 'review', 'クチコミ', '評論') + '</span>' : '';
+          return '<tr>' +
+            '<td class="kcrm-nowrap">' + fmtDate(v.created_at, true) + '</td>' +
+            '<td><b>' + esc(v.customer_name || L5('이름 없음', 'unnamed', 'không tên', '名前なし', '未具名')) + '</b>' + (v.service ? '<small>' + esc(v.service) + '</small>' : '') + '</td>' +
+            '<td class="kcrm-intake">' + esc(partsText(v.body_map) || v.requests || '—') + '</td>' +
+            '<td>' + esc(t5(SRC_LABEL[v.source] || SRC_LABEL.other)) + '</td>' +
+            '<td class="kcrm-nowrap">' + rate + ' ' + fb + '</td>' +
+            '</tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<p class="ow-note">' + L5('아직 방문 기록이 없습니다.', 'No visits yet.', 'Chưa có lượt đến.', 'まだ来店記録がありません。', '尚無到店紀錄。') + '</p>';
+
+    var internal = d.internal_feedback || [];
+    var internalBox = '<article class="ow-card kcrm-card">' +
+      '<h3>' + L5('아쉬움 의견 (공개 리뷰 아님)', 'Unhappy feedback (not public)', 'Ý kiến chưa hài lòng (không công khai)', '残念な声（公開されません）', '不滿意見（不會公開）') + '</h3>' +
+      '<p class="ow-sub">' + L5('1~3점은 구글 리뷰로 보내지 않고 이곳에만 남깁니다. 연락해서 회복할 기회입니다.', '1–3 stars are not sent to Google — they stay here, a chance to win the guest back.', '1–3 sao không lên Google mà ở lại đây — cơ hội để giành lại khách.', '1〜3はGoogleに行かず、ここにだけ残ります。取り戻す機会です。', '1～3 星不會上 Google，只留在這裡，是挽回客人的機會。') + '</p>' +
+      (internal.length
+        ? '<ul class="kcrm-fb">' + internal.map(function (f) {
+            var handled = Boolean(f.handled_at);
+            return '<li class="' + (handled ? 'done' : '') + '">' +
+              '<div class="kcrm-fb-h"><b>★ ' + f.rating + '</b><span>' + esc(f.customer_name || L5('이름 없음', 'unnamed', 'không tên', '名前なし', '未具名')) + '</span><em>' + fmtDate(f.created_at, true) + '</em></div>' +
+              '<p>' + esc(f.comment || L5('(의견 없이 별점만)', '(rating only)', '(chỉ chấm điểm)', '（評価のみ）', '（僅評分）')) + '</p>' +
+              (handled
+                ? '<small class="kcrm-ok">' + L5('처리 완료', 'handled', 'đã xử lý', '対応済み', '已處理') + '</small>'
+                : '<button type="button" class="btn btn-ghost btn-sm" data-crm-handled="' + esc(f.visit_id) + '">' + L5('처리 완료로 표시', 'Mark handled', 'Đánh dấu đã xử lý', '対応済みにする', '標記為已處理') + '</button>') +
+              '</li>';
+          }).join('') + '</ul>'
+        : '<p class="ow-note">' + L5('아직 아쉬움 의견이 없습니다.', 'No unhappy feedback yet.', 'Chưa có ý kiến chưa hài lòng.', 'まだ残念な声はありません。', '尚無不滿意見。') + '</p>') +
+      '</article>';
+
+    var focus = d.focus_parts || [];
+    var focusBox = focus.length
+      ? '<article class="ow-card kcrm-card"><h3>' + L5('많이 아파하는 부위', 'Most-mentioned areas', 'Vùng hay đau', 'よく挙がる部位', '常被提到的部位') + '</h3>' +
+        '<div class="kcrm-chips">' + focus.map(function (f) {
+          return '<span class="kcrm-chip"><b>' + esc(PART_LABEL_KO[f.part] || f.part) + '</b> ' + nf(f.count) + L5('회', '', ' lần', '回', ' 次') + (f.max_intensity ? ' · ' + L5('강도 최대 ', 'max ', 'lực tối đa ', '強さ最大', '力道最大 ') + f.max_intensity : '') + '</span>';
+        }).join('') + '</div></article>'
+      : '';
+
+    return kpis +
+      '<div class="kcrm-grid2">' +
+        '<article class="ow-card kcrm-card"><h3>' + L5('유입 경로', 'How guests arrive', 'Nguồn khách', '流入経路', '客人來源') + '</h3>' +
+          '<p class="ow-sub">' + L5('문진 때 손님이 고른 답입니다. 어디에 힘을 쓸지 정하는 데 쓰세요.', 'What guests picked in the intake — use it to decide where to put effort.', 'Khách chọn trong phiếu — dùng để quyết định đầu tư ở đâu.', '問診でお客様が選んだ答えです。力を入れる場所を決めるのに。', '問診時客人選的答案，用來決定該投入在哪裡。') + '</p>' +
+          '<ul class="kcrm-src">' + srcRows + '</ul>' +
+        '</article>' +
+        (focusBox || '<article class="ow-card kcrm-card"><h3>' + L5('많이 아파하는 부위', 'Most-mentioned areas', 'Vùng hay đau', 'よく挙がる部位', '常被提到的部位') + '</h3><p class="ow-note">' + L5('스파·마사지 매장에서 손님이 고른 부위가 여기에 쌓입니다.', 'For spa and massage stores the areas guests pick appear here.', 'Với spa, vùng khách chọn sẽ hiện ở đây.', 'スパ・マッサージ店では選ばれた部位がここに貯まります。', '水療、按摩店的客人選項會累積在這裡。') + '</p></article>') +
+      '</div>' +
+      '<article class="ow-card kcrm-card kcrm-wide"><h3>' + L5('최근 방문·문진', 'Recent visits and intake', 'Lượt đến gần đây', '最近の来店・問診', '最近到店與問診') + '</h3>' + visitRows + '</article>' +
+      internalBox;
+  }
+
+  /* ── 손님 장부 ── */
+  function customersTab(d) {
+    var list = d.customers || [];
+    if (!list.length) {
+      return '<article class="ow-card kcrm-empty"><h3>' + L5('아직 손님 장부가 비어 있습니다', 'The guest ledger is empty', 'Sổ khách còn trống', 'お客様台帳はまだ空です', '客人帳本還是空的') + '</h3>' +
+        '<p class="ow-sub">' + L5('손님이 QR로 문진을 쓰면 연락처·생일·선호가 여기에 쌓입니다.', 'When a guest fills the QR intake, contact, birthday and preferences appear here.', 'Khi khách điền QR, liên hệ, sinh nhật và sở thích sẽ hiện ở đây.', 'QRで問診を書くと連絡先・誕生日・好みがここに貯まります。', '客人用 QR 填寫後，聯絡方式、生日與偏好會累積在這裡。') + '</p>' +
+        greetingCta() + '</article>';
+    }
+    var rows = list.map(function (c) {
+      var consents = [];
+      if (c.consent_greeting) consents.push('<span class="kcrm-tag">' + L5('안부', 'hello', 'hỏi thăm', 'ご挨拶', '問候') + '</span>');
+      if (c.consent_coupon) consents.push('<span class="kcrm-tag gold">' + L5('쿠폰', 'coupon', 'mã', 'クーポン', '優惠券') + '</span>');
+      var focus = (c.prefs && c.prefs.focus ? c.prefs.focus : []).slice(0, 3).map(function (p) { return PART_LABEL_KO[p.part] || p.part; }).join(', ');
+      return '<tr data-crm-customer="' + esc(c.id) + '">' +
+        '<td><b>' + esc(c.display_name || L5('이름 없음', 'unnamed', 'không tên', '名前なし', '未具名')) + '</b>' +
+          (c.contact_value ? '<small>' + esc(c.contact_value) + '</small>' : '') + '</td>' +
+        '<td class="kcrm-nowrap">' + (c.visits_count || 1) + L5('회', '', '', '回', ' 次') + '<small>' + fmtDate(c.last_visit_at) + '</small></td>' +
+        '<td>' + esc(focus || '—') + '</td>' +
+        '<td class="kcrm-nowrap">' + bdayText(c.birthday_md) + '</td>' +
+        '<td>' + (consents.join(' ') || '<span class="kcrm-tag off">' + L5('미동의', 'no', 'không', '未同意', '未同意') + '</span>') + '</td>' +
+        '<td class="kcrm-nowrap"><button type="button" class="btn btn-ghost btn-sm" data-crm-customer="' + esc(c.id) + '">' + L5('보기', 'Open', 'Xem', '見る', '查看') + '</button></td>' +
+        '</tr>';
+    }).join('');
+    return '<article class="ow-card kcrm-card kcrm-wide">' +
+      '<h3>' + L5('손님 장부 ', 'Guest ledger ', 'Sổ khách ', 'お客様台帳 ', '客人帳本 ') + '<span class="kcrm-count">' + nf(list.length) + '</span></h3>' +
+      '<p class="ow-sub">' + L5('연락처를 주신 손님만 이름·생일과 함께 쌓입니다. 연락처 없이 온 방문은 위 「최근 방문」에만 남습니다.', 'Only guests who left a contact are listed with name and birthday. Visits without a contact appear only in Recent visits.', 'Chỉ khách để lại liên hệ mới có tên và sinh nhật. Lượt không có liên hệ chỉ nằm ở Lượt đến gần đây.', '連絡先をくれたお客様だけが名前・誕生日とともに残ります。連絡先なしの来店は「最近の来店」にのみ残ります。', '只有留下聯絡方式的客人才會連同姓名、生日記錄。未留聯絡的到店只出現在「最近到店」。') + '</p>' +
+      '<div class="rv-table-wrap"><table class="rv-table kcrm-table"><thead><tr>' +
+      '<th>' + L5('손님', 'Guest', 'Khách', 'お客様', '客人') + '</th>' +
+      '<th>' + L5('방문', 'Visits', 'Lượt', '来店', '到店') + '</th>' +
+      '<th>' + L5('선호 부위', 'Focus', 'Vùng ưa thích', '好み部位', '偏好部位') + '</th>' +
+      '<th>' + L5('생일', 'Birthday', 'Sinh nhật', '誕生日', '生日') + '</th>' +
+      '<th>' + L5('수신', 'Consent', 'Đồng ý', '受信', '接收') + '</th>' +
+      '<th></th></tr></thead><tbody>' + rows + '</tbody></table></div></article>';
+  }
+
+  function detailModal() {
+    var c = state.detail && state.detail.customer;
+    var vis = (state.detail && state.detail.visits) || [];
+    var grt = (state.detail && state.detail.greetings) || [];
+    var cps = (state.detail && state.detail.coupons) || [];
+    if (!c) return '';
+    var cautions = (c.cautions && c.cautions.items) ? c.cautions.items : [];
+    return '<div class="kcrm-modal" role="dialog" aria-modal="true" aria-label="' + esc(c.display_name || 'guest') + '">' +
+      '<div class="kcrm-modal-veil" data-crm-close></div>' +
+      '<div class="kcrm-modal-card">' +
+        '<button type="button" class="kcrm-modal-x" data-crm-close aria-label="' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '">✕</button>' +
+        '<h3>' + esc(c.display_name || L5('이름 없음', 'unnamed', 'không tên', '名前なし', '未具名')) + '</h3>' +
+        '<p class="kcrm-modal-meta">' + [c.contact_value, bdayText(c.birthday_md), (c.visits_count || 1) + L5('회 방문', ' visits', ' lần', '回', ' 次')].filter(Boolean).join(' · ') + '</p>' +
+        '<p class="kcrm-modal-consent">' +
+          (c.consent_greeting ? '<span class="kcrm-tag">' + L5('안부 수신 동의', 'hello consent', 'đồng ý hỏi thăm', 'ご挨拶 同意', '問候同意') + '</span>' : '<span class="kcrm-tag off">' + L5('안부 미동의', 'no hello consent', 'không đồng ý', 'ご挨拶 未同意', '未同意問候') + '</span>') + ' ' +
+          (c.consent_coupon ? '<span class="kcrm-tag gold">' + L5('쿠폰 동의', 'coupon consent', 'đồng ý mã', 'クーポン同意', '優惠券同意') + '</span>' : '') +
+        '</p>' +
+        '<div class="kcrm-modal-grid">' +
+          '<div><p class="kcrm-h4">' + L5('방문·문진 이력', 'Visits and intake', 'Lượt và phiếu', '来店・問診履歴', '到店與問診紀錄') + '</p>' +
+            (vis.length ? '<ul class="kcrm-tl">' + vis.map(function (v) {
+              return '<li><b>' + fmtDate(v.created_at, true) + '</b>' +
+                (v.service ? ' · ' + esc(v.service) : '') +
+                (v.rating ? ' · ★' + v.rating : '') +
+                '<em>' + esc(partsText(v.body_map) || v.requests || '') + '</em></li>';
+            }).join('') + '</ul>' : '<p class="ow-note">—</p>') +
+            (cps.length ? '<p class="kcrm-h4">' + L5('쿠폰', 'Coupons', 'Mã', 'クーポン', '優惠券') + '</p><ul class="kcrm-tl">' + cps.map(function (x) {
+              return '<li><b>' + esc(x.code) + '</b> · ' + esc(x.discount_text) + ' · ' + (x.status === 'redeemed' ? L5('사용', 'used', 'đã dùng', '使用済', '已使用') : x.status === 'expired' ? L5('기간 지남', 'expired', 'hết hạn', '期限切れ', '已過期') : L5('사용 가능', 'valid', 'còn hiệu lực', '利用可', '可使用')) + '<em>' + fmtDay(x.valid_until) + '</em></li>';
+            }).join('') + '</ul>' : '') +
+            (grt.length ? '<p class="kcrm-h4">' + L5('안부 초안', 'Hello drafts', 'Lời hỏi thăm', 'ご挨拶の下書き', '問候草稿') + '</p><ul class="kcrm-tl">' + grt.slice(0, 5).map(function (x) {
+              return '<li><b>' + esc(t5(RULE_LABEL[x.rule] || [x.rule])) + '</b> · ' + esc(statusLabel(x.status)) + '<em>' + fmtDay(x.due_on) + '</em></li>';
+            }).join('') + '</ul>' : '') +
+          '</div>' +
+          '<div>' +
+            '<label class="kcrm-field"><span>' + L5('사장님 메모 (선호·응대)', 'Owner memo', 'Ghi chú của chủ quán', 'オーナーメモ', '老闆備註') + '</span>' +
+              '<textarea id="crmMemo" rows="4" maxlength="600">' + esc(c.memo || '') + '</textarea></label>' +
+            '<label class="kcrm-field"><span>' + L5('주의사항 (한 줄에 하나)', 'Cautions (one per line)', 'Lưu ý (mỗi dòng một ý)', '注意事項（1行に1つ）', '注意事項（一行一項）') + '</span>' +
+              '<textarea id="crmCautions" rows="3" maxlength="300">' + esc(cautions.join('\n')) + '</textarea></label>' +
+            '<div class="kcrm-mod-row">' +
+              '<label class="kcrm-check"><input type="checkbox" id="crmConsentG"' + (c.consent_greeting ? ' checked' : '') + '> <span>' + L5('안부 수신 동의', 'hello consent', 'đồng ý hỏi thăm', 'ご挨拶同意', '問候同意') + '</span></label>' +
+              '<label class="kcrm-check"><input type="checkbox" id="crmConsentC"' + (c.consent_coupon ? ' checked' : '') + '> <span>' + L5('쿠폰 동의', 'coupon consent', 'đồng ý mã', 'クーポン同意', '優惠券同意') + '</span></label>' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-crm-save-customer="' + esc(c.id) + '">' + L5('저장', 'Save', 'Lưu', '保存', '儲存') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div></div>';
+  }
+
+  function statusLabel(st) {
+    var map = {
+      draft: [L5('초안', 'draft', 'nháp', '下書き', '草稿')],
+      approved: [L5('승인됨', 'approved', 'đã duyệt', '承認済み', '已核准')],
+      sent: [L5('보냄', 'sent', 'đã gửi', '送信済み', '已送出')],
+      skipped: [L5('보내지 않음', 'skipped', 'bỏ qua', '送らない', '不送出')]
+    };
+    return (map[st] || [st])[0];
+  }
+
+  /* ── 안부 · 쿠폰 ── */
+  function greetingsTab(d) {
+    var drafts = (d.greetings || []).filter(function (g) { return g.status === 'draft'; });
+    var others = (d.greetings || []).filter(function (g) { return g.status !== 'draft'; });
+    var coupons = d.coupons || [];
+    var settings = d.settings || {};
+
+    function greetCard(g, live) {
+      var coupon = (d.coupons || []).filter(function (c) { return c.id === g.coupon_id; })[0];
+      return '<li class="kcrm-greet ' + esc(g.status) + '">' +
+        '<div class="kcrm-greet-h">' +
+          '<b>' + esc(g.customer_name || L5('이름 없음', 'unnamed', 'không tên', '名前なし', '未具名')) + '</b>' +
+          '<span class="kcrm-tag">' + esc(t5(RULE_LABEL[g.rule] || [g.rule])) + '</span>' +
+          '<span class="kcrm-tag lang">' + esc(String(g.lang || 'ko').toUpperCase()) + '</span>' +
+          (g.due_on ? '<em>' + fmtDay(g.due_on) + '</em>' : '') +
+          '<em>' + esc(statusLabel(g.status)) + '</em>' +
+        '</div>' +
+        (coupon ? '<p class="kcrm-greet-coupon">🎂 ' + L5('생일 쿠폰', 'birthday coupon', 'mã sinh nhật', '誕生日クーポン', '生日優惠券') + ' <b>' + esc(coupon.code) + '</b> · ' + esc(coupon.discount_text) + ' · ' + fmtDay(coupon.valid_until) + ' ' + (coupon.status === 'redeemed' ? L5('(사용됨)', '(used)', '(đã dùng)', '（使用済）', '（已使用）') : '') + '</p>' : '') +
+        '<pre class="kcrm-body">' + esc(g.body) + '</pre>' +
+        '<div class="kcrm-greet-acts">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-crm-copy="' + esc(g.id) + '">' + L5('문구 복사', 'Copy text', 'Sao chép', '文面をコピー', '複製文字') + '</button>' +
+          (g.contact_value ? '<span class="kcrm-contact">' + esc(g.contact_value) + '</span>' : '<span class="kcrm-contact">' + L5('연락처 없음', 'no contact', 'không có liên hệ', '連絡先なし', '無聯絡方式') + '</span>') +
+          (live
+            ? '<button type="button" class="btn btn-primary btn-sm" data-crm-approve="' + esc(g.id) + '">' + L5('승인', 'Approve', 'Duyệt', '承認', '核准') + '</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-crm-skip="' + esc(g.id) + '">' + L5('보내지 않음', 'Do not send', 'Không gửi', '送らない', '不送出') + '</button>'
+            : (g.status === 'approved' ? '<button type="button" class="btn btn-ghost btn-sm" data-crm-sent="' + esc(g.id) + '">' + L5('보낸 것으로 표시', 'Mark as sent', 'Đánh dấu đã gửi', '送信済みにする', '標記已送出') + '</button>' : '')) +
+        '</div>' +
+      '</li>';
+    }
+
+    var pending = drafts.length
+      ? '<ul class="kcrm-greets">' + drafts.map(function (g) { return greetCard(g, true); }).join('') + '</ul>'
+      : '<p class="ow-note">' + L5('대기 중인 초안이 없습니다. 「안부 초안 만들기」를 누르면 생일·30·60·90일·외국인 반기 조건에 맞는 손님의 초안이 만들어집니다.', 'No drafts waiting. Press Create hello drafts to build them for birthdays, 30/60/90 days and foreign half-year rules.', 'Không có bản nháp. Nhấn Tạo lời hỏi thăm để tạo theo sinh nhật, 30/60/90 ngày và nửa năm cho khách nước ngoài.', '待機中の下書きはありません。「ご挨拶の下書きを作る」を押すと誕生日・30・60・90日・外国人半期の条件で作られます。', '沒有待處理的草稿。按「建立問候草稿」會依生日、30／60／90 天、外國客半年規則產生。') + '</p>';
+
+    var couponRows = coupons.length
+      ? '<div class="rv-table-wrap"><table class="rv-table kcrm-table"><thead><tr>' +
+        '<th>' + L5('코드', 'Code', 'Mã', 'コード', '代碼') + '</th>' +
+        '<th>' + L5('손님', 'Guest', 'Khách', 'お客様', '客人') + '</th>' +
+        '<th>' + L5('할인', 'Discount', 'Giảm', '割引', '折扣') + '</th>' +
+        '<th>' + L5('유효기간', 'Valid until', 'Hiệu lực đến', '有効期限', '有效期限') + '</th>' +
+        '<th>' + L5('상태', 'Status', 'Trạng thái', '状態', '狀態') + '</th>' +
+        '<th></th></tr></thead><tbody>' + coupons.map(function (c) {
+          var st = c.status === 'redeemed' ? '<span class="kcrm-tag off">' + L5('사용', 'used', 'đã dùng', '使用済', '已使用') + '</span>'
+            : c.status === 'expired' ? '<span class="kcrm-tag warn">' + L5('기간 지남', 'expired', 'hết hạn', '期限切れ', '已過期') + '</span>'
+            : '<span class="kcrm-tag gold">' + L5('사용 가능', 'valid', 'còn hiệu lực', '利用可', '可使用') + '</span>';
+          return '<tr><td><b class="kcrm-code">' + esc(c.code) + '</b></td>' +
+            '<td>' + esc(c.customer_name || '—') + '</td>' +
+            '<td class="kcrm-nowrap">' + esc(c.discount_text) + '</td>' +
+            '<td class="kcrm-nowrap">' + fmtDay(c.valid_until) + '</td>' +
+            '<td>' + st + '</td>' +
+            '<td class="kcrm-nowrap">' + (c.status === 'issued'
+              ? '<button type="button" class="btn btn-ghost btn-sm" data-crm-redeem="' + esc(c.id) + '">' + L5('사용 처리', 'Redeem', 'Đánh dấu dùng', '使用処理', '使用處理') + '</button>'
+              : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div>'
+      : '<p class="ow-note">' + L5('아직 발급된 쿠폰이 없습니다. 생일 초안을 만들면 자동으로 발급됩니다.', 'No coupons yet — they are issued with birthday drafts.', 'Chưa có mã — sẽ phát khi tạo bản nháp sinh nhật.', 'まだクーポンはありません。誕生日の下書きを作ると自動発行されます。', '尚無優惠券。建立生日草稿時會自動發行。') + '</p>';
+
+    var sentList = others.length
+      ? '<ul class="kcrm-greets">' + others.slice(0, 8).map(function (g) { return greetCard(g, false); }).join('') + '</ul>'
+      : '';
+
+    return '<div class="kcrm-grid2">' +
+        '<article class="ow-card kcrm-card"><h3>' + L5('안부 인사 초안 ', 'Hello drafts ', 'Lời hỏi thăm ', 'ご挨拶の下書き ', '問候草稿 ') + '<span class="kcrm-count">' + nf(drafts.length) + '</span></h3>' +
+          '<p class="ow-sub">' + L5(
+            '국내 단골은 미방문 ' + (settings.domestic_windows || [30, 60, 90]).join('·') + '일과 생일, 외국인 손님은 연 ' + (settings.foreign_per_year || 2) + '회(생일 + 안부)입니다. 수신에 동의한 손님에게만 모국어로 만듭니다.',
+            'Regulars: ' + (settings.domestic_windows || [30, 60, 90]).join('/') + ' days without a visit and their birthday. Foreign guests: ' + (settings.foreign_per_year || 2) + ' a year (birthday + hello). Only for guests who consented, in their language.',
+            'Khách quen: ' + (settings.domestic_windows || [30, 60, 90]).join('/') + ' ngày không đến và sinh nhật. Khách nước ngoài: ' + (settings.foreign_per_year || 2) + ' lần/năm. Chỉ khách đã đồng ý, bằng tiếng của họ.',
+            '常連：未来店' + (settings.domestic_windows || [30, 60, 90]).join('・') + '日と誕生日。外国のお客様：年' + (settings.foreign_per_year || 2) + '回（誕生日＋ご挨拶）。同意したお客様にだけ母語で作ります。',
+            '常客：未到店 ' + (settings.domestic_windows || [30, 60, 90]).join('／') + ' 天與生日。外國客：一年 ' + (settings.foreign_per_year || 2) + ' 次（生日＋問候）。只對已同意的客人以母語產生。'
+          ) + '</p>' +
+          '<div class="pl-actions"><button type="button" class="pl-btn p" data-crm-gen>' + L5('안부 초안 만들기', 'Create drafts', 'Tạo bản nháp', '下書きを作る', '建立草稿') + '</button></div>' +
+          pending + '</article>' +
+        '<article class="ow-card kcrm-card"><h3>' + L5('생일 할인 쿠폰 장부 ', 'Birthday coupon ledger ', 'Sổ mã sinh nhật ', '誕生日クーポン台帳 ', '生日優惠券帳本 ') + '<span class="kcrm-count">' + nf(coupons.length) + '</span></h3>' +
+          '<p class="ow-sub">' + L5(
+            '생일 초안에 코드가 들어가고, 손님이 매장에서 보여 주면 여기서 「사용 처리」를 누릅니다. 같은 코드는 두 번 쓸 수 없습니다.',
+            'The code goes into the birthday draft; when the guest shows it, press Redeem here. A code cannot be used twice.',
+            'Mã nằm trong bản nháp sinh nhật; khi khách đưa, nhấn Đánh dấu dùng. Mã không dùng lại được.',
+            '誕生日の下書きにコードが入り、お客様が提示したらここで「使用処理」を押します。同じコードは2回使えません。',
+            '代碼會寫進生日草稿；客人出示時在這裡按「使用處理」。同一代碼不能重複使用。'
+          ) + '</p>' +
+          couponRows +
+          (sentList ? '<p class="kcrm-h4">' + L5('승인·발송 기록', 'Approved and sent', 'Đã duyệt và gửi', '承認・送信履歴', '已核准與送出') + '</p>' + sentList : '') +
+        '</article>' +
+      '</div>';
+  }
+
+  /* ── 매장 설정 ── */
+  function storeForm(s, claim) {
+    s = s || {};
+    var kinds = [['spa', '스파 · 마사지', 'Spa · massage'], ['beauty', '미용 · 네일', 'Beauty'], ['food', '음식점', 'Restaurant'], ['retail', '판매', 'Shop'], ['etc', '기타', 'Other']];
+    var kindOpts = kinds.map(function (k) {
+      return '<option value="' + k[0] + '"' + ((s.kind || 'etc') === k[0] ? ' selected' : '') + '>' + esc(t5([k[1], k[2], k[2], k[1], k[1]])) + '</option>';
+    }).join('');
+    var langs = ['ko', 'en', 'vi', 'ja', 'zh'];
+    var langChecks = langs.map(function (l) {
+      var on = !s.langs || s.langs.indexOf(l) >= 0;
+      return '<label class="kcrm-check"><input type="checkbox" data-crm-lang="' + l + '"' + (on ? ' checked' : '') + '> <span>' + (l === 'zh' ? '繁' : l.toUpperCase()) + '</span></label>';
+    }).join('');
+    return '<div class="kcrm-form">' +
+      '<div class="kcrm-form-row">' +
+        '<label class="kcrm-field"><span>' + L5('매장 키 (주소에 쓰는 값)', 'Store key (used in the link)', 'Khoá quán (dùng trong liên kết)', '店舗キー（リンクに使う値）', '店家代碼（連結用）') + '</span>' +
+          '<input id="crmStoreKey" type="text" value="' + esc(s.store_key || state.storeKey) + '"' + (claim ? '' : ' readonly') + ' maxlength="80"></label>' +
+        '<label class="kcrm-field"><span>' + L5('매장 이름', 'Store name', 'Tên quán', '店舗名', '店家名稱') + '</span>' +
+          '<input id="crmStoreName" type="text" value="' + esc(s.name || '') + '" maxlength="80"></label>' +
+      '</div>' +
+      '<div class="kcrm-form-row">' +
+        '<label class="kcrm-field"><span>' + L5('업종 유형 (문진 방식)', 'Business type (intake form)', 'Loại hình (phiếu)', '業種タイプ（問診）', '業別（問診方式）') + '</span>' +
+          '<select id="crmStoreKind">' + kindOpts + '</select></label>' +
+        '<label class="kcrm-field"><span>' + L5('도시', 'City', 'Thành phố', '都市', '城市') + '</span>' +
+          '<input id="crmStoreCity" type="text" value="' + esc(s.city || '') + '" maxlength="60"></label>' +
+      '</div>' +
+      '<div class="kcrm-form-row">' +
+        '<label class="kcrm-field"><span>' + L5('국가 코드 (예: KR·VN)', 'Country code (e.g. KR, VN)', 'Mã nước (KR, VN)', '国コード（KR・VN）', '國家代碼（KR、VN）') + '</span>' +
+          '<input id="crmStoreCountry" type="text" value="' + esc(s.country || '') + '" maxlength="8"></label>' +
+        '<label class="kcrm-field"><span>' + L5('매장 전화 (안부 서명에 표시)', 'Store phone (in the signature)', 'Điện thoại quán (chữ ký)', '店舗電話（署名）', '店家電話（署名）') + '</span>' +
+          '<input id="crmStorePhone" type="text" value="' + esc(s.phone || '') + '" maxlength="40"></label>' +
+      '</div>' +
+      '<label class="kcrm-field"><span>' + L5('구글 리뷰 링크 (4~5점 손님에게 안내)', 'Google review link (shown to 4–5 star guests)', 'Liên kết đánh giá Google (cho khách 4–5 sao)', 'Googleクチコミリンク（4〜5のお客様へ）', 'Google 評論連結（給 4～5 星客人）') + '</span>' +
+        '<input id="crmStoreReview" type="text" value="' + esc(s.review_url || '') + '" placeholder="https://maps.app.goo.gl/…" maxlength="300"></label>' +
+      '<div class="kcrm-field"><span>' + L5('손님 화면 언어', 'Guest form languages', 'Ngôn ngữ cho khách', 'お客様フォームの言語', '顧客表單語言') + '</span>' +
+        '<div class="kcrm-langs-row">' + langChecks + '</div></div>' +
+      '<button type="button" class="btn btn-primary btn-sm" data-crm-save-store>' + L5('매장 설정 저장', 'Save store settings', 'Lưu cài đặt quán', '店舗設定を保存', '儲存店家設定') + '</button>' +
+      '<p class="ow-note">' + L5('저장한 값은 손님 문진 화면·안부 문구·리뷰 안내에 그대로 쓰입니다. 구글 리뷰 링크를 비우면 손님에게 구글 지도 검색으로 안내합니다.', 'These values are used on the guest form, in hello messages and the review step. If the review link is empty, guests are sent to a Google Maps search instead.', 'Các giá trị này dùng cho phiếu khách, lời hỏi thăm và bước đánh giá. Nếu trống, khách sẽ được dẫn tới tìm kiếm Google Maps.', '保存した値はお客様フォーム・ご挨拶文・クチコミ案内にそのまま使われます。クチコミリンクが空ならGoogleマップ検索へ案内します。', '儲存的值會用在顧客表單、問候文字與評論引導。評論連結若留空，會引導到 Google 地圖搜尋。') + '</p>' +
+    '</div>';
+  }
+
+  function settingsTab(d) {
+    var s = d.settings || {};
+    var store = d.store || {};
+    var qr = GUEST_BASE + '?store=' + encodeURIComponent(state.storeKey) + '&lang=' + curLang();
+    var windows = (s.domestic_windows || [30, 60, 90]).join(',');
+    return '<div class="kcrm-grid2">' +
+        '<article class="ow-card kcrm-card"><h3>' + L5('매장 정보', 'Store details', 'Thông tin quán', '店舗情報', '店家資料') + '</h3>' + storeForm(store, false) + '</article>' +
+        '<article class="ow-card kcrm-card"><h3>' + L5('생일 쿠폰 · 안부 주기', 'Birthday coupon and rhythm', 'Mã sinh nhật và nhịp hỏi thăm', '誕生日クーポン・ご挨拶周期', '生日優惠券與問候週期') + '</h3>' +
+          '<div class="kcrm-form">' +
+            '<label class="kcrm-check"><input type="checkbox" id="crmCouponOn"' + (s.birthday_coupon_enabled ? ' checked' : '') + '> <span>' + L5('생일 손님에게 할인 쿠폰을 자동 발급', 'Issue a birthday discount coupon automatically', 'Tự phát mã giảm giá sinh nhật', '誕生日のお客様に割引クーポンを自動発行', '自動發給生日客人折扣券') + '</span></label>' +
+            '<div class="kcrm-form-row">' +
+              '<label class="kcrm-field"><span>' + L5('할인 방식', 'Discount type', 'Kiểu giảm', '割引の種類', '折扣方式') + '</span>' +
+                '<select id="crmCouponKind"><option value="percent"' + (s.coupon_kind === 'percent' ? ' selected' : '') + '>' + L5('정률 (%)', 'Percent (%)', 'Phần trăm (%)', '定率（%）', '百分比（%）') + '</option>' +
+                '<option value="amount"' + (s.coupon_kind === 'amount' ? ' selected' : '') + '>' + L5('정액', 'Fixed amount', 'Số tiền', '定額', '定額') + '</option></select></label>' +
+              '<label class="kcrm-field"><span>' + L5('할인 값', 'Discount value', 'Giá trị', '割引値', '折扣值') + '</span>' +
+                '<input id="crmCouponValue" type="number" min="0" step="1" value="' + esc(s.coupon_value != null ? s.coupon_value : 10) + '"></label>' +
+            '</div>' +
+            '<div class="kcrm-form-row">' +
+              '<label class="kcrm-field"><span>' + L5('통화', 'Currency', 'Tiền tệ', '通貨', '幣別') + '</span>' +
+                '<select id="crmCouponCurrency">' + ['KRW', 'VND', 'JPY', 'USD', 'CNY', 'TWD'].map(function (c) {
+                  return '<option value="' + c + '"' + ((s.coupon_currency || 'KRW') === c ? ' selected' : '') + '>' + c + '</option>';
+                }).join('') + '</select></label>' +
+              '<label class="kcrm-field"><span>' + L5('유효기간 (일)', 'Valid for (days)', 'Hiệu lực (ngày)', '有効期間（日）', '有效期（天）') + '</span>' +
+                '<input id="crmCouponDays" type="number" min="1" max="365" value="' + esc(s.coupon_valid_days || 30) + '"></label>' +
+            '</div>' +
+            '<label class="kcrm-field"><span>' + L5('최소 결제 금액 (선택)', 'Minimum spend (optional)', 'Chi tiêu tối thiểu (không bắt buộc)', '最低利用額（任意）', '最低消費（選填）') + '</span>' +
+              '<input id="crmCouponMin" type="number" min="0" step="1000" value="' + esc(s.coupon_min_spend == null ? '' : s.coupon_min_spend) + '"></label>' +
+            '<label class="kcrm-field"><span>' + L5('사용 조건 안내 (쿠폰 본문에 그대로)', 'Terms shown on the coupon', 'Điều kiện hiển thị trên mã', '利用条件（クーポン本文に表示）', '使用條件（顯示於優惠券）') + '</span>' +
+              '<input id="crmCouponTerms" type="text" maxlength="200" value="' + esc(s.coupon_terms || '') + '" placeholder="' + L5('예) 타 할인 중복 불가 · 현금 결제 시', 'e.g. not with other discounts · cash only', 'ví dụ: không cộng dồn · chỉ tiền mặt', '例）他の割引と併用不可・現金のみ', '例如：不可與其他折扣併用、限現金') + '"></label>' +
+            '<div class="kcrm-form-row">' +
+              '<label class="kcrm-field"><span>' + L5('국내 단골 안부 (일)', 'Regular hello (days)', 'Hỏi thăm khách quen (ngày)', '常連のご挨拶（日）', '常客問候（天）') + '</span>' +
+                '<input id="crmWindows" type="text" value="' + esc(windows) + '" placeholder="30,60,90"></label>' +
+              '<label class="kcrm-field"><span>' + L5('외국인 연 횟수', 'Foreign guests per year', 'Khách nước ngoài/năm', '外国のお客様 年回数', '外國客每年次數') + '</span>' +
+                '<input id="crmForeign" type="number" min="1" max="4" value="' + esc(s.foreign_per_year || 2) + '"></label>' +
+            '</div>' +
+            '<label class="kcrm-field"><span>' + L5('생일 미리보기 (일 전)', 'Birthday lead (days)', 'Báo trước sinh nhật (ngày)', '誕生日の事前日数', '生日提前（天）') + '</span>' +
+              '<input id="crmLead" type="number" min="0" max="60" value="' + esc(s.greeting_lead_days == null ? 14 : s.greeting_lead_days) + '"></label>' +
+            '<button type="button" class="btn btn-primary btn-sm" data-crm-save-settings>' + L5('설정 저장', 'Save settings', 'Lưu cài đặt', '設定を保存', '儲存設定') + '</button>' +
+            '<p class="ow-note">' + L5('바꾼 조건은 다음에 만드는 초안부터 적용됩니다. 이미 만든 초안·쿠폰은 그대로 둡니다.', 'New conditions apply to drafts created from then on. Existing drafts and coupons stay as they are.', 'Điều kiện mới áp dụng cho bản nháp tạo sau đó. Bản nháp và mã đã tạo giữ nguyên.', '変更した条件は次に作る下書きから適用されます。既存の下書き・クーポンはそのままです。', '變更後的條件從下次建立的草稿開始套用，既有草稿與優惠券維持不變。') + '</p>' +
+          '</div></article>' +
+      '</div>' +
+      '<article class="ow-card kcrm-card kcrm-wide"><h3>' + L5('손님 문진 QR · 링크', 'Guest intake QR and link', 'QR và liên kết phiếu khách', 'お客様問診QR・リンク', '顧客問診 QR 與連結') + '</h3>' +
+        '<p class="ow-sub">' + L5('계산대에 붙여 두면 손님이 기다리는 동안 1분으로 끝냅니다. 언어를 바꾼 링크도 함께 만들 수 있습니다.', 'Put it at the counter — guests finish in a minute while waiting. You can make links for each language.', 'Dán ở quầy — khách hoàn thành trong một phút khi chờ. Có thể tạo liên kết theo ngôn ngữ.', 'レジに貼っておくと、待ち時間に1分で終わります。言語別のリンクも作れます。', '貼在櫃台，客人等候時一分鐘就能完成。也可建立各語言連結。') + '</p>' +
+        '<div class="kcrm-qr"><div class="kcrm-qr-box" id="crmQrBox"></div>' +
+          '<div class="kcrm-qr-side"><code id="crmQrLink">' + esc(qr) + '</code>' +
+            '<div class="kcrm-qr-acts"><button type="button" class="btn btn-ghost btn-sm" data-crm-copy-link>' + L5('링크 복사', 'Copy link', 'Sao chép liên kết', 'リンクをコピー', '複製連結') + '</button>' +
+            '<a class="btn btn-ghost btn-sm" href="' + esc(qr) + '" target="_blank" rel="noopener">' + L5('미리보기', 'Preview', 'Xem trước', 'プレビュー', '預覽') + '</a></div>' +
+            '<div class="kcrm-qr-langs">' + ['ko', 'en', 'vi', 'ja', 'zh'].map(function (l) {
+              var u = GUEST_BASE + '?store=' + encodeURIComponent(state.storeKey) + '&lang=' + l;
+              return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + (l === 'zh' ? '繁' : l.toUpperCase()) + '</a>';
+            }).join('') + '</div>' +
+          '</div></div></article>';
+  }
+
+  function paintQr() {
+    var box = document.getElementById('crmQrBox');
+    if (!box) return;
+    var link = document.getElementById('crmQrLink');
+    var url = link ? link.textContent : '';
+    if (!url) return;
+    box.innerHTML = '';
+    if (typeof window.qrcode === 'function') {
+      try {
+        var qr = window.qrcode(0, 'M');
+        qr.addData(url);
+        qr.make();
+        box.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+        return;
+      } catch (e) { /* 아래 텍스트 폴백 */ }
+    }
+    var a = document.createElement('a');
+    a.href = url;
+    a.textContent = 'QR';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.className = 'kcrm-qr-fallback';
+    box.appendChild(a);
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  function customerDetail(id) {
+    state.selectedCustomer = id;
+    api('/console/customers/' + encodeURIComponent(id) + '?' + qStore())
+      .then(function (r) {
+        if (r.status === 200 && r.data.ok) { state.detail = r.data; render(); }
+      })
+      .catch(function () {});
+  }
+
+  function collectStore() {
+    var langs = [];
+    $$('[data-crm-lang]').forEach(function (c) { if (c.checked) langs.push(c.getAttribute('data-crm-lang')); });
+    return {
+      store_key: (document.getElementById('crmStoreKey') || {}).value || state.storeKey,
+      name: (document.getElementById('crmStoreName') || {}).value || '',
+      kind: (document.getElementById('crmStoreKind') || {}).value || 'etc',
+      city: (document.getElementById('crmStoreCity') || {}).value || '',
+      country: (document.getElementById('crmStoreCountry') || {}).value || '',
+      phone: (document.getElementById('crmStorePhone') || {}).value || '',
+      review_url: (document.getElementById('crmStoreReview') || {}).value || '',
+      langs: langs.length ? langs : ['ko']
+    };
+  }
+
+  function collectSettings() {
+    return {
+      birthday_coupon_enabled: (document.getElementById('crmCouponOn') || {}).checked,
+      coupon_kind: (document.getElementById('crmCouponKind') || {}).value,
+      coupon_value: Number((document.getElementById('crmCouponValue') || {}).value),
+      coupon_currency: (document.getElementById('crmCouponCurrency') || {}).value,
+      coupon_valid_days: Number((document.getElementById('crmCouponDays') || {}).value),
+      coupon_min_spend: (document.getElementById('crmCouponMin') || {}).value === '' ? null : Number((document.getElementById('crmCouponMin') || {}).value),
+      coupon_terms: (document.getElementById('crmCouponTerms') || {}).value || '',
+      domestic_windows: String((document.getElementById('crmWindows') || {}).value || '').split(',').map(Number).filter(Boolean),
+      foreign_per_year: Number((document.getElementById('crmForeign') || {}).value),
+      greeting_lead_days: Number((document.getElementById('crmLead') || {}).value)
+    };
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var host = document.getElementById('crmBody');
+    if (!host || !host.contains(t)) return;
+
+    if (t.closest('[data-crm-refresh]')) { load(); return; }
+    if (t.closest('[data-crm-go]')) {
+      var v = t.closest('[data-crm-go]').getAttribute('data-crm-go');
+      var btn = document.querySelector('[data-ow="' + v + '"]');
+      if (btn) btn.click();
+      return;
+    }
+    var tab = t.closest('[data-crm-tab]');
+    if (tab) {
+      state.tab = tab.getAttribute('data-crm-tab');
+      state.detail = null;
+      state.selectedCustomer = null;
+      render();
+      if (state.tab === 'settings') paintQr();
+      return;
+    }
+    var gen = t.closest('[data-crm-gen]');
+    if (gen) {
+      gen.disabled = true;
+      act('/console/greetings/generate?' + qStore(), { method: 'POST', body: {} }).then(function () {
+        if (gen) gen.disabled = false;
+        load(true);
+      });
+      return;
+    }
+    var ap = t.closest('[data-crm-approve]');
+    if (ap) {
+      act('/console/greetings/' + encodeURIComponent(ap.getAttribute('data-crm-approve')) + '/approve?' + qStore(), { method: 'POST', body: {} }).then(function () { load(true); });
+      return;
+    }
+    var sk = t.closest('[data-crm-skip]');
+    if (sk) {
+      act('/console/greetings/' + encodeURIComponent(sk.getAttribute('data-crm-skip')) + '/skip?' + qStore(), { method: 'POST', body: {} }).then(function () { load(true); });
+      return;
+    }
+    var st = t.closest('[data-crm-sent]');
+    if (st) {
+      act('/console/greetings/' + encodeURIComponent(st.getAttribute('data-crm-sent')) + '/sent?' + qStore(), { method: 'POST', body: {} }).then(function () { load(true); });
+      return;
+    }
+    var rd = t.closest('[data-crm-redeem]');
+    if (rd) {
+      act('/console/coupons/' + encodeURIComponent(rd.getAttribute('data-crm-redeem')) + '/redeem?' + qStore(), { method: 'POST', body: {} }).then(function () { load(true); });
+      return;
+    }
+    var hd = t.closest('[data-crm-handled]');
+    if (hd) {
+      act('/console/visits/' + encodeURIComponent(hd.getAttribute('data-crm-handled')) + '/handled?' + qStore(), { method: 'POST', body: {} }).then(function () { load(true); });
+      return;
+    }
+    var cu = t.closest('[data-crm-customer]');
+    if (cu) { customerDetail(cu.getAttribute('data-crm-customer')); return; }
+    if (t.closest('[data-crm-close]')) { state.selectedCustomer = null; state.detail = null; render(); return; }
+    var sv = t.closest('[data-crm-save-store]');
+    if (sv) {
+      act('/console/store', { method: 'PUT', body: collectStore() }).then(function (r) {
+        if (r && r.status === 200) { state.storeKey = collectStore().store_key; }
+        load(true);
+      });
+      return;
+    }
+    var ss = t.closest('[data-crm-save-settings]');
+    if (ss) {
+      act('/console/settings?' + qStore(), { method: 'PUT', body: collectSettings() }).then(function () { load(true); });
+      return;
+    }
+    var sc = t.closest('[data-crm-save-customer]');
+    if (sc) {
+      var cautions = String((document.getElementById('crmCautions') || {}).value || '').split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+      act('/console/customers/' + encodeURIComponent(sc.getAttribute('data-crm-save-customer')) + '?' + qStore(), {
+        method: 'PATCH',
+        body: {
+          memo: (document.getElementById('crmMemo') || {}).value || '',
+          cautions: cautions,
+          consent_greeting: (document.getElementById('crmConsentG') || {}).checked,
+          consent_coupon: (document.getElementById('crmConsentC') || {}).checked
+        }
+      }).then(function (r) {
+        if (r && r.status === 200) {
+          state.notice = L5('저장했습니다.', 'Saved.', 'Đã lưu.', '保存しました。', '已儲存。');
+          var id = state.selectedCustomer;
+          load(true).then(function () { if (id) customerDetail(id); });
+        }
+      });
+      return;
+    }
+    var cp = t.closest('[data-crm-copy]');
+    if (cp) {
+      var gid = cp.getAttribute('data-crm-copy');
+      var g = (state.data && state.data.greetings || []).filter(function (x) { return x.id === gid; })[0];
+      if (g) copyText(g.body, cp, L5('복사했습니다', 'Copied', 'Đã chép', 'コピーしました', '已複製'));
+      return;
+    }
+    if (t.closest('[data-crm-copy-link]')) {
+      var link = document.getElementById('crmQrLink');
+      if (link) copyText(link.textContent, t.closest('[data-crm-copy-link]'), L5('복사했습니다', 'Copied', 'Đã chép', 'コピーしました', '已複製'));
+      return;
+    }
+  });
+
+  function copyText(text, btn, doneLabel) {
+    function done() {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = doneLabel;
+      setTimeout(function () { btn.textContent = old; }, 1600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  /* ---------------- 공개 API ---------------- */
+  window.KAMF_OWNER_CRM = {
+    render: function (opts) {
+      opts = opts || {};
+      if (opts.storeKey) state.storeKey = opts.storeKey;
+      var host = document.getElementById('crmBody');
+      if (!host) return;
+      if (state.tab === 'settings') setTimeout(paintQr, 30);
+      if (!state.data || opts.force) load();
+      else render();
+    },
+    setStore: function (key) {
+      if (key && key !== state.storeKey) {
+        state.storeKey = key;
+        state.data = null;
+        state.detail = null;
+        state.selectedCustomer = null;
+        load();
+      }
+    },
+    state: state
+  };
+})();
