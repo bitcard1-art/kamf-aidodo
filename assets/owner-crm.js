@@ -170,8 +170,9 @@
   }
   function bdayText(md) {
     if (!md) return L5('미등록', 'not set', 'chưa có', '未登録', '未填');
-    var p = String(md).split('-');
-    return p[1] + L5('월 ', '/', '/', '月', ' 月') + p[0] + L5('일', '', '', '日', ' 日');
+    var p = String(md).split('-');           // md = 'MM-DD'
+    var m = String(Number(p[0])), d = String(Number(p[1]));
+    return L5(m + '월 ' + d + '일', d + '/' + m, d + '/' + m, m + '月' + d + '日', m + '月' + d + '日');
   }
   function partsText(map) {
     if (!map) return '';
