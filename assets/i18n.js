@@ -12,6 +12,8 @@
     navApply: ['Get started', 'Đăng ký', '導入申し込み', '導入申請'],
     footFind: ['Find a store', 'Tìm quán', '店舗を探す', '找店家'],
     account: ['My account', 'Tài khoản', 'マイアカウント', '我的帳戶'],
+    pickleBtn: ['Pickle link', 'Kết nối Pickle', 'Pickle連携', 'Pickle 連結'],
+    pickleAria: ['Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理'],
 
     /* single-view shell : menu drawer */
     menu: ['Menu', 'Menu', 'メニュー', '選單'],

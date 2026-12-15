@@ -1785,3 +1785,132 @@ body{padding-bottom:env(safe-area-inset-bottom,0px);}
   .pl-menu{width:40px;height:40px;}
   #aidodoAccount{max-width:64px;}
 }
+
+/* ② 위임 권한 카드 안 — 피클 연동 토큰 발급 진입 (2026-12-15) */
+.sec-inf-pickle{display:inline-flex;align-items:center;justify-content:center;gap:4px;margin-top:7px;margin-left:6px;padding:5px 9px;border-radius:8px;border:1px solid var(--mint-2);background:var(--mint);font-family:inherit;font-size:11px;font-weight:740;color:var(--teal-ink);cursor:pointer;}
+.sec-inf-pickle:hover{background:#E1F2EA;border-color:var(--teal-3);}
+
+/* ═══════════════════════════════════════════════════════════
+   2026-12-15 · 피클(Pickle) 연동 — 헤더 버튼 · 서랍 항목 · 연결 시트
+   쇼케이스(showcase.aidodo.kr)의 「🥒 AI 비서(피클) 연결」 시트를 캄프 구조로 옮겼다.
+   · 주인공은 피클 하나(큰 카드), ChatGPT·Claude·Gemini·Meta Muse 는 작은 글씨 한 줄.
+   · 연동 상태는 지금 캄프 통합회원 세션에서 읽는다(● 실시간 연동 중 / ○ 로그인 필요).
+   · 폭 390px 에서도 넘침 0 — 긴 값(이메일·토큰)은 단어 분할을 허용한다.
+   ═══════════════════════════════════════════════════════════ */
+
+/* 고객센터 챗봇 버튼이 피클 연결 시트를 가리지 않게 — 시트가 열린 동안만 숨긴다 */
+body:has(#pickleModal.open) [data-aidodo-cs],
+body:has(#pickleModal.open) #aidodoCsBtn{display:none!important;}
+
+/* 헤더 — 계정 위젯 옆 한 칸. 좁은 화면에서는 아이콘만 남긴다. */
+.pl-pickle{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 11px;border-radius:10px;border:1px solid var(--mint-2);background:var(--mint);font-family:inherit;font-size:12.8px;font-weight:740;color:var(--teal);cursor:pointer;white-space:nowrap;flex:none;transition:background .15s,border-color .15s;}
+.pl-pickle:hover{border-color:var(--teal-3);background:#E1F2EA;}
+.pl-pickle:focus-visible{outline:2px solid var(--teal-3);outline-offset:2px;}
+.pl-pickle-e{font-size:14px;line-height:1;flex:none;}
+.hdr-right .pl-pickle{height:34px;}
+@media (max-width:640px){
+  .pl-pickle{width:38px;height:38px;padding:0;}
+  .pl-pickle-l{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+}
+@media (max-width:430px){
+  .pl-pickle{width:40px;height:40px;border-radius:11px;}
+  .pl-pickle-e{font-size:17px;}
+  .hdr-right .pl-pickle{height:40px;}
+}
+
+/* 서랍 항목 — 피클 한 줄만 초록 배경으로 살짝 앞세운다 */
+.dw-item.is-pickle{background:var(--mint);}
+.dw-item.is-pickle:hover{background:#E1F2EA;}
+.dw-item.is-pickle .dw-txt b{color:var(--teal-ink);}
+
+/* 연결 시트 */
+.pickle-card{width:min(560px,100%);}
+.kp-hero{margin-top:14px;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--mint-2);box-shadow:var(--shadow-sm);}
+.kp-top{display:flex;align-items:flex-start;gap:11px;}
+.kp-av{width:44px;height:44px;flex:0 0 auto;border-radius:13px;display:grid;place-items:center;font-size:23px;background:var(--mint);border:1px solid var(--mint-2);}
+.kp-name{min-width:0;flex:1;display:grid;gap:3px;}
+.kp-name b{font-size:15.5px;font-weight:780;letter-spacing:-.02em;color:var(--ink);}
+.kp-name b span{font-size:11.5px;font-weight:640;color:var(--muted);letter-spacing:.05em;margin-left:3px;}
+.kp-name>span{font-size:12.2px;line-height:1.55;color:var(--muted);overflow-wrap:anywhere;}
+.kp-badge{flex:0 0 auto;align-self:flex-start;font-size:10.5px;font-weight:740;color:#fff;background:var(--teal);border-radius:999px;padding:5px 9px;white-space:nowrap;}
+
+.kp-state{display:flex;align-items:center;gap:7px;margin:13px 0 0;font-size:12.8px;font-weight:680;color:var(--body);min-width:0;}
+.kp-state span{min-width:0;overflow-wrap:anywhere;}
+.kp-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto;background:#9AA5A1;box-shadow:0 0 0 3px rgba(154,165,161,.16);}
+.kp-state[data-state="on"]{color:var(--teal-ink);}
+.kp-state[data-state="on"] .kp-dot{background:#1E9E6A;box-shadow:0 0 0 3px rgba(30,158,106,.16);animation:kpPulse 2.4s ease-in-out infinite;}
+@keyframes kpPulse{0%,100%{box-shadow:0 0 0 3px rgba(30,158,106,.16)}50%{box-shadow:0 0 0 6px rgba(30,158,106,.05)}}
+.kp-acct{margin-top:4px;font-size:11.6px;line-height:1.55;color:var(--muted-2);overflow-wrap:anywhere;word-break:break-word;}
+.kp-acct .kp-login{color:var(--teal);font-weight:740;text-decoration:underline;text-underline-offset:2px;display:inline-flex;align-items:center;min-height:26px;background:none;border:0;font-family:inherit;font-size:11.6px;cursor:pointer;padding:0;}
+
+.kp-ex-h{display:block;margin:15px 0 7px;font-size:11.5px;font-weight:720;color:var(--muted);}
+.kp-ex{display:grid;gap:6px;}
+.kp-chip{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:9px 11px;border-radius:11px;background:#FBFDFC;border:1px solid var(--line);font-family:inherit;font-size:12.4px;line-height:1.5;color:var(--ink-2);cursor:pointer;overflow-wrap:anywhere;transition:background .15s,border-color .15s;}
+.kp-chip:hover{background:var(--mint);border-color:var(--mint-2);}
+.kp-chip span:first-child{flex:0 0 auto;font-size:13px;}
+
+.kp-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;margin-top:13px;padding:11px 15px;border-radius:12px;border:0;background:var(--teal);color:#fff;font-family:inherit;font-size:13.8px;font-weight:740;letter-spacing:-.01em;cursor:pointer;transition:background .15s;overflow-wrap:anywhere;text-align:center;}
+.kp-btn:hover{background:var(--teal-2);}
+.kp-btn[disabled]{opacity:.6;cursor:default;}
+.kp-btn2{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:44px;margin-top:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--mint-2);background:var(--mint);color:var(--teal-ink);font-family:inherit;font-size:13px;font-weight:720;cursor:pointer;transition:background .15s;text-align:center;overflow-wrap:anywhere;}
+.kp-btn2:hover{background:#E1F2EA;}
+.kp-btn2[disabled]{opacity:.6;cursor:default;}
+.kp-hint{margin:8px 0 0;font-size:10.8px;line-height:1.6;color:var(--muted-2);text-align:center;overflow-wrap:anywhere;}
+
+/* 비로그인 — 1·2·3 순서 */
+.kp-steps{margin:13px 0 0;display:grid;gap:7px;}
+.kp-step{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:11px;background:#FBFDFC;border:1px solid var(--line);font-size:12.3px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere;}
+.kp-step b{flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:var(--teal);color:#fff;font-size:11px;font-weight:740;display:grid;place-items:center;margin-top:1px;}
+.kp-step span{min-width:0;}
+
+/* 발급된 토큰 */
+.kp-token{margin-top:13px;padding:12px;border-radius:12px;background:var(--mint);border:1px solid var(--mint-2);}
+.kp-token-h{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11.4px;font-weight:740;color:var(--teal-ink);}
+.kp-token-h span{font-weight:600;color:var(--muted);font-size:10.6px;}
+.kp-token-v{display:block;margin-top:6px;padding:8px 9px;border-radius:9px;background:#fff;border:1px solid var(--mint-2);font-family:var(--mono);font-size:10.4px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere;word-break:break-all;max-height:88px;overflow:auto;}
+.kp-token-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;}
+.kp-copy{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 11px;border-radius:8px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-family:inherit;font-size:11.4px;font-weight:720;cursor:pointer;}
+.kp-copy:hover{background:var(--teal-2);}
+.kp-ghost{display:inline-flex;align-items:center;min-height:32px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--muted);font-family:inherit;font-size:11.4px;font-weight:680;cursor:pointer;}
+.kp-guide3{margin:11px 0 0;padding:0;list-style:none;display:grid;gap:5px;counter-reset:kp;}
+.kp-guide3 li{display:flex;align-items:flex-start;gap:7px;font-size:11.5px;line-height:1.55;color:var(--body);overflow-wrap:anywhere;}
+.kp-guide3 li::before{counter-increment:kp;content:counter(kp);flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:#fff;border:1px solid var(--mint-2);color:var(--teal);font-size:10px;font-weight:740;display:grid;place-items:center;margin-top:1px;}
+
+/* 테스트 결과 카드 */
+.kp-res{margin-top:12px;padding:12px 13px;border-radius:12px;background:var(--mint);border:1px solid var(--mint-2);}
+.kp-res[data-state="err"]{background:#FDF3EE;border-color:#F0D9CB;}
+.kp-res-h{display:flex;align-items:center;gap:7px;font-size:11.4px;font-weight:740;color:var(--teal-ink);}
+.kp-res[data-state="err"] .kp-res-h{color:var(--warn);}
+.kp-res-h time{margin-left:auto;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;}
+.kp-res-list{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:5px;}
+.kp-res-list li{display:flex;align-items:flex-start;gap:7px;font-size:11.8px;line-height:1.6;color:var(--ink-2);overflow-wrap:anywhere;}
+.kp-res-list li i{flex:0 0 auto;color:var(--teal);font-style:normal;font-weight:740;}
+.kp-res-n{margin:7px 0 0;font-size:10.8px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere;}
+
+/* 함께 쓰는 AI — 작은 글씨 한 덩어리 */
+.kp-others{margin-top:16px;padding-top:13px;border-top:1px solid var(--line-2);}
+.kp-others-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+.kp-others-h b{font-size:11.5px;font-weight:740;color:var(--ink-2);}
+.kp-others-list{font-size:10.8px;color:var(--muted-2);}
+.kp-others-note{margin:4px 0 0;font-size:10.8px;line-height:1.6;color:var(--muted-2);overflow-wrap:anywhere;}
+.kp-more{margin-top:8px;}
+.kp-more summary{display:inline-flex;align-items:center;min-height:32px;cursor:pointer;font-size:11.4px;font-weight:700;color:var(--teal);list-style:none;}
+.kp-more summary::-webkit-details-marker{display:none;}
+.kp-more summary::after{content:'＋';margin-left:5px;font-size:11px;color:var(--muted);}
+.kp-more[open] summary::after{content:'－';}
+.kp-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;padding:7px 9px;border-radius:10px;background:#FBFDFC;border:1px solid var(--line);}
+.kp-row-h{flex:0 0 auto;font-size:10.4px;font-weight:740;color:var(--muted);}
+.kp-code{flex:1 1 140px;min-width:0;font-family:var(--mono);font-size:10.6px;line-height:1.5;color:var(--ink-2);overflow-wrap:anywhere;word-break:break-all;}
+.kp-note{margin:8px 0 0;font-size:10.4px;line-height:1.6;color:var(--muted-2);overflow-wrap:anywhere;}
+
+@media (max-width:640px){
+  .kp-hero{padding:14px;}
+  .kp-name b{font-size:15px;}
+  .kp-name>span{font-size:12.6px;}
+  .kp-state{font-size:13px;}
+  .kp-chip{font-size:13px;padding:10px 11px;}
+  .kp-btn{font-size:14.2px;min-height:50px;}
+  .kp-btn2{font-size:13.4px;min-height:48px;}
+  .kp-step{font-size:12.8px;}
+  .kp-res-list li{font-size:12.2px;}
+}
