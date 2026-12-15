@@ -44,8 +44,8 @@
 <link rel="stylesheet" href="assets/vendor/leaflet.css?v=20261212az">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
-<link rel="stylesheet" href="assets/styles.css?v=20261215ho2">
-<link rel="stylesheet" href="assets/place.css?v=20261215pickle">
+<link rel="stylesheet" href="assets/styles.css?v=20261216apply1">
+<link rel="stylesheet" href="assets/place.css?v=20261216apply1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261215market1">
 <style>
 /* 전국 소상공인 DB 수치 라벨 — 모노 자간을 줄여 자릿수 가독성 확보 (2026-12-12) */
@@ -1219,6 +1219,21 @@
   </div>
 </div>
 
+<!-- 앱 설치 · 다운받기 — Android beforeinstallprompt, iOS·PC 는 단계 안내 (2026-12-16) -->
+<div class="modal" id="appInstallModal" role="dialog" aria-modal="true" aria-labelledby="appInstallTitle" hidden>
+  <div class="modal-veil" data-iclose></div>
+  <div class="modal-card inst-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="appInstallTitle">앱 설치 · 다운받기</h3>
+        <p id="appInstallLead"></p>
+      </div>
+      <button type="button" class="modal-x" data-iclose aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
+    </div>
+    <div class="modal-body" id="appInstallBody"></div>
+  </div>
+</div>
+
 <!-- 이용 안내 · AI 상담 — 첫 화면의 설명 문단을 이 패널로 옮겼다 (2026-12-14) -->
 <div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
   <div class="modal-veil" data-hclose></div>
@@ -1240,7 +1255,7 @@
 <script src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script src="assets/qrcode.min.js?v=20261212az"></script>
 <script src="assets/jsqr.min.js?v=20261214ai1"></script>
-<script src="assets/app.js?v=20261215ho2"></script>
+<script src="assets/app.js?v=20261216apply1"></script>
 <script src="assets/intl-regions.js?v=20261213qa6"></script>
 <script src="assets/iksan.js?v=20261215ntkorean3"></script>
 <script src="assets/owner-area.js?v=20261213qa6"></script>

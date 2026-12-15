@@ -3353,7 +3353,8 @@
     if (h1) h1.textContent = cur.h1;
     const lead = host.querySelector('#secLead');
     if (lead) lead.textContent = cur.lead;
-    if (dfSector === 'local' && dfMap) {
+    if (dfSector === 'local') {
+      if (!dfMap) dfInitMap();
       setTimeout(function () { try { dfMap.invalidateSize(); } catch (e) {} }, 90);
     }
   }
@@ -3559,9 +3560,8 @@
        L5('요청·위임·실행·차단이 원장에 남습니다. 결제·계약 서명은 사람 승인 없이 넘지 않습니다.', 'Request, delegation, execution and any block are written to the ledger. Payments and contract signatures never pass without a human approval.', 'Yêu cầu, uỷ quyền, thực thi và chặn đều được ghi vào sổ. Thanh toán và ký hợp đồng không vượt qua nếu không có người duyệt.', '依頼・委任・実行・遮断が台帳に残ります。決済・契約署名は人の承認なしには通りません。', '請求、委派、執行與阻擋都寫入帳本。付款與合約簽署未經人工核准不會通過。')]
     ];
     return '<section class="sec-panel" id="secPanel-enterprise" role="tabpanel" aria-labelledby="secTab-enterprise" data-sector-only="enterprise"' + secHid('enterprise') + '>' +
-      '<div class="sec-ph">' +
-        '<h2 class="sec-h2">' + L5('기업의 AI 매니저가 견적·계약·고객센터까지 내부 에이전트로 일을 넘깁니다', 'The company AI manager hands quotes, contracts and customer service to in-house agents', 'Trợ lý AI doanh nghiệp chuyển báo giá, hợp đồng, CS cho agent nội bộ', '企業のAIマネージャーが、見積・契約・カスタマーサービスまで社内エージェントへ渡します', '企業 AI 經理把報價、合約、客服交給內部代理') + '</h2>' +
-      '</div>' +
+      /* 기업 탭을 열자마자 신청란과 연락 맥락이 먼저 온다(2026-12-16 대표 지적). */
+      dfEntApplyHtml() +
       dfEntSampleHtml() +
       '<details class="sec-more">' +
         '<summary>' + L5('KAMF가 하는 일 · 정문 처리 순서 보기', 'What KAMF does · the front-door steps', 'KAMF làm gì · các bước tại cổng', 'KAMFの役割・玄関での流れを見る', 'KAMF 做什麼 · 入口處理流程') + '</summary>' +
@@ -3670,6 +3670,207 @@
     }).join('') + '</ol>';
   }
 
+  /* ── 기업 AI 시범·도입 바로 신청 ─────────────────────────────
+     대표님 지적(2026-12-16): 「신청란이 없어」·「누구한테 연락하나고 맥락이 없음」.
+     접수는 새 엔드포인트를 만들지 않고 사장님 RFQ와 같은 실제 경로
+     (POST https://api.aidodo.kr/api/rfq — company·email 필수, 나머지는 자유)로 보낸다.
+     담당·연락처·처리 순서는 화면에 그대로 적어, 처음 온 기업 담당자가 전화할 곳을 바로 알게 한다. */
+  const ENT_APPLY_AREAS = [
+    ['AI 영업', 'AI sales', 'Bán hàng AI', 'AI営業', 'AI 業務'],
+    ['AI 콜센터', 'AI call centre', 'Tổng đài AI', 'AIコールセンター', 'AI 客服中心'],
+    ['통합 CS', 'Unified CS', 'CS hợp nhất', '統合CS', '整合客服'],
+    ['AI BPO', 'AI BPO', 'BPO AI', 'AI BPO', 'AI BPO'],
+    ['전체 (먼저 상담)', 'Everything (talk first)', 'Tất cả (tư vấn trước)', 'すべて（まず相談）', '全部（先洽談）']
+  ];
+
+  function dfEntApplyHtml() {
+    const areaOpts = ENT_APPLY_AREAS.map(function (a) {
+      return '<option value="' + esc(a[0]) + '">' + L5(a[0], a[1], a[2], a[3], a[4]) + '</option>';
+    }).join('');
+    const req = '<em>*</em>';
+    const flow = [
+      [L5('접수 즉시 TRACE 기록', 'TRACE record on arrival', 'Ghi TRACE ngay khi nhận', '受付と同時にTRACE記録', '受理即寫入 TRACE'),
+       L5('신청 내용·시각·경로가 원장에 남습니다.', 'What was sent, when and from where goes into the ledger.', 'Nội dung, thời điểm và đường dẫn được ghi vào sổ.', '申込内容・時刻・経路が台帳に残ります。', '申請內容、時間與來源都寫進帳本。')],
+      [L5('영업·CS 본부 배정', 'Assigned to sales and CS', 'Phân về bán hàng · CS', '営業・CS本部へ割当', '分派業務、客服本部'),
+       L5('고도희 총괄이 소관 본부를 정해 담당자를 붙입니다.', 'The head of the division names the desk and the owner.', 'Tổng phụ trách chọn bộ phận và người phụ trách.', '統括が所管本部を決めて担当を付けます。', '總括決定所屬本部並指派承辦人。')],
+      [L5('1영업일 내 회신', 'Reply within one business day', 'Phản hồi trong 1 ngày làm việc', '1営業日以内に返信', '1 個工作日內回覆'),
+       L5('담당자가 연락해 시범 계정과 자료를 안내합니다.', 'The owner contacts you with the pilot account and material.', 'Phụ trách liên hệ, gửi tài khoản dùng thử và tài liệu.', '担当者が連絡し、実証アカウントと資料を案内します。', '承辦人聯繫並提供試辦帳號與資料。')]
+    ];
+    return '<section class="sec-apply" id="secEntApply">' +
+      '<div class="sec-apply-h">' +
+        '<p class="sec-k">' + L5('🏢 기업 AI 시범·도입 바로 신청', '🏢 Apply for an enterprise AI pilot now', '🏢 Đăng ký ngay bản thử AI doanh nghiệp', '🏢 企業AIの実証・導入をすぐ申し込む', '🏢 企業 AI 試辦 · 導入 立即申請') + '</p>' +
+        '<h2 class="sec-h2">' + L5('회사 이름만 넣고 신청하면, 1영업일 안에 담당자가 시범 계정을 열어 드립니다', 'Type your company name and apply — a manager opens a pilot account within one business day', 'Chỉ cần nhập tên công ty và gửi — trong 1 ngày làm việc phụ trách sẽ mở tài khoản dùng thử', '会社名を入れて申し込めば、1営業日以内に担当者が実証アカウントを開きます', '只要填公司名稱送出，1 個工作日內承辦人就為您開立試辦帳號') + '</h2>' +
+        '<p class="sec-d">' + L5('AI 영업·AI 콜센터·통합 CS·AI BPO 중 필요한 것부터 시범으로 열어 보고, 사내 결재에 쓸 자료까지 받아 보세요.', 'Start with whichever you need — AI sales, AI call centre, unified CS or AI BPO — and get the material your internal approval needs.', 'Bắt đầu thử phần bạn cần — bán hàng AI, tổng đài AI, CS hợp nhất hoặc BPO AI — và nhận cả tài liệu để trình duyệt nội bộ.', 'AI営業・AIコールセンター・統合CS・AI BPOのうち必要なものから実証で試し、社内決裁用の資料まで受け取れます。', 'AI 業務、AI 客服中心、整合客服、AI BPO 中先從需要的項目試辦，並取得內部簽核所需資料。') + '</p>' +
+        '<ul class="sec-apply-who">' +
+          '<li><b>' + L5('담당', 'Contact', 'Phụ trách', '担当', '承辦') + '</b>' + L5('AIDODO 기업 도입 본부 · 총괄 고도희 · AX 클라우드 본부장 차수빈', 'AIDODO enterprise onboarding desk · head Go Dohee · AX Cloud head Cha Subin', 'Bộ phận tiếp nhận doanh nghiệp AIDODO · tổng phụ trách Go Dohee · trưởng bộ phận AX Cloud Cha Subin', 'AIDODO企業導入本部 · 統括コ・ドヒ · AXクラウド本部長チャ・スビン', 'AIDODO 企業導入本部 · 總括高度熙 · AX 雲端本部長車秀彬') + '</li>' +
+          '<li><b>' + L5('이메일', 'Email', 'Email', 'メール', 'Email') + '</b><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></li>' +
+          '<li><b>' + L5('전화', 'Phone', 'Điện thoại', '電話', '電話') + '</b><a href="tel:+82215447668">02-1544-7668</a> <span class="sec-apply-hrs">' + L5('평일 09:00–18:00 KST', 'weekdays 09:00–18:00 KST', 'ngày thường 09:00–18:00 KST', '平日 09:00–18:00 KST', '平日 09:00–18:00 KST') + '</span></li>' +
+        '</ul>' +
+      '</div>' +
+      '<div class="sec-apply-g">' +
+        '<form class="sec-apply-form" id="dfEntApplyForm" novalidate>' +
+          '<div class="sec-af-grid">' +
+            '<label class="sec-af" for="dfEntCo"><span>' + L5('회사명', 'Company', 'Tên công ty', '会社名', '公司名稱') + req + '</span>' +
+              '<input id="dfEntCo" name="company" type="text" autocomplete="organization" placeholder="' + L5('예: 주식회사 케이알시스', 'e.g. KRSYS Inc.', 'Ví dụ: Công ty KRSYS', '例：株式会社KRSYS', '例：KRSYS 股份有限公司') + '"></label>' +
+            '<label class="sec-af" for="dfEntNm"><span>' + L5('담당자명 · 직책', 'Name and title', 'Họ tên · chức vụ', '担当者名・役職', '承辦人 · 職稱') + '</span>' +
+              '<input id="dfEntNm" name="person" type="text" autocomplete="name" placeholder="' + L5('예: 김민수 · 구매팀', 'e.g. Kim Minsu, purchasing', 'Ví dụ: Kim Minsu · mua hàng', '例：キム・ミンス · 購買チーム', '例：金民秀 · 採購組') + '"></label>' +
+            '<label class="sec-af" for="dfEntEm"><span>' + L5('이메일', 'Email', 'Email', 'メール', 'Email') + req + '</span>' +
+              '<input id="dfEntEm" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.co.kr"></label>' +
+            '<label class="sec-af" for="dfEntTel"><span>' + L5('연락처', 'Phone', 'Điện thoại', '連絡先', '聯絡電話') + '</span>' +
+              '<input id="dfEntTel" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>' +
+            '<label class="sec-af sec-af-wide" for="dfEntArea"><span>' + L5('관심 영역', 'What you need', 'Phần quan tâm', '関心領域', '關注領域') + '</span>' +
+              '<select id="dfEntArea" name="area">' + areaOpts + '</select></label>' +
+            '<label class="sec-af sec-af-wide" for="dfEntMsg"><span>' + L5('문의 내용', 'What you want to ask', 'Nội dung cần hỏi', 'お問い合わせ内容', '詢問內容') + '<em class="opt">' + L5('선택', 'optional', 'không bắt buộc', '任意', '選填') + '</em></span>' +
+              '<textarea id="dfEntMsg" name="message" rows="2" placeholder="' + L5('예: 상담 3명이 하루 200건을 받습니다. 야간 응대와 견적 자동화를 먼저 보고 싶습니다.', 'e.g. Three agents take 200 enquiries a day; we want to see night cover and quote automation first.', 'Ví dụ: 3 người nhận 200 yêu cầu mỗi ngày; muốn xem trực đêm và tự động báo giá trước.', '例：3名で1日200件を受けています。夜間応対と見積自動化を先に見たいです。', '例：3 位客服每天處理 200 件，想先看夜間應對與報價自動化。') + '"></textarea></label>' +
+          '</div>' +
+          '<label class="sec-af-agree" for="dfEntAgree"><input id="dfEntAgree" type="checkbox">' +
+            '<span>' + L5('문의 응대를 위한 회사명·이름·연락처 수집·이용에 동의합니다.', 'I agree to the company name, name and contact details being used to answer this enquiry.', 'Tôi đồng ý việc dùng tên công ty, họ tên và liên hệ để trả lời yêu cầu này.', 'お問い合わせ対応のため、会社名・氏名・連絡先の収集・利用に同意します。', '我同意為回覆本次詢問而蒐集、使用公司名稱、姓名與聯絡方式。') +
+              ' <a href="privacy.html" target="_blank" rel="noopener">' + L5('개인정보 처리방침', 'Privacy policy', 'Chính sách quyền riêng tư', 'プライバシーポリシー', '隱私權政策') + '</a></span></label>' +
+          '<div class="sec-af-act">' +
+            '<button type="submit" class="pl-btn p sec-af-send" id="dfEntSend">' + L5('도입 신청서 보내기', 'Send the application', 'Gửi đơn đăng ký', '導入申込書を送る', '送出導入申請') + '</button>' +
+            '<p class="sec-af-n">' + L5('접수 즉시 TRACE에 기록되고, 1영업일 안에 담당자가 회신합니다.', 'Recorded in TRACE the moment it arrives; a manager replies within one business day.', 'Ghi vào TRACE ngay khi nhận; phụ trách phản hồi trong 1 ngày làm việc.', '受付と同時にTRACEへ記録し、1営業日以内に担当者が返信します。', '受理即寫入 TRACE，1 個工作日內承辦人回覆。') + '</p>' +
+          '</div>' +
+          '<p class="sec-af-status" id="dfEntApplyStatus" role="status" aria-live="polite"></p>' +
+        '</form>' +
+        '<aside class="sec-apply-side">' +
+          '<p class="sec-k">' + L5('접수 후 처리', 'What happens next', 'Sau khi tiếp nhận', '受付後の流れ', '受理後流程') + '</p>' +
+          '<ol class="sec-apply-flow">' + flow.map(function (f, i) {
+            return '<li><span class="sec-apply-flow-n">' + (i + 1) + '</span><span><b>' + f[0] + '</b>' + f[1] + '</span></li>';
+          }).join('') + '</ol>' +
+          '<p class="sec-apply-note">' + L5('바로 통화가 필요하면 02-1544-7668로 전화하시면 됩니다. 신청서와 같은 번호로 접수됩니다.', 'If you need to talk now, call 02-1544-7668 — it reaches the same desk the form goes to.', 'Cần trao đổi ngay, gọi 02-1544-7668 — cùng bộ phận nhận đơn.', 'すぐ話したい場合は 02-1544-7668 へ。申込書と同じ窓口につながります。', '需要立即通話請撥 02-1544-7668，與申請書送往同一窗口。') + '</p>' +
+        '</aside>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function dfEntApplyMark(id, bad) {
+    const f = document.getElementById(id);
+    const lab = f && f.closest ? f.closest('.sec-af') : null;
+    if (lab) lab.classList.toggle('bad', !!bad);
+  }
+  function dfEntApplyStatus(kind, html) {
+    const el = document.getElementById('dfEntApplyStatus');
+    if (!el) return;
+    el.className = 'sec-af-status' + (kind ? ' is-' + kind : '');
+    el.innerHTML = html || '';
+  }
+
+  /* 접수 — 사장님 RFQ와 같은 엔드포인트·같은 스키마. 값을 지어내지 않고 입력값만 보낸다. */
+  async function dfEntApplySubmit(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    const val = function (id) { const e = document.getElementById(id); return e ? String(e.value || '').trim() : ''; };
+    const company = val('dfEntCo');
+    const person = val('dfEntNm');
+    const email = val('dfEntEm');
+    const phone = val('dfEntTel');
+    const areaEl = document.getElementById('dfEntArea');
+    const area = areaEl ? areaEl.value : '';
+    const note = val('dfEntMsg');
+    const agreeEl = document.getElementById('dfEntAgree');
+    const btn = document.getElementById('dfEntSend');
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+    dfEntApplyMark('dfEntCo', !company);
+    dfEntApplyMark('dfEntEm', !emailOk);
+    if (!company) {
+      dfEntApplyStatus('err', '<b>' + L5('확인해 주세요', 'Please check', 'Vui lòng kiểm tra', 'ご確認ください', '請確認') + '</b>' + L5('회사명을 넣어 주세요.', 'Please enter the company name.', 'Hãy nhập tên công ty.', '会社名を入れてください。', '請填公司名稱。'));
+      const f1 = document.getElementById('dfEntCo'); if (f1) f1.focus();
+      return;
+    }
+    if (!emailOk) {
+      dfEntApplyStatus('err', '<b>' + L5('확인해 주세요', 'Please check', 'Vui lòng kiểm tra', 'ご確認ください', '請確認') + '</b>' + L5('회신받을 이메일을 정확히 넣어 주세요.', 'Please enter a valid email address for the reply.', 'Hãy nhập email nhận phản hồi chính xác.', '返信を受け取るメールを正しく入れてください。', '請填寫正確的回覆信箱。'));
+      const f2 = document.getElementById('dfEntEm'); if (f2) f2.focus();
+      return;
+    }
+    if (!agreeEl || !agreeEl.checked) {
+      dfEntApplyStatus('err', '<b>' + L5('확인해 주세요', 'Please check', 'Vui lòng kiểm tra', 'ご確認ください', '請確認') + '</b>' + L5('개인정보 수집·이용에 동의해 주세요.', 'Please agree to the privacy terms.', 'Hãy đồng ý điều khoản quyền riêng tư.', '個人情報の収集・利用に同意してください。', '請同意個人資料蒐集與使用。'));
+      if (agreeEl) agreeEl.focus();
+      return;
+    }
+
+    const lines = [
+      L5('관심 영역', 'What they need', 'Phần quan tâm', '関心領域', '關注領域') + ': ' + area,
+      person ? L5('담당자', 'Contact name', 'Người phụ trách', '担当者', '承辦人') + ': ' + person : '',
+      phone ? L5('연락처', 'Phone', 'Điện thoại', '連絡先', '聯絡電話') + ': ' + phone : '',
+      note ? L5('문의', 'Enquiry', 'Nội dung', 'お問い合わせ', '詢問') + ': ' + note : ''
+    ].filter(Boolean);
+    const payload = {
+      site: 'kamf',
+      role: L5('기업 담당자', 'Enterprise contact', 'Người phụ trách doanh nghiệp', '企業の担当者', '企業承辦人'),
+      company: company,
+      name: person,
+      email: email,
+      market: '',
+      category: (L5('기업 AI 도입', 'Enterprise AI', 'AI doanh nghiệp', '企業AI導入', '企業 AI 導入') + ' · ' + area),
+      quantity: '',
+      message: lines.join('\n'),
+      vertical: 'KAMF Enterprise · 기업 도입 신청',
+      lang: lang === 'ko' ? 'ko' : 'en',
+      source: location.href,
+      website: '',
+      at: new Date().toISOString()
+    };
+
+    if (btn) {
+      if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = L5('보내는 중…', 'Sending…', 'Đang gửi…', '送信中…', '傳送中…');
+    }
+    dfEntApplyStatus('note', L5('접수 중입니다…', 'Sending…', 'Đang gửi…', '送信中です…', '傳送中…'));
+    try {
+      const ctrl = ('AbortController' in window) ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+      const res = await fetch('https://api.aidodo.kr/api/rfq', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      let data = {};
+      try { data = await res.json(); } catch (e2) {}
+      if (res.ok && data && data.ok) {
+        dfEntApplyStatus('ok', '<b>' + L5('접수되었습니다', 'Received', 'Đã tiếp nhận', '受け付けました', '已受理') + '</b>' +
+          (data.id ? ' · ' + L5('접수번호', 'ref.', 'số', '受付番号', '受理編號') + ' ' + esc(String(data.id)) : '') + ' — ' +
+          L5('1영업일 안에 담당자가 회신하고 시범 계정을 안내합니다.', 'A manager replies within one business day with the pilot account.', 'Phụ trách phản hồi trong 1 ngày làm việc và hướng dẫn tài khoản dùng thử.', '1営業日以内に担当者が返信し、実証アカウントを案内します。', '1 個工作日內承辦人回覆並說明試辦帳號。'));
+        const f = document.getElementById('dfEntApplyForm');
+        if (f) f.reset();
+      } else if (res.status === 400) {
+        dfEntApplyStatus('err', '<b>' + L5('확인해 주세요', 'Please check', 'Vui lòng kiểm tra', 'ご確認ください', '請確認') + '</b>' + L5('회사명과 이메일을 다시 확인해 주세요.', 'Please check the company name and email.', 'Hãy kiểm tra lại tên công ty và email.', '会社名とメールをもう一度ご確認ください。', '請再確認公司名稱與信箱。'));
+      } else {
+        dfEntApplyStatus('err', '<b>' + L5('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận', '受け付けられませんでした', '未能受理') + '</b>' + L5('잠시 뒤 다시 보내시거나 godori@aidodo.kr · 02-1544-7668로 연락해 주세요.', 'Please try again shortly, or reach godori@aidodo.kr · 02-1544-7668.', 'Hãy gửi lại sau hoặc liên hệ godori@aidodo.kr · 02-1544-7668.', '少し後で再送するか、godori@aidodo.kr · 02-1544-7668 へご連絡ください。', '請稍後重送，或聯繫 godori@aidodo.kr · 02-1544-7668。'));
+      }
+    } catch (err) {
+      const timedOut = err && err.name === 'AbortError';
+      /* 시간 초과면 접수됐는지 알 수 없으므로 다시 보내지 않고 확인 경로를 안내한다. */
+      dfEntApplyStatus('err', '<b>' + L5('접수 확인이 안 됩니다', 'Could not confirm', 'Chưa xác nhận được', '受付を確認できません', '無法確認受理') + '</b>' +
+        (timedOut
+          ? L5('응답이 늦어 접수 여부를 확인하지 못했습니다. 중복을 피해 다시 보내지 않았으니 godori@aidodo.kr로 확인해 주세요.', 'The reply was late, so it is unclear whether it arrived. It was not sent again to avoid a duplicate — please check with godori@aidodo.kr.', 'Phản hồi chậm nên chưa rõ đã nhận hay chưa. Không gửi lại để tránh trùng — hãy kiểm tra với godori@aidodo.kr.', '応答が遅く受付を確認できませんでした。重複を避けて再送していません。godori@aidodo.kr へご確認ください。', '回應逾時，無法確認是否受理。為避免重複未再送出，請向 godori@aidodo.kr 確認。')
+          : L5('네트워크 때문에 접수하지 못했습니다. godori@aidodo.kr · 02-1544-7668로 연락해 주세요.', 'The network blocked it. Please reach godori@aidodo.kr · 02-1544-7668.', 'Mạng không gửi được. Hãy liên hệ godori@aidodo.kr · 02-1544-7668.', 'ネットワークのため送れませんでした。godori@aidodo.kr · 02-1544-7668 へご連絡ください。', '網路阻擋未能送出，請聯繫 godori@aidodo.kr · 02-1544-7668。')));
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = btn.dataset.label || L5('도입 신청서 보내기', 'Send the application', 'Gửi đơn đăng ký', '導入申込書を送る', '送出導入申請');
+      }
+    }
+  }
+
+  /* 미리보기의 「대표 승인 및 정식 연동 신청」 → 신청서에 회사명을 채우고 그 자리로 이동한다. */
+  function dfEntApplyFromSample() {
+    const nm = String(dfEntSample.q || '').trim();
+    const co = document.getElementById('dfEntCo');
+    if (co && nm) co.value = nm;
+    dfEntApplyMark('dfEntCo', false);
+    dfEntApplyStatus(nm ? 'note' : '', nm
+      ? L5('‘', '‘', '‘', '「', '「') + '<b>' + esc(nm) + '</b>' + L5('’ 회사명을 신청서에 채웠습니다. 담당자 연락처를 넣고 [도입 신청서 보내기]를 누르세요.', '’ was filled into the application. Add the contact details and press Send.', '” đã được điền vào đơn. Thêm liên hệ và bấm Gửi.', '」を申込書に入れました。担当者の連絡先を入れて［導入申込書を送る］を押してください。', '」已填入申請書。請補上聯絡方式後按「送出導入申請」。')
+      : L5('회사명을 넣고 신청서를 보내 주세요.', 'Enter the company name and send the application.', 'Nhập tên công ty và gửi đơn.', '会社名を入れて申込書を送ってください。', '請填公司名稱並送出申請。'));
+    const box = document.getElementById('secEntApply');
+    if (box && box.scrollIntoView) { try { box.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { box.scrollIntoView(); } }
+    const next = document.getElementById('dfEntNm');
+    setTimeout(function () { if (next) { try { next.focus({ preventScroll: true }); } catch (e) { next.focus(); } } }, 380);
+  }
+
   function dfEntSampleHtml() {
     const proc = [
       L5('DB 확보', 'Data ready', 'Có dữ liệu', 'DB確保', '取得資料'),
@@ -3765,7 +3966,6 @@
       return;
     }
     const name = esc(dfEntSample.q);
-    const approval = dfEntSample.approved ? dfEntApprovalBox() : '';
     box.innerHTML =
       '<div class="sec-demo-wrap">' +
         '<p class="sec-demo-sub">' + L5('‘', '‘', '‘', '「', '「') + '<b>' + name + '</b>' + L5('’ 시범 샘플', '’ sample', '” bản mẫu', '」サンプル', '」示範樣本') + '</p>' +
@@ -3797,33 +3997,10 @@
         '</div>' +
         '<div id="dfEntCsLive" class="sec-cs-live" hidden></div>' +
         '<div class="sec-approve">' +
-          '<button type="button" class="pl-btn p" data-ent-approve>' + (dfEntSample.approved
-            ? L5('승인 요청서 접기', 'Close the approval request', 'Thu gọn yêu cầu duyệt', '承認依頼を閉じる', '收起核准申請')
-            : L5('대표 승인 및 정식 연동 신청', 'CEO approval and go-live request', 'Đại diện duyệt và yêu cầu liên kết chính thức', '代表承認・正式連携の申し込み', '代表核准與正式串接申請')) + '</button>' +
-          '<p class="sec-approve-n">' + L5('승인 전에는 이 샘플을 대외에 쓰지 않습니다. 승인 뒤에 도메인 확인 → 자료 정리 → 공개 범위 설정 순서로 정식 연동합니다.', 'Before approval the sample is not used outside. After approval: domain check, material clean-up, then disclosure scope, then go-live.', 'Trước khi duyệt, bản mẫu không dùng ra ngoài. Sau khi duyệt: xác minh tên miền, sắp xếp tài liệu, đặt phạm vi công bố rồi liên kết chính thức.', '承認前はこのサンプルを対外利用しません。承認後はドメイン確認→資料整理→公開範囲設定の順で正式連携します。', '核准前不對外使用此樣本。核准後依網域確認、資料整理、公開範圍設定的順序正式串接。') + '</p>' +
-          approval +
+          '<button type="button" class="pl-btn p" data-ent-approve>' + L5('대표 승인 및 정식 연동 신청', 'CEO approval and go-live request', 'Đại diện duyệt và yêu cầu liên kết chính thức', '代表承認・正式連携の申し込み', '代表核准與正式串接申請') + '</button>' +
+          '<p class="sec-approve-n">' + L5('누르면 위 「기업 AI 시범·도입 바로 신청」 신청서에 회사명이 채워지고 신청 칸으로 이동합니다. 승인 전에는 이 샘플을 대외에 쓰지 않습니다.', 'Pressing it fills the company name into the application above and moves you there. The sample is not used outside before approval.', 'Nhấn vào sẽ điền tên công ty vào đơn phía trên và chuyển tới đó. Trước khi duyệt, bản mẫu không dùng ra ngoài.', '押すと上の「企業AIの実証・導入」申込書に会社名が入り、その欄へ移動します。承認前はこのサンプルを対外利用しません。', '按下後會把公司名稱填入上方申請書並跳至該處。核准前不對外使用此樣本。') + '</p>' +
         '</div>' +
       '</div>';
-  }
-
-  function dfEntApprovalBox() {
-    const nm = dfEntSample.q || '';
-    const subj = '[KAMF] ' + nm + ' 정식 연동 승인 요청';
-    const body = '기업명: ' + nm + '\n요청: KAMF 정문 · AI 고객센터 정식 연동 승인\n연락처:\n';
-    const href = 'mailto:godori@aidodo.kr?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
-    return '<div class="sec-approve-box">' +
-      '<p class="sec-approve-t">' + L5('승인 요청서', 'Approval request', 'Yêu cầu phê duyệt', '承認依頼書', '核准申請書') + '</p>' +
-      '<ul class="sec-approve-l">' +
-        '<li>' + L5('기업', 'Company', 'Công ty', '企業', '公司') + ' · <b>' + esc(nm) + '</b></li>' +
-        '<li>' + L5('범위', 'Scope', 'Phạm vi', '範囲', '範圍') + ' · ' + L5('KAMF 정문 · CS AI · GEO 진단', 'KAMF front door · CS AI · GEO check', 'Cổng chính KAMF · CS AI · GEO', 'KAMF玄関・CS AI・GEO診断', 'KAMF 入口 · 客服 AI · GEO 診斷') + '</li>' +
-        '<li>' + L5('공개', 'Disclosure', 'Công bố', '公開', '公開') + ' · ' + L5('승인 전 대외 비공개', 'not public before approval', 'chưa công khai khi chưa duyệt', '承認前は対外非公開', '核准前不對外公開') + '</li>' +
-      '</ul>' +
-      '<div class="sec-approve-acts">' +
-        '<a class="pl-btn p" href="' + href + '">' + L5('승인 요청서 보내기', 'Send the approval request', 'Gửi yêu cầu phê duyệt', '承認依頼書を送る', '送出核准申請書') + ' ↗</a>' +
-        '<a class="pl-btn" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + L5('상담으로 문의', 'Ask by chat', 'Hỏi qua tư vấn', 'チャットで相談', '線上洽詢') + ' ↗</a>' +
-      '</div>' +
-      '<p class="sec-approve-n2">' + L5('이 화면은 예시라 자동 접수되지 않습니다. 위 버튼은 메일 앱이나 상담 창을 여는 실제 연결입니다.', 'This screen is an example and does not submit by itself. The buttons open your mail app or the support chat.', 'Màn hình này là ví dụ, không tự gửi. Các nút mở ứng dụng mail hoặc cửa sổ tư vấn.', 'この画面は例で自動受付はありません。ボタンはメールアプリや相談窓口を開きます。', '此畫面為範例，不會自動送出。按鈕會開啟郵件程式或線上洽詢。') + '</p>' +
-    '</div>';
   }
 
   function dfSetEntDemo(k) {
@@ -4120,6 +4297,12 @@
         '<div class="sec-gate-in">' +
           '<h1 class="sec-h1-sr" id="secH1">' + (dfSectorMeta()[dfSector] || dfSectorMeta().local).h1 + '</h1>' +
           '<div class="sec-tabs" role="tablist" aria-label="' + L5('정문 선택', 'Choose a front door', 'Chọn cổng chính', '玄関を選ぶ', '選擇入口') + '">' + dfSectorTabsHtml() + '</div>' +
+          /* 앱 설치 — 스마트폰에서 앱처럼 설치(홈 화면에 추가). Android 는 beforeinstallprompt, iOS·PC 는 안내 모달. */
+          '<div class="sec-gate-inst">' +
+            '<span class="sec-install-n">' + L5('홈 화면에 추가하면 앱처럼 열립니다', 'Add it to the home screen and it opens like an app', 'Thêm vào màn hình chính để mở như ứng dụng', 'ホーム画面に追加するとアプリのように開きます', '加到主畫面就像 App 一樣開啟') + '</span>' +
+            '<button type="button" class="sec-install" data-appinstall aria-haspopup="dialog" aria-controls="appInstallModal">' +
+              '<span class="sec-install-e" aria-hidden="true">📲</span>' + L5('앱 설치 · 다운받기', 'Install · download', 'Cài · tải về', 'アプリを入れる', '安裝 · 下載') + '</button>' +
+          '</div>' +
         '</div>' +
       '</section>' +
 
@@ -4249,7 +4432,10 @@
     dfRenderPubApprove();
     dfRenderIntlDb();
     dfRenderMapFallback();
-    dfInitMap();
+    /* 숨은 지도는 만들지 않는다 — 표시 폭 0에서 Leaflet 좌표 계산이 NaN이 되어
+       기업·공공 탭에서 페이지 에러(Invalid LatLng)가 났다(2026-12-16). 동네 매장 탭에서 만들고,
+       나중에 그 탭으로 돌아올 때 dfApplySector 가 만든다. */
+    if (dfSector === 'local') dfInitMap();
     dfRunSearch(false);
     dfLoadStats();
     setTimeout(dfAutoLocation, 900);
@@ -7626,6 +7812,8 @@
       const stores = DIR_ORDER.filter(function (k) { return PLACE_DATA[k] && !PLACE_DATA[k].user; });
       let html = '';
       html += '<p class="dw-kicker">' + L5('정문 · 들어갈 곳', 'Front door · where to go', 'Cổng chính · lối vào', '正面玄関 · 入る場所', '入口 · 前往') + '</p>';
+      /* 앱 설치 — 메뉴 첫 줄. 스마트폰에서 앱처럼 설치(홈 화면에 추가)한다. */
+      html += dwRow('📲', L5('앱 설치 · 다운받기', 'Install · download the app', 'Cài · tải ứng dụng', 'アプリを入れる・ダウンロード', '安裝 · 下載 App'), L5('홈 화면에 추가 · 오프라인에서도 열림', 'Add to home screen · opens offline too', 'Thêm vào màn hình chính · mở cả khi offline', 'ホーム画面に追加・オフラインでも開く', '加到主畫面 · 離線也能開'), 'data-appinstall');
       html += dwRow('🏪', L5('동네 매장 (소상공인)', 'Local shops (small business)', 'Quán quanh đây (hộ kinh doanh)', '近所の店（小規模事業者）', '附近店家（小微商家）'), L5('검색·지도·사장님 등록', 'Search, map, owner sign-up', 'Tìm kiếm, bản đồ, đăng ký chủ quán', '検索・地図・オーナー登録', '搜尋、地圖、老闆註冊'), 'data-sector-go="local"');
       html += dwRow('🏢', L5('기업', 'Companies', 'Doanh nghiệp', '企業', '企業'), L5('견적·계약·고객센터', 'Quotes, contracts, support', 'Báo giá, hợp đồng, CS', '見積・契約・カスタマーサービス', '報價、合約、客服'), 'data-sector-go="enterprise"');
       html += dwRow('🏛️', L5('지자체·공공', 'Government and public', 'Chính quyền và công', '自治体・公共', '地方政府與公共'), L5('민원·지방세·상하수도', 'Civil service, local tax, utilities', 'Hành chính, thuế, cấp thoát nước', '住民窓口・地方税・上下水道', '民政、地方稅、上下水道'), 'data-sector-go="public"');
@@ -8171,8 +8359,20 @@
       }
       if (t.closest('[data-ent-approve]')) {
         e.preventDefault();
-        dfEntSample.approved = !dfEntSample.approved;
-        dfRenderEntSample();
+        /* 대표 승인 · 정식 연동 신청 → 위 신청서에 회사명을 채우고 그 자리로 이동 */
+        dfEntApplyFromSample();
+        return;
+      }
+      /* 앱 설치 · 다운받기 (Android beforeinstallprompt · iOS/PC 안내 모달) */
+      if (t.closest('[data-appinstall]')) {
+        e.preventDefault();
+        closePlaceDrawer();
+        setTimeout(function () { pwaInstall(); }, 160);
+        return;
+      }
+      if (t.closest('[data-iclose]')) {
+        e.preventDefault();
+        closeModal('appInstallModal');
         return;
       }
       /* AI 고객센터(CS) — cs.aidodo.kr 샘플을 이 화면 안에서 바로 연다. */
@@ -8710,6 +8910,7 @@
         return;
       }
       if (f && f.id === 'plReqForm') { plSubmitReq(e); }
+      if (f && f.id === 'dfEntApplyForm') { dfEntApplySubmit(e); }
     });
 
     const sel = document.querySelector('#plLangSel');
@@ -8740,6 +8941,7 @@
         if (document.querySelector('#loginModal') && document.querySelector('#loginModal').classList.contains('open')) { closeModal('loginModal'); return; }
         if (document.querySelector('#shareModal') && document.querySelector('#shareModal').classList.contains('open')) { closeModal('shareModal'); return; }
         if (document.querySelector('#aiReadModal') && document.querySelector('#aiReadModal').classList.contains('open')) { closeModal('aiReadModal'); }
+        if (document.querySelector('#appInstallModal') && document.querySelector('#appInstallModal').classList.contains('open')) { closeModal('appInstallModal'); }
       }
     });
 
@@ -8865,11 +9067,113 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 
-  /* ---------------- PWA: 홈 화면에 추가 ---------------- */
+  /* ---------------- PWA: 앱 설치 · 다운받기 ----------------
+     Android(Chrome·삼성 인터넷)는 beforeinstallprompt 로 바로 설치창을 띄우고,
+     iOS·PC·이미 설치된 경우·프롬프트가 없는 브라우저는 단계 안내 모달로 보낸다.
+     서비스워커·매니페스트·아이콘은 배포된 그대로 쓰고(오프라인 셸), 새 권한은 요청하지 않는다. */
+  let pwaDeferred = null;
+
+  function pwaStandalone() {
+    try {
+      return (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches)) ||
+        window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+  function pwaPlatform() {
+    const ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return 'ios';
+    return 'desktop';
+  }
+  function pwaRefreshButtons(ready) {
+    document.querySelectorAll('[data-appinstall]').forEach(function (b) {
+      b.classList.toggle('is-ready', !!ready);
+      b.setAttribute('data-appstate', pwaStandalone() ? 'installed' : (ready ? 'ready' : 'guide'));
+    });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    pwaDeferred = e;
+    pwaRefreshButtons(true);
+  });
+  window.addEventListener('appinstalled', function () {
+    pwaDeferred = null;
+    pwaRefreshButtons(false);
+    toast(L5('KAMF를 홈 화면에 설치했습니다. 이제 아이콘으로 바로 열립니다.', 'KAMF is on your home screen — open it from the icon.', 'KAMF đã được thêm vào màn hình chính — mở bằng biểu tượng.', 'KAMFをホーム画面に入れました。アイコンから開けます。', 'KAMF 已加到主畫面，可從圖示直接開啟。'));
+  });
+
+  /* 설치 실행 — 프롬프트가 있으면 그 자리에서 설치, 없으면 기기별 단계를 보여 준다. */
+  async function pwaInstall() {
+    if (pwaStandalone()) { renderAppInstall('installed'); openModal('appInstallModal'); return; }
+    if (pwaDeferred && pwaDeferred.prompt) {
+      const ev = pwaDeferred;
+      pwaDeferred = null;
+      try {
+        ev.prompt();
+        const choice = await ev.userChoice;
+        pwaRefreshButtons(false);
+        if (choice && choice.outcome === 'accepted') {
+          toast(L5('설치를 시작했습니다. 홈 화면의 KAMF 아이콘으로 열립니다.', 'Installation started — open it from the KAMF icon.', 'Đang cài đặt — mở bằng biểu tượng KAMF.', 'インストールを開始しました。KAMFアイコンから開けます。', '已開始安裝，請用 KAMF 圖示開啟。'));
+        } else {
+          toast(L5('설치를 취소하셨습니다. 메뉴의 「앱 설치」에서 다시 할 수 있습니다.', 'Install cancelled — you can start it again from the menu.', 'Đã huỷ cài đặt — có thể làm lại trong menu.', 'インストールを中止しました。メニューの「アプリを入れる」から再実行できます。', '已取消安裝，可從選單再次安裝。'));
+        }
+        return;
+      } catch (e) {
+        /* 프롬프트가 먹지 않은 브라우저 — 안내로 넘긴다 */
+      }
+    }
+    renderAppInstall(pwaPlatform());
+    openModal('appInstallModal');
+  }
+
+  function renderAppInstall(os) {
+    const body = document.getElementById('appInstallBody');
+    const lead = document.getElementById('appInstallLead');
+    if (!body) return;
+    if (lead) lead.textContent = L5('kamf.aidodo.kr을 홈 화면에 추가하면 주소창 없이 앱처럼 열립니다. 설치 비용도 회원가입도 없고, 지금 보던 화면 그대로입니다.', 'Add kamf.aidodo.kr to your home screen and it opens like an app without the address bar. No fee, no sign-up, the same screen you are on.', 'Thêm kamf.aidodo.kr vào màn hình chính để mở như ứng dụng, không có thanh địa chỉ. Miễn phí, không cần đăng ký, vẫn là màn hình này.', 'kamf.aidodo.kr をホーム画面に追加すると、アドレスバーなしでアプリのように開きます。費用も登録も不要で、今の画面のままです。', '把 kamf.aidodo.kr 加到主畫面，就能像 App 一樣開啟而不顯示網址列。免費、免註冊，畫面完全相同。');
+    if (os === 'installed') {
+      body.innerHTML = '<div class="inst-done"><span aria-hidden="true">✅</span><b>' +
+        L5('이미 앱으로 설치되어 열려 있습니다.', 'It is already installed and running as an app.', 'Đã được cài và đang chạy như ứng dụng.', 'すでにアプリとしてインストールされ、開いています。', '已安裝並以 App 方式開啟。') + '</b></div>' +
+        '<p class="inst-note">' + L5('홈 화면이나 앱 목록의 KAMF 아이콘으로 언제든 열 수 있습니다.', 'Open it any time from the KAMF icon on your home screen or app list.', 'Mở bất cứ lúc nào từ biểu tượng KAMF.', 'ホーム画面やアプリ一覧のKAMFアイコンからいつでも開けます。', '隨時可從主畫面或 App 清單的 KAMF 圖示開啟。') + '</p>';
+      return;
+    }
+    const steps = os === 'ios'
+      ? [
+        L5('Safari로 이 페이지를 엽니다(Chrome·네이버 앱 안에서는 설치 메뉴가 없습니다).', 'Open this page in Safari — in-app browsers such as Chrome or Naver do not show the install menu.', 'Mở trang này bằng Safari — trình duyệt trong app như Chrome, Naver không có menu cài đặt.', 'Safariでこのページを開きます（Chrome・Naverアプリ内ではインストールメニューがありません）。', '請用 Safari 開啟本頁（Chrome、Naver 等 App 內建瀏覽器沒有安裝選單）。'),
+        L5('아래(또는 위) 공유 버튼을 누릅니다.', 'Tap the Share button at the bottom (or top).', 'Nhấn nút Chia sẻ ở dưới (hoặc trên).', '下（または上）の共有ボタンを押します。', '按下（或上方）分享按鈕。'),
+        L5('「홈 화면에 추가」를 고르고 오른쪽 위 「추가」를 누릅니다.', 'Choose “Add to Home Screen”, then “Add”.', 'Chọn “Thêm vào MH chính” rồi “Thêm”.', '「ホーム画面に追加」を選び、右上の「追加」を押します。', '選「加入主畫面」，再按右上「加入」。')
+      ]
+      : os === 'android'
+        ? [
+          L5('Chrome(또는 삼성 인터넷)으로 이 페이지를 엽니다.', 'Open this page in Chrome (or Samsung Internet).', 'Mở trang này bằng Chrome (hoặc Samsung Internet).', 'Chrome（またはSamsung Internet）でこのページを開きます。', '請用 Chrome（或三星瀏覽器）開啟本頁。'),
+          L5('오른쪽 위 ⋮ 메뉴를 누릅니다.', 'Tap the ⋮ menu at the top right.', 'Nhấn menu ⋮ ở góc trên phải.', '右上の ⋮ メニューを押します。', '按右上 ⋮ 選單。'),
+          L5('「앱 설치」 또는 「홈 화면에 추가」를 누르고 「설치」를 고릅니다.', 'Tap “Install app” or “Add to Home screen”, then “Install”.', 'Nhấn “Cài ứng dụng” hoặc “Thêm vào MH chính” rồi “Cài”.', '「アプリをインストール」または「ホーム画面に追加」を押し、「インストール」を選びます。', '按「安裝應用程式」或「加到主畫面」，再選「安裝」。')
+        ]
+        : [
+          L5('주소창 오른쪽의 설치 아이콘(모니터에 ↓)을 누릅니다.', 'Click the install icon at the right of the address bar.', 'Nhấn biểu tượng cài đặt bên phải thanh địa chỉ.', 'アドレスバー右のインストールアイコンを押します。', '按網址列右側的安裝圖示。'),
+          L5('아이콘이 없으면 브라우저 메뉴에서 「앱 설치」 또는 「저장 및 공유 → 바로가기 만들기」를 고릅니다.', 'If there is no icon, use the browser menu: “Install app” or “Save and share → Create shortcut”.', 'Nếu không có biểu tượng, dùng menu trình duyệt: “Cài ứng dụng” hoặc “Lưu và chia sẻ → Tạo lối tắt”.', 'アイコンがなければブラウザメニューの「アプリをインストール」または「保存と共有 → ショートカットを作成」を選びます。', '若沒有圖示，請用瀏覽器選單的「安裝應用程式」或「儲存並分享 → 建立捷徑」。'),
+          L5('설치를 확인하면 바탕화면·작업표시줄에 KAMF가 생깁니다.', 'Confirm and KAMF appears on your desktop or taskbar.', 'Xác nhận để KAMF xuất hiện trên màn hình hoặc thanh tác vụ.', '確認するとデスクトップ・タスクバーにKAMFができます。', '確認後 KAMF 會出現在桌面或工作列。')
+        ];
+    const osName = os === 'ios'
+      ? L5('iPhone · iPad (Safari)', 'iPhone · iPad (Safari)', 'iPhone · iPad (Safari)', 'iPhone・iPad（Safari）', 'iPhone · iPad（Safari）')
+      : os === 'android'
+        ? L5('Android (Chrome · 삼성 인터넷)', 'Android (Chrome · Samsung Internet)', 'Android (Chrome · Samsung Internet)', 'Android（Chrome・Samsung Internet）', 'Android（Chrome · 三星瀏覽器）')
+        : L5('PC · 기타 브라우저', 'PC · other browsers', 'PC · trình duyệt khác', 'PC・その他のブラウザ', '電腦 · 其他瀏覽器');
+    body.innerHTML = '<p class="inst-os"><span aria-hidden="true">📲</span>' + osName + '</p>' +
+      '<ol class="inst-ol">' + steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+      '<div class="inst-acts">' +
+        '<a class="pl-btn p" href="https://kamf.aidodo.kr/?lang=' + (['ko', 'en', 'vi', 'ja', 'zh'].indexOf(lang) >= 0 ? lang : 'ko') + '" target="_blank" rel="noopener">' + L5('설치할 주소 열기', 'Open the address to install', 'Mở địa chỉ để cài', 'インストールするアドレスを開く', '開啟安裝網址') + ' ↗</a>' +
+        '<a class="pl-btn" href="mailto:godori@aidodo.kr?subject=KAMF%20app%20install">' + L5('설치가 안 되면 문의', 'Ask if it will not install', 'Hỏi nếu không cài được', '入らないときは相談', '安裝不成功請洽詢') + ' ↗</a>' +
+      '</div>' +
+      '<p class="inst-note">' + L5('설치해도 알림 권한은 요청하지 않고, 앱 안에서 결제나 회원가입을 하지 않습니다. 지도·매장 정보는 지금과 같은 kamf.aidodo.kr을 그대로 읽습니다.', 'Installing asks for no notification permission and the app takes no payment or sign-up. The map and store data are the same kamf.aidodo.kr you see now.', 'Cài đặt không xin quyền thông báo và không thanh toán hay đăng ký. Bản đồ và dữ liệu quán vẫn là kamf.aidodo.kr.', 'インストールしても通知権限は求めず、アプリ内で決済や登録はしません。地図・店舗情報は今と同じ kamf.aidodo.kr を読みます。', '安裝不會要求通知權限，App 內也沒有付款或註冊。地圖與店家資料仍是同一個 kamf.aidodo.kr。') + '</p>';
+  }
+
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
     });
   }
+  window.addEventListener('load', function () { pwaRefreshButtons(!!pwaDeferred); });
 })();
 
