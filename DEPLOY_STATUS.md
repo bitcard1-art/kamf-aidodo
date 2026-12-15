@@ -1,5 +1,20 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-15 (38차) — 푸터에 운영 담당(배은영 본부장) · 판크 명함 · `godori@aidodo.kr` 전환
+
+브리프「BPO·B2B·KAMF·CS 4곳 본부장 표기 전환」에 따라, `ydlee@krsys.net` 문의 창구와 판크 예시 명함을 **배은영 본부장(KAMF 매장·소상공인 본부장, 22년 차)** 과 `godori@aidodo.kr` 로 바꿨다. 커밋 `eebca6d` → `b6afa8d`(sw) → `62d733b`(404).
+
+- **운영 담당 줄 신설** — 푸터 `.foot-legal` 맨 앞에 `운영 담당 · 배은영 본부장 (KAMF 매장·소상공인 본부, 22년 차) · 판크 명함 ↗ · godori@aidodo.kr`. 문구는 새 i18n 키 `headOfDesk`(KO/EN/VI/JA/ZH)로 5개국어 전환.
+- **판크 예시 명함** — 챗 헤더·히어로 CTA·동의 모달의 `사장님 직통` 예시 카드 4곳: 옛 의장 명함(`cmvv6c7…`) → 배은영 본부장 명함 `https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7`. `pancDemoNote`(5개국어)도 「대표님 명함」→「KAMF 담당 본부장(배은영) 명함」으로 수정.
+- **문의 창구** — 8개 파일 84곳 `ydlee@krsys.net` → `godori@aidodo.kr`(폼 오류·동의 화면 `CONTACT_MAIL`·`llms.txt` 포함. 리베이스 중 새로 들어온 피클 연동 시트 문구 5곳도 함께 교체).
+- **개인 이름 노출 정리** — `llms.txt` 운영 주체 줄, 폼 이름 예시(`예: 이영도` → `예: 김민수`, `phName` 5개국어)도 중립 표기로.
+- **서비스워커** — 셸이 `'/'`·`/index.html`을 프리캐시하므로 `sw.js` `VERSION` 을 `kamf-v103-20261215head` 로 올려 기존 방문자 캐시를 교체. `i18n.js`·`app.js` 쿼리도 `?v=20261215head`.
+- **법적 표기 유지** — `주식회사 케이알시스 · 대표이사 이영도`·사업자번호·동의 화면 사업자 표기는 그대로.
+- **검증(라이브 Playwright, 2026-12-15)** — 1440×900·390×844 콘솔 에러 **0**, 가로 넘침 **0px**, 배은영·판크 URL·`godori` 노출·`ydlee` **0건**. 푸터 줄 5개국어 실측(ko/en/vi/ja/zh) 각각 정상 전환.
+- 캡처: `work/_headfix/live/kamf-footer-ko.png`
+
+
+
 ## 2026-12-15 (37차) — 나트랑 「한식」에 실제 한식당 52곳 적재 (Google Places)
 
 지시(대표님): 나트랑 한식 검색이 비어 보이는 문제의 보강 방법으로 **① Google Places API** 선택(`"1"`).
