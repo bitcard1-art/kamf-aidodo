@@ -78,7 +78,9 @@ a:hover{text-decoration:underline}
 }
 .kc-bm-tabs button.on{background:var(--teal-3);border-color:#BBDDD7;color:var(--teal)}
 .kc-bm-stage{position:relative;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FAFCFC,#F2F7F6);border-radius:12px;padding:8px 0 4px}
-#kcFigure{width:100%;max-width:240px;height:auto;display:block;touch-action:manipulation}
+#kcFigure{width:100%;max-width:240px;height:auto;display:block;touch-action:manipulation;filter:drop-shadow(0 2px 6px rgba(16,40,36,.06))}
+.kc-part{fill:rgba(18,120,108,.10);stroke:rgba(18,120,108,.22)}
+.kc-part.sel{fill:#12786C;stroke:#0B4A43;filter:drop-shadow(0 1px 3px rgba(11,74,67,.25))}
 .kc-part{cursor:pointer;transition:fill .12s,stroke .12s}
 .kc-part:hover{fill:rgba(18,120,108,.26)}
 .kc-part:focus{outline:none}
