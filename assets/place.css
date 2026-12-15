@@ -1820,6 +1820,10 @@ body:has(#pickleModal.open) #aidodoCsBtn{display:none!important;}
   .hdr-right .pl-pickle{height:40px;}
 }
 
+/* 앱 설치 안내 모달이 열린 동안에도 고객센터 챗봇 버튼을 숨긴다 (모달 위로 뜨지 않게) */
+body:has(#appInstallModal.open) [data-aidodo-cs],
+body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
+
 /* 서랍 항목 — 피클 한 줄만 초록 배경으로 살짝 앞세운다 */
 .dw-item.is-pickle{background:var(--mint);}
 .dw-item.is-pickle:hover{background:#E1F2EA;}

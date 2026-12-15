@@ -80,10 +80,10 @@ with sync_playwright() as pw:
                           device_scale_factor=2 if mob else 1, locale="ko-KR", permissions=[])
         pg = c.new_page()
         watch(pg, errs)
-        # 제출 테스트용 API 응답 대행 (local)·실서비스 보호(live 에서는 대행하지 않는다)
-        if MODE == "local":
-            pg.route("https://api.aidodo.kr/api/rfq", lambda route: route.fulfill(
-                status=200, content_type="application/json", body=json.dumps({"ok": True, "id": "QA-TEST-1"})))
+        # 제출 테스트는 응답을 대행한다 — 라이브 CRM·TRACE 에 점검용 가짜 접수를 남기지 않기 위해서다.
+        # (실제 접수 경로는 별도 1건으로만 확인하고 그 접수번호를 보고한다.)
+        pg.route("https://api.aidodo.kr/api/rfq", lambda route: route.fulfill(
+            status=200, content_type="application/json", body=json.dumps({"ok": True, "id": "QA-TEST-1"})))
         pg.goto(BASE + "/?lang=ko#sector=enterprise", wait_until="networkidle")
         pg.wait_for_timeout(1200)
         m = pg.evaluate(FIRST)
