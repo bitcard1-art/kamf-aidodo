@@ -108,7 +108,36 @@
     return it.catM === '비알코올' || it.catM === '카페' || /카페|커피|제과|베이커리|디저트|아이스크림|버블티|찻집/.test(String(it.catS || ''));
   }
   function FOOD_TEST(it) { return it.catL === '음식'; }
-  function HANGUK_TEST(it) { return it.catM === '한식'; }
+  /* 한식 — 국내 공공데이터는 중분류 '한식'이 있지만, 해외(OpenStreetMap) 데이터에는
+     '한식' 중분류가 아예 없는 도시가 있다(나트랑·푸꾸옥 등). 그런 도시에서는 상호·소분류에
+     남은 한국어 표기(korean·seoul·김치·삼겹…)나 한글 상호로 한식당을 잡는다.
+     국내 지역은 catM '한식'이 그대로 있어 이 확장이 걸리지 않는다(기존 결과 불변). */
+  var KOREAN_WORD = /한식|한국|korean|korea|hàn\s*quốc|han quoc|韓国|韓式|kimchi|김치|bibimbap|비빔밥|bulgogi|불고기|삼겹|갈비|gogi|seoul|서울|busan|부산|떡볶이|국밥|냉면|분식/;
+  function HANGUK_TEST(it) {
+    if (it.catM === '한식') return true;
+    if (!isExt(state.active) || it.catL !== '음식') return false;
+    /* 카페·디저트집은 한식으로 보지 않는다(한글 상호 카페가 "한식"으로 새지 않게) */
+    if (it.catM === '비알코올' || it.catM === '카페' || it.catS === '카페') return false;
+    return KOREAN_WORD.test(textOf(it)) || /[가-힣]/.test(String(it.name || ''));
+  }
+  /* 한식 매장이 한 곳도 없는 해외 도시에서 대신 보여 줄 가까운 업종 — 고기구이(BBQ)·아시아 음식.
+     인도 요리처럼 결이 다른 아시아 음식과 카페는 뺀다. */
+  function KOREAN_NEAR_TEST(it) {
+    if (it.catL !== '음식' || it.catM === '비알코올') return false;
+    if (it.catM === '아시아 음식') return it.catS !== '인도 요리';
+    return /바비큐|바베큐|bbq|구이|숯불|grill/i.test(textOf(it));
+  }
+  /* 한식 매장이 거의 없는 해외 도시에서 함께 보여 줄 후보 — 한식 등록 매장과 가까운 업종을 한 조건으로 묶는다. */
+  function KOREAN_WIDE_TEST(it) { return HANGUK_TEST(it) || KOREAN_NEAR_TEST(it); }
+  /* 중국·일본·서양 음식 — 해외 데이터는 중분류가 '일반 음식점'으로만 적힌 경우가 많아
+     상호·소분류의 요리 이름으로도 잡는다(국내 지역은 중분류가 세분화돼 있어 그대로). */
+  function cuisineTest(cm, re) {
+    return function (it) {
+      if (it.catM === cm) return true;
+      if (!isExt(state.active) || it.catL !== '음식') return false;
+      return re.test(textOf(it));
+    };
+  }
 
   /* 구체 음식 검색어 — "삼겹살"을 찾았는데 치킨·중식·분식이 전부 나오지 않도록,
      상호·소분류·중분류에 그 음식(고기·구이·갈비…)이 실제로 있는 매장만 먼저 고른다. */
@@ -175,16 +204,20 @@
       test: CAFE_TEST },
     { match: ['술집', '주점', '호프', '포차', '맥주', 'bar', 'pub', 'beer', 'quán nhậu', '居酒屋', '술'],
       test: function (it) { return it.catM === '주점'; } },
-    { match: ['한식', 'korean', 'hàn quốc', '韓国', '韓式', '한식당'],
-      test: function (it) { return it.catM === '한식'; } },
+    { match: ['한식', 'korean', 'korea', 'hàn quốc', '韓国', '韓式', '한식당', '한식집', '한국음식', '한국요리'],
+      test: HANGUK_TEST },
     { match: ['중식', '중국', '짜장', 'chinese', 'trung quốc', '中華', '中餐'],
-      test: function (it) { return it.catM === '중식'; } },
+      test: cuisineTest('중식', /중식|중국|china|chinese|trung quốc|中華|中餐|dim sum|딤섬|마라|짜장|짬뽕/) },
     { match: ['일식', '초밥', '스시', '라멘', 'japanese', 'sushi', 'nhật', '日本', '寿司', '日式'],
-      test: function (it) { return it.catM === '일식'; } },
+      test: cuisineTest('일식', /일식|일본|japan|japanese|sushi|스시|초밥|ramen|라멘|nhật|日本|寿司|udon|우동|돈코츠|야키토리|yakitori/) },
     { match: ['양식', '파스타', '피자', 'western', 'pasta', 'pizza', 'ý', '洋食', '西餐'],
-      test: function (it) { return it.catM === '서양식'; } },
+      test: cuisineTest('서양식', /서양식|western|italian|이탈리안|pasta|파스타|pizza|피자|steak|스테이크|french|프랑스|burger|버거|american|미국식|러시아|그리스|mexican|멕시코/) },
     { match: ['분식', '김밥', '떡볶이', '만두', 'snack', 'bánh', 'スナック', '小吃'],
-      test: function (it) { return /분식|김밥|떡볶이|만두|패스트푸드|간이/.test(it.catS + ' ' + it.catM); } },
+      test: function (it) {
+        if (/분식|김밥|떡볶이|만두|패스트푸드|간이/.test(it.catS + ' ' + it.catM)) return true;
+        /* 해외 데이터는 상호에만 적힌 김밥·만두집도 있다 */
+        return isExt(state.active) && it.catL === '음식' && /분식|김밥|kimbap|떡볶이|만두|dumpling/i.test(textOf(it));
+      } },
     { match: ['철물', '공구', '건재', '건설자재', 'hardware', 'tool', 'đinh', '金物', '五金'],
       test: function (it) { return /철물|건설자재|공구|건재/.test(it.catS + ' ' + it.catM); } },
     { match: ['미용실', '헤어', '미용', '이발', '네일', '뷰티', 'hair', 'salon', 'beauty', 'tóc', '美容', '理髮', '美髮'],
@@ -1146,6 +1179,26 @@
       var any = (state.items || []).some(function (it) { return ruleHit(it, ruleMap[t]); });
       if (!any) { ruleMap[t] = [{ test: HANGUK_TEST }]; dishFallback = true; }
     });
+    /* '한식' 검색 — 이 지역에 한식으로 등록된 매장이 거의 없으면(해외 OpenStreetMap 데이터에
+       '한식' 업종이 없거나 1~2곳뿐인 도시) 빈 화면·한 줄 대신 바비큐·아시아 음식처럼 결이 가까운
+       업종을 함께 보여 준다. 한식 등록 매장은 목록 위에 그대로 남긴다.
+       국내 지역은 한식 매장이 수백~수천 곳이라 이 확장이 걸리지 않는다. */
+    var cuisineFallback = '';
+    var hanCount = 0;
+    ts.forEach(function (t) {
+      var rules = ruleMap[t];
+      if (!rules || cuisineFallback) return;
+      if (!rules.some(function (r) { return r.test === HANGUK_TEST; })) return;
+      var kcnt = 0;
+      (state.items || []).forEach(function (it) { if (HANGUK_TEST(it)) kcnt++; });
+      hanCount = kcnt;
+      if (kcnt >= 3) return;
+      /* 가까운 업종까지 없는 지역이면 종전대로 '결과 없음' 안내만 남긴다. */
+      if (!(state.items || []).some(function (it) { return KOREAN_NEAR_TEST(it); })) return;
+      ruleMap[t] = [{ test: KOREAN_WIDE_TEST }];
+      cuisineFallback = t;
+      dishFallback = false;   /* 한식 전체 안내문 대신 가까운 업종 안내문 하나만 보여 준다 */
+    });
     /* 검색어가 전부 업종 단어("카페", "강남구 카페" → "카페")면 업종 검색으로 본다.
        이때 업종이 다른 상호 일치(카페114 등)는 목록·지도·요약에서 빼고 아래에 따로 알린다. */
     var catTerms = ts.filter(function (t) { return ruleMap[t]; });
@@ -1186,9 +1239,12 @@
       if (!ts.length) score += 1;
       it._score = score;
       it._offcat = offcat;
+      /* 한식이 거의 없는 지역에서 넓혀 보여 줄 때 — 한식 등록 매장을 목록 맨 위에 두기 위한 표시 */
+      it._han = cuisineFallback ? HANGUK_TEST(it) : false;
       out.push(it);
     }
     out.sort(function (a, b) {
+      if (cuisineFallback && !!b._han !== !!a._han) return b._han ? 1 : -1;
       if (b._score !== a._score) return b._score - a._score;
       return String(a.name).localeCompare(String(b.name), 'ko');
     });
@@ -1209,7 +1265,7 @@
       var any = items.some(function (it) { return itemTextHit(it, t); });
       if (!any && unknown.indexOf(t) < 0) unknown.push(t);
     });
-    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback };
+    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback, cuisineFallback: cuisineFallback, hanCount: hanCount };
   }
 
   /* ---------------- map ---------------- */
@@ -1554,6 +1610,22 @@
         if (state.sit) bits.push(TT(['동행·분위기 조건은 상가정보에 없습니다. 공공데이터 매장은 업종·상호로 후보를 추린 추정이고, 사장님 AI 연동 매장만 확인된 속성으로 매칭합니다.', 'Companions and mood are not in the public register. Public-data stores here are an estimate from category and name; only linked stores match on confirmed attributes.', 'Đồng hành và không khí không có trong dữ liệu công khai. Quán dữ liệu công khai chỉ là ước lượng theo ngành và tên; chỉ quán đã liên kết mới khớp theo thuộc tính đã xác nhận.', '同行・雰囲気は公共データにありません。公共データ店舗は業種・店名からの推定で、連携店のみ確認済み属性で照合します。', '同行與氣氛不在公共資料中。公共資料店家僅以業別、店名推定，只有已連結店家依確認屬性比對。']));
         if (res.catIntent && res.nameOnly) bits.push(TT(['상호에 같은 글자가 들어간 다른 업종 ' + nfmt(res.nameOnly) + '곳은 업종이 달라 목록·지도·집계에서 빼 두었습니다.', nfmt(res.nameOnly) + ' shop(s) with the same word in the name but another category are left out of the list, map and count.', nfmt(res.nameOnly) + ' quán có cùng chữ trong tên nhưng khác ngành đã được tách khỏi danh sách, bản đồ và số đếm.', '店名に同じ文字が入る別業種 ' + nfmt(res.nameOnly) + '店は、業種が違うため一覧・地図・集計から外しました。', '店名含相同字詞但業別不同的 ' + nfmt(res.nameOnly) + ' 家，已從清單、地圖與計數中排除。']));
         if (res.dishFallback) bits.push(TT(['이 지역에 “' + (state.key || '') + '” 전용 매장이 없어 한식 매장 전체를 보여 줍니다. 지역을 넓히거나 다른 음식으로 찾아보세요.', 'No dedicated “' + (state.key || '') + '” shop in this area, so all Korean-food shops are shown. Widen the area or try another dish.', 'Không có quán chuyên “' + (state.key || '') + '” ở khu vực này nên hiển thị toàn bộ quán món Hàn. Hãy mở rộng khu vực hoặc thử món khác.', 'この地域に「' + (state.key || '') + '」専門店がないため、韓食店全体を表示します。地域を広げるか別の料理でお試しください。', '此地區沒有「' + (state.key || '') + '」專門店，因此顯示韓式店家全部。請擴大範圍或改找其他料理。']));
+        /* 해외 도시에서 '한식' 등록 매장이 없거나 1~2곳뿐일 때 — 가까운 업종을 함께 보여 준 이유를 밝힌다. */
+        if (res.cuisineFallback) {
+          var hanN = nfmt(res.hanCount || 0);
+          var allN = nfmt(res.list.length);
+          bits.push(res.hanCount
+            ? TT(['이 지역 공공데이터(OpenStreetMap)에 “한식”으로 등록된 매장이 ' + hanN + '곳뿐이라, 바비큐·아시아 음식처럼 결이 가까운 업종도 함께 보여 줍니다(모두 ' + allN + '곳). 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
+                'Only ' + hanN + ' shop in this area’s public data (OpenStreetMap) is registered as “Korean”, so nearby categories such as BBQ and Asian food are shown as well (' + allN + ' in total). Korean restaurants appear here once their owner connects.',
+                'Dữ liệu công khai (OpenStreetMap) ở khu vực này chỉ có ' + hanN + ' quán đăng ký ngành “món Hàn”, nên hiển thị thêm các ngành gần như BBQ và món Á (tổng ' + allN + ' quán). Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
+                'この地域の公共データ（OpenStreetMap）で「韓食」業種に登録されているのは ' + hanN + '店だけのため、焼肉（BBQ）・アジア料理など近い業種も合わせて表示します（計 ' + allN + '店）。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
+                '此地區的公共資料（OpenStreetMap）只有 ' + hanN + ' 家登記為「韓式」業別，因此一併顯示燒烤、亞洲料理等鄰近業別（共 ' + allN + ' 家）。實際的韓式餐廳會在老闆連結後出現在這裡。'])
+            : TT(['이 지역 공공데이터(OpenStreetMap)에 “한식” 업종으로 등록된 매장이 없어, 대신 바비큐·아시아 음식처럼 결이 가까운 업종 ' + allN + '곳을 보여 줍니다. 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
+                'This area’s public data (OpenStreetMap) has no shop registered under “Korean”, so ' + allN + ' nearby shops such as BBQ and Asian food are shown instead. Korean restaurants appear here once their owner connects.',
+                'Dữ liệu công khai (OpenStreetMap) ở khu vực này chưa có quán đăng ký ngành “món Hàn”, nên tạm hiển thị ' + allN + ' quán thuộc ngành gần như BBQ và món Á. Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
+                'この地域の公共データ（OpenStreetMap）には「韓食」業種の店舗が登録されていないため、代わりに焼肉（BBQ）・アジア料理など近い業種 ' + allN + '店を表示します。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
+                '此地區的公共資料（OpenStreetMap）沒有登記為「韓式」業別的店家，因此改為顯示燒烤、亞洲料理等鄰近業別 ' + allN + ' 家。實際的韓式餐廳會在老闆連結後出現在這裡。']));
+        }
         if (!res.list.length) bits.push(TT(emptyLine()));
         note.hidden = !bits.length;
         note.innerHTML = bits.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('');
