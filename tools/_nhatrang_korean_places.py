@@ -139,7 +139,18 @@ def clean_addr(a):
     a = re.sub(r'\s+', ' ', a or '').strip()
     a = re.sub(r',?\s*Khánh Hòa \d{5,6}', '', a)
     a = re.sub(r',?\s*Vietnam$', '', a, flags=re.I)
-    return a.strip(' ,')
+    a = a.replace(', phường,', ',')
+    # 같은 도로명 주소가 두 번 붙은 경우(구글 원본) 뒤엣것을 덜어낸다
+    parts = [x.strip() for x in a.split(',') if x.strip()]
+    seen, out = set(), []
+    for x in parts:
+        k = re.sub(r'[^0-9a-zA-Z가-힣]', '', x).lower()
+        if k and k in seen:
+            continue
+        if k:
+            seen.add(k)
+        out.append(x)
+    return ', '.join(out)
 
 
 def apply(outdir):
