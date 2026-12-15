@@ -6403,6 +6403,194 @@
     next();
   }
 
+  /* ================= 시장분석 카드 (사장님 홈 · 2026-12-15) =================
+     · 있는 숫자만 쓴다 — 익산시 상가(상권)정보 원본을 지금 다시 센 실측값(시·군·구·반경 500m·1km)과
+       자동 CRM 장부에서 실제로 읽은 값뿐이다. 없는 값은 숫자로 만들지 않는다.
+     · CRM: 로그인한 매장 소유자에게만 부르고, 기록이 0건이면 안내 문장만 둔다(401 요청을 매번 보내지 않는다). */
+  const MA_SRC = {
+    google_map: ['구글 지도', 'Google Maps', 'Google Maps', 'Googleマップ', 'Google 地圖'],
+    naver_map: ['네이버·카카오', 'Naver·Kakao', 'Naver·Kakao', 'Naver・カカオ', 'Naver、Kakao'],
+    sns: ['SNS', 'Social', 'Mạng xã hội', 'SNS', '社群'],
+    friend: ['지인 소개', 'A friend', 'Bạn giới thiệu', '知人紹介', '朋友介紹'],
+    ai_search: ['AI 검색', 'AI search', 'Tìm kiếm AI', 'AI検索', 'AI 搜尋'],
+    walkin: ['지나가다', 'Walk-in', 'Đi ngang', '通りがかり', '路過'],
+    other: ['기타', 'Other', 'Khác', 'その他', '其他']
+  };
+  let maCrm = { state: 'idle', data: null };
+
+  function maPct(a, b) {
+    return b ? (Math.round((Number(a || 0) / Number(b)) * 1000) / 10).toFixed(1) : '0.0';
+  }
+
+  function maCrmPaint() {
+    const host = document.getElementById('owMaCrm');
+    if (host) host.innerHTML = maCrmHTML();
+  }
+
+  function maCrmGo() {
+    if (maCrm.state === 'loading') return;
+    let sess = null;
+    try { sess = aidodoSessionNow(); } catch (e) { sess = null; }
+    /* 로그인 전에는 부르지 않는다 — 매장 장부는 소유자 세션에만 열린다. */
+    if (!sess) { maCrm = { state: 'signedout', data: null }; maCrmPaint(); return; }
+    maCrm = { state: 'loading', data: null };
+    maCrmPaint();
+    const base = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '');
+    fetch(base + '/v1/kamf/crm/console?store=' + encodeURIComponent(plKey()), { credentials: 'include', cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, d: d }; }); })
+      .then(function (x) {
+        const st = (x.d && x.d.stats) || {};
+        if (x.status === 401) maCrm = { state: 'signedout', data: null };
+        else if (x.status === 403) maCrm = { state: 'other', data: null };
+        else if (x.d && x.d.error === 'store_not_configured') maCrm = { state: 'noconfig', data: null };
+        else if (x.status === 200 && x.d && x.d.ok) {
+          const has = (st.visits_30d || 0) > 0 || (st.customers_total || 0) > 0 || (st.feedback_total || 0) > 0;
+          maCrm = { state: has ? 'ok' : 'empty', data: has ? x.d : null };
+        } else maCrm = { state: 'error', data: null };
+        maCrmPaint();
+      })
+      .catch(function () { maCrm = { state: 'error', data: null }; maCrmPaint(); });
+  }
+
+  function maCrmHTML() {
+    const openBtn = '<button type="button" class="pl-btn p" data-ow="crm">' + L5('자동 CRM 열기', 'Open the CRM', 'Mở CRM', '自動CRMを開く', '開啟自動 CRM') + '</button>';
+    const againBtn = '<button type="button" class="pl-btn" data-owma-crm>' + L5('다시 확인', 'Check again', 'Kiểm tra lại', '再確認', '再確認') + '</button>';
+    if (maCrm.state === 'loading') {
+      return '<p class="ow-ma-note">' + L5('장부를 확인하는 중…', 'Checking the ledger…', 'Đang kiểm tra sổ…', '台帳を確認中…', '正在確認帳本…') + '</p>';
+    }
+    if (maCrm.state === 'ok') {
+      const st = (maCrm.data && maCrm.data.stats) || {};
+      const src = ((maCrm.data && maCrm.data.sources) || [])[0];
+      const kpi = function (k, v, s) {
+        return '<div class="ow-ma-kpi"><p class="ow-ma-kpi-k">' + esc(k) + '</p>' +
+          '<p class="ow-ma-kpi-v">' + v + '</p>' +
+          (s ? '<p class="ow-ma-kpi-s">' + esc(s) + '</p>' : '') + '</div>';
+      };
+      const cells = [
+        kpi(L5('최근 30일 방문', 'Last 30 days', '30 ngày qua', '直近30日', '近 30 天'),
+          nf(st.visits_30d || 0), L5('건', 'visits', 'lượt', '件', '筆')),
+        kpi(L5('단골 비율', 'Regulars', 'Tỷ lệ khách quen', '常連比率', '常客比例'),
+          maPct(st.repeat_customers, st.customers_total) + '%',
+          nf(st.repeat_customers || 0) + ' / ' + nf(st.customers_total || 0) + L5('명', '', ' khách', '人', ' 位')),
+        kpi(L5('만족도 4~5점', 'Happy 4–5', 'Hài lòng 4–5', '満足4〜5', '滿意 4～5'),
+          (st.happy_rate == null ? '—' : st.happy_rate + '%'),
+          st.feedback_total ? nf(st.feedback_happy || 0) + ' / ' + nf(st.feedback_total) + L5('건', '', ' lượt', '件', ' 筆')
+            : L5('아직 평가 없음', 'no ratings yet', 'chưa có đánh giá', 'まだ評価なし', '尚無評價')),
+        kpi(L5('유입 경로 1위', 'Top source', 'Nguồn số 1', '流入1位', '來源第 1'),
+          src ? esc(T(MA_SRC[src.source] || MA_SRC.other)) : '—',
+          src ? nf(src.visits) + L5('건 · ', ' visits · ', ' lượt · ', '件・', ' 筆 · ') + src.share + '%' : '')
+      ];
+      return '<div class="ow-ma-kpis">' + cells.join('') + '</div><div class="pl-actions">' + openBtn + '</div>';
+    }
+    const msg = maCrm.state === 'empty'
+      ? L5('장부는 연결됐고 아직 손님 기록이 0건입니다. 손님 문진 1건이 쌓이면 유입 경로·재방문율이 자동 집계됩니다.', 'The ledger is linked but has no guest record yet. One intake is enough for the system to count source and return rate.', 'Sổ đã liên kết nhưng chưa có khách. Chỉ cần 1 phiếu là hệ thống tự đếm nguồn khách và tỷ lệ quay lại.', '台帳は連携済みで、まだお客様記録が0件です。問診1件が貯まれば流入経路・再訪率が自動集計されます。', '帳本已連結，尚無客人紀錄。累積 1 筆問診後，來源與回訪率會自動統計。')
+      : maCrm.state === 'noconfig'
+        ? L5('이 매장은 아직 자동 CRM 장부가 연결되지 않았습니다. 손님 문진 1건이 쌓이면 유입 경로·재방문율이 자동 집계됩니다.', 'This store has no CRM ledger yet. One guest intake is enough for source and return rate to count automatically.', 'Quán này chưa liên kết sổ CRM. Chỉ cần 1 phiếu là tự đếm nguồn khách và tỷ lệ quay lại.', 'この店舗はまだ自動CRM台帳が未接続です。問診1件が貯まれば流入経路・再訪率が自動集計されます。', '此店尚未連結自動 CRM 帳本。累積 1 筆問診後，來源與回訪率會自動統計。')
+        : maCrm.state === 'other'
+          ? L5('이 매장 장부는 매장 소유자 계정으로 열립니다. 손님 문진 1건이 쌓이면 유입 경로·재방문율이 자동 집계됩니다.', 'This ledger opens for the store owner account. One guest intake is enough for source and return rate to count.', 'Sổ này mở cho tài khoản chủ quán. Chỉ cần 1 phiếu là tự đếm nguồn khách và tỷ lệ quay lại.', 'この台帳は店舗オーナーアカウントで開きます。問診1件が貯まれば流入経路・再訪率が自動集計されます。', '此帳本以店鋪擁有者帳號開啟。累積 1 筆問診後，來源與回訪率會自動統計。')
+          : maCrm.state === 'error'
+            ? L5('장부를 불러오지 못했습니다. 잠시 뒤 다시 확인해 주세요.', 'Could not load the ledger. Please check again shortly.', 'Không tải được sổ. Vui lòng kiểm tra lại sau.', '台帳を読み込めませんでした。しばらくして再度ご確認ください。', '無法載入帳本，請稍後再確認。')
+            : L5('손님 문진 1건이 쌓이면 유입 경로·재방문율이 자동 집계됩니다. 매장 소유자로 로그인하면 이 자리에 실측값이 나옵니다.', 'Once one guest intake is recorded, source and return rate count automatically. Sign in as the store owner and the measured values appear here.', 'Khi có 1 phiếu, nguồn khách và tỷ lệ quay lại sẽ tự đếm. Đăng nhập chủ quán để thấy số thực đo tại đây.', '問診1件が貯まると流入経路・再訪率が自動集計されます。店舗オーナーでログインすると実測値がここに出ます。', '累積 1 筆問診後，來源與回訪率會自動統計。以店鋪擁有者登入，這裡會顯示實測值。');
+    return '<p class="ow-ma-note">' + msg + '</p><div class="pl-actions">' + openBtn +
+      (maCrm.state === 'error' ? againBtn : '') + '</div>';
+  }
+
+  /* 시장분석 카드 한 장 — 시장 규모·AI 연동률 · CRM 유입/재방문 · 3줄 처방 */
+  function owMarketAnalysisHTML(ma) {
+    const catName = L5('한식', 'Korean food', 'món Hàn', '韓食', '韓式');
+    const regLabel = T(PLACE_DATA.seoul.market);
+    function catCnt(n) {
+      return catName + ' ' + nf(n) + L5('곳', '', ' quán', '店', ' 家');
+    }
+    function allCnt(n) {
+      return L5('전체 ' + nf(n) + '곳 중', 'of ' + nf(n) + ' shops', 'trong ' + nf(n) + ' quán', '全' + nf(n) + '店中', '全部 ' + nf(n) + ' 家中');
+    }
+    let core;
+    if (!ma) {
+      core = '<p class="ow-ma-note">' + L5('상가 데이터를 불러오는 중입니다…', 'Loading the shop dataset…', 'Đang tải dữ liệu quán…', '商街データを読み込み中…', '正在載入商街資料…') + '</p>';
+    } else {
+      const un500 = Math.max(0, ma.same500 - ma.aiSame500);
+      const unCat = Math.max(0, ma.sameCat - ma.aiSameCat);
+      const scope = ma.same500
+        ? L5('반경 500m 같은 업종 ' + nf(ma.same500) + '곳', 'the ' + nf(ma.same500) + ' same-category shops within 500 m', nf(ma.same500) + ' quán cùng ngành trong 500 m', '半径500mの同業種' + nf(ma.same500) + '店', '半徑 500 公尺同業別 ' + nf(ma.same500) + ' 家')
+        : L5('시·군·구 같은 업종 ' + nf(ma.sameCat) + '곳', 'the ' + nf(ma.sameCat) + ' same-category shops in the district', nf(ma.sameCat) + ' quán cùng ngành trong quận', '市区郡の同業種' + nf(ma.sameCat) + '店', '市郡區同業別 ' + nf(ma.sameCat) + ' 家');
+      const unN = ma.same500 ? nf(un500) : nf(unCat);
+      core =
+        '<div class="ow-ma-sec">' +
+          '<p class="ow-ma-k">' + L5('① 시장 규모 · 경쟁 밀집도', '① Market size and competition', '① Quy mô thị trường và mật độ cạnh tranh', '① 市場規模・競争密度', '① 市場規模 · 競爭密度') +
+            ' <span class="kcrm-tag">' + L5('KAMF 실측 DB', 'KAMF measured DB', 'CSDL KAMF thực đo', 'KAMF実測DB', 'KAMF 實測資料庫') + '</span></p>' +
+          '<dl class="ow-ma-rows">' +
+            '<div><dt>' + L5('시·군·구', 'District', 'Quận, huyện', '市・郡・区', '市 · 郡 · 區') + ' <small>' + esc(regLabel) + '</small></dt>' +
+              '<dd><b>' + catCnt(ma.sameCat) + '</b><em>' + allCnt(ma.total) + ' · ' + maPct(ma.sameCat, ma.total) + '%</em></dd></div>' +
+            '<div><dt>' + L5('반경 500m', '500 m', '500 m', '半径500m', '半徑 500 公尺') + '</dt>' +
+              '<dd><b>' + catCnt(ma.same500) + '</b><em>' + allCnt(ma.r500) + ' · ' + maPct(ma.same500, ma.r500) + '%</em></dd></div>' +
+            '<div><dt>' + L5('반경 1km', '1 km', '1 km', '半径1km', '半徑 1 公里') + '</dt>' +
+              '<dd><b>' + catCnt(ma.same1000) + '</b><em>' + allCnt(ma.r1000) + ' · ' + maPct(ma.same1000, ma.r1000) + '%</em></dd></div>' +
+          '</dl>' +
+          '<p class="ow-ma-ai"><b>' + L5('동종 업종 AI 연동률', 'AI-linked, same category', 'Tỷ lệ liên kết AI cùng ngành', '同業種のAI連携率', '同業別 AI 連結率') + '</b> ' +
+            L5('시·군·구', 'district', 'quận', '市区郡', '市郡區') + ' ' + nf(ma.sameCat) + L5('곳 중 ', ' shops, ', ' quán: ', '店中', ' 家，已連結 ') + nf(ma.aiSameCat) + L5('곳(' , ' (', ' (', '（', '（') + maPct(ma.aiSameCat, ma.sameCat) + '%) · ' +
+            L5('반경 500m', '500 m', '500 m', '半径500m', '半徑 500 公尺') + ' ' + nf(ma.same500) + L5('곳 중 ', ' shops, ', ' quán: ', '店中', ' 家，已連結 ') + nf(ma.aiSame500) + L5('곳(', ' (', ' (', '（', '（') + maPct(ma.aiSame500, ma.same500) + '%)</p>' +
+          (ma.own && ma.own.catM && ma.own.catM !== ma.catM
+            ? '<p class="ow-ma-note">' + L5('이 매장은 공공데이터 업종이 「' + ma.own.catS + '·' + ma.own.catM + '」으로 등록되어 있어 위 ' + catName + ' 집계에 들어가지 않습니다. 그래서 KAMF 연동 매장 1곳이 ' + catName + '에는 0곳으로 잡힙니다.',
+              'This shop is registered in the public data as “' + ma.own.catM + '”, so it is not counted in the ' + catName + ' figures above. That is why the one AI-linked shop shows as 0 in ' + catName + '.',
+              'Quán này đăng ký trong dữ liệu công khai là “' + ma.own.catM + '” nên không nằm trong số liệu ' + catName + ' ở trên. Vì vậy 1 quán đã liên kết AI hiện là 0 trong ' + catName + '.',
+              'この店舗は公共データの業種が「' + ma.own.catM + '」で登録されているため、上の' + catName + '集計には入りません。そのため AI連携1店が' + catName + 'では0店になります。',
+              '此店在公共資料的業別為「' + ma.own.catM + '」，因此不計入上方的' + catName + '統計。所以已連結 AI 的 1 家在此顯示為 0。') + '</p>'
+            : '') +
+        '</div>' +
+        '<div class="ow-ma-sec">' +
+          '<p class="ow-ma-k">' + L5('② 고객 유입 · 재방문', '② Guest flow and return visits', '② Nguồn khách và quay lại', '② 客の流入・再訪', '② 客人來源 · 回訪') +
+            ' <span class="kcrm-tag">' + L5('자동 CRM 실측 연동', 'Live CRM ledger', 'Sổ CRM thực tế', '自動CRM連携', '自動 CRM 連結') + '</span></p>' +
+          '<div id="owMaCrm">' + maCrmHTML() + '</div>' +
+        '</div>' +
+        '<div class="ow-ma-sec">' +
+          '<p class="ow-ma-k">' + L5('③ AI 검색 · 시장 선점 포인트', '③ AI search: where to get ahead', '③ Tìm kiếm AI: điểm đi trước', '③ AI検索・先行ポイント', '③ AI 搜尋 · 先行重點') +
+            ' <span class="kcrm-tag">' + L5('3줄 처방', '3-line plan', '3 dòng hành động', '3行の処方', '3 行處方') + '</span></p>' +
+          '<ol class="ow-ma-fix">' +
+            '<li><b>' + L5('5개국어 노출', 'Five languages', 'Năm ngôn ngữ', '5言語の表示', '5 種語言曝光') + '</b>' +
+              '<span>' + L5(scope + ' 중 ' + unN + '곳이 아직 AI 미연동입니다. 매장 정보를 한국어·영어·베트남어·일본어·중국어로 구조화해 두면 AI가 읽을 수 있는 상태가 됩니다. 노출 순위는 각 AI가 정합니다.',
+                unN + ' of ' + scope + ' are still not AI-linked. Structured in Korean, English, Vietnamese, Japanese and Chinese, your shop becomes something AI can read. Ranking is up to each AI.',
+                unN + ' trong ' + scope + ' chưa liên kết AI. Cấu trúc thông tin bằng 5 ngôn ngữ (Hàn, Anh, Việt, Nhật, Trung) để AI đọc được. Thứ hạng do từng AI quyết định.',
+                scope + 'のうち' + unN + '店がまだAI未連携です。店舗情報を韓国語・英語・ベトナム語・日本語・中国語で構造化しておくと、AIが読める状態になります。表示順位は各AIが決めます。',
+                scope + ' 中還有 ' + unN + ' 家未連結 AI。以韓文、英文、越南文、日文、中文結構化店家資訊，AI 就能讀取。曝光順序由各 AI 決定。') + '</span></li>' +
+            '<li><b>' + L5('구글 리뷰 분기', 'Review routing', 'Phân luồng đánh giá', '口コミの振り分け', '評論分流') + '</b>' +
+              '<span>' + L5('4~5점은 구글 리뷰로, 1~3점은 사장님만 보는 내부 의견으로 보냅니다. 공개 평점은 지키고 아쉬움은 매장 안에서 처리합니다.',
+                '4–5 stars go to your Google review link, 1–3 stay as private feedback only you see. Public rating is protected; complaints are handled inside the store.',
+                '4–5 sao chuyển tới link đánh giá Google, 1–3 chỉ bạn thấy. Điểm công khai được giữ, điều chưa hài lòng xử lý trong quán.',
+                '4〜5点はGoogleレビューへ、1〜3点はオーナーだけが見る内部意見へ。公開評価は守り、不満は店内で処理します。',
+                '4～5 分導向 Google 評論，1～3 分只留給老闆看。守住公開評分，不滿在店內處理。') + '</span></li>' +
+            '<li><b>' + L5('생일·안부 재방문', 'Birthday and hello visits', 'Sinh nhật, hỏi thăm', '誕生日・ご挨拶の再訪', '生日、問候回訪') + '</b>' +
+              '<span>' + L5('생일과 30·60·90일 미방문 손님에게 모국어 초안을 자동으로 준비합니다. 발송은 사장님이 확인하고 직접 합니다.',
+                'Birthday and 30/60/90-day lapsed guests get a draft in their own language. You check it and send it yourself.',
+                'Khách sinh nhật hoặc vắng 30/60/90 ngày được soạn sẵn lời nhắn bằng tiếng mẹ đẻ. Bạn kiểm tra và tự gửi.',
+                '誕生日と30・60・90日未来店のお客様へ母語の下書きを自動で用意します。送信はオーナーが確認して行います。',
+                '生日與 30／60／90 天未到店的客人，自動備好母語草稿。發送由老闆確認後自行進行。') + '</span></li>' +
+          '</ol>' +
+        '</div>';
+    }
+    return '<article class="ow-card ow-ma" id="owMarketAnalysis">' +
+      '<h3>' + PL_ICON.chart + L5('시장분석', 'Market analysis', 'Phân tích thị trường', '市場分析', '市場分析') + '</h3>' +
+      '<p class="ow-sub">' + L5('시·군·구 실측 상가 데이터와 자동 CRM 장부를 한 장에 모았습니다. 확인되지 않은 값은 숫자로 만들지 않습니다.',
+        'Measured shop data for the district plus your live CRM ledger, on one card. Nothing unconfirmed becomes a number.',
+        'Dữ liệu quán thực đo của quận và sổ CRM thực tế trên một thẻ. Giá trị chưa xác nhận không thành số.',
+        '市区郡の実測商街データと自動CRM台帳を1枚にまとめました。確認できない値は数値にしません。',
+        '市郡區實測商街資料與自動 CRM 帳本集中在這張卡。未確認的值不會變成數字。') + '</p>' +
+      core +
+      '<div class="pl-actions">' +
+        '<button type="button" class="pl-btn" data-ow="edit">' + L5('매장 정보 편집', 'Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料') + '</button>' +
+        '<button type="button" class="pl-btn" data-ow="area">' + L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực lân cận', '周辺商圏の比較', '周邊商圈比較') + '</button>' +
+      '</div>' +
+      (plStore !== 'seoul'
+        ? '<p class="ow-note">' + L5('상권 수치는 서울식당(전북 익산) 기준 실측값입니다.', 'The market figures are measured for Seoul Sikdang in Iksan.', 'Số liệu khu vực đo cho Nhà hàng Seoul (Iksan).', '商圏数値はソウル食堂（益山）の実測値です。', '商圈數據為首爾食堂（益山）的實測值。') + '</p>'
+        : '') +
+      '<p class="ow-note">' + L5('수치는 익산시 상가(상권)정보(2026-09-30) 원본을 지금 다시 센 값이고, CRM 값은 이 매장 장부에 쌓인 기록만 씁니다. 유동인구·매출 추정치는 만들지 않습니다.',
+        'Figures recount the Iksan shop dataset (30 Sep 2026) right now; CRM values come only from this store’s ledger. No foot-traffic or sales estimates are invented.',
+        'Số liệu đếm lại từ dữ liệu quán Iksan (30/09/2026); giá trị CRM chỉ lấy từ sổ của quán này. Không tạo số ước tính lưu lượng hay doanh thu.',
+        '数値は益山市の商街情報（2026-09-30）原本を今すぐ数え直した値で、CRM値はこの店舗の台帳記録のみです。人流・売上の推計は作りません。',
+        '數值為益山市商街資料（2026-09-30）原樣即時重算，CRM 值只取本店帳本紀錄。不編造人流或營收推估。') + '</p>' +
+      '</article>';
+  }
+
   function renderOwnerHome() {
     const host = document.querySelector('#ownerHome');
     if (!host) return;
@@ -6410,6 +6598,10 @@
     const st = plState();
     const ik = (window.KAMF_IKSAN && window.KAMF_IKSAN.ready())
       ? window.KAMF_IKSAN.ownerStats(PLACE_DATA.seoul.lat, PLACE_DATA.seoul.lng, '한식')
+      : null;
+    /* 시장분석 카드는 항상 익산시(52140) 원본으로 센다 — 지도에서 다른 지역을 보고 있어도 수치가 섞이지 않게. */
+    const ma = (window.KAMF_IKSAN && window.KAMF_IKSAN.ready())
+      ? window.KAMF_IKSAN.ownerStats(PLACE_DATA.seoul.lat, PLACE_DATA.seoul.lng, '한식', PLACE_DATA.seoul.region)
       : null;
     if (!ik && window.KAMF_IKSAN && !window.__ikOwnerLoading) {
       window.__ikOwnerLoading = true;
@@ -6441,6 +6633,7 @@
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="ai">' + L5('매장 운영 · AI 워크스페이스', 'Store operations · AI workspace', 'Vận hành · AI', '店舗運営 · AIワークスペース', '店家營運 · AI 工作區') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('매장 정보 편집', 'Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料') + '</button>' +
           '<button type="button" class="btn btn-primary btn-sm" data-ow="crm">' + L5('자동 CRM — 손님 장부·안부·생일 쿠폰', 'Automatic CRM — guests, hello messages, birthday coupons', 'CRM tự động — sổ khách, hỏi thăm, mã sinh nhật', '自動CRM — お客様台帳・ご挨拶・誕生日クーポン', '自動 CRM — 客人帳本、問候、生日優惠券') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-owma>' + L5('시장분석 — 규모·유입·처방', 'Market analysis', 'Phân tích thị trường', '市場分析', '市場分析') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="area">' + L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực lân cận', '周辺商圏の比較', '周邊商圈比較') + '</button>' +
         '</div>' +
       '</div>' +
@@ -6480,6 +6673,8 @@
           '</div>' +
           '<p class="ow-note ow-sbiz">' + L5('옆집 한 곳의 실제 매출은 공개되지 않습니다. 행정동·업종의 월평균 추정 매출과 유동인구는 소상공인365(소상공인시장진흥공단)에서 직접 확인하실 수 있습니다. 공공기관 사이트 특성상 해외 접속이나 점검 중에는 열리지 않을 수 있습니다.', 'A single shop’s actual sales are not public. Monthly average estimated sales by district and category, and foot traffic, can be checked directly on SBIZ 365 (Korea SMEs and Startups Agency). As a public-agency site, it may not open from abroad or during maintenance.', 'Doanh thu thật của một quán không công khai. Doanh thu ước tính trung bình tháng theo phường và ngành, cùng lưu lượng khách, xem trực tiếp trên SBIZ 365. Là trang của cơ quan công, có thể không mở được từ nước ngoài hoặc khi bảo trì.', '隣の店一軒の実売上は公開されていません。行政洞・業種の月平均推計売上と人流はSBIZ365（小商工人市場振興公団）で直接確認できます。公共機関のサイトのため、海外からの接続やメンテナンス中は開けないことがあります。', '隔壁單店的實際銷售額不對外公開。行政區與業別的月平均推估銷售額、人流，可直接在 SBIZ 365（小商工人市場振興公團）確認。公共機構網站，海外連線或維護期間可能無法開啟。') + '</p>' +
         '</article>' +
+
+        owMarketAnalysisHTML(ma) +
 
         '<article class="ow-card" id="owPromo">' +
           '<h3>' + PL_ICON.cam + L5('인스타그램 · 홍보물 제작', 'Instagram and promo material', 'Instagram và ấn phẩm quảng bá', 'Instagram・販促物づくり', 'Instagram · 宣傳物製作') + '</h3>' +
@@ -6594,6 +6789,7 @@
         '</article>' +
 
       '</div>';
+    if (maCrm.state === 'idle') maCrmGo();
   }
 
   function renderOwnerEdit() {
@@ -7307,6 +7503,7 @@
     if (!nav) return;
     const rows = [
       ['📊', L5('내 주변 상권 · 옆집 10곳 분석', 'My market and the ten shops next door', 'Khu vực quanh quán · 10 quán bên cạnh', '周辺商圏・隣の店10店分析', '周邊商圈 · 隔壁 10 家分析'), L5('반경 500m~1km 같은 업종·옆집 비교', 'Same category and neighbours within 500 m–1 km', 'Cùng ngành, quán bên cạnh trong 500 m–1 km', '半径500m〜1kmの同業種・隣店比較', '半徑 500 公尺至 1 公里同業別、隔壁比較'), 'owMarket'],
+      ['📈', L5('시장분석 — 규모·유입·처방', 'Market analysis — size, flow, plan', 'Phân tích thị trường — quy mô, nguồn khách, hành động', '市場分析 — 規模・流入・処方', '市場分析 — 規模、來源、處方'), L5('동종 비중 · AI 연동률 · CRM 유입', 'Same-category share, AI links, CRM flow', 'Tỷ trọng cùng ngành, liên kết AI, nguồn khách CRM', '同業種比率・AI連携率・CRM流入', '同業比例 · AI 連結率 · CRM 來源'), 'owMarketAnalysis'],
       ['⭐', L5('구글 · 네이버 · 카카오 평점/리뷰', 'Google, Naver and Kakao ratings', 'Điểm · đánh giá Google, Naver, Kakao', 'Google・Naver・Kakaoの評価・口コミ', 'Google、Naver、Kakao 評分、評論'), L5('세 곳 통합 · AI 요약', 'All three in one · AI summary', 'Ba nơi một chỗ · AI tóm tắt', '3か所統合・AI要約', '三處整合 · AI 摘要'), 'owReviews'],
       ['🎨', L5('인스타그램 · 홍보물 제작', 'Instagram and promo material', 'Instagram và ấn phẩm quảng bá', 'Instagram・販促物づくり', 'Instagram · 宣傳物製作'), L5('AI 포스터 · SNS 홍보문구', 'AI poster and SNS copy', 'Poster AI · nội dung SNS', 'AIポスター・SNS文案', 'AI 海報 · SNS 文案'), 'owPromo'],
       ['💰', L5('세금(부가세) · 매출 정리', 'Tax (VAT) and sales', 'Thuế (VAT) và doanh thu', '税金（消費税）・売上の整理', '稅務（營業稅） · 營收整理'), L5('월 예상 매출 · 부가세 · 공과금', 'Monthly sales, VAT and utility bills', 'Doanh thu tháng, VAT, hoá đơn', '月見込み売上・消費税・公共料金', '月預估營收、營業稅、公用事業費'), 'owTax'],
@@ -8011,6 +8208,27 @@
         /* 고른 매장이 바뀌면 홍보물 미리보기·대화도 그 매장 기준으로 다시 그린다 (2026-12-14) */
         resetDemo();
         if (activeView === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.setStore(plStore);
+        return;
+      }
+      const maBtn = t.closest('[data-owma]');
+      if (maBtn) {
+        e.preventDefault();
+        closeDrawer();
+        if (activeView !== 'owner') switchView('owner');
+        setTimeout(function () {
+          const el = document.getElementById('owMarketAnalysis');
+          if (el) {
+            try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (err) { el.scrollIntoView(); }
+            el.classList.add('is-flash');
+            setTimeout(function () { el.classList.remove('is-flash'); }, 1600);
+          }
+        }, 90);
+        return;
+      }
+      if (t.closest('[data-owma-crm]')) {
+        e.preventDefault();
+        maCrm = { state: 'idle', data: null };
+        maCrmGo();
         return;
       }
       const owAnchorBtn = t.closest('[data-owanchor]');

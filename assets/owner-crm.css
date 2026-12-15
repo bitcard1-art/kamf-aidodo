@@ -137,3 +137,41 @@
   .kcrm-modal { padding: 8px; }
   .kcrm-modal-card { max-height: 92vh; padding: 16px 14px 18px; }
 }
+
+/* ============================================================
+   사장님 홈 「시장분석」 카드 (2026-12-15) — 한 장 전체 폭
+   · ① 시장 규모·경쟁 밀집도(실측) ② CRM 유입·재방문 ③ 3줄 처방
+   ============================================================ */
+.ow-card.ow-ma { grid-column: 1 / -1; border-color: var(--mint-2, #CFE7E1); background: linear-gradient(180deg, #F7FBF9, #fff); scroll-margin-top: 84px; }
+.ow-card.ow-ma.is-flash { outline: 3px solid rgba(18, 120, 108, .42); outline-offset: 3px; }
+.ow-ma-sec { margin-top: 13px; padding-top: 12px; border-top: 1px dashed var(--line, #DFE7E5); }
+.ow-ma-sec:first-of-type { margin-top: 11px; padding-top: 0; border-top: 0; }
+.ow-ma-k { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 9px; font-size: 12px; font-weight: 790; color: #0E5B52; letter-spacing: .01em; }
+.ow-ma-rows { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ow-ma-rows > div { margin: 0; padding: 10px 11px; border: 1px solid var(--mint-2, #CFE7E1); border-radius: 12px; background: #fff; min-width: 0; }
+.ow-ma-rows dt { margin: 0; display: flex; flex-wrap: wrap; gap: 4px; align-items: baseline; font-size: 11.5px; font-weight: 800; color: #6C7B78; }
+.ow-ma-rows dt small { font-size: 10.5px; font-weight: 700; color: #8A9794; }
+.ow-ma-rows dd { margin: 5px 0 0; display: flex; flex-direction: column; gap: 2px; }
+.ow-ma-rows dd b { font-size: 15px; font-weight: 830; color: #16211F; letter-spacing: -.02em; }
+.ow-ma-rows dd em { font-style: normal; font-size: 11.5px; color: #6C7B78; }
+.ow-ma-ai { margin: 9px 0 0; padding: 8px 11px; border: 1px solid var(--mint-2, #CFE7E1); border-radius: 10px; background: #fff; font-size: 12px; line-height: 1.6; color: #43524F; }
+.ow-ma-ai b { font-weight: 820; color: #0E5B52; }
+.ow-ma-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ow-ma-kpi { border: 1px solid var(--line, #DFE7E5); border-radius: 12px; padding: 10px 11px; background: #fff; min-width: 0; }
+.ow-ma-kpi-k { margin: 0; font-size: 11px; font-weight: 800; color: #6C7B78; }
+.ow-ma-kpi-v { margin: 4px 0 0; font-size: 19px; font-weight: 850; line-height: 1.15; color: #16211F; word-break: keep-all; }
+.ow-ma-kpi-s { margin: 2px 0 0; font-size: 11px; color: #6C7B78; }
+.ow-ma-note { margin: 8px 0 0; font-size: 12.2px; line-height: 1.6; color: #43524F; }
+.ow-ma-fix { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.ow-ma-fix li { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border: 1px solid var(--mint-2, #CFE7E1); border-radius: 11px; background: #fff; }
+.ow-ma-fix li b { font-size: 12.5px; font-weight: 820; color: #0E5B52; }
+.ow-ma-fix li span { font-size: 12px; line-height: 1.6; color: #43524F; }
+
+@media (max-width: 900px) {
+  .ow-ma-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ow-ma-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ow-ma-rows { grid-template-columns: minmax(0, 1fr); }
+  .ow-ma-rows dd b { font-size: 14.5px; }
+}

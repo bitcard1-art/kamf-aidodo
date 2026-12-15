@@ -2558,6 +2558,8 @@
       r500: 0, r1000: 0, same500: 0, same1000: 0, sameCat: 0, dong: '신동', dongCats: {}, dongTotal: 0,
       region: regionKey || DEFAULT_CODE, catM: catM, total: items.length,
       aiAll500: 0, aiSame500: 0, aiAll1000: 0, aiSame1000: 0,
+      /* 시장분석 카드용 — 시·군·구 전체 동종 업종과 그중 AI 연동 수(비율 계산은 화면에서) */
+      aiTotal: 0, aiSameCat: 0, dongSame: 0, dongAiSame: 0,
       own: null, nearest: [], neiDongs: {}
     };
     var near500same = [];
@@ -2576,6 +2578,7 @@
         if (it.ai) { out.aiAll1000++; if (same) out.aiSame1000++; }
       }
       if (it.ai && d <= 60 && !out.own) out.own = { name: it.name, addr: it.addr, catM: it.catM, catS: it.catS, dong: it.dong, id: it.id };
+      if (it.ai) { out.aiTotal++; if (same) out.aiSameCat++; }
       if (same) out.sameCat++;
     });
     /* 옆집: 반경 500m 안 같은 업종(중분류)을 거리순으로 10곳 */
@@ -2597,6 +2600,7 @@
       if (it.dong !== out.dong) return;
       out.dongTotal++;
       out.dongCats[it.catL] = (out.dongCats[it.catL] || 0) + 1;
+      if (it.catM === catM) { out.dongSame++; if (it.ai) out.dongAiSame++; }
     });
     out.nearest.forEach(function (n) { out.neiDongs[n.dong] = (out.neiDongs[n.dong] || 0) + 1; });
     out.radius400 = near.length;
