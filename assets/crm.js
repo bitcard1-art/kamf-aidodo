@@ -1014,6 +1014,7 @@
         if (r.status !== 200 || !r.data.ok) { showError(false, t('couponNotFound')); return; }
         state.coupon = r.data.coupon;
         state.couponStore = r.data.store;
+        if (r.data.store) { state.store = r.data.store; paintStoreLine(); }
         paintCoupon();
         showSection('kcCoupon');
       })

@@ -80,13 +80,13 @@ a:hover{text-decoration:underline}
 .kc-bm-stage{position:relative;display:flex;justify-content:center;align-items:center;background:linear-gradient(180deg,#FAFCFC,#F2F7F6);border-radius:12px;padding:8px 0 4px}
 #kcFigure{width:100%;max-width:240px;height:auto;display:block;touch-action:manipulation}
 .kc-part{cursor:pointer;transition:fill .12s,stroke .12s}
-.kc-part:hover{fill:rgba(18,120,108,.22)}
+.kc-part:hover{fill:rgba(18,120,108,.26)}
 .kc-part:focus{outline:none}
 .kc-part:focus-visible{stroke:#0B4A43;stroke-width:3}
 .kc-part.sel{fill:#12786C;stroke:#0B4A43;stroke-width:1.6}
 .kc-part.sel + .kc-part{stroke:#0B4A43}
 .kc-bm-hint{margin:6px 0 2px;font-size:11.5px;color:var(--ink-3);text-align:center}
-.kc-bm-badge{font-size:9px;font-weight:800;fill:#fff;pointer-events:none}
+.kc-bm-badge{font-size:10.5px;font-weight:800;fill:#fff;pointer-events:none;paint-order:stroke;stroke:rgba(11,74,67,.55);stroke-width:.8px}
 
 .kc-picked{margin:0 0 16px}
 .kc-picked-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
