@@ -497,7 +497,7 @@
             : '<span class="kcrm-tag gold">' + L5('사용 가능', 'valid', 'còn hiệu lực', '利用可', '可使用') + '</span>';
           return '<tr><td><b class="kcrm-code">' + esc(c.code) + '</b></td>' +
             '<td>' + esc(c.customer_name || '—') + '</td>' +
-            '<td class="kcrm-nowrap">' + esc(c.discount_text) + '</td>' +
+            '<td class="kcrm-nowrap">' + esc(c.discount_text || '') + '</td>' +
             '<td class="kcrm-nowrap">' + fmtDay(c.valid_until) + '</td>' +
             '<td>' + st + '</td>' +
             '<td class="kcrm-nowrap">' + (c.status === 'issued'

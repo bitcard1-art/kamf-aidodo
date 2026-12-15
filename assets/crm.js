@@ -970,12 +970,25 @@
   }
 
   /* ---------------- 쿠폰 ---------------- */
+  /* 쿠폰 할인 표기 — 서버는 값만 주고, 라벨은 손님 언어로 붙인다. */
+  function discountLabel(c) {
+    if (!c) return '';
+    var v = Number(c.value) || 0;
+    var num = (Math.round(v * 100) / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    var money = { KRW: '원', VND: '₫', JPY: '円', USD: '$', CNY: '元', TWD: 'NT$' }[String(c.currency || '').toUpperCase()] || (' ' + (c.currency || ''));
+    if (c.kind === 'percent') {
+      return { ko: num + '% 할인', en: num + '% off', vi: 'Giảm ' + num + '%', ja: num + '% 割引', zh: num + '% 折扣' }[state.lang] || (num + '%');
+    }
+    var amount = String(c.currency || '').toUpperCase() === 'USD' ? '$' + num : num + money;
+    return { ko: amount + ' 할인', en: amount + ' off', vi: 'Giảm ' + amount, ja: amount + ' 割引', zh: amount + ' 折扣' }[state.lang] || amount;
+  }
+
   function paintCoupon() {
     var c = state.coupon;
     if (!c) return;
     document.getElementById('kcCouponStore').textContent = (state.couponStore && state.couponStore.name) || '';
     document.getElementById('kcCouponCode').textContent = c.code;
-    document.getElementById('kcCouponValue').textContent = c.discount_text || '';
+    document.getElementById('kcCouponValue').textContent = discountLabel(c);
     document.getElementById('kcCouponUntil').textContent = t('couponUntil') + ' · ' + c.valid_until;
     document.getElementById('kcCouponTerms').textContent = c.terms || '';
     var st = document.getElementById('kcCouponStatus');
