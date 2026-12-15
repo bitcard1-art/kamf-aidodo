@@ -5,13 +5,14 @@
 
 /* ---------- 고객용 헤더 ---------- */
 .pl-hdr{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line-2);}
-.pl-hdr-in{max-width:1080px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:12px;}
-.pl-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;}
+.pl-hdr-in{max-width:1080px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:12px;flex-wrap:nowrap;min-width:0;}
+/* 브랜드는 남는 폭만큼만 차지하고, 넘치면 말줄임 — 절대 한 글자씩 세로로 쌓이지 않는다. (2026-12-15) */
+.pl-brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0;flex:0 1 auto;overflow:hidden;}
 .pl-logo{width:34px;height:34px;border-radius:11px;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:15px;font-weight:800;flex:none;}
-.pl-brand-t{display:flex;flex-direction:column;min-width:0;line-height:1.16;}
-.pl-brand-t b{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.pl-brand-t em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--muted-2);}
-.pl-hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none;}
+.pl-brand-t{display:flex;flex-direction:column;min-width:0;line-height:1.16;overflow:hidden;}
+.pl-brand-t b{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%;}
+.pl-brand-t em{font-style:normal;font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--muted-2);display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pl-hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0;}
 .pl-login{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.8px;font-weight:720;color:var(--ink);cursor:pointer;white-space:nowrap;transition:.15s;}
 .pl-login svg{width:15px;height:15px;color:var(--muted);flex:none;}
 .pl-login:hover{border-color:var(--mint-2);background:var(--mint);}
@@ -1712,3 +1713,75 @@ body{padding-bottom:env(safe-area-inset-bottom,0px);}
 .sec-more-in .sec-flow{margin-top:0;}
 .ow-more{margin-top:10px;background:#fff;}
 .ow-more .ow-why-d{margin-top:0;}
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-15 · 헤더 한 줄 고정 — 어떤 폭·언어에서도 세로로 찌그러지지 않게
+   신고: 모바일 kamf.aidodo.kr?lang=vi 에서 VI·SSO 배지·'Đăng nhập chủ quán'·
+   ☰ 가 한 줄을 다 차지해 브랜드 타이틀이 12px 폭으로 찌그러져 세로로 쌓임.
+   ══════════════════════════════════════════════════════════════ */
+
+/* 1) 폭 700px 이하 — 서브타이틀(danh bạ cửa hàng 등)은 숨기고 버튼 라벨은 짧은 형태로.
+      로고(K) + KAMF 는 항상 온전히 보이고, 남는 폭이 없으면 말줄임으로 끝난다. */
+@media (max-width:700px){
+  .pl-hdr-in{flex-wrap:nowrap;min-width:0;}
+  .pl-brand{flex:0 1 auto;min-width:0;overflow:hidden;}
+  .pl-brand-t{overflow:hidden;}
+  .pl-brand-t em{display:none;}
+  .pl-login span[data-pl="login"]{display:none;}
+  .pl-login-s{display:inline;}
+}
+
+/* 2) 폭 560px 이하 — 터치 44px 유지하면서 폭을 줄인다.
+      · 언어: 🌐 없이 코드(VI ▾)만
+      · 로그인·SSO 배지 등 오른쪽 묶음은 절대 줄이지 않고, 브랜드가 남는 폭만 쓴다. */
+@media (max-width:560px){
+  .pl-hdr-in{padding:0 12px;gap:6px;height:auto;min-height:60px;}
+  .pl-hdr-r{gap:5px;}
+  .pl-brand{gap:8px;}
+  .pl-brand-t b{font-size:17px;}
+  .langsel{height:44px;min-width:44px;padding:0 6px;gap:2px;border-radius:11px;}
+  .pl-langsel{height:42px;font-size:12.5px;min-width:26px;letter-spacing:0;}
+  .langsel-globe{display:none;}
+  .langsel-caret{font-size:9px;margin-left:0;}
+  .pl-login{height:44px;padding:0 10px;border-radius:11px;}
+  .pl-login svg{width:17px;height:17px;}
+  .pl-menu{width:44px;height:44px;border-radius:12px;}
+  .pl-menu svg{width:20px;height:20px;}
+  #aidodoAccount{flex:0 0 auto;max-width:96px;overflow:hidden;}
+}
+
+/* 3) 폭 430px 이하 — 폰 폭. 기본은 로그인 아이콘만(넘치면 브랜드가 잘리므로),
+      실제로 공간이 남으면 JS 가 .is-roomy 를 붙여 문구를 다시 보여 준다. 문구는 화면에서만 감추고 접근성 이름은 남긴다. */
+@media (max-width:430px){
+  .pl-login{padding:0 11px;gap:0;}
+  .pl-login svg{width:18px;height:18px;}
+  .pl-login span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+}
+.pl-hdr.is-roomy .pl-login{padding:0 12px;gap:6px;}
+.pl-hdr.is-roomy .pl-login span{position:static;width:auto;height:auto;margin:0;padding:0;overflow:visible;clip:auto;white-space:nowrap;border:0;}
+.pl-hdr.is-tight .pl-login{padding:0 10px;gap:0;}
+.pl-hdr.is-tight .pl-login svg{width:18px;height:18px;}
+.pl-hdr.is-tight .pl-login span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+/* 4) 폭 360px 이하 — 아주 좁은 화면에서도 한 줄 유지 */
+@media (max-width:360px){
+  .pl-hdr-in{padding:0 10px;gap:5px;}
+  .pl-hdr-r{gap:4px;}
+  .pl-brand-t b{font-size:16px;}
+  .langsel{min-width:40px;padding:0 5px;}
+  .pl-menu{width:42px;height:42px;}
+}
+
+/* 5) 폭 340px 이하 — 폴더블 커버·구형 폰. 배지·버튼은 그대로 두고 브랜드만 조금 줄인다. */
+@media (max-width:340px){
+  .pl-hdr-in{padding:0 8px;gap:4px;}
+  .pl-hdr-r{gap:3px;}
+  .pl-brand{gap:6px;}
+  .pl-logo{width:30px;height:30px;font-size:14px;border-radius:9px;}
+  .pl-brand-t b{font-size:15px;}
+  .langsel{min-width:36px;padding:0 4px;}
+  .pl-langsel{font-size:12px;min-width:22px;}
+  .pl-login{padding:0 9px;}
+  .pl-menu{width:40px;height:40px;}
+  #aidodoAccount{max-width:64px;}
+}

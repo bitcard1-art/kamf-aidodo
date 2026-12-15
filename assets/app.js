@@ -5677,6 +5677,28 @@
     }[k] || k;
   }
 
+  /* 헤더는 언제나 한 줄 — 폭이 모자라면 브랜드 타이틀이 잘리는 대신 로그인 버튼 문구를 아이콘만으로 줄인다.
+     언어(베트남어 'Đăng nhập chủ quán' 같은 긴 라벨)·SSO 배지 폭·화면 폭이 달라져도 세로로 찌그러지지 않게. (2026-12-15) */
+  function fitPlaceHeader() {
+    const hdr = document.querySelector('.pl-hdr');
+    if (!hdr) return;
+    const brand = hdr.querySelector('.pl-brand');
+    const name = hdr.querySelector('.pl-brand-t b');
+    const logo = hdr.querySelector('.pl-logo');
+    if (!brand || !name) return;
+    /* 문구를 보인 상태를 기준으로 잰다 — 들어가면 .is-roomy, 넘치면 .is-tight */
+    hdr.classList.remove('is-tight');
+    hdr.classList.add('is-roomy');
+    if (window.innerWidth > 900) return;
+    const logoW = logo ? logo.getBoundingClientRect().width : 0;
+    const squeezed = (name.scrollWidth - name.clientWidth > 1) ||
+                     (brand.getBoundingClientRect().width < logoW + 34);
+    if (squeezed) {
+      hdr.classList.remove('is-roomy');
+      hdr.classList.add('is-tight');
+    }
+  }
+
   function renderGuestChrome() {
     const store = plView === 'store' ? plData() : null;
     document.querySelectorAll('[data-pl="name"]').forEach(function (el) { el.textContent = store ? T(store.name) : 'KAMF'; });
@@ -5693,6 +5715,7 @@
         ? (T(store.name) + ' — ' + T(store.kind) + ' · ' + T(store.area) + ' | KAMF Place')
         : meta.title;
     } catch (e) {}
+    fitPlaceHeader();
   }
 
   function renderGuest() {
@@ -8493,6 +8516,20 @@
     if (sel) sel.addEventListener('change', function () { applyLang(sel.value); });
     const owSel = document.querySelector('#owLangSel');
     if (owSel) owSel.addEventListener('change', function () { applyLang(owSel.value); });
+
+    /* 헤더 한 줄 재계산 — 창 크기·회전·폰트 로딩·SSO 배지(비동기로 그려짐) 변화 때마다 */
+    let hdrFitTimer = 0;
+    function scheduleFitHeader() { clearTimeout(hdrFitTimer); hdrFitTimer = setTimeout(fitPlaceHeader, 60); }
+    window.addEventListener('resize', scheduleFitHeader);
+    window.addEventListener('orientationchange', scheduleFitHeader);
+    if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+      document.fonts.ready.then(function () { fitPlaceHeader(); }).catch(function () {});
+    }
+    const accBox = document.querySelector('#aidodoAccount');
+    if (accBox && window.MutationObserver) {
+      try { new MutationObserver(scheduleFitHeader).observe(accBox, { childList: true, subtree: true }); } catch (e) {}
+    }
+    scheduleFitHeader();
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
