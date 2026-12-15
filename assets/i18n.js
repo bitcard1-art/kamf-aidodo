@@ -556,7 +556,7 @@
     phCompany: ['e.g. Seoul Restaurant', 'VD: Nhà hàng Seoul', '例：ソウル食堂', '例：首爾食堂'],
     errCompany: ['Please enter the store name.', 'Vui lòng nhập tên cửa hàng.', '店舗名をご入力ください。', '請填寫店家名稱。'],
     fName: ['Contact name', 'Người liên hệ', 'ご担当者名', '聯絡人姓名'],
-    phName: ['e.g. Youngdo Lee', 'VD: Nguyễn Văn A', '例：イ・ヨンド', '例：李英道'],
+    phName: ['e.g. Minsu Kim', 'VD: Nguyễn Văn A', '例：キム・ミンス', '例：金民秀'],
     fEmail: ['Email', 'Email', 'メールアドレス', '電子郵件'],
     phEmail: ['you@example.com', 'ban@example.com', 'you@example.com', 'you@example.com'],
     errEmail: ['Please check the email format.', 'Vui lòng kiểm tra định dạng email.', 'メールアドレスの形式をご確認ください。', '請確認電子郵件格式。'],
@@ -730,10 +730,16 @@
     drawerGuest: ['Public view · store directory', 'Màn hình công khai · danh bạ', '公開画面・店舗ディレクトリ', '公開畫面 · 店家目錄'],
     drawerAiRead: ['What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊']
   ,
+  headOfDesk: [
+    "<b>Desk head</b> · Eunyoung Bae, Head of KAMF Store &amp; Small-Business Division (22 yrs) · <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC card ↗</a> · <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>",
+    "<b>Phụ trách</b> · Trưởng bộ phận Eunyoung Bae (KAMF · cửa hàng &amp; hộ kinh doanh, 22 năm) · <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">Danh thiếp PANC ↗</a> · <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>",
+    "<b>担当</b> · Bae Eunyoung本部長（KAMF 店舗・小商工人本部、22年目）· <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC名刺 ↗</a> · <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>",
+    "<b>負責</b> · Bae Eunyoung 本部長（KAMF 門市・小微企業本部，22 年）· <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC 名片 ↗</a> · <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>"
+  ],
   bizName: ["KRSYS Inc. · CEO Youngdo Lee", "KRSYS Inc. · Tổng giám đốc Youngdo Lee", "KRSYS Inc.（韓国法人）· 代表取締役 イ・ヨンド", "KRSYS Inc. · 代表理事 이영도(Youngdo Lee)"],
   bizReg: ["Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호", "Mã số doanh nghiệp 214-87-82859 · Đăng ký bán hàng qua mạng 제2014-경기광명-0064호", "事業者登録番号 214-87-82859 · 通信販売業申告 第2014-京畿光明-0064号", "营业执照号 214-87-82859 · 通信销售业申报 第2014-京畿光明-0064号"],
   bizAddr: ["B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)", "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Hàn Quốc (Soha-dong, Gwangmyeong Technopark)", "京畿道光明市ハアン路60, B棟1008号（ソハ洞, 光明テクノパーク）", "京畿道光明市河安路60, B栋1008号（昭下洞, 光明科技园区）"],
-  bizContact: ["Tel +82-2-1544-7668 · ydlee@krsys.net", "ĐT +82-2-1544-7668 · ydlee@krsys.net", "代表電話 +82-2-1544-7668 · ydlee@krsys.net", "代表电话 +82-2-1544-7668 · ydlee@krsys.net"],
+  bizContact: ["Tel +82-2-1544-7668 · godori@aidodo.kr", "ĐT +82-2-1544-7668 · godori@aidodo.kr", "代表電話 +82-2-1544-7668 · godori@aidodo.kr", "代表电话 +82-2-1544-7668 · godori@aidodo.kr"],
   bizTerms: ["Terms of Service", "Điều khoản sử dụng", "利用規約", "使用条款"],
   bizPrivacy: ["Privacy Policy", "Chính sách quyền riêng tư", "プライバシーポリシー", "隐私政策"],
   bizInfo: ["Business information", "Thông tin doanh nghiệp", "事業者情報", "事业者信息"],

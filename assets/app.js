@@ -79,11 +79,11 @@
       (id) => `<b>已受理。</b>${id ? `受理編號 ${id}。` : ''}確認信會寄到您填寫的電子郵件。負責人確認店家資訊後會回覆您。`
     ],
     formNet: [
-      '접수 요청을 보냈습니다. 입력하신 이메일로 확인 메일이 오면 접수된 것입니다. 메일이 오지 않으면 ydlee@krsys.net 로 알려 주세요.',
-      'Your request has been sent. If a confirmation email reaches you, it is registered. If not, please tell us at ydlee@krsys.net.',
-      'Yêu cầu đã được gửi. Nếu bạn nhận được email xác nhận là đã tiếp nhận. Nếu không, xin báo ydlee@krsys.net.',
-      '受付リクエストを送信しました。ご入力のメールアドレスに確認メールが届けば受理されています。届かない場合は ydlee@krsys.net までお知らせください。',
-      '已送出受理請求。若您填寫的信箱收到確認信，即代表已受理。若未收到，請來信 ydlee@krsys.net。'
+      '접수 요청을 보냈습니다. 입력하신 이메일로 확인 메일이 오면 접수된 것입니다. 메일이 오지 않으면 godori@aidodo.kr 로 알려 주세요.',
+      'Your request has been sent. If a confirmation email reaches you, it is registered. If not, please tell us at godori@aidodo.kr.',
+      'Yêu cầu đã được gửi. Nếu bạn nhận được email xác nhận là đã tiếp nhận. Nếu không, xin báo godori@aidodo.kr.',
+      '受付リクエストを送信しました。ご入力のメールアドレスに確認メールが届けば受理されています。届かない場合は godori@aidodo.kr までお知らせください。',
+      '已送出受理請求。若您填寫的信箱收到確認信，即代表已受理。若未收到，請來信 godori@aidodo.kr。'
     ],
     formBad: [
       '입력하지 않았거나 형식이 맞지 않는 항목이 있습니다. 표시된 곳을 확인해 주세요.',
@@ -103,11 +103,11 @@
     sendBtn: ['신청 보내기', 'Send request', 'Gửi yêu cầu', '申し込みを送る', '送出申請'],
     openCard: ['사장님 직통 창구 열기 (PANC)', 'Open the owner-direct B2B line (PANC)', 'Mở kênh trực tiếp chủ quán (PANC)', 'オーナー直通窓口を開く（PANC）', '開啟老闆直通窗口（PANC）'],
     pancDemoNote: [
-      '연동 예시 — 대표님 PANC 명함으로 열립니다. 손님 예약은 KAMF가 처리하고, 이 자리는 여행사·에이전시·B2B 제휴 사전 협상용 사장님 직통 창구입니다.',
-      'Linked example — this opens the chairman’s real PANC card. Guest bookings stay with KAMF; this slot is the owner-direct line for advance negotiation with travel agencies and B2B partners.',
-      'Ví dụ liên kết — mở danh thiếp PANC thật của chủ tịch. Đặt chỗ của khách do KAMF xử lý; đây là kênh trực tiếp của chủ quán để đàm phán trước với đại lý du lịch và đối tác B2B.',
-      '連携の例 — 会長のPANC名刺が開きます。お客様の予約はKAMFが処理し、この場所は旅行代理店・エージェンシー・B2B提携の事前交渉用のオーナー直通窓口です。',
-      '連結範例 —— 會開啟董事長的 PANC 名片。客人預約由 KAMF 處理，這裡是老闆與旅行社、代理商、B2B 合作事前協商用的直通窗口。'
+      '연동 예시 — KAMF 담당 본부장(배은영)의 PANC 명함으로 열립니다. 손님 예약은 KAMF가 처리하고, 이 자리는 여행사·에이전시·B2B 제휴 사전 협상용 직통 창구입니다.',
+      'Linked example — this opens the real PANC card of the KAMF head of division (Eunyoung Bae). Guest bookings stay with KAMF; this slot is the direct line for advance negotiation with travel agencies and B2B partners.',
+      'Ví dụ liên kết — mở danh thiếp PANC thật của trưởng bộ phận KAMF (Eunyoung Bae). Đặt chỗ của khách do KAMF xử lý; đây là kênh trực tiếp để đàm phán trước với đại lý du lịch và đối tác B2B.',
+      '連携の例 — KAMF担当本部長（ペ・ウンヨン）のPANC名刺が開きます。お客様の予約はKAMFが処理し、この場所は旅行代理店・B2B提携の事前交渉用の直通窓口です。',
+      '連結範例 —— 會開啟 KAMF 負責本部長（裵恩英）的 PANC 名片。客人預約由 KAMF 處理，這裡是與旅行社、B2B 合作事前協商用的直通窗口。'
     ],
     pancBadge: ['PANC · 사장님 직통', 'PANC · owner direct', 'PANC · trực tiếp chủ quán', 'PANC · オーナー直通', 'PANC · 老闆直通'],
     pancScope: [
@@ -525,7 +525,7 @@
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const store = () => STORES[storeId];
-  const PANC_URL = 'https://panc.krsys.net/card/cmvv6c7eb009jnbb2hehlkf2u';
+  const PANC_URL = 'https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
   const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'area', 'dir', 'verified', 'about'];
@@ -1937,18 +1937,18 @@
         status.innerHTML = `<b>${L5('확인해 주세요', 'Please check', 'Vui lòng kiểm tra', 'ご確認ください', '請確認')}</b>${T(S.formBad)}`;
       } else {
         status.className = 'form-status err on';
-        status.innerHTML = `<b>${L5('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận', '受け付けられませんでした', '未能受理')}</b>${T(S.formNet)} <a href="mailto:ydlee@krsys.net?subject=KAMF%20store%20AI%20pilot">ydlee@krsys.net</a>`;
+        status.innerHTML = `<b>${L5('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận', '受け付けられませんでした', '未能受理')}</b>${T(S.formNet)} <a href="mailto:godori@aidodo.kr?subject=KAMF%20store%20AI%20pilot">godori@aidodo.kr</a>`;
       }
     } catch (err) {
       if (err && err.name === 'AbortError') {
         /* 시간 초과: 접수되었는지 알 수 없으므로 다시 보내지 않는다. */
         status.className = 'form-status err on';
-        status.innerHTML = `<b>${L5('확인이 필요합니다', 'Please check', 'Cần kiểm tra', '確認が必要です', '需要確認')}</b>${T(S.formNet)} <a href="mailto:ydlee@krsys.net?subject=KAMF%20store%20AI%20pilot">ydlee@krsys.net</a>`;
+        status.innerHTML = `<b>${L5('확인이 필요합니다', 'Please check', 'Cần kiểm tra', '確認が必要です', '需要確認')}</b>${T(S.formNet)} <a href="mailto:godori@aidodo.kr?subject=KAMF%20store%20AI%20pilot">godori@aidodo.kr</a>`;
       } else {
         /* CORS·네트워크로 응답을 읽을 수 없을 때: 실제 접수되는 form POST로 한 번 더 보낸다. */
         const sent = await postViaHiddenForm(payload);
         status.className = 'form-status ok on';
-        status.innerHTML = `<b>${L5('접수 요청 완료', 'Request sent', 'Đã gửi yêu cầu', '受付リクエスト完了', '已送出受理請求')}</b>${T(S.formNet)} <a href="mailto:ydlee@krsys.net?subject=KAMF%20store%20AI%20pilot">ydlee@krsys.net</a>`;
+        status.innerHTML = `<b>${L5('접수 요청 완료', 'Request sent', 'Đã gửi yêu cầu', '受付リクエスト完了', '已送出受理請求')}</b>${T(S.formNet)} <a href="mailto:godori@aidodo.kr?subject=KAMF%20store%20AI%20pilot">godori@aidodo.kr</a>`;
         if (sent) $('#rfqForm').reset();
       }
     } finally {
@@ -4224,7 +4224,7 @@
     const nm = dfEntSample.q || '';
     const subj = '[KAMF] ' + nm + ' 정식 연동 승인 요청';
     const body = '기업명: ' + nm + '\n요청: KAMF 정문 · AI 고객센터 정식 연동 승인\n연락처:\n';
-    const href = 'mailto:ydlee@krsys.net?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    const href = 'mailto:godori@aidodo.kr?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
     return '<div class="sec-approve-box">' +
       '<p class="sec-approve-t">' + L5('승인 요청서', 'Approval request', 'Yêu cầu phê duyệt', '承認依頼書', '核准申請書') + '</p>' +
       '<ul class="sec-approve-l">' +
@@ -4404,7 +4404,7 @@
     const d = dfPublicDept(dfPubDept);
     const subj = '[KAMF] 지자체 민원 AI 정식 연동 승인 요청';
     const body = '요청: KAMF 정문 · ' + d.name + ' 창구 정식 연동 승인\n담당 부서:\n연락처:\n';
-    const href = 'mailto:ydlee@krsys.net?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    const href = 'mailto:godori@aidodo.kr?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
     return '<div class="sec-approve-box">' +
       '<p class="sec-approve-t">' + L5('승인 요청서', 'Approval request', 'Yêu cầu phê duyệt', '承認依頼書', '核准申請書') + '</p>' +
       '<ul class="sec-approve-l">' +
@@ -6223,7 +6223,7 @@
         '<a class="btn btn-primary btn-block" href="' + KAMF_LOGIN_URL + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
         '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면(?mode=owner)이 열립니다. 한 번 로그인하면 aidodo.kr의 8개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens (?mode=owner). One sign-in covers all eight aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán (?mode=owner) sẽ mở. Một lần đăng nhập áp dụng cho cả 8 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面（?mode=owner）が開きます。1回のログインでaidodo.krの8サイトに適用されます。', '登入後會立即回到本頁並開啟老闆管理畫面（?mode=owner）。一次登入即套用於 aidodo.kr 的 8 個網站。') + '</p>' +
       '</div>' +
-      '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 ydlee@krsys.net · 02-1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at ydlee@krsys.net · +82-2-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ ydlee@krsys.net · +82-2-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は ydlee@krsys.net · +82-2-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 ydlee@krsys.net · +82-2-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
+      '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 godori@aidodo.kr · 02-1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at godori@aidodo.kr · +82-2-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ godori@aidodo.kr · +82-2-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
   }
 
   /* ---------------- 사장님 모드 ---------------- */
@@ -6803,7 +6803,7 @@
           '<p class="ow-sub">' + L5('예약 장부·정산·세금 연동은 AIDODO 통합 계정에서 이어집니다.', 'The booking ledger, settlement and tax connections run through the AIDODO account.', 'Sổ đặt bàn, quyết toán và thuế nối qua tài khoản AIDODO.', '予約台帳・精算・税の連携はAIDODO統合アカウントでつながります。', '訂位帳、結算與稅務整合都在 AIDODO 整合帳號。') + '</p>' +
           '<dl class="ow-rows"><div><dt>' + L5('계정', 'Account', 'Tài khoản', 'アカウント', '帳號') + '</dt><dd><a href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">cloud.aidodo.kr/account/</a></dd></div>' +
             '<div><dt>' + L5('상태', 'Status', 'Trạng thái', '状態', '狀態') + '</dt><dd>' + owTag(L5('체험 모드 · 로그인 전', 'demo mode · not signed in', 'chế độ thử · chưa đăng nhập', '体験モード · 未ログイン', '體驗模式 · 未登入'), 'wait') + '</dd></div>' +
-            '<div><dt>' + L5('문의', 'Contact', 'Liên hệ', 'お問い合わせ', '洽詢') + '</dt><dd><a href="mailto:ydlee@krsys.net">ydlee@krsys.net</a> · 02-1544-7668</dd></div>' +
+            '<div><dt>' + L5('문의', 'Contact', 'Liên hệ', 'お問い合わせ', '洽詢') + '</dt><dd><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · 02-1544-7668</dd></div>' +
           '</dl>' +
         '</article>' +
 
@@ -7925,7 +7925,7 @@
         '<button type="button" class="dw-link" data-qrreg><span>' + L5('QR·링크로 매장 등록', 'Register a store by QR or link', 'Đăng ký quán bằng QR hoặc liên kết', 'QR・リンクで店舗登録', '以 QR、連結登録店家') + '</span><span aria-hidden="true">→</span></button>' +
         '<button type="button" class="dw-link" data-dfmore><span>' + L5('지도 안내 · 매장 통계', 'About the map · store data', 'Về bản đồ · dữ liệu quán', '地図の説明・店舗統計', '地圖說明 · 店家統計') + '</span><span aria-hidden="true">→</span></button>' +
         '<button type="button" class="dw-link" data-aropen><span>' + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</span><span aria-hidden="true">→</span></button>' +
-        '<a class="dw-link" href="mailto:ydlee@krsys.net"><span>ydlee@krsys.net</span><span aria-hidden="true">↗</span></a>' +
+        '<a class="dw-link" href="mailto:godori@aidodo.kr"><span>godori@aidodo.kr</span><span aria-hidden="true">↗</span></a>' +
         '<a class="dw-link" href="llms.txt"><span>llms.txt</span></a>' +
         '<p class="dw-copy">© 2026 KRSYS Inc.</p>';
       const more = document.querySelector('[data-dfmore]');
@@ -8328,7 +8328,7 @@
       if (openCsChat(q)) {
         closeModal('helpModal');
       } else {
-        toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 ydlee@krsys.net 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or ydlee@krsys.net.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc ydlee@krsys.net.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または ydlee@krsys.net へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 ydlee@krsys.net。'));
+        toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 godori@aidodo.kr 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or godori@aidodo.kr.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc godori@aidodo.kr.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または godori@aidodo.kr へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 godori@aidodo.kr。'));
       }
     });
     /* 업종 선택기(#ikCat)를 바꾸면 빠른 조건 칩과 같은 상태로 맞춘다 — 다음 검색에도 유지된다.
@@ -8811,7 +8811,7 @@
         e.preventDefault();
         const inp = document.querySelector('#helpInput');
         const q = inp && inp.value ? inp.value.trim() : '';
-        if (!openCsChat(q)) toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 ydlee@krsys.net 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or ydlee@krsys.net.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc ydlee@krsys.net.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または ydlee@krsys.net へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 ydlee@krsys.net。'));
+        if (!openCsChat(q)) toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 godori@aidodo.kr 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or godori@aidodo.kr.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc godori@aidodo.kr.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または godori@aidodo.kr へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 godori@aidodo.kr。'));
         return;
       }
       const helpForm = t.closest('[data-help-form]');
@@ -8849,7 +8849,7 @@
       }
       if (t.closest('[data-pickle-cs]')) {
         e.preventDefault();
-        if (!openCsChat('')) toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 ydlee@krsys.net 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or ydlee@krsys.net.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc ydlee@krsys.net.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または ydlee@krsys.net へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 ydlee@krsys.net。'));
+        if (!openCsChat('')) toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 godori@aidodo.kr 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or godori@aidodo.kr.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc godori@aidodo.kr.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または godori@aidodo.kr へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 godori@aidodo.kr。'));
         return;
       }
       if (t.closest('[data-sclose]')) { closeModal('shareModal'); return; }

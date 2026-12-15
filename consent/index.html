@@ -141,7 +141,7 @@ footer a{color:inherit}
   <div class="wrap">
     <div class="selftest hide" id="selftestBar" role="status"></div>
     <noscript><div class="card"><h2>JavaScript가 필요합니다 · JavaScript required · Cần JavaScript · JavaScriptが必要です · 需要 JavaScript</h2>
-      <p class="tiny" style="font-size:13.5px">동의 링크를 열려면 브라우저에서 JavaScript를 켜 주세요. 켤 수 없으시면 ydlee@krsys.net 으로 매장명과 함께 회신해 주세요.<br>Please enable JavaScript, or reply to ydlee@krsys.net with your store name.<br>Vui lòng bật JavaScript, hoặc trả lời ydlee@krsys.net kèm tên quán.<br>JavaScriptを有効にするか、店名を添えて ydlee@krsys.net までご連絡ください。<br>請開啟 JavaScript，或來信 ydlee@krsys.net 並附上店名。</p>
+      <p class="tiny" style="font-size:13.5px">동의 링크를 열려면 브라우저에서 JavaScript를 켜 주세요. 켤 수 없으시면 godori@aidodo.kr 으로 매장명과 함께 회신해 주세요.<br>Please enable JavaScript, or reply to godori@aidodo.kr with your store name.<br>Vui lòng bật JavaScript, hoặc trả lời godori@aidodo.kr kèm tên quán.<br>JavaScriptを有効にするか、店名を添えて godori@aidodo.kr までご連絡ください。<br>請開啟 JavaScript，或來信 godori@aidodo.kr 並附上店名。</p>
     </div></noscript>
 
     <!-- 상태: 동의 화면 -->
@@ -512,7 +512,7 @@ footer a{color:inherit}
   var apiBase=(window.AIDODO_API_BASE||"https://api.aidodo.kr").replace(/\/+$/,"");
   /* 접수는 전용 원장(/v1/kamf/consents)에만 기록한다 — 운영자 메일은 보내지 않는다.
      CONTACT_MAIL 은 철회·문의·메일 대체 경로에만 쓴다. */
-  var CONTACT_MAIL="ydlee@krsys.net";
+  var CONTACT_MAIL="godori@aidodo.kr";
 
   function t(k){return (I18N[lang]||I18N.en)[k];}
   function cityName(i){
@@ -767,7 +767,7 @@ footer a{color:inherit}
     var f=FOOT[lang]||FOOT.en;
     document.getElementById("foot").innerHTML=
       '<p>'+f.who+'</p><p>'+f.reg+'</p><p>'+f.addr+'</p>'+
-      '<p><a href="https://kamf.aidodo.kr/">kamf.aidodo.kr</a> · <a href="https://aidodo.kr/">aidodo.kr</a> · <a href="https://www.krsys.net/">krsys.net</a> · ydlee@krsys.net · 02-1544-7668</p>'+
+      '<p><a href="https://kamf.aidodo.kr/">kamf.aidodo.kr</a> · <a href="https://aidodo.kr/">aidodo.kr</a> · <a href="https://www.krsys.net/">krsys.net</a> · godori@aidodo.kr · 02-1544-7668</p>'+
       '<p><a href="https://kamf.aidodo.kr/privacy.html">'+f.prv+'</a> · <a href="https://kamf.aidodo.kr/terms.html">'+f.trm+'</a></p>';
   }
 
