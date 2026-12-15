@@ -1808,6 +1808,8 @@ body:has(#pickleModal.open) #aidodoCsBtn{display:none!important;}
 .pl-pickle:focus-visible{outline:2px solid var(--teal-3);outline-offset:2px;}
 .pl-pickle-e{font-size:14px;line-height:1;flex:none;}
 .hdr-right .pl-pickle{height:34px;}
+/* 안내문 복사 — 피클 버튼 옆 한 칸. 좁은 화면에서는 아이콘만 남긴다. */
+.pl-handoff{background:#fff;border-color:var(--mint-2);color:var(--teal-ink);}
 @media (max-width:640px){
   .pl-pickle{width:38px;height:38px;padding:0;}
   .pl-pickle-l{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}

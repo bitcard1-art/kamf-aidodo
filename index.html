@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 95개 도시 43만 | kamf.aidodo.kr</title>
-<meta name="description" content="한국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등), 모두 318만 곳을 지도에 탑재했습니다. 실증 매장 1호(익산 신동 서울식당)도 이 안에 함께 있습니다. 「내 주변」을 누르거나 “오사카 맛집”처럼 도시 이름을 검색하면 지도가 그곳으로 바로 전환합니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 광고 없이, 손님의 AI 비서(피클·ChatGPT 등)가 가게 AI와 직접 메뉴·영업시간·예약을 확인하는 매장 디렉터리입니다. 기업·해외 바이어 DB는 b2b.aidodo.kr. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.">
+<meta name="description" content="한국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등), 모두 318만 곳을 지도에 탑재했습니다. 「내 위치」를 누르거나 “오사카 맛집”처럼 도시 이름을 검색하면 지도가 그곳으로 바로 전환합니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 광고 없이, 손님의 AI 비서(피클·ChatGPT 등)가 가게 AI와 직접 메뉴·영업시간·예약을 확인하는 매장 디렉터리입니다. 기업·해외 바이어 DB는 b2b.aidodo.kr. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.">
 <meta name="author" content="주식회사 케이알시스 (KRSYS Inc.)">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://kamf.aidodo.kr/">
@@ -22,7 +22,7 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta property="og:locale:alternate" content="zh_TW">
 <meta property="og:title" content="KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 95개 도시 43만">
-<meta property="og:description" content="한국 256개 시·군·구 2,753,778곳 + 해외 95개 도시 430,449곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등), 모두 318만 곳을 지도에 탑재. 실증 매장 1호(익산 신동 서울식당) 포함. 「내 주변」 또는 도시 이름 검색으로 바로 전환합니다. 매장을 누르면 메뉴·영업시간·예약·AI 매장 매니저가 있는 손님용 플레이스로 들어갑니다.">
+<meta property="og:description" content="한국 256개 시·군·구 2,753,778곳 + 해외 95개 도시 430,449곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등), 모두 318만 곳을 지도에 탑재. 「내 위치」 또는 도시 이름 검색으로 바로 전환합니다. 매장을 누르면 메뉴·영업시간·예약·AI 매장 매니저가 있는 손님용 플레이스로 들어갑니다.">
 <meta property="og:url" content="https://kamf.aidodo.kr/">
 <meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
 <meta property="og:image:width" content="1200">
@@ -44,7 +44,7 @@
 <link rel="stylesheet" href="assets/vendor/leaflet.css?v=20261212az">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
-<link rel="stylesheet" href="assets/styles.css?v=20261215pickle">
+<link rel="stylesheet" href="assets/styles.css?v=20261215ho1">
 <link rel="stylesheet" href="assets/place.css?v=20261215pickle">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261215market1">
 <style>
@@ -69,16 +69,7 @@
       "@id": "https://kamf.aidodo.kr/#directory",
       "name": "KAMF 소상공인 매장 디렉터리",
       "url": "https://kamf.aidodo.kr/",
-      "description": "전국 시·군·구 256개 소상공인 상가(상권)정보 2,753,778곳을 지도에 전수 탑재했습니다(공공데이터 2026-09-30). 시·도와 시·군·구를 골라 전국 어디든 바로 조회합니다. 공개된 실증 1호 매장은 익산 신동 서울식당 1곳입니다. 기업·해외 바이어 DB는 https://b2b.aidodo.kr 에서 봅니다.",
-      "isPartOf": {"@id": "https://kamf.aidodo.kr/#website"},
-      "mainEntity": {
-        "@type": "ItemList",
-        "numberOfItems": 2,
-        "itemListElement": [
-          {"@type": "ListItem", "position": 1, "item": {"@id": "https://kamf.aidodo.kr/#store-seoul"}},
-          {"@type": "ListItem", "position": 2, "item": {"@id": "https://kamf.aidodo.kr/#store-yenspa"}}
-        ]
-      }
+      "description": "전국 시·군·구 256개 소상공인 상가(상권)정보 2,753,778곳과 해외 95개 도시 430,449곳을 지도에 전수 탑재했습니다(공공데이터 2026-09-30 · OpenStreetMap). 내 위치나 시·도 → 시·군·구로 전국 어디든 바로 조회합니다. 기업·해외 바이어 DB는 https://b2b.aidodo.kr 에서 봅니다."
     },
     {
       "@type": "Organization",
@@ -98,411 +89,6 @@
       "areaServed": [{"@type": "Country", "name": "대한민국"}, {"@type": "Country", "name": "베트남"}],
       "description": "공개 매장 DB에 사장님이 동의한 정보만 연결해, 외부 AI가 메뉴·주차·예약을 묻고 답할 수 있게 합니다. 같은 AI 매니저가 사장님의 홍보물·세금·정산 업무를 돕습니다.",
       "url": "https://kamf.aidodo.kr/"
-    },
-    {
-      "@type": "Restaurant",
-      "@id": "https://kamf.aidodo.kr/#store-seoul",
-      "name": "서울식당",
-      "alternateName": "Seoul Sikdang",
-      "url": "https://kamf.aidodo.kr/#store-seoul",
-      "servesCuisine": "한식·고기",
-      "priceRange": "₩₩",
-      "telephone": "+82-507-1340-2450",
-      "address": {
-        "@type": "PostalAddress",
-        "addressRegion": "전북특별자치도",
-        "addressLocality": "익산시",
-        "streetAddress": "동서로33길 76 (신동 811-1)",
-        "addressCountry": "KR"
-      },
-      "geo": {"@type": "GeoCoordinates", "latitude": 35.9590134, "longitude": 126.9641655},
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "10:30",
-          "closes": "14:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          "opens": "17:00",
-          "closes": "22:00"
-        }
-      ],
-      "hasMenu": [
-        {"@type": "MenuItem", "name": "삼겹살", "offers": {"@type": "Offer", "price": "13000", "priceCurrency": "KRW"}},
-        {"@type": "MenuItem", "name": "제육볶음", "offers": {"@type": "Offer", "price": "12000", "priceCurrency": "KRW"}},
-        {"@type": "MenuItem", "name": "김치찌개", "offers": {"@type": "Offer", "price": "10000", "priceCurrency": "KRW"}}
-      ],
-      "acceptsReservations": "True",
-      "publicAccess": true,
-      "description": "KAMF 실증 1호 매장(국내). 사장님이 동의한 항목만 외부 AI가 읽고 답합니다. 브레이크타임 14:00–17:00, 라스트오더 21:20, 매주 일요일 휴무, 1층 실내·2층 야외 루프탑.",
-      "isPartOf": {"@id": "https://kamf.aidodo.kr/#website"}
-     },
-    {
-      "@type": "HealthAndBeautyBusiness",
-      "@id": "https://kamf.aidodo.kr/#store-yenspa",
-      "name": "Yên Spa (Foot & Body Massage)",
-      "alternateName": "옌 스파 나트랑",
-      "url": "https://kamf.aidodo.kr/#store-yenspa",
-      "telephone": "+84-905-072-018",
-      "priceRange": "₫₫",
-      "currenciesAccepted": "VND",
-      "paymentAccepted": "Cash, Bank transfer",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "132/23 Hùng Vương, Lộc Thọ",
-        "addressLocality": "Nha Trang",
-        "addressRegion": "Khánh Hòa",
-        "addressCountry": "VN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 12.2343741,
-        "longitude": 109.195319
-      },
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday"
-          ],
-          "opens": "10:00",
-          "closes": "22:00"
-        }
-      ],
-      "sameAs": [
-        "https://maps.app.goo.gl/Z7uUteqmhpphwqNF6"
-      ],
-      "hasMenu": [
-        {
-          "@type": "MenuItem",
-          "name": "Aroma Massage & Face Care",
-          "alternateName": "아로마 오일 마사지 & 얼굴 피부 케어",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "400000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "120 min",
-              "price": "530000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Aroma Massage & Scrub",
-          "alternateName": "아로마 오일 마사지 & 각질 제거",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "400000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "120 min",
-              "price": "530000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Aroma Massage & Face Care & Scrub",
-          "alternateName": "아로마 오일 마사지 & 얼굴 피부 케어 & 각질 제거",
-          "offers": {
-            "@type": "Offer",
-            "name": "120 min",
-            "price": "600000",
-            "priceCurrency": "VND"
-          }
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Aroma Massage & Face Care & Foot",
-          "alternateName": "아로마 오일 마사지 & 얼굴 피부 케어 & 발 마사지",
-          "offers": {
-            "@type": "Offer",
-            "name": "120 min",
-            "price": "570000",
-            "priceCurrency": "VND"
-          }
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Aroma Massage & Nourishing Shampoo",
-          "alternateName": "아로마 오일 마사지 & 영양 샴푸",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "400000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "120 min",
-              "price": "530000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Neck and Shoulder Massage & Hair Wash Combo",
-          "alternateName": "목·어깨 마사지 & 영양 샴푸 콤보",
-          "offers": {
-            "@type": "Offer",
-            "name": "60 min",
-            "price": "250000",
-            "priceCurrency": "VND"
-          }
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Massage for Pregnant Women",
-          "alternateName": "임산부 마사지",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "250000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "370000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Baby Massage",
-          "alternateName": "어린이 마사지",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "250000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "370000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Aroma Massage",
-          "alternateName": "아로마 오일 마사지",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "250000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "370000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "120 min",
-              "price": "480000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Hotstone Massage",
-          "alternateName": "뜨거운 돌 마사지 (핫스톤)",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "270000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "400000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "120 min",
-              "price": "520000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Thai Massage with Oil",
-          "alternateName": "태국식 오일 마사지",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "270000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "400000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "120 min",
-              "price": "520000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Thai Massage with Hotstone",
-          "alternateName": "태국식 뜨거운 돌 마사지",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "290000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "420000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "120 min",
-              "price": "560000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Thai Massage No Oil",
-          "alternateName": "태국식 마사지 (오일 없음)",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "300000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "450000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Back, Neck & Shoulder",
-          "alternateName": "등·어깨 마사지",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "250000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "370000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Body Scrub",
-          "alternateName": "전신 각질 제거",
-          "offers": {
-            "@type": "Offer",
-            "name": "60 min",
-            "price": "250000",
-            "priceCurrency": "VND"
-          }
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Foot Massage with Hotstone",
-          "alternateName": "뜨거운 돌 발 마사지",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "250000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "370000",
-              "priceCurrency": "VND"
-            }
-          ]
-        },
-        {
-          "@type": "MenuItem",
-          "name": "Foot Reflexology with Hot Stones",
-          "alternateName": "뜨거운 돌 발 반사요법",
-          "offers": [
-            {
-              "@type": "Offer",
-              "name": "60 min",
-              "price": "250000",
-              "priceCurrency": "VND"
-            },
-            {
-              "@type": "Offer",
-              "name": "90 min",
-              "price": "370000",
-              "priceCurrency": "VND"
-            }
-          ]
-        }
-      ],
-      "acceptsReservations": "True",
-      "description": "KAMF 실증 2호 매장(베트남 나트랑). 아로마·핫스톤·태국식·발 마사지와 콤보 17개 코스, 250,000₫부터 600,000₫까지. 매장 메뉴판(2026-12-14) 기준. 예약은 카카오톡 yenspa123 또는 +84 905 072 018.",
-      "isPartOf": {
-        "@id": "https://kamf.aidodo.kr/#website"
-      }
     }
   ]
 }
@@ -537,6 +123,9 @@
         <button type="button" class="pl-pickle" id="plPickleBtn" aria-haspopup="dialog" aria-controls="pickleModal" aria-label="피클 연동 · 내 AI 비서 연결" data-i18n-aria="pickleAria" title="내 AI 비서(피클) 연결">
           <span class="pl-pickle-e" aria-hidden="true">🥒</span><span class="pl-pickle-l" data-i18n="pickleBtn">피클 연동</span>
         </button>
+        <button type="button" class="pl-pickle pl-handoff" id="plHandoffBtn" aria-haspopup="dialog" aria-controls="handoffModal" aria-label="내 피클·AI 비서에 캄프 알려주기 · 안내문 복사" title="내 피클·AI 비서에 캄프 알려주기">
+          <span class="pl-pickle-e" aria-hidden="true">📣</span><span class="pl-pickle-l" data-i18n="handoffCta">내 피클·AI 비서에 캄프 알려주기</span>
+        </button>
         <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light"></div>
         <button type="button" class="pl-login" id="ownerLoginBtn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c0-3.5 3.1-5.6 7-5.6s7 2.1 7 5.6"/></svg>
@@ -555,8 +144,6 @@
       <div class="container" style="padding:24px 20px 48px">
         <h1 style="font-size:26px;margin:0 0 10px">KAMF · 소상공인 매장 디렉터리</h1>
         <p style="margin:0 0 6px">한국 소상공인 상가(상권)정보 2,753,778곳 · 247개 업종 · 시·군·구 256개 전수 탑재 + 해외 95개 도시 430,449곳(도쿄·오사카·타이베이·방콕·파리·뉴욕·상하이·선전 등). 시·도와 시·군·구를 골라 지도에서 바로 조회합니다.</p>
-        <p style="margin:0 0 6px"><b>공개된 실증 1호 매장</b></p>
-        <p style="margin:0 0 6px">서울식당 — 전북특별자치도 익산시 동서로33길 76 (신동 811-1) · 0507-1340-2450 · 월~토 10:30–22:00(브레이크 14:00–17:00) · 일요일 휴무 · 삼겹살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원</p>
         <p style="margin:0">기업·해외 바이어 DB는 <a href="https://b2b.aidodo.kr">b2b.aidodo.kr</a> 에서 봅니다. 매장 관리는 사장님 로그인 후입니다.</p>
       </div>
     </noscript>
@@ -604,6 +191,9 @@
       </label>
       <button type="button" class="pl-pickle" id="owPickleBtn" aria-haspopup="dialog" aria-controls="pickleModal" aria-label="피클 연동 · 내 AI 비서 연결" data-i18n-aria="pickleAria" title="내 AI 비서(피클) 연결">
         <span class="pl-pickle-e" aria-hidden="true">🥒</span><span class="pl-pickle-l" data-i18n="pickleBtn">피클 연동</span>
+      </button>
+      <button type="button" class="pl-pickle pl-handoff" id="hdrHandoffBtn" aria-haspopup="dialog" aria-controls="handoffModal" aria-label="내 피클·AI 비서에 캄프 알려주기 · 안내문 복사" title="내 피클·AI 비서에 캄프 알려주기">
+        <span class="pl-pickle-e" aria-hidden="true">📣</span><span class="pl-pickle-l" data-i18n="handoffCta">내 피클·AI 비서에 캄프 알려주기</span>
       </button>
       <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light"></div>
       <span class="ow-chip" id="owChip" data-i18n="owChip">체험 사장님 모드</span>
@@ -686,14 +276,8 @@
           <span data-i18n="workMenu">업무</span>
         </button>
         <span class="app-brand">KAMF</span>
-        <div class="app-switch" role="group" aria-label="실증 매장 전환" data-i18n-aria="ariaPilotSwitch">
-          <button type="button" class="shop-pill is-on" data-shop="seoul" aria-pressed="true">
-            <span class="sp-flag" aria-hidden="true">🇰🇷</span>
-            <span class="sp-name" data-i18n="shop1">서울식당</span>
-            <em class="sp-badge" data-i18n="pilotBadge">실증 1호</em>
-          </button>
-        </div>
-        <div class="app-user"><span class="avatar" aria-hidden="true" data-shop-initial>서</span><span data-i18n="demoOwner">사장님</span></div>
+        <div class="app-switch" role="group" aria-label="매장 전환" data-i18n-aria="ariaPilotSwitch"></div>
+        <div class="app-user"><span class="avatar" aria-hidden="true" data-shop-initial>·</span><span data-i18n="demoOwner">사장님</span></div>
         <button type="button" class="app-preview-btn" id="previewBtn" aria-controls="preview" aria-label="결과 미리보기" data-i18n-aria="pvTitle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
           <span data-i18n="pvTitle">결과 미리보기</span><span id="previewBtnDot" hidden></span>
@@ -744,7 +328,7 @@
           <div class="pane pane-chat is-on" data-pane="chat">
             <div class="chat-head">
               <span class="chat-scope" data-i18n="groupInt">🏠 내부 AI 비서</span>
-              <h3 data-shop-title>서울식당 AI 매니저</h3>
+              <h3 data-shop-title>매장 AI 매니저</h3>
               <p data-shop-sub>고객 응대부터 식당 업무까지</p>
               <a class="chat-panc" href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="13.4" height="9.6" rx="1.8"/><circle cx="7.4" cy="10" r="1.5"/><path d="M5 13.6c.5-1.2 1.4-1.8 2.4-1.8s1.9.6 2.4 1.8M12.2 9.6h3M12.2 12.2h3"/><path d="M18.4 9.5l2.6-2.6M21 10.5V6.9h-3.6"/></svg>
@@ -766,7 +350,7 @@
               </button>
               <div class="composer-shop">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5V20h16V9.5"/><path d="M3 9.5L5.2 4h13.6L21 9.5z"/></svg>
-                <span data-shop-name>서울식당</span>
+                <span data-shop-name>매장</span>
               </div>
             </form>
           </div>
@@ -842,7 +426,7 @@
           Verified by KAMF
         </span>
         <span class="vs-use" data-i18n="verBadgeUse">실이용 검증</span>
-        <p class="vs-title" data-i18n="verSampleTitle">검증 기록 예시 · 서울식당</p>
+        <p class="vs-title" data-i18n="verSampleTitle">검증 기록 예시</p>
       </div>
       <div class="vs-left">
       <ul class="vs-proofs">
@@ -888,7 +472,7 @@
     <div class="sec-head rv">
       <p class="eyebrow" data-i18n="dirEyebrow">매장 디렉토리</p>
       <h2 data-i18n="dirH2">이미 깔린 매장 DB, 이제 동의만 남았습니다</h2>
-      <p data-i18n-html="dirLead">한국 6곳, 베트남 나트랑 5곳, 일본 2곳, 대만 2곳 — 총 14곳을 담았습니다. 서울식당은 <b>실증 1호</b> 매장입니다. 검색해 보고, <b>[내 가게 AI 활성화 동의]</b>를 눌러 어떤 정보가 외부 AI에 공개되는지 확인해 보세요.</p>
+      <p data-i18n-html="dirLead">한국·베트남·일본·대만의 매장 예시 카드입니다. 실제 매장은 지도에서 내 위치 기준으로 바로 찾습니다. 검색해 보고, <b>[내 가게 AI 활성화]</b>를 눌러 동의 화면을 확인해 보세요.</p>
     </div>
 
     <div class="dir-tools">
@@ -908,20 +492,11 @@
         <button type="button" class="fbtn" data-filter="spa" data-i18n="fSpa">스파</button>
       </div>
     </div>
-    <p class="dir-count" id="dirCount">샘플 14곳 중 14곳</p>
+    <p class="dir-count" id="dirCount">예시 카드</p>
 
     <div class="dir-grid" id="dirGrid">
 
-      <article class="store" data-country="kr" data-tags="korean" data-name="서울식당 익산 seoul restaurant iksan">
-        <div class="store-img"><span class="store-flag" data-region="iksan">KR · 익산</span><img src="assets/seoul-table-thumb.jpg" alt="" loading="lazy" width="640" height="480"><span class="store-pilot" data-i18n="pilotBadge">실증 1호</span></div>
-        <div class="store-body">
-          <div class="store-top"><div><h3 class="store-name" data-i18n="st1name">서울식당</h3><p class="store-cat"><span data-i18n="st1cat">한식·고기</span> · <span data-i18n="st1area">전북 익산 신동</span></p></div><span class="state on" data-state><i aria-hidden="true"></i><span data-i18n="stateOn">AI 켜짐</span></span></div>
-          <p class="store-desc" data-i18n="st1desc">익산 신동에서 삼겹살·제육볶음·김치찌개를 내는 한식당. 메뉴·가격·영업시간·2층 루프탑 정보가 AI에 연결되어 있습니다.</p>
-          <div class="store-facts"><span data-i18n="st1f1">삼겹살 13,000</span><span data-i18n="st1f2">브레이크 14–17</span><span data-i18n="st1f3">일요일 휴무</span></div>
-          <p class="store-map"><a href="https://maps.google.com/?cid=7983640968865421234" target="_blank" rel="noopener" data-i18n="st1map">구글 지도에서 보기 ↗</a></p>
-          <div class="store-btn"><button type="button" data-consent="서울식당" disabled data-i18n="consentOn">AI 매니저 켜짐</button></div>
-        </div>
-      </article>
+      
 
       <article class="store" data-country="kr" data-tags="cafe" data-name="성수 로스터리 seongsu roastery">
         <div class="store-img"><span class="store-flag" data-region="seoul">KR · 서울</span><img src="assets/seoul-cafe-thumb.jpg" alt="" loading="lazy" width="640" height="480"></div>
@@ -1055,7 +630,7 @@
       </article>
 
     </div>
-    <p class="dir-note" data-i18n="dirNote">서울식당은 실증 1호 매장입니다. 서울식당(전북 익산)의 주소·전화·영업시간·대표 메뉴는 매장에서 확인한 실제 정보이고, 예약·검증 기록은 실제 방문 기록으로만 채웁니다. 나머지 예시 카드는 동의 화면을 보여 주기 위한 샘플이며, 검색·동의 데모에만 쓰입니다.</p>
+    <p class="dir-note" data-i18n="dirNote">아래 카드는 동의 화면을 보여 주기 위한 예시이며, 검색·동의 데모에만 쓰입니다. 실제 매장 정보는 사장님이 연동한 뒤에만 표시하고, 확인되지 않은 값은 AI가 지어내지 않습니다.</p>
   </div>
 </section>
 
@@ -1076,6 +651,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
         </a>
         <a class="btn btn-ghost" href="#about" data-view="about" data-scroll="apply" data-i18n="ctaApply">도입 상담 신청</a>
+        <button type="button" class="btn btn-handoff" id="kamfHandoffBtn" aria-haspopup="dialog" aria-controls="handoffModal">
+          <span class="bh-e" aria-hidden="true">🥒</span>
+          <span data-i18n="handoffCta">내 피클·AI 비서에 캄프 알려주기</span>
+        </button>
         <a class="btn btn-panc" href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6" width="13.4" height="9.6" rx="1.8"/><circle cx="7.4" cy="10" r="1.5"/><path d="M5 13.6c.5-1.2 1.4-1.8 2.4-1.8s1.9.6 2.4 1.8M12.2 9.6h3M12.2 12.2h3"/><path d="M18.4 9.5l2.6-2.6M21 10.5V6.9h-3.6"/></svg>
           <span data-i18n="ctaPanc">사장님 직통 · B2B 제휴 (PANC)</span>
@@ -1084,7 +663,7 @@
       <p class="hero-micro">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.6 2.4 4 5.6 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.6-4-9s1.4-6.6 4-9z"/></svg><span data-i18n="microLang">5개국어 응대 · KO · EN · VI · JA · ZH</span></span>
         <span class="dot" aria-hidden="true"></span>
-        <span data-i18n="microMarkets">익산 · 나트랑 · 도쿄 · 타이베이</span>
+        <span data-i18n="microMarkets">서울 · 나트랑 · 도쿄 · 타이베이</span>
         <span class="dot" aria-hidden="true"></span>
         <span data-i18n="microVerified">Verified by KAMF · 실방문 검증</span>
         <span class="dot" aria-hidden="true"></span>
@@ -1101,12 +680,12 @@
       </div>
       <div class="qrow">
         <div class="qwho"><span class="qlogo c" aria-hidden="true">G</span>ChatGPT</div>
-        <p class="qtext" data-i18n="q1">“서울식당, 이번 주말 7시에 6명 예약되나요?”</p>
+        <p class="qtext" data-i18n="q1">“이번 주말 7시에 6명 예약되나요?”</p>
         <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa1">예약 규칙·좌석 정보에서 답변</span></p>
       </div>
       <div class="qrow">
         <div class="qwho"><span class="qlogo" aria-hidden="true">C</span>Claude</div>
-        <p class="qtext" data-i18n="q2">“익산 신동 삼겹살집, 오늘 몇 시까지 해요?”</p>
+        <p class="qtext" data-i18n="q2">“지금 영업 중인 고기집, 오늘 몇 시까지 해요?”</p>
         <p class="qans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span data-i18n="qa2">메뉴·영업시간·브레이크타임에서 답변</span></p>
       </div>
       <div class="qrow">
@@ -1268,7 +847,7 @@
           <div class="frow">
             <div class="field" data-field="company">
               <label for="fCompany"><span data-i18n="fCompany">사업장명</span> <span class="req" aria-hidden="true">*</span></label>
-              <input id="fCompany" name="company" type="text" maxlength="200" data-i18n-placeholder="phCompany" placeholder="예: 서울식당" autocomplete="organization">
+              <input id="fCompany" name="company" type="text" maxlength="200" data-i18n-placeholder="phCompany" placeholder="예: 케이알시스" autocomplete="organization">
               <p class="err" data-i18n="errCompany">사업장명을 입력해 주세요.</p>
             </div>
             <div class="field" data-field="name">
@@ -1504,7 +1083,7 @@
     <div class="modal-head">
       <div>
         <h3 id="consentTitle" data-i18n="modalTitle">내 가게 AI 활성화 동의</h3>
-        <p><b id="modalStore">서울식당</b> · <span data-i18n="modalLead">공개할 항목만 켜세요. 끈 항목은 외부 AI가 답하지 않습니다.</span></p>
+        <p><b id="modalStore">내 매장</b> · <span data-i18n="modalLead">공개할 항목만 켜세요. 끈 항목은 외부 AI가 답하지 않습니다.</span></p>
       </div>
       <button type="button" class="modal-x" data-close aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
     </div>
@@ -1520,8 +1099,8 @@
         <p class="consent-link-t" data-i18n="consentLinkT">구글·네이버 주소를 찾아 입력하실 필요 없습니다</p>
         <p class="consent-link-d" data-i18n="consentLinkD">사장님이 동의하시면 상호·주소 기준으로 구글 지도·네이버 플레이스 URL과 영업정보는 AI가 직접 찾아 연결해 드립니다. 아래 세 칸은 비워 두셔도 되고, 다르게 적을 내용만 채우시면 됩니다.</p>
         <div class="consent-link-grid">
-          <label class="consent-f"><span data-i18n="consentName">상호</span><input type="text" id="consentName" placeholder="서울식당" data-i18n-placeholder="consentName"></label>
-          <label class="consent-f wide"><span data-i18n="consentAddr">주소</span><input type="text" id="consentAddr" placeholder="전북 익산시 동서로33길 76 (선택)" data-i18n-placeholder="consentAddr"></label>
+          <label class="consent-f"><span data-i18n="consentName">상호</span><input type="text" id="consentName" placeholder="상호" data-i18n-placeholder="consentName"></label>
+          <label class="consent-f wide"><span data-i18n="consentAddr">주소</span><input type="text" id="consentAddr" placeholder="주소 (선택)" data-i18n-placeholder="consentAddr"></label>
           <label class="consent-f"><span data-i18n="consentTel">연락처</span><input type="tel" id="consentTel" placeholder="0507-1340-2450 (선택)" data-i18n-placeholder="consentTel"></label>
         </div>
       </div>
@@ -1612,6 +1191,20 @@
 </div>
 
 <!-- 피클(Pickle) 연동 — 내 AI 비서와 캄프를 잇는 위임 토큰(dt_) 발급 · 테스트 (2026-12-15) -->
+<div class="modal" id="handoffModal" role="dialog" aria-modal="true" aria-labelledby="handoffTitle" hidden>
+  <div class="modal-veil" data-hclose></div>
+  <div class="modal-card handoff-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="handoffTitle">내 피클·AI 비서에 캄프 알려주기</h3>
+        <p id="handoffLead"></p>
+      </div>
+      <button type="button" class="modal-x" data-hclose aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
+    </div>
+    <div class="modal-body" id="handoffBody"></div>
+  </div>
+</div>
+
 <div class="modal" id="pickleModal" role="dialog" aria-modal="true" aria-labelledby="pickleTitle" hidden>
   <div class="modal-veil" data-pclose></div>
   <div class="modal-card pickle-card" role="document">
@@ -1642,12 +1235,12 @@
 </div>
 
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261212w2" defer></script>
-<script src="assets/i18n.js?v=20261215head"></script>
+<script src="assets/i18n.js?v=20261215ho1"></script>
 <script src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script src="assets/qrcode.min.js?v=20261212az"></script>
 <script src="assets/jsqr.min.js?v=20261214ai1"></script>
-<script src="assets/app.js?v=20261215head"></script>
+<script src="assets/app.js?v=20261215ho1"></script>
 <script src="assets/intl-regions.js?v=20261213qa6"></script>
 <script src="assets/iksan.js?v=20261215ntkorean3"></script>
 <script src="assets/owner-area.js?v=20261213qa6"></script>

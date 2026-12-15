@@ -68,6 +68,9 @@ section[id]{scroll-margin-top:76px;}
 .btn-panc{background:#fff;color:var(--teal-ink);border-color:var(--mint-2);}
 .btn-panc:hover{background:var(--mint);border-color:var(--teal-3);transform:translateY(-1px);}
 .btn-panc svg{color:var(--teal);}
+.btn-handoff{background:var(--teal);color:#fff;border-color:var(--teal);gap:8px;}
+.btn-handoff:hover{background:#08322B;border-color:#08322B;transform:translateY(-1px);}
+.btn-handoff .bh-e{font-size:15px;line-height:1;}
 .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);}
 .btn-ghost:hover{border-color:var(--mint-2);background:#FBFDFC;}
 .btn-sm{--bh:38px;padding:0 14px;font-size:13.5px;border-radius:10px;}
@@ -546,6 +549,24 @@ section[id]{scroll-margin-top:76px;}
 .modal-head p{margin:6px 0 0;font-size:12.5px;color:var(--muted);}
 .modal-x{margin-left:auto;width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;flex:none;}
 .modal-body{padding:18px 22px 22px;}
+/* 내 피클·AI 비서에 캄프 알려주기 — 안내문 복사 카드 */
+.handoff-card{width:min(640px,100%);}
+.ho-copy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.ho-copy .kp-btn{min-height:44px;padding:0 18px;font-size:14px;}
+.ho-state{font-size:12px;line-height:1.5;color:var(--teal-ink,#0F5B4F);font-weight:640;flex:1 1 200px;min-width:0;overflow-wrap:anywhere;}
+.ho-pre{
+  margin:0;padding:13px 14px;border-radius:12px;background:var(--paper,#F6F9F8);border:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.62;
+  color:#23332F;white-space:pre-wrap;overflow-wrap:anywhere;max-height:min(46vh,420px);overflow:auto;
+  -webkit-user-select:all;user-select:all;
+}
+.ho-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;}
+.ho-acts .kp-btn2,.ho-acts .kp-ghost{min-height:40px;padding:0 14px;font-size:13px;}
+@media (max-width:640px){
+  .ho-pre{font-size:11px;max-height:min(42vh,360px);}
+  .ho-copy .kp-btn{width:100%;min-height:48px;font-size:14.5px;}
+  .ho-acts .kp-btn2{width:100%;min-height:46px;}
+}
 .cbox{display:flex;gap:9px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;font-size:13px;line-height:1.55;color:#3B4C47;cursor:pointer;}
 .cbox input{margin-top:2px;width:16px;height:16px;accent-color:var(--teal);flex:none;}
 .cbox b{font-weight:720;color:var(--ink);}

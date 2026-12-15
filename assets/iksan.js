@@ -32,10 +32,13 @@
   function x_name(v) { return String(v == null ? '' : v).replace(/\s+/g, ''); }
 
   /* ---------------- 지역 정의 ---------------- */
-  /* 기본 지역은 전북특별자치도 익산시(52140) — 실증 1호 매장(서울식당)이 있는 곳.
+  /* 기본 지역은 서울 중구(11140, 서울시청 일대) — 위치를 쓸 수 없을 때의 안전한 시작점이다.
+     실제 첫 화면은 브라우저 위치(navigator.geolocation)로 지금 계신 곳에서 가장 가까운 시·군·구를
+     골라 지도·매장 목록을 그 지역으로 맞춘다(app.js dfAutoLocation → dfApplyMyLocation).
+     거부·미지원·실패·타임아웃이면 서울시청(37.5665, 126.9780)이 센터가 된다.
      레거시 파일(data/iksan-merchants.json, data/giheung-merchants.json)은 더 읽지 않고,
      전국 시·군·구 256개와 같은 data/regions/{code}.json 을 그대로 쓴다. */
-  var DEFAULT_CODE = '52140';
+  var DEFAULT_CODE = '11140';
   var ALIAS = { iksan: '52140', giheung: '41463' };  /* 옛 링크(?region=iksan) 호환 */
   var REGIONS = {};
   var REGION_KEYS = [];  /* 옛 지역 버튼 제거 — 전국 선택기 하나로 통일 */
@@ -90,11 +93,9 @@
 
   /* KAMF에 실제로 연동된 매장(실증 1호). 공공데이터 행과 이름·도로명주소로 대조해 표시한다.
      지역 코드별로만 인정한다 — 다른 지역에서는 이 카드가 검색·목록·AI 요약에 나오지 않는다. */
-  var LINKED = {
-    '52140': [{ name: '서울식당', road: '동서로33길 76' }],
-    /* 실증 2호 — 옌 스파 Nha Trang (나트랑 NT). 검색 목록에서도 “AI 연동”으로 표시된다. */
-    'NT': [{ name: '옌 스파 Nha Trang', road: 'Hùng Vương' }]
-  };
+  /* 사장님 연동(공개) 매장 — 테스트 매장 데이터는 모두 걷어냈다. 실제 연동 매장이 생기면
+     그 지역 코드에 한 줄씩 추가하면 목록·지도·검색에 "AI 연동"으로 표시된다. */
+  var LINKED = {};
 
   var CAT_COLOR = {
     '음식': '#D9502A', '소매': '#2E6BE0', '수리·개인': '#7C4FD0', '과학·기술': '#0E8A6B',
@@ -2845,7 +2846,7 @@
   });
 
   /* ---------------- 주소 연동(?region=) ----------------
-     기본(익산)은 지금처럼 파라미터 없이 열리고, 다른 시·군·구는 ?region=<키> 로 공유된다. */
+     기본 지역(서울 중구·서울시청)은 파라미터 없이 열리고, 다른 시·군·구는 ?region=<키> 로 공유된다. */
   function syncUrl(key) {
     try {
       var u = new URL(location.href);
@@ -2869,7 +2870,7 @@
       ensureDongIndex();
       return;
     }
-    /* 지역 목록(manifest)을 먼저 읽고 기본 지역(익산시)을 올린다.
+    /* 지역 목록(manifest)을 먼저 읽고 기본 지역(서울 중구)을 올린다.
        단, 목록을 읽는 사이에 검색어가 지역을 먼저 바꿨다면(=state.active 가 기본이 아니면) 덮어쓰지 않는다. */
     ensureManifest().then(function () {
       if (state.active && state.active !== target && state.active !== DEFAULT_CODE && REGIONS[state.active]) {

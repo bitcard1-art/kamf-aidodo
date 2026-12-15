@@ -13,6 +13,7 @@
     footFind: ['Find a store', 'Tìm quán', '店舗を探す', '找店家'],
     account: ['My account', 'Tài khoản', 'マイアカウント', '我的帳戶'],
     pickleBtn: ['Pickle link', 'Kết nối Pickle', 'Pickle連携', 'Pickle 連結'],
+    handoffCta: ['Tell my Pickle / AI assistant', 'Cho Pickle / trợ lý AI biết', '自分のPickle・AI秘書に伝える', '告訴我的 Pickle・AI 助理'],
     pickleAria: ['Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理'],
 
     /* single-view shell : menu drawer */
@@ -172,9 +173,9 @@
 
     aiTitle: ['What outside AIs ask', 'AI bên ngoài hỏi gì', '外部AIが尋ねること', '外部 AI 會問什麼'],
     aiLive: ['Consented fields only', 'Chỉ mục đã đồng ý', '同意した項目のみ', '僅已同意的項目'],
-    q1: ['“Seoul Restaurant — can we book for six on Saturday at 7?”', '“Nhà hàng Seoul — đặt bàn 6 người 7 giờ tối thứ Bảy được không?”', '“ソウル食堂、今週末19時に6名で予約できますか？”', '「首爾食堂，這週六晚上 7 點可以訂 6 位嗎？」'],
+    q1: ['“Can we book for six on Saturday at 7?”', '“Đặt bàn 6 người 7 giờ tối thứ Bảy được không?”', '“今週末19時に6名で予約できますか？”', '「這週六晚上 7 點可以訂 6 位嗎？」'],
     qa1: ['Answered from reservation rules and seating', 'Trả lời từ quy định đặt bàn và số ghế', '予約ルール・席情報から回答', '依訂位規則與座位資訊回答'],
-    q2: ['“A samgyeopsal place in Sin-dong, Iksan — how late are you open today?”', '“Quán ba chỉ nướng ở Sin-dong, Iksan — hôm nay mở đến mấy giờ?”', '“益山・新洞のサムギョプサル店、今日は何時までですか？”', '「益山新洞的五花肉店，今天開到幾點？」'],
+    q2: ['“A BBQ place that is open now — how late do you close today?”', '“Quán thịt nướng đang mở — hôm nay đóng cửa lúc mấy giờ?”', '“今営業中の焼肉店、今日は何時までですか？”', '「現在營業中的烤肉店，今天開到幾點？」'],
     qa2: ['Answered from menu, hours and break time', 'Trả lời từ thực đơn, giờ mở cửa, giờ nghỉ', 'メニュー・営業時間・休憩時間から回答', '依菜單、營業時間、休息時間回答'],
     q3: ['“When is the break time and the quiet slot?”', '“Quán nghỉ lúc nào và giờ nào yên tĩnh?”', '“休憩時間と静かな時間帯を教えて”', '「休息時間和比較安靜的時段是何時？」'],
     qa3: ['Answered from the store profile', 'Trả lời từ hồ sơ cửa hàng', '店舗情報から回答', '依店家資料回答'],
@@ -285,10 +286,10 @@
     ],
     verBadgeUse: ['Verified use', 'Đã dùng thật', '実利用検証', '實用驗證'],
     verSampleTitle: [
-      'Sample record · Seoul Restaurant',
-      'Bản ghi mẫu · Nhà hàng Seoul',
-      '検証記録の例 · ソウル食堂',
-      '驗證紀錄範例 · 首爾食堂'
+      'Sample record',
+      'Bản ghi mẫu',
+      '検証記録の例',
+      '驗證紀錄範例'
     ],
     verSampleBook: [
       'AI-assistant booking · Pickle AI 12 Dec 15:30',
@@ -345,12 +346,12 @@
 
     /* demo chrome */
     demoEyebrow: ['Demo · As designed', 'Trải nghiệm · Đúng bản thiết kế', 'デモ · デザインどおり', '體驗區 · 依設計原樣'],
-    demoH2: ['Try the Seoul Restaurant AI manager yourself', 'Tự mình bấm thử AI quản lý Nhà hàng Seoul', 'ソウル食堂のAIマネージャーを押して試してください', '親自按按看首爾食堂的 AI 管理者'],
+    demoH2: ['Try the store AI manager yourself', 'Tự mình bấm thử AI quản lý cửa hàng', '店舗のAIマネージャーを押して試してください', '親自按按看店家的 AI 管理者'],
     demoLead: [
-      'Pick a task on the left, talk in the middle, check the result on the right. The demo runs on the pilot store, Seoul Restaurant in Iksan (Korea #1), and shows both the outside-AI side and the in-house assistant side for real.',
-      'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Bản thử chạy trên quán thí điểm Nhà hàng Seoul (Iksan, Hàn Quốc số 1), cho thấy cả phía AI bên ngoài lẫn trợ lý nội bộ.',
-      '左で業務を選び、中央で会話し、右で結果を確認します。実証店舗の韓国1号ソウル食堂（益山）で、外部AI対応と社内アシスタントの両方を試せます。',
-      '在左側選擇工作、中間對話、右側查看結果。以實證店家韓國 1 號首爾食堂（益山）示範，外部 AI 應對與內部助理工作都能實際測試。'
+      'Pick a task on the left, talk in the middle, check the result on the right. Once a store is linked, both the outside-AI side and the in-house assistant side can be tried here for real.',
+      'Chọn việc ở cột trái, trò chuyện ở giữa, xem kết quả ở cột phải. Khi quán đã được liên kết, cả phía AI bên ngoài lẫn trợ lý nội bộ đều thử thật được ở đây.',
+      '左で業務を選び、中央で会話し、右で結果を確認します。店舗を連携すると、外部AI対応と社内アシスタントの両方をここで実際に試せます。',
+      '在左側選擇工作、中間對話、右側查看結果。店家連動後，外部 AI 應對與內部助理工作都能在這裡實際測試。'
     ],
     dnote1: ['Tap a suggestion and both the chat and the result change', 'Nhấn gợi ý là cả hội thoại và kết quả đổi theo', '例のチップを押すと会話と結果が一緒に変わります', '按下範例提示，對話與結果會一起更新'],
     dnote2: ['Posters download as a real PNG', 'Ấn phẩm tải về thành PNG thật', '販促物は実際のPNGでダウンロードできます', '宣傳物可以下載成真正的 PNG'],
@@ -362,7 +363,7 @@
       '利用後に流入経路と品質をチェックすると、Verified by KAMFの記録が作られます',
       '用完後勾選來源與品質，就會產生 Verified by KAMF 紀錄'
     ],
-    shop1: ['Seoul Restaurant', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
+    shop1: ['My store', 'Quán của tôi', '自店', '我的店家'],
     pilotBadge: ['Pilot #1', 'Thí điểm số 1', '実証1号', '實證 1 號'],
     ariaPilotSwitch: ['Switch pilot store', 'Chuyển quán thí điểm', '実証店舗の切り替え', '切換實證店家'],
     demoOwner: ['Owner', 'Chủ quán', 'オーナー', '老闆'],
@@ -390,9 +391,9 @@
     dirEyebrow: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
     dirH2: ['The store database is ready — only consent is missing', 'Cơ sở dữ liệu đã sẵn sàng — chỉ còn thiếu sự đồng ý', 'すでに整った店舗DB、あとは同意だけです', '店家資料庫早已就位，只差一個同意'],
     dirLead: [
-      'Six stores in Korea, four in Nha Trang, Vietnam, two in Japan and two in Taiwan — fourteen in all. Seoul Restaurant is the <b>pilot #1</b> store. Search, then press <b>[Consent to turn on my store AI]</b> to see which fields are published to outside AIs.',
-      'Sáu quán ở Hàn Quốc, bốn ở Nha Trang, Việt Nam, hai ở Nhật Bản và hai ở Đài Loan — tổng cộng mười bốn quán. Nhà hàng Seoul là quán <b>thí điểm số 1</b>. Hãy tìm thử rồi nhấn <b>[Đồng ý bật AI cho quán tôi]</b> để xem mục nào được công khai cho AI bên ngoài.',
-      '韓国6店、ベトナム・ニャチャン4店、日本2店、台湾2店 — 合計14店です。ソウル食堂が<b>実証1号</b>店舗です。検索して、<b>［自店のAI有効化に同意］</b>を押すと、どの情報が外部AIに公開されるか確認できます。',
+      'Example store cards for Korea, Vietnam, Japan and Taiwan. Real stores are found on the map around your location. Search, then press <b>[Consent to turn on my store AI]</b> to see which fields are published to outside AIs.',
+      'Thẻ quán ví dụ cho Hàn Quốc, Việt Nam, Nhật Bản và Đài Loan. Quán thật được tìm trên bản đồ quanh vị trí của bạn. Hãy tìm thử rồi nhấn <b>[Đồng ý bật AI cho quán tôi]</b> để xem mục nào được công khai cho AI bên ngoài.',
+      '韓国・ベトナム・日本・台湾の店舗例カードです。実際の店舗は現在地周辺の地図から探します。検索して、<b>［自店のAI有効化に同意］</b>を押すと、どの情報が外部AIに公開されるか確認できます。',
       '韓國 6 家、越南芽莊 4 家、日本 2 家、台灣 2 家 —— 共 14 家。首爾食堂是<b>實證 1 號</b>店家。搜尋看看，按下 <b>［同意啟用我的店家 AI］</b>，就能確認哪些資訊會公開給外部 AI。'
     ],
     dirSearch: ['Search by name, area or category', 'Tìm theo tên, khu vực, ngành', '店名・地域・業種で検索', '以店名、地區、業別搜尋'],
@@ -406,10 +407,10 @@
     fSea: ['Seafood', 'Hải sản', '海鮮', '海鮮'],
     fSpa: ['Spa', 'Spa', 'スパ', 'SPA'],
 
-    st1name: ['Seoul Restaurant', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
+    st1name: ['Example store', 'Quán ví dụ', '店舗例', '範例店家'],
     st1cat: ['Korean · BBQ', 'Món Hàn · nướng', '韓国料理・焼肉', '韓式・烤肉'],
-    st1area: ['Sin-dong, Iksan', 'Sin-dong, Iksan', '全北・益山 新洞', '全北益山 新洞'],
-    st1desc: ['A Korean restaurant in Sin-dong, Iksan serving samgyeopsal, jeyuk bokkeum and kimchi jjigae. Menu, prices, hours and the 2F rooftop are linked to the AI.', 'Quán Hàn ở Sin-dong, Iksan, bán ba chỉ nướng, jeyuk bokkeum và kimchi jjigae. Thực đơn, giá, giờ mở cửa và sân thượng tầng 2 đã nối với AI.', '益山・新洞でサムギョプサル・ジェユクポックム・キムチチゲを出す韓国料理店。メニュー・価格・営業時間・2階屋上テラスがAIにつながっています。', '益山新洞的韓式餐廳，賣五花肉、辣炒豬肉與泡菜鍋。菜單、價格、營業時間與二樓露台都已連結到 AI。'],
+    st1area: ['Example area', 'Khu vực ví dụ', '地域例', '範例地區'],
+    st1desc: ['An example card shown to explain what a store shares with outside AIs. A real store appears here only after the owner links it.', 'Thẻ ví dụ để giải thích quán chia sẻ gì với AI bên ngoài. Quán thật chỉ hiện ở đây sau khi chủ quán liên kết.', '外部AIに何を公開するかを説明するための例カードです。実際の店舗はオーナーが連携した後にだけ表示されます。', '用來解說店家對外公開哪些資訊的範例卡片。實際店家要在老闆連動後才會出現。'],
     st1f1: ['Samgyeopsal 13,000', 'Ba chỉ 13.000', 'サムギョプサル13,000', '五花肉 13,000'],
     st1f2: ['Break 14–17', 'Nghỉ 14–17', '休憩14–17時', '休息 14–17'],
     st1f3: ['Closed Sundays', 'CN nghỉ', '日曜定休', '週日公休'],
@@ -535,10 +536,10 @@
     consentBtn: ['Consent to turn on my store AI', 'Đồng ý bật AI cho quán tôi', '自店のAI有効化に同意', '同意啟用我的店家 AI'],
     consentOn: ['AI manager is on', 'AI quản lý đang bật', 'AIマネージャー稼働中', 'AI 管理者已開啟'],
     dirNote: [
-      'Seoul Restaurant is the pilot #1 store. Its address, phone, hours and signature menu in Iksan, Korea are the real details the store confirmed; bookings, verification records and tax figures are screen samples. The other thirteen are samples based on public-data formats, not real businesses or real consent.',
-      'Nhà hàng Seoul là quán thí điểm số 1. Địa chỉ, điện thoại, giờ mở và món chính của quán ở Iksan, Hàn Quốc là thông tin thật do quán xác nhận; đặt bàn, bản ghi xác minh và số thuế là ví dụ trên màn hình. Mười ba quán còn lại là mẫu dựa trên định dạng dữ liệu công, không phải cơ sở thật và không có sự đồng ý thật.',
-      'ソウル食堂が実証1号店舗です。韓国・益山のソウル食堂の住所・電話・営業時間・看板メニューは店舗が確認した実際の情報で、予約・検証記録・税金の数値は画面の例です。残り13店は公共データの形式を参考にしたサンプルで、実際の事業者や同意ではありません。',
-      '首爾食堂是實證 1 號店家。韓國益山首爾食堂的地址、電話、營業時間與招牌菜色，都是店家確認的實際資訊；訂位、驗證紀錄與稅金數字為畫面範例。其餘 13 家是參考公開資料格式的範例，並非實際店家或實際同意。'
+      'The cards below are examples that show the consent screen; they are used only for the search and consent demo. Real store details appear only after the owner links the store, and the AI never invents a value that has not been confirmed.',
+      'Các thẻ bên dưới là ví dụ để xem màn hình đồng ý; chỉ dùng cho phần tìm kiếm và đồng ý mẫu. Thông tin quán thật chỉ hiện sau khi chủ quán liên kết, và AI không tạo ra giá trị chưa được xác nhận.',
+      '下のカードは同意画面を見せるための例で、検索・同意デモにだけ使います。実際の店舗情報はオーナーが連携した後にだけ表示し、確認できない値をAIが作ることはありません。',
+      '下方卡片是為了展示同意畫面的範例，只用於搜尋與同意示範。實際店家資訊要在老闆連動後才顯示，AI 不會編造未確認的值。'
     ],
 
     /* apply */
@@ -553,7 +554,7 @@
     formTitle: ['Join the beta', 'Đăng ký bản beta', 'ベータ参加のお申し込み', '申請加入 Beta'],
     formLead: ['Leave your store details and contact. We check and reply within business days.', 'Để lại thông tin quán và liên hệ. Chúng tôi sẽ kiểm tra và phản hồi trong ngày làm việc.', '店舗情報とご連絡先をお知らせください。営業日ベースで確認して返信します。', '請留下店家資訊與聯絡方式，我們會在工作日內確認並回覆。'],
     fCompany: ['Store name', 'Tên cửa hàng', '店舗名', '店家名稱'],
-    phCompany: ['e.g. Seoul Restaurant', 'VD: Nhà hàng Seoul', '例：ソウル食堂', '例：首爾食堂'],
+    phCompany: ['e.g. KRSYS Inc.', 'VD: KRSYS Inc.', '例：KRSYS', '例：KRSYS'],
     errCompany: ['Please enter the store name.', 'Vui lòng nhập tên cửa hàng.', '店舗名をご入力ください。', '請填寫店家名稱。'],
     fName: ['Contact name', 'Người liên hệ', 'ご担当者名', '聯絡人姓名'],
     phName: ['e.g. Minsu Kim', 'VD: Nguyễn Văn A', '例：キム・ミンス', '例：金民秀'],
@@ -612,7 +613,7 @@
     linkLino: ['AIDODO · Lino', 'AIDODO · Lino', 'AIDODO · 作家リノ', 'AIDODO · 作家 Lino'],
     pancCardLink: ['Open the owner-direct line (PANC) ↗', 'Mở kênh trực tiếp chủ quán (PANC) ↗', 'オーナー直通窓口を開く（PANC）↗', '開啟老闆直通窗口（PANC）↗'],
     pancCardHint: ['sample of the PANC link', 'mẫu liên kết PANC', 'PANC連携の例です', 'PANC 連結範例'],
-    microMarkets: ['Iksan · Nha Trang · Tokyo · Taipei', 'Iksan · Nha Trang · Tokyo · Đài Bắc', '益山 · ニャチャン · 東京 · 台北', '益山 · 芽莊 · 東京 · 台北'],
+    microMarkets: ['Seoul · Nha Trang · Tokyo · Taipei', 'Seoul · Nha Trang · Tokyo · Đài Bắc', 'ソウル · ニャチャン · 東京 · 台北', '首爾 · 芽莊 · 東京 · 台北'],
     roleEyebrow: ['Roles · KAMF and PANC', 'Vai trò · KAMF và PANC', '役割 · KAMFとPANC', '角色分工 · KAMF 與 PANC'],
     roleKamfWho: ['Guest ↔ store', 'Khách ↔ quán', 'お客様 ↔ 店舗', '客人 ↔ 店家'],
     roleKamfDesc: [
@@ -690,8 +691,8 @@
     consentName: ['Store name', 'Tên quán', '店名', '店名'],
     consentAddr: ['Address', 'Địa chỉ', '住所', '地址'],
     consentTel: ['Phone', 'Điện thoại', '電話', '電話'],
-    'ph:consentName': ['Seoul Sikdang', 'Seoul Sikdang', 'ソウル食堂', '首爾食堂'],
-    'ph:consentAddr': ['Iksan, Dongseo-ro 33-gil 76 (optional)', 'Iksan, Dongseo-ro 33-gil 76 (không bắt buộc)', '益山市 東西路33ギル76（任意）', '益山市東西路33街 76（選填）'],
+    'ph:consentName': ['Store name', 'Tên quán', '店名', '店名'],
+    'ph:consentAddr': ['Address (optional)', 'Địa chỉ (không bắt buộc)', '住所（任意）', '地址（選填）'],
     'ph:consentTel': ['0507-1340-2450 (optional)', '0507-1340-2450 (không bắt buộc)', '0507-1340-2450（任意）', '0507-1340-2450（選填）'],
 
     /* aria labels */
@@ -757,15 +758,15 @@
   const META = {
     ko: {
       title: 'KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 95개 도시 43만 | kamf.aidodo.kr',
-      desc: '한국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳, 모두 318만 곳을 지도에 탑재했습니다. 실증 매장 1호(익산 신동 서울식당)도 이 안에 함께 있습니다. 「내 주변」을 누르거나 “오사카 맛집”처럼 도시 이름을 검색하면 지도가 그곳으로 바로 전환합니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 기업·해외 바이어 DB는 aidodo.kr/directory/. 매장 관리는 사장님 로그인 후. 운영: 주식회사 케이알시스.'
+      desc: '한국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳, 모두 318만 곳을 지도에 탑재했습니다. 「내 위치」를 누르거나 “오사카 맛집”처럼 도시 이름을 검색하면 지도가 그곳으로 바로 전환합니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 광고 없이, 손님의 AI 비서(피클·ChatGPT 등)가 가게 AI와 직접 확인하는 매장 디렉터리입니다.',
     },
     en: {
       title: 'KAMF · Small-business store directory — 2.75M shops in Korea + 430,449 in 95 cities abroad',
-      desc: '2,753,778 shops across all 256 Korean districts plus 430,449 in 95 cities abroad (Tokyo, Osaka, Taipei, Bangkok, Paris, New York, Shanghai, Shenzhen and more) are on the map. Pick a province and district, or search an area name such as “Osaka food”, and the map flies there. Pilot #1 store: Seoul Sikdang in Sin-dong, Iksan. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
+      desc: '2,753,778 shops across all 256 Korean districts plus 430,449 in 95 cities abroad (Tokyo, Osaka, Taipei, Bangkok, Paris, New York, Shanghai, Shenzhen and more) are on the map. Pick a province and district, or search an area name such as “Osaka food”, and the map flies there. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
     },
     vi: {
       title: 'KAMF · Danh bạ cửa hàng hộ kinh doanh — 2,75 triệu ở Hàn Quốc + 430.449 ở 95 thành phố',
-      desc: 'Toàn bộ 2.753.778 quán ở 256 quận/huyện Hàn Quốc và 430.449 quán ở 95 thành phố nước ngoài (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…) đã ở trên bản đồ. Chọn tỉnh và quận/huyện, hoặc nhập khu vực như “오사카 맛집” để bản đồ bay tới. Quán thí điểm số 1: Nhà hàng Seoul (Iksan). Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
+      desc: 'Toàn bộ 2.753.778 quán ở 256 quận/huyện Hàn Quốc và 430.449 quán ở 95 thành phố nước ngoài (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…) đã ở trên bản đồ. Chọn tỉnh và quận/huyện, hoặc nhập khu vực như “오사카 맛집” để bản đồ bay tới. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
     },
     ja: {
       title: 'KAMF · 小規模事業者の店舗ディレクトリ — 韓国275万＋海外95都市39万店',
