@@ -227,7 +227,7 @@
     } else if (state.loading && !d) {
       body = '<article class="ow-card kcrm-empty"><p class="ow-sub">' + L5('장부를 불러오는 중…', 'Loading the ledger…', 'Đang tải sổ…', '台帳を読み込み中…', '正在載入帳本…') + '</p></article>';
     } else if (d && d.claimed === false) {
-      body = claimCard(d);
+      body = claimCard(d.needs_registration ? { store_key: state.storeKey, langs: ['ko', 'en', 'vi'] } : d);
     } else if (d) {
       body = tabs(d) + '<!--tab-->' + tabBody(d);
     }
@@ -239,7 +239,7 @@
   }
 
   function claimCard(d) {
-    var s = (d && d.store) || {};
+    var s = (d && (d.store || d)) || {};
     return '' +
       '<article class="ow-card kcrm-claim">' +
         '<h3>' + L5('이 매장을 내 매장으로 등록', 'Register this store to my account', 'Đăng ký quán này cho tài khoản của tôi', 'この店舗を私のアカウントに登録', '將此店登記到我的帳號') + '</h3>' +
