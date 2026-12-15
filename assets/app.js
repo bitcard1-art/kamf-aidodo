@@ -5625,7 +5625,7 @@
       : L5(' · 이 동 전체 보기', ' · showing the whole neighbourhood', ' · xem toàn phường', ' · この洞全体を表示', ' · 顯示此行政區全部');
     const cardName = extNow ? L5('매장', 'store', 'quán', '店舗', '店家')
       : L5('공공데이터 매장', 'Public-dataset stores', 'quán dữ liệu công khai', '公共データ店舗', '公共資料店家');
-    const srcName = extNow ? 'OpenStreetMap'
+    const srcName = extNow ? ((window.KAMF_IKSAN && window.KAMF_IKSAN.hasGplace && window.KAMF_IKSAN.hasGplace()) ? 'OpenStreetMap·Google Places' : 'OpenStreetMap')
       : L5('공공데이터', 'public data', 'dữ liệu công khai', '公共データ', '公共資料');
     const here = (pilotHere != null) ? pilotHere : !!(window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere());
     /* 검색어에서 지역명·동 이름을 찾아 다른 지역(행정동)으로 넘어온 경우 그 사실을 먼저 밝힌다. */

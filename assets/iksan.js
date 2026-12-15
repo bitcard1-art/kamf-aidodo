@@ -427,22 +427,31 @@
     var ko = dk[d];
     return (ko && ko !== d) ? d + ' (' + ko + ')' : d;
   }
+  /* 한 지역 안에 구글 플레이스에서 받은 매장이 있는지 — 지역 요약·합계 문구의 출처 표기에 쓴다. */
+  function hasGplace() {
+    if (!state.items) return false;
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].src === 'gplace') return true;
+    return false;
+  }
   /* 출처 배지 — OpenStreetMap / 대만 관광서 / 공공데이터 */
   function srcBadge(it, short) {
     var s = it && it.src;
     if (s === 'tw_tourism') return short ? '대만 관광서' : TT(['대만 관광서 등록', 'Taiwan Tourism Bureau', 'Cục Du lịch Đài Loan', '台湾観光署登録', '台灣觀光署 登録']);
     if (s === 'osm+tw_tourism') return short ? 'OSM + 대만 관광서' : TT(['OpenStreetMap · 대만 관광서', 'OpenStreetMap · Taiwan Tourism', 'OpenStreetMap · Cục Du lịch Đài Loan', 'OpenStreetMap・台湾観光署', 'OpenStreetMap · 台灣觀光署']);
     if (s === 'osm' || (it && /^osm:/.test(it.id || ''))) return short ? 'OpenStreetMap' : TT(['OpenStreetMap 등록', 'OpenStreetMap', 'OpenStreetMap', 'OpenStreetMap登録', 'OpenStreetMap 登録']);
+    /* 구글 플레이스에서 받아 적재한 매장(나트랑 한식당 등) — 출처를 OSM 과 섞지 않고 그대로 밝힌다. */
+    if (s === 'gplace' || (it && /^gplace:/.test(it.id || ''))) return short ? 'Google Places' : TT(['Google Places 등록', 'Google Places', 'Google Places', 'Google Places登録', 'Google Places 登録']);
     return short ? '공공데이터' : TT(['공공데이터 등록', 'Public dataset', 'Dữ liệu công khai', '公共データ登録', '公共資料登録']);
   }
   function regionLine(key, kind, n) {
     var ex = isExt(key);
+    /* 나트랑처럼 구글 플레이스에서 받은 매장이 섞인 지역은 출처를 둘 다 적는다(없는 도시는 그대로 OSM). */
     if (kind === 'total') return ex ? [
-      RN(key, 0) + ' OpenStreetMap 등록 매장 ' + nfmt(n) + '곳 · 실시간 지도 탑재',
-      nfmt(n) + ' stores in ' + RN(key, 1) + ' from OpenStreetMap, live on the map',
-      nfmt(n) + ' quán ' + RN(key, 2) + ' từ OpenStreetMap, trên bản đồ',
-      RN(key, 3) + 'のOpenStreetMap登録店舗 ' + nfmt(n) + '店 · 地図に反映中',
-      RN(key, 4) + 'OpenStreetMap 登録店家 ' + nfmt(n) + ' 家 · 即時上圖'
+      RN(key, 0) + (hasGplace() ? ' 공개 정보(OpenStreetMap·Google Places) 매장 ' : ' OpenStreetMap 등록 매장 ') + nfmt(n) + '곳 · 실시간 지도 탑재',
+      nfmt(n) + ' stores in ' + RN(key, 1) + ' from ' + (hasGplace() ? 'OpenStreetMap and Google Places' : 'OpenStreetMap') + ', live on the map',
+      nfmt(n) + ' quán ' + RN(key, 2) + ' từ ' + (hasGplace() ? 'OpenStreetMap và Google Places' : 'OpenStreetMap') + ', trên bản đồ',
+      RN(key, 3) + 'の' + (hasGplace() ? 'OpenStreetMap・Google Places 公開店舗 ' : 'OpenStreetMap登録店舗 ') + nfmt(n) + '店 · 地図に反映中',
+      RN(key, 4) + (hasGplace() ? 'OpenStreetMap・Google Places 公開店家 ' : 'OpenStreetMap 登録店家 ') + nfmt(n) + ' 家 · 即時上圖'
     ] : [
       RN(key, 0) + ' 공공데이터 매장 ' + nfmt(n) + '곳 · 실시간 지도 탑재',
       nfmt(n) + ' stores in ' + RN(key, 1) + ' from the public dataset, live on the map',
@@ -1877,7 +1886,9 @@
         '<div><dt>' + (/^osm:/.test(it.id) ? 'OSM ID' : (ex ? TT(['데이터 ID', 'Data ID', 'Mã dữ liệu', 'データID', '資料編號']) : TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號']))) + '</dt><dd>' + esc(it.id) + '</dd></div>' +
         (it.floor ? '<div><dt>' + TT(['층', 'Floor', 'Tầng', '階', '樓層']) + '</dt><dd>' + esc(it.floor) + '</dd></div>' : '') +
       '</dl>' +
-      '<p class="ik-m-warn">' + (ex
+      '<p class="ik-m-warn">' + (it.src === 'gplace'
+        ? TT(['이 매장은 Google Places 공개 정보(상호·주소·좌표·전화·영업시간)를 그대로 옮겨 적재했습니다. 값이 없는 항목은 비워 두고 채우지 않습니다. 평점·리뷰는 아래에서 구글 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'This store was added from what Google Places publishes (name, address, coordinates, phone, hours), copied as recorded. Missing values are left empty and never filled in. Ratings and reviews below are read live from the public Google page.', 'Quán này được thêm từ thông tin công khai trên Google Places (tên, địa chỉ, toạ độ, điện thoại, giờ mở cửa), giữ nguyên như đã ghi. Giá trị thiếu để trống, không điền. Điểm và đánh giá bên dưới chỉ đọc trực tiếp từ trang Google công khai.', 'この店舗は Google Places の公開情報（店名・住所・座標・電話・営業時間）をそのまま転記して登録しました。ない項目は空欄のままで、埋めることはしません。評価・口コミは下記で Google 公開ページをリアルタイムに確認した値のみ表示します。', '本店資料取自 Google Places 公開資訊（店名、地址、座標、電話、營業時間）並照原樣登録。缺少的項目留空，不會填入。下方評分與評論只顯示從 Google 公開頁面即時確認到的值。'])
+        : ex
         ? TT(['이 매장은 OpenStreetMap(ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? '과 대만 교통부 관광서 관광정보' : '') + '에 등록된 정보만 표시합니다. 전화·영업시간·홈페이지·SNS는 기록된 값만 그대로 보여 주며, 없는 값은 채우지 않습니다. 평점·리뷰는 아래에서 구글 공개 페이지를 실시간으로 확인한 값만 보여 드립니다. 네이버·카카오에는 이 매장이 등록되어 있지 않아 미등록으로 표시됩니다.', 'Only what is recorded in OpenStreetMap (ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? ' and the Taiwan Tourism Bureau dataset' : '') + ' is shown. Phone, hours, website and social links appear exactly as recorded; missing values are never filled in. Ratings below are read live from the public Google page, verified values only. Naver and Kakao have no listing for this store, so they are shown as not registered.', 'Chỉ hiển thị thông tin có trên OpenStreetMap (ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? ' và dữ liệu Cục Du lịch Đài Loan' : '') + '. Điện thoại, giờ, trang web, SNS là giá trị đã ghi; giá trị thiếu không được điền. Điểm bên dưới chỉ đọc trực tiếp từ trang Google công khai. Naver và Kakao không có quán này nên hiển thị là chưa đăng ký.', 'OpenStreetMap（ODbL）' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? 'と台湾交通部観光署の観光情報' : '') + 'に登録された情報のみ表示します。電話・営業時間・サイト・SNSは記録値のままで、ない値は埋めません。評価は下記でGoogle公開ページをリアルタイムに確認した値のみ表示します。Naver・Kakaoにはこの店舗の登録がないため「未登録」と表示します。', '僅顯示 OpenStreetMap（ODbL）' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? '與台灣交通部觀光署觀光資訊' : '') + ' 登録的資訊。電話、營業時間、網站、社群只顯示記錄值，缺少的值不補。下方評分只顯示從 Google 公開頁面即時確認到的值。Naver、Kakao 沒有這家店的登錄，顯示為未登錄。'])
         : TT(['이 매장은 공공데이터(상가·상권정보)에 등록된 정보만 표시합니다. 영업시간·메뉴·전화·사진은 사장님 연동 전이라 비어 있으며, 확인되지 않은 값은 채우지 않습니다. 평점·리뷰는 아래에서 구글·네이버·카카오 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'Only what the public shop dataset records is shown. Hours, menu, phone and photos are empty until the owner links the store; unconfirmed values are never filled in. Ratings and reviews below are read live from the public Google, Naver and Kakao pages, verified values only.', 'Chỉ hiển thị thông tin có trong dữ liệu công khai. Giờ, thực đơn, điện thoại, ảnh để trống tới khi chủ quán liên kết; không điền giá trị chưa xác nhận. Điểm và đánh giá bên dưới chỉ hiển thị giá trị đọc trực tiếp từ trang công khai Google, Naver, Kakao.', '公共データ（商街情報）に登録された情報のみ表示します。営業時間・メニュー・電話・写真はオーナー未連携のため空欄で、未確認の値は埋めることはしません。評価・口コミは下記でGoogle・Naver・Kakaoの公開ページをリアルタイムに確認し、確認できた値のみ表示します。', '僅顯示公共資料（商街資訊）登錄的內容。營業時間、菜單、電話、照片在老闆連結前為空白，未確認的值不會填入。下方評分與評論只顯示從 Google、Naver、Kakao 公開頁面即時確認到的值。'])) + '</p>' +
       '<div class="ik-live-host" id="ikRateHost"></div>' +
@@ -2889,6 +2900,8 @@
     pilotHere: function () { return (LINKED[resolveKey(state.active)] || []).length > 0; },
     defaultCode: DEFAULT_CODE,
     countOf: countOf,
+    /* 구글 플레이스에서 받은 매장이 섞여 있는지 — 화면 문구의 출처 표기에 쓴다. */
+    hasGplace: function () { return hasGplace(); },
     /* 업종 낱말만 있는 검색어에서 그 낱말을 빼는 공개 함수(업종 선택기와 함께 쓳) */
     stripCatWords: stripChipTerms,
     run: function (q, cat, dong, sit) {

@@ -1,5 +1,43 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-15 (37차) — 나트랑 「한식」에 실제 한식당 52곳 적재 (Google Places)
+
+지시(대표님): 나트랑 한식 검색이 비어 보이는 문제의 보강 방법으로 **① Google Places API** 선택(`"1"`).
+
+### 수집
+- Places API (New) — `searchText` 8개 질의(`Korean restaurant in Nha Trang`, `나트랑 한식당`, `나트랑 삼겹살`, `Korean BBQ Nha Trang`, `nhà hàng Hàn Quốc Nha Trang`, `Korean food kimchi bibimbap`, `한식당 나트랑 갈비 국밥`, `Korean fried chicken Nha Trang`, 반경 10km·중심 12.2388,109.1967) + `searchNearby`(`korean_restaurant`, 10km·20km) → 중복 제거 후 **후보 68곳**.
+- 각 후보를 Place Details(주소구성·리뷰·영업시간·전화·홈페이지)로 확인. 수집·판별 스크립트: `tools/_nhatrang_korean_places.py`.
+
+### 판별 (업종 분류만 믿지 않음)
+- Google 업종이 `korean_restaurant` 여도 실제로는 베트남 식당인 곳이 있었다 — `Quán cơm Bình Minh`, `Vietnamese Flavor Rice Pot Restaurant`(리뷰가 베트남 밥집), 폐업 `Nhà Xanh`.
+- 상호·리뷰에서 한식 근거가 확인된 **52곳만** 적재. 제외 16곳: K.HOUSE(비치 바), BBQ ỈN ƠI(스모크 BBQ), Gà La Cà·Chicken K(비스트로), Đa Dạng BBQ(리뷰에 한식 근거 없음), 나트랑 스푼(리뷰·평점 0), 하랑식당(깜람 — 나트랑 경계 밖 18km) 등.
+
+### 적재 (`data/nhatrang-merchants.json`, v2 형식 그대로)
+- `catL='음식'` · `catM='한식'`(M 사전에 신규) · `catS='한식'`(S 사전에 신규). 한식 검색 규칙(`HANGUK_TEST`)이 `catM`을 먼저 보므로 업종 확장 로직과 무관하게 바로 잡힌다.
+- id `gplace:<place_id>`, `P` 사전에 `gplace:` 추가. 전화·홈페이지·영업시간(요일 묶음)·Google Maps 주소는 `extra` 에, 없는 값은 비움.
+- 행정동(D)은 Google 주소에 구(phường)가 없어 기존 데이터 관례(1,004곳 중 998곳이 `나트랑`)를 그대로 따랐다. 주소는 도로명까지 그대로 표시.
+- `count` 1,004 → **1,056**, `assets/intl-regions.js` NT count·total(430,450 → 430,502), `llms.txt` 수치 동기화.
+
+### 화면(출처를 섞지 않음)
+- 카드·상세 배지 **Google Places 등록**, 상세 안내문을 OSM 문구와 분리("Google Places 공개 정보를 그대로 옮겨 적재, 없는 값은 채우지 않음").
+- 지역 요약·AI 한 줄 요약의 출처 표기를 `OpenStreetMap·Google Places` 로 (구글 매장이 있는 지역에서만).
+- 캐시 — `app.js?v=20261215ntkorean2`, `iksan.js?v=20261215ntkorean2`, `sw.js kamf-v100-20261215ntkorean2`.
+
+### 검증 (배포 전 로컬 · `tools/_korean_fix_check.py`)
+| 검색 | 나트랑 |
+|---|---|
+| 한식 | **53곳**(신규 52 + 기존 1) — 안내문(대체 업종) 없음 |
+| 중식 | 3곳 (짬뽕·짜장 상호가 중식으로도 잡힘) |
+| 일식 / 양식 / 분식 / 스파 | 10 / 32 / 41 / 16 (변동 없음) |
+| 전체 | 1,054곳(중복 제거 후) |
+
+- 1440·390 화면에서 목록·카드·상세 모달 확인, 콘솔 오류 0.
+
+### 남은 한계
+- 평점·리뷰 수는 저장하지 않는다(조회 시 공개 페이지에서 확인). 영업시간은 Google 표기 기준이라 공휴일·임시휴무는 반영되지 않는다.
+- 메뉴는 사장님 연동 전까지 `메뉴 미등록` 그대로다.
+- 다시 수집할 때는 Places API 호출 비용이 든다(이번 1회: 68곳 상세 조회).
+
 ## 2026-12-15 (35차) — 사장님 화면 「시장분석」 카드 1장 추가
 
 지시(대표님): "KAMF 사장님 화면에 시장분석 1장 추가."
