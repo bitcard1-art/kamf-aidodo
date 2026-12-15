@@ -7286,7 +7286,7 @@
       '<p class="kp-hint">' + L5('누르면 캄프 매장을 실제로 1건 조회하고 예약 권한을 확인합니다. 예약을 만들지는 않습니다.', 'Press to look up one real KAMF store and check the booking scope. It does not create a booking.', 'Nhấn để tra cứu thật một quán KAMF và kiểm tra phạm vi đặt chỗ. Không tạo đơn đặt chỗ.', '押すとKAMF店舗を実際に1件照会し、予約権限を確認します。予約は作りません。', '按下會實際查詢 1 家 KAMF 店家並確認訂位權限，不會建立訂位。') + '</p>';
 
     if (pickleRes) {
-      html += '<div class="kp-res" data-state="' + (pickleRes.state === 'err' ? 'err' : 'ok') + '">' +
+      html += '<div class="kp-res" role="status" aria-live="polite" data-state="' + (pickleRes.state === 'err' ? 'err' : 'ok') + '">' +
           '<div class="kp-res-h"><span aria-hidden="true">' + (pickleRes.state === 'err' ? '!' : '✓') + '</span><span>' + (pickleRes.state === 'err'
             ? L5('연동 확인 실패', 'Link check failed', 'Kiểm tra kết nối thất bại', '連携確認に失敗', '連結確認失敗')
             : L5('연동 완료', 'Linked', 'Đã kết nối', '連携完了', '連結完成')) + '</span>' +
@@ -8988,6 +8988,7 @@
       if (e.key === 'Escape') {
         const dr = document.querySelector('#placeDrawer');
         if (dr && dr.classList.contains('on')) { closePlaceDrawer(); return; }
+        if (document.querySelector('#pickleModal') && document.querySelector('#pickleModal').classList.contains('open')) { closeModal('pickleModal'); return; }
         if (document.querySelector('#loginModal') && document.querySelector('#loginModal').classList.contains('open')) { closeModal('loginModal'); return; }
         if (document.querySelector('#shareModal') && document.querySelector('#shareModal').classList.contains('open')) { closeModal('shareModal'); return; }
         if (document.querySelector('#aiReadModal') && document.querySelector('#aiReadModal').classList.contains('open')) { closeModal('aiReadModal'); }
