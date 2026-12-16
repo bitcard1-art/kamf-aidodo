@@ -1,0 +1,126 @@
+{
+ "tag": "live2",
+ "mode": "live",
+ "checks": {
+  "p1440.short_hidden": {
+   "ok": true,
+   "detail": null
+  },
+  "p1440.shown": {
+   "ok": false,
+   "detail": ""
+  },
+  "p1440.cards": {
+   "ok": false,
+   "detail": 0
+  },
+  "p1440.card_fields": {
+   "ok": false,
+   "detail": {
+    "name": "",
+    "star": "",
+    "google": false,
+    "focus": false
+   }
+  },
+  "p1440.open_badge": {
+   "ok": false,
+   "detail": null
+  },
+  "p1440.note": {
+   "ok": false,
+   "detail": ""
+  },
+  "p1440.no_overflow": {
+   "ok": true,
+   "detail": 0
+  },
+  "p1440.ik_count_unchanged": {
+   "ok": true,
+   "detail": "서울특별시 중구 매장 62곳 · “마사지”"
+  },
+  "p1440.focus_moves_map": {
+   "ok": true,
+   "detail": {
+    "before": [
+     37.56234774013973,
+     126.99726799999998
+    ],
+    "after": [
+     37.54311415859371,
+     126.94778323173524
+    ]
+   }
+  },
+  "p1440.no_errors": {
+   "ok": true,
+   "detail": []
+  },
+  "p390.short_hidden": {
+   "ok": true,
+   "detail": null
+  },
+  "p390.shown": {
+   "ok": false,
+   "detail": ""
+  },
+  "p390.cards": {
+   "ok": false,
+   "detail": 0
+  },
+  "p390.card_fields": {
+   "ok": false,
+   "detail": {
+    "name": "",
+    "star": "",
+    "google": false,
+    "focus": false
+   }
+  },
+  "p390.open_badge": {
+   "ok": false,
+   "detail": null
+  },
+  "p390.note": {
+   "ok": false,
+   "detail": ""
+  },
+  "p390.no_overflow": {
+   "ok": true,
+   "detail": 0
+  },
+  "p390.ik_count_unchanged": {
+   "ok": true,
+   "detail": "서울특별시 중구 매장 62곳 · “마사지”"
+  },
+  "p390.focus_moves_map": {
+   "ok": true,
+   "detail": {
+    "before": [
+     37.56234774013973,
+     126.99726799999998
+    ],
+    "after": [
+     37.54311415859371,
+     126.94781541824342
+    ]
+   }
+  },
+  "p390.no_errors": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "fails": [
+  "p1440.shown ",
+  "p1440.cards 0",
+  "p1440.card_fields {'name': '', 'star': '', 'google': False, 'focus': False}",
+  "p1440.open_badge ",
+  "p1440.note ",
+  "p390.shown ",
+  "p390.cards 0",
+  "p390.card_fields {'name': '', 'star': '', 'google': False, 'focus': False}",
+  "p390.open_badge ",
+  "p390.note "
+ ]
+}

@@ -96,7 +96,13 @@ with sync_playwright() as pw:
         pg.fill("#dirSearch", "")
         pg.wait_for_timeout(200)
         pg.type("#dirSearch", "마사지", delay=70)
-        pg.wait_for_timeout(3000)
+        # 첫 구글 호출은 서버가 구글을 읽느라 몇 초 걸린다(live 실측 7.3초)
+        pg.wait_for_timeout(12000 if MODE == "live" else 3000)
+        if MODE == "live":
+            try:
+                pg.wait_for_selector("#ikGp .ik-gp-card", timeout=15000)
+            except Exception:
+                pass
         if MODE == "local":
             ok(tag + ".debounce_once", len(calls) - base_calls <= 1, len(calls) - base_calls)
         g = pg.evaluate("""() => { const box = document.querySelector('#ikGp'); if (!box) return {none: true};

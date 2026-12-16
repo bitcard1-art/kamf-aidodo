@@ -5088,6 +5088,20 @@
     gpTimer = setTimeout(gpRun, 520);
   }
 
+  /* 첫 호출은 구글 응답을 기다리느라 몇 초 걸린다 — 빈 화면 대신 «찾는 중» 한 줄을 보여 준다. */
+  function gpLoading(q) {
+    const box = document.getElementById('ikGp');
+    const grid = document.getElementById('ikGpGrid');
+    const cnt = document.getElementById('ikGpCount');
+    const note = document.getElementById('ikGpNote');
+    if (!box || !grid) return;
+    gpLast = [];
+    grid.innerHTML = '';
+    if (cnt) cnt.textContent = '';
+    if (note) note.textContent = L5('구글에서 “' + q + '”을(를) 찾고 있습니다 — 보통 몇 초 걸립니다.', 'Searching Google for “' + q + '” — this usually takes a few seconds.', 'Đang tìm “' + q + '” trên Google — thường mất vài giây.', 'Googleで「' + q + '」を探しています — 通常数秒かかります。', '正在 Google 搜尋「' + q + '」 — 通常需要幾秒。');
+    box.hidden = false;
+  }
+
   function gpRun() {
     gpTimer = null;
     const q = (dirQuery || '').trim();
@@ -5096,6 +5110,7 @@
     const key = [lang || 'ko', area, q].join('|');
     const hit = gpCache[key];
     if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q); return; }
+    gpLoading(q);
     const tick = ++gpTick;
     if (gpAbort) { try { gpAbort.abort(); } catch (e) {} }
     const ctrl = ('AbortController' in window) ? new AbortController() : null;
