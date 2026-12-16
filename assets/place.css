@@ -577,6 +577,11 @@
    ============================================================ */
 .df-main{margin:12px 0 0;}
 .df-searchwrap{display:flex;flex-direction:column;gap:9px;}
+/* 파일럿 안내 — 첫 화면 (2026-12-17) */
+.df-pilotnote{margin:0 0 10px;padding:10px 13px;border:1px solid #CFE3DD;border-left:3px solid #0E5B52;border-radius:11px;background:#F4FAF8;}
+.df-pn-t{margin:0;font-size:12.8px;font-weight:800;line-height:1.5;color:#123B33;word-break:keep-all;}
+.df-pn-d{margin:3px 0 0;font-size:11.4px;line-height:1.55;color:#4A625C;word-break:keep-all;}
+@media (max-width:560px){.df-pilotnote{padding:9px 11px;} .df-pn-t{font-size:11.8px;} .df-pn-d{font-size:10.6px;}}
 .df-searchbig{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:var(--shadow-sm);}
 .df-searchbig > svg{width:18px;height:18px;color:var(--muted-2);flex:none;}
 .df-searchbig input{flex:1;min-width:0;height:46px;border:0;background:transparent;font-family:inherit;font-size:15px;color:var(--ink);outline:none;}

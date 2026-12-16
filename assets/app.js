@@ -4373,6 +4373,10 @@
 
       '<div id="dfLocalBody" role="tabpanel" aria-labelledby="secTab-local" data-sector-only="local"' + secHid('local') + '>' +
       '<section class="df-main" id="dfFind">' +
+        '<div class="df-pilotnote" role="note">' +
+          '<p class="df-pn-t">' + L5('공개 데이터 기초 풀 위에서, 사장님 동의 매장 파일럿을 모집 중입니다 — 한 동네·한 업종 100곳 목표', 'On top of the public-data base pool, we are recruiting a consent pilot — 100 stores in one neighbourhood and one category', 'Trên nguồn dữ liệu công khai, đang tuyển thử nghiệm đồng ý — 100 quán trong một khu phố, một ngành', '公開データの基礎プールの上で、オーナー同意店舗のパイロットを募集中 — 一つの街・一つの業種100店が目標', '在公開資料基礎池之上，正招募老闆同意店家試辦 — 一個街區、一個業別 100 家為目標') + '</p>' +
+          '<p class="df-pn-d">' + L5('지도에 깔린 수는 동의 전 후보입니다. 입점·기본 AI 응대 월 29,000원부터(VAT 별도) · 첫 2주 무료 파일럿', 'The number on the map counts candidates before consent. Listing and basic AI response from ₩29,000/month (VAT excluded) · first 2 weeks free', 'Số trên bản đồ là ứng viên trước khi đồng ý. Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 2 tuần đầu miễn phí', '地図上の数は同意前の候補です。掲載・基本AI応答は月29,000ウォンから（VAT別）・最初の2週間は無料パイロット', '地圖上的數字是同意前候選。上架與基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 2 週免費試辦') + '</p>' +
+        '</div>' +
         '<div class="df-searchwrap">' +
           '<div class="df-searchbig">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
