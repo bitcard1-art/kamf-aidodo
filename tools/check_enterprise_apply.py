@@ -65,7 +65,7 @@ FIRST = r"""
   const b = (s) => { const el = document.querySelector(s); if (!el) return null; const r = el.getBoundingClientRect();
     return {top: Math.round(r.top), bottom: Math.round(r.bottom), h: Math.round(r.height)}; };
   return {vh: window.innerHeight, scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth,
-    form: b('#dfEntApplyForm'), send: b('#dfEntSend'), who: b('.sec-apply-who'), apply: b('#secEntApply'),
+    form: b('#dfEntApplyForm'), send: b('#dfEntSend'), who: b('.sec-apply-contact'), apply: b('#secEntApply'),
     fields: ['dfEntCo','dfEntNm','dfEntEm','dfEntTel','dfEntArea','dfEntMsg','dfEntAgree'].filter(id => document.getElementById(id)).length,
     formTag: !!document.querySelector('#dfEntApplyForm')};
 }
@@ -91,7 +91,8 @@ with sync_playwright() as pw:
         ok(tag + ".form_visible", m["formTag"] and m["fields"] == 7, m["fields"])
         ok(tag + ".form_first_screen", m["form"] and m["form"]["top"] < m["vh"] and m["send"] and m["send"]["bottom"] <= m["vh"],
            {"vh": m["vh"], "form": m["form"], "send": m["send"]})
-        ok(tag + ".contact_first_screen", m["who"] and m["who"]["bottom"] <= m["vh"], m["who"])
+        # 담당자 연락은 2026-12-16 지시로 섹션 맨 뒤 한 줄로 옮겼다 — 첫 화면이 아니라 「있고 읽히는지」를 본다.
+        ok(tag + ".contact_present", bool(m["who"]) and m["who"]["h"] > 0, m["who"])
         inside = pg.evaluate("() => { const el = document.querySelector('#dfEntApplyForm'); const r = el.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth; }")
         ok(tag + ".no_overflow", m["scrollW"] <= m["innerW"] and inside, {"scrollW": m["scrollW"], "innerW": m["innerW"]})
 

@@ -28,7 +28,7 @@
 - **검색 연동** — 매장 검색줄에 `케이알시스`/`KRSYS`가 들어오면 검색줄 바로 아래(모바일 첫 화면 안)에 공식 카드(`#dfKrsysHit`): AI CS · 영업/견적 · 판크 의장/이동수 명함 · `기업 탭에서 전체 보기 →`(`data-sector-go="enterprise"`). 이 검색어에서만 보이고, **매장 결과·`#dirCount`·`#ikCount`·필터·지도 집계는 건드리지 않는다.** 카드가 뜰 때 매장 0건 요약(`#dfAiNote`)만 접어 모순된 문장이 겹쳐 보이지 않게 했다.
 - **캐시** — `sw.js` `kamf-v109-20261216krsys1`, `place.css`·`app.js` `?v=20261216krsys1`.
 - **검증(local Playwright, `tools/check_krsys_cs.py`)** — 55항목 전부 PASS: 1440×900·390×844 콘솔·페이지 에러 0, 가로 넘침 0px(블록·iframe·검색 카드 포함), 블록이 신청란 아래·샘플 위에 오는 순서, 버튼 3·href/target, 판크 링크 2, 인라인 iframe 열기/닫기(390 높이 630px·1440 674px), 검색 카드 노출/숨김·링크 4·기업 탭 이동, 5개국어 문구 실측.
-- **회귀 없음** — 8개 검색어(카페·맛집·마사지·스파·케이알시스·KRSYS·세종시청·나트랑 맛집)의 `#dirCount`·`#ikCount`·`#ikNote`·카드·피드·`#ikMore`·전체 매장 수 값이 **배포 전 라이브와 완전 동일**(차이 0필드). 기존 `tools/check_ent_cs.py` 17항목 PASS. `tools/check_enterprise_apply.py` 는 `contact_first_screen` 2건이 실패하나 **배포 전 라이브에서도 동일하게 실패**(옛 `.sec-apply-who` 셀렉터가 12-16 담당자 줄을 섹션 끝으로 옮기며 사라진 탓 — 이번 변경과 무관).
+- **회귀 없음** — 8개 검색어(카페·맛집·마사지·스파·케이알시스·KRSYS·세종시청·나트랑 맛집)의 `#dirCount`·`#ikCount`·`#ikNote`·카드·피드·`#ikMore`·전체 매장 수 값이 **배포 전 라이브와 완전 동일**(차이 0필드). 기존 `tools/check_ent_cs.py` 17항목 PASS. `tools/check_enterprise_apply.py` 는 옛 `.sec-apply-who` 셀렉터 때문에 `contact_first_screen` 2건이 실패했는데(배포 전 라이브에서도 동일), 12-16 담당자 줄이 섹션 끝 `.sec-apply-contact` 로 옮겨진 현행 화면에 맞춰 점검을 `contact_present` 로 고쳐 **50항목 전부 PASS**.
 - 스크린샷: `downloads/kamf-krsys-cs-390.png` · `downloads/kamf-krsys-cs-1440.png`, 점검용 `screenshots/qa-krsys-cs/k3-*.png`
 
 ## 2026-12-16 (40차) — 🥒 피클 초간단 1줄 연결(전 사이트 통합 키) + KAMF 검색 동의어 통합·5건 미만 구글 지도 링크
