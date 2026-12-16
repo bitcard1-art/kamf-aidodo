@@ -40,10 +40,11 @@
   function q(n) { return nf(Math.round(n)); }
 
   var API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/places-batch-score';
-  var HOME = '52140';                       /* 익산시 — 실증 1호 매장(서울식당)이 있는 곳 */
-  var DEFAULTS = ['52140', '11680', '26350'];
+  /* 기본 상권 = 서울 중구(서울시청). 매장이 정해지기 전까지는 서울시청을 기준점으로 쓴다. */
+  var HOME = '11140';
+  var DEFAULTS = ['11140', '11680', '26350'];
   var REP_N = 3;                            /* 상권별 실시간 조회 대표 매장 수 */
-  var STORE = { lat: 35.9590134, lng: 126.9641655 };  /* 서울식당(실증 1호) 좌표 */
+  var STORE = { lat: 37.5665, lng: 126.9780 };  /* 서울시청 — 매장 미지정 시 기준점 */
 
   var oa = {
     codes: DEFAULTS.slice(),
@@ -775,7 +776,7 @@
     var add = t.closest('[data-oa-add]');
     if (add) {
       var used = oa.codes.filter(Boolean);
-      var pool = ['26350', '11680', '50110', '52140', '41135', '27260', '11440', '11110'];
+      var pool = ['26350', '11680', '50110', '41135', '27260', '11440', '11110', '11140'];
       var pick = '';
       for (var k = 0; k < pool.length; k++) { if (used.indexOf(pool[k]) < 0) { pick = pool[k]; break; } }
       if (pick) { oa.codes[2] = pick; oa.dongs[2] = ''; render(); }

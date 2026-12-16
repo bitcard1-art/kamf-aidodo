@@ -39,7 +39,7 @@
      레거시 파일(data/iksan-merchants.json, data/giheung-merchants.json)은 더 읽지 않고,
      전국 시·군·구 256개와 같은 data/regions/{code}.json 을 그대로 쓴다. */
   var DEFAULT_CODE = '11140';
-  var ALIAS = { iksan: '52140', giheung: '41463' };  /* 옛 링크(?region=iksan) 호환 */
+  var ALIAS = { giheung: '41463' };  /* 옛 링크(?region=giheung) 호환 — 익산 별칭은 지웠다(기본 지역으로 쓰이지 않게) */
   var REGIONS = {};
   var REGION_KEYS = [];  /* 옛 지역 버튼 제거 — 전국 선택기 하나로 통일 */
 

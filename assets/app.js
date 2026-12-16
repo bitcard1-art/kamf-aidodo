@@ -3025,6 +3025,11 @@
     try { return (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? (window.KAMF_IKSAN.region() || '') : ''; }
     catch (e) { return ''; }
   }
+  /* 기본 지역 = 서울 중구(서울시청). 익산(52140)은 어느 기본값에도 쓰지 않는다. */
+  function dfDefaultCode() {
+    try { return (window.KAMF_IKSAN && window.KAMF_IKSAN.defaultCode) || '11140'; }
+    catch (e) { return '11140'; }
+  }
   function dfPilotKeyHere(k) {
     const b = PLACE_DATA[k];
     if (!b) return false;
@@ -3692,7 +3697,7 @@
       [L5('접수 즉시 TRACE 기록', 'TRACE record on arrival', 'Ghi TRACE ngay khi nhận', '受付と同時にTRACE記録', '受理即寫入 TRACE'),
        L5('신청 내용·시각·경로가 원장에 남습니다.', 'What was sent, when and from where goes into the ledger.', 'Nội dung, thời điểm và đường dẫn được ghi vào sổ.', '申込内容・時刻・経路が台帳に残ります。', '申請內容、時間與來源都寫進帳本。')],
       [L5('영업·CS 본부 배정', 'Assigned to sales and CS', 'Phân về bán hàng · CS', '営業・CS本部へ割当', '分派業務、客服本部'),
-       L5('고도희 총괄이 소관 본부를 정해 담당자를 붙입니다.', 'The head of the division names the desk and the owner.', 'Tổng phụ trách chọn bộ phận và người phụ trách.', '統括が所管本部を決めて担当を付けます。', '總括決定所屬本部並指派承辦人。')],
+       L5('영업·CS 본부가 겸임 담당자를 지정합니다.', 'The sales and CS division assigns the owner.', 'Bộ phận bán hàng · CS chỉ định người phụ trách.', '営業・CS本部が担当者を指名します。', '業務與客服本部指派承辦人。')],
       [L5('1영업일 내 회신', 'Reply within one business day', 'Phản hồi trong 1 ngày làm việc', '1営業日以内に返信', '1 個工作日內回覆'),
        L5('담당자가 연락해 시범 계정과 자료를 안내합니다.', 'The owner contacts you with the pilot account and material.', 'Phụ trách liên hệ, gửi tài khoản dùng thử và tài liệu.', '担当者が連絡し、実証アカウントと資料を案内します。', '承辦人聯繫並提供試辦帳號與資料。')]
     ];
@@ -3701,11 +3706,6 @@
         '<p class="sec-k">' + L5('🏢 기업 AI 시범·도입 바로 신청', '🏢 Apply for an enterprise AI pilot now', '🏢 Đăng ký ngay bản thử AI doanh nghiệp', '🏢 企業AIの実証・導入をすぐ申し込む', '🏢 企業 AI 試辦 · 導入 立即申請') + '</p>' +
         '<h2 class="sec-h2">' + L5('회사 이름만 넣고 신청하면, 1영업일 안에 담당자가 시범 계정을 열어 드립니다', 'Type your company name and apply — a manager opens a pilot account within one business day', 'Chỉ cần nhập tên công ty và gửi — trong 1 ngày làm việc phụ trách sẽ mở tài khoản dùng thử', '会社名を入れて申し込めば、1営業日以内に担当者が実証アカウントを開きます', '只要填公司名稱送出，1 個工作日內承辦人就為您開立試辦帳號') + '</h2>' +
         '<p class="sec-d">' + L5('AI 영업·AI 콜센터·통합 CS·AI BPO 중 필요한 것부터 시범으로 열어 보고, 사내 결재에 쓸 자료까지 받아 보세요.', 'Start with whichever you need — AI sales, AI call centre, unified CS or AI BPO — and get the material your internal approval needs.', 'Bắt đầu thử phần bạn cần — bán hàng AI, tổng đài AI, CS hợp nhất hoặc BPO AI — và nhận cả tài liệu để trình duyệt nội bộ.', 'AI営業・AIコールセンター・統合CS・AI BPOのうち必要なものから実証で試し、社内決裁用の資料まで受け取れます。', 'AI 業務、AI 客服中心、整合客服、AI BPO 中先從需要的項目試辦，並取得內部簽核所需資料。') + '</p>' +
-        '<ul class="sec-apply-who">' +
-          '<li><b>' + L5('담당', 'Contact', 'Phụ trách', '担当', '承辦') + '</b>' + L5('AIDODO 기업 도입 본부 · 총괄 고도희 · AX 클라우드 본부장 차수빈', 'AIDODO enterprise onboarding desk · head Go Dohee · AX Cloud head Cha Subin', 'Bộ phận tiếp nhận doanh nghiệp AIDODO · tổng phụ trách Go Dohee · trưởng bộ phận AX Cloud Cha Subin', 'AIDODO企業導入本部 · 統括コ・ドヒ · AXクラウド本部長チャ・スビン', 'AIDODO 企業導入本部 · 總括高度熙 · AX 雲端本部長車秀彬') + '</li>' +
-          '<li><b>' + L5('이메일', 'Email', 'Email', 'メール', 'Email') + '</b><a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a></li>' +
-          '<li><b>' + L5('전화', 'Phone', 'Điện thoại', '電話', '電話') + '</b><a href="tel:+82215447668">02-1544-7668</a> <span class="sec-apply-hrs">' + L5('평일 09:00–18:00 KST', 'weekdays 09:00–18:00 KST', 'ngày thường 09:00–18:00 KST', '平日 09:00–18:00 KST', '平日 09:00–18:00 KST') + '</span></li>' +
-        '</ul>' +
       '</div>' +
       '<div class="sec-apply-g">' +
         '<form class="sec-apply-form" id="dfEntApplyForm" novalidate>' +
@@ -3737,9 +3737,13 @@
           '<ol class="sec-apply-flow">' + flow.map(function (f, i) {
             return '<li><span class="sec-apply-flow-n">' + (i + 1) + '</span><span><b>' + f[0] + '</b>' + f[1] + '</span></li>';
           }).join('') + '</ol>' +
-          '<p class="sec-apply-note">' + L5('바로 통화가 필요하면 02-1544-7668로 전화하시면 됩니다. 신청서와 같은 번호로 접수됩니다.', 'If you need to talk now, call 02-1544-7668 — it reaches the same desk the form goes to.', 'Cần trao đổi ngay, gọi 02-1544-7668 — cùng bộ phận nhận đơn.', 'すぐ話したい場合は 02-1544-7668 へ。申込書と同じ窓口につながります。', '需要立即通話請撥 02-1544-7668，與申請書送往同一窗口。') + '</p>' +
         '</aside>' +
       '</div>' +
+      '<p class="sec-apply-contact">' +
+        L5('담당', 'Contact', 'Phụ trách', '担当', '承辦') + ' · ' +
+        L5('AIDODO 기업 도입 본부 · 총괄 고도희 · 본부장 차수빈', 'AIDODO enterprise onboarding desk · head Go Dohee · Cha Subin', 'Bộ phận tiếp nhận doanh nghiệp AIDODO · Go Dohee · Cha Subin', 'AIDODO企業導入本部 · 統括コ・ドヒ · 本部長チャ・スビン', 'AIDODO 企業導入本部 · 高度熙 · 車秀彬') + ' · ' +
+        '<a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a>' +
+      '</p>' +
     '</section>';
   }
 
@@ -7454,8 +7458,8 @@
     const name = umClean(rec.name) || L5('이름 없는 매장', 'Unnamed store', 'Quán chưa đặt tên', '名前未設定の店舗', '未命名店家');
     const addr = umClean(rec.addr);
     const kind = rec.kind || 'etc';
-    const region = rec.region || '52140';
-    const kr = region === '52140';
+    const region = rec.region || dfCurRegion() || dfDefaultCode();
+    const kr = /^\d{5}$/.test(region);
     return {
       user: true,
       region: region,
@@ -7506,7 +7510,7 @@
     if (!Array.isArray(list)) list = [];
     umRecords = list.filter(function (r) { return r && r.name; });
     umRecords.forEach(function (r) {
-      if (!r.region) r.region = '52140';
+      if (!r.region) r.region = dfCurRegion() || dfDefaultCode();
       umAdd(r);
     });
   }
@@ -7695,9 +7699,9 @@
       let lat = parseFloat(form.lat.value), lng = parseFloat(form.lng.value);
       if (!isFinite(lat) || !isFinite(lng)) {
         if (dfMap) { const c = dfMap.getCenter(); lat = c.lat; lng = c.lng; }
-        else { lat = 36.4; lng = 127.8; }
+        else { lat = DF_HOME.lat; lng = DF_HOME.lng; }
       }
-      const region = (form.region && form.region.value) ? form.region.value : (dfCurRegion() || '52140');
+      const region = (form.region && form.region.value) ? form.region.value : (dfCurRegion() || dfDefaultCode());
       const rec = {
         name: name, addr: (form.addr.value || '').trim(), kind: form.kind.value,
         phone: (form.phone.value || '').trim(), open: form.open.value || '10:00', close: form.close.value || '22:00',
