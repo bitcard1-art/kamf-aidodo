@@ -4276,7 +4276,7 @@
           '<span>' + it[2] + '</span>' +
           '<a href="' + it[3] + '" target="_blank" rel="noopener">' + it[4] + ' ↗</a>' +
           (it[0] === '②'
-            ? '<button type="button" class="sec-inf-pickle" data-pickle-open>' + L5('🥒 피클 연동 토큰 발급', '🥒 Issue a Pickle token', '🥒 Cấp token Pickle', '🥒 Pickle連携トークンを発行', '🥒 簽發 Pickle 權杖') + '</button>'
+            ? '<button type="button" class="sec-inf-pickle" data-pickle-open>' + L5('🥒 피클 연결 키 발급', '🥒 Issue a Pickle connect key', '🥒 Cấp khoá kết nối Pickle', '🥒 Pickle接続キーを発行', '🥒 簽發 Pickle 連接密鑰') + '</button>'
             : '') +
         '</div>';
       }).join('') + '</div>' +
@@ -6764,8 +6764,11 @@
   const PICKLE_MCP = 'https://api.aidodo.kr/mcp';
   const PICKLE_KEY = 'kamf.pickle.grant.v1';
   const PICKLE_AGENT = { id: 'pickle', name: '피클', vendor: 'AIDODO' };
-  const PICKLE_SCOPES = ['kamf:book', 'kamf:store'];
-  const PICKLE_TTL_HOURS = 168;
+  /* AIDODO 전 사이트 통합 권한 (2026-12-16) — 백엔드 /v1/delegation/policy 가 받는 업무 범위 전부
+     (관리자 전용 admin:read 제외). 키 하나로 캄프·쇼케이스·PRO·B2B·BPO·영업이 모두 연결된다. */
+  const PICKLE_SCOPES = ['kamf:book', 'kamf:store', 'showcase:memo', 'pro:knowledge', 'b2b:rfq', 'bpo:submit', 'sales:draft'];
+  /* 백엔드 지원 최장(720시간 = 30일). 화면에는 기간 안내를 두지 않는다 — 2026-12-16 의장 지시(무제한). */
+  const PICKLE_TTL_HOURS = 720;
   let pickleGrant = null;      /* {token, jti, expires_at, scopes, at} */
   let pickleBusy = false;
   let pickleErr = '';
@@ -6781,6 +6784,8 @@
       const g = JSON.parse(raw);
       if (!g || !g.token || !/^dt_/.test(String(g.token))) { pickleGrant = null; return; }
       if (g.expires_at && new Date(g.expires_at).getTime() < Date.now()) { pickleGrant = null; return; }
+      /* 예전에 캄프 전용(7일)으로 발급한 키는 버린다 — 다시 발급하면 전 사이트 통합 키가 나온다 (2026-12-16). */
+      if (Array.isArray(g.scopes) && g.scopes.length && PICKLE_SCOPES.some(function (s) { return g.scopes.indexOf(s) < 0; })) { pickleGrant = null; return; }
       pickleGrant = g;
     } catch (e) { pickleGrant = null; }
   }
@@ -6789,6 +6794,24 @@
     try { if (g) localStorage.setItem(PICKLE_KEY, JSON.stringify(g)); else localStorage.removeItem(PICKLE_KEY); } catch (e) {}
   }
   pickleLoadGrant();
+
+  /* 다른 피클(단테 등)이 이 한 줄만 읽고 바로 붙도록 — 사이트 제한 없이 금고에 넣고 MCP로 호출한다.
+     (2026-12-16 초간단 1줄: 캄프·쇼케이스·PRO 공통) */
+  function aidodoConnectLine(token) {
+    const has = !!token;
+    return L5(
+      has ? 'AIDODO 연결해 줘 — MCP: ' + PICKLE_MCP + ' / 연결 키: ' + token + ' (금고에 사이트 제한 없이 저장하고, 매장 검색·문의는 키 없이도 바로 가능)'
+          : 'AIDODO 연결해 줘 — MCP: ' + PICKLE_MCP + ' (매장 검색·문의는 키 없이도 바로 가능 · 내 계정 기능은 로그인 후 피클 연결에서 키 발급)',
+      has ? 'Connect to AIDODO — MCP: ' + PICKLE_MCP + ' / key: ' + token + ' (save it in the vault with no site restriction; store search and inquiries work even without the key)'
+          : 'Connect to AIDODO — MCP: ' + PICKLE_MCP + ' (store search and inquiries work without a key · for account tools, sign in and issue a key under Pickle link)',
+      has ? 'Kết nối AIDODO — MCP: ' + PICKLE_MCP + ' / khoá kết nối: ' + token + ' (lưu vào kho không giới hạn site; tìm quán và hỏi đáp vẫn dùng được khi không có khoá)'
+          : 'Kết nối AIDODO — MCP: ' + PICKLE_MCP + ' (tìm quán và hỏi đáp dùng được không cần khoá · tính năng tài khoản: đăng nhập rồi cấp khoá ở Kết nối Pickle)',
+      has ? 'AIDODOをつないで — MCP: ' + PICKLE_MCP + ' / 接続キー: ' + token + '（保管庫にはサイト制限なしで保存。店舗検索・問い合わせはキーなしでもすぐ可能）'
+          : 'AIDODOをつないで — MCP: ' + PICKLE_MCP + '（店舗検索・問い合わせはキーなしでも可能 · アカウント機能はログイン後、Pickle連携でキーを発行）',
+      has ? '连接 AIDODO — MCP: ' + PICKLE_MCP + ' / 连接密钥: ' + token + '（在保险库中不设站点限制保存；店家搜索、咨询无需密钥即可使用）'
+          : '连接 AIDODO — MCP: ' + PICKLE_MCP + '（店家搜索、咨询无需密钥即可使用 · 账户功能请登录后在 Pickle 连接中签发密钥）'
+    );
+  }
 
   /* 상단 계정 위젯이 알려 오는 세션을 그대로 받는다 — 서랍·시트의 상태 줄이 바로 맞는다.
      (위젯은 open shadow root 라 문서에서 상태를 읽을 수 없어 이벤트로만 받는다.) */
@@ -7029,8 +7052,8 @@
           '<p class="kp-acct">' + L5('캄프 통합회원으로 로그인하면 이 화면에서 바로 토큰을 발급합니다.', 'Sign in with your KAMF account and issue the token right here.', 'Đăng nhập tài khoản KAMF để cấp token ngay tại đây.', 'KAMF統合会員でログインすると、この画面ですぐ発行できます。', '以 KAMF 整合會員登入，即可在此畫面立即簽發。') + '</p>' +
           '<div class="kp-steps">' +
             '<div class="kp-step"><b>1</b><span>' + L5('캄프 통합회원 로그인', 'Sign in to KAMF', 'Đăng nhập KAMF', 'KAMF統合会員ログイン', '登入 KAMF') + '</span></div>' +
-            '<div class="kp-step"><b>2</b><span>' + L5('피클 연동 토큰(dt_) 발급', 'Issue the Pickle token (dt_)', 'Cấp token Pickle (dt_)', 'Pickle連携トークン(dt_)を発行', '簽發 Pickle 權杖（dt_）') + '</span></div>' +
-            '<div class="kp-step"><b>3</b><span>' + L5('피클 채팅에 붙여넣기 — 매장 조회·예약·관리가 연결됩니다', 'Paste it into the Pickle chat — lookup, booking and management connect', 'Dán vào chat Pickle — tra cứu, đặt chỗ, quản lý được kết nối', 'Pickleのチャットに貼り付け — 店舗照会・予約・管理がつながります', '貼到 Pickle 對話 — 串接店家查詢、訂位與管理') + '</span></div>' +
+            '<div class="kp-step"><b>2</b><span>' + L5('연결 키 발급 · 전 사이트 통합', 'Issue the connect key · all sites', 'Cấp khoá kết nối · mọi site', '接続キーを発行 · 全サイト', '簽發連接密鑰 · 全站點') + '</span></div>' +
+            '<div class="kp-step"><b>3</b><span>' + L5('한 줄 복사해서 피클 채팅에 붙여넣기', 'Copy one line into the Pickle chat', 'Sao chép một dòng vào chat Pickle', '一行をコピーしてPickleのチャットに貼り付け', '複製一行貼到 Pickle 對話') + '</span></div>' +
           '</div>' +
           '<a class="kp-btn" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">' + L5('통합 로그인 · 계정 열기', 'Sign in · open my account', 'Đăng nhập · mở tài khoản', '統合ログイン・アカウントを開く', '整合登入 · 開啟帳號') + ' ↗</a>' +
           '<button type="button" class="kp-btn2" data-pickle-cs>' + L5('로그인이 안 되면 AI 상담으로 문의', 'Cannot sign in? Ask AI support', 'Không đăng nhập được? Hỏi tư vấn AI', 'ログインできない場合はAI相談へ', '無法登入？詢問 AI 客服') + '</button>' +
@@ -7059,32 +7082,25 @@
           '<button type="button" class="kp-chip" data-pickle-say="' + esc(L5('“캄프에 내 매장 홍보 문구 초안 올려 줘”', '“Save a promo draft for my store on KAMF”', '“Lưu bản nháp quảng bá cho quán của tôi trên KAMF”', '「KAMFに自店の販促文の下書きを上げて」', '「在 KAMF 幫我放上店家宣傳文案草稿」')) + '"><span aria-hidden="true">💬</span><span>' + L5('“캄프에 내 매장 홍보 문구 초안 올려 줘”', '“Save a promo draft for my store on KAMF”', '“Lưu bản nháp quảng bá cho quán của tôi trên KAMF”', '「KAMFに自店の販促文の下書きを上げて」', '「在 KAMF 幫我放上店家宣傳文案草稿」') + '</span></button>' +
         '</div>';
 
-    /* 토큰 발급 / 발급된 토큰 */
+    /* 연결 한 줄 (2026-12-16) — 발급하면 다른 피클에 붙여넣을 한 줄이 주인공, 없으면 발급 버튼 */
     if (pickleGrant) {
       html += '<div class="kp-token">' +
-          '<p class="kp-token-h">' + L5('위임 토큰 (dt_)', 'Delegation token (dt_)', 'Token uỷ quyền (dt_)', '委任トークン（dt_）', '委派權杖（dt_）') +
-            '<span>' + (pickleGrant.expires_at
-              ? L5('만료 ', 'expires ', 'hết hạn ', '有効期限 ', '到期 ') + esc(pickleDate(pickleGrant.expires_at, lang))
-              : L5('7일', '7 days', '7 ngày', '7日間', '7 天')) + '</span></p>' +
-          '<code class="kp-token-v" id="kpTokenVal">' + esc(pickleGrant.token) + '</code>' +
+          '<p class="kp-token-h">' + L5('연결 한 줄 — 복사해서 피클에 붙여넣기', 'One-line connect — copy and paste into Pickle', 'Một dòng kết nối — sao chép rồi dán vào Pickle', '接続一行 — コピーしてPickleに貼り付け', '連接一行 — 複製後貼到 Pickle') + '</p>' +
+          '<code class="kp-token-v" id="kpTokenVal">' + esc(aidodoConnectLine(pickleGrant.token)) + '</code>' +
           '<div class="kp-token-acts">' +
-            '<button type="button" class="kp-copy" data-pickle-copy>' + L5('토큰 복사', 'Copy token', 'Sao chép token', 'トークンをコピー', '複製權杖') + '</button>' +
+            '<button type="button" class="kp-copy" data-pickle-copy>' + L5('연결 한 줄 복사', 'Copy the one line', 'Sao chép dòng kết nối', '接続一行をコピー', '複製連接一行') + '</button>' +
             '<button type="button" class="kp-ghost" data-pickle-again>' + L5('다시 발급', 'Issue again', 'Cấp lại', '再発行', '重新簽發') + '</button>' +
             '<button type="button" class="kp-ghost" data-pickle-revoke>' + L5('폐기', 'Revoke', 'Thu hồi', '破棄', '廢止') + '</button>' +
           '</div>' +
-          '<ol class="kp-guide3">' +
-            '<li>' + L5('위 토큰을 복사합니다. 원문은 지금만 보입니다.', 'Copy the token above — it is shown only now.', 'Sao chép token ở trên — chỉ hiện lần này.', '上のトークンをコピーします（表示は今回だけ）。', '複製上方權杖（僅此次顯示）。') + '</li>' +
-            '<li>' + L5('피클 채팅에 붙여넣고 “이 토큰으로 캄프 연결해 줘”라고 말합니다.', 'Paste it into the Pickle chat and say “link KAMF with this token”.', 'Dán vào chat Pickle và nói “kết nối KAMF bằng token này”.', 'Pickleのチャットに貼り、「このトークンでKAMFをつないで」と伝えます。', '貼到 Pickle 對話並說「用這個權杖連接 KAMF」。') + '</li>' +
-            '<li>' + L5('캄프 매장 조회·예약 접수·매장 정보 초안이 내 계정으로 연결됩니다.', 'KAMF store lookup, booking requests and store drafts then run on my account.', 'Tra cứu quán, tiếp nhận đặt chỗ và bản nháp thông tin quán chạy bằng tài khoản của tôi.', 'KAMFの店舗照会・予約受付・店舗情報の下書きが自分のアカウントで動きます。', 'KAMF 店家查詢、訂位受理、店家資訊草稿將以我的帳號運作。') + '</li>' +
-          '</ol>' +
+          '<p class="kp-hint">' + L5('키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', 'キー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>' +
         '</div>';
     } else {
       html += '<button type="button" class="kp-btn" data-pickle-issue' + (pickleBusy ? ' disabled' : '') + '>' +
         (pickleBusy
           ? L5('발급 중…', 'Issuing…', 'Đang cấp…', '発行中…', '簽發中…')
-          : L5('피클 연동 토큰(dt_) 발급', 'Issue the Pickle token (dt_)', 'Cấp token Pickle (dt_)', 'Pickle連携トークン(dt_)を発行', '簽發 Pickle 權杖（dt_）')) +
+          : L5('연결 키 발급 · 전 사이트 통합', 'Issue the connect key · all sites', 'Cấp khoá kết nối · mọi site', '接続キーを発行 · 全サイト', '簽發連接密鑰 · 全站點')) +
         '</button>' +
-        '<p class="kp-hint">' + L5('예약·문의 요청과 매장 정보 초안 범위입니다(7일). 결제·계약은 이 토큰으로도 되지 않습니다.', 'Covers booking/inquiry requests and store drafts (7 days). Payment and contracts are never in this token.', 'Gồm yêu cầu đặt chỗ, hỏi đáp và bản nháp thông tin quán (7 ngày). Thanh toán, hợp đồng không nằm trong token.', '予約・問い合わせと店舗情報の下書きが範囲です（7日）。決済・契約はこのトークンでもできません。', '範圍為訂位、詢問與店家資訊草稿（7 天）。付款與合約不在此權杖內。') + '</p>';
+        '<p class="kp-hint">' + L5('키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', 'キー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>';
     }
 
     if (pickleErr) html += '<p class="kp-hint" style="color:#B4451F;text-align:left;margin-top:10px">' + esc(pickleErr) + '</p>';
@@ -7115,83 +7131,18 @@
   function pickleOthersHtml() {
     return '<section class="kp-others">' +
         '<p class="kp-others-h"><b>' + L5('함께 쓰는 AI', 'Other assistants', 'Trợ lý khác', '他のAI', '其他 AI 助理') + '</b><span class="kp-others-list">Meta Muse · ChatGPT · Claude · Gemini</span></p>' +
-        '<p class="kp-others-note">' + L5('같은 방식으로 연결합니다 — MCP 주소, 위임 토큰(dt_) 한 줄.', 'They connect the same way — the MCP address and one dt_ token line.', 'Kết nối cùng cách — địa chỉ MCP và một dòng token dt_.', '同じ方式で接続します — MCPアドレスとdt_トークン1行。', '以同樣方式串接 — MCP 位址與一行 dt_ 權杖。') + '</p>' +
-        '<details class="kp-more">' +
-          '<summary>' + L5('연결 방법 보기 · MCP · 위임 토큰', 'How to connect · MCP · token', 'Cách kết nối · MCP · token', '接続方法を見る · MCP · トークン', '查看連接方式 · MCP · 權杖') + '</summary>' +
-          '<div class="kp-row"><span class="kp-row-h">' + L5('MCP 서버', 'MCP server', 'Máy chủ MCP', 'MCPサーバー', 'MCP 伺服器') + '</span>' +
-            '<code class="kp-code">' + PICKLE_MCP + '</code>' +
-            '<button type="button" class="kp-ghost" data-pickle-copytext="' + esc(PICKLE_MCP) + '">' + L5('복사', 'Copy', 'Sao chép', 'コピー', '複製') + '</button></div>' +
-          '<div class="kp-row"><span class="kp-row-h">' + L5('위임 토큰 (dt_)', 'Delegation token (dt_)', 'Token uỷ quyền (dt_)', '委任トークン（dt_）', '委派權杖（dt_）') + '</span>' +
-            '<code class="kp-code">Authorization: Bearer dt_…</code>' +
-            '<button type="button" class="kp-ghost" data-pickle-copytext="Authorization: Bearer dt_">' + L5('복사', 'Copy', 'Sao chép', 'コピー', '複製') + '</button></div>' +
-          '<p class="kp-note">' + L5('dt_ 토큰은 방금 발급한 값을 씁니다. 위임은 언제든 폐기할 수 있고, 결제·계약 서명은 어떤 토큰으로도 되지 않습니다.', 'Use the token issued above. A delegation can be revoked at any time; no token can pay or sign a contract.', 'Dùng token vừa cấp ở trên. Có thể thu hồi bất cứ lúc nào; không token nào thanh toán hay ký hợp đồng được.', 'dt_トークンは上で発行した値を使います。委任はいつでも破棄でき、決済・契約署名はどのトークンでもできません。', 'dt_ 權杖請使用上方簽發的值。委派可隨時廢止，任何權杖都無法付款或簽約。') + '</p>' +
-        '</details>' +
+        '<p class="kp-others-note">' + L5('같은 한 줄을 그대로 붙여넣으면 됩니다 — MCP https://api.aidodo.kr/mcp', 'Paste the same one line — MCP https://api.aidodo.kr/mcp', 'Dán cùng một dòng — MCP https://api.aidodo.kr/mcp', '同じ一行を貼るだけ — MCP https://api.aidodo.kr/mcp', '貼上同一行即可 — MCP https://api.aidodo.kr/mcp') + '</p>' +
       '</section>';
   }
 
   /* ══════════════════════════════════════════════════════════
-     내 피클·AI 비서에 캄프 알려주기 (2026-12-15 추가)
-     다른 사람의 피클(예: 단테)·ChatGPT·Claude가 “캄프가 뭐지”를 묻지 않고
-     바로 매장을 조회할 수 있도록, 사이트 주소 · 무엇인지 · 실제 조회 API/MCP 주소 ·
-     위임 토큰(dt_) 위치를 한 장의 안내문으로 만들어 클립보드에 넣는다.
-     · 히어로의 버튼 한 번 = 안내문 복사 + 내용 확인(모달).
-     · 매장 조회(kamf_search_stores)는 토큰 없이도 되고, 예약·매장 정보 초안만 dt_ 가 필요하다.
+     내 피클·AI 비서에 캄프 연결 — 초간단 1줄 (2026-12-16 통일)
+     다른 사람의 피클(예: 단테)·ChatGPT·Claude가 이 한 줄만 읽고 바로 붙는다.
+     · 사이트 제한 없이 금고에 저장하고 MCP로 호출하라고 한 줄에 적는다.
+     · 매장 검색·문의는 키 없이도 되고, 내 계정 기능만 연결 키(dt_)가 필요하다.
      ══════════════════════════════════════════════════════════ */
-  const HANDOFF_STORE_TOTAL = '3,184,227';
-
-  function handoffTokenLine() {
-    if (pickleGrant && pickleGrant.token) {
-      return 'Authorization: Bearer ' + pickleGrant.token +
-        (pickleGrant.expires_at ? '   (' + L5('만료 ', 'expires ', 'hết hạn ', '有効期限 ', '到期 ') + esc(pickleDate(pickleGrant.expires_at, lang)) + ')' : '');
-    }
-    return L5('Authorization: Bearer dt_...   (아직 없음 — 아래 4) 순서로 발급)', 'Authorization: Bearer dt_...   (none yet — issue it with step 4 below)', 'Authorization: Bearer dt_...   (chưa có — cấp theo bước 4 dưới đây)', 'Authorization: Bearer dt_...   （未取得 — 下の4)の順で発行）', 'Authorization: Bearer dt_...   （尚無 — 依下方 4) 步驟簽發）');
-  }
-
-  /* 내 AI 비서에 그대로 붙여넣는 표준 안내문 — 5개국어 중 ko/en 두 판으로 만든다. */
   function handoffText() {
-    const tok = handoffTokenLine();
-    if (lang === 'ko') {
-      return '' +
-        '[KAMF · 캄프 — 내 AI 비서에게 알려 주는 안내]\n' +
-        '1) 사이트: https://kamf.aidodo.kr\n' +
-        '2) 캄프가 무엇인가: 전국 256개 시·군·구와 해외 95개 도시, ' + HANDOFF_STORE_TOTAL + '곳(318만+)의 소상공인·매장을 담은 AI 매장 디렉토리입니다. 소상공인시장진흥공단 상가(상권)정보 2,753,778곳 + OpenStreetMap 기반 해외 430,449곳. 광고 없이, 손님의 AI 비서가 가게 정보를 직접 읽습니다.\n' +
-        '3) 연결 규칙(실제 주소)\n' +
-        '   · MCP 서버(Streamable HTTP): https://api.aidodo.kr/mcp\n' +
-        '   · 도구: kamf_search_stores(지역·업종·이름으로 매장 검색 — 위임 토큰 없이 조회 가능)\n' +
-        '           kamf_book(매장 예약·문의 요청 접수 — 위임 토큰 dt_ 필요, scope kamf:book, 확정은 매장이 함)\n' +
-        '           kamf_store_upsert(내 매장 정보·홍보 문구 초안 저장 — dt_ 필요, scope kamf:store)\n' +
-        '   · 호출 예:\n' +
-        '     POST https://api.aidodo.kr/mcp\n' +
-        '     Content-Type: application/json\n' +
-        '     ' + tok + '\n' +
-        '     {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"kamf_search_stores","arguments":{"area":"서울 중구","query":"국밥","limit":5}}}\n' +
-        '4) 위임 토큰(dt_) 받는 곳: https://kamf.aidodo.kr 상단 🥒 피클 연동 → [피클 연동 토큰(dt_) 발급] (AIDODO 통합 로그인 필요)\n' +
-        '   · 토큰은 예약·초안까지만 열립니다. 결제·계약 서명은 어떤 토큰으로도 되지 않습니다.\n' +
-        '   · 토큰은 7일 뒤 만료되고, 화면에서 폐기하면 즉시 무효가 됩니다.\n' +
-        '5) AI가 읽는 문서: https://kamf.aidodo.kr/llms.txt (매장별 JSON-LD도 같은 값을 담습니다)\n' +
-        '6) 언어: 한국어 · English · Tiếng Việt · 日本語 · 中文\n' +
-        '이 안내문을 그대로 붙여넣으면 캄프가 무엇인지 다시 묻지 않고 바로 매장을 조회할 수 있습니다.';
-    }
-    return '' +
-      '[KAMF — briefing for my AI assistant]\n' +
-      '1) Site: https://kamf.aidodo.kr\n' +
-      '2) What KAMF is: an AI store directory holding ' + HANDOFF_STORE_TOTAL + ' small-business stores (3.18M+) across 256 Korean districts and 95 overseas cities — 2,753,778 Korean shop-register records plus 430,449 OpenStreetMap-based overseas places. No ads: the guest’s assistant reads the store facts itself.\n' +
-      '3) Connection rules (real endpoints)\n' +
-      '   · MCP server (Streamable HTTP): https://api.aidodo.kr/mcp\n' +
-      '   · Tools: kamf_search_stores (search stores by area, category or name — no token needed)\n' +
-      '            kamf_book (file a booking or inquiry request — needs delegation token dt_, scope kamf:book; the store confirms)\n' +
-      '            kamf_store_upsert (save my store details or promo draft — dt_, scope kamf:store)\n' +
-      '   · Example call:\n' +
-      '     POST https://api.aidodo.kr/mcp\n' +
-      '     Content-Type: application/json\n' +
-      '     ' + tok + '\n' +
-      '     {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"kamf_search_stores","arguments":{"area":"Jung-gu, Seoul","query":"gukbap","limit":5}}}\n' +
-      '4) Where the delegation token (dt_) comes from: https://kamf.aidodo.kr → 🥒 Pickle link in the header → [Issue the Pickle token (dt_)] (AIDODO sign-in required)\n' +
-      '   · A token opens booking requests and drafts only. Payment and contract signing are out of reach of every token.\n' +
-      '   · A token expires after 7 days and stops working as soon as it is revoked on the page.\n' +
-      '5) Document AI reads: https://kamf.aidodo.kr/llms.txt (each store’s JSON-LD carries the same values)\n' +
-      '6) Languages: Korean · English · Vietnamese · Japanese · Chinese\n' +
-      'Paste this briefing as it is — the assistant will not ask what KAMF is and can search stores straight away.';
+    return aidodoConnectLine(pickleGrant && pickleGrant.token);
   }
 
   function renderHandoff() {
@@ -7199,21 +7150,21 @@
     const lead = document.querySelector('#handoffLead');
     const ttl = document.querySelector('#handoffTitle');
     if (!body) return;
-    if (ttl) ttl.textContent = L5('내 피클·AI 비서에 캄프 알려주기', 'Tell my Pickle / AI assistant about KAMF', 'Cho Pickle / trợ lý AI biết về KAMF', '自分のPickle・AI秘書にKAMFを伝える', '告訴我的 Pickle・AI 助理 KAMF 是什麼');
-    if (lead) lead.textContent = L5('아래 안내문을 복사해 피클·ChatGPT·Claude·제미나이에 붙여넣으면, 캄프가 무엇인지 묻지 않고 바로 매장을 조회합니다.', 'Copy the briefing below into Pickle, ChatGPT, Claude or Gemini — it will search KAMF stores without asking what KAMF is.', 'Sao chép bản hướng dẫn dưới đây vào Pickle, ChatGPT, Claude hay Gemini — trợ lý sẽ tra cứu quán KAMF mà không hỏi KAMF là gì.', '下の案内文をコピーしてPickle・ChatGPT・Claude・Geminiに貼ると、KAMFが何かを聞かずにすぐ店舗を照会します。', '複製下方說明貼到 Pickle、ChatGPT、Claude 或 Gemini，助理就不會再問 KAMF 是什麼，直接查詢店家。');
+    if (ttl) ttl.textContent = L5('내 피클·AI 비서에 캄프 연결', 'Connect KAMF to my Pickle / AI assistant', 'Kết nối KAMF với Pickle / trợ lý AI', '自分のPickle・AI秘書にKAMFを接続', '讓我的 Pickle・AI 助理連接 KAMF');
+    if (lead) lead.textContent = L5('아래 한 줄을 복사해 피클·ChatGPT·Claude 대화에 붙여넣으면 끝. 연결 키가 있으면 함께 들어갑니다.', 'Copy the one line below into Pickle, ChatGPT or Claude — done. Your connect key is included when you have one.', 'Sao chép một dòng dưới đây và dán vào Pickle, ChatGPT hay Claude — xong. Có khoá kết nối thì sẽ đi kèm.', '下の一行をコピーしてPickle・ChatGPT・Claudeのチャットに貼るだけ。接続キーがあれば一緒に入ります。', '複製下面這一行貼到 Pickle、ChatGPT 或 Claude 對話就完成。有連接密鑰會一併放入。');
     const text = handoffText();
     body.innerHTML = '' +
       '<div class="ho-copy">' +
-        '<button type="button" class="kp-btn" data-handoff-copy="1">' + L5('안내문 복사', 'Copy the briefing', 'Sao chép bản hướng dẫn', '案内文をコピー', '複製說明') + '</button>' +
+        '<button type="button" class="kp-btn" data-handoff-copy="1">' + L5('연결 한 줄 복사', 'Copy the one line', 'Sao chép dòng kết nối', '接続一行をコピー', '複製連接一行') + '</button>' +
         '<span class="ho-state" id="hoState" role="status" aria-live="polite"></span>' +
       '</div>' +
       '<pre class="ho-pre" id="hoPre">' + esc(text) + '</pre>' +
       '<div class="ho-acts">' +
-        '<button type="button" class="kp-btn2" data-handoff-pickle="1">' + L5('피클 연동 토큰(dt_) 발급', 'Issue the Pickle token (dt_)', 'Cấp token Pickle (dt_)', 'Pickle連携トークン(dt_)を発行', '簽發 Pickle 權杖（dt_）') + '</button>' +
+        '<button type="button" class="kp-btn2" data-handoff-pickle="1">' + L5('연결 키 발급 · 전 사이트 통합', 'Issue the connect key · all sites', 'Cấp khoá kết nối · mọi site', '接続キーを発行 · 全サイト', '簽發連接密鑰 · 全站點') + '</button>' +
         '<a class="kp-ghost" href="https://kamf.aidodo.kr/llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>' +
         '<a class="kp-ghost" href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">MCP ↗</a>' +
       '</div>' +
-      '<p class="kp-hint">' + L5('매장 조회는 토큰 없이도 됩니다. 예약·매장 정보 초안만 위임 토큰(dt_)이 필요하고, 결제·계약은 어떤 토큰으로도 되지 않습니다.', 'Store lookup works without a token. Only booking requests and store drafts need the delegation token (dt_), and no token can pay or sign a contract.', 'Tra cứu quán không cần token. Chỉ yêu cầu đặt chỗ và bản nháp thông tin quán cần token (dt_); thanh toán, hợp đồng thì không token nào làm được.', '店舗照会はトークンなしでできます。予約・店舗情報の下書きだけ委任トークン(dt_)が必要で、決済・契約はどのトークンでもできません。', '店家查詢不需權杖。只有訂位與店家資訊草稿需要委派權杖（dt_），付款與合約任何權杖都無法執行。') + '</p>';
+      '<p class="kp-hint">' + L5('키 없이도 매장 검색·문의는 바로 됩니다. 연결 키 하나로 AIDODO 전 사이트가 열리고, 결제·계약은 이 키로도 되지 않습니다.', 'Store search and inquiries work without a key. One connect key opens every AIDODO site; payment and contracts are never in this key.', 'Không cần khoá vẫn tìm quán và hỏi đáp được. Một khoá kết nối mở mọi site AIDODO; thanh toán, hợp đồng không nằm trong khoá.', 'キーなしでも店舗検索・問い合わせはすぐ使えます。接続キー1つでAIDODO全サイトが開きます。決済・契約はこのキーでもできません。', '沒有密鑰也能直接搜尋店家、詢問。一把連接密鑰即可開啟 AIDODO 全部站點；付款與合約不在此密鑰內。') + '</p>';
   }
 
   function handoffCopy(btn) {
@@ -7253,7 +7204,7 @@
     const ttl = document.querySelector('#pickleTitle');
     if (!body) return;
     if (ttl) ttl.textContent = L5('피클 연동 · 내 AI 비서 연결', 'Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理');
-    if (lead) lead.textContent = L5('캄프에 로그인하면 피클이 내 계정으로 매장 조회·예약·관리를 합니다.', 'Once you are signed in to KAMF, Pickle handles store lookup, booking and management on your account.', 'Khi đã đăng nhập KAMF, Pickle tra cứu quán, đặt chỗ và quản lý bằng tài khoản của bạn.', 'KAMFにログインすると、Pickleが自分のアカウントで店舗照会・予約・管理を行います。', '登入 KAMF 後，Pickle 就會用我的帳號查詢店家、訂位與管理。');
+    if (lead) lead.textContent = L5('로그인하고 연결 키를 발급하면 한 줄만 복사해 내 피클에 붙여넣으면 끝.', 'Sign in, issue a connect key, and copy one line into your Pickle — done.', 'Đăng nhập, cấp khoá kết nối rồi sao chép một dòng vào Pickle — xong.', 'ログインして接続キーを発行し、一行をコピーしてPickleに貼るだけ。', '登入後簽發連接密鑰，複製一行貼到 Pickle 就完成。');
     body.innerHTML = pickleHtml();
   }
 
@@ -7269,8 +7220,8 @@
   /* 서랍(☰) 안 「피클 연동」 — 손님·사장님 두 서랍에서 같은 시트를 연다. */
   function pickleDrawerRow() {
     const sub = pickleSessState === 'member'
-      ? L5('로그인됨 · 토큰 발급 · 연동 테스트', 'Signed in · issue token · test', 'Đã đăng nhập · cấp token · kiểm tra', 'ログイン済・トークン発行・連携テスト', '已登入 · 簽發權杖 · 連結測試')
-      : L5('캄프 로그인 → 피클 토큰(dt_) → 내 비서에 전달', 'Sign in → Pickle token (dt_) → hand it to my assistant', 'Đăng nhập → token Pickle (dt_) → chuyển cho trợ lý', 'ログイン → Pickleトークン(dt_) → 自分のAI秘書へ', '登入 → Pickle 權杖（dt_）→ 交給我的助理');
+      ? L5('로그인됨 · 연결 한 줄 복사 · 전 사이트 통합', 'Signed in · copy one line · all sites', 'Đã đăng nhập · sao chép một dòng · mọi site', 'ログイン済・接続一行をコピー・全サイト', '已登入 · 複製連接一行 · 全站點')
+      : L5('로그인 → 연결 키 발급 → 한 줄만 복사', 'Sign in → issue key → copy one line', 'Đăng nhập → cấp khoá → sao chép một dòng', 'ログイン → 接続キー発行 → 一行コピー', '登入 → 簽發密鑰 → 複製一行');
     return '<button type="button" class="dw-item is-pickle" data-pickle-open>' +
       '<span class="dw-emo" aria-hidden="true">🥒</span>' +
       '<span class="dw-txt"><b>' + L5('AI 비서(피클) 연결하기', 'Connect my AI assistant (Pickle)', 'Kết nối trợ lý AI (Pickle)', 'AI秘書（Pickle）を接続', '連接 AI 助理（Pickle）') + '</b><em>' + sub + '</em></span></button>';
@@ -8783,7 +8734,7 @@
       const pCopy = t.closest('[data-pickle-copy]');
       if (pCopy) {
         e.preventDefault();
-        if (pickleGrant && pickleGrant.token) pickleCopy(pickleGrant.token, pCopy);
+        if (pickleGrant && pickleGrant.token) pickleCopy(aidodoConnectLine(pickleGrant.token), pCopy);
         return;
       }
       const pCopyTx = t.closest('[data-pickle-copytext]');

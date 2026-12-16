@@ -190,7 +190,7 @@
   var CUISINE_WIDE = { '피자': '양식', '파스타': '양식', '스테이크': '양식', '이탈리안': '양식' };
   /* 검색어 → 업종 조건 (공공데이터 업종 분류에 실제로 있는 값만 사용) */
   var SYN = [
-    { match: ['맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', 'restaurant', 'food', 'eat', 'meal', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
+    { match: ['맛집', '밥집', '식당', '음식점', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '레스토랑', 'restaurant', 'food', 'eat', 'meal', 'eatery', 'dining', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
       test: FOOD_TEST },
     { match: ['삼겹살', '고기', '갈비', '족발', '보쌈', '숯불', '육회', '바베큐', 'bbq', '고깃집'],
       test: MEAT_TEST },
@@ -264,6 +264,7 @@
     { match: ['철물', '공구', '건재', '건설자재', 'hardware', 'tool', 'đinh', '金物', '五金'],
       test: function (it) { return /철물|건설자재|공구|건재/.test(it.catS + ' ' + it.catM); } },
     { match: ['미용실', '헤어', '미용', '이발', '네일', '뷰티', 'hair', 'salon', 'beauty', 'tóc', '美容', '理髮', '美髮'],
+      hair: true,   /* 미용실·헤어 규칙 — 「마사지」 같은 스파 검색이 그룹 확장으로 이 규칙까지 끌어오지 않게 표시 */
       test: function (it) {
         var nm = String(it.name || '');
         if (it.catM === '이용·미용' && !/스파|마사지/.test(it.catS + ' ' + it.catM) && !SPA_NAME.test(nm)) return true;
@@ -275,15 +276,23 @@
     /* 스파·마사지는 해외 데이터에서 중분류(catM) '이용·미용'에 소분류 스파·마사지·뷰티로 들어온다 —
        소분류·중분류를 함께 보고('방콕 마사지'가 상호 일치로 새지 않도록),
        소분류가 '뷰티'여도 상호에 spa·massage 가 있으면 스파·마사지 매장으로 본다(Sen Spa·Champa Spa 등). */
-    { match: ['스파', '마사지', '마시지', '마시사지', '맛사지', '마싸지', '마사쥐', '아로마', '아로마테라피', '핫스톤', '타이마사지', '오일마사지', 'spa', 'massage', 'aroma', 'hot stone', 'hotstone', 'массаж', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
+    { match: ['스파', '마사지', '마시지', '마시사지', '맛사지', '마싸지', '마사쥐', '아로마', '아로마테라피', '핫스톤', '타이마사지', '오일마사지', 'spa', 'massage', 'aroma', 'hot stone', 'hotstone', '웰니스', 'wellness', '이용미용', '뷰티', 'beauty', '사우나', 'sauna', '온천', '네일', 'nail', 'массаж', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
       test: function (it) {
         var nm = String(it.name || '');
-        if (/스파|마사지/.test(it.catS + ' ' + it.catM)) return true;
+        var cs = String(it.catS || ''), cm = String(it.catM || '');
+        /* 소분류·중분류가 스파·마사지·사우나·온천이면 바로 스파·마사지 업종 (국내·해외 공통). */
+        if (/스파|마사지|사우나|온천/.test(cs + ' ' + cm)) return true;
         if (it.catM === '이용·미용' && SPA_NAME.test(nm)) return true;
         if (!isExt(state.active)) return false;
-        /* 해외 데이터: 중분류가 '마사지·스파'·'뷰티·미용'·'기타 개인서비스'로 적히거나
-           상호·소분류에 spa·massage·aroma·사우나가 있는 매장을 스파·마사지로 본다. */
-        return /\bspa\b|massage|массаж|マッサージ|按摩|スパ|aroma|아로마|온천|사우나|sauna|hot\s*spring|herbal|foot\s*massage|body\s*massage|thai\s*massage|네일|nail/i.test(textOf(it));
+        /* 해외 데이터: 중분류 '이용·미용'은 상호와 상관없이 스파·마사지·뷰티 업종으로 본다
+           (Sen Spa·AV Spa & Beauty·뷰티로만 적힌 마사지숍까지 빠짐없이). 미용실(헤어·바버)은 뺀다. */
+        if (it.catM === '이용·미용' && cs !== '미용실') return true;
+        /* 방콕 등 해외 데이터의 중분류 '뷰티·미용' — 미용실·타투를 뺀 네일·뷰티·마사지숍. */
+        if (it.catM === '뷰티·미용' && cs !== '미용실' && cs !== '타투') return true;
+        /* 숙박(호텔)·음식(카페)·소매·의료는 상호에 spa·aroma 가 들어가도 스파 매장이 아니다. */
+        if (it.catL === '숙박' || it.catL === '음식' || it.catL === '소매' || it.catL === '보건의료') return false;
+        /* 그 밖에는 상호·소분류에 스파·마사지·웰니스·아로마·사우나가 있는 매장만 (예: 요가·웰니스). */
+        return /\bspa\b|massage|массаж|マッサージ|按摩|スパ|aroma|아로마|온천|사우나|sauna|wellness|웰니스|hot\s*spring|herbal|foot\s*massage|body\s*massage|thai\s*massage/i.test(textOf(it));
       } },
     { match: ['여행사', '투어', 'travel agency', 'travel_agent', 'tour', 'excursion', 'ツアー', '旅行', '旅行社'],
       test: function (it) { return /여행사|여행·티켓/.test(it.catS); } },
@@ -312,6 +321,28 @@
     { match: ['화장품', 'cosmetic', 'mỹ phẩm', '化粧品', '化妝品'],
       test: function (it) { return /화장품/.test(it.catS); } }
   ];
+  /* ── 동의어 그룹 (2026-12-16) ─────────────────────────────
+     같은 뜻의 낱말이 서로 다른 업종 규칙에 흩어져 있어 「마사지」로는 뷰티·웰니스가,
+     「뷰티」로는 스파·마사지가, 「음식점」으로는 식당·맛집이 빠지던 문제를 없앤다.
+     tokenTest(t) 가 t 의 규칙과 함께 같은 그룹 낱말들의 업종 규칙을 모두 모아 쓴다. */
+  var SYN_GROUP_DEFS = [
+    ['마사지', '마사지샵', '마사지숍', '마시지', '맛사지', '마싸지', '스파', 'spa', 'massage', '뷰티', 'beauty',
+     '웰니스', 'wellness', '이용미용', '이용·미용', '아로마', 'aroma', '아로마테라피', '사우나', 'sauna', '온천',
+     '네일', 'nail', '타이마사지', '오일마사지', '핫스톤', 'массаж', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
+    ['맛집', '식당', '음식점', '음식', '레스토랑', 'restaurant', 'food', 'eat', 'meal', '한끼', '식사', '점심', '저녁',
+     'eatery', 'dining', 'quánăn', 'nhàhàng', 'レストラン', '餐廳', '美食']
+  ];
+  var SYN_GROUP_OF = (function () {
+    var m = {};
+    SYN_GROUP_DEFS.forEach(function (words, gi) {
+      words.forEach(function (w) {
+        if (!m[w]) m[w] = [];
+        if (m[w].indexOf(gi) < 0) m[w].push(gi);
+      });
+    });
+    return m;
+  })();
+
   /* 첫 화면 칩 이름 → 업종 조건.
      '비알코올'은 대분류(catL)가 아니라 중분류라 예전에는 칩을 눌러도 필터가 걸리지 않았다(카페 필터 불일치).
      대분류 이름은 그대로 catL 로 거르고, 카페·맛집 칩은 SYN 의 업종 규칙으로 거른다 — 요약·목록·지도가 같은 조건을 쓴다. */
@@ -1111,7 +1142,8 @@
      한 덩어리로 붙여 둔다 — 쪼개지면 사전에 없는 낱말이 되어 업종 조건이 걸리지 않는다. */
   var PHRASE = [
     [/cà\s+phê/g, 'càphê'], [/quán\s+ăn/g, 'quánăn'], [/nhà\s+hàng/g, 'nhàhàng'],
-    [/coffee\s+shops?/g, 'coffeeshop'], [/hot\s+stone/g, 'hotstone']
+    [/coffee\s+shops?/g, 'coffeeshop'], [/hot\s+stone/g, 'hotstone'],
+    [/이용\s*[·\/]\s*미용/g, '이용미용'], [/\bwellness\b/g, 'wellness']
   ];
   /* 흔한 오타·구어 표기를 사전 낱말로 되돌린다(마시사지·맛사지→마사지, masage→massage). */
   var TYPO = {
@@ -1169,6 +1201,21 @@
   }
   function tokenTest(t) {
     var rules = SYN.filter(function (r) { return r.match.indexOf(t) >= 0; });
+    /* 동의어 그룹 — t 가 속한 그룹의 모든 낱말이 쓰는 업종 규칙을 함께 모은다.
+       (예: 「마사지」 → 스파·마사지·뷰티·웰니스·이용미용 규칙 전부, 「음식점」 → 식당·맛집 규칙) */
+    var groups = SYN_GROUP_OF[t];
+    if (groups) {
+      var selfHair = rules.some(function (r) { return !!r.hair; });
+      var words = [];
+      groups.forEach(function (gi) { words = words.concat(SYN_GROUP_DEFS[gi]); });
+      words.forEach(function (w) {
+        SYN.forEach(function (r) {
+          if (r.match.indexOf(w) < 0 || rules.indexOf(r) >= 0) return;
+          if (r.hair && !selfHair) return;   /* 「마사지」가 미용실·헤어 규칙까지 끌어오면 안 된다 */
+          rules.push(r);
+        });
+      });
+    }
     if (rules.length) return rules;
     var stems = stemLatin(t);
     for (var i = 0; i < stems.length; i++) {
@@ -1710,8 +1757,21 @@
                 '此地區的公共資料（OpenStreetMap）沒有登記為「韓式」業別的店家，因此改為顯示燒烤、亞洲料理等鄰近業別 ' + allN + ' 家。實際的韓式餐廳會在老闆連結後出現在這裡。']));
         }
         if (!res.list.length) bits.push(TT(emptyLine()));
-        note.hidden = !bits.length;
+        /* 결과가 5곳 미만이면 「구글 지도에서 더 찾기」 — 공공데이터에 적은 지역·업종만 보여 주는 한계를
+           숨기지 않고, 지금 바로 더 찾을 수 있는 길을 준다. (Google Places 보강 API가 준비되면 이 자리에 합산) */
+        var gmore = !!(state.key && res.list.length < 5);
+        note.hidden = !bits.length && !gmore;
         note.innerHTML = bits.map(function (b) { return '<p>' + esc(b) + '</p>'; }).join('');
+        if (gmore) {
+          var ga = document.createElement('a');
+          ga.className = 'ik-gmore';
+          ga.setAttribute('data-ikgmore', '');
+          ga.target = '_blank';
+          ga.rel = 'noopener';
+          ga.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([state.key, RN(state.active, 0)].filter(Boolean).join(' '));
+          ga.textContent = TT(['공공데이터에 적은 곳이에요 — 구글 지도에서 더 찾기 ↗', 'Only a few in the public data — see more on Google Maps ↗', 'Dữ liệu công khai có ít quán — xem thêm trên Google Maps ↗', '公共データには少ない地域です — Googleマップでさらに探す ↗', '公共資料中較少 — 在 Google 地圖找更多 ↗']);
+          note.appendChild(ga);
+        }
         if (res.catIntent && res.nameOnly) {
           var nb = document.createElement('button');
           nb.type = 'button';
