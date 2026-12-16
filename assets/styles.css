@@ -114,6 +114,13 @@ section[id]{scroll-margin-top:76px;}
 .hero .hl{position:relative;color:var(--teal);white-space:nowrap;}
 .hero .hl::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:9px;background:var(--mint-2);border-radius:4px;z-index:-1;}
 .hero-lead{margin:20px 0 0;max-width:640px;font-size:17px;line-height:1.78;color:#3B4B46;}
+/* 지금 상태 · 파일럿 (2026-12-17) */
+.hero-now{margin:16px 0 0;max-width:660px;padding:13px 15px;border:1.5px solid #CFE3DD;border-left:3px solid #0E5B52;border-radius:12px;background:#F4FAF8;}
+.hn-k{margin:0;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#0E5B52;}
+.hn-t{margin:5px 0 0;font-size:14px;font-weight:800;line-height:1.55;color:#123B33;word-break:keep-all;}
+.hn-d{margin:4px 0 0;font-size:12px;line-height:1.6;color:#4A625C;word-break:keep-all;}
+.hn-p{margin:7px 0 0;font-size:13px;font-weight:800;color:#8A4E10;word-break:keep-all;}
+@media (max-width:560px){.hero-now{padding:11px 12px;} .hn-t{font-size:13px;} .hn-d{font-size:11.2px;} .hn-p{font-size:12px;}}
 .hero-lead b{color:var(--ink);font-weight:720;}
 .hero-cta{display:flex;flex-wrap:wrap;gap:11px;margin:28px 0 0;}
 .hero-micro{margin:16px 0 0;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;}
@@ -160,7 +167,9 @@ section[id]{scroll-margin-top:76px;}
 /* role split — 손님↔매장 KAMF / 사장님·에이전시 PANC */
 .role-split{margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);}
 .role-eyebrow{margin:0 0 10px;font-size:10.5px;font-weight:790;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);}
-.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.role-col.geo{border-color:#C9D7E8;background:linear-gradient(180deg,#F6FAFF,#EEF5FF);}
+.role-col.geo .role-name{color:#1D4ED8;}
 .role-col{padding:12px 14px;border:1px solid var(--line-2);border-radius:12px;background:#FBFDFC;}
 .role-col.panc{border-color:#E9D9BF;background:linear-gradient(180deg,#FDF9F1,#FBF5EA);}
 .role-who{margin:0;font-size:11.4px;font-weight:740;color:var(--muted);}

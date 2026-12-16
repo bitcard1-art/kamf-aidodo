@@ -110,26 +110,26 @@
       '曝光順序與推薦方式由各家 AI 決定，KAMF 不保證排名。KAMF 做的是把店家資訊整理成 AI 讀得到、驗證得了的形式（robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD），並附上真實到店與付款的依據。這不是替你付廣告費的機制，而是不靠廣告也能被讀到的機制。'
     ],
 
-    dtEyebrow: ['256 Korean districts + 95 cities abroad · small-business DB', '256 quận/huyện Hàn Quốc + 95 thành phố nước ngoài · CSDL hộ kinh doanh', '韓国256市区郡＋海外95都市 · 小規模事業者DB', '韓國 256 市郡區 ＋ 海外 95 城市 · 小微商家資料庫'],
+    dtEyebrow: ['Public data base pool · candidates before consent', 'Nguồn dữ liệu công khai · ứng viên trước khi đồng ý', '公開データの基礎プール · 同意前の候補', '公開資料基礎池 · 同意前候選'],
     dtH2: [
-      'Not only restaurants, cafés and spas. 2.75M small businesses in Korea plus 430,449 in 95 cities abroad.',
-      'Không chỉ quán ăn, cà phê, spa. 2,75 triệu hộ kinh doanh ở Hàn Quốc và 430.449 ở 95 thành phố nước ngoài.',
-      '飲食店・カフェ・スパだけではありません。韓国275万＋海外95都市39万の小規模事業者。',
-      '不只餐廳、咖啡店、SPA。韓國 275 萬＋海外 95 城市 43 萬小微商家。'
+      'The base pool is public data. AI reads only stores that consented first.',
+      'Nguồn cơ bản là dữ liệu công khai. AI chỉ đọc những quán đã đồng ý trước.',
+      '基礎プールは公開データです。AIが読むのは同意した店舗からです。',
+      '基礎池是公開資料。AI 只讀取已同意的店家。'
     ],
     dtLead: [
-      'KAMF does not cover only restaurants, cafés, lodging and beauty. Hardware stores, repair, installation, retail, laundries and everyday services — all 247 categories in the KOSME commercial-district dataset can connect to an AI manager. Korea is complete: 2,753,778 stores across all 256 districts. Abroad, 430,449 stores in 95 cities — Tokyo, Osaka, Taipei, Bangkok, Paris, New York and more — come from OpenStreetMap (ODbL) and the Taiwan Tourism Bureau. Together that is 3.18 million stores.',
-      'KAMF không chỉ dành cho quán ăn, cà phê, lưu trú và làm đẹp. Cửa hàng kim khí, sửa chữa, lắp đặt, bán lẻ, giặt là và dịch vụ đời sống — toàn bộ 247 ngành trong dữ liệu khu thương mại của KOSME đều gắn được trợ lý AI. Hàn Quốc đã đủ 2.753.778 cửa hàng ở 256 quận/huyện; nước ngoài có 430.449 quán ở 95 thành phố (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…) từ OpenStreetMap (ODbL) và Cục Du lịch Đài Loan. Tổng cộng 2,98 triệu cửa hàng.',
-      'KAMFは飲食・カフェ・宿泊・美容だけを扱いません。金物店・修理・設備・小売・クリーニング・生活サービスまで、小商工人市場振興公団の商街(商圏)情報にある247業種すべてをAIマネージャーにつなぎます。韓国は256市区郡2,753,778店を全件搭載し、海外は東京・大阪・台北・バンコク・パリ・ニューヨークなど95都市430,449店をOpenStreetMap（ODbL）・台湾観光署の登録値で載せました。合わせて318万店です。',
-      'KAMF不只處理餐廳、咖啡店、住宿與美容。五金行、修理、設備、零售、洗衣與生活服務，小商工人市場振興公團商圈資料中的247個業別全部都能接上 AI 管理者。韓國 256 個市郡區 2,753,778 家已全數上圖；海外 95 城市 430,449 家（東京、大阪、台北、曼谷、巴黎、紐約、上海、深圳等）取自 OpenStreetMap（ODbL）與台灣觀光署。合計 318 萬家。'
+      'KAMF’s map carries a base pool: 2,753,778 stores from the KOSME commercial-district dataset (256 districts) and 430,449 places in 95 cities abroad from OpenStreetMap (ODbL) and the Taiwan Tourism Bureau. That is not a count of owners who consented — it is the pool of stores that can consent. We are now recruiting a consent pilot of 100 stores in one neighbourhood and one category, and AI reads menus, hours and bookings only from stores that consented.',
+      'Bản đồ KAMF có nguồn dữ liệu cơ bản: 2.753.778 cửa hàng từ dữ liệu khu thương mại KOSME (256 quận/huyện) và 430.449 địa điểm ở 95 thành phố nước ngoài từ OpenStreetMap (ODbL) và Cục Du lịch Đài Loan. Đây không phải số chủ quán đã đồng ý mà là nhóm có thể đồng ý. Hiện chúng tôi tuyển thử nghiệm đồng ý 100 quán trong một khu phố, một ngành; AI chỉ đọc thực đơn, giờ mở cửa và đặt chỗ của quán đã đồng ý.',
+      'KAMFの地図には、小商工人市場振興公団の商街情報2,753,778店（256市区郡）と、海外95都市430,449店（OpenStreetMap ODbL・台湾観光署）が基礎プールとして載っています。これはオーナーが同意した数ではなく、同意できる候補の数です。今は一つの街・一つの業種で100店の同意パイロットを募集し、同意した店舗からメニュー・営業時間・予約をAIが読みます。',
+      'KAMF 地圖上有一層基礎池：小商工人市場振興公團商圈資料 2,753,778 家（256 市郡區），以及海外 95 城市 430,449 家（OpenStreetMap ODbL、台灣觀光署）。這不是已同意的老闆數量，而是可以同意的候選。目前正招募一個街區、一個業別 100 家的同意試辦，AI 只讀取已同意店家的菜單、營業時間與預約。'
     ],
-    dt1n: ['2,753,776', '2.753.776', '2,753,776', '2,753,776'],
-    dt1t: ['Storefronts open nationwide', 'Cửa hàng đang hoạt động toàn quốc', '全国の営業中店舗', '全國營業中店家'],
+    dt1n: ['2,753,778', '2.753.778', '2,753,778', '2,753,778'],
+    dt1t: ['Public data base pool (before consent)', 'Nguồn dữ liệu công khai (trước đồng ý)', '公開データ基礎プール（同意前）', '公開資料基礎池（同意前）'],
     dt1p: [
-      'KOSME commercial-district data as of 2026-09-30, split into 10 top, 75 mid and 247 sub-categories.',
-      'Dữ liệu khu thương mại KOSME đến 2026-09-30, chia 10 nhóm lớn, 75 nhóm vừa, 247 nhóm nhỏ.',
-      '小商工人市場振興公団の商街(商圏)情報（2026-09-30基準）。大分類10・中分類75・小分類247に分かれます。',
-      '小商工人市場振興公團商圈資料（2026-09-30 基準），分為大類10、中類75、小類247。'
+      'Storefronts open in the KOSME commercial-district dataset (as of 2026-09-30), split into 10 top, 75 mid and 247 sub-categories. Until consent, they stay candidates only.',
+      'Cửa hàng đang hoạt động trong dữ liệu KOSME (đến 2026-09-30), chia 10 nhóm lớn, 75 nhóm vừa, 247 nhóm nhỏ. Trước khi đồng ý, chỉ là ứng viên.',
+      '小商工人市場振興公団の商街情報（2026-09-30基準）の営業中店舗。大分類10・中分類75・小分類247。同意前は候補としてのみ蓄積されます。',
+      '小商工人市場振興公團商圈資料（2026-09-30 基準）的營業中店家，分大類10、中類75、小類247。同意前僅作為候選。'
     ],
     dt2n: ['247 categories', '247 ngành', '247業種', '247個業別'],
     dt2t: ['Every category, not only food and retail', 'Mọi ngành, không chỉ ăn uống và bán lẻ', '飲食・小売だけでなく全業種', '不只餐飲與零售，而是全業別'],
@@ -614,13 +614,20 @@
     pancCardLink: ['Open the owner-direct line (PANC) ↗', 'Mở kênh trực tiếp chủ quán (PANC) ↗', 'オーナー直通窓口を開く（PANC）↗', '開啟老闆直通窗口（PANC）↗'],
     pancCardHint: ['sample of the PANC link', 'mẫu liên kết PANC', 'PANC連携の例です', 'PANC 連結範例'],
     microMarkets: ['Seoul · Nha Trang · Tokyo · Taipei', 'Seoul · Nha Trang · Tokyo · Đài Bắc', 'ソウル · ニャチャン · 東京 · 台北', '首爾 · 芽莊 · 東京 · 台北'],
-    roleEyebrow: ['Roles · KAMF and PANC', 'Vai trò · KAMF và PANC', '役割 · KAMFとPANC', '角色分工 · KAMF 與 PANC'],
+    roleEyebrow: ['Roles · KAMF / GEO / PANC', 'Vai trò · KAMF / GEO / PANC', '役割 · KAMF / GEO / PANC', '角色分工 · KAMF / GEO / PANC'],
     roleKamfWho: ['Guest ↔ store', 'Khách ↔ quán', 'お客様 ↔ 店舗', '客人 ↔ 店家'],
     roleKamfDesc: [
-      'Menu, bookings and courses, <b>Verified by KAMF</b> proof of visit, and the owner’s in-house AI assistant',
-      'Thực đơn, đặt chỗ, gói dịch vụ, xác minh lượt đến <b>Verified by KAMF</b> và trợ lý AI nội bộ của chủ quán',
-      'メニュー・予約・コース案内、<b>Verified by KAMF</b> の実来店検証、オーナーの社内AI秘書',
-      '菜單、預約、課程說明，<b>Verified by KAMF</b> 到店驗證，以及老闆的內部 AI 助理'
+      'Owner consent and <b>AI customer response</b> — menu, bookings and courses, <b>Verified by KAMF</b> proof of visit, and the owner’s in-house AI assistant',
+      'Sự đồng ý của chủ quán và <b>AI trả lời khách</b> — thực đơn, đặt chỗ, gói dịch vụ, xác minh lượt đến <b>Verified by KAMF</b> và trợ lý AI nội bộ',
+      'オーナーの同意と<b>AI顧客対応</b> — メニュー・予約・コース案内、<b>Verified by KAMF</b> の実来店検証、社内AI秘書',
+      '老闆同意與 <b>AI 顧客應對</b> — 菜單、預約、課程說明，<b>Verified by KAMF</b> 到店驗證，以及內部 AI 助理'
+    ],
+    roleGeoWho: ['Store ↔ AI search', 'Quán ↔ tìm kiếm AI', '店舗 ↔ AI検索', '店家 ↔ AI 搜尋'],
+    roleGeoDesc: [
+      'Technical measurement and improvement of how AI search reads the store — llms.txt, JSON-LD and citation checks (geo.aidodo.kr)',
+      'Đo và cải thiện kỹ thuật cách AI đọc quán — llms.txt, JSON-LD và kiểm tra trích dẫn (geo.aidodo.kr)',
+      'AI検索が店舗をどう読むかの<b>技術的な測定・改善</b> — llms.txt・JSON-LD・引用点検（geo.aidodo.kr）',
+      'AI 搜尋如何讀取店家的<b>技術測量與改善</b> — llms.txt、JSON-LD、引用檢查（geo.aidodo.kr）'
     ],
     rolePancWho: ['Owner and people ↔ agencies, companies', 'Chủ quán và cá nhân ↔ đại lý, doanh nghiệp', 'オーナー・個人 ↔ 代理店・企業', '老闆與個人 ↔ 代理商、企業'],
     rolePancDesc: [
@@ -629,6 +636,24 @@
       '実在事業者の身元保証と、旅行代理店・エージェンシー・B2B提携の<b>事前交渉の直通窓口</b>',
       '實存商家的身分保證，以及與旅行社、代理商、B2B 合作<b>事前協商的直通窗口</b>'
     ],
+    /* 2026-12-17 파일럿 · 요금 (증거 사다리) */
+    hnK: ['Now · pilot recruitment', 'Hiện tại · tuyển thử nghiệm', '現在 · パイロット募集', '目前 · 試辦招募'],
+    hnT: ['Built on a public-data base pool · recruiting a consent pilot of 100 stores in one neighbourhood and one category', 'Trên nguồn dữ liệu công khai · đang tuyển thử nghiệm 100 quán đã đồng ý trong một khu phố, một ngành', '公開データの基礎プールの上で · 一つの街・一つの業種100店の同意パイロットを募集中', '建立在公開資料基礎池上 · 正招募一個街區、一個業別 100 家的同意試辦'],
+    hnD: ['The number on the map is public data: candidate stores. AI reads and answers only for stores whose owner consented; others show “needs confirmation”.', 'Con số trên bản đồ là dữ liệu công khai: ứng viên. AI chỉ đọc và trả lời cho quán đã được chủ đồng ý; quán khác hiện “cần xác nhận”.', '地図上の数は公開データによる候補店です。オーナーが同意した店舗だけをAIが読み、答えます。同意前の店舗は「確認が必要」と表示します。', '地圖上的數字是公開資料的候選店家。只有老闆同意的店家，AI 才會讀取與回答；未同意的顯示「需確認」。'],
+    hnP: ['Listing · basic AI response from ₩29,000/month (VAT excluded) · first 2 weeks free pilot', 'Đăng ký · AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 2 tuần đầu miễn phí', '掲載・基本AI応答 月29,000ウォンから（VAT別）・最初の2週間は無料パイロット', '上架 · 基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 2 週免費試辦'],
+    prEyebrow: ['Pricing · first 2 weeks free pilot', 'Giá · 2 tuần đầu miễn phí', '料金 · 最初の2週間は無料パイロット', '費用 · 前 2 週免費試辦'],
+    prH2: ['Start with one store, check it free for the first two weeks', 'Bắt đầu với một quán, miễn phí hai tuần đầu', '店舗1つから、最初の2週間は無料で確認します', '從一家店開始，前兩週免費確認'],
+    prLead: ['Prices are for one store with basic AI response, VAT excluded. After the two-week pilot you decide whether to continue and the monthly fee starts then. There is no payment during the pilot and no charge before confirmation.', 'Giá tính cho một quán với AI trả lời cơ bản, chưa gồm VAT. Sau 2 tuần thử nghiệm bạn quyết định tiếp tục và phí tháng bắt đầu từ đó. Trong thời gian thử nghiệm không thanh toán và không tính phí trước khi xác nhận.', '料金は店舗1つ・基本AI応答の基準でVAT別です。2週間のパイロット後に続けるかを決め、その時から月額が始まります。パイロット中は決済なし、確定前に請求しません。', '費用以一家店、基本 AI 應對計算，VAT 另計。兩週試辦後由您決定是否繼續，月費從那時開始。試辦期間不收費，確認前不請款。'],
+    pr1n: ['₩0', '0 KRW', '0ウォン', '0 韓元'],
+    pr1t: ['2-week free pilot', 'Thử nghiệm miễn phí 2 tuần', '2週間無料パイロット', '兩週免費試辦'],
+    pr1p: ['One consented store · menu, hours and booking rules set up · AI response configured · no payment', 'Một quán đã đồng ý · sắp xếp thực đơn, giờ mở cửa, quy tắc đặt chỗ · cấu hình AI trả lời · không thanh toán', '同意した店舗1つ · メニュー・営業時間・予約ルールの整理 · AI応答設定 · 決済なし', '一家已同意店家 · 整理菜單、營業時間、預約規則 · 設定 AI 應對 · 不收費'],
+    pr2n: ['From ₩29,000/month', 'Từ 29.000 KRW/tháng', '月29,000ウォンから', '月 29,000 韓元起'],
+    pr2t: ['Listing · basic AI response', 'Đăng ký · AI trả lời cơ bản', '掲載 · 基本AI応答', '上架 · 基本 AI 應對'],
+    pr2p: ['One store · menu, hours and booking answers · basic response in 5 languages · VAT excluded · starts after the pilot', 'Một quán · trả lời thực đơn, giờ mở cửa, đặt chỗ · ứng dụng 5 ngôn ngữ cơ bản · chưa VAT · bắt đầu sau thử nghiệm', '店舗1つ · メニュー・営業時間・予約の回答 · 5言語の基本応答 · VAT別 · パイロット後に開始', '一家店 · 菜單、營業時間、預約問答 · 五種語言基本應對 · VAT 另計 · 試辦後開始'],
+    pr3n: ['Separate quote', 'Báo giá riêng', '別見積', '另行報價'],
+    pr3t: ['Multiple stores · add-ons', 'Nhiều quán · tính năng thêm', '複数店舗 · 追加機能', '多家店 · 附加功能'],
+    pr3p: ['Quoted by scope — number of stores, extra languages, CRM or POS integration. We put the amount in writing first.', 'Báo giá theo phạm vi — số quán, ngôn ngữ thêm, tích hợp CRM hoặc POS. Chúng tôi ghi rõ số tiền trước.', '店舗数・追加言語・CRM・POS連携など範囲に応じて見積し、金額を先に文書で示します。', '依範圍報價 — 店數、額外語言、CRM 或 POS 串接。金額會先以書面提供。'],
+    prNote: ['The plan is confirmed after the pilot, based on results and store count. KAMF handles store consent and AI customer response; technical measurement and improvement in AI search is handled by GEO at geo.aidodo.kr.', 'Gói được xác nhận sau thử nghiệm, dựa trên kết quả và số quán. KAMF phụ trách đồng ý của quán và AI trả lời khách; đo và cải thiện kỹ thuật trong tìm kiếm AI do GEO tại geo.aidodo.kr phụ trách.', '料金プランはパイロットの結果と店舗数を見て確定します。KAMFは店舗の同意とAI顧客対応を、AI検索での技術測定・改善はgeo.aidodo.krのGEOが担当します。', '費率方案於試辦後依結果與店數確認。KAMF 負責店家同意與 AI 顧客應對；AI 搜尋的技術測量與改善由 geo.aidodo.kr 的 GEO 負責。'],
     /* footer */
     footTag: [
       'A store is already on the map. What is left is the owner’s one tap that lets AI read it. KAMF builds that consent — and the AI manager that works inside the store.',
