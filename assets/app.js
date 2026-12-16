@@ -299,6 +299,11 @@
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const store = () => STORES[storeId];
   const PANC_URL = 'https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7';
+  /* 1호 실전 모델 케이알시스 — 실제로 돌아가는 화면만 연결한다(가상 샘플 아님). (2026-12-16) */
+  const KRSYS_CS_URL = 'https://cloud.aidodo.kr/cs/?tenant=krsys';
+  const KRSYS_BPO_URL = 'https://bpo.aidodo.kr/krsys/';
+  const KRSYS_PANC_CHAIR = 'https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u';
+  const KRSYS_PANC_LS = 'https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
   const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'area', 'dir', 'verified', 'about'];
@@ -3552,6 +3557,60 @@
     host.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
+  /* 케이알시스 1호 모델 — 가상 샘플이 아니라 실제 CS 콘솔(tenant=krsys)을 이 화면 안에서 연다.
+     로그인 화면이 먼저 뜨므로(데모 계정·비밀번호 없음) 그 사실을 화면에 그대로 적는다. */
+  function dfKrsysPanel(hostId) {
+    const host = document.getElementById(hostId);
+    if (!host) return;
+    if (dfCsOpen[hostId]) {
+      dfCsOpen[hostId] = false;
+      host.hidden = true;
+      host.innerHTML = '';
+      document.querySelectorAll('[data-cs-toggle="' + hostId + '"]').forEach(function (b) {
+        b.setAttribute('aria-expanded', 'false');
+        b.textContent = b.getAttribute('data-cs-label') || b.textContent;
+      });
+      return;
+    }
+    dfCsOpen[hostId] = true;
+    host.hidden = false;
+    host.innerHTML =
+      '<div class="sec-cs-frame-h">' +
+        '<b>' + L5('케이알시스 AI 고객센터 · CS 콘솔(krsys)', 'KRSYS AI help desk · CS console (krsys)', 'Tổng đài AI KRSYS · CS console (krsys)', 'KRSYS AI窓口 · CSコンソール（krsys）', 'KRSYS AI 客服 · CS 主控台（krsys）') + '</b>' +
+        '<a href="' + KRSYS_CS_URL + '" target="_blank" rel="noopener">' + L5('새 창으로 열기', 'Open in a new window', 'Mở cửa sổ mới', '新しい窓で開く', '另開視窗') + ' ↗</a>' +
+      '</div>' +
+      '<iframe class="sec-cs-frame" src="' + KRSYS_CS_URL + '" title="KRSYS AI CS console" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
+      '<p class="sec-demo-n">' + L5('데모 계정으로 열립니다 — 로그인 화면에서 [로그인]만 누르면 주식회사 케이알시스(krsys) 테넌트로 들어갑니다.', 'It opens with the demo account — press [Log in] on the sign-in screen and you are in the KRSYS (krsys) tenant.', 'Mở bằng tài khoản demo — chỉ cần nhấn [Đăng nhập] là vào tenant KRSYS (krsys).', 'デモアカウントで開きます — ログイン画面で［ログイン］を押すと株式会社KRSYS（krsys）テナントに入ります。', '以示範帳號開啟 — 在登入畫面按［登入］即進入 KRSYS（krsys）租戶。') + '</p>';
+    document.querySelectorAll('[data-cs-toggle="' + hostId + '"]').forEach(function (b) {
+      if (!b.getAttribute('data-cs-label')) b.setAttribute('data-cs-label', b.textContent);
+      b.setAttribute('aria-expanded', 'true');
+    });
+    host.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  /* ── 1호 실전 모델 · 케이알시스 실시간 AI CS ────────────────────
+     의장 지적(2026-12-16): 「캄프에서 제공하는 KRSYS에 CS 화면이 없어」.
+     케이알시스는 1호 실전 모델이므로, 가상 샘플(cs.aidodo.kr/sample)이 아니라
+     실제로 돌아가는 CS 콘솔(api.aidodo.kr CS-Suite · tenant=krsys)과
+     영업·자동견적 시뮬레이션(bpo.aidodo.kr/krsys)을 기업 탭에서 바로 연다. */
+  function dfKrsysLiveHtml() {
+    return '<section class="sec-krsys" id="secKrsysLive" aria-label="' + L5('케이알시스 1호 모델 실시간 AI 고객센터', 'KRSYS first live model — AI help desk', 'KRSYS mô hình thực tế đầu tiên — tổng đài AI', 'KRSYS 実運用1号モデル — AI窓口', 'KRSYS 首個實戰模型 — AI 客服') + '">' +
+      '<p class="sec-krsys-k"><span class="sec-krsys-b">' + L5('1호 실전 모델 · 주식회사 케이알시스', 'First live model · KRSYS Inc.', 'Mô hình thực tế đầu tiên · KRSYS Inc.', '実運用1号モデル · 株式会社KRSYS', '首個實戰模型 · KRSYS 股份有限公司') + '</span></p>' +
+      '<h2 class="sec-krsys-t">' + L5('케이알시스가 실제로 쓰는 AI 고객센터를 지금 열어 보세요', 'Open the AI help desk KRSYS actually runs, right now', 'Mở ngay tổng đài AI mà KRSYS đang dùng thật', 'KRSYSが実際に使っているAI窓口を、いま開いてみてください', '現在就打開 KRSYS 實際在用的 AI 客服') + '</h2>' +
+      '<p class="sec-krsys-d">' + L5('화면 예시가 아니라 실제 화면입니다. api.aidodo.kr CS-Suite에 연결된 케이알시스 테넌트(krsys)의 상담 콘솔과, 문의 한 통이 견적서·승인 기록까지 가는 영업 시뮬레이션을 그대로 엽니다.', 'These are the real screens, not mock-ups. You open the KRSYS tenant (krsys) of the CS console wired to api.aidodo.kr CS-Suite, and the sales simulation where one enquiry runs through to a quote and an approval record.', 'Đây là màn hình thật, không phải bản mô phỏng. Bạn mở tenant KRSYS (krsys) của CS console nối với api.aidodo.kr CS-Suite, và bản mô phỏng bán hàng nơi một yêu cầu đi tới báo giá và bản ghi phê duyệt.', '見本ではなく実際の画面です。api.aidodo.kr CS-Suite につながるKRSYSテナント（krsys）の窓口コンソールと、1件の問い合わせが見積書・承認記録まで進む営業シミュレーションをそのまま開きます。', '不是示範畫面，而是實際畫面。直接開啟連接 api.aidodo.kr CS-Suite 的 KRSYS 租戶（krsys）客服主控台，以及一筆詢問走到報價與簽核紀錄的業務模擬。') + '</p>' +
+      '<div class="sec-krsys-act">' +
+        '<a class="pl-btn p sec-krsys-go" id="dfKrsysCsOpen" href="' + KRSYS_CS_URL + '" target="_blank" rel="noopener">' + L5('💬 케이알시스 AI CS 바로 열기', '💬 Open the KRSYS AI help desk', '💬 Mở tổng đài AI KRSYS', '💬 KRSYS AI窓口を開く', '💬 開啟 KRSYS AI 客服') + ' ↗</a>' +
+        '<button type="button" class="pl-btn sec-krsys-in" data-cs-toggle="dfKrsysCsLive" aria-expanded="false" aria-controls="dfKrsysCsLive" data-cs-label="' + L5('여기서 바로 열기', 'Open it right here', 'Mở ngay tại đây', 'ここで開く', '在此開啟') + '">' + L5('여기서 바로 열기', 'Open it right here', 'Mở ngay tại đây', 'ここで開く', '在此開啟') + '</button>' +
+        '<a class="pl-btn sec-krsys-q" id="dfKrsysBpoOpen" href="' + KRSYS_BPO_URL + '" target="_blank" rel="noopener">' + L5('⚡ 영업·자동견적 시뮬레이션', '⚡ Sales · auto-quote simulation', '⚡ Mô phỏng bán hàng · báo giá tự động', '⚡ 営業・自動見積シミュレーション', '⚡ 業務 · 自動報價模擬') + ' ↗</a>' +
+      '</div>' +
+      '<p class="sec-krsys-l">' + L5('사람 창구', 'Person to talk to', 'Người phụ trách', '人への窓口', '人工窗口') + ' · ' +
+        '<a href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener">' + L5('판크 의장 명함', 'Chairman’s PANC card', 'Danh thiếp PANC của Chủ tịch', '会長のPANC名刺', '董事長 PANC 名片') + ' ↗</a> · ' +
+        '<a href="' + KRSYS_PANC_LS + '" target="_blank" rel="noopener">' + L5('이동수 이사 명함', 'Director Lee Dongsu’s PANC card', 'Danh thiếp PANC của Giám đốc Lee Dongsu', '李東洙取締役のPANC名刺', '李東洙理事 PANC 名片') + ' ↗</a></p>' +
+      '<div id="dfKrsysCsLive" class="sec-cs-live" hidden></div>' +
+      '<p class="sec-krsys-n">' + L5('데모 계정으로 열립니다 — 로그인 화면에서 [로그인]만 누르면 주식회사 케이알시스(krsys) 테넌트로 들어갑니다. 고객 이름·연락처는 마스킹되어 보이고, 외부로 나가는 메일은 없습니다.', 'It opens with the demo account — press [Log in] on the sign-in screen and you are in the KRSYS (krsys) tenant. Customer names and numbers appear masked, and no mail goes outside.', 'Mở bằng tài khoản demo — chỉ cần nhấn [Đăng nhập] là vào tenant KRSYS (krsys). Tên và số điện thoại khách được che, không gửi mail ra ngoài.', 'デモアカウントで開きます — ログイン画面で［ログイン］を押すと株式会社KRSYS（krsys）テナントに入ります。顧客の氏名・連絡先はマスク表示で、外部へのメール送信はありません。', '以示範帳號開啟 — 在登入畫面按［登入］即進入 KRSYS（krsys）租戶。客戶姓名、電話以遮罩顯示，不會對外寄信。') + '</p>' +
+    '</section>';
+  }
+
   /* ── 🏢 기업 패널 ─────────────────────────────────────────── */
   function dfEnterpriseHtml() {
     const flow = [
@@ -3567,6 +3626,8 @@
     return '<section class="sec-panel" id="secPanel-enterprise" role="tabpanel" aria-labelledby="secTab-enterprise" data-sector-only="enterprise"' + secHid('enterprise') + '>' +
       /* 기업 탭을 열자마자 신청란과 연락 맥락이 먼저 온다(2026-12-16 대표 지적). */
       dfEntApplyHtml() +
+      /* 1호 실전 모델 케이알시스 — 가상 샘플이 아닌 실제 CS 콘솔·영업 시뮬레이션 (2026-12-16 의장 지적) */
+      dfKrsysLiveHtml() +
       dfEntSampleHtml() +
       '<details class="sec-more">' +
         '<summary>' + L5('KAMF가 하는 일 · 정문 처리 순서 보기', 'What KAMF does · the front-door steps', 'KAMF làm gì · các bước tại cổng', 'KAMFの役割・玄関での流れを見る', 'KAMF 做什麼 · 入口處理流程') + '</summary>' +
@@ -4340,6 +4401,8 @@
               }).join('') +
             '</div>' +
           '</details>' +
+          /* 「케이알시스」·「KRSYS」 검색에서만 검색줄 바로 아래에 공식 카드를 띄운다 — 매장 숫자·필터에는 관여하지 않는다. */
+          '<div class="df-krsys-hit" id="dfKrsysHit" hidden></div>' +
           '<div class="df-ainote" id="dfAiNote" hidden></div>' +
         '</div>' +
 
@@ -4965,6 +5028,31 @@
     return false;
   }
 
+  /* ── 검색에서 「케이알시스」·「KRSYS」 — 맨 위 공식 카드 ─────────
+     매장 검색 결과·숫자에는 손대지 않고, 이 검색어일 때만 결과 목록 맨 위에
+     케이알시스 공식 창구(AI CS · 영업·견적 · 판크 명함)를 함께 보여 준다. */
+  function dfKrsysQuery(q) {
+    const s = String(q || '').toLowerCase().replace(/\s+/g, '');
+    if (!s) return false;
+    return /케이알시스|krsys|알시스/.test(s);
+  }
+
+  function dfKrsysHitHtml() {
+    return '<div class="df-kh">' +
+      '<p class="df-kh-k"><span class="df-kh-b">' + L5('1호 실전 모델', 'First live model', 'Mô hình thực tế đầu tiên', '実運用1号モデル', '首個實戰模型') + '</span>' +
+        '<span class="df-kh-co">' + L5('주식회사 케이알시스', 'KRSYS Inc.', 'KRSYS Inc.', '株式会社KRSYS', 'KRSYS 股份有限公司') + '</span></p>' +
+      '<h3 class="df-kh-t">🏢 ' + L5('케이알시스 (KRSYS)', 'KRSYS', 'KRSYS', 'KRSYS', 'KRSYS') + '</h3>' +
+      '<p class="df-kh-d">' + L5('AI 고객센터 · 영업·자동견적 · 판크 명함 — 실제로 돌아가는 화면으로 바로 갑니다.', 'AI help desk, sales and auto-quote, PANC cards — straight to the screens that actually run.', 'Tổng đài AI, bán hàng · báo giá tự động, danh thiếp PANC — đi thẳng tới màn hình đang chạy thật.', 'AI窓口・営業・自動見積・PANC名刺 — 実際に動いている画面へ直接。', 'AI 客服、業務 · 自動報價、PANC 名片 — 直接前往實際運作的畫面。') + '</p>' +
+      '<div class="df-kh-a">' +
+        '<a class="df-kh-link p" href="' + KRSYS_CS_URL + '" target="_blank" rel="noopener">' + L5('💬 AI CS 바로 열기', '💬 Open the AI help desk', '💬 Mở tổng đài AI', '💬 AI窓口を開く', '💬 開啟 AI 客服') + ' ↗</a>' +
+        '<a class="df-kh-link" href="' + KRSYS_BPO_URL + '" target="_blank" rel="noopener">' + L5('⚡ 영업·견적', '⚡ Sales · quote', '⚡ Bán hàng · báo giá', '⚡ 営業・見積', '⚡ 業務 · 報價') + ' ↗</a>' +
+        '<a class="df-kh-link" href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener">' + L5('🪪 판크 의장 명함', '🪪 Chairman’s PANC card', '🪪 Danh thiếp PANC Chủ tịch', '🪪 会長のPANC名刺', '🪪 董事長 PANC 名片') + ' ↗</a>' +
+        '<a class="df-kh-link" href="' + KRSYS_PANC_LS + '" target="_blank" rel="noopener">' + L5('🪪 이동수 이사 명함', '🪪 Director Lee Dongsu’s PANC card', '🪪 Danh thiếp PANC GĐ Lee Dongsu', '🪪 李東洙取締役のPANC名刺', '🪪 李東洙理事 PANC 名片') + ' ↗</a>' +
+      '</div>' +
+      '<button type="button" class="df-kh-more" data-sector-go="enterprise">' + L5('기업 탭에서 전체 보기', 'See it all in the Companies tab', 'Xem đầy đủ ở tab Doanh nghiệp', '企業タブで全体を見る', '在企業頁查看全部') + ' →</button>' +
+    '</div>';
+  }
+
   function dfRunSearch(animate) {
     /* 삼성 키보드 등 한글 조합 중에는 input 이벤트가 늦거나 값이 비어 있다 —
        ‘AI로 찾기’를 눌렀을 때도 검색칸 값을 직접 읽어 조합 중 입력을 놓치지 않는다. */
@@ -5011,6 +5099,14 @@
     const matched = all.filter(function (r) { return r.m.ok; }).sort(function (a, b) { return b.m.score - a.m.score; });
     const matchedKeys = matched.map(function (r) { return r.key; });
     const active = !!(intent.text || dirChip || dirSit);
+    /* 「케이알시스」·「KRSYS」 검색 — 결과 맨 위 공식 카드. 매장 수·정렬·필터는 그대로 둔다. */
+    const krsysOn = dfKrsysQuery(dirQuery);
+    const khit = document.getElementById('dfKrsysHit');
+    if (khit) {
+      if (krsysOn) { khit.innerHTML = dfKrsysHitHtml(); }
+      khit.hidden = !krsysOn;
+      if (!krsysOn) khit.innerHTML = '';
+    }
     document.querySelectorAll('[data-dchip]').forEach(function (b) {
       const on = dirChip && b.dataset.dchip === dirChip;
       b.classList.toggle('is-on', !!on);
@@ -5054,8 +5150,13 @@
         : L5('조건 일치 실증 매장 없음 · 공공데이터 매장에서 확인', 'No pilot match · see the public-dataset stores', 'Không có quán thí điểm phù hợp · xem quán dữ liệu công khai', '条件一致の実証店なし · 公共データ店舗で確認', '無符合的實證店家 · 請看公共資料店家'))
       : dirCountText(DIR_ORDER.length, DIR_ORDER.length);
     const empty = document.querySelector('#dirEmpty');
-    if (empty) empty.hidden = !(active && !pilotHits.length && !ikCount);
+    if (empty) empty.hidden = !(active && !pilotHits.length && !ikCount && !krsysOn);
     dfAiNote(intent, pilotHits, all, active, ikCount, eff, pilotHere, wantDong);
+    /* 「케이알시스」 검색에서는 매장 0건 요약이 공식 카드와 모순되어 보이지 않게 한다(숫자·목록은 그대로). */
+    if (krsysOn) {
+      const aNote = document.querySelector('#dfAiNote');
+      if (aNote) aNote.hidden = true;
+    }
     if (dfScanned) dfScanArea(true, pilotKeys, active);
     else dfUpdatePins(active ? pilotKeys : [], active);
     try { window.KAMF_IKSAN && window.KAMF_IKSAN.run(eff, dirChip, wantDong, dirSit); } catch (e) {}
@@ -8343,6 +8444,9 @@
           dfPubCsName = nm;
           dfPubCsUrl = site;
           dfCsPanel(cid, { name: nm, url: site, type: 'public', sector: '공공·지자체', geo: '대한민국' });
+        } else if (cid === 'dfKrsysCsLive') {
+          /* 1호 모델 케이알시스 — 실제 CS 콘솔(tenant=krsys). */
+          dfKrsysPanel(cid);
         } else {
           dfCsPanel(cid, { name: dfEntSample.q, url: dfEntSample.url, type: 'corp' });
         }

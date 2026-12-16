@@ -1,5 +1,22 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-16 (41차) — 🏢 1호 실전 모델 케이알시스 실시간 AI CS 화면 연결 (기업 탭·검색)
+
+의장 지적(10:25) — 「캄프에서 제공하는 KRSYS에 CS 화면이 없어」. 기업 탭에는 도입 신청란과 `cs.aidodo.kr/sample/` 가상 샘플만 있었고, 1호 실전 모델인 케이알시스의 **실제 AI CS 화면으로 들어가 대화·테스트할 링크/화면**이 없었다.
+
+- **기업 탭 새 블록 `#secKrsysLive`** — `#sector=enterprise`의 도입 신청(`#secEntApply`) 바로 아래, 샘플 미리보기 위. 배지 `1호 실전 모델 · 주식회사 케이알시스` + 제목 + 한 줄 설명 + 버튼 3 · 사람 창구 링크 2 · 주의 한 줄.
+  - `[💬 케이알시스 AI CS 바로 열기]` → `https://cloud.aidodo.kr/cs/?tenant=krsys` (api.aidodo.kr **CS-Suite** 연결, 테넌트 `krsys`, 새 창)
+  - `[여기서 바로 열기]` → 같은 콘솔을 이 화면 안 **iframe**(`#dfKrsysCsLive`, 72vh·최소 420px)으로 열고 다시 누르면 접힘
+  - `[⚡ 영업·자동견적 시뮬레이션]` → `https://bpo.aidodo.kr/krsys/`
+  - 사람 창구: `판크 의장 명함`(`panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u`) · `이동수 이사 명함`(`panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr`)
+  - 주의 문구: **데모 계정으로 열립니다 — 로그인 화면에서 `[로그인]`만 누르면 KRSYS(krsys) 테넌트로 들어갑니다. 고객 이름·연락처는 마스킹, 외부 발송 없음.** (실제 화면 그대로를 정직하게 적음 — 로그인 게이트를 숨기지 않는다)
+  - 5개국어(KO·EN·VI·JA·ZH) `L5()` 전환.
+- **검색 연동** — 매장 검색줄에 `케이알시스`/`KRSYS`가 들어오면 검색줄 바로 아래(모바일 첫 화면 안)에 공식 카드(`#dfKrsysHit`): AI CS · 영업/견적 · 판크 의장/이동수 명함 · `기업 탭에서 전체 보기 →`(`data-sector-go="enterprise"`). 이 검색어에서만 보이고, **매장 결과·`#dirCount`·`#ikCount`·필터·지도 집계는 건드리지 않는다.** 카드가 뜰 때 매장 0건 요약(`#dfAiNote`)만 접어 모순된 문장이 겹쳐 보이지 않게 했다.
+- **캐시** — `sw.js` `kamf-v109-20261216krsys1`, `place.css`·`app.js` `?v=20261216krsys1`.
+- **검증(local Playwright, `tools/check_krsys_cs.py`)** — 55항목 전부 PASS: 1440×900·390×844 콘솔·페이지 에러 0, 가로 넘침 0px(블록·iframe·검색 카드 포함), 블록이 신청란 아래·샘플 위에 오는 순서, 버튼 3·href/target, 판크 링크 2, 인라인 iframe 열기/닫기(390 높이 630px·1440 674px), 검색 카드 노출/숨김·링크 4·기업 탭 이동, 5개국어 문구 실측.
+- **회귀 없음** — 8개 검색어(카페·맛집·마사지·스파·케이알시스·KRSYS·세종시청·나트랑 맛집)의 `#dirCount`·`#ikCount`·`#ikNote`·카드·피드·`#ikMore`·전체 매장 수 값이 **배포 전 라이브와 완전 동일**(차이 0필드). 기존 `tools/check_ent_cs.py` 17항목 PASS. `tools/check_enterprise_apply.py` 는 `contact_first_screen` 2건이 실패하나 **배포 전 라이브에서도 동일하게 실패**(옛 `.sec-apply-who` 셀렉터가 12-16 담당자 줄을 섹션 끝으로 옮기며 사라진 탓 — 이번 변경과 무관).
+- 스크린샷: `downloads/kamf-krsys-cs-390.png` · `downloads/kamf-krsys-cs-1440.png`, 점검용 `screenshots/qa-krsys-cs/k3-*.png`
+
 ## 2026-12-16 (40차) — 🥒 피클 초간단 1줄 연결(전 사이트 통합 키) + KAMF 검색 동의어 통합·5건 미만 구글 지도 링크
 
 의장 긴급 지시(09:50) — 다른 사용자의 피클(단테 등)이 캄프 토큰 하나로 바로 붙고, 「마사지」 검색이 스파·뷰티를 빠뜨리지 않게.

@@ -2018,3 +2018,59 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
   .sec-install{min-height:28px;padding:0 10px;font-size:11px;}
   .inst-ol{font-size:12.2px;}
 }
+
+/* ═══════════════════════════════════════════════════════════
+   1호 실전 모델 · 케이알시스 실시간 AI CS (2026-12-16)
+   의장 지적: 「캄프에서 제공하는 KRSYS에 CS 화면이 없어」.
+   가상 샘플이 아니라 실제 CS 콘솔(cloud.aidodo.kr/cs · tenant=krsys)과
+   영업·자동견적 시뮬레이션(bpo.aidodo.kr/krsys)을 기업 탭에서 바로 연다.
+   ═══════════════════════════════════════════════════════════ */
+.sec-krsys{margin:11px 0 0;padding:14px 15px 13px;border:1px solid #C9E4D8;border-radius:18px;
+  background:linear-gradient(180deg,#F1FAF6 0%,#fff 66%);}
+.sec-krsys-k{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.sec-krsys-b{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:3px 9px;border-radius:999px;
+  background:var(--teal);color:#fff;font-size:10.2px;line-height:1.3;font-weight:800;letter-spacing:-.01em;}
+.sec-krsys-t{margin:8px 0 0;font-size:16.5px;line-height:1.36;font-weight:820;letter-spacing:-.03em;color:var(--ink);}
+.sec-krsys-d{margin:6px 0 0;max-width:820px;font-size:12px;line-height:1.6;font-weight:620;color:#42544F;}
+.sec-krsys-act{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 0;}
+.sec-krsys-act .pl-btn{height:42px;padding:0 14px;font-size:12.8px;font-weight:780;max-width:100%;}
+.sec-krsys-go{background:var(--teal);border-color:var(--teal);color:#fff;}
+.sec-krsys-go:hover{background:var(--teal-2);border-color:var(--teal-2);color:#fff;}
+.sec-krsys-q{border-color:#BFDCD0;}
+.sec-krsys-l{margin:9px 0 0;font-size:11px;line-height:1.55;font-weight:650;color:var(--muted-2);}
+.sec-krsys-l a{color:var(--teal-ink);text-decoration:none;border-bottom:1px solid var(--mint-2);white-space:nowrap;}
+.sec-krsys-n{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line-2);
+  font-size:10.6px;line-height:1.5;font-weight:650;color:var(--muted-2);}
+.sec-krsys .sec-cs-live{margin-top:10px;}
+
+/* 검색 「케이알시스」·「KRSYS」 — 결과 맨 위 공식 카드 */
+.df-krsys-hit{margin:0 0 10px;}
+.df-kh{padding:12px 13px 12px;border:1px solid #C9E4D8;border-radius:14px;
+  background:linear-gradient(180deg,#F3FBF7 0%,#fff 74%);box-shadow:var(--shadow-sm);}
+.df-kh-k{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;}
+.df-kh-b{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:var(--teal);
+  color:#fff;font-size:9.8px;line-height:1.35;font-weight:800;}
+.df-kh-co{font-size:10.4px;font-weight:760;color:var(--muted-2);}
+.df-kh-t{margin:6px 0 0;font-size:14.6px;line-height:1.35;font-weight:820;letter-spacing:-.02em;color:var(--ink);}
+.df-kh-d{margin:4px 0 0;font-size:11.2px;line-height:1.55;font-weight:620;color:#42544F;}
+.df-kh-a{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;}
+.df-kh-link{display:inline-flex;align-items:center;max-width:100%;padding:7px 10px;border:1px solid var(--line);
+  border-radius:9px;background:#fff;font-size:11.4px;line-height:1.3;font-weight:750;color:var(--ink);
+  text-decoration:none;white-space:nowrap;}
+.df-kh-link:hover{background:var(--mint);border-color:var(--mint-2);}
+.df-kh-link.p{background:var(--teal);border-color:var(--teal);color:#fff;}
+.df-kh-link.p:hover{background:var(--teal-2);border-color:var(--teal-2);}
+.df-kh-more{margin:9px 0 0;padding:0;border:0;background:none;font-family:inherit;font-size:10.8px;
+  font-weight:780;color:var(--teal-ink);cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
+
+@media (max-width:640px){
+  .sec-krsys{margin:9px 0 0;padding:12px 12px 12px;border-radius:16px;}
+  .sec-krsys-t{font-size:15.2px;}
+  .sec-krsys-d{font-size:11.4px;}
+  .sec-krsys-act{gap:6px;margin-top:10px;}
+  .sec-krsys-act .pl-btn{width:100%;justify-content:center;height:44px;font-size:12.6px;}
+  .sec-krsys-n{font-size:10.2px;}
+  .df-kh{padding:11px 11px 11px;border-radius:13px;}
+  .df-kh-a{gap:5px;}
+  .df-kh-link{padding:6px 9px;font-size:11px;}
+}
