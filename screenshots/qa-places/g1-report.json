@@ -1,0 +1,166 @@
+{
+ "tag": "g1",
+ "mode": "local",
+ "checks": {
+  "p1440.short_hidden": {
+   "ok": true,
+   "detail": null
+  },
+  "p1440.debounce_once": {
+   "ok": true,
+   "detail": 1
+  },
+  "p1440.shown": {
+   "ok": true,
+   "detail": "20곳 · “마사지”"
+  },
+  "p1440.cards": {
+   "ok": true,
+   "detail": 20
+  },
+  "p1440.card_fields": {
+   "ok": false,
+   "detail": {
+    "name": "Nanda Aroma Thai Massage & Facial Spa — Myeongdong 난다아로마 타이마사지 & 페이셜 스파 명동",
+    "star": "★ 4.9 · 리뷰 508",
+    "google": false,
+    "focus": true
+   }
+  },
+  "p1440.open_badge": {
+   "ok": true,
+   "detail": null
+  },
+  "p1440.note": {
+   "ok": true,
+   "detail": "구글/공공데이터 기본 정보 + KAMF AI 예약·문의 연결이 가능합니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 '미등록'입니다. KA"
+  },
+  "p1440.no_overflow": {
+   "ok": true,
+   "detail": 0
+  },
+  "p1440.ik_count_unchanged": {
+   "ok": true,
+   "detail": "서울특별시 중구 매장 62곳 · “마사지”"
+  },
+  "p1440.focus_moves_map": {
+   "ok": true,
+   "detail": {
+    "before": [
+     37.56234774013973,
+     126.99726799999998
+    ],
+    "after": [
+     37.5638875,
+     126.9837833
+    ]
+   }
+  },
+  "p1440.cache_reused": {
+   "ok": true,
+   "detail": {
+    "before": 1,
+    "after": 1
+   }
+  },
+  "p1440.no_errors": {
+   "ok": true,
+   "detail": []
+  },
+  "p390.short_hidden": {
+   "ok": true,
+   "detail": null
+  },
+  "p390.debounce_once": {
+   "ok": true,
+   "detail": 1
+  },
+  "p390.shown": {
+   "ok": true,
+   "detail": "20곳 · “마사지”"
+  },
+  "p390.cards": {
+   "ok": true,
+   "detail": 20
+  },
+  "p390.card_fields": {
+   "ok": false,
+   "detail": {
+    "name": "Nanda Aroma Thai Massage & Facial Spa — Myeongdong 난다아로마 타이마사지 & 페이셜 스파 명동",
+    "star": "★ 4.9 · 리뷰 508",
+    "google": false,
+    "focus": true
+   }
+  },
+  "p390.open_badge": {
+   "ok": true,
+   "detail": null
+  },
+  "p390.note": {
+   "ok": true,
+   "detail": "구글/공공데이터 기본 정보 + KAMF AI 예약·문의 연결이 가능합니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 '미등록'입니다. KA"
+  },
+  "p390.no_overflow": {
+   "ok": true,
+   "detail": 0
+  },
+  "p390.ik_count_unchanged": {
+   "ok": true,
+   "detail": "서울특별시 중구 매장 62곳 · “마사지”"
+  },
+  "p390.focus_moves_map": {
+   "ok": true,
+   "detail": {
+    "before": [
+     37.56234774013973,
+     126.99726799999998
+    ],
+    "after": [
+     37.56388496945484,
+     126.9837784767151
+    ]
+   }
+  },
+  "p390.cache_reused": {
+   "ok": true,
+   "detail": {
+    "before": 1,
+    "after": 1
+   }
+  },
+  "p390.no_errors": {
+   "ok": true,
+   "detail": []
+  },
+  "pickle.issue_called": {
+   "ok": false,
+   "detail": 0
+  },
+  "pickle.scopes_star": {
+   "ok": false,
+   "detail": null
+  },
+  "pickle.unlimited": {
+   "ok": false,
+   "detail": null
+  },
+  "pickle.ttl_zero": {
+   "ok": false,
+   "detail": null
+  },
+  "pickle.copy_non_expiring": {
+   "ok": true,
+   "detail": [
+    "만료 없는 연결 키 발급 · 전 사이트 통합"
+   ]
+  }
+ },
+ "fails": [
+  "p1440.card_fields {'name': 'Nanda Aroma Thai Massage & Facial Spa — Myeongdong 난다아로마 타이마사지 & 페이셜 스파 명동', 'star': '★ 4.9 · 리뷰 508', 'google': False, 'focus': True}",
+  "p390.card_fields {'name': 'Nanda Aroma Thai Massage & Facial Spa — Myeongdong 난다아로마 타이마사지 & 페이셜 스파 명동', 'star': '★ 4.9 · 리뷰 508', 'google': False, 'focus': True}",
+  "pickle.issue_called 0",
+  "pickle.scopes_star ",
+  "pickle.unlimited ",
+  "pickle.ttl_zero "
+ ]
+}

@@ -63,7 +63,7 @@ def watch(pg, sink):
         if m.type != "error":
             return
         t = m.text[:200]
-        if MODE == "local" and ("127.0.0.1" in t or "ERR_FAILED" in t or "CORS policy" in t):
+        if MODE == "local" and ("127.0.0.1" in t or "ERR_FAILED" in t or "CORS policy" in t or "api.aidodo.kr" in t):
             return
         if "Failed to load resource" in t:
             return

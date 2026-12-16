@@ -2074,3 +2074,25 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
   .df-kh-a{gap:5px;}
   .df-kh-link{padding:6px 9px;font-size:11px;}
 }
+
+/* ═══════════════════════════════════════════════════════════
+   구글 Places 실시간 합산 — 검색 결과 아래 (2026-12-16 백엔드 v1.39.0)
+   api.aidodo.kr/v1/kamf/places-search · 520ms 디바운스 · 5분 캐시
+   ═══════════════════════════════════════════════════════════ */
+.ik-gp{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line-2);}
+.ik-gp-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 6px;}
+.ik-gp-h h2{margin:0;font-size:13.4px;font-weight:800;letter-spacing:-.02em;color:var(--ink);}
+.ik-gp-h p{margin:0;font-size:11.4px;font-weight:730;color:var(--teal-3);text-align:right;}
+.ik-gp-note{margin:0 0 9px;font-size:11px;line-height:1.55;color:var(--muted-2);}
+.ik-gp-card{padding:12px 13px 11px;}
+.ik-gp-src{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:5px 0 0;font-size:11.2px;font-weight:720;color:#5E6E69;}
+.ik-gp-b{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#EEF4FF;border:1px solid #D3E0F7;color:#2A4E8F;font-size:10px;font-weight:800;}
+.ik-gp-open{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#EAF7EF;border:1px solid #BFE3CD;color:#12503A;font-size:10px;font-weight:800;}
+.ik-gp-shut{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#F6FAF8;border:1px solid var(--line-2);color:var(--muted-2);font-size:10px;font-weight:780;}
+.ik-gp-star{font-weight:800;color:#8A6524;}
+.ik-gp-card .ik-card-acts{margin-top:9px;}
+@media (max-width:640px){
+  .ik-gp-h{flex-wrap:wrap;}
+  .ik-gp-h p{text-align:left;}
+  .ik-gp-card{padding:11px 11px 10px;}
+}

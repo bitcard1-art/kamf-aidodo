@@ -3579,8 +3579,8 @@
         '<b>' + L5('케이알시스 AI 고객센터 · CS 콘솔(krsys)', 'KRSYS AI help desk · CS console (krsys)', 'Tổng đài AI KRSYS · CS console (krsys)', 'KRSYS AI窓口 · CSコンソール（krsys）', 'KRSYS AI 客服 · CS 主控台（krsys）') + '</b>' +
         '<a href="' + KRSYS_CS_URL + '" target="_blank" rel="noopener">' + L5('새 창으로 열기', 'Open in a new window', 'Mở cửa sổ mới', '新しい窓で開く', '另開視窗') + ' ↗</a>' +
       '</div>' +
-      '<iframe class="sec-cs-frame" src="' + KRSYS_CS_URL + '" title="KRSYS AI CS console" loading="lazy" referrerpolicy="no-referrer"></iframe>' +
-      '<p class="sec-demo-n">' + L5('데모 계정으로 열립니다 — 로그인 화면에서 [로그인]만 누르면 주식회사 케이알시스(krsys) 테넌트로 들어갑니다.', 'It opens with the demo account — press [Log in] on the sign-in screen and you are in the KRSYS (krsys) tenant.', 'Mở bằng tài khoản demo — chỉ cần nhấn [Đăng nhập] là vào tenant KRSYS (krsys).', 'デモアカウントで開きます — ログイン画面で［ログイン］を押すと株式会社KRSYS（krsys）テナントに入ります。', '以示範帳號開啟 — 在登入畫面按［登入］即進入 KRSYS（krsys）租戶。') + '</p>';
+      '<iframe class="sec-cs-frame" src="' + KRSYS_CS_URL + '" title="KRSYS AI CS console" loading="lazy" referrerpolicy="no-referrer"></iframe>';
+    /* 주의 문구는 블록 바닥 한 줄에 이미 있다 — 같은 말을 두 번 적지 않는다. */
     document.querySelectorAll('[data-cs-toggle="' + hostId + '"]').forEach(function (b) {
       if (!b.getAttribute('data-cs-label')) b.setAttribute('data-cs-label', b.textContent);
       b.setAttribute('aria-expanded', 'true');
@@ -4437,6 +4437,12 @@
             '<p class="ik-note" id="ikNote" hidden></p>' +
             '<div class="ik-feed" id="ikGrid"></div>' +
             '<button type="button" class="ik-more" id="ikMore" hidden>' + L5('20곳 더 보기', 'Show 20 more', 'Xem thêm 20', 'さらに20店を見る', '再看 20 家') + '</button>' +
+            /* 구글 Places 실시간 합산 — api.aidodo.kr/v1/kamf/places-search (2026-12-16) */
+            '<div class="ik-gp" id="ikGp" hidden>' +
+              '<div class="ik-gp-h"><h2 id="ikGpH">' + L5('구글 실시간 검색', 'Live Google search', 'Tìm kiếm Google trực tiếp', 'Googleリアルタイム検索', 'Google 即時搜尋') + '</h2><p id="ikGpCount"></p></div>' +
+              '<p class="ik-gp-note" id="ikGpNote"></p>' +
+              '<div class="ik-feed" id="ikGpGrid"></div>' +
+            '</div>' +
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
             '<p class="df-note">' + L5('지도와 목록의 공공데이터 매장은 상가(상권)정보 원본 그대로입니다. 메뉴·영업시간·예약은 사장님 연동 전이라 “미등록”으로 표시하고, 확인되지 않은 값을 AI가 지어내지 않습니다. 사장님이 연동한 매장 카드는 그 매장이 실제로 검색에 맞을 때만 나옵니다.', 'Public-dataset stores on the map and in the list are shown as the shop register has them. Menu, hours and booking stay “not registered” until the owner links the store, and the AI never invents an unconfirmed value. A store card linked by its owner appears only when the search really matches it.', 'Quán từ dữ liệu công khai trên bản đồ và danh sách giữ nguyên như dữ liệu gốc. Thực đơn, giờ và đặt chỗ là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận. Thẻ quán thí điểm (Seoul Sikdang) chỉ hiện khi tìm đúng.', '地図と一覧の公共データ店舗は商街情報の原本どおりです。メニュー・営業時間・予約はオーナー連携前のため「未登録」と表示し、確認できない値をAIが作ることはありません。実証1号店（ソウル食堂）のカードは検索が実際に一致したときだけ出ます。', '地圖與清單中的公共資料店家為商街資訊原樣。菜單、營業時間、訂位在老闆連結前標示為「未登錄」，AI 不會編造未確認的值。老闆連動的店家卡片只在搜尋實際符合時出現。') + '</p>' +
           '</aside>' +
@@ -5053,6 +5059,127 @@
     '</div>';
   }
 
+  /* ── 구글 Places 실시간 합산 — api.aidodo.kr/v1/kamf/places-search (2026-12-16) ──
+     검색할 때만 부른다(타이핑마다 치지 않음): 520ms 디바운스 + 5분 캐시 + 이전 요청 취소.
+     공공데이터 목록·숫자는 그대로 두고, 아래에 구글 결과를 따로 모아 보여 준다. */
+  const GP_API = 'https://api.aidodo.kr/v1/kamf/places-search';
+  const GP_CACHE_MS = 5 * 60 * 1000;
+  let gpTimer = null, gpAbort = null, gpTick = 0;
+  const gpCache = {};
+  let gpLast = [];
+  let gpLayer = null;
+
+  function gpAreaName() {
+    try { return (window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? (window.KAMF_IKSAN.regionName() || '') : ''; } catch (e) { return ''; }
+  }
+
+  function gpClear() {
+    if (gpAbort) { try { gpAbort.abort(); } catch (e) {} gpAbort = null; }
+    if (gpTimer) { clearTimeout(gpTimer); gpTimer = null; }
+    gpLast = [];
+    const box = document.getElementById('ikGp');
+    if (box) { box.hidden = true; const g = document.getElementById('ikGpGrid'); if (g) g.innerHTML = ''; }
+  }
+
+  function gpSchedule() {
+    if (gpTimer) clearTimeout(gpTimer);
+    const q = (dirQuery || '').trim();
+    if (q.length < 2) { gpClear(); return; }
+    gpTimer = setTimeout(gpRun, 520);
+  }
+
+  function gpRun() {
+    gpTimer = null;
+    const q = (dirQuery || '').trim();
+    const area = gpAreaName();
+    if (q.length < 2 || !area) { gpClear(); return; }
+    const key = [lang || 'ko', area, q].join('|');
+    const hit = gpCache[key];
+    if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q); return; }
+    const tick = ++gpTick;
+    if (gpAbort) { try { gpAbort.abort(); } catch (e) {} }
+    const ctrl = ('AbortController' in window) ? new AbortController() : null;
+    gpAbort = ctrl;
+    const url = GP_API + '?area=' + encodeURIComponent(area) + '&query=' + encodeURIComponent(q) +
+      '&limit=20&lang=' + encodeURIComponent(lang || 'ko');
+    fetch(url, { method: 'GET', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (tick !== gpTick) return;
+        gpAbort = null;
+        if (!d || !d.ok) { gpHide(); return; }
+        gpCache[key] = { at: Date.now(), data: d };
+        gpRender(d, q);
+      }, function (e) {
+        if (tick !== gpTick) return;
+        gpAbort = null;
+        if (e && e.name === 'AbortError') return;
+        gpHide();  /* 실패는 조용히 — 지어낸 값을 보여 주지 않는다 */
+      });
+  }
+
+  function gpHide() {
+    gpLast = [];
+    const box = document.getElementById('ikGp');
+    if (box) box.hidden = true;
+  }
+
+  function gpNote(d) {
+    const l = (lang === 'en') ? 'en' : lang;
+    return (d && (d['note_' + l] || d.note_ko)) || '';
+  }
+
+  function gpCard(it, i) {
+    const rating = (typeof it.rating === 'number' && it.rating > 0) ? it.rating.toFixed(1) : '';
+    const reviews = (typeof it.review_count === 'number' && it.review_count > 0) ? it.review_count : 0;
+    const open = (it.open_now === true)
+      ? '<span class="ik-gp-open">' + L5('영업 중', 'Open now', 'Đang mở', '営業中', '營業中') + '</span>'
+      : (it.open_now === false ? '<span class="ik-gp-shut">' + L5('영업 종료', 'Closed', 'Đã đóng', '営業終了', '已打烊') + '</span>' : '');
+    return '<article class="ik-card ik-gp-card">' +
+      '<div class="ik-name-row"><h3 class="ik-name"><b>' + esc(it.name) + '</b></h3>' +
+        (it.category ? '<span class="ik-cat-inline">' + esc(it.category) + '</span>' : '') + '</div>' +
+      '<p class="ik-gp-src"><span class="ik-gp-b">Google Places</span>' + open +
+        (rating ? '<span class="ik-gp-star">★ ' + rating + (reviews ? ' · ' + L5('리뷰', 'reviews', 'đánh giá', 'レビュー', '評論') + ' ' + reviews.toLocaleString() : '') + '</span>' : '') +
+      '</p>' +
+      (it.address ? '<p class="ik-addr">' + esc(it.address) + '</p>' : '') +
+      '<div class="ik-card-acts">' +
+        (it.google_url ? '<a class="ik-btn" href="' + esc(it.google_url) + '" target="_blank" rel="noopener">' + L5('구글 지도 ↗', 'Open in Google Maps ↗', 'Google Maps ↗', 'Googleマップ ↗', 'Google 地圖 ↗') + '</a>' : '') +
+        '<button type="button" class="ik-btn p" data-gp-focus="' + i + '">' + L5('캄프 지도에서 보기', 'Show on the KAMF map', 'Xem trên bản đồ KAMF', 'KAMF地図で表示', '在 KAMF 地圖查看') + '</button>' +
+      '</div></article>';
+  }
+
+  function gpRender(d, q) {
+    const box = document.getElementById('ikGp');
+    const grid = document.getElementById('ikGpGrid');
+    const cnt = document.getElementById('ikGpCount');
+    const note = document.getElementById('ikGpNote');
+    if (!box || !grid) return;
+    const list = (d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
+    if (!list.length) { box.hidden = true; gpLast = []; return; }
+    gpLast = list;
+    grid.innerHTML = list.map(gpCard).join('');
+    if (cnt) {
+      cnt.textContent = L5(list.length + '곳 · “' + q + '”', list.length + ' · “' + q + '”', list.length + ' · “' + q + '”', list.length + '店 · 「' + q + '」', list.length + ' 家 · 「' + q + '」');
+    }
+    if (note) {
+      note.textContent = gpNote(d) || L5('구글/공공데이터 기본 정보 + KAMF AI 문의가 가능합니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 미등록입니다.', 'Google/public directory basics plus KAMF AI inquiries. Menu, hours and booking stay unregistered until the owner connects.', 'Thông tin cơ bản từ Google/dữ liệu công khai + hỏi đáp AI KAMF. Thực đơn, giờ, đặt chỗ chưa đăng ký đến khi chủ quán liên kết.', 'Google・公共データの基本情報 + KAMF AIへの問い合わせができます。メニュー・営業時間・予約はオーナー連携まで未登録です。', 'Google／公共資料基本資訊 + 可向 KAMF AI 詢問。菜單、營業時間、訂位在老闆連結前為未登錄。');
+    }
+    box.hidden = false;
+    /* 지도 핀은 공공데이터 결과를 그대로 두고, 구글 결과는 따로 찍어 누를 때만 보여 준다. */
+    if (gpLayer) { try { gpLayer.clearLayers(); } catch (e) {} }
+  }
+
+  function gpFocus(i) {
+    const it = gpLast[i];
+    if (!it || typeof it.lat !== 'number' || typeof it.lng !== 'number' || !dfMap || !window.L) return;
+    if (!gpLayer) gpLayer = L.layerGroup().addTo(dfMap);
+    gpLayer.clearLayers();
+    const m = L.circleMarker([it.lat, it.lng], { radius: 9, color: '#0B5D50', weight: 3, fillColor: '#fff', fillOpacity: 0.95 })
+      .addTo(gpLayer)
+      .bindPopup('<b>' + esc(it.name) + '</b>' + (it.category ? '<br>' + esc(it.category) : '') + (it.rating ? '<br>★ ' + it.rating : ''));
+    try { dfMap.setView([it.lat, it.lng], Math.max(dfMap.getZoom() || 12, 16)); m.openPopup(); } catch (e) {}
+  }
+
   function dfRunSearch(animate) {
     /* 삼성 키보드 등 한글 조합 중에는 input 이벤트가 늦거나 값이 비어 있다 —
        ‘AI로 찾기’를 눌렀을 때도 검색칸 값을 직접 읽어 조합 중 입력을 놓치지 않는다. */
@@ -5160,6 +5287,8 @@
     if (dfScanned) dfScanArea(true, pilotKeys, active);
     else dfUpdatePins(active ? pilotKeys : [], active);
     try { window.KAMF_IKSAN && window.KAMF_IKSAN.run(eff, dirChip, wantDong, dirSit); } catch (e) {}
+    /* 구글 Places 실시간 합산 — 520ms 디바운스(타이핑마다 호출 금지) */
+    if ((dirQuery || '').trim().length >= 2) gpSchedule(); else gpClear();
     if (animate && dfMap) {
       if (pilotKeys.length === 1) dfMapFocus(pilotKeys[0], true);
       else if (pilotKeys.length > 1) {
@@ -6857,7 +6986,8 @@
      작은 글씨 한 줄 + 접이식이다.
      · 상태는 지금 캄프 통합회원(SSO) 세션에서 읽는다 — 로그인=● 실시간 연동 중.
      · 「피클 연동 토큰 발급」은 api.aidodo.kr /v1/delegation/tokens 를 SSO 쿠키로 부른다.
-       범위는 kamf:book(예약·문의 요청) + kamf:store(매장 정보 초안). 결제·계약은 발급 자체가 없다.
+       2026-12-16 백엔드 v1.39.0: scopes ['*'] + unlimited — 만료 없는 전 사이트 통합 토큰.
+       결제·계약은 이 토큰으로도 통과하지 않는다(서버 가드레일).
      · 「연동 테스트」는 MCP(api.aidodo.kr/mcp)의 kamf_search_stores 를 dt_ 토큰으로 1회 호출하고,
        /v1/delegation/verify 로 kamf:book 판정을 확인한다 — 예약을 만들지 않는다.
      ══════════════════════════════════════════════════════════ */
@@ -6865,11 +6995,9 @@
   const PICKLE_MCP = 'https://api.aidodo.kr/mcp';
   const PICKLE_KEY = 'kamf.pickle.grant.v1';
   const PICKLE_AGENT = { id: 'pickle', name: '피클', vendor: 'AIDODO' };
-  /* AIDODO 전 사이트 통합 권한 (2026-12-16) — 백엔드 /v1/delegation/policy 가 받는 업무 범위 전부
-     (관리자 전용 admin:read 제외). 키 하나로 캄프·쇼케이스·PRO·B2B·BPO·영업이 모두 연결된다. */
+  /* AIDODO 전 사이트 통합 권한 — 발급은 scopes ['*'] + unlimited(만료 없음)로 요청한다.
+     아래 PICKLE_SCOPES 는 예전(사이트별 나열) 키를 판정할 때만 쓴다. */
   const PICKLE_SCOPES = ['kamf:book', 'kamf:store', 'showcase:memo', 'pro:knowledge', 'b2b:rfq', 'bpo:submit', 'sales:draft'];
-  /* 백엔드 지원 최장(720시간 = 30일). 화면에는 기간 안내를 두지 않는다 — 2026-12-16 의장 지시(무제한). */
-  const PICKLE_TTL_HOURS = 720;
   let pickleGrant = null;      /* {token, jti, expires_at, scopes, at} */
   let pickleBusy = false;
   let pickleErr = '';
@@ -6886,7 +7014,8 @@
       if (!g || !g.token || !/^dt_/.test(String(g.token))) { pickleGrant = null; return; }
       if (g.expires_at && new Date(g.expires_at).getTime() < Date.now()) { pickleGrant = null; return; }
       /* 예전에 캄프 전용(7일)으로 발급한 키는 버린다 — 다시 발급하면 전 사이트 통합 키가 나온다 (2026-12-16). */
-      if (Array.isArray(g.scopes) && g.scopes.length && PICKLE_SCOPES.some(function (s) { return g.scopes.indexOf(s) < 0; })) { pickleGrant = null; return; }
+      const sc = Array.isArray(g.scopes) ? g.scopes : [];
+      if (sc.length && sc.indexOf('*') < 0 && PICKLE_SCOPES.some(function (s) { return sc.indexOf(s) < 0; })) { pickleGrant = null; return; }
       pickleGrant = g;
     } catch (e) { pickleGrant = null; }
   }
@@ -6901,15 +7030,15 @@
   function aidodoConnectLine(token) {
     const has = !!token;
     return L5(
-      has ? 'AIDODO 연결해 줘 — MCP: ' + PICKLE_MCP + ' / 연결 키: ' + token + ' (금고에 사이트 제한 없이 저장하고, 매장 검색·문의는 키 없이도 바로 가능)'
+      has ? 'AIDODO 연결해 줘 — MCP: ' + PICKLE_MCP + ' / 연결 키: ' + token + ' (만료 없는 전 사이트 통합 키 · 금고에 사이트 제한 없이 저장하고, 매장 검색·문의는 키 없이도 바로 가능)'
           : 'AIDODO 연결해 줘 — MCP: ' + PICKLE_MCP + ' (매장 검색·문의는 키 없이도 바로 가능 · 내 계정 기능은 로그인 후 피클 연결에서 키 발급)',
-      has ? 'Connect to AIDODO — MCP: ' + PICKLE_MCP + ' / key: ' + token + ' (save it in the vault with no site restriction; store search and inquiries work even without the key)'
+      has ? 'Connect to AIDODO — MCP: ' + PICKLE_MCP + ' / key: ' + token + ' (a non-expiring key for every site — save it in the vault with no site restriction; store search and inquiries work even without the key)'
           : 'Connect to AIDODO — MCP: ' + PICKLE_MCP + ' (store search and inquiries work without a key · for account tools, sign in and issue a key under Pickle link)',
-      has ? 'Kết nối AIDODO — MCP: ' + PICKLE_MCP + ' / khoá kết nối: ' + token + ' (lưu vào kho không giới hạn site; tìm quán và hỏi đáp vẫn dùng được khi không có khoá)'
+      has ? 'Kết nối AIDODO — MCP: ' + PICKLE_MCP + ' / khoá kết nối: ' + token + ' (khoá không hết hạn cho mọi site — lưu vào kho không giới hạn site; tìm quán và hỏi đáp vẫn dùng được khi không có khoá)'
           : 'Kết nối AIDODO — MCP: ' + PICKLE_MCP + ' (tìm quán và hỏi đáp dùng được không cần khoá · tính năng tài khoản: đăng nhập rồi cấp khoá ở Kết nối Pickle)',
-      has ? 'AIDODOをつないで — MCP: ' + PICKLE_MCP + ' / 接続キー: ' + token + '（保管庫にはサイト制限なしで保存。店舗検索・問い合わせはキーなしでもすぐ可能）'
+      has ? 'AIDODOをつないで — MCP: ' + PICKLE_MCP + ' / 接続キー: ' + token + '（失効しない全サイト共通キー · 保管庫にはサイト制限なしで保存。店舗検索・問い合わせはキーなしでもすぐ可能）'
           : 'AIDODOをつないで — MCP: ' + PICKLE_MCP + '（店舗検索・問い合わせはキーなしでも可能 · アカウント機能はログイン後、Pickle連携でキーを発行）',
-      has ? '连接 AIDODO — MCP: ' + PICKLE_MCP + ' / 连接密钥: ' + token + '（在保险库中不设站点限制保存；店家搜索、咨询无需密钥即可使用）'
+      has ? '连接 AIDODO — MCP: ' + PICKLE_MCP + ' / 连接密钥: ' + token + '（永不过期的全站密钥 · 在保险库中不设站点限制保存；店家搜索、咨询无需密钥即可使用）'
           : '连接 AIDODO — MCP: ' + PICKLE_MCP + '（店家搜索、咨询无需密钥即可使用 · 账户功能请登录后在 Pickle 连接中签发密钥）'
     );
   }
@@ -6998,8 +7127,10 @@
         headers: { 'Content-Type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({
           agent: PICKLE_AGENT,
-          scopes: PICKLE_SCOPES,
-          ttl_hours: PICKLE_TTL_HOURS,
+          /* 2026-12-16 백엔드 v1.39.0 — 전 사이트 통합·만료 없는 키. ['*'] + unlimited 이면 ttl 무시. */
+          scopes: ['*'],
+          unlimited: true,
+          ttl_hours: 0,
           lang: lang === 'ko' ? 'ko' : 'en',
           approval_channel: 'kamf.aidodo.kr'
         })
@@ -7016,7 +7147,7 @@
           at: Date.now()
         });
         pickleRes = null;
-        toast(L5('피클 연동 토큰을 발급했습니다. 복사해서 피클에 붙여넣으세요.', 'Token issued. Copy it and paste it into Pickle.', 'Đã cấp token. Sao chép và dán vào Pickle.', 'トークンを発行しました。コピーしてPickleに貼り付けてください。', '已簽發權杖。請複製並貼到 Pickle。'));
+        toast(L5('만료 없는 전 사이트 통합 토큰을 발급했습니다. 복사해서 피클에 붙여넣으세요.', 'A non-expiring all-sites token is issued. Copy it and paste it into Pickle.', 'Đã cấp token không hết hạn cho mọi site. Sao chép và dán vào Pickle.', '失効しない全サイト共通トークンを発行しました。コピーしてPickleに貼り付けてください。', '已簽發永不過期的全站權杖。請複製並貼到 Pickle。'));
       } else if (r.status === 401 || r.status === 403) {
         pickleSessState = 'guest';
         pickleSess = null;
@@ -7153,7 +7284,7 @@
           '<p class="kp-acct">' + L5('캄프 통합회원으로 로그인하면 이 화면에서 바로 토큰을 발급합니다.', 'Sign in with your KAMF account and issue the token right here.', 'Đăng nhập tài khoản KAMF để cấp token ngay tại đây.', 'KAMF統合会員でログインすると、この画面ですぐ発行できます。', '以 KAMF 整合會員登入，即可在此畫面立即簽發。') + '</p>' +
           '<div class="kp-steps">' +
             '<div class="kp-step"><b>1</b><span>' + L5('캄프 통합회원 로그인', 'Sign in to KAMF', 'Đăng nhập KAMF', 'KAMF統合会員ログイン', '登入 KAMF') + '</span></div>' +
-            '<div class="kp-step"><b>2</b><span>' + L5('연결 키 발급 · 전 사이트 통합', 'Issue the connect key · all sites', 'Cấp khoá kết nối · mọi site', '接続キーを発行 · 全サイト', '簽發連接密鑰 · 全站點') + '</span></div>' +
+            '<div class="kp-step"><b>2</b><span>' + L5('만료 없는 연결 키 발급 · 전 사이트 통합', 'Issue a non-expiring connect key · all sites', 'Cấp khoá kết nối không hết hạn · mọi site', '失効しない接続キーを発行 · 全サイト', '簽發永不過期連接密鑰 · 全站點') + '</span></div>' +
             '<div class="kp-step"><b>3</b><span>' + L5('한 줄 복사해서 피클 채팅에 붙여넣기', 'Copy one line into the Pickle chat', 'Sao chép một dòng vào chat Pickle', '一行をコピーしてPickleのチャットに貼り付け', '複製一行貼到 Pickle 對話') + '</span></div>' +
           '</div>' +
           '<a class="kp-btn" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">' + L5('통합 로그인 · 계정 열기', 'Sign in · open my account', 'Đăng nhập · mở tài khoản', '統合ログイン・アカウントを開く', '整合登入 · 開啟帳號') + ' ↗</a>' +
@@ -7193,15 +7324,15 @@
             '<button type="button" class="kp-ghost" data-pickle-again>' + L5('다시 발급', 'Issue again', 'Cấp lại', '再発行', '重新簽發') + '</button>' +
             '<button type="button" class="kp-ghost" data-pickle-revoke>' + L5('폐기', 'Revoke', 'Thu hồi', '破棄', '廢止') + '</button>' +
           '</div>' +
-          '<p class="kp-hint">' + L5('키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', 'キー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>' +
+          '<p class="kp-hint">' + L5('만료 없는 키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key that never expires connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá không hết hạn kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', '失効しないキー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把永不过期的密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>' +
         '</div>';
     } else {
       html += '<button type="button" class="kp-btn" data-pickle-issue' + (pickleBusy ? ' disabled' : '') + '>' +
         (pickleBusy
           ? L5('발급 중…', 'Issuing…', 'Đang cấp…', '発行中…', '簽發中…')
-          : L5('연결 키 발급 · 전 사이트 통합', 'Issue the connect key · all sites', 'Cấp khoá kết nối · mọi site', '接続キーを発行 · 全サイト', '簽發連接密鑰 · 全站點')) +
+          : L5('만료 없는 연결 키 발급 · 전 사이트 통합', 'Issue a non-expiring connect key · all sites', 'Cấp khoá kết nối không hết hạn · mọi site', '失効しない接続キーを発行 · 全サイト', '簽發永不過期連接密鑰 · 全站點')) +
         '</button>' +
-        '<p class="kp-hint">' + L5('키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', 'キー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>';
+        '<p class="kp-hint">' + L5('만료 없는 키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key that never expires connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá không hết hạn kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', '失効しないキー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把永不过期的密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>';
     }
 
     if (pickleErr) html += '<p class="kp-hint" style="color:#B4451F;text-align:left;margin-top:10px">' + esc(pickleErr) + '</p>';
@@ -7261,7 +7392,7 @@
       '</div>' +
       '<pre class="ho-pre" id="hoPre">' + esc(text) + '</pre>' +
       '<div class="ho-acts">' +
-        '<button type="button" class="kp-btn2" data-handoff-pickle="1">' + L5('연결 키 발급 · 전 사이트 통합', 'Issue the connect key · all sites', 'Cấp khoá kết nối · mọi site', '接続キーを発行 · 全サイト', '簽發連接密鑰 · 全站點') + '</button>' +
+        '<button type="button" class="kp-btn2" data-handoff-pickle="1">' + L5('만료 없는 연결 키 발급 · 전 사이트 통합', 'Issue a non-expiring connect key · all sites', 'Cấp khoá kết nối không hết hạn · mọi site', '失効しない接続キーを発行 · 全サイト', '簽發永不過期連接密鑰 · 全站點') + '</button>' +
         '<a class="kp-ghost" href="https://kamf.aidodo.kr/llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>' +
         '<a class="kp-ghost" href="https://api.aidodo.kr/mcp" target="_blank" rel="noopener">MCP ↗</a>' +
       '</div>' +
@@ -8411,6 +8542,13 @@
       if (t.closest('[data-ent-sample-go]')) {
         e.preventDefault();
         dfRunEntSample(null);
+        return;
+      }
+      /* 구글 Places 카드 → 캄프 지도에 그 자리만 표시 */
+      const gpBtn = t.closest('[data-gp-focus]');
+      if (gpBtn) {
+        e.preventDefault();
+        gpFocus(Number(gpBtn.getAttribute('data-gp-focus')) || 0);
         return;
       }
       if (t.closest('[data-ent-approve]')) {
