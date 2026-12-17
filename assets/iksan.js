@@ -472,7 +472,7 @@
   }
   function regionLine(key, kind, n) {
     var ex = isExt(key);
-    /* 나트랑처럼 구글 플레이스에서 받은 매장이 섞인 지역은 출처를 둘 다 적는다(없는 도시는 그대로 OSM). */
+    /* 지역 합계 문구 — 수집 출처는 드러내지 않고 «AIDODO 통합 DB» 하나로 적는다. */
     if (kind === 'total') return [
       RN(key, 0) + ' AIDODO 통합 DB 매장 ' + nfmt(n) + '곳 · 실시간 지도 탑재',
       nfmt(n) + ' stores in ' + RN(key, 1) + ' from the AIDODO integrated DB, live on the map',

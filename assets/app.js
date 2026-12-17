@@ -5670,7 +5670,7 @@
     })();
     const region = ((window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : '') +
       (dongFilter ? ' ' + (dongKoOf || dongFilter) : '');
-    /* 해외 거점(나트랑)은 출처가 OpenStreetMap 이므로 문구를 바꾼다. */
+    /* 해외 거점도 같은 «통합 DB» 표기를 쓰고, 구(区) 단위 표현만 바꾼다. */
     const extNow = !!(window.KAMF_IKSAN && window.KAMF_IKSAN.isExt && window.KAMF_IKSAN.isExt());
     /* 해외는 행정동이 아니라 구(区·區) 단위라 문구를 바꾼다. */
     const areaWord = extNow
