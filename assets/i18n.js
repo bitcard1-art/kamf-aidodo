@@ -757,10 +757,10 @@
     drawerAiRead: ['What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊']
   ,
   headOfDesk: [
-    "<b>Desk head</b> · Eunyoung Bae, Head of KAMF Store &amp; Small-Business Division (22 yrs) · <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC card ↗</a> · <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>",
-    "<b>Phụ trách</b> · Trưởng bộ phận Eunyoung Bae (KAMF · cửa hàng &amp; hộ kinh doanh, 22 năm) · <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">Danh thiếp PANC ↗</a> · <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>",
-    "<b>担当</b> · Bae Eunyoung本部長（KAMF 店舗・小商工人本部、22年目）· <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC名刺 ↗</a> · <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>",
-    "<b>負責</b> · Bae Eunyoung 本部長（KAMF 門市・小微企業本部，22 年）· <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC 名片 ↗</a> · <a href=\"mailto:godori@aidodo.kr\">godori@aidodo.kr</a>"
+    "<b>Desk head</b> · Eunyoung Bae, Head of KAMF Store &amp; Small-Business Division (22 yrs) · <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC card ↗</a>",
+    "<b>Phụ trách</b> · Trưởng bộ phận Eunyoung Bae (KAMF · cửa hàng &amp; hộ kinh doanh, 22 năm) · <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">Danh thiếp PANC ↗</a>",
+    "<b>担当</b> · Bae Eunyoung本部長（KAMF 店舗・小商工人本部、22年目）· <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC名刺 ↗</a>",
+    "<b>負責</b> · Bae Eunyoung 本部長（KAMF 門市・小微企業本部，22 年）· <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC 名片 ↗</a>"
   ],
   bizName: ["KRSYS Inc. · CEO Youngdo Lee", "KRSYS Inc. · Tổng giám đốc Youngdo Lee", "KRSYS Inc.（韓国法人）· 代表取締役 イ・ヨンド", "KRSYS Inc. · 代表理事 이영도(Youngdo Lee)"],
   bizReg: ["Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호", "Mã số doanh nghiệp 214-87-82859 · Đăng ký bán hàng qua mạng 제2014-경기광명-0064호", "事業者登録番号 214-87-82859 · 通信販売業申告 第2014-京畿光明-0064号", "营业执照号 214-87-82859 · 通信销售业申报 第2014-京畿光明-0064号"],

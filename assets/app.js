@@ -8026,14 +8026,16 @@
       html += '<p class="dw-kicker">' + L5('매장', 'Stores', 'Cửa hàng', '店舗', '店家') + '</p>';
       html += dwRow('📍', L5('매장 찾기', 'Find stores', 'Tìm quán', 'お店を探す', '找店家'), L5('전국·글로벌 지도', 'Nationwide and global map', 'Bản đồ toàn quốc và toàn cầu', '全国・グローバル地図', '全國 · 全球地圖'), 'data-pdirback');
       html += dwRow('💬', L5('이용 안내 · AI 상담', 'How to use it · AI support', 'Hướng dẫn · tư vấn AI', 'ご利用案内・AI相談', '使用說明 · AI 諮詢'), L5('사용법 · AI 비서 연결 · 사장님 무료 등록', 'How it works · assistant connection · free owner sign-up', 'Cách dùng · kết nối trợ lý AI · đăng ký miễn phí', '使い方・AI秘書接続・オーナー無料登録', '使用方式 · AI 助理連接 · 老闆免費登錄'), 'data-help="use"');
-      html += '<p class="dw-kicker">' + L5('실증 1호 매장', 'Pilot stores', 'Quán thí điểm', '実証1号店', '實證店家') + '</p>';
-      stores.forEach(function (k) {
-        const b = PLACE_DATA[k];
-        html += dwRow(b.type === 'spa' ? '🧖' : '🏪', esc(T(b.name)), esc(T(b.area)), 'data-pstore="' + k + '"');
-      });
+      /* 실증 매장이 있을 때만 제목을 그린다 — 연동 매장이 없으면 빈 섹션을 만들지 않는다. */
+      if (stores.length) {
+        html += '<p class="dw-kicker">' + L5('실증 1호 매장', 'Pilot stores', 'Quán thí điểm', '実証1号店', '實證店家') + '</p>';
+        stores.forEach(function (k) {
+          const b = PLACE_DATA[k];
+          html += dwRow(b.type === 'spa' ? '🧖' : '🏪', esc(T(b.name)), esc(T(b.area)), 'data-pstore="' + k + '"');
+        });
+      }
       html += '<p class="dw-kicker">' + L5('매장 등록 · AI', 'Registration and AI', 'Đăng ký · AI', '店舗登録・AI', '店家登録 · AI') + '</p>';
       html += dwRow('📷', L5('QR·링크로 10초 매장 등록', 'Register a store in 10 s by QR or link', 'Đăng ký quán 10 giây bằng QR hoặc liên kết', 'QR・リンクで10秒店舗登録', 'QR、連結 10 秒登録店家'), L5('사진 한 장 또는 지도 링크로', 'One photo or a map link', 'Một ảnh hoặc liên kết bản đồ', '写真1枚か地図リンクで', '一張照片或地圖連結'), 'data-qrreg');
-      html += dwRow('🤖', L5('AI 비서가 직접 찾는 매장', 'Stores your AI assistant finds directly', 'Quán để trợ lý AI tự tìm', 'AI秘書が直接見つける店', 'AI 助理直接找到的店家'), L5('내 비서에게 말만 하세요', 'Just tell your assistant', 'Chỉ cần nói với trợ lý', '自分のAI秘書に言うだけ', '只要告訴您的助理'), 'data-aidiff');
       html += dwRow('🌏', L5('기업 · 해외 바이어 (B2B)', 'Companies · overseas buyers (B2B)', 'Doanh nghiệp · người mua nước ngoài (B2B)', '企業・海外バイヤー（B2B）', '企業 · 海外買家（B2B）'), 'b2b.aidodo.kr', 'data-b2b');
       html += dwRow('🔑', L5('사장님 로그인 · 무료 등록 안내', 'Owner sign-in · free registration guide', 'Đăng nhập chủ quán · hướng dẫn đăng ký miễn phí', 'オーナーログイン・無料登録案内', '老闆登入 · 免費登録說明'), L5('등록비 0원 · 1분 연동', 'No setup fee · one-minute link', 'Miễn phí · liên kết 1 phút', '登録料0円・1分連携', '登録費 0 元 · 1 分鐘串接'), 'id="drawerLogin"');
       /* AI 비서(피클) 연결 — 서랍에서 바로 여는 연동 시트 (2026-12-15) */
@@ -8055,12 +8057,8 @@
     if (foot) {
       foot.innerHTML = '' +
         '<p class="dw-kicker">' + L5('바로가기', 'Shortcuts', 'Lối tắt', 'ショートカット', '快速連結') + '</p>' +
-        '<button type="button" class="dw-link" data-aitalk="' + esc(plStore) + '"><span>' + L5('내 AI 비서와 대화', 'Talk with my AI assistant', 'Trò chuyện với trợ lý AI', '自分のAI秘書と話す', '與我的 AI 助理對話') + '</span><span aria-hidden="true">→</span></button>' +
         '<button type="button" class="dw-link" data-qrreg><span>' + L5('QR·링크로 매장 등록', 'Register a store by QR or link', 'Đăng ký quán bằng QR hoặc liên kết', 'QR・リンクで店舗登録', '以 QR、連結登録店家') + '</span><span aria-hidden="true">→</span></button>' +
         '<button type="button" class="dw-link" data-dfmore><span>' + L5('지도 안내 · 매장 통계', 'About the map · store data', 'Về bản đồ · dữ liệu quán', '地図の説明・店舗統計', '地圖說明 · 店家統計') + '</span><span aria-hidden="true">→</span></button>' +
-        '<button type="button" class="dw-link" data-aropen><span>' + L5('AI가 읽는 정보', 'What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊') + '</span><span aria-hidden="true">→</span></button>' +
-        '<a class="dw-link" href="mailto:godori@aidodo.kr"><span>godori@aidodo.kr</span><span aria-hidden="true">↗</span></a>' +
-        '<a class="dw-link" href="llms.txt"><span>llms.txt</span></a>' +
         '<p class="dw-copy">© 2026 KRSYS Inc.</p>';
       const more = document.querySelector('[data-dfmore]');
       if (more) more.addEventListener('click', function () { openDfMore(); });
