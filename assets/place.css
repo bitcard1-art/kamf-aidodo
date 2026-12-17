@@ -2157,3 +2157,11 @@ body.is-owner .foot-links .foot-guest{display:none;}
   .pl-hdr.is-roomy .pl-login,.pl-hdr.is-tight .pl-login{flex-direction:column;gap:1px;padding:3px 4px 2px;}
   .pl-hdr.is-roomy .pl-login span[data-pl="login"],.pl-hdr.is-tight .pl-login span[data-pl="login"]{display:none!important;}
 }
+
+/* 390px 폭에서도 브랜드(KAMF)가 잘리지 않게 — 라벨 글자·간격을 아주 조금 줄인다 (2026-12-17) */
+@media (max-width:430px){
+  .pl-hdr .pl-hdr-r{gap:4px;}
+  .pl-hdr .pl-brand{gap:6px;}
+  .pl-hdr .pl-pickle-s,.pl-hdr .pl-menu-t,.pl-hdr .pl-login .pl-login-s{font-size:9px;letter-spacing:-.04em;}
+  .pl-hdr .pl-login svg{width:16px;height:16px;}
+}
