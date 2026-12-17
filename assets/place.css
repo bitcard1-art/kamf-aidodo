@@ -1870,6 +1870,24 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
 .kp-btn2[disabled]{opacity:.6;cursor:default;}
 .kp-hint{margin:8px 0 0;font-size:10.8px;line-height:1.6;color:var(--muted-2);text-align:center;overflow-wrap:anywhere;}
 
+/* 원클릭 연결 — 큰 버튼 하나 (2026-12-17 쇼케이스와 같은 문법) */
+.kp-connect{margin-top:10px;}
+.kp-big{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:60px;margin-top:11px;padding:14px 16px;border-radius:15px;border:0;background:linear-gradient(180deg,#12705F,#0B4F44);color:#fff;font-family:inherit;font-size:15.4px;font-weight:780;letter-spacing:-.02em;line-height:1.35;text-align:center;cursor:pointer;box-shadow:0 18px 30px -20px rgba(10,66,59,.9);transition:background .16s,transform .14s,box-shadow .16s;overflow-wrap:anywhere;}
+.kp-big:hover{background:linear-gradient(180deg,#13786A,#0B4F44);}
+.kp-big:active{transform:translateY(1px);}
+.kp-big[data-state="login"]{background:linear-gradient(180deg,#F3C768,#E2AC42);color:#2B2103;}
+.kp-big[data-state="login"]:hover{background:linear-gradient(180deg,#F6D07C,#E2AC42);}
+.kp-big[disabled]{opacity:.62;box-shadow:none;cursor:progress;}
+.kp-big-ic{font-size:19px;line-height:1;}
+.kp-big span:last-child{min-width:0;overflow-wrap:anywhere;}
+.kp-adv{margin-top:6px;}
+.kp-adv[hidden]{display:none;}
+.kp-state[data-state="guest"]{color:var(--body);}
+.kp-state[data-state="loading"] .kp-dot,.kp-state[data-state="busy"] .kp-dot{background:#D9A33C;box-shadow:0 0 0 3px rgba(217,163,60,.18);animation:kpPulseGold 1.6s ease-in-out infinite;}
+.kp-state[data-state="fail"]{color:#B4451F;}
+.kp-state[data-state="fail"] .kp-dot{background:#C4552A;box-shadow:0 0 0 3px rgba(196,85,42,.16);}
+@keyframes kpPulseGold{0%,100%{box-shadow:0 0 0 3px rgba(217,163,60,.2)}50%{box-shadow:0 0 0 6px rgba(217,163,60,.06)}}
+
 /* 비로그인 — 1·2·3 순서 */
 .kp-steps{margin:13px 0 0;display:grid;gap:7px;}
 .kp-step{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:11px;background:#FBFDFC;border:1px solid var(--line);font-size:12.3px;line-height:1.55;color:var(--ink-2);overflow-wrap:anywhere;}
@@ -1924,6 +1942,11 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
   .kp-chip{font-size:13px;padding:10px 11px;}
   .kp-btn{font-size:14.2px;min-height:50px;}
   .kp-btn2{font-size:13.4px;min-height:48px;}
+  .kp-big{font-size:16px;min-height:64px;padding:15px 14px;}
+  .kp-big-ic{font-size:20px;}
+  .kp-state{font-size:13px;}
+  .kp-acct{font-size:12px;}
+  .kp-hint{font-size:11.4px;}
   .kp-step{font-size:12.8px;}
   .kp-res-list li{font-size:12.2px;}
 }

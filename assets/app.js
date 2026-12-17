@@ -7031,6 +7031,7 @@
   let pickleBusy = false;
   let pickleErr = '';
   let pickleRes = null;        /* 마지막 테스트 결과 */
+  let pickleAutoTried = false; /* 화면을 여는 동안 자동 발급은 한 번만 */
   let pickleSess = null;       /* {email, name} | null */
   let pickleSessState = 'loading';
   let pickleTested = false;
@@ -7136,16 +7137,47 @@
 
   function pickleIsMember() { return pickleSessState === 'member'; }
 
+  /* 상태 한 줄 — 쇼케이스와 같은 문구 (2026-12-17 원클릭 통일): 로그인만 하면 「연결 준비 완료」. */
+  function pickleStateKind() {
+    if (pickleSessState === 'loading') return 'loading';
+    if (!pickleIsMember()) return 'guest';
+    if (pickleGrant && pickleGrant.token) return 'on';
+    if (pickleErr) return 'fail';
+    return 'busy';
+  }
+  const PICKLE_LOGIN_URL = 'https://cloud.aidodo.kr/account/?next=' +
+    encodeURIComponent(location.origin + location.pathname + location.search);
+
   function pickleStateTx() {
-    if (pickleSessState === 'loading') return L5('연결 확인 중', 'Checking the link', 'Đang kiểm tra kết nối', '接続を確認中', '正在確認連結');
-    if (pickleIsMember()) return L5('● 실시간 연동 중', '● Linked now', '● Đang kết nối trực tiếp', '● リアルタイム連携中', '● 即時連結中');
-    return L5('○ 로그인 필요', '○ Sign-in needed', '○ Cần đăng nhập', '○ ログインが必要', '○ 需要登入');
+    const k = pickleStateKind();
+    if (k === 'loading') return L5('연결 확인 중', 'Checking the link', 'Đang kiểm tra kết nối', '接続を確認中', '正在確認連結');
+    if (k === 'on') return L5('● 연결 준비 완료', '● Ready to connect', '● Sẵn sàng kết nối', '● 接続の準備ができました', '● 連接已就緒');
+    if (k === 'fail') return L5('준비하지 못했어요 — 버튼을 한 번 더 눌러 주세요', 'Could not get it ready — press the button once more', 'Chưa chuẩn bị được — hãy bấm nút thêm một lần', '準備できませんでした — ボタンをもう一度押してください', '尚未準備好 — 請再按一次按鈕');
+    if (k === 'busy') return L5('연결 준비 중…', 'Getting it ready…', 'Đang chuẩn bị…', '準備しています…', '正在準備…');
+    return L5('로그인 한 번이면 연결됩니다', 'One sign-in connects it', 'Chỉ cần đăng nhập một lần', 'ログイン1回でつながります', '登入一次即可連接');
   }
 
-  /* 발급 — SSO 쿠키가 그대로 실려야 하므로 credentials:'include' */
-  async function pickleIssue() {
-    if (pickleBusy) return;
-    if (!pickleIsMember()) { pickleErr = ''; renderPickle(); return; }
+  /* 자동 발급 — 로그인만 되면 키를 조용히 미리 발급한다 (쇼케이스와 같은 규칙, 2026-12-17).
+     · 한 화면에서 한 번만(pickleAutoTried) — 실패해도 같은 화면에서 다시 부르지 않는다.
+     · 다른 탭이 먼저 발급해 저장했을 수 있으니 350ms 뒤 저장소를 다시 읽고, 키가 없을 때만 발급한다. */
+  function pickleAutoIssue() {
+    if (pickleAutoTried || pickleBusy) return;
+    if (!pickleIsMember()) return;
+    if (pickleGrant && pickleGrant.token) return;
+    pickleAutoTried = true;
+    setTimeout(function () {
+      if (pickleBusy || !pickleIsMember()) return;
+      pickleLoadGrant();
+      if (pickleGrant && pickleGrant.token) { renderPickle(); return; }
+      pickleIssue(true);
+    }, 350);
+  }
+
+  /* 발급 — SSO 쿠키가 그대로 실려야 하므로 credentials:'include'.
+     silent=true 면 성공 토스트를 띄우지 않는다(자동 발급·원클릭 복사는 한 번만 알린다). */
+  async function pickleIssue(silent) {
+    if (pickleBusy) return false;
+    if (!pickleIsMember()) { pickleErr = ''; renderPickle(); return false; }
     pickleBusy = true;
     pickleErr = '';
     renderPickle();
@@ -7176,7 +7208,7 @@
           at: Date.now()
         });
         pickleRes = null;
-        toast(L5('만료 없는 전 사이트 통합 토큰을 발급했습니다. 복사해서 피클에 붙여넣으세요.', 'A non-expiring all-sites token is issued. Copy it and paste it into Pickle.', 'Đã cấp token không hết hạn cho mọi site. Sao chép và dán vào Pickle.', '失効しない全サイト共通トークンを発行しました。コピーしてPickleに貼り付けてください。', '已簽發永不過期的全站權杖。請複製並貼到 Pickle。'));
+        if (!silent) toast(L5('만료 없는 전 사이트 통합 토큰을 발급했습니다. 복사해서 피클에 붙여넣으세요.', 'A non-expiring all-sites token is issued. Copy it and paste it into Pickle.', 'Đã cấp token không hết hạn cho mọi site. Sao chép và dán vào Pickle.', '失効しない全サイト共通トークンを発行しました。コピーしてPickleに貼り付けてください。', '已簽發永不過期的全站權杖。請複製並貼到 Pickle。'));
       } else if (r.status === 401 || r.status === 403) {
         pickleSessState = 'guest';
         pickleSess = null;
@@ -7188,7 +7220,21 @@
       pickleErr = L5('서버에 닿지 않았습니다. 연결을 확인하고 다시 시도해 주세요.', 'Could not reach the server. Check the connection and retry.', 'Không tới được máy chủ. Kiểm tra kết nối và thử lại.', 'サーバーに届きませんでした。接続を確認して再試行してください。', '無法連到伺服器，請確認連線後再試。');
     }
     pickleBusy = false;
+    const ok = !!(pickleGrant && pickleGrant.token);
     renderPickle();
+    return ok;
+  }
+
+  /* 원클릭 — 누르면 연결 한 줄이 클립보드로. 로그인 전이면 로그인 화면으로 이어진다.
+     로그인하고 돌아오면 자동 발급이 돌아 큰 버튼이 바로 「복사」로 바뀐다 (2026-12-17 쇼케이스와 같은 문법). */
+  async function pickleOneClick() {
+    if (!pickleIsMember()) { location.href = PICKLE_LOGIN_URL; return; }
+    const copy = function () { pickleCopy(aidodoConnectLine(pickleGrant && pickleGrant.token), null); };
+    if (pickleGrant && pickleGrant.token) { copy(); return; }
+    if (pickleBusy) return;
+    const ok = await pickleIssue(true);
+    if (ok) copy();
+    else toast(L5('연결을 준비하지 못했습니다. 버튼을 한 번 더 눌러 주세요.', 'Could not get the link ready. Press the button once more.', 'Chưa chuẩn bị được kết nối. Hãy bấm nút thêm một lần.', '接続を準備できませんでした。ボタンをもう一度押してください。', '未能準備連接，請再按一次按鈕。'));
   }
 
   async function pickleRevoke() {
@@ -7300,90 +7346,98 @@
     } catch (e) { /* 무시 */ }
   }
 
-  function pickleHtml() {
-    if (!pickleIsMember()) {
-      return '<section class="kp-hero">' +
-          '<div class="kp-top">' +
-            '<span class="kp-av" aria-hidden="true">🥒</span>' +
-            '<span class="kp-name"><b>피클 <span>Pickle</span></b>' +
-              '<span>' + L5('내 AI 비서가 캄프 매장을 직접 조회하고 예약을 접수합니다. 사람은 확정만 합니다.', 'My assistant reads KAMF stores and files booking requests itself. A person only confirms.', 'Trợ lý của tôi tự tra cứu quán KAMF và gửi yêu cầu đặt chỗ. Người chỉ xác nhận.', '自分のAI秘書がKAMF店舗を直接照会し、予約を受け付けます。確定は人が行います。', '我的 AI 助理直接查詢 KAMF 店家並受理訂位，確認由人來做。') + '</span></span>' +
-            '<span class="kp-badge">' + L5('기본 연동', 'Built-in', 'Mặc định', '標準連携', '預設連結') + '</span>' +
-          '</div>' +
-          '<p class="kp-state" id="kpState" data-state="off"><i class="kp-dot" aria-hidden="true"></i><span>' + esc(pickleStateTx()) + '</span></p>' +
-          '<p class="kp-acct">' + L5('캄프 통합회원으로 로그인하면 이 화면에서 바로 토큰을 발급합니다.', 'Sign in with your KAMF account and issue the token right here.', 'Đăng nhập tài khoản KAMF để cấp token ngay tại đây.', 'KAMF統合会員でログインすると、この画面ですぐ発行できます。', '以 KAMF 整合會員登入，即可在此畫面立即簽發。') + '</p>' +
-          '<div class="kp-steps">' +
-            '<div class="kp-step"><b>1</b><span>' + L5('캄프 통합회원 로그인', 'Sign in to KAMF', 'Đăng nhập KAMF', 'KAMF統合会員ログイン', '登入 KAMF') + '</span></div>' +
-            '<div class="kp-step"><b>2</b><span>' + L5('만료 없는 연결 키 발급 · 전 사이트 통합', 'Issue a non-expiring connect key · all sites', 'Cấp khoá kết nối không hết hạn · mọi site', '失効しない接続キーを発行 · 全サイト', '簽發永不過期連接密鑰 · 全站點') + '</span></div>' +
-            '<div class="kp-step"><b>3</b><span>' + L5('한 줄 복사해서 피클 채팅에 붙여넣기', 'Copy one line into the Pickle chat', 'Sao chép một dòng vào chat Pickle', '一行をコピーしてPickleのチャットに貼り付け', '複製一行貼到 Pickle 對話') + '</span></div>' +
-          '</div>' +
-          '<a class="kp-btn" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener">' + L5('통합 로그인 · 계정 열기', 'Sign in · open my account', 'Đăng nhập · mở tài khoản', '統合ログイン・アカウントを開く', '整合登入 · 開啟帳號') + ' ↗</a>' +
-          '<button type="button" class="kp-btn2" data-pickle-cs>' + L5('로그인이 안 되면 AI 상담으로 문의', 'Cannot sign in? Ask AI support', 'Không đăng nhập được? Hỏi tư vấn AI', 'ログインできない場合はAI相談へ', '無法登入？詢問 AI 客服') + '</button>' +
-          '<p class="kp-hint">' + L5('비밀번호는 캄프가 보관하지 않습니다. 로그인은 cloud.aidodo.kr 에서 한 번만 합니다.', 'KAMF never stores your password. You sign in once at cloud.aidodo.kr.', 'KAMF không lưu mật khẩu. Bạn đăng nhập một lần tại cloud.aidodo.kr.', 'パスワードはKAMFが保管しません。ログインは cloud.aidodo.kr で一度だけです。', 'KAMF 不保存密碼，只需在 cloud.aidodo.kr 登入一次。') + '</p>' +
-        '</section>' +
-        pickleOthersHtml();
-    }
+  /* 피클 연결 화면 — 쇼케이스와 같은 초간단 문법으로 통일 (2026-12-17).
+     · 로그인만 하면 연결 키를 조용히 미리 발급하고, 첫 화면에는 큰 버튼 하나만 둔다.
+     · 발급·재발급·폐기·연동 테스트·예문은 접이식(고급) 안쪽으로 숨긴다. */
+  function pickleOneClickTx() {
+    return L5('피클 연결 한 줄 복사 (붙여넣기만 하세요)', 'Copy the one-line Pickle link (just paste it)', 'Sao chép một dòng kết nối Pickle (chỉ cần dán)', 'Pickle接続の一行をコピー（貼るだけ）', '複製 Pickle 連接一行（貼上即可）');
+  }
+  function pickleOneClickHint() {
+    return L5('한 번 누르면 한 줄이 복사됩니다 — 피클 채팅창에 붙여넣기만 하세요.', 'One press copies the line — paste it into your Pickle chat.', 'Một lần bấm là sao chép — hãy dán vào khung chat Pickle.', '一度押すと一行がコピーされます — Pickleのチャットに貼るだけ。', '按一次即複製一行 — 貼到 Pickle 對話即可。');
+  }
+  function pickleLoginCta() {
+    return L5('로그인하고 1초 만에 피클 연결하기', 'Sign in and connect Pickle in a second', 'Đăng nhập và kết nối Pickle trong 1 giây', 'ログインして1秒でPickleをつなぐ', '登入並在 1 秒內連接 Pickle');
+  }
+  function pickleLoginHint() {
+    return L5('누르면 로그인 화면으로 넘어갑니다 — 돌아오면 연결 한 줄이 바로 준비됩니다.', 'This takes you to the sign-in page — come back and the line is ready.', 'Sẽ mở trang đăng nhập — quay lại là dòng kết nối sẵn sàng.', 'ログイン画面に移ります — 戻ると接続一行が準備されています。', '將前往登入頁 — 回來後連接一行即已備好。');
+  }
 
+  function pickleHtml() {
+    const mem = pickleIsMember();
     const email = (pickleSess && pickleSess.email) || '';
-    let html = '';
-    html += '<section class="kp-hero">' +
+    const has = !!(pickleGrant && pickleGrant.token);
+    const heroLead = mem
+      ? L5('대화에서 “캄프에서 ○○ 매장 예약해 줘” 한마디면 피클이 내 계정으로 매장을 조회하고 예약을 접수합니다.', 'Say “book ○○ on KAMF” in the chat — Pickle looks up the store and files the request on my account.', 'Nói “đặt bàn ○○ trên KAMF” — Pickle tra cứu quán và gửi yêu cầu bằng tài khoản của tôi.', 'チャットで「KAMFで○○を予約して」と言えば、Pickleが自分のアカウントで店舗を照会し予約を受け付けます。', '在對話中說「在 KAMF 幫我訂○○」，Pickle 就會用我的帳號查詢店家並受理訂位。')
+      : L5('내 AI 비서가 캄프 매장을 직접 조회하고 예약을 접수합니다. 사람은 확정만 합니다.', 'My assistant reads KAMF stores and files booking requests itself. A person only confirms.', 'Trợ lý của tôi tự tra cứu quán KAMF và gửi yêu cầu đặt chỗ. Người chỉ xác nhận.', '自分のAI秘書がKAMF店舗を直接照会し、予約を受け付けます。確定は人が行います。', '我的 AI 助理直接查詢 KAMF 店家並受理訂位，確認由人來做。');
+
+    let html = '<section class="kp-hero">' +
         '<div class="kp-top">' +
           '<span class="kp-av" aria-hidden="true">🥒</span>' +
           '<span class="kp-name"><b>피클 <span>Pickle</span></b>' +
-            '<span>' + L5('대화에서 “캄프에서 ○○ 매장 예약해 줘” 한마디면 피클이 내 계정으로 매장을 조회하고 예약을 접수합니다.', 'Say “book ○○ on KAMF” in the chat — Pickle looks up the store and files the request on my account.', 'Nói “đặt bàn ○○ trên KAMF” — Pickle tra cứu quán và gửi yêu cầu bằng tài khoản của tôi.', 'チャットで「KAMFで○○を予約して」と言えば、Pickleが自分のアカウントで店舗を照会し予約を受け付けます。', '在對話中說「在 KAMF 幫我訂○○」，Pickle 就會用我的帳號查詢店家並受理訂位。') + '</span></span>' +
+            '<span>' + heroLead + '</span></span>' +
           '<span class="kp-badge">' + L5('기본 연동', 'Built-in', 'Mặc định', '標準連携', '預設連結') + '</span>' +
         '</div>' +
-        '<p class="kp-state" id="kpState" data-state="' + (pickleIsMember() ? 'on' : 'off') + '"><i class="kp-dot" aria-hidden="true"></i><span>' + esc(pickleStateTx()) + '</span></p>' +
-        '<p class="kp-acct">' + (email
-          ? L5('캄프 통합회원 ', 'KAMF member ', 'Thành viên KAMF ', 'KAMF統合会員 ', 'KAMF 整合會員 ') + '<b>' + esc(email) + '</b>'
-          : L5('캄프 통합회원 세션으로 연결됩니다.', 'Connected through your KAMF session.', 'Kết nối qua phiên KAMF của bạn.', 'KAMF統合会員セッションで接続します。', '透過 KAMF 整合會員工作階段連結。')) + '</p>' +
-        '<b class="kp-ex-h">' + L5('이렇게 말해 보세요', 'Try saying this', 'Hãy nói như sau', 'こう話しかけてみてください', '可以這樣說') + '</b>' +
-        '<div class="kp-ex">' +
-          '<button type="button" class="kp-chip" data-pickle-say="' + esc(L5('“캄프에서 지금 영업 중인 국밥집 예약해 줘”', '“Book a gukbap place open now on KAMF”', '“Đặt bàn quán gukbap đang mở trên KAMF”', '「KAMFで今営業中のクッパ店を予約して」', '「在 KAMF 幫我訂現在營業中的湯飯店」')) + '"><span aria-hidden="true">💬</span><span>' + L5('“캄프에서 지금 영업 중인 국밥집 예약해 줘”', '“Book a gukbap place open now on KAMF”', '“Đặt bàn Seoul Sikdang ở Iksan trên KAMF”', '「KAMFで益山のソウル食堂を予約して」', '「在 KAMF 幫我訂益山首爾食堂」') + '</span></button>' +
-          '<button type="button" class="kp-chip" data-pickle-say="' + esc(L5('“캄프에서 지금 영업 중인 고기집 메뉴랑 영업시간 알려 줘”', '“Tell me the menu and hours of a BBQ place open now on KAMF”', '“Cho tôi thực đơn và giờ mở của quán thịt nướng đang mở trên KAMF”', '「KAMFで今営業中の焼肉店のメニューと営業時間を教えて」', '「告訴我 KAMF 上現在營業中的烤肉店菜單與營業時間」')) + '"><span aria-hidden="true">💬</span><span>' + L5('“캄프에서 지금 영업 중인 고기집 메뉴랑 영업시간 알려 줘”', '“Tell me the menu and hours of a BBQ place open now on KAMF”', '“Cho tôi thực đơn và giờ mở của quán thịt nướng đang mở trên KAMF”', '「KAMFで今営業中の焼肉店のメニューと営業時間を教えて」', '「告訴我 KAMF 上現在營業中的烤肉店菜單與營業時間」') + '</span></button>' +
-          '<button type="button" class="kp-chip" data-pickle-say="' + esc(L5('“캄프에 내 매장 홍보 문구 초안 올려 줘”', '“Save a promo draft for my store on KAMF”', '“Lưu bản nháp quảng bá cho quán của tôi trên KAMF”', '「KAMFに自店の販促文の下書きを上げて」', '「在 KAMF 幫我放上店家宣傳文案草稿」')) + '"><span aria-hidden="true">💬</span><span>' + L5('“캄프에 내 매장 홍보 문구 초안 올려 줘”', '“Save a promo draft for my store on KAMF”', '“Lưu bản nháp quảng bá cho quán của tôi trên KAMF”', '「KAMFに自店の販促文の下書きを上げて」', '「在 KAMF 幫我放上店家宣傳文案草稿」') + '</span></button>' +
+        '<div class="kp-connect">' +
+          '<p class="kp-state" id="kpState" data-state="' + pickleStateKind() + '"><i class="kp-dot" aria-hidden="true"></i><span>' + esc(pickleStateTx()) + '</span></p>' +
+          '<p class="kp-acct">' + (mem
+            ? (email
+              ? L5('캄프 통합회원 ', 'KAMF member ', 'Thành viên KAMF ', 'KAMF統合会員 ', 'KAMF 整合會員 ') + '<b>' + esc(email) + '</b>'
+              : L5('캄프 통합회원 세션으로 연결됩니다.', 'Connected through your KAMF session.', 'Kết nối qua phiên KAMF của bạn.', 'KAMF統合会員セッションで接続します。', '透過 KAMF 整合會員工作階段連結。'))
+            : '') + '</p>' +
+          '<button type="button" class="kp-big" id="kpOneClick" data-pickle-oneclick data-state="' + (mem ? 'copy' : 'login') + '"' + (mem && pickleBusy && !has ? ' disabled' : '') + '>' +
+            '<span class="kp-big-ic" aria-hidden="true">🥒</span>' +
+            '<span>' + esc(mem ? pickleOneClickTx() : pickleLoginCta()) + '</span>' +
+          '</button>' +
+          '<p class="kp-hint">' + esc(mem ? pickleOneClickHint() : pickleLoginHint()) + '</p>' +
+          (pickleErr ? '<p class="kp-hint" style="color:#B4451F">' + esc(pickleErr) + '</p>' : '') +
         '</div>';
 
-    /* 연결 한 줄 (2026-12-16) — 발급하면 다른 피클에 붙여넣을 한 줄이 주인공, 없으면 발급 버튼 */
-    if (pickleGrant) {
-      html += '<div class="kp-token">' +
-          '<p class="kp-token-h">' + L5('연결 한 줄 — 복사해서 피클에 붙여넣기', 'One-line connect — copy and paste into Pickle', 'Một dòng kết nối — sao chép rồi dán vào Pickle', '接続一行 — コピーしてPickleに貼り付け', '連接一行 — 複製後貼到 Pickle') + '</p>' +
-          '<code class="kp-token-v" id="kpTokenVal">' + esc(aidodoConnectLine(pickleGrant.token)) + '</code>' +
-          '<div class="kp-token-acts">' +
-            '<button type="button" class="kp-copy" data-pickle-copy>' + L5('연결 한 줄 복사', 'Copy the one line', 'Sao chép dòng kết nối', '接続一行をコピー', '複製連接一行') + '</button>' +
-            '<button type="button" class="kp-ghost" data-pickle-again>' + L5('다시 발급', 'Issue again', 'Cấp lại', '再発行', '重新簽發') + '</button>' +
-            '<button type="button" class="kp-ghost" data-pickle-revoke>' + L5('폐기', 'Revoke', 'Thu hồi', '破棄', '廢止') + '</button>' +
-          '</div>' +
-          '<p class="kp-hint">' + L5('만료 없는 키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key that never expires connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá không hết hạn kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', '失効しないキー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把永不过期的密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>' +
-        '</div>';
-    } else {
-      html += '<button type="button" class="kp-btn" data-pickle-issue' + (pickleBusy ? ' disabled' : '') + '>' +
-        (pickleBusy
-          ? L5('발급 중…', 'Issuing…', 'Đang cấp…', '発行中…', '簽發中…')
-          : L5('만료 없는 연결 키 발급 · 전 사이트 통합', 'Issue a non-expiring connect key · all sites', 'Cấp khoá kết nối không hết hạn · mọi site', '失効しない接続キーを発行 · 全サイト', '簽發永不過期連接密鑰 · 全站點')) +
-        '</button>' +
-        '<p class="kp-hint">' + L5('만료 없는 키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key that never expires connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá không hết hạn kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', '失効しないキー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把永不过期的密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>';
+    if (!mem) {
+      html += '<button type="button" class="kp-btn2" data-pickle-cs>' + L5('로그인이 안 되면 AI 상담으로 문의', 'Cannot sign in? Ask AI support', 'Không đăng nhập được? Hỏi tư vấn AI', 'ログインできない場合はAI相談へ', '無法登入？詢問 AI 客服') + '</button>' +
+        '<p class="kp-hint">' + L5('비밀번호는 캄프가 보관하지 않습니다. 로그인은 cloud.aidodo.kr 에서 한 번만 합니다.', 'KAMF never stores your password. You sign in once at cloud.aidodo.kr.', 'KAMF không lưu mật khẩu. Bạn đăng nhập một lần tại cloud.aidodo.kr.', 'パスワードはKAMFが保管しません。ログインは cloud.aidodo.kr で一度だけです。', 'KAMF 不保存密碼，只需在 cloud.aidodo.kr 登入一次。') + '</p>' +
+        '</section>' + pickleOthersHtml();
+      return html;
     }
 
-    if (pickleErr) html += '<p class="kp-hint" style="color:#B4451F;text-align:left;margin-top:10px">' + esc(pickleErr) + '</p>';
+    /* 고급 — 키 재발급·폐기만 이 안쪽에 남긴다. 첫 화면은 큰 버튼 하나뿐이다. */
+    html += '<details class="kp-more kp-adv" id="kpAdv">' +
+        '<summary>' + L5('고급 — 연결 키 재발급 · 폐기', 'Advanced — reissue or revoke the key', 'Nâng cao — cấp lại hoặc thu hồi khoá', '詳細 — 接続キーの再発行・破棄', '進階 — 重新簽發或廢止連接密鑰') + '</summary>' +
+        '<div class="kp-token">' +
+          '<p class="kp-token-h">' + L5('연결 한 줄 — 복사해서 피클에 붙여넣기', 'One-line connect — copy and paste into Pickle', 'Một dòng kết nối — sao chép rồi dán vào Pickle', '接続一行 — コピーしてPickleに貼り付け', '連接一行 — 複製後貼到 Pickle') + '</p>' +
+          '<code class="kp-token-v" id="kpTokenVal">' + esc(has ? aidodoConnectLine(pickleGrant.token) : L5('로그인하면 연결 키를 발급해 이 한 줄에 넣어 드립니다.', 'Sign in and the connect key is placed in this line.', 'Đăng nhập để cấp khoá và đưa vào dòng này.', 'ログインすると接続キーがこの一行に入ります。', '登入後會將連接密鑰放入這一行。')) + '</code>' +
+          '<div class="kp-token-acts">' +
+            (has ? '<button type="button" class="kp-copy" data-pickle-copy>' + L5('연결 한 줄 복사', 'Copy the one line', 'Sao chép dòng kết nối', '接続一行をコピー', '複製連接一行') + '</button>' : '') +
+            '<button type="button" class="kp-ghost" data-pickle-again' + (pickleBusy ? ' disabled' : '') + '>' + L5(has ? '다시 발급' : '연결 키 발급', has ? 'Issue again' : 'Issue the key', has ? 'Cấp lại' : 'Cấp khoá', has ? '再発行' : '接続キーを発行', has ? '重新簽發' : '簽發連接密鑰') + '</button>' +
+            (has ? '<button type="button" class="kp-ghost" data-pickle-revoke' + (pickleBusy ? ' disabled' : '') + '>' + L5('폐기', 'Revoke', 'Thu hồi', '破棄', '廢止') + '</button>' : '') +
+          '</div>' +
+          '<p class="kp-hint">' + L5('만료 없는 키 하나로 AIDODO 전 사이트(캄프·쇼케이스·PRO·B2B·BPO·영업)가 연결됩니다. 결제·계약은 이 키로도 되지 않습니다.', 'One key that never expires connects every AIDODO site (KAMF, Showcase, PRO, B2B, BPO, sales). Payment and contracts are never in this key.', 'Một khoá không hết hạn kết nối mọi site AIDODO (KAMF, Showcase, PRO, B2B, BPO, bán hàng). Thanh toán, hợp đồng không nằm trong khoá này.', '失効しないキー1つでAIDODO全サイト（KAMF・Showcase・PRO・B2B・BPO・営業）がつながります。決済・契約はこのキーでもできません。', '一把永不过期的密钥连接 AIDODO 全部站点（KAMF、Showcase、PRO、B2B、BPO、销售）。付款与合约不在此密钥内。') + '</p>' +
+        '</div>' +
+      '</details>';
 
-    /* 테스트 — 토큰이 있으면 이 버튼이 이 화면의 주인공이다 */
-    html += '<button type="button" class="' + (pickleGrant ? 'kp-btn' : 'kp-btn2') + '" data-pickle-test' + (pickleBusy ? ' disabled' : '') + '>' +
-      (pickleBusy
-        ? L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…')
-        : L5('피클 연동 테스트 · 매장 조회 1건', 'Test the link · look up one store', 'Kiểm tra kết nối · tra cứu 1 quán', '連携テスト・店舗照会1件', '連結測試 · 查詢 1 家店家')) +
-      '</button>' +
-      '<p class="kp-hint">' + L5('누르면 캄프 매장을 실제로 1건 조회하고 예약 권한을 확인합니다. 예약을 만들지는 않습니다.', 'Press to look up one real KAMF store and check the booking scope. It does not create a booking.', 'Nhấn để tra cứu thật một quán KAMF và kiểm tra phạm vi đặt chỗ. Không tạo đơn đặt chỗ.', '押すとKAMF店舗を実際に1件照会し、予約権限を確認します。予約は作りません。', '按下會實際查詢 1 家 KAMF 店家並確認訂位權限，不會建立訂位。') + '</p>';
-
-    if (pickleRes) {
-      html += '<div class="kp-res" role="status" aria-live="polite" data-state="' + (pickleRes.state === 'err' ? 'err' : 'ok') + '">' +
+    /* 이렇게 말해 보기 · 연동 테스트 — 첫 화면을 가리지 않도록 접어 둔다. */
+    html += '<details class="kp-more kp-try">' +
+        '<summary>' + L5('이렇게 말해 보기 · 연동 테스트', 'Try saying this · link test', 'Hãy nói như sau · kiểm tra kết nối', 'こう話しかけてみる · 連携テスト', '可以這樣說 · 連結測試') + '</summary>' +
+        '<b class="kp-ex-h">' + L5('이렇게 말해 보세요', 'Try saying this', 'Hãy nói như sau', 'こう話しかけてみてください', '可以這樣說') + '</b>' +
+        '<div class="kp-ex">' +
+          '<button type="button" class="kp-chip" data-pickle-say="' + esc(L5('“캄프에서 지금 영업 중인 국밥집 예약해 줘”', '“Book a gukbap place open now on KAMF”', '“Đặt bàn quán gukbap đang mở trên KAMF”', '「KAMFで今営業中のクッパ店を予約して」', '「在 KAMF 幫我訂現在營業中的湯飯店」')) + '"><span aria-hidden="true">💬</span><span>' + L5('“캄프에서 지금 영업 중인 국밥집 예약해 줘”', '“Book a gukbap place open now on KAMF”', '“Đặt bàn quán gukbap đang mở trên KAMF”', '「KAMFで今営業中のクッパ店を予約して」', '「在 KAMF 幫我訂現在營業中的湯飯店」') + '</span></button>' +
+          '<button type="button" class="kp-chip" data-pickle-say="' + esc(L5('“캄프에서 지금 영업 중인 고기집 메뉴랑 영업시간 알려 줘”', '“Tell me the menu and hours of a BBQ place open now on KAMF”', '“Cho tôi thực đơn và giờ mở của quán thịt nướng đang mở trên KAMF”', '「KAMFで今営業中の焼肉店のメニューと営業時間を教えて」', '「告訴我 KAMF 上現在營業中的烤肉店菜單與營業時間」')) + '"><span aria-hidden="true">💬</span><span>' + L5('“캄프에서 지금 영업 중인 고기집 메뉴랑 영업시간 알려 줘”', '“Tell me the menu and hours of a BBQ place open now on KAMF”', '“Cho tôi thực đơn và giờ mở của quán thịt nướng đang mở trên KAMF”', '「KAMFで今営業中の焼肉店のメニューと営業時間を教えて」', '「告訴我 KAMF 上現在營業中的烤肉店菜單與營業時間」') + '</span></button>' +
+          '<button type="button" class="kp-chip" data-pickle-say="' + esc(L5('“캄프에 내 매장 홍보 문구 초안 올려 줘”', '“Save a promo draft for my store on KAMF”', '“Lưu bản nháp quảng bá cho quán của tôi trên KAMF”', '「KAMFに自店の販促文の下書きを上げて」', '「在 KAMF 幫我放上店家宣傳文案草稿」')) + '"><span aria-hidden="true">💬</span><span>' + L5('“캄프에 내 매장 홍보 문구 초안 올려 줘”', '“Save a promo draft for my store on KAMF”', '“Lưu bản nháp quảng bá cho quán của tôi trên KAMF”', '「KAMFに自店の販促文の下書きを上げて」', '「在 KAMF 幫我放上店家宣傳文案草稿」') + '</span></button>' +
+        '</div>' +
+        '<button type="button" class="kp-btn2" data-pickle-test' + (pickleBusy ? ' disabled' : '') + ' style="margin-top:11px">' +
+          (pickleBusy
+            ? L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…')
+            : L5('피클 연동 테스트 · 매장 조회 1건', 'Test the link · look up one store', 'Kiểm tra kết nối · tra cứu 1 quán', '連携テスト・店舗照会1件', '連結測試 · 查詢 1 家店家')) +
+        '</button>' +
+        '<p class="kp-hint">' + L5('누르면 캄프 매장을 실제로 1건 조회하고 예약 권한을 확인합니다. 예약을 만들지는 않습니다.', 'Press to look up one real KAMF store and check the booking scope. It does not create a booking.', 'Nhấn để tra cứu thật một quán KAMF và kiểm tra phạm vi đặt chỗ. Không tạo đơn đặt chỗ.', '押すとKAMF店舗を実際に1件照会し、予約権限を確認します。予約は作りません。', '按下會實際查詢 1 家 KAMF 店家並確認訂位權限，不會建立訂位。') + '</p>' +
+        (pickleRes ? '<div class="kp-res" role="status" aria-live="polite" data-state="' + (pickleRes.state === 'err' ? 'err' : 'ok') + '">' +
           '<div class="kp-res-h"><span aria-hidden="true">' + (pickleRes.state === 'err' ? '!' : '✓') + '</span><span>' + (pickleRes.state === 'err'
             ? L5('연동 확인 실패', 'Link check failed', 'Kiểm tra kết nối thất bại', '連携確認に失敗', '連結確認失敗')
             : L5('연동 완료', 'Linked', 'Đã kết nối', '連携完了', '連結完成')) + '</span>' +
             '<time datetime="' + esc(new Date(pickleRes.at).toISOString()) + '">' + esc(pickleDate(new Date(pickleRes.at).toISOString(), lang).split(' ').pop() || '') + '</time></div>' +
           '<ul class="kp-res-list">' + pickleRes.lines.map(function (l) { return '<li><i aria-hidden="true">·</i><span>' + esc(l) + '</span></li>'; }).join('') + '</ul>' +
           (pickleRes.note ? '<p class="kp-res-n">' + esc(pickleRes.note) + '</p>' : '') +
-        '</div>';
-    }
+        '</div>' : '') +
+      '</details>';
 
     html += '</section>' + pickleOthersHtml();
     return html;
@@ -7465,7 +7519,7 @@
     const ttl = document.querySelector('#pickleTitle');
     if (!body) return;
     if (ttl) ttl.textContent = L5('피클 연동 · 내 AI 비서 연결', 'Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理');
-    if (lead) lead.textContent = L5('로그인하고 연결 키를 발급하면 한 줄만 복사해 내 피클에 붙여넣으면 끝.', 'Sign in, issue a connect key, and copy one line into your Pickle — done.', 'Đăng nhập, cấp khoá kết nối rồi sao chép một dòng vào Pickle — xong.', 'ログインして接続キーを発行し、一行をコピーしてPickleに貼るだけ。', '登入後簽發連接密鑰，複製一行貼到 Pickle 就完成。');
+    if (lead) lead.textContent = L5('로그인만 하면 연결 키가 저절로 준비됩니다 — 버튼 하나로 한 줄을 복사해 피클에 붙여넣기만 하세요.', 'Signing in gets the key ready by itself — one button copies the line into your Pickle.', 'Chỉ cần đăng nhập là khoá đã sẵn sàng — một nút sao chép dòng vào Pickle.', 'ログインすれば接続キーが自動で準備されます — ボタン1つで一行をコピーし、Pickleに貼るだけ。', '只要登入，連接密鑰會自動備好 — 一個按鈕複製一行貼到 Pickle。');
     body.innerHTML = pickleHtml();
   }
 
@@ -7476,6 +7530,8 @@
     openModal('pickleModal');
     await pickleSessionRead();
     renderPickle();
+    /* 로그인돼 있으면 키를 조용히 미리 발급한다 — 사용자가 「발급」을 누를 일이 없다 (2026-12-17). */
+    pickleAutoIssue();
   }
 
   /* 서랍(☰) 안 「피클 연동」 — 손님·사장님 두 서랍에서 같은 시트를 연다. */
@@ -9008,6 +9064,7 @@
         return;
       }
       if (t.closest('[data-pclose]')) { closeModal('pickleModal'); return; }
+      if (t.closest('[data-pickle-oneclick]')) { e.preventDefault(); pickleOneClick(); return; }
       if (t.closest('[data-pickle-issue]') || t.closest('[data-pickle-again]')) { e.preventDefault(); pickleIssue(); return; }
       if (t.closest('[data-pickle-test]')) { e.preventDefault(); pickleTest(); return; }
       if (t.closest('[data-pickle-revoke]')) { e.preventDefault(); pickleRevoke(); return; }
