@@ -13,7 +13,16 @@
     footFind: ['Find a store', 'Tìm quán', '店舗を探す', '找店家'],
     account: ['My account', 'Tài khoản', 'マイアカウント', '我的帳戶'],
     pickleBtn: ['Pickle link', 'Kết nối Pickle', 'Pickle連携', 'Pickle 連結'],
-    handoffCta: ['Tell my Pickle / AI assistant', 'Cho Pickle / trợ lý AI biết', '自分のPickle・AI秘書に伝える', '告訴我的 Pickle・AI 助理'],
+    pickleShort: ['Pickle', 'Pickle', 'Pickle', 'Pickle'],
+    handoffCta: ['Copy the KAMF guide', 'Sao chép hướng dẫn KAMF', '案内文を自動コピー', '自動複製 KAMF 說明'],
+    handoffCtaHero: ['Copy the KAMF guide', 'Sao chép hướng dẫn KAMF', '案内文を自動コピー', '自動複製 KAMF 說明'],
+    handoffShort: ['Copy guide', 'Sao chép', 'コピー', '複製說明'],
+    handoffAria: ['Copy the guide · tell my Pickle / AI assistant about KAMF', 'Sao chép hướng dẫn · cho Pickle / trợ lý AI biết về KAMF', '案内文を自動コピー・自分のPickle・AI秘書にKAMFを伝える', '自動複製說明 · 告訴我的 Pickle・AI 助理 KAMF'],
+    handoffTitleAttr: ['Press to copy the guide text to paste into your Pickle / AI assistant', 'Nhấn để sao chép bản hướng dẫn dán vào Pickle / trợ lý AI của bạn', '押すとPickle・AI秘書に貼る案内文を自動でコピーします', '按下會自動複製要貼給 Pickle・AI 助理的說明'],
+    ownerLoginTitle: ['Owner sign-in · KAMF guide', 'Đăng nhập chủ quán · hướng dẫn KAMF', 'オーナーログイン・KAMF使用説明書', '老闆登入 · KAMF 使用說明'],
+    footGuide: ['How to use it', 'Hướng dẫn sử dụng', 'ご利用案内', '使用說明'],
+    footOwnerLogin: ['Owner sign-in · owner guide', 'Đăng nhập chủ quán · hướng dẫn', 'オーナーログイン・使用説明書', '老闆登入 · 使用說明'],
+    ariaKMenu: ['KAMF menu', 'Menu KAMF', 'KAMFメニュー', 'KAMF 選單'],
     pickleAria: ['Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理'],
 
     /* single-view shell : menu drawer */

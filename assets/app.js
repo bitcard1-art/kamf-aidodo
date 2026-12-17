@@ -411,6 +411,7 @@
     $$('[data-i18n-html]').forEach(el => { baseline.html[keyOf(el, 'data-i18n-html')] = el.innerHTML; });
     $$('[data-i18n-placeholder]').forEach(el => { baseline.attr['ph:' + keyOf(el, 'data-i18n-placeholder')] = el.getAttribute('placeholder') || ''; });
     $$('[data-i18n-aria]').forEach(el => { baseline.attr['ar:' + keyOf(el, 'data-i18n-aria')] = el.getAttribute('aria-label') || ''; });
+    $$('[data-i18n-title]').forEach(el => { baseline.attr['ti:' + keyOf(el, 'data-i18n-title')] = el.getAttribute('title') || ''; });
   }
   function keyOf(el, attr) {
     const a = attr || 'data-i18n';
@@ -442,6 +443,11 @@
       const k = keyOf(el, 'data-i18n-aria');
       const val = dict ? dict[k] : baseline.attr['ar:' + k];
       if (val != null) el.setAttribute('aria-label', val);
+    });
+    $$('[data-i18n-title]').forEach(el => {
+      const k = keyOf(el, 'data-i18n-title');
+      const val = dict ? dict[k] : baseline.attr['ti:' + k];
+      if (val != null) el.setAttribute('title', val);
     });
 
     const meta = window.KAMF_I18N.META[l];
@@ -3315,7 +3321,7 @@
       public: {
         icon: '🏛️',
         tab: L5('지자체·공공', 'Government · public', 'Chính quyền · công', '自治体・公共', '地方政府 · 公共'),
-        tabSub: L5('민원·지방세·상하수도', 'Civil service · tax · utilities', 'Hành chính · thuế · cấp thoát nước', '住民窓口・地方税・上下水道', '民政 · 地方稅 · 上下水道'),
+        tabSub: L5('시범 샘플 · 민원·지방세·상하수도', 'Sample · civil service, tax, utilities', 'Bản mẫu · hành chính, thuế, cấp thoát nước', '試作サンプル・住民窓口・地方税・上下水道', '示範樣本 · 民政、地方稅、上下水道'),
         h1: L5('시민 AI가 들어오는 공공 창구', 'The public counter a citizen AI walks into', 'Quầy công vụ cho trợ lý AI của người dân', '市民のAIが入る公共窓口', '市民 AI 進入的公共窗口'),
         lead: L5(
           '시민의 AI 비서가 정문으로 들어오면 일반 민원·지방세·상하수도 담당 부서의 AI 창구로 연결됩니다. 지자체는 부서별 창구와 공개 범위를 자기 규칙대로 열어 둡니다.',
@@ -4366,7 +4372,7 @@
           '<div class="sec-gate-inst">' +
             '<span class="sec-install-n">' + L5('홈 화면에 추가하면 앱처럼 열립니다', 'Add it to the home screen and it opens like an app', 'Thêm vào màn hình chính để mở như ứng dụng', 'ホーム画面に追加するとアプリのように開きます', '加到主畫面就像 App 一樣開啟') + '</span>' +
             '<button type="button" class="sec-install" data-appinstall aria-haspopup="dialog" aria-controls="appInstallModal">' +
-              '<span class="sec-install-e" aria-hidden="true">📲</span>' + L5('앱 설치 · 다운받기', 'Install · download', 'Cài · tải về', 'アプリを入れる', '安裝 · 下載') + '</button>' +
+              '<span class="sec-install-e" aria-hidden="true">📲</span>' + L5('홈 화면에 추가 · 앱 안내', 'Add to home screen · app guide', 'Thêm vào màn hình chính · hướng dẫn ứng dụng', 'ホーム画面に追加・アプリ案内', '加到主畫面 · App 說明') + '</button>' +
           '</div>' +
         '</div>' +
       '</section>' +
@@ -4494,7 +4500,7 @@
         '</div>' +
         '<div class="df-owner-acts">' +
           '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' →</button>' +
-          '<button type="button" class="pl-btn" data-plogin>' + L5('내 매장 AI 연결 신청', 'Link my store to AI', 'Đăng ký liên kết quán với AI', '自店のAI連携を申し込む', '申請我的店家 AI 連結') + '</button>' +
+          '<button type="button" class="pl-btn" data-plogin>' + L5('사장님 로그인 · 무료 도입 신청', 'Owner sign-in · apply for free', 'Đăng nhập chủ quán · đăng ký miễn phí', 'オーナーログイン・無料導入申し込み', '老闆登入 · 免費導入申請') + '</button>' +
         '</div>' +
       '</section>' +
         '</div>' +
@@ -6251,7 +6257,7 @@
     const lead = document.querySelector('#loginLead');
     const body = document.querySelector('#loginBody');
     if (!body) return;
-    if (t) t.textContent = L5('사장님을 위한 KAMF 사용 설명서', 'A KAMF guide for owners', 'Hướng dẫn KAMF cho chủ quán', 'オーナー向けKAMF使用説明書', '給老闆的 KAMF 使用說明');
+    if (t) t.textContent = L5('사장님 로그인 · KAMF 사용 설명서', 'Owner sign-in · KAMF guide', 'Đăng nhập chủ quán · hướng dẫn KAMF', 'オーナーログイン・KAMF使用説明書', '老闆登入 · KAMF 使用說明');
     if (lead) lead.textContent = L5('등록비 0원 · 1분 연동으로 AI 검색부터 홍보·세금까지', 'No setup fee · one-minute link from AI search to promotion and tax', 'Miễn phí đăng ký · liên kết 1 phút từ tìm kiếm AI đến quảng bá và thuế', '登録料0円・1分連携でAI検索から宣伝・税務まで', '登録費 0 元 · 1 分鐘串接，從 AI 搜尋到宣傳、稅務');
     body.innerHTML = '' +
       '<div class="lg-step">' +
@@ -6268,6 +6274,10 @@
           '<li><b>' + L5('⑤ 예약 · 매출 · 세금(부가세) 정리', '⑤ Bookings, sales and VAT in one place', '⑤ Đặt chỗ · doanh thu · thuế (VAT) một nơi', '⑤ 予約・売上・税金（消費税）の整理', '⑤ 訂位 · 營收 · 稅務（營業稅）整理') + '</b>' +
             '<span>' + L5('예약 접수부터 월간 예상 매출·부가세·공과금 관리까지 한곳에서 연결됩니다. 세금 숫자는 제휴 세무사 검증 전 예상치로 표시합니다.', 'From taking bookings to monthly estimated sales, VAT and utility bills — connected in one place. Tax figures are shown as estimates before partner-accountant review.', 'Từ nhận đặt chỗ đến doanh thu ước tính tháng, VAT và hoá đơn tiện ích — nối tại một nơi. Số thuế là ước tính trước khi kế toán đối tác xác nhận.', '予約受付から月間の見込み売上・消費税・公共料金の管理まで1か所でつながります。税額は提携会計士の確認前の見込み値として表示します。', '從受理訂位到月預估營收、營業稅與公用事業費管理，都在一處串接。稅額為合作會計師驗證前的預估值。') + '</span></li>' +
         '</ol>' +
+        '<p class="lg-price" role="note">' +
+          '<span class="lg-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 2주 무료 파일럿(체험) · 기본 등록(등록비 0원)', 'First 2 weeks free pilot (trial) · basic listing (₩0 setup fee)', '2 tuần đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の2週間無料パイロット（体験）・基本登録（登録料0ウォン）', '前 2 週免費試辦（體驗）· 基本登錄（登錄費 0 韓元）') + '</span>' +
+          '<span class="lg-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('입점·기본 AI 응대 월 29,000원부터 (VAT 별도)', 'Listing and basic AI response from ₩29,000/month (VAT excluded)', 'Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT)', '掲載・基本AI応答 月29,000ウォンから（VAT別）', '上架與基本 AI 應對月 29,000 韓元起（VAT 另計）') + '</span>' +
+        '</p>' +
         '<a class="btn btn-primary btn-block" href="' + KAMF_LOGIN_URL + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
         '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면(?mode=owner)이 열립니다. 한 번 로그인하면 aidodo.kr의 8개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens (?mode=owner). One sign-in covers all eight aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán (?mode=owner) sẽ mở. Một lần đăng nhập áp dụng cho cả 8 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面（?mode=owner）が開きます。1回のログインでaidodo.krの8サイトに適用されます。', '登入後會立即回到本頁並開啟老闆管理畫面（?mode=owner）。一次登入即套用於 aidodo.kr 的 8 個網站。') + '</p>' +
       '</div>' +
@@ -7503,24 +7513,23 @@
       chip: ['AI 비서 연결', 'Connect my AI assistant', 'Kết nối trợ lý AI', 'AI秘書の接続', '連接 AI 助理'],
       kw: ['ai', '비서', '피클', 'chatgpt', '제미나이', 'gemini', 'gpt', '연결', 'assistant', 'pickle', 'trợ lý', '秘書', '助理', '연동'],
       a: [
-        '내 AI 비서(피클·ChatGPT 등)에게 “KAMF에서 ○○ 매장 예약해 줘”라고 말만 하세요. 가게 AI가 메뉴·영업시간·예약을 직접 확인해 답합니다. 지금 화면 아래 [내 AI 비서와 대화]로 예시를 볼 수 있습니다.',
-        'Just tell your assistant (Pickle, ChatGPT and so on) “book me a table at ○○ on KAMF”. The store AI checks the menu, hours and booking itself. Press [Talk with my AI assistant] on this screen to see an example.',
-        'Chỉ cần nói với trợ lý (Pickle, ChatGPT…) “đặt bàn ○○ trên KAMF”. AI của quán tự kiểm tra thực đơn, giờ mở và đặt chỗ. Nhấn [Trò chuyện với trợ lý AI] để xem ví dụ.',
-        '自分のAI秘書（Pickle・ChatGPTなど）に「KAMFで○○を予約して」と言うだけ。店舗AIがメニュー・営業時間・予約を直接確認して答えます。画面の［自分のAI秘書と話す］で例を見られます。',
-        '只要告訴您的助理（Pickle、ChatGPT 等）「在 KAMF 幫我訂○○」，店家 AI 會自行確認菜單、營業時間與訂位。按［與我的 AI 助理對話］可看範例。'
-      ],
-      act: 'aitalk'
+        '내 AI 비서(피클·ChatGPT 등)에게 “KAMF에서 ○○ 매장 예약해 줘”라고 말만 하세요. 가게 AI가 메뉴·영업시간·예약을 직접 확인해 답합니다. 상단의 「피클 연동」 또는 서랍의 「AI 비서(피클) 연결하기」에서 연결 키를 발급받을 수 있습니다.',
+        'Just tell your assistant (Pickle, ChatGPT and so on) “book me a table at ○○ on KAMF”. The store AI checks the menu, hours and booking itself. Issue a connect key from “Pickle link” at the top or “Connect my AI assistant (Pickle)” in the menu.',
+        'Chỉ cần nói với trợ lý (Pickle, ChatGPT…) “đặt bàn ○○ trên KAMF”. AI của quán tự kiểm tra thực đơn, giờ mở và đặt chỗ. Cấp khoá kết nối ở “Kết nối Pickle” trên đầu trang hoặc “Kết nối trợ lý AI (Pickle)” trong menu.',
+        '自分のAI秘書（Pickle・ChatGPTなど）に「KAMFで○○を予約して」と言うだけ。店舗AIがメニュー・営業時間・予約を直接確認して答えます。接続キーは画面上の「Pickle連携」またはメニューの「AI秘書（Pickle）を接続」から発行できます。',
+        '只要告訴您的助理（Pickle、ChatGPT 等）「在 KAMF 幫我訂○○」，店家 AI 會自行確認菜單、營業時間與訂位。連接密鑰可在上方的「Pickle 連結」或選單的「連接 AI 助理（Pickle）」簽發。'
+      ]
     },
     {
       id: 'owner',
-      chip: ['사장님 무료 등록', 'Free owner sign-up', 'Đăng ký chủ quán miễn phí', 'オーナー無料登録', '老闆免費登錄'],
+      chip: ['사장님 등록·요금', 'Owner sign-up · pricing', 'Đăng ký chủ quán · giá', 'オーナー登録・料金', '老闆登錄 · 費用'],
       kw: ['사장', '등록', '무료', '가입', '오너', 'owner', 'register', 'free', 'sign', 'chủ quán', 'đăng ký', 'miễn phí', 'オーナー', '登録', '無料', '老闆', '登錄', '免費'],
       a: [
-        '등록비 0원입니다. 사장님 로그인 → 상호·주소 확인 → 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 챙깁니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
-        'There is no sign-up fee. Owner sign-in, confirm the shop name and address, then consent — we handle the Google, Naver and AI-assistant connections. Ranking is decided by each AI; KAMF does not guarantee it.',
-        'Miễn phí đăng ký. Đăng nhập chủ quán → xác nhận tên, địa chỉ → đồng ý; phần kết nối Google, Naver và trợ lý AI chúng tôi lo. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
-        '登録料は0円です。オーナーログイン→店名・住所の確認→同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。表示順位は各AIが決め、KAMFは保証しません。',
-        '登錄費 0 元。老闆登入 → 確認店名、地址 → 同意，Google、Naver 與 AI 助理的連結由我們處理。曝光順序由各 AI 決定，KAMF 不保證。'
+        '기본 등록은 등록비 0원, 첫 2주는 무료 체험(파일럿)입니다. 그 뒤 입점·기본 AI 응대는 월 29,000원부터(VAT 별도)입니다. 사장님 로그인 → 상호·주소 확인 → 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 챙깁니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
+        'Basic listing has no setup fee and the first 2 weeks are a free pilot. After that, listing and basic AI response start at ₩29,000/month (VAT excluded). Owner sign-in, confirm the shop name and address, then consent — we handle the Google, Naver and AI-assistant connections. Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Đăng ký cơ bản miễn phí, 2 tuần đầu dùng thử miễn phí (pilot). Sau đó đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT). Đăng nhập chủ quán → xác nhận tên, địa chỉ → đồng ý; phần kết nối Google, Naver và trợ lý AI chúng tôi lo. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        '基本登録は登録料0円、最初の2週間は無料体験（パイロット）です。その後、掲載・基本AI応答は月29,000ウォンから（VAT別）です。オーナーログイン→店名・住所の確認→同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。表示順位は各AIが決め、KAMFは保証しません。',
+        '基本登錄免登錄費，前 2 週為免費體驗（試辦）。之後上架與基本 AI 應對月 29,000 韓元起（VAT 另計）。老闆登入 → 確認店名、地址 → 同意，Google、Naver 與 AI 助理的連結由我們處理。曝光順序由各 AI 決定，KAMF 不保證。'
       ],
       act: 'login'
     },
@@ -7597,7 +7606,7 @@
       '<div class="help-ans" id="helpAns">' + esc(T(cur.a)) + '</div>' +
       '<div class="help-act">' +
         (cur.act === 'aitalk' ? '<button type="button" class="pl-btn p" data-aitalk="' + esc(plStore) + '">' + L5('내 AI 비서와 대화', 'Talk with my AI assistant', 'Trò chuyện với trợ lý AI', '自分のAI秘書と話す', '與我的 AI 助理對話') + ' →</button>' : '') +
-        (cur.act === 'login' ? '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 설명서 보기 · 무료 등록', 'Owner guide · free sign-up', 'Hướng dẫn chủ quán · đăng ký miễn phí', 'オーナー説明書・無料登録', '老闆說明 · 免費登錄') + ' →</button>' : '') +
+        (cur.act === 'login' ? '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인 · 사용 설명서', 'Owner sign-in · owner guide', 'Đăng nhập chủ quán · hướng dẫn', 'オーナーログイン・使用説明書', '老闆登入 · 使用說明') + ' →</button>' : '') +
       '</div>' +
       '<form class="help-form" data-help-form>' +
         '<input type="text" id="helpInput" placeholder="' + L5('궁금한 점을 적어 주세요', 'Type your question', 'Nhập câu hỏi', 'ご質問をどうぞ', '請輸入問題') + '" aria-label="' + L5('궁금한 점', 'Your question', 'Câu hỏi', 'ご質問', '問題') + '">' +
@@ -7632,8 +7641,8 @@
   }
 
   /* ============================================================
-     QR · 지도 링크로 10초 매장 등록
-     사진에서 QR을 읽고(jsQR), 지도 링크에서 상호·주소·좌표를 최대한 읽어 폼을 채운다.
+     매장 정보 입력 · QR 등록 (옛 이름: QR · 지도 링크로 10초 매장 등록)
+     실제로는 여러 칸 입력 폼이다 — QR 사진·지도 링크로 상호·주소·좌표를 최대한 읽어 채우고, 확인 후 등록한다.
      등록한 매장은 이 브라우저(localStorage)에만 저장되고, 지도 핀·검색·카드·플레이스에 바로 나온다.
      ============================================================ */
   const UM_KEY = 'kamf.userMerchants.v1';
@@ -7798,7 +7807,9 @@
   function renderQrRegister(prefill) {
     const body = document.querySelector('#qrBody');
     const lead = document.querySelector('#qrLead');
+    const ttl = document.querySelector('#qrTitle');
     if (!body) return;
+    if (ttl) ttl.textContent = L5('매장 정보 입력 · QR 등록', 'Enter store details · QR registration', 'Nhập thông tin quán · đăng ký QR', '店舗情報の入力・QR登録', '輸入店家資訊 · QR 登錄');
     const p = prefill || {};
     if (lead) lead.textContent = L5('매장 앞 QR을 찍거나 지도 링크를 붙여넣으세요. 상호·주소가 채워지면 확인하고 등록만 누르면 됩니다.', 'Photograph the QR at the store or paste a map link. Once the name and address are filled in, check them and press register.', 'Chụp QR tại quán hoặc dán liên kết bản đồ. Khi tên và địa chỉ được điền, kiểm tra rồi bấm đăng ký.', '店頭のQRを撮るか地図リンクを貼り付けてください。店名・住所が入ったら確認して登録だけ押します。', '拍下店門口的 QR 或貼上地圖連結。店名、地址填入後確認並按登録即可。');
     body.innerHTML = '' +
@@ -8007,25 +8018,30 @@
       '<span class="dw-txt"><b>' + title + '</b>' + (sub ? '<em>' + sub + '</em>' : '') + '</span></button>';
   }
 
-  /* 손님 모드 서랍 — 지도·실증 매장·QR 등록·AI 비서 차별점·B2B·사장님 로그인만.
-     (사장님 메뉴는 사장님 화면의 #siteDrawer 가 따로 갖는다 — 두 모드의 메뉴를 섞지 않는다.) */
+  /* 손님 모드 서랍 — 소비자용 「매장 찾기」와 사장님용 「매장 등록」을 섹션으로 나눈다.
+     · 등록 입구는 하나(매장 정보 입력 · QR 등록)만 둔다.
+     · 상단 손님 메뉴에는 손님 항목만, 사장님 항목은 「사장님 · 매장 등록」 섹션에 모은다.
+     · 개발자용 항목(llms.txt · API)과 연락처는 페이지 푸터로 내렸다.
+     (사장님 관리 메뉴는 사장님 화면의 #siteDrawer 가 따로 갖는다 — 두 모드의 메뉴를 섞지 않는다.) */
   function renderPlaceDrawer() {
     const nav = document.querySelector('#placeDrawerNav');
     const foot = document.querySelector('#placeDrawerFoot');
     const title = document.querySelector('#placeDrawerTitle');
-    if (title) title.textContent = L5('손님 메뉴', 'Guest menu', 'Menu khách hàng', 'お客様メニュー', '顧客選單');
+    if (title) title.textContent = L5('KAMF 메뉴', 'KAMF menu', 'Menu KAMF', 'KAMFメニュー', 'KAMF 選單');
     if (nav) {
       const stores = DIR_ORDER.filter(function (k) { return PLACE_DATA[k] && !PLACE_DATA[k].user; });
       let html = '';
-      html += '<p class="dw-kicker">' + L5('정문 · 들어갈 곳', 'Front door · where to go', 'Cổng chính · lối vào', '正面玄関 · 入る場所', '入口 · 前往') + '</p>';
-      /* 앱 설치 — 메뉴 첫 줄. 스마트폰에서 앱처럼 설치(홈 화면에 추가)한다. */
-      html += dwRow('📲', L5('앱 설치 · 다운받기', 'Install · download the app', 'Cài · tải ứng dụng', 'アプリを入れる・ダウンロード', '安裝 · 下載 App'), L5('홈 화면에 추가 · 오프라인에서도 열림', 'Add to home screen · opens offline too', 'Thêm vào màn hình chính · mở cả khi offline', 'ホーム画面に追加・オフラインでも開く', '加到主畫面 · 離線也能開'), 'data-appinstall');
-      html += dwRow('🏪', L5('동네 매장 (소상공인)', 'Local shops (small business)', 'Quán quanh đây (hộ kinh doanh)', '近所の店（小規模事業者）', '附近店家（小微商家）'), L5('검색·지도·사장님 등록', 'Search, map, owner sign-up', 'Tìm kiếm, bản đồ, đăng ký chủ quán', '検索・地図・オーナー登録', '搜尋、地圖、老闆註冊'), 'data-sector-go="local"');
-      html += dwRow('🏢', L5('기업', 'Companies', 'Doanh nghiệp', '企業', '企業'), L5('견적·계약·고객센터', 'Quotes, contracts, support', 'Báo giá, hợp đồng, CS', '見積・契約・カスタマーサービス', '報價、合約、客服'), 'data-sector-go="enterprise"');
-      html += dwRow('🏛️', L5('지자체·공공', 'Government and public', 'Chính quyền và công', '自治体・公共', '地方政府與公共'), L5('민원·지방세·상하수도', 'Civil service, local tax, utilities', 'Hành chính, thuế, cấp thoát nước', '住民窓口・地方税・上下水道', '民政、地方稅、上下水道'), 'data-sector-go="public"');
-      html += '<p class="dw-kicker">' + L5('매장', 'Stores', 'Cửa hàng', '店舗', '店家') + '</p>';
+      /* ── 손님 · 매장 찾기 ─────────────────────────────── */
+      html += '<p class="dw-kicker is-main">' + L5('손님 · 매장 찾기', 'Guests · find a store', 'Khách · tìm quán', 'お客様・店を探す', '顧客 · 找店家') + '</p>';
       html += dwRow('📍', L5('매장 찾기', 'Find stores', 'Tìm quán', 'お店を探す', '找店家'), L5('전국·글로벌 지도', 'Nationwide and global map', 'Bản đồ toàn quốc và toàn cầu', '全国・グローバル地図', '全國 · 全球地圖'), 'data-pdirback');
-      html += dwRow('💬', L5('이용 안내 · AI 상담', 'How to use it · AI support', 'Hướng dẫn · tư vấn AI', 'ご利用案内・AI相談', '使用說明 · AI 諮詢'), L5('사용법 · AI 비서 연결 · 사장님 무료 등록', 'How it works · assistant connection · free owner sign-up', 'Cách dùng · kết nối trợ lý AI · đăng ký miễn phí', '使い方・AI秘書接続・オーナー無料登録', '使用方式 · AI 助理連接 · 老闆免費登錄'), 'data-help="use"');
+      html += dwRow('🏪', L5('동네 매장 (소상공인)', 'Local shops (small business)', 'Quán quanh đây (hộ kinh doanh)', '近所の店（小規模事業者）', '附近店家（小微商家）'), L5('검색·지도', 'Search · map', 'Tìm kiếm · bản đồ', '検索・地図', '搜尋 · 地圖'), 'data-sector-go="local"');
+      html += dwRow('🏢', L5('기업', 'Companies', 'Doanh nghiệp', '企業', '企業'), L5('견적·계약·고객센터', 'Quotes, contracts, support', 'Báo giá, hợp đồng, CS', '見積・契約・カスタマーサービス', '報價、合約、客服'), 'data-sector-go="enterprise"');
+      html += dwRow('🌏', L5('기업 · 해외 바이어 (B2B)', 'Companies · overseas buyers (B2B)', 'Doanh nghiệp · người mua nước ngoài (B2B)', '企業・海外バイヤー（B2B）', '企業 · 海外買家（B2B）'), 'b2b.aidodo.kr', 'data-b2b');
+      html += dwRow('🏛️', L5('지자체·공공 (시범 샘플)', 'Government · public (sample)', 'Chính quyền · công (bản mẫu)', '自治体・公共（試作サンプル）', '地方政府 · 公共（示範樣本）'), L5('민원·지방세·상하수도 시범 샘플', 'Civil service, local tax, utilities — sample', 'Hành chính, thuế, cấp thoát nước — bản mẫu', '住民窓口・地方税・上下水道の試作サンプル', '民政、地方稅、上下水道示範樣本'), 'data-sector-go="public"');
+      html += dwRow('💬', L5('이용 안내 · AI 상담', 'How to use it · AI support', 'Hướng dẫn · tư vấn AI', 'ご利用案内・AI相談', '使用說明 · AI 諮詢'), L5('사용법 · 요금 · AI 비서 연결', 'How it works · pricing · assistant link', 'Cách dùng · giá · kết nối trợ lý AI', '使い方・料金・AI秘書接続', '使用方式 · 費用 · AI 助理連接'), 'data-help="use"');
+      html += dwRow('📊', L5('지도 안내 · 매장 통계', 'About the map · store data', 'Về bản đồ · dữ liệu quán', '地図の説明・店舗統計', '地圖說明 · 店家統計'), L5('지도에 담긴 매장 수와 기준', 'Store counts and the basis', 'Số quán và tiêu chí trên bản đồ', '地図に載る店舗数と基準', '地圖收錄的店家數與基準'), 'data-dfmore');
+      html += dwRow('📲', L5('홈 화면에 추가 · 앱 안내', 'Add to home screen · app guide', 'Thêm vào màn hình chính · hướng dẫn ứng dụng', 'ホーム画面に追加・アプリ案内', '加到主畫面 · App 說明'), L5('앱처럼 열기 · 오프라인에서도 열림', 'Opens like an app · works offline too', 'Mở như ứng dụng · dùng cả khi offline', 'アプリのように開く・オフラインでも開く', '像 App 一樣開啟 · 離線也能開'), 'data-appinstall');
+
       /* 실증 매장이 있을 때만 제목을 그린다 — 연동 매장이 없으면 빈 섹션을 만들지 않는다. */
       if (stores.length) {
         html += '<p class="dw-kicker">' + L5('실증 1호 매장', 'Pilot stores', 'Quán thí điểm', '実証1号店', '實證店家') + '</p>';
@@ -8034,13 +8050,21 @@
           html += dwRow(b.type === 'spa' ? '🧖' : '🏪', esc(T(b.name)), esc(T(b.area)), 'data-pstore="' + k + '"');
         });
       }
-      html += '<p class="dw-kicker">' + L5('매장 등록 · AI', 'Registration and AI', 'Đăng ký · AI', '店舗登録・AI', '店家登録 · AI') + '</p>';
-      html += dwRow('📷', L5('QR·링크로 10초 매장 등록', 'Register a store in 10 s by QR or link', 'Đăng ký quán 10 giây bằng QR hoặc liên kết', 'QR・リンクで10秒店舗登録', 'QR、連結 10 秒登録店家'), L5('사진 한 장 또는 지도 링크로', 'One photo or a map link', 'Một ảnh hoặc liên kết bản đồ', '写真1枚か地図リンクで', '一張照片或地圖連結'), 'data-qrreg');
-      html += dwRow('🌏', L5('기업 · 해외 바이어 (B2B)', 'Companies · overseas buyers (B2B)', 'Doanh nghiệp · người mua nước ngoài (B2B)', '企業・海外バイヤー（B2B）', '企業 · 海外買家（B2B）'), 'b2b.aidodo.kr', 'data-b2b');
-      html += dwRow('🔑', L5('사장님 로그인 · 무료 등록 안내', 'Owner sign-in · free registration guide', 'Đăng nhập chủ quán · hướng dẫn đăng ký miễn phí', 'オーナーログイン・無料登録案内', '老闆登入 · 免費登録說明'), L5('등록비 0원 · 1분 연동', 'No setup fee · one-minute link', 'Miễn phí · liên kết 1 phút', '登録料0円・1分連携', '登録費 0 元 · 1 分鐘串接'), 'id="drawerLogin"');
-      /* AI 비서(피클) 연결 — 서랍에서 바로 여는 연동 시트 (2026-12-15) */
-      html += '<p class="dw-kicker">' + L5('내 AI 비서', 'My AI assistant', 'Trợ lý AI của tôi', '自分のAI秘書', '我的 AI 助理') + '</p>';
+
+      /* ── 사장님 · 매장 등록 (등록 입구는 하나) ─────────── */
+      html += '<p class="dw-kicker is-main">' + L5('사장님 · 매장 등록', 'Owners · list your store', 'Chủ quán · đăng ký quán', 'オーナー・店舗登録', '老闆 · 店家登錄') + '</p>';
+      html += dwRow('📝', L5('매장 정보 입력 · QR 등록', 'Enter store details · QR registration', 'Nhập thông tin quán · đăng ký QR', '店舗情報の入力・QR登録', '輸入店家資訊 · QR 登錄'), L5('QR·지도 링크로 상호·주소를 채워 입력', 'Fill the name and address from a QR or map link', 'Điền tên, địa chỉ từ QR hoặc liên kết bản đồ', 'QR・地図リンクから店名・住所を入力', '用 QR、地圖連結填入店名與地址'), 'data-qrreg');
+      html += dwRow('🔑', L5('사장님 로그인 · 사용 설명서', 'Owner sign-in · owner guide', 'Đăng nhập chủ quán · hướng dẫn', 'オーナーログイン・使用説明書', '老闆登入 · 使用說明'), L5('통합 로그인 · 첫 2주 무료 체험 · 사용 설명', 'One sign-in · first 2 weeks free · how it works', 'Một lần đăng nhập · 2 tuần đầu miễn phí · cách dùng', '統合ログイン・最初の2週間無料・使い方', '整合登入 · 前 2 週免費 · 使用說明'), 'id="drawerLogin"');
+      html += '<div class="dw-price" role="note">' +
+        '<p class="dw-price-h">' + L5('요금', 'Pricing', 'Giá', '料金', '費用') + '</p>' +
+        '<p class="dw-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 2주 무료 체험(파일럿) · 기본 등록(등록비 0원)', 'First 2 weeks free trial (pilot) · basic listing (₩0 setup fee)', '2 tuần đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の2週間無料体験（パイロット）・基本登録（登録料0ウォン）', '前 2 週免費體驗（試辦）· 基本登錄（登錄費 0 韓元）') + '</p>' +
+        '<p class="dw-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('입점·기본 AI 응대 월 29,000원부터 (VAT 별도)', 'Listing and basic AI response from ₩29,000/month (VAT excluded)', 'Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT)', '掲載・基本AI応答 月29,000ウォンから（VAT別）', '上架與基本 AI 應對月 29,000 韓元起（VAT 另計）') + '</p>' +
+      '</div>';
+
+      /* ── 내 AI 비서 ───────────────────────────────────── */
+      html += '<p class="dw-kicker is-main">' + L5('내 AI 비서', 'My AI assistant', 'Trợ lý AI của tôi', '自分のAI秘書', '我的 AI 助理') + '</p>';
       html += pickleDrawerRow();
+
       if (plView === 'store') {
         html += '<p class="dw-kicker">' + L5('이 매장 페이지', 'This store page', 'Trang quán này', 'この店舗ページ', '此店家頁面') + '</p>';
         PL_TAB_KEYS.forEach(function (k) {
@@ -8053,15 +8077,12 @@
       nav.innerHTML = html;
       const dl = document.querySelector('#drawerLogin');
       if (dl) dl.addEventListener('click', function () { closePlaceDrawer(); openLogin(); });
+      const more = document.querySelector('#placeDrawerNav [data-dfmore]');
+      if (more) more.addEventListener('click', function () { openDfMore(); });
     }
     if (foot) {
-      foot.innerHTML = '' +
-        '<p class="dw-kicker">' + L5('바로가기', 'Shortcuts', 'Lối tắt', 'ショートカット', '快速連結') + '</p>' +
-        '<button type="button" class="dw-link" data-qrreg><span>' + L5('QR·링크로 매장 등록', 'Register a store by QR or link', 'Đăng ký quán bằng QR hoặc liên kết', 'QR・リンクで店舗登録', '以 QR、連結登録店家') + '</span><span aria-hidden="true">→</span></button>' +
-        '<button type="button" class="dw-link" data-dfmore><span>' + L5('지도 안내 · 매장 통계', 'About the map · store data', 'Về bản đồ · dữ liệu quán', '地図の説明・店舗統計', '地圖說明 · 店家統計') + '</span><span aria-hidden="true">→</span></button>' +
-        '<p class="dw-copy">© 2026 KRSYS Inc.</p>';
-      const more = document.querySelector('[data-dfmore]');
-      if (more) more.addEventListener('click', function () { openDfMore(); });
+      /* 푸터에는 개발자 링크(llms.txt·API)와 연락처를 두지 않는다 — 페이지 푸터로 내렸다. */
+      foot.innerHTML = '<p class="dw-copy">© 2026 KRSYS Inc.</p>';
     }
   }
 
@@ -9330,7 +9351,7 @@
         if (choice && choice.outcome === 'accepted') {
           toast(L5('설치를 시작했습니다. 홈 화면의 KAMF 아이콘으로 열립니다.', 'Installation started — open it from the KAMF icon.', 'Đang cài đặt — mở bằng biểu tượng KAMF.', 'インストールを開始しました。KAMFアイコンから開けます。', '已開始安裝，請用 KAMF 圖示開啟。'));
         } else {
-          toast(L5('설치를 취소하셨습니다. 메뉴의 「앱 설치」에서 다시 할 수 있습니다.', 'Install cancelled — you can start it again from the menu.', 'Đã huỷ cài đặt — có thể làm lại trong menu.', 'インストールを中止しました。メニューの「アプリを入れる」から再実行できます。', '已取消安裝，可從選單再次安裝。'));
+          toast(L5('설치를 취소하셨습니다. 메뉴의 「홈 화면에 추가 · 앱 안내」에서 다시 할 수 있습니다.', 'Install cancelled — you can start it again from “Add to home screen” in the menu.', 'Đã huỷ cài đặt — có thể làm lại từ “Thêm vào màn hình chính” trong menu.', 'インストールを中止しました。メニューの「ホーム画面に追加・アプリ案内」から再実行できます。', '已取消安裝，可從選單的「加到主畫面」再次安裝。'));
         }
         return;
       } catch (e) {
@@ -9344,6 +9365,8 @@
   function renderAppInstall(os) {
     const body = document.getElementById('appInstallBody');
     const lead = document.getElementById('appInstallLead');
+    const ttl = document.getElementById('appInstallTitle');
+    if (ttl) ttl.textContent = L5('홈 화면에 추가 · 앱 안내', 'Add to home screen · app guide', 'Thêm vào màn hình chính · hướng dẫn ứng dụng', 'ホーム画面に追加・アプリ案内', '加到主畫面 · App 說明');
     if (!body) return;
     if (lead) lead.textContent = L5('kamf.aidodo.kr을 홈 화면에 추가하면 주소창 없이 앱처럼 열립니다. 설치 비용도 회원가입도 없고, 지금 보던 화면 그대로입니다.', 'Add kamf.aidodo.kr to your home screen and it opens like an app without the address bar. No fee, no sign-up, the same screen you are on.', 'Thêm kamf.aidodo.kr vào màn hình chính để mở như ứng dụng, không có thanh địa chỉ. Miễn phí, không cần đăng ký, vẫn là màn hình này.', 'kamf.aidodo.kr をホーム画面に追加すると、アドレスバーなしでアプリのように開きます。費用も登録も不要で、今の画面のままです。', '把 kamf.aidodo.kr 加到主畫面，就能像 App 一樣開啟而不顯示網址列。免費、免註冊，畫面完全相同。');
     if (os === 'installed') {
@@ -9380,7 +9403,7 @@
         '<a class="pl-btn p" href="https://kamf.aidodo.kr/?lang=' + (['ko', 'en', 'vi', 'ja', 'zh'].indexOf(lang) >= 0 ? lang : 'ko') + '" target="_blank" rel="noopener">' + L5('설치할 주소 열기', 'Open the address to install', 'Mở địa chỉ để cài', 'インストールするアドレスを開く', '開啟安裝網址') + ' ↗</a>' +
         '<a class="pl-btn" href="mailto:godori@aidodo.kr?subject=KAMF%20app%20install">' + L5('설치가 안 되면 문의', 'Ask if it will not install', 'Hỏi nếu không cài được', '入らないときは相談', '安裝不成功請洽詢') + ' ↗</a>' +
       '</div>' +
-      '<p class="inst-note">' + L5('설치해도 알림 권한은 요청하지 않고, 앱 안에서 결제나 회원가입을 하지 않습니다. 지도·매장 정보는 지금과 같은 kamf.aidodo.kr을 그대로 읽습니다.', 'Installing asks for no notification permission and the app takes no payment or sign-up. The map and store data are the same kamf.aidodo.kr you see now.', 'Cài đặt không xin quyền thông báo và không thanh toán hay đăng ký. Bản đồ và dữ liệu quán vẫn là kamf.aidodo.kr.', 'インストールしても通知権限は求めず、アプリ内で決済や登録はしません。地図・店舗情報は今と同じ kamf.aidodo.kr を読みます。', '安裝不會要求通知權限，App 內也沒有付款或註冊。地圖與店家資料仍是同一個 kamf.aidodo.kr。') + '</p>';
+      '<p class="inst-note">' + L5('홈 화면에 추가해도 알림 권한은 요청하지 않고, 앱 안에서 결제나 회원가입을 하지 않습니다. 지도·매장 정보는 지금과 같은 kamf.aidodo.kr을 그대로 읽습니다.', 'Installing asks for no notification permission and the app takes no payment or sign-up. The map and store data are the same kamf.aidodo.kr you see now.', 'Cài đặt không xin quyền thông báo và không thanh toán hay đăng ký. Bản đồ và dữ liệu quán vẫn là kamf.aidodo.kr.', 'インストールしても通知権限は求めず、アプリ内で決済や登録はしません。地図・店舗情報は今と同じ kamf.aidodo.kr を読みます。', '安裝不會要求通知權限，App 內也沒有付款或註冊。地圖與店家資料仍是同一個 kamf.aidodo.kr。') + '</p>';
   }
 
   if ('serviceWorker' in navigator) {
