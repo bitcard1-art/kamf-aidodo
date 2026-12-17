@@ -17,6 +17,8 @@
 .pl-login svg{width:15px;height:15px;color:var(--muted);flex:none;}
 .pl-login:hover{border-color:var(--mint-2);background:var(--mint);}
 .pl-login-s{display:none;}
+/* 통합 로그인(SSO) 상태에서는 「사장님 로그인」 버튼을 숨긴다 — 프로필 옆에 「로그인」이 겹쳐 보이지 않게 (2026-12-17) */
+body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
 .pl-menu{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none;}
 .pl-menu svg{width:18px;height:18px;}
 .pl-menu:hover{background:var(--mint);border-color:var(--mint-2);}
@@ -1877,6 +1879,8 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
 .kp-big:active{transform:translateY(1px);}
 .kp-big[data-state="login"]{background:linear-gradient(180deg,#F3C768,#E2AC42);color:#2B2103;}
 .kp-big[data-state="login"]:hover{background:linear-gradient(180deg,#F6D07C,#E2AC42);}
+.kp-big.is-copied{background:linear-gradient(180deg,#1C9C86,#0F766E);}
+.kp-big.is-copyfail{background:linear-gradient(180deg,#E07A5F,#B4451F);}
 .kp-big[disabled]{opacity:.62;box-shadow:none;cursor:progress;}
 .kp-big-ic{font-size:19px;line-height:1;}
 .kp-big span:last-child{min-width:0;overflow-wrap:anywhere;}

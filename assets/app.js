@@ -7231,7 +7231,7 @@
      로그인하고 돌아오면 자동 발급이 돌아 큰 버튼이 바로 「복사」로 바뀐다 (2026-12-17 쇼케이스와 같은 문법). */
   async function pickleOneClick() {
     if (!pickleIsMember()) { location.href = PICKLE_LOGIN_URL; return; }
-    const copy = function () { pickleCopy(aidodoConnectLine(pickleGrant && pickleGrant.token), null); };
+    const copy = function () { pickleCopy(aidodoConnectLine(pickleGrant && pickleGrant.token), document.querySelector('#kpOneClick')); };
     if (pickleGrant && pickleGrant.token) { copy(); return; }
     if (pickleBusy) return;
     const ok = await pickleIssue(true);
@@ -7316,36 +7316,103 @@
       : L5('연동 테스트가 끝나지 않았습니다. 아래 결과를 확인해 주세요.', 'The link test did not finish. See the result below.', 'Kiểm tra kết nối chưa xong. Xem kết quả bên dưới.', '連携テストが完了しませんでした。下の結果をご確認ください。', '連結測試未完成，請查看下方結果。'));
   }
 
-  function pickleCopy(text, btn) {
-    const done = function () {
-      toast(T(S.toastCopied));
-      if (btn) {
-        const old = btn.getAttribute('data-kp-tx') || btn.textContent;
-        btn.setAttribute('data-kp-tx', old);
-        btn.textContent = L5('복사됨 ✓', 'Copied ✓', 'Đã sao chép ✓', 'コピー済 ✓', '已複製 ✓');
-        setTimeout(function () { btn.textContent = old; }, 1800);
-      }
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function () { pickleCopyFallback(text, done); });
-    } else {
-      pickleCopyFallback(text, done);
-    }
-  }
-  function pickleCopyFallback(text, done) {
+  /* 화면에 붙인 임시 textarea 로 복사 — Android WebView·모바일에서 navigator.clipboard 가
+     막히거나 닫힌 접이식 안 요소를 select 해 execCommand 가 실패하던 문제를 피한다 (2026-12-17). */
+  function pickleLegacyCopy(text) {
+    let ta = null;
     try {
-      const ta = document.createElement('textarea');
+      ta = document.createElement('textarea');
       ta.value = text;
       ta.setAttribute('readonly', '');
       ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '2em';
+      ta.style.height = '2em';
+      ta.style.padding = '0';
+      ta.style.border = '0';
+      ta.style.opacity = '0';
+      ta.style.fontSize = '16px';
       document.body.appendChild(ta);
+      ta.focus();
       ta.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      if (ok && done) done();
-      else toast(L5('복사할 수 없습니다. 토큰을 길게 눌러 직접 선택해 주세요.', 'Copy is blocked. Long-press the token to select it.', 'Không sao chép được. Nhấn giữ token để chọn.', 'コピーできません。トークンを長押しして選択してください。', '無法複製，請長按權杖自行選取。'));
-    } catch (e) { /* 무시 */ }
+      try { ta.setSelectionRange(0, text.length); } catch (e) {}
+      const ok = !!(document.execCommand && document.execCommand('copy'));
+      if (ta.parentNode) ta.parentNode.removeChild(ta);
+      return ok;
+    } catch (e) {
+      try { if (ta && ta.parentNode) ta.parentNode.removeChild(ta); } catch (e2) {}
+      return false;
+    }
+  }
+
+  /* 자동 복사가 끝내 막히면 「고급」을 열어 연결 한 줄을 보여 주고 선택해 둔다 — 길게 눌러 복사하면 된다. */
+  function pickleRevealLine() {
+    try {
+      const adv = document.querySelector('#kpAdv');
+      if (adv && !adv.open) adv.open = true;
+      const el = document.querySelector('#kpTokenVal');
+      if (!el) return false;
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        if (sel) { sel.removeAllRanges(); sel.addRange(range); }
+      } catch (e) {}
+      try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function pickleCopy(text, btn) {
+    let settled = false, fbTried = false, timer = 0;
+    const done = function (ok) {
+      if (settled) return;
+      settled = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      if (ok) toast(L5('복사됐어요! 피클 채팅창에 그대로 붙여넣어 주세요', 'Copied! Paste it into your Pickle chat as it is.', 'Đã sao chép! Hãy dán nguyên vào khung chat Pickle.', 'コピーしました！Pickleのチャットにそのまま貼ってください。', '已複製！請原樣貼到 Pickle 對話。'));
+      else {
+        const revealed = pickleRevealLine();
+        toast(revealed
+          ? L5('아래 상자에서 길게 눌러 복사해 주세요', 'Long-press the text in the box below to copy it.', 'Hãy nhấn giữ văn bản trong ô bên dưới để sao chép.', '下の枠内の文を長押ししてコピーしてください。', '請長按下方框中的文字進行複製。')
+          : L5('복사할 수 없습니다. 길게 눌러 직접 선택해 주세요.', 'Copy is blocked. Long-press and select it yourself.', 'Không sao chép được. Hãy nhấn giữ để tự chọn.', 'コピーできません。長押しして選択してください。', '無法複製，請長按自行選取。'));
+      }
+      if (btn) {
+        /* innerHTML 을 저장해 두었다가 되돌린다 — textContent 로 바꾸면 큰 버튼 안의 🥒 아이콘 span 이 날아간다. */
+        if (btn.__kpOrigHtml == null) btn.__kpOrigHtml = btn.innerHTML;
+        btn.innerHTML = ok
+          ? L5('✓ 복사됨!', '✓ Copied!', '✓ Đã sao chép!', '✓ コピーしました！', '✓ 已複製！')
+          : L5('복사 실패 — 직접 복사', 'Copy failed — copy it yourself', 'Sao chép thất bại — hãy tự sao chép', 'コピー失敗 — 手動でコピー', '複製失敗 — 請手動複製');
+        btn.classList.toggle('is-copied', !!ok);
+        btn.classList.toggle('is-copyfail', !ok);
+        if (btn.__kpCopyTimer) clearTimeout(btn.__kpCopyTimer);
+        btn.__kpCopyTimer = setTimeout(function () {
+          btn.__kpCopyTimer = 0;
+          btn.classList.remove('is-copied');
+          btn.classList.remove('is-copyfail');
+          if (btn.__kpOrigHtml != null) btn.innerHTML = btn.__kpOrigHtml;
+        }, 2000);
+      }
+    };
+    const fallback = function () {
+      if (settled || fbTried) return;
+      fbTried = true;
+      if (timer) { clearTimeout(timer); timer = 0; }
+      done(pickleLegacyCopy(text));
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        const p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') {
+          timer = setTimeout(fallback, 1200);
+          p.then(function () { done(true); }, fallback);
+          return;
+        }
+      }
+    } catch (e) {}
+    fallback();
   }
 
   /* 피클 연결 화면 — 쇼케이스와 같은 초간단 문법으로 통일 (2026-12-17).
@@ -7499,9 +7566,9 @@
       }
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { pickleCopyFallback(text, function () { done(true); }); });
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(pickleLegacyCopy(text)); });
     } else {
-      pickleCopyFallback(text, function () { done(true); });
+      done(pickleLegacyCopy(text));
     }
   }
 
@@ -8271,6 +8338,13 @@
     if (!host) return;
     host.style.display = member ? '' : 'none';
     host.setAttribute('data-kamf-login', member ? 'member' : 'guest');
+    /* 통합 로그인(SSO) 상태에서는 상단 「사장님 로그인」 버튼을 숨긴다 — 프로필 옆에 「로그인」이
+       나란히 보이면 로그아웃된 것처럼 보이고, 390px 헤더가 빡빡해진다(2026-12-17 제보).
+       사장님 화면 입구는 ☰ 메뉴 안의 「사장님 로그인 · 사용 설명서」와 프로필 메뉴에 남아 있다. */
+    const loginBtn = document.getElementById('ownerLoginBtn');
+    if (loginBtn) loginBtn.hidden = !!member;
+    document.body.classList.toggle('pl-sso-member', !!member);
+    try { if (typeof fitPlaceHeader === 'function') fitPlaceHeader(); } catch (e) {}
   }
   tidyAccountWidget(false);
 
