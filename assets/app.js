@@ -7175,6 +7175,19 @@
     }, 350);
   }
 
+  /* 시간이 지나면 스스로 끊는 fetch — 응답이 없는데 pickleBusy 가 남아 버튼이 죽는 일을 막는다 (2026-12-17). */
+  function pickleFetch(url, opts, ms) {
+    var o = Object.assign({}, opts || {});
+    var timer = 0, ctl = null;
+    if (typeof AbortController !== 'undefined') {
+      ctl = new AbortController();
+      o.signal = ctl.signal;
+      timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms || 15000);
+    }
+    var off = function () { if (timer) { clearTimeout(timer); timer = 0; } };
+    return fetch(url, o).then(function (r) { off(); return r; }, function (e) { off(); throw e; });
+  }
+
   /* 발급 — SSO 쿠키가 그대로 실려야 하므로 credentials:'include'.
      silent=true 면 성공 토스트를 띄우지 않는다(자동 발급·원클릭 복사는 한 번만 알린다). */
   async function pickleIssue(silent) {
@@ -7184,7 +7197,7 @@
     pickleErr = '';
     renderPickle();
     try {
-      const r = await fetch(PICKLE_API + '/v1/delegation/tokens', {
+      const r = await pickleFetch(PICKLE_API + '/v1/delegation/tokens', {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json', accept: 'application/json' },
@@ -7214,9 +7227,12 @@
       } else if (r.status === 401 || r.status === 403) {
         pickleSessState = 'guest';
         pickleSess = null;
-        pickleErr = L5('로그인이 풀렸습니다. 통합 로그인 후 다시 발급해 주세요.', 'Your session ended. Sign in again, then issue the token.', 'Phiên đăng nhập đã hết. Đăng nhập lại rồi cấp token.', 'ログインが切れました。もう一度ログインしてから発行してください。', '登入已失效，請重新登入後再簽發。');
+        pickleErr = L5('로그인이 풀렸습니다 (HTTP ' + r.status + '). 통합 로그인 후 다시 발급해 주세요.', 'Your session ended. Sign in again, then issue the token.', 'Phiên đăng nhập đã hết. Đăng nhập lại rồi cấp token.', 'ログインが切れました。もう一度ログインしてから発行してください。', '登入已失效，請重新登入後再簽發。');
       } else {
-        pickleErr = (d && (d.message || d.error)) || L5('발급에 실패했습니다. 잠시 뒤 다시 시도해 주세요.', 'Issue failed. Please try again shortly.', 'Cấp token thất bại. Vui lòng thử lại sau.', '発行に失敗しました。しばらくしてから再度お試しください。', '簽發失敗，請稍後再試。');
+        /* HTTP 상태를 함께 남긴다 — '버튼을 한 번 더'만 보여 주지 않는다 (2026-12-17). */
+        const tail = String((d && (d.message || d.error)) || '').slice(0, 80);
+        pickleErr = L5('발급에 실패했습니다 (HTTP ' + r.status + ')', 'Issue failed (HTTP ' + r.status + ')', 'Cấp token thất bại (HTTP ' + r.status + ')', '発行に失敗しました (HTTP ' + r.status + ')', '簽發失敗 (HTTP ' + r.status + ')')
+          + (tail ? ' — ' + tail : '');
       }
     } catch (e) {
       pickleErr = L5('서버에 닿지 않았습니다. 연결을 확인하고 다시 시도해 주세요.', 'Could not reach the server. Check the connection and retry.', 'Không tới được máy chủ. Kiểm tra kết nối và thử lại.', 'サーバーに届きませんでした。接続を確認して再試行してください。', '無法連到伺服器，請確認連線後再試。');
@@ -7244,7 +7260,7 @@
     pickleBusy = true;
     renderPickle();
     try {
-      await fetch(PICKLE_API + '/v1/delegation/tokens/' + encodeURIComponent(pickleGrant.jti || '') + '/revoke', {
+      await pickleFetch(PICKLE_API + '/v1/delegation/tokens/' + encodeURIComponent(pickleGrant.jti || '') + '/revoke', {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
