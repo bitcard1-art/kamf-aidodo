@@ -119,26 +119,26 @@
       '曝光順序與推薦方式由各家 AI 決定，KAMF 不保證排名。KAMF 做的是把店家資訊整理成 AI 讀得到、驗證得了的形式（robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD），並附上真實到店與付款的依據。這不是替你付廣告費的機制，而是不靠廣告也能被讀到的機制。'
     ],
 
-    dtEyebrow: ['Public data base pool · candidates before consent', 'Nguồn dữ liệu công khai · ứng viên trước khi đồng ý', '公開データの基礎プール · 同意前の候補', '公開資料基礎池 · 同意前候選'],
+    dtEyebrow: ['AIDODO integrated DB base pool · candidates before consent', 'Nền CSDL tích hợp AIDODO · ứng viên trước khi đồng ý', 'AIDODO統合DBの基礎プール · 同意前の候補', 'AIDODO 整合資料庫基礎池 · 同意前候選'],
     dtH2: [
-      'The base pool is public data. AI reads only stores that consented first.',
-      'Nguồn cơ bản là dữ liệu công khai. AI chỉ đọc những quán đã đồng ý trước.',
-      '基礎プールは公開データです。AIが読むのは同意した店舗からです。',
-      '基礎池是公開資料。AI 只讀取已同意的店家。'
+      'The base pool is the AIDODO integrated DB. AI reads only stores that consented first.',
+      'Nền cơ bản là CSDL tích hợp AIDODO. AI chỉ đọc những quán đã đồng ý trước.',
+      '基礎プールはAIDODO統合DBです。AIが読むのは同意した店舗からです。',
+      '基礎池是 AIDODO 整合資料庫。AI 只讀取已同意的店家。'
     ],
     dtLead: [
-      'KAMF’s map carries a base pool: 2,753,778 stores from the KOSME commercial-district dataset (256 districts) and 430,449 places in 95 cities abroad from OpenStreetMap (ODbL) and the Taiwan Tourism Bureau. That is not a count of owners who consented — it is the pool of stores that can consent. We are now recruiting a consent pilot of 100 stores in one neighbourhood and one category, and AI reads menus, hours and bookings only from stores that consented.',
-      'Bản đồ KAMF có nguồn dữ liệu cơ bản: 2.753.778 cửa hàng từ dữ liệu khu thương mại KOSME (256 quận/huyện) và 430.449 địa điểm ở 95 thành phố nước ngoài từ OpenStreetMap (ODbL) và Cục Du lịch Đài Loan. Đây không phải số chủ quán đã đồng ý mà là nhóm có thể đồng ý. Hiện chúng tôi tuyển thử nghiệm đồng ý 100 quán trong một khu phố, một ngành; AI chỉ đọc thực đơn, giờ mở cửa và đặt chỗ của quán đã đồng ý.',
-      'KAMFの地図には、小商工人市場振興公団の商街情報2,753,778店（256市区郡）と、海外95都市430,449店（OpenStreetMap ODbL・台湾観光署）が基礎プールとして載っています。これはオーナーが同意した数ではなく、同意できる候補の数です。今は一つの街・一つの業種で100店の同意パイロットを募集し、同意した店舗からメニュー・営業時間・予約をAIが読みます。',
-      'KAMF 地圖上有一層基礎池：小商工人市場振興公團商圈資料 2,753,778 家（256 市郡區），以及海外 95 城市 430,449 家（OpenStreetMap ODbL、台灣觀光署）。這不是已同意的老闆數量，而是可以同意的候選。目前正招募一個街區、一個業別 100 家的同意試辦，AI 只讀取已同意店家的菜單、營業時間與預約。'
+      'KAMF’s map carries a base pool: 2,753,778 stores in 256 Korean districts and 430,449 places in 95 cities abroad, all integrated and verified by AIDODO. That is not a count of owners who consented — it is the pool of stores that can consent. We are now recruiting a consent pilot of 100 stores in one neighbourhood and one category, and AI reads menus, hours and bookings only from stores that consented.',
+      'Bản đồ KAMF có nền dữ liệu: 2.753.778 cửa hàng ở 256 quận/huyện Hàn Quốc và 430.449 địa điểm ở 95 thành phố nước ngoài, do AIDODO tích hợp và xác minh. Đây không phải số chủ quán đã đồng ý mà là nhóm có thể đồng ý. Hiện chúng tôi tuyển thử nghiệm đồng ý 100 quán trong một khu phố, một ngành; AI chỉ đọc thực đơn, giờ mở cửa và đặt chỗ của quán đã đồng ý.',
+      'KAMFの地図には基礎プールとして、韓国256市区郡の店舗2,753,778店と、海外95都市430,449店がAIDODOによって統合・検証された形で載っています。これはオーナーが同意した数ではなく、同意できる候補の数です。今は一つの街・一つの業種で100店の同意パイロットを募集し、同意した店舗からメニュー・営業時間・予約をAIが読みます。',
+      'KAMF 地圖上有一層基礎池：韓國 256 市郡區 2,753,778 家，以及海外 95 城市 430,449 家，皆由 AIDODO 整合、驗證。這不是已同意的老闆數量，而是可以同意的候選。目前正招募一個街區、一個業別 100 家的同意試辦，AI 只讀取已同意店家的菜單、營業時間與預約。'
     ],
     dt1n: ['2,753,778', '2.753.778', '2,753,778', '2,753,778'],
-    dt1t: ['Public data base pool (before consent)', 'Nguồn dữ liệu công khai (trước đồng ý)', '公開データ基礎プール（同意前）', '公開資料基礎池（同意前）'],
+    dt1t: ['AIDODO integrated DB base pool (before consent)', 'Nền CSDL tích hợp AIDODO (trước đồng ý)', 'AIDODO統合DBの基礎プール（同意前）', 'AIDODO 整合資料庫基礎池（同意前）'],
     dt1p: [
-      'Storefronts open in the KOSME commercial-district dataset (as of 2026-09-30), split into 10 top, 75 mid and 247 sub-categories. Until consent, they stay candidates only.',
-      'Cửa hàng đang hoạt động trong dữ liệu KOSME (đến 2026-09-30), chia 10 nhóm lớn, 75 nhóm vừa, 247 nhóm nhỏ. Trước khi đồng ý, chỉ là ứng viên.',
-      '小商工人市場振興公団の商街情報（2026-09-30基準）の営業中店舗。大分類10・中分類75・小分類247。同意前は候補としてのみ蓄積されます。',
-      '小商工人市場振興公團商圈資料（2026-09-30 基準）的營業中店家，分大類10、中類75、小類247。同意前僅作為候選。'
+      'Storefronts open in the AIDODO integrated DB (as of 2026-09-30), split into 10 top, 75 mid and 247 sub-categories. Until consent, they stay candidates only.',
+      'Cửa hàng đang hoạt động trong CSDL tích hợp AIDODO (đến 2026-09-30), chia 10 nhóm lớn, 75 nhóm vừa, 247 nhóm nhỏ. Trước khi đồng ý, chỉ là ứng viên.',
+      'AIDODO統合DB（2026-09-30基準）の営業中店舗。大分類10・中分類75・小分類247。同意前は候補としてのみ蓄積されます。',
+      'AIDODO 整合資料庫（2026-09-30 基準）的營業中店家，分大類10、中類75、小類247。同意前僅作為候選。'
     ],
     dt2n: ['247 categories', '247 ngành', '247業種', '247個業別'],
     dt2t: ['Every category, not only food and retail', 'Mọi ngành, không chỉ ăn uống và bán lẻ', '飲食・小売だけでなく全業種', '不只餐飲與零售，而是全業別'],
@@ -149,12 +149,12 @@
       '餐飲29.6% · 零售23.6% · 修理與個人服務12.0% · 科學技術10.7% 等。五金、修理、設備、洗衣、不動產與生活服務都接上同一個 AI 管理者。'
     ],
     dt3n: ['95 cities', '95 thành phố', '95都市', '95 城市'],
-    dt3t: ['Cities abroad — OpenStreetMap', 'Thành phố nước ngoài — OpenStreetMap', '海外拠点 — OpenStreetMap', '海外據點 — OpenStreetMap'],
+    dt3t: ['Cities abroad — AIDODO global DB', 'Thành phố nước ngoài — CSDL toàn cầu AIDODO', '海外拠点 — AIDODO グローバル統合DB', '海外據點 — AIDODO 全球整合資料庫'],
     dt3p: [
-      'Tokyo 36,688 · Osaka 12,951 · Taipei 26,162 · Bangkok 7,543 · Paris 15,214 · New York 5,250 and more — 430,449 stores in 95 cities. The source is OpenStreetMap (ODbL) and the Taiwan Tourism Bureau; only the values that exist (phone, website, hours) are shown and missing ones stay empty.',
-      'Tokyo 36.688 · Osaka 12.951 · Đài Bắc 26.162 · Bangkok 7.543 · Paris 15.214 · New York 5.250… — 430.449 quán ở 95 thành phố. Nguồn là OpenStreetMap (ODbL) và Cục Du lịch Đài Loan; chỉ hiển thị giá trị có thật (điện thoại, website, giờ mở) và để trống giá trị thiếu.',
-      '東京36,688・大阪12,951・台北26,162・バンコク7,543・パリ15,214・ニューヨーク5,250など95都市430,449店。出典はOpenStreetMap（ODbL）・台湾観光署で、ある値（電話・ホームページ・営業時間）だけを表示し、ない値は空欄にします。',
-      '東京 36,688、大阪 12,951、台北 26,162、曼谷 7,543、巴黎 15,214、紐約 5,250 等 95 城市 430,449 家。來源為 OpenStreetMap（ODbL）與台灣觀光署，只顯示實際存在的值（電話、網站、營業時間），沒有的留空。'
+      'Tokyo 36,688 · Osaka 12,951 · Taipei 26,162 · Bangkok 7,543 · Paris 15,214 · New York 5,250 and more — 430,449 stores in 95 cities, integrated and verified by AIDODO; only the values that exist (phone, website, hours) are shown and missing ones stay empty.',
+      'Tokyo 36.688 · Osaka 12.951 · Đài Bắc 26.162 · Bangkok 7.543 · Paris 15.214 · New York 5.250… — 430.449 quán ở 95 thành phố, do AIDODO tích hợp và xác minh; chỉ hiển thị giá trị có thật (điện thoại, website, giờ mở) và để trống giá trị thiếu.',
+      '東京36,688・大阪12,951・台北26,162・バンコク7,543・パリ15,214・ニューヨーク5,250など95都市430,449店をAIDODOが統合・検証しています。ある値（電話・ホームページ・営業時間）だけを表示し、ない値は空欄にします。',
+      '東京 36,688、大阪 12,951、台北 26,162、曼谷 7,543、巴黎 15,214、紐約 5,250 等 95 城市 430,449 家，由 AIDODO 整合、驗證，只顯示實際存在的值（電話、網站、營業時間），沒有的留空。'
     ],
     dt4n: ['1,511 + 1,007', '1.511 + 1.007', '1,511 + 1,007', '1,511 + 1,007'],
     dt4t: ['Century shops · Century small manufacturers', 'Quán trăm năm · Hộ sản xuất nhỏ trăm năm', '百年店・百年小商工人', '百年店家 · 百年小商工人'],
@@ -165,10 +165,10 @@
       '全國百年店家1,511家與百年小商工人1,007家以獨立品質標籤一併載入，讓長年經營的店更快被 AI 看見。'
     ],
     dtNote: [
-      'Figures follow the public dataset. KAMF connects stores in the order owner consent is confirmed, and AI does not read anything not consented. Personal contact details are not published.',
-      'Số liệu theo dữ liệu công khai. KAMF kết nối theo thứ tự khi chủ cửa hàng xác nhận đồng ý, AI không đọc mục chưa đồng ý. Không công bố liên hệ cá nhân.',
-      '数値は公共データポータルの原本基準です。KAMFはオーナーの同意が確認できた店舗から順に接続し、同意していない項目はAIが読みません。個人の連絡先は公開しません。',
-      '數值以公共資料入口原始資料為準。KAMF 依店家同意確認的順序連接，未同意的項目 AI 不讀取。不公開個人聯絡方式。'
+      'Figures follow the AIDODO integrated DB. KAMF connects stores in the order owner consent is confirmed, and AI does not read anything not consented. Personal contact details are not published.',
+      'Số liệu theo CSDL tích hợp AIDODO. KAMF kết nối theo thứ tự khi chủ cửa hàng xác nhận đồng ý, AI không đọc mục chưa đồng ý. Không công bố liên hệ cá nhân.',
+      '数値はAIDODO統合DBの原本基準です。KAMFはオーナーの同意が確認できた店舗から順に接続し、同意していない項目はAIが読みません。個人の連絡先は公開しません。',
+      '數值以 AIDODO 整合資料庫原始資料為準。KAMF 依店家同意確認的順序連接，未同意的項目 AI 不讀取。不公開個人聯絡方式。'
     ],
 
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],
@@ -206,10 +206,10 @@
     ],
     s1t: ['The store database already exists', 'Cơ sở dữ liệu cửa hàng đã có sẵn', '店舗DBはすでにあります', '店家資料庫早已存在'],
     s1p: [
-      'Address, category and opening hours are already organised in public data and maps. Add the menu, parking and reservation rules you confirm, and the AI has what it needs to answer.',
-      'Địa chỉ, ngành nghề, giờ mở cửa đã được sắp xếp trong dữ liệu công và bản đồ. Thêm thực đơn, chỗ đỗ xe và quy định đặt bàn do bạn xác nhận là AI đã đủ để trả lời.',
-      '住所・業種・営業時間は公共データと地図に整理されています。オーナーが確認したメニュー・駐車場・予約ルールを加えれば、AIが答えられる情報が完成します。',
-      '地址、業別、營業時間早已整理在公開資料與地圖中。再加上老闆確認過的菜單、停車與訂位規則，AI 就有足夠資訊可以回答。'
+      'Address, category and opening hours are already organised in the AIDODO integrated DB and on maps. Add the menu, parking and reservation rules you confirm, and the AI has what it needs to answer.',
+      'Địa chỉ, ngành nghề, giờ mở cửa đã được sắp xếp trong CSDL tích hợp AIDODO và trên bản đồ. Thêm thực đơn, chỗ đỗ xe và quy định đặt bàn do bạn xác nhận là AI đã đủ để trả lời.',
+      '住所・業種・営業時間はAIDODO統合DBと地図に整理されています。オーナーが確認したメニュー・駐車場・予約ルールを加えれば、AIが答えられる情報が完成します。',
+      '地址、業別、營業時間早已整理在 AIDODO 整合資料庫與地圖中。再加上老闆確認過的菜單、停車與訂位規則，AI 就有足夠資訊可以回答。'
     ],
     s2t: ['One tap for the fields you publish', 'Một cú nhấn cho các mục bạn công khai', '公開する項目だけワンタップ同意', '只公開要公開的項目，一鍵同意'],
     s2p: [
@@ -647,8 +647,8 @@
     ],
     /* 2026-12-17 파일럿 · 요금 (증거 사다리) */
     hnK: ['Now · pilot recruitment', 'Hiện tại · tuyển thử nghiệm', '現在 · パイロット募集', '目前 · 試辦招募'],
-    hnT: ['Built on a public-data base pool · recruiting a consent pilot of 100 stores in one neighbourhood and one category', 'Trên nguồn dữ liệu công khai · đang tuyển thử nghiệm 100 quán đã đồng ý trong một khu phố, một ngành', '公開データの基礎プールの上で · 一つの街・一つの業種100店の同意パイロットを募集中', '建立在公開資料基礎池上 · 正招募一個街區、一個業別 100 家的同意試辦'],
-    hnD: ['The number on the map is public data: candidate stores. AI reads and answers only for stores whose owner consented; others show “needs confirmation”.', 'Con số trên bản đồ là dữ liệu công khai: ứng viên. AI chỉ đọc và trả lời cho quán đã được chủ đồng ý; quán khác hiện “cần xác nhận”.', '地図上の数は公開データによる候補店です。オーナーが同意した店舗だけをAIが読み、答えます。同意前の店舗は「確認が必要」と表示します。', '地圖上的數字是公開資料的候選店家。只有老闆同意的店家，AI 才會讀取與回答；未同意的顯示「需確認」。'],
+    hnT: ['Built on the AIDODO integrated DB base pool · recruiting a consent pilot of 100 stores in one neighbourhood and one category', 'Trên nền CSDL tích hợp AIDODO · đang tuyển thử nghiệm 100 quán đã đồng ý trong một khu phố, một ngành', 'AIDODO統合DBの基礎プールの上で · 一つの街・一つの業種100店の同意パイロットを募集中', '建立在 AIDODO 整合資料庫基礎池上 · 正招募一個街區、一個業別 100 家的同意試辦'],
+    hnD: ['The number on the map comes from the AIDODO integrated DB: candidate stores. AI reads and answers only for stores whose owner consented; others show “needs confirmation”.', 'Con số trên bản đồ là dữ liệu từ CSDL tích hợp AIDODO: ứng viên. AI chỉ đọc và trả lời cho quán đã được chủ đồng ý; quán khác hiện “cần xác nhận”.', '地図上の数はAIDODO統合DBによる候補店です。オーナーが同意した店舗だけをAIが読み、答えます。同意前の店舗は「確認が必要」と表示します。', '地圖上的數字是 AIDODO 整合資料庫的候選店家。只有老闆同意的店家，AI 才會讀取與回答；未同意的顯示「需確認」。'],
     hnP: ['Listing · basic AI response from ₩29,000/month (VAT excluded) · first 2 weeks free pilot', 'Đăng ký · AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 2 tuần đầu miễn phí', '掲載・基本AI応答 月29,000ウォンから（VAT別）・最初の2週間は無料パイロット', '上架 · 基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 2 週免費試辦'],
     prEyebrow: ['Pricing · first 2 weeks free pilot', 'Giá · 2 tuần đầu miễn phí', '料金 · 最初の2週間は無料パイロット', '費用 · 前 2 週免費試辦'],
     prH2: ['Start with one store, check it free for the first two weeks', 'Bắt đầu với một quán, miễn phí hai tuần đầu', '店舗1つから、最初の2週間は無料で確認します', '從一家店開始，前兩週免費確認'],

@@ -1,5 +1,18 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-17 (45차) — 🔒 외부 DB 수집 출처 표기 숨김 (공개 화면 전면 중립화)
+
+지시: 「kamf.aidodo.kr 외부 공개 화면에서 데이터 수집 출처·경로 표기(OpenStreetMap, ODbL, 대만 관광서, Google Places, 공공데이터, 소상공인시장진흥공단, Overture)를 모두 숨겨라.」
+
+- **배지·요약 문구** — `assets/iksan.js`의 `srcBadge()`가 출처를 구분하지 않고 다섯 언어 모두 `AIDODO 통합 DB` 하나로 표기(내부 `it.src` 값 `osm`/`tw_tourism`/`gplace`는 데이터에 그대로 유지). 지역 요약·지도 스캔·검색 안내·한식 대체 안내도 같은 표기로 통일.
+- **상세 모달** — `출처` 행은 `데이터` 행 + `AIDODO 통합 DB`로, 외부 매장의 `OSM ID` 행과 `OpenStreetMap에서 보기` 원문 링크 제거(편의 링크 `Google Maps ↗`·`네이버 지도에서 검색`은 유지). 경고문은 「AIDODO가 통합·검증해 보관한 정보만 표시」 한 문장으로 통일.
+- **첫 화면·DB 현황** — `index.html`·`assets/i18n.js`·`assets/app.js`의 `소상공인시장진흥공단 상가(상권)정보`, `공공데이터`, `OpenStreetMap(ODbL)·대만 관광서`, `© OpenStreetMap contributors (ODbL)` 문구를 `AIDODO 통합 DB` / `AIDODO 글로벌 통합 DB` / `자체 검증·통합 데이터`로 교체(5개국어). 지도 aria-label·지도 하단 안내·DB 카드·B2B 안내·llms.txt·JSON-LD 설명까지 동일 규칙.
+- **실시간 합산 카드** — `Google Places` 배지를 `실시간 조회`로, 섹션 제목 `구글 실시간 검색` → `실시간 외부 검색`. 서버가 주는 `note_ko/note_en`(「구글 재호출 없음」 등)은 쓰지 않고 다섯 언어 자체 안내문만 표시.
+- **유지한 것** — 타일 지도 자체, 매장 검색·지도 이동, `Google Maps ↗`·`네이버 지도`·`소상공인365` 같은 편의 링크. 내부 코드·주석, `data/*.json`의 `src` 메타데이터, `owner-area.js`(로그인 뒤 사장님 화면)는 손대지 않음.
+- **남긴 표기 1곳** — Leaflet 타일 저작권 표기 `© OpenStreetMap contributors`(지도 우하단). OSM 타일 사용정책상 필수 고지라 제거하면 타일 제공이 차단될 수 있어 유지. (지도 타일 출처일 뿐 매장 DB의 수집 출처를 가리키지는 않음.) 완전히 없애려면 유료·자체 타일로 교체 필요.
+- **캐시** — `i18n.js`·`app.js`·`iksan.js` `?v=20261217srchide1`.
+- **검증 도구** — `tools/qa_source_labels.py`(1440·390 × KO/EN × 첫 화면·DB 현황·검색 결과·상세 모달에서 금지 문구·콘솔 에러·가로 넘침 측정, 스크린샷 저장).
+
 ## 2026-12-17 (44차) — 🥒 피클 연결 = 원클릭 통일 (로그인하면 키 자동 발급 · 버튼 하나로 한 줄 복사)
 
 사용자 지시 「다 해놔 해깔려」 — Showcase 에만 있던 초간단 방식을 KAMF·PRO 에도 같게 맞춤.

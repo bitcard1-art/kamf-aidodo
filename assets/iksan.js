@@ -465,31 +465,20 @@
     for (var i = 0; i < state.items.length; i++) if (state.items[i].src === 'gplace') return true;
     return false;
   }
-  /* 출처 배지 — OpenStreetMap / 대만 관광서 / 공공데이터 */
+  /* 데이터 배지 — 수집 출처·경로는 화면에 드러내지 않고 모두 «AIDODO 통합 DB»로 표기한다.
+     내부 구분(it.src: osm / tw_tourism / gplace …)은 데이터에 그대로 두고 표시만 하나로 통일한다. */
   function srcBadge(it, short) {
-    var s = it && it.src;
-    if (s === 'tw_tourism') return short ? '대만 관광서' : TT(['대만 관광서 등록', 'Taiwan Tourism Bureau', 'Cục Du lịch Đài Loan', '台湾観光署登録', '台灣觀光署 登録']);
-    if (s === 'osm+tw_tourism') return short ? 'OSM + 대만 관광서' : TT(['OpenStreetMap · 대만 관광서', 'OpenStreetMap · Taiwan Tourism', 'OpenStreetMap · Cục Du lịch Đài Loan', 'OpenStreetMap・台湾観光署', 'OpenStreetMap · 台灣觀光署']);
-    if (s === 'osm' || (it && /^osm:/.test(it.id || ''))) return short ? 'OpenStreetMap' : TT(['OpenStreetMap 등록', 'OpenStreetMap', 'OpenStreetMap', 'OpenStreetMap登録', 'OpenStreetMap 登録']);
-    /* 구글 플레이스에서 받아 적재한 매장(나트랑 한식당 등) — 출처를 OSM 과 섞지 않고 그대로 밝힌다. */
-    if (s === 'gplace' || (it && /^gplace:/.test(it.id || ''))) return short ? 'Google Places' : TT(['Google Places 등록', 'Google Places', 'Google Places', 'Google Places登録', 'Google Places 登録']);
-    return short ? '공공데이터' : TT(['공공데이터 등록', 'Public dataset', 'Dữ liệu công khai', '公共データ登録', '公共資料登録']);
+    return short ? 'AIDODO DB' : TT(['AIDODO 통합 DB', 'AIDODO integrated DB', 'CSDL tích hợp AIDODO', 'AIDODO統合DB', 'AIDODO 整合資料庫']);
   }
   function regionLine(key, kind, n) {
     var ex = isExt(key);
     /* 나트랑처럼 구글 플레이스에서 받은 매장이 섞인 지역은 출처를 둘 다 적는다(없는 도시는 그대로 OSM). */
-    if (kind === 'total') return ex ? [
-      RN(key, 0) + (hasGplace() ? ' 공개 정보(OpenStreetMap·Google Places) 매장 ' : ' OpenStreetMap 등록 매장 ') + nfmt(n) + '곳 · 실시간 지도 탑재',
-      nfmt(n) + ' stores in ' + RN(key, 1) + ' from ' + (hasGplace() ? 'OpenStreetMap and Google Places' : 'OpenStreetMap') + ', live on the map',
-      nfmt(n) + ' quán ' + RN(key, 2) + ' từ ' + (hasGplace() ? 'OpenStreetMap và Google Places' : 'OpenStreetMap') + ', trên bản đồ',
-      RN(key, 3) + 'の' + (hasGplace() ? 'OpenStreetMap・Google Places 公開店舗 ' : 'OpenStreetMap登録店舗 ') + nfmt(n) + '店 · 地図に反映中',
-      RN(key, 4) + (hasGplace() ? 'OpenStreetMap・Google Places 公開店家 ' : 'OpenStreetMap 登録店家 ') + nfmt(n) + ' 家 · 即時上圖'
-    ] : [
-      RN(key, 0) + ' 공공데이터 매장 ' + nfmt(n) + '곳 · 실시간 지도 탑재',
-      nfmt(n) + ' stores in ' + RN(key, 1) + ' from the public dataset, live on the map',
-      nfmt(n) + ' quán ' + RN(key, 2) + ' từ dữ liệu công khai, trên bản đồ',
-      RN(key, 3) + 'の公共データ店舗 ' + nfmt(n) + '店 · 地図に反映中',
-      RN(key, 4) + '公共資料店家 ' + nfmt(n) + ' 家 · 即時上圖'
+    if (kind === 'total') return [
+      RN(key, 0) + ' AIDODO 통합 DB 매장 ' + nfmt(n) + '곳 · 실시간 지도 탑재',
+      nfmt(n) + ' stores in ' + RN(key, 1) + ' from the AIDODO integrated DB, live on the map',
+      nfmt(n) + ' quán ' + RN(key, 2) + ' trong CSDL tích hợp AIDODO, trên bản đồ',
+      RN(key, 3) + 'のAIDODO統合DB店舗 ' + nfmt(n) + '店 · 地図に反映中',
+      RN(key, 4) + ' 的 AIDODO 整合資料庫店家 ' + nfmt(n) + ' 家 · 即時上圖'
     ];
     if (kind === 'head') return [
       RN(key, 0) + ' 매장 ' + nfmt(n) + '곳',
@@ -512,18 +501,12 @@
       '条件に合う' + RN(key, 3) + 'の店舗がありません。条件を減らしてください。',
       '沒有符合的' + RN(key, 4) + '店家，請減少條件。'
     ];
-    if (kind === 'scanEmpty') return ex ? [
-      '현재 지도 영역에 ' + RN(key, 0) + ' OpenStreetMap 등록 매장이 없습니다. 지도를 ' + RN(key, 0) + ' 쪽으로 옮겨 보세요.',
-      'No ' + RN(key, 1) + ' OpenStreetMap store in this map area. Move the map to ' + RN(key, 1) + '.',
-      'Không có quán ' + RN(key, 2) + ' trên OpenStreetMap trong vùng này. Di chuyển bản đồ tới ' + RN(key, 2) + '.',
-      'この範囲に' + RN(key, 3) + 'のOpenStreetMap登録店舗はありません。地図を' + RN(key, 3) + 'へ移動してください。',
-      '此範圍沒有 ' + RN(key, 4) + ' 的 OpenStreetMap 店家，請將地圖移到' + RN(key, 4) + '。'
-    ] : [
-      '현재 지도 영역에 ' + RN(key, 0) + ' 공공데이터 매장이 없습니다. 지도를 ' + RN(key, 0) + ' 쪽으로 옮겨 보세요.',
-      'No ' + RN(key, 1) + ' public-dataset store in this map area. Move the map to ' + RN(key, 1) + '.',
-      'Không có quán ' + RN(key, 2) + ' trong vùng này. Di chuyển bản đồ tới ' + RN(key, 2) + '.',
-      'この範囲に' + RN(key, 3) + 'の公共データ店舗はありません。地図を' + RN(key, 3) + 'へ移動してください。',
-      '此範圍沒有' + RN(key, 4) + '公共資料店家，請將地圖移到' + RN(key, 4) + '。'
+    if (kind === 'scanEmpty') return [
+      '현재 지도 영역에 ' + RN(key, 0) + ' 통합 DB 매장이 없습니다. 지도를 ' + RN(key, 0) + ' 쪽으로 옮겨 보세요.',
+      'No ' + RN(key, 1) + ' store from the integrated DB in this map area. Move the map to ' + RN(key, 1) + '.',
+      'Không có quán ' + RN(key, 2) + ' trong CSDL tích hợp ở vùng này. Di chuyển bản đồ tới ' + RN(key, 2) + '.',
+      'この範囲に' + RN(key, 3) + 'の統合DB店舗はありません。地図を' + RN(key, 3) + 'へ移動してください。',
+      '此範圍沒有' + RN(key, 4) + '整合資料庫店家，請將地圖移到' + RN(key, 4) + '。'
     ];
     if (kind === 'count') return [
       nfmt(n) + '곳', nfmt(n) + ' stores', nfmt(n) + ' quán', nfmt(n) + '店', nfmt(n) + ' 家'
@@ -1730,8 +1713,8 @@
       if (cnt) cnt.textContent = headText(res);
       if (note) {
         var bits = [];
-        if (res.unknown.length) bits.push(TT(['공공데이터에 없는 조건: ', 'Conditions not in the public data: ', 'Điều kiện không có trong dữ liệu: ', '公共データにない条件: ', '公共資料中沒有的條件：']) + res.unknown.join(', '));
-        if (state.sit) bits.push(TT(['동행·분위기 조건은 상가정보에 없습니다. 공공데이터 매장은 업종·상호로 후보를 추린 추정이고, 사장님 AI 연동 매장만 확인된 속성으로 매칭합니다.', 'Companions and mood are not in the public register. Public-data stores here are an estimate from category and name; only linked stores match on confirmed attributes.', 'Đồng hành và không khí không có trong dữ liệu công khai. Quán dữ liệu công khai chỉ là ước lượng theo ngành và tên; chỉ quán đã liên kết mới khớp theo thuộc tính đã xác nhận.', '同行・雰囲気は公共データにありません。公共データ店舗は業種・店名からの推定で、連携店のみ確認済み属性で照合します。', '同行與氣氛不在公共資料中。公共資料店家僅以業別、店名推定，只有已連結店家依確認屬性比對。']));
+        if (res.unknown.length) bits.push(TT(['AIDODO 통합 DB에 없는 조건: ', 'Conditions not in the integrated DB: ', 'Điều kiện không có trong CSDL tích hợp: ', 'AIDODO統合DBにない条件: ', 'AIDODO 整合資料庫中沒有的條件：']) + res.unknown.join(', '));
+        if (state.sit) bits.push(TT(['동행·분위기 조건은 통합 DB에 없습니다. 통합 DB 매장은 업종·상호로 후보를 추린 추정이고, 사장님 AI 연동 매장만 확인된 속성으로 매칭합니다.', 'Companions and mood are not in the integrated DB. Stores from it are an estimate from category and name; only linked stores match on confirmed attributes.', 'Đồng hành và không khí không có trong CSDL tích hợp. Quán từ CSDL này chỉ là ước lượng theo ngành và tên; chỉ quán đã liên kết mới khớp theo thuộc tính đã xác nhận.', '同行・雰囲気は統合DBにありません。統合DB店舗は業種・店名からの推定で、連携店のみ確認済み属性で照合します。', '同行與氣氛不在整合資料庫中。整合資料庫店家僅以業別、店名推定，只有已連結店家依確認屬性比對。']));
         if (res.catIntent && res.nameOnly) bits.push(TT(['상호에 같은 글자가 들어간 다른 업종 ' + nfmt(res.nameOnly) + '곳은 업종이 달라 목록·지도·집계에서 빼 두었습니다.', nfmt(res.nameOnly) + ' shop(s) with the same word in the name but another category are left out of the list, map and count.', nfmt(res.nameOnly) + ' quán có cùng chữ trong tên nhưng khác ngành đã được tách khỏi danh sách, bản đồ và số đếm.', '店名に同じ文字が入る別業種 ' + nfmt(res.nameOnly) + '店は、業種が違うため一覧・地図・集計から外しました。', '店名含相同字詞但業別不同的 ' + nfmt(res.nameOnly) + ' 家，已從清單、地圖與計數中排除。']));
         if (res.dishFallback) bits.push(TT(['이 지역에 “' + (state.key || '') + '” 전용 매장이 없어 한식 매장 전체를 보여 줍니다. 지역을 넓히거나 다른 음식으로 찾아보세요.', 'No dedicated “' + (state.key || '') + '” shop in this area, so all Korean-food shops are shown. Widen the area or try another dish.', 'Không có quán chuyên “' + (state.key || '') + '” ở khu vực này nên hiển thị toàn bộ quán món Hàn. Hãy mở rộng khu vực hoặc thử món khác.', 'この地域に「' + (state.key || '') + '」専門店がないため、韓食店全体を表示します。地域を広げるか別の料理でお試しください。', '此地區沒有「' + (state.key || '') + '」專門店，因此顯示韓式店家全部。請擴大範圍或改找其他料理。']));
         /* 해외 도시에서 '한식' 등록 매장이 없거나 1~2곳뿐일 때 — 가까운 업종을 함께 보여 준 이유를 밝힌다. */
@@ -1745,16 +1728,16 @@
           var hanN = nfmt(res.hanCount || 0);
           var allN = nfmt(res.list.length);
           bits.push(res.hanCount
-            ? TT(['이 지역 공공데이터(OpenStreetMap)에 “한식”으로 등록된 매장이 ' + hanN + '곳뿐이라, 바비큐·아시아 음식처럼 결이 가까운 업종도 함께 보여 줍니다(모두 ' + allN + '곳). 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
-                'Only ' + hanN + ' shop in this area’s public data (OpenStreetMap) is registered as “Korean”, so nearby categories such as BBQ and Asian food are shown as well (' + allN + ' in total). Korean restaurants appear here once their owner connects.',
-                'Dữ liệu công khai (OpenStreetMap) ở khu vực này chỉ có ' + hanN + ' quán đăng ký ngành “món Hàn”, nên hiển thị thêm các ngành gần như BBQ và món Á (tổng ' + allN + ' quán). Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
-                'この地域の公共データ（OpenStreetMap）で「韓食」業種に登録されているのは ' + hanN + '店だけのため、焼肉（BBQ）・アジア料理など近い業種も合わせて表示します（計 ' + allN + '店）。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
-                '此地區的公共資料（OpenStreetMap）只有 ' + hanN + ' 家登記為「韓式」業別，因此一併顯示燒烤、亞洲料理等鄰近業別（共 ' + allN + ' 家）。實際的韓式餐廳會在老闆連結後出現在這裡。'])
-            : TT(['이 지역 공공데이터(OpenStreetMap)에 “한식” 업종으로 등록된 매장이 없어, 대신 바비큐·아시아 음식처럼 결이 가까운 업종 ' + allN + '곳을 보여 줍니다. 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
-                'This area’s public data (OpenStreetMap) has no shop registered under “Korean”, so ' + allN + ' nearby shops such as BBQ and Asian food are shown instead. Korean restaurants appear here once their owner connects.',
-                'Dữ liệu công khai (OpenStreetMap) ở khu vực này chưa có quán đăng ký ngành “món Hàn”, nên tạm hiển thị ' + allN + ' quán thuộc ngành gần như BBQ và món Á. Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
-                'この地域の公共データ（OpenStreetMap）には「韓食」業種の店舗が登録されていないため、代わりに焼肉（BBQ）・アジア料理など近い業種 ' + allN + '店を表示します。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
-                '此地區的公共資料（OpenStreetMap）沒有登記為「韓式」業別的店家，因此改為顯示燒烤、亞洲料理等鄰近業別 ' + allN + ' 家。實際的韓式餐廳會在老闆連結後出現在這裡。']));
+            ? TT(['이 지역 AIDODO 통합 DB에 “한식”으로 등록된 매장이 ' + hanN + '곳뿐이라, 바비큐·아시아 음식처럼 결이 가까운 업종도 함께 보여 줍니다(모두 ' + allN + '곳). 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
+                'Only ' + hanN + ' shop in the AIDODO integrated DB for this area is registered as “Korean”, so nearby categories such as BBQ and Asian food are shown as well (' + allN + ' in total). Korean restaurants appear here once their owner connects.',
+                'CSDL tích hợp AIDODO ở khu vực này chỉ có ' + hanN + ' quán đăng ký ngành “món Hàn”, nên hiển thị thêm các ngành gần như BBQ và món Á (tổng ' + allN + ' quán). Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
+                'この地域のAIDODO統合DBで「韓食」業種に登録されているのは ' + hanN + '店だけのため、焼肉（BBQ）・アジア料理など近い業種も合わせて表示します（計 ' + allN + '店）。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
+                '此地區的AIDODO 整合資料庫只有 ' + hanN + ' 家登記為「韓式」業別，因此一併顯示燒烤、亞洲料理等鄰近業別（共 ' + allN + ' 家）。實際的韓式餐廳會在老闆連結後出現在這裡。'])
+            : TT(['이 지역 AIDODO 통합 DB에 “한식” 업종으로 등록된 매장이 없어, 대신 바비큐·아시아 음식처럼 결이 가까운 업종 ' + allN + '곳을 보여 줍니다. 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
+                'The AIDODO integrated DB has no shop registered under “Korean” in this area, so ' + allN + ' nearby shops such as BBQ and Asian food are shown instead. Korean restaurants appear here once their owner connects.',
+                'CSDL tích hợp AIDODO ở khu vực này chưa có quán đăng ký ngành “món Hàn”, nên tạm hiển thị ' + allN + ' quán thuộc ngành gần như BBQ và món Á. Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
+                'この地域のAIDODO統合DBには「韓食」業種の店舗が登録されていないため、代わりに焼肉（BBQ）・アジア料理など近い業種 ' + allN + '店を表示します。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
+                '此地區的AIDODO 整合資料庫沒有登記為「韓式」業別的店家，因此改為顯示燒烤、亞洲料理等鄰近業別 ' + allN + ' 家。實際的韓式餐廳會在老闆連結後出現在這裡。']));
         }
         if (!res.list.length) bits.push(TT(emptyLine()));
         /* 결과가 5곳 미만이면 「구글 지도에서 더 찾기」 — 공공데이터에 적은 지역·업종만 보여 주는 한계를
@@ -1769,7 +1752,7 @@
           ga.target = '_blank';
           ga.rel = 'noopener';
           ga.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([state.key, RN(state.active, 0)].filter(Boolean).join(' '));
-          ga.textContent = TT(['공공데이터에 적은 곳이에요 — 구글 지도에서 더 찾기 ↗', 'Only a few in the public data — see more on Google Maps ↗', 'Dữ liệu công khai có ít quán — xem thêm trên Google Maps ↗', '公共データには少ない地域です — Googleマップでさらに探す ↗', '公共資料中較少 — 在 Google 地圖找更多 ↗']);
+          ga.textContent = TT(['통합 DB에 적은 곳이에요 — 구글 지도에서 더 찾기 ↗', 'Only a few in the integrated DB — see more on Google Maps ↗', 'CSDL tích hợp có ít quán — xem thêm trên Google Maps ↗', '統合DBには少ない地域です — Googleマップでさらに探す ↗', '整合資料庫中較少 — 在 Google 地圖找更多 ↗']);
           note.appendChild(ga);
         }
         if (res.catIntent && res.nameOnly) {
@@ -1883,10 +1866,10 @@
     if (box) {
       box.hidden = false;
       box.innerHTML = inb.length
-        ? '<div class="ik-scan-h">' + TT(['이 지도 안 공공데이터 매장 ' + nfmt(inb.length) + '곳 · ' + RN(state.active, 0), nfmt(inb.length) + ' public-dataset stores in this map · ' + RN(state.active, 1), nfmt(inb.length) + ' quán dữ liệu công khai trong bản đồ · ' + RN(state.active, 2), 'この地図内の公共データ店舗 ' + nfmt(inb.length) + '店 · ' + RN(state.active, 3), '此地圖內公共資料店家 ' + nfmt(inb.length) + ' 家 · ' + RN(state.active, 4)]) + '</div>' +
+        ? '<div class="ik-scan-h">' + TT(['이 지도 안 통합 DB 매장 ' + nfmt(inb.length) + '곳 · ' + RN(state.active, 0), nfmt(inb.length) + ' integrated-DB stores in this map · ' + RN(state.active, 1), nfmt(inb.length) + ' quán trong CSDL tích hợp ở bản đồ này · ' + RN(state.active, 2), 'この地図内の統合DB店舗 ' + nfmt(inb.length) + '店 · ' + RN(state.active, 3), '此地圖內整合資料庫店家 ' + nfmt(inb.length) + ' 家 · ' + RN(state.active, 4)]) + '</div>' +
           '<p class="ik-scan-l">' + catTop.map(function (c) { return esc(c) + ' ' + nfmt(byCat[c]); }).join(' · ') + '</p>' +
           '<p class="ik-scan-l">' + TT(['동네', 'Areas', 'Phường', '地域', '區域']) + ': ' + dongTop.map(function (d) { return esc(d) + ' ' + nfmt(byDong[d]); }).join(' · ') + '</p>' +
-          '<p class="ik-scan-n">' + TT(['공공데이터 기준입니다. 영업시간·메뉴는 사장님 연동 전이라 표시하지 않습니다.', 'Based on the public dataset. Hours and menus are not shown before the owner links the store.', 'Theo dữ liệu công khai. Giờ và thực đơn chưa hiển thị trước khi chủ quán liên kết.', '公共データ基準です。営業時間・メニューはオーナー連携前のため表示しません。', '依公共資料。營業時間與菜單在老闆連結前不顯示。']) + '</p>'
+          '<p class="ik-scan-n">' + TT(['AIDODO 통합 DB 기준입니다. 영업시간·메뉴는 사장님 연동 전이라 표시하지 않습니다.', 'Based on the AIDODO integrated DB. Hours and menus are not shown before the owner links the store.', 'Theo CSDL tích hợp AIDODO. Giờ và thực đơn chưa hiển thị trước khi chủ quán liên kết.', 'AIDODO統合DB基準です。営業時間・メニューはオーナー連携前のため表示しません。', '依 AIDODO 整合資料庫。營業時間與菜單在老闆連結前不顯示。']) + '</p>'
         : '<span>' + TT(regionLine(state.active, 'scanEmpty', 0)) + '</span>';
     }
     return { count: inb.length, byCat: byCat, byDong: byDong };
@@ -1944,21 +1927,14 @@
         (it.website ? '<div><dt>' + TT(['홈페이지', 'Website', 'Trang web', 'サイト', '網站']) + '</dt><dd><a href="' + esc(it.website.indexOf('http') === 0 ? it.website : 'http://' + it.website) + '" target="_blank" rel="noopener">' + esc(it.website) + ' ↗</a></dd></div>' : '') +
         (it.line ? '<div><dt>LINE</dt><dd>' + esc(it.line) + '</dd></div>' : '') +
         (it.wa ? '<div><dt>WhatsApp</dt><dd>' + (waNum ? '<a href="https://wa.me/' + esc(waNum) + '" target="_blank" rel="noopener">' + esc(it.wa) + ' ↗</a>' : esc(it.wa)) + '</dd></div>' : '') +
-        '<div><dt>' + TT(['출처', 'Source', 'Nguồn', '出典', '來源']) + '</dt><dd>' + esc(srcBadge(it)) + '</dd></div>' +
-        '<div><dt>' + (/^osm:/.test(it.id) ? 'OSM ID' : (ex ? TT(['데이터 ID', 'Data ID', 'Mã dữ liệu', 'データID', '資料編號']) : TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號']))) + '</dt><dd>' + esc(it.id) + '</dd></div>' +
+        (ex ? '' : '<div><dt>' + TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號']) + '</dt><dd>' + esc(it.id) + '</dd></div>') +
         (it.floor ? '<div><dt>' + TT(['층', 'Floor', 'Tầng', '階', '樓層']) + '</dt><dd>' + esc(it.floor) + '</dd></div>' : '') +
       '</dl>' +
-      '<p class="ik-m-warn">' + (it.src === 'gplace'
-        ? TT(['이 매장은 Google Places 공개 정보(상호·주소·좌표·전화·영업시간)를 그대로 옮겨 적재했습니다. 값이 없는 항목은 비워 두고 채우지 않습니다. 평점·리뷰는 아래에서 구글 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'This store was added from what Google Places publishes (name, address, coordinates, phone, hours), copied as recorded. Missing values are left empty and never filled in. Ratings and reviews below are read live from the public Google page.', 'Quán này được thêm từ thông tin công khai trên Google Places (tên, địa chỉ, toạ độ, điện thoại, giờ mở cửa), giữ nguyên như đã ghi. Giá trị thiếu để trống, không điền. Điểm và đánh giá bên dưới chỉ đọc trực tiếp từ trang Google công khai.', 'この店舗は Google Places の公開情報（店名・住所・座標・電話・営業時間）をそのまま転記して登録しました。ない項目は空欄のままで、埋めることはしません。評価・口コミは下記で Google 公開ページをリアルタイムに確認した値のみ表示します。', '本店資料取自 Google Places 公開資訊（店名、地址、座標、電話、營業時間）並照原樣登録。缺少的項目留空，不會填入。下方評分與評論只顯示從 Google 公開頁面即時確認到的值。'])
-        : ex
-        ? TT(['이 매장은 OpenStreetMap(ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? '과 대만 교통부 관광서 관광정보' : '') + '에 등록된 정보만 표시합니다. 전화·영업시간·홈페이지·SNS는 기록된 값만 그대로 보여 주며, 없는 값은 채우지 않습니다. 평점·리뷰는 아래에서 구글 공개 페이지를 실시간으로 확인한 값만 보여 드립니다. 네이버·카카오에는 이 매장이 등록되어 있지 않아 미등록으로 표시됩니다.', 'Only what is recorded in OpenStreetMap (ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? ' and the Taiwan Tourism Bureau dataset' : '') + ' is shown. Phone, hours, website and social links appear exactly as recorded; missing values are never filled in. Ratings below are read live from the public Google page, verified values only. Naver and Kakao have no listing for this store, so they are shown as not registered.', 'Chỉ hiển thị thông tin có trên OpenStreetMap (ODbL)' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? ' và dữ liệu Cục Du lịch Đài Loan' : '') + '. Điện thoại, giờ, trang web, SNS là giá trị đã ghi; giá trị thiếu không được điền. Điểm bên dưới chỉ đọc trực tiếp từ trang Google công khai. Naver và Kakao không có quán này nên hiển thị là chưa đăng ký.', 'OpenStreetMap（ODbL）' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? 'と台湾交通部観光署の観光情報' : '') + 'に登録された情報のみ表示します。電話・営業時間・サイト・SNSは記録値のままで、ない値は埋めません。評価は下記でGoogle公開ページをリアルタイムに確認した値のみ表示します。Naver・Kakaoにはこの店舗の登録がないため「未登録」と表示します。', '僅顯示 OpenStreetMap（ODbL）' + (it.src === 'tw_tourism' || it.src === 'osm+tw_tourism' ? '與台灣交通部觀光署觀光資訊' : '') + ' 登録的資訊。電話、營業時間、網站、社群只顯示記錄值，缺少的值不補。下方評分只顯示從 Google 公開頁面即時確認到的值。Naver、Kakao 沒有這家店的登錄，顯示為未登錄。'])
-        : TT(['이 매장은 공공데이터(상가·상권정보)에 등록된 정보만 표시합니다. 영업시간·메뉴·전화·사진은 사장님 연동 전이라 비어 있으며, 확인되지 않은 값은 채우지 않습니다. 평점·리뷰는 아래에서 구글·네이버·카카오 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'Only what the public shop dataset records is shown. Hours, menu, phone and photos are empty until the owner links the store; unconfirmed values are never filled in. Ratings and reviews below are read live from the public Google, Naver and Kakao pages, verified values only.', 'Chỉ hiển thị thông tin có trong dữ liệu công khai. Giờ, thực đơn, điện thoại, ảnh để trống tới khi chủ quán liên kết; không điền giá trị chưa xác nhận. Điểm và đánh giá bên dưới chỉ hiển thị giá trị đọc trực tiếp từ trang công khai Google, Naver, Kakao.', '公共データ（商街情報）に登録された情報のみ表示します。営業時間・メニュー・電話・写真はオーナー未連携のため空欄で、未確認の値は埋めることはしません。評価・口コミは下記でGoogle・Naver・Kakaoの公開ページをリアルタイムに確認し、確認できた値のみ表示します。', '僅顯示公共資料（商街資訊）登錄的內容。營業時間、菜單、電話、照片在老闆連結前為空白，未確認的值不會填入。下方評分與評論只顯示從 Google、Naver、Kakao 公開頁面即時確認到的值。'])) + '</p>' +
+      '<p class="ik-m-warn">' + TT(['이 매장은 AIDODO가 통합·검증해 보관한 정보만 표시합니다. 전화·영업시간·홈페이지·메뉴·사진은 확인된 값만 그대로 보여 주며, 없는 값은 채우지 않습니다. 평점·리뷰는 아래에서 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'Only information AIDODO has integrated and verified is shown. Phone, hours, website, menu and photos appear exactly as confirmed; missing values are never filled in. Ratings and reviews below are read live from public pages, verified values only.', 'Chỉ hiển thị thông tin đã được AIDODO tích hợp và xác minh. Điện thoại, giờ, trang web, thực đơn và ảnh chỉ hiện giá trị đã xác nhận; giá trị thiếu không được điền. Điểm và đánh giá bên dưới chỉ đọc trực tiếp từ trang công khai.', 'この店舗はAIDODOが統合・検証して保持する情報のみ表示します。電話・営業時間・サイト・メニュー・写真は確認済みの値のみ表示し、ない値は埋めません。評価・口コミは下記で公開ページをリアルタイムに確認した値のみ表示します。', '僅顯示 AIDODO 整合、驗證後保存的資訊。電話、營業時間、網站、菜單、照片只顯示確認過的值，缺少的不補。下方評分與評論只顯示從公開頁面即時確認到的值。']) + '</p>' +
       '<div class="ik-live-host" id="ikRateHost"></div>' +
       '<div class="ik-m-acts">' +
         '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님입니다 — AI 연결 동의', 'I own this store — consent to AI linking', 'Tôi là chủ quán — đồng ý liên kết AI', 'この店舗のオーナーです — AI連携に同意', '我是這家店老闆 — 同意 AI 連結']) + '</button>' +
-        (/^osm:/.test(it.id)
-          ? '<a class="ik-btn" href="https://www.openstreetmap.org/' + esc(it.id.replace(/^osm:/, '')) + '" target="_blank" rel="noopener">' + TT(['OpenStreetMap에서 보기', 'Open in OpenStreetMap', 'Mở trên OpenStreetMap', 'OpenStreetMapで見る', '在 OpenStreetMap 查看']) + ' ↗</a>'
-          : (ex ? '' : '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>')) +
+        (ex ? '' : '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>') +
         '<a class="ik-btn" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
       '</div>';
     el.hidden = false;
