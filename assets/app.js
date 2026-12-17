@@ -7153,7 +7153,9 @@
     if (k === 'loading') return L5('연결 확인 중', 'Checking the link', 'Đang kiểm tra kết nối', '接続を確認中', '正在確認連結');
     if (k === 'on') return L5('● 연결 준비 완료', '● Ready to connect', '● Sẵn sàng kết nối', '● 接続の準備ができました', '● 連接已就緒');
     if (k === 'fail') return L5('준비하지 못했어요 — 버튼을 한 번 더 눌러 주세요', 'Could not get it ready — press the button once more', 'Chưa chuẩn bị được — hãy bấm nút thêm một lần', '準備できませんでした — ボタンをもう一度押してください', '尚未準備好 — 請再按一次按鈕');
-    if (k === 'busy') return L5('연결 준비 중…', 'Getting it ready…', 'Đang chuẩn bị…', '準備しています…', '正在準備…');
+    if (k === 'busy') return pickleBusy
+      ? L5('연결 준비 중…', 'Getting it ready…', 'Đang chuẩn bị…', '準備しています…', '正在準備…')
+      : L5('버튼을 누르면 연결됩니다', 'Press the button to connect', 'Bấm nút để kết nối', 'ボタンを押すとつながります', '按一下按鈕即可連接');
     return L5('로그인 한 번이면 연결됩니다', 'One sign-in connects it', 'Chỉ cần đăng nhập một lần', 'ログイン1回でつながります', '登入一次即可連接');
   }
 
