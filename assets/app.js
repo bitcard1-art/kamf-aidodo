@@ -7511,6 +7511,15 @@
     closePlaceDrawer();
     renderHandoff();
     openModal('handoffModal');
+    /* 로그인한 회원인데 아직 키가 없으면, 복사하기 전에 키를 먼저 준비한다 —
+       피클 연결 화면과 같은 규칙(로그인 = 키 자동). 2026-12-17 */
+    if (pickleIsMember() && !(pickleGrant && pickleGrant.token) && !pickleBusy) {
+      pickleIssue(true).then(function (ok) {
+        if (ok) renderHandoff();
+        handoffCopy(document.querySelector('[data-handoff-copy]'));
+      });
+      return;
+    }
     const btn = document.querySelector('[data-handoff-copy]');
     handoffCopy(btn);
   }
