@@ -7522,7 +7522,15 @@
     if (!body) return;
     if (ttl) ttl.textContent = L5('피클 연동 · 내 AI 비서 연결', 'Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理');
     if (lead) lead.textContent = L5('로그인만 하면 연결 키가 저절로 준비됩니다 — 버튼 하나로 한 줄을 복사해 피클에 붙여넣기만 하세요.', 'Signing in gets the key ready by itself — one button copies the line into your Pickle.', 'Chỉ cần đăng nhập là khoá đã sẵn sàng — một nút sao chép dòng vào Pickle.', 'ログインすれば接続キーが自動で準備されます — ボタン1つで一行をコピーし、Pickleに貼るだけ。', '只要登入，連接密鑰會自動備好 — 一個按鈕複製一行貼到 Pickle。');
+    /* 다시 그릴 때마다 접이식이 닫히지 않게 — 열려 있던 것은 연 상태로 두고,
+       연동 테스트 결과가 있으면 「이렇게 말해 보기 · 연동 테스트」를 펴서 결과를 바로 보여 준다. */
+    const advEl = document.querySelector('#kpAdv');
+    const tryEl = document.querySelector('.kp-try');
+    const advOpen = !!(advEl && advEl.open);
+    const tryOpen = !!(tryEl && tryEl.open);
     body.innerHTML = pickleHtml();
+    const a2 = document.querySelector('#kpAdv'); if (a2 && advOpen) a2.open = true;
+    const t2 = document.querySelector('.kp-try'); if (t2 && (tryOpen || pickleRes)) t2.open = true;
   }
 
   async function openPickle() {
