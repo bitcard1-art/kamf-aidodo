@@ -54,7 +54,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 
 손님은 이제 ChatGPT·Gemini·Perplexity 같은 AI 비서에게 먼저 묻습니다. KAMF는 매장 정보를 AI가 읽고 인용할 수 있는 구조로 함께 내보냅니다. **노출 순위나 추천을 보장하지 않습니다** — 순위와 추천 방식은 각 AI가 정합니다. 아래는 실제로 적용되어 라이브에서 열리는 기술 사실만 적었습니다.
 
-- **`robots.txt`** (https://kamf.aidodo.kr/robots.txt · HTTP 200): `GPTBot` · `OAI-SearchBot` · `ChatGPT-User` · `ClaudeBot` · `Claude-SearchBot` · `Googlebot` · `Google-Extended` · `PerplexityBot` 허용, 내부 관리자 페이지 `/admin/`만 제외.
+- **`robots.txt`** (https://kamf.aidodo.kr/robots.txt · HTTP 200): `Googlebot` · `Google-Extended` · `meta-externalagent` · `facebookexternalhit` · `GPTBot` · `OAI-SearchBot` · `ChatGPT-User` · `ClaudeBot` · `Claude-SearchBot` · `PerplexityBot` 허용, 내부 관리자 페이지 `/admin/`만 제외. Sitemap: https://kamf.aidodo.kr/sitemap.xml
 - **`sitemap.xml`** (https://kamf.aidodo.kr/sitemap.xml · HTTP 200): `/`와 `/llms.txt` 등록.
 - **`llms.txt`** (https://kamf.aidodo.kr/llms.txt · HTTP 200): 이 문서. 매장 정보·검증 방식·동의 모델을 AI가 인용할 수 있는 형태로 정리.
 - **Schema.org JSON-LD** (홈 `<head>` 내장): `WebSite` · `Organization` · `Service` 구조화 데이터. 매장별 `Restaurant`·`HealthAndBeautyBusiness` 등은 사장님이 매장을 연동하면 그 매장 값으로만 생성합니다(테스트 매장 구조화 데이터는 두지 않습니다).
@@ -118,7 +118,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - https://geo.aidodo.kr/ — AIDODO GEO · AI 검색 실측 진단, ChatGPT·Gemini·Perplexity가 우리 가게·회사를 어떻게 읽는지 점수·처방으로 확인
 - https://kamf.aidodo.kr/ — KAMF · 소상공인 매장 디렉터리와 매장 AI 매니저(이 사이트)
 - 공통 연락처: godori@aidodo.kr · 02-1544-7668 (평일 09:00–18:00 KST)
-- **MCP**: https://b2b-aidodo-api.onrender.com/mcp — 위 플랫폼의 서비스·가격 조회와 문의 접수를 AI 비서가 직접 하는 표준 MCP 서버(Streamable HTTP). 안내: https://aidodo.kr/mcp/ · 공식 MCP Registry 등록명 `kr.aidodo/aidodo-mcp`
+- **MCP**: https://api.aidodo.kr/mcp — 위 플랫폼의 서비스·가격 조회와 문의 접수, 캄프 매장 검색·예약 요청을 AI 비서가 직접 하는 표준 MCP 서버(Streamable HTTP · 도구 29개 · 도도/Dodo). 발견 파일: https://kamf.aidodo.kr/.well-known/mcp.json · https://aidodo.kr/ai-catalog.json · 안내: https://aidodo.kr/mcp/ · 공식 MCP Registry 등록명 `kr.aidodo/aidodo-mcp`. 개인정보처리방침 https://kamf.aidodo.kr/privacy.html · 이용약관 https://kamf.aidodo.kr/terms.html
 
 ## 자주 묻는 질문 (FAQ)
 
@@ -147,6 +147,8 @@ AI 비서 예약·체크인 실방문 증명, 영수증·결제 연동(TRACE 해
 
 ## 문의
 
+- 개인정보처리방침·이용약관: https://kamf.aidodo.kr/privacy.html · https://kamf.aidodo.kr/terms.html · 전체 안내 https://aidodo.kr/privacy.html · https://aidodo.kr/terms.html
+
 - 주식회사 케이알시스 (KRSYS Inc.) · KAMF 매장·소상공인 본부 (배은영 본부장, 22년 차) · 판크 명함 https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7
 - 이메일 godori@aidodo.kr · 전화 02-1544-7668 (평일 09:00–18:00 KST) · https://www.krsys.net
 - 도입 신청: https://kamf.aidodo.kr/#apply
@@ -164,4 +166,4 @@ kamf.aidodo.kr is a screen prototype of KAMF's **store AI directory and AI manag
 - Only the intake form submits for real, through the AIDODO intake API. Nothing in the demo is stored or sent.
 - **KAMF vs PANC**: KAMF is the guest ↔ store side (menu, courses, bookings, location, `Verified by KAMF` proof of visit, and the owner’s in-house assistant). PANC is the owner/person ↔ agency/company side — a verified business identity card and a **direct line for advance negotiation** with travel agencies, agencies and B2B partners, not a guest booking button. On the page it appears as `Owner-direct · B2B (PANC)`.
 - Operator: KRSYS Inc. (주식회사 케이알시스) · KAMF Store & Small-Business Division, headed by Eunyoung Bae. Contact godori@aidodo.kr · +82-2-1544-7668.
-- MCP: the same platforms are readable and intakable by AI assistants through https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP, listed in the Official MCP Registry as `kr.aidodo/aidodo-mcp`). Guide: https://aidodo.kr/mcp/
+- MCP: the same platforms are readable and intakable by AI assistants through https://api.aidodo.kr/mcp (Streamable HTTP, 29 tools, listed in the Official MCP Registry as `kr.aidodo/aidodo-mcp`). Discovery: https://kamf.aidodo.kr/.well-known/mcp.json · https://aidodo.kr/ai-catalog.json · Guide: https://aidodo.kr/mcp/. Privacy: https://kamf.aidodo.kr/privacy.html · Terms: https://kamf.aidodo.kr/terms.html

@@ -1,31 +1,94 @@
 # robots.txt — kamf.aidodo.kr
-# AI 검색·추천(GEO/AEO)을 위해 주요 AI 크롤러와 검색 봇에 전체 공개합니다.
+# AI 검색·추천(GEO/AEO)과 메타·구글 AI 크롤러에 전체 공개합니다.
 # 사업자용 내부 페이지(/admin/)만 제외합니다.
+# MCP 발견: https://kamf.aidodo.kr/.well-known/mcp.json · https://aidodo.kr/ai-catalog.json · 엔드포인트 https://api.aidodo.kr/mcp
+
+# ── Google (Search · Gemini · AI) ──
+User-agent: Googlebot
+Allow: /
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+
+# ── Meta (AI · 소셜 임베드) ──
+User-agent: meta-externalagent
+Allow: /
+Disallow: /admin/
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+Disallow: /admin/
+
+User-agent: facebookexternalhit
+Allow: /
+Disallow: /admin/
 
 # ── OpenAI (ChatGPT, Search) ──
 User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+
 User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /admin/
 
 # ── Anthropic (Claude) ──
 User-agent: ClaudeBot
-User-agent: Claude-SearchBot
-User-agent: Claude-Web
-User-agent: anthropic-ai
 Allow: /
 Disallow: /admin/
 
-# ── Google (Gemini, Search) ──
-User-agent: Googlebot
-User-agent: Google-Extended
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /admin/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin/
+
+User-agent: anthropic-ai
 Allow: /
 Disallow: /admin/
 
 # ── Perplexity ──
 User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+
 User-agent: Perplexity-User
+Allow: /
+Disallow: /admin/
+
+# ── xAI (Grok) ──
+User-agent: GrokBot
+Allow: /
+Disallow: /admin/
+
+User-agent: xAI-SearchBot
+Allow: /
+Disallow: /admin/
+
+# ── Microsoft (Bing · Copilot) ──
+User-agent: bingbot
+Allow: /
+Disallow: /admin/
+
+# ── Apple (Siri · Spotlight) ──
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+
+# ── Naver (Yeti) ──
+User-agent: Yeti
 Allow: /
 Disallow: /admin/
 

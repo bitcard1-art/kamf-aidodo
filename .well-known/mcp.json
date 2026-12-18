@@ -1,0 +1,199 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "kr.aidodo/aidodo-mcp",
+  "title": "KAMF · AIDODO — 소상공인 매장 디렉터리 MCP (공용 서버 도도 · Dodo)",
+  "description": "KAMF (kamf.aidodo.kr) uses the same single AIDODO MCP server at https://api.aidodo.kr/mcp. For small businesses (소상공인): kamf_search_stores, kamf_book, kamf_store_upsert. For companies (기업): company_cs_inquire (CS), company_sales_talk and the other tools of AIDODO CS / 도도 오피스 (KR-OFFICE), plus B2B, trade, GEO and PRO matching. 29 tools in total. A store and company dedicated agent layer (reservation, CS, B2B) — not a general-purpose AI chatbot or WhatsApp general-purpose AI assistant. Anonymous responses hide raw personal contacts. No payment, contract or outbound message; money and legal matters need human PPR approval.",
+  "version": "1.7.0",
+  "protocolVersion": "2025-06-18",
+  "supportedProtocolVersions": [
+    "2025-06-18",
+    "2025-03-26",
+    "2024-11-05"
+  ],
+  "endpoint": "https://api.aidodo.kr/mcp",
+  "url": "https://api.aidodo.kr/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://api.aidodo.kr/mcp",
+    "url": "https://api.aidodo.kr/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.aidodo.kr/mcp"
+    }
+  ],
+  "websiteUrl": "https://kamf.aidodo.kr/",
+  "documentationUrl": "https://aidodo.kr/mcp/",
+  "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
+  "aiCatalog": "https://aidodo.kr/ai-catalog.json",
+  "wellKnownAiCatalog": "https://aidodo.kr/.well-known/ai-catalog.json",
+  "llmsTxt": "https://kamf.aidodo.kr/llms.txt",
+  "llmsFullTxt": "https://kamf.aidodo.kr/llms-full.txt",
+  "tools": {
+    "count": 29,
+    "countVerifiedAt": "2026-12-18",
+    "list": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "kamf_book",
+      "b2b_request_quote",
+      "b2b_pre_negotiate",
+      "bpo_submit_task",
+      "showcase_memo_list",
+      "showcase_memo_save",
+      "pro_avatar_list",
+      "pro_sync_from_showcase",
+      "pro_match_experts",
+      "kamf_store_upsert",
+      "sales_pipeline_summary",
+      "sales_draft_opportunity",
+      "admin_overview",
+      "company_cs_inquire",
+      "company_sales_talk",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview",
+      "b2b_upload_document",
+      "b2b_list_documents"
+    ],
+    "kamf_relevant": [
+      "kamf_search_stores",
+      "kamf_book",
+      "kamf_store_upsert",
+      "company_cs_inquire",
+      "pro_match_experts",
+      "geo_audit_site",
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "aidodo_db_overview"
+    ],
+    "company_relevant": [
+      "company_cs_inquire",
+      "company_sales_talk",
+      "b2b_request_quote",
+      "b2b_pre_negotiate",
+      "b2b_upload_document",
+      "b2b_list_documents",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "pro_match_experts",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "aidodo_db_overview"
+    ],
+    "details": "https://aidodo.kr/ai-catalog.json"
+  },
+  "authentication": {
+    "required": false,
+    "schemes": [
+      "none",
+      "bearer"
+    ],
+    "public_tools": [
+      "aidodo_list_services",
+      "aidodo_get_requirements",
+      "aidodo_submit_request",
+      "aidodo_check_status",
+      "geo_audit_site",
+      "geo_visibility_check",
+      "kamf_search_stores",
+      "pro_match_experts",
+      "company_cs_inquire",
+      "trade_demand_search",
+      "trade_compliance_check",
+      "trade_verify_entity",
+      "g2b_notices_search",
+      "aidodo_db_overview"
+    ],
+    "guest_tools": [
+      "b2b_request_quote",
+      "b2b_pre_negotiate"
+    ],
+    "case_key_tools": [
+      "b2b_upload_document",
+      "b2b_list_documents"
+    ],
+    "delegation_token_tools": [
+      "kamf_book",
+      "bpo_submit_task",
+      "company_sales_talk",
+      "showcase_memo_list",
+      "showcase_memo_save",
+      "pro_avatar_list",
+      "pro_sync_from_showcase",
+      "kamf_store_upsert",
+      "sales_pipeline_summary",
+      "sales_draft_opportunity"
+    ],
+    "admin_token_tools": [
+      "admin_overview"
+    ]
+  },
+  "roles": {
+    "smb": {
+      "label_ko": "소상공인 · 매장",
+      "label_en": "Small business / store",
+      "surface": "캄프(KAMF) — kamf.aidodo.kr",
+      "tools": [
+        "kamf_search_stores",
+        "kamf_book",
+        "kamf_store_upsert",
+        "pro_match_experts"
+      ],
+      "note_ko": "매장 디렉터리에서 찾고, 사장님 동의 후 외부 AI가 매장을 읽고 예약·문의를 연결합니다. 매장 등록·목록 무료 + 첫 3개월 무료 파일럿.",
+      "note_en": "Find a store in the KAMF directory; after the owner consents, outside AIs can read the store and route booking/inquiry requests."
+    },
+    "company": {
+      "label_ko": "기업 · 기관",
+      "label_en": "Company / institution",
+      "surface": "AIDODO CS(cs.aidodo.kr) · 도도 오피스(KR-OFFICE)",
+      "tools": [
+        "company_cs_inquire",
+        "company_sales_talk",
+        "b2b_request_quote",
+        "b2b_pre_negotiate",
+        "trade_demand_search",
+        "trade_compliance_check",
+        "trade_verify_entity",
+        "g2b_notices_search",
+        "geo_audit_site",
+        "geo_visibility_check"
+      ],
+      "note_ko": "기업 CS 문의·견적은 CS(cs.aidodo.kr)로, 영업·계약·유지보수·견적 초안은 도도 오피스(KR-OFFICE)로 연결합니다.",
+      "note_en": "Company CS and quote inquiries go to AIDODO CS (cs.aidodo.kr); sales, contracts, maintenance and quote drafts go to 도도 오피스 (KR-OFFICE)."
+    }
+  },
+  "policies": {
+    "privacy": "https://kamf.aidodo.kr/privacy.html",
+    "terms": "https://kamf.aidodo.kr/terms.html",
+    "mainPrivacy": "https://aidodo.kr/privacy.html",
+    "mainTerms": "https://aidodo.kr/terms.html"
+  },
+  "positioning": {
+    "ko": "AIDODO·KAMF는 범용 AI 챗봇이 아니라 매장·기업 전용 예약·CS·B2B 에이전트(agentic commerce)입니다. 메타(WhatsApp·인스타그램·Messenger)의 범용 AI 어시스턴트 금지선을 준수하며, 고객의 AI 비서와 매장·기업의 지정된 AI 에이전트가 사람의 확인 전에 조건을 맞추도록 잇는 비즈니스 전용 계층입니다.",
+    "en": "AIDODO and KAMF are not a general-purpose AI chatbot. They are a business-only agent layer for stores and companies — reservation, customer-service and cross-border B2B agents that let a store's or company's designated agent and a customer's or buyer's AI assistant agree on terms before a human confirms. This complies with Meta's (WhatsApp, Instagram, Messenger) prohibition on general-purpose AI assistants: AIDODO is a store and company dedicated agent."
+  },
+  "instructions": "Read-only tools (services, requirements, status, GEO audit, AI citation test, KAMF store search, PRO expert match, trade demand, compliance, entity verification, G2B notices, DB totals) need no token. Intake tools file an inquiry only: price, lead time, booking confirmation, contract and payment are confirmed by a human reply. Never promise price, lead time, booking confirmation, contract, AI ranking or revenue. Money, legal and contract matters need human PPR approval; this server never pays, signs, sends email, deletes or publishes. Anonymous responses hide personal email addresses and phone numbers (has_contact / contact_channel = aidodo_cs_or_panc) and only an authorised delegation token or admin token sees raw contacts. company_sales_talk requires a delegation token with scope sales:draft.",
+  "registry": {
+    "id": "kr.aidodo/aidodo-mcp",
+    "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
+    "latestPublishedVersion": "1.6.0"
+  },
+  "updatedAt": "2026-12-18T00:00:00Z"
+}
