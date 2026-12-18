@@ -2192,3 +2192,23 @@ body.is-owner .foot-links .foot-guest{display:none;}
   .pl-hdr .pl-pickle-s,.pl-hdr .pl-menu-t,.pl-hdr .pl-login .pl-login-s{font-size:9px;letter-spacing:-.04em;}
   .pl-hdr .pl-login svg{width:16px;height:16px;}
 }
+
+/* ── 통합 검색 3분류 배지(소상공인·중소기업·공공기관) + 동의 3갈래 모달 (2026-12-18) ── */
+.ik-gp-card .ik-name-row{align-items:center;gap:6px;}
+.ik-kind-badge{display:inline-flex;align-items:center;flex:none;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:820;letter-spacing:-.01em;line-height:1.2;border:1px solid transparent;white-space:nowrap;}
+.ik-kind-smb{background:#E9F5F1;border-color:#BFE0D6;color:#0B5D50;}
+.ik-kind-sme{background:#EEF2FF;border-color:#CCD8FA;color:#2E4496;}
+.ik-kind-public{background:#FBF3E4;border-color:#EAD6B0;color:#7A5317;}
+.ik-gp-b-corp{background:#F1F5F9;border-color:#D8E1EA;color:#334155;}
+.gp-consent-btn{font-weight:760;}
+.gp-consent-route{margin:0 0 10px;padding:9px 11px;border-radius:10px;background:#F2F8F6;border:1px solid #CFE4DE;color:#0B5D50;font-size:12.5px;font-weight:760;line-height:1.5;overflow-wrap:anywhere;}
+.gp-consent-status{min-height:16px;margin:10px 0 0;font-size:12px;font-weight:700;color:#0E7A5F;overflow-wrap:anywhere;}
+.gp-consent-status.is-err{color:#B42318;}
+.gp-res-ok{font-size:15px;font-weight:820;color:#0B5D50;margin-bottom:8px;}
+.gp-res-code{margin:0 0 6px;font-size:12.5px;color:#4B5B56;}
+.gp-res-code b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#0B3E37;letter-spacing:.01em;}
+.gp-res-route{margin:0 0 8px;font-size:13px;font-weight:760;color:#1B2432;line-height:1.5;overflow-wrap:anywhere;}
+.gp-res-steps{margin:0 0 4px;padding-left:20px;font-size:12.6px;line-height:1.65;color:#374151;}
+.gp-res-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+.gp-res-acts .btn{flex:1 1 auto;min-width:0;text-align:center;}
+@media (max-width:420px){.gp-res-acts .btn{flex:1 1 100%;}}

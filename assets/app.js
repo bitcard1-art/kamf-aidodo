@@ -4381,7 +4381,7 @@
       '<section class="df-main" id="dfFind">' +
         '<div class="df-pilotnote" role="note">' +
           '<p class="df-pn-t">' + L5('AIDODO 통합 DB 기초 풀 위에서, 사장님 동의 매장 파일럿을 모집 중입니다 — 한 동네·한 업종 100곳 목표', 'On top of the AIDODO integrated DB base pool, we are recruiting a consent pilot — 100 stores in one neighbourhood and one category', 'Trên nền CSDL tích hợp AIDODO, đang tuyển thử nghiệm đồng ý — 100 quán trong một khu phố, một ngành', 'AIDODO統合DBの基礎プールの上で、オーナー同意店舗のパイロットを募集中 — 一つの街・一つの業種100店が目標', '在 AIDODO 整合資料庫基礎池之上，正招募老闆同意店家試辦 — 一個街區、一個業別 100 家為目標') + '</p>' +
-          '<p class="df-pn-d">' + L5('지도에 깔린 수는 동의 전 후보입니다. 입점·기본 AI 응대 월 29,000원부터(VAT 별도) · 첫 2주 무료 파일럿', 'The number on the map counts candidates before consent. Listing and basic AI response from ₩29,000/month (VAT excluded) · first 2 weeks free', 'Số trên bản đồ là ứng viên trước khi đồng ý. Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 2 tuần đầu miễn phí', '地図上の数は同意前の候補です。掲載・基本AI応答は月29,000ウォンから（VAT別）・最初の2週間は無料パイロット', '地圖上的數字是同意前候選。上架與基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 2 週免費試辦') + '</p>' +
+          '<p class="df-pn-d">' + L5('지도에 깔린 수는 동의 전 후보입니다. 입점·기본 AI 응대 월 29,000원부터(VAT 별도) · 첫 3개월 무료 파일럿', 'The number on the map counts candidates before consent. Listing and basic AI response from ₩29,000/month (VAT excluded) · first 3 months free', 'Số trên bản đồ là ứng viên trước khi đồng ý. Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 3 tháng đầu miễn phí', '地図上の数は同意前の候補です。掲載・基本AI応答は月29,000ウォンから（VAT別）・最初の3か月は無料パイロット', '地圖上的數字是同意前候選。上架與基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 3 個月免費試辦') + '</p>' +
         '</div>' +
         '<div class="df-searchwrap">' +
           '<div class="df-searchbig">' +
@@ -4449,7 +4449,7 @@
             '<button type="button" class="ik-more" id="ikMore" hidden>' + L5('20곳 더 보기', 'Show 20 more', 'Xem thêm 20', 'さらに20店を見る', '再看 20 家') + '</button>' +
             /* 구글 Places 실시간 합산 — api.aidodo.kr/v1/kamf/places-search (2026-12-16) */
             '<div class="ik-gp" id="ikGp" hidden>' +
-              '<div class="ik-gp-h"><h2 id="ikGpH">' + L5('실시간 외부 검색', 'Live external results', 'Kết quả trực tiếp bên ngoài', '外部リアルタイム検索', '即時外部搜尋') + '</h2><p id="ikGpCount"></p></div>' +
+              '<div class="ik-gp-h"><h2 id="ikGpH">' + L5('통합 검색 결과 — 소상공인 · 중소기업 · 공공기관', 'Unified results — small businesses · SMEs · public institutions', 'Kết quả hợp nhất — hộ kinh doanh · doanh nghiệp · cơ quan công', '統合検索結果 — 小規模事業者・中小企業・公共機関', '整合搜尋結果 — 小微商家 · 中小企業 · 公共機構') + '</h2><p id="ikGpCount"></p></div>' +
               '<p class="ik-gp-note" id="ikGpNote"></p>' +
               '<div class="ik-feed" id="ikGpGrid"></div>' +
             '</div>' +
@@ -4484,9 +4484,9 @@
 
       '<section class="df-b2b">' +
         '<div class="df-b2b-txt">' +
-          '<p class="df-b2b-k">' + L5('기업 · 해외 바이어', 'Companies · overseas buyers', 'Doanh nghiệp · người mua nước ngoài', '企業・海外バイヤー', '企業 · 海外買家') + '</p>' +
-          '<h2>' + L5('기업·해외 바이어를 찾으시나요?', 'Looking for companies or overseas buyers?', 'Bạn tìm doanh nghiệp hoặc người mua nước ngoài?', '企業・海外バイヤーをお探しですか？', '在找企業或海外買家嗎？') + '</h2>' +
-          '<p>' + L5('이 화면은 소상공인·매장 탐색입니다. 국내 기업·해외 바이어 DB는 AIDODO 사람 디렉터리에서 봅니다 — 국내 기업 108,358곳 · 해외 바이어 32,379곳(190개국) · 해외 진출 법인 31,693건, 2026-12-12 기준 실제 DB 조회 수치입니다.', 'This screen is for small businesses and stores. Company and overseas-buyer data lives in the AIDODO people directory — 108,358 Korean companies, 32,379 overseas buyers in 190 countries and 31,693 overseas entities, queried live on 12 Dec 2026.', 'Màn hình này dành cho hộ kinh doanh và cửa hàng. Dữ liệu doanh nghiệp và người mua nước ngoài ở danh bạ AIDODO — 108.358 doanh nghiệp Hàn Quốc, 32.379 người mua ở 190 quốc gia, 31.693 pháp nhân nước ngoài, truy vấn ngày 12/12/2026.', 'この画面は小規模事業者・店舗の探索です。企業・海外バイヤーのDBはAIDODOの人物ディレクトリにあります — 韓国企業108,358社・海外バイヤー32,379社（190か国）・海外進出法人31,693件、2026年12月12日時点の実DB照会値です。', '此畫面為小微商家與店家探索。企業與海外買家資料在 AIDODO 人物目錄 — 韓國企業 108,358 家、海外買家 32,379 家（190 國）、海外法人 31,693 件，為 2026-12-12 實際資料庫查詢值。') + '</p>' +
+          '<p class="df-b2b-k">' + L5('중소기업 · 공공기관 · 해외 바이어', 'SMEs · public institutions · overseas buyers', 'Doanh nghiệp nhỏ và vừa · cơ quan công · người mua nước ngoài', '中小企業・公共機関・海外バイヤー', '中小企業 · 公共機構 · 海外買家') + '</p>' +
+          '<h2>' + L5('중소기업·공공기관·해외 바이어를 찾으시나요?', 'Looking for an SME, a public institution or overseas buyers?', 'Bạn tìm doanh nghiệp nhỏ và vừa, cơ quan công hoặc người mua nước ngoài?', '中小企業・公共機関・海外バイヤーをお探しですか？', '在找中小企業、公共機構或海外買家嗎？') + '</h2>' +
+          '<p>' + L5('이 통합 검색은 소상공인 매장·중소기업·공공기관을 함께 찾습니다. 소상공인은 캄프(kamf.aidodo.kr) 사장님 AI 매니저가 예약·문의·응대를 맡고(등록·목록 무료 + 첫 3개월 무료), 중소기업은 cs.aidodo.kr · 도도 오피스(KR-OFFICE)가 기업 CS·영업·협업을 맡습니다(첫 3개월 무료 시범). 공공기관은 퍼블릭(공공 전담 · KR-OFFICE 공공트랙)으로 이어집니다. 해외 바이어 32,379곳(190개국)은 b2b.aidodo.kr 에서 봅니다.', 'This unified search covers small-business stores, SMEs and public institutions together. Small businesses get the KAMF (kamf.aidodo.kr) owner AI manager for bookings, enquiries and replies (listing free + first 3 months free). SMEs are handled by cs.aidodo.kr · Dodo Office (KR-OFFICE) for corporate CS, sales and collaboration (first 3 months free trial). Public institutions connect to Public (dedicated public track at KR-OFFICE). The 32,379 overseas buyers (190 countries) are on b2b.aidodo.kr.', 'Tìm kiếm hợp nhất này gồm hộ kinh doanh (cửa hàng), doanh nghiệp nhỏ và vừa và cơ quan công. Hộ kinh doanh dùng trợ lý AI chủ quán KAMF (kamf.aidodo.kr) cho đặt chỗ, câu hỏi, trả lời (đăng ký, danh bạ miễn phí + 3 tháng đầu miễn phí). Doanh nghiệp nhỏ và vừa do cs.aidodo.kr · Dodo Office (KR-OFFICE) phụ trách CS, bán hàng, cộng tác (dùng thử 3 tháng đầu miễn phí). Cơ quan công kết nối tới Public (bộ phận công riêng · KR-OFFICE). 32.379 người mua nước ngoài (190 quốc gia) xem tại b2b.aidodo.kr.', 'この統合検索は小規模事業者の店舗・中小企業・公共機関を一緒に探します。小規模事業者はKAMF（kamf.aidodo.kr）のオーナーAIマネージャーが予約・問い合わせ・応対を担当（登録・掲載無料＋最初の3か月無料）、中小企業は cs.aidodo.kr・ドドオフィス（KR-OFFICE）が企業CS・営業・協業を担当（最初の3か月無料パイロット）、公共機関はパブリック（公共専任・KR-OFFICE 公共トラック）へつながります。海外バイヤー32,379社（190か国）は b2b.aidodo.kr で見られます。', '此整合搜尋一起找小微商家店家、中小企業與公共機構。小微商家由 KAMF（kamf.aidodo.kr）老闆 AI 經理負責預約、詢問與應對（上架、名錄免費 + 前 3 個月免費）；中小企業由 cs.aidodo.kr · 도도 오피스（KR-OFFICE）負責企業客服、業務與協作（前 3 個月免費試辦）；公共機構連到 퍼블릭（公共專責 · KR-OFFICE 公共軌道）。海外買家 32,379 家（190 國）請看 b2b.aidodo.kr。') + '</p>' +
         '</div>' +
         '<button type="button" class="pl-btn p" data-b2b>' + L5('b2b.aidodo.kr 열기', 'Open b2b.aidodo.kr', 'Mở b2b.aidodo.kr', 'b2b.aidodo.kr を開く', '開啟 b2b.aidodo.kr') + ' ↗</button>' +
       '</section>' +
@@ -5073,6 +5073,7 @@
      검색할 때만 부른다(타이핑마다 치지 않음): 520ms 디바운스 + 5분 캐시 + 이전 요청 취소.
      공공데이터 목록·숫자는 그대로 두고, 아래에 구글 결과를 따로 모아 보여 준다. */
   const GP_API = 'https://api.aidodo.kr/v1/kamf/places-search';
+  const GP_CONSENT_API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/consents';
   const GP_CACHE_MS = 5 * 60 * 1000;
   let gpTimer = null, gpAbort = null, gpTick = 0;
   const gpCache = {};
@@ -5154,22 +5155,40 @@
     return (d && (d['note_' + l] || d.note_ko)) || '';
   }
 
+  /* 3분류 머리 배지 — 소상공인(매장) · 중소기업(기업) · 공공기관 */
+  function gpKind(it) {
+    const k = (it && (it.badge_key || it.entity_type)) || (it && it.kind === 'company' ? 'sme' : it && it.kind === 'public' ? 'public' : 'smb');
+    if (k === 'sme') return { k: 'sme', cls: 'ik-kind-sme', label: L5('중소기업', 'SME', 'Doanh nghiệp nhỏ và vừa', '中小企業', '中小企業') };
+    if (k === 'public') return { k: 'public', cls: 'ik-kind-public', label: L5('공공기관', 'Public institution', 'Cơ quan công', '公共機関', '公共機構') };
+    return { k: 'smb', cls: 'ik-kind-smb', label: L5('소상공인', 'Small business', 'Hộ kinh doanh', '小規模事業者', '小微商家') };
+  }
+
   function gpCard(it, i) {
-    const rating = (typeof it.rating === 'number' && it.rating > 0) ? it.rating.toFixed(1) : '';
-    const reviews = (typeof it.review_count === 'number' && it.review_count > 0) ? it.review_count : 0;
-    const open = (it.open_now === true)
+    const kind = gpKind(it);
+    const isCorp = kind.k !== 'smb';
+    const rating = (!isCorp && typeof it.rating === 'number' && it.rating > 0) ? it.rating.toFixed(1) : '';
+    const reviews = (!isCorp && typeof it.review_count === 'number' && it.review_count > 0) ? it.review_count : 0;
+    const open = (isCorp) ? '' : (it.open_now === true
       ? '<span class="ik-gp-open">' + L5('영업 중', 'Open now', 'Đang mở', '営業中', '營業中') + '</span>'
-      : (it.open_now === false ? '<span class="ik-gp-shut">' + L5('영업 종료', 'Closed', 'Đã đóng', '営業終了', '已打烊') + '</span>' : '');
-    return '<article class="ik-card ik-gp-card">' +
-      '<div class="ik-name-row"><h3 class="ik-name"><b>' + esc(it.name) + '</b></h3>' +
+      : (it.open_now === false ? '<span class="ik-gp-shut">' + L5('영업 종료', 'Closed', 'Đã đóng', '営業終了', '已打烊') + '</span>' : ''));
+    const srcPill = isCorp
+      ? '<span class="ik-gp-b ik-gp-b-corp">' + (kind.k === 'public'
+          ? L5('AIDODO 공공기관 DB', 'AIDODO public DB', 'CSDL cơ quan công AIDODO', 'AIDODO 公共機関DB', 'AIDODO 公共機構資料庫')
+          : L5('AIDODO 기업 DB', 'AIDODO company DB', 'CSDL doanh nghiệp AIDODO', 'AIDODO 企業DB', 'AIDODO 企業資料庫')) + '</span>'
+      : '<span class="ik-gp-b">' + L5('실시간 조회', 'Live lookup', 'Truy vấn trực tiếp', 'リアルタイム照会', '即時查詢') + '</span>';
+    const placeLine = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
+    return '<article class="ik-card ik-gp-card" data-gp-kind="' + kind.k + '">' +
+      '<div class="ik-name-row"><span class="ik-kind-badge ' + kind.cls + '">' + kind.label + '</span>' +
+        '<h3 class="ik-name"><b>' + esc(it.name) + '</b></h3>' +
         (it.category ? '<span class="ik-cat-inline">' + esc(it.category) + '</span>' : '') + '</div>' +
-      '<p class="ik-gp-src"><span class="ik-gp-b">' + L5('실시간 조회', 'Live lookup', 'Truy vấn trực tiếp', 'リアルタイム照会', '即時查詢') + '</span>' + open +
+      '<p class="ik-gp-src">' + srcPill + open +
         (rating ? '<span class="ik-gp-star">★ ' + rating + (reviews ? ' · ' + L5('리뷰', 'reviews', 'đánh giá', 'レビュー', '評論') + ' ' + reviews.toLocaleString() : '') + '</span>' : '') +
       '</p>' +
-      (it.address ? '<p class="ik-addr">' + esc(it.address) + '</p>' : '') +
+      (placeLine ? '<p class="ik-addr">' + esc(placeLine) + '</p>' : '') +
       '<div class="ik-card-acts">' +
         (it.google_url ? '<a class="ik-btn" href="' + esc(it.google_url) + '" target="_blank" rel="noopener">' + L5('구글 지도 ↗', 'Open in Google Maps ↗', 'Google Maps ↗', 'Googleマップ ↗', 'Google 地圖 ↗') + '</a>' : '') +
-        '<button type="button" class="ik-btn p" data-gp-focus="' + i + '">' + L5('캄프 지도에서 보기', 'Show on the KAMF map', 'Xem trên bản đồ KAMF', 'KAMF地図で表示', '在 KAMF 地圖查看') + '</button>' +
+        (!isCorp ? '<button type="button" class="ik-btn" data-gp-focus="' + i + '">' + L5('캄프 지도에서 보기', 'Show on the KAMF map', 'Xem trên bản đồ KAMF', 'KAMF地図で表示', '在 KAMF 地圖查看') + '</button>' : '') +
+        '<button type="button" class="ik-btn p gp-consent-btn" data-gp-consent="' + i + '">' + L5('동의하고 AI 바로 시작하기', 'Agree and start AI now', 'Đồng ý và bắt đầu AI ngay', '同意してAIを今すぐ開始', '同意並立即開始 AI') + '</button>' +
       '</div></article>';
   }
 
@@ -5189,7 +5208,7 @@
     if (note) {
       /* 서버가 주는 안내문(note_*)은 수집 경로를 드러내는 문구가 섞일 수 있어 쓰지 않고,
          다섯 언어로 같은 뜻의 자체 안내문만 표시한다. */
-      note.textContent = L5('AIDODO 통합 DB와 실시간 조회 기본 정보 + KAMF AI 문의·예약 연결이 가능합니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 미등록이며, KAMF는 검색 순위를 보장하지 않습니다.', 'AIDODO integrated DB and live-lookup basics, plus KAMF AI inquiries and bookings. Menu, hours and booking stay unregistered until the owner connects, and KAMF does not guarantee ranking.', 'Thông tin cơ bản từ CSDL tích hợp AIDODO và truy vấn trực tiếp + hỏi đáp, đặt chỗ qua AI KAMF. Thực đơn, giờ, đặt chỗ chưa đăng ký đến khi chủ quán liên kết; KAMF không bảo đảm thứ hạng.', 'AIDODO統合DBとリアルタイム照会の基本情報 + KAMF AIへの問い合わせ・予約ができます。メニュー・営業時間・予約はオーナー連携まで未登録で、KAMFは表示順位を保証しません。', 'AIDODO 整合資料庫與即時查詢基本資訊 + 可向 KAMF AI 詢問、訂位。菜單、營業時間、訂位在老闆連結前為未登錄，KAMF 不保證排名。');
+      note.textContent = L5('소상공인(매장) · 중소기업 · 공공기관을 함께 찾습니다. 각 카드의 동의 버튼으로 바로 시작합니다 — 소상공인은 캄프(kamf.aidodo.kr) 사장님 AI 매니저(등록·목록 무료 + 첫 3개월 무료), 중소기업은 cs.aidodo.kr · 도도 오피스(KR-OFFICE)의 기업 CS·영업·협업(첫 3개월 무료 시범), 공공기관은 퍼블릭(공공 전담 · 공공트랙)으로 이어집니다. 사업자 연락처는 표시하지 않으며, KAMF는 검색 순위를 보장하지 않습니다.', 'Small businesses (stores), SMEs and public institutions are searched together. Use the consent button on each card to start — small businesses go to the KAMF (kamf.aidodo.kr) owner AI manager (listing free + first 3 months free), SMEs to cs.aidodo.kr · Dodo Office (KR-OFFICE) for corporate CS, sales and collaboration (first 3 months free trial), public institutions to Public (dedicated public track). Business contact details are not shown, and KAMF does not guarantee ranking.', 'Tìm chung hộ kinh doanh (cửa hàng) · doanh nghiệp nhỏ và vừa · cơ quan công. Nhấn nút đồng ý trên mỗi thẻ để bắt đầu — hộ kinh doanh vào trợ lý AI chủ quán KAMF (kamf.aidodo.kr; đăng ký, danh bạ miễn phí + 3 tháng đầu miễn phí), doanh nghiệp vào cs.aidodo.kr · Dodo Office (KR-OFFICE) cho CS, bán hàng, cộng tác (dùng thử 3 tháng đầu miễn phí), cơ quan công vào Public (bộ phận công riêng). Không hiển thị liên hệ doanh nghiệp; KAMF không bảo đảm thứ hạng.', '小規模事業者（店舗）・中小企業・公共機関を一緒に探します。各カードの同意ボタンで開始 — 小規模事業者はKAMF（kamf.aidodo.kr）オーナーAIマネージャー（登録・掲載無料＋最初の3か月無料）、中小企業は cs.aidodo.kr・ドドオフィス（KR-OFFICE）の企業CS・営業・協業（最初の3か月無料パイロット）、公共機関はパブリック（公共専任・公共トラック）へ。事業者の連絡先は表示せず、KAMFは表示順位を保証しません。', '一起搜尋小微商家（店家）· 中小企業 · 公共機構。點擊卡片上的同意按鈕立即開始 — 小微商家連到 KAMF（kamf.aidodo.kr）老闆 AI 經理（上架、名錄免費 + 前 3 個月免費），中小企業連到 cs.aidodo.kr · 도도 오피스（KR-OFFICE）的企業客服、業務與協作（前 3 個月免費試辦），公共機構連到 퍼블릭（公共專責 · 公共軌道）。不顯示企業聯絡方式，KAMF 不保證排名。');
     }
     box.hidden = false;
     /* 지도 핀은 공공데이터 결과를 그대로 두고, 구글 결과는 따로 찍어 누를 때만 보여 준다. */
@@ -5205,6 +5224,207 @@
       .addTo(gpLayer)
       .bindPopup('<b>' + esc(it.name) + '</b>' + (it.category ? '<br>' + esc(it.category) : '') + (it.rating ? '<br>★ ' + it.rating : ''));
     try { dfMap.setView([it.lat, it.lng], Math.max(dfMap.getZoom() || 12, 16)); m.openPopup(); } catch (e) {}
+  }
+
+  /* ── 통합 검색 카드 동의 → 3갈래 즉시 분기 (2026-12-18 확정) ──
+     소상공인(매장) → 캄프 사장님 AI 매니저
+     중소기업(기업) → 도도 오피스(aidodo.kr/office/) · KR-OFFICE — CS·영업·업무
+     공공기관 → 퍼블릭(공공 전담 · KR-OFFICE 공공트랙) — CS·조달·유지보수
+     업체 본인이 대표·위임 담당자임을 확인하고 연락처를 넣어 동의한 건만 POST /v1/kamf/consents 로 접수한다. */
+  let gpcItem = null;
+
+  function gpcT(kind) {
+    if (kind === 'sme') {
+      return {
+        title: L5('우리 기업 AI 시작 — 동의', 'Start AI for our company — consent', 'Bắt đầu AI cho doanh nghiệp — đồng ý', '企業のAI開始 — 同意', '我們企業開始 AI — 同意'),
+        lead: L5('동의하면 cs.aidodo.kr · 도도 오피스(KR-OFFICE)가 기업 CS부터 영업·협업을 이어서 맡습니다. 첫 3개월 무료 시범입니다.', 'Once you agree, cs.aidodo.kr · Dodo Office (KR-OFFICE) takes over corporate customer service, sales and collaboration. The first 3 months are a free trial.', 'Khi đồng ý, cs.aidodo.kr · Dodo Office (KR-OFFICE) tiếp nhận CS doanh nghiệp, bán hàng và cộng tác. 3 tháng đầu dùng thử miễn phí.', '同意すると、cs.aidodo.kr・ドドオフィス（KR-OFFICE）が企業CSから営業・協業まで引き受けます。最初の3か月は無料パイロットです。', '同意後，由 cs.aidodo.kr · 도도 오피스（KR-OFFICE）承接企業客服、業務與協作。前 3 個月免費試辦。'),
+        route: L5('연결: cs.aidodo.kr · 도도 오피스(KR-OFFICE) — 기업 CS·영업·협업', 'Route: cs.aidodo.kr · Dodo Office (KR-OFFICE) — corporate CS, sales and collaboration', 'Kết nối: cs.aidodo.kr · Dodo Office (KR-OFFICE) — CS, bán hàng, cộng tác', '連携先：cs.aidodo.kr・ドドオフィス（KR-OFFICE）— 企業CS・営業・協業', '連結：cs.aidodo.kr · 도도 오피스（KR-OFFICE）— 企業客服 · 業務 · 協作'),
+      };
+    }
+    if (kind === 'public') {
+      return {
+        title: L5('공공기관 AI 상담 — 동의', 'Public agency AI consultation — consent', 'Tư vấn AI cho cơ quan công — đồng ý', '公共機関のAI相談 — 同意', '公共機構 AI 諮詢 — 同意'),
+        lead: L5('동의하면 퍼블릭(공공 전담 · KR-OFFICE 공공트랙)이 CS·조달·유지보수를 이어서 맡습니다.', 'Once you agree, Public (the dedicated public track at KR-OFFICE) takes over CS, procurement and maintenance.', 'Khi đồng ý, Public (bộ phận công riêng · KR-OFFICE công track) tiếp nhận CS, đấu thầu và bảo trì.', '同意すると、パブリック（公共専任・KR-OFFICE 公共トラック）がCS・調達・保守を引き受けます。', '同意後，由 퍼블릭（公共專責 · KR-OFFICE 公共軌道）承接客服、採購與維護。'),
+        route: L5('연결: 퍼블릭 — 공공 전담 · KR-OFFICE 공공트랙', 'Route: Public — dedicated public track, KR-OFFICE', 'Kết nối: Public — bộ phận công riêng, KR-OFFICE', '連携先：パブリック — 公共専任・KR-OFFICE 公共トラック', '連結：퍼블릭 — 公共專責 · KR-OFFICE 公共軌道'),
+      };
+    }
+    return {
+      title: L5('내 가게 AI 활성화 동의', 'Consent to turn on AI for my store', 'Đồng ý bật AI cho quán của tôi', '自店のAI有効化に同意', '同意開啟我的店家 AI'),
+      lead: L5('동의하면 캄프(kamf.aidodo.kr) 사장님 AI 매니저가 예약·문의·응대를 이어서 맡습니다. 등록·목록 무료 + 첫 3개월 무료.', 'Once you agree, the KAMF (kamf.aidodo.kr) owner AI manager handles bookings, enquiries and replies. Listing free + first 3 months free.', 'Khi đồng ý, trợ lý AI chủ quán KAMF (kamf.aidodo.kr) nhận đặt chỗ, câu hỏi và trả lời. Đăng ký, danh bạ miễn phí + 3 tháng đầu miễn phí.', '同意すると、KAMF（kamf.aidodo.kr）のオーナーAIマネージャーが予約・問い合わせ・応対を引き受けます。登録・掲載無料＋最初の3か月無料。', '同意後，由 KAMF（kamf.aidodo.kr）老闆 AI 經理承接訂位、詢問與應對。上架、名錄免費 + 前 3 個月免費。'),
+      route: L5('연결: 캄프(kamf.aidodo.kr) 사장님 AI 매니저 — 등록·목록 무료 + 첫 3개월 무료', 'Route: KAMF (kamf.aidodo.kr) owner AI manager — listing free + first 3 months free', 'Kết nối: trợ lý AI chủ quán KAMF (kamf.aidodo.kr) — đăng ký, danh bạ miễn phí + 3 tháng đầu miễn phí', '連携先：KAMF（kamf.aidodo.kr）オーナーAIマネージャー — 登録・掲載無料＋最初の3か月無料', '連結：KAMF（kamf.aidodo.kr）老闆 AI 經理 — 上架、名錄免費 + 前 3 個月免費'),
+    };
+  }
+
+  function gpcSubmitLabel() {
+    return L5('동의하고 AI 바로 시작하기', 'Agree and start AI now', 'Đồng ý và bắt đầu AI ngay', '同意してAIを今すぐ開始', '同意並立即開始 AI');
+  }
+
+  function ensureGpConsentModal() {
+    let el = document.getElementById('gpConsentModal');
+    if (el) return el;
+    el = document.createElement('div');
+    el.className = 'modal';
+    el.id = 'gpConsentModal';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-labelledby', 'gpConsentTitle');
+    el.hidden = true;
+    el.innerHTML = '<div class="modal-veil" data-gpc-close></div>' +
+      '<div class="modal-card" role="document">' +
+        '<div class="modal-head"><div>' +
+          '<h3 id="gpConsentTitle"></h3>' +
+          '<p><b id="gpConsentStore"></b> · <span id="gpConsentLead"></span></p>' +
+        '</div>' +
+        '<button type="button" class="modal-x" data-gpc-close aria-label="닫기">✕</button></div>' +
+        '<div class="modal-body">' +
+          '<div id="gpConsentForm">' +
+            '<p id="gpConsentRoute" class="gp-consent-route"></p>' +
+            '<label class="cbox owner"><input type="checkbox" id="gpConsentOwner"><span><b id="gpConsentOwnerT"></b><span id="gpConsentOwnerD"></span></span></label>' +
+            '<div class="consent-link-grid"><label class="consent-f wide"><span id="gpConsentContactL"></span>' +
+              '<input type="text" id="gpConsentContact" autocomplete="email" inputmode="email"></label></div>' +
+            '<p class="modal-note" id="gpConsentNote"></p>' +
+            '<p id="gpConsentStatus" class="gp-consent-status" role="status" aria-live="polite"></p>' +
+            '<div class="modal-acts">' +
+              '<button type="button" class="btn btn-ghost" data-gpc-close id="gpConsentCancel"></button>' +
+              '<button type="button" class="btn btn-primary" id="gpConsentSubmit"></button>' +
+            '</div>' +
+          '</div>' +
+          '<div id="gpConsentResult" hidden></div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (e) {
+      const c = e.target && e.target.closest ? e.target.closest('[data-gpc-close]') : null;
+      if (c) { e.preventDefault(); gpcClose(); return; }
+      if (e.target && e.target.id === 'gpConsentSubmit') { e.preventDefault(); gpcSubmit(); }
+    });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape') gpcClose(); });
+    return el;
+  }
+
+  function gpcClose() {
+    const el = document.getElementById('gpConsentModal');
+    if (!el) return;
+    el.classList.remove('open');
+    el.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function gpcOpen(i) {
+    const it = gpLast[i];
+    if (!it) return;
+    gpcItem = it;
+    const kind = gpKind(it).k;
+    const T2 = gpcT(kind);
+    const el = ensureGpConsentModal();
+    el.querySelector('#gpConsentTitle').textContent = T2.title;
+    el.querySelector('#gpConsentStore').textContent = it.name || '';
+    el.querySelector('#gpConsentLead').textContent = T2.lead;
+    el.querySelector('#gpConsentRoute').textContent = T2.route;
+    el.querySelector('#gpConsentOwnerT').textContent = L5('나는 이 사업장(기관)의 대표이거나 위임받은 담당자입니다.', 'I am the owner or an authorised representative of this business (institution).', 'Tôi là chủ hoặc người được ủy quyền của cơ sở (cơ quan) này.', '私はこの事業所（機関）の代表または委任を受けた担当者です。', '我是本營業場所（機構）的代表人或獲授權承辦人。');
+    el.querySelector('#gpConsentOwnerD').textContent = L5('아니라면 동의가 접수되지 않습니다.', 'Otherwise the consent is not recorded.', 'Nếu không, đồng ý sẽ không được ghi nhận.', 'そうでない場合、同意は受け付けられません。', '否則不會受理同意。');
+    el.querySelector('#gpConsentContactL').textContent = L5('연락처 (이메일 또는 전화 — 필수)', 'Contact (email or phone — required)', 'Liên hệ (email hoặc điện thoại — bắt buộc)', '連絡先（メールまたは電話 — 必須）', '聯絡方式（電子郵件或電話 — 必填）');
+    const inp = el.querySelector('#gpConsentContact');
+    inp.value = '';
+    inp.placeholder = L5('예: name@company.co.kr 또는 010-0000-0000', 'e.g. name@company.co.kr or 010-0000-0000', 'Ví dụ: name@company.co.kr hoặc 010-0000-0000', '例：name@company.co.kr または 010-0000-0000', '例：name@company.co.kr 或 010-0000-0000');
+    el.querySelector('#gpConsentOwner').checked = false;
+    const st = el.querySelector('#gpConsentStatus');
+    st.textContent = '';
+    st.className = 'gp-consent-status';
+    el.querySelector('#gpConsentNote').textContent = L5('업체 본인이 직접 누른 동의만 접수합니다. 외부 메일 발송·유료 결제는 없습니다.', 'Only consent pressed by the business itself is recorded. No external emails and no paid charges.', 'Chỉ ghi nhận đồng ý do chính cơ sở bấm. Không gửi email ra ngoài, không thu phí.', '事業者本人が押した同意のみ受け付けます。外部メール送信・有料決済はありません。', '只受理由企業本人按下的同意。不會對外寄送郵件，也不會收費。');
+    el.querySelector('#gpConsentCancel').textContent = L5('취소', 'Cancel', 'Hủy', 'キャンセル', '取消');
+    const sub = el.querySelector('#gpConsentSubmit');
+    sub.disabled = false;
+    sub.textContent = gpcSubmitLabel();
+    el.querySelector('#gpConsentForm').hidden = false;
+    el.querySelector('#gpConsentResult').hidden = true;
+    el.hidden = false;
+    el.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    try { el.querySelector('#gpConsentOwner').focus(); } catch (e) {}
+  }
+
+  function gpcShowResult(data, kind) {
+    const el = ensureGpConsentModal();
+    const ob = data.onboarding || {};
+    const box = el.querySelector('#gpConsentResult');
+    el.querySelector('#gpConsentForm').hidden = true;
+    box.hidden = false;
+    const url = ob.next_url || '';
+    const linkLabel = ob.link_label || (kind === 'sme' ? L5('도도 오피스에서 이어서 진향', 'Continue in Dodo Office', 'Tiếp tục tại Dodo Office', 'ドドオフィスで続ける', '在 도도 오피스 繼續') : kind === 'public' ? L5('KR-OFFICE 공공트랙으로 이동', 'Open the KR-OFFICE public track', 'Mở track công KR-OFFICE', 'KR-OFFICE 公共トラックへ', '前往 KR-OFFICE 公共軌道') : L5('사장님 AI 매니저 열기', 'Open the owner AI manager', 'Mở trợ lý AI chủ quán', 'オーナーAIマネージャーを開く', '開啟老闆 AI 經理'));
+    const steps = (ob.steps || []).map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    box.innerHTML =
+      '<div class="gp-res-ok">✓ ' + L5('동의 접수 완료', 'Consent received', 'Đã nhận đồng ý', '同意を受け付けました', '已受理同意') + '</div>' +
+      '<p class="gp-res-code">' + L5('접수 코드', 'Receipt code', 'Mã tiếp nhận', '受付コード', '受理編號') + ' <b>' + esc(data.receipt_code || '') + '</b>' + (data.duplicate ? ' · ' + L5('이미 접수됨', 'already received', 'đã tiếp nhận trước đó', '受付済み', '已受理') : '') + '</p>' +
+      '<p class="gp-res-route">' + esc(ob.label || '') + '</p>' +
+      (steps ? '<ol class="gp-res-steps">' + steps + '</ol>' : '') +
+      '<div class="gp-res-acts">' +
+        (url ? '<a class="btn btn-primary gp-res-go" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(linkLabel) + ' ↗</a>' : '') +
+        (kind === 'public' ? '<a class="btn btn-ghost" href="https://kamf.aidodo.kr/#sector=public" target="_blank" rel="noopener">' + L5('KAMF 공공 창구 보기', 'Open the KAMF public counter', 'Xem quầy công KAMF', 'KAMF 公共窓口を見る', '查看 KAMF 公共窗口') + ' ↗</a>' : '') +
+        '<button type="button" class="btn btn-ghost" data-gpc-close>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button>' +
+      '</div>';
+  }
+
+  async function gpcSubmit() {
+    if (!gpcItem) return;
+    const el = ensureGpConsentModal();
+    const st = el.querySelector('#gpConsentStatus');
+    const setErr = function (m) { st.textContent = m; st.className = 'gp-consent-status is-err'; };
+    const kind = gpKind(gpcItem).k;
+    if (!el.querySelector('#gpConsentOwner').checked) {
+      setErr(L5('대표이거나 위임받은 담당자임을 확인해 주세요.', 'Please confirm you are the owner or an authorised representative.', 'Hãy xác nhận bạn là chủ hoặc người được ủy quyền.', '代表または委任を受けた担当者であることを確認してください。', '請確認您是代表人或獲授權承辦人。'));
+      try { el.querySelector('#gpConsentOwner').focus(); } catch (e) {}
+      return;
+    }
+    const inp = el.querySelector('#gpConsentContact');
+    const contact = String(inp.value || '').trim();
+    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+    const isPhone = /^[+\d][\d\s()-]{5,}$/.test(contact);
+    if (!contact || (!isEmail && !isPhone)) {
+      setErr(L5('연락처를 이메일 또는 전화번호로 정확히 넣어 주세요.', 'Please enter a valid email or phone number as the contact.', 'Hãy nhập email hoặc số điện thoại hợp lệ.', '連絡先に正しいメールまたは電話番号を入力してください。', '請輸入正確的電子郵件或電話號碼。'));
+      try { inp.focus(); } catch (e) {}
+      return;
+    }
+    const payload = {
+      store_name: String(gpcItem.name || '').slice(0, 200),
+      city: String(gpcItem.city || gpcItem.region || '').slice(0, 120) || undefined,
+      country: String(gpcItem.country || '').slice(0, 60) || undefined,
+      category: String(gpcItem.category || '').slice(0, 120) || undefined,
+      language: (lang === 'ko' || lang === 'en' || lang === 'vi' || lang === 'ja' || lang === 'zh') ? lang : 'ko',
+      contact_value: contact.slice(0, 200),
+      consent_ai_reply: true,
+      consent_directory: true,
+      entity_type: kind,
+      source: 'kamf_search_' + kind,
+      memo: 'KAMF 검색 결과 카드에서 동의 · ' + String(gpcItem.name || ''),
+    };
+    if (gpcItem.record_id) payload.store_id = String(gpcItem.record_id).slice(0, 120);
+    if (isEmail) payload.email = contact.slice(0, 160);
+    const sub = el.querySelector('#gpConsentSubmit');
+    sub.disabled = true;
+    sub.textContent = L5('접수 중…', 'Sending…', 'Đang gửi…', '送信中…', '傳送中…');
+    st.textContent = '';
+    st.className = 'gp-consent-status';
+    try {
+      const ctrl = ('AbortController' in window) ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 15000) : null;
+      const res = await fetch(GP_CONSENT_API, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (timer) clearTimeout(timer);
+      let data = {};
+      try { data = await res.json(); } catch (e2) {}
+      if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+      gpcShowResult(data, kind);
+    } catch (err) {
+      setErr(L5('접수하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 'Could not record it. Please try again shortly.', 'Không ghi nhận được. Hãy thử lại sau ít phút.', '受け付けませんでした。少し後にもう一度お試しください。', '未能受理。請稍後再試。'));
+      sub.disabled = false;
+      sub.textContent = gpcSubmitLabel();
+    }
   }
 
   function dfRunSearch(animate) {
@@ -6276,7 +6496,7 @@
             '<span>' + L5('예약 접수부터 월간 예상 매출·부가세·공과금 관리까지 한곳에서 연결됩니다. 세금 숫자는 제휴 세무사 검증 전 예상치로 표시합니다.', 'From taking bookings to monthly estimated sales, VAT and utility bills — connected in one place. Tax figures are shown as estimates before partner-accountant review.', 'Từ nhận đặt chỗ đến doanh thu ước tính tháng, VAT và hoá đơn tiện ích — nối tại một nơi. Số thuế là ước tính trước khi kế toán đối tác xác nhận.', '予約受付から月間の見込み売上・消費税・公共料金の管理まで1か所でつながります。税額は提携会計士の確認前の見込み値として表示します。', '從受理訂位到月預估營收、營業稅與公用事業費管理，都在一處串接。稅額為合作會計師驗證前的預估值。') + '</span></li>' +
         '</ol>' +
         '<p class="lg-price" role="note">' +
-          '<span class="lg-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 2주 무료 파일럿(체험) · 기본 등록(등록비 0원)', 'First 2 weeks free pilot (trial) · basic listing (₩0 setup fee)', '2 tuần đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の2週間無料パイロット（体験）・基本登録（登録料0ウォン）', '前 2 週免費試辦（體驗）· 基本登錄（登錄費 0 韓元）') + '</span>' +
+          '<span class="lg-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 3개월 무료 파일럿(체험) · 기본 등록(등록비 0원)', 'First 3 months free pilot (trial) · basic listing (₩0 setup fee)', '3 tháng đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の3か月無料パイロット（体験）・基本登録（登録料0ウォン）', '前 3 個月免費試辦（體驗）· 基本登錄（登錄費 0 韓元）') + '</span>' +
           '<span class="lg-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('입점·기본 AI 응대 월 29,000원부터 (VAT 별도)', 'Listing and basic AI response from ₩29,000/month (VAT excluded)', 'Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT)', '掲載・基本AI応答 月29,000ウォンから（VAT別）', '上架與基本 AI 應對月 29,000 韓元起（VAT 另計）') + '</span>' +
         '</p>' +
         '<a class="btn btn-primary btn-block" href="' + KAMF_LOGIN_URL + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
@@ -7684,10 +7904,10 @@
       chip: ['사장님 등록·요금', 'Owner sign-up · pricing', 'Đăng ký chủ quán · giá', 'オーナー登録・料金', '老闆登錄 · 費用'],
       kw: ['사장', '등록', '무료', '가입', '오너', 'owner', 'register', 'free', 'sign', 'chủ quán', 'đăng ký', 'miễn phí', 'オーナー', '登録', '無料', '老闆', '登錄', '免費'],
       a: [
-        '기본 등록은 등록비 0원, 첫 2주는 무료 체험(파일럿)입니다. 그 뒤 입점·기본 AI 응대는 월 29,000원부터(VAT 별도)입니다. 사장님 로그인 → 상호·주소 확인 → 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 챙깁니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
-        'Basic listing has no setup fee and the first 2 weeks are a free pilot. After that, listing and basic AI response start at ₩29,000/month (VAT excluded). Owner sign-in, confirm the shop name and address, then consent — we handle the Google, Naver and AI-assistant connections. Ranking is decided by each AI; KAMF does not guarantee it.',
-        'Đăng ký cơ bản miễn phí, 2 tuần đầu dùng thử miễn phí (pilot). Sau đó đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT). Đăng nhập chủ quán → xác nhận tên, địa chỉ → đồng ý; phần kết nối Google, Naver và trợ lý AI chúng tôi lo. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
-        '基本登録は登録料0円、最初の2週間は無料体験（パイロット）です。その後、掲載・基本AI応答は月29,000ウォンから（VAT別）です。オーナーログイン→店名・住所の確認→同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。表示順位は各AIが決め、KAMFは保証しません。',
+        '기본 등록은 등록비 0원, 첫 3개월은 무료 체험(파일럿)입니다. 그 뒤 입점·기본 AI 응대는 월 29,000원부터(VAT 별도)입니다. 사장님 로그인 → 상호·주소 확인 → 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 챙깁니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
+        'Basic listing has no setup fee and the first 3 months are a free pilot. After that, listing and basic AI response start at ₩29,000/month (VAT excluded). Owner sign-in, confirm the shop name and address, then consent — we handle the Google, Naver and AI-assistant connections. Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Đăng ký cơ bản miễn phí, 3 tháng đầu dùng thử miễn phí (pilot). Sau đó đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT). Đăng nhập chủ quán → xác nhận tên, địa chỉ → đồng ý; phần kết nối Google, Naver và trợ lý AI chúng tôi lo. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        '基本登録は登録料0円、最初の3か月は無料体験（パイロット）です。その後、掲載・基本AI応答は月29,000ウォンから（VAT別）です。オーナーログイン→店名・住所の確認→同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。表示順位は各AIが決め、KAMFは保証しません。',
         '基本登錄免登錄費，前 2 週為免費體驗（試辦）。之後上架與基本 AI 應對月 29,000 韓元起（VAT 另計）。老闆登入 → 確認店名、地址 → 同意，Google、Naver 與 AI 助理的連結由我們處理。曝光順序由各 AI 決定，KAMF 不保證。'
       ],
       act: 'login'
@@ -8213,10 +8433,10 @@
       /* ── 사장님 · 매장 등록 (등록 입구는 하나) ─────────── */
       html += '<p class="dw-kicker is-main">' + L5('사장님 · 매장 등록', 'Owners · list your store', 'Chủ quán · đăng ký quán', 'オーナー・店舗登録', '老闆 · 店家登錄') + '</p>';
       html += dwRow('📝', L5('매장 정보 입력 · QR 등록', 'Enter store details · QR registration', 'Nhập thông tin quán · đăng ký QR', '店舗情報の入力・QR登録', '輸入店家資訊 · QR 登錄'), L5('QR·지도 링크로 상호·주소를 채워 입력', 'Fill the name and address from a QR or map link', 'Điền tên, địa chỉ từ QR hoặc liên kết bản đồ', 'QR・地図リンクから店名・住所を入力', '用 QR、地圖連結填入店名與地址'), 'data-qrreg');
-      html += dwRow('🔑', L5('사장님 로그인 · 사용 설명서', 'Owner sign-in · owner guide', 'Đăng nhập chủ quán · hướng dẫn', 'オーナーログイン・使用説明書', '老闆登入 · 使用說明'), L5('통합 로그인 · 첫 2주 무료 체험 · 사용 설명', 'One sign-in · first 2 weeks free · how it works', 'Một lần đăng nhập · 2 tuần đầu miễn phí · cách dùng', '統合ログイン・最初の2週間無料・使い方', '整合登入 · 前 2 週免費 · 使用說明'), 'id="drawerLogin"');
+      html += dwRow('🔑', L5('사장님 로그인 · 사용 설명서', 'Owner sign-in · owner guide', 'Đăng nhập chủ quán · hướng dẫn', 'オーナーログイン・使用説明書', '老闆登入 · 使用說明'), L5('통합 로그인 · 첫 3개월 무료 체험 · 사용 설명', 'One sign-in · first 3 months free · how it works', 'Một lần đăng nhập · 3 tháng đầu miễn phí · cách dùng', '統合ログイン・最初の3か月無料・使い方', '整合登入 · 前 3 個月免費 · 使用說明'), 'id="drawerLogin"');
       html += '<div class="dw-price" role="note">' +
         '<p class="dw-price-h">' + L5('요금', 'Pricing', 'Giá', '料金', '費用') + '</p>' +
-        '<p class="dw-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 2주 무료 체험(파일럿) · 기본 등록(등록비 0원)', 'First 2 weeks free trial (pilot) · basic listing (₩0 setup fee)', '2 tuần đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の2週間無料体験（パイロット）・基本登録（登録料0ウォン）', '前 2 週免費體驗（試辦）· 基本登錄（登錄費 0 韓元）') + '</p>' +
+        '<p class="dw-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 3개월 무료 체험(파일럿) · 기본 등록(등록비 0원)', 'First 3 months free trial (pilot) · basic listing (₩0 setup fee)', '3 tháng đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の3か月無料体験（パイロット）・基本登録（登録料0ウォン）', '前 3 個月免費體驗（試辦）· 基本登錄（登錄費 0 韓元）') + '</p>' +
         '<p class="dw-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('입점·기본 AI 응대 월 29,000원부터 (VAT 별도)', 'Listing and basic AI response from ₩29,000/month (VAT excluded)', 'Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT)', '掲載・基本AI応答 月29,000ウォンから（VAT別）', '上架與基本 AI 應對月 29,000 韓元起（VAT 另計）') + '</p>' +
       '</div>';
 
@@ -8746,6 +8966,13 @@
       if (t.closest('[data-ent-sample-go]')) {
         e.preventDefault();
         dfRunEntSample(null);
+        return;
+      }
+      /* 통합 검색 카드의 동의 버튼 → 3갈래 즉시 분기 모달 */
+      const gpConsentBtn = t.closest('[data-gp-consent]');
+      if (gpConsentBtn) {
+        e.preventDefault();
+        gpcOpen(Number(gpConsentBtn.getAttribute('data-gp-consent')) || 0);
         return;
       }
       /* 구글 Places 카드 → 캄프 지도에 그 자리만 표시 */
