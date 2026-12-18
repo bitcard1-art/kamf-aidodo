@@ -26,8 +26,8 @@
   "websiteUrl": "https://kamf.aidodo.kr/",
   "documentationUrl": "https://aidodo.kr/mcp/",
   "serverCard": "https://aidodo.kr/.well-known/mcp/server-card.json",
-  "aiCatalog": "https://aidodo.kr/ai-catalog.json",
-  "wellKnownAiCatalog": "https://aidodo.kr/.well-known/ai-catalog.json",
+  "aiCatalog": "https://kamf.aidodo.kr/ai-catalog.json",
+  "wellKnownAiCatalog": "https://kamf.aidodo.kr/.well-known/ai-catalog.json",
   "llmsTxt": "https://kamf.aidodo.kr/llms.txt",
   "llmsFullTxt": "https://kamf.aidodo.kr/llms-full.txt",
   "tools": {
@@ -97,7 +97,7 @@
       "aidodo_check_status",
       "aidodo_db_overview"
     ],
-    "details": "https://aidodo.kr/ai-catalog.json"
+    "details": "https://kamf.aidodo.kr/ai-catalog.json"
   },
   "authentication": {
     "required": false,
@@ -132,14 +132,14 @@
     "delegation_token_tools": [
       "kamf_book",
       "bpo_submit_task",
-      "company_sales_talk",
       "showcase_memo_list",
       "showcase_memo_save",
       "pro_avatar_list",
       "pro_sync_from_showcase",
       "kamf_store_upsert",
       "sales_pipeline_summary",
-      "sales_draft_opportunity"
+      "sales_draft_opportunity",
+      "company_sales_talk"
     ],
     "admin_token_tools": [
       "admin_overview"
@@ -198,5 +198,13 @@
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
     "latestPublishedVersion": "1.6.0"
   },
-  "updatedAt": "2026-12-18T00:00:00Z"
+  "updatedAt": "2026-12-18T00:00:00Z",
+  "hubCatalog": "https://aidodo.kr/ai-catalog.json",
+  "ard": "https://kamf.aidodo.kr/.well-known/ard.json",
+  "site": {
+    "host": "kamf.aidodo.kr",
+    "url": "https://kamf.aidodo.kr/",
+    "role_ko": "KAMF(캄프) — 소상공인·매장 디렉터리와 매장 AI 매니저. 국내 256개 시·군·구·해외 95개 도시 매장 검색, 사장님 동의 후 매장 정보 열람·예약·문의 요청.",
+    "role_en": "KAMF — small-business store directory and store AI manager: search stores across Korea (256 districts) and 95 international cities; after the owner's consent, read store details and route booking/inquiry requests."
+  }
 }
