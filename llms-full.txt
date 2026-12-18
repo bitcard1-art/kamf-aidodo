@@ -1,0 +1,187 @@
+# KAMF · AIDODO — 소상공인 매장 디렉터리 & 매장 AI 매니저 (kamf.aidodo.kr)
+
+> kamf.aidodo.kr의 첫 화면은 **소상공인·매장 디렉터리**입니다. AIDODO 통합 DB 상가(상권) 2,753,778곳·247개 업종(시·군·구 256개 전수 탑재, 2026-09-30 기준)과 **해외 95개 도시 430,502곳**(도쿄 36,688 · 오사카 12,951 · 타이베이 26,162 · 방콕 7,543 · 파리 15,214 · 뉴욕 5,250 · 베를린 13,067 · 이스탄불 6,497 · 상파울루 3,848 · 자카르타 5,649 · 나트랑 1,056 등, AIDODO가 통합·검증한 값)을 기준으로 매장을 지도에서 찾고, 확인이 끝난 매장을 카드로 공개합니다. 매장 데이터는 AIDODO 통합 DB와 사장님이 연동한 매장만 씁니다(테스트 매장은 없음). 기업·해외 바이어 DB는 별도로 https://b2b.aidodo.kr 에서 봅니다. 매장 관리자 화면(매장 정보 편집·평점/리뷰 분석·Verified·도입)은 `사장님 로그인` 뒤에 있습니다. 네이버 플레이스·구글 맵처럼 이미 공개된 매장 DB에 사장님이 **1클릭으로 동의**하면, ChatGPT·Claude·Pickle 같은 외부 AI가 매장을 찾아와 **메뉴·주차·예약**을 묻고 답할 수 있습니다. 같은 AI를 매장 안에서는 **업무 비서**로 써서 홍보물 초안, 예약·일정 정리, 그리고 **KR 파이낸스 × 케이알시스 지방세 연동**으로 종합소득세·부가세(제휴 세무사 최종 검증)·지방세·상하수도요금·이사정산을 한곳에서 정리합니다. 현재는 **사장님 동의 매장 파일럿**을 모집 중입니다(한 동네·한 업종 100곳 목표). 지도에 깔린 수는 AIDODO 통합 DB의 후보이며, 동의한 매장만 AI가 읽습니다. 입점·기본 AI 응대는 **월 29,000원부터(VAT 별도)**, **첫 2주 무료 파일럿**입니다. AI 검색에서의 기술 측정·개선은 별도로 geo.aidodo.kr의 GEO가 맡습니다. 운영: 주식회사 케이알시스(KRSYS Inc.). https://kamf.aidodo.kr/
+
+KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is its store-facing prototype. A store that already exists in public data gives one tap of consent, and outside AIs can then answer guests about menu, parking and bookings, while the same AI works inside the store on promo material, VAT and reservations. English summary below.
+
+## 이 페이지에서 볼 수 있는 것
+
+- **화면 구조 (매장 디렉터리 → 매장 플레이스 → 사장님 관리자 화면)**: 첫 화면은 **소상공인 매장 디렉터리**(`https://kamf.aidodo.kr/`, `#directory`)입니다. DB 현황(2,753,778곳 · 247개 업종 · 시·군·구 256개 전수 탑재 · 해외 95개 도시 430,449곳)이 바로 보이고, 지도에서 매장을 찾으면 그 매장의 **손님용 플레이스**(홈 · 메뉴 · 예약·문의 · 정보)가 열립니다. 사람에게는 네이버·구글 플레이스처럼 읽히는 매장 페이지이고, 같은 매장 정보를 손님의 AI 비서(ChatGPT·Gemini·Claude 등)는 `JSON-LD` · `llms.txt` · MCP(`kamf_search_stores`)로 읽습니다. 매장 플레이스는 사장님이 자기 매장을 연동한 뒤에만 열립니다(테스트 매장 데이터는 두지 않습니다). 매장 관리자 화면(매장 AI 워크스페이스 · 매장 정보 편집 · 평점·리뷰 분석 · 디렉토리 동의 데모 · Verified · 소개·도입)은 상단 `사장님 로그인`의 **「사장님 로그인 · KAMF 사용 설명서」** 안내를 거쳐 **AIDODO 통합 로그인**(`https://cloud.aidodo.kr/account/`) 후에 열립니다. 딥링크: `#directory`(첫 화면) · `#store-<연동 매장 id>`(탭별 `#store-<id>/menu|reserve|info`). 사장님 화면: `#owner` · `#ai` · `#edit` · `#reviews` · `#dir` · `#verified` · `#about`.
+
+- **공개 매장 디렉터리 (기본 첫 화면 · 지도 중심)**: ① 통합 검색창 하나(`"국밥"·"강남구"·"스파"` 같은 키워드, `"지금 영업 중인 고기집"` 같은 문장) + 빠른 칩 4개(`내 위치 · 지금 영업중 · 단체 가능 · 맛집`) + 상황 칩 4개(`혼밥 · 8명 회식 · 외국인 손님 · 부모님과`) ② 왼쪽 지도(Leaflet 지도, API 키 없음)와 오른쪽 매장 카드 — ③ 아래에 전국 DB 현황과 B2B 연결. 지도에는 지역 전체 매장이 업종별 클러스터로 뜨고(AIDODO 통합 DB 기초 풀(전국·해외 약 318만 건) 중 고른 시·군·구), 검색·업종 필터를 걸면 그 조건에 맞는 매장만 다시 묶여 표시됩니다. 지도는 브라우저 위치(내 위치)를 먼저 묻고, 허용하지 않으면 서울시청(37.5665, 126.9780)을 중심으로 시작합니다. 지도를 옮기면 `이 지도 안에서 AI 스캔` 버튼이 켜지고, 현재 지도 영역(bounds) 안의 매장만 골라 핀·카드에 `지금 가능` / `17:00 오픈` / `휴무` 배지를 붙입니다. 영역에 매장이 없으면 `현재 지도 영역에 등록된 매장이 없습니다 · 전체 매장 보기`로 안내합니다. 타일을 불러오지 못하면 지도 대신 매장 목록으로 대체합니다. 지도에는 전국 선택기(`시·도` → `시·군·구`, 256개 시·군·구 + 해외 95개 도시)와 지역 검색(`강남구` · `오사카` · `방콕`처럼 입력)이 있어 국내·해외 매장을 함께 조회합니다. 시·군·구를 고르면 그 지역 파일만 지연 로드합니다(`data/regions/{시군구코드}.json`, 예: 강남구 `data/regions/11680.json`, 색인 `data/regions/manifest.json`). 파일 레코드는 `[상가업소번호 접두어 인덱스, 번호 뒷자리, 상호, 지점, 업종 대분류 인덱스, 중분류, 소분류, 법정동 인덱스, 도로명주소(시·도·시군구 접두 제거), 위도, 경도, 층, 호, 태그]`이고 이름표는 파일 안 `L`·`M`·`S`·`D`·`P` 배열로 복원합니다(AI가 그대로 읽어 지역·업종·좌표로 구조화 가능). 첫 화면에 함께 표시하는 DB 현황은 상가정보 `2,753,778곳`(2026-09-30 기준) · `247개` 업종(대분류 10 · 중분류 75) · 시·군·구 `256개` 전수 탑재 · 공개된 연동 매장은 사장님이 연결한 곳만입니다. 수집 전 매장을 미리 채워 넣지 않습니다.
+- **검색 예시와 딥링크**: 검색창 아래에 `강남구 카페` · `신갈동 맛집` · `도쿄 카페` · `오사카 맛집` · `방콕 마사지` · `파리 카페` 예시 칩이 있고, `https://kamf.aidodo.kr/?q=강남구%20카페` · `?q=오사카%20맛집`처럼 `q` 파라미터로 바로 검색할 수 있습니다. 해외 도시는 `?region=JP_OSAKA` · `?region=TH_BANGKOK` · `?region=US_NEWYORK` 같은 딥링크로도 열립니다. 업종 단어(카페·약국·치킨 등)로 검색하면 업종 일치를 상호 부분 일치보다 위에 두고, 상호에만 같은 글자가 든 다른 업종(예: 광고대행업 `카페114`)은 목록·지도·집계에서 빼 두었다가 `이름만 일치하는 N곳 보기`로만 펼칩니다. 없는 주소는 `404.html`이 홈·검색·문의로 안내합니다.
+- **문장 검색의 범위(정직 표기)**: 입력한 문장은 외부 AI로 보내지 않고 이 화면에서 매장 확인 정보(실시간 영업 상태·메뉴·단체 인원·지역·응대 언어)와 대조합니다. 확인된 정보에 없는 조건(예: `라임 족욕`)은 `매장 확인 정보에 없는 조건`으로 그대로 알려 주고, 매장 속성을 지어내지 않습니다. `혼밥`은 아직 확인된 매장 속성이 없어 결과가 비며, 1인 메뉴·카운터석이 확인되면 표시합니다.
+- **매장 플레이스 (`#store-<연동 매장 id>`)**: 매장명·한 줄 소개·현재 영업 상태(한국 시간(KST) 기준 실시간 계산: 영업 중 / 브레이크타임 / 영업 전 / 영업 종료 / 휴무일)와 `전화하기 · 지도/길찾기 · QR/공유` 버튼, 매장 사진 자리(실제 사진 등록 전에는 예시 이미지 없이 빈 자리), 4개 탭(홈 · 메뉴 · 예약·문의 · 정보), AI 매장 매니저(손님이 물은 메뉴·영업시간·예약·위치·이용 절차에 매장 확인 정보로만 답변, 5개국어), `내 의견으로 AI 비서가 리뷰 쓰기`(손님이 쓴 별점·한 줄 소감만 다듬어 초안을 만들고, `KAMF에 리뷰 저장`을 누르면 그 매장의 KAMF 리뷰로 실제 등록 — 등록된 리뷰 목록·건수·평균 별점이 카드와 실시간 비교 카드 KAMF 칸에 바로 반영. 구글·네이버에는 초안을 복사해 직접 올림). 예약 문의 폼은 **화면 예시**이며 전송·저장하지 않고, 실제 예약은 매장 전화로 받습니다.
+
+- **사장님 워크스페이스 (로그인·체험 모드)**: ① `사장님 홈` — 오늘 영업 상태, 사람 방문 + AI 비서 조회(JSON-LD·llms.txt·robots 준비 상태), 고객 문의·예약, 통합 계정(`cloud.aidodo.kr/account/`) ② `매장 정보 편집` — 전화·주소·영업시간·브레이크·휴무·메뉴 가격을 바꾸면 고객 페이지에 함께 반영(체험 모드에서는 이 브라우저 화면에만 적용, 저장·전송 없음) ③ `평점·리뷰 분석` — Google Place / NAVER Place 평점·리뷰·추이 카드가 **미연동(매장 URL 연결 전)** 상태이고, `체험 예시 보기`를 켜야 예시 숫자가 보입니다. 리뷰 AI 분석 요약(강점·불만·AI 응대 개선 제안 → 답변 규칙 반영)과 **주변 동종 업종 비교 분석**(반경 500m~1km, 상권 DB 연동 준비 중 · 체험 예시 데이터)을 포함합니다. 실제 평점·리뷰·경쟁사 수치는 연동 전까지 수집하지 않으며, 화면의 숫자는 실제 매장 데이터가 아닙니다.
+
+
+- **개념 (3단계 + PANC 연동)**: ① 매장 DB는 이미 있다 ② 공개할 항목만 1클릭 동의 ③ 같은 AI가 매장 안에서도 일한다 ④ 사장님 PANC AI 명함 자동 조인. ③에는 **KR 파이낸스 × 케이알시스 지방세 연동**(종합소득세 · 부가세(제휴 세무사 최종 검증) · 지방세 · 상하수도요금 · 이사정산)이 포함됩니다.
+- **체험 데모**: 테스트 매장 시드 데이터를 모두 걷어냈습니다. 실제 매장을 연동하면 그 매장으로 사장님 워크스페이스와 손님용 플레이스가 열립니다.
+- **매장 디렉토리 (동의 데모)**: 사장님이 연동한 매장만 목록에 오릅니다. 테스트 매장 데이터는 남아 있지 않습니다.
+- **도입 신청**: AIDODO 접수 API(`POST https://b2b-aidodo-api.onrender.com/api/rfq`)로 실제 접수되는 폼입니다.
+- **검증 (Verified by KAMF)**: 구글 리뷰가 조작될 수 있다는 문제에 대한 답으로 **실방문·무조작 검증** 3단계를 설명합니다. 자세한 내용은 아래 `Verified by KAMF` 절을 참조하세요.
+- **홈 화면에 추가 (PWA)**: `manifest.webmanifest`(`display: standalone`, `start_url: /`, 아이콘 192·512·maskable 512·apple-touch 180, `theme_color #0E5B52`)와 `sw.js` 오프라인 셸을 갖춰 사장님이 폰 홈 화면에 앱처럼 설치해 쓸 수 있습니다. 설치 후에는 주소창 없이 열리고, 한 번 열어 둔 화면은 오프라인에서도 뜹니다.
+- **5개국어**: 한국어(KO) · 영어(EN) · 베트남어(VI) · 일본어(JA) · 중국어 번체(ZH, 대만용). `?lang=en`, `?lang=vi`, `?lang=ja`, `?lang=zh`로도 열립니다.
+
+## 정문 3단 구조 — 🏪 소상공인 · 🏢 기업 · 🏛️ 지자체·공공 (2026-12-14)
+
+첫 화면 위쪽에 **정문 전환 탭 3개**가 있습니다. CAMP(KAMF)이 전체의 정문이고, 소상공인은 정문에서 바로 처리하며, 기업·공공은 정문 뒤에 엔터프라이즈·퍼블릭이 붙는 구조입니다. 기본 활성 탭은 `🏪 동네 매장`이며 기존 검색·지도·사장님 동의 흐름은 그대로입니다. 딥링크: `#sector=local`(기본) · `#sector=enterprise` · `#sector=public`. 서랍 메뉴(☰)에도 같은 3개 진입점이 있습니다.
+
+- **공통 3대 인프라 (세 영역 공통)**: ① 신원 인증 — 8대 통합회원·SSO(`https://cloud.aidodo.kr/account/`) ② 위임 권한 — `dt_` 위임 토큰과 가드레일(결제·계약 서명은 사람 승인 없이 통과하지 않음, 위임·MCP 안내 `https://aidodo.kr/mcp/`) ③ 접속 기록 — TRACE 원장. 화면 아래 `세 영역 공통 — 정문 아래에서 같이 도는 3대 인프라` 배지에서 확인합니다.
+- **🏢 기업용 KAMF**: 기업의 AI 매니저가 견적(RFQ)·계약·고객센터(CS) 같은 내부 에이전트와 연결해 일합니다. 요청 도착 → 신원·위임 확인 → 내부 에이전트 라우팅 → TRACE 기록 4단계, 정문이 실제로 주고받는 형식(요청 JSON · `dt_` 위임 토큰 범위·제외·만료 · TRACE 기록 예시)을 탭으로 보여 줍니다. 정문 위임 게이트웨이 `POST https://api.aidodo.kr/mcp`(MCP, Streamable HTTP), MCP 안내 `https://aidodo.kr/mcp/`, 공식 MCP Registry 등록명 `kr.aidodo/aidodo-mcp`.
+- **AIDODO 4대 특화 경쟁력 (기업 탭)**: ① **GEO** — ChatGPT·Claude·Gemini·Perplexity가 먼저 찾아 읽도록 12항목 GEO 자동 진단 + `llms.txt`·JSON-LD 자동 생성 + 인용 모니터링(`https://geo.aidodo.kr`) ② **24시간 AI 고객센터(CS·BPO)** — 전화·채팅 실시간 응대, EDC 콜센터 실증 모델(`https://cs.aidodo.kr`, `https://bpo.aidodo.kr`) ③ **영업기획·수주 에이전트** — 문의 즉시 가견적 초안, 사내 결재 승인선 연결, 수주 파이프라인 자동화(`https://bpo.aidodo.kr/consult/`, `https://cloud.aidodo.kr/admin/#sales`) ④ **글로벌 바이어 매칭** — 양방향 소싱 데스크와 무역 RFQ 매칭(`https://b2b.aidodo.kr`, 국내 기업 108,358곳 · 해외 바이어 32,379곳(190개국) · 해외 진출 법인 31,693건). 네 가지가 정문 하나에서 같은 신원·위임·기록 위에서 돈다는 점을 함께 표시합니다.
+- **기업 샘플 고객센터 미리보기 → 대표 승인**: 회사 이름(또는 홈페이지 주소)을 넣거나 예시(AIDODO · 케이알시스 · 코스메카코리아)를 고르면 **정문 + AI 고객센터(CS) + GEO 진단**이 결합된 샘플 화면이 인라인으로 나옵니다. 샘플에는 항상 `공개 홈페이지 기반 시범 샘플 · 승인 전 대외 비공개(공식 제휴 아님)` 배지가 붙습니다. **GEO 점수는 실측값만 표시합니다** — AIDODO 패밀리 10개 사이트는 `geo.aidodo.kr/data/geo-monitor.json` 자동 점검(12항목, 매일 06:00 KST), 그 밖의 회사 도메인은 `geo.aidodo.kr` 진단 엔진(`api.aidodo.kr/v1/geo/audit`, 16항목)이 서버에서 공개 페이지를 직접 읽어 계산하며, 항목별 통과 내역·측정 시각·출처를 함께 표시합니다. 읽지 못한 항목은 0점으로 남기고, 접속 불가·홈페이지 미확인·응답 없음일 때는 점수를 비우고 안내합니다(숫자를 만들지 않습니다). 하단 `[대표 승인 및 정식 연동 신청]`을 누르면 위 「기업 AI 시범·도입 바로 신청」 신청서에 그 회사명이 채워지고 신청 칸으로 이동합니다.
+- **기업 AI 시범·도입 바로 신청 (2026-12-16)**: `#sector=enterprise`를 열면 첫 블록에 **도입 신청서**가 바로 나옵니다 — 회사명(필수)·담당자명·직책·이메일(필수)·연락처·관심 영역(AI 영업·AI 콜센터·통합 CS·AI BPO·전체)·문의 내용, 개인정보 동의. 담당 조직은 **AIDODO 기업 도입 본부(총괄 고도희 · AX 클라우드 본부장 차수빈)**, 연락처는 `godori@aidodo.kr` · `02-1544-7668`(평일 09:00–18:00 KST)로 화면에 함께 적혀 있습니다. 접수 후 처리 순서는 ① 접수 즉시 TRACE 기록 → ② 영업·CS 본부 배정 → ③ 1영업일 내 담당자 회신 및 시범 계정 안내입니다. 제출은 사장님 RFQ와 같은 실제 경로 `POST https://api.aidodo.kr/api/rfq`(company·email 필수)로 접수되며, 화면에 접수번호가 표시됩니다.
+- **1호 실전 모델 케이알시스 — 실시간 AI CS (2026-12-16)**: `#sector=enterprise`의 도입 신청 바로 아래에 `🏢 1호 실전 모델 · 주식회사 케이알시스` 블록이 있습니다. 가상 샘플이 아니라 실제로 돌아가는 화면 두 개로 바로 갑니다 — ① `💬 케이알시스 AI CS 바로 열기` → https://cloud.aidodo.kr/cs/?tenant=krsys (api.aidodo.kr CS-Suite 연결 · 테넌트 `krsys` · 로그인 화면에서 데모 계정으로 `로그인`만 누르면 들어가고, 고객 이름·연락처는 마스킹 표시) ② `⚡ 영업·자동견적 시뮬레이션` → https://bpo.aidodo.kr/krsys/ (문의 접수 → 영업 5축 → 원가표 견적서 → PPR 승인 기록, 외부 발송 없음). `여기서 바로 열기`는 같은 CS 콘솔을 이 화면 안 iframe으로 엽니다. 사람 창구는 판크 명함 두 개(의장 https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u · 이동수 이사 https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr)로 연결합니다.
+- **검색 결과에 구글 Places 실시간 합산 (2026-12-16)**: 매장 검색이 실행되면(입력 후 520ms 디바운스 · 같은 조건 5분 캐시) `GET https://api.aidodo.kr/v1/kamf/places-search?area=<시·군·구>&query=<검색어>&limit=20&lang=<ko|en|vi|ja|zh>` 를 불러, 통합 DB 목록 아래 「실시간 외부 검색」으로 함께 보여 줍니다. 카드에는 상호·업종·주소·평점과 리뷰 수·영업 중/종료 배지·`실시간 조회` 표시가 붙고, `구글 지도`(원본)와 `캄프 지도에서 보기`(KAMF 지도에 그 자리 표시)로 이어집니다. 안내 문구는 「AIDODO 통합 DB·실시간 조회 기본 정보 + KAMF AI 예약·문의 연결이 가능합니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 '미등록'입니다. KAMF는 검색 순위를 보장하지 않습니다.」이며, 통합 DB 결과 수·숫자는 그대로 둡니다(합산 표시).
+- **피클 연결 키 = 만료 없는 전 사이트 통합 토큰 (2026-12-16, 백엔드 v1.39.0)**: `#pickle` 시트의 「만료 없는 연결 키 발급 · 전 사이트 통합」은 `POST https://api.aidodo.kr/v1/delegation/tokens` 에 `scopes: ["*"]` · `unlimited: true` · `ttl_hours: 0` 으로 요청합니다. 발급된 `dt_` 키 하나로 캄프·쇼케이스·PRO·B2B·BPO·영업이 모두 연결되고, 결제·계약은 이 키로도 통과하지 않습니다(서버 가드레일). 화면은 「AIDODO 연결해 줘 — MCP: https://api.aidodo.kr/mcp / 연결 키: dt_… (만료 없는 전 사이트 통합 키 · 금고에 사이트 제한 없이 저장…)」 한 줄을 복사해 다른 피클·AI에 붙여넣는 방식입니다.
+- **검색 「케이알시스」·「KRSYS」 → 공식 카드**: 매장 검색창에 `케이알시스` 또는 `KRSYS`를 넣으면 검색줄 바로 아래에 케이알시스 공식 카드(AI CS · 영업/견적 · 판크 명함 2 · 기업 탭 이동)가 먼저 나옵니다. 매장 검색 결과·숫자·필터는 그대로이고, 다른 검색어에서는 이 카드가 나오지 않습니다.
+- **앱 설치 · 다운받기 (PWA, 2026-12-16)**: 정문 탭 아래와 서랍(☰)의 `홈 화면에 추가 · 앱 안내` 버튼으로 스마트폰 홈 화면에 설치합니다. Android(Chrome·삼성 인터넷)는 설치창이 바로 뜨고, iOS(Safari)·PC는 기기별 단계 안내가 열립니다. 매니페스트 `manifest.webmanifest`(standalone·아이콘 192/512/마스커블), 서비스워커 `/sw.js`(오프라인 셸), `apple-touch-icon` 이 함께 동작합니다.
+- **🏛️ 지자체·공공 KAMF**: 시민의 AI 비서가 정문으로 들어오면 ① 일반 민원(전입·주민등록·증명서) ② 지방세(취득세·재산세·자동차세·지방소득세) ③ 상하수도(요금·누수·개전/폐전) 담당 부서의 AI 창구로 라우팅됩니다. 부서를 고르면 질의 → 신원 확인 → 위임 범위 → 부서 창구 → TRACE 기록 → 회신 순서의 샘플이 나오고, `공개 자료 기반 시범 샘플 · 담당 부서 승인 전 대외 비공개(공식 위탁 아님)` 배지와 `[담당 부서 승인 요청]`이 함께 있습니다. 지자체는 부서별 창구와 공개 범위를 자기 규칙대로 엽니다. 화면의 질의는 어디로도 전송·저장되지 않습니다.
+- **5개국어**: 정문 탭·기업/공공 패널·샘플 미리보기·비공식 샘플 고지·승인 버튼까지 KO·EN·VI·JA·ZH 모두 번역되어 있습니다.
+
+- **메뉴 정리 (2026-12-17)**: 손님 화면 서랍(☰)은 「손님 · 매장 찾기」와 「사장님 · 매장 등록」 두 섹션으로 나뉩니다. 매장 등록 입구는 `매장 정보 입력 · QR 등록` 하나(실제로는 상호·주소·업종·시간을 입력하는 폼이며 브라우저에만 저장)이고, 설명서 팝업은 상단·서랍·푸터 모두 `사장님 로그인 · 사용 설명서`(통합 로그인 · KAMF 사용 설명서)로 이름과 도착 화면이 같습니다. 서랍 요금 안내에 무료(첫 2주 무료 체험(파일럿) · 기본 등록(등록비 0원))와 유료(입점·기본 AI 응대 월 29,000원부터, VAT 별도)를 함께 표기합니다. 상단 아이콘은 피클(피클 연동) · 확성기(안내문 자동 복사) · 로그인 · 메뉴로 이름이 붙어 있고, 확성기를 누르면 피클·AI 비서에 붙여넣을 안내문을 자동으로 복사한 뒤 안내 창을 엽니다. 무반응이던 `AI 비서가 직접 찾는 매장`·`내 AI 비서와 대화`, 오류를 보이던 `AI가 읽는 정보`, 빈 `실증 1호 매장` 섹션은 메뉴에서 뺐고, 개발자용 `llms.txt`·`robots.txt`·`sitemap.xml`·API·MCP 안내는 페이지 푸터에만 둡니다.
+
+## 소상공인 DB — 규모와 구축 상태 (2026-12-13)
+
+- **전국 영업 중 상가업소 2,753,778곳** — AIDODO 통합 상가 DB(2026-09-30 기준). 업종은 대분류 10 · 중분류 75 · **소분류 247개**. 음식 29.6% · 소매 23.6% · 수리·개인서비스 12.0% · 과학·기술 10.7% 등으로, 맛집·카페·스파뿐 아니라 철물점·수리·설비·세탁·부동산·생활서비스까지 전 업종이 대상입니다.
+- **전국 256개 시·군·구 탑재 완료 + 해외 95개 도시** — 2026-12-12에 국내 256개 시·군·구 파일을 모두 올렸고, 2026-12-13에 해외 95개 도시 430,502곳(앞선 81개 도시 394,772곳 + 이번 북미 14개 도시 35,677곳)을 올렸습니다. 일본(도쿄 36,688 · 오사카 12,951 · 교토 5,371 · 후쿠오카 2,557 · 삿포로 2,346 · 요코하마 3,414 · 나고야 3,807 · 오키나와 2,231) · 베트남(나트랑 1,056 · 다낭 3,340 · 호치민 4,863 · 하노이 6,873 · 푸꾸옥 1,033) · 대만(타이베이 26,162 · 신베이 7,463 · 가오슝 4,332 · 타이중 5,961 · 타이난 3,874 · 타오위안 5,170 · 화롄 1,971) · 홍콩·마카오(홍콩 5,328 · 마카오 908) · 태국(방콕 7,543 · 치앙마이 3,592 · 푸껫 1,347) · 싱가포르(싱가포르 4,192) · 말레이시아(쿠알라룸푸르 2,798 · 페낭 2,644 · 조호르바루 1,129 · 코타키나발루 943) · 인도네시아(발리 6,030 · 자카르타 5,649 · 수라바야 2,221 · 반둥 3,513) · 필리핀(세부 2,206 · 마닐라 10,455) · 중국(상하이 4,422 · 베이징 2,979 · 광저우 2,079 · 선전 1,783 · 항저우 1,131 · 청두 1,781 · 충칭 314 · 난징 986 · 쑤저우 495 · 시안 991) · 영국(런던 2,895) · 프랑스(파리 15,214) · 스페인(바르셀로나 10,101 · 마드리드 7,096) · 미국(뉴욕 5,250 · LA 2,305 · 샌프란시스코 4,547 · 시카고 3,742 · 시애틀 3,106 · 보스턴 2,116 · 마이애미 1,439 · 라스베이거스 1,622 · 오스틴 1,210 · 호놀룰루 1,608) · 캐나다(토론토 4,358 · 밴쿠버 3,296 · 몬트리올 3,259) · 멕시코(멕시코시티 4,248 · 칸쿤 575 · 몬테레이 551) · 독일(베를린 13,067 · 뮌헨 6,439 · 프랑크푸르트 3,515) · 이탈리아(로마 4,065 · 밀라노 6,366) · 네덜란드(암스테르담 5,209) · 벨기에(브뤼셀 5,385) · 포르투갈(리스본 3,299) · 오스트리아(빈 6,974) · 체코(프라하 4,627) · 헝가리(부다페스트 5,214) · 폴란드(바르샤바 3,776) · 스웨덴(스톡홀름 3,490) · 덴마크(코펜하겐 3,956) · 아일랜드(더블린 2,045) · 그리스(아테네 3,624) · 튀르키예(이스탄불 6,497) · 스위스(취리히 3,083) · 브라질(상파울루 3,848 · 리우데자네이루 2,626) · 아르헨티나(부에노스아이레스 7,091) · 칠레(산티아고 4,820) · 콜롬비아(보고타 2,601 · 메데인 1,730) · 페루(리마 2,723) · 인도(뭄바이 3,505 · 델리 3,917 · 벵갈루루 7,492 · 하이데라바드 2,058)입니다. AIDODO가 통합·검증한 값이며, 사장님이 연동을 마친 공개 매장은 아직 없습니다.
+- **백년가게 1,511곳 · 백년소공인 1,007곳** — 별도 품질 태그로 함께 적재합니다.
+- **원칙**: 매장 정보는 사장님이 켠 항목만 외부 AI에 공개되고, 개인 연락처는 게재하지 않습니다. KAMF는 동의가 확인된 매장부터 순서대로 연결합니다.
+
+## AI가 읽을 수 있는 가게 정보 — 실제 구현 상태 (2026-12-12)
+
+손님은 이제 ChatGPT·Gemini·Perplexity 같은 AI 비서에게 먼저 묻습니다. KAMF는 매장 정보를 AI가 읽고 인용할 수 있는 구조로 함께 내보냅니다. **노출 순위나 추천을 보장하지 않습니다** — 순위와 추천 방식은 각 AI가 정합니다. 아래는 실제로 적용되어 라이브에서 열리는 기술 사실만 적었습니다.
+
+- **`robots.txt`** (https://kamf.aidodo.kr/robots.txt · HTTP 200): `GPTBot` · `OAI-SearchBot` · `ChatGPT-User` · `ClaudeBot` · `Claude-SearchBot` · `Googlebot` · `Google-Extended` · `PerplexityBot` 허용, 내부 관리자 페이지 `/admin/`만 제외.
+- **`sitemap.xml`** (https://kamf.aidodo.kr/sitemap.xml · HTTP 200): `/`와 `/llms.txt` 등록.
+- **`llms.txt`** (https://kamf.aidodo.kr/llms.txt · HTTP 200): 이 문서. 매장 정보·검증 방식·동의 모델을 AI가 인용할 수 있는 형태로 정리.
+- **Schema.org JSON-LD** (홈 `<head>` 내장): `WebSite` · `Organization` · `Service` 구조화 데이터. 매장별 `Restaurant`·`HealthAndBeautyBusiness` 등은 사장님이 매장을 연동하면 그 매장 값으로만 생성합니다(테스트 매장 구조화 데이터는 두지 않습니다).
+- **`Verified by KAMF`**: 예약·체크인·결제 기록이 있어야 후기가 남는 실방문·실결제 무조작 검증. AI가 매장을 읽을 때 광고 문구 대신 실제 방문·결제 기록을 근거로 삼을 수 있게 합니다.
+- **적용 범위**: 맛집·카페·스파뿐 아니라 철물점·수리·설비·소매·생활서비스까지 247개 업종에 같은 구조를 적용합니다.
+- **한계 표기**: "AI 검색 1등", "무조건 1순위 추천" 같은 보장은 하지 않습니다. KAMF가 하는 일은 ① AI가 읽을 수 있는 형식으로 정보를 갖추고 ② 실방문·실결제 근거를 붙이는 것입니다. 광고비를 대신 내는 구조가 아니라, 광고비 없이도 읽히는 구조입니다.
+
+## Verified by KAMF — 실방문·무조작 검증 (Anti-Fake Review / Proof-of-Visit TRACE)
+
+손님은 이제 AI에게 먼저 묻고 구글 리뷰로 한 번 더 확인하지만, 그 리뷰는 돈으로 살 수 있고 지울 수도 있습니다. KAMF는 리뷰를 더 모으는 대신 **기록이 만들어지는 조건**을 바꿉니다. KAMF에 올라온 후기·기록은 아래 세 가지가 있어야만 존재합니다.
+
+1. **AI 비서 예약·체크인 실방문 증명 (Proof of visit)** — 손님 자신의 AI 비서(피클·뮤즈 등)로 들어온 예약, 또는 매장 입구의 QR 체크인이 있어야 후기를 쓸 수 있습니다. 유령 계정·알바 후기는 원천 차단됩니다.
+2. **영수증·결제 연동 (Receipt / payment · TRACE hash)** — 실제 결제·이용 내역이 확인된 건에만 `실이용 검증` 배지가 붙고, 위변조가 불가능한 해시(`TRACE #xxxx-xxxx`)로 봉인됩니다. 조작하려면 실제로 방문해야 합니다.
+3. **불만·개선 이력 투명 공개 (Complaints and fixes)** — 별점을 지우거나 올리는 대신 손님 피드백과 사장님이 실제로 한 개선 조치를 나란히 남깁니다. AI는 이 이력을 읽고 신뢰할 수 있는 매장을 먼저 추천합니다.
+
+**화면에서 체험하는 방법**: 지도에서 매장을 찾아 열고, 사이드바의 `검증 기록`을 엽니다. 예약·QR 체크인 증명 아래 **`🤖 AI 비서 간 자동 기록 수신 (AI-to-AI)`** 카드에서 `손님 AI 비서에게 자동 기록 요청`을 누르면 AI-to-AI 수신 로그가 한 줄씩 찍히고, 외부 AI의 온라인 리뷰·방문 후기를 읽어 TRACE 해시로 봉인한 기록이 붙습니다. `실이용 검증` 배지가 기록 수와 함께 매장 카드에 남습니다.
+## 실증 1호 매장 (Pilot #1)
+
+**사실 관계**: 검증 기록·TRACE 해시·예약·결제 내역은 화면 프로토타입의 예시이며 실제로 저장·전송되지 않습니다. 실제 도입 시 예약·체크인·결제는 매장의 실제 장부와 연결됩니다.
+
+## 역할 구분 — 매장(KAMF)과 기업·바이어(AIDODO 디렉터리), 그리고 PANC
+
+- **kamf.aidodo.kr — 소상공인·매장 탐색**: 손님이 매장을 찾고, 매장 정보를 사람과 AI가 같은 값으로 읽습니다.
+- **https://b2b.aidodo.kr — 국내 기업·해외 바이어 B2B**: 국내 기업 108,358곳 · 해외 바이어 32,379곳(190개국) · 해외 진출 법인 31,693건(2026-12-12 기준 실제 DB 조회). 개인 이메일·전화번호는 게재하지 않습니다. kamf 첫 화면의 `기업·해외 바이어` 안내에서 이 주소로 연결됩니다.
+
+- **KAMF — 손님 ↔ 매장**: 메뉴·코스·예약·위치 안내, `Verified by KAMF` 실방문 검증, 사장님 내부 AI 비서(SNS 홍보물 · 유입경로/만족도 집계 · 세금/정산).
+- **PANC — 사장님·사람 ↔ 에이전시·기업**: 실존 사업자 신원이 보증된 사장님 명함. 여행사·에이전시·B2B 제휴의 **사전 협상 직통 창구**이며, 손님의 일반 예약 버튼이 아닙니다. 화면에서는 히어로 CTA·대화 헤더·사업장 정보 패널에 `사장님 직통 · B2B 제휴 (PANC)`로 표시되고, https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7 로 열립니다.
+
+## 동의 모델 — 무엇이 공개되는가
+
+사장님이 켠 항목만 외부 AI가 읽습니다. 기본값은 아래 네 가지이며, 항목별로 끌 수 있고 언제든 철회할 수 있습니다.
+
+1. 기본 정보 — 상호 · 주소 · 전화 · 영업시간
+2. 메뉴와 가격 — 대표 메뉴 · 가격대 · 알레르기 안내
+3. 주차·교통·편의시설 — 주차 가능 대수 · 대중교통 · 유아의자 · 휠체어
+4. 예약 규칙과 문의 접수 — 예약 가능 인원 · 브레이크 타임 · 문의 전달
+
+**PANC 연동(선택)**: 단체 예약·제휴 문의는 답변에서 끝나지 않고 사장님의 **판크(PANC) AI 명함**으로 바로 이어집니다. 챗봇이 아니라 사장님과 대화가 이어지는 구조입니다. 체험존의 `PANC 명함 열기` 버튼은 실제 PANC 명함(https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7)으로 열리며, 실제 도입 시 각 사장님 명함으로 바뀝니다.
+
+## 사실 관계 (그대로 인용해 주세요)
+
+- 이 페이지는 **화면 프로토타입**입니다. 체험존의 대화·홍보물·정산 요약은 시안을 재현한 예시이며 실제 AI 응답이 아니고, 어떤 정보도 저장·전송되지 않습니다.
+- 공개 첫 화면의 디렉터리는 전국 시·군·구 256개 통합 DB 매장 목록이며, 검색하지 않은 상태에서 특정 매장을 상단에 고정하지 않습니다. 사장님이 연동한 매장만 카드·플레이스에 오르고, 연동하지 않은 매장은 통합 DB 값만 보여 줍니다. 테스트 매장 샘플은 두지 않습니다.
+- **실제로 접수되는 것**: 도입 신청 폼(이메일·사업장명 필수). 접수 시 입력한 이메일로 확인 메일이 갑니다.
+- **평점·리뷰·주변 비교**: Google Place·NAVER Place 평점과 리뷰, 주변 동종 업종(상권 DB) 수치는 사장님 화면에서 매장 URL·상권 DB 연동 전까지 **수집하지 않습니다**. 화면에 보이는 숫자는 `체험 예시` 라벨이 붙은 화면 예시이며 실제 매장의 평점·리뷰·경쟁사 값이 아닙니다.
+- **KAMF 추천 점수 (매장 카드·정보 보기)**: 매장 카드의 평점 자리에는 구글·네이버·카카오에서 **확인된 공개 평점만** 리뷰 수로 가중 평균한 `KAMF 추천 ★4.x` 배지(예: `KAMF 추천 ★4.3 · 3사 종합`)가 표시됩니다. 표본이 적은 매장은 평균(4.2) 쪽으로 보정하고 만점(5.0)은 표시하지 않습니다. 분석 전에는 `구글·네이버·카카오 분석` 버튼이고, 평점을 읽지 못한 매장은 점수를 만들지 않고 `KAMF 리뷰 91건`처럼 확인된 리뷰 수만 적습니다(가짜 5.0 없음). 플랫폼별 평점·리뷰 수·키워드는 카드 앞면이 아니라 `정보 보기` 안의 실시간 비교 카드에서만 보며, 리뷰 키워드는 실제로 읽힌 값만 표시합니다.
+- 가격·계약 조건은 이 페이지에 없습니다. 범위와 금액은 상담과 파일럿에서 정합니다.
+- KAMF는 케이알시스의 AI 매니저 프레임워크이며, 예약 장부(정원 초과 방지)·고객 요청 분류·사업장 정보 응답은 실제 동작하는 기능, 홍보물·세금·요금 정리 화면은 이 프로토타입의 시안입니다. 체험존의 세금·요금 수치는 예시입니다.
+- **KR 파이낸스 × 케이알시스 지방세 연동**: 종합소득세 · 부가세(제휴 세무사 최종 검증) · 지방세(사업소분·지방소득세) · 상하수도요금 · 이사정산을 한곳에서 정리하는 제휴 구조입니다. 신고 전 값은 예상치이며, 부가세·지방세는 제휴 세무사의 최종 검증을 거칩니다.
+
+## KAMF / AIDODO 생태계 (같은 팀, 같은 엔진)
+
+- https://aidodo.kr/ — AIDODO · 작가 리노, 무인 AX 경영진단(4쪽 진단서)
+- https://axc.aidodo.kr/ — AXC · 실전 AX 컨설팅, AX 경영진단에서 실행까지(기업 AX 관문)
+- https://pro.aidodo.kr/ — AIDODO PRO · 전문가 분신 마켓, 검증된 전문가 PANC 분신이 24시간 먼저 상담·사전 조율(상담 10분 단위·건당 과금, 5개국어·PWA)
+- https://showcase.aidodo.kr/ — AIDODO Showcase · 생애·판단 기록, 메모 한 줄을 태그·시간축으로 정리해 시장조사·채용 매칭으로 잇는 쇼케이스(5개국어·PWA)
+- https://b2b.aidodo.kr/ — AIDODO B2B · 글로벌 트레이드, 7대 업종 크로스보더 소싱 데스크
+- https://cloud.aidodo.kr/ — AX Cloud, 기업용 AI SaaS 업무 인프라 (계정: https://cloud.aidodo.kr/account/)
+- https://bpo.aidodo.kr/ — AIDODO AI 아웃소싱, 콜센터·CS·수출입 서류·정산 AI BPO
+- https://pay.aidodo.kr/ — AIDODO Pay, 해외 결제·정산 라우팅(비수탁)
+- https://geo.aidodo.kr/ — AIDODO GEO · AI 검색 실측 진단, ChatGPT·Gemini·Perplexity가 우리 가게·회사를 어떻게 읽는지 점수·처방으로 확인
+- https://kamf.aidodo.kr/ — KAMF · 소상공인 매장 디렉터리와 매장 AI 매니저(이 사이트)
+- 공통 연락처: godori@aidodo.kr · 02-1544-7668 (평일 09:00–18:00 KST)
+- **MCP**: https://b2b-aidodo-api.onrender.com/mcp — 위 플랫폼의 서비스·가격 조회와 문의 접수를 AI 비서가 직접 하는 표준 MCP 서버(Streamable HTTP). 안내: https://aidodo.kr/mcp/ · 공식 MCP Registry 등록명 `kr.aidodo/aidodo-mcp`
+
+## 자주 묻는 질문 (FAQ)
+
+### KAMF는 무엇인가요?
+KAMF(KRSYS AI Manager Framework)는 주식회사 케이알시스(KRSYS Inc.)가 만든 AI 매니저 프레임워크이며, kamf.aidodo.kr은 소상공인·매장을 위한 매장 디렉터리와 매장 AI 매니저 화면입니다. 손님은 매장을 찾고, 매장 정보를 사람과 AI가 같은 값으로 읽습니다.
+
+### 매장 정보는 어떻게 AI가 읽을 수 있게 되나요?
+네이버 플레이스·구글 맵처럼 이미 공개된 매장 DB에 사장님이 1클릭으로 동의하면, ChatGPT·Claude·Pickle 같은 외부 AI가 매장을 찾아와 메뉴·주차·예약을 묻고 답할 수 있습니다. 기본값은 기본 정보(상호·주소·전화·영업시간), 메뉴와 가격, 주차·교통·편의시설, 예약 규칙과 문의 접수이며, 항목별로 끌 수 있고 언제든 철회할 수 있습니다.
+
+### 가격과 첫 파일럿은 어떻게 되나요?
+입점·기본 AI 응대는 월 29,000원부터(VAT 별도)이고, 첫 2주 무료 파일럿입니다. 매장 1곳부터 시작합니다.
+
+### 매장 데이터는 몇 곳이나 있나요?
+AIDODO 통합 DB는 전국 영업 중 상가업소 2,753,778곳(2026-09-30 기준, 대분류 10·중분류 75·소분류 247개 업종, 시·군·구 256개 전수 탑재)과 해외 95개 도시 430,502곳입니다. 지도에 깔린 수는 후보 풀이며, 동의한 매장만 AI가 읽습니다.
+
+### Verified by KAMF는 무엇인가요?
+AI 비서 예약·체크인 실방문 증명, 영수증·결제 연동(TRACE 해시), 불만·개선 이력 투명 공개 — 세 가지가 있어야만 KAMF에 후기·기록이 남는 실방문·실결제 무조작 검증입니다. 유령 계정·알바 후기는 원천 차단됩니다.
+
+### KAMF는 AI 검색 1순위나 매출을 보장하나요?
+보장하지 않습니다. KAMF는 노출 순위나 추천을 보장하지 않으며, ① AI가 읽을 수 있는 형식으로 정보를 갖추고 ② 실방문·실결제 근거를 붙이는 일을 합니다. 검색 순위는 각 AI가 정합니다.
+
+### 지금 실제로 도입할 수 있나요? 어떻게 신청하나요?
+사장님 동의 매장 파일럿을 모집 중입니다(한 동네·한 업종 100곳 목표). 도입 신청은 https://kamf.aidodo.kr/#apply 폼으로 접수되며, 문의는 godori@aidodo.kr · 02-1544-7668(평일 09:00–18:00 KST) · 판크 명함으로 받습니다.
+
+- 최종 갱신: 2026-12-18 (FAQ 7문항 · FAQPage JSON-LD · llms-full.txt 추가)
+
+## 문의
+
+- 주식회사 케이알시스 (KRSYS Inc.) · KAMF 매장·소상공인 본부 (배은영 본부장, 22년 차) · 판크 명함 https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7
+- 이메일 godori@aidodo.kr · 전화 02-1544-7668 (평일 09:00–18:00 KST) · https://www.krsys.net
+- 도입 신청: https://kamf.aidodo.kr/#apply
+
+## English
+
+kamf.aidodo.kr is a screen prototype of KAMF's **store AI directory and AI manager** for small businesses and global stores. A store already listed in public data gives **one tap of consent**, after which outside AIs (ChatGPT, Claude, Pickle) can answer guests about menu, parking and bookings; the same AI works inside the store on promo drafts and reservations, and pulls income tax, VAT (finally checked by our partner tax accountant), local tax, water and sewer charges and the move-out settlement into one place through the **KR Finance × KRSYS local-tax integration**. The page runs in Korean, English, Vietnamese, Japanese and Traditional Chinese (`?lang=en`, `?lang=vi`, `?lang=ja`, `?lang=zh`).
+
+- Demo: a store workspace with sidebar, chat suggestions and a result preview that downloads a real PNG poster and builds a sealed verification record. Demo seed stores were removed — a store appears here only after its owner links it.
+- **Default screen — map-first small-business directory**: one search box (keywords such as `"Gangnam"`, `"spa"`, or a sentence such as `"a BBQ place open now"`), quick filters (`open now`, `groups OK`, `food`, `cafe`) and companion/mood chips (`solo`, `two / date`, `friends`, `family / kids`, `group dinner`, `foreign guests`, `with pets`, `type your own`); a Leaflet map beside the store cards; and the DB status (2,753,778 shops in all 256 Korean districts plus 430,502 in 95 cities abroad — Tokyo 36,688, Osaka 12,951, Taipei 26,162, Bangkok 7,543, Paris 15,214, New York 5,250 and more, integrated and verified by AIDODO) with a link to https://b2b.aidodo.kr. The two pilot stores are pinned at their verified coordinates, each with a one-line AI bubble such as `"Available now · groups of 8 · 5-language AI"`. Moving the map enables `AI scan in this map`, which badges only the stores inside the current bounds as `Available now` / `17:00 open` / `Closed`; an empty area says `No pilot store is registered in this map area · Show all stores`. If tiles fail, the store list replaces the map. Sentences are matched on this page against store-confirmed facts only — no outside AI — and conditions the store data does not contain (for example `lime foot bath`) are listed as not confirmed rather than invented. Opening a store card shows its guest place page (`#store-seoul`) — home, menu, bookings and info tabs, live opening status (Korea time for Seoul, Vietnam time for the spa), call, map and QR share, and an AI store manager that answers only from store-confirmed details in five languages, and a review card that tidies the guest's own rating and one line into a draft and, on “Save the review to KAMF”, registers it as that store's KAMF review — the registered list, count and average rating appear at once in the card and in the live comparison card's KAMF cell, while Google and Naver still take the copied draft. The same facts are published for AI assistants through JSON-LD (Schema.org Restaurant), llms.txt and robots.txt. Owner screens — owner home, store editing, **ratings and review analysis** (Google/NAVER cards marked *not linked*, with a *demo example* toggle, plus a nearby same-category comparison labelled *demo example data / district DB pending*), directory, Verified and about — sit behind the owner sign-in modal's demo mode. No real ratings, reviews or competitor figures are collected or shown; every number there is a demo example.
+- **Installable (PWA)**: `manifest.webmanifest` (standalone, start_url `/`, 192/512/maskable icons, theme colour #0E5B52) plus a `sw.js` offline shell, so owners can add the site to their phone’s home screen and open it like an app; screens already cached still open offline.
+- **Verified by KAMF (anti-fake review / proof-of-visit TRACE)**: the page argues that Google reviews can be bought and deleted, and that a KAMF record exists only with (1) proof of a real visit — a booking made through the guest's own AI assistant (Pickle, Muse) or a door QR check-in, (2) a confirmed receipt or payment sealed with a tamper-proof `TRACE #xxxx-xxxx` hash and a “verified use” badge, and (3) guest complaints shown next to the fix the owner actually made. In the spa demo, open `Verification` in the sidebar: under the booking and check-in proof, the `🤖 Automatic record collection between AI assistants (AI-to-AI)` card has an `Ask the guest's AI assistant for the record` button. Pressing it prints the store AI ↔ guest AI exchange line by line (request → guest AI consent and answer → store AI receipt → `TRACE hash sealed`), fills the source, service and drinks values as `recorded by AI` with no manual input, and adds the record to the `TRACE records` list and the verification card in the result preview (copy or download). The manual pickers stay collapsed under `If the guest has no AI assistant · manual fallback`. All hashes, bookings and payments here are examples of the screen prototype and are not stored or sent.
+- Directory: the public first screen lists only the **two pilot stores**. Behind owner sign-in, a consent demo holds fifteen sample stores (six in Korea, five in Nha Trang, two in Japan, two in Taiwan); thirteen of them are **samples**, not real businesses or real consents. Company and overseas-buyer data is at https://b2b.aidodo.kr.
+- Consent model: basic details, menu and prices, parking/facilities, reservation rules — plus an optional link to the owner's PANC AI card for group bookings and partnerships. The demo button opens a real PANC card (https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7).
+- Only the intake form submits for real, through the AIDODO intake API. Nothing in the demo is stored or sent.
+- **KAMF vs PANC**: KAMF is the guest ↔ store side (menu, courses, bookings, location, `Verified by KAMF` proof of visit, and the owner’s in-house assistant). PANC is the owner/person ↔ agency/company side — a verified business identity card and a **direct line for advance negotiation** with travel agencies, agencies and B2B partners, not a guest booking button. On the page it appears as `Owner-direct · B2B (PANC)`.
+- Operator: KRSYS Inc. (주식회사 케이알시스) · KAMF Store & Small-Business Division, headed by Eunyoung Bae. Contact godori@aidodo.kr · +82-2-1544-7668.
+- MCP: the same platforms are readable and intakable by AI assistants through https://b2b-aidodo-api.onrender.com/mcp (Streamable HTTP, listed in the Official MCP Registry as `kr.aidodo/aidodo-mcp`). Guide: https://aidodo.kr/mcp/
+
+---
+
+## 페이지 본문 발췌 (원문)
+
+### 기초 풀은 AIDODO 통합 DB입니다. AI가 읽는 것은 동의한 매장부터입니다.
+KAMF의 지도에는 AIDODO가 통합·검증한 2,753,778곳(국내 256개 시·군·구 상가·상권)과 430,449곳(해외 95개 도시)이 기초 풀로 깔려 있습니다. 이는 사장님 동의를 받은 수가 아니라, 동의를 받을 수 있는 후보 풀입니다. 지금은 한 동네·한 업종 100곳을 목표로 동의 매장 파일럿을 모집하고, 동의한 매장부터 메뉴·영업시간·예약을 AI가 읽습니다. 2,753,778곳 AIDODO 통합 DB 기초 풀(동의 전) AIDODO 통합 DB(2026-09-30 기준)의 영업 중 상가업소입니다. 업종은 대분류 10개·중분류 75개·소분류 247개로 나뉘며, 동의 전에는 후보로만 쌓입니다. 247개 업종 음식·소매만이 아니라 전 업종 음식 29.6% · 소매 23.6% · 수리·개인서비스 12.0% · 과학·기술 10.7% 등. 철물점·수리·설비·세탁·부동산·생활서비스까지 같은 AI 매니저가 붙습니다. 95개 도시 해외 거점 — AIDODO 글로벌 통합 DB 도쿄 36,688 · 오사카 12,951 · 타이베이 26,162 · 방콕 7,543 · 파리 15,214 · 뉴욕 5,250 등 95개 도시 430,449곳입니다. AIDODO가 통합·검증한 값이며, 있는 값(전화·홈페이지·영업시간)만 표시하고 없는 값은 비워 둡니다. 1,511 + 1,007 백년가게 · 백년소공인 전국 백년가게 1,511곳과 백년소공인 1,007곳은 별도 품질 태그로 함께 적재합니다. 오래 버틴 가게의 정보가 먼저 AI에 닿습니다. 수치는 AIDODO 통합 DB 원본 기준입니다. KAMF는 사장님 동의가 확인된 매장부터 순서대로 연결하고, 동의하지 않은 항목은 AI가 읽지 않습니다. 개인 연락처는 공개하지 않습니다. AI 검색 시대 · 광고비 대신 읽히는 정보
+
+### 손님이 AI 비서에게 먼저 묻는 시대 — 우리 가게 정보를 AI가 그대로 읽고 인용할 수 있게.
+지금까지는 네이버 플레이스 상위 노출을 위해 광고비와 리뷰 비용을 썼습니다. 이제 손님은 ChatGPT·제미나이·퍼플렉시티 같은 AI 비서에게 먼저 묻습니다. 우리 가게가 가만히 있는 동안 이미 AI·MCP 연결을 마친 경쟁 매장이 있다면, 먼저 읽히는 쪽은 그 매장입니다. KAMF는 네이버 플레이스에만 있는 매장 정보를, AI가 읽고 인용할 수 있는 구조로 함께 내보냅니다. 맛집·카페·스파뿐 아니라 철물점·수리·설비까지 같은 방식입니다. llms.txt AI에게 건네는 가게 정보 요약 매장 정보와 서비스 구조를 AI가 읽는 형식으로 정리해 공개합니다(kamf.aidodo.kr/llms.txt). AI가 답을 만들 때 근거로 인용할 수 있는 문서입니다. Schema.org JSON-LD 구조화 데이터 매장 이름·업종·주소를 표준 스키마(Restaurant · LocalBusiness)로 표시합니다. 지도·검색·AI가 같은 정보를 서로 다르게 읽지 않게 하는 형식입니다. robots.txt · sitemap AI 크롤러에 열어 둔 구조 GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended를 허용하고 내부 관리자 페이지(/admin/)만 제외합니다. sitemap.xml로 페이지를 알립니다. Verified by KAMF 실방문·실결제 무조작 검증 기록 예약·체크인·결제 기록이 있어야 후기가 남습니다. AI가 읽을 때 광고 문구가 아니라 실제 방문·결제 기록을 근거로 삼을 수 있게 합니다. 노출 순위와 추천 방식은 각 AI가 정합니다. KAMF는 순위를 보장하지 않습니다. KAMF가 하는 일은 가게 정보를 AI가 읽고 확인할 수 있는 형태로 갖추고(robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD), 실방문·실결제 기록으로 신뢰 근거를 붙이는 것입니다. 광고비를 대신 내는 구조가 아니라, 광고비 없이도 읽히는 구조입니다. 개념 · 어떻게 돌아가나
+
+### 매장 1곳부터, 첫 2주는 무료로 확인합니다
+표시 요금은 매장 1곳·기본 AI 응대 기준이고 VAT 별도입니다. 2주 파일럿 뒤 계속할지 정하고, 그때부터 월 요금이 시작됩니다. 파일럿 기간에는 결제가 없고, 확정 전에 청구하지 않습니다. 0원 2주 무료 파일럿 동의 매장 1곳 · 메뉴·영업시간·예약 규칙 정리 · AI 응대 세팅 · 결제 없음 월 29,000원부터 입점 · 기본 AI 응대 매장 1곳 기준 · 메뉴·영업시간·예약 답변 · 5개국어 기본 응대 · VAT 별도 · 파일럿 뒤 시작 별도 견적 여러 매장 · 추가 기능 매장 수·추가 언어·CRM·POS 연동 등 범위에 따라 견적을 먼저 글로 드립니다. 요금제는 파일럿 결과와 매장 수를 보고 확정합니다. KAMF는 매장 동의와 AI 고객 응대를 맡고, AI 검색에서의 기술 측정·개선은 geo.aidodo.kr의 GEO가 맡습니다. 도입 신청
+
+
+---
+
+## 생성 고지
+- 이 파일은 https://kamf.aidodo.kr/의 llms.txt 전문과 이 사이트 페이지(index.html)의 본문 발췌로 구성했습니다. 새 사실·수치를 더하지 않았습니다.
+- 최종 갱신: 2026-12-18 · 전체 안내: https://kamf.aidodo.kr/ · 요약본: https://kamf.aidodo.kr/llms.txt
