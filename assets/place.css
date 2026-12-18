@@ -1167,6 +1167,8 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
 .df-ls.is-ai b{color:var(--teal-ink);}
 .df-ls-u{font-size:10.8px;font-weight:700;color:var(--muted-2);}
 .df-ls-at{font-size:10.6px;font-weight:680;color:var(--muted-2);}
+/* Overture 원천 행 — 적재 DB와 별도 행으로 두고, 좁은 열에서도 잘리지 않게 줄바꿈을 허용한다. */
+.df-ls.is-over{flex:1 1 100%;min-width:0;white-space:normal;flex-wrap:wrap;row-gap:0;}
 .df-ls-at.is-err{color:#8A6524;}
 
 @media (max-width:900px){

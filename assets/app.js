@@ -4424,12 +4424,16 @@
         '<div class="df-split">' +
           '<div class="df-map-wrap" id="dfMapWrap">' +
             '<div class="df-map-bar">' +
-              '<div class="df-livestats" id="dfLiveStats" role="status" aria-live="polite" title="' + L5('api.aidodo.kr/v1/kamf/stats 에서 60초마다 읽습니다. 실제로 접수된 사장님 동의와 AI 응대만 세고, 0이면 0으로 표시합니다. 전체 수는 통합 DB 후보이며 동의 수와 다릅니다.', 'Read from api.aidodo.kr/v1/kamf/stats every 60 seconds. Only real owner consents and AI replies are counted; 0 stays 0.', 'Đọc từ api.aidodo.kr/v1/kamf/stats mỗi 60 giây. Chỉ đếm đồng ý của chủ quán và lượt AI trả lời thật; 0 thì hiển thị 0.', 'api.aidodo.kr/v1/kamf/stats を60秒ごとに読みます。実際に受け付けたオーナー同意とAI応答だけを数え、0は0と表示します。', '每 60 秒讀取 api.aidodo.kr/v1/kamf/stats。只計真實收到的老闆同意與 AI 回覆，0 就顯示 0。') + '">' +
+              '<div class="df-livestats" id="dfLiveStats" role="status" aria-live="polite" title="' + L5('api.aidodo.kr/v1/kamf/stats 에서 60초마다 읽습니다. 적재 DB(소상공인·기업 리드·국내 중소기업·공공기관)와 Overture 전 세계 원천을 분리해 표시하고, 실제로 접수된 사장님 동의와 AI 응대만 따로 셉니다.', 'Read from api.aidodo.kr/v1/kamf/stats every 60 seconds. Loaded DB counts (small businesses, business leads, Korean SMEs, public institutions) are shown separately from the Overture global source; only real owner consents and AI replies are counted.', 'Đọc từ api.aidodo.kr/v1/kamf/stats mỗi 60 giây. CSDL đã nạp (hộ kinh doanh, doanh nghiệp tiềm năng, SME Hàn Quốc, cơ quan công) hiển thị tách biệt với nguồn toàn cầu Overture; chỉ đếm đồng ý của chủ quán và lượt AI trả lời thật.', 'api.aidodo.kr/v1/kamf/stats を60秒ごとに読みます。適載済みDB（小規模事業者・企業リード・韓国中小企業・公共機関）とOverture世界原典を分けて表示し、実際に受け付けたオーナー同意とAI応答だけを数えます。', '每 60 秒讀取 api.aidodo.kr/v1/kamf/stats。已載入資料庫（小微商家、企業名單、韓國中小企業、公共機構）與 Overture 全球原始資料分開顯示，只計真實收到的老闆同意與 AI 回覆。') + '">' +
                 '<span class="df-ls-live" aria-hidden="true"></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('AIDODO 통합 DB 기초 풀', 'AIDODO integrated DB base pool', 'Nền CSDL tích hợp AIDODO', 'AIDODO統合DBの基礎プール', 'AIDODO 整合資料庫基礎池') + '</span><b id="dfLsTotal">3,184,227</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('소상공인 적재 DB', 'Loaded small-business DB', 'CSDL hộ kinh doanh đã nạp', '小規模事業者DB適載済み', '已載入小微商家DB') + '</span><b id="dfLsTotal">7,225,500</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('기업 리드', 'Business leads', 'Doanh nghiệp tiềm năng', '企業リード', '企業名單') + '</span><b id="dfLsLeads">5,275,075</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('국내 중소기업', 'Korean SMEs', 'SME Hàn Quốc', '韓国中小企業', '韓國中小企業') + '</span><b id="dfLsSme">1,258,672</b><span class="df-ls-u">' + L5('곳', '', '', '社', ' 家') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('공공기관', 'Public institutions', 'Cơ quan công', '公共機関', '公共機構') + '</span><b id="dfLsPublic">180</b><span class="df-ls-u">' + L5('곳', '', '', '機関', ' 家') + '</span></span>' +
                 '<span class="df-ls is-consent"><span class="df-ls-k">' + L5('동의 매장(파일럿)', 'Consented stores (pilot)', 'Quán đã đồng ý (thử nghiệm)', '同意店舗（パイロット）', '已同意店家（試辦）') + '</span><b id="dfLsConsent">—</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
                 '<span class="df-ls is-ai"><span class="df-ls-k">' + L5('AI 응대', 'AI replies', 'AI trả lời', 'AI応答', 'AI 回覆') + '</span><b id="dfLsAi">—</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 次') + '</span></span>' +
                 '<span class="df-ls-at" id="dfLsAt"></span>' +
+                '<span class="df-ls is-over" id="dfLsOverWrap" style="flex-basis:100%;margin-top:2px"><span class="df-ls-k">' + L5('Overture 전 세계 원천 — 적재 DB와 별도 · S3 실시간 직결', 'Overture global source — separate from loaded DB · live S3', 'Nguồn toàn cầu Overture — riêng với CSDL đã nạp · S3 trực tiếp', 'Overture世界原典 — 適載済みDBと別枠・S3リアルタイム直結', 'Overture 全球原始資料 — 與已載入資料庫分開 · S3 即時直連') + '</span><b id="dfLsOverture">99,022,406</b><span class="df-ls-u">' + L5('곳 · 약 1억 건', ' places · ~100M', ' địa điểm · ~100 triệu', '店 · 約1億件', ' 家 · 約 1 億筆') + '</span><span class="df-ls-at" id="dfLsOvertureAt"></span></span>' +
               '</div>' +
               '<p id="dfScanHint">' + L5('「AI 스캔」을 누르면 지금 보이는 영역의 매장을 업종·동별로 집계합니다', 'Press “AI scan” to count the stores in the area you see now, by category and neighbourhood', 'Nhấn “AI quét” để đếm quán trong vùng đang thấy, theo ngành và phường', '「AIスキャン」を押すと、いま見えている範囲の店舗を業種・地域別に集計します', '按「AI 掃描」會統計目前可見範圍內的店家（依業別、區域）') + '</p>' +
               '<button type="button" class="df-scanbtn df-fitall" data-dnear title="' + L5('위치를 허용하시면 지금 계신 곳으로, 허용하지 않으시면 서울시청(37.5665, 126.9780) 중심으로 지도를 옮깁니다.', 'Allow location and the map moves to where you are; otherwise to the centre of Seoul City Hall (37.5665, 126.9780).', 'Cho phép vị trí để bản đồ tới chỗ bạn đang ở; nếu không, tới trung tâm Toà thị chính Seoul (37.5665, 126.9780).', '位置情報を許可すると現在地へ、許可しない場合はソウル市庁（37.5665, 126.9780）中心へ地図を移します。', '允許定位就移到您所在的位置；不允許則移到首爾市廳（37.5665, 126.9780）的中心。') + '">' + PL_ICON.pin + L5('내 위치', 'My location', 'Vị trí của tôi', '現在地', '我的位置') + '</button>' +
@@ -4545,8 +4549,27 @@
     const at = document.getElementById('dfLsAt');
     if (!total) return;
     const ok = !!(j && j.ok !== false);
-    const t = ok ? dfNum(j.total_directory_stores) : null;
-    total.textContent = t || '3,184,227';
+    const c = (ok && j && j.db_counts) || {};
+    const ov = (ok && j && j.overture_source) || {};
+    const t = ok ? dfNum(j.total_directory_stores != null ? j.total_directory_stores : c.small_business_stores) : null;
+    total.textContent = t || '7,225,500';
+    const setNum = function (id, v) { const el = document.getElementById(id); if (el) el.textContent = v == null ? '—' : dfNum(v); };
+    if (ok) {
+      setNum('dfLsLeads', c.business_leads);
+      setNum('dfLsSme', c.domestic_sme);
+      setNum('dfLsPublic', c.public_institutions);
+      setNum('dfLsOverture', ov.rows);
+      const ovAt = document.getElementById('dfLsOvertureAt');
+      if (ovAt) {
+        ovAt.textContent = ov.release
+          ? L5(' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + '개 도시' : '') + ' · 실시간 직결',
+               ' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + ' cities' : '') + ' · live search',
+               ' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + ' thành phố' : '') + ' · trực tiếp',
+               ' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + '都市' : '') + ' · リアルタイム直結',
+               ' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + ' 城市' : '') + ' · 即時直連')
+          : '';
+      }
+    }
     consent.textContent = (ok && dfNum(j.consented_stores) !== null) ? dfNum(j.consented_stores) : '—';
     ai.textContent = (ok && dfNum(j.ai_responses_total) !== null) ? dfNum(j.ai_responses_total) : '—';
     if (!ok) {

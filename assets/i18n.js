@@ -127,18 +127,18 @@
       '基礎池是 AIDODO 整合資料庫。AI 只讀取已同意的店家。'
     ],
     dtLead: [
-      'KAMF’s map carries a base pool: 2,753,778 stores in 256 Korean districts and 430,449 places in 95 cities abroad, all integrated and verified by AIDODO. That is not a count of owners who consented — it is the pool of stores that can consent. We are now recruiting a consent pilot of 100 stores in one neighbourhood and one category, and AI reads menus, hours and bookings only from stores that consented.',
-      'Bản đồ KAMF có nền dữ liệu: 2.753.778 cửa hàng ở 256 quận/huyện Hàn Quốc và 430.449 địa điểm ở 95 thành phố nước ngoài, do AIDODO tích hợp và xác minh. Đây không phải số chủ quán đã đồng ý mà là nhóm có thể đồng ý. Hiện chúng tôi tuyển thử nghiệm đồng ý 100 quán trong một khu phố, một ngành; AI chỉ đọc thực đơn, giờ mở cửa và đặt chỗ của quán đã đồng ý.',
-      'KAMFの地図には基礎プールとして、韓国256市区郡の店舗2,753,778店と、海外95都市430,449店がAIDODOによって統合・検証された形で載っています。これはオーナーが同意した数ではなく、同意できる候補の数です。今は一つの街・一つの業種で100店の同意パイロットを募集し、同意した店舗からメニュー・営業時間・予約をAIが読みます。',
-      'KAMF 地圖上有一層基礎池：韓國 256 市郡區 2,753,778 家，以及海外 95 城市 430,449 家，皆由 AIDODO 整合、驗證。這不是已同意的老闆數量，而是可以同意的候選。目前正招募一個街區、一個業別 100 家的同意試辦，AI 只讀取已同意店家的菜單、營業時間與預約。'
+      'KAMF’s map carries the stores loaded in the AIDODO integrated DB as its base pool: 7,225,500+ small businesses, plus 5,275,152+ business leads, 1,258,672 Korean SMEs and 180 public institutions. Separately, the full Overture Maps 2026-12-16.0 global source — 99,022,406 places (~100 million) — is connected live from S3, so cities not loaded yet can still be found. This is not a count of owners who consented — it is the pool of stores that can consent. We are now recruiting a consent pilot of 100 stores in one neighbourhood and one category, and AI reads menus, hours and bookings only from stores that consented.',
+      'Bản đồ KAMF có nền dữ liệu là các quán đã nạp trong CSDL tích hợp AIDODO: 7.225.500+ hộ kinh doanh, cùng 5.275.152+ doanh nghiệp tiềm năng, 1.258.672 SME Hàn Quốc và 180 cơ quan công. Riêng nguồn toàn cầu Overture Maps 2026-12-16.0 — 99.022.406 địa điểm (~100 triệu) — được nối trực tiếp từ S3, nên các thành phố chưa nạp vẫn tìm được ngay. Đây không phải số chủ quán đã đồng ý mà là nhóm có thể đồng ý. Hiện chúng tôi tuyển thử nghiệm đồng ý 100 quán trong một khu phố, một ngành; AI chỉ đọc thực đơn, giờ mở cửa và đặt chỗ của quán đã đồng ý.',
+      'KAMFの地図には、AIDODO統合DBに適載済みの店舗が基礎プールとして載っています。小規模事業者7,225,500+店に加え、企業リード5,275,152+件・韓国中小企業1,258,672社・公共機関180機関です。別枠で、Overture Maps 2026-12-16.0の世界原典99,022,406行（約1億件）がS3からリアルタイム直結され、未適載の都市もすぐ探せます。これはオーナーが同意した数ではなく、同意できる候補の数です。今は一つの街・一つの業種で100店の同意パイロットを募集し、同意した店舗からメニュー・営業時間・予約をAIが読みます。',
+      'KAMF 地圖的基礎池來自 AIDODO 整合資料庫已載入的店家：小微商家 7,225,500+ 家，另加企業名單 5,275,152+ 筆、韓國中小企業 1,258,672 家、公共機構 180 家。另行，Overture Maps 2026-12-16.0 全球原始資料 99,022,406 筆（約 1 億筆）由 S3 即時直連，未載入的城市也能馬上查。這不是已同意的老闆數量，而是可以同意的候選。目前正招募一個街區、一個業別 100 家的同意試辦，AI 只讀取已同意店家的菜單、營業時間與預約。'
     ],
-    dt1n: ['2,753,778', '2.753.778', '2,753,778', '2,753,778'],
-    dt1t: ['AIDODO integrated DB base pool (before consent)', 'Nền CSDL tích hợp AIDODO (trước đồng ý)', 'AIDODO統合DBの基礎プール（同意前）', 'AIDODO 整合資料庫基礎池（同意前）'],
+    dt1n: ['7,225,500+ stores', '7.225.500+ quán', '小規模事業者7,225,500+店', '小微商家 7,225,500+ 家'],
+    dt1t: ['Small-business loaded DB — AIDODO integrated DB base pool', 'CSDL hộ kinh doanh đã nạp — nền CSDL tích hợp AIDODO', '小規模事業者DB適載済み — AIDODO統合DBの基礎プール', '小微商家已載入資料庫 — AIDODO 整合資料庫基礎池'],
     dt1p: [
-      'Storefronts open in the AIDODO integrated DB (as of 2026-09-30), split into 10 top, 75 mid and 247 sub-categories. Until consent, they stay candidates only.',
-      'Cửa hàng đang hoạt động trong CSDL tích hợp AIDODO (đến 2026-09-30), chia 10 nhóm lớn, 75 nhóm vừa, 247 nhóm nhỏ. Trước khi đồng ý, chỉ là ứng viên.',
-      'AIDODO統合DB（2026-09-30基準）の営業中店舗。大分類10・中分類75・小分類247。同意前は候補としてのみ蓄積されます。',
-      'AIDODO 整合資料庫（2026-09-30 基準）的營業中店家，分大類10、中類75、小類247。同意前僅作為候選。'
+      'Stores loaded from Overture Maps 2026-12-16.0 and public data (as of 2026-12-18; candidates before consent). Together with 5,275,152+ business leads, 1,258,672 Korean SMEs and 180 public institutions.',
+      'Quán được nạp từ Overture Maps 2026-12-16.0 và dữ liệu công (đến 2026-12-18; ứng viên trước khi đồng ý). Cùng 5.275.152+ doanh nghiệp tiềm năng, 1.258.672 SME Hàn Quốc và 180 cơ quan công.',
+      'Overture Maps 2026-12-16.0と公共データから適載した店舗（2026-12-18時点・同意前の候補）。企業リード5,275,152+件・韓国中小企業1,258,672社・公共機関180機関と合わせて適載しています。',
+      '以 Overture Maps 2026-12-16.0 與公共資料載入的店家（2026-12-18 基準 · 同意前候選）。並含企業名單 5,275,152+ 筆、韓國中小企業 1,258,672 家、公共機構 180 家。'
     ],
     dt2n: ['247 categories', '247 ngành', '247業種', '247個業別'],
     dt2t: ['Every category, not only food and retail', 'Mọi ngành, không chỉ ăn uống và bán lẻ', '飲食・小売だけでなく全業種', '不只餐飲與零售，而是全業別'],
@@ -148,13 +148,13 @@
       '飲食29.6%・小売23.6%・修理／個人サービス12.0%・科学技術10.7%など。金物店・修理・設備・クリーニング・不動産・生活サービスにも同じAIマネージャーが付きます。',
       '餐飲29.6% · 零售23.6% · 修理與個人服務12.0% · 科學技術10.7% 等。五金、修理、設備、洗衣、不動產與生活服務都接上同一個 AI 管理者。'
     ],
-    dt3n: ['95 cities', '95 thành phố', '95都市', '95 城市'],
-    dt3t: ['Cities abroad — AIDODO global DB', 'Thành phố nước ngoài — CSDL toàn cầu AIDODO', '海外拠点 — AIDODO グローバル統合DB', '海外據點 — AIDODO 全球整合資料庫'],
+    dt3n: ['99,022,406 rows', '99.022.406 dòng', '99,022,406行（約1億件）', '99,022,406 筆（約 1 億筆）'],
+    dt3t: ['Overture global source — separate · live S3', 'Nguồn toàn cầu Overture — riêng · S3 trực tiếp', 'Overture世界原典 — 別枠・S3リアルタイム直結', 'Overture 全球原始資料 — 另行 · S3 即時直連'],
     dt3p: [
-      'Tokyo 36,688 · Osaka 12,951 · Taipei 26,162 · Bangkok 7,543 · Paris 15,214 · New York 5,250 and more — 430,449 stores in 95 cities, integrated and verified by AIDODO; only the values that exist (phone, website, hours) are shown and missing ones stay empty.',
-      'Tokyo 36.688 · Osaka 12.951 · Đài Bắc 26.162 · Bangkok 7.543 · Paris 15.214 · New York 5.250… — 430.449 quán ở 95 thành phố, do AIDODO tích hợp và xác minh; chỉ hiển thị giá trị có thật (điện thoại, website, giờ mở) và để trống giá trị thiếu.',
-      '東京36,688・大阪12,951・台北26,162・バンコク7,543・パリ15,214・ニューヨーク5,250など95都市430,449店をAIDODOが統合・検証しています。ある値（電話・ホームページ・営業時間）だけを表示し、ない値は空欄にします。',
-      '東京 36,688、大阪 12,951、台北 26,162、曼谷 7,543、巴黎 15,214、紐約 5,250 等 95 城市 430,449 家，由 AIDODO 整合、驗證，只顯示實際存在的值（電話、網站、營業時間），沒有的留空。'
+      'Overture Maps 2026-12-16.0 places global source: 99,022,406 rows (~100 million · 16 partitions · 943-city catalogue). Separate from the loaded DB, cities not loaded yet are queried live from Overture S3 with DuckDB.',
+      'Nguồn toàn cầu Overture Maps 2026-12-16.0 places: 99.022.406 dòng (~100 triệu · 16 phân vùng · 943 thành phố). Riêng với CSDL đã nạp, thành phố chưa nạp được truy vấn trực tiếp từ Overture S3 bằng DuckDB.',
+      'Overture Maps 2026-12-16.0 places の世界原典 99,022,406行（約1億件・16パーティション・943都市カタログ）。適載済みDBとは別枠で、未適載都市はOverture S3原典をDuckDBでリアルタイム照会します。',
+      'Overture Maps 2026-12-16.0 places 全球原始資料 99,022,406 筆（約 1 億筆 · 16 個分區 · 943 個城市目錄）。與已載入資料庫分開，未載入城市以 DuckDB 即時查詢 Overture S3 原始資料。'
     ],
     dt4n: ['1,511 + 1,007', '1.511 + 1.007', '1,511 + 1,007', '1,511 + 1,007'],
     dt4t: ['Century shops · Century small manufacturers', 'Quán trăm năm · Hộ sản xuất nhỏ trăm năm', '百年店・百年小商工人', '百年店家 · 百年小商工人'],
@@ -164,11 +164,27 @@
       '全国の百年店1,511件と百年小商工人1,007件は別の品質タグとして一緒に取り込みます。長く続く店の情報が先にAIに届きます。',
       '全國百年店家1,511家與百年小商工人1,007家以獨立品質標籤一併載入，讓長年經營的店更快被 AI 看見。'
     ],
+    dt5n: ['5,275,152+ leads', '5.275.152+ doanh nghiệp', '企業リード5,275,152+件', '企業名單 5,275,152+ 筆'],
+    dt5t: ['Business leads — global and Korean B2B leads', 'Doanh nghiệp tiềm năng — toàn cầu và Hàn Quốc', '企業リード — グローバル・韓国B2B発掘リード', '企業名單 — 全球與韓國 B2B 開發名單'],
+    dt5p: [
+      'Business leads loaded in the mined_leads ledger (as of 2026-12-18). We also load whether an email, SNS or website exists, for company search and sales execution.',
+      'Doanh nghiệp tiềm năng đã nạp trong sổ mined_leads (đến 2026-12-18). Nạp kèm việc có email, SNS hay website để dùng cho tìm kiếm doanh nghiệp và bán hàng.',
+      'mined_leads 台帳に適載した企業リードです（2026-12-18時点）。メール・SNS・ウェブサイトの有無も一緒に適載し、企業検索と営業実行に使います。',
+      '載入 mined_leads 名單的企業名單（2026-12-18 基準）。同時載入是否擁有電子郵件、SNS、網站，用於企業搜尋與銷售執行。'
+    ],
+    dt6n: ['1,258,672 + 180', '1.258.672 + 180', '1,258,672社 + 180機関', '1,258,672 家 + 180 家'],
+    dt6t: ['Korean SMEs · public institutions', 'SME Hàn Quốc · cơ quan công', '韓国中小企業・公共機関', '韓國中小企業 · 公共機構'],
+    dt6p: [
+      'Korean SMEs 1,258,672 and public institutions 180, loaded from public sources such as the National Pension Service, local licensing data and Overture KR.',
+      'SME Hàn Quốc 1.258.672 và cơ quan công 180, nạp từ các nguồn công như Quốc dân hưu trí (NPS), dữ liệu giấy phép địa phương và Overture KR.',
+      '国民年金・地方行政許可・Overture KR などの公開原典から適載した韓国中小企業1,258,672社と公共機関180機関です。',
+      '以國民年金、地方行政許可、Overture KR 等公開原始資料載入的韓國中小企業 1,258,672 家與公共機構 180 家。'
+    ],
     dtNote: [
-      'Figures follow the AIDODO integrated DB. KAMF connects stores in the order owner consent is confirmed, and AI does not read anything not consented. Personal contact details are not published.',
-      'Số liệu theo CSDL tích hợp AIDODO. KAMF kết nối theo thứ tự khi chủ cửa hàng xác nhận đồng ý, AI không đọc mục chưa đồng ý. Không công bố liên hệ cá nhân.',
-      '数値はAIDODO統合DBの原本基準です。KAMFはオーナーの同意が確認できた店舗から順に接続し、同意していない項目はAIが読みません。個人の連絡先は公開しません。',
-      '數值以 AIDODO 整合資料庫原始資料為準。KAMF 依店家同意確認的順序連接，未同意的項目 AI 不讀取。不公開個人聯絡方式。'
+      'Figures are measured loaded-DB counts and the Overture Maps 2026-12-16.0 source as of 2026-12-18. Separately from the loaded DB (7,225,500+ small businesses, etc.), the 99,022,406-row Overture global source is queried live from S3. KAMF connects stores in the order owner consent is confirmed, and AI does not read anything not consented. Personal contact details are not published.',
+      'Số liệu là thực đo CSDL đã nạp và nguồn Overture Maps 2026-12-16.0 tính đến 2026-12-18. Riêng với CSDL đã nạp (7.225.500+ hộ kinh doanh...), nguồn toàn cầu Overture 99.022.406 dòng được truy vấn trực tiếp từ S3. KAMF kết nối theo thứ tự khi chủ cửa hàng xác nhận đồng ý, AI không đọc mục chưa đồng ý. Không công bố liên hệ cá nhân.',
+      '数値は2026-12-18時点の適載済みDB実測とOverture Maps 2026-12-16.0原典実測です。適載DB（小規模事業者7,225,500+店など）とは別枠で、Overture世界原典99,022,406行はS3からリアルタイム照会します。KAMFはオーナーの同意が確認できた店舗から順に接続し、同意していない項目はAIが読みません。個人の連絡先は公開しません。',
+      '數值為 2026-12-18 基準的已載入資料庫實測與 Overture Maps 2026-12-16.0 原始資料實測。與已載入資料庫（小微商家 7,225,500+ 家等）分開，Overture 全球原始資料 99,022,406 筆由 S3 即時查詢。KAMF 依店家同意確認的順序連接，未同意的項目 AI 不讀取。不公開個人聯絡方式。'
     ],
 
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],
@@ -791,24 +807,24 @@
   /* meta per language */
   const META = {
     ko: {
-      title: 'KAMF · 소상공인 매장 디렉터리 — 한국 275만 + 해외 95개 도시 43만 | kamf.aidodo.kr',
-      desc: '한국 256개 시·군·구 2,753,778곳과 해외 95개 도시 430,449곳, 모두 318만 곳을 지도에 탑재했습니다. 「내 위치」를 누르거나 “오사카 맛집”처럼 도시 이름을 검색하면 지도가 그곳으로 바로 전환합니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 광고 없이, 손님의 AI 비서(피클·ChatGPT 등)가 가게 AI와 직접 확인하는 매장 디렉터리입니다.',
+      title: 'KAMF · 소상공인 매장 디렉터리 — 소상공인 722만+ · 기업 리드 527만+ · Overture 원천 9,902만 | kamf.aidodo.kr',
+      desc: 'AIDODO 적재 DB(소상공인 7,225,500곳+ · 기업 리드 5,275,152건+ · 국내 중소기업 1,258,672곳 · 공공기관 180곳)와 별도의 Overture 전 세계 원천 99,022,406행(약 1억 건 · 943개 도시)을 지도에 연결했습니다. 「내 위치」를 누르거나 “오사카 맛집”처럼 도시 이름을 검색하면 지도가 그곳으로 바로 전환합니다. 매장을 누르면 손님용 플레이스(메뉴·영업시간·예약·정보·AI 매장 매니저)로 들어갑니다. 광고 없이, 손님의 AI 비서(피클·ChatGPT 등)가 가게 AI와 직접 확인하는 매장 디렉터리입니다.',
     },
     en: {
-      title: 'KAMF · Small-business store directory — 2.75M shops in Korea + 430,449 in 95 cities abroad',
-      desc: '2,753,778 shops across all 256 Korean districts plus 430,449 in 95 cities abroad (Tokyo, Osaka, Taipei, Bangkok, Paris, New York, Shanghai, Shenzhen and more) are on the map. Pick a province and district, or search an area name such as “Osaka food”, and the map flies there. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
+      title: 'KAMF · Small-business store directory — 7.2M+ loaded stores · 99M Overture source',
+      desc: '7,225,500+ loaded small businesses, 5,275,152+ business leads, 1,258,672 Korean SMEs and 180 public institutions are loaded, and separately 99,022,406 Overture Maps global source places (943-city catalogue) are connected live from S3. Pick a province and district, or search an area name such as “Osaka food”, and the map flies there. Open a store for its guest place page (menu, hours, bookings, info, AI store manager). Company and overseas-buyer data lives at aidodo.kr/directory/. Store management sits behind owner sign-in. Operated by KRSYS Inc.'
     },
     vi: {
-      title: 'KAMF · Danh bạ cửa hàng hộ kinh doanh — 2,75 triệu ở Hàn Quốc + 430.449 ở 95 thành phố',
-      desc: 'Toàn bộ 2.753.778 quán ở 256 quận/huyện Hàn Quốc và 430.449 quán ở 95 thành phố nước ngoài (Tokyo, Osaka, Đài Bắc, Bangkok, Paris, New York, Thượng Hải, Thâm Quyến…) đã ở trên bản đồ. Chọn tỉnh và quận/huyện, hoặc nhập khu vực như “오사카 맛집” để bản đồ bay tới. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
+      title: 'KAMF · Danh bạ cửa hàng hộ kinh doanh — 7,2 triệu+ hộ kinh doanh · nguồn Overture 99 triệu',
+      desc: 'CSDL đã nạp: 7.225.500+ hộ kinh doanh, 5.275.152+ doanh nghiệp tiềm năng, 1.258.672 SME Hàn Quốc và 180 cơ quan công. Riêng nguồn toàn cầu Overture Maps 99.022.406 địa điểm (943 thành phố) được nối trực tiếp từ S3. Chọn tỉnh và quận/huyện, hoặc nhập khu vực như “오사카 맛집” để bản đồ bay tới. Nhấn vào quán để mở trang dành cho khách (thực đơn, giờ mở, đặt bàn, thông tin, AI quản lý quán). Dữ liệu doanh nghiệp và người mua nước ngoài ở aidodo.kr/directory/. Quản lý quán nằm sau đăng nhập chủ quán. Vận hành: KRSYS Inc.'
     },
     ja: {
-      title: 'KAMF · 小規模事業者の店舗ディレクトリ — 韓国275万＋海外95都市39万店',
-      desc: '韓国256市区郡の2,753,778店と海外95都市430,449店（東京・大阪・台北・バンコク・パリ・ニューヨーク・上海・深圳など）を地図に載せました。市・道と市区郡を選ぶか、「오사카 맛집」のように地域名を入れると地図がその都市へ移動します。実証1号店 — 益山新洞のソウル食堂。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
+      title: 'KAMF · 小規模事業者の店舗ディレクトリ — 適載DB 722万+・Overture原典 9,902万',
+      desc: 'AIDODO適載DB（小規模事業者7,225,500+店・企業リード5,275,152+件・韓国中小企業1,258,672社・公共機関180機関）と、別枠のOverture世界原典99,022,406行（約1億件・943都市）を地図に接続しました。市・道と市区郡を選ぶか、「오사카 맛집」のように地域名を入れると地図がその都市へ移動します。実証1号店 — 益山新洞のソウル食堂。店舗を押すとお客様向けプレイス（メニュー・営業時間・予約・情報・AI店舗マネージャー）が開きます。企業・海外バイヤーのDBは aidodo.kr/directory/ です。店舗管理はオーナーログイン後です。運営：KRSYS Inc.'
     },
     zh: {
-      title: 'KAMF · 小微商家店家目錄 — 韓國 275 萬＋海外 95 城市 43 萬家',
-      desc: '韓國 256 個市郡區的 2,753,778 家與海外 95 城市 430,449 家（東京、大阪、台北、曼谷、巴黎、紐約、上海、深圳等）已上地圖。選市·道與市郡區，或像「오사카 맛집」一樣輸入地區名，地圖就會飛到該城市。實證 1 號店 — 益山新洞首爾食堂。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
+      title: 'KAMF · 小微商家店家目錄 — 已載入 722 萬+ · Overture 原始資料 9,902 萬',
+      desc: 'AIDODO 已載入資料庫（小微商家 7,225,500+ 家、企業名單 5,275,152+ 筆、韓國中小企業 1,258,672 家、公共機構 180 家）與另行連接的 Overture 全球原始資料 99,022,406 筆（約 1 億筆、943 城市）已上地圖。選市·道與市郡區，或像「오사카 맛집」一樣輸入地區名，地圖就會飛到該城市。實證 1 號店 — 益山新洞首爾食堂。點選店家即進入顧客版店家頁（菜單、營業時間、訂位、資訊、AI 店家管理者）。企業與海外買家資料庫在 aidodo.kr/directory/。店家管理位於老闆登入之後。營運：KRSYS Inc.'
     }
   };
 
