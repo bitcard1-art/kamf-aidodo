@@ -99,3 +99,9 @@ screenshots/          배포 검증 스크린샷
 - 옌 스파: 주소·영업시간·코스 가격은 매장 확인 정보입니다.
 - 나머지 13곳은 **샘플**입니다(공공데이터 형식 참고). 실제 사업장·동의가 아닙니다.
 - 매장 사진은 AI로 생성한 이미지이며 특정 실제 매장의 사진이 아닙니다.
+
+## DB 분할 사이트맵 — `sitemap-db.xml` (2026-12-18)
+
+- `https://kamf.aidodo.kr/sitemap-db.xml` — KAMF 전체 DB 분할 사이트맵 인덱스(sitemapindex). 소상공인 매장 `kamf_place_scores`(549만) · 동의 개통 업체 `kamf_consents`(우선) · 중소기업 `kr_companies`(108,295) · 공공기관(180)을 담는다.
+- 실제 분할 사이트맵(파일당 ≤50,000 URL)은 `api.aidodo.kr/v1/kamf/sitemap-{consent|smb|sme|public}-{n}.xml` 이 DB에서 동적으로 만들고, 상세 페이지는 `https://api.aidodo.kr/kamf/p/{type}/{id}` (SSR HTML + JSON-LD `LocalBusiness`/`Organization`/`GovernmentOrganization` + KAMF 동의 안내).
+- `sitemap.xml`(고정 페이지 4개)과 함께 `robots.txt` 의 `Sitemap:` 줄로 알린다. DB가 늘면 `python3 tools/gen_sitemap_db.py` 로 `sitemap-db.xml` 을 다시 만든다.
