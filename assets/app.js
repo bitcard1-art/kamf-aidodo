@@ -478,6 +478,8 @@
     renderPreview();
     syncConsentedStates();
     renderGuest();
+    /* 통합 검색 카드도 바꾼 언어로 다시 그린다 */
+    if (gpLast.length && gpLastData) { try { gpRender(gpLastData, gpLastQ); } catch (e) {} }
     if (document.getElementById('dfDbStats')) dfRenderIntlDb();
     /* 피클 연동 시트가 열려 있으면 언어를 바꿀 때 그 자리에서 다시 그린다 */
     if (document.getElementById('pickleBody') && document.getElementById('pickleModal') && !document.getElementById('pickleModal').hidden) renderPickle();
@@ -5078,6 +5080,8 @@
   let gpTimer = null, gpAbort = null, gpTick = 0;
   const gpCache = {};
   let gpLast = [];
+  let gpLastData = null;
+  let gpLastQ = '';
   let gpLayer = null;
 
   function gpAreaName() {
@@ -5201,6 +5205,8 @@
     const list = (d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
     if (!list.length) { box.hidden = true; gpLast = []; return; }
     gpLast = list;
+    gpLastData = d;
+    gpLastQ = q || '';
     grid.innerHTML = list.map(gpCard).join('');
     if (cnt) {
       cnt.textContent = L5(list.length + '곳 · “' + q + '”', list.length + ' · “' + q + '”', list.length + ' · “' + q + '”', list.length + '店 · 「' + q + '」', list.length + ' 家 · 「' + q + '」');
