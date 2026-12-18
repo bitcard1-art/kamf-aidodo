@@ -1,5 +1,14 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-18 (46차) — 🧭 GEO 보강 — FAQPage JSON-LD(7문항) · FAQ 절 · llms-full.txt 신규
+
+- **요청**: 핸드오프 `🚀 aidodo.kr 1단계 GEO 보강 실행`(패밀리 하위 도메인 감점 해소).
+- **FAQPage JSON-LD**: KAMF 정의 · 매장 정보 AI 공개 동의 · 가격·첫 파일럿(월 29,000원부터·첫 2주 무료) · 매장 DB 규모 · Verified by KAMF · 순위 보장 없음 · 도입 신청 7문항을 llms.txt 사실 그대로 `index.html` `<head>`에 추가.
+- **llms.txt**: `## 자주 묻는 질문 (FAQ)` 절 + `최종 갱신: 2026-12-18`.
+- **llms-full.txt 신규**: `llms.txt` 전문 + `index.html` 본문 발췌 + 생성 고지(새 사실 없음).
+- **검증(라이브)**: `scripts/geo-monitor.mjs` **86 → 100/100 A** · AI 인용 기술 준비도 72 → 100% · 미통과 0 · 제안 0.
+- **커밋**: `9476fcb feat(geo): …` → main push · Pages built.
+
 ## 2026-12-17 (45차) — 🔒 외부 DB 수집 출처 표기 숨김 (공개 화면 전면 중립화)
 
 지시: 「kamf.aidodo.kr 외부 공개 화면에서 데이터 수집 출처·경로 표기(OpenStreetMap, ODbL, 대만 관광서, Google Places, 공공데이터, 소상공인시장진흥공단, Overture)를 모두 숨겨라.」
