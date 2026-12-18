@@ -84,7 +84,7 @@ screenshots/          배포 검증 스크린샷
 
 ## 도입 신청 폼
 
-`POST https://b2b-aidodo-api.onrender.com/api/rfq` 로 실제 접수합니다.
+`POST https://api.aidodo.kr/api/rfq` 로 실제 접수합니다.
 
 - 1차 경로: JSON fetch (응답의 접수번호·필드 오류를 그대로 표시)
 - 2차 경로: `ALLOWED_ORIGINS` 에 `kamf.aidodo.kr` 이 없어 CORS 로 응답을 읽을 수 없을 때,

@@ -19,7 +19,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - **개념 (3단계 + PANC 연동)**: ① 매장 DB는 이미 있다 ② 공개할 항목만 1클릭 동의 ③ 같은 AI가 매장 안에서도 일한다 ④ 사장님 PANC AI 명함 자동 조인. ③에는 **KR 파이낸스 × 케이알시스 지방세 연동**(종합소득세 · 부가세(제휴 세무사 최종 검증) · 지방세 · 상하수도요금 · 이사정산)이 포함됩니다.
 - **체험 데모**: 테스트 매장 시드 데이터를 모두 걷어냈습니다. 실제 매장을 연동하면 그 매장으로 사장님 워크스페이스와 손님용 플레이스가 열립니다.
 - **매장 디렉토리 (동의 데모)**: 사장님이 연동한 매장만 목록에 오릅니다. 테스트 매장 데이터는 남아 있지 않습니다.
-- **도입 신청**: AIDODO 접수 API(`POST https://b2b-aidodo-api.onrender.com/api/rfq`)로 실제 접수되는 폼입니다.
+- **도입 신청**: AIDODO 접수 API(`POST https://api.aidodo.kr/api/rfq`)로 실제 접수되는 폼입니다.
 - **검증 (Verified by KAMF)**: 구글 리뷰가 조작될 수 있다는 문제에 대한 답으로 **실방문·무조작 검증** 3단계를 설명합니다. 자세한 내용은 아래 `Verified by KAMF` 절을 참조하세요.
 - **홈 화면에 추가 (PWA)**: `manifest.webmanifest`(`display: standalone`, `start_url: /`, 아이콘 192·512·maskable 512·apple-touch 180, `theme_color #0E5B52`)와 `sw.js` 오프라인 셸을 갖춰 사장님이 폰 홈 화면에 앱처럼 설치해 쓸 수 있습니다. 설치 후에는 주소창 없이 열리고, 한 번 열어 둔 화면은 오프라인에서도 뜹니다.
 - **5개국어**: 한국어(KO) · 영어(EN) · 베트남어(VI) · 일본어(JA) · 중국어 번체(ZH, 대만용). `?lang=en`, `?lang=vi`, `?lang=ja`, `?lang=zh`로도 열립니다.
