@@ -92,6 +92,12 @@ User-agent: Yeti
 Allow: /
 Disallow: /admin/
 
+# ── Kakao (Daum 검색 · 카카오톡 스크랩) ──
+User-agent: Daum
+User-agent: kakaotalk-scrap
+Allow: /
+Disallow: /admin/
+
 # ── 그 외 ──
 User-agent: *
 Allow: /
