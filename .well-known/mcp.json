@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-mcp",
   "title": "KAMF · AIDODO — 소상공인 매장 디렉터리 MCP (공용 서버 도도 · Dodo)",
-  "description": "KAMF (kamf.aidodo.kr) uses the same single AIDODO MCP server at https://api.aidodo.kr/mcp. For small businesses (소상공인): kamf_search_stores, kamf_book, kamf_store_upsert. For companies (기업): company_cs_inquire (CS), company_sales_talk and the other tools of AIDODO CS / 도도 오피스 (KR-OFFICE), plus B2B, trade, GEO and PRO matching. 29 tools in total. A store and company dedicated agent layer (reservation, CS, B2B) — not a general-purpose AI chatbot or WhatsApp general-purpose AI assistant. Anonymous responses hide raw personal contacts. No payment, contract or outbound message; money and legal matters need human PPR approval.",
-  "version": "1.7.0",
+  "description": "KAMF (kamf.aidodo.kr) uses the same single AIDODO MCP server at https://api.aidodo.kr/mcp. For small businesses (소상공인): kamf_search_stores, kamf_book, kamf_store_upsert. For companies (기업): company_cs_inquire (CS), company_sales_talk and the other tools of AIDODO CS / 도도 오피스 (KR-OFFICE), plus B2B, trade, GEO and PRO matching. 34 tools in total. A store and company dedicated agent layer (reservation, CS, B2B) — not a general-purpose AI chatbot or WhatsApp general-purpose AI assistant. Anonymous responses hide raw personal contacts. No payment, contract or outbound message; money and legal matters need human PPR approval.",
+  "version": "1.8.0",
   "protocolVersion": "2025-06-18",
   "supportedProtocolVersions": [
     "2025-06-18",
@@ -31,7 +31,7 @@
   "llmsTxt": "https://kamf.aidodo.kr/llms.txt",
   "llmsFullTxt": "https://kamf.aidodo.kr/llms-full.txt",
   "tools": {
-    "count": 29,
+    "count": 34,
     "countVerifiedAt": "2026-12-18",
     "list": [
       "aidodo_list_services",
@@ -62,7 +62,12 @@
       "g2b_notices_search",
       "aidodo_db_overview",
       "b2b_upload_document",
-      "b2b_list_documents"
+      "b2b_list_documents",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ],
     "kamf_relevant": [
       "kamf_search_stores",
@@ -97,7 +102,9 @@
       "aidodo_check_status",
       "aidodo_db_overview"
     ],
-    "details": "https://kamf.aidodo.kr/ai-catalog.json"
+    "details": "https://kamf.aidodo.kr/ai-catalog.json",
+    "readOnly": 19,
+    "write": 15
   },
   "authentication": {
     "required": false,
@@ -119,11 +126,17 @@
       "trade_compliance_check",
       "trade_verify_entity",
       "g2b_notices_search",
-      "aidodo_db_overview"
+      "aidodo_db_overview",
+      "panc_card_lookup",
+      "panc_consult",
+      "panc_pre_negotiate",
+      "panc_meeting_request",
+      "panc_check_status"
     ],
     "guest_tools": [
       "b2b_request_quote",
-      "b2b_pre_negotiate"
+      "b2b_pre_negotiate",
+      "panc_pre_negotiate"
     ],
     "case_key_tools": [
       "b2b_upload_document",
@@ -198,9 +211,9 @@
     "url": "https://registry.modelcontextprotocol.io/?q=kr.aidodo",
     "latestPublishedVersion": "1.7.0",
     "latestPublishedAt": "2026-12-18",
-    "note": "Official MCP Registry latest is 1.7.0 (published 2026-12-18) — 29 tools, 18 no-token (14 public + 2 guest + 2 case-key), 10 delegation-token, 1 admin."
+    "note": "Official MCP Registry latest is 1.7.0 (published 2026-12-18); the live server is 1.8.0 with 34 tools (23 no-token = 19 public incl. 5 PANC + 2 guest + 2 case-key, 10 delegation-token, 1 admin). Registry re-publication of 1.8.0 is pending."
   },
-  "updatedAt": "2026-12-18T08:40:00Z",
+  "updatedAt": "2026-12-18",
   "hubCatalog": "https://aidodo.kr/ai-catalog.json",
   "ard": "https://kamf.aidodo.kr/.well-known/ard.json",
   "site": {
