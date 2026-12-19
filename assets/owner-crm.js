@@ -217,7 +217,7 @@
     if (state.error === 'login') {
       body = '<article class="ow-card kcrm-empty"><h3>' + L5('로그인이 필요합니다', 'Please sign in', 'Cần đăng nhập', 'ログインが必要です', '需要登入') + '</h3>' +
         '<p class="ow-sub">' + L5('통합 로그인 후 이 화면으로 돌아오면 사장님 매장의 장부가 열립니다.', 'Sign in with the AIDODO account and come back — your store ledger opens.', 'Đăng nhập AIDODO rồi quay lại — sổ của quán sẽ mở.', 'AIDODOにログインして戻ると、店舗の台帳が開きます。', '登入 AIDODO 後回來，就會開啟店家的帳本。') + '</p>' +
-        '<a class="btn btn-primary btn-sm" href="https://cloud.aidodo.kr/account/?next=' + encodeURIComponent('https://kamf.aidodo.kr/?mode=owner#crm') + '">' + L5('통합 로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入') + '</a></article>';
+        '<a class="btn btn-primary btn-sm" href="https://cloud.aidodo.kr/account/?site=kamf&next=' + encodeURIComponent('https://kamf.aidodo.kr/?mode=owner#crm') + '&lang=' + encodeURIComponent(curLang()) + '">' + L5('통합 로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入') + '</a></article>';
     } else if (state.error === 'other_owner') {
       body = '<article class="ow-card kcrm-empty"><h3>' + L5('다른 계정이 소유한 매장입니다', 'This store belongs to another account', 'Quán này thuộc tài khoản khác', '別のアカウントの店舗です', '此店屬於其他帳號') + '</h3>' +
         '<p class="ow-sub">' + L5('매장 소유자 계정으로 로그인해야 손님 정보(연락처·생일)를 볼 수 있습니다.', 'Sign in with the store owner account to see guest details.', 'Đăng nhập bằng tài khoản chủ quán để xem thông tin khách.', '店舗オーナーのアカウントでログインするとお客様情報が見られます。', '請用店家擁有者帳號登入才能查看客人資料。') + '</p></article>';

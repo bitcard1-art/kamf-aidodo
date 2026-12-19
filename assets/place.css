@@ -265,6 +265,19 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
 .lg-guide li{padding:10px 12px;border:1px solid var(--line-2);border-radius:11px;background:#FBFDFC;}
 .lg-guide b{display:block;font-size:13.2px;font-weight:770;color:var(--ink);letter-spacing:-.02em;}
 .lg-guide span{display:block;margin-top:4px;font-size:12.2px;line-height:1.62;color:#3E4F4A;}
+/* 로그인 CTA 를 모달 맨 위에 — 모바일 하단 「AI 상담」 플로팅 버튼에 가리지 않게 (2026-12-19) */
+.lg-cta-top{position:sticky;top:0;z-index:2;margin:0 0 2px;padding:0 0 12px;border-bottom:1px solid var(--line-2);background:#fff;}
+.lg-cta-top .btn{min-height:46px;font-size:14.5px;}
+.lg-cta-top .modal-note{margin:8px 0 0;}
+/* 이미 통합 로그인된 일반 회원 안내 (2026-12-19) */
+.lg-who{margin:8px 0 4px;font-size:13.5px;color:var(--ink);overflow-wrap:anywhere;}
+.lg-who b{font-weight:800;}
+.lg-who span{color:var(--muted);font-size:12px;}
+.lg-role{margin:0 0 10px;font-size:12.5px;color:#3E4F4A;}
+.lg-role-tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;background:#EEF3FB;color:#1D4ED8;font-size:11px;font-weight:800;}
+.lg-member-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.lg-member .btn-block{min-height:46px;}
+.lg-member .pl-btn{justify-content:center;text-align:center;}
 
 /* ---------- 평점·리뷰 분석 ---------- */
 .rv-status{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;}
@@ -1829,6 +1842,13 @@ body:has(#pickleModal.open) #aidodoCsBtn{display:none!important;}
   .pl-pickle{width:40px;height:40px;border-radius:11px;}
   .pl-pickle-e{font-size:17px;}
   .hdr-right .pl-pickle{height:40px;}
+  /* 사장님 모드 390px 헤더 — 위젯 MY 배지를 숨긴 만큼 버튼·간산을 조금 더 줄여 가로 넘침 0px (2026-12-19) */
+  body.is-owner .hdr-in{padding:0 10px;gap:6px;}
+  body.is-owner .hdr-right{gap:4px;}
+  body.is-owner #owPickleBtn,body.is-owner #hdrHandoffBtn{width:34px;height:34px;}
+  body.is-owner #owPickleBtn .pl-pickle-e,body.is-owner #hdrHandoffBtn .pl-pickle-e{font-size:15px;}
+  body.is-owner .ow-exit{padding:0 7px;}
+  body.is-owner .menu-btn{padding:0 8px;}
 }
 
 /* 앱 설치 안내 모달이 열린 동안에도 고객센터 챗봇 버튼을 숨긴다 (모달 위로 뜨지 않게) */

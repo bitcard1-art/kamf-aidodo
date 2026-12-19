@@ -7,7 +7,14 @@
 
   /* 통합 로그인(SSO) 후 곧바로 KAMF 사장님 관리 화면(?mode=owner)으로 복귀하는 주소 */
   const KAMF_OWNER_URL = 'https://kamf.aidodo.kr/?mode=owner';
-  const KAMF_LOGIN_URL = 'https://cloud.aidodo.kr/account/?next=' + encodeURIComponent(KAMF_OWNER_URL);
+  /* 모든 사이트 공통 로그인 링크 패턴 — account/?site=kamf&next=<복귀주소>&lang=<현재언어> (2026-12-19) */
+  function kamfAccountUrl(next) {
+    var l = 'ko';
+    try { if (typeof lang === 'string' && lang) l = lang; } catch (e) {}
+    return 'https://cloud.aidodo.kr/account/?site=kamf&next=' + encodeURIComponent(next || KAMF_OWNER_URL) +
+      '&lang=' + encodeURIComponent(l);
+  }
+  const KAMF_LOGIN_URL = kamfAccountUrl(KAMF_OWNER_URL);
 
   const LI = { ko: 0, en: 1, vi: 2, ja: 3, zh: 4 };
   let lang = 'ko';
@@ -6533,9 +6540,18 @@
     const lead = document.querySelector('#loginLead');
     const body = document.querySelector('#loginBody');
     if (!body) return;
+    /* 이미 통합 로그인된 일반 회원이 ?mode=owner 로 돌아오면 설명서 모달에 가 두지 않고
+       「이미 로그인되어 있음 · 일반 회원 / 사장님 권한 구분」 안내를 보여 준다 (2026-12-19). */
+    const sess = aidodoSessionNow();
+    if (sess && !sessionAllowsOwner(sess)) { renderLoginMember(sess); return; }
     if (t) t.textContent = L5('사장님 로그인 · KAMF 사용 설명서', 'Owner sign-in · KAMF guide', 'Đăng nhập chủ quán · hướng dẫn KAMF', 'オーナーログイン・KAMF使用説明書', '老闆登入 · KAMF 使用說明');
     if (lead) lead.textContent = L5('등록비 0원 · 1분 연동으로 AI 검색부터 홍보·세금까지', 'No setup fee · one-minute link from AI search to promotion and tax', 'Miễn phí đăng ký · liên kết 1 phút từ tìm kiếm AI đến quảng bá và thuế', '登録料0円・1分連携でAI検索から宣伝・税務まで', '登録費 0 元 · 1 分鐘串接，從 AI 搜尋到宣傳、稅務');
     body.innerHTML = '' +
+      /* 실제 로그인 CTA 는 모달 맨 위 — 모바일에서 하단 「AI 상담」 플로팅 버튼에 가리지 않게 (2026-12-19) */
+      '<div class="lg-cta-top">' +
+        '<a class="btn btn-primary btn-block" href="' + kamfAccountUrl(KAMF_OWNER_URL) + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
+        '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면(?mode=owner)이 열립니다. 한 번 로그인하면 aidodo.kr의 8개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens (?mode=owner). One sign-in covers all eight aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán (?mode=owner) sẽ mở. Một lần đăng nhập áp dụng cho cả 8 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面（?mode=owner）が開きます。1回のログインでaidodo.krの8サイトに適用されます。', '登入後會立即回到本頁並開啟老闆管理畫面（?mode=owner）。一次登入即套用於 aidodo.kr 的 8 個網站。') + '</p>' +
+      '</div>' +
       '<div class="lg-step">' +
         '<p class="lg-t">' + PL_ICON.doc + L5('사장님을 위한 5대 혜택', 'Five benefits for owners', 'Năm lợi ích cho chủ quán', 'オーナー向け5つの特典', '給老闆的五大優勢') + '</p>' +
         '<ol class="lg-guide">' +
@@ -6554,10 +6570,33 @@
           '<span class="lg-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 3개월 무료 파일럿(체험) · 기본 등록(등록비 0원)', 'First 3 months free pilot (trial) · basic listing (₩0 setup fee)', '3 tháng đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の3か月無料パイロット（体験）・基本登録（登録料0ウォン）', '前 3 個月免費試辦（體驗）· 基本登錄（登錄費 0 韓元）') + '</span>' +
           '<span class="lg-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('입점·기본 AI 응대 월 29,000원부터 (VAT 별도)', 'Listing and basic AI response from ₩29,000/month (VAT excluded)', 'Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT)', '掲載・基本AI応答 月29,000ウォンから（VAT別）', '上架與基本 AI 應對月 29,000 韓元起（VAT 另計）') + '</span>' +
         '</p>' +
-        '<a class="btn btn-primary btn-block" href="' + KAMF_LOGIN_URL + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
-        '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면(?mode=owner)이 열립니다. 한 번 로그인하면 aidodo.kr의 8개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens (?mode=owner). One sign-in covers all eight aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán (?mode=owner) sẽ mở. Một lần đăng nhập áp dụng cho cả 8 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面（?mode=owner）が開きます。1回のログインでaidodo.krの8サイトに適用されます。', '登入後會立即回到本頁並開啟老闆管理畫面（?mode=owner）。一次登入即套用於 aidodo.kr 的 8 個網站。') + '</p>' +
       '</div>' +
       '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 godori@aidodo.kr · 02-1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at godori@aidodo.kr · +82-2-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ godori@aidodo.kr · +82-2-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
+  }
+
+  /* 이미 통합 로그인된 일반 회원(사장님 권한 없음) — 설명서 대신 지금 로그인 상태와 권한 구분 안내 (2026-12-19). */
+  function renderLoginMember(s) {
+    const t = document.querySelector('#loginTitle');
+    const lead = document.querySelector('#loginLead');
+    const body = document.querySelector('#loginBody');
+    if (!body) return;
+    const u = (s && s.user) || {};
+    const who = u.name || u.email || '';
+    const roleTxt = u.isAdmin ? L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員') : L5('일반 회원(고객)', 'general member (customer)', 'thành viên thường (khách)', '一般会員（お客様）', '一般會員（顧客）');
+    if (t) t.textContent = L5('이미 통합 로그인되어 있습니다', 'You are already signed in', 'Bạn đã đăng nhập rồi', 'すでに統合ログイン済みです', '您已整合登入');
+    if (lead) lead.textContent = L5('사장님 화면은 사장님(매장) 권한이 있는 계정으로 열립니다', 'The owner console opens for accounts with owner (store) permission', 'Màn hình chủ quán mở cho tài khoản có quyền chủ quán (cửa hàng)', 'オーナー画面はオーナー（店舗）権限のあるアカウントで開きます', '老闆畫面以擁有老闆（店家）權限的帳號開啟');
+    body.innerHTML = '' +
+      '<div class="lg-step lg-member">' +
+        '<p class="lg-t">' + PL_ICON.people + L5('지금 로그인된 계정', 'Currently signed-in account', 'Tài khoản đang đăng nhập', '現在ログイン中のアカウント', '目前登入的帳號') + '</p>' +
+        '<p class="lg-who"><b>' + esc(who) + '</b>' + (u.email ? ' <span>' + esc(u.email) + '</span>' : '') + '</p>' +
+        '<p class="lg-role"><span class="lg-role-tag">' + esc(roleTxt) + '</span> · ' + L5('사장님 권한 없음', 'no owner permission', 'không có quyền chủ quán', 'オーナー権限なし', '無老闆權限') + '</p>' +
+        '<p class="modal-note">' + L5('사장님 관리 화면(?mode=owner)은 사장님(매장) 권한이 있는 계정만 열 수 있습니다. 지금 계정으로는 고객 화면·통합 계정을 그대로 쓸 수 있고, 매장을 등록·연결해 사장님 권한을 받으면 이 화면이 열립니다.', 'The owner console (?mode=owner) only opens for accounts with owner (store) permission. With this account you can keep using the guest view and your AIDODO account; once you register or link a store and get owner permission, this screen opens.', 'Màn hình quản lý chủ quán (?mode=owner) chỉ mở cho tài khoản có quyền chủ quán (cửa hàng). Với tài khoản này bạn vẫn dùng màn hình khách và tài khoản AIDODO; khi đăng ký·liên kết quán và được cấp quyền chủ quán, màn hình này sẽ mở.', 'オーナー管理画面（?mode=owner）はオーナー（店舗）権限のあるアカウントだけが開けます。このアカウントでもお客様画面・統合アカウントはそのまま使え、店舗を登録・連携してオーナー権限を得るとこの画面が開きます。', '老闆管理畫面（?mode=owner）只對擁有老闆（店家）權限的帳號開放。目前帳號仍可照常使用顧客畫面與 AIDODO 整合帳號；註冊或連結店家並取得老闆權限後，就會開啟此畫面。') + '</p>' +
+        '<div class="lg-member-acts">' +
+          '<a class="btn btn-primary btn-block" href="' + kamfAccountUrl('https://cloud.aidodo.kr/account/') + '" data-aidodo-member-account>' + L5('내 계정 확인 · 사장님 권한 받기', 'Open my account · get owner permission', 'Mở tài khoản · nhận quyền chủ quán', 'マイアカウント確認・オーナー権限を取得', '查看我的帳號 · 取得老闆權限') + ' ↗</a>' +
+          '<a class="pl-btn p" href="#apply" data-lclose>' + L5('매장 등록 · 도입 신청', 'Register a store · apply', 'Đăng ký quán · đăng ký sử dụng', '店舗登録・導入申し込み', '店家註冊 · 導入申請') + '</a>' +
+          '<button type="button" class="pl-btn" data-lg-logout>' + L5('다른 계정으로 로그인', 'Sign in with another account', 'Đăng nhập tài khoản khác', '別のアカウントでログイン', '以其他帳號登入') + '</button>' +
+        '</div>' +
+      '</div>';
   }
 
   /* ---------------- 사장님 모드 ---------------- */
@@ -6604,6 +6643,7 @@
       }
     } catch (e) {}
     window.scrollTo(0, 0);
+    try { if (typeof fitAccountWidgetShadow === 'function') fitAccountWidgetShadow(); } catch (e) {}
   }
 
   function renderOwnerBanner() {
@@ -8529,9 +8569,11 @@
     const nav = document.querySelector('#owDrawerNav');
     const title = document.querySelector('#drawerTitle');
     const sub = document.querySelector('#drawerSub');
-    const d = plData();
+    const d = plData();   /* 연결된 매장(PLACE_DATA)이 없으면 null — 아래에서 null-safe 처리 (2026-12-19) */
     if (title) title.textContent = L5('사장님 관리 모드', 'Owner console', 'Chế độ chủ quán', 'オーナー管理モード', '老闆管理模式');
-    if (sub) sub.innerHTML = L5('매장명', 'Store', 'Tên quán', '店名', '店名') + ' · <b>' + esc(T(d.name)) + '</b>';
+    if (sub) sub.innerHTML = d
+      ? L5('매장명', 'Store', 'Tên quán', '店名', '店名') + ' · <b>' + esc(T(d.name)) + '</b>'
+      : L5('연결된 매장 없음', 'No store linked', 'Chưa liên kết quán', '連携店舗なし', '尚未連結店家');
     if (!nav) return;
     const rows = [
       ['📊', L5('내 주변 상권 · 옆집 10곳 분석', 'My market and the ten shops next door', 'Khu vực quanh quán · 10 quán bên cạnh', '周辺商圏・隣の店10店分析', '周邊商圈 · 隔壁 10 家分析'), L5('반경 500m~1km 같은 업종·옆집 비교', 'Same category and neighbours within 500 m–1 km', 'Cùng ngành, quán bên cạnh trong 500 m–1 km', '半径500m〜1kmの同業種・隣店比較', '半徑 500 公尺至 1 公里同業別、隔壁比較'), 'owMarket'],
@@ -8640,8 +8682,42 @@
     if (loginBtn) loginBtn.hidden = !!member;
     document.body.classList.toggle('pl-sso-member', !!member);
     try { if (typeof fitPlaceHeader === 'function') fitPlaceHeader(); } catch (e) {}
+    try { if (typeof fitAccountWidgetShadow === 'function') fitAccountWidgetShadow(); } catch (e) {}
   }
   tidyAccountWidget(false);
+
+  /* 모바일 390px 헤더 — 계정 위젯의 MY 배지(.aw-my)까지 나오면 사장님 모드 헤더가 넘치므로,
+     430px 이하에서는 배지를 숨긴다(위젯 open shadow root 에 스타일만 주입, 2026-12-19).
+     데스크톱에서도 MY 배지 때문에 사장님 헤더가 넘치는 경우(비한국어 라벨)에만 그때 배지를 줄인다. */
+  function fitAccountWidgetShadow() {
+    var base = '@media (max-width:430px){.aw-btn{gap:4px;padding:0 7px}.aw-my{display:none}}';
+    var hosts = document.querySelectorAll('[data-aidodo-account]');
+    hosts.forEach(function (host) {
+      if (!host.shadowRoot) return;
+      var st = host.shadowRoot.querySelector('style[data-kamf-fit]');
+      if (!st) { st = document.createElement('style'); st.setAttribute('data-kamf-fit', ''); host.shadowRoot.appendChild(st); }
+      if (st.textContent !== base) st.textContent = base;
+    });
+    var ownerApp = document.getElementById('ownerApp');
+    var hdr = document.querySelector('#ownerApp .hdr-in');
+    if (ownerApp && !ownerApp.hidden && hdr && hdr.scrollWidth > hdr.clientWidth + 1) {
+      hosts.forEach(function (host) {
+        if (!host.shadowRoot) return;
+        var st = host.shadowRoot.querySelector('style[data-kamf-fit]');
+        if (st) st.textContent = base + '.aw-my{display:none}';
+      });
+    }
+  }
+  (function watchAccountShadow() {
+    var tries = 0, tmr = setInterval(function () {
+      try { fitAccountWidgetShadow(); } catch (e) {}
+      var hosts = document.querySelectorAll('[data-aidodo-account]');
+      var ready = hosts.length > 0 && Array.prototype.every.call(hosts, function (h) { return !!h.shadowRoot; });
+      if (ready || ++tries > 100) clearInterval(tmr);
+    }, 100);
+    document.addEventListener('aidodo:account', function () { setTimeout(function () { try { fitAccountWidgetShadow(); } catch (e) {} }, 0); });
+    window.addEventListener('resize', function () { clearTimeout(watchAccountShadow._t); watchAccountShadow._t = setTimeout(function () { try { fitAccountWidgetShadow(); } catch (e) {} }, 120); });
+  })();
 
   /* AIDODO 통합 로그인 상태 — 상단 위젯(window.aidodoAccount)의 SSO 세션을 읽는다. */
   function aidodoSessionNow() {
@@ -9397,6 +9473,12 @@
       if (t.closest('[data-aropen]')) { e.preventDefault(); closePlaceDrawer(); openAiRead(); return; }
       if (t.closest('[data-share]')) { e.preventDefault(); closePlaceDrawer(); openShare(); return; }
       if (t.closest('#ownerLoginBtn') || t.closest('#drawerLogin')) { e.preventDefault(); openLogin(); return; }
+      if (t.closest('[data-lg-logout]')) {
+        e.preventDefault();
+        try { if (window.aidodoAccount && window.aidodoAccount.logout) window.aidodoAccount.logout(); } catch (err) {}
+        setTimeout(function () { try { renderLogin(); } catch (err) {} }, 500);
+        return;
+      }
       if (t.closest('#placeMenuBtn')) {
         e.preventDefault();
         const dr = document.querySelector('#placeDrawer');
