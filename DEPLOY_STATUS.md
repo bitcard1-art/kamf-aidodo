@@ -1,5 +1,20 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-19 (49차) — 🔧 KAMF 사장님 권한 통일 · 사전 문진/예약·문의/자동 CRM 메뉴 연결 (뮤즈 로그인 후 검수)
+
+요청: 뮤즈 `KAMF 사장님 검수 합본(2026-12-19)` 후속 — 권한 불일치 P0 · 메뉴 연결 · 역할 표기 통일 · 상태 안내 · 중복 카드 · 모바일 UI.
+
+- **P0 사장님 권한 판별 통일** — `account-widget.js`에 서버 세션 확인 플래그(`verified`)와 `isVerified()` 추가(캐시 `sessionStorage` 세션으로 권한을 판단하지 않음, bfcache `pageshow`·탭 복귀 시 재확인). `kamf-owner/index.html`·`app.js` `openOwnerGate/openLogin`은 위젯의 서버 확인을 기다리고, 권한 없음으로 보이면 서버 세션을 한 번 더 확인(`refresh`)한 뒤 판단. `sessionAllowsOwner`는 `roles`·`rolesDetail`·`user` 모두 확인. 인증·권한 없음 화면에서 **3단계 안내 + 「사장님 역할 추가하기」 버튼**(`POST /v1/account/roles {role:'owner', site:'kamf'}` → 세션 새로 받아 바로 이동) 추가.
+- **뷰·메뉴 연결** — 사장님 뷰 `#reserve`(예약·문의)·`#intake`(사전 문진) 신설, `#edit`(내 매장 정보)·`#crm`(자동 CRM)은 매장 미연결 상태에서도 열림(각 뷰가 매장 연결 3단계 + 바로가기 타일 4개 표시, CRM은 매장 등록(소유자 연결) 권함 카드). 사장님 서랍 첫 그룹「내 매장」— 🏪 내 매장 정보 · 📅 예약·문의 · 🧾 사전 문진 · 🗂️ 자동 CRM. `?mode=owner#edit|#reserve|#intake|#crm` 딥링크가 게이트 통과 후 해당 뷰로 바로 열림.
+- **역할 표기 통일** — `사장님` / `손님` (사장님 모드 표기 `손님 화면`, 로그인 모달 `손님`, 계정 위젯 `손님 모드`, 앱은 `손님`).
+- **상태·용어** — 동의 모달·`/consent/`에 「무료 기간은 언제부터 — 동의·개통 확인이 끝난 날부터 3개월」 + 다음 3단계(지금 동의 1분 → 본인 확인 전화·사업자 정보 대조 영업일 1~2일 → 개통 확인 그날부터 무료 3개월) 5개국어. 로그인 모달 문문의 `(?mode=owner)`·`8개 사이트` → `11개 사이트` 정리.
+- **중복 매장 카드 제거** — `iksan.js` `compute()` 결과에 `dedupeNear`(정규화 이름 일치 + 80m 안 또는 같은 주소) 적용, 「동 이름である표기 변형(`Lộc thọ`/`Lộc Thọ`)은 가장 많은 표기로 통일. 통합검색 `gpRender`에도 `gpDedupe` 추가. 나트랑 건수 1,053은 그대로.
+- **모바일 UI** — 검색창 안내문을 좁은 화면(≤600px)에서 짧은 문구(「매장명·지역·업종 검색」)로 교체(잘림 없음), `.df-livestats` 오른쪽 여백 96px로 플로팅 AI 상담 버튼과 통계 문장 겹침 해결. `account` 페이지 프로필 수정 저장/취소 버튼 가로 배열·줄바꿈 금지, `[테스트]` 머리말을 뗀 표시 이름·아바타 첫 글자.
+- **캐시** — `sw.js` `kamf-v131-20261219role1` · `styles.css`·`place.css`·`i18n.js`·`app.js`·`iksan.js`·`owner-crm.js` `?v=20261219role1` · 위젯 `?v=20261219role1`.
+- **검증(라이브·Playwright)** — QA 계정 두 개(`qa-kamf-20261219`·`qa-kamf-owner-1219`)로 `account/?site=kamf` → `/kamf-owner/` → `/?mode=owner` → `#edit/#reserve/#intake/#crm` 진입 막힘 0 · 오류 0. 중복 검색어 `Bong crazy` 1장, `pilates` 20장 중복 0. 비로그인 `/kamf-owner/`은 로그인 안내, 통계 문장·모바일 390 가로 넘침 0. 스크린샷: `/workspace/downloads/kamf-owner-perm-1440.png`, `/workspace/downloads/kamf-owner-perm-390.png`.
+
+---
+
 ## 2026-12-19 (48차) — 🛠️ KAMF 사장님 관리자 검수 P0·P1 전량 수정 (사장님 관리 콘솔 · 동의 모달/페이지 · 용어·숫자 통일)
 
 요청: 뮤즈 `KAMF 사장님 관리자 검수 (2026-12-19)` P0·P1 결함 전량 수정·배포·라이브 검증.
