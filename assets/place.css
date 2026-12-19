@@ -1229,15 +1229,20 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
   .df-map-tools .ik-sel{flex:none;height:32px;padding:0 8px;}
   .df-map-tools .ik-sel select{font-size:11.6px;max-width:136px;}
   .df-map-tools .ik-find{flex:0 0 120px;min-width:0;height:32px;font-size:11.4px;}
-  /* 지역 선택 바도 모바일에서는 한 줄 가로 스크롤로 — 첫 화면을 밑으로 늘리지 않는다 */
-  .df-region-bar{padding:5px 7px;border-radius:11px;margin-top:8px;}
-  .df-region-bar .ik-tools{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:5px;}
-  .df-region-bar .ik-tools::-webkit-scrollbar{display:none;}
-  .df-region-bar .ik-nation{width:auto;flex:none;margin:0;}
-  .df-region-bar .ik-filters{width:auto;flex:none;flex-wrap:nowrap;overflow:visible;}
-  .df-region-bar .ik-sel{flex:none;height:32px;padding:0 8px;}
-  .df-region-bar .ik-sel select{font-size:11.6px;max-width:136px;}
-  .df-region-bar .ik-find{flex:0 0 110px;min-width:0;height:32px;font-size:11.4px;}
+  /* 지역 선택 바 — 모바일에서는 줄바꿈 그리드(시·도|시·군·구 / 지역 검색 / 업종|행정동 / 출처).
+     한 줄 가로 스크롤(flex-wrap:nowrap)이면 출처 문단(.ik-source)이 같은 flex 줄에 끼어 좁은 열로 눌리며
+     선택 바 높이가 230px 넘게 늘고 선택기들이 오른쪽에서 잘렸다 — 2026-12-19 */
+  .df-region-bar{padding:6px 7px;border-radius:11px;margin-top:8px;}
+  .df-region-bar .ik-tools{flex-wrap:wrap;overflow:visible;gap:6px;align-items:stretch;}
+  .df-region-bar .ik-nation{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;flex:0 0 100%;margin:0;gap:6px;overflow:visible;}
+  .df-region-bar .ik-nation > .ik-nation-s{grid-column:1 / -1;}
+  .df-region-bar .ik-nation .ik-sel,
+  .df-region-bar .ik-filters .ik-sel{width:auto;max-width:100%;min-width:0;flex:none;height:34px;padding:0 8px;}
+  .df-region-bar .ik-nation .ik-sel select,
+  .df-region-bar .ik-filters .ik-sel select{flex:1 1 auto;width:100%;min-width:0;max-width:100%;font-size:11.6px;}
+  .df-region-bar .ik-nation .ik-find{grid-column:1 / -1;flex:1 1 100%;width:100%;min-width:0;max-width:100%;height:34px;padding:0 9px;font-size:11.6px;}
+  .df-region-bar .ik-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;flex:0 0 100%;gap:6px;overflow:visible;}
+  .df-region-bar .ik-source{flex:1 1 100%;margin:2px 0 0;font-size:10.6px;line-height:1.5;}
   /* 지도 안내 바 — 안내 문장은 숨기고 지표 + 두 버튼만 (지도가 첫 화면에) */
   .df-map-bar{padding:7px 8px;}
   .df-map-bar #dfScanHint{display:none;}
