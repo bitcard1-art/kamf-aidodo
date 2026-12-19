@@ -543,10 +543,21 @@
   function store(key, j, it) {
     var byDong = {}, byCatL = {};
     var minLat = 90, minLng = 180, maxLat = -90, maxLng = -180;
+    /* 같은 동 이름의 대소문자·표기 변형(예: "Lộc thọ" vs "Lộc Thọ")을 가장 많은 표기 하나로 통일한다. */
+    var dongRaw = {};
+    it.forEach(function (x) { dongRaw[x.dong] = (dongRaw[x.dong] || 0) + 1; });
+    var dongCanon = {}, dongBest = {};
+    Object.keys(dongRaw).forEach(function (d) {
+      var k = normKey(d);
+      if (!k) { dongCanon[d] = d; return; }
+      if (!dongBest[k] || dongRaw[d] > dongRaw[dongBest[k]] || (dongRaw[d] === dongRaw[dongBest[k]] && String(d) < String(dongBest[k]))) dongBest[k] = d;
+    });
+    Object.keys(dongRaw).forEach(function (d) { var k = normKey(d); dongCanon[d] = k ? dongBest[k] : d; });
     it.forEach(function (x) {
       /* 띄어쓰기·구두점을 무시한 문자열 — "Yenspa"·"Yens"로 붙여 써도 "Yen Spa"·"Yen's" 매장이 걸린다. */
       x.sc = compactQ(x.s);
       x.ns = compactQ([x.name, x.nameLocal, x.nameEn, x.nameKo, x.nameVi].filter(Boolean).join(' '));
+      if (dongCanon[x.dong]) x.dong = dongCanon[x.dong];
       byDong[x.dong] = (byDong[x.dong] || 0) + 1;
       byCatL[x.catL] = (byCatL[x.catL] || 0) + 1;
       if (x.lat < minLat) minLat = x.lat;
@@ -559,6 +570,34 @@
     if (REGIONS[key]) REGIONS[key].count = it.length || j.count || REGIONS[key].count;
     state.cache[key] = { meta: j, items: it, byDong: byDong, byCatL: byCatL, bounds: bounds };
     return it;
+  }
+
+  function normKey(s) {
+    try { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g, ''); }
+    catch (e) { return String(s || '').toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]/g, ''); }
+  }
+  function distM(a, b) {
+    var lat = Number(a.lat), lng = Number(a.lng), blat = Number(b.lat), blng = Number(b.lng);
+    if (!isFinite(lat) || !isFinite(lng) || !isFinite(blat) || !isFinite(blng)) return Infinity;
+    return Math.hypot((lat - blat) * 111320, (lng - blng) * 111320 * Math.cos(lat * Math.PI / 180));
+  }
+  /* 검색 결과에서 같은 가게가 두 장으로 보이지 않게 — 이름이 같고(정규화) 80m 안이거나 주소가 같으면 한 장만.
+     80m 밖의 같은 이름 체인·분점(Rainbow Divers 90m, Highlands 101m 등)은 따로 남긴다. */
+  function dedupeNear(list) {
+    var byName = {}, out = [];
+    (list || []).forEach(function (x) {
+      var nk = normKey(x.name);
+      if (!nk) { out.push(x); return; }
+      var seen = byName[nk] || (byName[nk] = []);
+      var ak = normKey(x.addr || '');
+      var dup = seen.some(function (p) {
+        if (ak && ak === normKey(p.addr || '')) return true;
+        return distM(x, p) <= 80;
+      });
+      if (dup) return;
+      seen.push(x); out.push(x);
+    });
+    return out;
   }
 
   /* 같은 매장이 두 번 들어 있는 데이터(상호·주소·업종·좌표가 모두 같음)를 한 번만 보여 준다.
@@ -1366,6 +1405,7 @@
     }
     state.lastNameOnly = nameOnly;
     state.lastCatIntent = catIntent;
+    out = dedupeNear(out);
     ts.forEach(function (t) {
       if (ruleMap[t]) return;
       var any = items.some(function (it) { return itemTextHit(it, t); });

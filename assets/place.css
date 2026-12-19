@@ -278,6 +278,21 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
 .lg-member-acts{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
 .lg-member .btn-block{min-height:46px;}
 .lg-member .pl-btn{justify-content:center;text-align:center;}
+.lg-guide-num li{padding:9px 11px;}
+/* 사장님 — 매장 연동 전 메뉴 타일·3단계 */
+.ow-qtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0 4px;}
+.ow-qtile{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 13px;border:1px solid var(--line,#DDE6E2);border-radius:14px;background:#fff;cursor:pointer;min-width:0;font:inherit;color:inherit;}
+.ow-qtile:hover{border-color:#E2BC8E;background:#FFFAF4;}
+.ow-qtile.is-on{border-color:#E07A1F;background:#FFF7EE;}
+.ow-qi{width:36px;height:36px;border-radius:11px;background:var(--mint,#EFF7F3);display:grid;place-items:center;font-size:18px;flex:none;}
+.ow-qt b{display:block;font-size:14px;font-weight:790;letter-spacing:-.02em;color:var(--ink);line-height:1.3;}
+.ow-qt em{display:block;font-style:normal;margin-top:2px;font-size:11.5px;color:#5B6B66;line-height:1.4;}
+.ow-steps3{margin:14px 0 0;padding:13px 14px;border-radius:14px;background:#F6FAF8;border:1px solid #D7E7DF;}
+.ow-steps3-h{margin:0 0 6px;font-size:12.5px;font-weight:800;color:#123D36;letter-spacing:-.01em;}
+.ow-steps3 ol{margin:0;padding-left:18px;display:grid;gap:5px;font-size:12.6px;line-height:1.6;color:#33443F;}
+.ow-steps3 b{color:#16241F;}
+@media (max-width:560px){.ow-qtiles{grid-template-columns:1fr;}.ow-qt b{font-size:13.4px;}}
+@media print{.ow-qtiles,.ow-steps3{display:none!important;}}
 
 /* ---------- 평점·리뷰 분석 ---------- */
 .rv-status{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;}

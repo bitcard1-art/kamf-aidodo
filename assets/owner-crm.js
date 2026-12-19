@@ -245,13 +245,15 @@
       '<article class="ow-card kcrm-claim">' +
         '<h3>' + L5('이 매장을 내 매장으로 등록', 'Register this store to my account', 'Đăng ký quán này cho tài khoản của tôi', 'この店舗を私のアカウントに登録', '將此店登記到我的帳號') + '</h3>' +
         '<p class="ow-sub">' + L5(
-          '아직 소유자가 등록되지 않은 매장입니다. 아래 매장 정보를 저장하면 이 계정이 소유자로 연결되고, 손님 장부·안부·쿠폰을 쓸 수 있습니다.',
-          'No owner is registered for this store yet. Saving the details below links this account as the owner and unlocks the guest ledger, hello drafts and coupons.',
-          'Quán chưa có chủ sở hữu. Lưu thông tin bên dưới để liên kết tài khoản này làm chủ quán và mở sổ khách, lời hỏi thăm, mã giảm giá.',
-          'まだオーナーが登録されていません。下の店舗情報を保存すると、このアカウントがオーナーとして紐づき、台帳・ご挨拶・クーポンが使えます。',
-          '此店尚未登記擁有者。儲存下方店家資料後，這個帳號會成為擁有者，即可使用客人帳本、問候與優惠券。'
+          '아직 연결된 매장이 없어, 자동 CRM에 매장을 먼저 등록합니다. 아래 매장 정보를 저장하면 이 계정이 소유자로 연결되고, 손님 장부·안부·쿠폰을 쓸 수 있습니다.',
+          'No store is linked yet, so register your store for the automatic CRM first. Saving the details below links this account as the owner and unlocks the guest ledger, hello drafts and coupons.',
+          'Chưa liên kết quán nên hãy đăng ký quán cho CRM tự động trước. Lưu thông tin bên dưới để liên kết tài khoản này làm chủ quán và mở sổ khách, lời hỏi thăm, mã giảm giá.',
+          '連携された店舗がないため、まず自動CRMに店舗を登録します。下の店舗情報を保存すると、このアカウントがオーナーとして紐づき、台帳・ご挨拶・クーポンが使えます。',
+          '尚未連動店家，請先為自動 CRM 登記您的店家。儲存下方店家資料後，這個帳號會成為擁有者，即可使用客人帳本、問候與優惠券。'
         ) + '</p>' +
+        '<p class="ow-sub kcrm-claim-hint">' + L5('매장 키(store key)는 이 매장을 가리키는 영문·숫자 값입니다. 이미 쓰는 키가 있으면 그대로 넣고, 없으면 기억하기 쉬운 값(예: nhatrang-myshop)으로 정하세요. 매장 키는 나중에 매장 설정에서 바꿀 수 있습니다.', 'The store key is the short English/number code for this store. If you already use one, keep it; otherwise pick something you remember (e.g. nhatrang-myshop). You can change it later in store settings.', 'Khoá quán là mã chữ·số ngắn của quán này. Nếu đã có thì giữ nguyên; nếu chưa, hãy chọn mã dễ nhớ (ví dụ nhatrang-myshop). Có thể đổi sau trong cài đặt quán.', '店舗キーはこの店舗を指す英数字の短いコードです。すでに使っているキーがあればそのまま、なければ覚えやすい値（例：nhatrang-myshop）にしてください。後から店舗設定で変えられます。', '店家代碼是代表這家店的簡短英文、數字代碼。已有就照填，沒有就選個好記的（例如 nhatrang-myshop）。之後可在店家設定變更。') + '</p>' +
         storeForm(s, true) +
+        '<p class="ow-sub">' + L5('매장 등록 다음 단계 — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">사장님 동의·개통 신청 ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>', 'After registering — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">owner consent & opening ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>', 'Sau khi đăng ký — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">đồng ý · mở dịch vụ ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>', '店舗登録の次は — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">オーナー同意・開通申請 ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>', '店家登記後 — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">老闆同意 · 開通申請 ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>') + '</p>' +
       '</article>';
   }
 

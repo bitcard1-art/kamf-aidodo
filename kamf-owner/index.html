@@ -43,6 +43,11 @@
   .state{display:grid;gap:10px}
   .state h2{margin:0;font-size:16px}
   .state p{margin:0;font-size:13.6px;line-height:1.65;color:var(--muted)}
+  .state .steps{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:8px}
+  .state .steps li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:13.4px;line-height:1.6;color:#33443F}
+  .state .steps .n{width:22px;height:22px;border-radius:50%;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:12px;font-weight:800}
+  .state .steps .acts{margin-top:6px}
+  .state .steps .btn{min-height:42px;font-size:13.5px}
   .hidev{display:none!important}
   .spin{width:22px;height:22px;border:3px solid var(--mint);border-top-color:var(--teal);border-radius:50%;animation:sp .9s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
   @keyframes sp{to{transform:rotate(360deg)}}
@@ -67,7 +72,7 @@
 <main>
   <span class="badge">KAMF MY · 사장님 관리 콘솔</span>
   <h1>사장님 관리 콘솔</h1>
-  <p class="lead">사장님 계정으로 로그인하면 <b>내 매장 관리 · 예약 · 사전 문진 · AI 응대 · 동의 관리</b>를 이 화면에서 바로 엽니다. 로그인한 사장님이면 이 주소로 들어오는 즉시 관리 화면(<b>/?mode=owner</b>)으로 이동합니다.</p>
+  <p class="lead">사장님 계정으로 로그인하면 <b>내 매장 정보 · 예약/문의 · 사전 문진 · 자동 CRM · AI 응대 · 동의 관리</b>를 이 화면에서 바로 엽니다. 로그인한 사장님이면 이 주소로 들어오는 즉시 사장님 관리 화면으로 이동합니다.</p>
   <p class="price">첫 3개월 무료 · 이후 월 29,000원부터<small>매장 1곳 기준 · 부가세 별도 · 첫 3개월 파일럿 기간에는 결제가 없습니다</small></p>
 
   <section class="card" id="checkCard" aria-live="polite">
@@ -80,13 +85,19 @@
       <p>아직 로그인 전입니다. 통합 로그인으로 사장님 계정에 로그인하면 이 화면으로 돌아와 사장님 관리 화면이 바로 열립니다. 한 번 로그인하면 aidodo.kr의 여러 사이트에 그대로 적용됩니다.</p>
       <div class="acts">
         <a class="btn p" id="loginBtn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;next=https%3A%2F%2Fkamf.aidodo.kr%2Fkamf-owner%2F&amp;lang=ko">사장님 로그인하고 관리 화면 열기 →</a>
-        <a class="btn" href="/?mode=owner">사장님 관리 화면 바로 가기 (/?mode=owner)</a>
+        <a class="btn" href="/?mode=owner">사장님 관리 화면 바로 가기</a>
       </div>
       <p class="note">계정이 없으신가요? 로그인 화면에서 이메일과 비밀번호로 가입할 수 있습니다. 손님으로 둘러보시려면 <a href="/">KAMF 홈</a>으로 가세요.</p>
     </div>
     <div class="state hidev" id="stateMember">
       <h2>사장님 권한이 있는 계정이 필요합니다</h2>
-      <p>지금 계정은 사장님 권한이 없습니다. <b>KAMF MY</b>에서 매장을 연결하거나 사장님 권한을 받은 뒤 다시 열어 주세요.</p>
+      <p>지금 로그인한 계정은 <b id="memberRoleTxt">손님</b>입니다. 아래 3단계 중 어디서든 바로 이어서 사장님 권한을 받을 수 있습니다.</p>
+      <ol class="steps">
+        <li><span class="n">1</span><span><b>사장님 역할 추가</b> — 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.<br><button type="button" class="btn p" id="addOwnerRoleBtn" style="margin-top:6px">사장님 역할 추가하기</button></span></li>
+        <li><span class="n">2</span><span><b>매장 등록·연결</b> — <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">캄프 홈에서 매장 등록·연결</a>로 내 매장을 연결합니다.</span></li>
+        <li><span class="n">3</span><span><b>사장님 동의·개통</b> — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">동의·개통 신청</a>을 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·자동 CRM이 열립니다.</span></li>
+      </ol>
+      <p class="note" id="memberMsg" role="status" aria-live="polite"></p>
       <div class="acts">
         <a class="btn p" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1">KAMF MY 열기 →</a>
         <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1#role">역할 변경 · 사장님 권한 받기</a>
@@ -94,7 +105,7 @@
     </div>
     <div class="state hidev" id="stateOwner">
       <h2>사장님으로 확인되었습니다 — 관리 화면으로 이동합니다</h2>
-      <p>이동하지 않으면 <a href="/?mode=owner">사장님 관리 화면 열기</a>를 눌러 주세요.</p>
+      <p>이동하지 않으면 <a href="https://kamf.aidodo.kr/?mode=owner">사장님 관리 화면 열기</a>를 눌러 주세요.</p>
     </div>
   </section>
 
@@ -123,7 +134,7 @@
 
 <!-- 로그인 상태 확인용 AIDODO 통합 계정 위젯 (화면에는 숨김) -->
 <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light" aria-hidden="true"></div>
-<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219lang1" defer></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
 <script>
 (function () {
   'use strict';
@@ -131,7 +142,9 @@
   var GUEST = document.getElementById('stateGuest');
   var MEMBER = document.getElementById('stateMember');
   var OWNER = document.getElementById('stateOwner');
-  var DONE = false;
+  var MSG = document.getElementById('memberMsg');
+  var ROLE_TXT = document.getElementById('memberRoleTxt');
+  var REDIRECTED = false;
   function show(el) {
     [CHECKING, GUEST, MEMBER, OWNER].forEach(function (x) { if (x) x.classList.toggle('hidev', x !== el); });
   }
@@ -145,47 +158,75 @@
       roles.indexOf('owner') >= 0 || roles.indexOf('admin') >= 0 ||
       (Boolean(s.canTestAllRoles) && testRole === 'owner');
   }
+  function goOwner() {
+    if (REDIRECTED) return;
+    REDIRECTED = true;
+    show(OWNER);
+    var hash = location.hash || '';
+    location.replace('https://kamf.aidodo.kr/?mode=owner' + hash);
+  }
+  /* 세션을 서버에서 확인한 뒤에만 판단한다 — 캐시된 옛 세션(권한 추가 전)으로 '권한 없음'을 띄우지 않게. */
   function decide(s) {
-    if (DONE) return;
-    if (allowsOwner(s)) {
-      DONE = true;
-      show(OWNER);
-      var hash = location.hash || '';
-      location.replace('/?mode=owner' + hash);
+    if (REDIRECTED) return;
+    if (s && s.authenticated && allowsOwner(s)) { goOwner(); return; }
+    if (s && s.authenticated) {
+      var u = s.user || {};
+      if (ROLE_TXT) ROLE_TXT.textContent = u.isAdmin ? '관리자' : '손님';
+      show(MEMBER);
       return;
     }
-    if (s && s.authenticated) { show(MEMBER); return; }
     show(GUEST);
   }
   function check() {
-    try {
-      var acc = window.aidodoAccount;
-      var s = acc && acc.getSession ? acc.getSession() : null;
-      if (s) return decide(s);
-      if (acc && acc.status && acc.status() === 'guest') return decide(null);
-    } catch (e) {}
-    return false;
+    var acc = window.aidodoAccount;
+    if (!acc || !acc.getSession) return false;
+    if (acc.isVerified && !acc.isVerified()) return false; /* 아직 서버 확인 전 — 캐시로 판단하지 않는다 */
+    decide(acc.getSession());
+    return true;
   }
   document.addEventListener('aidodo:account', function (ev) {
     var d = ev && ev.detail ? ev.detail : {};
-    if (d.session) decide(d.session);
-    else if (d.status === 'guest') decide(null);
+    if (d.status === 'member') decide(d.session || null);
+    else decide(null);
   });
-  /* 위젯이 없거나 늦게 끝나도 3초까지 기다렸다가 상태를 정리한다. */
   var tries = 0;
   var timer = setInterval(function () {
     tries += 1;
-    if (check() !== false || tries > 30) clearInterval(timer);
+    if (check() !== false || tries > 60) clearInterval(timer);
   }, 100);
   setTimeout(function () {
-    if (!DONE && GUEST.classList.contains('hidev') && MEMBER.classList.contains('hidev') && OWNER.classList.contains('hidev')) {
-      try {
+    if (REDIRECTED || GUEST.classList.contains('hidev') || MEMBER.classList.contains('hidev') || OWNER.classList.contains('hidev')) return;
+    try {
+      var acc = window.aidodoAccount;
+      if (acc && acc.refresh) { acc.refresh().then(function (s) { decide(s || null); }).catch(function () { decide(acc.getSession ? acc.getSession() : null); }); }
+      else decide(null);
+    } catch (e) { show(GUEST); }
+  }, 5000);
+  /* 권한 없음 화면에서 바로 사장님 역할을 추가한다 — 추가되면 세션을 새로 받아 바로 이동. */
+  var addBtn = document.getElementById('addOwnerRoleBtn');
+  if (addBtn) addBtn.addEventListener('click', function () {
+    if (addBtn.disabled) return;
+    addBtn.disabled = true; addBtn.textContent = '추가하는 중…';
+    if (MSG) MSG.textContent = '';
+    fetch('https://api.aidodo.kr/v1/account/roles', {
+      method: 'POST', credentials: 'include',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ role: 'owner', site: 'kamf' })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error((x.d && x.d.error) || 'failed');
         var acc = window.aidodoAccount;
-        var s = acc && acc.getSession ? acc.getSession() : null;
-        decide(s || null);
-      } catch (e) { show(GUEST); }
-    }
-  }, 3200);
+        return (acc && acc.refresh ? acc.refresh() : Promise.resolve(x.d)).then(function (s) {
+          addBtn.disabled = false; addBtn.textContent = '사장님 역할 추가하기';
+          if (s && s.authenticated && allowsOwner(s)) { if (MSG) MSG.textContent = '사장님 역할을 추가했습니다 — 관리 화면으로 이동합니다.'; goOwner(); return; }
+          if (MSG) MSG.textContent = '역할은 추가되었습니다. KAMF MY에서 확인한 뒤 다시 열어 주세요.';
+        });
+      })
+      .catch(function () {
+        addBtn.disabled = false; addBtn.textContent = '사장님 역할 추가하기';
+        if (MSG) MSG.textContent = '역할을 추가하지 못했습니다. 잠시 뒤 다시 시도하거나 KAMF MY에서 역할을 추가해 주세요.';
+      });
+  });
 })();
 </script>
 </body>

@@ -313,14 +313,16 @@
   const KRSYS_PANC_LS = 'https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
-  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'area', 'dir', 'verified', 'about'];
-  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', area: '#area', dir: '#directory', verified: '#verified', about: '#about' };
+  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'intake', 'area', 'dir', 'verified', 'about'];
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', intake: '#intake', area: '#area', dir: '#directory', verified: '#verified', about: '#about' };
   const HASH_VIEW = {
     '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
-    '#edit': 'edit',
+    '#edit': 'edit', '#store': 'edit',
     '#reviews': 'reviews', '#review': 'reviews',
     '#crm': 'crm', '#ledger': 'crm',
+    '#reserve': 'reserve', '#booking': 'reserve',
+    '#intake': 'intake', '#intake-form': 'intake',
     '#area': 'area', '#market': 'area',
     '#directory': 'dir', '#dir': 'dir',
     '#verified': 'verified',
@@ -352,14 +354,17 @@
     if (name === 'owner') renderOwnerHome();
     if (name === 'edit') renderOwnerEdit();
     if (name === 'reviews') renderOwnerReviews();
+    if (name === 'reserve') renderOwnerReserve();
+    if (name === 'intake') renderOwnerIntake();
     if (name === 'crm') {
       const cb = document.getElementById('crmBody');
-      if (!plData()) { if (cb) cb.innerHTML = ownerNoStoreHTML(); }
-      else if (window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey(), lang: lang, force: false });
+      /* 매장이 아직 연결되지 않아도 자동 CRM 화면은 연다 — CRM 이 매장 등록(소유자 연결) 카드를 직접 보여 준다. */
+      if (window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey() || '', lang: lang, force: false });
+      else if (!plData() && cb) cb.innerHTML = owNoStorePanel('crm');
     }
     if (name === 'area') {
       const ab = document.getElementById('oaBody');
-      if (!plData()) { if (ab) ab.innerHTML = ownerNoStoreHTML(); }
+      if (!plData()) { if (ab) ab.innerHTML = owNoStorePanel('area'); }
       else if (window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
     }
     if (opts.scrollTo) {
@@ -498,7 +503,9 @@
       if (activeView === 'owner') renderOwnerHome();
       if (activeView === 'edit') renderOwnerEdit();
       if (activeView === 'reviews') renderOwnerReviews();
-      if (activeView === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey(), lang: lang });
+      if (activeView === 'reserve') renderOwnerReserve();
+      if (activeView === 'intake') renderOwnerIntake();
+      if (activeView === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey() || '', lang: lang });
       if (activeView === 'area' && window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
     }
     const langSel = $('#plLangSel');
@@ -3442,7 +3449,19 @@
       );
     }
   }
-  /* 해외 도시 칩 → 그 도시 지역으로 전환하고 지도로 이동한다. */
+  /* 검색창 안내문 — 좁은 화면(≤600px)에서는 짧은 문구를 써서 잘리지 않게 한다. */
+  function dirSearchPlaceholder() {
+    var narrow = false;
+    try { narrow = window.matchMedia('(max-width: 600px)').matches; } catch (e) { narrow = false; }
+    return narrow
+      ? L5('매장명·지역·업종 검색', 'Search stores', 'Tìm quán', '店舗検索', '搜尋店家')
+      : L5('매장명·지역·업종, 또는 “지금 영업 중인 고기집”', 'Store, area, category — or “a BBQ place open now”', 'Tên quán, khu vực, ngành — hoặc “quán thịt nướng đang mở”', '店名・地域・業種、または「今営業中の焼肉店」', '店名、地區、業別，或「現在營業中的烤肉店」');
+  }
+  function applyDirSearchPlaceholder() {
+    var input = document.getElementById('dirSearch');
+    if (input) input.setAttribute('placeholder', dirSearchPlaceholder());
+  }
+  window.addEventListener('resize', function () { clearTimeout(window.__dirPhT); window.__dirPhT = setTimeout(applyDirSearchPlaceholder, 150); });
   function dfGoCity(code) {
     const I = window.KAMF_IKSAN;
     if (!I || !I.setRegion || !code) return;
@@ -4591,7 +4610,7 @@
         '<div class="df-searchwrap">' +
           '<div class="df-searchbig">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
-            '<input id="dirSearch" type="search" value="' + esc(dirQuery) + '" placeholder="' + L5('매장명·지역·업종, 또는 “지금 영업 중인 고기집”', 'Store, area, category — or “a BBQ place open now”', 'Tên quán, khu vực, ngành — hoặc “quán thịt nướng đang mở”', '店名・地域・業種、または「今営業中の焼肉店」', '店名、地區、業別，或「現在營業中的烤肉店」') + '" aria-label="' + L5('매장 검색', 'Search stores', 'Tìm quán', '店舗検索', '搜尋店家') + '">' +
+            '<input id="dirSearch" type="search" value="' + esc(dirQuery) + '" placeholder="' + dirSearchPlaceholder() + '" aria-label="' + L5('매장 검색', 'Search stores', 'Tìm quán', '店舗検索', '搜尋店家') + '">' +
             '<button type="button" class="df-aifind" data-daifind>' + PL_ICON.ai + L5('AI로 찾기', 'Ask AI', 'Hỏi AI', 'AIで探す', '用 AI 找') + '</button>' +
           '</div>' +
           '<div class="df-quickchips" role="group" aria-label="' + L5('빠른 조건', 'Quick filters', 'Bộ lọc nhanh', 'クイック条件', '快速條件') + '">' +
@@ -5426,13 +5445,40 @@
       '</div></article>';
   }
 
+  /* 같은 매장이 두 번 들어간 카드(이름이 같고 80m 안이거나 주소가 같음)를 한 장만 보여 준다. */
+  function gpNameKey(s) {
+    try { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
+    catch (e) { return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
+  }
+  function gpDedupe(list) {
+    const byName = {};
+    const out = [];
+    (list || []).forEach(function (it) {
+      const nk = gpNameKey(it && it.name);
+      if (!nk) { out.push(it); return; }
+      const seen = byName[nk] || (byName[nk] = []);
+      const ak = gpNameKey(it.address || it.addr || '');
+      const lat = Number(it.lat), lng = Number(it.lng);
+      const dup = seen.some(function (p) {
+        if (ak && ak === gpNameKey(p.address || p.addr || '')) return true;
+        if (isFinite(lat) && isFinite(lng) && isFinite(Number(p.lat)) && isFinite(Number(p.lng))) {
+          const d = Math.hypot((lat - Number(p.lat)) * 111320, (lng - Number(p.lng)) * 111320 * Math.cos(lat * Math.PI / 180));
+          if (d <= 80) return true;
+        }
+        return false;
+      });
+      if (dup) return;
+      seen.push(it); out.push(it);
+    });
+    return out;
+  }
   function gpRender(d, q) {
     const box = document.getElementById('ikGp');
     const grid = document.getElementById('ikGpGrid');
     const cnt = document.getElementById('ikGpCount');
     const note = document.getElementById('ikGpNote');
     if (!box || !grid) return;
-    const list = (d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
+    const list = gpDedupe((d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : []);
     if (!list.length) { box.hidden = true; gpLast = []; return; }
     gpLast = list;
     gpLastData = d;
@@ -6749,7 +6795,7 @@
       /* 실제 로그인 CTA 는 모달 맨 위 — 모바일에서 하단 「AI 상담」 플로팅 버튼에 가리지 않게 (2026-12-19) */
       '<div class="lg-cta-top">' +
         '<a class="btn btn-primary btn-block" href="' + kamfAccountUrl(KAMF_OWNER_URL) + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
-        '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면(?mode=owner)이 열립니다. 한 번 로그인하면 aidodo.kr의 8개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens (?mode=owner). One sign-in covers all eight aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán (?mode=owner) sẽ mở. Một lần đăng nhập áp dụng cho cả 8 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面（?mode=owner）が開きます。1回のログインでaidodo.krの8サイトに適用されます。', '登入後會立即回到本頁並開啟老闆管理畫面（?mode=owner）。一次登入即套用於 aidodo.kr 的 8 個網站。') + '</p>' +
+        '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면이 열립니다. 한 번 로그인하면 aidodo.kr의 11개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens. One sign-in covers all eleven aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán sẽ mở. Một lần đăng nhập áp dụng cho cả 11 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面が開きます。1回のログインでaidodo.krの11サイトに適用されます。', '登入後會立即回到本頁並開啟老闆管理畫面。一次登入即套用於 aidodo.kr 的 11 個網站。') + '</p>' +
       '</div>' +
       '<div class="lg-step">' +
         '<p class="lg-t">' + PL_ICON.doc + L5('사장님을 위한 5대 혜택', 'Five benefits for owners', 'Năm lợi ích cho chủ quán', 'オーナー向け5つの特典', '給老闆的五大優勢') + '</p>' +
@@ -6781,18 +6827,24 @@
     if (!body) return;
     const u = (s && s.user) || {};
     const who = u.name || u.email || '';
-    const roleTxt = u.isAdmin ? L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員') : L5('일반 회원(고객)', 'general member (customer)', 'thành viên thường (khách)', '一般会員（お客様）', '一般會員（顧客）');
+    const roleTxt = u.isAdmin ? L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員') : L5('손님', 'Guest', 'Khách', 'お客様', '客人');
     if (t) t.textContent = L5('이미 통합 로그인되어 있습니다', 'You are already signed in', 'Bạn đã đăng nhập rồi', 'すでに統合ログイン済みです', '您已整合登入');
-    if (lead) lead.textContent = L5('사장님 화면은 사장님(매장) 권한이 있는 계정으로 열립니다', 'The owner console opens for accounts with owner (store) permission', 'Màn hình chủ quán mở cho tài khoản có quyền chủ quán (cửa hàng)', 'オーナー画面はオーナー（店舗）権限のあるアカウントで開きます', '老闆畫面以擁有老闆（店家）權限的帳號開啟');
+    if (lead) lead.textContent = L5('사장님 화면은 사장님 권한이 있는 계정으로 열립니다 — 아래 3단계로 바로 받을 수 있습니다', 'The owner screen opens for accounts with owner permission — get it right here in 3 steps', 'Màn hình chủ quán mở cho tài khoản có quyền chủ quán — nhận ngay theo 3 bước dưới đây', 'オーナー画面はオーナー権限のあるアカウントで開きます — 下の3ステップですぐ取得できます', '老闆畫面以擁有老闆權限的帳號開啟 —— 可依下方 3 個步驟立即取得');
     body.innerHTML = '' +
       '<div class="lg-step lg-member">' +
         '<p class="lg-t">' + PL_ICON.people + L5('지금 로그인된 계정', 'Currently signed-in account', 'Tài khoản đang đăng nhập', '現在ログイン中のアカウント', '目前登入的帳號') + '</p>' +
         '<p class="lg-who"><b>' + esc(who) + '</b>' + (u.email ? ' <span>' + esc(u.email) + '</span>' : '') + '</p>' +
         '<p class="lg-role"><span class="lg-role-tag">' + esc(roleTxt) + '</span> · ' + L5('사장님 권한 없음', 'no owner permission', 'không có quyền chủ quán', 'オーナー権限なし', '無老闆權限') + '</p>' +
-        '<p class="modal-note">' + L5('사장님 관리 화면(?mode=owner)은 사장님(매장) 권한이 있는 계정만 열 수 있습니다. 지금 계정으로는 고객 화면·통합 계정을 그대로 쓸 수 있고, 매장을 등록·연결해 사장님 권한을 받으면 이 화면이 열립니다.', 'The owner console (?mode=owner) only opens for accounts with owner (store) permission. With this account you can keep using the guest view and your AIDODO account; once you register or link a store and get owner permission, this screen opens.', 'Màn hình quản lý chủ quán (?mode=owner) chỉ mở cho tài khoản có quyền chủ quán (cửa hàng). Với tài khoản này bạn vẫn dùng màn hình khách và tài khoản AIDODO; khi đăng ký·liên kết quán và được cấp quyền chủ quán, màn hình này sẽ mở.', 'オーナー管理画面（?mode=owner）はオーナー（店舗）権限のあるアカウントだけが開けます。このアカウントでもお客様画面・統合アカウントはそのまま使え、店舗を登録・連携してオーナー権限を得るとこの画面が開きます。', '老闆管理畫面（?mode=owner）只對擁有老闆（店家）權限的帳號開放。目前帳號仍可照常使用顧客畫面與 AIDODO 整合帳號；註冊或連結店家並取得老闆權限後，就會開啟此畫面。') + '</p>' +
+        '<ol class="lg-guide lg-guide-num">' +
+          '<li><b>' + L5('① 사장님 역할 추가', '① Add the owner role', '① Thêm vai trò chủ quán', '① オーナー権限を追加', '① 新增老闆角色') + '</b><span>' + L5('아래 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.', 'The button below adds the owner role to this account right away.', 'Nút bên dưới thêm ngay vai trò chủ quán cho tài khoản này.', '下のボタンを押すと、このアカウントにオーナー権限がすぐ付きます。', '按下按鈕，這個帳號馬上取得老闆角色。') + '</span></li>' +
+          '<li><b>' + L5('② 매장 등록·연결', '② Register or link your store', '② Đăng ký · liên kết quán', '② 店舗登録・連携', '② 店家註冊 · 連動') + '</b><span>' + L5('캄프에서 매장 이름·주소를 등록하거나 내 매장을 연결합니다.', 'Register the store name and address on KAMF, or link your store.', 'Nhập tên, địa chỉ quán trên KAMF hoặc liên kết quán của bạn.', 'KAMFで店名・住所を登録するか、自店を連携します。', '在 KAMF 輸入店名、地址或連動您的店家。') + '</span></li>' +
+          '<li><b>' + L5('③ 사장님 동의·개통', '③ Owner consent and opening', '③ Đồng ý · mở dịch vụ', '③ オーナー同意・開通', '③ 老闆同意 · 開通') + '</b><span>' + L5('동의를 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·사전 문진·자동 CRM이 열립니다.', 'Once you consent, AI replies, bookings, pre-visit intake and automatic CRM open after our staff check it (1–2 business days).', 'Sau khi đồng ý, nhân viên xác nhận (1–2 ngày làm việc) rồi AI trả lời, đặt chỗ, phiếu và CRM tự động mở.', '同意を入れると、担当の確認（営業日1〜2日）の後、AI応答・予約・事前問診・自動CRMが開きます。', '送出同意後，經同仁確認（1～2 個工作日），AI 應對、預約、事先問卷與自動 CRM 就會開放。') + '</span></li>' +
+        '</ol>' +
+        '<p class="modal-note" id="lgMemberMsg" role="status" aria-live="polite"></p>' +
         '<div class="lg-member-acts">' +
-          '<a class="btn btn-primary btn-block" href="' + kamfAccountUrl('https://cloud.aidodo.kr/account/') + '" data-aidodo-member-account>' + L5('내 계정 확인 · 사장님 권한 받기', 'Open my account · get owner permission', 'Mở tài khoản · nhận quyền chủ quán', 'マイアカウント確認・オーナー権限を取得', '查看我的帳號 · 取得老闆權限') + ' ↗</a>' +
-          '<a class="pl-btn p" href="#apply" data-lclose>' + L5('매장 등록 · 도입 신청', 'Register a store · apply', 'Đăng ký quán · đăng ký sử dụng', '店舗登録・導入申し込み', '店家註冊 · 導入申請') + '</a>' +
+          '<button type="button" class="btn btn-primary btn-block" data-lg-add-owner>' + L5('사장님 역할 추가하기', 'Add the owner role', 'Thêm vai trò chủ quán', 'オーナー権限を追加する', '新增老闆角色') + '</button>' +
+          '<a class="pl-btn p" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">' + L5('사장님 동의·개통 신청', 'Owner consent & opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通申請', '老闆同意 · 開通申請') + ' ↗</a>' +
+          '<a class="pl-btn" href="' + kamfAccountUrl('https://cloud.aidodo.kr/account/?site=kamf&stay=1') + '" data-aidodo-member-account>' + L5('KAMF MY 열기 — 역할·매장 관리', 'Open KAMF MY — roles & store', 'Mở KAMF MY — vai trò, quán', 'KAMF MYを開く — 権限・店舗管理', '開啟 KAMF MY —— 角色、店家管理') + ' ↗</a>' +
           '<button type="button" class="pl-btn" data-lg-logout>' + L5('다른 계정으로 로그인', 'Sign in with another account', 'Đăng nhập tài khoản khác', '別のアカウントでログイン', '以其他帳號登入') + '</button>' +
         '</div>' +
       '</div>';
@@ -7099,14 +7151,100 @@
       (maCrm.state === 'error' ? againBtn : '') + '</div>';
   }
 
-  /* 연동된 매장이 없을 때 사장님 화면에 보여 주는 안내 — 테스트 매장 시드는 두지 않는다. */
-  function ownerNoStoreHTML() {
+  /* 매장이 아직 연결되지 않아도 바로 눌러 들어갈 수 있는 사장님 메뉴 — 내 매장 정보·예약/문의·사전 문진·자동 CRM */
+  function owNoStoreTiles(activeKind) {
+    const tiles = [
+      ['edit', '🏪', L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊'), L5('상호·주소·메뉴·영업시간', 'Name, address, menu, hours', 'Tên, địa chỉ, thực đơn, giờ', '店名・住所・メニュー・営業時間', '店名、地址、菜單、營業時間')],
+      ['reserve', '📅', L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問'), L5('손님 예약·문의 확인', 'Guest bookings and questions', 'Đặt chỗ và câu hỏi của khách', 'お客様の予約・問い合わせ', '客人訂位與詢問')],
+      ['intake', '🧾', L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷'), L5('손님이 쓰는 1분 문진', 'The 1-minute guest intake', 'Phiếu 1 phút cho khách', 'お客様が書く1分の問診', '客人填寫的 1 分鐘問卷')],
+      ['crm', '🗂️', L5('자동 CRM', 'Automatic CRM', 'CRM tự động', '自動CRM', '自動 CRM'), L5('손님 장부·안부·쿠폰', 'Guest ledger, hellos, coupons', 'Sổ khách, hỏi thăm, mã', 'お客様台帳・ご挨拶・クーポン', '客人帳本、問候、優惠券')],
+    ];
+    return '<div class="ow-qtiles">' + tiles.map(function (x) {
+      return '<button type="button" class="ow-qtile' + (x[0] === activeKind ? ' is-on' : '') + '" data-ow="' + x[0] + '">' +
+        '<span class="ow-qi" aria-hidden="true">' + x[1] + '</span>' +
+        '<span class="ow-qt"><b>' + x[2] + '</b><em>' + x[3] + '</em></span></button>';
+    }).join('') + '</div>';
+  }
+  /* 매장 연동 전 사장님 화면 — 메뉴 + 매장 연결·동의 3단계 */
+  function owNoStorePanel(kind) {
+    const K = kind || 'owner';
+    const title = K === 'edit' ? L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊')
+      : K === 'reserve' ? L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問')
+      : K === 'intake' ? L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷')
+      : K === 'reviews' ? L5('평점·리뷰 분석', 'Ratings & reviews', 'Điểm · đánh giá', '評価・口コミ分析', '評分 · 評論分析')
+      : K === 'area' ? L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực', '周辺商圏の比較', '周邊商圈比較')
+      : L5('사장님 워크스페이스', 'Owner workspace', 'Không gian chủ quán', 'オーナーワークスペース', '老闆工作區');
+    const lead = K === 'reserve'
+      ? L5('아직 이 계정에 연결된 매장이 없어 들어온 예약·문의가 없습니다. 매장을 연결하고 사장님 동의·개통이 끝나면 손님 예약·문의가 이 화면에 모입니다.', 'No store is linked to this account yet, so there are no bookings or enquiries. Once the store is linked and the owner consent and opening are done, guest bookings and questions collect on this screen.', 'Tài khoản này chưa liên kết quán nên chưa có đặt chỗ hay câu hỏi. Khi liên kết quán và hoàn tất đồng ý · mở dịch vụ, đặt chỗ và câu hỏi của khách sẽ về đây.', 'このアカウントに連携された店舗がまだないため、予約・問い合わせはありません。店舗を連携し、オーナー同意・開通が終わると、お客様の予約・問い合わせがこの画面に集まります。', '此帳號尚未連動店家，所以沒有訂位與詢問。連動店家並完成老闆同意、開通後，客人訂位與詢問會累積在這裡。')
+      : K === 'intake'
+        ? L5('손님이 매장의 QR로 1분 사전 문진을 쓰면 자동 CRM 장부에 쌓입니다. 매장을 연결하면 손님용 문진 QR·링크가 만들어집니다.', 'When a guest fills the 1-minute pre-visit intake by QR, it lands in the automatic CRM ledger. Link your store and the guest intake QR and link are created.', 'Khi khách điền phiếu 1 phút bằng QR, dữ liệu vào sổ CRM tự động. Liên kết quán để tạo QR và liên kết phiếu cho khách.', 'お客様が店舗のQRで1分の事前問診を書くと、自動CRM台帳に貯まります。店舗を連携すると、お客様用の問診QR・リンクが作られます。', '客人用店家 QR 填寫 1 分鐘事先問卷後，會累積到自動 CRM 帳本。連動店家後會產生客人用的問卷 QR 與連結。')
+        : K === 'edit'
+          ? L5('아직 연결된 매장이 없습니다. 매장을 등록하거나 찾아서 연결하면 상호·주소·메뉴·영업시간을 여기서 관리합니다.', 'No store linked yet. Register or find and link your store, then manage its name, address, menu and hours here.', 'Chưa liên kết quán. Hãy đăng ký hoặc tìm và liên kết quán để quản lý tên, địa chỉ, thực đơn, giờ mở tại đây.', '連携された店舗がまだありません。店舗を登録または探して連携すると、店名・住所・メニュー・営業時間をここで管理します。', '尚未連動店家。註冊或尋找並連動店家後，就能在這裡管理店名、地址、菜單與營業時間。')
+          : K === 'reviews'
+            ? L5('아직 연결된 매장이 없어 평점·리뷰를 불러올 매장이 없습니다. 매장을 연결하면 구글·네이버·카카오 평점과 리뷰를 여기서 봅니다.', 'No store is linked yet, so there are no ratings or reviews to load. Link your store to see Google, Naver and Kakao ratings and reviews here.', 'Chưa liên kết quán nên chưa có điểm · đánh giá. Liên kết quán để xem điểm và đánh giá Google · Naver · Kakao tại đây.', '連携された店舗がまだないため、評価・口コミを読み込む店舗がありません。店舗を連携するとGoogle・Naver・Kakaoの評価と口コミをここで見られます。', '尚未連動店家，所以沒有可載入的評分與評論。連動店家後，就能在這裡查看 Google、Naver、Kakao 的評分與評論。')
+            : K === 'area'
+              ? L5('아직 연결된 매장이 없어 기준 상권을 정할 수 없습니다. 매장을 연결하면 내 동네 기준으로 주변 상권을 비교합니다.', 'No store is linked yet, so there is no home market to compare. Link your store to compare nearby markets from your area.', 'Chưa liên kết quán nên chưa có khu vực gốc để so sánh. Liên kết quán để so sánh khu vực quanh quán.', '連携された店舗がまだないため、基準商圏を決められません。店舗を連携すると自店の地域を基準に周辺商圏を比較します。', '尚未連動店家，無法設定基準商圈。連動店家後，會以您的區域為基準比較周邊商圈。')
+              : L5('아직 이 계정에 연결된 매장이 없습니다. 매장을 연결하거나 사장님 동의를 마치면 내 매장 정보·예약/문의·사전 문진·자동 CRM이 이 화면에 채워집니다.', 'No store is linked to this account yet. Link your store or finish owner consent and my store info, bookings/enquiries, pre-visit intake and automatic CRM fill this screen.', 'Tài khoản này chưa liên kết quán nào. Khi liên kết quán hoặc hoàn tất đồng ý của chủ quán, thông tin quán · đặt chỗ/hỏi đáp · phiếu trước khi đến · CRM tự động sẽ hiện ở đây.', 'このアカウントに連携された店舗はまだありません。店舗を連携するかオーナー同意を済ませると、店舗情報・予約/問い合わせ・事前問診・自動CRMがこの画面に表示されます。', '此帳號尚未連動店家。連動店家或完成老闆同意後，我的店家資訊、預約／詢問、事先問卷與自動 CRM 會顯示在這裡。');
     return '<div class="ow-nostore">' +
-      '<p class="eyebrow">' + L5('사장님 워크스페이스', 'Owner workspace', 'Không gian chủ quán', 'オーナーワークスペース', '老闆工作區') + '</p>' +
-      '<h2 class="ow-why-h">' + L5('내 매장을 연동하면 여기서 관리합니다', 'Link my store and manage it here', 'Liên kết quán của tôi để quản lý tại đây', '自店を連携するとここで管理します', '連動我的店家後就能在這裡管理') + '</h2>' +
-      '<p class="ow-why-d">' + L5('아직 이 계정에 연결된 매장이 없습니다. 매장을 연동하면 영업 상태·문의·예약·매장 정보·상권 분석이 이 화면에 채워집니다.', 'No store is linked to this account yet. Once linked, opening status, inquiries, bookings, store details and market figures fill this screen.', 'Tài khoản này chưa liên kết quán nào. Khi liên kết, trạng thái mở cửa, hỏi đáp, đặt chỗ, thông tin quán và phân tích khu vực sẽ hiện ở đây.', 'このアカウントに連携された店舗はまだありません。連携すると営業状態・問い合わせ・予約・店舗情報・商圏分析がこの画面に表示されます。', '此帳號尚未連動店家。連動後，營業狀態、詢問、訂位、店家資訊與商圈分析會顯示在此。') + '</p>' +
-      '<p class="pl-actions"><a class="pl-btn p" href="#directory">' + L5('매장 찾기로 가기', 'Find a store', 'Tìm quán', '店舗を探す', '去找店家') + ' →</a> ' +
+      '<p class="eyebrow">' + title + '</p>' +
+      '<h2 class="ow-why-h">' + (K === 'owner' ? L5('내 매장을 연동하면 여기서 관리합니다', 'Link my store and manage it here', 'Liên kết quán của tôi để quản lý tại đây', '自店を連携するとここで管理します', '連動我的店家後就能在這裡管理') : title) + '</h2>' +
+      '<p class="ow-why-d">' + lead + '</p>' +
+      owNoStoreTiles(K) +
+      '<div class="ow-steps3">' +
+        '<p class="ow-steps3-h">' + L5('매장 연결·사장님 권한 3단계', '3 steps: link your store and owner permission', '3 bước: liên kết quán và quyền chủ quán', '店舗連携・オーナー権限の3ステップ', '店家連動與老闆權限 3 步驟') + '</p>' +
+        '<ol>' +
+          '<li><b>' + L5('매장 등록·연결', 'Register or link your store', 'Đăng ký · liên kết quán', '店舗登録・連携', '店家註冊 · 連動') + '</b> — ' + L5('캄프 홈에서 매장 정보를 입력하거나 내 매장을 찾아 연결합니다.', 'Enter the store details on the KAMF home page, or find your store and link it.', 'Nhập thông tin quán ở trang chủ KAMF hoặc tìm quán và liên kết.', 'KAMFホームで店舗情報を入力するか、自店を探して連携します。', '在 KAMF 首頁輸入店家資訊，或找出您的店家並連動。') + '</li>' +
+          '<li><b>' + L5('사장님 동의·개통', 'Owner consent and opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通', '老闆同意 · 開通') + '</b> — ' + L5('동의를 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·사전 문진·자동 CRM이 열립니다.', 'Once you consent, AI replies, bookings, pre-visit intake and automatic CRM open after our staff check it (1–2 business days).', 'Sau khi đồng ý, nhân viên xác nhận (1–2 ngày làm việc) rồi AI trả lời, đặt chỗ, phiếu và CRM tự động mở.', '同意を入れると、担当の確認（営業日1〜2日）の後、AI応答・予約・事前問診・自動CRMが開きます。', '送出同意後，經同仁確認（1～2 個工作日），AI 應對、預約、事先問卷與自動 CRM 就會開放。') + '</li>' +
+          '<li><b>' + L5('무료 기간 시작', 'Free period starts', 'Bắt đầu miễn phí', '無料期間の開始', '免費期間開始') + '</b> — ' + L5('동의·개통 확인이 끝난 날부터 첫 3개월 무료이고, 그 전에는 결제가 없습니다.', 'First 3 months free from the day consent and opening are confirmed — no payment before that.', '3 tháng đầu miễn phí từ ngày xác nhận đồng ý · mở dịch vụ; trước đó không thanh toán.', '同意・開通確認が終わった日から最初の3か月無料、それまでは決済なし。', '同意與開通確認完成當天起前 3 個月免費，之前不會扣款。') + '</li>' +
+        '</ol>' +
+      '</div>' +
+      '<p class="pl-actions"><button type="button" class="pl-btn p" data-qrreg>' + L5('매장 정보 입력 · 등록', 'Enter store details · register', 'Nhập thông tin quán · đăng ký', '店舗情報の入力・登録', '輸入店家資訊 · 登錄') + '</button> ' +
+      '<a class="pl-btn" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">' + L5('사장님 동의·개통 신청', 'Owner consent & opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通申請', '老闆同意 · 開通申請') + ' ↗</a> ' +
+      '<a class="pl-btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">' + L5('KAMF MY · 내 계정', 'KAMF MY · my account', 'KAMF MY · tài khoản', 'KAMF MY・マイアカウント', 'KAMF MY · 我的帳號') + ' ↗</a> ' +
       '<button type="button" class="pl-btn" data-help-open>' + L5('도입 문의', 'Ask about joining', 'Hỏi về việc tham gia', '導入の相談', '詢問導入') + '</button></p>' +
+      '</div>';
+  }
+  /* 연동된 매장이 없을 때 사장님 화면에 보여 주는 안내 — 테스트 매장 시드는 두지 않는다. */
+  function ownerNoStoreHTML() { return owNoStorePanel('owner'); }
+
+  /* 사장님 — 예약·문의 화면 */
+  function renderOwnerReserve() {
+    const host = document.querySelector('#owReserveBody');
+    if (!host) return;
+    const d = plData();
+    if (!d) { host.innerHTML = owNoStorePanel('reserve'); return; }
+    host.innerHTML = '<div class="ow-head">' +
+      '<p class="eyebrow">' + L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問') + '</p>' +
+      '<h2 class="ow-why-h">' + L5('손님 예약·문의를 한 화면에서 확인합니다', 'See guest bookings and questions in one screen', 'Xem đặt chỗ và câu hỏi của khách trên một màn hình', 'お客様の予約・問い合わせを1画面で確認します', '在一個畫面確認客人訂位與詢問') + '</h2>' +
+      '<p class="ow-lead">' + L5('연결된 매장의 온라인 예약·문의 접수는 아직 연동 전입니다. 사장님 동의·개통이 끝나면 손님이 남긴 예약·문의가 이 화면에 모입니다. 사전 문진으로 들어온 손님 기록은 자동 CRM 장부에서 바로 볼 수 있습니다.', 'Online bookings and enquiries for the linked store are not connected yet. Once owner consent and opening are done, guest bookings and questions collect on this screen. Guest records from the pre-visit intake are already visible in the automatic CRM ledger.', 'Đặt chỗ và câu hỏi trực tuyến của quán đã liên kết chưa được kết nối. Sau khi đồng ý · mở dịch vụ, đặt chỗ và câu hỏi của khách sẽ về đây. Bản ghi khách từ phiếu trước khi đến đã có trong sổ CRM tự động.', '連携店舗のオンライン予約・問い合わせ受付はまだ接続前です。オーナー同意・開通が終わると、お客様の予約・問い合わせがこの画面に集まります。事前問診で来たお客様の記録は自動CRM台帳ですぐ見られます。', '已連動店家的線上訂位與詢問尚未串接。完成老闆同意、開通後，客人留下的訂位與詢問會累積在這個畫面。透過事先問卷進來的客人紀錄，可直接在自動 CRM 帳本查看。') + '</p>' +
+      '<div class="ow-acts">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-ow="crm">' + L5('자동 CRM — 손님 장부 열기', 'Open automatic CRM — guest ledger', 'Mở CRM tự động — sổ khách', '自動CRM — お客様台帳を開く', '開啟自動 CRM — 客人帳本') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+        '<a class="btn btn-ghost btn-sm" href="https://kamf.aidodo.kr/kamf-owner/">' + L5('KAMF MY · 내 계정', 'KAMF MY', 'KAMF MY', 'KAMF MY', 'KAMF MY') + ' ↗</a>' +
+      '</div>' +
+      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + '</p>' +
+      '</div>';
+  }
+
+  /* 사장님 — 사전 문진 화면 */
+  function renderOwnerIntake() {
+    const host = document.querySelector('#owIntakeBody');
+    if (!host) return;
+    const d = plData();
+    if (!d) { host.innerHTML = owNoStorePanel('intake'); return; }
+    const key = plKey();
+    const guestUrl = 'https://kamf.aidodo.kr/crm/?store=' + encodeURIComponent(key) + '&lang=ko';
+    host.innerHTML = '<div class="ow-head">' +
+      '<p class="eyebrow">' + L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷') + '</p>' +
+      '<h2 class="ow-why-h">' + L5('손님이 쓰는 1분 사전 문진', 'The 1-minute pre-visit intake for guests', 'Phiếu 1 phút trước khi đến cho khách', 'お客様が書く1分の事前問診', '客人填寫的 1 分鐘事先問卷') + '</h2>' +
+      '<p class="ow-lead">' + L5('손님이 매장 QR로 사전 문진을 쓰면 자동 CRM 장부에 쌓입니다. 시술 뒤 만족도(4~5점)는 구글 리뷰로, 아쉬움(1~3점)은 이 장부에만 들어옵니다.', 'When a guest fills the pre-visit intake by QR, it lands in the automatic CRM ledger. After the service, 4–5 stars lead to a Google review and 1–3 stars come only here.', 'Khi khách điền phiếu bằng QR, dữ liệu vào sổ CRM tự động. Sau khi làm, 4–5 sao dẫn tới đánh giá Google, 1–3 sao chỉ vào đây.', 'お客様がQRで事前問診を書くと自動CRM台帳に貯まります。施術後の4〜5はGoogleクチコミへ、1〜3はここにだけ届きます。', '客人用 QR 填寫事先問卷後會累積到自動 CRM 帳本。服務後的 4～5 星引導到 Google 評論，1～3 星只會進到這裡。') + '</p>' +
+      '<div class="ow-acts">' +
+        '<a class="btn btn-primary btn-sm" href="' + guestUrl + '" target="_blank" rel="noopener">' + L5('손님 문진 화면 열기', 'Open the guest intake form', 'Mở phiếu cho khách', 'お客様問診画面を開く', '開啟客人事先問卷') + ' ↗</a>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + L5('자동 CRM — 쌓인 문진 보기', 'Open automatic CRM', 'Mở CRM tự động', '自動CRMを開く', '開啟自動 CRM') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+      '</div>' +
+      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + ' · ' + L5('문진 QR·링크는 자동 CRM > 매장 설정에서도 볼 수 있습니다.', 'The intake QR and link are also in automatic CRM > store settings.', 'QR và liên kết phiếu cũng có trong CRM tự động > cài đặt quán.', '問診QR・リンクは自動CRM＞店舗設定でも見られます。', '問卷 QR 與連結也可在自動 CRM ＞ 店家設定中查看。') + '</p>' +
       '</div>';
   }
 
@@ -7412,7 +7550,7 @@
     const host = document.querySelector('#ownerEdit');
     if (!host) return;
     const d = plData();
-    if (!d) { host.innerHTML = ownerNoStoreHTML(); return; }
+    if (!d) { host.innerHTML = owNoStorePanel('edit'); return; }
     const h = d.hours;
     const closedOn = (h.closedDow || []).length ? '1' : '';
     host.innerHTML = '' +
@@ -8776,6 +8914,12 @@
       ? L5('매장명', 'Store', 'Tên quán', '店名', '店名') + ' · <b>' + esc(T(d.name)) + '</b>'
       : L5('연결된 매장 없음', 'No store linked', 'Chưa liên kết quán', '連携店舗なし', '尚未連結店家');
     if (!nav) return;
+    const viewRows = [
+      ['🏪', L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊'), L5('상호·주소·메뉴·영업시간', 'Name, address, menu, hours', 'Tên, địa chỉ, thực đơn, giờ', '店名・住所・メニュー・営業時間', '店名、地址、菜單、營業時間'), 'edit'],
+      ['📅', L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問'), L5('손님 예약·문의 확인', 'Guest bookings and questions', 'Đặt chỗ và câu hỏi của khách', 'お客様の予約・問い合わせ', '客人訂位與詢問'), 'reserve'],
+      ['🧾', L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷'), L5('손님이 쓰는 1분 문진', 'The 1-minute guest intake', 'Phiếu 1 phút cho khách', 'お客様が書く1分の問診', '客人填寫的 1 分鐘問卷'), 'intake'],
+      ['🗂️', L5('자동 CRM — 손님 장부·안부', 'Automatic CRM — guests and hello messages', 'CRM tự động — sổ khách, hỏi thăm', '自動CRM — お客様台帳・ご挨拶', '自動 CRM — 客人帳本、問候'), L5('만족도 분기 · 생일 쿠폰', 'Review routing · birthday coupons', 'Đánh giá · mã sinh nhật', '満足度分岐・誕生日クーポン', '滿意度分流、生日優惠券'), 'crm'],
+    ];
     const rows = [
       ['📊', L5('내 주변 상권 · 옆집 10곳 분석', 'My market and the ten shops next door', 'Khu vực quanh quán · 10 quán bên cạnh', '周辺商圏・隣の店10店分析', '周邊商圈 · 隔壁 10 家分析'), L5('반경 500m~1km 같은 업종·옆집 비교', 'Same category and neighbours within 500 m–1 km', 'Cùng ngành, quán bên cạnh trong 500 m–1 km', '半径500m〜1kmの同業種・隣店比較', '半徑 500 公尺至 1 公里同業別、隔壁比較'), 'owMarket'],
       ['📈', L5('시장분석 — 규모·유입·처방', 'Market analysis — size, flow, plan', 'Phân tích thị trường — quy mô, nguồn khách, hành động', '市場分析 — 規模・流入・処方', '市場分析 — 規模、來源、處方'), L5('동종 비중 · AI 연동률 · CRM 유입', 'Same-category share, AI links, CRM flow', 'Tỷ trọng cùng ngành, liên kết AI, nguồn khách CRM', '同業種比率・AI連携率・CRM流入', '同業比例 · AI 連結率 · CRM 來源'), 'owMarketAnalysis'],
@@ -8784,11 +8928,18 @@
       ['💰', L5('세금(부가세) · 매출 정리', 'Tax (VAT) and sales', 'Thuế (VAT) và doanh thu', '税金（消費税）・売上の整理', '稅務（營業稅） · 營收整理'), L5('월 예상 매출 · 부가세 · 공과금', 'Monthly sales, VAT and utility bills', 'Doanh thu tháng, VAT, hoá đơn', '月見込み売上・消費税・公共料金', '月預估營收、營業稅、公用事業費'), 'owTax'],
       ['🤖', L5('AI 학습자료 & 노출 설정', 'AI material and exposure settings', 'Tư liệu AI và thiết lập hiển thị', 'AI教材・表示設定', 'AI 教材 & 曝光設定'), L5('JSON-LD · llms.txt · robots', 'JSON-LD · llms.txt · robots', 'JSON-LD · llms.txt · robots', 'JSON-LD・llms.txt・robots', 'JSON-LD · llms.txt · robots'), 'owAiStudy']
     ];
-    nav.innerHTML = rows.map(function (r) {
-      return '<button type="button" class="dw-item" data-owanchor="' + r[3] + '">' +
-        '<span class="dw-emo" aria-hidden="true">' + r[0] + '</span>' +
-        '<span class="dw-txt"><b>' + r[1] + '</b><em>' + r[2] + '</em></span></button>';
-    }).join('') +
+    nav.innerHTML = '<p class="dw-kicker is-main">' + L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') + '</p>' +
+      viewRows.map(function (r) {
+        return '<button type="button" class="dw-item" data-ow="' + r[3] + '">' +
+          '<span class="dw-emo" aria-hidden="true">' + r[0] + '</span>' +
+          '<span class="dw-txt"><b>' + r[1] + '</b><em>' + r[2] + '</em></span></button>';
+      }).join('') +
+      '<p class="dw-kicker is-main">' + L5('운영 · 분석', 'Operations & analysis', 'Vận hành · phân tích', '運営・分析', '營運 · 分析') + '</p>' +
+      rows.map(function (r) {
+        return '<button type="button" class="dw-item" data-owanchor="' + r[3] + '">' +
+          '<span class="dw-emo" aria-hidden="true">' + r[0] + '</span>' +
+          '<span class="dw-txt"><b>' + r[1] + '</b><em>' + r[2] + '</em></span></button>';
+      }).join('') +
       '<div class="dw-sep" role="separator"></div>' +
       '<a class="dw-item" href="https://cloud.aidodo.kr/account/?site=kamf&stay=1" target="_blank" rel="noopener">' +
         '<span class="dw-emo" aria-hidden="true">🪪</span>' +
@@ -8798,10 +8949,6 @@
         '<span class="dw-emo" aria-hidden="true">🏪</span>' +
         '<span class="dw-txt"><b>' + L5('사장님 관리 콘솔 (/kamf-owner/)', 'Owner console (/kamf-owner/)', 'Màn hình quản lý chủ quán (/kamf-owner/)', 'オーナー管理コンソール (/kamf-owner/)', '老闆管理主控台 (/kamf-owner/)') + '</b></span></a>' +
       pickleDrawerRow() +
-      '<button type="button" class="dw-item" data-ow="crm">' +
-        '<span class="dw-emo" aria-hidden="true">🗂️</span>' +
-        '<span class="dw-txt"><b>' + L5('자동 CRM — 손님 장부·안부', 'Automatic CRM — guests and hello messages', 'CRM tự động — sổ khách, hỏi thăm', '自動CRM — お客様台帳・ご挨拶', '自動 CRM — 客人帳本、問候') + '</b>' +
-        '<em>' + L5('사전 문진 · 만족도 분기 · 생일 쿠폰', 'Intake · review routing · birthday coupons', 'Phiếu · đánh giá · mã sinh nhật', '問診・満足度分岐・誕生日クーポン', '問診、滿意度分流、生日優惠券') + '</em></span></button>' +
       '<div class="dw-sep" role="separator"></div>' +
       '<p class="dw-kicker">' + L5('실증 매장 전환', 'Switch pilot store', 'Chuyển quán thí điểm', '実証店の切替', '切換實證店家') + '</p>' +
       DIR_ORDER.filter(function (k) { return PLACE_DATA[k] && !PLACE_DATA[k].user; }).map(function (k) {
@@ -8938,11 +9085,13 @@
   function sessionAllowsOwner(s) {
     if (!s) return false;
     const user = s.user || {};
-    const roles = s.roles || [];
+    const roles = Array.isArray(s.roles) ? s.roles : [];
+    const detail = Array.isArray(s.rolesDetail) ? s.rolesDetail.map(function (r) { return r && r.code; }) : [];
     let testRole = '';
     try { testRole = sessionStorage.getItem('aidodo.test.role') || ''; } catch (e) { testRole = ''; }
     return Boolean(user.isAdmin) || user.role === 'owner' || user.role === 'admin' ||
       roles.indexOf('owner') >= 0 || roles.indexOf('admin') >= 0 ||
+      detail.indexOf('owner') >= 0 || detail.indexOf('admin') >= 0 ||
       (Boolean(s.canTestAllRoles) && testRole === 'owner');
   }
 
@@ -8957,30 +9106,35 @@
   async function openOwnerGate() {
     if (ownerGate.pending) return false;
     ownerGate.pending = true;
-    let s = aidodoSessionNow();
     let acc = window.aidodoAccount;
-    /* 계정 위젯이 아직 로드·세션 확인 중이면 잠깐 기다린다 — 사장님이 로그인한 상태에서
-       ?mode=owner 로 들어왔는데 위젯이 늦게 떠서 로그인 화면으로 튕기는 일을 막는다. */
-    if (!s) {
-      const t0 = Date.now();
-      while (Date.now() - t0 < 1800) {
-        acc = window.aidodoAccount;
-        s = aidodoSessionNow();
-        if (s) break;
-        if (acc && acc.status && acc.status() === 'guest') break;
-        if (acc && acc.refresh && acc.status && acc.status() !== 'guest') {
-          try {
-            const fresh = await acc.refresh();
-            if (fresh && fresh.authenticated) { s = fresh; break; }
-          } catch (e) { /* 확인 실패 → 아래에서 로그인으로 */ }
-        }
-        await new Promise(function (r) { setTimeout(r, 120); });
+    let s = aidodoSessionNow();
+    const widgetVerified = function () {
+      try { return !!(window.aidodoAccount && window.aidodoAccount.isVerified && window.aidodoAccount.isVerified()); } catch (e) { return false; }
+    };
+    /* 계정 위젯이 서버에서 세션을 확인할 때까지 기다린다(캐시된 옛 세션으로 권한을 판단하지 않는다).
+       위젯이 없거나 늦으면 1초 뒤 직접 refresh 로 확인한다. */
+    const t0 = Date.now();
+    while (Date.now() - t0 < 2600) {
+      acc = window.aidodoAccount;
+      s = aidodoSessionNow();
+      if (widgetVerified()) break;
+      if (acc && acc.refresh && Date.now() - t0 > 900) {
+        try { const fresh = await acc.refresh(); if (fresh && fresh.authenticated) s = fresh; } catch (e) { /* 확인 실패 → 아래 판정 */ }
+        break;
       }
+      if (!acc && Date.now() - t0 > 1200) break;
+      await new Promise(function (r) { setTimeout(r, 120); });
+    }
+    /* 로그인은 있는데 사장님 권한이 없다면, 역할을 방금 추가했을 수 있으니 서버 세션을 한 번 더 확인한다. */
+    if (s && s.authenticated && !sessionAllowsOwner(s) && acc && acc.refresh) {
+      try { const fresh = await acc.refresh(); if (fresh && fresh.authenticated) s = fresh; } catch (e) { /* 그대로 판정 */ }
     }
     ownerGate.pending = false;
     if (sessionAllowsOwner(s)) {
       ownerGate.allowed = true;
       setMode('owner', { noHistory: true });
+      const hv = HASH_VIEW[(location.hash || '').toLowerCase()] || 'owner';
+      if (hv !== 'owner' && VIEWS.indexOf(hv) >= 0 && hv !== 'dir') switchView(hv, { noHash: true });
       renderOwnerBanner();
       return true;
     }
@@ -9003,8 +9157,8 @@
     /* 이미 통합 로그인한 사장님·관리자면 KAMF 사장님 관리 화면(?mode=owner)으로 바로 들어간다. */
     let s = aidodoSessionNow();
     const acc = window.aidodoAccount;
-    /* 위젯이 아직 확인 중일 때만 새로 조회한다(이미 미로그인으로 확인됐으면 바로 로그인으로). */
-    if (!s && acc && acc.refresh && acc.status && acc.status() === 'loading') {
+    /* 위젯이 아직 서버 확인 전이면 새로 조회한다(캐시된 옛 세션으로 판단하지 않는다). */
+    if (acc && acc.refresh && acc.isVerified && !acc.isVerified()) {
       try {
         const fresh = await acc.refresh();
         if (fresh && fresh.authenticated) s = fresh;
@@ -9012,13 +9166,46 @@
     }
     if (sessionAllowsOwner(s)) { setMode('owner'); return; }
     if (s && s.authenticated) {
-      /* 일반 회원(사장님 권한 없음) — 안내 모달 */
+      /* 손님(사장님 권한 없음) — 안내 모달 */
       renderLogin();
       openModal('loginModal');
       return;
     }
     /* 비로그인 — 로그인 버튼을 누르면 설명서 모달 없이 통합 로그인 화면으로 바로 이동 */
     goConsentLogin(kamfAccountUrl(KAMF_OWNER_URL));
+  }
+  /* 권한 없음 모달에서 바로 사장님 역할을 추가한다 — 추가되면 세션을 새로 받아 사장님 화면을 연다. */
+  function addOwnerRoleFromModal(btn) {
+    if (!btn || btn.disabled) return;
+    const msg = document.getElementById('lgMemberMsg');
+    const old = btn.textContent;
+    btn.disabled = true; btn.textContent = L5('추가하는 중…', 'Adding…', 'Đang thêm…', '追加中…', '新增中…');
+    if (msg) msg.textContent = '';
+    fetch('https://api.aidodo.kr/v1/account/roles', {
+      method: 'POST', credentials: 'include',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ role: 'owner', site: 'kamf' })
+    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (x) {
+        if (!x.ok) throw new Error((x.d && x.d.error) || 'failed');
+        const acc = window.aidodoAccount;
+        return (acc && acc.refresh ? acc.refresh() : Promise.resolve(null)).then(function (fresh) {
+          btn.disabled = false; btn.textContent = old;
+          const now = (fresh && fresh.authenticated) ? fresh : aidodoSessionNow();
+          if (sessionAllowsOwner(now)) {
+            closeModal('loginModal');
+            ownerGate.allowed = true;
+            setMode('owner');
+            toast(L5('사장님 역할을 추가했습니다 — 사장님 화면을 엽니다.', 'Owner role added — opening the owner screen.', 'Đã thêm vai trò chủ quán — đang mở màn hình chủ quán.', 'オーナー権限を追加しました — オーナー画面を開きます。', '已新增老闆角色 —— 正在開啟老闆畫面。'));
+            return;
+          }
+          if (msg) msg.textContent = L5('역할은 추가되었습니다. KAMF MY에서 확인한 뒤 다시 열어 주세요.', 'The role was added. Check KAMF MY and open this screen again.', 'Đã thêm vai trò. Hãy kiểm tra ở KAMF MY rồi mở lại.', '権限は追加されました。KAMF MYで確認して再度開いてください。', '角色已新增，請在 KAMF MY 確認後再開啟此畫面。');
+        });
+      })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = old;
+        if (msg) msg.textContent = L5('역할을 추가하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 'Could not add the role. Please try again in a moment.', 'Không thêm được vai trò. Vui lòng thử lại sau.', '権限を追加できませんでした。しばらくして再度お試しください。', '無法新增角色，請稍後再試。');
+      });
   }
   function openShare() {
     renderShare();
@@ -9151,7 +9338,7 @@
   function renderOwnerReviews() {
     const host = document.querySelector('#ownerReviews');
     if (!host) return;
-    if (!plData()) { host.innerHTML = ownerNoStoreHTML(); return; }
+    if (!plData()) { host.innerHTML = owNoStorePanel('reviews'); return; }
     const ik = (window.KAMF_IKSAN && window.KAMF_IKSAN.ready())
       ? window.KAMF_IKSAN.ownerStats(PLACE_DATA.seoul.lat, PLACE_DATA.seoul.lng, '한식')
       : null;
@@ -9713,6 +9900,7 @@
       if (t.closest('[data-aropen]')) { e.preventDefault(); closePlaceDrawer(); openAiRead(); return; }
       if (t.closest('[data-share]')) { e.preventDefault(); closePlaceDrawer(); openShare(); return; }
       if (t.closest('#ownerLoginBtn') || t.closest('#drawerLogin')) { e.preventDefault(); openLogin(); return; }
+      if (t.closest('[data-lg-add-owner]')) { e.preventDefault(); addOwnerRoleFromModal(t.closest('[data-lg-add-owner]')); return; }
       if (t.closest('[data-lg-logout]')) {
         e.preventDefault();
         try { if (window.aidodoAccount && window.aidodoAccount.logout) window.aidodoAccount.logout(); } catch (err) {}

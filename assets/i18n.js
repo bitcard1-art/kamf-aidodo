@@ -442,6 +442,7 @@ dirLead: [
       '韓國、越南、日本、台灣的店家範例卡片。實際店家可在以你所在位置為準的地圖上找。搜尋看看，按下 <b>［同意啟用我的店家 AI］</b>，就能確認登錄與同意畫面。'
     ],
     dirSearch: ['Search by name, area or category', 'Tìm theo tên, khu vực, ngành', '店名・地域・業種で検索', '以店名、地區、業別搜尋'],
+    dirSearchShort: ['Search stores', 'Tìm quán', '店舗検索', '搜尋店家'],
     fAll: ['All', 'Tất cả', 'すべて', '全部'],
     fKr: ['Korea', 'Hàn Quốc', '韓国', '韓國'],
     fVn: ['Vietnam', 'Việt Nam', 'ベトナム', '越南'],
@@ -739,6 +740,11 @@ footTag: [
     /* consent modal */
     consentPriceT: ['First 3 months free · then from KRW 29,000/month', '3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng', '最初の3か月無料・以降月29,000ウォンから', '前 3 個月免費 · 之後月 29,000 韓元起'],
     consentPriceD: ['One store · VAT excluded · no payment during the first 3-month pilot', '1 quán · chưa VAT · không thanh toán trong 3 tháng thử đầu tiên', '1店舗・VAT別・最初の3か月パイロット期間は決済なし', '1 家店 · VAT 另計 · 前 3 個月試辦期間不會扣款'],
+    consentFreeStartT: ['When does the free period start? — 3 months from the day the consent and opening check is done', 'Thời gian miễn phí bắt đầu khi nào? — 3 tháng kể từ ngày xác nhận đồng ý và mở dịch vụ', '無料期間はいつから？ — 同意・開通確認が終わった日から3か月', '免費期間從何時開始？—— 同意與開通確認完成當日起 3 個月'],
+    consentFreeStartD: ['The first 3 free months start on the day our staff confirm the store details and open the AI response (activation) — not on the day you submit. There is no payment before that.', '3 tháng miễn phí đầu tiên bắt đầu từ ngày nhân viên xác nhận thông tin quán và mở AI trả lời (kích hoạt) — không phải ngày bạn gửi. Trước đó không có thanh toán nào.', '最初の3か月無料は、担当が店舗情報を確認してAI応答を開いた（開通した）日から始まります。送信した日ではありません。それまでは決済はありません。', '前 3 個月免費從同仁確認店家資訊並開放 AI 應對（開通）當天起算，不是送出當天。之前不會有任何扣款。'],
+    consentStep1: ['① Consent now — a reference code is issued right away (1 minute).', '① Đồng ý ngay — mã tiếp nhận được cấp ngay (1 phút).', '① 今すぐ同意 — 受付番号がすぐ発行されます（1分）。', '① 立即同意 —— 受理編號馬上發給（1 分鐘）。'],
+    consentStep2: ['② Identity check — our staff verify you by phone or against the business details (name · address · contact). 1–2 business days, often same day.', '② Xác minh — nhân viên xác nhận qua điện thoại hoặc đối chiếu thông tin doanh nghiệp (tên · địa chỉ · liên hệ). 1–2 ngày làm việc, nhanh thì trong ngày.', '② 本人確認 — 担当が電話または事業者情報（店名・住所・連絡先）で確認します。営業日1〜2日、早ければ当日です。', '② 身分確認 —— 同仁以電話或比對商業資訊（店名 · 地址 · 聯絡方式）確認。約 1～2 個工作日，最快當日。'],
+    consentStep3: ['③ Opening confirmation — once confirmed, AI replies, bookings, pre-visit intake and automatic CRM open, and the 3 free months start that day.', '③ Xác nhận mở dịch vụ — sau khi xác nhận, AI trả lời, đặt chỗ, phiếu trước khi đến và CRM tự động mở, và 3 tháng miễn phí bắt đầu từ ngày đó.', '③ 開通確認 — 確認が終わるとAI応答・予約・事前問診・自動CRMが開き、その日から無料3か月が始まります。', '③ 開通確認 —— 確認完成後，AI 應對、預約、事先問卷與自動 CRM 開放，並從當天起算 3 個月免費。'],
     consentAllT: ['Agree to all', 'Đồng ý tất cả', 'すべて同意', '全部同意'],
     consentAllD: ['Checks all five items below after you review them. You can still pick items one by one.', 'Chọn cả 5 mục bên dưới sau khi bạn xem. Bạn vẫn có thể chọn từng mục.', '下の5項目をすべて確認してオンにします。項目ごとに選ぶこともできます。', '確認後勾選下方 5 個項目。也可以逐項選擇。'],
     consentTermsT: ['I agree to the Terms of Service and the Privacy Policy (required)', 'Tôi đồng ý Điều khoản dịch vụ và Chính sách riêng tư (bắt buộc)', '利用規約およびプライバシーポリシーに同意します（必須）', '我同意服務條款與隱私權政策（必填）'],

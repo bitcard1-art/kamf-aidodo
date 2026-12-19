@@ -44,8 +44,8 @@
 <link rel="stylesheet" href="assets/vendor/leaflet.css?v=20261212az">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
-<link rel="stylesheet" href="assets/styles.css?v=20261219ownerfix1">
-<link rel="stylesheet" href="assets/place.css?v=20261219ownerfix1">
+<link rel="stylesheet" href="assets/styles.css?v=20261219role1">
+<link rel="stylesheet" href="assets/place.css?v=20261219role1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261215market1">
 <style>
 /* 전국 소상공인 DB 수치 라벨 — 모노 자간을 줄여 자릿수 가독성 확보 (2026-12-12) */
@@ -387,7 +387,7 @@
       <span class="ow-chip" id="owChip" data-i18n="owChip">사장님 모드 · KAMF MY</span>
       <button type="button" class="btn btn-ghost btn-sm ow-exit" id="owExit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H6a1.6 1.6 0 0 0-1.6 1.6v10.8A1.6 1.6 0 0 0 6 19h4"/><path d="M14.5 8.5L18 12l-3.5 3.5M18 12H9.5"/></svg>
-        <span data-i18n="owExit">고객 화면</span>
+        <span data-i18n="owExit">손님 화면</span>
       </button>
       <button type="button" class="menu-btn" id="menuBtn" aria-controls="siteDrawer" aria-expanded="false" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1233,6 +1233,20 @@
   </div>
 </section>
 
+<!-- ═══════════ 뷰 0-3c. 예약·문의 (사장님) ═══════════ -->
+<section class="view view-reserve" id="view-reserve" data-view="reserve" hidden>
+  <div class="container ow">
+    <div id="owReserveBody"></div>
+  </div>
+</section>
+
+<!-- ═══════════ 뷰 0-3d. 사전 문진 (사장님) ═══════════ -->
+<section class="view view-intake" id="view-intake" data-view="intake" hidden>
+  <div class="container ow">
+    <div id="owIntakeBody"></div>
+  </div>
+</section>
+
 <!-- ═══════════ 뷰 0-4. 주변 상권 비교 (국내 256 시·군·구 · 해외 95개 도시) ═══════════ -->
 <section class="view view-area" id="view-area" data-view="area" hidden>
   <div class="container ow">
@@ -1359,6 +1373,15 @@
       <div class="consent-price" role="note">
         <b data-i18n="consentPriceT">첫 3개월 무료 · 이후 월 29,000원부터</b>
         <span data-i18n="consentPriceD">매장 1곳 기준 · 부가세 별도 · 첫 3개월 파일럿 기간에는 결제가 없습니다</span>
+      </div>
+      <div class="consent-next" role="note" id="consentNext">
+        <b data-i18n="consentFreeStartT">무료 기간은 언제부터인가요? — 동의·개통 확인이 끝난 날부터 3개월</b>
+        <span data-i18n="consentFreeStartD">접수한 날이 아니라, 담당자가 매장 정보를 확인하고 AI 응대가 열린(개통) 날부터 첫 3개월 무료가 시작됩니다. 그 전에는 결제가 없습니다.</span>
+        <ol class="consent-steps">
+          <li data-i18n="consentStep1">① 지금 동의 — 접수번호가 바로 발급됩니다 (1분).</li>
+          <li data-i18n="consentStep2">② 본인 확인 — 담당자가 전화 또는 사업자 정보(상호·주소·연락처)를 대조해 확인합니다. 영업일 기준 1~2일, 빠르면 당일입니다.</li>
+          <li data-i18n="consentStep3">③ 개통 확인 — 확인이 끝나면 AI 응대·예약·사전 문진·자동 CRM이 열리고, 그날부터 무료 3개월이 시작됩니다.</li>
+        </ol>
       </div>
       <div class="consent-gate" id="consentGate" hidden></div>
       <div id="consentForm">
@@ -1528,18 +1551,18 @@
   </div>
 </div>
 
-<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219lang1" defer></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
 <script src="assets/native-bridge.js?v=20261216live1"></script>
-<script src="assets/i18n.js?v=20261219ownerfix1"></script>
+<script src="assets/i18n.js?v=20261219role1"></script>
 <script src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script src="assets/qrcode.min.js?v=20261212az"></script>
 <script src="assets/jsqr.min.js?v=20261214ai1"></script>
-<script src="assets/app.js?v=20261219ownerfix1"></script>
+<script src="assets/app.js?v=20261219role1"></script>
 <script src="assets/intl-regions.js?v=20261213qa6"></script>
-<script src="assets/iksan.js?v=20261219ownerfix1"></script>
+<script src="assets/iksan.js?v=20261219role1"></script>
 <script src="assets/owner-area.js?v=20261216pickle1"></script>
-<script src="assets/owner-crm.js?v=20261219ownerfix1"></script>
+<script src="assets/owner-crm.js?v=20261219role1"></script>
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js" data-site="kamf" defer></script>
 <script>
