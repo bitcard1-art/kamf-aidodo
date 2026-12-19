@@ -5766,7 +5766,10 @@
   }
   function dfScanArea(quiet, matched, filtered) {
     if (!dfMap) return;
-    const bounds = dfMap.getBounds();
+    /* 사장님 모드처럼 지도가 숨겨진(크기 0) 상태에서 moveend 가 오면 getBounds 가 NaN 좌표로 던진다 — 조용히 건너뛴다 (2026-12-19) */
+    let bounds;
+    try { bounds = dfMap.getBounds(); } catch (e) { return; }
+    if (!bounds) return;
     const inside = dfPilotKeys().filter(function (k) {
       if (!PLACE_DATA[k] || !PLACE_DATA[k].lat) return false;
       if (!bounds.contains([PLACE_DATA[k].lat, PLACE_DATA[k].lng])) return false;
@@ -8387,7 +8390,7 @@
       if (!name) { form.name.focus(); say(L5('상호를 적어 주세요.', 'Please enter the store name.', 'Hãy nhập tên quán.', '店名を入力してください。', '請填店名。'), 'warn'); return; }
       let lat = parseFloat(form.lat.value), lng = parseFloat(form.lng.value);
       if (!isFinite(lat) || !isFinite(lng)) {
-        if (dfMap) { const c = dfMap.getCenter(); lat = c.lat; lng = c.lng; }
+        if (dfMap) { try { const c = dfMap.getCenter(); lat = c.lat; lng = c.lng; } catch (e) { lat = DF_HOME.lat; lng = DF_HOME.lng; } }
         else { lat = DF_HOME.lat; lng = DF_HOME.lng; }
       }
       const region = (form.region && form.region.value) ? form.region.value : (dfCurRegion() || dfDefaultCode());

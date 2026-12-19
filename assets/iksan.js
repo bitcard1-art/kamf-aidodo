@@ -1870,7 +1870,9 @@
   /* ---------------- scan ---------------- */
   function scan() {
     if (!state.map || !state.items) return null;
-    var b = state.map.getBounds();
+    var b;
+    try { b = state.map.getBounds(); } catch (e) { return null; }
+    if (!b) return null;
     var inb = state.items.filter(function (it) { return b.contains([it.lat, it.lng]); });
     var byCat = {}, byDong = {};
     inb.forEach(function (it) {
