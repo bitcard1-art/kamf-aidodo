@@ -592,8 +592,13 @@ def build_js(docs):
     for cfg in CITIES:
         code = cfg['code']
         doc = docs.get(code)
-        if code == 'NT':  # 나트랑은 이미 탑재된 파일을 그대로 쓴다(1,003곳)
-            doc = {'count': 1003, 'center': [12.2388, 109.1967], 'ongKo': {}}
+        if code == 'NT':  # 나트랑은 이미 탑재된 파일을 그대로 쓴다
+            try:
+                with open(os.path.join(OUT, 'nhatrang-merchants.json'), encoding='utf-8') as nf:
+                    nt_count = len((json.load(nf) or {}).get('items') or [])
+            except Exception:
+                nt_count = 0
+            doc = {'count': nt_count, 'center': [12.2388, 109.1967], 'ongKo': {}}
             meta_center = [12.2388, 109.1967]
             dongs, dongko = [], {}
         else:
@@ -602,7 +607,7 @@ def build_js(docs):
         cities[code] = {
             'code': code, 'group': cfg['group'],
             'file': 'data/nhatrang-merchants.json' if code == 'NT' else 'data/' + cfg['out'],
-            'count': 1003 if code == 'NT' else doc['count'],
+            'count': (len(doc.get('items') or []) or doc['count']) if code == 'NT' else doc['count'],
             'name': [cfg['ko'], cfg['en'], cfg['vi'], cfg['ja'], cfg['zh']],
             'short': [cfg['ko'], cfg['en'], cfg['vi'], cfg['ja'], cfg['zh']],
             'sign': ['%s (%s)' % (cfg['ko'], cfg['en']), cfg['en'], cfg['en'],

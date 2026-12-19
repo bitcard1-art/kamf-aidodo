@@ -110,6 +110,16 @@ footer p{margin:0 0 3px}
 footer a{color:inherit}
 .hide{display:none !important}
 .selftest{background:#FEF7E6;border:1px solid #F0D79A;color:#6B4E12;border-radius:10px;padding:9px 12px;font-size:12.5px;line-height:1.55;margin:0 0 12px}
+.pricing{margin:0 0 12px;padding:11px 13px;border-radius:11px;background:#0E5B52;color:#fff;font-size:14px;font-weight:800;line-height:1.5;letter-spacing:-.01em}
+.pricing small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:#EAF6F2;letter-spacing:0}
+.gate{display:grid;gap:10px}
+.gate h2{margin:0}
+.gate p{margin:0;font-size:13.5px;line-height:1.65;color:var(--muted)}
+.gate .btn-gate{display:block;width:100%;text-align:center;padding:14px 16px;min-height:52px;border-radius:12px;border:0;background:var(--teal);color:#fff;font:inherit;font-size:15.5px;font-weight:800;text-decoration:none;cursor:pointer}
+.gate .btn-guest{display:block;width:100%;text-align:center;padding:11px 14px;min-height:46px;border-radius:11px;border:1px solid #CBD5E1;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.cbox a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:420px){.pricing{font-size:13.5px}}
+
 @media (max-width:420px){
   .card{padding:16px 14px}
   .status li{font-size:13.5px}
@@ -153,8 +163,16 @@ footer a{color:inherit}
         <ul class="status">
           <li><span class="k" data-i="stMap">KAMF 지도 등록</span><span class="v ok" data-i="stMapV">등록됨</span></li>
           <li><span class="k" data-i="stAi">AI 응대 연결</span><span class="v wait" data-i="stAiV">사장님 동의 대기</span></li>
-          <li><span class="k" data-i="stCost">비용</span><span class="v" data-i="stCostV">무료</span></li>
+          <li><span class="k" data-i="stCost">요금</span><span class="v" data-i="stCostV">첫 3개월 무료 → 이후 월 29,000원부터</span></li>
         </ul>
+      </div>
+
+      <!-- 로그인 안내(비로그인 시 동의 진행 전에 먼저) -->
+      <div class="card gate hide" id="loginGate">
+        <h2 data-i="gateT">로그인하고 진행하시면 접수 내역이 KAMF MY에 연결됩니다</h2>
+        <p data-i="gateP">지금은 로그인 전입니다. 사장님 계정으로 로그인하면 이 매장의 동의 화면으로 바로 돌아옵니다. 로그인 없이 이메일·전화로 진행할 수도 있습니다.</p>
+        <a class="btn-gate" id="gateLogin" href="#" data-i="gateLogin">통합 로그인하고 계속하기</a>
+        <button type="button" class="btn-guest" id="gateGuest" data-i="gateGuest">로그인 없이 계속 — 이메일·전화로 확인</button>
       </div>
 
       <div class="card">
@@ -167,10 +185,12 @@ footer a{color:inherit}
         <p class="note" data-i="honest">노출 여부와 순위는 각 AI 서비스가 정합니다. KAMF는 노출을 보장하지 않습니다. 리뷰·평점은 조작하지 않고 확인된 값만 표시합니다.</p>
       </div>
 
-      <div class="card">
+      <div class="card" id="consentCard">
         <h2 data-i="consentH">동의 내용</h2>
+        <p class="pricing" data-i="priceNote">첫 3개월 무료 · 이후 월 29,000원부터 (매장 1곳 기준 · 부가세 별도 · 첫 3개월 결제 없음)</p>
         <label class="cbox"><input type="checkbox" id="cb1"><span><b data-i="cb1t">매장 정보 등록 · AI 응대 연결</b><em data-i="cb1d">공개된 매장 정보를 KAMF에 연결하고, AI가 확인된 정보로 손님에게 안내할 수 있게 합니다.</em></span></label>
         <label class="cbox"><input type="checkbox" id="cb2"><span><b data-i="cb2t">공개 디렉토리 · 지도 노출</b><em data-i="cb2d">kamf.aidodo.kr 지도와 매장 페이지에 매장을 표시합니다.</em></span></label>
+        <label class="cbox"><input type="checkbox" id="cbTerms"><span><b data-i="termsT">이용약관 및 개인정보처리방침에 동의합니다 (필수)</b><em><a href="https://kamf.aidodo.kr/terms.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i="termsL1">이용약관</a> · <a href="https://kamf.aidodo.kr/privacy.html" target="_blank" rel="noopener" onclick="event.stopPropagation()" data-i="termsL2">개인정보처리방침</a></em></span></label>
         <label class="cbox opt"><input type="checkbox" id="cb3"><span><b data-i="cb3t">(선택) 새 기능·소식 안내 받기</b><em data-i="cb3d">고르지 않으셔도 동의에는 영향이 없습니다.</em></span></label>
         <label class="field" for="contact">
           <span data-i="contactL">연락처 (필수)</span>
@@ -179,7 +199,7 @@ footer a{color:inherit}
         <p class="tiny req hide" id="contactReq" role="alert"></p>
         <p class="tiny" data-i="contactNote">동의 확인과 AI 연결 안내에만 쓰고, 다른 곳에는 쓰지 않습니다.</p>
         <button type="button" class="primary" id="btn" disabled data-i="btn">동의하고 매장 AI 연결 시작</button>
-        <p class="tiny" data-i="tiny">동의는 언제든 철회할 수 있고, 이 화면에서 결제는 일어나지 않습니다.</p>
+        <p class="tiny" data-i="tiny">동의 후 첫 3개월은 무료이며, 이후 월 29,000원부터(매장 1곳 · 부가세 별도)입니다. 이 화면에서 지금 결제는 일어나지 않습니다.</p>
         <button type="button" class="linkbtn" id="later" data-i="later">지금은 하지 않겠습니다</button>
       </div>
 
@@ -219,7 +239,9 @@ footer a{color:inherit}
           <li data-i="n3">연결이 끝나면 이 매장은 AI가 확인된 정보로 안내할 수 있게 됩니다.</li>
         </ol>
         <div class="acts">
-          <a class="solid" id="mapLink" href="https://kamf.aidodo.kr/" target="_blank" rel="noopener" data-i="mapBtn">지도에서 매장 보기</a>
+          <a class="solid" id="ownerLink" href="https://kamf.aidodo.kr/kamf-owner/" data-i="ownerBtn">사장님 관리 콘솔 열기</a>
+          <a id="myLink" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener" data-i="myBtn">KAMF MY로 이동</a>
+          <a id="mapLink" href="https://kamf.aidodo.kr/" target="_blank" rel="noopener" data-i="mapBtn">지도에서 매장 보기</a>
           <button type="button" id="printBtn" data-i="printBtn">이 화면 인쇄·저장</button>
           <a id="withdraw" href="#" data-i="withdraw">동의 철회</a>
         </div>
@@ -257,7 +279,7 @@ footer a{color:inherit}
     "JP_YOKOHAMA":["요코하마","Yokohama","Yokohama","横浜","橫濱","일본","Japan","Nhật Bản","日本","日本",3414],
     "JP_NAGOYA":["나고야","Nagoya","Nagoya","名古屋","名古屋","일본","Japan","Nhật Bản","日本","日本",3807],
     "JP_OKINAWA":["오키나와","Okinawa","Okinawa","沖縄","沖繩","일본","Japan","Nhật Bản","日本","日本",2231],
-    "NT":["나트랑","Nha Trang","Nha Trang","ニャチャン","芽莊","베트남","Vietnam","Việt Nam","ベトナム","越南",1003],
+    "NT":["나트랑","Nha Trang","Nha Trang","ニャチャン","芽莊","베트남","Vietnam","Việt Nam","ベトナム","越南",1053],
     "VN_DANANG":["다낭","Da Nang","Đà Nẵng","ダナン","峴港","베트남","Vietnam","Việt Nam","ベトナム","越南",3340],
     "VN_HCMC":["호치민","Ho Chi Minh City","TP. Hồ Chí Minh","ホーチミン","胡志明市","베트남","Vietnam","Việt Nam","ベトナム","越南",4863],
     "VN_HANOI":["하노이","Hanoi","Hà Nội","ハノイ","河內","베트남","Vietnam","Việt Nam","ベトナム","越南",6873],
@@ -307,11 +329,11 @@ footer a{color:inherit}
       title:"KAMF · 사장님 동의 — kamf.aidodo.kr",
       eyebrow:"사장님 동의 요청",
       unknownStore:"귀하의 매장",
-      stMap:"KAMF 지도 등록",stMapV:"등록됨",stAi:"AI 응대 연결",stAiV:"사장님 동의 대기",stCost:"비용",stCostV:"무료",
+      stMap:"KAMF 지도 등록",stMapV:"등록됨",stAi:"AI 응대 연결",stAiV:"사장님 동의 대기",stCost:"요금",stCostV:"첫 3개월 무료 → 이후 월 29,000원부터",priceNote:"첫 3개월 무료 · 이후 월 29,000원부터 (매장 1곳 기준 · 부가세 별도 · 첫 3개월 결제 없음)",termsT:"이용약관 및 개인정보처리방침에 동의합니다 (필수)",termsL1:"이용약관",termsL2:"개인정보처리방침",gateT:"로그인하고 진행하시면 접수 내역이 KAMF MY에 연결됩니다",gateP:"지금은 로그인 전입니다. 사장님 계정으로 로그인하면 이 매장의 동의 화면으로 바로 돌아옵니다. 로그인 없이 이메일·전화로 진행할 수도 있습니다.",gateLogin:"통합 로그인하고 계속하기",gateGuest:"로그인 없이 계속 — 이메일·전화로 확인",ownerBtn:"사장님 관리 콘솔 열기",myBtn:"KAMF MY로 이동",
       whatH:"동의하시면 이렇게 됩니다",
       w1h:"매장 정보를 정리합니다",w1p:"상호·주소·영업시간·메뉴처럼 이미 공개된 정보를 매장 페이지에 정리합니다. 사장님이 직접 입력하실 것은 없습니다.",
       w2h:"AI가 찾을 수 있게 연결합니다",w2p:"손님의 AI 비서가 매장을 찾았을 때, 확인된 정보로 영업시간·위치·메뉴를 안내할 수 있게 됩니다.",
-      w3h:"언제든 철회할 수 있습니다",w3p:"결제나 계약은 없습니다. 이 페이지에 다시 오시거나 메일 한 통으로 철회하실 수 있습니다.",
+      w3h:"언제든 철회할 수 있습니다",w3p:"첫 3개월은 무료 파일럿(결제 없음)이고, 이후 월 29,000원부터입니다(매장 1곳 · VAT 별도). 이 페이지에 다시 오시거나 메일 한 통으로 언제든 철회할 수 있습니다.",
       honest:"노출 여부와 순위는 각 AI 서비스가 정합니다. KAMF는 노출을 보장하지 않습니다. 리뷰·평점은 조작하지 않고 확인된 값만 표시합니다.",
       consentH:"동의 내용",
       cb1t:"매장 정보 등록 · AI 응대 연결",cb1d:"공개된 매장 정보를 KAMF에 연결하고, AI가 확인된 정보로 손님에게 안내할 수 있게 합니다.",
@@ -322,10 +344,10 @@ footer a{color:inherit}
       contactReq:"연락처를 적어 주세요. 동의 확인과 AI 연결 안내에 필요합니다.",contactBad:"이메일 주소나 전화번호 형식을 확인해 주세요.",
       dupNote:"이 매장은 24시간 안에 이미 접수된 동의가 있어 같은 접수번호를 보여 드립니다.",
       btn:"동의하고 매장 AI 연결 시작",btnBusy:"보내는 중…",busyNote:"잠시만 기다려 주세요. 창을 닫지 마세요.",
-      tiny:"동의는 언제든 철회할 수 있고, 이 화면에서 결제는 일어나지 않습니다.",
+      tiny:"동의 후 첫 3개월은 무료이며, 이후 월 29,000원부터(매장 1곳 · 부가세 별도)입니다. 이 화면에서 지금 결제는 일어나지 않습니다.",
       later:"지금은 하지 않겠습니다",laterT:"동의하지 않으셔도 괜찮습니다",
       laterP:"지금은 지도에 이름과 주소만 남고, AI는 확인되지 않은 정보를 안내하지 않습니다. 나중에 필요하실 때 이 링크로 다시 오시면 언제든 동의하실 수 있습니다.",
-      doneT:"동의가 접수되었습니다",doneSub:"감사합니다. 담당자가 매장 정보를 확인한 뒤 AI 연결을 마칩니다.",
+      doneT:"동의가 접수되었습니다",doneSub:"감사합니다. 담당자가 매장 정보를 확인한 뒤 AI 연결을 마칩니다. 첫 3개월 무료 · 이후 월 29,000원부터(매장 1곳 · VAT 별도).",
       rStore:"매장",rCode:"접수번호",rAt:"접수 시각",rItems:"동의 항목",
       n1:"담당자가 매장 정보(상호·주소·영업시간)를 확인합니다.",n2:"구글 지도·홈페이지 등 공개 정보를 연결합니다.",
       n3:"연결이 끝나면 이 매장은 AI가 확인된 정보로 안내할 수 있게 됩니다.",
@@ -342,11 +364,11 @@ footer a{color:inherit}
       title:"KAMF · Owner consent — kamf.aidodo.kr",
       eyebrow:"Owner consent request",
       unknownStore:"Your shop",
-      stMap:"Listed on the KAMF map",stMapV:"Listed",stAi:"AI reception",stAiV:"Waiting for the owner",stCost:"Cost",stCostV:"Free",
+      stMap:"Listed on the KAMF map",stMapV:"Listed",stAi:"AI reception",stAiV:"Waiting for the owner",stCost:"Price",stCostV:"First 3 months free → then from KRW 29,000/month",priceNote:"First 3 months free · then from KRW 29,000/month (one store, VAT excluded, no payment during the first 3 months)",termsT:"I agree to the Terms of Service and the Privacy Policy (required)",termsL1:"Terms of Service",termsL2:"Privacy Policy",gateT:"Sign in first and your consent is linked to KAMF MY",gateP:"You are not signed in. Signing in with your store-owner account brings you straight back to this store’s consent screen. You can also continue without signing in using your email or phone.",gateLogin:"Sign in and continue",gateGuest:"Continue without signing in — confirm by email or phone",ownerBtn:"Open the owner console",myBtn:"Open KAMF MY",
       whatH:"What consent does",
       w1h:"We tidy up the store details",w1p:"Name, address, opening hours and menu — the public information — are put together on the store page. You don't have to type anything.",
       w2h:"AI assistants can find you",w2p:"When a guest's AI assistant finds your shop, it can give your confirmed hours, location and menu instead of guessing.",
-      w3h:"You can withdraw anytime",w3p:"There is no payment and no contract. Come back to this page or send one email to withdraw.",
+      w3h:"You can withdraw anytime",w3p:"The first 3 months are a free pilot (no payment), then from KRW 29,000/month (one store, VAT excluded). Come back to this page or send one email to withdraw at any time.",
       honest:"Whether and how high a shop appears is decided by each AI service. KAMF does not guarantee placement. We never manipulate reviews or ratings — only confirmed values are shown.",
       consentH:"What you agree to",
       cb1t:"Store details and AI reception",cb1d:"Connect the public store information to KAMF so AI can answer with confirmed details.",
@@ -357,10 +379,10 @@ footer a{color:inherit}
       contactReq:"Please add a contact — we need it to confirm the consent and to reach you about the AI connection.",contactBad:"Please check the email address or phone number format.",
       dupNote:"This store already has a consent received in the last 24 hours, so the same reference is shown.",
       btn:"Consent and start the store AI connection",btnBusy:"Sending…",busyNote:"Please wait a moment. Don't close this window.",
-      tiny:"You can withdraw consent anytime. No payment happens on this screen.",
+      tiny:"After consent, the first 3 months are free, then from KRW 29,000/month (one store, VAT excluded). No payment happens on this screen now.",
       later:"Not now",laterT:"That's fine — nothing happens",
       laterP:"For now the map keeps only the name and address, and AI will not answer with unconfirmed details. You can come back to this link and consent whenever you want.",
-      doneT:"Your consent has been received",doneSub:"Thank you. Our staff will check the store details and finish the AI connection.",
+      doneT:"Your consent has been received",doneSub:"Thank you. Our staff will check the store details and finish the AI connection. First 3 months free, then from KRW 29,000/month (one store, VAT excluded).",
       rStore:"Store",rCode:"Reference",rAt:"Received",rItems:"Consent",
       n1:"Our staff check the store details (name, address, opening hours).",n2:"We connect public information such as Google Maps and your website.",
       n3:"Once connected, the store can be introduced by AI with confirmed details.",
@@ -377,11 +399,11 @@ footer a{color:inherit}
       title:"KAMF · Đồng ý của chủ quán — kamf.aidodo.kr",
       eyebrow:"Yêu cầu đồng ý của chủ quán",
       unknownStore:"Quán của bạn",
-      stMap:"Đã có trên bản đồ KAMF",stMapV:"Đã đăng",stAi:"Kết nối AI",stAiV:"Chờ chủ quán đồng ý",stCost:"Chi phí",stCostV:"Miễn phí",
+      stMap:"Đã có trên bản đồ KAMF",stMapV:"Đã đăng",stAi:"Kết nối AI",stAiV:"Chờ chủ quán đồng ý",stCost:"Giá",stCostV:"3 tháng đầu miễn phí → sau đó từ 29.000 KRW/tháng",priceNote:"3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng (1 quán · chưa VAT · 3 tháng đầu không thanh toán)",termsT:"Tôi đồng ý Điều khoản dịch vụ và Chính sách riêng tư (bắt buộc)",termsL1:"Điều khoản dịch vụ",termsL2:"Chính sách riêng tư",gateT:"Đăng nhập trước để đồng ý được gắn với KAMF MY",gateP:"Bạn chưa đăng nhập. Đăng nhập bằng tài khoản chủ quán sẽ quay lại ngay màn hình đồng ý của quán này. Bạn cũng có thể tiếp tục không đăng nhập bằng email hoặc điện thoại.",gateLogin:"Đăng nhập và tiếp tục",gateGuest:"Tiếp tục không đăng nhập — xác nhận bằng email hoặc điện thoại",ownerBtn:"Mở màn hình quản lý chủ quán",myBtn:"Mở KAMF MY",
       whatH:"Khi bạn đồng ý",
       w1h:"Chúng tôi sắp xếp thông tin quán",w1p:"Tên, địa chỉ, giờ mở cửa, thực đơn — những thông tin đã công khai — được tổng hợp trên trang quán. Bạn không phải tự nhập.",
       w2h:"AI có thể tìm thấy quán",w2p:"Khi trợ lý AI của khách tìm quán, nó có thể nói giờ mở cửa, vị trí, thực đơn đã được xác nhận thay vì đoán.",
-      w3h:"Rút lại bất cứ lúc nào",w3p:"Không có thanh toán, không có hợp đồng. Quay lại trang này hoặc gửi một email là đủ.",
+      w3h:"Rút lại bất cứ lúc nào",w3p:"3 tháng đầu là gói thử miễn phí (không thanh toán), sau đó từ 29.000 KRW/tháng (1 quán, chưa VAT). Quay lại trang này hoặc gửi một email là có thể rút lại bất cứ lúc nào.",
       honest:"Việc hiển thị và thứ tự do từng dịch vụ AI quyết định. KAMF không bảo đảm thứ hạng. Chúng tôi không thao túng đánh giá — chỉ hiển thị giá trị đã xác nhận.",
       consentH:"Nội dung đồng ý",
       cb1t:"Thông tin quán và kết nối AI",cb1d:"Kết nối thông tin công khai của quán với KAMF để AI trả lời bằng dữ liệu đã xác nhận.",
@@ -392,10 +414,10 @@ footer a{color:inherit}
       contactReq:"Vui lòng nhập liên hệ — cần để xác nhận đồng ý và liên hệ về kết nối AI.",contactBad:"Vui lòng kiểm tra định dạng email hoặc số điện thoại.",
       dupNote:"Quán này đã có đồng ý được nhận trong 24 giờ qua nên hiển thị cùng mã tiếp nhận.",
       btn:"Đồng ý và bắt đầu kết nối AI",btnBusy:"Đang gửi…",busyNote:"Vui lòng chờ. Đừng đóng cửa sổ này.",
-      tiny:"Bạn có thể rút lại đồng ý bất cứ lúc nào. Màn hình này không có thanh toán.",
+      tiny:"Sau khi đồng ý, 3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng (1 quán, chưa VAT). Màn hình này hiện chưa có thanh toán.",
       later:"Để sau",laterT:"Không đồng ý cũng không sao",
       laterP:"Hiện bản đồ chỉ giữ tên và địa chỉ, AI sẽ không trả lời bằng thông tin chưa xác nhận. Khi cần, bạn quay lại liên kết này để đồng ý.",
-      doneT:"Đã nhận đồng ý của bạn",doneSub:"Cảm ơn bạn. Nhân viên sẽ kiểm tra thông tin quán và hoàn tất kết nối AI.",
+      doneT:"Đã nhận đồng ý của bạn",doneSub:"Cảm ơn bạn. Nhân viên sẽ kiểm tra thông tin quán và hoàn tất kết nối AI. 3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng (1 quán, chưa VAT).",
       rStore:"Quán",rCode:"Mã tiếp nhận",rAt:"Thời điểm",rItems:"Nội dung",
       n1:"Nhân viên kiểm tra thông tin quán (tên, địa chỉ, giờ mở cửa).",n2:"Chúng tôi kết nối thông tin công khai như Google Maps, website.",
       n3:"Sau khi kết nối, AI có thể giới thiệu quán bằng thông tin đã xác nhận.",
@@ -412,11 +434,11 @@ footer a{color:inherit}
       title:"KAMF · オーナー様の同意 — kamf.aidodo.kr",
       eyebrow:"オーナー様への同意のお願い",
       unknownStore:"御店",
-      stMap:"KAMF 地図への掲載",stMapV:"掲載済み",stAi:"AI応答の接続",stAiV:"オーナー様の同意待ち",stCost:"費用",stCostV:"無料",
+      stMap:"KAMF 地図への掲載",stMapV:"掲載済み",stAi:"AI応答の接続",stAiV:"オーナー様の同意待ち",stCost:"料金",stCostV:"最初の3か月無料 → 以降月29,000ウォンから",priceNote:"最初の3か月無料・以降月29,000ウォンから（1店舗・VAT別・最初の3か月は決済なし）",termsT:"利用規約およびプライバシーポリシーに同意します（必須）",termsL1:"利用規約",termsL2:"プライバシーポリシー",gateT:"ログインして進むと、受付内容がKAMF MYに結び付きます",gateP:"現在はログイン前です。オーナーアカウントでログインすると、この店舗の同意画面にすぐ戻ります。ログインせずにメール・電話番号で進むこともできます。",gateLogin:"統合ログインして続ける",gateGuest:"ログインせずに続ける — メール・電話で確認",ownerBtn:"オーナー管理コンソールを開く",myBtn:"KAMF MYを開く",
       whatH:"同意いただくと",
       w1h:"店舗情報を整理します",w1p:"店名・住所・営業時間・メニューなど、すでに公開されている情報を店舗ページにまとめます。入力していただく必要はありません。",
       w2h:"AIが見つけられるようにつなぎます",w2p:"お客様のAIアシスタントが店舗を見つけたとき、確認済みの情報で営業時間・場所・メニューを案内できるようになります。",
-      w3h:"いつでも取り消せます",w3p:"決済も契約もありません。このページに戻るか、メール1通で取り消せます。",
+      w3h:"いつでも取り消せます",w3p:"最初の3か月は無料パイロット（決済なし）、以降は月29,000ウォンからです（1店舗・VAT別）。このページに戻るか、メール1通でいつでも取り消せます。",
       honest:"表示されるかどうか、順位は各AIサービスが決めます。KAMFは表示を保証しません。口コミ・評価は操作せず、確認できた値のみ表示します。",
       consentH:"同意の内容",
       cb1t:"店舗情報の登録・AI応答の接続",cb1d:"公開されている店舗情報をKAMFにつなぎ、AIが確認済みの情報で案内できるようにします。",
@@ -427,10 +449,10 @@ footer a{color:inherit}
       contactReq:"ご連絡先を入力してください。同意の確認とAI接続のご連絡に必要です。",contactBad:"メールアドレスまたは電話番号の形式をご確認ください。",
       dupNote:"この店舗は24時間以内に同意を受け付けているため、同じ受付番号を表示しています。",
       btn:"同意して店舗AIの接続をはじめる",btnBusy:"送信中…",busyNote:"そのままお待ちください。画面を閉じないでください。",
-      tiny:"同意はいつでも取り消せます。この画面で決済は発生しません。",
+      tiny:"同意後、最初の3か月は無料、以降は月29,000ウォンから（1店舗・VAT別）です。この画面では今は決済は発生しません。",
       later:"今はしない",laterT:"同意されなくても大丈夫です",
       laterP:"今は地図に店名と住所のみが残り、AIは未確認の情報を案内しません。必要になったときにこのリンクへ戻れば、いつでも同意できます。",
-      doneT:"同意を受け付けました",doneSub:"ありがとうございます。担当が店舗情報を確認し、AI接続を仕上げます。",
+      doneT:"同意を受け付けました",doneSub:"ありがとうございます。担当が店舗情報を確認し、AI接続を仕上げます。最初の3か月無料・以降は月29,000ウォンから（1店舗・VAT別）。",
       rStore:"店舗",rCode:"受付番号",rAt:"受付日時",rItems:"同意内容",
       n1:"担当が店舗情報（店名・住所・営業時間）を確認します。",n2:"Googleマップやホームページなど公開情報をつなぎます。",
       n3:"接続が終わると、確認済みの情報でAIが案内できるようになります。",
@@ -447,11 +469,11 @@ footer a{color:inherit}
       title:"KAMF · 店家同意 — kamf.aidodo.kr",
       eyebrow:"店家同意邀請",
       unknownStore:"您的店",
-      stMap:"已列入 KAMF 地圖",stMapV:"已收錄",stAi:"AI 應答連結",stAiV:"等待店家同意",stCost:"費用",stCostV:"免費",
+      stMap:"已列入 KAMF 地圖",stMapV:"已收錄",stAi:"AI 應答連結",stAiV:"等待店家同意",stCost:"費用",stCostV:"前 3 個月免費 → 之後月 29,000 韓元起",priceNote:"前 3 個月免費 · 之後月 29,000 韓元起（1 家店 · VAT 另計 · 前 3 個月不會扣款）",termsT:"我同意服務條款與隱私權政策（必填）",termsL1:"服務條款",termsL2:"隱私權政策",gateT:"先登入再繼續，受理內容就會連結到 KAMF MY",gateP:"目前尚未登入。以店家老闆帳號登入後，會立即回到這家店的同意畫面。也可以用電子郵件或電話不登入直接繼續。",gateLogin:"整合登入並繼續",gateGuest:"不登入繼續 — 用電子郵件或電話確認",ownerBtn:"開啟老闆管理主控台",myBtn:"前往 KAMF MY",
       whatH:"同意之後",
       w1h:"整理店家資訊",w1p:"店名、地址、營業時間、菜單等已公開的資訊，會整理在店家頁面。您不需要自行填寫。",
       w2h:"讓 AI 找得到您",w2p:"客人的 AI 助理找到您的店時，能用您確認過的資訊說明營業時間、位置與菜單，而不是猜測。",
-      w3h:"隨時可以撤回",w3p:"沒有付款、沒有合約。回到這個頁面或寄一封信就能撤回。",
+      w3h:"隨時可以撤回",w3p:"前 3 個月是免費試辦（不會扣款），之後月 29,000 韓元起（1 家店 · VAT 另計）。回到這個頁面或寄一封信，隨時都能撤回。",
       honest:"是否曝光、排序先後由各家 AI 服務決定，KAMF 不保證曝光。我們不操作評論與評分，只顯示確認過的數值。",
       consentH:"同意內容",
       cb1t:"店家資訊登記與 AI 應答連結",cb1d:"將公開的店家資訊連結到 KAMF，讓 AI 用確認過的資訊回答。",
@@ -462,10 +484,10 @@ footer a{color:inherit}
       contactReq:"請填寫聯絡方式，確認同意與聯繫 AI 連結時需要。",contactBad:"請確認電子郵件或電話號碼格式。",
       dupNote:"這家店 24 小時內已有受理的同意，因此顯示相同的受理編號。",
       btn:"同意並開始店家 AI 連結",btnBusy:"傳送中…",busyNote:"請稍候，不要關閉這個視窗。",
-      tiny:"同意可隨時撤回，這個畫面不會發生任何付款。",
+      tiny:"同意後前 3 個月免費，之後月 29,000 韓元起（1 家店 · VAT 另計）。這個畫面目前不會發生任何付款。",
       later:"現在先不要",laterT:"不同意也沒關係",
       laterP:"目前地圖只保留名稱與地址，AI 不會用未確認的資訊回答。之後需要時，回到這個連結即可隨時同意。",
-      doneT:"已收到您的同意",doneSub:"謝謝您。同仁確認店家資訊後，會完成 AI 連結。",
+      doneT:"已收到您的同意",doneSub:"謝謝您。同仁確認店家資訊後，會完成 AI 連結。前 3 個月免費 · 之後月 29,000 韓元起（1 家店 · VAT 另計）。",
       rStore:"店家",rCode:"受理編號",rAt:"受理時間",rItems:"同意內容",
       n1:"同仁確認店家資訊（店名、地址、營業時間）。",n2:"我們連結 Google 地圖、官網等公開資訊。",
       n3:"連結完成後，AI 就能用確認過的資訊介紹這家店。",
@@ -501,11 +523,9 @@ footer a{color:inherit}
   var lang=(function(){
     var l=(qs.get("lang")||"").toLowerCase();
     if(LANGKEY[l]) return LANGKEY[l];
-    var nav=(navigator.languages&&navigator.languages[0])||navigator.language||"";
-    var nk=LANGKEY[String(nav).toLowerCase()]||LANGKEY[String(nav).toLowerCase().split("-")[0]];
-    if(nk) return nk;
-    var pref=cityCode.slice(0,2);
-    return CITY_LANG[pref]||"en";
+    /* 2026-12-19 — lang 파라미터가 없으면 영어가 아니라 한국어(ko)를 기본값으로 연다.
+       (초대 링크는 도시별 언어를 lang=vi/ja/zh 로 넘긴다.) */
+    return "ko";
   })();
 
   var storeKey="v1|"+(storeId||(cityCode+"|"+storeNameRaw));
@@ -549,6 +569,7 @@ footer a{color:inherit}
     }
     renderStore();
     renderLater();
+    try{ var gl=document.getElementById("gateLogin"); if(gl) gl.href="https://cloud.aidodo.kr/account/?site=kamf&next="+encodeURIComponent("https://kamf.aidodo.kr"+consentReturnUrl())+"&lang="+encodeURIComponent(lang); }catch(e){}
     if(document.getElementById("foot")) renderFoot();
     if(done) renderDone(done);
     bindLinks();
@@ -667,8 +688,8 @@ footer a{color:inherit}
   }
 
   function submit(){
-    if(!document.getElementById("cb1").checked||!document.getElementById("cb2").checked){
-      document.getElementById("btn").disabled=true;return;
+    if(!document.getElementById("cb1").checked||!document.getElementById("cb2").checked||(document.getElementById("cbTerms")&&!document.getElementById("cbTerms").checked)){
+      syncBtn();return;
     }
     if(!contactOk()){ document.getElementById("contact").focus(); return; }
     document.getElementById("btn").disabled=true;
@@ -726,11 +747,52 @@ footer a{color:inherit}
     bindLinks();
   }
 
+  /* ── 비로그인 안내 게이트 (2026-12-19) ──────────────────
+     로그인 전에는 동의를 바로 진행하지 않고, 통합 로그인으로 먼저 유도한다.
+     로그인 없이 진행하려면 [로그인 없이 계속]을 눌러야 동의 카드가 열린다. */
+  function consentReturnUrl(){
+    try{
+      var u=new URL(location.href);
+      u.hash="";
+      return u.pathname+u.search;
+    }catch(e){ return location.pathname+location.search; }
+  }
+  function showConsentCard(showGate){
+    var g=document.getElementById("loginGate"), c=document.getElementById("consentCard");
+    if(g) g.classList.toggle("hide", !showGate);
+    if(c) c.classList.toggle("hide", !!showGate);
+  }
+  function initConsentGate(){
+    var g=document.getElementById("loginGate"), c=document.getElementById("consentCard");
+    if(!g||!c) return;
+    var skipGate=false;
+    try{ skipGate = qs.get("guest")==="1"; }catch(e){}
+    if(skipGate){ showConsentCard(false); return; }
+    /* 기본은 게이트를 먼저 보여 주고(로그인 전), 로그인 세션이 확인되면 바로 동의 카드를 연다. */
+    showConsentCard(true);
+    var gl=document.getElementById("gateLogin");
+    if(gl){
+      gl.href="https://cloud.aidodo.kr/account/?site=kamf&next="+encodeURIComponent("https://kamf.aidodo.kr"+consentReturnUrl())+"&lang="+encodeURIComponent(lang);
+    }
+    var gg=document.getElementById("gateGuest");
+    if(gg) gg.addEventListener("click",function(){ showConsentCard(false); });
+    /* 통합 로그인 세션 확인 — 브라우저 쿠키(aidodo_sid)로 로그인했는지 */
+    fetch("https://api.aidodo.kr/v1/account/session?probe=1",{credentials:"include",cache:"no-store",headers:{Accept:"application/json"}})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if(d&&d.authenticated){ showConsentCard(false); }
+      })
+      .catch(function(){ /* 확인 실패 → 게이트 유지(로그인 링크·로그인 없이 계속 모두 가능) */ });
+  }
+  initConsentGate();
+
   /* ── 초기화 ─────────────────────────────── */
   document.getElementById("cb1").addEventListener("change",syncBtn);
   document.getElementById("cb2").addEventListener("change",syncBtn);
+  if(document.getElementById("cbTerms")) document.getElementById("cbTerms").addEventListener("change",syncBtn);
   function syncBtn(){
-    document.getElementById("btn").disabled=!(document.getElementById("cb1").checked&&document.getElementById("cb2").checked);
+    var tm=document.getElementById("cbTerms");
+    document.getElementById("btn").disabled=!(document.getElementById("cb1").checked&&document.getElementById("cb2").checked&&(!tm||tm.checked));
   }
   document.getElementById("btn").addEventListener("click",submit);
   document.getElementById("contact").addEventListener("input",function(){
@@ -757,16 +819,17 @@ footer a{color:inherit}
 
   /* 푸터(언어별) */
   var FOOT={
-    ko:{who:"<b>KAMF</b> · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",reg:"사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",addr:"경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)",prv:"개인정보처리방침",trm:"이용약관"},
-    en:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · CEO Youngdo Lee",reg:"Business registration 214-87-82859 · E-commerce licence 2014-Gyeonggi-Gwangmyeong-0064",addr:"B-1008, 60 Haan-ro, Gwangmyeong, Gyeonggi-do, Korea",prv:"Privacy policy",trm:"Terms"},
-    ja:{who:"<b>KAMF</b> · AIDODO — 株式会社KRSYS · 代表取締役 イ・ヨンド",reg:"事業者登録番号 214-87-82859 · 通信販売業届 第2014-京畿光明-0064号",addr:"韓国 京畿道光明市ハアン路60, B棟1008号",prv:"プライバシーポリシー",trm:"利用規約"},
-    zh:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · 代表 李英道",reg:"營業登記號 214-87-82859 · 通訊販售業申報 第2014-京畿光明-0064號",addr:"韓國 京畿道光明市漢安路60, B棟1008號",prv:"隱私權政策",trm:"服務條款"},
-    vi:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · Tổng giám đốc Lee Youngdo",reg:"Mã số doanh nghiệp 214-87-82859 · Giấy phép bán hàng 2014-Gyeonggi-Gwangmyeong-0064",addr:"B-1008, 60 Haan-ro, Gwangmyeong, Gyeonggi-do, Hàn Quốc",prv:"Chính sách riêng tư",trm:"Điều khoản"}
+    ko:{who:"<b>KAMF</b> · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도",reg:"사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호",addr:"경기도 광명시 하안로 60, B동 1008호 (소하동, 광명테크노파크)",prv:"개인정보처리방침",trm:"이용약관",prc:"요금: 첫 3개월 무료 · 이후 월 29,000원부터 (매장 1곳 · 부가세 별도)"},
+    en:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · CEO Youngdo Lee",reg:"Business registration 214-87-82859 · E-commerce licence 2014-Gyeonggi-Gwangmyeong-0064",addr:"B-1008, 60 Haan-ro, Gwangmyeong, Gyeonggi-do, Korea",prv:"Privacy policy",trm:"Terms",prc:"Pricing: first 3 months free, then from KRW 29,000/month (one store, VAT excluded)"},
+    ja:{who:"<b>KAMF</b> · AIDODO — 株式会社KRSYS · 代表取締役 イ・ヨンド",reg:"事業者登録番号 214-87-82859 · 通信販売業届 第2014-京畿光明-0064号",addr:"韓国 京畿道光明市ハアン路60, B棟1008号",prv:"プライバシーポリシー",trm:"利用規約",prc:"料金: 最初の3か月無料・以降月29,000ウォンから（1店舗・VAT別）"},
+    zh:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · 代表 李英道",reg:"營業登記號 214-87-82859 · 通訊販售業申報 第2014-京畿光明-0064號",addr:"韓國 京畿道光明市漢安路60, B棟1008號",prv:"隱私權政策",trm:"服務條款",prc:"費用：前 3 個月免費 · 之後月 29,000 韓元起（1 家店 · VAT 另計）"},
+    vi:{who:"<b>KAMF</b> · AIDODO — KRSYS Inc. · Tổng giám đốc Lee Youngdo",reg:"Mã số doanh nghiệp 214-87-82859 · Giấy phép bán hàng 2014-Gyeonggi-Gwangmyeong-0064",addr:"B-1008, 60 Haan-ro, Gwangmyeong, Gyeonggi-do, Hàn Quốc",prv:"Chính sách riêng tư",trm:"Điều khoản",prc:"Giá: 3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng (1 quán · chưa VAT)"}
   };
   function renderFoot(){
     var f=FOOT[lang]||FOOT.en;
     document.getElementById("foot").innerHTML=
       '<p>'+f.who+'</p><p>'+f.reg+'</p><p>'+f.addr+'</p>'+
+      (f.prc?'<p><b>'+f.prc+'</b></p>':'')+
       '<p><a href="https://kamf.aidodo.kr/">kamf.aidodo.kr</a> · <a href="https://aidodo.kr/">aidodo.kr</a> · <a href="https://www.krsys.net/">krsys.net</a> · godori@aidodo.kr · 02-1544-7668</p>'+
       '<p><a href="https://kamf.aidodo.kr/privacy.html">'+f.prv+'</a> · <a href="https://kamf.aidodo.kr/terms.html">'+f.trm+'</a></p>';
   }

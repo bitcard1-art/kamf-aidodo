@@ -1,5 +1,23 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-19 (48차) — 🛠️ KAMF 사장님 관리자 검수 P0·P1 전량 수정 (사장님 관리 콘솔 · 동의 모달/페이지 · 용어·숫자 통일)
+
+요청: 뮤즈 `KAMF 사장님 관리자 검수 (2026-12-19)` P0·P1 결함 전량 수정·배포·라이브 검증.
+
+- **P0 `/kamf-owner/` 404 해결** — `kamf-owner/index.html` 전용 진입 페이지 추가. 사장님 로그인 세션이면 즉시 `/?mode=owner`로 이동, 비로그인이면 「사장님 로그인하고 관리 화면 열기」(통합 로그인 `account/?site=kamf&next=/kamf-owner/`)로 유도, 사장님 권한 없는 회원은 KAMF MY 안내. 요금(첫 3개월 무료 · 이후 월 29,000원부터) 명시. `sw.js` 셸에 `/kamf-owner/` 추가 + 셸 캐시를 첫 화면 요청만 덮어쓰게 수정.
+- **P0 동의 모달 개선** — 5항목 `checked` 제거(사전 체크 0) + 「전체 동의」·항목별 직접 체크, `#ownerConfirm`·약관 체크 전에는 확인 버튼 비활성. 요금 배너 `첫 3개월 무료 · 이후 월 29,000원부터`(매장 1곳·VAT 별도), 시범 운영 고지 `.modal-pilot`(13.2px·진한 대비·실제 접수/접수번호 안내)로 교체. 비로그인 시 로그인 게이트(통합 로그인 하고 계속하기 → `?consent=<매장명>`으로 복귀해 동의 모달 재개). 로그인 사장님이면 실제 `POST /v1/kamf/consents` 접수→접수번호·다음 단계·[사장님 관리 콘솔 `/kamf-owner/`] / [KAMF MY] 버튼 표시(이전엔 저장·전송 없는 toast만 있었음).
+- **P0 동의 페이지 `/consent/`** — 로그인 게이트(통합 로그인 먼저 · 「로그인 없이 계속」 선택 가능), 요금 배너·푸터 요금, 필수 약관 체크박스(`#cbTerms`), `lang` 없으면 한국어(`ko`) 기본(이전엔 navigator/도시언어 → `en`), 완료 화면에 사장님 관리 콘솔·KAMF MY 버튼.
+- **P0 AI 상담 버튼 가림** — `place.css` `body:has(.modal.open) [data-aidodo-cs]{display:none!important}`로 모달 열림 중 고객센터 플로팅 버튼 숨김(390·1440 겹침 0).
+- **P1 중복 이메일** — `account/?site=kamf` 기존 안내(이미 가입된 이메일 → 로그인 탭 + 「비밀번호 재설정」 버튼) 유지·검증. 가입 폼에 약관 동의 체크박스(`#signupTerms`, 필수) 추가, 역할 선택지에 1줄 쉬운 설명(`roleEasyLine`)·역할 선택 오버레이 설명 추가.
+- **P1 로그인 바로가기** — 「사장님 로그인」 버튼(`openLogin`)·`?mode=owner` 게이트(`openOwnerGate`)에서 설명서 모달 없이 바로 `account/?site=kamf&next=?mode=owner&lang=ko`로 이동(위젯 로딩 최대 1.8초 대기로 로그인 사장님 튕김 방지). 사장님 권한 없는 회원만 권한 안내 모달.
+- **P1 한국어 기본값** — `/consent/` `ko` 기본, `account-widget.js` `pickLang`이 `data-site="kamf"` 호스트에선 페이지 언어(`<html lang>`) 우선→다른 사이트 저장 언어가 섞이지 않게, `account-widget.js?v=20261219lang1`.
+- **P1 `KAMF MY` 표기** — 사장님 배너 `#owAccountLink` → `KAMF MY · 내 계정`, `#owChip` 로그인 시 `사장님 모드 · KAMF MY`, 사장님 서랍에 「KAMF MY — 내 계정·요금제·동의 관리」·「사장님 관리 콘솔 (/kamf-owner/)」 추가. `account/?site=kamf` 제목·kicker `KAMF MY · 캄프 사장님 MY`, `document.title` `KAMF MY · 캄프 사장님 MY — AIDODO 통합 회원`.
+- **P1 매장 수 통일** — 첫 화면·FAQ·스키마·푸터·llms의 `7,225,500` → 라이브 `/v1/kamf/stats` 실측 `7,593,184`, 기업 리드 `5,275,075`→`5,275,152`. 지도 탑재 섹터는 「지도 탑재 매장(한국 256개 시·군·구 2,753,778 + 해외 95개 도시 430,499 = 3,184,277)」로 라벨링하고 전체 적재 DB 지표와 구분. 나트랑 `1,056/1,003/1,004` 혼재 → 데이터 JSON 중복 2건 정리해 `1,053`으로 통일(`intl-regions.js` total 430,499·95개 도시, `iksan.js` fallback, consent CITIES, 404.html, llms, README, `build_intl_all.py`가 파일에서 count 계산).
+- **P1 내부 용어 정리** — KAMF·KAMF MY 문안에서 `MCP`→「AI가 읽을 수 있게 연결」, `PANC/판크`→「AI 비서 명함」, `GEO`→「AI 검색 최적화」, `SSO`→「통합 로그인」. 푸터 요금은 「KAMF 요금(이 사이트)」와 「다른 AIDODO 서비스 요금(참고 · KAMF와 별도, GEO 99,000원 포함)」로 분리해 99,000원 GEO 요금 오독 제거.
+- **AI 상담 FAQ** — `HELP_FAQ` owner 답변에 「동의 전에도 공개 기본 정보는 AI 검색에 읽힐 수 있고, 동의 시 예약·사전 문진·AI 응대 활성화 · 첫 3개월 무료 · 이후 월 29,000원부터」 반영(5개국어).
+- **외부 AI 발견** — `.well-known/agent-card.json` 신설(KAMF 에이전트 카드: MCP 도구·REST·요금·2층 구조·DB 실측·가드레일), llms·llms-full 발견 줄에 링크 추가.
+- **캐시** — `sw.js` `kamf-v130-20261219ownerfix1` · `styles.css`·`place.css`·`i18n.js`·`app.js`·`iksan.js`·`owner-crm.js` `?v=20261219ownerfix1`.
+
 ## 2026-12-19 (47차) — 🪜 공개 발견(1층) · 등록·동의 후(2층) — 공개 기본 정보와 동의 기능 분리
 
 요청: `# 피클 전달 합본 — 2026-12-18` 1. KAMF — 공개 정보와 동의 기능 분리.

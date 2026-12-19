@@ -19,9 +19,9 @@
     handoffShort: ['Copy guide', 'Sao chép', 'コピー', '複製說明'],
     handoffAria: ['Copy the guide · tell my Pickle / AI assistant about KAMF', 'Sao chép hướng dẫn · cho Pickle / trợ lý AI biết về KAMF', '案内文を自動コピー・自分のPickle・AI秘書にKAMFを伝える', '自動複製說明 · 告訴我的 Pickle・AI 助理 KAMF'],
     handoffTitleAttr: ['Press to copy the guide text to paste into your Pickle / AI assistant', 'Nhấn để sao chép bản hướng dẫn dán vào Pickle / trợ lý AI của bạn', '押すとPickle・AI秘書に貼る案内文を自動でコピーします', '按下會自動複製要貼給 Pickle・AI 助理的說明'],
-    ownerLoginTitle: ['Owner sign-in · KAMF guide', 'Đăng nhập chủ quán · hướng dẫn KAMF', 'オーナーログイン・KAMF使用説明書', '老闆登入 · KAMF 使用說明'],
+    ownerLoginTitle: ['Owner sign-in · KAMF sign-in', 'Đăng nhập chủ quán · đăng nhập KAMF', 'オーナーログイン・KAMF統合ログイン', '老闆登入 · KAMF 整合登入'],
     footGuide: ['How to use it', 'Hướng dẫn sử dụng', 'ご利用案内', '使用說明'],
-    footOwnerLogin: ['Owner sign-in · owner guide', 'Đăng nhập chủ quán · hướng dẫn', 'オーナーログイン・使用説明書', '老闆登入 · 使用說明'],
+    footOwnerLogin: ['Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入'],
     ariaKMenu: ['KAMF menu', 'Menu KAMF', 'KAMFメニュー', 'KAMF 選單'],
     pickleAria: ['Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理'],
 
@@ -132,12 +132,12 @@ dtH2: [
       '公開基本資訊整理成 AI 容易尋找的樣貌；菜單、預約與諮詢只對老闆登錄並同意的店家開放。'
     ],
 dtLead: [
-      'KAMF’s map carries the small businesses loaded in the AIDODO integrated DB as public basic info: 7,225,500+ stores, plus 5,275,152+ business leads, 1,258,672 Korean SMEs and 180 public institutions. Separately, the full Overture Maps 2026-12-16.0 global source — 99,022,406 places (~100 million) — is connected live from S3, so cities not loaded yet can still be found. These figures are not owner-confirmed counts: they are public basics organised so AI can find them (unregistered). Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”, and from the stores the owner registered and consented to, AI answers with the menu, hours, bookings and enquiries.',
+      'KAMF’s map carries the small businesses loaded in the AIDODO integrated DB as public basic info: 7,593,184 stores, plus 5,275,152+ business leads, 1,258,672 Korean SMEs and 180 public institutions. Separately, the full Overture Maps 2026-12-16.0 global source — 99,022,406 places (~100 million) — is connected live from S3, so cities not loaded yet can still be found. These figures are not owner-confirmed counts: they are public basics organised so AI can find them (unregistered). Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”, and from the stores the owner registered and consented to, AI answers with the menu, hours, bookings and enquiries.',
       'Bản đồ KAMF có các quán đã nạp trong CSDL tích hợp AIDODO dưới dạng thông tin cơ bản công khai: 7.225.500+ hộ kinh doanh, cùng 5.275.152+ doanh nghiệp tiềm năng, 1.258.672 SME Hàn Quốc và 180 cơ quan công. Riêng nguồn toàn cầu Overture Maps 2026-12-16.0 — 99.022.406 địa điểm (~100 triệu) — được nối trực tiếp từ S3, nên thành phố chưa nạp vẫn tìm được ngay. Đây không phải số chủ quán đã xác nhận mà là thông tin cơ bản công khai được sắp xếp để AI tìm (chưa đăng ký). Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, và từ những quán chủ đã đăng ký, đồng ý, AI mới trả lời thực đơn, giờ mở cửa, đặt chỗ, tư vấn.',
-      'KAMFの地図には、AIDODO統合DBに適載済みの小規模事業者が公開基本情報として載っています。7,225,500+店に加え、企業リード5,275,152+件・韓国中小企業1,258,672社・公共機関180機関です。別枠で、Overture Maps 2026-12-16.0の世界原典99,022,406行（約1億件）がS3からリアルタイム直結され、未適載の都市もすぐ探せます。この数はオーナー確認済みの数ではなく、AIが探せるように整理した公開基本情報（未登録）です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、オーナーが登録・同意した店舗からメニュー・営業時間・予約・問い合わせをAIが応対します。',
-      'KAMF 地圖以公開基本資訊形式載入 AIDODO 整合資料庫的小微商家：7,225,500+ 家，另加企業名單 5,275,152+ 筆、韓國中小企業 1,258,672 家、公共機構 180 家。另行，Overture Maps 2026-12-16.0 全球原始資料 99,022,406 筆（約 1 億筆）由 S3 即時直連，未載入的城市也能馬上查。這不是老闆已確認的數量，而是為了讓 AI 容易尋找所整理的公開基本資訊（未登錄）。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，老闆登錄並同意的店家才由 AI 應對菜單、營業時間、預約與諮詢。'
+      'KAMFの地図には、AIDODO統合DBに適載済みの小規模事業者が公開基本情報として載っています。7,593,184店に加え、企業リード5,275,152+件・韓国中小企業1,258,672社・公共機関180機関です。別枠で、Overture Maps 2026-12-16.0の世界原典99,022,406行（約1億件）がS3からリアルタイム直結され、未適載の都市もすぐ探せます。この数はオーナー確認済みの数ではなく、AIが探せるように整理した公開基本情報（未登録）です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、オーナーが登録・同意した店舗からメニュー・営業時間・予約・問い合わせをAIが応対します。',
+      'KAMF 地圖以公開基本資訊形式載入 AIDODO 整合資料庫的小微商家：7,593,184 家，另加企業名單 5,275,152+ 筆、韓國中小企業 1,258,672 家、公共機構 180 家。另行，Overture Maps 2026-12-16.0 全球原始資料 99,022,406 筆（約 1 億筆）由 S3 即時直連，未載入的城市也能馬上查。這不是老闆已確認的數量，而是為了讓 AI 容易尋找所整理的公開基本資訊（未登錄）。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，老闆登錄並同意的店家才由 AI 應對菜單、營業時間、預約與諮詢。'
     ],
-    dt1n: ['7,225,500+ stores', '7.225.500+ quán', '小規模事業者7,225,500+店', '小微商家 7,225,500+ 家'],
+    dt1n: ['7,593,184 stores', '7.225.500+ quán', '小規模事業者7,593,184店', '小微商家 7,593,184 家'],
     dt1t: ['Small-business loaded DB — AIDODO integrated DB base pool', 'CSDL hộ kinh doanh đã nạp — nền CSDL tích hợp AIDODO', '小規模事業者DB適載済み — AIDODO統合DBの基礎プール', '小微商家已載入資料庫 — AIDODO 整合資料庫基礎池'],
 dt1p: [
       'Stores loaded from Overture Maps 2026-12-16.0 and public data (as of 2026-12-18; public basics · unregistered). Together with 5,275,152+ business leads, 1,258,672 Korean SMEs and 180 public institutions.',
@@ -186,19 +186,19 @@ dt1p: [
       '以國民年金、地方行政許可、Overture KR 等公開原始資料載入的韓國中小企業 1,258,672 家與公共機構 180 家。'
     ],
 dtNote: [
-      'Figures are measured loaded-DB counts and the Overture Maps 2026-12-16.0 source as of 2026-12-18. Separately from the loaded DB (7,225,500+ small businesses, etc.), the 99,022,406-row Overture global source is queried live from S3. KAMF organises public basics so AI can find them, and only stores the owner has registered and consented to open features such as menu, bookings and enquiries. Items not consented are not answered by AI, and private personal data (such as personal contact numbers) is not published. Correction or deletion requests go to cs.aidodo.kr.',
+      'Figures are measured loaded-DB counts and the Overture Maps 2026-12-16.0 source as of 2026-12-18. Separately from the loaded DB (7,593,184 small businesses, etc.), the 99,022,406-row Overture global source is queried live from S3. KAMF organises public basics so AI can find them, and only stores the owner has registered and consented to open features such as menu, bookings and enquiries. Items not consented are not answered by AI, and private personal data (such as personal contact numbers) is not published. Correction or deletion requests go to cs.aidodo.kr.',
       'Số liệu là thực đo CSDL đã nạp và nguồn Overture Maps 2026-12-16.0 tính đến 2026-12-18. Riêng với CSDL đã nạp (7.225.500+ hộ kinh doanh...), nguồn toàn cầu Overture 99.022.406 dòng được truy vấn trực tiếp từ S3. KAMF sắp xếp thông tin cơ bản công khai để AI dễ tìm, và chỉ quán chủ đã đăng ký, đồng ý mới mở các tính năng như thực đơn, đặt chỗ, tư vấn. Mục chưa đồng ý thì AI không trả lời, thông tin cá nhân riêng tư (số liên hệ cá nhân...) không công bố. Yêu cầu chỉnh sửa hay xóa gửi về cs.aidodo.kr.',
-      '数値は2026-12-18時点の適載済みDB実測とOverture Maps 2026-12-16.0原典実測です。適載DB（小規模事業者7,225,500+店など）とは別枠で、Overture世界原典99,022,406行はS3からリアルタイム照会します。KAMFは公開基本情報をAIが探しやすい形に整理し、オーナーが登録・同意した店舗だけがメニュー・予約・問い合わせなどの機能を開きます。同意していない項目はAIが答えず、非公開の個人情報（個人の連絡先など）は公開しません。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。',
-      '數值為 2026-12-18 基準的已載入資料庫實測與 Overture Maps 2026-12-16.0 原始資料實測。與已載入資料庫（小微商家 7,225,500+ 家等）分開，Overture 全球原始資料 99,022,406 筆由 S3 即時查詢。KAMF 把公開基本資訊整理成 AI 容易尋找的樣貌，只有老闆登錄並同意的店家才開放菜單、預約、諮詢等功能。未同意的項目 AI 不回答，不公開非公開的個人資料（個人聯絡方式等）。資訊更正、刪除的請求請洽 cs.aidodo.kr。'
+      '数値は2026-12-18時点の適載済みDB実測とOverture Maps 2026-12-16.0原典実測です。適載DB（小規模事業者7,593,184店など）とは別枠で、Overture世界原典99,022,406行はS3からリアルタイム照会します。KAMFは公開基本情報をAIが探しやすい形に整理し、オーナーが登録・同意した店舗だけがメニュー・予約・問い合わせなどの機能を開きます。同意していない項目はAIが答えず、非公開の個人情報（個人の連絡先など）は公開しません。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。',
+      '數值為 2026-12-18 基準的已載入資料庫實測與 Overture Maps 2026-12-16.0 原始資料實測。與已載入資料庫（小微商家 7,593,184 家等）分開，Overture 全球原始資料 99,022,406 筆由 S3 即時查詢。KAMF 把公開基本資訊整理成 AI 容易尋找的樣貌，只有老闆登錄並同意的店家才開放菜單、預約、諮詢等功能。未同意的項目 AI 不回答，不公開非公開的個人資料（個人聯絡方式等）。資訊更正、刪除的請求請洽 cs.aidodo.kr。'
     ],
 
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],
     ctaApply: ['Request a pilot', 'Đăng ký dùng thử', 'パイロットを申し込む', '申請導入'],
-    ctaPanc: ['Owner-direct · B2B (PANC)', 'Liên hệ chủ quán · B2B (PANC)', 'オーナー直通 · B2B提携（PANC）', '老闆直通 · B2B 合作（PANC）'],
-    pancPill: ['Owner direct · B2B (PANC)', 'Chủ quán · B2B (PANC)', 'オーナー直通 · B2B（PANC）', '老闆直通 · B2B（PANC）'],
+    ctaPanc: ['Owner-direct · B2B (AI assistant card)', 'Liên hệ chủ quán · B2B (danh thiếp trợ lý AI)', 'オーナー直通 · B2B提携（AI秘書名刺）', '老闆直通 · B2B 合作（AI 助理名片）'],
+    pancPill: ['Owner direct · B2B (AI assistant card)', 'Chủ quán · B2B (danh thiếp trợ lý AI)', 'オーナー直通 · B2B（AI秘書名刺）', '老闆直通 · B2B（AI 助理名片）'],
     microLang: ['5 languages · KO · EN · VI · JA · ZH', '5 ngôn ngữ · KO · EN · VI · JA · ZH', '5言語対応 · KO · EN · VI · JA · ZH', '5 種語言 · KO · EN · VI · JA · ZH'],
     microVerified: ['Verified by KAMF · real visits', 'Verified by KAMF · lượt đến thật', 'Verified by KAMF · 実来店', 'Verified by KAMF · 真實到店'],
-    microProto: ['Screen prototype (no real payment)', 'Bản mẫu giao diện (không thanh toán thật)', '画面プロトタイプ（実際の決済なし）', '畫面原型（不會實際付款）'],
+    microProto: ['In pilot · first 3 months free · then from KRW 29,000/month', 'Đang chạy thử · 3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng', 'パイロット運用中・最初の3か月無料・以降月29,000ウォンから', '試辦營運中 · 前 3 個月免費 · 之後月 29,000 韓元起'],
     microOwner: ['KRSYS Inc.', 'KRSYS Inc.', 'KRSYS株式会社', 'KRSYS Inc.'],
 
     aiTitle: ['What outside AIs ask', 'AI bên ngoài hỏi gì', '外部AIが尋ねること', '外部 AI 會問什麼'],
@@ -261,13 +261,8 @@ s2p: [
       '外ではお客様の問い合わせに答え、予約を受けます。中では販促物の下書きと、消費税・所得税・地方税・上下水道料金・移転精算の整理（KRファイナンス × KRSYS 地方税連携、消費税は提携税理士が最終確認）、予約・日程の整理まで引き受けます。',
       '對外回答客人詢問、接受訂位；對內草擬宣傳物，並透過 KR Finance × KRSYS 地方稅串接，把營業稅、綜合所得稅、地方稅、上下水道費與遷店結算整理在一處（營業稅由合作會計師最終查核），同時彙整訂位與行程。'
     ],
-    s4t: ['The owner-direct line (PANC) joins in', 'Kênh trực tiếp chủ quán (PANC) được nối vào', 'オーナー直通窓口（PANC）もつながります', '老闆直通窗口（PANC）一併連結'],
-    s4p: [
-      'KAMF handles guest bookings and enquiries to the end. When something needs advance negotiation — a travel agency, an agency deal, a B2B partnership — the AI connects straight to the owner’s PANC card, where the business identity is verified. The conversation continues with the owner, not a chatbot.',
-      'KAMF xử lý đặt chỗ và yêu cầu của khách đến cùng. Khi cần đàm phán trước — đại lý du lịch, hợp đồng đại lý, hợp tác B2B — AI nối thẳng tới danh thiếp PANC của chủ quán, nơi danh tính doanh nghiệp đã được xác thực. Cuộc trao đổi tiếp tục với chủ quán, không phải chatbot.',
-      'お客様の予約・問い合わせはKAMFが最後まで処理します。旅行代理店・エージェンシー・B2B提携のように事前交渉が必要な案件は、実在事業者の身元が保証されたオーナーのPANC名刺へAIが直結します。チャットボットではなくオーナー本人との会話が続きます。',
-      '客人預約與詢問由 KAMF 處理到底；需要事前協商的事項（旅行社、代理商合作、B2B 合作），AI 會直接接到經實存商家身分保證的老闆 PANC 名片。對話延續到老闆本人，而不是聊天機器人。'
-    ],
+    s4t: ['An AI assistant card joins in as your direct owner line', 'Danh thiếp trợ lý AI được nối vào làm kênh trực tiếp chủ quán', 'AI秘書名刺がオーナー直通窓口として一緒につながります', 'AI 助理名片一併連結為老闆直通窗口'],
+    s4p: ['KAMF handles guest bookings and enquiries to the end. When something needs advance negotiation — a travel agency, an agency deal, a B2B partnership — the AI connects straight to the owner’s AI assistant card, where the business identity is verified. The conversation continues with the owner, not a chatbot.', 'KAMF xử lý đặt chỗ và yêu cầu của khách đến cùng. Khi cần đàm phán trước — đại lý du lịch, hợp đồng đại lý, hợp tác B2B — AI nối thẳng tới danh thiếp trợ lý AI của chủ quán, nơi danh tính doanh nghiệp đã được xác thực. Cuộc trao đổi tiếp tục với chủ quán, không phải chatbot.', 'KAMFはお客様の予約・問い合わせを最後まで処理します。旅行代理店・エージェンシー・B2B提携など事前交渉が必要な件は、AIが実在事業者の身元が保証されたオーナーのAI秘書名刺へ直接つなぎます。チャットボットではなくオーナーとの会話が続きます。', 'KAMF 會把客人預約與詢問處理到底。需要事前協商的案子（旅行社、代理商、B2B 合作），AI 會直接連到經實存商家身分保證的老闆 AI 助理名片。接續的是老闆本人，不是聊天機器人。'],
     taxStrip: [
       '<b>KR Finance × KRSYS local-tax integration</b> — income tax, VAT (finally checked by our partner tax accountant), local tax, water and sewer charges and the move-out settlement, all settled in one place.',
       '<b>Tích hợp KR Finance × KRSYS thuế địa phương</b> — thuế thu nhập, VAT (kế toán đối tác kiểm tra lần cuối), thuế địa phương, tiền nước và quyết toán khi chuyển đi, tất cả ở một nơi.',
@@ -416,7 +411,7 @@ s2p: [
     sideRequests: ['Guest requests', 'Yêu cầu khách', 'お客様の依頼', '顧客需求'],
     sideCalendar: ['Bookings', 'Đặt bàn', '予約・日程', '訂位 · 行程'],
     sideVisit: ['Verification', 'Bản ghi xác minh', '検証記録', '驗證紀錄'],
-    sideInfo: ['Store profile · PANC', 'Hồ sơ quán · PANC', '店舗情報 · PANC', '店家資料 · PANC'],
+    sideInfo: ['Store profile · AI assistant card', 'Hồ sơ quán · Danh thiếp trợ lý AI', '店舗情報 · AI秘書名刺', '店家資料 · AI 助理名片'],
     sideResults: ['Result library', 'Kho kết quả', '結果ボックス', '結果收藏'],
     groupExt: ['🌐 External AI manager', '🌐 AI quản lý bên ngoài', '🌐 外部AIマネージャー', '🌐 外部 AI 管理者'],
     groupExtSub: ['Guests · outside AIs · PANC', 'Khách · AI bên ngoài · PANC', 'お客様 · 外部AI · PANC', '客人 · 外部 AI · PANC'],
@@ -661,10 +656,10 @@ dirLead: [
     contactHours: ['Weekdays 09:00–18:00 (KST)', 'Ngày làm việc 09:00–18:00 (KST)', '平日 09:00–18:00 (KST)', '平日 09:00–18:00（KST）'],
     linkAccount: ['My account', 'Tài khoản', 'マイアカウント', '我的帳戶'],
     linkLino: ['AIDODO · Lino', 'AIDODO · Lino', 'AIDODO · 作家リノ', 'AIDODO · 作家 Lino'],
-    pancCardLink: ['Open the owner-direct line (PANC) ↗', 'Mở kênh trực tiếp chủ quán (PANC) ↗', 'オーナー直通窓口を開く（PANC）↗', '開啟老闆直通窗口（PANC）↗'],
-    pancCardHint: ['sample of the PANC link', 'mẫu liên kết PANC', 'PANC連携の例です', 'PANC 連結範例'],
+    pancCardLink: ['Open the owner-direct line with your AI assistant card ↗', 'Mở kênh trực tiếp chủ quán bằng danh thiếp trợ lý AI ↗', 'AI秘書名刺でオーナー直通窓口を開く ↗', '以 AI 助理名片開啟老闆直通窗口 ↗'],
+    pancCardHint: ['sample of an AI assistant card link', 'mẫu liên kết danh thiếp trợ lý AI', 'AI秘書名刺連携の例です', 'AI 助理名片連結範例'],
     microMarkets: ['Seoul · Nha Trang · Tokyo · Taipei', 'Seoul · Nha Trang · Tokyo · Đài Bắc', 'ソウル · ニャチャン · 東京 · 台北', '首爾 · 芽莊 · 東京 · 台北'],
-    roleEyebrow: ['Roles · KAMF / GEO / PANC', 'Vai trò · KAMF / GEO / PANC', '役割 · KAMF / GEO / PANC', '角色分工 · KAMF / GEO / PANC'],
+    roleEyebrow: ['Roles · KAMF · AI search optimisation · AI assistant card', 'Vai trò · KAMF · tối ưu tìm kiếm AI · danh thiếp trợ lý AI', '役割 · KAMF・AI検索最適化・AI秘書名刺', '角色分工 · KAMF · AI 搜尋最佳化 · AI 助理名片'],
     roleKamfWho: ['Guest ↔ store', 'Khách ↔ quán', 'お客様 ↔ 店舗', '客人 ↔ 店家'],
 roleKamfDesc: [
       'Public basics organised for AI, owner registration and consent, and <b>AI customer response</b> — menu, bookings and courses, <b>Verified by KAMF</b> proof of visit, and the owner’s in-house AI assistant',
@@ -673,19 +668,9 @@ roleKamfDesc: [
       '把公開基本資訊整理給 AI，老闆登錄與同意，以及 <b>AI 顧客應對</b> — 菜單、預約、課程說明，<b>Verified by KAMF</b> 到店驗證，與內部 AI 助理'
     ],
     roleGeoWho: ['Store ↔ AI search', 'Quán ↔ tìm kiếm AI', '店舗 ↔ AI検索', '店家 ↔ AI 搜尋'],
-    roleGeoDesc: [
-      'Technical measurement and improvement of how AI search reads the store — llms.txt, JSON-LD and citation checks (geo.aidodo.kr)',
-      'Đo và cải thiện kỹ thuật cách AI đọc quán — llms.txt, JSON-LD và kiểm tra trích dẫn (geo.aidodo.kr)',
-      'AI検索が店舗をどう読むかの<b>技術的な測定・改善</b> — llms.txt・JSON-LD・引用点検（geo.aidodo.kr）',
-      'AI 搜尋如何讀取店家的<b>技術測量與改善</b> — llms.txt、JSON-LD、引用檢查（geo.aidodo.kr）'
-    ],
+    roleGeoDesc: ['Technical measurement and improvement of how AI search reads the store — llms.txt, JSON-LD and citation checks (geo.aidodo.kr)', 'Đo và cải thiện kỹ thuật cách AI đọc quán — llms.txt, JSON-LD và kiểm tra trích dẫn (geo.aidodo.kr)', 'AI検索が店舗をどう読むかの<b>技術的な測定・改善</b> — llms.txt・JSON-LD・引用点検（geo.aidodo.kr）', 'AI 搜尋如何讀取店家的<b>技術測量與改善</b> — llms.txt、JSON-LD、引用檢查（geo.aidodo.kr）'],
     rolePancWho: ['Owner and people ↔ agencies, companies', 'Chủ quán và cá nhân ↔ đại lý, doanh nghiệp', 'オーナー・個人 ↔ 代理店・企業', '老闆與個人 ↔ 代理商、企業'],
-    rolePancDesc: [
-      'Verified business identity, and a <b>direct line for advance negotiation</b> with travel agencies, agencies and B2B partners',
-      'Xác thực danh tính doanh nghiệp, và <b>kênh trực tiếp để đàm phán trước</b> với đại lý du lịch, đại lý và đối tác B2B',
-      '実在事業者の身元保証と、旅行代理店・エージェンシー・B2B提携の<b>事前交渉の直通窓口</b>',
-      '實存商家的身分保證，以及與旅行社、代理商、B2B 合作<b>事前協商的直通窗口</b>'
-    ],
+    rolePancDesc: ['Verified business identity, and a <b>direct line for advance negotiation</b> with travel agencies, agencies and B2B partners', 'Xác thực danh tính doanh nghiệp, và <b>kênh trực tiếp để đàm phán trước</b> với đại lý du lịch, đại lý và đối tác B2B', '実在事業者の身元保証と、旅行代理店・エージェンシー・B2B提携の<b>事前交渉の直通窓口</b>', '實存商家的身分保證，以及與旅行社、代理商、B2B 合作<b>事前協商的直通窗口</b>'],
     /* 2026-12-17 파일럿 · 요금 (증거 사다리) */
 hnK: [
       'Now · recruiting owner-registered stores',
@@ -718,7 +703,7 @@ hnD: [
     pr3n: ['Separate quote', 'Báo giá riêng', '別見積', '另行報價'],
     pr3t: ['Multiple stores · add-ons', 'Nhiều quán · tính năng thêm', '複数店舗 · 追加機能', '多家店 · 附加功能'],
     pr3p: ['Quoted by scope — number of stores, extra languages, CRM or POS integration. We put the amount in writing first.', 'Báo giá theo phạm vi — số quán, ngôn ngữ thêm, tích hợp CRM hoặc POS. Chúng tôi ghi rõ số tiền trước.', '店舗数・追加言語・CRM・POS連携など範囲に応じて見積し、金額を先に文書で示します。', '依範圍報價 — 店數、額外語言、CRM 或 POS 串接。金額會先以書面提供。'],
-    prNote: ['The plan is confirmed after the pilot, based on results and store count. KAMF handles store consent and AI customer response; technical measurement and improvement in AI search is handled by GEO at geo.aidodo.kr.', 'Gói được xác nhận sau thử nghiệm, dựa trên kết quả và số quán. KAMF phụ trách đồng ý của quán và AI trả lời khách; đo và cải thiện kỹ thuật trong tìm kiếm AI do GEO tại geo.aidodo.kr phụ trách.', '料金プランはパイロットの結果と店舗数を見て確定します。KAMFは店舗の同意とAI顧客対応を、AI検索での技術測定・改善はgeo.aidodo.krのGEOが担当します。', '費率方案於試辦後依結果與店數確認。KAMF 負責店家同意與 AI 顧客應對；AI 搜尋的技術測量與改善由 geo.aidodo.kr 的 GEO 負責。'],
+    prNote: ['The plan is confirmed after the pilot, based on results and store count. KAMF handles store consent and AI customer response; technical measurement and improvement in AI search is handled by the separate AI search optimisation service (geo.aidodo.kr).', 'Gói được xác nhận sau thử nghiệm, dựa trên kết quả và số quán. KAMF phụ trách đồng ý của quán và AI trả lời khách; đo và cải thiện kỹ thuật trong tìm kiếm AI do dịch vụ tối ưu tìm kiếm AI riêng (geo.aidodo.kr) phụ trách.', '料金プランはパイロットの結果と店舗数を見て確定します。KAMFは店舗の同意とAI顧客対応を、AI検索での技術測定・改善は別サービスのAI検索最適化（geo.aidodo.kr）が担当します。', '費率方案於試辦後依結果與店數確認。KAMF 負責店家同意與 AI 顧客應對；AI 搜尋的技術測量與改善由另行提供的 AI 搜尋最佳化服務（geo.aidodo.kr）負責。'],
     /* footer */
 footTag: [
       'Store basics are already public. KAMF organises them so AI can find them easily, and once the owner registers and consents, AI answers up to the menu, bookings and enquiries. It also builds the AI manager that works inside the store.',
@@ -730,7 +715,7 @@ footTag: [
     ecoLead: ['Ten sites run by the same team and the same engine.', 'Mười trang do cùng một đội và cùng một engine vận hành.', '同じチームとエンジンが運営する10のサイトです。', '由同一團隊與同一引擎營運的十個網站。'],
     ecoAxcN: ['AXC · Hands-on AX consulting', 'AXC · Tư vấn AX thực chiến', 'AXC · 実践AXコンサルティング', 'AXC · 實戰 AX 顧問'],
     ecoAxcR: ['From AX diagnosis to execution — the entry point for a company', 'Từ chẩn đoán AX đến thực thi — cửa vào AX của doanh nghiệp', 'AX経営診断から実行まで — 企業AXの入口', '從 AX 診斷到落地執行 —— 企業 AX 的入口'],
-    ecoGeoN: ['AIDODO GEO · AI search audit', 'AIDODO GEO · Đo lường tìm kiếm AI', 'AIDODO GEO · AI検索実測診断', 'AIDODO GEO · AI 搜尋實測'],
+    ecoGeoN: ['AIDODO AI search optimisation · audit', 'AIDODO tối ưu tìm kiếm AI · đo lường', 'AIDODO AI検索最適化・実測', 'AIDODO AI 搜尋最佳化 · 實測'],
     ecoGeoR: ['Does ChatGPT or Gemini read your shop or company? Score and fixes', 'ChatGPT · Gemini có đọc được quán/công ty bạn? Điểm số và cách sửa', 'ChatGPT・Geminiが読めているか実測し、点数と改善策を出す', 'ChatGPT、Gemini 讀得到你的店或公司嗎？實測分數與改善處方'],
     eco1n: ['AIDODO · Lino', 'AIDODO · Lino', 'AIDODO · 作家リノ', 'AIDODO · 作家 Lino'],
     eco1r: ['Unmanned AX diagnosis — one workstream, a 4-page report', 'Chẩn đoán AX tự vận hành — một việc, báo cáo 4 trang', '無人AX経営診断 — 一つの業務を4ページの診断書に', '無人 AX 經營診斷 —— 一項工作變成四頁診斷書'],
@@ -743,17 +728,24 @@ footTag: [
     eco5n: ['AIDODO Pay', 'AIDODO Pay', 'AIDODO Pay', 'AIDODO Pay'],
     eco5r: ['Cross-border payment and settlement routing (non-custodial)', 'Định tuyến thanh toán · quyết toán (không giữ tiền)', '海外決済・精算ルーティング（非預託）', '跨境付款 · 結算路由（非託管）'],
     eco6n: ['AIDODO PRO · Expert twin market', 'AIDODO PRO · Chợ bản sao chuyên gia', 'AIDODO PRO · 専門家の分身マーケット', 'AIDODO PRO · 專家分身市集'],
-    eco6r: ['Verified experts’ PANC twins take the first consultation and pre-arrangement, 24/7 — 5 languages, PWA', 'Bản sao PANC của chuyên gia đã xác minh tư vấn và sắp xếp trước 24/7 — 5 ngôn ngữ, PWA', '検証済み専門家のPANC分身が24時間先に相談・事前調整 — 5言語・PWA', '經認證專家的 PANC 分身 24 小時先行諮詢與事前協調 — 5 種語言、PWA'],
+    eco6r: ['Verified experts’ AI assistant cards take the first consultation and pre-arrangement, 24/7 — 5 languages, PWA', 'Danh thiếp trợ lý AI của chuyên gia đã xác minh tư vấn và sắp xếp trước 24/7 — 5 ngôn ngữ, PWA', '検証済み専門家のAI秘書名刺が24時間先に相談・事前調整 — 5言語・PWA', '經認證專家的 AI 助理名片 24 小時先行諮詢與事前協調 — 5 種語言、PWA'],
     eco7n: ['AIDODO Showcase · Life and judgement record', 'AIDODO Showcase · Nhật ký đời sống & phán đoán', 'AIDODO Showcase · 人生と判断の記録', 'AIDODO Showcase · 人生與判斷紀錄'],
     eco7r: ['One line is enough — it is sorted into a record, and judgement cases feed market research and hiring matches', 'Một dòng là đủ — được sắp xếp thành hồ sơ, phán đoán thành dữ liệu thị trường và tuyển dụng', 'メモ一行で整理・記録 — 判断の事例が市場調査・採用マッチングへ', '一行備忘即可整理成紀錄 — 判斷案例連結市場調查與人才媒合'],
     eco8n: ['KAMF · Store AI manager', 'KAMF · Quản lý AI cho quán', 'KAMF · 店舗AIマネージャー', 'KAMF · 店家 AI 管理者'],
     eco8r: ['Guest ↔ store — bookings, guidance, proof of visit · the owner’s SNS and tax assistant', 'Khách ↔ quán — đặt chỗ, hướng dẫn, xác minh ghé thăm · trợ lý SNS và thuế cho chủ quán', 'お客様 ↔ 店舗 — 予約・案内・実来店検証 · オーナーのSNS・税務アシスタント', '顧客 ↔ 店家 —— 預約、指引、實地到訪驗證 · 老闆的 SNS 與稅務助理'],
     ecoBadge: ['Current site', 'Trang hiện tại', '現在のサイト', '目前網站'],
-    legalProto: ['This page is a screen prototype; the demo and directory contents are examples.', 'Trang này là bản mẫu; nội dung trải nghiệm và danh bạ chỉ là ví dụ.', 'このページは画面プロトタイプで、デモとディレクトリの内容は例です。', '本頁為畫面原型，體驗區與目錄內容皆為範例。'],
+    legalProto: ['In pilot operation — sample screens are marked “example” and kept apart from real data.', 'Đang chạy thử — màn hình ví dụ được ghi rõ “ví dụ” và tách khỏi dữ liệu thật.', 'パイロット運用中 — 例の画面は「例」と明記し、実データと区別します。', '試辦營運中 — 範例畫面會標示「範例」，與真實資料區分。'],
 
     /* consent modal */
+    consentPriceT: ['First 3 months free · then from KRW 29,000/month', '3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng', '最初の3か月無料・以降月29,000ウォンから', '前 3 個月免費 · 之後月 29,000 韓元起'],
+    consentPriceD: ['One store · VAT excluded · no payment during the first 3-month pilot', '1 quán · chưa VAT · không thanh toán trong 3 tháng thử đầu tiên', '1店舗・VAT別・最初の3か月パイロット期間は決済なし', '1 家店 · VAT 另計 · 前 3 個月試辦期間不會扣款'],
+    consentAllT: ['Agree to all', 'Đồng ý tất cả', 'すべて同意', '全部同意'],
+    consentAllD: ['Checks all five items below after you review them. You can still pick items one by one.', 'Chọn cả 5 mục bên dưới sau khi bạn xem. Bạn vẫn có thể chọn từng mục.', '下の5項目をすべて確認してオンにします。項目ごとに選ぶこともできます。', '確認後勾選下方 5 個項目。也可以逐項選擇。'],
+    consentTermsT: ['I agree to the Terms of Service and the Privacy Policy (required)', 'Tôi đồng ý Điều khoản dịch vụ và Chính sách riêng tư (bắt buộc)', '利用規約およびプライバシーポリシーに同意します（必須）', '我同意服務條款與隱私權政策（必填）'],
+    consentTermsLink1: ['Terms of Service', 'Điều khoản dịch vụ', '利用規約', '服務條款'],
+    consentTermsLink2: ['Privacy Policy', 'Chính sách riêng tư', 'プライバシーポリシー', '隱私權政策'],
     modalTitle: ['Consent to turn on my store AI', 'Đồng ý bật AI cho quán tôi', '自店のAI有効化に同意', '同意啟用我的店家 AI'],
-    modalLead: ['Switch on only the fields you want published. Fields left off are not answered by outside AIs.', 'Chỉ bật những mục bạn muốn công khai. Mục tắt sẽ không được AI bên ngoài trả lời.', '公開する項目だけをオンにしてください。オフの項目は外部AIが答えません。', '只開啟要公開的項目。關閉的項目外部 AI 不會回答。'],
+    modalLead: ['Switch on only the items you want to make public. Items you leave off are not answered by outside AI.', 'Chỉ bật những mục bạn muốn công khai. Mục để tắt thì AI bên ngoài sẽ không trả lời.', '公開してよい項目だけをオンにしてください。オフの項目は外部AIが回答しません。', '只開啟您想公開的項目。未開啟的項目，外部 AI 不會回答。'],
     cb1: ['Basic details', 'Thông tin cơ bản', '基本情報', '基本資料'],
     cb1d: ['Name · address · phone · opening hours', 'Tên · địa chỉ · điện thoại · giờ mở cửa', '店名 · 住所 · 電話 · 営業時間', '店名 · 地址 · 電話 · 營業時間'],
     cb2: ['Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格'],
@@ -762,16 +754,11 @@ footTag: [
     cb3d: ['Spaces · public transport · child seats · wheelchair access', 'Số chỗ · giao thông công cộng · ghế trẻ em · xe lăn', '駐車台数 · 公共交通 · キッズチェア・車いす', '停車位數 · 大眾運輸 · 兒童椅 · 輪椅'],
     cb4: ['Reservation rules and enquiries', 'Quy định đặt bàn và tiếp nhận yêu cầu', '予約ルールと問い合わせ受付', '訂位規則與洽詢受理'],
     cb4d: ['Minimum party · break time · enquiries forwarded to the store', 'Số người tối thiểu · giờ nghỉ · yêu cầu chuyển tới quán', '予約可能人数 · 休憩時間 · 問い合わせを店舗へ転送', '可訂人數 · 休息時間 · 將洽詢轉給店家'],
-    cb5: ['Link the owner-direct agency/B2B line (PANC)', 'Liên kết kênh trực tiếp chủ quán · đại lý/B2B (PANC)', 'オーナー直通 · 代理店/B2B提携窓口（PANC）を連携', '連結老闆直通 · 代理商/B2B 窗口（PANC）'],
-    cb5d: ['Travel agency, agency and B2B partnership enquiries connect straight to the owner’s PANC card, where the business identity is verified. Guest bookings stay with KAMF.', 'Yêu cầu từ đại lý du lịch, đại lý và đối tác B2B nối thẳng tới danh thiếp PANC của chủ quán nơi danh tính doanh nghiệp đã xác thực. Đặt chỗ của khách do KAMF xử lý.', '旅行代理店・エージェンシー・B2B提携の問い合わせを、実在事業者の身元が保証されたオーナーのPANC名刺へ直接つなぎます。お客様の予約はKAMFが処理します。', '旅行社、代理商與 B2B 合作洽詢會直接接到經實存商家身分保證的老闆 PANC 名片。客人預約由 KAMF 處理。'],
+    cb5: ['Owner-direct · agency/B2B line (AI assistant card)', 'Kênh trực tiếp chủ quán · đại lý/B2B (danh thiếp trợ lý AI)', 'オーナー直通・代理店/B2B提携窓口（AI秘書名刺）を連携', '連結老闆直通 · 代理商/B2B 窗口（AI 助理名片）'],
+    cb5d: ['Travel agency, agency and B2B partnership enquiries connect straight to the owner’s AI assistant card, where the business identity is verified. Guest bookings stay with KAMF.', 'Yêu cầu từ đại lý du lịch, đại lý và đối tác B2B nối thẳng tới danh thiếp trợ lý AI của chủ quán nơi danh tính doanh nghiệp đã xác thực. Đặt chỗ của khách do KAMF xử lý.', '旅行代理店・エージェンシー・B2B提携の問い合わせを、実在事業者の身元が保証されたオーナーのAI秘書名刺へ直接つなぎます。お客様の予約はKAMFが処理します。', '旅行社、代理商與 B2B 合作洽詢會直接接到經實存商家身分保證的老闆 AI 助理名片。客人預約由 KAMF 處理。'],
     cbOwner: ['I am the owner of this store or a person authorised by the owner.', 'Tôi là chủ quán này hoặc người được chủ quán uỷ quyền.', '私はこの事業者のオーナー、またはオーナーから委任された担当者です。', '我是這家店的老闆，或經老闆授權的負責人。'],
     cbOwnerD: ['If not, ask for owner verification through the request form.', 'Nếu không, hãy yêu cầu xác minh chủ quán qua biểu mẫu.', 'そうでない場合は、申し込みフォームからオーナー確認を依頼してください。', '若否，請透過申請表請求老闆確認。'],
-    modalNote: [
-      'This is a prototype. Consent pressed here is not stored or sent; real consent is taken only after the owner is verified.',
-      'Đây là bản mẫu. Đồng ý ở đây không được lưu hay gửi; sự đồng ý thật chỉ được lấy sau khi xác minh chủ quán.',
-      'プロトタイプです。ここで押した同意は保存・送信されず、実際の同意はオーナー本人の確認後にのみ取得します。',
-      '這是原型。在此按下的同意不會儲存或傳送，真正的同意只在老闆本人確認後取得。'
-    ],
+    modalNote: ['<b>Pilot operation.</b> Pressing consent records it in the KAMF consent ledger and issues a reference code. The AI response opens after our staff confirm the store details. <b>First 3 months free, then from KRW 29,000/month</b> (one store, VAT excluded; no payment during the pilot). Each consent item can be switched on or off and withdrawn at any time.', '<b>Đang chạy thử.</b> Khi bấm đồng ý, nội dung được ghi vào sổ tiếp nhận KAMF và cấp mã tiếp nhận. AI trả lời sẽ mở sau khi nhân viên xác nhận thông tin quán. <b>3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng</b> (1 quán, chưa VAT; không thanh toán trong thời gian thử). Từng mục đồng ý có thể bật tắt, rút lại bất cứ lúc nào.', '<b>パイロット運用中です。</b>同意を押すとKAMF受付台帳に記録され、受付番号が発行されます。担当が店舗情報を確認した後にAI応答が開きます。<b>最初の3か月無料・以降月29,000ウォンから</b>（1店舗・VAT別、パイロット期間は決済なし）。同意項目はいつでもオン・オフ・撤回できます。', '<b>試辦營運中。</b>按下同意會實際記入 KAMF 受理名冊並發給受理編號。同仁確認店家資訊後開放 AI 應對。<b>前 3 個月免費 · 之後月 29,000 韓元起</b>（1 家店 · VAT 另計，試辦期間不會扣款）。同意項目可隨時開關或撤回。'],
     modalCancel: ['Cancel', 'Huỷ', 'キャンセル', '取消'],
     modalConfirm: ['Agree and turn on the AI manager', 'Đồng ý và bật AI quản lý', '同意してAIマネージャーをオンにする', '同意並開啟 AI 管理者'],
 
@@ -816,17 +803,12 @@ footTag: [
     oaH2: ['My market next to another town, on the same basis', 'Khu của tôi và khu khác, cùng một tiêu chí', '自店の商圏を他の町と同じ基準で並べます', '把我的商圈與別的商圈用同一基準並排比較'],
     oaLead: ['Pick a base market (your neighbourhood) and one or two markets to compare, then see store counts, category mix and competition density within 500 m and 1 km on the same basis. Any of the 256 Korean districts (3,941 neighbourhoods) or 95 cities abroad can be chosen, and every number is counted again on the spot from the loaded shop register. No foot-traffic or sales estimates are made.', 'Chọn khu gốc (khu của bạn) và một hoặc hai khu để so sánh, rồi xem số quán, cơ cấu ngành và mật độ cạnh tranh trong 500 m và 1 km trên cùng một tiêu chí. Có thể chọn bất kỳ quận/huyện nào trong 256 quận/huyện Hàn Quốc (3.941 phường) hoặc 95 thành phố nước ngoài; mọi con số được đếm lại ngay từ dữ liệu cửa hàng đã nạp. Không tạo số liệu ước tính lưu lượng khách hay doanh thu.', '基準商圏（自店周辺）と比較商圏を1〜2つ選び、店舗数・業種構成・半径500m/1kmの競合密度を同じ基準で比較します。韓国256市区郡（3,941行政区）と海外95都市のどこでも選べ、数値は搭載した商街情報からその場で数え直した実測値です。人流・売上の推計値は作りません。', '選擇基準商圈（我的商圈）與一到兩個比較商圈，以同一基準比較店家數、業別結構與半徑 500 公尺、1 公里的競爭密度。韓國 256 個市郡區（3,941 個行政區）與海外 95 城市皆可選，數值為從已載入商街資料當場重算的實測值，不製作人流或營收推估。'],
     oaHome: ['Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁'],
-    owChip: ['Demo owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式'],
+    owChip: ['Owner mode · KAMF MY', 'Chế độ chủ quán · KAMF MY', 'オーナーモード · KAMF MY', '老闆模式 · KAMF MY'],
     owExit: ['Guest view', 'Màn hình khách', 'お客様画面', '顧客畫面'],
     drawerGuest: ['Public view · store directory', 'Màn hình công khai · danh bạ', '公開画面・店舗ディレクトリ', '公開畫面 · 店家目錄'],
     drawerAiRead: ['What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊']
   ,
-  headOfDesk: [
-    "<b>Desk head</b> · Eunyoung Bae, Head of KAMF Store &amp; Small-Business Division (22 yrs) · <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC card ↗</a>",
-    "<b>Phụ trách</b> · Trưởng bộ phận Eunyoung Bae (KAMF · cửa hàng &amp; hộ kinh doanh, 22 năm) · <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">Danh thiếp PANC ↗</a>",
-    "<b>担当</b> · Bae Eunyoung本部長（KAMF 店舗・小商工人本部、22年目）· <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC名刺 ↗</a>",
-    "<b>負責</b> · Bae Eunyoung 本部長（KAMF 門市・小微企業本部，22 年）· <a href=\"https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7\" target=\"_blank\" rel=\"noopener\">PANC 名片 ↗</a>"
-  ],
+  headOfDesk: ['<b>Desk head</b> · Eunyoung Bae, Head of KAMF Store &amp; Small-Business Division (22 yrs) · <a href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">AI assistant card ↗</a>', '<b>Phụ trách</b> · Trưởng bộ phận Eunyoung Bae (KAMF · cửa hàng &amp; hộ kinh doanh, 22 năm) · <a href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">Danh thiếp trợ lý AI ↗</a>', '<b>担当</b> · Bae Eunyoung本部長（KAMF 店舗・小商工人本部、22年目）· <a href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">AI秘書名刺 ↗</a>', '<b>擔當</b> · 裵恩英本部長（KAMF 店家 · 小商家本部，22 年）· <a href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">AI 助理名片 ↗</a>'],
   bizName: ["KRSYS Inc. · CEO Youngdo Lee", "KRSYS Inc. · Tổng giám đốc Youngdo Lee", "KRSYS Inc.（韓国法人）· 代表取締役 イ・ヨンド", "KRSYS Inc. · 代表理事 이영도(Youngdo Lee)"],
   bizReg: ["Business registration no. 214-87-82859 · E-commerce registration 제2014-경기광명-0064호", "Mã số doanh nghiệp 214-87-82859 · Đăng ký bán hàng qua mạng 제2014-경기광명-0064호", "事業者登録番号 214-87-82859 · 通信販売業申告 第2014-京畿光明-0064号", "营业执照号 214-87-82859 · 通信销售业申报 第2014-京畿光明-0064号"],
   bizAddr: ["B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Korea (Soha-dong, Gwangmyeong Technopark)", "B-1008, 60 Haan-ro, Gwangmyeong-si, Gyeonggi-do, Hàn Quốc (Soha-dong, Gwangmyeong Technopark)", "京畿道光明市ハアン路60, B棟1008号（ソハ洞, 光明テクノパーク）", "京畿道光明市河安路60, B栋1008号（昭下洞, 光明科技园区）"],
@@ -844,7 +826,7 @@ footTag: [
     l1p: ['Only public basics — name, category, address, main phone and opening hours — are organised so AI can find them easily. They are marked “unregistered (owner-unconfirmed) info” with source and as-of date. Booking, enquiry and coordination buttons stay closed, and private personal data is left out. Correction or deletion requests go to cs.aidodo.kr.', 'Chỉ thông tin cơ bản công khai — tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa — được sắp xếp để AI dễ tìm. Ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)” kèm nguồn và ngày chuẩn. Nút đặt chỗ, tư vấn, điều phối không mở, và không gồm thông tin cá nhân riêng tư. Yêu cầu chỉnh sửa, xóa gửi về cs.aidodo.kr.', '店名・業種・住所・代表電話・営業時間など公開基本情報だけをAIが探しやすい形に整理します。「未登録（オーナー未確認）情報」と表示し、出典・基準日を添えます。予約・問い合わせ・調整ボタンは開かず、非公開の個人情報は除外します。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。', '只把店名、業別、地址、代表電話、營業時間等公開基本資訊整理成 AI 容易尋找的樣貌。標示「未登錄（老闆未確認）資訊」並附來源與基準日。預約、諮詢、協調按鈕不開放，也不含非公開個人資料。資訊更正、刪除請求請洽 cs.aidodo.kr。'],
     l2n: ['Layer 2 · after registration and consent', 'Tầng 2 · sau đăng ký và đồng ý', '2層 · 登録・同意後', '2 層 · 登錄·同意後'],
     l2t: ['Owner-confirmed — menu, bookings and enquiries open', 'Chủ quán đã xác nhận — thực đơn, đặt chỗ, tư vấn mở ra', 'オーナー確認済み — メニュー・予約・問い合わせが開きます', '老闆已確認 — 菜單、預約、諮詢開放'],
-    l2p: ['Once the owner signs in, registers and consents, the menu and prices are confirmed, and parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. The store is marked “owner-confirmed”, and each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập, đăng ký và đồng ý, thực đơn·giá được xác nhận, và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao mở ra. Ghi “chủ quán đã xác nhận”, từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして登録・同意すると、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルボタンが開きます。「オーナー確認済み」と表示し、同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入、登錄並同意後，菜單與價格確認、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。標示「老闆已確認」，同意項目可逐項開關，隨時撤回。'],
+    l2p: ['Once the owner signs in, registers and consents, the menu and prices are confirmed, and parking and amenities, booking rules, enquiry intake, AI assistant card consultation and pre-arrangement, and the Kakao Channel button open. The store is marked “owner-confirmed”, and each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập, đăng ký và đồng ý, thực đơn·giá được xác nhận, và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua danh thiếp trợ lý AI, nút kênh Kakao mở ra. Ghi “chủ quán đã xác nhận”, từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして登録・同意すると、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、AI秘書名刺での相談・事前調整、Kakaoチャンネルボタンが開きます。「オーナー確認済み」と表示し、同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入、登錄並同意後，菜單與價格確認、停車與設施、預約規則、詢問受理、AI 助理名片諮詢與事前協調、Kakao 頻道按鈕都會開放。標示「老闆已確認」，同意項目可逐項開關，隨時撤回。'],
     layersNote: ['To correct or delete layer-1 information, ask at <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a>. Information the owner has not confirmed is marked “unregistered (owner-unconfirmed) info”, and AI does not invent missing values.', 'Muốn chỉnh sửa hay xóa thông tin tầng 1, hãy yêu cầu tại <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a>. Thông tin chủ quán chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, AI không bịa giá trị thiếu.', '1層の情報の訂正・削除は <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a> で承ります。オーナーが確認していない情報は「未登録（オーナー未確認）情報」と表示し、AIが無い値を作ることはありません。', '1 層資訊的更正、刪除請到 <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a> 申請。老闆未確認的資訊標示「未登錄（老闆未確認）資訊」，AI 不會編造缺少的值。']
 };
 

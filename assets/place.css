@@ -2254,3 +2254,7 @@ body.is-owner .foot-links .foot-guest{display:none;}
 .pl-badge-confirmed{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#0E5B52;color:#fff;font-size:10.8px;font-weight:800;}
 .pl-confirmed-card{border:1px solid var(--mint-2);background:#FBFDFC;}
 .pl-confirmed-card h2{margin:0;font-size:16px;font-weight:800;color:var(--teal-ink);}
+
+/* 2026-12-19 — AI 상담(고객센터) 플로팅 버튼이 동의 모달·하단 CTA를 가리지 않게: 모달이 열린 동안 숨김 */
+body:has(.modal.open) [data-aidodo-cs],
+body:has(.modal.open) #aidodoCsBtn {display:none!important;}

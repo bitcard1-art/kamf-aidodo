@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v129-20261219mobile1';
+const VERSION = 'kamf-v130-20261219ownerfix1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -31,6 +31,7 @@ const SHELL = [
   '/assets/icon-512.png',
   '/assets/apple-touch-icon.png',
   '/llms.txt',
+  '/kamf-owner/',
   '/data/dong-index.json'
 ];
 
@@ -72,7 +73,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       try {
         const res = await fetch(req);
-        if (res && res.ok) {
+        /* 셸 캐시(/index.html)는 첫 화면 요청만 덮어쓴다 — /kamf-owner/ 등 다른 문서가 셸을 대신하지 않게 */
+        if (res && res.ok && (url.pathname === '/' || url.pathname === '/index.html')) {
           const copy = res.clone();
           const cache = await caches.open(SHELL_CACHE);
           cache.put('/index.html', copy).catch(() => {});

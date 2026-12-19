@@ -31,11 +31,11 @@
     ],
     dirEmpty: ['조건에 맞는 매장이 없습니다.', 'No store matches that search.', 'Không có quán nào phù hợp.', '条件に合う店舗がありません。', '沒有符合條件的店家。'],
     toastConsent: [
-      (n) => `${n} · 프로토타입이라 실제 저장·전송은 되지 않습니다.`,
-      (n) => `${n} · prototype only, nothing is stored or sent.`,
-      (n) => `${n} · chỉ là bản mẫu, không lưu hay gửi dữ liệu.`,
-      (n) => `${n} · プロトタイプのため実際の保存・送信は行いません。`,
-      (n) => `${n} · 僅為原型，不會實際儲存或傳送。`
+      (n) => `${n} · 동의가 접수되었습니다.`,
+      (n) => `${n} · consent received.`,
+      (n) => `${n} · đã tiếp nhận đồng ý.`,
+      (n) => `${n} · 同意を受け付けました。`,
+      (n) => `${n} · 已收到同意。`
     ],
     toastNeedOwner: [
       '사장님 본인 확인에 먼저 동의해 주세요.',
@@ -108,28 +108,28 @@
     ],
     sending: ['보내는 중…', 'Sending…', 'Đang gửi…', '送信中…', '送出中…'],
     sendBtn: ['신청 보내기', 'Send request', 'Gửi yêu cầu', '申し込みを送る', '送出申請'],
-    openCard: ['사장님 직통 창구 열기 (PANC)', 'Open the owner-direct B2B line (PANC)', 'Mở kênh trực tiếp chủ quán (PANC)', 'オーナー直通窓口を開く（PANC）', '開啟老闆直通窗口（PANC）'],
+    openCard: ['AI 비서 명함으로 사장님 직통 창구 열기', 'Open the owner-direct line (AI assistant card)', 'Mở kênh trực tiếp chủ quán (danh thiếp trợ lý AI)', 'AI秘書名刺でオーナー直通窓口を開く', '以 AI 助理名片開啟老闆直通窗口'],
     pancDemoNote: [
-      '연동 예시 — KAMF 담당 본부장(배은영)의 PANC 명함으로 열립니다. 손님 예약은 KAMF가 처리하고, 이 자리는 여행사·에이전시·B2B 제휴 사전 협상용 직통 창구입니다.',
-      'Linked example — this opens the real PANC card of the KAMF head of division (Eunyoung Bae). Guest bookings stay with KAMF; this slot is the direct line for advance negotiation with travel agencies and B2B partners.',
-      'Ví dụ liên kết — mở danh thiếp PANC thật của trưởng bộ phận KAMF (Eunyoung Bae). Đặt chỗ của khách do KAMF xử lý; đây là kênh trực tiếp để đàm phán trước với đại lý du lịch và đối tác B2B.',
-      '連携の例 — KAMF担当本部長（ペ・ウンヨン）のPANC名刺が開きます。お客様の予約はKAMFが処理し、この場所は旅行代理店・B2B提携の事前交渉用の直通窓口です。',
-      '連結範例 —— 會開啟 KAMF 負責本部長（裵恩英）的 PANC 名片。客人預約由 KAMF 處理，這裡是與旅行社、B2B 合作事前協商用的直通窗口。'
+      '연동 예시 — KAMF 담당 본부장(배은영)의 AI 비서 명함으로 열립니다. 손님 예약은 KAMF가 처리하고, 이 자리는 여행사·에이전시·B2B 제휴 사전 협상용 직통 창구입니다.',
+      'Linked example — this opens the real AI assistant card of the KAMF head of division (Eunyoung Bae). Guest bookings stay with KAMF; this slot is the direct line for advance negotiation with travel agencies and B2B partners.',
+      'Ví dụ liên kết — mở danh thiếp trợ lý AI thật của trưởng bộ phận KAMF (Eunyoung Bae). Đặt chỗ của khách do KAMF xử lý; đây là kênh trực tiếp để đàm phán trước với đại lý du lịch và đối tác B2B.',
+      '連携の例 — KAMF担当本部長（ペ・ウンヨン）のAI秘書名刺が開きます。お客様の予約はKAMFが処理し、この場所は旅行代理店・B2B提携の事前交渉用の直通窓口です。',
+      '連結範例 —— 會開啟 KAMF 負責本部長（裵恩英）的 AI 助理名片。客人預約由 KAMF 處理，這裡是與旅行社、B2B 合作事前協商用的直通窗口。'
     ],
-    pancBadge: ['PANC · 사장님 직통', 'PANC · owner direct', 'PANC · trực tiếp chủ quán', 'PANC · オーナー直通', 'PANC · 老闆直通'],
+    pancBadge: ['AI 비서 명함 · 사장님 직통', 'AI assistant card · owner direct', 'Danh thiếp trợ lý AI · trực tiếp chủ quán', 'AI秘書名刺・オーナー直通', 'AI 助理名片 · 老闆直通'],
     pancScope: [
-      '손님 예약·검증은 KAMF · 여행사·에이전시·B2B 제휴는 PANC',
-      'Guest bookings and verification stay with KAMF · agencies and B2B go to PANC',
-      'Đặt chỗ và xác minh của khách thuộc KAMF · đại lý và B2B thuộc PANC',
-      'お客様の予約・検証はKAMF · 旅行代理店・B2B提携はPANC',
-      '客人預約與驗證由 KAMF · 旅行社與 B2B 由 PANC'
+      '손님 예약·검증은 KAMF · 여행사·에이전시·B2B 제휴는 AI 비서 명함',
+      'Guest bookings and verification stay with KAMF · agencies and B2B go to the AI assistant card',
+      'Đặt chỗ và xác minh của khách thuộc KAMF · đại lý và B2B thuộc danh thiếp trợ lý AI',
+      'お客様の予約・検証はKAMF · 旅行代理店・B2B提携はAI秘書名刺',
+      '客人預約與驗證由 KAMF · 旅行社與 B2B 由 AI 助理名片'
     ],
     pancTitle: ['사장님 직통 창구', 'Owner-direct line', 'Kênh trực tiếp chủ quán', 'オーナー直通窓口', '老闆直通窗口'],    pancHint: [
-      '단체 예약·제휴 문의가 오면 AI가 답변에서 사장님 판크 명함으로 바로 연결합니다.',
-      'When a group booking or partnership enquiry arrives, the AI links the owner’s PANC card right from the reply.',
-      'Khi có đặt bàn đoàn hoặc lời mời hợp tác, AI nối thẳng tới danh thiếp PANC của chủ quán ngay trong câu trả lời.',
-      '団体予約や提携の問い合わせが来ると、AIが返信からオーナーのPANC名刺へ直接つなぎます。',
-      '有團體訂位或合作洽詢時，AI 會在回覆中直接連到老闆的 PANC 名片。'
+      '단체 예약·제휴 문의가 오면 AI가 답변에서 사장님 AI 비서 명함으로 바로 연결합니다.',
+      'When a group booking or partnership enquiry arrives, the AI links the owner’s AI assistant card right from the reply.',
+      'Khi có đặt bàn đoàn hoặc lời mời hợp tác, AI nối thẳng tới danh thiếp trợ lý AI của chủ quán ngay trong câu trả lời.',
+      '団体予約や提携の問い合わせが来ると、AIが返信からオーナーのAI秘書名刺へ直接つなぎます。',
+      '有團體訂位或合作洽詢時，AI 會在回覆中直接連到老闆的 AI 助理名片。'
     ],
     sqlPlaceholder: ['—', '—', '—', '—', '—'],
 
@@ -828,7 +828,7 @@
     const s = store();
     const pane = $('.pane[data-pane="info"]');
     pane.innerHTML = `
-      <div class="pane-h"><div class="ph-l"><h3>${L5('사업장 정보', 'Store profile', 'Hồ sơ quán', '店舗情報', '店家資料')}</h3><span class="pane-sc out">${L5('외부 AI · PANC', 'External AI · PANC', 'AI bên ngoài · PANC', '外部AI · PANC', '外部 AI · PANC')}</span></div><span>${L5('AI가 읽는 항목', 'AI-readable', 'AI được đọc', 'AIが読む項目', 'AI 可讀取')}</span></div>
+      <div class="pane-h"><div class="ph-l"><h3>${L5('사업장 정보', 'Store profile', 'Hồ sơ quán', '店舗情報', '店家資料')}</h3><span class="pane-sc out">${L5('외부 AI · AI 비서 명함', 'External AI · AI assistant card', 'AI bên ngoài · Danh thiếp trợ lý AI', '外部AI · AI秘書名刺', '外部 AI · AI 助理名片')}</span></div><span>${L5('AI가 읽는 항목', 'AI-readable', 'AI được đọc', 'AIが読む項目', 'AI 可讀取')}</span></div>
       <p class="pane-sub">${L5('사장님이 확인한 정보만 외부 AI가 읽습니다.', 'Outside AIs read only what the owner has confirmed.', 'AI bên ngoài chỉ đọc thông tin chủ quán đã xác nhận.', 'オーナーが確認した情報だけを外部AIが読みます。', '外部 AI 只讀取老闆確認過的資訊。')}</p>
       <dl>${s.info.map(r => `<div class="info-row"><dt>${T(r.k)}</dt><dd>${T(r.v)}</dd></div>`).join('')}</dl>
       <div class="info-chips">${s.chips.map(c => `<span>${T(c)}</span>`).join('')}</div>
@@ -1306,7 +1306,7 @@
             <dt>${L5('경로', 'Source', 'Nguồn', '経路', '來源')}</dt><dd>${T(r.src)}</dd>
             <dt>${L5('좌석', 'Seats', 'Chỗ', '席', '座位')}</dt><dd>${L5('6명 · 2층 루프탑 희망', '6 guests · 2F rooftop requested', '6 khách · muốn sân thượng tầng 2', '6名 · 2階テラス希望', '6 位 · 希望二樓露台')}</dd>
           </dl>
-          <p class="rcard-note">${L5('확정하면 손님께 보낼 안내 문구를 만들고, 단체·제휴 문의는 사장님 PANC 명함으로 연결합니다.', 'Confirming writes the guest message; group and partnership enquiries link to the owner’s PANC card.', 'Xác nhận sẽ soạn tin cho khách; đặt bàn đoàn và hợp tác nối tới danh thiếp PANC.', '確定するとお客様への案内文を作成し、団体・提携の問い合わせはオーナーのPANC名刺へつなぎます。', '確認後會產生給客人的通知，團體與合作洽詢會連到老闆的 PANC 名片。')}</p>
+          <p class="rcard-note">${L5('확정하면 손님께 보낼 안내 문구를 만들고, 단체·제휴 문의는 사장님 AI 비서 명함으로 연결합니다.', 'Confirming writes the guest message; group and partnership enquiries link to the owner’s AI assistant card.', 'Xác nhận sẽ soạn tin cho khách; đặt bàn đoàn và hợp tác nối tới danh thiếp PANC.', '確定するとお客様への案内文を作成し、団体・提携の問い合わせはオーナーのPANC名刺へつなぎます。', '確認後會產生給客人的通知，團體與合作洽詢會連到老闆的 PANC 名片。')}</p>
           <div class="rcard-acts">
             <button type="button" id="rcConfirm" class="p" ${booked ? 'disabled' : ''}>${booked ? L5('확정됨', 'Confirmed', 'Đã xác nhận', '確定済み', '已確認') : L5('확정', 'Confirm', 'Xác nhận', '確定', '確認')}</button>
             <button type="button" id="rcHold">${L5('보류', 'Hold', 'Giữ lại', '保留', '保留')}</button>
@@ -1596,68 +1596,235 @@
     renderDirCount();
   }
 
-  /* ---------------- consent modal ---------------- */
+  /* ---------------- consent modal ----------------
+     2026-12-19 — 사전 체크 제거(직접 확인) · 요금 표시(첫 3개월 무료 · 이후 월 29,000원부터) ·
+     약관 동의 · 비로그인 차단(로그인 후 이어서 동의) · 실제 접수(POST /v1/kamf/consents) ·
+     접수 완료 뒤 다음 단계 + 사장님 관리 콘솔(/kamf-owner/) / KAMF MY 바로 가기. */
   let modalStore = null;
   let lastFocus = null;
+  const CONSENT_API = 'https://api.aidodo.kr/v1/kamf/consents';
 
-  function openConsent(name, triggerEl) {
-    modalStore = { name, el: triggerEl };
+  function consentItemBoxes() { return $$('#consentModal [data-consent-item]'); }
+  function consentCheckedKeys() {
+    const keys = {};
+    consentItemBoxes().forEach(function (c) { keys[c.getAttribute('data-consent-item')] = !!c.checked; });
+    return keys;
+  }
+  function consentSyncBtn() {
+    const btn = $('#modalConfirm');
+    if (!btn) return;
+    const boxes = consentItemBoxes();
+    const any = boxes.some(function (c) { return c.checked; });
+    const allOn = boxes.length && boxes.every(function (c) { return c.checked; });
+    const all = $('#consentAll');
+    if (all) all.checked = !!allOn;
+    const oc = $('#ownerConfirm'), tm = $('#consentTerms');
+    btn.disabled = !(any && oc && oc.checked && tm && tm.checked);
+  }
+  function consentErr(msg) {
+    const el = $('#consentErr');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.hidden = !msg;
+  }
+  function consentResetForm() {
+    consentItemBoxes().forEach(function (c) { c.checked = false; });
+    ['#consentAll', '#ownerConfirm', '#consentTerms'].forEach(function (sel) { const el = $(sel); if (el) el.checked = false; });
+    consentErr('');
+    consentSyncBtn();
+  }
+  function consentLoginUrl() {
+    const next = location.origin + location.pathname + '?consent=' + encodeURIComponent((modalStore && modalStore.name) || '');
+    return 'https://cloud.aidodo.kr/account/?site=kamf&next=' + encodeURIComponent(next) + '&lang=' + encodeURIComponent(lang || 'ko');
+  }
+  function consentGateHTML(kind) {
+    if (kind === 'member') {
+      return '<h4>' + L5('사장님 권한이 있는 계정으로 로그인해 주세요', 'Please sign in with a store-owner account', 'Vui lòng đăng nhập bằng tài khoản chủ quán', 'オーナー権限のあるアカウントでログインしてください', '請以擁有老闆權限的帳號登入') + '</h4>' +
+        '<p>' + L5('지금 계정은 사장님 권한이 없어 동의를 접수할 수 없습니다. 사장님 권한을 받거나 매장 사장님 계정으로 로그인한 뒤 이어서 동의해 주세요.', 'This account has no owner permission, so consent cannot be received. Get owner permission or sign in with a store-owner account, then continue.', 'Tài khoản này chưa có quyền chủ quán nên chưa thể tiếp nhận đồng ý. Hãy nhận quyền chủ quán hoặc đăng nhập bằng tài khoản chủ quán rồi tiếp tục.', 'このアカウントにはオーナー権限がないため、同意を受け付けられません。オーナー権限を得るか、店舗オーナーのアカウントでログインしてから続けてください。', '目前帳號沒有老闆權限，無法受理同意。請取得老闆權限或以店家老闆帳號登入後再繼續。') + '</p>' +
+        '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '">' + L5('사장님 계정으로 로그인하고 계속하기', 'Sign in as a store owner and continue', 'Đăng nhập chủ quán và tiếp tục', 'オーナーアカウントでログインして続ける', '以老闆帳號登入並繼續') + ' ↗</a>';
+    }
+    return '<h4>' + L5('동의하려면 먼저 로그인해 주세요', 'Sign in first to consent', 'Hãy đăng nhập trước khi đồng ý', '同意の前にログインしてください', '請先登入再同意') + '</h4>' +
+      '<p>' + L5('동의는 사장님으로 로그인한 뒤에만 접수됩니다. 로그인하면 이 매장의 동의 화면으로 바로 돌아옵니다.', 'Consent is received only after you sign in as the owner. After signing in you come straight back to this store’s consent screen.', 'Đồng ý chỉ được tiếp nhận sau khi bạn đăng nhập chủ quán. Đăng nhập xong sẽ quay lại ngay màn hình đồng ý của quán này.', '同意はオーナーでログインした後にのみ受け付けます。ログインするとこの店舗の同意画面にすぐ戻ります。', '同意只會在老闆登入後受理。登入後會立即回到這家店的同意畫面。') + '</p>' +
+      '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '" data-consent-login>' + L5('통합 로그인하고 계속하기', 'Sign in and continue', 'Đăng nhập và tiếp tục', '統合ログインして続ける', '整合登入並繼續') + ' ↗</a>' +
+      '<p class="modal-note" style="margin:0">' + L5('아직 계정이 없으면 로그인 화면에서 이메일·비밀번호로 가입하면 됩니다. 첫 3개월 무료 · 이후 월 29,000원부터 (매장 1곳 · VAT 별도).', 'No account yet? Create one with your email and password on the sign-in screen. First 3 months free, then from KRW 29,000/month (one store, VAT excluded).', 'Chưa có tài khoản? Hãy tạo bằng email và mật khẩu ở màn hình đăng nhập. 3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng (1 quán, chưa VAT).', 'アカウントがない場合はログイン画面でメール・パスワードで登録できます。最初の3か月無料・以降月29,000ウォンから（1店舗・VAT別）。', '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。前 3 個月免費 · 之後月 29,000 韓元起（1 家店 · VAT 另計）。') + '</p>';
+  }
+  function consentApplySession() {
+    const gate = $('#consentGate'), form = $('#consentForm');
+    if (!gate || !form) return false;
+    const sess = aidodoSessionNow();
+    if (sessionAllowsOwner(sess)) {
+      gate.hidden = true; gate.innerHTML = '';
+      form.hidden = false;
+      return true;
+    }
+    gate.innerHTML = consentGateHTML(sess ? 'member' : 'guest');
+    gate.hidden = false;
+    form.hidden = true;
+    return false;
+  }
+  function openConsent(name, triggerEl, storeId) {
+    modalStore = { name: name || '', el: triggerEl || null, id: storeId || null };
     lastFocus = document.activeElement;
-    $('#modalStore').textContent = name;
-    const owner = $('#ownerConfirm');
-    owner.checked = false;
+    $('#modalStore').textContent = modalStore.name || L5('내 가게', 'My store', 'Quán của tôi', '自店', '我的店家');
+    consentResetForm();
+    const done = $('#consentDone'), form = $('#consentForm');
+    if (done) { done.hidden = true; done.innerHTML = ''; }
+    if (form) form.hidden = false;
     const nm = $('#consentName'), ad = $('#consentAddr'), tl = $('#consentTel');
-    if (nm) nm.value = name || '';
+    if (nm) nm.value = modalStore.name || '';
     if (ad) ad.value = '';
     if (tl) tl.value = '';
     $('#consentModal').hidden = false;
     $('#consentModal').classList.add('open');
     document.body.style.overflow = 'hidden';
-    $('#ownerConfirm').focus();
+    try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+    const ok = consentApplySession();
+    const f = ok ? $('#ownerConfirm') : $('#consentGate a');
+    if (f && f.focus) { try { f.focus(); } catch (e) {} }
+    /* 계정 위젯이 아직 세션을 확인 중이면 잠시 뒤 한 번 더 반영한다. */
+    [500, 1200, 2400].forEach(function (ms) {
+      setTimeout(function () { if ($('#consentModal').classList.contains('open')) consentApplySession(); }, ms);
+    });
   }
   /* 공공데이터 매장 카드·모달에서 ‘사장님 동의’를 눌렀을 때 */
   window.KAMF_OPEN_CONSENT = function (name, id) {
-    if (typeof openConsent === 'function') openConsent(name || L5('내 가게', 'My store', 'Quán của tôi', '自店', '我的店家'), null);
-    try {
-      if (name && plStore !== 'seoul') { /* 실증 매장이 아니어도 동의 모달만 연다 */ }
-      const sub = document.querySelector('#consentModal .modal-head p');
-      if (sub && id) sub.setAttribute('data-ikshop', id);
-    } catch (e) {}
+    openConsent(name || L5('내 가게', 'My store', 'Quán của tôi', '自店', '我的店家'), null, id || null);
   };
   function closeConsent() {
     $('#consentModal').classList.remove('open');
     $('#consentModal').hidden = true;
     document.body.style.overflow = '';
-    if (lastFocus) lastFocus.focus();
+    try { document.documentElement.style.overflow = ''; } catch (e) {}
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
   }
-
-  function confirmConsent() {
-    if (!$('#ownerConfirm').checked) {
-      toast(T(S.toastNeedOwner));
-      $('#ownerConfirm').focus();
-      return;
-    }
-    const name = modalStore && modalStore.name;
-    const el = modalStore && modalStore.el;
+  function consentFinish(store, shopName, body) {
+    const el = store && store.el;
     if (el) {
       const card = el.closest('.store');
-      const state = card.querySelector('[data-state]');
-      state.classList.add('on');
-      state.querySelector('span:last-child').textContent = L5('AI 켜짐', 'AI on', 'AI đang bật', 'AIオン', 'AI 已開啟');
+      if (card) {
+        const state = card.querySelector('[data-state]');
+        if (state) {
+          state.classList.add('on');
+          const lab = state.querySelector('span:last-child');
+          if (lab) lab.textContent = L5('AI 켜짐', 'AI on', 'AI đang bật', 'AIオン', 'AI 已開啟');
+        }
+        card.dataset.consented = '1';
+      }
       el.disabled = true;
-      el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span>${L5('AI 매니저 켜짐', 'AI manager is on', 'AI quản lý đang bật', 'AIマネージャー稼働中', 'AI 管理者已開啟')}</span>`;
       el.dataset.on = '1';
-      card.dataset.consented = '1';
+      el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span>' + L5('접수 완료', 'Received', 'Đã tiếp nhận', '受付済み', '已受理') + '</span>';
     }
+    const code = String(body.receipt_code || '');
+    const done = $('#consentDone'), form = $('#consentForm');
+    if (form) form.hidden = true;
+    if (done) {
+      done.hidden = false;
+      done.innerHTML = '' +
+        '<h4>' + L5('동의가 접수되었습니다', 'Your consent has been received', 'Đã tiếp nhận sự đồng ý', '同意を受け付けました', '已收到您的同意') + '</h4>' +
+        '<p class="cd-lead">' + L5('‘' + shopName + '’ 동의를 KAMF 접수 원장에 기록했습니다. 다음 단계로 이어집니다.', 'Consent for “' + shopName + '” was recorded in the KAMF ledger. Here is what happens next.', 'Đồng ý cho “' + shopName + '” đã được ghi vào sổ tiếp nhận KAMF. Các bước tiếp theo:', '「' + shopName + '」の同意をKAMF受付台帳に記録しました。次は以下のとおりです。', '已將「' + shopName + '」的同意記入 KAMF 受理名冊。接下來：') + '</p>' +
+        '<span class="cd-code">' + L5('접수번호 ', 'Reference ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + esc(code) + '</span>' +
+        (body.duplicate ? '<p class="cd-note">' + L5('24시간 안에 같은 매장에서 접수된 동의가 있어 같은 접수번호를 보여드립니다.', 'A consent for this store was received within 24 hours, so the same reference is shown.', 'Trong 24 giờ đã có đồng ý từ cùng quán nên hiển thị cùng mã tiếp nhận.', '24時間以内に同じ店舗で同意を受け付けているため、同じ受付番号を表示しています。', '這家店 24 小時內已有受理的同意，因此顯示相同受理編號。') + '</p>' : '') +
+        '<ol>' +
+          '<li>' + L5('담당자가 매장 정보(상호·주소·영업시간)를 확인합니다.', 'Our staff check the store details (name, address, opening hours).', 'Nhân viên kiểm tra thông tin quán (tên, địa chỉ, giờ mở cửa).', '担当が店舗情報（店名・住所・営業時間）を確認します。', '同仁會確認店家資訊（店名、地址、營業時間）。') + '</li>' +
+          '<li>' + L5('확인 뒤 예약·사전 문진·AI 응대가 열립니다. 첫 3개월은 무료, 이후 월 29,000원부터입니다 (매장 1곳 · VAT 별도).', 'Once confirmed, booking, pre-visit intake and AI replies open. First 3 months free, then from KRW 29,000/month (one store, VAT excluded).', 'Sau khi xác nhận, đặt chỗ · phiếu trước khi đến · AI trả lời sẽ mở. 3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng (1 quán, chưa VAT).', '確認後に予約・事前問診・AI応答が開きます。最初の3か月は無料、以降は月29,000ウォンから（1店舗・VAT別）。', '確認後會開放預約、事先問卷與 AI 應對。前 3 個月免費，之後月 29,000 韓元起（1 家店 · VAT 另計）。') + '</li>' +
+          '<li>' + L5('메뉴·가격·예약 규칙은 고르신 항목만 공개합니다. 동의 항목은 언제든 켜고 끄거나 철회할 수 있습니다.', 'Only the items you chose are made public. You can turn consent items on or off or withdraw at any time.', 'Chỉ những mục bạn chọn mới được công khai. Bạn có thể bật/tắt hoặc rút lại bất cứ lúc nào.', 'メニュー・価格・予約ルールは選んだ項目のみ公開します。同意項目はいつでもオン・オフ・撤回できます。', '菜單、價格、預約規則只公開您勾選的項目。同意項目可隨時開關或撤回。') + '</li>' +
+        '</ol>' +
+        '<div class="cd-acts">' +
+          '<a class="btn btn-primary btn-block" href="/kamf-owner/">' + L5('사장님 관리 콘솔 열기', 'Open the owner console', 'Mở màn hình quản lý chủ quán', 'オーナー管理コンソールを開く', '開啟老闆管理主控台') + ' →</a>' +
+          '<a class="btn btn-ghost btn-block" href="https://cloud.aidodo.kr/account/?site=kamf&stay=1" target="_blank" rel="noopener">' + L5('KAMF MY로 이동', 'Open KAMF MY', 'Mở KAMF MY', 'KAMF MYを開く', '前往 KAMF MY') + ' ↗</a>' +
+          '<button type="button" class="btn btn-ghost btn-block" data-close>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button>' +
+        '</div>';
+      done.querySelectorAll('[data-close]').forEach(function (btn) { btn.addEventListener('click', closeConsent); });
+    }
+    toast(L5('‘' + shopName + '’ 동의가 접수되었습니다 (' + code + '). 다음 단계는 사장님 관리 콘솔에서 이어서 보세요.', 'Consent for “' + shopName + '” received (' + code + '). Continue from the owner console.', 'Đã tiếp nhận đồng ý cho “' + shopName + '” (' + code + '). Tiếp tục ở màn hình chủ quán.', '「' + shopName + '」の同意を受け付けました（' + code + '）。続きはオーナー管理コンソールから。', '已受理「' + shopName + '」的同意（' + code + '）。接下來請到老闆管理主控台繼續。'));
+  }
+  async function confirmConsent() {
+    consentErr('');
+    const oc = $('#ownerConfirm'), tm = $('#consentTerms');
+    if (!oc || !oc.checked) {
+      toast(T(S.toastNeedOwner));
+      if (oc) oc.focus();
+      return;
+    }
+    if (!tm || !tm.checked) {
+      consentErr(L5('이용약관 및 개인정보처리방침에 동의해 주세요 (필수).', 'Please agree to the Terms and the Privacy Policy (required).', 'Vui lòng đồng ý Điều khoản và Chính sách riêng tư (bắt buộc).', '利用規約・プライバシーポリシーへの同意が必要です（必須）。', '請同意服務條款與隱私權政策（必填）。'));
+      if (tm) tm.focus();
+      return;
+    }
+    const keys = consentCheckedKeys();
+    if (!Object.keys(keys).some(function (k) { return keys[k]; })) {
+      consentErr(L5('동의할 항목을 하나 이상 골라 주세요.', 'Please check at least one item to share.', 'Vui lòng chọn ít nhất một mục để chia sẻ.', '共有する項目を1つ以上選んでください。', '請至少勾選一個要公開的項目。'));
+      return;
+    }
+    const sess = aidodoSessionNow();
+    if (!sessionAllowsOwner(sess)) { consentApplySession(); return; }
+    const u = (sess && sess.user) || {};
     const nm = $('#consentName'), ad = $('#consentAddr'), tl = $('#consentTel');
-    const shopName = (nm && nm.value.trim()) || name || '';
-    if (shopName) {
-      toast(L5('‘' + shopName + '’ 동의를 접수했습니다. 상호·주소 기준으로 구글 지도·네이버 플레이스 URL과 영업정보를 AI가 찾아 연결합니다. (체험 화면 — 저장·전송되지 않습니다.)', 'Consent for “' + shopName + '” received. The AI will find and connect the Google Maps and Naver Place URLs and business details by name and address. (Demo screen — nothing is saved or sent.)', 'Đã nhận đồng ý cho “' + shopName + '”. AI sẽ tìm và liên kết URL Google Maps, Naver Place cùng thông tin kinh doanh theo tên và địa chỉ. (Màn hình thử — không lưu, không gửi.)', '「' + shopName + '」の同意を受け付けました。店名・住所をもとにGoogleマップとNaverプレイスのURL、営業情報をAIが探して連携します。（体験画面 — 保存・送信されません。）', '已受理「' + shopName + '」的同意。AI 將依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。（體驗畫面 — 不會儲存或傳送。）'));
-    } else {
-      toast(L5('동의를 접수했습니다. 상호·주소 기준으로 구글 지도·네이버 플레이스 URL을 AI가 찾아 연결합니다. (체험 화면)', 'Consent received. The AI will find and connect the Google Maps and Naver Place URLs by name and address. (Demo screen)', 'Đã nhận đồng ý. AI sẽ tìm và liên kết URL Google Maps, Naver Place theo tên và địa chỉ. (Màn hình thử)', '同意を受け付けました。店名・住所をもとにGoogleマップとNaverプレイスのURLをAIが探して連携します。（体験画面）', '已受理同意。AI 將依店名與地址找出 Google 地圖、Naver Place URL 並連結。（體驗畫面）'));
+    const shopName = ((nm && nm.value.trim()) || (modalStore && modalStore.name) || '').trim();
+    const tel = (tl && tl.value.trim()) || '';
+    const email = String(u.email || '').trim();
+    if (!shopName) {
+      consentErr(L5('상호를 입력해 주세요.', 'Please enter the store name.', 'Vui lòng nhập tên quán.', '店名を入力してください。', '請輸入店名。'));
+      if (nm) nm.focus();
+      return;
     }
-    closeConsent();
-    toast(T(S.toastConsent)(name));
+    if (!tel && !email) {
+      consentErr(L5('연락처(전화번호 또는 이메일)를 입력해 주세요.', 'Please enter a contact (phone or email).', 'Vui lòng nhập liên hệ (điện thoại hoặc email).', '連絡先（電話番号またはメール）を入力してください。', '請輸入聯絡方式（電話或電子郵件）。'));
+      if (tl) tl.focus();
+      return;
+    }
+    const labels = {
+      cb1: L5('기본 정보', 'Basic info', 'Thông tin cơ bản', '基本情報', '基本資訊'),
+      cb2: L5('메뉴와 가격', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格'),
+      cb3: L5('주차·교통·편의시설', 'Parking, transport and amenities', 'Đỗ xe · giao thông · tiện ích', '駐車・交通・設備', '停車、交通與設施'),
+      cb4: L5('예약 규칙과 문의 접수', 'Booking rules and enquiries', 'Quy định đặt chỗ và tiếp nhận câu hỏi', '予約ルールと問い合わせ受付', '預約規則與詢問受理'),
+      cb5: L5('AI 비서 명함 연결', 'AI assistant card link', 'Liên kết danh thiếp trợ lý AI', 'AI秘書名刺の連携', 'AI 助理名片連結')
+    };
+    const on = [], off = [];
+    Object.keys(labels).forEach(function (k) { (keys[k] ? on : off).push(labels[k]); });
+    const payload = {
+      store_name: shopName,
+      owner_name: (String(u.name || '').trim() || undefined),
+      contact_value: tel || email || undefined,
+      email: email || undefined,
+      language: lang || 'ko',
+      memo: '동의 항목: ' + on.join(', ') + (off.length ? ' / 미동의: ' + off.join(', ') : '') + ((ad && ad.value.trim()) ? ' / 주소: ' + ad.value.trim() : '') + ' (KAMF 매장 동의 모달)',
+      consent_ai_reply: !!(keys.cb2 || keys.cb3 || keys.cb4 || keys.cb5),
+      consent_directory: !!keys.cb1,
+      source: 'kamf_modal'
+    };
+    if (modalStore && modalStore.id) payload.store_id = String(modalStore.id).slice(0, 120);
+    try {
+      if (window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) { const rn = window.KAMF_IKSAN.regionName(); if (rn) payload.city = String(rn).slice(0, 120); }
+    } catch (e) {}
+    const btn = $('#modalConfirm');
+    const oldTxt = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = L5('접수 중…', 'Submitting…', 'Đang gửi…', '送信中…', '送出中…'); }
+    let ok = false;
+    try {
+      const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
+      const res = await fetch(CONSENT_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
+      if (timer) clearTimeout(timer);
+      let body = null;
+      try { body = await res.json(); } catch (e) {}
+      if (res.status === 429) throw new Error('rate');
+      if (!res.ok || !body || !body.ok) {
+        const f = (body && body.fields) ? Object.keys(body.fields).map(function (k) { return k + ' ' + body.fields[k]; }).join(', ') : '';
+        throw new Error(f || (body && body.error) || ('HTTP ' + res.status));
+      }
+      if (!body.receipt_code) throw new Error('no_receipt');
+      ok = true;
+      consentFinish(modalStore, shopName, body);
+    } catch (err) {
+      const m = String((err && err.message) || '');
+      consentErr(L5('접수하지 못했습니다', 'Could not submit', 'Chưa gửi được', '受け付けできませんでした', '未能送出') +
+        (m === 'rate' ? L5(' — 잠시 뒤 다시 시도해 주세요.', ' — please try again shortly.', ' — vui lòng thử lại sau.', ' — しばらくしてからもう一度お試しください。', ' — 請稍後再試。')
+                      : ' (' + (m || 'network') + ')' + L5(' — 다시 시도하거나 godori@aidodo.kr 로 알려 주세요.', ' — try again or tell us at godori@aidodo.kr.', ' — thử lại hoặc báo godori@aidodo.kr.', ' — もう一度お試しいただくか godori@aidodo.kr へご連絡ください。', ' — 請再試一次或來信 godori@aidodo.kr。')));
+    } finally {
+      if (btn && !ok) { btn.textContent = oldTxt || L5('동의하고 AI 매니저 켜기', 'Agree and turn on the AI manager', 'Đồng ý và bật AI quản lý', '同意してAIマネージャーをオンにする', '同意並開啟 AI 管理者'); }
+      consentSyncBtn();
+    }
   }
 
   /* ---------------- RFQ form ---------------- */
@@ -1918,6 +2085,14 @@
     // modal
     $$('#consentModal [data-close]').forEach(b => b.addEventListener('click', closeConsent));
     $('#modalConfirm').addEventListener('click', confirmConsent);
+    consentItemBoxes().forEach(function (c) { c.addEventListener('change', consentSyncBtn); });
+    const cAll = $('#consentAll');
+    if (cAll) cAll.addEventListener('change', function () {
+      consentItemBoxes().forEach(function (c) { c.checked = cAll.checked; });
+      consentSyncBtn();
+    });
+    ['#ownerConfirm', '#consentTerms'].forEach(function (sel) { const el = $(sel); if (el) el.addEventListener('change', consentSyncBtn); });
+    consentSyncBtn();
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if ($('#consentModal').classList.contains('open')) closeConsent();
@@ -2807,11 +2982,11 @@
       : '<button type="button" class="pl-btn is-off" disabled aria-disabled="true">' + L5('카카오 채널 — 사장님 확인 후 연결', 'Kakao Channel — connected after owner confirmation', 'Kênh Kakao — liên kết sau khi chủ quán xác nhận', 'Kakaoチャンネル — オーナー確認後に連携', 'Kakao 頻道 — 老闆確認後連結') + '</button>';
     return '<div class="pl-card pl-confirmed-card">' +
       '<h2>' + L5('사장님 확인 완료 — 열린 기능', 'Owner-confirmed — open features', 'Chủ quán đã xác nhận — tính năng đã mở', 'オーナー確認済み — 開いた機能', '老闆已確認 — 已開放功能') + '</h2>' +
-      '<p class="pl-note">' + L5('사장님이 등록·동의한 매장이라 메뉴·가격 확정, 주차·편의, 예약 규칙, 문의 접수, 판크 상담·사전 조율, 카카오 채널이 열려 있습니다. 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'This store is registered and consented by its owner, so the menu and prices are confirmed and parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel are open. Each consent item can be switched on or off and withdrawn at any time.', 'Quán đã được chủ đăng ký, đồng ý nên thực đơn·giá đã xác nhận, và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, kênh Kakao đã mở. Từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーが登録・同意した店舗なので、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルが開いています。同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆已登錄並同意的店家，因此菜單與價格確認、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道都已開放。同意項目可逐項開關，隨時撤回。') + '</p>' +
+      '<p class="pl-note">' + L5('사장님이 등록·동의한 매장이라 메뉴·가격 확정, 주차·편의, 예약 규칙, 문의 접수, AI 비서 명함 상담·사전 조율, 카카오 채널이 열려 있습니다. 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'This store is registered and consented by its owner, so the menu and prices are confirmed and parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel are open. Each consent item can be switched on or off and withdrawn at any time.', 'Quán đã được chủ đăng ký, đồng ý nên thực đơn·giá đã xác nhận, và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, kênh Kakao đã mở. Từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーが登録・同意した店舗なので、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、AI秘書名刺相談・事前調整、Kakaoチャンネルが開いています。同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆已登錄並同意的店家，因此菜單與價格確認、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道都已開放。同意項目可逐項開關，隨時撤回。') + '</p>' +
       '<div class="pl-actions">' +
         '<button type="button" class="pl-btn p" data-ptab="menu">' + L5('메뉴·가격', 'Menu & prices', 'Thực đơn · giá', 'メニュー・価格', '菜單 · 價格') + '</button>' +
         '<button type="button" class="pl-btn" data-ptab="reserve">' + L5('예약·문의 접수', 'Bookings & enquiries', 'Đặt chỗ · tiếp nhận câu hỏi', '予約・問い合わせ受付', '預約 · 詢問受理') + '</button>' +
-        '<a class="pl-btn" href="' + PANC_URL + '" target="_blank" rel="noopener">' + L5('판크 상담·사전 조율', 'PANC consultation & pre-arrangement', 'Tư vấn · sắp xếp trước qua PANC', 'PANC相談・事前調整', 'PANC 諮詢 · 事前協調') + ' ↗</a>' +
+        '<a class="pl-btn" href="' + PANC_URL + '" target="_blank" rel="noopener">' + L5('AI 비서 명함 상담·사전 조율', 'AI assistant card consultation & pre-arrangement', 'Tư vấn · sắp xếp trước qua danh thiếp trợ lý AI', 'AI秘書名刺相談・事前調整', 'AI 助理名片諮詢 · 事前協調') + ' ↗</a>' +
         kBtn +
       '</div>' +
       '<p class="pl-footnote">' + L5('동의 항목별 켜기·끄기와 철회는 사장님 로그인 화면과 동의 화면에서 언제든 바꿀 수 있습니다. 정보 정정·삭제 요청 → ', 'Switch consent items on or off and withdraw them anytime in the owner sign-in and consent screens. Correction or deletion requests → ', 'Bật tắt từng mục đồng ý và thu hồi bất cứ lúc nào trong màn hình chủ quán và màn hình đồng ý. Yêu cầu chỉnh sửa, xóa → ', '同意項目のオン・オフと撤回はオーナーログイン画面と同意画面でいつでも変えられます。情報の訂正・削除のご要望 → ', '同意項目的開關與撤回，可在老闆登入畫面與同意畫面隨時變更。資訊更正、刪除請求 → ') + '<a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a></p>' +
@@ -3229,7 +3404,7 @@
       stats.innerHTML =
         '<article class="df-stat is-on"><p class="df-stat-n">' + nf(DF_KR_STORES) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('한국 ' + DF_KR_DISTRICTS + '개 시·군·구', 'Korea — ' + DF_KR_DISTRICTS + ' districts', 'Hàn Quốc — ' + DF_KR_DISTRICTS + ' quận/huyện', '韓国 ' + DF_KR_DISTRICTS + '市区郡', '韓國 ' + DF_KR_DISTRICTS + ' 市郡區') + '</p><p class="df-stat-d">' + L5('AIDODO 통합 DB ' + nf(DF_KR_SOURCE) + '곳 (2026.09.30)', 'AIDODO integrated DB ' + nf(DF_KR_SOURCE) + ' (30 Sep 2026)', 'CSDL tích hợp AIDODO ' + nf(DF_KR_SOURCE) + ' (30/09/2026)', 'AIDODO統合DB ' + nf(DF_KR_SOURCE) + '店（2026.09.30）', 'AIDODO 整合資料庫 ' + nf(DF_KR_SOURCE) + ' 家（2026.09.30）') + '</p></article>' +
         '<article class="df-stat is-on"><p class="df-stat-n">' + nf(intlTotal) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('해외 ' + intlCities + '개 도시', 'Abroad — ' + intlCities + ' cities', 'Nước ngoài — ' + intlCities + ' thành phố', '海外 ' + intlCities + '都市', '海外 ' + intlCities + ' 城市') + '</p><p class="df-stat-d">' + L5('AIDODO 글로벌 통합 DB · 권역 ' + (data ? data.regions.length : 0) + '개', 'AIDODO global integrated DB · ' + (data ? data.regions.length : 0) + ' regions', 'CSDL toàn cầu AIDODO · ' + (data ? data.regions.length : 0) + ' khu vực', 'AIDODO グローバル統合DB · ' + (data ? data.regions.length : 0) + ' 地域', 'AIDODO 全球整合資料庫 · ' + (data ? data.regions.length : 0) + ' 個區域') + '</p></article>' +
-        '<article class="df-stat"><p class="df-stat-n">' + nf(grand) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('한국 + 해외 통합', 'Korea + abroad', 'Hàn Quốc + nước ngoài', '韓国＋海外', '韓國 ＋ 海外') + '</p><p class="df-stat-d">' + L5('모두 실시간 지도 탑재', 'all live on the map', 'tất cả trên bản đồ', 'すべて地図に反映', '全部即時上圖') + '</p></article>' +
+        '<article class="df-stat"><p class="df-stat-n">' + nf(grand) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('지도 탑재 합계 (한국 + 해외)', 'Map-loaded total (Korea + abroad)', 'Tổng đã lên bản đồ (Hàn Quốc + nước ngoài)', '地図搭載の合計（韓国＋海外）', '地圖上架合計（韓國 ＋ 海外）') + '</p><p class="df-stat-d">' + L5('전체 소상공인 적재 DB는 위 실시간 지표와 같습니다', 'Full loaded SMB DB is shown in the live bar above', 'CSDL hộ kinh doanh đã nạp đầy đủ ở thanh trực tiếp phía trên', '適載済み小規模事業者DBの総数は上のリアルタイム指標のとおりです', '完整已載入小微商家資料庫見上方即時指標') + '</p></article>' +
         '<article class="df-stat"><p class="df-stat-n">' + DF_KR_CATS + L5('개', '', ' ngành', '業種', ' 種') + '</p><p class="df-stat-t">' + L5('업종 (소분류)', 'Categories (sub-class)', 'Ngành (nhóm nhỏ)', '業種（小分類）', '業別（細類）') + '</p><p class="df-stat-d">' + L5('대분류 10 · 중분류 75 · 소분류 247', '10 major · 75 mid · 247 sub', '10 nhóm lớn · 75 nhóm vừa · 247 nhóm nhỏ', '大分類10・中分類75・小分類247', '大類 10 · 中類 75 · 細類 247') + '</p></article>';
     }
 
@@ -3259,11 +3434,11 @@
 
     if (sumEl) {
       sumEl.textContent = L5(
-        '한국 ' + DF_KR_DISTRICTS + '개 시·군·구 ' + nf(DF_KR_STORES) + '곳 + 해외 ' + intlCities + '개 도시 ' + nf(intlTotal) + '곳 = ' + nf(grand) + '곳 · 도시 이름을 누르면 그 도시 지도로 바로 이동합니다.',
-        DF_KR_STORES.toLocaleString('en-US') + ' stores in all ' + DF_KR_DISTRICTS + ' Korean districts + ' + intlTotal.toLocaleString('en-US') + ' in ' + intlCities + ' cities abroad = ' + grand.toLocaleString('en-US') + ' in all. Tap a city to open its map.',
-        nf(DF_KR_STORES) + ' quán ở ' + DF_KR_DISTRICTS + ' quận/huyện Hàn Quốc + ' + nf(intlTotal) + ' quán ở ' + intlCities + ' thành phố nước ngoài = ' + nf(grand) + ' quán. Nhấn tên thành phố để mở bản đồ.',
-        '韓国' + DF_KR_DISTRICTS + '市区郡' + nf(DF_KR_STORES) + '店＋海外' + intlCities + '都市' + nf(intlTotal) + '店＝' + nf(grand) + '店。都市名を押すとその都市の地図へ移動します。',
-        '韓國 ' + DF_KR_DISTRICTS + ' 市郡區 ' + nf(DF_KR_STORES) + ' 家 ＋ 海外 ' + intlCities + ' 城市 ' + nf(intlTotal) + ' 家 ＝ ' + nf(grand) + ' 家。點城市名稱即跳到該城市地圖。'
+        '지도 탑재 매장 — 한국 ' + DF_KR_DISTRICTS + '개 시·군·구 ' + nf(DF_KR_STORES) + '곳 + 해외 ' + intlCities + '개 도시 ' + nf(intlTotal) + '곳 = ' + nf(grand) + '곳 · 도시 이름을 누르면 그 도시 지도로 바로 이동합니다. (전체 소상공인 적재 DB는 위 실시간 지표 기준입니다)',
+        'Map-loaded stores — ' + DF_KR_STORES.toLocaleString('en-US') + ' in all ' + DF_KR_DISTRICTS + ' Korean districts + ' + intlTotal.toLocaleString('en-US') + ' in ' + intlCities + ' cities abroad = ' + grand.toLocaleString('en-US') + '. Tap a city to open its map. (For the full loaded SMB DB see the live figures above.)',
+        'Quán đã lên bản đồ — ' + nf(DF_KR_STORES) + ' ở ' + DF_KR_DISTRICTS + ' quận/huyện Hàn Quốc + ' + nf(intlTotal) + ' ở ' + intlCities + ' thành phố nước ngoài = ' + nf(grand) + '. Nhấn tên thành phố để mở bản đồ. (Tổng CSDL hộ kinh doanh đã nạp xem thanh trực tiếp phía trên.)',
+        '地図搭載の店舗 — 韓国' + DF_KR_DISTRICTS + '市区郡' + nf(DF_KR_STORES) + '店＋海外' + intlCities + '都市' + nf(intlTotal) + '店＝' + nf(grand) + '店。都市名を押すとその都市の地図へ移動します。（適載済み小規模事業者DBの総数は上のリアルタイム指標のとおりです）',
+        '地圖上架店家 — 韓國 ' + DF_KR_DISTRICTS + ' 市郡區 ' + nf(DF_KR_STORES) + ' 家 ＋ 海外 ' + intlCities + ' 城市 ' + nf(intlTotal) + ' 家 ＝ ' + nf(grand) + ' 家。點城市名稱即跳到該城市地圖。（完整已載入小微商家資料庫見上方即時指標）'
       );
     }
   }
@@ -3640,8 +3815,8 @@
         '<a class="pl-btn sec-krsys-q" id="dfKrsysBpoOpen" href="' + KRSYS_BPO_URL + '" target="_blank" rel="noopener">' + L5('⚡ 영업·자동견적 시뮬레이션', '⚡ Sales · auto-quote simulation', '⚡ Mô phỏng bán hàng · báo giá tự động', '⚡ 営業・自動見積シミュレーション', '⚡ 業務 · 自動報價模擬') + ' ↗</a>' +
       '</div>' +
       '<p class="sec-krsys-l">' + L5('사람 창구', 'Person to talk to', 'Người phụ trách', '人への窓口', '人工窗口') + ' · ' +
-        '<a href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener">' + L5('판크 의장 명함', 'Chairman’s PANC card', 'Danh thiếp PANC của Chủ tịch', '会長のPANC名刺', '董事長 PANC 名片') + ' ↗</a> · ' +
-        '<a href="' + KRSYS_PANC_LS + '" target="_blank" rel="noopener">' + L5('이동수 이사 명함', 'Director Lee Dongsu’s PANC card', 'Danh thiếp PANC của Giám đốc Lee Dongsu', '李東洙取締役のPANC名刺', '李東洙理事 PANC 名片') + ' ↗</a></p>' +
+        '<a href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener">' + L5('의장 AI 비서 명함', 'Chairman’s AI assistant card', 'Danh thiếp trợ lý AI của Chủ tịch', '会長のAI秘書名刺', '董事長 AI 助理名片') + ' ↗</a> · ' +
+        '<a href="' + KRSYS_PANC_LS + '" target="_blank" rel="noopener">' + L5('이동수 이사 명함', 'Director Lee Dongsu’s AI assistant card', 'Danh thiếp trợ lý AI của Giám đốc Lee Dongsu', '李東洙取締役のAI秘書名刺', '李東洙理事 AI 助理名片') + ' ↗</a></p>' +
       '<div id="dfKrsysCsLive" class="sec-cs-live" hidden></div>' +
       '<p class="sec-krsys-n">' + L5('데모 계정으로 열립니다 — 로그인 화면에서 [로그인]만 누르면 주식회사 케이알시스(krsys) 테넌트로 들어갑니다. 고객 이름·연락처는 마스킹되어 보이고, 외부로 나가는 메일은 없습니다.', 'It opens with the demo account — press [Log in] on the sign-in screen and you are in the KRSYS (krsys) tenant. Customer names and numbers appear masked, and no mail goes outside.', 'Mở bằng tài khoản demo — chỉ cần nhấn [Đăng nhập] là vào tenant KRSYS (krsys). Tên và số điện thoại khách được che, không gửi mail ra ngoài.', 'デモアカウントで開きます — ログイン画面で［ログイン］を押すと株式会社KRSYS（krsys）テナントに入ります。顧客の氏名・連絡先はマスク表示で、外部へのメール送信はありません。', '以示範帳號開啟 — 在登入畫面按［登入］即進入 KRSYS（krsys）租戶。客戶姓名、電話以遮罩顯示，不會對外寄信。') + '</p>' +
     '</section>';
@@ -3653,7 +3828,7 @@
       [L5('요청 도착', 'Request arrives', 'Yêu cầu đến', '依頼の到着', '請求抵達'),
        L5('외부 AI·바이어·고객 AI가 견적·계약·고객센터 문의를 정문으로 보냅니다.', 'An outside AI, a buyer or a customer AI sends a quote, contract or support request to the front door.', 'AI bên ngoài, người mua hoặc AI của khách gửi yêu cầu báo giá, hợp đồng, hỗ trợ tới cổng chính.', '外部AI・バイヤー・顧客AIが、見積・契約・サポートの依頼を正面玄関へ送ります。', '外部 AI、買家或客戶 AI 把報價、合約、客服請求送到入口。')],
       [L5('신원·위임 확인', 'Identity and delegation', 'Danh tính và uỷ quyền', '身元・委任の確認', '身分與委派確認'),
-       L5('8대 통합회원 SSO와 dt_ 위임 토큰으로 누가 어디까지 맡겼는지 확인합니다.', 'Single sign-on across the eight AIDODO sites plus a dt_ delegation token show who delegated what, and how far.', 'SSO 8 trang AIDODO và token uỷ quyền dt_ cho biết ai uỷ quyền việc gì, tới đâu.', 'AIDODO 8サイト共通のSSOとdt_委任トークンで、誰がどこまで任せたかを確認します。', '以 AIDODO 八站整合 SSO 與 dt_ 委派權杖確認誰委派了什麼、到哪裡。')],
+       L5('8대 통합회원(통합 로그인)과 위임 토큰으로 누가 어디까지 맡겼는지 확인합니다.', 'Unified sign-in across the eight AIDODO sites plus a delegation token show who delegated what, and how far.', 'Đăng nhập hợp nhất 8 trang AIDODO và token uỷ quyền cho biết ai uỷ quyền việc gì, tới đâu.', 'AIDODO 8サイト共通の統合ログインと委任トークンで、誰がどこまで任せたかを確認します。', '以 AIDODO 八站整合 SSO 與 dt_ 委派權杖確認誰委派了什麼、到哪裡。')],
       [L5('내부 에이전트 라우팅', 'Routed to in-house agents', 'Chuyển tới agent nội bộ', '社内エージェントへ振り分け', '轉交內部代理'),
        L5('견적(RFQ)·계약·고객센터·사내 도구를 맡은 에이전트로 일을 넘깁니다.', 'The work goes to the agent that owns quotes (RFQ), contracts, customer service or an internal tool.', 'Công việc được giao cho agent phụ trách báo giá (RFQ), hợp đồng, CS hoặc công cụ nội bộ.', '見積（RFQ）・契約・カスタマーサービス・社内ツールを担当するエージェントへ渡します。', '交給負責報價（RFQ）、合約、客服或內部工具的代理。')],
       [L5('TRACE 기록', 'TRACE record', 'Bản ghi TRACE', 'TRACE記録', 'TRACE 紀錄'),
@@ -4088,7 +4263,7 @@
           '<div class="sec-demo-c">' +
             '<p class="sec-demo-k">' + L5('KAMF 정문', 'KAMF front door', 'Cổng chính KAMF', 'KAMF 玄関', 'KAMF 入口') + '</p>' +
             '<ul class="sec-gate3">' +
-              '<li><b>①</b>' + L5('신원 인증 · 8대 통합회원 SSO', 'identity · eight-site SSO', 'danh tính · SSO 8 trang', '身元認証 · 8サイトSSO', '身分驗證 · 八站 SSO') + '</li>' +
+              '<li><b>①</b>' + L5('신원 인증 · 8대 통합회원(통합 로그인)', 'identity · eight-site unified sign-in', 'danh tính · đăng nhập hợp nhất 8 trang', '身元認証 · 8サイト統合ログイン', '身分驗證 · 八站整合登入') + '</li>' +
               '<li><b>②</b>' + L5('위임 · dt_ 위임 토큰(응대 범위)', 'delegation · dt_ token (support scope)', 'uỷ quyền · token dt_ (phạm vi hỗ trợ)', '委任 · dt_トークン（応対範囲）', '委派 · dt_ 權杖（應對範圍）') + '</li>' +
               '<li><b>③</b>' + L5('기록 · TRACE 원장', 'record · TRACE ledger', 'bản ghi · sổ TRACE', '記録 · TRACE台帳', '紀錄 · TRACE 帳本') + '</li>' +
             '</ul>' +
@@ -4214,7 +4389,7 @@
       [L5('시민 AI 도착', 'Citizen AI arrives', 'AI người dân đến', '市民AIの到着', '市民 AI 抵達'),
        L5('시민의 AI 비서가 “재산세 왜 올랐어요” 같은 질문을 정문으로 가져옵니다.', 'The citizen AI assistant brings a question such as “why did my property tax go up” to the front door.', 'Trợ lý AI của người dân mang câu hỏi như “sao thuế tài sản tăng” tới cổng chính.', '市民のAI秘書が「財産税はなぜ上がった」といった質問を玄関へ持ってきます。', '市民的 AI 助理把「財產稅為什麼漲了」這類問題帶到入口。')],
       [L5('신원·위임 확인', 'Identity and delegation', 'Danh tính và uỷ quyền', '身元・委任の確認', '身分與委派確認'),
-       L5('본인 확인과 열람 범위를 한 번만 확인합니다 — 8대 통합회원 SSO · dt_ 위임 토큰.', 'Identity and read scope are checked once — eight-site SSO and a dt_ delegation token.', 'Xác minh danh tính và phạm vi đọc một lần — SSO 8 trang và token dt_.', '本人確認と閲覧範囲を一度だけ確認します — AIDODO 8サイトSSO・dt_委任トークン。', '本人確認與讀取範圍只確認一次 — AIDODO 八站 SSO、dt_ 委派權杖。')],
+       L5('본인 확인과 열람 범위를 한 번만 확인합니다 — 8대 통합회원(통합 로그인) · 위임 토큰.', 'Identity and read scope are checked once — eight-site unified sign-in and a delegation token.', 'Xác minh danh tính và phạm vi đọc một lần — đăng nhập hợp nhất 8 trang và token uỷ quyền.', '本人確認と閲覧範囲を一度だけ確認します — AIDODO 8サイト統合ログイン・委任トークン。', '本人確認與讀取範圍只確認一次 — AIDODO 八站 SSO、dt_ 委派權杖。')],
       [L5('부서 창구 연결', 'Routed to the right desk', 'Chuyển tới quầy phụ trách', '担当窓口へ接続', '轉接承辦窗口'),
        L5('일반 민원·지방세·상하수도 담당 부서의 AI 창구로 넘깁니다.', 'Handed to the AI counter of the civil service, local tax or water team.', 'Chuyển tới quầy AI của phòng hành chính, thuế địa phương hoặc cấp thoát nước.', '住民窓口・地方税・上下水道の担当課のAI窓口へ渡します。', '交給一般民政、地方稅或上下水道承辦課的 AI 窗口。')],
       [L5('TRACE 기록', 'TRACE record', 'Bản ghi TRACE', 'TRACE記録', 'TRACE 紀錄'),
@@ -4304,7 +4479,7 @@
     const q = qs[qi] || '';
     const steps = [
       [L5('시민 AI', 'Citizen AI', 'AI người dân', '市民AI', '市民 AI'), '“' + q + '”'],
-      [L5('① 정문', '① Front door', '① Cổng chính', '① 玄関', '① 入口'), L5('신원 확인 — 본인·세대주 (8대 통합회원 SSO)', 'identity check — the person or householder (eight-site SSO)', 'xác minh danh tính — bản thân hoặc chủ hộ (SSO 8 trang)', '本人確認 — 本人・世帯主（AIDODO 8サイトSSO）', '本人確認 — 本人、戶長（八站 SSO）')],
+      [L5('① 정문', '① Front door', '① Cổng chính', '① 玄関', '① 入口'), L5('신원 확인 — 본인·세대주 (8대 통합회원 · 통합 로그인)', 'identity check — the person or householder (eight-site unified sign-in)', 'xác minh danh tính — bản thân hoặc chủ hộ (đăng nhập hợp nhất 8 trang)', '本人確認 — 本人・世帯主（AIDODO 8サイト統合ログイン）', '本人確認 — 本人、戶長（八站整合登入）')],
       [L5('② 위임', '② Delegation', '② Uỷ quyền', '② 委任', '② 委派'), d.scope],
       [L5('③ 연결', '③ Routed', '③ Kết nối', '③ 接続', '③ 轉接'), d.desk + L5(' 창구', ' counter', ' quầy', ' 窓口', ' 窗口')],
       [L5('④ 기록', '④ Record', '④ Bản ghi', '④ 記録', '④ 紀錄'), L5('TRACE — 질의·열람·회신을 봉인', 'TRACE — the question, the read and the reply are sealed', 'TRACE — câu hỏi, lượt đọc và phản hồi được niêm phong', 'TRACE — 質問・閲覧・返信を封緘', 'TRACE — 封存提問、讀取與回覆')],
@@ -4355,7 +4530,7 @@
     const items = [
       ['①',
        L5('신원 인증', 'Identity', 'Danh tính', '身元認証', '身分驗證'),
-       L5('8대 통합회원 · SSO. 소상공인·기업 담당자·공공 창구가 같은 계정 체계로 확인합니다.', 'Eight-site integrated account and SSO — the small business, the company staff and the public counter are checked on one account system.', 'Tài khoản tích hợp 8 trang và SSO — hộ kinh doanh, nhân viên doanh nghiệp và quầy công vụ xác minh trên cùng hệ thống.', 'AIDODO 8サイト統合会員・SSO。小規模事業者・企業担当者・公共窓口を同じアカウント体系で確認します。', '八站整合會員與 SSO。小微商家、企業人員、公共窗口以同一帳號體系確認。'),
+       L5('8대 통합회원 · 통합 로그인. 소상공인·기업 담당자·공공 창구가 같은 계정 체계로 확인합니다.', 'Eight-site integrated account and unified sign-in — the small business, the company staff and the public counter are checked on one account system.', 'Tài khoản tích hợp 8 trang và đăng nhập hợp nhất — hộ kinh doanh, nhân viên doanh nghiệp và quầy công vụ xác minh trên cùng hệ thống.', 'AIDODO 8サイト統合会員・統合ログイン。小規模事業者・企業担当者・公共窓口を同じアカウント体系で確認します。', '八站整合會員與整合登入。小微商家、企業人員、公共窗口以同一帳號體系確認。'),
        'https://cloud.aidodo.kr/account/', L5('내 계정', 'My account', 'Tài khoản', 'マイアカウント', '我的帳號')],
       ['②',
        L5('위임 권한', 'Delegated authority', 'Quyền uỷ quyền', '委任権限', '委派權限'),
@@ -4454,8 +4629,8 @@
             '<div class="df-map-bar">' +
               '<div class="df-livestats" id="dfLiveStats" role="status" aria-live="polite" title="' + L5('api.aidodo.kr/v1/kamf/stats 에서 60초마다 읽습니다. 적재 DB(소상공인·기업 리드·국내 중소기업·공공기관)와 Overture 전 세계 원천을 분리해 표시하고, 실제로 접수된 사장님 동의와 AI 응대만 따로 셉니다.', 'Read from api.aidodo.kr/v1/kamf/stats every 60 seconds. Loaded DB counts (small businesses, business leads, Korean SMEs, public institutions) are shown separately from the Overture global source; only real owner consents and AI replies are counted.', 'Đọc từ api.aidodo.kr/v1/kamf/stats mỗi 60 giây. CSDL đã nạp (hộ kinh doanh, doanh nghiệp tiềm năng, SME Hàn Quốc, cơ quan công) hiển thị tách biệt với nguồn toàn cầu Overture; chỉ đếm đồng ý của chủ quán và lượt AI trả lời thật.', 'api.aidodo.kr/v1/kamf/stats を60秒ごとに読みます。適載済みDB（小規模事業者・企業リード・韓国中小企業・公共機関）とOverture世界原典を分けて表示し、実際に受け付けたオーナー同意とAI応答だけを数えます。', '每 60 秒讀取 api.aidodo.kr/v1/kamf/stats。已載入資料庫（小微商家、企業名單、韓國中小企業、公共機構）與 Overture 全球原始資料分開顯示，只計真實收到的老闆同意與 AI 回覆。') + '">' +
                 '<span class="df-ls-live" aria-hidden="true"></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('소상공인 적재 DB', 'Loaded small-business DB', 'CSDL hộ kinh doanh đã nạp', '小規模事業者DB適載済み', '已載入小微商家DB') + '</span><b id="dfLsTotal">7,225,500</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('기업 리드', 'Business leads', 'Doanh nghiệp tiềm năng', '企業リード', '企業名單') + '</span><b id="dfLsLeads">5,275,075</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('소상공인 적재 DB', 'Loaded small-business DB', 'CSDL hộ kinh doanh đã nạp', '小規模事業者DB適載済み', '已載入小微商家DB') + '</span><b id="dfLsTotal">7,593,184</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('기업 리드', 'Business leads', 'Doanh nghiệp tiềm năng', '企業リード', '企業名單') + '</span><b id="dfLsLeads">5,275,152</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
                 '<span class="df-ls"><span class="df-ls-k">' + L5('국내 중소기업', 'Korean SMEs', 'SME Hàn Quốc', '韓国中小企業', '韓國中小企業') + '</span><b id="dfLsSme">1,258,672</b><span class="df-ls-u">' + L5('곳', '', '', '社', ' 家') + '</span></span>' +
                 '<span class="df-ls"><span class="df-ls-k">' + L5('공공기관', 'Public institutions', 'Cơ quan công', '公共機関', '公共機構') + '</span><b id="dfLsPublic">180</b><span class="df-ls-u">' + L5('곳', '', '', '機関', ' 家') + '</span></span>' +
                 '<span class="df-ls is-consent"><span class="df-ls-k">' + L5('등록·동의 매장', 'Registered & consented', 'Quán đăng ký · đồng ý', '登録・同意店舗', '登錄·同意店家') + '</span><b id="dfLsConsent">—</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
@@ -4502,7 +4677,7 @@
         '<div class="df-more-in">' +
       '<section class="df-why" id="dfLayers">' +
         '<div><b>' + L5('1층 · 공개 발견(동의 전)', 'Layer 1 · public discovery (before consent)', 'Tầng 1 · khám phá công khai (trước đồng ý)', '1層 · 公開発見（同意前）', '1 層 · 公開發現（同意前）') + '</b><span>' + L5('상호·업종·주소·대표 전화·영업시간 등 공개 기본 정보만 AI가 찾기 쉽게 정리합니다. “미등록(사장님 미확인) 정보”로 표시하고 출처·기준일을 적으며, 예약·상담·조율 버튼은 열지 않습니다. 비공개 개인정보는 빼고, 정보 정정·삭제 요청은 cs.aidodo.kr에서 받습니다.', 'Only public basics — name, category, address, main phone, hours — are organised for AI to find. Marked “unregistered (owner-unconfirmed) info” with source and as-of date; booking, enquiry and coordination buttons stay closed. Private personal data is left out, and correction or deletion requests go to cs.aidodo.kr.', 'Chỉ thông tin cơ bản công khai — tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa — được sắp xếp để AI dễ tìm. Ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)” kèm nguồn, ngày chuẩn; nút đặt chỗ, tư vấn, điều phối không mở. Không gồm thông tin cá nhân riêng tư; yêu cầu chỉnh sửa, xóa gửi về cs.aidodo.kr.', '店名・業種・住所・代表電話・営業時間など公開基本情報だけをAIが探しやすい形に整理します。「未登録（オーナー未確認）情報」と表示し出典・基準日を添え、予約・問い合わせ・調整ボタンは開きません。非公開の個人情報は除き、訂正・削除のご要望は cs.aidodo.kr で承ります。', '只把店名、業別、地址、代表電話、營業時間等公開基本資訊整理成 AI 容易尋找的樣貌。標示「未登錄（老闆未確認）資訊」並附來源與基準日，預約、諮詢、協調按鈕不開放。不含非公開個人資料，資訊更正、刪除請求請洽 cs.aidodo.kr。') + '</span></div>' +
-        '<div><b>' + L5('2층 · 등록·동의 후', 'Layer 2 · after registration and consent', 'Tầng 2 · sau đăng ký và đồng ý', '2層 · 登録・同意後', '2 層 · 登錄·同意後') + '</b><span>' + L5('사장님이 로그인해 등록·동의하면 메뉴·가격 확정, 주차·편의, 예약 규칙, 문의 접수, 판크 상담·사전 조율, 카카오 채널 버튼이 열립니다. “사장님 확인 완료”로 표시하며, 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'Once the owner signs in, registers and consents, the menu and prices are confirmed and parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. Marked “owner-confirmed”; each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập, đăng ký và đồng ý, thực đơn·giá được xác nhận và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao mở ra. Ghi “chủ quán đã xác nhận”; từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして登録・同意すると、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルボタンが開きます。「オーナー確認済み」と表示し、同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入、登錄並同意後，菜單與價格確認、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。標示「老闆已確認」，同意項目可逐項開關，隨時撤回。') + '</span></div>' +
+        '<div><b>' + L5('2층 · 등록·동의 후', 'Layer 2 · after registration and consent', 'Tầng 2 · sau đăng ký và đồng ý', '2層 · 登録・同意後', '2 層 · 登錄·同意後') + '</b><span>' + L5('사장님이 로그인해 등록·동의하면 메뉴·가격 확정, 주차·편의, 예약 규칙, 문의 접수, AI 비서 명함 상담·사전 조율, 카카오 채널 버튼이 열립니다. “사장님 확인 완료”로 표시하며, 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'Once the owner signs in, registers and consents, the menu and prices are confirmed and parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. Marked “owner-confirmed”; each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập, đăng ký và đồng ý, thực đơn·giá được xác nhận và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao mở ra. Ghi “chủ quán đã xác nhận”; từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして登録・同意すると、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、AI秘書名刺相談・事前調整、Kakaoチャンネルボタンが開きます。「オーナー確認済み」と表示し、同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入、登錄並同意後，菜單與價格確認、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。標示「老闆已確認」，同意項目可逐項開關，隨時撤回。') + '</span></div>' +
       '</section>' +
       '<section class="df-why">' +
         '<div><b>' + L5('사람에게는', 'For people', 'Cho người', '人には', '對人') + '</b><span>' + L5('매장 플레이스 — 메뉴·영업시간·예약·정보', 'a store place page — menu, hours, bookings, info', 'trang quán — thực đơn, giờ, đặt chỗ, thông tin', '店舗プレイス — メニュー・営業時間・予約・情報', '店家頁 — 菜單、營業時間、訂位、資訊') + '</span></div>' +
@@ -4584,7 +4759,7 @@
     const c = (ok && j && j.db_counts) || {};
     const ov = (ok && j && j.overture_source) || {};
     const t = ok ? dfNum(j.total_directory_stores != null ? j.total_directory_stores : c.small_business_stores) : null;
-    total.textContent = t || '7,225,500';
+    total.textContent = t || '7,593,184';
     const setNum = function (id, v) { const el = document.getElementById(id); if (el) el.textContent = v == null ? '—' : dfNum(v); };
     if (ok) {
       setNum('dfLsLeads', c.business_leads);
@@ -5115,12 +5290,12 @@
       '<p class="df-kh-k"><span class="df-kh-b">' + L5('1호 실전 모델', 'First live model', 'Mô hình thực tế đầu tiên', '実運用1号モデル', '首個實戰模型') + '</span>' +
         '<span class="df-kh-co">' + L5('주식회사 케이알시스', 'KRSYS Inc.', 'KRSYS Inc.', '株式会社KRSYS', 'KRSYS 股份有限公司') + '</span></p>' +
       '<h3 class="df-kh-t">🏢 ' + L5('케이알시스 (KRSYS)', 'KRSYS', 'KRSYS', 'KRSYS', 'KRSYS') + '</h3>' +
-      '<p class="df-kh-d">' + L5('AI 고객센터 · 영업·자동견적 · 판크 명함 — 실제로 돌아가는 화면으로 바로 갑니다.', 'AI help desk, sales and auto-quote, PANC cards — straight to the screens that actually run.', 'Tổng đài AI, bán hàng · báo giá tự động, danh thiếp PANC — đi thẳng tới màn hình đang chạy thật.', 'AI窓口・営業・自動見積・PANC名刺 — 実際に動いている画面へ直接。', 'AI 客服、業務 · 自動報價、PANC 名片 — 直接前往實際運作的畫面。') + '</p>' +
+      '<p class="df-kh-d">' + L5('AI 고객센터 · 영업·자동견적 · AI 비서 명함 — 실제로 돌아가는 화면으로 바로 갑니다.', 'AI help desk, sales and auto-quote, AI assistant cards — straight to the screens that actually run.', 'Tổng đài AI, bán hàng · báo giá tự động, danh thiếp PANC — đi thẳng tới màn hình đang chạy thật.', 'AI窓口・営業・自動見積・PANC名刺 — 実際に動いている画面へ直接。', 'AI 客服、業務 · 自動報價、PANC 名片 — 直接前往實際運作的畫面。') + '</p>' +
       '<div class="df-kh-a">' +
         '<a class="df-kh-link p" href="' + KRSYS_CS_URL + '" target="_blank" rel="noopener">' + L5('💬 AI CS 바로 열기', '💬 Open the AI help desk', '💬 Mở tổng đài AI', '💬 AI窓口を開く', '💬 開啟 AI 客服') + ' ↗</a>' +
         '<a class="df-kh-link" href="' + KRSYS_BPO_URL + '" target="_blank" rel="noopener">' + L5('⚡ 영업·견적', '⚡ Sales · quote', '⚡ Bán hàng · báo giá', '⚡ 営業・見積', '⚡ 業務 · 報價') + ' ↗</a>' +
-        '<a class="df-kh-link" href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener">' + L5('🪪 판크 의장 명함', '🪪 Chairman’s PANC card', '🪪 Danh thiếp PANC Chủ tịch', '🪪 会長のPANC名刺', '🪪 董事長 PANC 名片') + ' ↗</a>' +
-        '<a class="df-kh-link" href="' + KRSYS_PANC_LS + '" target="_blank" rel="noopener">' + L5('🪪 이동수 이사 명함', '🪪 Director Lee Dongsu’s PANC card', '🪪 Danh thiếp PANC GĐ Lee Dongsu', '🪪 李東洙取締役のPANC名刺', '🪪 李東洙理事 PANC 名片') + ' ↗</a>' +
+        '<a class="df-kh-link" href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener">' + L5('🪪 의장 AI 비서 명함', '🪪 Chairman’s AI assistant card', '🪪 Danh thiếp trợ lý AI Chủ tịch', '🪪 会長のAI秘書名刺', '🪪 董事長 AI 助理名片') + ' ↗</a>' +
+        '<a class="df-kh-link" href="' + KRSYS_PANC_LS + '" target="_blank" rel="noopener">' + L5('🪪 이동수 이사 명함', '🪪 Director Lee Dongsu’s AI assistant card', '🪪 Danh thiếp PANC GĐ Lee Dongsu', '🪪 李東洙取締役のAI秘書名刺', '🪪 李東洙理事 AI 助理名片') + ' ↗</a>' +
       '</div>' +
       '<button type="button" class="df-kh-more" data-sector-go="enterprise">' + L5('기업 탭에서 전체 보기', 'See it all in the Companies tab', 'Xem đầy đủ ở tab Doanh nghiệp', '企業タブで全体を見る', '在企業頁查看全部') + ' →</button>' +
     '</div>';
@@ -6568,7 +6743,7 @@
        「이미 로그인되어 있음 · 일반 회원 / 사장님 권한 구분」 안내를 보여 준다 (2026-12-19). */
     const sess = aidodoSessionNow();
     if (sess && !sessionAllowsOwner(sess)) { renderLoginMember(sess); return; }
-    if (t) t.textContent = L5('사장님 로그인 · KAMF 사용 설명서', 'Owner sign-in · KAMF guide', 'Đăng nhập chủ quán · hướng dẫn KAMF', 'オーナーログイン・KAMF使用説明書', '老闆登入 · KAMF 使用說明');
+    if (t) t.textContent = L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入');
     if (lead) lead.textContent = L5('등록비 0원 · 1분 연동으로 AI 검색부터 홍보·세금까지', 'No setup fee · one-minute link from AI search to promotion and tax', 'Miễn phí đăng ký · liên kết 1 phút từ tìm kiếm AI đến quảng bá và thuế', '登録料0円・1分連携でAI検索から宣伝・税務まで', '登録費 0 元 · 1 分鐘串接，從 AI 搜尋到宣傳、稅務');
     body.innerHTML = '' +
       /* 실제 로그인 CTA 는 모달 맨 위 — 모바일에서 하단 「AI 상담」 플로팅 버튼에 가리지 않게 (2026-12-19) */
@@ -6676,6 +6851,8 @@
     const s = aidodoSessionNow();
     const signed = sessionAllowsOwner(s);
     const who = (s && s.user && (s.user.name || s.user.email)) || '';
+    const chip = document.getElementById('owChip');
+    if (chip) chip.textContent = signed ? L5('사장님 모드 · KAMF MY', 'Owner mode · KAMF MY', 'Chế độ chủ quán · KAMF MY', 'オーナーモード · KAMF MY', '老闆模式 · KAMF MY') : L5('체험 사장님 모드', 'Trial owner mode', 'Chế độ chủ quán thử', '体験オーナーモード', '體驗老闆模式');
     p.innerHTML = signed
       ? '<b>' + L5('사장님 모드', 'Owner mode', 'Chế độ chủ quán', 'オーナーモード', '老闆模式') + '</b> · ' +
         esc(who) + ' · ' +
@@ -8023,11 +8200,11 @@
       chip: ['사장님 등록·요금', 'Owner sign-up · pricing', 'Đăng ký chủ quán · giá', 'オーナー登録・料金', '老闆登錄 · 費用'],
       kw: ['사장', '등록', '무료', '가입', '오너', 'owner', 'register', 'free', 'sign', 'chủ quán', 'đăng ký', 'miễn phí', 'オーナー', '登録', '無料', '老闆', '登錄', '免費'],
       a: [
-        '기본 등록은 등록비 0원, 첫 3개월은 무료 체험(파일럿)입니다. 그 뒤 입점·기본 AI 응대는 월 29,000원부터(VAT 별도)입니다. 사장님 로그인 → 상호·주소 확인 → 동의만 하시면 구글·네이버·AI 비서 연결은 저희가 챙깁니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
-        'Basic listing has no setup fee and the first 3 months are a free pilot. After that, listing and basic AI response start at ₩29,000/month (VAT excluded). Owner sign-in, confirm the shop name and address, then consent — we handle the Google, Naver and AI-assistant connections. Ranking is decided by each AI; KAMF does not guarantee it.',
-        'Đăng ký cơ bản miễn phí, 3 tháng đầu dùng thử miễn phí (pilot). Sau đó đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT). Đăng nhập chủ quán → xác nhận tên, địa chỉ → đồng ý; phần kết nối Google, Naver và trợ lý AI chúng tôi lo. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
-        '基本登録は登録料0円、最初の3か月は無料体験（パイロット）です。その後、掲載・基本AI応答は月29,000ウォンから（VAT別）です。オーナーログイン→店名・住所の確認→同意だけで、Google・Naver・AI秘書の接続はこちらで整えます。表示順位は各AIが決め、KAMFは保証しません。',
-        '基本登錄免登錄費，前 2 週為免費體驗（試辦）。之後上架與基本 AI 應對月 29,000 韓元起（VAT 另計）。老闆登入 → 確認店名、地址 → 同意，Google、Naver 與 AI 助理的連結由我們處理。曝光順序由各 AI 決定，KAMF 不保證。'
+        '동의 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 등록·동의하면 예약·사전 문진·AI 응대가 활성화됩니다. 요금은 매장 기본 등록·지도 목록 무료(등록비 0원), 입점·기본 AI 응대 첫 3개월 무료 · 이후 월 29,000원부터(VAT 별도)입니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
+        'Even before consent, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in, registers and consents, booking, pre-visit intake and AI replies are activated. Basic registration and map listing are free (KRW 0 setup fee); onboarding and basic AI response are free for the first 3 months, then from KRW 29,000/month (VAT excluded). Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Trước khi đồng ý, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập, đăng ký và đồng ý, đặt chỗ · phiếu trước khi đến · AI trả lời sẽ được bật. Đăng ký cơ bản và hiển thị trên bản đồ miễn phí (0 KRW); đăng ký và AI trả lời cơ bản miễn phí 3 tháng đầu, sau đó từ 29.000 KRW/tháng (chưa VAT). Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        '同意前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして登録・同意すると、予約・事前問診・AI応答が有効になります。基本登録・地図掲載は無料（登録料0円）、掲載・基本AI応答は最初の3か月無料・以降月29,000ウォンから（VAT別）です。表示順位は各AIが決め、KAMFは保証しません。',
+        '同意前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入、登錄並同意後，預約、事先問卷與 AI 應對才會啟用。基本登錄與地圖上架免費（登錄費 0 元）；上架與基本 AI 應對前 3 個月免費，之後月 29,000 韓元起（VAT 另計）。曝光順序由各 AI 決定，KAMF 不保證。'
       ],
       act: 'login'
     },
@@ -8104,7 +8281,7 @@
       '<div class="help-ans" id="helpAns">' + esc(T(cur.a)) + '</div>' +
       '<div class="help-act">' +
         (cur.act === 'aitalk' ? '<button type="button" class="pl-btn p" data-aitalk="' + esc(plStore) + '">' + L5('내 AI 비서와 대화', 'Talk with my AI assistant', 'Trò chuyện với trợ lý AI', '自分のAI秘書と話す', '與我的 AI 助理對話') + ' →</button>' : '') +
-        (cur.act === 'login' ? '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인 · 사용 설명서', 'Owner sign-in · owner guide', 'Đăng nhập chủ quán · hướng dẫn', 'オーナーログイン・使用説明書', '老闆登入 · 使用說明') + ' →</button>' : '') +
+        (cur.act === 'login' ? '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' →</button>' : '') +
       '</div>' +
       '<form class="help-form" data-help-form>' +
         '<input type="text" id="helpInput" placeholder="' + L5('궁금한 점을 적어 주세요', 'Type your question', 'Nhập câu hỏi', 'ご質問をどうぞ', '請輸入問題') + '" aria-label="' + L5('궁금한 점', 'Your question', 'Câu hỏi', 'ご質問', '問題') + '">' +
@@ -8555,7 +8732,7 @@
       /* ── 사장님 · 매장 등록 (등록 입구는 하나) ─────────── */
       html += '<p class="dw-kicker is-main">' + L5('사장님 · 매장 등록', 'Owners · list your store', 'Chủ quán · đăng ký quán', 'オーナー・店舗登録', '老闆 · 店家登錄') + '</p>';
       html += dwRow('📝', L5('매장 정보 입력 · QR 등록', 'Enter store details · QR registration', 'Nhập thông tin quán · đăng ký QR', '店舗情報の入力・QR登録', '輸入店家資訊 · QR 登錄'), L5('QR·지도 링크로 상호·주소를 채워 입력', 'Fill the name and address from a QR or map link', 'Điền tên, địa chỉ từ QR hoặc liên kết bản đồ', 'QR・地図リンクから店名・住所を入力', '用 QR、地圖連結填入店名與地址'), 'data-qrreg');
-      html += dwRow('🔑', L5('사장님 로그인 · 사용 설명서', 'Owner sign-in · owner guide', 'Đăng nhập chủ quán · hướng dẫn', 'オーナーログイン・使用説明書', '老闆登入 · 使用說明'), L5('통합 로그인 · 첫 3개월 무료 체험 · 사용 설명', 'One sign-in · first 3 months free · how it works', 'Một lần đăng nhập · 3 tháng đầu miễn phí · cách dùng', '統合ログイン・最初の3か月無料・使い方', '整合登入 · 前 3 個月免費 · 使用說明'), 'id="drawerLogin"');
+      html += dwRow('🔑', L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入'), L5('통합 로그인 · 첫 3개월 무료 체험 · 사용 설명', 'One sign-in · first 3 months free · how it works', 'Một lần đăng nhập · 3 tháng đầu miễn phí · cách dùng', '統合ログイン・最初の3か月無料・使い方', '整合登入 · 前 3 個月免費 · 使用說明'), 'id="drawerLogin"');
       html += '<div class="dw-price" role="note">' +
         '<p class="dw-price-h">' + L5('요금', 'Pricing', 'Giá', '料金', '費用') + '</p>' +
         '<p class="dw-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 3개월 무료 체험(파일럿) · 기본 등록(등록비 0원)', 'First 3 months free trial (pilot) · basic listing (₩0 setup fee)', '3 tháng đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の3か月無料体験（パイロット）・基本登録（登録料0ウォン）', '前 3 個月免費體驗（試辦）· 基本登錄（登錄費 0 韓元）') + '</p>' +
@@ -8613,6 +8790,13 @@
         '<span class="dw-txt"><b>' + r[1] + '</b><em>' + r[2] + '</em></span></button>';
     }).join('') +
       '<div class="dw-sep" role="separator"></div>' +
+      '<a class="dw-item" href="https://cloud.aidodo.kr/account/?site=kamf&stay=1" target="_blank" rel="noopener">' +
+        '<span class="dw-emo" aria-hidden="true">🪪</span>' +
+        '<span class="dw-txt"><b>' + L5('KAMF MY — 내 계정·요금제·동의 관리', 'KAMF MY — account, plan and consent', 'KAMF MY — tài khoản, gói, đồng ý', 'KAMF MY — アカウント・料金・同意管理', 'KAMF MY — 帳號、方案與同意管理') + '</b>' +
+        '<em>' + L5('사장님 전용 내 정보 · 첫 3개월 무료 · 이후 월 29,000원부터', 'Owner account · first 3 months free, then from KRW 29,000/mo', 'Tài khoản chủ quán · 3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng', 'オーナー専用マイページ · 最初の3か月無料・以降月29,000ウォンから', '老闆專屬帳號 · 前 3 個月免費 · 之後月 29,000 韓元起') + '</em></span></a>' +
+      '<a class="dw-item" href="/kamf-owner/">' +
+        '<span class="dw-emo" aria-hidden="true">🏪</span>' +
+        '<span class="dw-txt"><b>' + L5('사장님 관리 콘솔 (/kamf-owner/)', 'Owner console (/kamf-owner/)', 'Màn hình quản lý chủ quán (/kamf-owner/)', 'オーナー管理コンソール (/kamf-owner/)', '老闆管理主控台 (/kamf-owner/)') + '</b></span></a>' +
       pickleDrawerRow() +
       '<button type="button" class="dw-item" data-ow="crm">' +
         '<span class="dw-emo" aria-hidden="true">🗂️</span>' +
@@ -8763,18 +8947,35 @@
   }
 
   /* ?mode=owner 게이트 — 로그인한 사장님·관리자만 사장님 화면을 연다.
-     비로그인이거나 권한이 없으면 「사장님을 위한 KAMF 사용 설명서 + 로그인」을 먼저 띄운다. */
-  const ownerGate = { allowed: false, pending: false };
+     비로그인이면 설명서 모달을 거치지 않고 바로 통합 로그인(account/?site=kamf&next=?mode=owner)으로 보낸다.
+     로그인은 했지만 사장님 권한이 없으면 권한 안내 모달을 보여 준다. */
+  const ownerGate = { allowed: false, pending: false, redirected: false };
+  function goConsentLogin(url) {
+    try { sessionStorage.setItem('kamf.afterLogin', 'owner'); } catch (e) {}
+    location.href = url;
+  }
   async function openOwnerGate() {
     if (ownerGate.pending) return false;
     ownerGate.pending = true;
     let s = aidodoSessionNow();
-    const acc = window.aidodoAccount;
-    if (!s && acc && acc.refresh && acc.status && acc.status() !== 'guest') {
-      try {
-        const fresh = await acc.refresh();
-        if (fresh && fresh.authenticated) s = fresh;
-      } catch (e) { /* 확인 실패 → 설명서로 */ }
+    let acc = window.aidodoAccount;
+    /* 계정 위젯이 아직 로드·세션 확인 중이면 잠깐 기다린다 — 사장님이 로그인한 상태에서
+       ?mode=owner 로 들어왔는데 위젯이 늦게 떠서 로그인 화면으로 튕기는 일을 막는다. */
+    if (!s) {
+      const t0 = Date.now();
+      while (Date.now() - t0 < 1800) {
+        acc = window.aidodoAccount;
+        s = aidodoSessionNow();
+        if (s) break;
+        if (acc && acc.status && acc.status() === 'guest') break;
+        if (acc && acc.refresh && acc.status && acc.status() !== 'guest') {
+          try {
+            const fresh = await acc.refresh();
+            if (fresh && fresh.authenticated) { s = fresh; break; }
+          } catch (e) { /* 확인 실패 → 아래에서 로그인으로 */ }
+        }
+        await new Promise(function (r) { setTimeout(r, 120); });
+      }
     }
     ownerGate.pending = false;
     if (sessionAllowsOwner(s)) {
@@ -8785,24 +8986,39 @@
     }
     ownerGate.allowed = false;
     if (mode === 'owner') setMode('guest', { keepView: true, noHistory: true });
-    renderLogin();
-    openModal('loginModal');
+    if (s && s.authenticated) {
+      /* 로그인은 됐지만 사장님 권한이 없는 계정 */
+      renderLogin();
+      openModal('loginModal');
+      return false;
+    }
+    /* 비로그인 — 설명서 모달 없이 통합 로그인으로 바로 이동 */
+    if (!ownerGate.redirected) {
+      ownerGate.redirected = true;
+      goConsentLogin(kamfAccountUrl(KAMF_OWNER_URL));
+    }
     return false;
   }
   async function openLogin() {
-    /* 이미 통합 로그인한 사장님·관리자면 설명 모달 없이 KAMF 사장님 관리 화면(?mode=owner)으로 바로 들어간다. */
+    /* 이미 통합 로그인한 사장님·관리자면 KAMF 사장님 관리 화면(?mode=owner)으로 바로 들어간다. */
     let s = aidodoSessionNow();
     const acc = window.aidodoAccount;
-    /* 위젯이 아직 확인 중일 때만 새로 조회한다(이미 미로그인으로 확인됐으면 기다리지 않고 모달). */
+    /* 위젯이 아직 확인 중일 때만 새로 조회한다(이미 미로그인으로 확인됐으면 바로 로그인으로). */
     if (!s && acc && acc.refresh && acc.status && acc.status() === 'loading') {
       try {
         const fresh = await acc.refresh();
         if (fresh && fresh.authenticated) s = fresh;
-      } catch (e) { /* 로그인 확인 실패 → 설명 모달로 */ }
+      } catch (e) { /* 로그인 확인 실패 → 로그인으로 */ }
     }
     if (sessionAllowsOwner(s)) { setMode('owner'); return; }
-    renderLogin();
-    openModal('loginModal');
+    if (s && s.authenticated) {
+      /* 일반 회원(사장님 권한 없음) — 안내 모달 */
+      renderLogin();
+      openModal('loginModal');
+      return;
+    }
+    /* 비로그인 — 로그인 버튼을 누르면 설명서 모달 없이 통합 로그인 화면으로 바로 이동 */
+    goConsentLogin(kamfAccountUrl(KAMF_OWNER_URL));
   }
   function openShare() {
     renderShare();
@@ -9771,6 +9987,20 @@
     wirePlace();
     applyLang(start);
 
+    /* ?consent=<매장명> — 로그인 뒤 돌아온 사장님에게 그 매장 동의 모달을 바로 이어서 연다. */
+    let pendingConsentName = '';
+    try {
+      pendingConsentName = String(new URLSearchParams(location.search).get('consent') || '').trim();
+      if (pendingConsentName) {
+        const u0 = new URL(location.href);
+        u0.searchParams.delete('consent');
+        history.replaceState(null, '', u0.pathname + (u0.search || '') + (u0.hash || ''));
+      }
+    } catch (e) {}
+    if (pendingConsentName) {
+      setTimeout(function () { openConsent(pendingConsentName); }, 260);
+    }
+
     /* 모드: 기본은 고객용 플레이스. ?mode=owner 또는 이 탭에서 넘어온 값이 있으면 사장님 화면. */
     let wantMode = 'guest';
     const qMode = (new URLSearchParams(location.search).get('mode') || '').toLowerCase();
@@ -9798,6 +10028,7 @@
     document.addEventListener('aidodo:account', function (ev) {
       const d = ev && ev.detail ? ev.detail : {};
       tidyAccountWidget(d.status === 'member');   /* 로그인 전에는 위젯 로그인 링크를 숨겨 진입을 하나로 */
+      if ($('#consentModal') && $('#consentModal').classList.contains('open')) consentApplySession();
       let qm = '';
       try { qm = (new URLSearchParams(location.search).get('mode') || '').toLowerCase(); } catch (e) {}
       if (qm !== 'owner' || mode === 'owner' || ownerGate.pending) return;

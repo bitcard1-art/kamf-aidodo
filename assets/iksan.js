@@ -66,7 +66,7 @@
   if (!EXT.NT) {
     EXT.NT = {
       code: 'NT', group: 'EXTVN',
-      file: 'data/nhatrang-merchants.json', count: 1004,
+      file: 'data/nhatrang-merchants.json', count: 1053,
       name: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       short: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       sign: ['나트랑 (Nha Trang)', 'Nha Trang', 'Nha Trang', 'ニャチャン (Nha Trang)', '芽莊 (Nha Trang)'],
