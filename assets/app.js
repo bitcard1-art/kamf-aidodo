@@ -5875,6 +5875,27 @@
          처음에는 한 손가락 드래그를 꺼 두어 목록 스크롤이 지나가고, 지도를 한 번 누르면 드래그를 켠다. */
       const touchFirst = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
       dfMap = L.map(host, { scrollWheelZoom: false, zoomControl: true, attributionControl: true, dragging: !touchFirst });
+      /* 사장님 모드에서처럼 지도가 숨겨진(높이·폭 0) 동안에는 flyTo 계열 애니메이션 중 unproject 가 NaN 좌표로 던진다(Leaflet).
+         숨김이면 애니메이션 대신 즉시 이동(setView)으로 처리해 콜솔 에러를 없앤다 (2026-12-19). */
+      (function guardHiddenFly(map) {
+        const hidden = function () { const c = map.getContainer(); return !c || !c.offsetWidth || !c.offsetHeight; };
+        const flyTo = map.flyTo.bind(map);
+        const flyToBounds = map.flyToBounds.bind(map);
+        map.flyTo = function (center, zoom, opts) {
+          if (hidden()) { try { return map.setView(center, zoom || map.getZoom(), { animate: false }); } catch (e) { return map; } }
+          return flyTo(center, zoom, opts);
+        };
+        map.flyToBounds = function (bounds, opts) {
+          if (hidden()) {
+            try {
+              const c = bounds && bounds.getCenter ? bounds.getCenter() : null;
+              if (c) return map.setView(c, Math.min(map.getZoom() || 12, 12), { animate: false });
+            } catch (e) {}
+            return map;
+          }
+          return flyToBounds(bounds, opts);
+        };
+      })(dfMap);
       if (touchFirst) {
         const enableDrag = function () {
           try { if (!dfMap || dfMap.dragging.enabled()) return; dfMap.dragging.enable(); } catch (e) { return; }
