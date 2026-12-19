@@ -110,7 +110,7 @@
     if (/카페|커피|제과|제과제빵|베이커리|디저트|아이스크림|버블티|찻집|주스/.test(String(it.catS || ''))) return true;
     /* 해외 데이터는 중분류가 '기타음식'이거나 비어 있어 상호·소분류로 카페를 알아본다(국내 결과 불변). */
     if (!isExt(state.active) || it.catL !== '음식') return false;
-    return /카페|커피|제과|베이커리|디저트|cafe|cà\s*phê|ca\s*phe|coffee|espresso|roastery|bakery|tea\s*house|찻집|아이스크림|ice\s*cream|gelato|버블티|bubble\s*tea|주스|juice|도넛|donut|디저트/i.test(textOf(it));
+    return /카페|커피|제과|베이커리|디저트|cafe|cà\s*phê|ca\s*phe|coffee|espresso|roastery|bakery|tea\s*house|찻집|아이스크림|ice\s*cream|gelato|버블티|bubble\s*tea|주스|juice|도넛|donut|디저트|egg\s*coffee|tráng\s*miệng|trang\s*mieng|sweets?|スイーツ|タピオカ|珍珠奶茶|甜點|甜点|蛋咖啡|boba/i.test(textOf(it));
   }
   function FOOD_TEST(it) { return it.catL === '음식'; }
   /* 한식 — 국내 공공데이터는 중분류 '한식'이 있지만, 해외(OpenStreetMap) 데이터에는
@@ -190,7 +190,7 @@
   var CUISINE_WIDE = { '피자': '양식', '파스타': '양식', '스테이크': '양식', '이탈리안': '양식' };
   /* 검색어 → 업종 조건 (공공데이터 업종 분류에 실제로 있는 값만 사용) */
   var SYN = [
-    { match: ['맛집', '밥집', '식당', '음식점', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '레스토랑', 'restaurant', 'food', 'eat', 'meal', 'eatery', 'dining', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食'],
+    { match: ['맛집', '밥집', '식당', '음식점', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '레스토랑', 'restaurant', 'food', 'eat', 'meal', 'eatery', 'dining', 'quán ăn', 'quánăn', 'nhàhàng', 'レストラン', '料理', '食事', '餐廳', '美食', 'ローカルグルメ', '在地美食', 'グルメ'],
       test: FOOD_TEST },
     { match: ['삼겹살', '고기', '갈비', '족발', '보쌈', '숯불', '육회', '바베큐', 'bbq', '고깃집'],
       test: MEAT_TEST },
@@ -220,16 +220,16 @@
       test: dishTest(/순두부/) },
     { match: ['제육', '제육볶음'],
       test: dishTest(/제육/) },
-    { match: ['카페', '커피', '디저트', '베이커리', '빵', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'càphê', 'coffeeshop', 'カフェ', '喫茶', '咖啡', '甜點', '버블티'],
+    { match: ['카페', '커피', '디저트', '베이커리', '빵', 'cafe', 'coffee', 'dessert', 'bakery', 'cà phê', 'càphê', 'coffeeshop', 'カフェ', '喫茶', '咖啡', '甜點', '甜点', '버블티', 'bubbletea', 'boba', 'タピオカ', '珍珠奶茶', 'スイーツ', 'brunch', '브런치', '에그커피', 'eggcoffee', 'エッグコーヒー', '蛋咖啡', 'trángmiệng', 'tráng miệng', '雰囲気カフェ', '氛圍咖啡'],
       test: CAFE_TEST },
-    { match: ['술집', '주점', '호프', '포차', '맥주', 'bar', 'pub', 'beer', 'quán nhậu', '居酒屋', '술'],
-      test: function (it) { return it.catM === '주점'; } },
+    { match: ['술집', '주점', '호프', '포차', '맥주', 'bar', 'pub', 'beer', 'quán nhậu', '居酒屋', '술', '바', '펍', 'バー', 'パブ', '酒吧', '夜店', 'bia', 'quánbar'],
+      test: function (it) { return it.catM === '주점' || (isExt(state.active) && it.catL === '음식' && /주점|bar|pub|ナイトクラブ|nightclub|居酒屋/i.test(String(it.catS || '') + ' ' + String(it.catM || ''))); } },
     { match: ['한식', 'korean', 'korea', 'hàn quốc', '韓国', '韓式', '한식당', '한식집', '한국음식', '한국요리'],
       test: HANGUK_TEST },
-    { match: ['중식', '중국', '짜장', '짬뽕', '마라', '탕수육', 'chinese', 'china', 'trung quốc', '中華', '中餐', '딤섬', 'dim sum', '훠궈', 'hot pot'],
-      test: cuisineTest('중식', /중식|중국|중화|china|chinese|trung quốc|中華|中餐|中菜|dim\s*sum|딤섬|마라|짜장|짬뽕|탕수육|훠궈|hot\s*pot|만두|dumpling/) },
-    { match: ['일식', '초밥', '스시', '라멘', '사시미', '회', '이자카야', '우동', '돈카츠', '돈까스', '규동', '소바', 'japanese', 'sushi', 'sashimi', 'ramen', 'izakaya', 'nhật', '日本', '寿司', '日式'],
-      test: cuisineTest('일식', /일식|일본|japan|japanese|sushi|스시|초밥|사시미|sashimi|ramen|라멘|nhật|nhật bản|日本|寿司|刺身|udon|우동|돈코츠|돈카츠|돈까스|야키토리|yakitori|izakaya|이자카야|규동|소바|soba|가라아게/) },
+    { match: ['중식', '중국', '짜장', '짬뽕', '마라', '탕수육', 'chinese', 'china', 'trung quốc', '中華', '中餐', '딤섬', 'dim sum', 'dimsum', '훠궈', 'hot pot', '飲茶', '點心', '点心', '饮茶'],
+      test: cuisineTest('중식', /중식|중국|중화|china|chinese|trung quốc|中華|中餐|中菜|dim\s*sum|dimsum|딤섬|마라|짜장|짬뽕|탕수육|훠궈|hot\s*pot|만두|dumpling|飲茶|點心|点心/) },
+    { match: ['일식', '초밥', '스시', '라멘', '사시미', '회', '이자카야', '우동', '돈카츠', '돈까스', '규동', '소바', 'japanese', 'sushi', 'sashimi', 'ramen', 'izakaya', 'nhật', '日本', '寿司', '日式', 'ラーメン', '居酒屋', '拉麵', '拉面', '和食'],
+      test: cuisineTest('일식', /일식|일본|japan|japanese|sushi|스시|초밥|사시미|sashimi|ramen|라멘|nhật|nhật bản|日本|寿司|刺身|udon|우동|돈코츠|돈카츠|돈까스|야키토리|yakitori|izakaya|이자카야|규동|소바|soba|가라아게|ラーメン|居酒屋|拉麵|拉面|和食/) },
     { match: ['피자', 'pizza'],
       test: nameTest(/피자|pizza|pizzeria/i, /피자/) },
     { match: ['파스타', '스파게티', '이탈리안', '리조또', 'pasta', 'spaghetti', 'italian'],
@@ -240,8 +240,8 @@
       test: cuisineTest(['서양식', '양식'], /서양식|양식|western|italian|이탈리안|pasta|파스타|spaghetti|스파게티|리조또|risotto|pizza|피자|steak|스테이크|french|프랑스|burger|버거|american|미국식|러시아|그리스|mexican|멕시코|bistro|비스트로|grill/) },
     { match: ['베트남', '베트남식', '베트남요리', '쌀국수', '분짜', '반미', '월남쌈', 'vietnamese', 'pho', 'phở', 'banh mi', 'bun cha', 'việt'],
       test: cuisineTest(['동남아시아'], /베트남|vietnam|việt|phở|\bpho\b|bún|bun\s*cha|banh\s*mi|반미|분짜|쌀국수|월남쌈/) },
-    { match: ['태국', '태국식', '태국요리', '팟타이', '똠얌', '쏨땀', 'thai', 'pad thai'],
-      test: cuisineTest([], /태국|thai|thái|팟타이|pad\s*thai|똠얌|tom\s*yam|쏨땀|쏨탐/) },
+    { match: ['태국', '태국식', '태국요리', '팟타이', '똠얌', '쏨땀', 'thai', 'pad thai', 'padthai', 'thái', 'パッタイ', 'タイ料理', '泰式炒河粉', '泰國菜', '泰国菜'],
+      test: cuisineTest([], /태국|thai|thái|팟타이|pad\s*thai|padthai|똠얌|tom\s*yam|쏨땀|쏨탐|パッタイ|タイ料理|泰式|泰國菜|泰国菜/) },
     { match: ['인도', '인도식', '인도요리', '커리', '카레', '인도네시아', 'indian', 'curry'],
       test: function (it) {
         /* '인도'가 '인도네시아'를 잡지 않게 앞뒤를 살핀다. */
@@ -251,8 +251,8 @@
         if (!isExt(state.active)) return false;
         return re.test(textOf(it));
       } },
-    { match: ['해산물', '해물', '수산', '횟집', '조개구이', 'seafood', 'hải sản', 'hai san', 'oyster'],
-      test: nameTest(/해산물|해물|수산|seafood|hải\s*sản|hai\s*san|fish|조개|굴|oyster|sashimi|회\s*전문|횟집/i, /해산물|해물|수산|횟집|조개|해조/) },
+    { match: ['해산물', '해물', '수산', '횟집', '조개구이', 'seafood', 'hải sản', 'hảisản', 'hai san', 'haisan', 'oyster', 'シーフード', '海鮮', '海鲜'],
+      test: nameTest(/해산물|해물|수산|seafood|hải\s*sản|haisan|hai\s*san|fish|조개|굴|oyster|sashimi|회\s*전문|횟집|シーフード|海鮮|海鲜/i, /해산물|해물|수산|횟집|조개|해조/) },
     { match: ['치킨', '닭강정', '프라이드치킨', '통닭', 'chicken', 'fried chicken', 'gà rán', 'karaage', '가라아게'],
       test: nameTest(/치킨|chicken|gà\s*rán|ga\s*ran|karaage|가라아게|닭강정|통닭|치킨집/i, /치킨|통닭|닭강정|닭\/오리고기/) },
     { match: ['분식', '김밥', '떡볶이', '만두', 'snack', 'bánh', 'スナック', '小吃'],
@@ -276,7 +276,7 @@
     /* 스파·마사지는 해외 데이터에서 중분류(catM) '이용·미용'에 소분류 스파·마사지·뷰티로 들어온다 —
        소분류·중분류를 함께 보고('방콕 마사지'가 상호 일치로 새지 않도록),
        소분류가 '뷰티'여도 상호에 spa·massage 가 있으면 스파·마사지 매장으로 본다(Sen Spa·Champa Spa 등). */
-    { match: ['스파', '마사지', '마시지', '마시사지', '맛사지', '마싸지', '마사쥐', '아로마', '아로마테라피', '핫스톤', '타이마사지', '오일마사지', 'spa', 'massage', 'aroma', 'hot stone', 'hotstone', '웰니스', 'wellness', '이용미용', '뷰티', 'beauty', '사우나', 'sauna', '온천', '네일', 'nail', 'массаж', 'マッサージ', 'スパ', '按摩', '香氛', '熱石'],
+    { match: ['스파', '마사지', '마시지', '마시사지', '맛사지', '마싸지', '마사쥐', '아로마', '아로마테라피', '핫스톤', '타이마사지', '오일마사지', 'spa', 'massage', 'aroma', 'hot stone', 'hotstone', '웰니스', 'wellness', '이용미용', '뷰티', 'beauty', '사우나', 'sauna', '온천', '네일', 'nail', 'массаж', 'マッサージ', 'スパ', '按摩', '香氛', '熱石', 'thaimassage', 'タイマッサージ', '泰式按摩', 'ローカルスパ', '温泉', '溫泉', 'onsen'],
       test: function (it) {
         var nm = String(it.name || '');
         var cs = String(it.catS || ''), cm = String(it.catM || '');
@@ -292,7 +292,7 @@
         /* 숙박(호텔)·음식(카페)·소매·의료는 상호에 spa·aroma 가 들어가도 스파 매장이 아니다. */
         if (it.catL === '숙박' || it.catL === '음식' || it.catL === '소매' || it.catL === '보건의료') return false;
         /* 그 밖에는 상호·소분류에 스파·마사지·웰니스·아로마·사우나가 있는 매장만 (예: 요가·웰니스). */
-        return /\bspa\b|massage|массаж|マッサージ|按摩|スパ|aroma|아로마|온천|사우나|sauna|wellness|웰니스|hot\s*spring|herbal|foot\s*massage|body\s*massage|thai\s*massage/i.test(textOf(it));
+        return /\bspa\b|massage|массаж|マッサージ|按摩|スパ|aroma|아로마|온천|사우나|sauna|wellness|웰니스|hot\s*spring|herbal|foot\s*massage|body\s*massage|thai\s*massage|タイマッサージ|泰式按摩|ローカルスパ|温泉|溫泉|onsen/i.test(textOf(it));
       } },
     { match: ['여행사', '투어', 'travel agency', 'travel_agent', 'tour', 'excursion', 'ツアー', '旅行', '旅行社'],
       test: function (it) { return /여행사|여행·티켓/.test(it.catS); } },
@@ -302,13 +302,13 @@
       test: function (it) { return /수리|정비|세차/.test(it.catM); } },
     { match: ['병원', '의원', '치과', '한의원', 'clinic', 'hospital', 'bệnh viện', '病院', '医院', '醫院'],
       test: function (it) { return it.catL === '보건의료'; } },
-    { match: ['약국', 'pharmacy', 'nhà thuốc', '薬局', '藥局'],
-      test: function (it) { return /약국/.test(it.catS); } },
+    { match: ['약국', 'pharmacy', 'nhà thuốc', 'nhàthuốc', '薬局', '藥局', 'ドラッグストア', '藥妝', '药妆', '드럭스토어', 'drugstore'],
+      test: function (it) { return /약국|드럭스토어|drugstore|ドラッグストア|藥妝|药妆/i.test(String(it.catS || '') + ' ' + String(it.catM || '')); } },
     { match: ['마트', '편의점', '슈퍼', 'market', 'mart', 'chợ', 'スーパー', '超市'],
       test: function (it) { return /슈퍼마켓|편의점|마트|종합 소매|종합소매/.test(it.catS + ' ' + it.catM); } },
     { match: ['관광', '명소', '여행지', 'sightseeing', 'attraction', '観光', '観光地', '景點', '景点'],
       test: function (it) { return it.catL === '관광·여가' || /관광지|명소/.test(it.catS); } },
-    { match: ['숙박', '호텔', '모텔', '펜션', '여관', 'hotel', 'motel', 'khách sạn', 'ホテル', '旅館', '飯店'],
+    { match: ['숙박', '호텔', '모텔', '펜션', '여관', 'hotel', 'motel', 'khách sạn', 'ホテル', '旅館', '飯店', '료칸', 'ryokan', '旅馆', '民宿'],
       test: function (it) { return it.catL === '숙박'; } },
     { match: ['학원', '교육', 'academy', 'school', 'giáo dục', '塾', '教育', '補習'],
       test: function (it) { return it.catL === '교육'; } },
@@ -316,11 +316,66 @@
       test: function (it) { return it.catL === '부동산'; } },
     { match: ['헬스', '체육', '스포츠', 'gym', 'sport', 'thể thao', 'スポーツ', '運動'],
       test: function (it) { return it.catL === '예술·스포츠'; } },
-    { match: ['옷', '의류', '패션', 'clothes', 'fashion', 'quần áo', '服', '衣服'],
-      test: function (it) { return it.catM === '섬유·의복·신발 소매'; } },
+    { match: ['옷', '의류', '패션', '잡화', '신발', '가방', '부티크', 'clothes', 'clothing', 'fashion', 'apparel', 'boutique', 'quần áo', 'quầnáo', '衣類', '衣服', '服飾', '時尚', '服装'],
+      test: function (it) {
+        if (it.catM === '섬유·의복·신발 소매' || it.catM === '의류·패션') return true;
+        if (/의류|패션|잡화|신발|가방|부티크|의복/.test(String(it.catS || ''))) return true;
+        return isExt(state.active) && it.catL === '소매' && /의류|패션|잡화|신발|가방|부티크|clothes|clothing|fashion|apparel|boutique|shoes|handbag/i.test(textOf(it));
+      } },
     { match: ['화장품', 'cosmetic', 'mỹ phẩm', '化粧品', '化妝品'],
-      test: function (it) { return /화장품/.test(it.catS); } }
+      test: function (it) { return /화장품/.test(it.catS); } },
+    /* ── 지역별 트렌드 칩 + 쇼핑·시장 매칭 (2026-12-19) ─────────────────────────────
+       공식 추천 칩에는 절대 쓰지 않는 말(짝퉁·이미테이션·미러급·레플리카·가품 등)을
+       사용자가 직접 검색창에 넣은 경우에만, 소매(시장·쇼핑몰·의류·잡화·기념품) 매장으로
+       조용히 이어 준다 — 그 말 자체는 화면 문구·추천 칩에 쓰지 않는다. */
+    { match: ['야시장', 'nightmarket', 'chợđêm', '夜市', 'ナイトマーケット'],
+      test: function (it) {
+        if (it.catM === '시장') return true;
+        return /야시장|night\s*market|nightmarket|chợ\s*đêm|夜市|ナイトマーケット|night\s*bazaar/i.test(textOf(it));
+      } },
+    { match: ['쇼핑', '쇼핑몰', '백화점', '아울렛', '면세점', '시장', '재래시장', '전통시장', '소매', '잡화', '상점', 'boutique', '부티크',
+              'shopping', 'shoppingmall', 'mall', 'departmentstore', 'outlet', 'dutyfree', 'retail', 'market', 'markets', 'shop', 'shops', 'store', 'stores', 'bazaar',
+              'muasam', 'chợ', 'cho', 'trung tâm thương mại', 'chợtruyềnthống',
+              'ショッピング', 'ショッピングモール', '百貨店', '市場', 'お買い物', '買い物',
+              '購物', '商场', '商場', '百货', '百貨公司', '超市', '市场', '购物',
+              '짝퉁', '짝퉁가방', '이미테이션', '미러급', '미러', '레플리카', '레플리카급', '레플', '가품', '이밋', '이밋테이션', '위조품', '복제품', '카피',
+              'fake', 'fakes', 'fakegoods', 'imitation', 'imitations', 'replica', 'replicas', 'knockoff', 'knockoffs', 'copy', 'highcopy', 'supercopy', 'aaa',
+              'レプリカ', 'レプリカ品', 'コピー品', '仿品', '高仿', '假货', '假貨', 'hàng nhái', 'hàng fake', 'hàng giả'],
+      test: function (it) { return it.catL === '소매'; } },
+    { match: ['기념품', '선물', '특산품', 'souvenir', 'souvenirs', 'souvenirshop', 'giftshop', 'gift', 'gifts', 'quàlưuniệm', 'quà', 'お土産', '紀念品', '伴手禮', '礼品', '纪念品', '伴手礼'],
+      test: function (it) {
+        if (it.catM === '선물·기념품') return true;
+        if (/기념품|선물|특산품/.test(String(it.catS || ''))) return true;
+        return /souvenir|gift\s*shop|quà\s*lưu\s*niệm|기념품|お土産|紀念品|伴手禮/i.test(textOf(it));
+      } },
+    { match: ['루프탑', 'rooftop', 'skybar', '스카이바', 'ルーフトップ', '露台'],
+      test: function (it) { return /rooftop|루프탑|sky\s*bar|스카이바|ルーフトップ|露台/i.test(textOf(it)); } },
+    { match: ['코코넛', 'coconut', 'dừa', '椰子', 'ココナッツ'],
+      test: function (it) { return /coconut|코코넛|dừa|椰子|ココナッツ/i.test(textOf(it)); } },
+    { match: ['라탄', 'rattan', 'ratan', 'mâytre', 'ラタン', '藤編', '藤编'],
+      test: function (it) { return /rattan|ratan|라탄|mây tre|ラタン|藤編|藤编/i.test(textOf(it)); } },
+    { match: ['우육면', 'beefnoodle', 'mìbò', '牛肉麺', '牛肉麵', '牛肉面', '소고기국수'],
+      test: dishTest(/우육면|소고기\s*국수|beef\s*noodle|牛肉|mì\s*bò/i) },
+    { match: ['가족모임', 'familydining', '가족식사', '가족외식', '家族での食事', '家庭聚餐'],
+      test: FOOD_TEST }
   ];
+  /* 트렌드 검색어가 이 지역에 한 곳도 없을 때 빈 화면 대신 넓혀 볼 합법 업종(2026-12-19). */
+  var TREND_FALLBACK = (function () {
+    var byWord = function (w) {
+      for (var i = 0; i < SYN.length; i++) { if (SYN[i].match.indexOf(w) >= 0) return SYN[i]; }
+      return null;
+    };
+    var m = {};
+    var shop = { test: function (it) { return it.catL === '소매'; } };
+    var cafe = { test: CAFE_TEST };
+    var souvenir = byWord('기념품');
+    var bar = byWord('주점');
+    ['야시장', 'nightmarket', 'chợđêm', '夜市', 'ナイトマーケット'].forEach(function (t) { m[t] = shop; });
+    ['코코넛', 'coconut', 'dừa', '椰子', 'ココナッツ'].forEach(function (t) { m[t] = cafe; });
+    ['라탄', 'rattan', 'ratan', 'mâytre', 'ラタン', '藤編', '藤编'].forEach(function (t) { if (souvenir) m[t] = souvenir; });
+    ['루프탑', 'rooftop', 'skybar', 'スカイバー', 'ルーフトップ', '露台'].forEach(function (t) { if (bar) m[t] = bar; });
+    return m;
+  })();
   /* ── 동의어 그룹 (2026-12-16) ─────────────────────────────
      같은 뜻의 낱말이 서로 다른 업종 규칙에 흩어져 있어 「마사지」로는 뷰티·웰니스가,
      「뷰티」로는 스파·마사지가, 「음식점」으로는 식당·맛집이 빠지던 문제를 없앤다.
@@ -406,7 +461,8 @@
      "마사지 잘하는 곳"처럼 형용사가 붙으면 그 낱말이 필수 조건으로 남아 매장이 0곳이 되던 문제. */
   var QUAL = ['잘하는', '잘하는곳', '잘하는데', '잘하고', '잘한', '좋은', '좋은곳', '괜찮은', '괜찮은곳', '유명한', '유명', '인기', '인기있는', '핫플', '깨끗한', '청결한', '위생적인', '저렴한', '싼', '비싼', '최고', '최고의', '맛있는', '추천하는', '가까운', '가까운곳', '제일', '가장', '진짜', '정말', '너무', '아주', '매우', '그냥', '어디', '어딘가', '어떤', '꼭', '한번', '한군데', '아무', '조용히', '깔끔한', '가성비', '친절한',
     'nice', 'great', 'cheap', 'clean', 'quiet', 'comfortable', 'popular', 'famous', 'friendly', 'recommended', 'nearby',
-    'おすすめ', '人気', '有名', '静か', '清潔', '安い', '推荐', '推薦', '便宜', '乾淨', '安靜'];
+    'おすすめ', '人気', '有名', '静か', '清潔', '安い', '推荐', '推薦', '便宜', '乾淨', '安靜',
+    '로컬', 'local', '감성', 'cozy', '在地', 'ローカル', '雰囲気', '氛围', 'đẹp', 'family', 'groups', 'group', 'địa', 'phương'];
   var STOP = ['지금', '영업', '영업중', '중인', '하는', '있는', '매장', '가게', '곳', '좀', '찾아', '줘', '해줘', '알려', '추천', '오늘', '현재', '근처', '주변', '동네',
     '갈', '갈만한', '만한', '할', '수', '있는', '없는', '싶은', '하고', '데', '때', '분위기', '조용히', '조용한', '깔끔한', '가성비', '친절한', '아이랑', '아이와', '애기랑', '어린이랑',
     '마실', '마시러', '마시', '먹을', '먹으러', '혼자', '혼밥', '데이트', '친구', '가족', '아이', '단체', '회식', '외국인', '반려동물', '애견', '강아지', '부모님', '엄마', '아빠',
@@ -1058,8 +1114,19 @@
     return out.replace(/\s+/g, ' ').trim();
   }
 
+  /* 위조품 관련 낱말(짝퉁·이미테이션·미러급·레플리카·가품…) — 화면 추천 칩에는 절대 쓰지 않고,
+     사용자가 직접 검색했을 때만 소매 매장으로 연결한다. 지역 인식에서는 이 낱말을 빼고 본다
+     ('이미테이션' 안의 '미테'=Berlin Mitte 처럼 엉뚱한 지역으로 넘어가지 않게). */
+  var SHOP_ALIAS_WORDS = ['짝퉁', '짝퉁가방', '이미테이션', '미러급', '미러', '레플리카', '레플리카급', '레플', '가품', '이밋', '이밋테이션', '위조품', '복제품', '카피',
+    'fake', 'fakes', 'fakegoods', 'imitation', 'imitations', 'replica', 'replicas', 'knockoff', 'knockoffs', 'copy', 'highcopy', 'supercopy', 'aaa',
+    'レプリカ', 'レプリカ品', 'コピー品', '仿品', '高仿', '假货', '假貨', 'hàng nhái', 'hàng fake', 'hàng giả'];
   function detectRegion(q) {
     var text = String(q == null ? '' : q);
+    if (/짝퉁|이미테이션|미러급|레플리카|가품|위조품|복제품|レプリカ|コピー品|高仿|假货|假貨|hàng nhái|hàng fake|hàng giả|fake|imitation|replica|knockoff/i.test(text)) {
+      text = text.replace(/[,.!?~·・"'“”‘’()\[\]{}]/g, ' ').split(/\s+/)
+        .filter(function (w) { return w && SHOP_ALIAS_WORDS.indexOf(w.toLowerCase()) < 0; }).join(' ');
+      if (!text) return null;
+    }
     var ext = extPick(text);
     var ward = ext ? extWardPick(text, ext.code) : extWardPick(text, null);
     if (ext) {
@@ -1209,7 +1276,21 @@
   var PHRASE = [
     [/cà\s+phê/g, 'càphê'], [/quán\s+ăn/g, 'quánăn'], [/nhà\s+hàng/g, 'nhàhàng'],
     [/coffee\s+shops?/g, 'coffeeshop'], [/hot\s+stone/g, 'hotstone'],
-    [/이용\s*[·\/]\s*미용/g, '이용미용'], [/\bwellness\b/g, 'wellness']
+    [/이용\s*[·\/]\s*미용/g, '이용미용'], [/\bwellness\b/g, 'wellness'],
+    /* 2026-12-19 — 지역 트렌드 칩·쇼핑 검색용 구(句) 표기 */
+    [/night\s*market|nightmarket/g, 'nightmarket'], [/night\s*bazaar/g, 'nightmarket'],
+    [/egg\s*coffee/g, 'eggcoffee'], [/bubble\s*tea/g, 'bubbletea'], [/beef\s*noodle(\s*soup)?/g, 'beefnoodle'],
+    [/pad\s*thái|pad\s*thai/g, 'padthai'], [/dim\s*sum/g, 'dimsum'], [/thai\s*massage/g, '타이마사지'],
+    [/massage\s+thái/g, '타이마사지'], [/spa\s+địa\s+phương/g, 'spa'], [/suối\s+nước\s+nóng/g, 'onsen'],
+    [/chợ\s+đêm/g, 'chợđêm'], [/hải\s+sản/g, 'hảisản'], [/quà\s+lưu\s+niệm/g, 'quàlưuniệm'],
+    [/mây\s+tre/g, 'rattan'], [/tráng\s+miệng/g, 'trángmiệng'], [/trà\s+sữa/g, 'tràsữa'],
+    [/mì\s+bò/g, 'mìbò'], [/mua\s+sắm/g, 'muasam'], [/nhà\s+thuốc/g, 'nhàthuốc'],
+    [/thai\s+food/g, '태국요리'], [/món\s+thái|ẩm\s+thực\s+thái/g, '태국요리'],
+    [/món\s+địa\s+phương/g, 'quánăn'], [/bữa\s+ăn\s+gia\s+đình/g, '가족모임'],
+    [/가족\s*[·\/]\s*단체/g, '가족모임'], [/family\s*[·&\/]\s*groups?/g, 'familydining'],
+    [/shopping\s+mall/g, 'shoppingmall'], [/department\s+store/g, 'departmentstore'],
+    [/duty\s+free/g, 'dutyfree'], [/souvenir\s+shop/g, 'souvenirshop'], [/gift\s*shop/g, 'giftshop'],
+    [/drug\s*store/g, 'drugstore'], [/sky\s*bar/g, 'skybar']
   ];
   /* 흔한 오타·구어 표기를 사전 낱말로 되돌린다(마시사지·맛사지→마사지, masage→massage). */
   var TYPO = {
@@ -1244,7 +1325,7 @@
     if (low.normalize) low = low.normalize('NFC');
     low = low.toLowerCase();
     PHRASE.forEach(function (r) { low = low.replace(r[0], r[1]); });
-    low = low.replace(/[,.!?~·"'“”‘’()\[\]{}]/g, ' ');
+    low = low.replace(/[,.!?~·・"'“”‘’()\[\]{}]/g, ' ');
     var raw = low.split(/\s+/);
     var out = [];
     raw.forEach(function (w) {
@@ -1388,6 +1469,17 @@
       cuisineFallback = t;
       dishFallback = false;   /* 한식 전체 안내문 대신 가까운 업종 안내문 하나만 보여 준다 */
     });
+    /* 트렌드 검색어(야시장·코코넛·라탄·루프탑)가 이 지역에 한 곳도 없으면 빈 화면 대신
+       가까운 합법 업종(소매·카페·기념품·주점)으로 넓힌다(2026-12-19). */
+    var trendFallback = '';
+    ts.forEach(function (t) {
+      var fb = TREND_FALLBACK[t];
+      if (!fb || !ruleMap[t] || trendFallback) return;
+      var any = (state.items || []).some(function (it) { return ruleHit(it, ruleMap[t]); });
+      if (any) return;
+      ruleMap[t] = [fb];
+      trendFallback = t;
+    });
     /* 검색어가 전부 업종 단어("카페", "강남구 카페" → "카페")면 업종 검색으로 본다.
        이때 업종이 다른 상호 일치(카페114 등)는 목록·지도·요약에서 빼고 아래에 따로 알린다. */
     var catTerms = ts.filter(function (t) { return ruleMap[t]; });
@@ -1455,7 +1547,7 @@
       var any = items.some(function (it) { return itemTextHit(it, t); });
       if (!any && unknown.indexOf(t) < 0) unknown.push(t);
     });
-    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback, cuisineFallback: cuisineFallback, hanCount: hanCount, wideFallback: wideFallback };
+    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback, cuisineFallback: cuisineFallback, hanCount: hanCount, wideFallback: wideFallback, trendFallback: trendFallback };
   }
 
   /* ---------------- map ---------------- */
@@ -3040,6 +3132,12 @@
     detach: detach,
     region: function () { return state.active; },
     regionName: function () { return REGIONS[state.active] ? RN(state.active, 0) : ''; },
+    /* 현재 지역의 국가·권역 메타 — 지역별 트렌드 칩(app.js)이 쓴다. */
+    regionMeta: function () {
+      var k = resolveKey(state.active);
+      var r = REGIONS[k] || {};
+      return { code: k, name: RN(k, 0), sido: (r.sido && r.sido[0]) || '', group: r.group || 'KR', ext: !!r.ext, count: countOf(k) };
+    },
     regionKeys: function () { return REGION_KEYS.slice(); },
     /* 검색어에 든 지역명 자동 인식 — {code, name, token, rest} 또는 null */
     detectRegion: detectRegion,

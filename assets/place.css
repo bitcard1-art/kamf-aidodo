@@ -620,6 +620,13 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
 .df-aifind svg{width:15px;height:15px;color:#fff;}
 .df-aifind:hover{background:var(--teal-2);border-color:var(--teal-2);}
 .df-quickchips,.df-situ{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+/* 지역별 트렌드 검색 칩 (2026-12-19) — 고른 지역에 맞춰 바뀌는 안전한 인기 키워드 */
+.df-trendwrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}
+.df-trend-k{font-size:11px;font-weight:790;letter-spacing:.03em;color:var(--muted-2);white-space:nowrap;}
+.df-trendchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;}
+.df-trendchip{background:#FFF8F1;border-color:#F0D4BC;color:#8A4B1F;}
+.df-trendchip:hover{border-color:#E2A878;color:#7A3D12;background:#FFF1E3;}
+.df-trendchip.is-on{background:#D96A1C;border-color:#D96A1C;color:#fff;}
 .df-situ{margin-top:2px;}
 .df-situ-k{font-size:11px;font-weight:790;letter-spacing:.04em;color:var(--muted-2);text-transform:uppercase;margin-right:3px;}
 .df-chip-sit{background:#FBFDFC;}
@@ -1291,6 +1298,11 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
   .df-quickchips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;}
   .df-quickchips::-webkit-scrollbar{display:none;}
   .df-quickchips > *{flex:none;}
+  /* 트렌드 칩 줄도 한 줄 가로 스크롤 (페이지 가로 overflow 방지) */
+  .df-trendwrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;max-width:100%;}
+  .df-trendwrap::-webkit-scrollbar{display:none;}
+  .df-trendwrap > *{flex:none;}
+  .df-trendchips{flex-wrap:nowrap;flex:none;}
 }
 /* 세로가 짧은 휴대폰(예: 360×640)에서도 지도가 첫 화면에 — 1줄 요약·상황 칩 줄은 접는다 */
 @media (max-width:600px) and (max-height:720px){
