@@ -1,5 +1,20 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-19 (50차) — 🔧 뮤즈 수용 테스트 잔여 2건: 나트랑 매장 수(1,053 vs 996)·중복 카드 · 모바일 AI 상담 버튼 가림·아바타 "09"
+
+요청: 뮤즈 수용 테스트(2026-12-19 14:23) 부분 실패 3·5번 — 나트랑 선택지 1,053 / 목록 제목 996 불일치와 같은 매장 중복 카드, 390px 모바일에서 AI 상담 버튼이 본문을 가리는 문제·상담 AI 아바타 "09".
+
+- **매장 수 불일치 원인** — 선택지 숫자는 `intl-regions.js`·`iksan.js`의 원본 파일 건수(1,053), 목록 제목·총계는 `dedupeNear`로 중복을 덜어낸 뒤의 목록 수(996)였다. 두 기준이 달라 생긴 차이.
+- **나트랑 데이터 정리(1,053→978)** — `data/nhatrang-merchants.json`에서 같은 매장 변형 중복 75건을 정리: 런타임 `dedupeNear`가 이미 숨기던 57건을 데이터에서 제거하고, 남아 있던 같은 매장 18건(상호 변형 · 대소문자 · 이중 등록)을 합쳤다 — `Chay Thiên Phước Vegetarian`↔`Thien Phuoc Vegetarian`, `Gia * Poseidon`↔`Poseidon`, `Lucky Sun hotel`↔`Lucky sun`, `Marinelli`↔`Marinelli bistronomia`, `Ks Rosaka`↔`Rasaka`(→Rosaka Hotel), `Golden Rain`↔`Golden Rain Hotel`, `PANAMA HOTEL`↔`PANAMAM HOTEL`, `Tràng An Coffee`↔`Tràng An Quán`, `M&K`×3(→Quán Cơm M&K), `Cafe sv 30 tran phu`↔`SV cafe`, `Hai minh 86 tran phu`↔`Nha hang 86a tran phu`, `An Phước`↔`An Phước Pierre Cardin`, `Tuan's Vietnamese Cuisine`↔`Tuans`, `Phuoc Thien`×2, `Rainbow Divers`×2, `Villa Kyothu`×3, `Set Cafe`↔`Bar Minx Shisha`(같은 전화), `Viettel`↔`Viettel Nha Trang Store`.
+- **같은 이름 분점은 주소·지점을 붙여 구분** — `An Phước (Thái Nguyên)` / `An Phước (Lý Tự Trọng)`, `Lotte Mart (23 Tháng 10)` / `Lotte Mart (1 Trần Hưng Đạo)`, `McDonald's (44 Trần Phú)` / `McDonald's (Gold Coast)`, `WinMart (Hẻm 18 Thái Nguyên)` / `WinMart (66 Mai Xuân Thưởng)`, `Tuan's Vietnamese Cuisine (05 Trần Quang Khải)` / `(96 Trần Phú)`, `Tuan's (233 Nguyễn Thiện Thuật)` — 서로 다른 실제 지점이라 합치지 않고 이름만 구분했다.
+- **숫자 통일(978)** — `data/nhatrang-merchants.json` `count` · `intl-regions.js` NT `count`(해외 총계 430,499→430,424) · `iksan.js` 폴백 `count` · `consent/index.html` · `.well-known/agent-card.json` · `404.html` · `llms.txt`·`llms-full.txt` 모두 978.
+- **중복 제거 규칙 보강** — `iksan.js` `dedupeNear`에 상호 변형 규칙 추가(일반 단어를 뺀 이름 토큰이 같거나 한쪽이 다른 쪽을 포함, 또는 이름 2-gram 유사도 0.86 이상 — 같은 대분류·80m 안에서만).
+- **모바일 AI 상담 버튼 가림** — cs 위젯(`cs.aidodo.kr/widget.js`)에 `data-mobile-fab="hide"` 옵션 추가 → KAMF는 600px 이하에서 플로팅 버튼을 띄우지 않고, 첫 화면 정문 탭 아래 `💬 AI 상담` 버튼(`data-csopen-hero`)으로 AI 상담을 연다. 본문·버튼 가림 0(스크롤 전 구간). 1440px 이상은 기존 플로팅 버튼 유지.
+- **상담 AI 아바타 "09"** — cs 위젯 `.ava`가 사이트 번호(`agentNum`=09)를 아바타로 쓰고 있었다. 위젯·cs 전체 화면의 상담 AI 아바타를 `AI`로 통일(`cs-aidodo` 커밋).
+- **캐시** — `sw.js` `kamf-v133-20261219fix1` · `place.css`·`app.js`·`intl-regions.js`·`iksan.js` `?v=20261219fix1` · 위젯 `?v=20261219fix1`.
+
+---
+
 ## 2026-12-19 (49차) — 🔧 KAMF 사장님 권한 통일 · 사전 문진/예약·문의/자동 CRM 메뉴 연결 (뮤즈 로그인 후 검수)
 
 요청: 뮤즈 `KAMF 사장님 검수 합본(2026-12-19)` 후속 — 권한 불일치 P0 · 메뉴 연결 · 역할 표기 통일 · 상태 안내 · 중복 카드 · 모바일 UI.

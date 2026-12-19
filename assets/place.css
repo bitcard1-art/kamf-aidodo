@@ -2057,6 +2057,15 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
 .sec-install:focus-visible{outline:2px solid var(--teal-3);outline-offset:2px;}
 .sec-install.is-ready{border-color:var(--teal);background:var(--mint);color:var(--teal);}
 .sec-install-e{font-size:13px;line-height:1;}
+.sec-gate-btns{display:inline-flex;align-items:center;gap:6px;flex:none;}
+.sec-install.sec-cs-ai{display:none;}
+@media (max-width:600px){
+  /* 모바일 — 플로팅 AI 상담 버튼을 띄우지 않고(위젯 data-mobile-fab="hide") 첫 화면의 이 버튼으로 연다. 본문을 가리지 않는다 (2026-12-19) */
+  .sec-gate-inst{flex-wrap:wrap;row-gap:5px;}
+  .sec-gate-btns{width:100%;justify-content:flex-end;}
+  .sec-install.sec-cs-ai{display:inline-flex;border-color:var(--teal);background:var(--teal);color:#fff;}
+  .sec-install.sec-cs-ai:hover{background:var(--teal-ink);border-color:var(--teal-ink);}
+}
 
 /* 앱 설치 안내 모달 */
 .inst-card{width:min(520px,100%);}

@@ -4595,8 +4595,13 @@
           /* 앱 설치 — 스마트폰에서 앱처럼 설치(홈 화면에 추가). Android 는 beforeinstallprompt, iOS·PC 는 안내 모달. */
           '<div class="sec-gate-inst">' +
             '<span class="sec-install-n">' + L5('홈 화면에 추가하면 앱처럼 열립니다', 'Add it to the home screen and it opens like an app', 'Thêm vào màn hình chính để mở như ứng dụng', 'ホーム画面に追加するとアプリのように開きます', '加到主畫面就像 App 一樣開啟') + '</span>' +
-            '<button type="button" class="sec-install" data-appinstall aria-haspopup="dialog" aria-controls="appInstallModal">' +
-              '<span class="sec-install-e" aria-hidden="true">📲</span>' + L5('홈 화면에 추가 · 앱 안내', 'Add to home screen · app guide', 'Thêm vào màn hình chính · hướng dẫn ứng dụng', 'ホーム画面に追加・アプリ案内', '加到主畫面 · App 說明') + '</button>' +
+            '<span class="sec-gate-btns">' +
+              /* 모바일에서는 플로팅 상담 버튼이 본문을 가리지 않게, 첫 화면의 이 버튼으로 AI 상담을 연다 (2026-12-19) */
+              '<button type="button" class="sec-install sec-cs-ai" data-csopen-hero>' +
+                '<span class="sec-install-e" aria-hidden="true">💬</span>' + L5('AI 상담', 'AI chat', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
+              '<button type="button" class="sec-install" data-appinstall aria-haspopup="dialog" aria-controls="appInstallModal">' +
+                '<span class="sec-install-e" aria-hidden="true">📲</span>' + L5('홈 화면에 추가 · 앱 안내', 'Add to home screen · app guide', 'Thêm vào màn hình chính · hướng dẫn ứng dụng', 'ホーム画面に追加・アプリ案内', '加到主畫面 · App 說明') + '</button>' +
+            '</span>' +
           '</div>' +
         '</div>' +
       '</section>' +
@@ -9942,6 +9947,11 @@
         e.preventDefault();
         helpTopic = helpQ.getAttribute('data-help-q');
         renderHelp();
+        return;
+      }
+      if (t.closest('[data-csopen-hero]')) {
+        e.preventDefault();
+        if (!openCsChat('')) toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 godori@aidodo.kr 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or godori@aidodo.kr.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc godori@aidodo.kr.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または godori@aidodo.kr へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 godori@aidodo.kr。'));
         return;
       }
       if (t.closest('[data-csopen]')) {

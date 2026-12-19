@@ -85,7 +85,7 @@
     "overture_source_rows": 99022406,
     "overture_release": "2026-12-16.0",
     "measured_at": "2026-12-19",
-    "nah_trang_stores": 1053,
+    "nah_trang_stores": 978,
     "note": "AIDODO integrated DB figures; the Overture Maps global source is separate and queried live from S3. These are public basic information (unregistered), not owner-confirmed stores."
   },
   "guardrails": {

@@ -66,7 +66,7 @@
   if (!EXT.NT) {
     EXT.NT = {
       code: 'NT', group: 'EXTVN',
-      file: 'data/nhatrang-merchants.json', count: 1053,
+      file: 'data/nhatrang-merchants.json', count: 978,
       name: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       short: ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'],
       sign: ['나트랑 (Nha Trang)', 'Nha Trang', 'Nha Trang', 'ニャチャン (Nha Trang)', '芽莊 (Nha Trang)'],
@@ -581,8 +581,39 @@
     if (!isFinite(lat) || !isFinite(lng) || !isFinite(blat) || !isFinite(blng)) return Infinity;
     return Math.hypot((lat - blat) * 111320, (lng - blng) * 111320 * Math.cos(lat * Math.PI / 180));
   }
-  /* 검색 결과에서 같은 가게가 두 장으로 보이지 않게 — 이름이 같고(정규화) 80m 안이거나 주소가 같으면 한 장만.
-     80m 밖의 같은 이름 체인·분점(Rainbow Divers 90m, Highlands 101m 등)은 따로 남긴다. */
+  /* 검색 결과에서 같은 가게가 두 장으로 보이지 않게 — 이름이 같고(정규화: 대소문자·띄어쓰기·구두점·발음기호 무시)
+     80m 안이거나 주소가 같으면 한 장만. 이름 표기만 조금 다른 같은 매장(상호 변형: 'Chay Thiên Phước' ↔
+     'Thien Phuoc', 'Lucky Sun hotel' ↔ 'Lucky sun', 'Marinelli' ↔ 'Marinelli bistronomia')도
+     같은 대분류이고 80m 안이면 한 장만 남긴다. 80m 밖의 같은 이름 체인·분점(Rainbow Divers 90m,
+     Highlands 101m 등)은 따로 남긴다. 2026-12-19 데이터 자체에서도 나트랑 같은 매장 변형 중복을 정리했다(1,053→978). */
+  var NAME_GENERIC = { restaurant: 1, hotel: 1, cafe: 1, coffee: 1, quan: 1, nha: 1, hang: 1, khach: 1, san: 1, ks: 1, the: 1, nhatrang: 1, tap: 1, hoa: 1 };
+  function nameTokens(s) {
+    try {
+      return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+        .replace(/[^a-z0-9\uac00-\ud7a3]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+    } catch (e) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9\uac00-\ud7a3]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+    }
+  }
+  function nameCore(s) { return nameTokens(s).filter(function (t) { return t.length > 1 && !NAME_GENERIC[t]; }).sort(); }
+  function bigramDice(a, b) {
+    if (a.length < 2 || b.length < 2) return 0;
+    var A = {}, B = {}, n = 0, m = 0, hit = 0, i, g;
+    for (i = 0; i < a.length - 1; i++) { g = a.slice(i, i + 2); if (!A[g]) { A[g] = 1; n++; } }
+    for (i = 0; i < b.length - 1; i++) { g = b.slice(i, i + 2); if (!B[g]) { B[g] = 1; m++; } }
+    for (g in A) if (B[g]) hit++;
+    return (2 * hit) / (n + m || 1);
+  }
+  function sameStoreName(a, b) {
+    var ca = nameCore(a), cb = nameCore(b);
+    if (!ca.length || !cb.length) return false;
+    if (ca.join(' ') === cb.join(' ')) return true;
+    var small = ca.length <= cb.length ? ca : cb, big = ca.length <= cb.length ? cb : ca;
+    if (small.length >= 2 || small[0].length >= 4) {
+      if (small.every(function (t) { return big.indexOf(t) >= 0; })) return true;
+    }
+    return bigramDice(normKey(a), normKey(b)) >= 0.86;
+  }
   function dedupeNear(list) {
     var byName = {}, out = [];
     (list || []).forEach(function (x) {
@@ -597,7 +628,20 @@
       if (dup) return;
       seen.push(x); out.push(x);
     });
-    return out;
+    /* 상호 변형 — 같은 대분류·80m 안에서만 */
+    var kept = [];
+    out.forEach(function (x) {
+      if (normKey(x.name)) {
+        for (var i = 0; i < kept.length; i++) {
+          var p = kept[i];
+          if (x.catL && p.catL && x.catL !== p.catL) continue;
+          if (Math.abs(x.lat - p.lat) > 0.001 || Math.abs(x.lng - p.lng) > 0.001) continue;
+          if (distM(x, p) <= 80 && sameStoreName(x.name, p.name)) return;
+        }
+      }
+      kept.push(x);
+    });
+    return kept;
   }
 
   /* 같은 매장이 두 번 들어 있는 데이터(상호·주소·업종·좌표가 모두 같음)를 한 번만 보여 준다.
