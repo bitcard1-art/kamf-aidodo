@@ -43,7 +43,7 @@
   var REGIONS = {};
   var REGION_KEYS = [];  /* 옛 지역 버튼 제거 — 전국 선택기 하나로 통일 */
 
-  /* ---------------- 해외 거점(전 세계 95개 도시 430,449곳) ----------------
+  /* ---------------- 해외 거점(전 세계 95개 도시 430,424곳) ----------------
      한국 256개 시·군·구와 똑같은 v2 포맷(data/<도시>-merchants.json)을 쓴다.
      manifest(한국 256개)는 그대로 두고 이 파일들만 따로 등록한다 — 전국 통계와
      시·군·구 인식이 256이라는 기준을 흔들지 않기 위해서다.
@@ -794,7 +794,7 @@
     }
     if (state.cache[k]) return Promise.resolve(state.cache[k].items);
     if (state.pending[k]) return state.pending[k];
-    state.pending[k] = fetch(REGIONS[k].file, { cache: 'force-cache' })
+    state.pending[k] = fetch(REGIONS[k].file, { cache: 'no-cache' })  /* force-cache 였다: 한 번 받은 옛 JSON(옛 매장 수·목록)이 영원히 남아 숫자가 갈렸다(2026-12-19). no-cache 는 ETag 로 재검증만 한다. */
       .then(function (r) { return r.json(); })
       .then(function (j) {
         delete state.pending[k];
@@ -812,7 +812,7 @@
   function ensureManifest() {
     if (NAT.manifest) return Promise.resolve(NAT.manifest);
     if (NAT.loading) return NAT.loading;
-    NAT.loading = fetch('data/regions/manifest.json', { cache: 'force-cache' })
+    NAT.loading = fetch('data/regions/manifest.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('manifest ' + r.status); return r.json(); })
       .then(function (m) {
         NAT.loading = null;
@@ -872,7 +872,7 @@
     if (DONG.loading) return DONG.loading;
     /* 한 번 실패한 뒤에는 30초 쉬었다 다시 시도한다(검색할 때마다 반복 요청하지 않게). */
     if (DONG.err && (Date.now() - DONG.errAt) < 30000) return Promise.resolve(null);
-    DONG.loading = fetch('data/dong-index.json', { cache: 'force-cache' })
+    DONG.loading = fetch('data/dong-index.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('dong ' + r.status); return r.json(); })
       .then(function (j) {
         DONG.loading = null;

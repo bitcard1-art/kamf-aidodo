@@ -602,7 +602,7 @@
     var m = nation();
     var kr = (m && m.total) ? nf(m.total) : '2,753,778';
     var I = window.KAMF_INTL;
-    var ext = (I && I.total) ? nf(I.total) : '430,449';
+    var ext = (I && I.total) ? nf(I.total) : '430,424';
     return '<article class="ow-card oa-notes">' +
       '<h3>' + esc(LT('수치의 출처와 한계', 'Where the numbers come from', 'Nguồn số liệu và giới hạn', '数値の出所と限界', '數字來源與限制')) + '</h3>' +
       '<ul>' +
