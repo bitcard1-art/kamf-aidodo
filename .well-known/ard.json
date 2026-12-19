@@ -5607,8 +5607,8 @@
   "site": {
     "host": "kamf.aidodo.kr",
     "url": "https://kamf.aidodo.kr/",
-    "role_ko": "KAMF(캄프) — 소상공인·매장 디렉터리와 매장 AI 매니저. 국내 256개 시·군·구·해외 95개 도시 매장 검색, 사장님 동의 후 매장 정보 열람·예약·문의 요청.",
-    "role_en": "KAMF — small-business store directory and store AI manager: search stores across Korea (256 districts) and 95 international cities; after the owner's consent, read store details and route booking/inquiry requests.",
+    "role_ko": "KAMF(캄프) — 소상공인·매장 디렉터리와 매장 AI 매니저. 국내 256개 시·군·구·해외 95개 도시 매장 검색. 공개 기본 정보(미등록·사장님 미확인)는 AI가 찾기 쉽게 정리하고, 사장님이 등록·동의한 매장은 메뉴·예약·상담까지 열립니다.",
+    "role_en": "KAMF — small-business store directory and store AI manager: search stores across Korea (256 districts) and 95 international cities. Public basics (unregistered, owner-unconfirmed) are organised for AI to find; for stores the owner registered and consented to, menu, bookings and enquiries open.",
     "relevant_tools": [
       "kamf_search_stores",
       "kamf_book",

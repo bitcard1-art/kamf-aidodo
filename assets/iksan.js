@@ -1450,9 +1450,9 @@
     var srcKo = srcBadge(it, true);
     var note = ex
       ? (real.length
-        ? TT([srcKo + ' 등록 정보 · 사장님 연동 전', 'From ' + srcKo + ' · owner not linked', 'Từ ' + srcKo + ' · chưa liên kết chủ quán', srcKo + '登録情報 · オーナー未連携', srcKo + ' 登録資訊 · 老闆未連結'])
+        ? TT([srcKo + ' 공개 기본 정보 · 미등록(사장님 미확인)', 'Public basics from ' + srcKo + ' · unregistered (owner-unconfirmed)', 'Thông tin cơ bản công khai từ ' + srcKo + ' · chưa đăng ký (chủ quán chưa xác nhận)', srcKo + ' 公開基本情報 · 未登録（オーナー未確認）', srcKo + ' 公開基本資訊 · 未登錄（老闆未確認）'])
         : TT(['사장님 연동 전 · 전화·영업시간 미등록', 'Owner not linked · phone, hours not registered', 'Chưa liên kết chủ quán · điện thoại, giờ chưa có', 'オーナー未連携 · 電話・営業時間は未登録', '老闆未連結 · 電話、營業時間未登録']))
-      : TT(['사장님 연동 전 · 영업시간·메뉴·전화 미등록', 'Owner not linked · hours, menu, phone not registered', 'Chưa liên kết chủ quán · giờ, thực đơn, điện thoại chưa có', 'オーナー未連携 · 営業時間・メニュー・電話は未登録', '老闆未連結 · 營業時間、菜單、電話未登録']);
+      : TT(['미등록(사장님 미확인) 정보 · 영업시간·메뉴·전화 미등록', 'Unregistered (owner-unconfirmed) info · hours, menu, phone not registered', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận) · giờ, thực đơn, điện thoại chưa có', '未登録（オーナー未確認）情報 · 営業時間・メニュー・電話は未登録', '未登錄（老闆未確認）資訊 · 營業時間、菜單、電話未登錄']);
     return '<div class="ik-pop">' +
       '<span class="ik-badge">' + srcBadge(it) + '</span>' +
       '<b>' + esc(it.name) + '</b>' +
@@ -1559,7 +1559,8 @@
             return '<option value="' + esc(d) + '"' + (state.dong === d ? ' selected' : '') + '>' + esc(dongLabel(d)) + ' (' + nfmt(state.byDong[d]) + ')</option>';
           }).join('') + '</select></label>' +
       '</div>' +
-      '<p class="ik-total">' + total + '</p>';
+      '<p class="ik-total">' + total + '</p>' +
+      '<p class="ik-source" id="ikSourceLine">' + esc(datasetMetaText()) + ' · ' + esc(TT(['1층 공개 기본 정보(미등록·사장님 미확인)만 표시합니다.', 'Layer 1 public basics only (unregistered · owner-unconfirmed).', 'Chỉ hiển thị thông tin cơ bản công khai tầng 1 (chưa đăng ký · chủ quán chưa xác nhận).', '1層の公開基本情報（未登録・オーナー未確認）のみ表示します。', '僅顯示 1 層公開基本資訊（未登錄 · 老闆未確認）。'])) + ' · ' + correctionAnchor(TT(['정보 정정·삭제 요청', 'Correction / deletion request', 'Yêu cầu chỉnh sửa · xóa', '情報の訂正・削除のご要望', '資訊更正·刪除請求'])) + '</p>';
     var selC = document.getElementById('ikCat'), selD = document.getElementById('ikDong');
     if (selC) {
       selC.value = catSelValue();
@@ -1647,6 +1648,20 @@
     });
   }
 
+  /* 1층 공개 발견(동의 전) — 출처·기준일과 정정·삭제 요청 경로 */
+  function datasetMetaText() {
+    var g = (state.meta && state.meta.generated) ? String(state.meta.generated) : '';
+    return g
+      ? TT(['출처: AIDODO 통합 DB · 기준일: ' + g, 'Source: AIDODO integrated DB · as of ' + g, 'Nguồn: CSDL tích hợp AIDODO · ngày chuẩn: ' + g, '出典: AIDODO統合DB · 基準日: ' + g, '來源：AIDODO 整合資料庫 · 基準日：' + g])
+      : TT(['출처: AIDODO 통합 DB', 'Source: AIDODO integrated DB', 'Nguồn: CSDL tích hợp AIDODO', '出典: AIDODO統合DB', '來源：AIDODO 整合資料庫']);
+  }
+  function correctionAnchor(label) {
+    return '<a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + label + '</a>';
+  }
+  function unregNote() {
+    return TT(['미등록(사장님 미확인) 정보 · 예약·상담·조율은 사장님 등록·동의 후 열립니다.', 'Unregistered (owner-unconfirmed) info · booking, enquiries and coordination open after the owner registers and consents.', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận) · đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng ký, đồng ý.', '未登録（オーナー未確認）情報 · 予約・問い合わせ・調整はオーナー登録・同意後に開きます。', '未登錄（老闆未確認）資訊 · 預約、諮詢、協調在老闆登錄·同意後開放。']);
+  }
+
   /* ---------------- results ---------------- */
   function cardHTML(it) {
     var ex = isExt(state.active);
@@ -1660,7 +1675,7 @@
       '<div class="ik-badges">' +
         '<span class="ik-pill">' + esc(it.catL) + '</span>' +
         '<span class="ik-pill wait">' + esc(dispDong(it)) + '</span>' +
-        '<span class="ik-pill wait">' + TT(['메뉴 미등록', 'menu not registered', 'thực đơn chưa có', 'メニュー未登録', '菜單未登錄']) + '</span>' +
+        '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인) 정보', 'Unregistered (owner-unconfirmed) info', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）情報', '未登錄（老闆未確認）資訊']) + '</span>' +
         badge + '</div>' +
       '<p class="ik-menu">' + esc(catLine(it)) + '</p>' +
       '<p class="ik-photo-note">' + TT(['사진 — 사장님 동의 시 매장 사진 연결', 'Photos — connected when the owner consents', 'Ảnh — liên kết khi chủ quán đồng ý', '写真 — オーナー同意後に店舗写真を連携', '照片 — 老闆同意後連結店家照片']) + '</p>' +
@@ -1670,6 +1685,8 @@
       '</div>' +
       cardAiLine(it) +
       '<p class="ik-addr">' + esc(it.addr) + ((it.phone || it.hours) ? '<br>' + esc([it.phone, it.hours].filter(Boolean).join(' · ')) : '') + '</p>' +
+      '<p class="ik-unreg-note">' + unregNote() + '</p>' +
+      '<p class="ik-source">' + esc(datasetMetaText()) + ' · ' + correctionAnchor(TT(['정보 정정·삭제 요청', 'Correction / deletion request', 'Yêu cầu chỉnh sửa · xóa', '情報の訂正・削除のご要望', '資訊更正·刪除請求'])) + '</p>' +
       '<div class="ik-card-acts">' +
         '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['정보 보기', 'View info', 'Xem thông tin', '情報を見る', '查看資訊']) + '</button>' +
         '<button type="button" class="ik-btn" data-ikfocus="' + esc(it.id) + '">' + TT(['지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示']) + '</button>' +
@@ -1917,25 +1934,34 @@
     var waNum = String(it.wa || '').replace(/[^0-9]/g, '');
     document.getElementById('ikModalBody').innerHTML =
       '<div class="ik-m-badges"><span class="ik-badge">' + srcBadge(it) + '</span>' +
+        '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인) 정보', 'Unregistered (owner-unconfirmed) info', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）情報', '未登錄（老闆未確認）資訊']) + '</span>' +
         flags.map(function (f) { return '<span class="ik-tag gold">' + esc(f) + '</span>'; }).join('') + '</div>' +
       '<dl class="ik-kv">' +
+        '<div><dt>' + TT(['출처·기준일', 'Source · as of', 'Nguồn · ngày chuẩn', '出典・基準日', '來源 · 基準日']) + '</dt><dd>' + esc(datasetMetaText()) + '</dd></div>' +
         '<div><dt>' + TT(['주소', 'Address', 'Địa chỉ', '住所', '地址']) + '</dt><dd>' + esc(it.addr) + '</dd></div>' +
         '<div><dt>' + TT(['행정동', 'Area', 'Phường', '行政洞', '行政區']) + '</dt><dd>' + esc(dongPair(it)) + '</dd></div>' +
         '<div><dt>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</dt><dd>' + esc([it.catL, it.catM, it.catS].filter(Boolean).join(' · ')) + '</dd></div>' +
         (it.phone ? '<div><dt>' + TT(['전화', 'Phone', 'Điện thoại', '電話', '電話']) + '</dt><dd>' + esc(it.phone) + '</dd></div>' : '') +
         (it.hours ? '<div><dt>' + TT(['영업시간', 'Hours', 'Giờ mở cửa', '営業時間', '營業時間']) + '</dt><dd>' + esc(it.hours) + '</dd></div>' : '') +
         (it.website ? '<div><dt>' + TT(['홈페이지', 'Website', 'Trang web', 'サイト', '網站']) + '</dt><dd><a href="' + esc(it.website.indexOf('http') === 0 ? it.website : 'http://' + it.website) + '" target="_blank" rel="noopener">' + esc(it.website) + ' ↗</a></dd></div>' : '') +
-        (it.line ? '<div><dt>LINE</dt><dd>' + esc(it.line) + '</dd></div>' : '') +
-        (it.wa ? '<div><dt>WhatsApp</dt><dd>' + (waNum ? '<a href="https://wa.me/' + esc(waNum) + '" target="_blank" rel="noopener">' + esc(it.wa) + ' ↗</a>' : esc(it.wa)) + '</dd></div>' : '') +
         (ex ? '' : '<div><dt>' + TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號']) + '</dt><dd>' + esc(it.id) + '</dd></div>') +
         (it.floor ? '<div><dt>' + TT(['층', 'Floor', 'Tầng', '階', '樓層']) + '</dt><dd>' + esc(it.floor) + '</dd></div>' : '') +
       '</dl>' +
-      '<p class="ik-m-warn">' + TT(['이 매장은 AIDODO가 통합·검증해 보관한 정보만 표시합니다. 전화·영업시간·홈페이지·메뉴·사진은 확인된 값만 그대로 보여 주며, 없는 값은 채우지 않습니다. 평점·리뷰는 아래에서 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'Only information AIDODO has integrated and verified is shown. Phone, hours, website, menu and photos appear exactly as confirmed; missing values are never filled in. Ratings and reviews below are read live from public pages, verified values only.', 'Chỉ hiển thị thông tin đã được AIDODO tích hợp và xác minh. Điện thoại, giờ, trang web, thực đơn và ảnh chỉ hiện giá trị đã xác nhận; giá trị thiếu không được điền. Điểm và đánh giá bên dưới chỉ đọc trực tiếp từ trang công khai.', 'この店舗はAIDODOが統合・検証して保持する情報のみ表示します。電話・営業時間・サイト・メニュー・写真は確認済みの値のみ表示し、ない値は埋めません。評価・口コミは下記で公開ページをリアルタイムに確認した値のみ表示します。', '僅顯示 AIDODO 整合、驗證後保存的資訊。電話、營業時間、網站、菜單、照片只顯示確認過的值，缺少的不補。下方評分與評論只顯示從公開頁面即時確認到的值。']) + '</p>' +
+      '<p class="ik-m-warn">' + TT(['이 매장은 사장님이 확인하지 않은 공개 기본 정보(상호·업종·주소·대표 전화·영업시간)만 표시합니다. “미등록(사장님 미확인) 정보”이며, 메뉴·가격 확정과 예약·상담은 사장님이 로그인해 등록·동의한 매장만 열립니다. 확인되지 않은 값은 채우지 않습니다. 평점·리뷰는 아래에서 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'This store shows only public basics the owner has not confirmed (name, category, address, main phone, hours). It is “unregistered (owner-unconfirmed) info”; menu and price confirmation and bookings and enquiries open only for stores the owner has registered and consented to after signing in. Missing values are never filled in. Ratings and reviews below are read live from public pages, verified values only.', 'Quán này chỉ hiển thị thông tin cơ bản công khai mà chủ quán chưa xác nhận (tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa). Là “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; xác nhận thực đơn·giá và đặt chỗ·tư vấn chỉ mở với quán chủ đã đăng nhập, đăng ký, đồng ý. Giá trị chưa xác nhận không được điền. Điểm và đánh giá bên dưới chỉ là giá trị đọc trực tiếp từ trang công khai.', 'この店舗はオーナーが確認していない公開基本情報（店名・業種・住所・代表電話・営業時間）のみを表示します。「未登録（オーナー未確認）情報」で、メニュー・価格の確定と予約・問い合わせはオーナーがログインして登録・同意した店舗だけ開きます。確認できない値は埋めません。評価・口コミは下で公開ページからリアルタイムに確認した値のみ表示します。', '此店家只顯示老闆未確認的公開基本資訊（店名、業別、地址、代表電話、營業時間）。為「未登錄（老闆未確認）資訊」，菜單與價格確認、預約與諮詢只對老闆登入、登錄並同意的店家開放。未確認的值不補填。評分與評論只顯示下方即時自公開頁面確認的值。']) + '</p>' +
+      '<div class="ik-locked">' +
+        '<b>' + TT(['예약·상담·조율은 사장님 등록·동의 후에 열립니다', 'Booking, enquiries and coordination open after the owner registers and consents', 'Đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng ký, đồng ý', '予約・問い合わせ・調整はオーナー登録・同意後に開きます', '預約、諮詢、協調在老闆登錄·同意後開放']) + '</b>' +
+        '<div class="ik-locked-acts">' +
+          '<button type="button" class="ik-btn" disabled aria-disabled="true">' + TT(['예약·문의 (사장님 등록 후)', 'Booking · enquiry (after owner registration)', 'Đặt chỗ · hỏi (sau khi chủ đăng ký)', '予約・問い合わせ（オーナー登録後）', '預約 · 詢問（老闆登錄後）']) + '</button>' +
+          '<button type="button" class="ik-btn" disabled aria-disabled="true">' + TT(['상담·사전 조율 (사장님 등록 후)', 'Consultation · pre-arrangement (after owner registration)', 'Tư vấn · sắp xếp trước (sau khi chủ đăng ký)', '相談・事前調整（オーナー登録後）', '諮詢 · 事前協調（老闆登錄後）']) + '</button>' +
+        '</div>' +
+        '<p>' + TT(['사장님이 로그인해 등록·동의하면 메뉴·가격, 주차·편의, 예약 규칙, 문의 접수, 판크 상담·사전 조율, 카카오 채널 버튼이 열립니다. 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'Once the owner signs in, registers and consents, the menu and prices, parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. Each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập, đăng ký, đồng ý, thực đơn·giá, chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao sẽ mở. Từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして登録・同意すると、メニュー・価格、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルボタンが開きます。同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入、登錄並同意後，菜單與價格、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。同意項目可逐項開關，隨時撤回。']) + '</p>' +
+      '</div>' +
       '<div class="ik-live-host" id="ikRateHost"></div>' +
       '<div class="ik-m-acts">' +
         '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님입니다 — AI 연결 동의', 'I own this store — consent to AI linking', 'Tôi là chủ quán — đồng ý liên kết AI', 'この店舗のオーナーです — AI連携に同意', '我是這家店老闆 — 同意 AI 連結']) + '</button>' +
         (ex ? '' : '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>') +
         '<a class="ik-btn" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
+        '<a class="ik-btn" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + TT(['정보 정정·삭제 요청', 'Correction / deletion request', 'Yêu cầu chỉnh sửa · xóa', '情報の訂正・削除のご要望', '資訊更正·刪除請求']) + ' ↗</a>' +
       '</div>';
     el.hidden = false;
     el.classList.add('open');

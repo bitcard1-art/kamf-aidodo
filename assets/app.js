@@ -2185,9 +2185,8 @@
       '<section class="pl-hero">' +
         '<div class="pl-hero-in">' +
           '<p class="pl-kicker">' +
-            '<span>' + (plKey() === 'seoul'
-              ? L5('KAMF Place · 실증 1호 매장', 'KAMF Place · Pilot store #1', 'KAMF Place · Quán thí điểm số 1', 'KAMF Place · 実証1号店', 'KAMF Place · 實證 1 號店')
-              : L5('KAMF Place · 실증 매장', 'KAMF Place · Pilot store', 'KAMF Place · Quán thí điểm', 'KAMF Place · 実証店', 'KAMF Place · 實證店家')) + '</span>' +
+            '<span class="pl-badge-confirmed">' + L5('사장님 확인 완료', 'Owner-confirmed', 'Chủ quán đã xác nhận', 'オーナー確認済み', '老闆已確認') + '</span>' +
+            '<span>' + L5('KAMF Place', 'KAMF Place', 'KAMF Place', 'KAMF Place', 'KAMF Place') + '</span>' +
             '<span class="pl-dot" aria-hidden="true"></span>' +
             '<span>' + T(d.kind) + ' · ' + T(d.area) + '</span>' +
             '<button type="button" class="pl-badge-ai" data-aitalk="' + esc(plKey()) + '" title="' + esc(AI_TALK_TIP()) + '">' + PL_ICON.ai + L5('내 AI 비서와 대화', 'Talk with my AI assistant', 'Trò chuyện với trợ lý AI', '自分のAI秘書と話す', '與我的 AI 助理對話') + '</button>' +
@@ -2792,10 +2791,31 @@
     ];
   }
 
+  /* 2층(등록·동의 후) — 사장님이 확인한 매장에서만 열리는 기능들.
+     1층(공개 기본 정보)은 iksan.js 매장 카드·상세에서 '미등록(사장님 미확인) 정보'로 따로 표시한다. */
+  function plConfirmedBlock(d) {
+    const kakao = (d && d.kakaoChannel) ? String(d.kakaoChannel) : '';
+    const kBtn = kakao
+      ? '<a class="pl-btn" href="' + esc(kakao) + '" target="_blank" rel="noopener">' + L5('카카오 채널', 'Kakao Channel', 'Kênh Kakao', 'Kakaoチャンネル', 'Kakao 頻道') + ' ↗</a>'
+      : '<button type="button" class="pl-btn is-off" disabled aria-disabled="true">' + L5('카카오 채널 — 사장님 확인 후 연결', 'Kakao Channel — connected after owner confirmation', 'Kênh Kakao — liên kết sau khi chủ quán xác nhận', 'Kakaoチャンネル — オーナー確認後に連携', 'Kakao 頻道 — 老闆確認後連結') + '</button>';
+    return '<div class="pl-card pl-confirmed-card">' +
+      '<h2>' + L5('사장님 확인 완료 — 열린 기능', 'Owner-confirmed — open features', 'Chủ quán đã xác nhận — tính năng đã mở', 'オーナー確認済み — 開いた機能', '老闆已確認 — 已開放功能') + '</h2>' +
+      '<p class="pl-note">' + L5('사장님이 등록·동의한 매장이라 메뉴·가격 확정, 주차·편의, 예약 규칙, 문의 접수, 판크 상담·사전 조율, 카카오 채널이 열려 있습니다. 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'This store is registered and consented by its owner, so the menu and prices are confirmed and parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel are open. Each consent item can be switched on or off and withdrawn at any time.', 'Quán đã được chủ đăng ký, đồng ý nên thực đơn·giá đã xác nhận, và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, kênh Kakao đã mở. Từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーが登録・同意した店舗なので、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルが開いています。同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆已登錄並同意的店家，因此菜單與價格確認、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道都已開放。同意項目可逐項開關，隨時撤回。') + '</p>' +
+      '<div class="pl-actions">' +
+        '<button type="button" class="pl-btn p" data-ptab="menu">' + L5('메뉴·가격', 'Menu & prices', 'Thực đơn · giá', 'メニュー・価格', '菜單 · 價格') + '</button>' +
+        '<button type="button" class="pl-btn" data-ptab="reserve">' + L5('예약·문의 접수', 'Bookings & enquiries', 'Đặt chỗ · tiếp nhận câu hỏi', '予約・問い合わせ受付', '預約 · 詢問受理') + '</button>' +
+        '<a class="pl-btn" href="' + PANC_URL + '" target="_blank" rel="noopener">' + L5('판크 상담·사전 조율', 'PANC consultation & pre-arrangement', 'Tư vấn · sắp xếp trước qua PANC', 'PANC相談・事前調整', 'PANC 諮詢 · 事前協調') + ' ↗</a>' +
+        kBtn +
+      '</div>' +
+      '<p class="pl-footnote">' + L5('동의 항목별 켜기·끄기와 철회는 사장님 로그인 화면과 동의 화면에서 언제든 바꿀 수 있습니다. 정보 정정·삭제 요청 → ', 'Switch consent items on or off and withdraw them anytime in the owner sign-in and consent screens. Correction or deletion requests → ', 'Bật tắt từng mục đồng ý và thu hồi bất cứ lúc nào trong màn hình chủ quán và màn hình đồng ý. Yêu cầu chỉnh sửa, xóa → ', '同意項目のオン・オフと撤回はオーナーログイン画面と同意画面でいつでも変えられます。情報の訂正・削除のご要望 → ', '同意項目的開關與撤回，可在老闆登入畫面與同意畫面隨時變更。資訊更正、刪除請求 → ') + '<a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a></p>' +
+      '</div>';
+  }
+
   function plPanelHome(d, st) {
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' + plCardHours(d, st) + plCardStore(d) + '</div>' +
       '<div class="pl-sec" style="margin-top:16px">' + plDuo(d) + '</div>' +
+      '<section class="pl-sec" style="margin-top:18px">' + plConfirmedBlock(d) + '</section>' +
       '<section class="pl-sec" style="margin-top:18px"><div class="pl-card pl-rate-card">' + rateCard(d) + '</div></section>' +
       '<section class="pl-sec" style="margin-top:18px">' + plReviewCard(d) + '</section>' +
       '<section class="pl-sec" style="margin-top:18px">' +
@@ -3089,6 +3109,7 @@
       ? L5('KAMF 리뷰 91건 · 별점 없음', 'KAMF reviews 91 · no star score', 'Đánh giá KAMF 91 · chưa có điểm sao', 'KAMF口コミ91件 · 星評価なし', 'KAMF 評論 91 · 無星等')
       : L5('KAMF 추천 분석 전', 'KAMF pick pending', 'KAMF gợi ý chờ phân tích', 'KAMFおすすめ未分析', 'KAMF 推薦待分析');
     const badges = [
+      L5('사장님 확인 완료', 'Owner-confirmed', 'Chủ quán đã xác nhận', 'オーナー確認済み', '老闆已確認'),
       L5('예약', 'Booking', 'Đặt chỗ', '予約', '訂位'),
       key === 'seoul' ? L5('단체 8명', 'Groups 8', 'Nhóm 8', '団体8名', '團體 8 位') : L5('QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'),
       L5('AI 연결', 'AI linked', 'AI đã kết nối', 'AI連携', 'AI 已連結')
@@ -4382,8 +4403,8 @@
       '<div id="dfLocalBody" role="tabpanel" aria-labelledby="secTab-local" data-sector-only="local"' + secHid('local') + '>' +
       '<section class="df-main" id="dfFind">' +
         '<div class="df-pilotnote" role="note">' +
-          '<p class="df-pn-t">' + L5('AIDODO 통합 DB 기초 풀 위에서, 사장님 동의 매장 파일럿을 모집 중입니다 — 한 동네·한 업종 100곳 목표', 'On top of the AIDODO integrated DB base pool, we are recruiting a consent pilot — 100 stores in one neighbourhood and one category', 'Trên nền CSDL tích hợp AIDODO, đang tuyển thử nghiệm đồng ý — 100 quán trong một khu phố, một ngành', 'AIDODO統合DBの基礎プールの上で、オーナー同意店舗のパイロットを募集中 — 一つの街・一つの業種100店が目標', '在 AIDODO 整合資料庫基礎池之上，正招募老闆同意店家試辦 — 一個街區、一個業別 100 家為目標') + '</p>' +
-          '<p class="df-pn-d">' + L5('지도에 깔린 수는 동의 전 후보입니다. 입점·기본 AI 응대 월 29,000원부터(VAT 별도) · 첫 3개월 무료 파일럿', 'The number on the map counts candidates before consent. Listing and basic AI response from ₩29,000/month (VAT excluded) · first 3 months free', 'Số trên bản đồ là ứng viên trước khi đồng ý. Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 3 tháng đầu miễn phí', '地図上の数は同意前の候補です。掲載・基本AI応答は月29,000ウォンから（VAT別）・最初の3か月は無料パイロット', '地圖上的數字是同意前候選。上架與基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 3 個月免費試辦') + '</p>' +
+          '<p class="df-pn-t">' + L5('AIDODO 통합 DB 기초 풀 위에서, 사장님 등록·동의 매장 파일럿을 모집 중입니다 — 한 동네·한 업종 100곳 목표', 'On top of the AIDODO integrated DB base pool, we are recruiting an owner registration & consent pilot — 100 stores in one neighbourhood and one category', 'Trên nền CSDL tích hợp AIDODO, đang tuyển thử nghiệm chủ quán đăng ký·đồng ý — 100 quán trong một khu phố, một ngành', 'AIDODO統合DBの基礎プールの上で、オーナー登録・同意店舗のパイロットを募集中 — 一つの街・一つの業種100店が目標', '在 AIDODO 整合資料庫基礎池之上，正招募老闆登錄·同意店家試辦 — 一個街區、一個業別 100 家為目標') + '</p>' +
+          '<p class="df-pn-d">' + L5('지도에 깔린 수는 공개 기본 정보(미등록)입니다. 입점·기본 AI 응대 월 29,000원부터(VAT 별도) · 첫 3개월 무료 파일럿', 'The number on the map counts public basics (unregistered). Listing and basic AI response from ₩29,000/month (VAT excluded) · first 3 months free', 'Số trên bản đồ là thông tin cơ bản công khai (chưa đăng ký). Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 3 tháng đầu miễn phí', '地図上の数は公開基本情報（未登録）です。掲載・基本AI応答は月29,000ウォンから（VAT別）・最初の3か月は無料パイロット', '地圖上的數字是公開基本資訊（未登錄）。上架與基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 3 個月免費試辦') + '</p>' +
         '</div>' +
         '<div class="df-searchwrap">' +
           '<div class="df-searchbig">' +
@@ -4430,7 +4451,7 @@
                 '<span class="df-ls"><span class="df-ls-k">' + L5('기업 리드', 'Business leads', 'Doanh nghiệp tiềm năng', '企業リード', '企業名單') + '</span><b id="dfLsLeads">5,275,075</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
                 '<span class="df-ls"><span class="df-ls-k">' + L5('국내 중소기업', 'Korean SMEs', 'SME Hàn Quốc', '韓国中小企業', '韓國中小企業') + '</span><b id="dfLsSme">1,258,672</b><span class="df-ls-u">' + L5('곳', '', '', '社', ' 家') + '</span></span>' +
                 '<span class="df-ls"><span class="df-ls-k">' + L5('공공기관', 'Public institutions', 'Cơ quan công', '公共機関', '公共機構') + '</span><b id="dfLsPublic">180</b><span class="df-ls-u">' + L5('곳', '', '', '機関', ' 家') + '</span></span>' +
-                '<span class="df-ls is-consent"><span class="df-ls-k">' + L5('동의 매장(파일럿)', 'Consented stores (pilot)', 'Quán đã đồng ý (thử nghiệm)', '同意店舗（パイロット）', '已同意店家（試辦）') + '</span><b id="dfLsConsent">—</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
+                '<span class="df-ls is-consent"><span class="df-ls-k">' + L5('등록·동의 매장', 'Registered & consented', 'Quán đăng ký · đồng ý', '登録・同意店舗', '登錄·同意店家') + '</span><b id="dfLsConsent">—</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
                 '<span class="df-ls is-ai"><span class="df-ls-k">' + L5('AI 응대', 'AI replies', 'AI trả lời', 'AI応答', 'AI 回覆') + '</span><b id="dfLsAi">—</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 次') + '</span></span>' +
                 '<span class="df-ls-at" id="dfLsAt"></span>' +
                 '<span class="df-ls is-over" id="dfLsOverWrap" style="flex-basis:100%;margin-top:2px"><span class="df-ls-k">' + L5('Overture 전 세계 원천 — 적재 DB와 별도 · S3 실시간 직결', 'Overture global source — separate from loaded DB · live S3', 'Nguồn toàn cầu Overture — riêng với CSDL đã nạp · S3 trực tiếp', 'Overture世界原典 — 適載済みDBと別枠・S3リアルタイム直結', 'Overture 全球原始資料 — 與已載入資料庫分開 · S3 即時直連') + '</span><b id="dfLsOverture">99,022,406</b><span class="df-ls-u">' + L5('곳 · 약 1억 건', ' places · ~100M', ' địa điểm · ~100 triệu', '店 · 約1億件', ' 家 · 約 1 億筆') + '</span><span class="df-ls-at" id="dfLsOvertureAt"></span></span>' +
@@ -4439,7 +4460,7 @@
               '<button type="button" class="df-scanbtn df-fitall" data-dnear title="' + L5('위치를 허용하시면 지금 계신 곳으로, 허용하지 않으시면 서울시청(37.5665, 126.9780) 중심으로 지도를 옮깁니다.', 'Allow location and the map moves to where you are; otherwise to the centre of Seoul City Hall (37.5665, 126.9780).', 'Cho phép vị trí để bản đồ tới chỗ bạn đang ở; nếu không, tới trung tâm Toà thị chính Seoul (37.5665, 126.9780).', '位置情報を許可すると現在地へ、許可しない場合はソウル市庁（37.5665, 126.9780）中心へ地図を移します。', '允許定位就移到您所在的位置；不允許則移到首爾市廳（37.5665, 126.9780）的中心。') + '">' + PL_ICON.pin + L5('내 위치', 'My location', 'Vị trí của tôi', '現在地', '我的位置') + '</button>' +
               '<button type="button" class="df-scanbtn is-ready" data-dscan title="' + L5('지금 화면에 보이는 지도 영역의 매장을 업종·동별로 집계합니다. 지도를 옮기면 그 영역을 다시 집계합니다.', 'Counts the stores in the map area you see now, by category and neighbourhood. Move the map to count another area.', 'Đếm quán trong vùng bản đồ đang thấy, theo ngành và phường. Di chuyển bản đồ để đếm vùng khác.', 'いま画面に見えている地図範囲の店舗を業種・地域別に集計します。地図を動かすとその範囲を集計し直します。', '統計目前畫面可見地圖範圍內的店家（依業別、區域）。移動地圖後會重新統計該範圍。') + '">' + PL_ICON.ai + L5('이 지도 안에서 AI 스캔', 'AI scan in this map', 'AI quét trong bản đồ này', 'この地図内をAIスキャン', '在此地圖內 AI 掃描') + '</button>' +
             '</div>' +
-            '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('매장 지도 — AIDODO 통합 DB 기초 풀(동의 전 후보)', 'Store map — AIDODO integrated DB base pool (candidates before consent)', 'Bản đồ quán — nền CSDL tích hợp AIDODO (ứng viên trước đồng ý)', '店舗地図 — AIDODO統合DBの基礎プール（同意前の候補）', '店家地圖 — AIDODO 整合資料庫基礎池（同意前候選）') + '"></div>' +
+            '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('매장 지도 — AIDODO 통합 DB 공개 기본 정보(미등록)', 'Store map — AIDODO integrated DB public basics (unregistered)', 'Bản đồ quán — thông tin cơ bản công khai CSDL tích hợp AIDODO (chưa đăng ký)', '店舗地図 — AIDODO統合DB 公開基本情報（未登録）', '店家地圖 — AIDODO 整合資料庫 公開基本資訊（未登錄）') + '"></div>' +
             '<div class="df-map-fallback" id="dfMapFallback" hidden>' +
               '<p class="df-map-fb-t">' + L5('지도를 불러오지 못했습니다.', 'The map could not be loaded.', 'Không tải được bản đồ.', '地図を読み込めませんでした。', '無法載入地圖。') + '</p>' +
               '<p class="df-map-fb-d">' + L5('아래 목록에서 매장을 바로 열 수 있습니다.', 'You can still open the stores from the list.', 'Bạn vẫn mở được quán từ danh sách.', '下の一覧から直接開けます。', '仍可從下方清單直接開啟。') + '</p>' +
@@ -4460,7 +4481,7 @@
               '<div class="ik-feed" id="ikGpGrid"></div>' +
             '</div>' +
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
-            '<p class="df-note">' + L5('지도와 목록의 통합 DB 매장은 AIDODO가 통합·검증한 값 그대로입니다. 메뉴·영업시간·예약은 사장님 연동 전이라 “미등록”으로 표시하고, 확인되지 않은 값을 AI가 지어내지 않습니다. 사장님이 연동한 매장 카드는 그 매장이 실제로 검색에 맞을 때만 나옵니다.', 'Integrated-DB stores on the map and in the list appear exactly as AIDODO holds them. Menu, hours and booking stay “not registered” until the owner links the store, and the AI never invents an unconfirmed value. A store card linked by its owner appears only when the search really matches it.', 'Quán trong CSDL tích hợp trên bản đồ và danh sách giữ nguyên giá trị AIDODO đã tích hợp, xác minh. Thực đơn, giờ và đặt chỗ là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận. Thẻ quán do chủ quán liên kết chỉ hiện khi tìm đúng.', '地図と一覧の統合DB店舗は、AIDODOが統合・検証した値のまま表示します。メニュー・営業時間・予約はオーナー連携前のため「未登録」と表示し、確認できない値をAIが作ることはありません。オーナー連携店のカードは検索が実際に一致したときだけ出ます。', '地圖與清單中的整合資料庫店家，為 AIDODO 整合、驗證後的原樣值。菜單、營業時間、訂位在老闆連結前標示為「未登錄」，AI 不會編造未確認的值。老闆連結的店家卡片只在搜尋實際符合時出現。') + '</p>' +
+            '<p class="df-note">' + L5('지도와 목록의 통합 DB 매장은 AIDODO가 통합·검증한 공개 기본 정보(상호·업종·주소·전화·영업시간)입니다. 사장님이 확인하지 않은 값은 “미등록(사장님 미확인) 정보”로 표시하고, 메뉴·예약·상담은 사장님이 등록·동의한 매장만 열립니다. 확인되지 않은 값을 AI가 지어내지 않습니다. 정보 정정·삭제 요청 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', 'Integrated-DB stores on the map and in the list are public basics AIDODO holds and verified (name, category, address, phone, hours). Values the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”; menu, bookings and enquiries open only for stores the owner has registered and consented to. The AI never invents an unconfirmed value. Correction or deletion requests → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', 'Quán trong CSDL tích hợp trên bản đồ và danh sách là thông tin cơ bản công khai AIDODO đã tích hợp, xác minh (tên, ngành, địa chỉ, điện thoại, giờ mở). Giá trị chủ quán chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; thực đơn, đặt chỗ, tư vấn chỉ mở với quán chủ đã đăng ký, đồng ý. AI không bịa giá trị chưa xác nhận. Yêu cầu chỉnh sửa, xóa → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', '地図と一覧の統合DB店舗は、AIDODOが統合・検証した公開基本情報（店名・業種・住所・電話・営業時間）です。オーナーが確認していない値は「未登録（オーナー未確認）情報」と表示し、メニュー・予約・問い合わせはオーナーが登録・同意した店舗だけ開きます。確認できない値をAIが作ることはありません。情報の訂正・削除のご要望 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', '地圖與清單中的整合資料庫店家，為 AIDODO 整合、驗證的公開基本資訊（店名、業別、地址、電話、營業時間）。老闆未確認的值標示為「未登錄（老闆未確認）資訊」，菜單、預約、諮詢只對老闆登錄並同意的店家開放。AI 不會編造未確認的值。資訊更正、刪除請求 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>') + '</p>' +
           '</aside>' +
         '</div>' +
         '<div class="df-scan-note" id="dfScanNote" hidden></div>' +
@@ -4472,6 +4493,10 @@
         '<summary class="df-more-s"><span>' + L5('지도 안내 · 매장 통계 · 매장 등록', 'About the map · store data · owner sign-up', 'Về bản đồ · dữ liệu quán · đăng ký chủ quán', '地図の説明・店舗統計・店舗登録', '地圖說明 · 店家統計 · 店家註冊') + '</span>' +
           '<span class="df-more-i" aria-hidden="true">▾</span></summary>' +
         '<div class="df-more-in">' +
+      '<section class="df-why" id="dfLayers">' +
+        '<div><b>' + L5('1층 · 공개 발견(동의 전)', 'Layer 1 · public discovery (before consent)', 'Tầng 1 · khám phá công khai (trước đồng ý)', '1層 · 公開発見（同意前）', '1 層 · 公開發現（同意前）') + '</b><span>' + L5('상호·업종·주소·대표 전화·영업시간 등 공개 기본 정보만 AI가 찾기 쉽게 정리합니다. “미등록(사장님 미확인) 정보”로 표시하고 출처·기준일을 적으며, 예약·상담·조율 버튼은 열지 않습니다. 비공개 개인정보는 빼고, 정보 정정·삭제 요청은 cs.aidodo.kr에서 받습니다.', 'Only public basics — name, category, address, main phone, hours — are organised for AI to find. Marked “unregistered (owner-unconfirmed) info” with source and as-of date; booking, enquiry and coordination buttons stay closed. Private personal data is left out, and correction or deletion requests go to cs.aidodo.kr.', 'Chỉ thông tin cơ bản công khai — tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa — được sắp xếp để AI dễ tìm. Ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)” kèm nguồn, ngày chuẩn; nút đặt chỗ, tư vấn, điều phối không mở. Không gồm thông tin cá nhân riêng tư; yêu cầu chỉnh sửa, xóa gửi về cs.aidodo.kr.', '店名・業種・住所・代表電話・営業時間など公開基本情報だけをAIが探しやすい形に整理します。「未登録（オーナー未確認）情報」と表示し出典・基準日を添え、予約・問い合わせ・調整ボタンは開きません。非公開の個人情報は除き、訂正・削除のご要望は cs.aidodo.kr で承ります。', '只把店名、業別、地址、代表電話、營業時間等公開基本資訊整理成 AI 容易尋找的樣貌。標示「未登錄（老闆未確認）資訊」並附來源與基準日，預約、諮詢、協調按鈕不開放。不含非公開個人資料，資訊更正、刪除請求請洽 cs.aidodo.kr。') + '</span></div>' +
+        '<div><b>' + L5('2층 · 등록·동의 후', 'Layer 2 · after registration and consent', 'Tầng 2 · sau đăng ký và đồng ý', '2層 · 登録・同意後', '2 層 · 登錄·同意後') + '</b><span>' + L5('사장님이 로그인해 등록·동의하면 메뉴·가격 확정, 주차·편의, 예약 규칙, 문의 접수, 판크 상담·사전 조율, 카카오 채널 버튼이 열립니다. “사장님 확인 완료”로 표시하며, 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'Once the owner signs in, registers and consents, the menu and prices are confirmed and parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. Marked “owner-confirmed”; each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập, đăng ký và đồng ý, thực đơn·giá được xác nhận và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao mở ra. Ghi “chủ quán đã xác nhận”; từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして登録・同意すると、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルボタンが開きます。「オーナー確認済み」と表示し、同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入、登錄並同意後，菜單與價格確認、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。標示「老闆已確認」，同意項目可逐項開關，隨時撤回。') + '</span></div>' +
+      '</section>' +
       '<section class="df-why">' +
         '<div><b>' + L5('사람에게는', 'For people', 'Cho người', '人には', '對人') + '</b><span>' + L5('매장 플레이스 — 메뉴·영업시간·예약·정보', 'a store place page — menu, hours, bookings, info', 'trang quán — thực đơn, giờ, đặt chỗ, thông tin', '店舗プレイス — メニュー・営業時間・予約・情報', '店家頁 — 菜單、營業時間、訂位、資訊') + '</span></div>' +
         '<div><b>' + L5('AI 비서에게는', 'For AI assistants', 'Cho trợ lý AI', 'AI秘書には', '對 AI 助理') + '</b><span>' + L5('JSON-LD·llms.txt — 같은 값을 읽습니다', 'JSON-LD and llms.txt — the same values', 'JSON-LD và llms.txt — cùng giá trị', 'JSON-LD・llms.txt — 同じ値を読みます', 'JSON-LD 與 llms.txt — 讀到相同內容') + '</span></div>' +
@@ -4485,7 +4510,7 @@
         '<div class="df-dbregions" id="dfDbRegions"></div>' +
         '<div class="df-dbcities" id="dfDbCities"></div>' +
         '<p class="ik-dbsum" id="dfDbSum"></p>' +
-        '<p class="df-note">' + L5('전국 256개 시·군·구 통합 DB 매장은 실증 1호 매장과 섞지 않고 “통합 DB 등록”으로 표시합니다. 영업시간·메뉴·전화는 사장님 연동 전이라 “미등록”이며, 확인되지 않은 값을 AI가 지어내지 않습니다. 해외 95개 도시는 통합 DB 등록값만 보여 주고, 한국어 이름이 없으면 영어·현지 상호로 표기합니다.', 'Integrated-DB stores in all 256 Korean districts are marked “integrated DB” and never mixed with the pilot store. Hours, menu and phone stay “not registered” until the owner links the store; the AI never invents an unconfirmed value. For the 95 cities abroad only integrated-DB values are shown; where a Korean name is missing the English or local name is used.', 'Quán trong CSDL tích hợp ở 256 quận/huyện Hàn Quốc được ghi “CSDL tích hợp”, không trộn với quán thí điểm. Giờ, thực đơn, điện thoại là “chưa đăng ký” đến khi chủ quán liên kết; AI không bịa giá trị chưa xác nhận. 95 thành phố nước ngoài chỉ hiển thị giá trị trong CSDL tích hợp; thiếu tên tiếng Hàn thì dùng tên tiếng Anh hoặc bản địa.', '韓国256市区郡の統合DB店舗は実証1号店と混ぜず「統合DB登録」と表示します。営業時間・メニュー・電話はオーナー未連携のため「未登録」で、確認できていない値をAIが作ることはありません。海外95都市は統合DBの登録値のみ表示し、韓国語名がなければ英語・現地の店名で表記します。', '韓國 256 個市郡區的整合資料庫店家標示為「整合資料庫登錄」，不與實證 1 號店混在一起。營業時間、菜單、電話在老闆連結前為「未登錄」，AI 不會編造未確認的值。海外 95 城市只顯示整合資料庫登錄值，缺韓文名稱時以英文或當地店名標示。') + '</p>' +
+        '<p class="df-note">' + L5('전국 256개 시·군·구 통합 DB 매장은 공개 기본 정보(미등록·사장님 미확인)입니다. 메뉴·영업시간·예약은 사장님이 등록·동의한 매장만 열리며, 확인되지 않은 값을 AI가 지어내지 않습니다. 해외 95개 도시는 통합 DB 등록값만 보여 주고, 한국어 이름이 없으면 영어·현지 상호로 표기합니다.', 'Integrated-DB stores in all 256 Korean districts are public basics (unregistered · owner-unconfirmed). Menu, hours and bookings open only for stores the owner has registered and consented to; the AI never invents an unconfirmed value. For the 95 cities abroad only integrated-DB values are shown; where a Korean name is missing the English or local name is used.', 'Quán trong CSDL tích hợp ở 256 quận/huyện Hàn Quốc là thông tin cơ bản công khai (chưa đăng ký · chủ quán chưa xác nhận). Thực đơn, giờ, đặt chỗ chỉ mở với quán chủ đã đăng ký, đồng ý; AI không bịa giá trị chưa xác nhận. 95 thành phố nước ngoài chỉ hiển thị giá trị trong CSDL tích hợp; thiếu tên tiếng Hàn thì dùng tên tiếng Anh hoặc bản địa.', '韓国256市区郡の統合DB店舗は公開基本情報（未登録・オーナー未確認）です。メニュー・営業時間・予約はオーナーが登録・同意した店舗だけ開き、確認できていない値をAIが作ることはありません。海外95都市は統合DBの登録値のみ表示し、韓国語名がなければ英語・現地の店名で表記します。', '韓國 256 個市郡區的整合資料庫店家為公開基本資訊（未登錄 · 老闆未確認）。菜單、營業時間、預約只對老闆登錄並同意的店家開放，AI 不會編造未確認的值。海外 95 城市只顯示整合資料庫登錄值，缺韓文名稱時以英文或當地店名標示。') + '</p>' +
       '</section>' +
 
       '<section class="df-b2b">' +
@@ -5522,7 +5547,8 @@
     });
     const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(eff, dirSit, wantDong, dirChip) : 0;
     /* 연동 매장은 그 매장이 있는 지역에서만 보인다. 다른 지역에서는 목록·검색·AI 요약 어디에도 올리지 않는다. */
-    const pilotHere = !!(window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere());
+    /* 사장님이 사이트에서 등록·연동한 매장(PLACE_DATA·DIR_ORDER)이 이 지역에 있으면 카드·핀을 보여 준다. */
+    const pilotHere = !!(dfPilotKeys().length > 0 || (window.KAMF_IKSAN && window.KAMF_IKSAN.pilotHere && window.KAMF_IKSAN.pilotHere()));
     /* 실증(사장님 연동) 매장 카드 — 검색 중에는 '실제로 일치하는 실증 매장'만 남긴다.
        일치가 없으면 카드 영역을 비우고, 결과는 아래 「공공데이터 매장」에서 보여 준다. */
     const grid = document.querySelector('#dirGrid');
@@ -8095,6 +8121,7 @@
       area: umOne(rec.areaLabel || ''),
       tag: umOne(rec.note || L5('QR·지도 링크로 등록한 매장입니다. 사장님이 확인하면 정보를 채웁니다.', 'Registered from a QR code or map link. Details are filled once the owner confirms.', 'Quán đăng ký bằng QR hoặc liên kết bản đồ. Thông tin sẽ đầy đủ khi chủ quán xác nhận.', 'QR・地図リンクで登録した店舗です。オーナー確認後に情報を埋めます。', '以 QR 或地圖連結登録的店家，老闆確認後補齊資訊。')),
       phone: umClean(rec.phone),
+      kakaoChannel: umClean(rec.kakaoChannel || ''),
       addr: umOne(addr),
       addrShort: umOne(addr ? addr.split(',').slice(-1)[0].trim() : (rec.areaLabel || '')),
       map: rec.map || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name + ' ' + addr)),
@@ -8240,6 +8267,7 @@
         '<label class="ow-f">' + L5('전화 (선택)', 'Phone (optional)', 'Điện thoại (tuỳ chọn)', '電話（任意）', '電話（選填）') + '<input name="phone" type="tel" value="' + esc(p.phone || '') + '"></label>' +
         '<label class="ow-f">' + L5('여는 시각', 'Opens', 'Mở cửa', '開店', '開始') + '<input name="open" type="time" value="10:00"></label>' +
         '<label class="ow-f">' + L5('닫는 시각', 'Closes', 'Đóng cửa', '閉店', '結束') + '<input name="close" type="time" value="22:00"></label>' +
+        '<label class="ow-f wide">' + L5('카카오 채널 링크 (선택)', 'Kakao Channel link (optional)', 'Liên kết kênh Kakao (tuỳ chọn)', 'Kakaoチャンネルリンク（任意）', 'Kakao 頻道連結（選填）') + '<input name="kakaoChannel" type="url" placeholder="https://pf.kakao.com/_…" value="' + esc(p.kakaoChannel || '') + '"></label>' +
         '<input type="hidden" name="lat" value="' + (p.lat != null ? p.lat : '') + '">' +
         '<input type="hidden" name="lng" value="' + (p.lng != null ? p.lng : '') + '">' +
         '<input type="hidden" name="map" value="' + esc(p.map || p.url || '') + '">' +
@@ -8331,6 +8359,7 @@
           try { return (window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : ''; } catch (e) { return ''; }
         })(),
         mapLink: (form.map.value || '').trim(),
+        kakaoChannel: (form.kakaoChannel && form.kakaoChannel.value ? form.kakaoChannel.value.trim() : ''),
         added: new Date().toISOString()
       };
       umRecords.push(rec);

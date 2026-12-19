@@ -2214,3 +2214,18 @@ body.is-owner .foot-links .foot-guest{display:none;}
 .gp-res-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
 .gp-res-acts .btn{flex:1 1 auto;min-width:0;text-align:center;}
 @media (max-width:420px){.gp-res-acts .btn{flex:1 1 100%;}}
+
+/* 2026-12-19 공개 발견(1층) · 등록·동의 후(2층) 구분 스타일 */
+.ik-unreg-note{margin:7px 0 0;font-size:11.2px;line-height:1.5;font-weight:700;color:#8A6524;background:#FDFAF3;border:1px solid #F0E0C6;border-radius:8px;padding:5px 8px;}
+.ik-source{margin:4px 0 0;font-size:10.8px;line-height:1.5;color:var(--muted-2);}
+.ik-source a,.ik-unreg-note a{color:var(--teal-ink);font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+.ik-locked{margin:11px 0 0;padding:10px 12px;border:1px dashed #E4CDA6;border-radius:11px;background:#FFFBF4;}
+.ik-locked b{display:block;font-size:12px;font-weight:800;color:#8A6524;line-height:1.45;}
+.ik-locked-acts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;}
+.ik-locked p{margin:7px 0 0;font-size:11.4px;line-height:1.6;color:#6B5A3C;}
+.ik-btn[disabled],.ik-btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;background:#F4F6F5;}
+.ik-btn[disabled]:hover{border-color:var(--line);}
+.pl-btn.is-off,.pl-btn[disabled]{opacity:.55;cursor:not-allowed;background:#F4F6F5;}
+.pl-badge-confirmed{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:#0E5B52;color:#fff;font-size:10.8px;font-weight:800;}
+.pl-confirmed-card{border:1px solid var(--mint-2);background:#FBFDFC;}
+.pl-confirmed-card h2{margin:0;font-size:16px;font-weight:800;color:var(--teal-ink);}
