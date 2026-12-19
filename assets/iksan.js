@@ -3187,11 +3187,15 @@
     termHit: function (t) {
       if (!state.items) return false;
       var rules = tokenTest(t);
-      return state.items.some(function (it) {
+      var hit = state.items.some(function (it) {
         if (it.s.indexOf(t) >= 0) return true;
         if (rules) for (var i = 0; i < rules.length; i++) if (rules[i].test(it)) return true;
         return false;
       });
+      if (hit) return true;
+      /* compute() 가 트렌드 검색어를 더 넓은 합법 업종으로 넓혀 보여 준 경우(야시장→소매 등)도 '조건 있음'으로 본다. */
+      var fb = TREND_FALLBACK[t];
+      return !!(fb && state.items.some(function (it) { return fb.test(it); }));
     },
     setFilters: function (cat, dong) { state.cat = cat || ''; state.dong = dong || ''; paint(); },
     scan: scan,
