@@ -1377,3 +1377,13 @@
   - `assets/place.css`: 모바일 `.df-map-wrap.is-focus .df-map-canvas{height:clamp(340px,58vh,440px)}`(220px 높이로는 팝업·핀을 함께 담을 수 없어 「지도에서 보기」 때 지도를 키움), `.ik-focuspin`·`.gp-focus-pin` 스타일.
   - 지문 `20261220map1`, `sw.js` `VERSION = kamf-v139-20261220map1`.
 - 로컬 Playwright(390×844·1440×900): 초기 서울 중구·나트랑 한식당·두 번째 카드·GP 카드 모두 팝업 지속(드롭 0)·팝업/핀 지도 안·지도 가시 확인, 배치 재그리기 중에도 유지, 좌표 없는 매장 모달 폴백, 무한 스크롤(20→60)·검색(53곳)·3분류 탭 회귀 없음, JS 에러 0, 가로 넘침 0. `work/qa-kamf-map-20261220/`.
+
+## 2026-12-20 — 🏪 KAMF 5단계 플라이휠 (매장 QR·쿠폰 지갑·무료기간 연장·자동 CRM) · 도도 광장 TRACE-330
+
+- **사장님 1순위 동선**: 자동 CRM 첫 탭 「매장 QR · 단골」 — `📱 계산대에서 손님에게 보여주기 — 전체화면 QR`(프린터 없이 사장님 폰만 내밂, 390px에서 QR 359px·1440px에서 522px) · 보조: 테이블·카운터용 인쇄 QR 카드(`window.print()` 전용 CSS) · QR 이미지 SVG 저장 · 링크 복사 · QR 재발급 · 매장 등록(동의) 직후 전체화면 QR 자동 표시.
+- **손님**: `kamf.aidodo.kr/?qr=<token>` 랜딩 → 필수 동의(단골 등록·쿠폰) + 선택 동의(광고성 소식, 기본 꺼짐) 분리 → 단골 등록 + 첫 방문 할인 쿠폰(`WELC-`) → 내 쿠폰 지갑(?wallet=1 / 서랍 「🎟️ 내 쿠폰 지갑」)에서 단골 매장·보유 쿠폰·사용 처리·알림함·친구 초대(가입 시 매장 +1) 확인.
+- **모집 보상(확정 규칙)**: 검증 단골(verified 이상)만 카운트 · 1인 1계정(전화번호·이메일 해시) · 첫 1명·10명 배지 · 50명 +1개월 · 100명 +3개월 · 200명 +6개월(보상 누적 최대 9개월, 기본 3개월 포함 총 12개월 상한) · 무료 종료 후 월 29,000원(VAT 별도) 자동결제 없음·사장님 직접 결제.
+- **자동 CRM**: 생일 쿠폰·미방문 안내 — 광고 수신 동의한 검증 단골에게만, 외부 유료 문자 없이 앱 내 알림함·쿠폰 지갑 + 동의자 이메일($0) 채널.
+- API: `/v1/kamf/crm/qr/:token` · `.svg` · `POST /qr/:token/join` · `GET /wallet` · `POST /wallet/coupons/:id/use` · 사장님 `/console/flywheel*` · 관리자 `POST /automation/run`. 백엔드 `b2b-aidodo-api` 0f755c7(Render live) · 프런트 `ae11ff1` · `sw.js` `kamf-v140-20261220fly1`.
+- 실증 1호 매장 옌 스파(yenspa) 매장 QR 발급: `https://kamf.aidodo.kr/?qr=qr__VHYZ50n-B7clHz6oGUT3A`.
+- 검증: 로컬·라이브 Playwright(390×844·1440×900) 콘솔 오류 0·가로 넘침 0, 라이브 API 24/24 통과 — 증거 `work/_flywheel_verify/`.
