@@ -1387,3 +1387,16 @@
 - API: `/v1/kamf/crm/qr/:token` · `.svg` · `POST /qr/:token/join` · `GET /wallet` · `POST /wallet/coupons/:id/use` · 사장님 `/console/flywheel*` · 관리자 `POST /automation/run`. 백엔드 `b2b-aidodo-api` 0f755c7(Render live) · 프런트 `ae11ff1` · `sw.js` `kamf-v140-20261220fly1`.
 - 실증 1호 매장 옌 스파(yenspa) 매장 QR 발급: `https://kamf.aidodo.kr/?qr=qr__VHYZ50n-B7clHz6oGUT3A`.
 - 검증: 로컬·라이브 Playwright(390×844·1440×900) 콘솔 오류 0·가로 넘침 0, 라이브 API 24/24 통과 — 증거 `work/_flywheel_verify/`.
+
+## 2026-12-20 — 🏭 외국인 근로자 고용 기업·매장에 pay.aidodo.kr 비수탁 급여·본국 송금 파트너 레일 한 줄
+
+- **대표 지시**: 캄프를 기업·매장이 등록·도입할 때와 홍보 안내에 외국인 근로자 송금 서비스 안내를 함께 얹는다.
+- **문구**(KO/EN/VI/JA/ZH): 「🏭 외국인 근로자를 고용한 기업·매장이라면 pay.aidodo.kr의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. AIDODO는 자금을 보관·송금하지 않고 인가받은 파트너가 송금하며, 법인 설립 후 정식 제휴할 예정입니다.」 — `pay.aidodo.kr/#remittance` 비수탁·법인 설립 후 파트너 제휴 예정 경계 유지.
+- **반영 위치**:
+  - `assets/app.js` `railNoteHtml()` — ① 기업 AI 도입 신청란(`#sector=enterprise` · `dfEntApplyHtml`) ② 사장님 로그인 안내 모달(`renderLogin` · 사장님 권한 없는 로그인 회원 `renderLoginMember`) ③ 매장 정보 입력·QR 등록 모달(`renderQrRegister`).
+  - `assets/owner-crm.js` — ④ 매장 등록 카드(`claimCard`) ⑤ 5단계 플라이휠 상단(`qrTab`).
+  - `index.html` + `assets/i18n.js` — ⑥ 랜딩 요금·첫 3개월 파일럿 섹션 `railNote`(`data-i18n-html`, 5개국어).
+  - `kamf-owner/index.html` — ⑦ 사장님 관리 콘솔 안내.
+  - `assets/place.css` `.rail-note` · `assets/styles.css` `.tax-strip a`.
+- **지문**: `styles.css`·`place.css`·`i18n.js`·`app.js`·`owner-crm.js` `?v=20261220rail1`, `sw.js` `VERSION = kamf-v141-20261220rail1`. 커밋 `ef39fc9` → `origin/main` 푸시 → GitHub Pages 라이브 반영 확인(`sw.js` `kamf-v141-20261220rail1`).
+- **검증**: 로컬·라이브 Playwright 14/14 통과(390×844·1440×900 × KO/EN) — 7개 위치 문구·링크 표시, 콘솔 오류 0, 가로 넘침 0px. 증거 `work/_rail_note_verify/` (`local_result.json`, `live_result.json`, `shots/`, `shots_live/`, `local_check.py`).
