@@ -139,7 +139,7 @@
   </section>
 
   <!-- 💳 Pay 송수신 · 외국인 근로자(직원) 복지 — 기업·소상공인 매장 사장님과 직원 모두 -->
-  <section id="payWelfare" aria-label="Pay 송수신 · 외국인 근로자 송금 복지">
+  <section id="payWelfare" aria-label="Pay 송수신 · 외국인 근로자 송금 복지" data-i18n-aria="payAria">
     <div id="payWelfareHost"></div>
   </section>
 </main>
@@ -153,7 +153,7 @@
 
 <!-- 로그인 상태 확인용 AIDODO 통합 계정 위젯 (화면에는 숨김) -->
 <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light" aria-hidden="true"></div>
-<script src="/assets/pay-welfare.js?v=20261220cases1"></script>
+<script src="/assets/pay-welfare.js?v=20261220r2a"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
 <script>
 (function () {
@@ -185,6 +185,7 @@
       fNote1: 'Even before consent, basic store details (name, address, phone, hours) can be read by AI search as public information. Once the owner signs in, registers and consents, bookings, pre-visit intake and AI responses turn on.',
       fNote2: '🏭 <b>Worker remittance, automatically on payday</b> — for stores with foreign workers, the non-custodial payroll and home-country remittance partner rails at <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> (SentBe, Hanpass, GME Remit planned) are offered as a welfare and settlement option. Payday and ratio setup → payslip and deductions → owner one-click batch approval → home remittance in one flow.',
       fBtnMy: 'KAMF MY — my store · Pay · worker welfare', fBtnAcct: 'AIDODO account — plans · consent ↗',
+      payAria: 'Pay in & out · foreign worker remittance welfare',
       footBiz: 'KAMF · AIDODO — KRSYS Inc. · CEO Youngdo Lee · Business registration no. 214-87-82859', footMy: 'KAMF MY',
       addBusy: 'Adding…', addOk: 'Owner role added — moving to the console.', addDone: 'The role was added. Check KAMF MY and open this screen again.', addFail: 'Could not add the role. Try again shortly or add it from KAMF MY.'
     },
@@ -213,6 +214,7 @@
       fNote1: 'Trước khi đồng ý, thông tin cơ bản của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI đọc như thông tin công khai. Khi chủ quán đăng nhập, đăng ký và đồng ý, đặt chỗ, phiếu trước khi đến và AI trả lời sẽ được kích hoạt.',
       fNote2: '🏭 <b>Chuyển tiền cho lao động, tự động vào ngày trả lương</b> — quán có lao động nước ngoài sẽ được giới thiệu kèm kênh chuyển lương · chuyển tiền về quê không lưu ký tại <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> (dự kiến hợp tác SentBe · Hanpass · GME Remit) như lựa chọn phúc lợi · quyết toán. Khai báo ngày lương · tỷ lệ → tính phiếu lương · khấu trừ → chủ quán duyệt hàng loạt một chạm → chuyển về quê trong một luồng.',
       fBtnMy: 'KAMF MY — quán của tôi · Pay · phúc lợi lao động', fBtnAcct: 'Tài khoản hợp nhất — gói · đồng ý ↗',
+      payAria: 'Pay thu chi · phúc lợi chuyển tiền lao động nước ngoài',
       footBiz: 'KAMF · AIDODO — Công ty KRSYS (KRSYS Inc.) · Tổng giám đốc Lee Young-do · Mã số doanh nghiệp 214-87-82859', footMy: 'KAMF MY',
       addBusy: 'Đang thêm…', addOk: 'Đã thêm vai trò chủ quán — đang chuyển đến màn hình quản lý.', addDone: 'Đã thêm vai trò. Hãy kiểm tra ở KAMF MY rồi mở lại.', addFail: 'Không thêm được vai trò. Vui lòng thử lại sau hoặc thêm vai trò ở KAMF MY.'
     },
@@ -241,6 +243,7 @@
       fNote1: '同意前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれることがあります。オーナーがログインして登録・同意すると予約・事前問診・AI応答が有効になります。',
       fNote2: '🏭 <b>従業員の送金を給与日に自動で</b> — 外国人労働者を雇用する店舗なら、<a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> の非預託の給与・本国送金パートナーレール（SentBe・Hanpass・GME Remit 提携予定）を福利・精算オプションとしてご案内します。給与日・比率の登録 → 給与明細・控除額の自動算出 → オーナーのワンクリック一括承認 → 本国送金までを一つの流れで設計しました。',
       fBtnMy: 'KAMF MY — 自店・Pay・従業員福利', fBtnAcct: '統合アカウント — 料金プラン・同意管理 ↗',
+      payAria: 'Pay 送受信・外国人労働者の送金福利',
       footBiz: 'KAMF · AIDODO — 株式会社KRSYS（KRSYS Inc.）· 代表取締役 イ・ヨンド · 事業者登録番号 214-87-82859', footMy: 'KAMF MY',
       addBusy: '追加中…', addOk: 'オーナー権限を追加しました — 管理画面へ移動します。', addDone: '権限は追加されました。KAMF MY で確認してから再度開いてください。', addFail: '権限を追加できませんでした。しばらくして再試行するか、KAMF MY から権限を追加してください。'
     },
@@ -269,6 +272,7 @@
       fNote1: '同意前，店家基本資訊（店名 · 地址 · 電話 · 營業時間）仍可能作為公開資訊被 AI 搜尋讀取。老闆登入、註冊並同意後，預約、事先問卷與 AI 應對才會啟用。',
       fNote2: '🏭 <b>員工匯款，發薪日自動完成</b> — 聘用外籍勞工的店家，我們會一併介紹 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> 的非託管薪資 · 本國匯款夥伴通道（預計與 SentBe · Hanpass · GME Remit 合作）作為福利 · 結算選項。從登錄發薪日 · 比例 → 自動計算薪資明細 · 扣繳額 → 老闆一鍵批次核准 → 本國匯款，一條流程完成。',
       fBtnMy: 'KAMF MY — 我的店家 · Pay · 勞工福利', fBtnAcct: '整合帳號 — 方案 · 同意管理 ↗',
+      payAria: 'Pay 收付 · 外籍勞工匯款福利',
       footBiz: 'KAMF · AIDODO — KRSYS 股份有限公司（KRSYS Inc.）· 代表理事 李英道 · 營業登記號 214-87-82859', footMy: 'KAMF MY',
       addBusy: '新增中…', addOk: '已新增老闆角色 — 正在前往管理畫面。', addDone: '角色已新增。請在 KAMF MY 確認後再開啟。', addFail: '無法新增角色，請稍後再試，或在 KAMF MY 新增角色。'
     }
@@ -295,7 +299,8 @@
     document.querySelectorAll('[data-i18n-html]').forEach(function (el) { if (lang !== 'ko') { var v = T(el.getAttribute('data-i18n-html'), lang); if (v != null) el.innerHTML = v; } });
     var tt = document.querySelector('title[data-i18n-title]'); if (tt && lang !== 'ko') { var v1 = T('docTitle', lang); if (v1) tt.textContent = v1; }
     var dm = document.querySelector('meta[data-i18n-desc]'); if (dm && lang !== 'ko') { var v2 = T('docDesc', lang); if (v2) dm.setAttribute('content', v2); }
-    var ba = document.querySelector('[data-i18n-aria]'); if (ba && lang !== 'ko') { var v3 = T(ba.getAttribute('data-i18n-aria'), lang); if (v3) ba.setAttribute('aria-label', v3); }
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) { if (lang !== 'ko') { var v3 = T(el.getAttribute('data-i18n-aria'), lang); if (v3) el.setAttribute('aria-label', v3); } });
+    document.querySelectorAll('[data-i18n-title]').forEach(function (el) { if (lang !== 'ko') { var v4 = T(el.getAttribute('data-i18n-title'), lang); if (v4) el.setAttribute('title', v4); } });
     var lb = document.getElementById('loginBtn'); if (lb) lb.setAttribute('href', 'https://cloud.aidodo.kr/account/?site=kamf&next=' + encodeURIComponent('https://kamf.aidodo.kr/kamf-owner/?lang=' + lang) + '&lang=' + lang);
     var mt = document.getElementById('memberRoleTxt'); if (mt && mt.getAttribute('data-role-set') !== '1') mt.textContent = lang === 'ko' ? '일반 회원 · 직원·손님' : (T('roleMember', lang) || mt.textContent);
   }

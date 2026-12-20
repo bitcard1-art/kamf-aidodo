@@ -147,7 +147,7 @@
 
 <!-- AIDODO 통합 계정 위젯 (상태 확인용, 화면에는 숨김) -->
 <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light" style="display:none" aria-hidden="true"></div>
-<script src="/assets/pay-welfare.js?v=20261220cases1"></script>
+<script src="/assets/pay-welfare.js?v=20261220r2a"></script>
 <script src="/assets/qrcode.min.js?v=20261220qr1"></script>
 <script src="/assets/flywheel.js?v=20261220r2a"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
@@ -269,7 +269,11 @@
     set('myWorkspaceBtn', S.workspaceBtn); set('myPayBtn', S.payBtn);
     set('myFootBiz', S.footBiz); set('myFootHome', S.footHome); set('myFootOwner', S.footOwner); set('myFootRemit', S.footRemit);
     var sel = document.getElementById('myLangSel'); if (sel) sel.value = state.lang;
-    var nm = document.querySelector('#myDrawer [aria-label]'); if (nm) nm.setAttribute('aria-label', state.lang === 'en' ? 'Close' : state.lang === 'ko' ? '닫기' : 'Close');
+    var nm = document.querySelector('#myDrawer [aria-label]'); if (nm) nm.setAttribute('aria-label', i5(['닫기', 'Close', 'Đóng', '閉じる', '關閉']));
+    var br = document.querySelector('a.brand[aria-label]'); if (br) br.setAttribute('aria-label', i5(['KAMF 홈', 'KAMF home', 'Trang chủ KAMF', 'KAMF ホーム', 'KAMF 首頁']));
+    var dn = document.getElementById('myDrawerNav'); if (dn) dn.setAttribute('aria-label', i5(['KAMF MY 메뉴', 'KAMF MY menu', 'Menu KAMF MY', 'KAMF MY メニュー', 'KAMF MY 選單']));
+    var qk = document.getElementById('myQuick'); if (qk) qk.setAttribute('aria-label', i5(['바로가기', 'Shortcuts', 'Lối tắt', 'ショートカット', '捷徑']));
+    var ls = document.querySelector('.langsel'); if (ls) { ls.setAttribute('title', i5(['언어 선택', 'Select language', 'Chọn ngôn ngữ', '言語を選択', '選擇語言'])); ls.setAttribute('aria-label', i5(['언어 선택', 'Select language', 'Chọn ngôn ngữ', '言語を選択', '選擇語言'])); }
     renderQuick();
     renderDrawer();
     renderRoleHost();

@@ -713,7 +713,7 @@
     if (opts.lang) setLang(opts.lang);
     var view = opts.view === 'owner' || opts.view === 'worker' ? opts.view : 'guest';
     var t = T();
-    var html = '<section class="pw-wrap" data-pw-view="' + view + '" aria-label="AIDODO Pay · 외국인 근로자 복지">' +
+    var html = '<section class="pw-wrap" data-pw-view="' + view + '" aria-label="' + esc(L(['AIDODO Pay · 외국인 근로자 복지', 'AIDODO Pay · foreign worker welfare', 'AIDODO Pay · phúc lợi lao động nước ngoài', 'AIDODO Pay・外国人労働者の福利', 'AIDODO Pay · 外籍勞工福利'])) + '">' +
       payCard(view) + remitCard(view) + legalCard(view) + casesCard(view);
     if (view === 'owner') html += ownerFormCard();
     else if (view === 'worker') html += workerCard();
