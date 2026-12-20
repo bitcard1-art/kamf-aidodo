@@ -1,0 +1,222 @@
+/* ============================================================
+   KAMF 5단계 플라이휠 — 매장 QR · 손님 쿠폰 지갑 · 사장님 계산대 QR
+   (assets/flywheel.js 와 짝 · #view-crm 의 「매장 QR · 단골」 탭 포함)
+   ============================================================ */
+
+.fw-overlay {
+  position: fixed; inset: 0; z-index: 10050; overflow-y: auto;
+  background: #F4F8F7;
+  -webkit-overflow-scrolling: touch;
+}
+.fw-overlay * { box-sizing: border-box; }
+
+.fw-shell {
+  width: 100%; max-width: 520px; margin: 0 auto;
+  padding: 16px 16px calc(28px + env(safe-area-inset-bottom));
+  min-height: 100%;
+  display: flex; flex-direction: column; gap: 12px;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+
+.fw-topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fw-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: #0E5B52; letter-spacing: .02em; }
+.fw-brand i { width: 8px; height: 8px; border-radius: 50%; background: #0E5B52; display: inline-block; }
+.fw-x {
+  border: 1px solid #D8E3E1; background: #fff; color: #33413F; border-radius: 999px;
+  width: 36px; height: 36px; font-size: 18px; line-height: 1; cursor: pointer; flex: 0 0 auto;
+}
+
+.fw-card {
+  background: #fff; border: 1px solid #DFE7E5; border-radius: 18px;
+  padding: 18px 16px; box-shadow: 0 6px 22px rgba(14, 91, 82, .06);
+}
+.fw-card h1 { margin: 0 0 4px; font-size: 22px; font-weight: 850; color: #13211F; line-height: 1.3; }
+.fw-card h2 { margin: 0 0 8px; font-size: 18px; font-weight: 850; color: #13211F; }
+.fw-store { font-size: 15px; font-weight: 800; color: #0E5B52; margin: 4px 0 0; }
+.fw-eyebrow { margin: 0 0 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: #B08344; text-transform: uppercase; }
+.fw-lead { margin: 8px 0 0; font-size: 13.5px; color: #4C5B58; line-height: 1.6; }
+.fw-note { margin: 10px 0 0; font-size: 11.5px; color: #6B7A77; line-height: 1.55; }
+
+/* 첫 방문 할인 안내 */
+.fw-offer {
+  margin: 12px 0 0; padding: 14px; border-radius: 14px;
+  background: linear-gradient(180deg, #EAF6F3, #fff); border: 1px solid #CBEAE4;
+  display: flex; align-items: center; gap: 12px;
+}
+.fw-offer-big { font-size: 30px; font-weight: 900; color: #0E5B52; line-height: 1; letter-spacing: -.01em; }
+.fw-offer-t { min-width: 0; }
+.fw-offer-t b { display: block; font-size: 14px; color: #13211F; font-weight: 800; }
+.fw-offer-t em { display: block; font-style: normal; font-size: 11.5px; color: #5B6A67; margin-top: 2px; }
+
+/* 입력 */
+.fw-form { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+.fw-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #43524F; min-width: 0; }
+.fw-field input[type="text"], .fw-field input[type="tel"], .fw-field input[type="email"], .fw-field input[type="number"] {
+  width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #D5E2DF; border-radius: 11px;
+  font: inherit; font-size: 15px; color: #16211F; background: #fff;
+}
+.fw-row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.fw-consent { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; color: #2C3B38; line-height: 1.5; margin-top: 4px; }
+.fw-consent input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: #0E5B52; }
+
+.fw-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 1px solid #0E5B52; background: #fff; color: #0E5B52;
+  padding: 12px 14px; border-radius: 12px; font: inherit; font-size: 14.5px; font-weight: 800;
+  cursor: pointer; text-decoration: none; text-align: center; min-height: 46px;
+}
+.fw-btn-1 { background: #0E5B52; color: #fff; }
+.fw-btn-1:disabled { opacity: .55; cursor: default; }
+.fw-btn-big { width: 100%; min-height: 54px; font-size: 16.5px; }
+.fw-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.fw-acts .fw-btn { flex: 1 1 140px; }
+.fw-err { margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; background: #FBEEE7; color: #A33A14; font-size: 12.5px; font-weight: 700; }
+.fw-ok { margin: 8px 0 0; padding: 10px 12px; border-radius: 10px; background: #E9F6EE; color: #12603C; font-size: 12.5px; font-weight: 700; }
+.fw-msg { text-align: center; padding: 22px 10px; color: #4C5B58; font-size: 13.5px; }
+.fw-spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid #CFE7E1; border-top-color: #0E5B52; animation: fwSpin .8s linear infinite; margin: 0 auto 8px; }
+@keyframes fwSpin { to { transform: rotate(360deg); } }
+
+/* 쿠폰 티켓 */
+.fw-ticket {
+  margin-top: 12px; border: 1.5px dashed #0E5B52; border-radius: 16px; background: #F7FCFB;
+  padding: 14px; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center;
+}
+.fw-ticket.is-used { border-color: #B9C6C3; background: #F3F5F5; opacity: .82; }
+.fw-ticket-big { font-size: 34px; font-weight: 900; color: #0E5B52; line-height: 1; }
+.fw-ticket.is-used .fw-ticket-big { color: #6C7B78; }
+.fw-ticket-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; font-weight: 800; letter-spacing: .08em; color: #13211F; }
+.fw-ticket-meta { font-size: 12px; color: #5B6A67; }
+.fw-tag { display: inline-block; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #E6F3F1; color: #0E5B52; }
+.fw-tag.used { background: #E9ECEC; color: #6C7B78; }
+.fw-tag.expired { background: #FBEEE7; color: #A33A14; }
+.fw-tag.gold { background: #FFF6E3; color: #8A6414; }
+
+/* 알림함 (앱 내 — 외부 유료 문자 없음) */
+.fw-notice { border: 1px solid #DFE7E5; border-radius: 12px; padding: 10px 12px; margin-top: 8px; background: #FBFDFD; }
+.fw-notice-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.fw-notice-h b { font-size: 13.5px; font-weight: 850; color: #13211F; }
+.fw-notice-h em { font-style: normal; font-size: 11px; color: #6B7A77; white-space: nowrap; }
+.fw-notice-code { margin: 6px 0 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fw-notice-code code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; font-weight: 800; letter-spacing: .05em; }
+.fw-notice-b { margin: 6px 0 0; font-size: 12px; color: #4C5B58; line-height: 1.55; white-space: pre-wrap; word-break: break-word; }
+
+/* 내 쿠폰 지갑 */
+.fw-wcard { display: flex; flex-direction: column; gap: 4px; }
+.fw-wstore { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.fw-wstore b { font-size: 16px; font-weight: 850; color: #13211F; }
+.fw-wstore em { font-style: normal; font-size: 11.5px; color: #6B7A77; }
+.fw-wcoupon { border: 1px solid #DFE7E5; border-radius: 12px; padding: 10px 12px; margin-top: 8px; background: #FBFDFD; }
+.fw-wcoupon.is-used { background: #F4F6F6; opacity: .85; }
+.fw-wcoupon-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fw-wcoupon-h b { font-size: 16px; font-weight: 900; color: #0E5B52; }
+.fw-wcoupon-h code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 800; letter-spacing: .05em; }
+.fw-wcoupon-m { margin: 4px 0 0; font-size: 11.5px; color: #5B6A67; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.fw-wcoupon-acts { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.fw-wcoupon-acts .fw-btn { min-height: 36px; padding: 7px 10px; font-size: 12.5px; flex: 1 1 120px; }
+.fw-invite { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #D8E3E1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fw-invite span { font-size: 12px; color: #4C5B58; flex: 1 1 150px; }
+
+/* 사장님 계산대 전체화면 QR — 손님에게 폰을 그대로 내미는 화면 */
+.fw-oqr {
+  position: fixed; inset: 0; z-index: 10080; background: #fff;
+  display: flex; flex-direction: column; align-items: stretch;
+  padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); box-sizing: border-box;
+  overflow-y: auto; word-break: keep-all;
+}
+.fw-oqr * { box-sizing: border-box; }
+.fw-oqr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fw-oqr-brand { font-size: 12px; font-weight: 800; color: #0E5B52; letter-spacing: .02em; }
+.fw-oqr-name { text-align: center; margin: 6px 0 0; font-size: clamp(20px, 5.6vw, 32px); font-weight: 900; color: #13211F; line-height: 1.2; }
+.fw-oqr-offer { text-align: center; margin: 6px 0 0; font-size: clamp(15px, 4.2vw, 21px); font-weight: 850; color: #0E5B52; line-height: 1.3; }
+.fw-oqr-offer small { display: block; font-size: 12px; font-weight: 700; color: #5B6A67; margin-top: 2px; }
+.fw-oqr-qr { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 10px 0; }
+.fw-oqr-qr svg { width: min(90vw, 58vh) !important; height: min(90vw, 58vh) !important; max-width: 94vw; max-height: 62vh; display: block; }
+.fw-oqr-qr svg path { shape-rendering: crispEdges; }
+.fw-oqr-hint { text-align: center; margin: 0; font-size: 13px; color: #4C5B58; }
+.fw-oqr-acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 10px; }
+.fw-oqr-acts .fw-btn { flex: 1 1 120px; max-width: 220px; min-height: 44px; }
+.fw-oqr-url { text-align: center; margin: 8px 0 0; font-size: 10.5px; color: #8A9794; word-break: break-all; }
+
+/* 인쇄·카운터용 QR 카드 */
+.fw-print-card {
+  background: #fff; border: 2px dashed #0E5B52; border-radius: 18px; padding: 20px 16px;
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+  max-width: 480px; width: 100%; margin: 0 auto;
+}
+.fw-print-card h2 { margin: 0; font-size: 22px; font-weight: 900; color: #13211F; }
+.fw-print-card .fw-pqr { width: 100%; max-width: 300px; }
+.fw-print-card .fw-pqr svg { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; display: block; }
+.fw-print-card .fw-poffer { font-size: 16px; font-weight: 850; color: #0E5B52; }
+.fw-print-card .fw-purl { font-size: 10.5px; color: #8A9794; word-break: break-all; }
+
+@media (max-width: 640px) {
+  .fw-oqr-qr svg { width: min(92vw, 55vh) !important; height: min(92vw, 55vh) !important; }
+}
+
+@media print {
+  body.fw-printing > *:not(.fw-overlay) { display: none !important; }
+  body.fw-printing .fw-overlay { position: static !important; background: #fff !important; overflow: visible !important; }
+  body.fw-printing .fw-print-hide { display: none !important; }
+  body.fw-printing .fw-print-card { border-color: #0E5B52; box-shadow: none; max-width: 560px; }
+}
+
+/* ── 사장님 CRM 「매장 QR · 단골」 탭 ── */
+.kfly-hero {
+  background: linear-gradient(180deg, #EAF6F3, #fff); border: 1px solid #BFE4DC; border-radius: 16px;
+  padding: 16px 14px; margin-bottom: 12px;
+}
+.kfly-hero h3 { margin: 0 0 4px; font-size: 18px; font-weight: 850; color: #13211F; }
+.kfly-hero p { margin: 0 0 12px; font-size: 13px; color: #4C5B58; line-height: 1.55; }
+.kfly-primary {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+  border: 0; background: #0E5B52; color: #fff; border-radius: 14px;
+  padding: 18px 14px; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(14, 91, 82, .22); min-height: 60px; text-align: center;
+}
+.kfly-primary:active { transform: translateY(1px); }
+.kfly-hero-sub { margin: 8px 0 0; font-size: 12px; color: #5B6A67; text-align: center; }
+.kfly-subacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.kfly-subacts .btn, .kfly-subacts a.btn { flex: 1 1 150px; justify-content: center; }
+.kfly-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.kfly-linked { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.kfly-link { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #33413F; background: #F2F8F7; border: 1px solid #DDEBE8; border-radius: 8px; padding: 5px 8px; word-break: break-all; }
+.kfly-count { display: flex; align-items: baseline; gap: 6px; margin: 2px 0 8px; }
+.kfly-count b { font-size: 34px; font-weight: 900; color: #0E5B52; line-height: 1; }
+.kfly-count span { font-size: 13px; color: #5B6A67; }
+.kfly-next { font-size: 12.5px; color: #43524F; margin: 0 0 4px; }
+.kfly-bar { height: 10px; background: #EDF2F1; border-radius: 999px; overflow: hidden; margin: 6px 0 12px; }
+.kfly-bar i { display: block; height: 100%; background: linear-gradient(90deg, #12786C, #0E5B52); border-radius: 999px; }
+.kfly-tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+.kfly-tier { border: 1px solid #DFE7E5; border-radius: 12px; padding: 10px 8px; background: #fff; text-align: center; min-width: 0; }
+.kfly-tier.is-on { border-color: #0E5B52; background: #EAF6F3; }
+.kfly-tier-ico { font-size: 18px; line-height: 1; }
+.kfly-tier b { display: block; font-size: 12px; font-weight: 850; color: #13211F; margin-top: 4px; }
+.kfly-tier em { display: block; font-style: normal; font-size: 10.5px; color: #6B7A77; margin-top: 2px; line-height: 1.35; }
+.kfly-tier small { display: block; font-size: 10.5px; font-weight: 800; color: #0E5B52; margin-top: 4px; }
+.kfly-tier.is-on small { color: #12603C; }
+.kfly-free { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #F7FBF9; border: 1px solid #DDEBE8; font-size: 12.5px; color: #33413F; line-height: 1.6; }
+.kfly-free b { color: #0E5B52; }
+.kfly-hist { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #5B6A67; }
+.kfly-auto-opt { display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-bottom: 1px dashed #E3ECE9; font-size: 13px; color: #2C3B38; }
+.kfly-auto-opt:last-of-type { border-bottom: 0; }
+.kfly-auto-opt input[type="checkbox"] { width: 20px; height: 20px; margin: 1px 0 0; accent-color: #0E5B52; flex: 0 0 auto; }
+.kfly-auto-opt span small { display: block; font-size: 11.5px; color: #6B7A77; margin-top: 1px; }
+.kfly-days { display: inline-flex; align-items: center; gap: 6px; margin: 6px 0 0; font-size: 12.5px; color: #43524F; }
+.kfly-days input { width: 78px; padding: 7px 8px; border: 1px solid #D5E2DF; border-radius: 9px; font: inherit; font-size: 13px; }
+.kfly-auto-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kfly-queue { margin-top: 10px; border-top: 1px dashed #E3ECE9; padding-top: 10px; }
+.kfly-queue h4 { margin: 0 0 6px; font-size: 12px; color: #43524F; font-weight: 800; }
+.kfly-qlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.kfly-qlist li { display: flex; gap: 8px; align-items: baseline; font-size: 12px; color: #33413F; flex-wrap: wrap; }
+.kfly-qlist li b { font-weight: 800; }
+.kfly-qlist li em { font-style: normal; color: #6B7A77; font-size: 11px; }
+.kfly-regs { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+.kfly-regs li { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; border-bottom: 1px dashed #EDF2F1; padding-bottom: 5px; }
+.kfly-regs li b { font-weight: 800; color: #13211F; }
+.kfly-regs li em { font-style: normal; font-size: 11px; color: #6B7A77; white-space: nowrap; }
+
+@media (max-width: 720px) {
+  .kfly-row { grid-template-columns: minmax(0, 1fr); }
+  .kfly-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kfly-count b { font-size: 30px; }
+}

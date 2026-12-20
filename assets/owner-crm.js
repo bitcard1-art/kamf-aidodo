@@ -68,8 +68,10 @@
   var state = {
     storeKey: 'seoul',
     lang: 'ko',
-    tab: 'ledger',
+    tab: 'qr',
     data: null,
+    fly: null,
+    autoShowQr: false,
     loading: false,
     error: null,
     notice: null,
@@ -101,6 +103,37 @@
 
   function qStore() { return 'store=' + encodeURIComponent(state.storeKey); }
 
+  /* 5단계 플라이휠 현황 — 매장 QR·모집 수·무료 기간·자동 CRM (별도 라우트 /console/flywheel) */
+  function loadFly() {
+    if (!state.storeKey) return Promise.resolve();
+    return api('/console/flywheel?' + qStore())
+      .then(function (r) {
+        if (r.status === 200 && r.data && r.data.ok) {
+          state.fly = r.data;
+          if (!r.data.qr) {
+            return api('/console/flywheel/qr?' + qStore(), { method: 'POST', body: {} }).then(function (r2) {
+              if (r2.status === 200 && r2.data && r2.data.ok) state.fly = r2.data;
+            });
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
+  function openOwnerQr() {
+    if (!state.fly || !state.fly.qr) return;
+    if (window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.showOwnerQr) {
+      window.KAMF_FLYWHEEL.showOwnerQr({ storeKey: state.storeKey, data: state.fly, lang: curLang() });
+    }
+  }
+
+  function openPrintCard() {
+    if (!state.fly || !state.fly.qr) return;
+    if (window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.openPrintCard) {
+      window.KAMF_FLYWHEEL.openPrintCard({ storeKey: state.storeKey, data: state.fly, lang: curLang() });
+    }
+  }
+
   /* ---------------- 데이터 ---------------- */
   function load(silent) {
     if (state.loading) return Promise.resolve();
@@ -114,7 +147,17 @@
         if (r.status !== 200 || !r.data.ok) { state.error = 'failed'; render(); return; }
         state.error = null;
         state.data = r.data;
-        render();
+        if (r.data.claimed) {
+          loadFly().then(function () {
+            render();
+            if (state.autoShowQr && state.fly && state.fly.qr) {
+              state.autoShowQr = false;
+              openOwnerQr();
+            }
+          });
+        } else {
+          render();
+        }
       })
       .catch(function () {
         state.loading = false;
@@ -197,13 +240,13 @@
     var head = '' +
       '<div class="ow-head kcrm-head">' +
         '<p class="eyebrow">' + L5('자동 CRM', 'Automatic CRM', 'CRM tự động', '自動CRM', '自動 CRM') + '</p>' +
-        '<h2>' + L5('손님을 기억하는 장부 — 문진·만족도·안부·생일 쿠폰', 'A ledger that remembers guests — intake, feedback, hello messages, birthday coupons', 'Sổ ghi nhớ khách — phiếu khám, đánh giá, hỏi thăm, mã sinh nhật', 'お客様を覚える台帳 — 問診・満足度・ご挨拶・誕生日クーポン', '記住客人的帳本 — 問診、滿意度、問候、生日優惠券') + '</h2>' +
+        '<h2>' + L5('매장 QR로 단골을 모으고 — 문진·만족도·쿠폰·안부를 자동으로', 'Grow regulars with your store QR — intake, reviews, coupons and hellos on autopilot', 'Thu khách quen bằng QR quán — phiếu khám, đánh giá, mã giảm giá và hỏi thăm tự động', '店舗QRで常連を集め、問診・満足度・クーポン・ご挨拶まで自動で', '用店家 QR 招募常客 — 問診、滿意度、優惠券、問候全自動') + '</h2>' +
         '<p class="ow-lead">' + L5(
-          '손님이 QR로 사전 문진을 쓰면 이 화면에 쌓입니다. 시술 뒤 만족도(4~5점)는 구글 리뷰로, 아쉬움(1~3점)은 공개 리뷰 대신 여기로만 들어옵니다. 단골에게는 30·60·90일과 생일에, 외국인 손님에게는 연 2회(생일·안부) 모국어 인사 초안이 만들어지고, 생일 손님에게는 할인 쿠폰이 자동 발급됩니다.',
-          'When a guest fills the QR intake, it lands here. After the service, 4–5 stars lead to a Google review while 1–3 stars come only here instead of a public review. Regulars get hello drafts at 30/60/90 days and on their birthday; foreign guests get two a year (birthday and a hello), in their own language, and birthday guests receive a discount coupon automatically.',
-          'Khi khách điền phiếu bằng QR, dữ liệu về đây. Sau khi làm, 4–5 sao dẫn tới đánh giá Google, 1–3 sao chỉ vào đây. Khách quen nhận lời hỏi thăm sau 30/60/90 ngày và vào sinh nhật; khách nước ngoài nhận 2 lần/năm bằng tiếng của họ, kèm mã giảm giá sinh nhật tự động.',
-          'お客様がQRで問診を書くとここに貯まります。施術後の4〜5はGoogleクチコミへ、1〜3は公開クチコミではなくここにだけ届きます。常連には30・60・90日と誕生日に、外国のお客様には年2回（誕生日・ご挨拶）母語の下書きを作り、誕生日のお客様には割引クーポンを自動発行します。',
-          '客人用 QR 填寫問診後會累積在這裡。服務後 4～5 星引導到 Google 評論，1～3 星只會進到這裡。常客在 30／60／90 天與生日收到問候，外國客一年兩次（生日、問候）以母語草稿呈現，生日客人自動獲得折扣券。'
+          '계산대에서 손님에게 매장 QR을 보여 주면 단골 등록과 첫 방문 할인 쿠폰이 바로 나옵니다. 손님이 QR로 사전 문진을 쓰면 이 화면에 쌓이고, 시술 뒤 만족도(4~5점)는 구글 리뷰로, 아쉬움(1~3점)은 여기로만 들어옵니다. 생일·미방문 안내는 광고 수신에 동의한 검증 단골에게만 준비됩니다.',
+          'Show the store QR at the counter and the guest signs up as a regular with a first-visit coupon on the spot. QR intake fills this ledger; after the service, 4–5 stars lead to a Google review while 1–3 stars come only here. Birthday and we-miss-you notes are prepared only for verified regulars who consented to marketing messages.',
+          'Đưa QR của quán tại quầy — khách đăng ký khách quen và nhận ngay mã giảm giá lần đầu. Phiếu QR đổ về sổ này; sau khi làm, 4–5 sao dẫn tới đánh giá Google, 1–3 sao chỉ vào đây. Mã sinh nhật và lời hỏi thăm chỉ được chuẩn bị cho khách quen đã xác minh và đồng ý nhận tin.',
+          'レジで店舗QRを見せると、常連登録と初回割引クーポンがすぐに出ます。QR問診はこの台帳に貯まり、施術後の4〜5はGoogleクチコミへ、1〜3はここにだけ届きます。誕生日・ご無沙汰のご案内は、広告受信に同意した検証済み常連にだけ用意します。',
+          '在櫃台出示店家 QR，客人就會立即完成常客註冊並拿到首次到訪折扣券。QR 問卷會累積到這本帳本；服務後 4～5 星導向 Google 評論，1～3 星只會進到這裡。生日與久未到訪問候只對同意接收廣告訊息的已驗證常客準備。'
         ) + '</p>' +
         '<div class="ow-acts kcrm-acts">' +
           '<button type="button" class="btn btn-ghost btn-sm" data-crm-go="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
@@ -259,6 +302,7 @@
 
   function tabs(d) {
     var items = [
+      ['qr', L5('매장 QR · 단골', 'Store QR · regulars', 'QR quán · khách quen', '店舗QR・常連', '店家 QR · 常客')],
       ['ledger', L5('장부 요약', 'Ledger', 'Tổng quan', '台帳サマリー', '帳本摘要')],
       ['customers', L5('손님 장부', 'Guests', 'Khách', 'お客様', '客人')],
       ['greetings', L5('안부 · 쿠폰', 'Hello & coupons', 'Hỏi thăm · Mã', 'ご挨拶・クーポン', '問候 · 優惠券')],
@@ -266,8 +310,10 @@
     ];
     var pending = (d.stats && d.stats.greetings_draft) || 0;
     var internal = (d.stats && d.stats.feedback_internal) || 0;
+    var recruited = (state.fly && state.fly.recruited && state.fly.recruited.count) || 0;
     return '<div class="kcrm-tabs" role="tablist">' + items.map(function (it) {
       var badge = '';
+      if (it[0] === 'qr' && recruited) badge = '<em class="kcrm-badge">' + nf(recruited) + '</em>';
       if (it[0] === 'greetings' && pending) badge = '<em class="kcrm-badge">' + nf(pending) + '</em>';
       if (it[0] === 'ledger' && internal) badge = '<em class="kcrm-badge warn">' + nf(internal) + '</em>';
       return '<button type="button" role="tab" data-crm-tab="' + it[0] + '" class="' + (state.tab === it[0] ? 'is-on' : '') + '" aria-selected="' + (state.tab === it[0] ? 'true' : 'false') + '">' + esc(it[1]) + badge + '</button>';
@@ -275,10 +321,111 @@
   }
 
   function tabBody(d) {
+    if (state.tab === 'qr') return qrTab(d);
     if (state.tab === 'customers') return customersTab(d);
     if (state.tab === 'greetings') return greetingsTab(d);
     if (state.tab === 'settings') return settingsTab(d);
     return ledgerTab(d);
+  }
+
+  /* ── 매장 QR · 단골 (5단계 플라이휠 1순위 기본 동선) ── */
+  function tLabel(lbl) {
+    if (!lbl) return '';
+    if (typeof lbl === 'string') return lbl;
+    var i = ORDER.indexOf(curLang());
+    return lbl[ORDER[i >= 0 ? i : 0]] || lbl.ko || '';
+  }
+  function maybeQr(b) { return b.bonus_months ? ' · +' + b.bonus_months + L5('개월', 'mo', ' tháng', 'か月', ' 個月') : ''; }
+
+  function qrTab(d) {
+    var f = state.fly;
+    if (!f) {
+      return '<article class="ow-card kcrm-empty"><p class="ow-sub">' + L5('매장 QR 정보를 불러오는 중…', 'Loading your store QR…', 'Đang tải QR của quán…', '店舗QRを読み込み中…', '正在載入店家 QR…') + '</p></article>';
+    }
+    var qr = f.qr || {};
+    var offer = f.offer || {};
+    var rec = f.recruited || { count: 0, tiers: [] };
+    var free = f.free || {};
+    var auto = f.automation || {};
+    var apiBase = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/crm';
+    var svgHref = qr.token ? apiBase + '/qr/' + encodeURIComponent(qr.token) + '.svg?download=1' : '#';
+    var next = rec.next_tier;
+    var nextLine = next
+      ? L5('다음 목표: ' + tLabel(next.label) + '까지 ' + nf(next.remaining) + '명 남았어요.', 'Next: ' + nf(next.remaining) + ' more to ' + tLabel(next.label) + '.', 'Tiếp theo: còn ' + nf(next.remaining) + ' khách để đạt ' + tLabel(next.label) + '.', '次: ' + tLabel(next.label) + 'まであと' + nf(next.remaining) + '人。', '下一個目標：還差 ' + nf(next.remaining) + ' 位達成「' + tLabel(next.label) + '」。')
+      : L5('모든 단계를 달성했습니다!', 'All milestones achieved!', 'Đã đạt mọi mốc!', 'すべての段階を達成しました！', '已達成所有階段！');
+    var pct = next ? next.percent : 100;
+    var tiersHtml = (rec.tiers || []).map(function (t) {
+      var icon = t.achieved ? (t.kind === 'extension' ? '🎁' : '🏅') : '⭐';
+      return '<div class="kfly-tier' + (t.achieved ? ' is-on' : '') + '">' +
+        '<div class="kfly-tier-ico" aria-hidden="true">' + icon + '</div>' +
+        '<b>' + esc(tLabel(t.label)) + '</b>' +
+        '<em>' + nf(t.count) + L5('명', ' regulars', ' khách', '人', ' 位') + maybeQr(t) + '</em>' +
+        '<small>' + (t.achieved ? L5('달성 ✓', 'Achieved ✓', 'Đạt ✓', '達成 ✓', '已達成 ✓') : t.percent + '%') + '</small>' +
+        '</div>';
+    }).join('');
+    var extHist = (free.extensions || []).map(function (e) {
+      return '<li>🎁 +' + esc(e.months) + L5('개월 · ', ' month(s) · ', ' tháng · ', 'か月・', ' 個月 · ') + esc(fmtDay(e.before)) + ' → ' + esc(fmtDay(e.after)) + ' (' + esc(String(e.granted_at || '').slice(0, 10)) + ')</li>';
+    }).join('');
+    var qRows = (auto.recent || []).map(function (q) {
+      var kind = q.kind === 'birthday_coupon' ? L5('생일 쿠폰', 'Birthday coupon', 'Mã sinh nhật', '誕生日クーポン', '生日優惠券') : L5('미방문 안내', 'We miss you', 'Hỏi thăm', 'ご無沙汰', '久未到訪問候');
+      return '<li><b>' + esc(q.customer_name || L5('손님', 'Guest', 'Khách', 'お客様', '客人')) + '</b><span>' + esc(kind) + '</span>' + (q.coupon_code ? '<span class="kcrm-code">' + esc(q.coupon_code) + '</span>' : '') + '<em>' + esc(fmtDay(q.due_on)) + '</em></li>';
+    }).join('');
+    var regs = (f.regulars_preview || []).map(function (r) {
+      var via = r.via === 'invite' ? L5('친구 초대', 'Friend invite', 'Được mời', '友達の招待', '朋友邀請') : L5('QR 가입', 'QR join', 'Quét QR', 'QR登録', 'QR 註冊');
+      var stage = r.stage || 'candidate';
+      var stageLbl = stage === 'regular' ? L5('정식 단골', 'regular', 'khách quen chính thức', '正式常連', '正式常客') : stage === 'verified' ? L5('검증 단골', 'verified', 'đã xác minh', '検証済み', '已驗證') : L5('후보', 'candidate', 'ứng viên', '候補', '候選');
+      var verifyBtn = stage === 'candidate' ? ' <button type="button" class="btn btn-ghost btn-sm" data-fw-verify="' + esc(r.id) + '">' + L5('단골 확인', 'Verify', 'Xác minh', '確認', '確認') + '</button>' : '';
+      return '<li><b>' + esc(r.name || L5('이름 없음', 'No name', 'Không tên', '名前なし', '未填姓名')) + '</b><em>' + esc(via) + ' · ' + esc(fmtDay(r.joined_at)) + ' · ' + esc(stageLbl) + '</em>' + verifyBtn + '</li>';
+    }).join('');
+    var billing = f.billing || {};
+    var candidateNote = rec.candidate_count ? L5(' · 후보 ' + nf(rec.candidate_count) + '명(검증 전)', ' · ' + nf(rec.candidate_count) + ' candidate(s) pending verification', ' · ' + nf(rec.candidate_count) + ' ứng viên chờ xác minh', ' · 候補' + nf(rec.candidate_count) + '人（検証前）', ' · ' + nf(rec.candidate_count) + ' 位候選待驗證') : '';
+    var freeUntil = free.free_until ? fmtDay(free.free_until) : '—';
+
+    return '' +
+      '<article class="kfly-hero">' +
+        '<h3>' + L5('계산대에서 손님에게 이 화면을 보여 주세요', 'Show this screen to the guest at checkout', 'Hãy đưa màn hình này cho khách khi tính tiền', 'お会計のとき、この画面をお客様に見せてください', '結帳時把這個畫面給客人看') + '</h3>' +
+        '<p>' + L5('프린터 없이 사장님 휴대폰만 내밀면 됩니다. 손님이 찍으면 단골 등록과 첫 방문 할인 쿠폰이 바로 나옵니다.', 'No printer needed — just hold up your phone. Scanning signs the guest up as a regular and issues the first-visit discount coupon on the spot.', 'Không cần máy in — chỉ đưa điện thoại ra. Khách quét là đăng ký khách quen và nhận ngay mã giảm giá lần đầu.', 'プリンター不要、オーナーのスマホを差し出すだけ。読み取ると常連登録と初回割引クーポンがすぐ出ます。', '不用印表機，拿老闆的手機給客人看就好。掃描後立即完成常客註冊並發放首次到訪折扣券。') + '</p>' +
+        '<button type="button" class="kfly-primary" data-fw-show-qr>' + L5('📱 계산대에서 손님에게 보여주기 — 전체화면 QR', '📱 Show at the counter — full-screen QR', '📱 Hiển thị tại quầy — QR toàn màn hình', '📱 レジで見せる — 全画面QR', '📱 在櫃台給客人看 — 全螢幕 QR') + '</button>' +
+        '<p class="kfly-hero-sub">' + L5('첫 방문 할인 ', 'First-visit ', 'Giảm giá lần đầu ', '初回割引 ', '首次到訪折扣 ') + esc(offer.discount_text || '') + ' · ' + esc(offer.label || '') + '</p>' +
+        '<div class="kfly-subacts">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-fw-print-card>' + L5('🖨️ 테이블·카운터용 인쇄 QR 카드', '🖨️ Printable QR card for tables & counter', '🖨️ Thẻ QR in cho bàn · quầy', '🖨️ テーブル・カウンター用印刷QRカード', '🖨️ 桌子・櫃台用列印 QR 卡') + '</button>' +
+          '<a class="btn btn-ghost btn-sm" href="' + esc(svgHref) + '" target="_blank" rel="noopener">' + L5('⬇️ QR 이미지 저장 (SVG)', '⬇️ Save QR image (SVG)', '⬇️ Lưu ảnh QR (SVG)', '⬇️ QR画像を保存 (SVG)', '⬇️ 儲存 QR 圖片 (SVG)') + '</a>' +
+        '</div>' +
+        (qr.url ? '<div class="kfly-linked"><span class="kfly-link" id="kflyQrUrl">' + esc(qr.url) + '</span>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-fw-copy-qr>' + L5('링크 복사', 'Copy link', 'Sao chép liên kết', 'リンクをコピー', '複製連結') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-fw-rotate-qr>' + L5('QR 재발급', 'Reissue QR', 'Cấp lại QR', 'QR再発行', '重新發行 QR') + '</button></div>' : '') +
+      '</article>' +
+
+      '<div class="kfly-row">' +
+        '<article class="ow-card kcrm-card"><h3>' + L5('단골 모집 현황', 'Regulars recruited', 'Khách quen đã mời', '常連の募集状況', '常客招募現況') + ' <span class="kcrm-count">' + nf(rec.count) + '</span></h3>' +
+          '<div class="kfly-count"><b>' + nf(rec.count) + '</b><span>' + L5('명 검증 단골 · 무료 이용 기간', ' verified regular(s) · free period', ' khách quen đã xác minh · thời gian miễn phí', '人（検証済み常連）・無料期間', ' 位已驗證常客 · 免費期間') + ' ' + esc(freeUntil) + L5('까지', '', '', 'まで', '止') + esc(candidateNote) + '</span></div>' +
+          '<p class="kfly-next">' + esc(nextLine) + '</p>' +
+          '<div class="kfly-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
+          '<div class="kfly-tiers">' + tiersHtml + '</div>' +
+          '<p class="kfly-free">' + L5('무료 기간 연장', 'Free-period extension', 'Gia hạn miễn phí', '無料期間の延長', '免費期間延長') + ': <b>' + L5('단골 50명 +1개월 · 100명 +3개월 · 200명 +6개월 (보상 누적 최대 9개월·총 12개월 상한)', '50 regulars +1 month · 100 +3 months · 200 +6 months (bonus capped at 9 months · 12 months total)', '50 khách +1 tháng · 100 +3 tháng · 200 +6 tháng (tối đa 9 tháng thưởng · tổng 12 tháng)', '常連50人 +1か月・100人 +3か月・200人 +6か月（報酬累計最大9か月・合計12か月上限）', '常客 50 位 +1 個月 · 100 位 +3 個月 · 200 位 +6 個月（獎勵累計上限 9 個月 · 總計 12 個月上限）') + '</b>' +
+            ' · ' + L5('검증 단골(verified 이상)만 집계', 'verified regulars only', 'chỉ tính khách đã xác minh', '検証済み常連のみ集計', '僅計已驗證常客') +
+            (extHist ? '<ul class="kfly-hist">' + extHist + '</ul>' : '') + '</p>' +
+          '<p class="kfly-free">' + L5('유료 전환', 'Paid plan', 'Gói trả phí', '有料プラン', '付費方案') + ': ' + esc(billing.note || L5('무료 기간 종료 후 월 29,000원(VAT 별도) — 자동결제 없음 · 사장님 직접 결제로만 전환', 'After the free period: KRW 29,000/month (VAT excluded) — no auto-charge, owner pays manually', 'Sau thời gian miễn phí: 29.000 KRW/tháng (chưa VAT) — không tự động trừ tiền', '無料期間終了後：月29,000ウォン（VAT別）— 自動決済なし・オーナーが直接決済', '免費期間結束後：每月 29,000 韓元（VAT 另計）— 無自動扣款，僅由老闆自行付款')) + '</p>' +
+        '</article>' +
+
+        '<article class="ow-card kcrm-card"><h3>' + L5('자동 CRM — 생일 쿠폰 · 미방문 안내', 'Auto CRM — birthday coupons & dormant guests', 'CRM tự động — mã sinh nhật · khách lâu không đến', '自動CRM — 誕生日クーポン・ご無沙汰', '自動 CRM — 生日券 · 久未到訪問候') + ' <span class="kcrm-tag ' + (auto.enabled ? '' : 'off') + '">' + (auto.enabled ? L5('켜짐', 'On', 'Bật', 'オン', '開啟') : L5('꺼짐', 'Off', 'Tắt', 'オフ', '關閉')) + '</span></h3>' +
+          '<div class="kcrm-form">' +
+            '<label class="kfly-auto-opt"><input type="checkbox" id="fwAutoOn"' + (auto.enabled ? ' checked' : '') + '><span>' + L5('자동 CRM 켜기', 'Enable automatic CRM', 'Bật CRM tự động', '自動CRMをオン', '開啟自動 CRM') + '<small>' + L5('광고성 CRM 수신에 동의한 검증 단골에게만 생일 쿠폰·안내를 준비합니다. 외부 유료 문자 없이 앱 내 알림함·쿠폰 지갑 + 동의자 이메일($0)로만 보냅니다.', 'Only verified regulars who consented to marketing CRM get birthday coupons and notes. No paid SMS — in-app inbox and coupon wallet, plus email for consenting guests ($0).', 'Chỉ khách quen đã xác minh và đồng ý nhận tin quảng cáo mới có mã sinh nhật và lời nhắn. Không SMS trả phí — hộp thông báo, ví mã trong ứng dụng và email ($0) cho người đồng ý.', '広告性CRM受信に同意した検証済み常連にだけ誕生日クーポン・ご案内を用意します。有料SMSなしで、アプリ内お知らせ・クーポン財布＋同意者のメール（$0）のみ。', '僅對同意廣告性 CRM 的已驗證常客準備生日券與問候。不使用付費簡訊，只透過 App 通知匣、優惠券錢包與同意者電子郵件（$0）。') + '</small></span></label>' +
+            '<label class="kfly-auto-opt"><input type="checkbox" id="fwAutoBirthday"' + (auto.birthday_enabled ? ' checked' : '') + '><span>' + L5('생일 쿠폰 자동 발급', 'Issue birthday coupons automatically', 'Tự cấp mã sinh nhật', '誕生日クーポンを自動発行', '自動發放生日優惠券') + '</span></label>' +
+            '<label class="kfly-auto-opt"><input type="checkbox" id="fwAutoDormant"' + (auto.dormant_enabled ? ' checked' : '') + '><span>' + L5('미방문 단골 안내', 'We-miss-you note for dormant regulars', 'Lời hỏi thăm khách lâu không đến', 'ご無沙汰の常連へのご挨拶', '久未到訪常客問候') + '</span></label>' +
+            '<label class="kfly-days">' + L5('미방문 기준', 'Dormant after', 'Sau', 'ご無沙汰の基準', '久未到訪基準') + ' <input type="number" id="fwAutoDays" min="7" max="365" value="' + esc(auto.dormant_days || 60) + '"> ' + L5('일', 'days', 'ngày', '日', '天') + '</label>' +
+            '<div class="kfly-auto-acts">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-fw-save-auto>' + L5('설정 저장', 'Save settings', 'Lưu cài đặt', '設定を保存', '儲存設定') + '</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-fw-run-auto>' + L5('지금 실행', 'Run now', 'Chạy ngay', '今すぐ実行', '立即執行') + '</button>' +
+            '</div>' +
+            '<p class="ow-note">' + esc(L5('마지막 실행', 'Last run', 'Lần chạy cuối', '最終実行', '上次執行')) + ': ' + esc(auto.last_run_at ? String(auto.last_run_at).replace('T', ' ').slice(0, 16) : L5('아직 없음', 'not yet', 'chưa có', 'まだなし', '尚未執行')) + ' · ' + esc(L5('준비된 메시지 ' + (auto.queued_count || 0) + '건', (auto.queued_count || 0) + ' prepared', (auto.queued_count || 0) + ' lời nhắn sẵn sàng', '準備済み ' + (auto.queued_count || 0) + '件', '已準備 ' + (auto.queued_count || 0) + ' 則')) + '</p>' +
+            (qRows ? '<div class="kfly-queue"><h4>' + L5('최근 준비된 메시지', 'Recently prepared', 'Mới chuẩn bị', '最近の準備分', '最近準備的訊息') + '</h4><ul class="kfly-qlist">' + qRows + '</ul></div>' : '') +
+          '</div></article>' +
+      '</div>' +
+
+      '<article class="ow-card kcrm-card kcrm-wide"><h3>' + L5('최근 단골', 'Recent regulars', 'Khách quen mới', '最近の常連', '最近加入的常客') + (regs ? ' <span class="kcrm-count">' + nf(rec.count) + '</span>' : '') + '</h3>' +
+        (regs ? '<ul class="kfly-regs">' + regs + '</ul>' : '<p class="ow-sub">' + L5('아직 단골이 없습니다. 계산대에서 QR을 보여 주면 첫 단골이 여기에 들어옵니다.', 'No regulars yet. Show the QR at the counter and your first regular lands here.', 'Chưa có khách quen. Hãy đưa QR tại quầy để có khách đầu tiên.', 'まだ常連がいません。レジでQRを見せると最初の常連がここに入ります。', '還沒有常客。在櫃台出示 QR，第一位常客就會出現在這裡。') + '</p>') +
+      '</article>';
   }
 
   /* ── 장부 요약 ── */
@@ -759,7 +906,70 @@
     var sv = t.closest('[data-crm-save-store]');
     if (sv) {
       act('/console/store', { method: 'PUT', body: collectStore() }).then(function (r) {
-        if (r && r.status === 200) { state.storeKey = collectStore().store_key; }
+        if (r && r.status === 200) {
+          state.storeKey = collectStore().store_key;
+          /* 매장 등록(동의·소유자 연결) 직후 → 매장 QR 탭으로, 전체화면 계산대 QR을 바로 띄운다 */
+          if (r.data && r.data.created) {
+            state.tab = 'qr';
+            state.autoShowQr = true;
+            state.notice = L5('매장 등록 완료! 계산대에서 보여 줄 QR 화면을 바로 열었습니다.', 'Store registered! Your counter QR screen is open now.', 'Đã đăng ký quán! Màn hình QR tại quầy vừa mở.', '店舗登録完了！レジで見せるQR画面をすぐ開きました。', '店家註冊完成！已立即開啟櫃台 QR 畫面。');
+          }
+        }
+        load(true);
+      });
+      return;
+    }
+    var fwShow = t.closest('[data-fw-show-qr]');
+    if (fwShow) {
+      if (!state.fly) { loadFly().then(function () { openOwnerQr(); }); }
+      else openOwnerQr();
+      return;
+    }
+    if (t.closest('[data-fw-print-card]')) { openPrintCard(); return; }
+    var vf = t.closest('[data-fw-verify]');
+    if (vf) {
+      vf.disabled = true;
+      act('/console/flywheel/regulars/' + encodeURIComponent(vf.getAttribute('data-fw-verify')) + '/stage?' + qStore(), {
+        method: 'POST',
+        body: { stage: 'verified', owner_confirmed: true }
+      }).then(function () { load(true); });
+      return;
+    }
+    if (t.closest('[data-fw-copy-qr]')) {
+      var qrEl = document.getElementById('kflyQrUrl');
+      if (qrEl) copyText(qrEl.textContent, t.closest('[data-fw-copy-qr]'), L5('복사했습니다', 'Copied', 'Đã chép', 'コピーしました', '已複製'));
+      return;
+    }
+    if (t.closest('[data-fw-rotate-qr]')) {
+      if (!window.confirm(L5('새 QR을 발급하면 예전에 인쇄한 QR은 더 이상 열리지 않습니다. 계속할까요?', 'Reissuing makes previously printed QR codes stop working. Continue?', 'Cấp lại QR sẽ làm mã QR đã in cũ không dùng được nữa. Tiếp tục?', '再発行すると印刷済みの旧QRは開けなくなります。続けますか？', '重新發行後，先前列印的 QR 將無法使用。要繼續嗎？'))) return;
+      act('/console/flywheel/qr/rotate?' + qStore(), { method: 'POST', body: {} }).then(function (r) {
+        if (r && r.status === 200 && r.data) { state.fly = r.data; state.notice = r.data.notice || L5('QR을 재발급했습니다.', 'QR reissued.', 'Đã cấp lại QR.', 'QRを再発行しました。', '已重新發行 QR。'); }
+        load(true);
+      });
+      return;
+    }
+    if (t.closest('[data-fw-save-auto]')) {
+      act('/console/flywheel/automation?' + qStore(), {
+        method: 'PUT',
+        body: {
+          enabled: (document.getElementById('fwAutoOn') || {}).checked,
+          birthday_enabled: (document.getElementById('fwAutoBirthday') || {}).checked,
+          dormant_enabled: (document.getElementById('fwAutoDormant') || {}).checked,
+          dormant_days: Number((document.getElementById('fwAutoDays') || {}).value)
+        }
+      }).then(function () { load(true); });
+      return;
+    }
+    if (t.closest('[data-fw-run-auto]')) {
+      var rb = t.closest('[data-fw-run-auto]');
+      if (rb) rb.disabled = true;
+      act('/console/flywheel/automation/run?' + qStore(), { method: 'POST', body: {} }).then(function (r) {
+        if (rb) rb.disabled = false;
+        if (r && r.status === 200 && r.data && r.data.ok) {
+          if (r.data.run && r.data.run.skipped === 'automation_disabled') state.notice = L5('자동 CRM이 꺼져 있어 실행하지 않았습니다.', 'Automatic CRM is off — nothing was run.', 'CRM tự động đang tắt — chưa chạy.', '自動CRMがオフのため実行していません。', '自動 CRM 已關閉，因此沒有執行。');
+          else if (r.data.run) state.notice = L5('준비된 메시지 ' + (r.data.run.created || 0) + '건 (생일 쿠폰 ' + (r.data.run.birthday || 0) + ' · 미방문 안내 ' + (r.data.run.dormant || 0) + ')', (r.data.run.created || 0) + ' prepared (birthday ' + (r.data.run.birthday || 0) + ' · dormant ' + (r.data.run.dormant || 0) + ')', 'Đã chuẩn bị ' + (r.data.run.created || 0) + ' lời nhắn', '準備済み ' + (r.data.run.created || 0) + '件（誕生日' + (r.data.run.birthday || 0) + '・ご無沙汰' + (r.data.run.dormant || 0) + '）', '已準備 ' + (r.data.run.created || 0) + ' 則（生日 ' + (r.data.run.birthday || 0) + ' · 久未到訪 ' + (r.data.run.dormant || 0) + '）');
+          state.fly = r.data;
+        }
         load(true);
       });
       return;
@@ -829,6 +1039,7 @@
   window.KAMF_OWNER_CRM = {
     render: function (opts) {
       opts = opts || {};
+      if (opts.storeKey && opts.storeKey !== state.storeKey) state.fly = null;
       if (opts.storeKey) state.storeKey = opts.storeKey;
       var host = document.getElementById('crmBody');
       if (!host) return;
@@ -840,6 +1051,7 @@
       if (key && key !== state.storeKey) {
         state.storeKey = key;
         state.data = null;
+        state.fly = null;
         state.detail = null;
         state.selectedCustomer = null;
         load();

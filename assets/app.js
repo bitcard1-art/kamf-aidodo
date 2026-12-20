@@ -9117,6 +9117,7 @@
       /* ── 손님 · 매장 찾기 ─────────────────────────────── */
       html += '<p class="dw-kicker is-main">' + L5('손님 · 매장 찾기', 'Guests · find a store', 'Khách · tìm quán', 'お客様・店を探す', '顧客 · 找店家') + '</p>';
       html += dwRow('📍', L5('매장 찾기', 'Find stores', 'Tìm quán', 'お店を探す', '找店家'), L5('전국·글로벌 지도', 'Nationwide and global map', 'Bản đồ toàn quốc và toàn cầu', '全国・グローバル地図', '全國 · 全球地圖'), 'data-pdirback');
+      html += dwRow('🎟️', L5('내 쿠폰 지갑', 'My coupon wallet', 'Ví mã của tôi', 'マイクーポン財布', '我的優惠券錢包'), L5('단골 매장·보유 쿠폰·친구 초대', 'Regular stores, coupons and invites', 'Quán khách quen, mã và lời mời', '常連店舗・クーポン・招待', '常客店家、優惠券與邀請'), 'data-fw-wallet');
       html += dwRow('🏪', L5('동네 매장 (소상공인)', 'Local shops (small business)', 'Quán quanh đây (hộ kinh doanh)', '近所の店（小規模事業者）', '附近店家（小微商家）'), L5('검색·지도', 'Search · map', 'Tìm kiếm · bản đồ', '検索・地図', '搜尋 · 地圖'), 'data-sector-go="local"');
       html += dwRow('🏢', L5('기업', 'Companies', 'Doanh nghiệp', '企業', '企業'), L5('견적·계약·고객센터', 'Quotes, contracts, support', 'Báo giá, hợp đồng, CS', '見積・契約・カスタマーサービス', '報價、合約、客服'), 'data-sector-go="enterprise"');
       html += dwRow('🌏', L5('기업 · 해외 바이어 (B2B)', 'Companies · overseas buyers (B2B)', 'Doanh nghiệp · người mua nước ngoài (B2B)', '企業・海外バイヤー（B2B）', '企業 · 海外買家（B2B）'), 'b2b.aidodo.kr', 'data-b2b');
