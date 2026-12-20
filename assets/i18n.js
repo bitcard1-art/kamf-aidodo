@@ -269,6 +269,12 @@ s2p: [
       '<b>KRファイナンス × KRSYS 地方税連携</b> — 所得税・消費税（提携税理士の最終確認つき）・地方税・上下水道料金・移転精算まで、一か所でまとめます。',
       '<b>KR Finance × KRSYS 地方稅串接</b> —— 綜合所得稅、營業稅（合作會計師最終查核）、地方稅、上下水道費與遷店結算，全部在同一個地方整理。'
     ],
+    railNote: [
+      '<span>🏭 <b>Employing foreign workers?</b> We can also walk you through <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — non-custodial payroll and home-country remittance orchestrated through licensed partner rails (SentBe, Hanpass and GME Remit partnerships planned) as a welfare and settlement option. AIDODO does not hold or transfer funds; licensed partners handle the remittance, with partnerships planned after incorporation.</span>',
+      '<span>🏭 <b>Quán · doanh nghiệp có thuê lao động nước ngoài?</b> Chúng tôi cũng giới thiệu <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — giải pháp phi lưu ký điều phối lương và chuyển tiền về quê qua đối tác được cấp phép (SentBe, Hanpass, GME Remit — dự kiến hợp tác sau khi thành lập pháp nhân) như một lựa chọn phúc lợi · quyết toán. AIDODO không giữ hay chuyển tiền; đối tác được cấp phép thực hiện.</span>',
+      '<span>🏭 <b>外国人労働者を雇用する企業・店舗なら</b> <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> の非預託型 給与・本国送金パートナーレール（SentBe・Hanpass・GME Remit、法人設立後に提携予定）も福利・精算オプションとしてご案内します。AIDODO は資金を保管・送金せず、免許を持つパートナーが送金します。</span>',
+      '<span>🏭 <b>雇用外籍勞工的企業、店家？</b> 我們也會一併介紹 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> 的非託管薪資・本國匯款夥伴通道（SentBe、Hanpass、GME Remit，預計法人設立後合作），作為福利·結算選項。AIDODO 不保管、不匯款，由取得許可的合作夥伴執行。</span>'
+    ],
 
     /* verified by KAMF */
     verEyebrow: ['Verified · The fake-review problem', 'Xác minh · Vấn nạn đánh giá giả', '検証 · やらせレビュー問題', '驗證 · 假評論問題'],

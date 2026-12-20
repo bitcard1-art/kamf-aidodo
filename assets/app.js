@@ -3841,6 +3841,19 @@
     '</section>';
   }
 
+  /* ── 🏭 외국인 근로자 고용 기업·매장 — pay.aidodo.kr 비수탁 급여·본국 송금 파트너 레일 안내 (2026-12-20) ──
+     기업 도입 신청·사장님 로그인 설명서·매장 등록 화면에서 같은 한 줄을 쓴다.
+     법인 설립 후 파트너 제휴 예정·비수탁(자금 미보관·미송금, 인가 파트너가 송금)이라는 사실 경계를 그대로 적는다. */
+  function railNoteHtml() {
+    return '<div class="rail-note" role="note">' + L5(
+      '🏭 <b>외국인 근로자를 고용한 기업·매장이라면</b> <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a>의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. AIDODO는 자금을 보관·송금하지 않고 인가받은 파트너가 송금하며, 법인 설립 후 정식 제휴할 예정입니다.',
+      '🏭 <b>Employing foreign workers?</b> We can also walk you through <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — non-custodial payroll and home-country remittance orchestrated through licensed partner rails (SentBe, Hanpass and GME Remit partnerships planned) as a welfare and settlement option. AIDODO does not hold or transfer funds; licensed partners handle the remittance, with partnerships planned after incorporation.',
+      '🏭 <b>Quán · doanh nghiệp có thuê lao động nước ngoài?</b> Chúng tôi cũng giới thiệu <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — giải pháp phi lưu ký điều phối lương và chuyển tiền về quê qua đối tác được cấp phép (SentBe, Hanpass, GME Remit — dự kiến hợp tác sau khi thành lập pháp nhân) như một lựa chọn phúc lợi · quyết toán. AIDODO không giữ hay chuyển tiền; đối tác được cấp phép thực hiện.',
+      '🏭 <b>外国人労働者を雇用する企業・店舗なら</b> <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> の非預託型 給与・本国送金パートナーレール（SentBe・Hanpass・GME Remit、法人設立後に提携予定）も福利・精算オプションとしてご案内します。AIDODO は資金を保管・送金せず、免許を持つパートナーが送金します。',
+      '🏭 <b>雇用外籍勞工的企業、店家？</b> 我們也會一併介紹 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> 的非託管薪資・本國匯款夥伴通道（SentBe、Hanpass、GME Remit，預計法人設立後合作），作為福利·結算選項。AIDODO 不保管、不匯款，由取得許可的合作夥伴執行。'
+    ) + '</div>';
+  }
+
   /* ── 🏢 기업 패널 ─────────────────────────────────────────── */
   function dfEnterpriseHtml() {
     const flow = [
@@ -4030,6 +4043,7 @@
           }).join('') + '</ol>' +
         '</aside>' +
       '</div>' +
+      railNoteHtml() +
       '<p class="sec-apply-contact">' +
         L5('담당', 'Contact', 'Phụ trách', '担当', '承辦') + ' · ' +
         L5('AIDODO 기업 도입 본부 · 총괄 고도희 · 본부장 차수빈', 'AIDODO enterprise onboarding desk · head Go Dohee · Cha Subin', 'Bộ phận tiếp nhận doanh nghiệp AIDODO · Go Dohee · Cha Subin', 'AIDODO企業導入本部 · 統括コ・ドヒ · 本部長チャ・スビン', 'AIDODO 企業導入本部 · 高度熙 · 車秀彬') + ' · ' +
@@ -7083,6 +7097,7 @@
           '<span class="lg-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('입점·기본 AI 응대 월 29,000원부터 (VAT 별도)', 'Listing and basic AI response from ₩29,000/month (VAT excluded)', 'Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT)', '掲載・基本AI応答 月29,000ウォンから（VAT別）', '上架與基本 AI 應對月 29,000 韓元起（VAT 另計）') + '</span>' +
         '</p>' +
       '</div>' +
+      railNoteHtml() +
       '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 godori@aidodo.kr · 02-1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at godori@aidodo.kr · +82-2-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ godori@aidodo.kr · +82-2-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
   }
 
@@ -7107,6 +7122,7 @@
           '<li><b>' + L5('② 매장 등록·연결', '② Register or link your store', '② Đăng ký · liên kết quán', '② 店舗登録・連携', '② 店家註冊 · 連動') + '</b><span>' + L5('캄프에서 매장 이름·주소를 등록하거나 내 매장을 연결합니다.', 'Register the store name and address on KAMF, or link your store.', 'Nhập tên, địa chỉ quán trên KAMF hoặc liên kết quán của bạn.', 'KAMFで店名・住所を登録するか、自店を連携します。', '在 KAMF 輸入店名、地址或連動您的店家。') + '</span></li>' +
           '<li><b>' + L5('③ 사장님 동의·개통', '③ Owner consent and opening', '③ Đồng ý · mở dịch vụ', '③ オーナー同意・開通', '③ 老闆同意 · 開通') + '</b><span>' + L5('동의를 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·사전 문진·자동 CRM이 열립니다.', 'Once you consent, AI replies, bookings, pre-visit intake and automatic CRM open after our staff check it (1–2 business days).', 'Sau khi đồng ý, nhân viên xác nhận (1–2 ngày làm việc) rồi AI trả lời, đặt chỗ, phiếu và CRM tự động mở.', '同意を入れると、担当の確認（営業日1〜2日）の後、AI応答・予約・事前問診・自動CRMが開きます。', '送出同意後，經同仁確認（1～2 個工作日），AI 應對、預約、事先問卷與自動 CRM 就會開放。') + '</span></li>' +
         '</ol>' +
+        railNoteHtml() +
         '<p class="modal-note" id="lgMemberMsg" role="status" aria-live="polite"></p>' +
         '<div class="lg-member-acts">' +
           '<button type="button" class="btn btn-primary btn-block" data-lg-add-owner>' + L5('사장님 역할 추가하기', 'Add the owner role', 'Thêm vai trò chủ quán', 'オーナー権限を追加する', '新增老闆角色') + '</button>' +
@@ -8923,7 +8939,8 @@
           '<button type="submit" class="btn btn-primary">' + L5('이 매장 바로 등록', 'Register this store', 'Đăng ký quán này', 'この店舗を登録', '立即登録此店家') + '</button>' +
           '<span class="qr-hint">' + L5('이 브라우저에만 저장됩니다. 지도 핀·검색·카드에 바로 나옵니다.', 'Saved in this browser only. It appears on the map, in search and on a card right away.', 'Chỉ lưu trên trình duyệt này. Hiện ngay trên bản đồ, tìm kiếm và thẻ quán.', 'このブラウザにのみ保存されます。地図・検索・カードにすぐ出ます。', '僅儲存於此瀏覽器，會立即出現在地圖、搜尋與卡片。') + '</span>' +
         '</div>' +
-      '</form>';
+      '</form>' +
+      railNoteHtml();
     const status = document.getElementById('qrStatus');
     function say(msg, cls) {
       if (!status) return;

@@ -30,6 +30,18 @@
     });
   }
   function nf(n) { return String(n == null ? 0 : n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+  /* 🏭 외국인 근로자 고용 매장 — pay.aidodo.kr 비수탁 급여·본국 송금 파트너 레일 한 줄 (2026-12-20).
+     매장 등록(claimCard)과 5단계 플라이휠 상단(qrTab)에서 같은 문구를 쓴다. 법인 설립 후 파트너 제휴 예정·비수탁 경계 유지. */
+  function railNoteHtml() {
+    return '<div class="rail-note" role="note">' + L5(
+      '🏭 <b>외국인 근로자를 고용한 매장이라면</b> <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a>의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. AIDODO는 자금을 보관·송금하지 않고 인가받은 파트너가 송금하며, 법인 설립 후 정식 제휴할 예정입니다.',
+      '🏭 <b>Employing foreign workers?</b> We can also walk you through <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — non-custodial payroll and home-country remittance orchestrated through licensed partner rails (SentBe, Hanpass and GME Remit partnerships planned) as a welfare and settlement option. AIDODO does not hold or transfer funds; licensed partners handle the remittance, with partnerships planned after incorporation.',
+      '🏭 <b>Quán có thuê lao động nước ngoài?</b> Chúng tôi cũng giới thiệu <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — giải pháp phi lưu ký điều phối lương và chuyển tiền về quê qua đối tác được cấp phép (SentBe, Hanpass, GME Remit — dự kiến hợp tác sau khi thành lập pháp nhân) như một lựa chọn phúc lợi · quyết toán. AIDODO không giữ hay chuyển tiền; đối tác được cấp phép thực hiện.',
+      '🏭 <b>外国人労働者を雇用する店舗なら</b> <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> の非預託型 給与・本国送金パートナーレール（SentBe・Hanpass・GME Remit、法人設立後に提携予定）も福利・精算オプションとしてご案内します。AIDODO は資金を保管・送金せず、免許を持つパートナーが送金します。',
+      '🏭 <b>雇用外籍勞工的店家？</b> 我們也會一併介紹 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> 的非託管薪資・本國匯款夥伴通道（SentBe、Hanpass、GME Remit，預計法人設立後合作），作為福利·結算選項。AIDODO 不保管、不匯款，由取得許可的合作夥伴執行。'
+    ) + '</div>';
+  }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
   function pad(n) { return String(n).padStart(2, '0'); }
@@ -296,6 +308,7 @@
         ) + '</p>' +
         '<p class="ow-sub kcrm-claim-hint">' + L5('매장 키(store key)는 이 매장을 가리키는 영문·숫자 값입니다. 이미 쓰는 키가 있으면 그대로 넣고, 없으면 기억하기 쉬운 값(예: nhatrang-myshop)으로 정하세요. 매장 키는 나중에 매장 설정에서 바꿀 수 있습니다.', 'The store key is the short English/number code for this store. If you already use one, keep it; otherwise pick something you remember (e.g. nhatrang-myshop). You can change it later in store settings.', 'Khoá quán là mã chữ·số ngắn của quán này. Nếu đã có thì giữ nguyên; nếu chưa, hãy chọn mã dễ nhớ (ví dụ nhatrang-myshop). Có thể đổi sau trong cài đặt quán.', '店舗キーはこの店舗を指す英数字の短いコードです。すでに使っているキーがあればそのまま、なければ覚えやすい値（例：nhatrang-myshop）にしてください。後から店舗設定で変えられます。', '店家代碼是代表這家店的簡短英文、數字代碼。已有就照填，沒有就選個好記的（例如 nhatrang-myshop）。之後可在店家設定變更。') + '</p>' +
         storeForm(s, true) +
+        railNoteHtml() +
         '<p class="ow-sub">' + L5('매장 등록 다음 단계 — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">사장님 동의·개통 신청 ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>', 'After registering — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">owner consent & opening ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>', 'Sau khi đăng ký — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">đồng ý · mở dịch vụ ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>', '店舗登録の次は — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">オーナー同意・開通申請 ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>', '店家登記後 — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">老闆同意 · 開通申請 ↗</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">KAMF MY ↗</a>') + '</p>' +
       '</article>';
   }
@@ -394,6 +407,7 @@
         (qr.url ? '<div class="kfly-linked"><span class="kfly-link" id="kflyQrUrl">' + esc(qr.url) + '</span>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-fw-copy-qr>' + L5('링크 복사', 'Copy link', 'Sao chép liên kết', 'リンクをコピー', '複製連結') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-fw-rotate-qr>' + L5('QR 재발급', 'Reissue QR', 'Cấp lại QR', 'QR再発行', '重新發行 QR') + '</button></div>' : '') +
+        railNoteHtml() +
       '</article>' +
 
       '<div class="kfly-row">' +

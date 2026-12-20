@@ -163,6 +163,7 @@ section[id]{scroll-margin-top:76px;}
 .tax-strip{display:flex;align-items:flex-start;gap:10px;margin:18px 0 0;padding:14px 17px;border:1px solid var(--mint-2);background:linear-gradient(180deg,#F4FBF8,#ECF7F2);border-radius:14px;font-size:14px;line-height:1.68;color:#2C4A43;}
 .tax-strip svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--teal);}
 .tax-strip b{color:var(--teal-ink);font-weight:760;}
+.tax-strip a{color:var(--teal-ink);text-decoration:none;border-bottom:1px solid var(--mint-2);}
 
 /* role split — 손님↔매장 KAMF / 사장님·에이전시 PANC */
 .role-split{margin-top:14px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;box-shadow:var(--shadow-sm);}
