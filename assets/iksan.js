@@ -475,7 +475,7 @@
     active: DEFAULT_CODE, cache: {}, pending: {}, loading: '', err: '',
     items: null, byDong: null, byCatL: null, meta: null, bounds: null,
     map: null, cluster: null, hits: null,
-    results: [], shown: 20, key: '', cat: '', dong: '', sit: '', zoomedKey: '',
+    results: [], shown: 20, rendered: 0, key: '', cat: '', dong: '', sit: '', zoomedKey: '',
     flyAt: 0, regionFly: DEFAULT_CODE,
     /* 업종 검색에서 상호만 일치한 다른 업종을 사용자가 직접 펼쳤는지 · 몇 곳이었는지 */
     showNameOnly: false, lastNameOnly: 0, lastCatIntent: false, lastQuery: '',
@@ -1877,7 +1877,7 @@
     if (state.cat) txt += ' · ' + catLabel(state.cat);
     if (state.dong) txt += ' · ' + dongLabel(state.dong);
     if (state.sit) txt += ' · ' + sitLabel(state.sit);
-    /* 총 건수·현재 노출 건수 — 20곳씩 「20곳 더 보기」로 이어 본다(2026-12-20 단테님 피드백). */
+    /* 총 건수·현재 노출 건수 — 스크롤을 내리면 20곳씩 자동으로 이어 붙인다(2026-12-20 무한 스크롤). */
     if (n > state.shown) {
       var shownN = state.shown < n ? state.shown : n;
       txt += ' · ' + TT(['총 ' + nfmt(n) + '곳 중 ' + nfmt(shownN) + '곳 표시', nfmt(shownN) + ' of ' + nfmt(n) + ' shown', 'Hiển thị ' + nfmt(shownN) + '/' + nfmt(n), '全' + nfmt(n) + '店中 ' + nfmt(shownN) + '店を表示', '共 ' + nfmt(n) + ' 家中顯示 ' + nfmt(shownN) + ' 家']);
@@ -1893,8 +1893,119 @@
     }[k] || k;
   }
 
+  /* ── 무한 스크롤 (2026-12-20) ───────────────────────────────
+     '20곳 더 보기' 버튼을 없앴다. 목록 끝 센티널(#ikMore)이 화면 근처(720px)에 들어오면
+     IntersectionObserver 가 다음 20곳을 자동으로 이어 붙인다.
+     불러오는 동안에만 센티널에 「불러오는 중…」을 보여 준다. */
+  var IK_PAGE = 20;
+  var moreIO = null, moreIOEl = null, moreBusy = false, moreTimer = null, moreScrollBound = false;
+
+  function moreLoadingText() {
+    return TT(['불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…']);
+  }
+  function moreShowLoad(el, on) {
+    if (!el) return;
+    if (on) {
+      el.hidden = false;
+      el.classList.add('is-load');
+      el.textContent = moreLoadingText();
+      el.setAttribute('aria-busy', 'true');
+    } else {
+      el.classList.remove('is-load');
+      el.textContent = '';
+      el.removeAttribute('aria-busy');
+    }
+  }
+  function moreCanLoad() {
+    return !!(state.items && state.items.length && (state.results || []).length > state.shown);
+  }
+  function moreSync() {
+    var el = document.getElementById('ikMore');
+    if (!el) return;
+    if (moreCanLoad()) {
+      if (!moreBusy) moreShowLoad(el, false);
+      el.hidden = false;
+      ensureMoreObserver(el);
+    } else if (!moreBusy) {
+      el.hidden = true;
+      moreShowLoad(el, false);
+    }
+  }
+  function ensureMoreObserver(el) {
+    if (!el) return;
+    if (!window.IntersectionObserver) {
+      if (!moreScrollBound) {
+        moreScrollBound = true;
+        window.addEventListener('scroll', function () { moreMaybeFill(); }, { passive: true });
+      }
+      return;
+    }
+    if (!moreIO) {
+      moreIO = new IntersectionObserver(function (ents) {
+        for (var i = 0; i < ents.length; i++) {
+          if (ents[i].isIntersecting) { ikMoreLoad(); break; }
+        }
+      }, { root: null, rootMargin: '0px 0px 720px 0px', threshold: 0 });
+    }
+    if (moreIOEl !== el) {
+      if (moreIOEl) { try { moreIO.unobserve(moreIOEl); } catch (e) {} }
+      moreIOEl = el;
+      try { moreIO.observe(el); } catch (e) {}
+    }
+  }
+  function moreInRange() {
+    var el = document.getElementById('ikMore');
+    if (!el || el.hidden) return false;
+    var r = el.getBoundingClientRect();
+    if (!r.height && !r.width) return false;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    return r.bottom > 0 && r.top < vh + 720;
+  }
+  function moreMaybeFill() {
+    if (moreBusy || !moreCanLoad() || !moreInRange()) return;
+    ikMoreLoad();
+  }
+  /* 다음 20곳 — paint() 전체를 다시 그리지 않고 뒤에만 붙인다. */
+  function ikMoreLoad() {
+    if (moreBusy || !moreCanLoad() || !moreInRange()) return;
+    moreBusy = true;
+    moreShowLoad(document.getElementById('ikMore'), true);
+    if (moreTimer) clearTimeout(moreTimer);
+    moreTimer = setTimeout(function () {
+      moreTimer = null;
+      var list = state.results || [];
+      var host = document.getElementById('ikGrid');
+      var cnt = document.getElementById('ikCount');
+      var from = Math.min(state.rendered || 0, list.length);
+      var to = Math.min(state.shown + IK_PAGE, list.length);
+      state.shown = to;
+      if (host) {
+        if (to > from) {
+          host.insertAdjacentHTML('beforeend', list.slice(from, to).map(cardHTML).join(''));
+          state.rendered = to;
+        }
+      } else {
+        state.rendered = 0;
+      }
+      if (cnt) cnt.textContent = headText({ list: list });
+      moreBusy = false;
+      moreShowLoad(document.getElementById('ikMore'), false);
+      moreSync();
+      /* 큰 화면이라 20곳을 붙여도 아직 하단이 화면 근처면 이어서 불러온다. */
+      try { requestAnimationFrame(moreMaybeFill); } catch (e) { setTimeout(moreMaybeFill, 30); }
+    }, 140);
+  }
+
   function paint() {
-    if (!state.items || !state.items.length) { paintBatchNote(); return; }
+    if (!state.items || !state.items.length) {
+      state.results = []; state.rendered = 0; moreBusy = false;
+      if (moreTimer) { clearTimeout(moreTimer); moreTimer = null; }
+      moreSync();
+      paintBatchNote();
+      return;
+    }
+    if (moreTimer) { clearTimeout(moreTimer); moreTimer = null; }
+    moreBusy = false;
     var res = compute();
     /* 묶음 3사 분석이 끝난 매장이 있으면 점수순으로 다시 세운다(점수 없는 매장은 뒤에). */
     if (hasBatchScores()) res.list = batchSortList(res.list);
@@ -1908,6 +2019,7 @@
     if (host) {
       var slice = res.list.slice(0, state.shown);
       host.innerHTML = slice.map(cardHTML).join('');
+      state.rendered = slice.length;
       if (cnt) cnt.textContent = headText(res);
       if (note) {
         var bits = [];
@@ -1964,7 +2076,8 @@
           note.appendChild(nb);
         }
       }
-      if (more) more.hidden = res.list.length <= state.shown;
+      moreShowLoad(more, false);
+      moreSync();
       /* 업종 선택기 표시를 실제로 걸린 조건과 맞춘다 — "익산 카페"에서 전체 업종으로 남지 않게. */
       var selC = document.getElementById('ikCat');
       if (selC) {
@@ -3087,7 +3200,6 @@
       paint();
       return;
     }
-    if (t.closest('#ikMore')) { state.shown += 20; paint(); }
   });
 
   /* ---------------- 주소 연동(?region=) ----------------

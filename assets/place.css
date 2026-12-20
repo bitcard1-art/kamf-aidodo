@@ -842,8 +842,10 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
 .ik-card-acts .ik-btn{height:31px;font-size:11.6px;}
 .ik-note{margin:9px 0 0;font-size:11.4px;line-height:1.55;color:#8A6524;}
 .ik-note p{margin:0 0 4px;}
-.ik-more{width:100%;margin:9px 0 0;height:38px;border-radius:11px;border:1px dashed var(--line);background:#FBFDFC;font-family:inherit;font-size:12.3px;font-weight:770;color:var(--teal-ink);cursor:pointer;}
-.ik-more:hover{border-color:var(--mint-2);background:var(--mint);}
+.ik-more-s{display:flex;align-items:center;justify-content:center;gap:7px;min-height:14px;margin:8px 0 0;font-family:inherit;font-size:12.3px;font-weight:770;color:var(--teal-ink);}
+.ik-more-s[hidden]{display:none;}
+.ik-more-s.is-load::before{content:"";width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ik-more-spin .8s linear infinite;}
+@keyframes ik-more-spin{to{transform:rotate(360deg)}}
 .ik-scan{margin:9px 0 0;padding:10px 12px;border:1px solid var(--mint-2);border-radius:12px;background:#F6FBF8;font-size:12px;line-height:1.55;color:#22453D;}
 .ik-scan-h{font-weight:790;font-size:12.6px;}
 .ik-scan-l{margin:5px 0 0;font-weight:700;}
