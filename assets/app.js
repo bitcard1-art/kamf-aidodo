@@ -5732,13 +5732,37 @@
 
   function gpFocus(i) {
     const it = gpLast[i];
-    if (!it || typeof it.lat !== 'number' || typeof it.lng !== 'number' || !dfMap || !window.L) return;
+    if (!it) return;
+    /* 통합 DB 목록쪽 「지도에서 보기」 포커스 핀은 정리 — 어느 매장을 보고 있는지 하나만 남긴다. */
+    try { window.KAMF_IKSAN && window.KAMF_IKSAN.clearFocus && window.KAMF_IKSAN.clearFocus(); } catch (e) {}
+    const lat = Number(it.lat), lng = Number(it.lng);
+    const valid = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+    if (!valid || !dfMap || !window.L) {
+      toast(L5('이 매장은 지도 좌표가 없어 캄프 지도에 표시할 수 없습니다. 구글 지도 버튼으로 확인해 주세요.', 'This store has no map coordinates, so it cannot be shown on the KAMF map. Use the Google Maps button.', 'Quán này không có tọa độ nên không hiển thị được trên bản đồ KAMF. Hãy dùng nút Google Maps.', 'この店舗は地図座標がないためKAMF地図に表示できません。Googleマップのボタンをご利用ください。', '此店家沒有地圖座標，無法在 KAMF 地圖顯示。請使用 Google 地圖按鈕。'));
+      return;
+    }
+    /* 모바일에서는 지도가 목록 위에 있어 그냥 setView 만 하면 화면 밖에서 일어난다 —
+       지도 칸을 화면 가운데로 올리고(키운 지도 높이로) 그 안에 핀·팝업을 띄운다. */
+    const wrap = document.getElementById('dfMapWrap');
+    if (wrap) wrap.classList.add('is-focus');
+    try { dfMap.invalidateSize(); } catch (e) {}
+    const mapEl = document.getElementById('dfMap');
+    if (mapEl) {
+      try { mapEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      catch (e) { try { mapEl.scrollIntoView(); } catch (e2) {} }
+    }
     if (!gpLayer) gpLayer = L.layerGroup().addTo(dfMap);
     gpLayer.clearLayers();
-    const m = L.circleMarker([it.lat, it.lng], { radius: 9, color: '#0B5D50', weight: 3, fillColor: '#fff', fillOpacity: 0.95 })
-      .addTo(gpLayer)
-      .bindPopup('<b>' + esc(it.name) + '</b>' + (it.category ? '<br>' + esc(it.category) : '') + (it.rating ? '<br>★ ' + it.rating : ''));
-    try { dfMap.setView([it.lat, it.lng], Math.max(dfMap.getZoom() || 12, 16)); m.openPopup(); } catch (e) {}
+    const addr = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
+    const m = L.marker([lat, lng], {
+      icon: L.divIcon({ className: 'gp-focus-pin', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12] }),
+      keyboard: false, title: it.name, zIndexOffset: 1000
+    }).addTo(gpLayer)
+      .bindPopup('<b>' + esc(it.name) + '</b>' + (it.category ? '<br>' + esc(it.category) : '') + (it.rating ? '<br>★ ' + it.rating : '') + (addr ? '<br><span class="ik-pop-addr">' + esc(addr) + '</span>' : ''), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [16, 16] });
+    try {
+      dfMap.setView([lat, lng], Math.max(dfMap.getZoom() || 12, 16), { animate: false });
+      setTimeout(function () { try { m.openPopup(); } catch (e) {} }, 60);
+    } catch (e) {}
   }
 
   /* ── 통합 검색 카드 동의 → 3갈래 즉시 분기 (2026-12-18 확정) ──
@@ -6201,6 +6225,10 @@
   function dfMapFocus(key, scroll) {
     if (!dfMap || !dfMarkers[key]) return;
     const b = PLACE_DATA[key];
+    /* 모바일에서 지도를 키워 핀·팝업이 함께 들어갈 자리를 만든다 (220px 높이로는 팝업이 잘리고 핀이 화면 밖으로 밀려난다) */
+    const wrap = document.getElementById('dfMapWrap');
+    if (wrap) wrap.classList.add('is-focus');
+    try { dfMap.invalidateSize(); } catch (e) {}
     if (scroll) { const el = document.getElementById('dfMap'); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     dfProgramMove = true;
     setTimeout(function () {
@@ -6209,7 +6237,7 @@
         dfMap.once('moveend', function () {
           try {
             /* 팝업이 지도 위쪽에서 잘리지 않도록 핀을 아래쪽에 두고 연다 (모바일 포함) */
-            dfMap.panInside(L.latLng(b.lat, b.lng), { paddingTopLeft: [18, 200], paddingBottomRight: [18, 24], animate: false });
+            dfMap.panInside(L.latLng(b.lat, b.lng), { paddingTopLeft: [18, 220], paddingBottomRight: [18, 24], animate: false });
             dfMarkers[key].openPopup();
           } catch (e) {}
         });
@@ -9783,6 +9811,8 @@
         gpFocus(Number(gpBtn.getAttribute('data-gp-focus')) || 0);
         return;
       }
+      /* 통합 DB 카드의 「지도에서 보기」를 누르면 앱 쪽 포커스 핀(GP)은 정리한다 — 핀·팝업이 겹치지 않게 */
+      if (t.closest('[data-ikfocus]') && gpLayer) { try { gpLayer.clearLayers(); } catch (e) {} }
       if (t.closest('[data-ent-approve]')) {
         e.preventDefault();
         /* 대표 승인 · 정식 연동 신청 → 위 신청서에 회사명을 채우고 그 자리로 이동 */

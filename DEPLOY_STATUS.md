@@ -1366,3 +1366,14 @@
 - **"더보기 없음" 원인**: (1) 직전 배포(08:08) 이전 HTML/JS 가 GitHub Pages `cache-control: max-age=600` 으로 최대 10분 남아 옛 빌드(버튼 없음)가 보일 수 있었음, (2) 더 보기 버튼은 20번째 카드 아래에만 있어 스크롤 전에는 보이지 않았음, (3) 통합 DB 결과가 20곳 이하이거나 다른 탭에는 목록 자체가 없었음. → 버튼을 없앴으므로 세 경우 모두 해소.
 - `assets/place.css`: `.ik-more` → `.ik-more-s`(+회전 스피너 `.is-load::before`). `assets/app.js`·`assets/iksan.js`·`assets/place.css` 지문 `20261220inf1`, `sw.js` `VERSION = kamf-v138-20261220inf1`.
 - 로컬 Playwright(1440×900+390×844, 콘솔/페이지 에러 0, 가로 넘침 0): 서울 중구 20→40→60 자동 로드 · 나트랑 한식당 통합 DB 20→40→53 후 센티널 숨김 · 통합 검색 20→40→60 · 강남구 20→40 · 탭 2·3 상한 없음. 스크린샷 `work/qa-kamf-infscroll-20261220/`.
+
+## 2026-12-20 — 「지도에서 보기」 오류 수정 (CS-20261220-0003 · TRACE-324, 모바일 팝업 사라짐·핀 미표시)
+
+- 배경: 판크 배은영 명함 방문자(단테) 제보 — `kamf.aidodo.kr`에서 매장의 `'지도에서 보기'`를 누르면 지도 위에 위치가 바로 표시되지 않고 주소가 잠깐 나오다가 화면이 사라지며 매장 위치도 보이지 않음.
+- **원인(재현·확정)**: 모바일(`≤600px`) 지도 높이 220px에서 `iksan.js` `[data-ikfocus]` 핸들러가 `state.hits`(Leaflet `L.markerClusterGroup`)의 핀에 `openPopup()`을 호출 → Leaflet `autoPan` 이 팝업(≈210~230px)을 넣으려고 지도를 위로 밀어(≈140px) 핀을 화면 아래로 밀어냄 → 그 `moveend` 에서 마커클러스터가 `_recursivelyRemoveChildrenFromMap` 으로 핀을 전부 지웠다 다시 붙이며 **팝업이 닫힘**(주소가 잠깐 보였다 사라짐). `applyBatchResults → paint()` 의 `state.hits.clearLayers()` 도 같은 팝업을 닫을 수 있었음. 추가로 통합 검색(GP) 카드 `'캄프 지도에서 보기'`(`data-gp-focus`)는 모바일에서 지도를 화면으로 올리지 않아 아무 변화가 보이지 않았고, 좌표 없는 매장은 무반응이었음.
+- **수정**:
+  - `assets/iksan.js`: `focusItemOnMap()` — 「지도에서 보기」 전용 **포커스 핀**(`state.focusLayer` 별도 `L.layerGroup`, 클러스터 밖)을 만들고 `flyTo(…, 17)` 의 `moveend` 뒤에 팝업을 연다. 지도 이동·목록 재그리기(`paint`)·배치 점수 반영에도 팝업이 닫히지 않는다. 좌표가 없거나 지도가 없으면 매장 정보 모달(주소·네이버/구글 지도 링크)로 폴백. 지역 전환·검색 결과에서 빠지면 포커스 핀 정리. `KAMF_IKSAN.clearFocus` 공개.
+  - `assets/app.js`: `gpFocus()` — 모바일에서 지도를 화면 가운데로 올리고(포커스 시 지도 확대), 주소·매장명 팝업이 있는 전용 핀(`gp-focus-pin`, 클러스터 밖) 표시, 좌표 없으면 토스트 안내. `dfMapFocus()` — 포커스 시 지도 확대 + 패딩 조정. 통합 DB `[data-ikfocus]` 클릭 시 GP 포커스 핀 정리(핀 하나만).
+  - `assets/place.css`: 모바일 `.df-map-wrap.is-focus .df-map-canvas{height:clamp(340px,58vh,440px)}`(220px 높이로는 팝업·핀을 함께 담을 수 없어 「지도에서 보기」 때 지도를 키움), `.ik-focuspin`·`.gp-focus-pin` 스타일.
+  - 지문 `20261220map1`, `sw.js` `VERSION = kamf-v139-20261220map1`.
+- 로컬 Playwright(390×844·1440×900): 초기 서울 중구·나트랑 한식당·두 번째 카드·GP 카드 모두 팝업 지속(드롭 0)·팝업/핀 지도 안·지도 가시 확인, 배치 재그리기 중에도 유지, 좌표 없는 매장 모달 폴백, 무한 스크롤(20→60)·검색(53곳)·3분류 탭 회귀 없음, JS 에러 0, 가로 넘침 0. `work/qa-kamf-map-20261220/`.

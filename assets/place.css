@@ -736,6 +736,9 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
   .df-searchbig input{font-size:14px;height:42px;}
   .df-aifind{height:38px;padding:0 11px;font-size:12.3px;}
   .df-map-canvas{height:220px;}
+  /* 「지도에서 보기」로 한 매장을 열 때는 지도를 키운다 — 220px 높이로는 매장 팝업이 들어갈 자리가 없어
+     핀이 화면 밖으로 밀려나고 팝업이 잘렸다(2026-12-20). */
+  .df-map-wrap.is-focus .df-map-canvas{height:clamp(340px,58vh,440px);}
   .df-map-bar{flex-wrap:wrap;}
   .df-map-bar p{flex:1 1 100%;}
   .df-scanbtn{width:100%;justify-content:center;}
@@ -789,6 +792,10 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
 /* 지도 핀 */
 .ik-pinwrap{background:none;border:0;}
 .ik-pin{display:block;width:13px;height:13px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(12,31,28,.45);}
+/* 「지도에서 보기」 포커스 핀 — 클러스터와 분리된 전용 레이어에 얹혀 팝업이 지도 이동·목록 재그리기에도 닫히지 않는다 */
+.ik-focuspin .ik-pin{width:16px;height:16px;box-shadow:0 0 0 3px #fff,0 0 0 5px rgba(14,91,82,.6),0 2px 8px rgba(12,31,28,.5);}
+.gp-focus-pin{background:none;border:0;}
+.gp-focus-pin span{display:block;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid #0B5D50;box-shadow:0 0 0 4px rgba(11,93,80,.22),0 2px 8px rgba(0,0,0,.35);box-sizing:border-box;}
 .leaflet-marker-icon.ik-pinwrap{width:13px;height:13px;}
 .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(14,91,82,.18);}
 .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#0E5B52;color:#fff;font-family:var(--font);font-weight:780;font-size:11.5px;box-shadow:0 3px 10px rgba(12,31,28,.28);}

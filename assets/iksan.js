@@ -475,6 +475,7 @@
     active: DEFAULT_CODE, cache: {}, pending: {}, loading: '', err: '',
     items: null, byDong: null, byCatL: null, meta: null, bounds: null,
     map: null, cluster: null, hits: null,
+    focusId: '', focusMark: null, focusLayer: null,
     results: [], shown: 20, rendered: 0, key: '', cat: '', dong: '', sit: '', zoomedKey: '',
     flyAt: 0, regionFly: DEFAULT_CODE,
     /* 업종 검색에서 상호만 일치한 다른 업종을 사용자가 직접 펼쳤는지 · 몇 곳이었는지 */
@@ -1643,6 +1644,74 @@
       '</div></div>';
   }
 
+  /* ── 「지도에서 보기」 포커스 핀 (2026-12-20) ─────────────────────────
+     검색 결과 핀(state.hits)은 마커클러스터 그룹이라 지도가 조금이라도 움직이면(moveend)
+     내부에서 핀을 지웠다 다시 붙인다(_recursivelyRemoveChildrenFromMap). 그 순간 열려 있던
+     팝업도 함께 닫힌다 — 모바일 지도 높이 220px에서는 팝업이 들어갈 자리가 없어 Leaflet 이
+     autoPan 으로 지도를 밀고(핀은 화면 밖으로 밀려남), 그 moveend 가 클러스터 재배치를 불러
+     「주소가 잠깐 보였다 사라지고 매장 위치도 보이지 않는」 증상이 났다.
+     포커스 핀은 클러스터와 분리된 전용 레이어(state.focusLayer)에 따로 얹어,
+     지도가 움직이거나 목록이 다시 그려져도 팝업·핀이 사라지지 않게 한다. */
+  function clearFocusMark() {
+    if (state.focusMark && state.focusLayer) {
+      try { state.focusLayer.removeLayer(state.focusMark); } catch (e) {}
+    }
+    state.focusMark = null;
+    state.focusId = '';
+  }
+  function ensureFocusLayer() {
+    if (!state.map || !window.L) return null;
+    if (!state.focusLayer) state.focusLayer = L.layerGroup();
+    if (!state.map.hasLayer(state.focusLayer)) {
+      try { state.focusLayer.addTo(state.map); } catch (e) {}
+    }
+    return state.focusLayer;
+  }
+  function focusItemOnMap(item) {
+    if (!item) return;
+    var lat = Number(item.lat), lng = Number(item.lng);
+    var valid = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+    /* 지도 인스턴스가 없거나(타일 실패 → 대체 목록) 좌표가 없는 매장은
+       주소·네이버/구글 지도 링크가 있는 매장 정보 창으로 안내한다 — 빈 화면·무반응 없음. */
+    if (!state.map || !valid) { openDetail(item.id); return; }
+    var map = state.map;
+    var wrap = document.getElementById('dfMapWrap');
+    if (wrap) wrap.classList.add('is-focus'); /* 모바일에서 지도를 키워 팝업·핀이 함께 보이게 */
+    try { map.invalidateSize(); } catch (e) {}
+    /* 모바일에서는 지도가 목록 위에 있어 flyTo 만 하면 화면은 그대로다.
+       지도 칸을 먼저 화면 가운데로 올린 뒤 그 안에서 매장으로 날아가 팝업을 연다. */
+    var mapEl = document.getElementById('dfMap') || document.getElementById('ikMap') || document.getElementById('dfMapWrap');
+    if (mapEl) {
+      try { mapEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      catch (e) { try { mapEl.scrollIntoView(); } catch (e2) {} }
+    }
+    clearFocusMark();
+    var layer = ensureFocusLayer();
+    if (!layer) { openDetail(item.id); return; }
+    state.focusId = item.id;
+    var fm = L.marker([lat, lng], {
+      icon: pinIcon(hitColor(item), true, 'ik-hitpin ik-focuspin'),
+      keyboard: false, title: item.name, zIndexOffset: 1000
+    }).bindPopup(popupHTML(item), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [16, 16] });
+    fm.__ik = item.id;
+    fm.addTo(layer);
+    state.focusMark = fm;
+    var opened = false;
+    var openPopup = function () {
+      if (opened) return;
+      opened = true;
+      if (state.focusMark !== fm || state.map !== map) return;
+      try { fm.openPopup(); } catch (e) {}
+    };
+    try {
+      /* flyTo 가 끝난 뒤에 팝업을 연다 — 이동 중에 열면 autoPan 이 겹친다. */
+      map.once('moveend', function () { setTimeout(openPopup, 40); });
+      map.flyTo([lat, lng], 17, { duration: .6 });
+    } catch (e) { setTimeout(openPopup, 60); }
+    /* flyTo 가 moveend 를 보내지 않는 경우(이미 그 자리)에도 팝업을 연다 */
+    setTimeout(openPopup, 900);
+  }
+
   function attach(map) {
     if (!map) return;
     if (state.map && state.map !== map) detach(state.map);
@@ -1678,6 +1747,8 @@
      죽은 지도에 클러스터를 다시 붙이면 Leaflet 내부에서 _leaflet_pos 오류가 난다. */
   function detach(map) {
     if (map && state.map && state.map !== map) return;
+    clearFocusMark();
+    if (state.focusLayer) { try { if (state.map && state.map.hasLayer(state.focusLayer)) state.map.removeLayer(state.focusLayer); } catch (e) {} state.focusLayer = null; }
     if (state.cluster) { try { state.cluster.clearLayers(); } catch (e) {} state.cluster = null; }
     if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} state.hits = null; }
     state.map = null;
@@ -1797,6 +1868,7 @@
     /* 지역을 바꾸기 전에 지도에 열려 있던 팝업(이전 지역 매장)을 닫는다 —
        새 지역 목록 옆에 이전 지역 매장 팝업이 남지 않게. */
     if (state.map) { try { state.map.closePopup(); } catch (e) {} }
+    clearFocusMark();   /* 이전 지역에서 연 「지도에서 보기」 포커스 핀·팝업도 함께 정리 */
     state.active = key;
     state.err = '';
     state.loading = '';
@@ -2010,6 +2082,12 @@
     /* 묶음 3사 분석이 끝난 매장이 있으면 점수순으로 다시 세운다(점수 없는 매장은 뒤에). */
     if (hasBatchScores()) res.list = batchSortList(res.list);
     state.results = res.list;
+    /* 포커스 핀(「지도에서 보기」)이 새 결과에 없으면 정리한다 — 목록이 바뀌어도 남아 있지 않게. */
+    if (state.focusId) {
+      var focusAlive = false;
+      for (var fi = 0; fi < res.list.length; fi++) { if (res.list[fi].id === state.focusId) { focusAlive = true; break; } }
+      if (!focusAlive) clearFocusMark();
+    }
 
     /* 카드 */
     var host = document.getElementById('ikGrid');
@@ -3160,38 +3238,10 @@
       return;
     }
     var f = t.closest('[data-ikfocus]');
-    if (f && state.map) {
-      var item = findItem(f.getAttribute('data-ikfocus'));
-      if (item) {
-        /* 모바일에서는 지도가 목록 위(또는 아래)에 있어 flyTo 만 하면 화면은 그대로다.
-           지도 칸을 먼저 화면 가운데로 올린 뒤 그 안에서 매장으로 날아가 팝업을 연다. */
-        var mapEl = document.getElementById('dfMap') || document.getElementById('ikMap') || document.getElementById('dfMapWrap');
-        if (mapEl) {
-          try { mapEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
-          catch (e) { try { mapEl.scrollIntoView(); } catch (e2) {} }
-        }
-        state.map.flyTo([item.lat, item.lng], 17, { duration: .6 });
-        setTimeout(function () {
-          var found = null;
-          /* 조건 검색 중에는 지도에 조건 핀(state.hits)만 있으므로 그곳을 먼저 본다. */
-          try {
-            if (state.hits) state.hits.eachLayer(function (l) { if (l.__ik === item.id) found = l; });
-          } catch (err) {}
-          if (found) {
-            /* 지도가 이미 그 배율(개별 핀)이면 바로 팝업을 연다. 아직 묶여 있으면 풀린 뒤 연다. */
-            var vis = null;
-            try { vis = state.hits.getVisibleParent ? state.hits.getVisibleParent(found) : found; } catch (err) { vis = found; }
-            if (vis === found) { try { found.openPopup(); } catch (err) {} }
-            else if (state.hits.zoomToShowLayer) state.hits.zoomToShowLayer(found, function () { try { found.openPopup(); } catch (err) {} });
-            else { try { found.openPopup(); } catch (err) {} }
-            return;
-          }
-          try {
-            state.cluster.eachLayer(function (l) { if (l.__ik === item.id) found = l; });
-          } catch (err) {}
-          if (found) { if (state.cluster.zoomToShowLayer && state.map.hasLayer(state.cluster)) state.cluster.zoomToShowLayer(found, function () { found.openPopup(); }); else found.openPopup(); }
-        }, 700);
-      }
+    if (f) {
+      var focusItem = findItem(f.getAttribute('data-ikfocus'));
+      if (focusItem) focusItemOnMap(focusItem);
+      return;
     }
     var nb = t.closest('[data-iknameonly]');
     if (nb) {
@@ -3247,6 +3297,8 @@
     attach: attach,
     setRegion: setRegion,
     detach: detach,
+    /* 「지도에서 보기」 포커스 핀·팝업 정리 — 통합 검색(GP) 포커스를 열 때 앱이 호출한다. */
+    clearFocus: clearFocusMark,
     region: function () { return state.active; },
     regionName: function () { return REGIONS[state.active] ? RN(state.active, 0) : ''; },
     /* 현재 지역의 국가·권역 메타 — 지역별 트렌드 칩(app.js)이 쓴다. */
