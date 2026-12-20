@@ -3168,7 +3168,7 @@
         var chipQ = chipKeyForQuery(state.key);
         if (chipQ) { state.cat = chipQ; state.key = stripChipTerms(state.key); }
       }
-      if ((q || '') !== state.lastQuery) state.showNameOnly = false;
+      if ((q || '') !== state.lastQuery) { state.showNameOnly = false; state.shown = 20; }
       state.lastQuery = q || '';
       /* 검색어에서 인식한 동 이름은 행정동 필터로 바로 건다("보라동 맛집" → 보라동만). */
       state.dong = (typeof dong === 'string') ? dong : '';
