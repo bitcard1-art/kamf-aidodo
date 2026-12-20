@@ -1,0 +1,244 @@
+{
+ "ent1440.form_visible": {
+  "ok": true,
+  "detail": 7
+ },
+ "ent1440.form_first_screen": {
+  "ok": true,
+  "detail": {
+   "vh": 900,
+   "form": {
+    "top": 325,
+    "bottom": 712,
+    "h": 387
+   },
+   "send": {
+    "top": 658,
+    "bottom": 698,
+    "h": 40
+   }
+  }
+ },
+ "ent1440.contact_first_screen": {
+  "ok": true,
+  "detail": {
+   "top": 294,
+   "bottom": 313,
+   "h": 19
+  }
+ },
+ "ent1440.no_overflow": {
+  "ok": true,
+  "detail": {
+   "scrollW": 1440,
+   "innerW": 1440
+  }
+ },
+ "ent1440.contact_text": {
+  "ok": true,
+  "detail": "🏢 기업 AI 시범·도입 바로 신청  회사 이름만 넣고 신청하면, 1영업일 안에 담당자가 시범 계정을 열어 드립니다  AI 영업·AI 콜센터·통합 CS·AI BPO 중 필요한 것부터 시범으로 열어 보고, 사내 결재에"
+ },
+ "ent1440.flow_text": {
+  "ok": true,
+  "detail": ""
+ },
+ "ent1440.approve_btn": {
+  "ok": true,
+  "detail": null
+ },
+ "ent1440.approve_fills_company": {
+  "ok": true,
+  "detail": "케이알시스"
+ },
+ "ent1440.approve_note": {
+  "ok": true,
+  "detail": "‘케이알시스’ 회사명을 신청서에 채웠습니다. 담당자 연락처를 넣고 [도입 신청서 보내기]를 누르세요."
+ },
+ "ent1440.validate_company": {
+  "ok": true,
+  "detail": "확인해 주세요회사명을 넣어 주세요."
+ },
+ "ent1440.validate_email": {
+  "ok": true,
+  "detail": "확인해 주세요회신받을 이메일을 정확히 넣어 주세요."
+ },
+ "ent1440.validate_consent": {
+  "ok": true,
+  "detail": "확인해 주세요개인정보 수집·이용에 동의해 주세요."
+ },
+ "ent1440.submit_ok": {
+  "ok": true,
+  "detail": "접수되었습니다 · 접수번호 QA-TEST-1 — 1영업일 안에 담당자가 회신하고 시범 계정을 안내합니다."
+ },
+ "ent1440.submit_resets": {
+  "ok": true,
+  "detail": ""
+ },
+ "ent1440.install_gate_btn": {
+  "ok": true,
+  "detail": null
+ },
+ "ent1440.install_drawer_row": {
+  "ok": true,
+  "detail": null
+ },
+ "ent1440.pwa_ready_class": {
+  "ok": true,
+  "detail": null
+ },
+ "ent1440.pwa_prompt_called": {
+  "ok": true,
+  "detail": 1
+ },
+ "ent1440.install_modal": {
+  "ok": true,
+  "detail": null
+ },
+ "ent1440.install_steps": {
+  "ok": true,
+  "detail": "📲 PC · 기타 브라우저  주소창 오른쪽의 설치 아이콘(모니터에 ↓)을 누릅니다. 아이콘이 없으면 브라우저 메뉴에서 「앱 설치」 또는 「저장 및 공유 → 바로가기 만들기」를 고릅니다. 설치를 확인하면 바탕화면·작업"
+ },
+ "ent1440.install_modal_esc": {
+  "ok": true,
+  "detail": null
+ },
+ "ent1440.manifest": {
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "name": "KAMF · 소상공인 매장 디렉터리",
+   "icons": 3,
+   "display": "standalone",
+   "start": "/"
+  }
+ },
+ "ent1440.sw_registered": {
+  "ok": true,
+  "detail": true
+ },
+ "ent1440.no_errors": {
+  "ok": true,
+  "detail": []
+ },
+ "ent390.form_visible": {
+  "ok": true,
+  "detail": 7
+ },
+ "ent390.form_first_screen": {
+  "ok": true,
+  "detail": {
+   "vh": 844,
+   "form": {
+    "top": 383,
+    "bottom": 807,
+    "h": 424
+   },
+   "send": {
+    "top": 728,
+    "bottom": 772,
+    "h": 44
+   }
+  }
+ },
+ "ent390.contact_first_screen": {
+  "ok": true,
+  "detail": {
+   "top": 314,
+   "bottom": 373,
+   "h": 59
+  }
+ },
+ "ent390.no_overflow": {
+  "ok": true,
+  "detail": {
+   "scrollW": 390,
+   "innerW": 390
+  }
+ },
+ "ent390.contact_text": {
+  "ok": true,
+  "detail": "🏢 기업 AI 시범·도입 바로 신청  회사 이름만 넣고 신청하면, 1영업일 안에 담당자가 시범 계정을 열어 드립니다  AI 영업·AI 콜센터·통합 CS·AI BPO 중 필요한 것부터 시범으로 열어 보고, 사내 결재에"
+ },
+ "ent390.flow_text": {
+  "ok": true,
+  "detail": ""
+ },
+ "ent390.approve_btn": {
+  "ok": true,
+  "detail": null
+ },
+ "ent390.approve_fills_company": {
+  "ok": true,
+  "detail": "케이알시스"
+ },
+ "ent390.approve_note": {
+  "ok": true,
+  "detail": "‘케이알시스’ 회사명을 신청서에 채웠습니다. 담당자 연락처를 넣고 [도입 신청서 보내기]를 누르세요."
+ },
+ "ent390.validate_company": {
+  "ok": true,
+  "detail": "확인해 주세요회사명을 넣어 주세요."
+ },
+ "ent390.validate_email": {
+  "ok": true,
+  "detail": "확인해 주세요회신받을 이메일을 정확히 넣어 주세요."
+ },
+ "ent390.validate_consent": {
+  "ok": true,
+  "detail": "확인해 주세요개인정보 수집·이용에 동의해 주세요."
+ },
+ "ent390.submit_ok": {
+  "ok": true,
+  "detail": "접수되었습니다 · 접수번호 QA-TEST-1 — 1영업일 안에 담당자가 회신하고 시범 계정을 안내합니다."
+ },
+ "ent390.submit_resets": {
+  "ok": true,
+  "detail": ""
+ },
+ "ent390.install_gate_btn": {
+  "ok": true,
+  "detail": null
+ },
+ "ent390.install_drawer_row": {
+  "ok": true,
+  "detail": null
+ },
+ "ent390.pwa_ready_class": {
+  "ok": true,
+  "detail": null
+ },
+ "ent390.pwa_prompt_called": {
+  "ok": true,
+  "detail": 1
+ },
+ "ent390.install_modal": {
+  "ok": true,
+  "detail": null
+ },
+ "ent390.install_steps": {
+  "ok": true,
+  "detail": "📲 PC · 기타 브라우저  주소창 오른쪽의 설치 아이콘(모니터에 ↓)을 누릅니다. 아이콘이 없으면 브라우저 메뉴에서 「앱 설치」 또는 「저장 및 공유 → 바로가기 만들기」를 고릅니다. 설치를 확인하면 바탕화면·작업"
+ },
+ "ent390.install_modal_esc": {
+  "ok": true,
+  "detail": null
+ },
+ "ent390.manifest": {
+  "ok": true,
+  "detail": {
+   "ok": true,
+   "name": "KAMF · 소상공인 매장 디렉터리",
+   "icons": 3,
+   "display": "standalone",
+   "start": "/"
+  }
+ },
+ "ent390.sw_registered": {
+  "ok": true,
+  "detail": true
+ },
+ "ent390.no_errors": {
+  "ok": true,
+  "detail": []
+ }
+}

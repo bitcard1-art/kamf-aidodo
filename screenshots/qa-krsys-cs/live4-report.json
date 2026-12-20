@@ -1,0 +1,453 @@
+{
+ "tag": "live4",
+ "mode": "live",
+ "checks": {
+  "ent1440.block": {
+   "ok": true,
+   "detail": {
+    "top": 750,
+    "bottom": 985,
+    "left": 200,
+    "right": 1240,
+    "w": 1040,
+    "h": 235
+   }
+  },
+  "ent1440.rank_below_apply": {
+   "ok": true,
+   "detail": {
+    "apply": {
+     "top": 183,
+     "bottom": 739,
+     "left": 200,
+     "right": 1240,
+     "w": 1040,
+     "h": 556
+    },
+    "krsys": {
+     "top": 750,
+     "bottom": 985,
+     "left": 200,
+     "right": 1240,
+     "w": 1040,
+     "h": 235
+    }
+   }
+  },
+  "ent1440.before_sample": {
+   "ok": true,
+   "detail": {
+    "krsys": {
+     "top": 750,
+     "bottom": 985,
+     "left": 200,
+     "right": 1240,
+     "w": 1040,
+     "h": 235
+    },
+    "sample": {
+     "top": 1001,
+     "bottom": 1271,
+     "left": 200,
+     "right": 1240,
+     "w": 1040,
+     "h": 270
+    }
+   }
+  },
+  "ent1440.no_overflow": {
+   "ok": true,
+   "detail": {
+    "scrollW": 1440,
+    "innerW": 1440,
+    "right": 1240
+   }
+  },
+  "ent1440.buttons_visible": {
+   "ok": true,
+   "detail": {
+    "open": {
+     "top": 870,
+     "bottom": 912,
+     "left": 216,
+     "right": 419,
+     "w": 203,
+     "h": 42
+    },
+    "bpo": {
+     "top": 870,
+     "bottom": 912,
+     "left": 546,
+     "right": 726,
+     "w": 180,
+     "h": 42
+    },
+    "inline": {
+     "top": 870,
+     "bottom": 912,
+     "left": 426,
+     "right": 539,
+     "w": 113,
+     "h": 42
+    }
+   }
+  },
+  "ent1440.panc_links": {
+   "ok": true,
+   "detail": 2
+  },
+  "ent1440.href_cs": {
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/cs/?tenant=krsys"
+  },
+  "ent1440.href_bpo": {
+   "ok": true,
+   "detail": "https://bpo.aidodo.kr/krsys/"
+  },
+  "ent1440.href_panc": {
+   "ok": true,
+   "detail": [
+    "https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u",
+    "https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr"
+   ]
+  },
+  "ent1440.text": {
+   "ok": true,
+   "detail": "1호 실전 모델 · 주식회사 케이알시스  케이알시스가 실제로 쓰는 AI 고객센터를 지금 열어 보세요  화면 예시가 아니라 실제 화면입니다. api.aidodo.kr CS-Suite에 연결된 케이알시스 테넌트(krsy"
+  },
+  "ent1440.inline_open": {
+   "ok": true,
+   "detail": {
+    "hidden": false,
+    "src": "https://cloud.aidodo.kr/cs/?tenant=krsys",
+    "h": 649.609375
+   }
+  },
+  "ent1440.inline_no_overflow": {
+   "ok": true,
+   "detail": 0
+  },
+  "ent1440.inline_close": {
+   "ok": true,
+   "detail": null
+  },
+  "ent1440.search_shown": {
+   "ok": true,
+   "detail": {
+    "hidden": false,
+    "links": [
+     "https://cloud.aidodo.kr/cs/?tenant=krsys",
+     "https://bpo.aidodo.kr/krsys/",
+     "https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u",
+     "https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr"
+    ],
+    "more": true,
+    "emptyHidden": true,
+    "count": "조건 일치 실증 매장 없음 · 공공데이터 매장에서 확인",
+    "ikCount": "서울특별시 중구 매장 0곳 · “케이알시스”",
+    "overflow": 0
+   }
+  },
+  "ent1440.search_links": {
+   "ok": true,
+   "detail": [
+    "https://cloud.aidodo.kr/cs/?tenant=krsys",
+    "https://bpo.aidodo.kr/krsys/",
+    "https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u",
+    "https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr"
+   ]
+  },
+  "ent1440.search_more_btn": {
+   "ok": true,
+   "detail": null
+  },
+  "ent1440.search_empty_hidden": {
+   "ok": true,
+   "detail": "조건 일치 실증 매장 없음 · 공공데이터 매장에서 확인"
+  },
+  "ent1440.search_no_overflow": {
+   "ok": true,
+   "detail": 0
+  },
+  "ent1440.search_below_input": {
+   "ok": true,
+   "detail": {
+    "cardTop": 335,
+    "cardBottom": 494,
+    "searchBottom": 226,
+    "vh": 900,
+    "aiHidden": true
+   }
+  },
+  "ent1440.search_first_screen": {
+   "ok": true,
+   "detail": {
+    "cardTop": 335,
+    "cardBottom": 494,
+    "searchBottom": 226,
+    "vh": 900,
+    "aiHidden": true
+   }
+  },
+  "ent1440.ai_note_hidden": {
+   "ok": true,
+   "detail": {
+    "cardTop": 335,
+    "cardBottom": 494,
+    "searchBottom": 226,
+    "vh": 900,
+    "aiHidden": true
+   }
+  },
+  "ent1440.search_hidden_other": {
+   "ok": true,
+   "detail": null
+  },
+  "ent1440.search_upper": {
+   "ok": true,
+   "detail": null
+  },
+  "ent1440.search_more_goes": {
+   "ok": true,
+   "detail": "#sector=enterprise"
+  },
+  "ent1440.no_errors": {
+   "ok": true,
+   "detail": []
+  },
+  "ent390.block": {
+   "ok": true,
+   "detail": {
+    "top": 990,
+    "bottom": 1368,
+    "left": 16,
+    "right": 374,
+    "w": 358,
+    "h": 378
+   }
+  },
+  "ent390.rank_below_apply": {
+   "ok": true,
+   "detail": {
+    "apply": {
+     "top": 169,
+     "bottom": 981,
+     "left": 16,
+     "right": 374,
+     "w": 358,
+     "h": 812
+    },
+    "krsys": {
+     "top": 990,
+     "bottom": 1368,
+     "left": 16,
+     "right": 374,
+     "w": 358,
+     "h": 378
+    }
+   }
+  },
+  "ent390.before_sample": {
+   "ok": true,
+   "detail": {
+    "krsys": {
+     "top": 990,
+     "bottom": 1368,
+     "left": 16,
+     "right": 374,
+     "w": 358,
+     "h": 378
+    },
+    "sample": {
+     "top": 1384,
+     "bottom": 1743,
+     "left": 16,
+     "right": 374,
+     "w": 358,
+     "h": 359
+    }
+   }
+  },
+  "ent390.no_overflow": {
+   "ok": true,
+   "detail": {
+    "scrollW": 390,
+    "innerW": 390,
+    "right": 374
+   }
+  },
+  "ent390.buttons_visible": {
+   "ok": true,
+   "detail": {
+    "open": {
+     "top": 1122,
+     "bottom": 1166,
+     "left": 29,
+     "right": 361,
+     "w": 332,
+     "h": 44
+    },
+    "bpo": {
+     "top": 1222,
+     "bottom": 1266,
+     "left": 29,
+     "right": 361,
+     "w": 332,
+     "h": 44
+    },
+    "inline": {
+     "top": 1172,
+     "bottom": 1216,
+     "left": 29,
+     "right": 361,
+     "w": 332,
+     "h": 44
+    }
+   }
+  },
+  "ent390.panc_links": {
+   "ok": true,
+   "detail": 2
+  },
+  "ent390.href_cs": {
+   "ok": true,
+   "detail": "https://cloud.aidodo.kr/cs/?tenant=krsys"
+  },
+  "ent390.href_bpo": {
+   "ok": true,
+   "detail": "https://bpo.aidodo.kr/krsys/"
+  },
+  "ent390.href_panc": {
+   "ok": true,
+   "detail": [
+    "https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u",
+    "https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr"
+   ]
+  },
+  "ent390.text": {
+   "ok": true,
+   "detail": "1호 실전 모델 · 주식회사 케이알시스  케이알시스가 실제로 쓰는 AI 고객센터를 지금 열어 보세요  화면 예시가 아니라 실제 화면입니다. api.aidodo.kr CS-Suite에 연결된 케이알시스 테넌트(krsy"
+  },
+  "ent390.inline_open": {
+   "ok": true,
+   "detail": {
+    "hidden": false,
+    "src": "https://cloud.aidodo.kr/cs/?tenant=krsys",
+    "h": 589.609375
+   }
+  },
+  "ent390.inline_no_overflow": {
+   "ok": true,
+   "detail": 0
+  },
+  "ent390.inline_close": {
+   "ok": true,
+   "detail": null
+  },
+  "ent390.search_shown": {
+   "ok": true,
+   "detail": {
+    "hidden": false,
+    "links": [
+     "https://cloud.aidodo.kr/cs/?tenant=krsys",
+     "https://bpo.aidodo.kr/krsys/",
+     "https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u",
+     "https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr"
+    ],
+    "more": true,
+    "emptyHidden": true,
+    "count": "조건 일치 실증 매장 없음 · 공공데이터 매장에서 확인",
+    "ikCount": "서울특별시 중구 매장 0곳 · “케이알시스”",
+    "overflow": 0
+   }
+  },
+  "ent390.search_links": {
+   "ok": true,
+   "detail": [
+    "https://cloud.aidodo.kr/cs/?tenant=krsys",
+    "https://bpo.aidodo.kr/krsys/",
+    "https://panc.krsys.net/c/cmvv6c7eb009jnbb2hehlkf2u",
+    "https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr"
+   ]
+  },
+  "ent390.search_more_btn": {
+   "ok": true,
+   "detail": null
+  },
+  "ent390.search_empty_hidden": {
+   "ok": true,
+   "detail": "조건 일치 실증 매장 없음 · 공공데이터 매장에서 확인"
+  },
+  "ent390.search_no_overflow": {
+   "ok": true,
+   "detail": 0
+  },
+  "ent390.search_below_input": {
+   "ok": true,
+   "detail": {
+    "cardTop": 327,
+    "cardBottom": 533,
+    "searchBottom": 207,
+    "vh": 844,
+    "aiHidden": true
+   }
+  },
+  "ent390.search_first_screen": {
+   "ok": true,
+   "detail": {
+    "cardTop": 327,
+    "cardBottom": 533,
+    "searchBottom": 207,
+    "vh": 844,
+    "aiHidden": true
+   }
+  },
+  "ent390.ai_note_hidden": {
+   "ok": true,
+   "detail": {
+    "cardTop": 327,
+    "cardBottom": 533,
+    "searchBottom": 207,
+    "vh": 844,
+    "aiHidden": true
+   }
+  },
+  "ent390.search_hidden_other": {
+   "ok": true,
+   "detail": null
+  },
+  "ent390.search_upper": {
+   "ok": true,
+   "detail": null
+  },
+  "ent390.search_more_goes": {
+   "ok": true,
+   "detail": "#sector=enterprise"
+  },
+  "ent390.no_errors": {
+   "ok": true,
+   "detail": []
+  },
+  "i18n.ko": {
+   "ok": true,
+   "detail": "1호 실전 모델 · 주식회사 케이알시스\n\n케이알시스가 실제로 쓰는 AI 고객센터를 지금 열어 보세요\n\n화면 "
+  },
+  "i18n.en": {
+   "ok": true,
+   "detail": "First live model · KRSYS Inc.\n\nOpen the AI help desk KRSYS a"
+  },
+  "i18n.vi": {
+   "ok": true,
+   "detail": "Mô hình thực tế đầu tiên · KRSYS Inc.\n\nMở ngay tổng đài AI m"
+  },
+  "i18n.ja": {
+   "ok": true,
+   "detail": "実運用1号モデル · 株式会社KRSYS\n\nKRSYSが実際に使っているAI窓口を、いま開いてみてください\n\n見本ではな"
+  },
+  "i18n.zh": {
+   "ok": true,
+   "detail": "首個實戰模型 · KRSYS 股份有限公司\n\n現在就打開 KRSYS 實際在用的 AI 客服\n\n不是示範畫面，而是實際畫"
+  }
+ },
+ "fails": []
+}

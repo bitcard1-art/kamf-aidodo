@@ -4758,9 +4758,10 @@
             '<div class="df-map-bar">' +
               '<div class="df-livestats" id="dfLiveStats" role="status" aria-live="polite" title="' + L5('api.aidodo.kr/v1/kamf/stats 에서 60초마다 읽습니다. 적재 DB(소상공인·기업 리드·국내 중소기업·공공기관)와 Overture 전 세계 원천을 분리해 표시하고, 실제로 접수된 사장님 동의와 AI 응대만 따로 셉니다.', 'Read from api.aidodo.kr/v1/kamf/stats every 60 seconds. Loaded DB counts (small businesses, business leads, Korean SMEs, public institutions) are shown separately from the Overture global source; only real owner consents and AI replies are counted.', 'Đọc từ api.aidodo.kr/v1/kamf/stats mỗi 60 giây. CSDL đã nạp (hộ kinh doanh, doanh nghiệp tiềm năng, SME Hàn Quốc, cơ quan công) hiển thị tách biệt với nguồn toàn cầu Overture; chỉ đếm đồng ý của chủ quán và lượt AI trả lời thật.', 'api.aidodo.kr/v1/kamf/stats を60秒ごとに読みます。適載済みDB（小規模事業者・企業リード・韓国中小企業・公共機関）とOverture世界原典を分けて表示し、実際に受け付けたオーナー同意とAI応答だけを数えます。', '每 60 秒讀取 api.aidodo.kr/v1/kamf/stats。已載入資料庫（小微商家、企業名單、韓國中小企業、公共機構）與 Overture 全球原始資料分開顯示，只計真實收到的老闆同意與 AI 回覆。') + '">' +
                 '<span class="df-ls-live" aria-hidden="true"></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('소상공인 적재 DB', 'Loaded small-business DB', 'CSDL hộ kinh doanh đã nạp', '小規模事業者DB適載済み', '已載入小微商家DB') + '</span><b id="dfLsTotal">7,593,184</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('기업 리드', 'Business leads', 'Doanh nghiệp tiềm năng', '企業リード', '企業名單') + '</span><b id="dfLsLeads">5,275,152</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('국내 중소기업', 'Korean SMEs', 'SME Hàn Quốc', '韓国中小企業', '韓國中小企業') + '</span><b id="dfLsSme">1,258,672</b><span class="df-ls-u">' + L5('곳', '', '', '社', ' 家') + '</span></span>' +
+                '<span class="df-ls is-unified"><span class="df-ls-k">' + L5('통합 DB 총합', 'Unified DB total', 'Tổng DB hợp nhất', '統合DB合計', '整合資料庫總計') + '</span><b id="dfLsUnified">—</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('소상공인 적재 DB', 'Loaded small-business DB', 'CSDL hộ kinh doanh đã nạp', '小規模事業者DB適載済み', '已載入小微商家DB') + '</span><b id="dfLsTotal">7,922,548</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('기업 리드', 'Business leads', 'Doanh nghiệp tiềm năng', '企業リード', '企業名單') + '</span><b id="dfLsLeads">5,275,245</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
+                '<span class="df-ls"><span class="df-ls-k">' + L5('국내 중소기업', 'Korean SMEs', 'SME Hàn Quốc', '韓国中小企業', '韓國中小企業') + '</span><b id="dfLsSme">3,822,435</b><span class="df-ls-u">' + L5('곳', '', '', '社', ' 家') + '</span></span>' +
                 '<span class="df-ls"><span class="df-ls-k">' + L5('공공기관', 'Public institutions', 'Cơ quan công', '公共機関', '公共機構') + '</span><b id="dfLsPublic">180</b><span class="df-ls-u">' + L5('곳', '', '', '機関', ' 家') + '</span></span>' +
                 '<span class="df-ls is-consent"><span class="df-ls-k">' + L5('등록·동의 매장', 'Registered & consented', 'Quán đăng ký · đồng ý', '登録・同意店舗', '登錄·同意店家') + '</span><b id="dfLsConsent">—</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
                 '<span class="df-ls is-ai"><span class="df-ls-k">' + L5('AI 응대', 'AI replies', 'AI trả lời', 'AI応答', 'AI 回覆') + '</span><b id="dfLsAi">—</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 次') + '</span></span>' +
@@ -4869,9 +4870,10 @@
     setTimeout(dfAutoLocation, 900);
   }
 
-  /* ---------------- 실전 지표 (GET api.aidodo.kr/v1/kamf/stats) -------------
-     전체 매장 수와 함께 사장님 동의 완료 매장 수·AI 응대 건수를 실제 API 값으로 보여 준다.
-     값이 0이면 0 그대로, 읽지 못하면 "—"로 둔다 — 확인되지 않은 수를 지어내지 않는다. */
+  /* ---------------- 실전 지표 (GET api.aidodo.kr/v1/public/stats + /v1/kamf/stats) -------------
+     단일 정본(통합 DB 총합·소상공인·기업 리드·국내 중소기업·공공기관·Overture)은 /v1/public/stats 에서,
+     사장님 동의·AI 응대 실적은 /v1/kamf/stats 에서 읽는다. 둘 다 60초마다 갱신. */
+  const DF_PUBLIC_STATS_URL = 'https://api.aidodo.kr/v1/public/stats';
   const DF_STATS_URL = 'https://api.aidodo.kr/v1/kamf/stats';
   let dfStatsTimer = null;
 
@@ -4881,46 +4883,55 @@
     try { return v.toLocaleString('en-US'); } catch (e) { return String(v); }
   }
 
-  function dfStatsText(j) {
+  function dfStatsText(j, k) {
     const total = document.getElementById('dfLsTotal');
     const consent = document.getElementById('dfLsConsent');
     const ai = document.getElementById('dfLsAi');
     const at = document.getElementById('dfLsAt');
     if (!total) return;
-    const ok = !!(j && j.ok !== false);
-    const c = (ok && j && j.db_counts) || {};
-    const ov = (ok && j && j.overture_source) || {};
-    const t = ok ? dfNum(j.total_directory_stores != null ? j.total_directory_stores : c.small_business_stores) : null;
-    total.textContent = t || '7,593,184';
+    const okPub = !!(j && j.ok !== false);
+    const ok = !!(k && k.ok !== false);
+    const uni = (okPub && j && j.unified) || {};
+    const ub = uni.breakdown || {};
+    const c = (ok && k && k.db_counts) || {};
+    const ov = (ok && k && k.overture_source) || (okPub && j && j.unified && j.unified.overture) || {};
     const setNum = function (id, v) { const el = document.getElementById(id); if (el) el.textContent = v == null ? '—' : dfNum(v); };
-    if (ok) {
+    if (okPub) {
+      setNum('dfLsUnified', j.unified_total != null ? j.unified_total : uni.total);
+      setNum('dfLsTotal', ub.stores != null ? ub.stores : c.small_business_stores);
+      setNum('dfLsLeads', ub.leads != null ? ub.leads : c.business_leads);
+      setNum('dfLsSme', ub.kr_companies != null ? ub.kr_companies : c.domestic_sme);
+      setNum('dfLsPublic', ub.public_institutions != null ? ub.public_institutions : c.public_institutions);
+      setNum('dfLsOverture', ub.overture_rows != null ? ub.overture_rows : ov.rows);
+    } else if (ok) {
+      setNum('dfLsTotal', k.total_directory_stores != null ? k.total_directory_stores : c.small_business_stores);
       setNum('dfLsLeads', c.business_leads);
       setNum('dfLsSme', c.domestic_sme);
       setNum('dfLsPublic', c.public_institutions);
       setNum('dfLsOverture', ov.rows);
+    }
+    if (ov && ov.release) {
       const ovAt = document.getElementById('dfLsOvertureAt');
       if (ovAt) {
-        ovAt.textContent = ov.release
-          ? L5(' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + '개 도시' : '') + ' · 실시간 직결',
-               ' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + ' cities' : '') + ' · live search',
-               ' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + ' thành phố' : '') + ' · trực tiếp',
-               ' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + '都市' : '') + ' · リアルタイム直結',
-               ' · ' + ov.release + (ov.cities ? ' · ' + dfNum(ov.cities) + ' 城市' : '') + ' · 即時直連')
-          : '';
+        const cities = ov.cities || ov.cities_loaded;
+        ovAt.textContent = ' · ' + ov.release + (cities ? ' · ' + dfNum(cities) + '개 도시' : '') + ' · 실시간 직결';
       }
     }
-    consent.textContent = (ok && dfNum(j.consented_stores) !== null) ? dfNum(j.consented_stores) : '—';
-    ai.textContent = (ok && dfNum(j.ai_responses_total) !== null) ? dfNum(j.ai_responses_total) : '—';
-    if (!ok) {
+    if (!okPub && !ok) {
+      consent.textContent = '—';
+      ai.textContent = '—';
       at.textContent = L5('실시간 지표를 읽지 못했습니다', 'live figures unavailable', 'không đọc được số liệu trực tiếp', 'リアルタイム指標を取得できません', '無法讀取即時指標');
       at.classList.add('is-err');
       return;
     }
+    consent.textContent = (ok && dfNum(k.consented_stores) !== null) ? dfNum(k.consented_stores) : '—';
+    ai.textContent = (ok && dfNum(k.ai_responses_total) !== null) ? dfNum(k.ai_responses_total) : '—';
     at.classList.remove('is-err');
     let hhmm = '';
     try {
-      const d = j.updated_at ? new Date(j.updated_at) : new Date();
-      hhmm = d.toLocaleTimeString(lang === 'ko' ? 'ko-KR' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
+      const d = (j && j.updated_at) || (k && k.updated_at) || new Date();
+      const dt = new Date(d);
+      hhmm = dt.toLocaleTimeString(lang === 'ko' ? 'ko-KR' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
     } catch (e) {}
     at.textContent = hhmm ? L5(hhmm + ' 기준', 'as of ' + hhmm, 'lúc ' + hhmm, hhmm + ' 時点', hhmm + ' 為止') : '';
   }
@@ -4932,10 +4943,10 @@
     const load = function () {
       if (!document.getElementById('dfLiveStats')) return;
       if (document.visibilityState === 'hidden') return;
-      fetch(DF_STATS_URL, { cache: 'no-store', mode: 'cors' })
-        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-        .then(function (j) { dfStatsText(j); })
-        .catch(function () { dfStatsText(null); });
+      const get = function (u) {
+        return fetch(u, { cache: 'no-store', mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).catch(function () { return null; });
+      };
+      Promise.all([get(DF_PUBLIC_STATS_URL), get(DF_STATS_URL)]).then(function (rs) { dfStatsText(rs[0], rs[1]); });
     };
     load();
     dfStatsTimer = setInterval(load, 60000);

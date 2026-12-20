@@ -132,18 +132,18 @@ dtH2: [
       '公開基本資訊整理成 AI 容易尋找的樣貌；菜單、預約與諮詢只對老闆登錄並同意的店家開放。'
     ],
 dtLead: [
-      'KAMF’s map carries the small businesses loaded in the AIDODO integrated DB as public basic info: 7,593,184 stores, plus 5,275,152+ business leads, 1,258,672 Korean SMEs and 180 public institutions. Separately, the full Overture Maps 2026-12-16.0 global source — 99,022,406 places (~100 million) — is connected live from S3, so cities not loaded yet can still be found. These figures are not owner-confirmed counts: they are public basics organised so AI can find them (unregistered). Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”, and from the stores the owner registered and consented to, AI answers with the menu, hours, bookings and enquiries.',
-      'Bản đồ KAMF có các quán đã nạp trong CSDL tích hợp AIDODO dưới dạng thông tin cơ bản công khai: 7.225.500+ hộ kinh doanh, cùng 5.275.152+ doanh nghiệp tiềm năng, 1.258.672 SME Hàn Quốc và 180 cơ quan công. Riêng nguồn toàn cầu Overture Maps 2026-12-16.0 — 99.022.406 địa điểm (~100 triệu) — được nối trực tiếp từ S3, nên thành phố chưa nạp vẫn tìm được ngay. Đây không phải số chủ quán đã xác nhận mà là thông tin cơ bản công khai được sắp xếp để AI tìm (chưa đăng ký). Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, và từ những quán chủ đã đăng ký, đồng ý, AI mới trả lời thực đơn, giờ mở cửa, đặt chỗ, tư vấn.',
-      'KAMFの地図には、AIDODO統合DBに適載済みの小規模事業者が公開基本情報として載っています。7,593,184店に加え、企業リード5,275,152+件・韓国中小企業1,258,672社・公共機関180機関です。別枠で、Overture Maps 2026-12-16.0の世界原典99,022,406行（約1億件）がS3からリアルタイム直結され、未適載の都市もすぐ探せます。この数はオーナー確認済みの数ではなく、AIが探せるように整理した公開基本情報（未登録）です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、オーナーが登録・同意した店舗からメニュー・営業時間・予約・問い合わせをAIが応対します。',
-      'KAMF 地圖以公開基本資訊形式載入 AIDODO 整合資料庫的小微商家：7,593,184 家，另加企業名單 5,275,152+ 筆、韓國中小企業 1,258,672 家、公共機構 180 家。另行，Overture Maps 2026-12-16.0 全球原始資料 99,022,406 筆（約 1 億筆）由 S3 即時直連，未載入的城市也能馬上查。這不是老闆已確認的數量，而是為了讓 AI 容易尋找所整理的公開基本資訊（未登錄）。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，老闆登錄並同意的店家才由 AI 應對菜單、營業時間、預約與諮詢。'
+      'KAMF’s map carries the small businesses loaded in the AIDODO integrated DB as public basic info: 7,922,548 stores, plus 5,275,245+ business leads, 3,822,435 Korean SMEs and 180 public institutions. Separately, the full Overture Maps 2026-12-16.0 global source — 99,022,406 places (~100 million) — is connected live from S3, so cities not loaded yet can still be found. These figures are not owner-confirmed counts: they are public basics organised so AI can find them (unregistered). Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”, and from the stores the owner registered and consented to, AI answers with the menu, hours, bookings and enquiries.',
+      'Bản đồ KAMF có các quán đã nạp trong CSDL tích hợp AIDODO dưới dạng thông tin cơ bản công khai: 7.225.500+ hộ kinh doanh, cùng 5.275.245+ doanh nghiệp tiềm năng, 3.822.435 SME Hàn Quốc và 180 cơ quan công. Riêng nguồn toàn cầu Overture Maps 2026-12-16.0 — 99.022.406 địa điểm (~100 triệu) — được nối trực tiếp từ S3, nên thành phố chưa nạp vẫn tìm được ngay. Đây không phải số chủ quán đã xác nhận mà là thông tin cơ bản công khai được sắp xếp để AI tìm (chưa đăng ký). Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, và từ những quán chủ đã đăng ký, đồng ý, AI mới trả lời thực đơn, giờ mở cửa, đặt chỗ, tư vấn.',
+      'KAMFの地図には、AIDODO統合DBに適載済みの小規模事業者が公開基本情報として載っています。7,922,548店に加え、企業リード5,275,245+件・韓国中小企業3,822,435社・公共機関180機関です。別枠で、Overture Maps 2026-12-16.0の世界原典99,022,406行（約1億件）がS3からリアルタイム直結され、未適載の都市もすぐ探せます。この数はオーナー確認済みの数ではなく、AIが探せるように整理した公開基本情報（未登録）です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、オーナーが登録・同意した店舗からメニュー・営業時間・予約・問い合わせをAIが応対します。',
+      'KAMF 地圖以公開基本資訊形式載入 AIDODO 整合資料庫的小微商家：7,922,548 家，另加企業名單 5,275,245+ 筆、韓國中小企業 3,822,435 家、公共機構 180 家。另行，Overture Maps 2026-12-16.0 全球原始資料 99,022,406 筆（約 1 億筆）由 S3 即時直連，未載入的城市也能馬上查。這不是老闆已確認的數量，而是為了讓 AI 容易尋找所整理的公開基本資訊（未登錄）。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，老闆登錄並同意的店家才由 AI 應對菜單、營業時間、預約與諮詢。'
     ],
-    dt1n: ['7,593,184 stores', '7.225.500+ quán', '小規模事業者7,593,184店', '小微商家 7,593,184 家'],
+    dt1n: ['7,922,548 stores', '7.225.500+ quán', '小規模事業者7,922,548店', '小微商家 7,922,548 家'],
     dt1t: ['Small-business loaded DB — AIDODO integrated DB base pool', 'CSDL hộ kinh doanh đã nạp — nền CSDL tích hợp AIDODO', '小規模事業者DB適載済み — AIDODO統合DBの基礎プール', '小微商家已載入資料庫 — AIDODO 整合資料庫基礎池'],
 dt1p: [
-      'Stores loaded from Overture Maps 2026-12-16.0 and public data (as of 2026-12-18; public basics · unregistered). Together with 5,275,152+ business leads, 1,258,672 Korean SMEs and 180 public institutions.',
-      'Quán được nạp từ Overture Maps 2026-12-16.0 và dữ liệu công (đến 2026-12-18; thông tin cơ bản công khai · chưa đăng ký). Cùng 5.275.152+ doanh nghiệp tiềm năng, 1.258.672 SME Hàn Quốc và 180 cơ quan công.',
-      'Overture Maps 2026-12-16.0と公共データから適載した店舗（2026-12-18時点・公開基本情報・未登録）。企業リード5,275,152+件・韓国中小企業1,258,672社・公共機関180機関と合わせて適載しています。',
-      '以 Overture Maps 2026-12-16.0 與公共資料載入的店家（2026-12-18 基準 · 公開基本資訊 · 未登錄）。並含企業名單 5,275,152+ 筆、韓國中小企業 1,258,672 家、公共機構 180 家。'
+      'Stores loaded from Overture Maps 2026-12-16.0 and public data (as of 2026-12-18; public basics · unregistered). Together with 5,275,245+ business leads, 3,822,435 Korean SMEs and 180 public institutions.',
+      'Quán được nạp từ Overture Maps 2026-12-16.0 và dữ liệu công (đến 2026-12-18; thông tin cơ bản công khai · chưa đăng ký). Cùng 5.275.245+ doanh nghiệp tiềm năng, 3.822.435 SME Hàn Quốc và 180 cơ quan công.',
+      'Overture Maps 2026-12-16.0と公共データから適載した店舗（2026-12-18時点・公開基本情報・未登録）。企業リード5,275,245+件・韓国中小企業3,822,435社・公共機関180機関と合わせて適載しています。',
+      '以 Overture Maps 2026-12-16.0 與公共資料載入的店家（2026-12-18 基準 · 公開基本資訊 · 未登錄）。並含企業名單 5,275,245+ 筆、韓國中小企業 3,822,435 家、公共機構 180 家。'
     ],
     dt2n: ['247 categories', '247 ngành', '247業種', '247個業別'],
     dt2t: ['Every category, not only food and retail', 'Mọi ngành, không chỉ ăn uống và bán lẻ', '飲食・小売だけでなく全業種', '不只餐飲與零售，而是全業別'],
@@ -169,7 +169,7 @@ dt1p: [
       '全国の百年店1,511件と百年小商工人1,007件は別の品質タグとして一緒に取り込みます。長く続く店の情報が先にAIに届きます。',
       '全國百年店家1,511家與百年小商工人1,007家以獨立品質標籤一併載入，讓長年經營的店更快被 AI 看見。'
     ],
-    dt5n: ['5,275,152+ leads', '5.275.152+ doanh nghiệp', '企業リード5,275,152+件', '企業名單 5,275,152+ 筆'],
+    dt5n: ['5,275,245+ leads', '5.275.245+ doanh nghiệp', '企業リード5,275,245+件', '企業名單 5,275,245+ 筆'],
     dt5t: ['Business leads — global and Korean B2B leads', 'Doanh nghiệp tiềm năng — toàn cầu và Hàn Quốc', '企業リード — グローバル・韓国B2B発掘リード', '企業名單 — 全球與韓國 B2B 開發名單'],
     dt5p: [
       'Business leads loaded in the mined_leads ledger (as of 2026-12-18). We also load whether an email, SNS or website exists, for company search and sales execution.',
@@ -177,19 +177,19 @@ dt1p: [
       'mined_leads 台帳に適載した企業リードです（2026-12-18時点）。メール・SNS・ウェブサイトの有無も一緒に適載し、企業検索と営業実行に使います。',
       '載入 mined_leads 名單的企業名單（2026-12-18 基準）。同時載入是否擁有電子郵件、SNS、網站，用於企業搜尋與銷售執行。'
     ],
-    dt6n: ['1,258,672 + 180', '1.258.672 + 180', '1,258,672社 + 180機関', '1,258,672 家 + 180 家'],
+    dt6n: ['3,822,435 + 180', '3.822.435 + 180', '3,822,435社 + 180機関', '3,822,435 家 + 180 家'],
     dt6t: ['Korean SMEs · public institutions', 'SME Hàn Quốc · cơ quan công', '韓国中小企業・公共機関', '韓國中小企業 · 公共機構'],
     dt6p: [
-      'Korean SMEs 1,258,672 and public institutions 180, loaded from public sources such as the National Pension Service, local licensing data and Overture KR.',
-      'SME Hàn Quốc 1.258.672 và cơ quan công 180, nạp từ các nguồn công như Quốc dân hưu trí (NPS), dữ liệu giấy phép địa phương và Overture KR.',
-      '国民年金・地方行政許可・Overture KR などの公開原典から適載した韓国中小企業1,258,672社と公共機関180機関です。',
-      '以國民年金、地方行政許可、Overture KR 等公開原始資料載入的韓國中小企業 1,258,672 家與公共機構 180 家。'
+      'Korean SMEs 3,822,435 and public institutions 180, loaded from public sources such as the National Pension Service, local licensing data and Overture KR.',
+      'SME Hàn Quốc 3.822.435 và cơ quan công 180, nạp từ các nguồn công như Quốc dân hưu trí (NPS), dữ liệu giấy phép địa phương và Overture KR.',
+      '国民年金・地方行政許可・Overture KR などの公開原典から適載した韓国中小企業3,822,435社と公共機関180機関です。',
+      '以國民年金、地方行政許可、Overture KR 等公開原始資料載入的韓國中小企業 3,822,435 家與公共機構 180 家。'
     ],
 dtNote: [
-      'Figures are measured loaded-DB counts and the Overture Maps 2026-12-16.0 source as of 2026-12-18. Separately from the loaded DB (7,593,184 small businesses, etc.), the 99,022,406-row Overture global source is queried live from S3. KAMF organises public basics so AI can find them, and only stores the owner has registered and consented to open features such as menu, bookings and enquiries. Items not consented are not answered by AI, and private personal data (such as personal contact numbers) is not published. Correction or deletion requests go to cs.aidodo.kr.',
+      'Figures are measured loaded-DB counts and the Overture Maps 2026-12-16.0 source as of 2026-12-18. Separately from the loaded DB (7,922,548 small businesses, etc.), the 99,022,406-row Overture global source is queried live from S3. KAMF organises public basics so AI can find them, and only stores the owner has registered and consented to open features such as menu, bookings and enquiries. Items not consented are not answered by AI, and private personal data (such as personal contact numbers) is not published. Correction or deletion requests go to cs.aidodo.kr.',
       'Số liệu là thực đo CSDL đã nạp và nguồn Overture Maps 2026-12-16.0 tính đến 2026-12-18. Riêng với CSDL đã nạp (7.225.500+ hộ kinh doanh...), nguồn toàn cầu Overture 99.022.406 dòng được truy vấn trực tiếp từ S3. KAMF sắp xếp thông tin cơ bản công khai để AI dễ tìm, và chỉ quán chủ đã đăng ký, đồng ý mới mở các tính năng như thực đơn, đặt chỗ, tư vấn. Mục chưa đồng ý thì AI không trả lời, thông tin cá nhân riêng tư (số liên hệ cá nhân...) không công bố. Yêu cầu chỉnh sửa hay xóa gửi về cs.aidodo.kr.',
-      '数値は2026-12-18時点の適載済みDB実測とOverture Maps 2026-12-16.0原典実測です。適載DB（小規模事業者7,593,184店など）とは別枠で、Overture世界原典99,022,406行はS3からリアルタイム照会します。KAMFは公開基本情報をAIが探しやすい形に整理し、オーナーが登録・同意した店舗だけがメニュー・予約・問い合わせなどの機能を開きます。同意していない項目はAIが答えず、非公開の個人情報（個人の連絡先など）は公開しません。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。',
-      '數值為 2026-12-18 基準的已載入資料庫實測與 Overture Maps 2026-12-16.0 原始資料實測。與已載入資料庫（小微商家 7,593,184 家等）分開，Overture 全球原始資料 99,022,406 筆由 S3 即時查詢。KAMF 把公開基本資訊整理成 AI 容易尋找的樣貌，只有老闆登錄並同意的店家才開放菜單、預約、諮詢等功能。未同意的項目 AI 不回答，不公開非公開的個人資料（個人聯絡方式等）。資訊更正、刪除的請求請洽 cs.aidodo.kr。'
+      '数値は2026-12-18時点の適載済みDB実測とOverture Maps 2026-12-16.0原典実測です。適載DB（小規模事業者7,922,548店など）とは別枠で、Overture世界原典99,022,406行はS3からリアルタイム照会します。KAMFは公開基本情報をAIが探しやすい形に整理し、オーナーが登録・同意した店舗だけがメニュー・予約・問い合わせなどの機能を開きます。同意していない項目はAIが答えず、非公開の個人情報（個人の連絡先など）は公開しません。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。',
+      '數值為 2026-12-18 基準的已載入資料庫實測與 Overture Maps 2026-12-16.0 原始資料實測。與已載入資料庫（小微商家 7,922,548 家等）分開，Overture 全球原始資料 99,022,406 筆由 S3 即時查詢。KAMF 把公開基本資訊整理成 AI 容易尋找的樣貌，只有老闆登錄並同意的店家才開放菜單、預約、諮詢等功能。未同意的項目 AI 不回答，不公開非公開的個人資料（個人聯絡方式等）。資訊更正、刪除的請求請洽 cs.aidodo.kr。'
     ],
 
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],

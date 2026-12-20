@@ -1,0 +1,830 @@
+{
+  "base": "http://127.0.0.1:8901",
+  "label": "local",
+  "cases": 16,
+  "source_label_hits": [
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "modal",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "modal",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    }
+  ],
+  "overflow": [],
+  "errors": [
+    {
+      "label": "local",
+      "lang": "ko",
+      "viewport": "1440x900",
+      "console_errors": [
+        "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page_errors": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "viewport": "1440x900",
+      "console_errors": [
+        "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page_errors": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "viewport": "390x844",
+      "console_errors": [
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page_errors": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "viewport": "390x844",
+      "console_errors": [
+        "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page_errors": []
+    }
+  ],
+  "all": [
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "modal",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "viewport": "1440x900",
+      "console_errors": [
+        "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page_errors": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "modal",
+      "error": "no card"
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "viewport": "1440x900",
+      "console_errors": [
+        "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page_errors": []
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "state": "modal",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "ko",
+      "viewport": "390x844",
+      "console_errors": [
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/places-batch-score' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page_errors": []
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "state": "modal",
+      "error": "no card"
+    },
+    {
+      "label": "local",
+      "lang": "en",
+      "viewport": "390x844",
+      "console_errors": [
+        "Access to fetch at 'https://api.aidodo.kr/v1/account/session?probe=1' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED",
+        "Access to fetch at 'https://api.aidodo.kr/v1/kamf/stats' from origin 'http://127.0.0.1:8901' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.",
+        "Failed to load resource: net::ERR_FAILED"
+      ],
+      "page_errors": []
+    }
+  ]
+}

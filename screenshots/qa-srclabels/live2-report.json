@@ -1,0 +1,737 @@
+{
+  "base": "https://kamf.aidodo.kr",
+  "label": "live2",
+  "cases": 16,
+  "source_label_hits": [
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "modal",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "modal",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    }
+  ],
+  "overflow": [],
+  "errors": [],
+  "all": [
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "modal",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "viewport": "1440x900",
+      "console_errors": [],
+      "page_errors": []
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "horizontal_overflow": false,
+      "wide_elements": []
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "modal",
+      "error": "no card"
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "viewport": "1440x900",
+      "console_errors": [],
+      "page_errors": []
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "state": "modal",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip df-chip-sit:415",
+        "df-chip df-chip-sit:483",
+        "df-chip df-chip-sit:563",
+        "df-chip df-chip-sit df-chip-own:662",
+        "ik-nation:505",
+        "#ikNationFind:505",
+        "ik-filters:861",
+        "ik-sel:684"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "ko",
+      "viewport": "390x844",
+      "console_errors": [],
+      "page_errors": []
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "first",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "db-status",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "search",
+      "text_hits": [
+        "OpenStreetMap"
+      ],
+      "text_hit_contexts": [
+        {
+          "text": "OpenStreetMap",
+          "tag": "A",
+          "cls": "",
+          "id": ""
+        }
+      ],
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "horizontal_overflow": false,
+      "wide_elements": [
+        "df-chip:452",
+        "df-chip df-chip-sit:490",
+        "df-chip df-chip-sit:624",
+        "df-chip df-chip-sit:719",
+        "df-chip df-chip-sit df-chip-own:865",
+        "ik-nation:549",
+        "ik-sel:434",
+        "#ikSigungu:425"
+      ]
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "state": "modal",
+      "error": "no card"
+    },
+    {
+      "label": "live2",
+      "lang": "en",
+      "viewport": "390x844",
+      "console_errors": [],
+      "page_errors": []
+    }
+  ]
+}
