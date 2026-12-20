@@ -1607,7 +1607,7 @@
   }
 
   /* ---------------- consent modal ----------------
-     2026-12-19 — 사전 체크 제거(직접 확인) · 요금 표시(첫 3개월 무료 · 이후 월 29,000원부터) ·
+     2026-12-19 — 사전 체크 제거(직접 확인) · 무료 시작 안내(결제·카드 등록 없음 · 무료 기간 종료 전 별도 안내) ·
      약관 동의 · 비로그인 차단(로그인 후 이어서 동의) · 실제 접수(POST /v1/kamf/consents) ·
      접수 완료 뒤 다음 단계 + 사장님 관리 콘솔(/kamf-owner/) / KAMF MY 바로 가기. */
   let modalStore = null;
@@ -1656,7 +1656,7 @@
     return '<h4>' + L5('동의하려면 먼저 로그인해 주세요', 'Sign in first to consent', 'Hãy đăng nhập trước khi đồng ý', '同意の前にログインしてください', '請先登入再同意') + '</h4>' +
       '<p>' + L5('동의는 사장님으로 로그인한 뒤에만 접수됩니다. 로그인하면 이 매장의 동의 화면으로 바로 돌아옵니다.', 'Consent is received only after you sign in as the owner. After signing in you come straight back to this store’s consent screen.', 'Đồng ý chỉ được tiếp nhận sau khi bạn đăng nhập chủ quán. Đăng nhập xong sẽ quay lại ngay màn hình đồng ý của quán này.', '同意はオーナーでログインした後にのみ受け付けます。ログインするとこの店舗の同意画面にすぐ戻ります。', '同意只會在老闆登入後受理。登入後會立即回到這家店的同意畫面。') + '</p>' +
       '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '" data-consent-login>' + L5('통합 로그인하고 계속하기', 'Sign in and continue', 'Đăng nhập và tiếp tục', '統合ログインして続ける', '整合登入並繼續') + ' ↗</a>' +
-      '<p class="modal-note" style="margin:0">' + L5('아직 계정이 없으면 로그인 화면에서 이메일·비밀번호로 가입하면 됩니다. 첫 3개월 무료 · 이후 월 29,000원부터 (매장 1곳 · VAT 별도).', 'No account yet? Create one with your email and password on the sign-in screen. First 3 months free, then from KRW 29,000/month (one store, VAT excluded).', 'Chưa có tài khoản? Hãy tạo bằng email và mật khẩu ở màn hình đăng nhập. 3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng (1 quán, chưa VAT).', 'アカウントがない場合はログイン画面でメール・パスワードで登録できます。最初の3か月無料・以降月29,000ウォンから（1店舗・VAT別）。', '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。前 3 個月免費 · 之後月 29,000 韓元起（1 家店 · VAT 另計）。') + '</p>';
+      '<p class="modal-note" style="margin:0">' + L5('아직 계정이 없으면 로그인 화면에서 이메일·비밀번호로 가입하면 됩니다. 지금은 무료로 시작하며 결제·카드 등록은 없습니다. 무료 기간 종료 전에 별도로 안내해 드립니다.', 'No account yet? Create one with your email and password on the sign-in screen. You start free now — no payment or card. We\'ll let you know before the free period ends.', 'Chưa có tài khoản? Hãy tạo bằng email và mật khẩu ở màn hình đăng nhập. Bạn bắt đầu miễn phí ngay — không cần thanh toán hay thẻ. Chúng tôi sẽ báo trước khi hết hạn miễn phí.', 'アカウントがない場合はログイン画面でメール・パスワードで登録できます。今すぐ無料で始められ、決済・カード登録はありません。無料期間の終了前に別途ご案内します。', '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。立即免費開始，不需付款或綁卡。免費期間結束前會另行通知。') + '</p>';
   }
   function consentApplySession() {
     const gate = $('#consentGate'), form = $('#consentForm');
@@ -1736,7 +1736,7 @@
         (body.duplicate ? '<p class="cd-note">' + L5('24시간 안에 같은 매장에서 접수된 동의가 있어 같은 접수번호를 보여드립니다.', 'A consent for this store was received within 24 hours, so the same reference is shown.', 'Trong 24 giờ đã có đồng ý từ cùng quán nên hiển thị cùng mã tiếp nhận.', '24時間以内に同じ店舗で同意を受け付けているため、同じ受付番号を表示しています。', '這家店 24 小時內已有受理的同意，因此顯示相同受理編號。') + '</p>' : '') +
         '<ol>' +
           '<li>' + L5('담당자가 매장 정보(상호·주소·영업시간)를 확인합니다.', 'Our staff check the store details (name, address, opening hours).', 'Nhân viên kiểm tra thông tin quán (tên, địa chỉ, giờ mở cửa).', '担当が店舗情報（店名・住所・営業時間）を確認します。', '同仁會確認店家資訊（店名、地址、營業時間）。') + '</li>' +
-          '<li>' + L5('확인 뒤 예약·사전 문진·AI 응대가 열립니다. 첫 3개월은 무료, 이후 월 29,000원부터입니다 (매장 1곳 · VAT 별도).', 'Once confirmed, booking, pre-visit intake and AI replies open. First 3 months free, then from KRW 29,000/month (one store, VAT excluded).', 'Sau khi xác nhận, đặt chỗ · phiếu trước khi đến · AI trả lời sẽ mở. 3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng (1 quán, chưa VAT).', '確認後に予約・事前問診・AI応答が開きます。最初の3か月は無料、以降は月29,000ウォンから（1店舗・VAT別）。', '確認後會開放預約、事先問卷與 AI 應對。前 3 個月免費，之後月 29,000 韓元起（1 家店 · VAT 另計）。') + '</li>' +
+          '<li>' + L5('확인 뒤 예약·사전 문진·AI 응대가 열립니다. 지금은 무료로 시작하며(기본 3개월 · 단골 QR 모집 시 최대 12개월), 무료 기간 종료 전에 별도로 안내해 드립니다(자동결제 없음).', 'Once confirmed, booking, pre-visit intake and AI replies open. You start free now (base 3 months · up to 12 months with regulars QR), and we\'ll let you know separately before the free period ends (no automatic billing).', 'Sau khi xác nhận, đặt chỗ · phiếu trước khi đến · AI trả lời sẽ mở. Bạn bắt đầu miễn phí ngay (cơ bản 3 tháng · tối đa 12 tháng khi mời khách quen bằng QR), và chúng tôi sẽ báo riêng trước khi hết hạn (không tự động trừ tiền).', '確認後に予約・事前問診・AI応答が開きます。今すぐ無料で始められ（基本3か月・常連QR募集で最大12か月）、無料期間の終了前に別途ご案内します（自動請求なし）。', '確認後會開放預約、事先問卷與 AI 應對。立即免費開始（基本 3 個月 · 常客 QR 招募最多 12 個月），免費期間結束前會另行通知（不會自動扣款）。') + '</li>' +
           '<li>' + L5('메뉴·가격·예약 규칙은 고르신 항목만 공개합니다. 동의 항목은 언제든 켜고 끄거나 철회할 수 있습니다.', 'Only the items you chose are made public. You can turn consent items on or off or withdraw at any time.', 'Chỉ những mục bạn chọn mới được công khai. Bạn có thể bật/tắt hoặc rút lại bất cứ lúc nào.', 'メニュー・価格・予約ルールは選んだ項目のみ公開します。同意項目はいつでもオン・オフ・撤回できます。', '菜單、價格、預約規則只公開您勾選的項目。同意項目可隨時開關或撤回。') + '</li>' +
         '</ol>' +
         '<div class="cd-acts">' +
