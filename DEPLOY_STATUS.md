@@ -10,7 +10,7 @@
 - **무료 연장 · CRM ON/OFF · 쿠폰 지갑 · 가족 초대 동선** — `/?mode=owner` 홈과 `/my/` 사장님 뷰 상단에 ①계산대 QR ②무료 연장 현황(기본 3개월+보상 최대 9개월=총 12개월 상한 · 50명 +1개월 · 100명 +3개월 · 200명 +6개월 · 300·500명은 상한 내 제안 기준, 검증 단골 수·무료 만료일·다음 목표 진행바) ③자동 CRM ON/OFF 실토글(PUT `/console/flywheel/automation`). `/?qr=` 랜딩·가입 완료 화면에 「내 쿠폰 지갑」·「본국 가족 캄프 초대 링크 복사」 추가.
 - **로그인 이메일 중복 입력** — `account/index.html`에 `normalizeEmailInput` 추가(자동완성·재입력으로 같은 주소가 두 번 붙은 경우•공백·ZWSP 제거 후 한 주소로 복원), 로그인·가입·재설정 제출 및 change에서 적용.
 - **검증(라이브·Playwright)** — owner/worker 두 계정 모두 새 컨텍스트(로컬스토리지 없음)에서 실제 로그인 → `/?mode=owner`·`/my/`·`#crm`·`/?qr=`·`/crm/?store=qa-kamf-1220`·계정 페이지 1440/390. owner 계산대 QR SVG 렌더·전체화면 오버레이·CRM 토글 OFF→ON 반영, worker 화면 사장님 메뉴 단어 0건·오류 0. QA 매장 `qa-kamf-1220` 등록 + 첫 단골 가입(WELC 쿠폰 발급) 확인. 스크린샷 `downloads/kamf-p0-*.png`. 도도 광장 `TRACE-423`.
-- **캐시** — `sw.js` `kamf-v148-20261220login3` · `app.js`·`owner-crm.js`·`flywheel.js`·`flywheel.css` `?v=20261220login1` · `/my/` 자산 `?v=20261220qr1` · account-widget 변경 없음.
+- **캐시** — `sw.js` `kamf-v149-20261220login4` · `app.js`·`owner-crm.js`·`flywheel.js`·`flywheel.css` `?v=20261220login1` · `/my/` 자산 `?v=20261220qr1` · account-widget 변경 없음.
 
 ## 2026-12-19 (51차) — 🦶 공용 푸터 정리(운영 법인 + KAMF 한 줄 · 5개국어) · 나트랑 매장 수 캐시 고정 해소
 
