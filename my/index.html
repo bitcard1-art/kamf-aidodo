@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAMF MY — 캄프 사장님·근로자 MY · kamf.aidodo.kr</title>
+<meta name="description" content="KAMF MY — 캄프 사장님(기업·매장 관리자)과 직원·근로자가 함께 보는 MY. 내 매장 관리, AIDODO Pay 송수신 요약(수금 금고·지출 버킷·한도·긴급정지), 외국인 근로자 급여·본국 송금 복지 안내를 한 곳에서 확인합니다.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#0E5B52">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5B52'/%3E%3Cpath d='M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/pay-welfare.css?v=20261220pay1">
+<style>
+  :root{--teal:#0E5B52;--teal-2:#0A473F;--teal-ink:#123D36;--ink:#16241F;--muted:#5B6B66;--muted-2:#7E8C87;--line:#DDE6E2;--line-2:#EEF3F1;--mint:#EFF7F3;--mint-2:#BFE0D2;}
+  *{box-sizing:border-box}
+  html,body{max-width:100%;overflow-x:clip}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#F7FBF9,#FFFFFF 38%);font-family:Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.55}
+  .hdr{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--line);background:rgba(255,255,255,.95);backdrop-filter:blur(6px)}
+  .hdr-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
+  .logo{width:32px;height:32px;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;flex:none}
+  .brand b{font-size:15px;letter-spacing:-.01em}
+  .brand em{font-style:normal;font-size:11px;color:var(--muted-2);font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hdr-right{display:flex;align-items:center;gap:7px;flex:none}
+  .langsel{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:0 6px;height:36px;background:#fff;font-size:12px;font-weight:760;color:var(--teal-ink)}
+  .langsel select{border:0;background:transparent;font:inherit;color:inherit;padding:0 2px;height:34px;cursor:pointer}
+  .menu-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:inherit;font-size:12.5px;font-weight:780;color:var(--teal-ink);cursor:pointer}
+  main{flex:1;max-width:960px;width:100%;margin:0 auto;padding:26px 16px 52px;min-width:0}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:820;letter-spacing:.06em;color:var(--teal);background:var(--mint);border:1px solid var(--mint-2);border-radius:999px;padding:5px 11px;max-width:100%}
+  h1{margin:12px 0 0;font-size:clamp(22px,4vw,30px);line-height:1.25;letter-spacing:-.025em;word-break:keep-all}
+  .lead{margin:9px 0 0;font-size:13.8px;line-height:1.72;color:var(--muted);max-width:760px;word-break:keep-all;overflow-wrap:anywhere}
+  .card{margin:16px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px;box-shadow:0 1px 2px rgba(16,30,56,.04);min-width:0}
+  .card h2{margin:0 0 8px;font-size:15.5px;letter-spacing:-.01em;word-break:keep-all}
+  .card p{margin:0;font-size:13px;line-height:1.66;color:#33443F;word-break:keep-all;overflow-wrap:anywhere}
+  .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:11px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:13.4px;font-weight:780;color:var(--ink);text-decoration:none;cursor:pointer;text-align:center;line-height:1.3}
+  .btn:hover{border-color:var(--mint-2);background:var(--mint)}
+  .btn.p{background:var(--teal);border-color:var(--teal);color:#fff}
+  .btn.p:hover{background:var(--teal-2);border-color:var(--teal-2)}
+  .spin{width:20px;height:20px;border:3px solid var(--mint);border-top-color:var(--teal);border-radius:50%;animation:sp .9s linear infinite;display:inline-block;vertical-align:middle;margin-right:8px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 9px;border:1px solid var(--mint-2);background:var(--mint);color:var(--teal-ink);white-space:nowrap}
+  .pill.guest{background:#F4F5F6;border-color:#E2E6E8;color:#55635E}
+  .st-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .st-head h2{margin:0}
+  .st-mail{font-size:12px;color:var(--muted);font-weight:650;overflow-wrap:anywhere}
+  .quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+  .quick a,.quick button{display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none;font-family:inherit;font-size:12.5px;font-weight:760;text-align:left;cursor:pointer;min-width:0;line-height:1.35;word-break:keep-all}
+  .quick a:hover,.quick button:hover{border-color:var(--mint-2);background:var(--mint)}
+  .quick .ic{width:28px;height:28px;border-radius:8px;background:var(--mint);color:var(--teal);display:grid;place-items:center;font-size:14px;flex:none}
+  .dw-veil{position:fixed;inset:0;z-index:50;background:rgba(12,25,22,.42)}
+  .site-drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(320px,88vw);background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(12,25,22,.14);display:flex;flex-direction:column;overflow-y:auto}
+  .site-drawer[hidden],.dw-veil[hidden]{display:none!important}
+  .dw-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line-2)}
+  .dw-title{margin:0;font-size:14.5px;font-weight:820}
+  .dw-x{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px;cursor:pointer}
+  .dw-nav{display:flex;flex-direction:column;gap:2px;padding:10px 10px 16px}
+  .dw-item{display:flex;align-items:center;gap:9px;padding:11px 10px;border:0;border-radius:10px;background:transparent;font-family:inherit;font-size:13.2px;font-weight:750;color:var(--ink);text-decoration:none;text-align:left;cursor:pointer;word-break:keep-all}
+  .dw-item:hover{background:var(--mint)}
+  .dw-item .dw-emo{flex:none;font-size:15px;width:22px;text-align:center}
+  footer{border-top:1px solid var(--line);background:#fff}
+  .foot{max-width:1120px;margin:0 auto;padding:16px 16px 22px;font-size:11.6px;line-height:1.75;color:var(--muted-2)}
+  .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media (max-width:760px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:520px){.brand em{display:none}main{padding:20px 14px 44px}.btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/" aria-label="KAMF 홈">
+      <span class="logo" aria-hidden="true">K</span>
+      <span><b>KAMF MY</b> <em id="myBrandSub">캄프 사장님·기업 관리자 · 직원·근로자</em></span>
+    </a>
+    <div class="hdr-right">
+      <label class="langsel" title="Language / 언어">
+        <span aria-hidden="true">🌐</span>
+        <select id="myLangSel" aria-label="Language">
+          <option value="ko">KO</option>
+          <option value="en">EN</option>
+          <option value="vi">VI</option>
+          <option value="ja">JA</option>
+          <option value="zh">ZH</option>
+        </select>
+      </label>
+      <button type="button" class="menu-btn" id="myMenuBtn" aria-controls="myDrawer" aria-expanded="false" aria-haspopup="dialog"><span aria-hidden="true">☰</span><span id="myMenuLbl">메뉴</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="dw-veil" id="myVeil" hidden></div>
+<aside class="site-drawer" id="myDrawer" role="dialog" aria-modal="true" aria-labelledby="myDrawerTitle" hidden>
+  <div class="dw-head">
+    <p class="dw-title" id="myDrawerTitle">메뉴</p>
+    <button type="button" class="dw-x" id="myDrawerClose" aria-label="닫기">✕</button>
+  </div>
+  <nav class="dw-nav" id="myDrawerNav" aria-label="KAMF MY 메뉴"></nav>
+</aside>
+
+<main>
+  <span class="badge" id="myKicker">KAMF MY · 캄프 사장님·기업 관리자 · 직원·근로자</span>
+  <h1 id="myH1">KAMF MY — 내 매장 · Pay 송수신 · 외국인 직원 복지</h1>
+  <p class="lead" id="myLead">캄프 사장님(기업·매장 관리자)과 직원·근로자가 함께 보는 MY입니다. 내 매장 관리, AIDODO Pay 송수신 요약, 외국인 근로자 급여·본국 송금 복지 안내를 한 곳에서 확인합니다.</p>
+
+  <section class="card" id="myStatusCard" aria-live="polite">
+    <div id="myStatus"><span class="spin" aria-hidden="true"></span><span id="myStatusText">로그인 상태를 확인하고 있습니다…</span></div>
+  </section>
+
+  <nav class="quick" id="myQuick" aria-label="바로가기"></nav>
+
+  <div id="payWelfareHost"></div>
+
+  <section class="card" id="myAccountCard">
+    <h2 id="myAcctH">통합 계정 · KAMF MY</h2>
+    <p id="myAcctP">역할·요금제·동의 관리는 통합 계정(KAMF MY)에서, 매장 운영은 사장님 관리 콘솔에서 이어집니다.</p>
+    <div class="acts">
+      <a class="btn p" id="myAcctBtn" href="https://cloud.aidodo.kr/account/?site=kamf&stay=1" target="_blank" rel="noopener">통합 계정 열기 ↗</a>
+      <a class="btn" id="myOwnerBtn" href="/kamf-owner/">사장님 관리 콘솔(/kamf-owner/) ↗</a>
+      <a class="btn" id="myWorkspaceBtn" href="/?mode=owner">사장님 워크스페이스(/?mode=owner) ↗</a>
+      <a class="btn" id="myPayBtn" href="https://pay.aidodo.kr/#guardrails" target="_blank" rel="noopener">pay.aidodo.kr 가드레일 ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>KAMF · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · 사업자등록번호 214-87-82859</p>
+    <p><a href="/">kamf.aidodo.kr</a> · <a href="/kamf-owner/">사장님 관리 콘솔</a> · <a href="https://pay.aidodo.kr/#remittance">pay.aidodo.kr 송금 파트너</a> · godori@aidodo.kr · 02-1544-7668</p>
+  </div>
+</footer>
+
+<!-- AIDODO 통합 계정 위젯 (상태 확인용, 화면에는 숨김) -->
+<div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light" style="display:none" aria-hidden="true"></div>
+<script src="/assets/pay-welfare.js?v=20261220pay1"></script>
+<script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
+<script>
+(function () {
+  'use strict';
+  var ORDER = ['ko', 'en', 'vi', 'ja', 'zh'];
+  var state = { lang: 'ko', role: 'guest', email: '', name: '', checked: false };
+
+  var S = {
+    kicker: ['KAMF MY · 캄프 사장님·기업 관리자 · 직원·근로자', 'KAMF MY · owners & managers · employees & workers', 'KAMF MY · chủ quán & quản lý · nhân viên & lao động', 'KAMF MY・オーナー・企業管理者・従業員・労働者', 'KAMF MY · 老闆與企業管理者 · 員工與勞工'],
+    brandSub: ['캄프 사장님·기업 관리자 · 직원·근로자', 'Owners & managers · employees & workers', 'Chủ quán & quản lý · nhân viên & lao động', 'オーナー・管理者・従業員・労働者', '老闆與管理者 · 員工與勞工'],
+    h1: ['KAMF MY — 내 매장 · Pay 송수신 · 외국인 직원 복지', 'KAMF MY — my store · Pay in & out · foreign-worker welfare', 'KAMF MY — quán của tôi · Pay thu chi · phúc lợi lao động nước ngoài', 'KAMF MY — 自店・Pay 送受信・外国人従業員の福利', 'KAMF MY — 我的店家 · Pay 收付 · 外籍員工福利'],
+    lead: ['캄프 사장님(기업·매장 관리자)과 직원·근로자가 함께 보는 MY입니다. 내 매장 관리, AIDODO Pay 송수신 요약, 외국인 근로자 급여·본국 송금 복지 안내를 한 곳에서 확인합니다.', 'KAMF MY for store owners (company/store managers) and employees/workers together. Manage your store, check the AIDODO Pay in & out summary, and see the foreign-worker payroll & home-country remittance welfare guide in one place.', 'KAMF MY dành cho chủ quán (quản lý doanh nghiệp/cửa hàng) và nhân viên, lao động. Quản lý quán, xem tóm tắt Pay thu chi và hướng dẫn phúc lợi lương, chuyển tiền về quê cho lao động nước ngoài.', 'オーナー（企業・店舗管理者）と従業員・労働者が一緒に見る MY です。自店管理、AIDODO Pay 送受信の概要、外国人労働者の給与・本国送金の福利案内を一か所で確認できます。', '老闆（企業・店鋪管理者）與員工、勞工一起使用的 MY。在同一處查看店家管理、AIDODO Pay 收付摘要與外籍勞工薪資、本國匯款福利指引。'],
+    checking: ['로그인 상태를 확인하고 있습니다…', 'Checking your sign-in status…', 'Đang kiểm tra trạng thái đăng nhập…', 'ログイン状態を確認しています…', '正在確認登入狀態…'],
+    guestPill: ['손님 · 로그인 전', 'Guest · signed out', 'Khách · chưa đăng nhập', 'ゲスト・ログイン前', '訪客 · 未登入'],
+    ownerPill: ['사장님 · 기업·매장 관리자', 'Owner · company/store manager', 'Chủ quán · quản lý doanh nghiệp/cửa hàng', 'オーナー・企業・店舗管理者', '老闆 · 企業／店鋪管理者'],
+    workerPill: ['직원 · 근로자', 'Employee · worker', 'Nhân viên · lao động', '従業員・労働者', '員工 · 勞工'],
+    guestH: ['로그인하면 권한에 맞춰 열립니다', 'Sign in — it opens for your role', 'Đăng nhập để mở theo vai trò', 'ログインすると権限に合わせて開きます', '登入後會依角色開啟'],
+    guestP: ['사장님(기업·매장 관리자)은 Pay 설정 확인과 외국인 직원 복지 사전 신청, 직원·근로자는 복지 안내·관심 표시·가족 초대 링크를 쓸 수 있습니다.', 'Owners (company/store managers) can check Pay settings and pre-apply for foreign-worker welfare; employees and workers can see the welfare guide, mark interest and copy the family invite link.', 'Chủ quán (quản lý) xem cài đặt Pay và đăng ký trước phúc lợi lao động nước ngoài; nhân viên xem hướng dẫn phúc lợi, bày tỏ quan tâm và sao chép liên kết mời gia đình.', 'オーナー（企業・店舗管理者）は Pay 設定の確認と外国人従業員の福利事前申請、従業員・労働者は福利案内・関心表示・家族招待リンクを使えます。', '老闆（企業・店鋪管理者）可查看 Pay 設定並事前申請外籍員工福利；員工與勞工可查看福利指引、表達興趣並複製家人邀請連結。'],
+    loginBtn: ['사장님·회원 로그인 →', 'Sign in →', 'Đăng nhập →', 'ログイン →', '登入 →'],
+    homeBtn: ['캄프 홈으로', 'KAMF home', 'Trang chủ KAMF', 'KAMF ホームへ', '回到 KAMF 首頁'],
+    ownerH: ['사장님(기업·매장 관리자)으로 로그인되었습니다', 'Signed in as an owner (company/store manager)', 'Đã đăng nhập với vai trò chủ quán (quản lý)', 'オーナー（企業・店舗管理者）でログイン中です', '已以老闆（企業／店鋪管理者）身分登入'],
+    workerH: ['직원·근로자(일반 회원)로 로그인되었습니다', 'Signed in as an employee/worker (member)', 'Đã đăng nhập với vai trò nhân viên/lao động (thành viên)', '従業員・労働者（一般会員）でログイン中です', '已以員工／勞工（一般會員）身分登入'],
+    ownerP: ['내 매장 관리와 Pay 송수신 요약을 보고, 외국인 근로자 복지 · 급여·본국 송금 안내 사전 신청을 남길 수 있습니다.', 'Manage your store, check the Pay in & out summary and submit the foreign-worker welfare & remittance pre-application.', 'Quản lý quán, xem tóm tắt Pay thu chi và gửi đăng ký trước phúc lợi lao động nước ngoài.', '自店管理と Pay 送受信の概要を見て、外国人労働者の福利・給与・本国送金案内を事前申請できます。', '可管理店家、查看 Pay 收付摘要並送出外籍勞工福利與本國匯款指引事前申請。'],
+    workerP: ['회사·매장의 Pay 한도와 긴급정지를 확인하고, 외국인 근로자 급여·본국 송금 복지 안내에 관심을 남기거나 본국 가족 초대 링크를 복사할 수 있습니다.', 'Check the company/store’s Pay limits and emergency freeze, mark interest in the foreign-worker payroll & remittance welfare guide, and copy the family invite link for home.', 'Xem hạn mức Pay và dừng khẩn cấp của công ty/cửa hàng, bày tỏ quan tâm đến hướng dẫn lương & chuyển tiền về quê và sao chép liên kết mời gia đình.', '会社・店舗の Pay 上限と緊急停止を確認し、外国人労働者の給与・本国送金の福利案内に関心を残したり、母国家族の招待リンクをコピーできます。', '可查看公司／店家的 Pay 上限與緊急凍結、表達對外籍勞工薪資與本國匯款福利指引的興趣，並複製本國家人邀請連結。'],
+    qWelfare: ['복지 송금 안내', 'Welfare guide', 'Hướng dẫn phúc lợi', '福利送金案内', '福利匯款指引'],
+    qStore: ['내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊'],
+    qReserve: ['예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問'],
+    qCrm: ['자동 CRM', 'Automatic CRM', 'CRM tự động', '自動CRM', '自動 CRM'],
+    qOwner: ['사장님 관리 콘솔', 'Owner console', 'Bảng chủ quán', 'オーナー管理コンソール', '老闆管理主控台'],
+    qPay: ['Pay 가드레일', 'Pay guardrails', 'Hàng rào Pay', 'Pay ガードレール', 'Pay 防護機制'],
+    qRemit: ['송금 파트너 레일', 'Remittance rails', 'Kênh chuyển tiền', '送金パートナーレール', '匯款夥伴通道'],
+    qHome: ['캄프 홈', 'KAMF home', 'Trang chủ KAMF', 'KAMF ホーム', 'KAMF 首頁'],
+    qAccount: ['통합 계정', 'AIDODO account', 'Tài khoản hợp nhất', '統合アカウント', '整合帳號'],
+    acctH: ['통합 계정 · KAMF MY', 'AIDODO account · KAMF MY', 'Tài khoản hợp nhất · KAMF MY', '統合アカウント・KAMF MY', '整合帳號 · KAMF MY'],
+    acctP: ['역할·요금제·동의 관리는 통합 계정(KAMF MY)에서, 매장 운영은 사장님 관리 콘솔에서 이어집니다.', 'Roles, plans and consent are managed in the AIDODO account (KAMF MY); store operations continue in the owner console.', 'Vai trò, gói và đồng ý được quản lý trong tài khoản hợp nhất (KAMF MY); vận hành quán tiếp tục tại bảng chủ quán.', '権限・料金プラン・同意の管理は統合アカウント（KAMF MY）、店舗運営はオーナー管理コンソールで続きます。', '角色、方案與同意在整合帳號（KAMF MY）管理，店家營運在老闆管理主控台繼續。'],
+    acctBtn: ['통합 계정 열기 ↗', 'Open AIDODO account ↗', 'Mở tài khoản hợp nhất ↗', '統合アカウントを開く ↗', '開啟整合帳號 ↗'],
+    ownerBtn: ['사장님 관리 콘솔(/kamf-owner/) ↗', 'Owner console (/kamf-owner/) ↗', 'Bảng chủ quán (/kamf-owner/) ↗', 'オーナー管理コンソール(/kamf-owner/) ↗', '老闆管理主控台(/kamf-owner/) ↗'],
+    workspaceBtn: ['사장님 워크스페이스(/?mode=owner) ↗', 'Owner workspace (/?mode=owner) ↗', 'Không gian chủ quán (/?mode=owner) ↗', 'オーナーワークスペース(/?mode=owner) ↗', '老闆工作區(/?mode=owner) ↗'],
+    payBtn: ['pay.aidodo.kr 가드레일 ↗', 'pay.aidodo.kr guardrails ↗', 'Hàng rào pay.aidodo.kr ↗', 'pay.aidodo.kr ガードレール ↗', 'pay.aidodo.kr 防護機制 ↗'],
+    menu: ['메뉴', 'Menu', 'Menu', 'メニュー', '選單'],
+    drawerTitle: ['메뉴', 'Menu', 'Menu', 'メニュー', '選單'],
+    dHome: ['캄프 홈', 'KAMF home', 'Trang chủ KAMF', 'KAMF ホーム', 'KAMF 首頁'],
+    dMy: ['KAMF MY (현재)', 'KAMF MY (current)', 'KAMF MY (hiện tại)', 'KAMF MY（現在）', 'KAMF MY（目前）'],
+    dOwner: ['사장님 관리 콘솔 (/kamf-owner/)', 'Owner console (/kamf-owner/)', 'Bảng chủ quán (/kamf-owner/)', 'オーナー管理コンソール (/kamf-owner/)', '老闆管理主控台 (/kamf-owner/)'],
+    dWorkspace: ['사장님 워크스페이스 (/?mode=owner)', 'Owner workspace (/?mode=owner)', 'Không gian chủ quán (/?mode=owner)', 'オーナーワークスペース (/?mode=owner)', '老闆工作區 (/?mode=owner)'],
+    dPay: ['Pay 송수신 가드레일 · 한도', 'Pay guardrails & limits', 'Hàng rào & hạn mức Pay', 'Pay 送受信ガードレール・上限', 'Pay 收付防護機制與上限'],
+    dRemit: ['급여 · 본국 송금 파트너 레일', 'Payroll & remittance partner rails', 'Kênh đối tác lương · chuyển tiền', '給与・本国送金パートナーレール', '薪資與本國匯款夥伴通道'],
+    dAccount: ['통합 계정 · 내 계정', 'AIDODO account', 'Tài khoản hợp nhất', '統合アカウント', '整合帳號'],
+    footHome: ['kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr']
+  };
+  function i5(a) { var i = ORDER.indexOf(state.lang); return a[i >= 0 && a[i] != null ? i : 0]; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function $(s) { return document.querySelector(s); }
+
+  function pickLang() {
+    var p = '';
+    try { p = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+    var saved = '';
+    try { saved = localStorage.getItem('kamf.my.lang') || ''; } catch (e) {}
+    var raw = p || saved || document.documentElement.lang || 'ko';
+    raw = String(raw).toLowerCase().split('-')[0];
+    return ORDER.indexOf(raw) >= 0 ? raw : 'ko';
+  }
+
+  function loginUrl() {
+    return 'https://cloud.aidodo.kr/account/?site=kamf&next=' + encodeURIComponent('https://kamf.aidodo.kr/my/') + '&lang=' + encodeURIComponent(state.lang);
+  }
+
+  function allowsOwner(s) {
+    if (!s || !s.authenticated) return false;
+    var u = s.user || {};
+    var roles = s.roles || [];
+    var testRole = '';
+    try { testRole = sessionStorage.getItem('aidodo.test.role') || ''; } catch (e) {}
+    return Boolean(u.isAdmin) || u.role === 'owner' || u.role === 'admin' ||
+      roles.indexOf('owner') >= 0 || roles.indexOf('admin') >= 0 ||
+      (Boolean(s.canTestAllRoles) && testRole === 'owner');
+  }
+
+  function renderChrome() {
+    var i = ORDER.indexOf(state.lang);
+    function set(id, arr) { var el = document.getElementById(id); if (el) el.textContent = i5(arr); }
+    document.title = i5(S.h1) + ' · kamf.aidodo.kr';
+    document.documentElement.lang = state.lang === 'zh' ? 'zh-Hant' : state.lang;
+    set('myBrandSub', S.brandSub); set('myKicker', S.kicker); set('myH1', S.h1); set('myLead', S.lead);
+    set('myMenuLbl', S.menu); set('myDrawerTitle', S.drawerTitle);
+    set('myAcctH', S.acctH); set('myAcctP', S.acctP); set('myAcctBtn', S.acctBtn); set('myOwnerBtn', S.ownerBtn);
+    set('myWorkspaceBtn', S.workspaceBtn); set('myPayBtn', S.payBtn);
+    var sel = document.getElementById('myLangSel'); if (sel) sel.value = state.lang;
+    var nm = document.querySelector('#myDrawer [aria-label]'); if (nm) nm.setAttribute('aria-label', state.lang === 'en' ? 'Close' : state.lang === 'ko' ? '닫기' : 'Close');
+    renderQuick();
+    renderDrawer();
+    renderStatus();
+  }
+
+  function renderStatus() {
+    var box = document.getElementById('myStatus');
+    if (!box) return;
+    var i = ORDER.indexOf(state.lang);
+    if (!state.checked) {
+      box.innerHTML = '<span class="spin" aria-hidden="true"></span><span>' + esc(i5(S.checking)) + '</span>';
+      return;
+    }
+    if (state.role === 'guest') {
+      box.innerHTML = '' +
+        '<div class="st-head"><h2>' + esc(i5(S.guestH)) + '</h2><span class="pill guest">' + esc(i5(S.guestPill)) + '</span></div>' +
+        '<p style="margin-top:8px">' + esc(i5(S.guestP)) + '</p>' +
+        '<div class="acts"><a class="btn p" id="myLoginBtn" href="' + loginUrl() + '">' + esc(i5(S.loginBtn)) + '</a>' +
+        '<a class="btn" href="/">' + esc(i5(S.homeBtn)) + '</a></div>';
+      return;
+    }
+    var owner = state.role === 'owner';
+    box.innerHTML = '' +
+      '<div class="st-head"><h2>' + esc(i5(owner ? S.ownerH : S.workerH)) + '</h2>' +
+        '<span class="pill">' + esc(i5(owner ? S.ownerPill : S.workerPill)) + '</span></div>' +
+      (state.email ? '<p class="st-mail">' + esc(state.email) + '</p>' : '') +
+      '<p style="margin-top:8px">' + esc(i5(owner ? S.ownerP : S.workerP)) + '</p>' +
+      '<div class="acts">' +
+        (owner
+          ? '<a class="btn p" href="/kamf-owner/">' + esc(i5(S.ownerBtn)) + '</a><a class="btn" href="/?mode=owner">' + esc(i5(S.workspaceBtn)) + '</a>'
+          : '<a class="btn p" href="#payWelfare" data-my-scroll="pwRemit">' + esc(i5(S.qWelfare)) + '</a><a class="btn" href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">' + esc(i5(S.qRemit)) + ' ↗</a>') +
+        '<a class="btn" href="/">' + esc(i5(S.homeBtn)) + '</a>' +
+      '</div>';
+  }
+
+  function renderQuick() {
+    var box = document.getElementById('myQuick');
+    if (!box) return;
+    var tiles = [];
+    if (state.role === 'owner') {
+      tiles = [
+        ['🏪', S.qStore, '/?mode=owner#edit'],
+        ['📅', S.qReserve, '/?mode=owner#reserve'],
+        ['🗂️', S.qCrm, '/?mode=owner#crm'],
+        ['💳', S.qPay, 'https://pay.aidodo.kr/#guardrails'],
+        ['🏭', S.qRemit, 'https://pay.aidodo.kr/#remittance'],
+        ['🏛️', S.qOwner, '/kamf-owner/'],
+        ['🪪', S.qAccount, 'https://cloud.aidodo.kr/account/?site=kamf&stay=1'],
+        ['🏠', S.qHome, '/']
+      ];
+    } else if (state.role === 'worker') {
+      tiles = [
+        ['🏭', S.qWelfare, '#payWelfare', '#payWelfare'],
+        ['💳', S.qPay, 'https://pay.aidodo.kr/#guardrails'],
+        ['🔁', S.qRemit, 'https://pay.aidodo.kr/#remittance'],
+        ['🏠', S.qHome, '/'],
+        ['🪪', S.qAccount, 'https://cloud.aidodo.kr/account/?site=kamf&stay=1']
+      ];
+    } else {
+      tiles = [
+        ['💳', S.qPay, 'https://pay.aidodo.kr/#guardrails'],
+        ['🔁', S.qRemit, 'https://pay.aidodo.kr/#remittance'],
+        ['🏛️', S.qOwner, '/kamf-owner/'],
+        ['🏠', S.qHome, '/']
+      ];
+    }
+    box.innerHTML = tiles.map(function (t) {
+      var ext = /^https?:/.test(t[2]) ? ' target="_blank" rel="noopener"' : '';
+      return '<a href="' + esc(t[2]) + '"' + ext + '><span class="ic" aria-hidden="true">' + t[0] + '</span><span>' + esc(i5(t[1])) + '</span></a>';
+    }).join('');
+  }
+
+  function renderDrawer() {
+    var nav = document.getElementById('myDrawerNav');
+    if (!nav) return;
+    var rows = [
+      ['🏠', S.dHome, '/'],
+      ['🪪', S.dMy, '/my/'],
+      ['🏛️', S.dOwner, '/kamf-owner/'],
+      ['🏪', S.dWorkspace, '/?mode=owner'],
+      ['💳', S.dPay, 'https://pay.aidodo.kr/#guardrails'],
+      ['🏭', S.dRemit, 'https://pay.aidodo.kr/#remittance'],
+      ['👤', S.dAccount, 'https://cloud.aidodo.kr/account/?site=kamf&stay=1']
+    ];
+    nav.innerHTML = rows.map(function (r) {
+      var ext = /^https?:/.test(r[2]) ? ' target="_blank" rel="noopener"' : '';
+      return '<a class="dw-item" href="' + esc(r[2]) + '"' + ext + '><span class="dw-emo" aria-hidden="true">' + r[0] + '</span><span>' + esc(i5(r[1])) + '</span></a>';
+    }).join('');
+  }
+
+  function renderPay() {
+    var host = document.getElementById('payWelfareHost');
+    if (!host || !window.KAMF_PAY_WELFARE) return;
+    var src = state.role === 'owner' ? 'kamf_my_owner' : state.role === 'worker' ? 'kamf_my_worker' : 'kamf_my_guest';
+    window.KAMF_PAY_WELFARE.render(host, { view: state.role, lang: state.lang, email: state.email || '', source: src });
+  }
+
+  function applyRole(session) {
+    var prev = state.role;
+    state.checked = true;
+    if (session && session.authenticated) {
+      state.role = allowsOwner(session) ? 'owner' : 'worker';
+      var u = session.user || {};
+      state.email = u.email || '';
+      state.name = u.name || (u.user_metadata && u.user_metadata.name) || '';
+    } else {
+      state.role = 'guest';
+      state.email = '';
+      state.name = '';
+    }
+    renderStatus(); renderQuick();
+    if (prev !== state.role) renderPay();
+  }
+
+  function decide(session) { applyRole(session); }
+
+  /* 로그인 상태 확인 — 세션을 서버에서 확인한 뒤에만 판단한다. */
+  document.addEventListener('aidodo:account', function (ev) {
+    var d = ev && ev.detail ? ev.detail : {};
+    if (d.status === 'member') decide(d.session || null);
+    else { state.checked = true; decide(null); }
+  });
+
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries += 1;
+    var acc = window.aidodoAccount;
+    if (acc && acc.getSession) {
+      if (acc.isVerified && !acc.isVerified()) { if (tries > 60) clearInterval(timer); return; }
+      clearInterval(timer);
+      decide(acc.getSession ? acc.getSession() : null);
+      return;
+    }
+    if (tries > 60) { clearInterval(timer); state.checked = true; decide(null); }
+  }, 100);
+  setTimeout(function () {
+    if (state.checked) return;
+    var acc = window.aidodoAccount;
+    if (acc && acc.refresh) {
+      acc.refresh().then(function (s) { decide(s || null); }).catch(function () { decide(acc.getSession ? acc.getSession() : null); });
+    } else { state.checked = true; decide(null); }
+  }, 4000);
+
+  /* 언어 전환 */
+  var langSel = document.getElementById('myLangSel');
+  if (langSel) {
+    langSel.value = state.lang;
+    langSel.addEventListener('change', function () {
+      state.lang = ORDER.indexOf(langSel.value) >= 0 ? langSel.value : 'ko';
+      try { localStorage.setItem('kamf.my.lang', state.lang); } catch (e) {}
+      try {
+        var u = new URL(location.href);
+        if (state.lang === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', state.lang);
+        history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+      } catch (e) {}
+      renderChrome();
+      renderPay();
+    });
+  }
+
+  /* 서랍(☰) */
+  var menuBtn = document.getElementById('myMenuBtn');
+  var drawer = document.getElementById('myDrawer');
+  var veil = document.getElementById('myVeil');
+  function openDrawer() { if (!drawer) return; drawer.hidden = false; if (veil) veil.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); }
+  function closeDrawer() { if (!drawer) return; drawer.hidden = true; if (veil) veil.hidden = true; menuBtn.setAttribute('aria-expanded', 'false'); }
+  if (menuBtn) menuBtn.addEventListener('click', function () { drawer.hidden ? openDrawer() : closeDrawer(); });
+  var closeBtn = document.getElementById('myDrawerClose');
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  if (veil) veil.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
+  document.addEventListener('click', function (e) {
+    var sc = e.target && e.target.closest ? e.target.closest('[data-my-scroll]') : null;
+    if (sc) {
+      var el = document.getElementById(sc.getAttribute('data-my-scroll'));
+      if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+  });
+
+  /* 초기화 */
+  state.lang = pickLang();
+  renderChrome();
+  renderPay();
+})();
+</script>
+</body>
+</html>

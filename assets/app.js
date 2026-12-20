@@ -313,8 +313,8 @@
   const KRSYS_PANC_LS = 'https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
-  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'intake', 'area', 'dir', 'verified', 'about'];
-  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', intake: '#intake', area: '#area', dir: '#directory', verified: '#verified', about: '#about' };
+  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'intake', 'pay', 'area', 'dir', 'verified', 'about'];
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about' };
   const HASH_VIEW = {
     '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
@@ -323,6 +323,7 @@
     '#crm': 'crm', '#ledger': 'crm',
     '#reserve': 'reserve', '#booking': 'reserve',
     '#intake': 'intake', '#intake-form': 'intake',
+    '#pay': 'pay', '#pay-welfare': 'pay', '#paywelfare': 'pay', '#welfare': 'pay', '#remittance': 'pay',
     '#area': 'area', '#market': 'area',
     '#directory': 'dir', '#dir': 'dir',
     '#verified': 'verified',
@@ -356,6 +357,7 @@
     if (name === 'reviews') renderOwnerReviews();
     if (name === 'reserve') renderOwnerReserve();
     if (name === 'intake') renderOwnerIntake();
+    if (name === 'pay') renderOwnerPay();
     if (name === 'crm') {
       const cb = document.getElementById('crmBody');
       /* 매장이 아직 연결되지 않아도 자동 CRM 화면은 연다 — CRM 이 매장 등록(소유자 연결) 카드를 직접 보여 준다. */
@@ -505,6 +507,7 @@
       if (activeView === 'reviews') renderOwnerReviews();
       if (activeView === 'reserve') renderOwnerReserve();
       if (activeView === 'intake') renderOwnerIntake();
+      if (activeView === 'pay') renderOwnerPay();
       if (activeView === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey() || '', lang: lang });
       if (activeView === 'area' && window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
     }
@@ -1738,7 +1741,7 @@
         '</ol>' +
         '<div class="cd-acts">' +
           '<a class="btn btn-primary btn-block" href="/kamf-owner/">' + L5('사장님 관리 콘솔 열기', 'Open the owner console', 'Mở màn hình quản lý chủ quán', 'オーナー管理コンソールを開く', '開啟老闆管理主控台') + ' →</a>' +
-          '<a class="btn btn-ghost btn-block" href="https://cloud.aidodo.kr/account/?site=kamf&stay=1" target="_blank" rel="noopener">' + L5('KAMF MY로 이동', 'Open KAMF MY', 'Mở KAMF MY', 'KAMF MYを開く', '前往 KAMF MY') + ' ↗</a>' +
+          '<a class="btn btn-ghost btn-block" href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">' + L5('KAMF MY로 이동', 'Open KAMF MY', 'Mở KAMF MY', 'KAMF MYを開く', '前往 KAMF MY') + ' ↗</a>' +
           '<button type="button" class="btn btn-ghost btn-block" data-close>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button>' +
         '</div>';
       done.querySelectorAll('[data-close]').forEach(function (btn) { btn.addEventListener('click', closeConsent); });
@@ -7127,7 +7130,7 @@
         '<div class="lg-member-acts">' +
           '<button type="button" class="btn btn-primary btn-block" data-lg-add-owner>' + L5('사장님 역할 추가하기', 'Add the owner role', 'Thêm vai trò chủ quán', 'オーナー権限を追加する', '新增老闆角色') + '</button>' +
           '<a class="pl-btn p" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">' + L5('사장님 동의·개통 신청', 'Owner consent & opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通申請', '老闆同意 · 開通申請') + ' ↗</a>' +
-          '<a class="pl-btn" href="' + kamfAccountUrl('https://cloud.aidodo.kr/account/?site=kamf&stay=1') + '" data-aidodo-member-account>' + L5('KAMF MY 열기 — 역할·매장 관리', 'Open KAMF MY — roles & store', 'Mở KAMF MY — vai trò, quán', 'KAMF MYを開く — 権限・店舗管理', '開啟 KAMF MY —— 角色、店家管理') + ' ↗</a>' +
+          '<a class="pl-btn" href="https://kamf.aidodo.kr/my/?lang=' + encodeURIComponent(lang || 'ko') + '" data-aidodo-member-account>' + L5('KAMF MY 열기 — 매장·Pay·복지', 'Open KAMF MY — store, Pay, welfare', 'Mở KAMF MY — quán, Pay, phúc lợi', 'KAMF MYを開く — 店舗・Pay・福利', '開啟 KAMF MY —— 店家、Pay、福利') + ' ↗</a>' +
           '<button type="button" class="pl-btn" data-lg-logout>' + L5('다른 계정으로 로그인', 'Sign in with another account', 'Đăng nhập tài khoản khác', '別のアカウントでログイン', '以其他帳號登入') + '</button>' +
         '</div>' +
       '</div>';
@@ -7483,7 +7486,7 @@
       '</div>' +
       '<p class="pl-actions"><button type="button" class="pl-btn p" data-qrreg>' + L5('매장 정보 입력 · 등록', 'Enter store details · register', 'Nhập thông tin quán · đăng ký', '店舗情報の入力・登録', '輸入店家資訊 · 登錄') + '</button> ' +
       '<a class="pl-btn" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">' + L5('사장님 동의·개통 신청', 'Owner consent & opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通申請', '老闆同意 · 開通申請') + ' ↗</a> ' +
-      '<a class="pl-btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener">' + L5('KAMF MY · 내 계정', 'KAMF MY · my account', 'KAMF MY · tài khoản', 'KAMF MY・マイアカウント', 'KAMF MY · 我的帳號') + ' ↗</a> ' +
+      '<a class="pl-btn" href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">' + L5('KAMF MY · 내 매장·Pay·복지', 'KAMF MY · my store, Pay, welfare', 'KAMF MY · quán, Pay, phúc lợi', 'KAMF MY・自店・Pay・福利', 'KAMF MY · 我的店家、Pay、福利') + ' ↗</a> ' +
       '<button type="button" class="pl-btn" data-help-open>' + L5('도입 문의', 'Ask about joining', 'Hỏi về việc tham gia', '導入の相談', '詢問導入') + '</button></p>' +
       '</div>';
   }
@@ -7627,6 +7630,21 @@
       '</article>';
   }
 
+  /* 💳 Pay 송수신 · 외국인 근로자(직원) 송금 복지 (2026-12-20) — 공용 모듈 assets/pay-welfare.js 가 그린다.
+     사장님(기업·소상공인 매장 관리자) 뷰: Pay 요약 + 복지 안내 + 사전 신청 폼. 일반 회원(직원·근로자)은 /my/ 에서 같은 안내를 본다. */
+  function renderOwnerPay() {
+    const host = document.querySelector('#owPayBody');
+    if (!host) return;
+    const acc = window.aidodoAccount;
+    const sess = acc && acc.getSession ? acc.getSession() : null;
+    const email = sess && sess.user ? (sess.user.email || '') : '';
+    if (window.KAMF_PAY_WELFARE) {
+      window.KAMF_PAY_WELFARE.render(host, { view: 'owner', lang: lang, email: email, source: 'kamf_owner_workspace' });
+    } else {
+      host.innerHTML = '<p class="ow-sub">' + L5('Pay 송수신 · 외국인 근로자 송금 복지 안내를 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the Pay and foreign-worker remittance welfare guide. Please refresh.', 'Không tải được hướng dẫn Pay và phúc lợi chuyển tiền cho lao động nước ngoài. Vui lòng làm mới.', 'Pay 送受信・外国人労働者の送金福利案内を読み込めませんでした。更新してください。', '無法載入 Pay 收付與外籍勞工匯款福利指引，請重新整理。') + '</p>';
+    }
+  }
+
   function renderOwnerHome() {
     const host = document.querySelector('#ownerHome');
     if (!host) return;
@@ -7672,6 +7690,7 @@
           '<button type="button" class="btn btn-primary btn-sm" data-ow="crm">' + L5('자동 CRM — 손님 장부·안부·생일 쿠폰', 'Automatic CRM — guests, hello messages, birthday coupons', 'CRM tự động — sổ khách, hỏi thăm, mã sinh nhật', '自動CRM — お客様台帳・ご挨拶・誕生日クーポン', '自動 CRM — 客人帳本、問候、生日優惠券') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-owma>' + L5('시장분석 — 규모·유입·처방', 'Market analysis', 'Phân tích thị trường', '市場分析', '市場分析') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-ow="area">' + L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực lân cận', '周辺商圏の比較', '周邊商圈比較') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="pay">' + L5('💳 Pay 송수신 · 외국인 직원 복지', '💳 Pay in & out · foreign-worker welfare', '💳 Pay thu chi · phúc lợi lao động nước ngoài', '💳 Pay 送受信・外国人従業員の福利', '💳 Pay 收付 · 外籍員工福利') + '</button>' +
         '</div>' +
       '</div>' +
       '<div class="ow-grid">' +
@@ -9204,6 +9223,7 @@
       ['📅', L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問'), L5('손님 예약·문의 확인', 'Guest bookings and questions', 'Đặt chỗ và câu hỏi của khách', 'お客様の予約・問い合わせ', '客人訂位與詢問'), 'reserve'],
       ['🧾', L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷'), L5('손님이 쓰는 1분 문진', 'The 1-minute guest intake', 'Phiếu 1 phút cho khách', 'お客様が書く1分の問診', '客人填寫的 1 分鐘問卷'), 'intake'],
       ['🗂️', L5('자동 CRM — 손님 장부·안부', 'Automatic CRM — guests and hello messages', 'CRM tự động — sổ khách, hỏi thăm', '自動CRM — お客様台帳・ご挨拶', '自動 CRM — 客人帳本、問候'), L5('만족도 분기 · 생일 쿠폰', 'Review routing · birthday coupons', 'Đánh giá · mã sinh nhật', '満足度分岐・誕生日クーポン', '滿意度分流、生日優惠券'), 'crm'],
+      ['💳', L5('Pay 송수신 · 외국인 직원 송금 복지', 'Pay in & out · foreign-worker remittance welfare', 'Pay thu chi · phúc lợi chuyển tiền lao động nước ngoài', 'Pay 送受信・外国人従業員の送金福利', 'Pay 收付 · 外籍員工匯款福利'), L5('수금/지출 분리 · 한도 · 긴급정지 · 송금 파트너', 'Treasury/spending split · limits · freeze · remittance rails', 'Tách thu/chi · hạn mức · dừng khẩn cấp · kênh chuyển tiền', '収金・支出分離・上限・緊急停止・送金パートナー', '收款／支出分離 · 上限 · 緊急凍結 · 匯款夥伴'), 'pay'],
     ];
     const rows = [
       ['📊', L5('내 주변 상권 · 옆집 10곳 분석', 'My market and the ten shops next door', 'Khu vực quanh quán · 10 quán bên cạnh', '周辺商圏・隣の店10店分析', '周邊商圈 · 隔壁 10 家分析'), L5('반경 500m~1km 같은 업종·옆집 비교', 'Same category and neighbours within 500 m–1 km', 'Cùng ngành, quán bên cạnh trong 500 m–1 km', '半径500m〜1kmの同業種・隣店比較', '半徑 500 公尺至 1 公里同業別、隔壁比較'), 'owMarket'],
@@ -9226,10 +9246,10 @@
           '<span class="dw-txt"><b>' + r[1] + '</b><em>' + r[2] + '</em></span></button>';
       }).join('') +
       '<div class="dw-sep" role="separator"></div>' +
-      '<a class="dw-item" href="https://cloud.aidodo.kr/account/?site=kamf&stay=1" target="_blank" rel="noopener">' +
+      '<a class="dw-item" href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">' +
         '<span class="dw-emo" aria-hidden="true">🪪</span>' +
-        '<span class="dw-txt"><b>' + L5('KAMF MY — 내 계정·요금제·동의 관리', 'KAMF MY — account, plan and consent', 'KAMF MY — tài khoản, gói, đồng ý', 'KAMF MY — アカウント・料金・同意管理', 'KAMF MY — 帳號、方案與同意管理') + '</b>' +
-        '<em>' + L5('사장님 전용 내 정보 · 첫 3개월 무료 · 이후 월 29,000원부터', 'Owner account · first 3 months free, then from KRW 29,000/mo', 'Tài khoản chủ quán · 3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng', 'オーナー専用マイページ · 最初の3か月無料・以降月29,000ウォンから', '老闆專屬帳號 · 前 3 個月免費 · 之後月 29,000 韓元起') + '</em></span></a>' +
+        '<span class="dw-txt"><b>' + L5('KAMF MY — 내 매장·Pay·근로자 복지', 'KAMF MY — my store, Pay and worker welfare', 'KAMF MY — quán, Pay, phúc lợi lao động', 'KAMF MY — 自店・Pay・従業員福利', 'KAMF MY — 我的店家、Pay、員工福利') + '</b>' +
+        '<em>' + L5('사장님·기업 관리자 · 직원·근로자 MY · 첫 3개월 무료 · 이후 월 29,000원부터', 'Owners & managers · employees & workers · first 3 months free, then from KRW 29,000/mo', 'Chủ quán & quản lý · nhân viên · 3 tháng đầu miễn phí, sau đó từ 29.000 KRW/tháng', 'オーナー・管理者・従業員のMY · 最初の3か月無料・以降月29,000ウォンから', '老闆與管理者 · 員工 MY · 前 3 個月免費 · 之後月 29,000 韓元起') + '</em></span></a>' +
       '<a class="dw-item" href="/kamf-owner/">' +
         '<span class="dw-emo" aria-hidden="true">🏪</span>' +
         '<span class="dw-txt"><b>' + L5('사장님 관리 콘솔 (/kamf-owner/)', 'Owner console (/kamf-owner/)', 'Màn hình quản lý chủ quán (/kamf-owner/)', 'オーナー管理コンソール (/kamf-owner/)', '老闆管理主控台 (/kamf-owner/)') + '</b></span></a>' +

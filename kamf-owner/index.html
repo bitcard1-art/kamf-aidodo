@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#0E5B52">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5B52'/%3E%3Cpath d='M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/assets/pay-welfare.css?v=20261220pay1">
 <style>
   :root{--teal:#0E5B52;--teal-2:#0A473F;--teal-ink:#123D36;--ink:#16241F;--muted:#5B6B66;--muted-2:#7E8C87;--line:#DDE6E2;--mint:#EFF7F3;--mint-2:#BFE0D2;}
   *{box-sizing:border-box}
@@ -66,7 +67,7 @@
       <span class="logo" aria-hidden="true">K</span>
       <span><b>KAMF</b> <em>AIDODO · 사장님 관리 콘솔</em></span>
     </a>
-    <a class="top" href="/">홈으로 →</a>
+    <span style="display:flex;gap:7px;align-items:center"><a class="top" href="/my/">KAMF MY →</a><a class="top" href="/">홈으로 →</a></span>
   </div>
 </header>
 
@@ -100,7 +101,7 @@
       </ol>
       <p class="note" id="memberMsg" role="status" aria-live="polite"></p>
       <div class="acts">
-        <a class="btn p" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1">KAMF MY 열기 →</a>
+        <a class="btn p" href="/my/">KAMF MY 열기 →</a>
         <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1#role">역할 변경 · 사장님 권한 받기</a>
       </div>
     </div>
@@ -122,20 +123,27 @@
     <p class="note">동의 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 등록·동의하면 예약·사전 문진·AI 응대가 활성화됩니다.</p>
     <p class="note">🏭 <b>외국인 근로자를 고용한 매장이라면</b> <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a>의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. AIDODO는 자금을 보관·송금하지 않고 인가받은 파트너가 송금하며, 법인 설립 후 정식 제휴할 예정입니다.</p>
     <div class="acts">
-      <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1">KAMF MY — 내 계정 · 요금제 · 동의 관리</a>
+      <a class="btn" href="/my/">KAMF MY — 내 매장 · Pay · 근로자 복지</a>
+      <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1">통합 계정 — 요금제 · 동의 관리 ↗</a>
     </div>
+  </section>
+
+  <!-- 💳 Pay 송수신 · 외국인 근로자(직원) 복지 — 기업·소상공인 매장 사장님과 직원 모두 -->
+  <section id="payWelfare" aria-label="Pay 송수신 · 외국인 근로자 송금 복지">
+    <div id="payWelfareHost"></div>
   </section>
 </main>
 
 <footer>
   <div class="foot">
     <p>KAMF · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · 사업자등록번호 214-87-82859</p>
-    <p><a href="/">kamf.aidodo.kr</a> · <a href="https://cloud.aidodo.kr/account/?site=kamf">KAMF MY</a> · godori@aidodo.kr · 02-1544-7668</p>
+    <p><a href="/">kamf.aidodo.kr</a> · <a href="/my/">KAMF MY</a> · <a href="https://pay.aidodo.kr/#remittance">pay.aidodo.kr</a> · godori@aidodo.kr · 02-1544-7668</p>
   </div>
 </footer>
 
 <!-- 로그인 상태 확인용 AIDODO 통합 계정 위젯 (화면에는 숨김) -->
 <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light" aria-hidden="true"></div>
+<script src="/assets/pay-welfare.js?v=20261220pay1"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
 <script>
 (function () {
@@ -168,6 +176,14 @@
     location.replace('https://kamf.aidodo.kr/?mode=owner' + hash);
   }
   /* 세션을 서버에서 확인한 뒤에만 판단한다 — 캐시된 옛 세션(권한 추가 전)으로 '권한 없음'을 띄우지 않게. */
+  var pwLang = 'ko';
+  try { var ql = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if (['ko', 'en', 'vi', 'ja', 'zh'].indexOf(ql) >= 0) pwLang = ql; } catch (e) {}
+  function renderPay(view, email) {
+    var host = document.getElementById('payWelfareHost');
+    if (!host || !window.KAMF_PAY_WELFARE) return;
+    window.KAMF_PAY_WELFARE.render(host, { view: view, lang: pwLang, email: email || '', source: view === 'worker' ? 'kamf_owner_worker' : 'kamf_owner_apply' });
+  }
+  renderPay('owner');
   function decide(s) {
     if (REDIRECTED) return;
     if (s && s.authenticated && allowsOwner(s)) { goOwner(); return; }
@@ -175,9 +191,11 @@
       var u = s.user || {};
       if (ROLE_TXT) ROLE_TXT.textContent = u.isAdmin ? '관리자' : '손님';
       show(MEMBER);
+      renderPay('worker', u.email || '');
       return;
     }
     show(GUEST);
+    renderPay('owner');
   }
   function check() {
     var acc = window.aidodoAccount;

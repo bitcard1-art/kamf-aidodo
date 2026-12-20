@@ -45,10 +45,11 @@
 <link rel="stylesheet" href="assets/vendor/leaflet.css?v=20261212az">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
-<link rel="stylesheet" href="assets/styles.css?v=20261220rail1">
-<link rel="stylesheet" href="assets/place.css?v=20261220rail1">
-<link rel="stylesheet" href="assets/owner-crm.css?v=20261220fly1">
+<link rel="stylesheet" href="assets/styles.css?v=20261220pay1">
+<link rel="stylesheet" href="assets/place.css?v=20261220pay1">
+<link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220fly1">
+<link rel="stylesheet" href="assets/pay-welfare.css?v=20261220pay1">
 <style>
 /* 전국 소상공인 DB 수치 라벨 — 모노 자간을 줄여 자릿수 가독성 확보 (2026-12-12) */
 #data .step-no{font-size:15px;letter-spacing:-.01em;font-weight:800;color:var(--teal-2,#0E5B52);font-variant-numeric:tabular-nums;display:block;margin-bottom:2px;}
@@ -404,7 +405,7 @@
   <div class="ow-banner-in">
     <p class="ow-banner-t" id="owBannerText"></p>
     <div class="ow-banner-acts">
-      <a href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" target="_blank" rel="noopener" id="owAccountLink">KAMF MY · 내 계정</a>
+      <a href="/my/" id="owAccountLink">KAMF MY · 내 계정</a>
     </div>
   </div>
 </div>
@@ -1250,6 +1251,13 @@
   </div>
 </section>
 
+<!-- ═══════════ 뷰 0-3e. 💳 Pay 송수신 · 외국인 직원 송금 복지 ═══════════ -->
+<section class="view view-pay" id="view-pay" data-view="pay" hidden>
+  <div class="container ow">
+    <div id="owPayBody"></div>
+  </div>
+</section>
+
 <!-- ═══════════ 뷰 0-4. 주변 상권 비교 (국내 256 시·군·구 · 해외 95개 도시) ═══════════ -->
 <section class="view view-area" id="view-area" data-view="area" hidden>
   <div class="container ow">
@@ -1581,16 +1589,17 @@
 
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
 <script src="assets/native-bridge.js?v=20261216live1"></script>
-<script src="assets/i18n.js?v=20261220rail1"></script>
+<script src="assets/i18n.js?v=20261220pay1"></script>
+<script src="assets/pay-welfare.js?v=20261220pay1"></script>
 <script src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script src="assets/qrcode.min.js?v=20261212az"></script>
 <script src="assets/jsqr.min.js?v=20261214ai1"></script>
-<script src="assets/app.js?v=20261220rail1"></script>
+<script src="assets/app.js?v=20261220pay1"></script>
 <script src="assets/intl-regions.js?v=20261219trend1"></script>
 <script src="assets/iksan.js?v=20261220map1"></script>
 <script src="assets/owner-area.js?v=20261219count1"></script>
-<script src="assets/owner-crm.js?v=20261220rail1"></script>
+<script src="assets/owner-crm.js?v=20261220pay1"></script>
 <script src="assets/flywheel.js?v=20261220fly1"></script>
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js?v=20261219fix1" data-site="kamf" data-mobile-fab="hide" defer></script>

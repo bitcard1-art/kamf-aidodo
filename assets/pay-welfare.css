@@ -1,0 +1,57 @@
+/* KAMF — 💳 Pay 송수신 · 외국인 근로자(직원) 복지 공용 스타일 (2026-12-20) */
+.pw-wrap{display:grid;gap:16px;margin-top:16px;min-width:0}
+.pw-card{background:#fff;border:1px solid var(--line,#DDE6E2);border-radius:16px;padding:18px 16px;box-shadow:0 1px 2px rgba(16,30,56,.04);min-width:0;box-sizing:border-box}
+.pw-card h2{margin:6px 0 0;font-size:clamp(17px,2.6vw,21px);line-height:1.3;letter-spacing:-.02em;word-break:keep-all;color:var(--teal-ink,#123D36)}
+.pw-card h3{margin:0 0 8px;font-size:15.5px;line-height:1.35;letter-spacing:-.01em;word-break:keep-all;color:var(--teal-ink,#123D36)}
+.pw-kicker{display:inline-block;font-size:11px;font-weight:820;letter-spacing:.06em;color:#0E5B52;background:#EFF7F3;border:1px solid #BFE0D2;border-radius:999px;padding:3px 9px}
+.pw-lead{margin:8px 0 0;font-size:13.2px;line-height:1.68;color:#33443F;word-break:keep-all;overflow-wrap:anywhere}
+.pw-grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+.pw-mini{border:1px solid var(--line,#DDE6E2);border-radius:12px;padding:11px 12px;background:#FBFDFC;min-width:0;display:grid;gap:4px;align-content:start}
+.pw-mini .pw-ico{font-size:17px;line-height:1}
+.pw-mini b{font-size:12.8px;font-weight:800;letter-spacing:-.01em;line-height:1.35;word-break:keep-all;color:#123D36}
+.pw-mini p{margin:0;font-size:11.8px;line-height:1.55;color:#4A5B55;word-break:keep-all;overflow-wrap:anywhere}
+.pw-rails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.pw-rail{position:relative;border:1px solid var(--line,#DDE6E2);border-radius:12px;padding:12px 12px 12px;background:#fff;min-width:0}
+.pw-rail-tag{position:absolute;top:-9px;left:11px;width:20px;height:20px;border-radius:50%;background:#0E5B52;color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+.pw-rail b{display:block;margin-top:4px;font-size:13.2px;font-weight:820;color:#123D36;line-height:1.35}
+.pw-rail p{margin:4px 0 0;font-size:11.8px;line-height:1.58;color:#4A5B55;word-break:keep-all;overflow-wrap:anywhere}
+.pw-note{margin:12px 0 0;padding:10px 12px;border-left:3px solid #0E5B52;border-radius:0 10px 10px 0;background:#F4FAF7;font-size:12.3px;line-height:1.62;color:#2E4A43;font-weight:650;word-break:keep-all;overflow-wrap:anywhere}
+.pw-acts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:center}
+.pw-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 14px;border-radius:11px;border:1px solid #BFE0D2;background:#fff;color:#123D36;font-family:inherit;font-size:13px;font-weight:780;line-height:1.25;text-decoration:none;cursor:pointer;text-align:center;box-sizing:border-box}
+.pw-btn:hover{border-color:#8FC9B4;background:#F4FAF7}
+.pw-btn-primary{background:#0E5B52;border-color:#0E5B52;color:#fff}
+.pw-btn-primary:hover{background:#0A473F;border-color:#0A473F}
+.pw-btn[disabled]{opacity:.55;cursor:default}
+.pw-small{margin:10px 0 0;font-size:11.8px;line-height:1.62;color:#5B6B66;word-break:keep-all;overflow-wrap:anywhere}
+.pw-small a{color:#0E5B52;font-weight:750;text-decoration:none;border-bottom:1px solid #BFE0D2}
+.pw-form{display:grid;gap:10px;margin-top:12px}
+.pw-frow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pw-field{display:grid;gap:4px;min-width:0}
+.pw-field > span{font-size:12px;font-weight:750;color:#33443F;line-height:1.4}
+.pw-field input[type="text"],.pw-field select,.pw-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 11px;border:1px solid var(--line,#DDE6E2);border-radius:10px;background:#fff;color:#16241F;font-family:inherit;font-size:13.4px;line-height:1.4}
+.pw-field textarea{resize:vertical;min-height:64px}
+.pw-field input:focus,.pw-field select:focus,.pw-field textarea:focus{outline:2px solid #8FC9B4;outline-offset:1px;border-color:#0E5B52}
+.pw-fieldset{border:0;padding:0;margin:0;min-width:0}
+.pw-fieldset legend{padding:0;margin:0 0 5px;font-size:12px;font-weight:750;color:#33443F}
+.pw-checks{display:flex;flex-wrap:wrap;gap:6px}
+.pw-check{display:inline-flex;align-items:center;gap:5px;font-size:12.3px;font-weight:650;color:#33443F;border:1px solid var(--line,#DDE6E2);border-radius:999px;padding:6px 10px;background:#fff;cursor:pointer;line-height:1.3}
+.pw-check input{margin:0;accent-color:#0E5B52;width:15px;height:15px;flex:none}
+.pw-check.pw-consent{display:flex;align-items:flex-start;border:0;padding:0;border-radius:0;font-size:12.3px;line-height:1.55;background:transparent}
+.pw-check.pw-consent input{margin-top:2px}
+.pw-msg{margin:0;min-height:1.2em;font-size:12.4px;font-weight:750;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.pw-msg.ok{color:#0A6B46}
+.pw-msg.err{color:#B4341F}
+.pw-family{margin-top:12px;padding:11px 12px;border:1px dashed #BFE0D2;border-radius:12px;background:#F4FAF7}
+.pw-family p{margin:0;font-size:12.7px;line-height:1.62;font-weight:650;color:#2E4A43;word-break:keep-all;overflow-wrap:anywhere}
+.pw-family .pw-msg{margin-top:4px}
+.pw-guest{border-color:#BFE0D2;background:linear-gradient(180deg,#F4FAF7,#fff)}
+@media (max-width:860px){
+  .pw-grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pw-rails{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .pw-card{padding:15px 13px}
+  .pw-frow{grid-template-columns:1fr}
+  .pw-btn{width:100%}
+  .pw-acts .pw-btn{width:100%}
+}
