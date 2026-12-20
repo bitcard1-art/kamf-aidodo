@@ -1430,3 +1430,26 @@
   - 로컬·라이브 Playwright **각 24/24 통과**: `/my/` 비로그인 · 사장님(사전 신청 폼 제출 payload·접수번호 표시) · 직원·근로자(관심 표시·가족 초대 링크 복사·클립보드) · `/kamf-owner/`(폼 제출) · `/?mode=owner#pay`(뷰·서랍 항목·폼 제출) × 390×844·1440×900 × KO/EN + vi/ja/zh 모바일 390 + 5개국어 문자열 점검. **콘솔 오류 0 · 가로 넘침 0px**.
   - 기존 rail-note 회귀 체크 `work/_rail_note_verify/local_check.py` **14/14 PASS**.
   - 증거: `work/_pay_welfare_verify/` (`local_result.json`, `live_result.json`, `shots_local/`, `shots_live/`, `local_check.py`) · 대표 라이브 스크린샷 `/workspace/downloads/kamf-my-pay-owner-390.png`·`-1440.png`, `kamf-my-pay-worker-390.png`, `kamf-my-pay-worker-en-1440.png`, `kamf-my-pay-guest-390.png`, `kamf-owner-pay-1440.png`, `kamf-owner-workspace-pay-1440.png`.
+
+---
+
+## 2026-12-20 (53차) — ⚖️ 외국인 근로자 고용·근로기준법·급여 이체 실무 가이드 + 「근로자 송금, 급여일에 자동으로」 훅 튜닝
+
+요청: 캄프 `/my/`·`/kamf-owner/`·`?mode=owner#pay`에 **외국인 근로자 고용·근로기준법·급여 이체 실무 가이드/AI 조언** 추가 + 외국인 근로자 송금 복지 카드 첫 줄 훅을 **`근로자 송금, 급여일에 자동으로`**(EN `Worker remittances, automatic on payday`)로 튜닝 + 기업 영업 문구(`b2b-aidodo-api compose.js`)도 같은 훅으로 시작.
+
+- **실무 가이드 카드 `#pwLaw` (`assets/pay-welfare.js`·`pay-welfare.css`, 5개국어 106키 — `/my/`·`/kamf-owner/`·`?mode=owner#pay` 공통 노출)**
+  - **근로기준법 · 임금 전액불 원칙**: 근로기준법 제43조(임금은 통화로 직접 근로자에게 전액 지급). 급여에서 본국 송금액을 미리 떼어 보내려면 **직원 본인의 서면 또는 전자문서 사전 공제 동의서** 필수 — 공제 금액·비율·송금처·기간 명시, 급여명세서 표시, 언제든 철회 가능(철회 시 다음 급여일부터 공제 중지). 사장님 뷰와 직원 뷰 문구를 권리/의무 관점으로 분리.
+  - **고용·노무 기본 체크리스트**: 사장님/기업 뷰 6항목 — ① 서면·전자 사전 공제 동의서 ② 표준근로계약서 다국어본 작성·교부(직원 모국어 병기) ③ 최저임금·주휴수당(주 15시간 이상)·연장근로 가산(통상임금 50% 이상, 주 12시간 한도) ④ 4대보험(국민연금·건강보험·고용보험·산재보험) ⑤ 체류자격(E-9 비전문취업·H-2 방문취업 등) 취업 범위·만료일 ⑥ 급여명세서 공제 내역 표시. 직원 뷰는 「내가 확인할 권리·동의 기준」 5항목.
+  - **급여일 자동 이체·송금 흐름 4단계**: ① 급여일·비율 등록 → ② 급여 명세·공제액 자동 산출 → ③ 사장님 원클릭 일괄 승인(법인 설립 후 센트비 B2B 펌뱅킹 자동이체 연계 예정) → ④ 인가받은 송금 파트너가 본국 계좌 송금(비수탁 — AIDODO는 자금 미보관·미송금).
+  - **AI 조언 바로 묻기 + 법적 경계**: FAQ 3문항(접기/펼치기) + `⚠️ 일반 실무 안내이며 개별 법적·노무 판단은 전문가 확인이 필요합니다.` 명시. 버튼 — `Pro 노무·세무 전문가에게 질문` → `https://pro.aidodo.kr/#market`, `캄프 AI 매니저에게 바로 묻기` → `https://cs.aidodo.kr/?site=kamf`.
+- **훅 문장 튜닝** — `pay-welfare.js` remitCard 첫 줄 `.pw-hook` **「근로자 송금, 급여일에 자동으로」**(EN·VI·JA·ZH 번역) + remit 카드 lead를 자동 흐름 중심으로 재작성. `app.js`·`owner-crm.js` `railNoteHtml`, `i18n.js` `railNote`(EN/VI/JA/ZH), `index.html`·`kamf-owner/index.html` 한국어 railNote 모두 같은 훅으로 시작하고 비수탁·법인 설립 후 제휴 예정 경계 유지.
+- **기업 영업 문구 (`work/b2b-aidodo-api/src/outreach/compose.js`)** — `foreignWorkerRailLine(lead, lang)` 첫 문장을 `근로자 송금, 급여일에 자동으로 — …` / `Worker remittances, automatic on payday — …`으로 시작하도록 튜닝. `test/outreach.test.js` 훅 접두 assertions 보강.
+- **캐시·지문**: `sw.js` `VERSION = kamf-v143-20261220law1` · `pay-welfare.css`·`i18n.js`·`pay-welfare.js`·`app.js`·`owner-crm.js` `?v=20261220law1`(index.html·my/index.html·kamf-owner/index.html).
+- **커밋·배포**: `kamf-aidodo` `d2017b6` → `origin/main` → GitHub Pages 반영 확인(`sw.js` `kamf-v143-20261220law1`, `/my/`·`/`·`/kamf-owner/` 모두 `pay-welfare.js?v=20261220law1`). `b2b-aidodo-api` `03eef7b` → `origin/main` → 서울 Lightsail `/opt/b2b-aidodo-api/src/outreach/compose.js` 반영(백업 `/tmp/b2b-compose-backup-861c6a5.js`, `.deploy-commit=03eef7b…`, 기존 dirty 파일·`kr-companies` 스냅샷 미변경) → `systemctl restart b2b-aidodo-api` **active** · `https://api.aidodo.kr/health` **200**.
+- **검증**:
+  - 백엔드 단위 `node --test test/outreach.test.js` **73/73 PASS** · `test/kamf-pay-welfare.test.js` **16/16 PASS**.
+  - 로컬·라이브 Playwright **각 29/29 통과** (`work/_pay_welfare_law_verify/local_check.py`, 390×844·1440×900 × KO/EN + vi/ja/zh 모바일 390): 훅 문장·가이드 카드·사전 공제 동의·체크리스트(사장님 6·직원 5)·흐름 4단계·FAQ 열기·법적 경계 문구·Pro/AI 링크·폼 접수·콘솔 오류 0·가로 넘침 0px·5개국어 106키 전부 존재.
+  - 기존 rail-note 회귀 `work/_rail_note_verify/local_check.py` **14/14 PASS**.
+  - 증거: `work/_pay_welfare_law_verify/` (`local_result.json`, `live_result.json`, `shots_local/`, `shots_live/`, `local_check.py`) · 대표 라이브 스크린샷 `/workspace/downloads/kamf-my-law-owner-390.png`·`kamf-my-law-owner-1440.png`·`kamf-my-law-worker-390.png`·`kamf-my-law-guest-en-1440.png`·`kamf-owner-law-1440.png`·`kamf-owner-workspace-law-1440.png`.
+- **도도 광장 TRACE**: `POST /v1/dodo/worklog` → **201** · **`TRACE-394`** (`root_id 394`, 담당 `d4:배은영` · `dev` · `done` · 협업 `d7`).
+- **정직한 한계**: 일반 실무 안내이며 개별 법적·노무 판단은 전문가 확인이 필요합니다. 급여이체 자동화·센트비 B2B 펌뱅킹 연계·파트너 제휴는 법인 설립 후 예정으로 문구에 명시했습니다. Pro 노무·세무 전문가 버튼은 `pro.aidodo.kr/#market`(노무·인사 카드), 캄프 AI 매니저 버튼은 `cs.aidodo.kr/?site=kamf`로 연결됩니다.
