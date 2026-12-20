@@ -120,9 +120,9 @@
     <div id="myStatus"><span class="spin" aria-hidden="true"></span><span id="myStatusText">로그인 상태를 확인하고 있습니다…</span></div>
   </section>
 
-  <nav class="quick" id="myQuick" aria-label="바로가기"></nav>
-
   <div id="myRoleHost"></div>
+
+  <nav class="quick" id="myQuick" aria-label="바로가기"></nav>
 
   <div id="payWelfareHost"></div>
 
@@ -162,6 +162,8 @@
     brandSub: ['캄프 사장님·기업 관리자 · 직원·근로자', 'Owners & managers · employees & workers', 'Chủ quán & quản lý · nhân viên & lao động', 'オーナー・管理者・従業員・労働者', '老闆與管理者 · 員工與勞工'],
     h1: ['KAMF MY — 내 매장 · Pay 송수신 · 외국인 직원 복지', 'KAMF MY — my store · Pay in & out · foreign-worker welfare', 'KAMF MY — quán của tôi · Pay thu chi · phúc lợi lao động nước ngoài', 'KAMF MY — 自店・Pay 送受信・外国人従業員の福利', 'KAMF MY — 我的店家 · Pay 收付 · 外籍員工福利'],
     lead: ['캄프 사장님(기업·매장 관리자)과 직원·근로자가 함께 보는 MY입니다. 내 매장 관리, AIDODO Pay 송수신 요약, 외국인 근로자 급여·본국 송금 복지 안내를 한 곳에서 확인합니다.', 'KAMF MY for store owners (company/store managers) and employees/workers together. Manage your store, check the AIDODO Pay in & out summary, and see the foreign-worker payroll & home-country remittance welfare guide in one place.', 'KAMF MY dành cho chủ quán (quản lý doanh nghiệp/cửa hàng) và nhân viên, lao động. Quản lý quán, xem tóm tắt Pay thu chi và hướng dẫn phúc lợi lương, chuyển tiền về quê cho lao động nước ngoài.', 'オーナー（企業・店舗管理者）と従業員・労働者が一緒に見る MY です。自店管理、AIDODO Pay 送受信の概要、外国人労働者の給与・本国送金の福利案内を一か所で確認できます。', '老闆（企業・店鋪管理者）與員工、勞工一起使用的 MY。在同一處查看店家管理、AIDODO Pay 收付摘要與外籍勞工薪資、本國匯款福利指引。'],
+    h1Worker: ['KAMF MY — 직원·손님 (일반 회원)', 'KAMF MY — employee & guest (member)', 'KAMF MY — nhân viên & khách (thành viên)', 'KAMF MY — 従業員・お客様（一般会員）', 'KAMF MY — 員工與顧客（一般會員）'],
+    leadWorker: ['직원·근로자는 쿠폰 지갑, 본국 가족 캠프 초대, AIDODO Pay 급여·본국 송금 복지 안내를 여기서 바로 씁니다.', 'Employees and workers use this page for the coupon wallet, the family invite to KAMF and the AIDODO Pay payroll & remittance welfare guide.', 'Nhân viên dùng trang này cho ví mã, lời mời gia đình dùng KAMF và hướng dẫn Pay lương · chuyển tiền.', '従業員・労働者はここでクーポン財布、母国家族のKAMF招待、AIDODO Pay給与・本国送金福利案内をすぐ使えます。', '員工與勞工在這裡直接使用優惠券錢包、邀請祖國家人在 KAMF，以及 AIDODO Pay 薪資與本國匯款福利指引。'],
     checking: ['로그인 상태를 확인하고 있습니다…', 'Checking your sign-in status…', 'Đang kiểm tra trạng thái đăng nhập…', 'ログイン状態を確認しています…', '正在確認登入狀態…'],
     guestPill: ['손님 · 로그인 전', 'Guest · signed out', 'Khách · chưa đăng nhập', 'ゲスト・ログイン前', '訪客 · 未登入'],
     ownerPill: ['사장님 · 기업·매장 관리자', 'Owner · company/store manager', 'Chủ quán · quản lý doanh nghiệp/cửa hàng', 'オーナー・企業・店舗管理者', '老闆 · 企業／店鋪管理者'],
@@ -256,7 +258,9 @@
     function set(id, arr) { var el = document.getElementById(id); if (el) el.textContent = i5(arr); }
     document.title = i5(S.h1) + ' · kamf.aidodo.kr';
     document.documentElement.lang = state.lang === 'zh' ? 'zh-Hant' : state.lang;
-    set('myBrandSub', S.brandSub); set('myKicker', S.kicker); set('myH1', S.h1); set('myLead', S.lead);
+    set('myBrandSub', S.brandSub); set('myKicker', S.kicker);
+    set('myH1', state.role === 'worker' || state.role === 'guest' ? S.h1Worker : S.h1);
+    set('myLead', state.role === 'worker' || state.role === 'guest' ? S.leadWorker : S.lead);
     set('myMenuLbl', S.menu); set('myDrawerTitle', S.drawerTitle);
     set('myAcctH', S.acctH); set('myAcctP', S.acctP); set('myAcctBtn', S.acctBtn); set('myOwnerBtn', S.ownerBtn);
     set('myWorkspaceBtn', S.workspaceBtn); set('myPayBtn', S.payBtn);
@@ -576,6 +580,8 @@
       state.name = '';
     }
     renderStatus(); renderQuick(); renderDrawer(); renderRoleHost();
+    var hh = document.getElementById('myH1'); if (hh) hh.textContent = i5(state.role === 'owner' ? S.h1 : S.h1Worker);
+    var ll = document.getElementById('myLead'); if (ll) ll.textContent = i5(state.role === 'owner' ? S.lead : S.leadWorker);
     if (prev !== state.role) renderPay();
   }
 
