@@ -1400,3 +1400,33 @@
   - `assets/place.css` `.rail-note` · `assets/styles.css` `.tax-strip a`.
 - **지문**: `styles.css`·`place.css`·`i18n.js`·`app.js`·`owner-crm.js` `?v=20261220rail1`, `sw.js` `VERSION = kamf-v141-20261220rail1`. 커밋 `ef39fc9` → `origin/main` 푸시 → GitHub Pages 라이브 반영 확인(`sw.js` `kamf-v141-20261220rail1`).
 - **검증**: 로컬·라이브 Playwright 14/14 통과(390×844·1440×900 × KO/EN) — 7개 위치 문구·링크 표시, 콘솔 오류 0, 가로 넘침 0px. 증거 `work/_rail_note_verify/` (`local_result.json`, `live_result.json`, `shots/`, `shots_live/`, `local_check.py`).
+
+## 2026-12-20 — 💳 캄프 MY·기업 포털에 AIDODO Pay 송수신 · 외국인 근로자(직원) 복지 송금 안내 (사장님·기업 관리자 + 직원·근로자, 기업·소상공인 매장 모두)
+
+- **대표 지시**: ① 캄프 기업 로그인 포털/캄프 전용 MY에 AIDODO Pay 송수신(수금 금고·지출 버킷·한도·긴급정지) 안내 ② 외국인 근로자 복지 차원 급여·본국 송금 안내 서비스 ③ “직원도 보고, 사장도 보고” — 사장님/기업 관리자 뷰와 직원/근로자(일반 회원) 뷰 양쪽 노출 ④ “소상공인들도 외국인을 쓰는 경우가 많다” — 기업뿐 아니라 동네 매장(소상공인) 사장님·외국인 아르바이트·직원까지 ⑤ 직원 뷰에 “본국 가족도 캄프(5개국어)를 함께 설치” 안내 + 가족 초대 링크 복사.
+- **신설 `/my/` (KAMF MY, `my/index.html`)** — 캄프 전용 MY. AIDODO 통합 계정 위젯의 서버 확인 세션으로 역할 분기:
+  - **사장님(기업·매장 관리자) 뷰**: 상태 카드(사장님 · 기업·매장 관리자) + 바로가기(내 매장 정보·예약·문의·자동 CRM·Pay 가드레일·송금 파트너·사장님 관리 콘솔·통합 계정·캄프 홈) + `💳 Pay 송수신` 요약 + `🏭 외국인 근로자 복지` 안내 + **사전 신청 폼**.
+  - **직원·근로자(일반 회원) 뷰**: 상태 카드(직원 · 근로자) + 복지 송금 안내 바로가기 + 같은 Pay 송수신 요약(사장님·기업 설정 한도·긴급정지를 직원도 확인) + 복지 송금 카드 + **관심 표시 버튼**(연락처=로그인 이메일 자동 채움) + **본국 가족 캄프(5개국어 지원) 함께 설치 안내 + 가족 초대 링크 복사 버튼**(`https://kamf.aidodo.kr/?lang=<lang>&ref=family`, 복사 완료 피드백·클립보드 폴백).
+  - **비로그인(로그인 전 화면)**: 같은 Pay 송수신·복지 안내 섹션 + 통합 로그인(`account/?site=kamf&next=/my/`) 버튼 + 사장님 관리 콘솔 사전 신청 바로가기(`/kamf-owner/#payWelfare`).
+  - 헤더 KO/EN/VI/JA/ZH 드롭다운 · `☰` 접힘형 서랍 · `noindex` · 모바일 390 우선 카드 레이아웃.
+- **`/kamf-owner/`** — 같은 `💳 Pay 송수신 · 외국인 근로자(직원) 송금 복지` 섹션(사전 신청 폼 포함) 추가. 로그인 전에는 사장님용(사전 신청), 사장님 권한 없는 로그인 회원은 직원·근로자 뷰로 전환. KAMF MY 링크를 `/my/`로 연결(통합 계정 링크는 유지).
+- **`/?mode=owner#pay` (사장님 워크스페이스)** — 새 뷰 `#view-pay` + 서랍 「💳 Pay 송수신 · 외국인 직원 송금 복지」 + 사장님 홈 버튼. `#pay`·`#pay-welfare`·`#payWelfare`·`#welfare`·`#remittance` 딥링크 지원.
+- **공용 모듈** `assets/pay-welfare.js` + `assets/pay-welfare.css` — `/my/`, `/kamf-owner/`, 사장님 워크스페이스가 같은 5개국어 문구를 쓴다.
+  - **Pay 송수신 요약**: 🏦 수금 금고(Safe 2-of-3 · 입금 전용 · AI 출금 0원 · 사람 2-of-3 승인만) / 🧾 지출 버킷(플랫폼별 일일 한도·개별 긴급정지) / 📏 건당·일일·월간 한도(fail-closed) / ⏻ 원클릭 긴급정지 → `https://pay.aidodo.kr/#guardrails`.
+  - **외국인 근로자(직원) 복지 · 급여·본국 송금**: 센트비 SentBe(`SENDA` B2B API·`Kala`) · 한패스 Hanpass · GME Remit(`SPS`·`VAS`) 파트너 레일 → `https://pay.aidodo.kr/#remittance`.
+  - **비수탁 고지**: AIDODO는 자금을 직접 보관·송금하지 않으며(비수탁) 인가받은 소액해외송금 파트너가 자기 이름·라이선스로 송금, 파트너 제휴는 법인 설립 후 정식 진행 예정(현재 제휴 대기). 현재 Pay는 참조 구현(시범) 단계.
+  - **사전 신청 폼**: 구분(소상공인 매장 / 기업(법인·중소기업)) · 외국인 근로자(직원) 수 `1~2명 (소상공인·매장)` / `3~10명` / `11~30명` / `31명+` · 주요 국적(베트남·태국·인도네시아·중국·네팔·미얀마·캄보디아·필리핀·기타, 복수) · 회사·매장명(선택) · 연락처(이메일/전화, 필수) · 메모 · 연락 동의(필수).
+- **백엔드** `work/b2b-aidodo-api` `src/kamfPayWelfare.js` — `POST /v1/kamf/pay-welfare` 신설.
+  - `kind: owner_apply | worker_interest`, `entity_type: smb | sme`, `scale`, `nationalities`, `company_name`, `contact`, `note`, `consent`, `lang`, `source` 검증(CS 원장과 같은 연락처 규칙·IP 시간당 20회 제한).
+  - 저장: 기존 **CS 상담 원장**(`cs_consultations`, `site=kamf`, `category=도입 의향`, `agent_id=kamf`, `recommended_platforms=[pay]`, `status=in_progress`, `needs_owner_approval=false`) 접수 → 접수번호 `CS-YYYYMMDD-NNNN`.
+  - **TRACE 원장**(`trace_logs`, tenant `aidodo-ops`)에 `action=kamf.pay_welfare.requested` 1행 — `after_state`에 `schema=kamf.pay_welfare.v1`·`custody=false`·`partner_status=planned_after_incorporation`·마스킹 연락처(`contact_masked`)만 기록(원문 연락처는 CS 원장에만). TRACE 실패 시 CS 접수는 유지하고 `trace_recorded=false`로 정직하게 반환.
+  - `GET /v1/kamf/pay-welfare/health`(공개) · `GET /v1/kamf/pay-welfare`(관리자, `[Pay·송금복지]` 접수만) · `/v1/kamf/health`에 `payWelfare` 블록.
+  - 커밋 `ab59011` → `origin/main` 푸시 → 서울 Lightsail(`3.36.255.203`, `/opt/b2b-aidodo-api`) `git archive ab59011` 반영 · `.deploy-commit=ab59011…` · `systemctl restart b2b-aidodo-api` active · 롤백 백업 `/tmp/b2b-api-backup-acfb0ee.tgz`. 라이브 `GET https://api.aidodo.kr/v1/kamf/pay-welfare/health` → storage `{cs_consultations:true, trace:true}`.
+  - **라이브 실접수 1건 검증**: `POST https://api.aidodo.kr/v1/kamf/pay-welfare` → 201 · `CS-20261220-0001` · `TRACE-389` (`after_state.contact_masked=qa***@example.com`, 원문 연락처 미포함) — Supabase REST로 CS 행·TRACE 행 확인 후 **둘 다 삭제(204, 재조회 0건)**.
+- **캐시·지문**: `sw.js` `VERSION = kamf-v142-20261220pay1` (+ 셸에 `/my/`·`pay-welfare.js`·`pay-welfare.css` 추가) · `styles.css`·`place.css`·`owner-crm.css`·`i18n.js`·`app.js`·`owner-crm.js` `?v=20261220pay1` · `pay-welfare.js`·`pay-welfare.css` `?v=20261220pay1`.
+- **커밋**: `3c89943` → `origin/main` 푸시 → GitHub Pages 반영 확인(`sw.js` `kamf-v142-20261220pay1`, `/my/` 200, `/kamf-owner/`·`?mode=owner`에 `pay-welfare.js?v=20261220pay1` 포함).
+- **검증**:
+  - 백엔드 단위 `node --test test/kamf-pay-welfare.test.js` **16/16 PASS** · 기존 `kamf-consent`·`kamf` **47/47 PASS**.
+  - 로컬·라이브 Playwright **각 24/24 통과**: `/my/` 비로그인 · 사장님(사전 신청 폼 제출 payload·접수번호 표시) · 직원·근로자(관심 표시·가족 초대 링크 복사·클립보드) · `/kamf-owner/`(폼 제출) · `/?mode=owner#pay`(뷰·서랍 항목·폼 제출) × 390×844·1440×900 × KO/EN + vi/ja/zh 모바일 390 + 5개국어 문자열 점검. **콘솔 오류 0 · 가로 넘침 0px**.
+  - 기존 rail-note 회귀 체크 `work/_rail_note_verify/local_check.py` **14/14 PASS**.
+  - 증거: `work/_pay_welfare_verify/` (`local_result.json`, `live_result.json`, `shots_local/`, `shots_live/`, `local_check.py`) · 대표 라이브 스크린샷 `/workspace/downloads/kamf-my-pay-owner-390.png`·`-1440.png`, `kamf-my-pay-worker-390.png`, `kamf-my-pay-worker-en-1440.png`, `kamf-my-pay-guest-390.png`, `kamf-owner-pay-1440.png`, `kamf-owner-workspace-pay-1440.png`.
