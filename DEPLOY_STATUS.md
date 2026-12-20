@@ -1453,3 +1453,26 @@
   - 증거: `work/_pay_welfare_law_verify/` (`local_result.json`, `live_result.json`, `shots_local/`, `shots_live/`, `local_check.py`) · 대표 라이브 스크린샷 `/workspace/downloads/kamf-my-law-owner-390.png`·`kamf-my-law-owner-1440.png`·`kamf-my-law-worker-390.png`·`kamf-my-law-guest-en-1440.png`·`kamf-owner-law-1440.png`·`kamf-owner-workspace-law-1440.png`.
 - **도도 광장 TRACE**: `POST /v1/dodo/worklog` → **201** · **`TRACE-394`** (`root_id 394`, 담당 `d4:배은영` · `dev` · `done` · 협업 `d7`).
 - **정직한 한계**: 일반 실무 안내이며 개별 법적·노무 판단은 전문가 확인이 필요합니다. 급여이체 자동화·센트비 B2B 펌뱅킹 연계·파트너 제휴는 법인 설립 후 예정으로 문구에 명시했습니다. Pro 노무·세무 전문가 버튼은 `pro.aidodo.kr/#market`(노무·인사 카드), 캄프 AI 매니저 버튼은 `cs.aidodo.kr/?site=kamf`로 연결됩니다.
+
+---
+
+## 2026-12-20 (54차) — 🤝 외국인 직원 현장 상황별 대응 참고 사례 4종 · 바로 묻기 Q&A · Pro 전문가 4종 연결
+
+요청: 캄프 `/my/`·`/kamf-owner/`·`?mode=owner#pay` 공용 모듈(`assets/pay-welfare.js`·`pay-welfare.css`)에 **「외국인 직원 현장 상황별 대응 사례 & 바로 묻기 공간」** 추가·배포·검증. 대표님 지시: 법률·노무 자문이 아닌 **공개 행정 절차·신고 기한·현장 소통 참고 사례**로만 안내하고 법적 판정·유권해석 표현 금지, 상단·답변 출력에 고지 고정, 전문가는 **공인노무사·변호사·행정사·세무사 4종**을 역할과 함께 `pro.aidodo.kr/#market`으로 연결.
+
+- **사례 카드 `#pwCases` (5개국어, `/my/`·`/kamf-owner/`·`?mode=owner#pay` 공통 노출)**
+  - 상단 고지: `⚠️ 법률·노무 자문이 아닌 일반 행정·현장 참고 안내입니다. 개별 분쟁·처분 판단은 고용노동부(1350)·외국인력상담센터(1577-0071) 또는 공인노무사·Pro 전문가 상담을 이용하세요.`(5개국어) — 답변 출력(`[data-pw-disc="answer"]`)에도 동일 고지.
+  - **CASE 1 의사소통·업무 지시 오해**: 다국어 근로계약서·업무 수칙 서면 교부 / 통역·번역 앱·모국어 확인 / 구두 지시만 하지 않고 문자·카톡 기록.
+  - **CASE 2 무단 이탈(연락 두절·도망)**: ① 5일 이상 결근·연락 두절 시 통화·문자 기록 확보 ② 발생(인지)일로부터 **15일 이내** 고용센터(고용허가제)·출입국·외국인청(하이코리아) **고용변동신고** 절차 확인(제도상 미신고 시 과태료·고용제한 등 불이익 가능 안내) ③ 미지급 급여는 임의로 떼지 말고 별도 정산·보관(공탁 등).
+  - **CASE 3 급여·휴일·숙소비 의견 충돌**: 근로계약서·사전 공제 동의서 기준 확인 / 일방적 공제는 피하고 급여명세서 항목별 표시 / 외국인력상담센터 1577-0071(다국어)·고용노동부 1350 상담.
+  - **CASE 4 중도 퇴사·사업장 변경 요청**: 임의 퇴직 처리 전 사유·합의 확인 / 퇴직금(1년 이상)·금품 청산 기한(14일 이내) 확인 / 4대보험 상실신고·고용변동신고 기한 체크.
+  - 직원 뷰에는 사례별 「직원이라면」 안내 4줄 추가, 제목·리드 직원 눈높이로 분리.
+- **바로 묻기 Q&A (`#pwAsk`)**: 자주 겪는 상황 칩 4종(`직원이 며칠째 연락이 안 돼요`·`기숙사비·식비 공제 다툼이 있어요`·`말이 안 통해서 지시가 전달 안 돼요`·`갑자기 그만두고 다른 데 가겠다고 해요`, 5개국어) 클릭 → 질문창 자동 입력. `AI에게 바로 묻어보기` → 화면 내 1차 가이드(주제 매칭: 의사소통/이탈/급여·숙소/퇴사·사업장 변경/일반) 즉시 표시 — 고지 + 공식 창구(1350·1577-0071) + **Pro 전문가 4종**(공인노무사·변호사·행정사·세무사) + `캄프 AI 상담으로 이어서 묻기`(`https://cs.aidodo.kr/?site=kamf&lang=..&q=질문`)·`Pro 전문가 상담`·`질문 복사`. 카드 하단 `#pwExperts`에도 전문가 4종 + 공식 창구 상시 노출. 사례 펼침의 `이 상황으로 바로 묻기` 버튼으로도 입력·가이드 실행.
+- **cs-aidodo 연동**: `work/cs-aidodo/index.html`에 `?q=` 질문 자동 입력·전송 추가(캠프 「AI에게 바로 묻기」 연동). 커밋 `c5a0494` → `origin/main` 푸시 → 라이브 확인.
+- **캐시·지문**: `sw.js` `VERSION = kamf-v144-20261220cases1` · `index.html`·`my/index.html`·`kamf-owner/index.html` `?v=20261220cases1`(i18n·pay-welfare·app·owner-crm 포함).
+- **커밋·배포**: `kamf-aidodo` `7ead694` → `origin/main` → GitHub Pages 반영 확인(`sw.js` `kamf-v144-20261220cases1`, `/my/`·`assets/pay-welfare.js` `pwCases` 200).
+- **검증**: 로컬·라이브 Playwright **각 24/24 통과** (`work/_pay_welfare_cases_verify/local_check.py`, 390×844·1440×900 × KO/EN + vi/ja/zh 모바일 390): 사례 4종 펼침·상단/답변 고지·칩 자동 입력·커스텀 질문 주제 매칭(2·3·1·4·일반)·공식 링크(tel:1350·tel:15770071)·Pro 전문가 4종 전 링크 `pro.aidodo.kr/#market`·cs 링크 `site=kamf&q=` 인코딩·질문 복사·사전 신청 폼·법 가이드 6/5항목 회귀·5개국어 문자열 196키·**콘솔 오류 0 · 가로 넘침 0px**.
+  - `cs.aidodo.kr/?site=kamf&lang=ko&q=...` 라이브: 질문 자동 전송·응답 확인(`work/_pay_welfare_cases_verify/cs_q_live.py`, `shots_live/cs-q-live-390.png`, 오류 0).
+  - 증거: `work/_pay_welfare_cases_verify/` (`local_result.json`·`live_result.json`·`shots_local/`·`shots_live/`) · 대표 라이브 스크린샷 `/workspace/downloads/kamf-my-cases-guest-390.png`·`-1440.png`·`kamf-my-cases-guest-en-1440.png`·`kamf-my-cases-worker-390.png`·`kamf-owner-cases-1440.png`·`kamf-owner-workspace-cases-1440.png`·`kamf-cs-q-live-390.png`.
+- **도도 광장 TRACE**: `POST /v1/dodo/worklog` → **201** · **`TRACE-395`** (담당 `d4:배은영` · `dev` · `done` · 협업 `d7`).
+- **정직한 한계**: 법률·노무 자문이 아닌 일반 행정·현장 참고 안내. 개별 분쟁·처분 판단은 1350·1577-0071·공인 전문가 상담으로 안내. `b2b-aidodo-api`는 수정하지 않음.
