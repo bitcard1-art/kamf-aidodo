@@ -215,6 +215,49 @@
 .kfly-regs li b { font-weight: 800; color: #13211F; }
 .kfly-regs li em { font-style: normal; font-size: 11px; color: #6B7A77; white-space: nowrap; }
 
+/* 계산대 QR 카드 안에 실제 QR 이미지 즉시 표시 */
+.kfly-hero-qr {
+  display: flex; align-items: center; justify-content: center;
+  width: min(240px, 62vw); aspect-ratio: 1 / 1; margin: 6px auto 12px;
+  padding: 10px; background: #fff; border: 1px solid #D5E7E2; border-radius: 16px;
+}
+.kfly-hero-qr svg, .kfly-hero-qr img { width: 100% !important; height: 100% !important; display: block; }
+.kfly-hero-qr svg path { shape-rendering: crispEdges; }
+.kfly-qr-wait { font-size: 12px; color: #6B7A77; text-align: center; }
+.kfly-auto-toggle { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 2px 0 10px; padding: 10px 12px; border: 1px solid #DDEBE8; border-radius: 12px; background: #F7FBF9; font-size: 13px; font-weight: 800; color: #123D36; }
+.kfly-switch { display: inline-flex; align-items: center; gap: 8px; min-width: 78px; min-height: 40px; padding: 4px 10px 4px 5px; border: 1px solid #C9D9D5; border-radius: 999px; background: #E7EEEC; color: #4C5B58; font: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer; }
+.kfly-switch i { display: block; width: 30px; height: 30px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); transition: transform .15s ease; }
+.kfly-switch b { min-width: 26px; text-align: center; }
+.kfly-switch.is-on { background: #0E5B52; border-color: #0E5B52; color: #fff; flex-direction: row-reverse; padding: 4px 5px 4px 10px; }
+.kfly-switch:disabled { opacity: .6; cursor: default; }
+
+/* 사장님 홈(/?mode=owner) — 계산대 QR · 무료 연장 현황 · 자동 CRM 스위치 */
+.ow-fly { border: 1px solid #BFE4DC; background: linear-gradient(180deg, #F1FAF7, #fff); }
+.ow-fly h3 { display: flex; align-items: center; gap: 6px; }
+.ow-fly-grid { display: grid; grid-template-columns: minmax(0, 180px) minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 6px; }
+.ow-fly-qr { display: flex; align-items: center; justify-content: center; aspect-ratio: 1 / 1; width: 100%; padding: 8px; background: #fff; border: 1px solid #D5E7E2; border-radius: 14px; }
+.ow-fly-qr svg, .ow-fly-qr img { width: 100% !important; height: 100% !important; display: block; }
+.ow-fly-qr svg path { shape-rendering: crispEdges; }
+.ow-fly-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 12px; }
+.ow-fly-box { border: 1px solid #DDEBE8; border-radius: 12px; padding: 12px; background: #fff; min-width: 0; }
+.ow-fly-box h4 { margin: 0 0 6px; font-size: 13.5px; font-weight: 850; color: #123D36; }
+.ow-fly-box p { margin: 4px 0 0; font-size: 12.5px; line-height: 1.55; color: #33443F; word-break: keep-all; }
+.ow-fly-box .ow-fly-rule b { color: #0E5B52; }
+.ow-fly-bar { height: 9px; background: #EDF2F1; border-radius: 999px; overflow: hidden; margin: 8px 0 4px; }
+.ow-fly-bar i { display: block; height: 100%; background: linear-gradient(90deg, #12786C, #0E5B52); border-radius: 999px; }
+.ow-fly-auto-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ow-switch { display: inline-flex; align-items: center; gap: 8px; min-width: 84px; min-height: 42px; padding: 4px 10px 4px 5px; border: 1px solid #C9D9D5; border-radius: 999px; background: #E7EEEC; color: #4C5B58; font: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer; }
+.ow-switch i { display: block; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+.ow-switch b { min-width: 28px; text-align: center; }
+.ow-switch.is-on { background: #0E5B52; border-color: #0E5B52; color: #fff; flex-direction: row-reverse; padding: 4px 5px 4px 10px; }
+.ow-switch:disabled { opacity: .6; cursor: default; }
+.ow-fly-link { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #5B6B66; word-break: break-all; }
+@media (max-width: 640px) {
+  .ow-fly-grid { grid-template-columns: minmax(0, 1fr); }
+  .ow-fly-qr { width: min(230px, 64vw); margin: 0 auto; }
+  .ow-fly-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 720px) {
   .kfly-row { grid-template-columns: minmax(0, 1fr); }
   .kfly-tiers { grid-template-columns: repeat(2, minmax(0, 1fr)); }

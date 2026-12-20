@@ -77,8 +77,19 @@
     foot_l_back: '발 뒤(왼)', foot_r_back: '발 뒤(오른)'
   };
 
+  var LS_STORE = 'kamf.crm.storeKey';
+  function savedStoreKey() { try { return localStorage.getItem(LS_STORE) || ''; } catch (e) { return ''; } }
+  function saveStoreKey(k) { try { if (k) localStorage.setItem(LS_STORE, k); } catch (e) {} }
+  function myStores() {
+    return fetch(String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/crm/console/my-stores', {
+      credentials: 'include', headers: { 'content-type': 'application/json' }, cache: 'no-store'
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) { return (d && d.ok && Array.isArray(d.stores)) ? d.stores : []; })
+      .catch(function () { return []; });
+  }
+
   var state = {
-    storeKey: 'seoul',
+    storeKey: '',
     lang: 'ko',
     tab: 'qr',
     data: null,
@@ -115,6 +126,18 @@
 
   function qStore() { return 'store=' + encodeURIComponent(state.storeKey); }
 
+  /* 매장 키 결정 — 기본값('seoul')을 두지 않는다. 저장된 키 → 내 매장 목록 순서로 찾는다. */
+  function resolveStore() {
+    if (state.storeKey) return Promise.resolve(state.storeKey);
+    var saved = savedStoreKey();
+    if (saved) { state.storeKey = saved; return Promise.resolve(saved); }
+    return myStores().then(function (list) {
+      var k = list && list[0] ? String(list[0].store_key || '') : '';
+      if (k) { state.storeKey = k; saveStoreKey(k); }
+      return k;
+    });
+  }
+
   /* 5단계 플라이휠 현황 — 매장 QR·모집 수·무료 기간·자동 CRM (별도 라우트 /console/flywheel) */
   function loadFly() {
     if (!state.storeKey) return Promise.resolve();
@@ -139,6 +162,31 @@
     }
   }
 
+  /* 매장 QR 탭의 「계산대 QR」 카드에 실제 QR 이미지(SVG)를 즉시 그린다. */
+  function paintHeroQr() {
+    var box = document.getElementById('kflyHeroQr');
+    if (!box) return;
+    var qr = state.fly && state.fly.qr;
+    if (!qr || !qr.url) {
+      box.innerHTML = '<span class="kfly-qr-wait">' + esc(L5('QR을 준비하고 있습니다…', 'Preparing your QR…', 'Đang chuẩn bị QR…', 'QRを準備中…', '正在準備 QR…')) + '</span>';
+      return;
+    }
+    box.innerHTML = '';
+    if (typeof window.qrcode === 'function') {
+      try {
+        var q = window.qrcode(0, 'M');
+        q.addData(qr.url); q.make();
+        box.innerHTML = q.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+        return;
+      } catch (e) { /* 아래 이미지 폴백 */ }
+    }
+    var img = document.createElement('img');
+    img.src = API + '/qr/' + encodeURIComponent(qr.token) + '.svg';
+    img.alt = L5('계산대 QR 코드', 'Counter QR code', 'Mã QR tại quầy', 'レジQRコード', '櫃台 QR 碼');
+    img.className = 'kfly-qr-img';
+    box.appendChild(img);
+  }
+
   function openPrintCard() {
     if (!state.fly || !state.fly.qr) return;
     if (window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.openPrintCard) {
@@ -151,31 +199,47 @@
     if (state.loading) return Promise.resolve();
     state.loading = true;
     if (!silent) { state.error = null; render(); }
-    return api('/console?' + qStore())
-      .then(function (r) {
+    return resolveStore().then(function (key) {
+      if (!key) {
         state.loading = false;
-        if (r.status === 401) { state.error = 'login'; state.data = null; render(); return; }
-        if (r.status === 403) { state.error = 'other_owner'; state.data = null; render(); return; }
-        if (r.status !== 200 || !r.data.ok) { state.error = 'failed'; render(); return; }
         state.error = null;
-        state.data = r.data;
-        if (r.data.claimed) {
-          loadFly().then(function () {
-            render();
-            if (state.autoShowQr && state.fly && state.fly.qr) {
-              state.autoShowQr = false;
-              openOwnerQr();
-            }
-          });
-        } else {
-          render();
-        }
-      })
-      .catch(function () {
-        state.loading = false;
-        state.error = 'network';
+        state.fly = null;
+        state.data = {
+          claimed: false, needs_registration: true, store: { store_key: '' }, settings: {},
+          stats: {}, sources: [], focus_parts: [], recent_visits: [], customers: [],
+          internal_feedback: [], greetings: [], coupons: []
+        };
         render();
-      });
+        return;
+      }
+      state.storeKey = key;
+      return api('/console?' + qStore())
+        .then(function (r) {
+          state.loading = false;
+          if (r.status === 401) { state.error = 'login'; state.data = null; render(); return; }
+          if (r.status === 403) { state.error = 'other_owner'; state.data = null; render(); return; }
+          if (r.status !== 200 || !r.data.ok) { state.error = 'failed'; render(); return; }
+          state.error = null;
+          state.data = r.data;
+          if (r.data.claimed) {
+            saveStoreKey(state.storeKey);
+            loadFly().then(function () {
+              render();
+              if (state.autoShowQr && state.fly && state.fly.qr) {
+                state.autoShowQr = false;
+                openOwnerQr();
+              }
+            });
+          } else {
+            render();
+          }
+        })
+        .catch(function () {
+          state.loading = false;
+          state.error = 'network';
+          render();
+        });
+    });
   }
 
   function act(path, opts) {
@@ -264,7 +328,7 @@
           '<button type="button" class="btn btn-ghost btn-sm" data-crm-go="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" data-crm-refresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
           '<button type="button" class="btn btn-primary btn-sm" data-crm-gen>' + L5('안부 초안 만들기', 'Create hello drafts', 'Tạo lời hỏi thăm', 'ご挨拶の下書きを作る', '建立問候草稿') + '</button>' +
-          greetingCta() +
+          (d && d.claimed ? greetingCta() : '') +
         '</div>' +
       '</div>';
 
@@ -292,6 +356,7 @@
     if (state.notice) setTimeout(function () { var n = $('.kcrm-notice'); if (n) n.textContent = ''; }, 4200);
     state.notice = null;
     if (state.selectedCustomer && state.detail) host.insertAdjacentHTML('beforeend', detailModal());
+    if (d && d.claimed && state.tab === 'qr') paintHeroQr();
   }
 
   function claimCard(d) {
@@ -398,7 +463,8 @@
       '<article class="kfly-hero">' +
         '<h3>' + L5('계산대에서 손님에게 이 화면을 보여 주세요', 'Show this screen to the guest at checkout', 'Hãy đưa màn hình này cho khách khi tính tiền', 'お会計のとき、この画面をお客様に見せてください', '結帳時把這個畫面給客人看') + '</h3>' +
         '<p>' + L5('프린터 없이 사장님 휴대폰만 내밀면 됩니다. 손님이 찍으면 단골 등록과 첫 방문 할인 쿠폰이 바로 나옵니다.', 'No printer needed — just hold up your phone. Scanning signs the guest up as a regular and issues the first-visit discount coupon on the spot.', 'Không cần máy in — chỉ đưa điện thoại ra. Khách quét là đăng ký khách quen và nhận ngay mã giảm giá lần đầu.', 'プリンター不要、オーナーのスマホを差し出すだけ。読み取ると常連登録と初回割引クーポンがすぐ出ます。', '不用印表機，拿老闆的手機給客人看就好。掃描後立即完成常客註冊並發放首次到訪折扣券。') + '</p>' +
-        '<button type="button" class="kfly-primary" data-fw-show-qr>' + L5('📱 계산대에서 손님에게 보여주기 — 전체화면 QR', '📱 Show at the counter — full-screen QR', '📱 Hiển thị tại quầy — QR toàn màn hình', '📱 レジで見せる — 全画面QR', '📱 在櫃台給客人看 — 全螢幕 QR') + '</button>' +
+        '<div class="kfly-hero-qr" id="kflyHeroQr" aria-label="' + esc(L5('계산대 QR 코드', 'Counter QR code', 'Mã QR tại quầy', 'レジQRコード', '櫃台 QR 碼')) + '"><span class="kfly-qr-wait">' + esc(L5('QR을 준비하고 있습니다…', 'Preparing your QR…', 'Đang chuẩn bị QR…', 'QRを準備中…', '正在準備 QR…')) + '</span></div>' +
+        '<button type="button" class="kfly-primary" data-fw-show-qr>' + L5('📱 즉시 보여주기 — 전체화면 QR', '📱 Show now — full-screen QR', '📱 Hiển thị ngay — QR toàn màn hình', '📱 すぐ見せる — 全画面QR', '📱 立即顯示 — 全螢幕 QR') + '</button>' +
         '<p class="kfly-hero-sub">' + L5('첫 방문 할인 ', 'First-visit ', 'Giảm giá lần đầu ', '初回割引 ', '首次到訪折扣 ') + esc(offer.discount_text || '') + ' · ' + esc(offer.label || '') + '</p>' +
         '<div class="kfly-subacts">' +
           '<button type="button" class="btn btn-ghost btn-sm" data-fw-print-card>' + L5('🖨️ 테이블·카운터용 인쇄 QR 카드', '🖨️ Printable QR card for tables & counter', '🖨️ Thẻ QR in cho bàn · quầy', '🖨️ テーブル・カウンター用印刷QRカード', '🖨️ 桌子・櫃台用列印 QR 卡') + '</button>' +
@@ -416,13 +482,18 @@
           '<p class="kfly-next">' + esc(nextLine) + '</p>' +
           '<div class="kfly-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><i style="width:' + pct + '%"></i></div>' +
           '<div class="kfly-tiers">' + tiersHtml + '</div>' +
-          '<p class="kfly-free">' + L5('무료 기간 연장', 'Free-period extension', 'Gia hạn miễn phí', '無料期間の延長', '免費期間延長') + ': <b>' + L5('단골 50명 +1개월 · 100명 +3개월 · 200명 +6개월 (보상 누적 최대 9개월·총 12개월 상한)', '50 regulars +1 month · 100 +3 months · 200 +6 months (bonus capped at 9 months · 12 months total)', '50 khách +1 tháng · 100 +3 tháng · 200 +6 tháng (tối đa 9 tháng thưởng · tổng 12 tháng)', '常連50人 +1か月・100人 +3か月・200人 +6か月（報酬累計最大9か月・合計12か月上限）', '常客 50 位 +1 個月 · 100 位 +3 個月 · 200 位 +6 個月（獎勵累計上限 9 個月 · 總計 12 個月上限）') + '</b>' +
-            ' · ' + L5('검증 단골(verified 이상)만 집계', 'verified regulars only', 'chỉ tính khách đã xác minh', '検証済み常連のみ集計', '僅計已驗證常客') +
+          '<p class="kfly-free"><b>' + L5('무료 기간 연장 규칙', 'Free-period extension', 'Gia hạn miễn phí', '無料期間の延長', '免費期間延長') + ':</b> ' + L5('기본 3개월 무료 + 보상 최대 9개월 = <b>총 12개월 상한</b>', 'Base 3 free months + up to 9 bonus months = 12 months total cap', '3 tháng miễn phí cơ bản + tối đa 9 tháng thưởng = tổng cộng tối đa 12 tháng', '基本3か月無料＋報酬最大9か月＝合計12か月上限', '基本 3 個月免費 + 獎勵最多 9 個月 = 總計 12 個月上限') + '<br>' +
+            '<b>' + L5('단골 50명 +1개월 · 100명 +3개월 · 200명 +6개월</b> (300명·500명 추가 구간은 상한 내 제안 기준)', '50 regulars +1 month · 100 +3 months · 200 +6 months (300/500 tiers are proposals within the cap)', '50 khách +1 tháng · 100 +3 tháng · 200 +6 tháng (mốc 300·500 là đề xuất trong giới hạn)', '常連50人 +1か月・100人 +3か月・200人 +6か月（300人・500人は上限内の提案基準）', '常客 50 位 +1 個月 · 100 位 +3 個月 · 200 位 +6 個月（300、500 位為上限內提案基準）') + '<br>' +
+            ' ' + L5('검증 단골(verified 이상)만 집계', 'verified regulars only', 'chỉ tính khách đã xác minh', '検証済み常連のみ集計', '僅計已驗證常客') +
             (extHist ? '<ul class="kfly-hist">' + extHist + '</ul>' : '') + '</p>' +
           '<p class="kfly-free">' + L5('유료 전환', 'Paid plan', 'Gói trả phí', '有料プラン', '付費方案') + ': ' + esc(billing.note || L5('무료 기간 종료 후 월 29,000원(VAT 별도) — 자동결제 없음 · 사장님 직접 결제로만 전환', 'After the free period: KRW 29,000/month (VAT excluded) — no auto-charge, owner pays manually', 'Sau thời gian miễn phí: 29.000 KRW/tháng (chưa VAT) — không tự động trừ tiền', '無料期間終了後：月29,000ウォン（VAT別）— 自動決済なし・オーナーが直接決済', '免費期間結束後：每月 29,000 韓元（VAT 另計）— 無自動扣款，僅由老闆自行付款')) + '</p>' +
         '</article>' +
 
-        '<article class="ow-card kcrm-card"><h3>' + L5('자동 CRM — 생일 쿠폰 · 미방문 안내', 'Auto CRM — birthday coupons & dormant guests', 'CRM tự động — mã sinh nhật · khách lâu không đến', '自動CRM — 誕生日クーポン・ご無沙汰', '自動 CRM — 生日券 · 久未到訪問候') + ' <span class="kcrm-tag ' + (auto.enabled ? '' : 'off') + '">' + (auto.enabled ? L5('켜짐', 'On', 'Bật', 'オン', '開啟') : L5('꺼짐', 'Off', 'Tắt', 'オフ', '關閉')) + '</span></h3>' +
+        '<article class="ow-card kcrm-card"><h3>' + L5('자동 CRM — 생일 쿠폰 · 미방문 안내', 'Auto CRM — birthday coupons & dormant guests', 'CRM tự động — mã sinh nhật · khách lâu không đến', '自動CRM — 誕生日クーポン・ご無沙汰', '自動 CRM — 生日券 · 久未到訪問候') + ' <span class="kcrm-tag ' + (auto.enabled ? '' : 'off') + '">' + (auto.enabled ? L5('켜짐 ON', 'On', 'Bật', 'オン', '開啟') : L5('꺼짐 OFF', 'Off', 'Tắt', 'オフ', '關閉')) + '</span></h3>' +
+          '<div class="kfly-auto-toggle">' +
+            '<span>' + L5('자동 CRM 켜고 끄기', 'Turn automatic CRM on/off', 'Bật / tắt CRM tự động', '自動CRMのON／OFF', '自動 CRM 開關') + '</span>' +
+            '<button type="button" class="kfly-switch' + (auto.enabled ? ' is-on' : '') + '" role="switch" aria-checked="' + (auto.enabled ? 'true' : 'false') + '" data-fw-toggle-auto aria-label="' + esc(L5('자동 CRM 켜고 끄기', 'Turn automatic CRM on/off', 'Bật / tắt CRM tự động', '自動CRMのON／OFF', '自動 CRM 開關')) + '"><i aria-hidden="true"></i><b>' + (auto.enabled ? 'ON' : 'OFF') + '</b></button>' +
+          '</div>' +
           '<div class="kcrm-form">' +
             '<label class="kfly-auto-opt"><input type="checkbox" id="fwAutoOn"' + (auto.enabled ? ' checked' : '') + '><span>' + L5('자동 CRM 켜기', 'Enable automatic CRM', 'Bật CRM tự động', '自動CRMをオン', '開啟自動 CRM') + '<small>' + L5('광고성 CRM 수신에 동의한 검증 단골에게만 생일 쿠폰·안내를 준비합니다. 외부 유료 문자 없이 앱 내 알림함·쿠폰 지갑 + 동의자 이메일($0)로만 보냅니다.', 'Only verified regulars who consented to marketing CRM get birthday coupons and notes. No paid SMS — in-app inbox and coupon wallet, plus email for consenting guests ($0).', 'Chỉ khách quen đã xác minh và đồng ý nhận tin quảng cáo mới có mã sinh nhật và lời nhắn. Không SMS trả phí — hộp thông báo, ví mã trong ứng dụng và email ($0) cho người đồng ý.', '広告性CRM受信に同意した検証済み常連にだけ誕生日クーポン・ご案内を用意します。有料SMSなしで、アプリ内お知らせ・クーポン財布＋同意者のメール（$0）のみ。', '僅對同意廣告性 CRM 的已驗證常客準備生日券與問候。不使用付費簡訊，只透過 App 通知匣、優惠券錢包與同意者電子郵件（$0）。') + '</small></span></label>' +
             '<label class="kfly-auto-opt"><input type="checkbox" id="fwAutoBirthday"' + (auto.birthday_enabled ? ' checked' : '') + '><span>' + L5('생일 쿠폰 자동 발급', 'Issue birthday coupons automatically', 'Tự cấp mã sinh nhật', '誕生日クーポンを自動発行', '自動發放生日優惠券') + '</span></label>' +
@@ -714,7 +785,7 @@
     return '<div class="kcrm-form">' +
       '<div class="kcrm-form-row">' +
         '<label class="kcrm-field"><span>' + L5('매장 키 (주소에 쓰는 값)', 'Store key (used in the link)', 'Khoá quán (dùng trong liên kết)', '店舗キー（リンクに使う値）', '店家代碼（連結用）') + '</span>' +
-          '<input id="crmStoreKey" type="text" value="' + esc(s.store_key || state.storeKey) + '"' + (claim ? '' : ' readonly') + ' maxlength="80"></label>' +
+          '<input id="crmStoreKey" type="text" value="' + esc(s.store_key || state.storeKey || '') + '"' + (claim ? '' : ' readonly') + ' maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(L5('예: nhatrang-myshop', 'e.g. nhatrang-myshop', 'ví dụ: nhatrang-myshop', '例：nhatrang-myshop', '例如：nhatrang-myshop')) + '"></label>' +
         '<label class="kcrm-field"><span>' + L5('매장 이름', 'Store name', 'Tên quán', '店舗名', '店家名稱') + '</span>' +
           '<input id="crmStoreName" type="text" value="' + esc(s.name || '') + '" maxlength="80"></label>' +
       '</div>' +
@@ -832,7 +903,7 @@
     var langs = [];
     $$('[data-crm-lang]').forEach(function (c) { if (c.checked) langs.push(c.getAttribute('data-crm-lang')); });
     return {
-      store_key: (document.getElementById('crmStoreKey') || {}).value || state.storeKey,
+      store_key: String((document.getElementById('crmStoreKey') || {}).value || state.storeKey || '').trim().toLowerCase(),
       name: (document.getElementById('crmStoreName') || {}).value || '',
       kind: (document.getElementById('crmStoreKind') || {}).value || 'etc',
       city: (document.getElementById('crmStoreCity') || {}).value || '',
@@ -919,15 +990,49 @@
     if (t.closest('[data-crm-close]')) { state.selectedCustomer = null; state.detail = null; render(); return; }
     var sv = t.closest('[data-crm-save-store]');
     if (sv) {
-      act('/console/store', { method: 'PUT', body: collectStore() }).then(function (r) {
+      var cs = collectStore();
+      if (!cs.store_key) {
+        state.notice = L5('매장 키를 입력해 주세요. (예: nhatrang-myshop)', 'Please enter a store key (e.g. nhatrang-myshop).', 'Hãy nhập khoá quán (ví dụ: nhatrang-myshop).', '店舗キーを入力してください（例：nhatrang-myshop）。', '請輸入店家代碼（例如 nhatrang-myshop）。');
+        render();
+        var kInp = document.getElementById('crmStoreKey');
+        if (kInp) kInp.focus();
+        return;
+      }
+      act('/console/store', { method: 'PUT', body: cs }).then(function (r) {
         if (r && r.status === 200) {
-          state.storeKey = collectStore().store_key;
+          state.storeKey = cs.store_key;
+          saveStoreKey(cs.store_key);
+          state.fly = null;
           /* 매장 등록(동의·소유자 연결) 직후 → 매장 QR 탭으로, 전체화면 계산대 QR을 바로 띄운다 */
           if (r.data && r.data.created) {
             state.tab = 'qr';
             state.autoShowQr = true;
             state.notice = L5('매장 등록 완료! 계산대에서 보여 줄 QR 화면을 바로 열었습니다.', 'Store registered! Your counter QR screen is open now.', 'Đã đăng ký quán! Màn hình QR tại quầy vừa mở.', '店舗登録完了！レジで見せるQR画面をすぐ開きました。', '店家註冊完成！已立即開啟櫃台 QR 畫面。');
           }
+        }
+        load(true);
+      });
+      return;
+    }
+    if (t.closest('[data-fw-toggle-auto]')) {
+      var tgBtn = t.closest('[data-fw-toggle-auto]');
+      var curAuto = (state.fly && state.fly.automation) || {};
+      var nextOn = !curAuto.enabled;
+      tgBtn.disabled = true;
+      act('/console/flywheel/automation?' + qStore(), {
+        method: 'PUT',
+        body: {
+          enabled: nextOn,
+          birthday_enabled: curAuto.birthday_enabled !== false,
+          dormant_enabled: curAuto.dormant_enabled !== false,
+          dormant_days: Number(curAuto.dormant_days || 60)
+        }
+      }).then(function (r) {
+        if (r && r.status === 200 && r.data && r.data.ok) {
+          state.fly = r.data;
+          state.notice = nextOn
+            ? L5('자동 CRM을 켰습니다.', 'Automatic CRM is on.', 'Đã bật CRM tự động.', '自動CRMをオンにしました。', '已開啟自動 CRM。')
+            : L5('자동 CRM을 껐습니다.', 'Automatic CRM is off.', 'Đã tắt CRM tự động.', '自動CRMをオフにしました。', '已關閉自動 CRM。');
         }
         load(true);
       });
@@ -1053,8 +1158,12 @@
   window.KAMF_OWNER_CRM = {
     render: function (opts) {
       opts = opts || {};
-      if (opts.storeKey && opts.storeKey !== state.storeKey) state.fly = null;
-      if (opts.storeKey) state.storeKey = opts.storeKey;
+      if (opts.storeKey && opts.storeKey !== state.storeKey) {
+        state.storeKey = opts.storeKey;
+        saveStoreKey(opts.storeKey);
+        state.fly = null;
+        state.data = null;
+      }
       var host = document.getElementById('crmBody');
       if (!host) return;
       if (state.tab === 'settings') setTimeout(paintQr, 30);
@@ -1064,6 +1173,7 @@
     setStore: function (key) {
       if (key && key !== state.storeKey) {
         state.storeKey = key;
+        saveStoreKey(key);
         state.data = null;
         state.fly = null;
         state.detail = null;

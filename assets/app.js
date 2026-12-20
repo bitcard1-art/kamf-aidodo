@@ -7123,27 +7123,33 @@
     if (!body) return;
     const u = (s && s.user) || {};
     const who = u.name || u.email || '';
-    const roleTxt = u.isAdmin ? L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員') : L5('손님', 'Guest', 'Khách', 'お客様', '客人');
-    if (t) t.textContent = L5('이미 통합 로그인되어 있습니다', 'You are already signed in', 'Bạn đã đăng nhập rồi', 'すでに統合ログイン済みです', '您已整合登入');
-    if (lead) lead.textContent = L5('사장님 화면은 사장님 권한이 있는 계정으로 열립니다 — 아래 3단계로 바로 받을 수 있습니다', 'The owner screen opens for accounts with owner permission — get it right here in 3 steps', 'Màn hình chủ quán mở cho tài khoản có quyền chủ quán — nhận ngay theo 3 bước dưới đây', 'オーナー画面はオーナー権限のあるアカウントで開きます — 下の3ステップですぐ取得できます', '老闆畫面以擁有老闆權限的帳號開啟 —— 可依下方 3 個步驟立即取得');
+    const roleTxt = u.isAdmin ? L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員') : L5('일반 회원 · 직원·손님', 'Member · employee/guest', 'Thành viên · nhân viên/khách', '一般会員・従業員／お客様', '一般會員 · 員工／顧客');
+    if (t) t.textContent = L5('직원·손님(일반 회원)으로 로그인되어 있습니다', 'Signed in as an employee/guest (member)', 'Đã đăng nhập với vai trò nhân viên/khách (thành viên)', '従業員・お客様（一般会員）でログイン中です', '已以員工／顧客（一般會員）身分登入');
+    if (lead) lead.textContent = L5('사장님 화면은 사장님 권한이 있는 계정에서만 열립니다. 쿠폰 지갑·Pay 급여·본국 송금 복지·본국 가족 캄프 초대는 KAMF MY(직원·손님 화면)에서 바로 쓸 수 있습니다.', 'The owner screen opens only for accounts with owner permission. The coupon wallet, Pay payroll & remittance welfare and the family invite to KAMF are right in KAMF MY (employee/guest view).', 'Màn hình chủ quán chỉ mở cho tài khoản có quyền chủ quán. Ví mã, phúc lợi lương · chuyển tiền và lời mời gia đình dùng KAMF có ngay trong KAMF MY (giao diện nhân viên/khách).', 'オーナー画面はオーナー権限のあるアカウントでのみ開きます。クーポン財布・Pay給与・本国送金福利・母国家族のKAMF招待はKAMF MY（従業員・お客様画面）ですぐ使えます。', '老闆畫面只有具老闆權限的帳號才能開啟。優惠券錢包、Pay 薪資與本國匯款福利、邀請祖國家人在 KAMF，都能在 KAMF MY（員工／顧客畫面）直接使用。');
     body.innerHTML = '' +
       '<div class="lg-step lg-member">' +
         '<p class="lg-t">' + PL_ICON.people + L5('지금 로그인된 계정', 'Currently signed-in account', 'Tài khoản đang đăng nhập', '現在ログイン中のアカウント', '目前登入的帳號') + '</p>' +
         '<p class="lg-who"><b>' + esc(who) + '</b>' + (u.email ? ' <span>' + esc(u.email) + '</span>' : '') + '</p>' +
         '<p class="lg-role"><span class="lg-role-tag">' + esc(roleTxt) + '</span> · ' + L5('사장님 권한 없음', 'no owner permission', 'không có quyền chủ quán', 'オーナー権限なし', '無老闆權限') + '</p>' +
-        '<ol class="lg-guide lg-guide-num">' +
-          '<li><b>' + L5('① 사장님 역할 추가', '① Add the owner role', '① Thêm vai trò chủ quán', '① オーナー権限を追加', '① 新增老闆角色') + '</b><span>' + L5('아래 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.', 'The button below adds the owner role to this account right away.', 'Nút bên dưới thêm ngay vai trò chủ quán cho tài khoản này.', '下のボタンを押すと、このアカウントにオーナー権限がすぐ付きます。', '按下按鈕，這個帳號馬上取得老闆角色。') + '</span></li>' +
-          '<li><b>' + L5('② 매장 등록·연결', '② Register or link your store', '② Đăng ký · liên kết quán', '② 店舗登録・連携', '② 店家註冊 · 連動') + '</b><span>' + L5('캄프에서 매장 이름·주소를 등록하거나 내 매장을 연결합니다.', 'Register the store name and address on KAMF, or link your store.', 'Nhập tên, địa chỉ quán trên KAMF hoặc liên kết quán của bạn.', 'KAMFで店名・住所を登録するか、自店を連携します。', '在 KAMF 輸入店名、地址或連動您的店家。') + '</span></li>' +
-          '<li><b>' + L5('③ 사장님 동의·개통', '③ Owner consent and opening', '③ Đồng ý · mở dịch vụ', '③ オーナー同意・開通', '③ 老闆同意 · 開通') + '</b><span>' + L5('동의를 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·사전 문진·자동 CRM이 열립니다.', 'Once you consent, AI replies, bookings, pre-visit intake and automatic CRM open after our staff check it (1–2 business days).', 'Sau khi đồng ý, nhân viên xác nhận (1–2 ngày làm việc) rồi AI trả lời, đặt chỗ, phiếu và CRM tự động mở.', '同意を入れると、担当の確認（営業日1〜2日）の後、AI応答・予約・事前問診・自動CRMが開きます。', '送出同意後，經同仁確認（1～2 個工作日），AI 應對、預約、事先問卷與自動 CRM 就會開放。') + '</span></li>' +
-        '</ol>' +
         railNoteHtml() +
-        '<p class="modal-note" id="lgMemberMsg" role="status" aria-live="polite"></p>' +
         '<div class="lg-member-acts">' +
-          '<button type="button" class="btn btn-primary btn-block" data-lg-add-owner>' + L5('사장님 역할 추가하기', 'Add the owner role', 'Thêm vai trò chủ quán', 'オーナー権限を追加する', '新增老闆角色') + '</button>' +
-          '<a class="pl-btn p" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">' + L5('사장님 동의·개통 신청', 'Owner consent & opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通申請', '老闆同意 · 開通申請') + ' ↗</a>' +
-          '<a class="pl-btn" href="https://kamf.aidodo.kr/my/?lang=' + encodeURIComponent(lang || 'ko') + '" data-aidodo-member-account>' + L5('KAMF MY 열기 — 매장·Pay·복지', 'Open KAMF MY — store, Pay, welfare', 'Mở KAMF MY — quán, Pay, phúc lợi', 'KAMF MYを開く — 店舗・Pay・福利', '開啟 KAMF MY —— 店家、Pay、福利') + ' ↗</a>' +
+          '<a class="btn btn-primary btn-block" href="https://kamf.aidodo.kr/my/?lang=' + encodeURIComponent(lang || 'ko') + '" data-aidodo-member-account>' + L5('직원·손님 화면(KAMF MY) 열기 →', 'Open the employee/guest view (KAMF MY) →', 'Mở giao diện nhân viên/khách (KAMF MY) →', '従業員・お客様画面（KAMF MY）を開く →', '開啟員工／顧客畫面（KAMF MY）→') + '</a>' +
+          '<a class="pl-btn" href="https://kamf.aidodo.kr/?wallet=1" target="_blank" rel="noopener">🎟️ ' + L5('내 쿠폰 지갑', 'My coupon wallet', 'Ví mã của tôi', 'クーポン財布', '我的優惠券錢包') + ' ↗</a>' +
           '<button type="button" class="pl-btn" data-lg-logout>' + L5('다른 계정으로 로그인', 'Sign in with another account', 'Đăng nhập tài khoản khác', '別のアカウントでログイン', '以其他帳號登入') + '</button>' +
         '</div>' +
+        '<details class="lg-owner-ask" style="margin-top:12px">' +
+          '<summary style="cursor:pointer;font-weight:750">' + L5('사장님이신가요? 사장님 권한 추가하기', 'Are you the store owner? Add the owner role', 'Bạn là chủ quán? Thêm vai trò chủ quán', 'オーナーですか？オーナー権限を追加', '您是老闆嗎？新增老闆角色') + '</summary>' +
+          '<ol class="lg-guide lg-guide-num">' +
+            '<li><b>' + L5('① 사장님 역할 추가', '① Add the owner role', '① Thêm vai trò chủ quán', '① オーナー権限を追加', '① 新增老闆角色') + '</b><span>' + L5('아래 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.', 'The button below adds the owner role to this account right away.', 'Nút bên dưới thêm ngay vai trò chủ quán cho tài khoản này.', '下のボタンを押すと、このアカウントにオーナー権限がすぐ付きます。', '按下按鈕，這個帳號馬上取得老闆角色。') + '</span></li>' +
+            '<li><b>' + L5('② 매장 등록·연결', '② Register or link your store', '② Đăng ký · liên kết quán', '② 店舗登録・連携', '② 店家註冊 · 連動') + '</b><span>' + L5('캄프에서 매장 이름·주소를 등록하거나 내 매장을 연결합니다.', 'Register the store name and address on KAMF, or link your store.', 'Nhập tên, địa chỉ quán trên KAMF hoặc liên kết quán của bạn.', 'KAMFで店名・住所を登録するか、自店を連携します。', '在 KAMF 輸入店名、地址或連動您的店家。') + '</span></li>' +
+            '<li><b>' + L5('③ 사장님 동의·개통', '③ Owner consent and opening', '③ Đồng ý · mở dịch vụ', '③ オーナー同意・開通', '③ 老闆同意 · 開通') + '</b><span>' + L5('동의를 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·사전 문진·자동 CRM이 열립니다.', 'Once you consent, AI replies, bookings, pre-visit intake and automatic CRM open after our staff check it (1–2 business days).', 'Sau khi đồng ý, nhân viên xác nhận (1–2 ngày làm việc) rồi AI trả lời, đặt chỗ, phiếu và CRM tự động mở.', '同意を入れると、担当の確認（営業日1〜2日）の後、AI応答・予約・事前問診・自動CRMが開きます。', '送出同意後，經同仁確認（1～2 個工作日），AI 應對、預約、事先問卷與自動 CRM 就會開放。') + '</span></li>' +
+          '</ol>' +
+          '<p class="modal-note" id="lgMemberMsg" role="status" aria-live="polite"></p>' +
+          '<div class="lg-member-acts">' +
+            '<button type="button" class="btn btn-primary btn-block" data-lg-add-owner>' + L5('사장님 역할 추가하기', 'Add the owner role', 'Thêm vai trò chủ quán', 'オーナー権限を追加する', '新增老闆角色') + '</button>' +
+            '<a class="pl-btn p" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">' + L5('사장님 동의·개통 신청', 'Owner consent & opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通申請', '老闆同意 · 開通申請') + ' ↗</a>' +
+          '</div>' +
+        '</details>' +
       '</div>';
   }
 
@@ -7656,11 +7662,147 @@
     }
   }
 
+  /* ── 사장님 홈 상단 — 계산대 QR(실제 이미지) · 무료 연장 현황 · 자동 CRM ON/OFF 토글 ──
+     기본 store_key('seoul') 없이 내 매장을 찾는다: 저장된 키 → /console/my-stores → /console/flywheel */
+  let owFly = { key: '', summary: null, busy: false };
+  function owFlyRuleLine() {
+    return L5('기본 3개월 무료 + 보상 최대 9개월 = <b>총 12개월 상한</b> · <b>단골 50명 +1개월 · 100명 +3개월 · 200명 +6개월</b> (300명·500명 추가 구간은 상한 내 제안 기준)',
+      'Base 3 free months + up to 9 bonus months = <b>12 months total cap</b> · <b>50 regulars +1 month · 100 +3 months · 200 +6 months</b> (300/500 tiers are proposals within the cap)',
+      '3 tháng miễn phí + tối đa 9 tháng thưởng = <b>tối đa 12 tháng</b> · <b>50 khách +1 tháng · 100 +3 tháng · 200 +6 tháng</b>',
+      '基本3か月無料＋報酬最大9か月＝<b>合計12か月上限</b> · <b>常連50人 +1か月・100人 +3か月・200人 +6か月</b>（300人・500人は上限内の提案基準）',
+      '基本 3 個月免費 + 獎勵最多 9 個月 = <b>總計 12 個月上限</b> · <b>常客 50 位 +1 個月 · 100 位 +3 個月 · 200 位 +6 個月</b>（300、500 位為上限內提案基準）');
+  }
+  function ownerFlyHomeHTML() {
+    return '' +
+      '<article class="ow-card ow-fly" id="owFlyHome">' +
+        '<h3>📱 ' + L5('계산대 QR', 'Counter QR', 'QR tại quầy', 'レジQR', '櫃台 QR') + '</h3>' +
+        '<div class="ow-fly-grid">' +
+          '<div class="ow-fly-qr" id="owFlyQrBox" aria-label="' + esc(L5('계산대 QR 코드', 'Counter QR code', 'Mã QR tại quầy', 'レジQRコード', '櫃台 QR 碼')) + '"><span class="kfly-qr-wait">' + esc(L5('불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…')) + '</span></div>' +
+          '<div>' +
+            '<p class="ow-sub" id="owFlyQrHint">' + esc(L5('계산하실 때 이 화면을 손님에게 보여 주세요. 손님이 찍으면 단골 등록과 첫 방문 할인 쿠폰이 바로 나옵니다. 프린터 없이 사장님 휴대폰만 내밀면 됩니다.', 'Show this screen to the guest at checkout. Scanning signs them up as a regular and issues the first-visit coupon on the spot — no printer needed.', 'Đưa màn hình này cho khách khi tính tiền. Quét là đăng ký khách quen và nhận ngay mã giảm giá lần đầu — không cần máy in.', 'お会計のとき、この画面をお客様に見せてください。読み取ると常連登録と初回割引クーポンがすぐ出ます。プリンター不要です。', '結帳時把這個畫面給客人看。掃描後立即完成常客註冊並發放首次到訪折扣券，不需要印表機。')) + '</p>' +
+            '<p class="ow-fly-link" id="owFlyQrUrl"></p>' +
+            '<div class="ow-acts">' +
+              '<button type="button" class="btn btn-primary btn-sm" data-owfly-showqr disabled>' + esc(L5('📱 즉시 보여주기 — 전체화면 QR', '📱 Show now — full-screen QR', '📱 Hiển thị ngay — QR toàn màn hình', '📱 すぐ見せる — 全画面QR', '📱 立即顯示 — 全螢幕 QR')) + '</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + esc(L5('🗂️ 자동 CRM에서 관리', '🗂️ Manage in automatic CRM', '🗂️ Quản lý trong CRM tự động', '🗂️ 自動CRMで管理', '🗂️ 在自動 CRM 管理')) + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ow-fly-cols">' +
+          '<div class="ow-fly-box" id="owFlyFree">' +
+            '<h4>🎁 ' + L5('무료 기간 연장 현황', 'Free-period extension', 'Gia hạn miễn phí', '無料期間の延長状況', '免費期間延長現況') + '</h4>' +
+            '<p class="ow-fly-rule">' + owFlyRuleLine() + '</p>' +
+            '<p id="owFlyFreeNow">' + esc(L5('내 매장을 등록하면 무료 기간과 연장 현황이 여기에 표시됩니다.', 'Register your store and your free period and extension appear here.', 'Đăng ký quán để xem thời gian miễn phí và gia hạn tại đây.', '店舗を登録すると無料期間と延長状況がここに表示されます。', '註冊店家後，免費期間與延長現況會顯示在這裡。')) + '</p>' +
+            '<div class="ow-fly-bar" aria-hidden="true"><i id="owFlyFreeBar" style="width:0%"></i></div>' +
+            '<p id="owFlyFreeNext"></p>' +
+          '</div>' +
+          '<div class="ow-fly-box" id="owFlyAuto">' +
+            '<h4>🤖 ' + L5('자동 CRM', 'Automatic CRM', 'CRM tự động', '自動CRM', '自動 CRM') + '</h4>' +
+            '<div class="ow-fly-auto-row">' +
+              '<span>' + L5('자동 CRM 켜고 끄기', 'Automatic CRM on/off', 'Bật / tắt CRM tự động', '自動CRMのON／OFF', '自動 CRM 開關') + '</span>' +
+              '<button type="button" class="ow-switch" id="owFlyAutoToggle" role="switch" aria-checked="false" data-owfly-toggle aria-label="' + esc(L5('자동 CRM 켜고 끄기', 'Automatic CRM on/off', 'Bật / tắt CRM tự động', '自動CRMのON／OFF', '自動 CRM 開關')) + '" disabled><i aria-hidden="true"></i><b>OFF</b></button>' +
+            '</div>' +
+            '<p class="ow-sub" id="owFlyAutoState">' + esc(L5('내 매장을 등록하면 자동 CRM을 켜고 끌 수 있습니다.', 'Register your store to turn automatic CRM on or off.', 'Đăng ký quán để bật / tắt CRM tự động.', '店舗を登録すると自動CRMをON／OFFできます。', '註冊店家後就能開關自動 CRM。')) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+  function owFlyLabel(lbl) {
+    if (!lbl) return '';
+    if (typeof lbl === 'string') return lbl;
+    return lbl[lang] || lbl.ko || '';
+  }
+  function owFlyPaint() {
+    const box = document.getElementById('owFlyQrBox');
+    if (!box) return;
+    const urlEl = document.getElementById('owFlyQrUrl');
+    const showBtn = document.querySelector('[data-owfly-showqr]');
+    const freeNow = document.getElementById('owFlyFreeNow');
+    const freeNext = document.getElementById('owFlyFreeNext');
+    const freeBar = document.getElementById('owFlyFreeBar');
+    const tog = document.getElementById('owFlyAutoToggle');
+    const stEl = document.getElementById('owFlyAutoState');
+    const s = owFly.summary;
+    if (!owFly.key || !s) {
+      box.innerHTML = '<span class="kfly-qr-wait">' + esc(L5('매장을 등록하면 계산대 QR이 만들어집니다.', 'Register your store to get the counter QR.', 'Đăng ký quán để nhận QR tại quầy.', '店舗を登録するとレジQRが作られます。', '註冊店家後就會產生櫃台 QR。')) + '</span>';
+      return;
+    }
+    const qr = s.qr || null;
+    if (qr && qr.url) {
+      if (window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.qrSvgInto) window.KAMF_FLYWHEEL.qrSvgInto(box, qr.url);
+      else box.textContent = qr.url;
+      if (urlEl) urlEl.textContent = qr.url;
+      if (showBtn) showBtn.disabled = false;
+    }
+    const rec = s.recruited || {};
+    const free = s.free || {};
+    const next = rec.next_tier || null;
+    const cnt = Number(rec.count || 0);
+    if (freeNow) {
+      freeNow.innerHTML = L5('검증 단골 ', 'Verified regulars ', 'Khách quen đã xác minh ', '検証済み常連 ', '已驗證常客 ') + '<b>' + nf(cnt) + '</b>' + L5('명', '', ' khách', '人', ' 位') +
+        (free.free_until ? ' · ' + L5('무료 기간 ~ ', 'free until ', 'miễn phí đến ', '無料期間〜 ', '免費至 ') + '<b>' + esc(String(free.free_until).slice(0, 10).replace(/-/g, '.')) + '</b>' : '');
+    }
+    if (freeBar && next) freeBar.style.width = Math.max(0, Math.min(100, Number(next.percent || 0))) + '%';
+    if (freeNext) freeNext.textContent = next
+      ? L5('다음 목표: ' + owFlyLabel(next.label) + '까지 ' + nf(next.remaining) + '명 남았어요.', 'Next: ' + nf(next.remaining) + ' more to ' + owFlyLabel(next.label) + '.', 'Tiếp theo: còn ' + nf(next.remaining) + ' khách để đạt ' + owFlyLabel(next.label) + '.', '次: ' + owFlyLabel(next.label) + 'まであと' + nf(next.remaining) + '人。', '下一個目標：還差 ' + nf(next.remaining) + ' 位達成「' + owFlyLabel(next.label) + '」。')
+      : L5('모든 단계를 달성했습니다!', 'All milestones achieved!', 'Đã đạt mọi mốc!', 'すべての段階を達成しました！', '已達成所有階段！');
+    const auto = s.automation || {};
+    if (tog) {
+      tog.disabled = false;
+      tog.classList.toggle('is-on', !!auto.enabled);
+      tog.setAttribute('aria-checked', auto.enabled ? 'true' : 'false');
+      const b = tog.querySelector('b');
+      if (b) b.textContent = auto.enabled ? 'ON' : 'OFF';
+    }
+    if (stEl) stEl.textContent = auto.enabled
+      ? L5('켜짐 — 생일 쿠폰과 미방문 안내를 자동으로 준비합니다. 동의한 검증 단골에게만 보냅니다.', 'On — birthday coupons and we-miss-you notes are prepared automatically, only for consented verified regulars.', 'Đang bật — tự chuẩn bị mã sinh nhật và lời hỏi thăm cho khách đã đồng ý.', 'オン — 誕生日クーポンとご無沙汰のご案内を自動で用意します。同意した検証済み常連のみ対象。', '開啟 — 自動準備生日券與久未到訪問候，只給同意的已驗證常客。')
+      : L5('꺼짐 — 자동 CRM이 꺼져 있어 메시지를 준비하지 않습니다.', 'Off — automatic CRM is off and prepares nothing.', 'Đang tắt — CRM tự động đang tắt.', 'オフ — 自動CRMがオフのため準備しません。', '關閉 — 自動 CRM 已關閉，不會準備訊息。');
+  }
+  function owFlyHydrate() {
+    if (!document.getElementById('owFlyHome')) return;
+    if (owFly.busy) return;
+    owFly.busy = true;
+    const F = window.KAMF_FLYWHEEL;
+    const finish = function (key, summary) { owFly.busy = false; owFly.retries = 0; owFly.key = key || ''; owFly.summary = summary || null; owFlyPaint(); };
+    if (!F || !F.resolveStoreKey) {
+      /* flywheel.js 가 app.js 뒤에 로드되는 순서를 고려해 잠시 재시도한다. */
+      owFly.busy = false;
+      owFly.retries = (owFly.retries || 0) + 1;
+      if (owFly.retries < 25) { setTimeout(owFlyHydrate, 200); return; }
+      owFly.retries = 0;
+      finish('', null); return;
+    }
+    F.resolveStoreKey().then(function (key) {
+      if (!key) { finish('', null); return; }
+      return F.fetchSummary(key).then(function (s) {
+        if (!s) { finish(key, null); return; }
+        return F.ensureSummaryQr(key, s).then(function (s2) { finish(key, s2 || s); });
+      });
+    }).catch(function () { finish('', null); });
+  }
+  function owFlyToggle() {
+    const F = window.KAMF_FLYWHEEL;
+    const tog = document.getElementById('owFlyAutoToggle');
+    if (!F || !owFly.key || !owFly.summary || !tog || tog.disabled) return;
+    const auto = owFly.summary.automation || {};
+    const nextOn = !auto.enabled;
+    tog.disabled = true;
+    F.putAutomation(owFly.key, {
+      enabled: nextOn,
+      birthday_enabled: auto.birthday_enabled !== false,
+      dormant_enabled: auto.dormant_enabled !== false,
+      dormant_days: Number(auto.dormant_days || 60)
+    }).then(function (s) {
+      if (s) owFly.summary = s;
+      tog.disabled = false;
+      owFlyPaint();
+    }).catch(function () { tog.disabled = false; });
+  }
+
   function renderOwnerHome() {
     const host = document.querySelector('#ownerHome');
     if (!host) return;
     const d = plData();
-    if (!d) { host.innerHTML = ownerNoStoreHTML(); return; }
+    if (!d) { host.innerHTML = ownerFlyHomeHTML() + ownerNoStoreHTML(); owFly.busy = false; owFlyHydrate(); return; }
     const st = plState();
     const ik = (window.KAMF_IKSAN && window.KAMF_IKSAN.ready())
       ? window.KAMF_IKSAN.ownerStats(PLACE_DATA.seoul.lat, PLACE_DATA.seoul.lng, '한식')
@@ -7856,6 +7998,9 @@
         '</article>' +
 
       '</div>';
+    host.insertAdjacentHTML('afterbegin', ownerFlyHomeHTML());
+    owFly.busy = false;
+    owFlyHydrate();
     if (maCrm.state === 'idle') maCrmGo();
   }
 
@@ -10387,6 +10532,14 @@
         switchView(v, v === 'about' ? { scrollTo: 'apply' } : undefined);
         return;
       }
+      if (t.closest('[data-owfly-showqr]')) {
+        e.preventDefault();
+        if (owFly.key && owFly.summary && owFly.summary.qr && window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.showOwnerQr) {
+          window.KAMF_FLYWHEEL.showOwnerQr({ storeKey: owFly.key, data: owFly.summary, lang: lang });
+        }
+        return;
+      }
+      if (t.closest('[data-owfly-toggle]')) { e.preventDefault(); owFlyToggle(); return; }
       if (t.closest('#owExit')) { plBackToDir(); return; }
       if (t.closest('#owGuestLink')) { plBackToDir(); return; }
       if (t.closest('#owAiReadLink')) { closeDrawer(); openAiRead(); return; }

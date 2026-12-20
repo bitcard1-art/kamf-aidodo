@@ -92,18 +92,25 @@
       <p class="note">계정이 없으신가요? 로그인 화면에서 이메일과 비밀번호로 가입할 수 있습니다. 손님으로 둘러보시려면 <a href="/">KAMF 홈</a>으로 가세요.</p>
     </div>
     <div class="state hidev" id="stateMember">
-      <h2>사장님 권한이 있는 계정이 필요합니다</h2>
-      <p>지금 로그인한 계정은 <b id="memberRoleTxt">손님</b>입니다. 아래 3단계 중 어디서든 바로 이어서 사장님 권한을 받을 수 있습니다.</p>
-      <ol class="steps">
-        <li><span class="n">1</span><span><b>사장님 역할 추가</b> — 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.<br><button type="button" class="btn p" id="addOwnerRoleBtn" style="margin-top:6px">사장님 역할 추가하기</button></span></li>
-        <li><span class="n">2</span><span><b>매장 등록·연결</b> — <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">캄프 홈에서 매장 등록·연결</a>로 내 매장을 연결합니다.</span></li>
-        <li><span class="n">3</span><span><b>사장님 동의·개통</b> — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">동의·개통 신청</a>을 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·자동 CRM이 열립니다.</span></li>
-      </ol>
-      <p class="note" id="memberMsg" role="status" aria-live="polite"></p>
+      <h2>직원·손님(일반 회원)으로 로그인되어 있습니다</h2>
+      <p>지금 로그인한 계정은 <b id="memberRoleTxt">일반 회원 · 직원·손님</b>입니다. 쿠폰 지갑 · Pay 급여·송금 복지 · 본국 가족 캄프 초대는 KAMF MY(직원·손님 화면)에서 바로 쓰시고, 사장님 화면은 사장님 권한이 있는 계정에서만 열립니다.</p>
       <div class="acts">
-        <a class="btn p" href="/my/">KAMF MY 열기 →</a>
-        <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1#role">역할 변경 · 사장님 권한 받기</a>
+        <a class="btn p" href="/my/">직원·손님 화면(KAMF MY) 열기 →</a>
+        <a class="btn" href="https://kamf.aidodo.kr/?wallet=1" target="_blank" rel="noopener">🎟️ 내 쿠폰 지갑 ↗</a>
       </div>
+      <details style="margin-top:12px">
+        <summary style="cursor:pointer;font-weight:750;font-size:13.5px">사장님이신가요? 사장님 권한 추가하기</summary>
+        <p>아래 3단계 중 어디서든 바로 이어서 사장님 권한을 받을 수 있습니다.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><span><b>사장님 역할 추가</b> — 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.<br><button type="button" class="btn p" id="addOwnerRoleBtn" style="margin-top:6px">사장님 역할 추가하기</button></span></li>
+          <li><span class="n">2</span><span><b>매장 등록·연결</b> — <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">캄프 홈에서 매장 등록·연결</a>로 내 매장을 연결합니다.</span></li>
+          <li><span class="n">3</span><span><b>사장님 동의·개통</b> — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">동의·개통 신청</a>을 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·자동 CRM이 열립니다.</span></li>
+        </ol>
+        <p class="note" id="memberMsg" role="status" aria-live="polite"></p>
+        <div class="acts">
+          <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1#role">역할 변경 · 사장님 권한 받기</a>
+        </div>
+      </details>
     </div>
     <div class="state hidev" id="stateOwner">
       <h2>사장님으로 확인되었습니다 — 관리 화면으로 이동합니다</h2>
@@ -189,7 +196,7 @@
     if (s && s.authenticated && allowsOwner(s)) { goOwner(); return; }
     if (s && s.authenticated) {
       var u = s.user || {};
-      if (ROLE_TXT) ROLE_TXT.textContent = u.isAdmin ? '관리자' : '손님';
+      if (ROLE_TXT) ROLE_TXT.textContent = u.isAdmin ? '관리자' : '일반 회원 · 직원·손님';
       show(MEMBER);
       renderPay('worker', u.email || '');
       return;

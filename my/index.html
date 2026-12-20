@@ -11,6 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E5B52'/%3E%3Cpath d='M16 7l2.4 6.6L25 16l-6.6 2.4L16 25l-2.4-6.6L7 16l6.6-2.4z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="/assets/pay-welfare.css?v=20261220cases1">
+<link rel="stylesheet" href="/assets/flywheel.css?v=20261220qr1">
 <style>
   :root{--teal:#0E5B52;--teal-2:#0A473F;--teal-ink:#123D36;--ink:#16241F;--muted:#5B6B66;--muted-2:#7E8C87;--line:#DDE6E2;--line-2:#EEF3F1;--mint:#EFF7F3;--mint-2:#BFE0D2;}
   *{box-sizing:border-box}
@@ -62,7 +63,19 @@
   footer{border-top:1px solid var(--line);background:#fff}
   .foot{max-width:1120px;margin:0 auto;padding:16px 16px 22px;font-size:11.6px;line-height:1.75;color:var(--muted-2)}
   .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
-  @media (max-width:760px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .my-qr-grid{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:14px;align-items:center;margin-top:10px}
+  .my-qr-box{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1/1;padding:8px;background:#fff;border:1px solid #D5E7E2;border-radius:14px}
+  .my-qr-box svg,.my-qr-box img{width:100%!important;height:100%!important;display:block}
+  .my-qr-box svg path{shape-rendering:crispEdges}
+  .my-fly-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+  .my-fly-box{border:1px solid var(--line);border-radius:12px;padding:12px;background:#F7FBF9;min-width:0}
+  .my-fly-box h3{margin:0 0 4px;font-size:13.5px;font-weight:850;color:var(--teal-ink)}
+  .my-fly-box p{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:#33443F}
+  .my-fly-bar{height:9px;background:#EDF2F1;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+  .my-fly-bar i{display:block;height:100%;background:linear-gradient(90deg,#12786C,#0E5B52);border-radius:999px}
+  .my-auto-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .my-link{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:var(--muted);word-break:break-all}
+  @media (max-width:760px){.my-qr-grid{grid-template-columns:minmax(0,1fr)}.my-qr-box{width:min(230px,64vw);margin:0 auto}.my-fly-cols{grid-template-columns:minmax(0,1fr)}.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:520px){.brand em{display:none}main{padding:20px 14px 44px}.btn{flex:1 1 auto}}
 </style>
 </head>
@@ -109,6 +122,8 @@
 
   <nav class="quick" id="myQuick" aria-label="바로가기"></nav>
 
+  <div id="myRoleHost"></div>
+
   <div id="payWelfareHost"></div>
 
   <section class="card" id="myAccountCard">
@@ -133,6 +148,8 @@
 <!-- AIDODO 통합 계정 위젯 (상태 확인용, 화면에는 숨김) -->
 <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light" style="display:none" aria-hidden="true"></div>
 <script src="/assets/pay-welfare.js?v=20261220cases1"></script>
+<script src="/assets/qrcode.min.js?v=20261220qr1"></script>
+<script src="/assets/flywheel.js?v=20261220qr1"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
 <script>
 (function () {
@@ -166,6 +183,28 @@
     qRemit: ['송금 파트너 레일', 'Remittance rails', 'Kênh chuyển tiền', '送金パートナーレール', '匯款夥伴通道'],
     qHome: ['캄프 홈', 'KAMF home', 'Trang chủ KAMF', 'KAMF ホーム', 'KAMF 首頁'],
     qAccount: ['통합 계정', 'AIDODO account', 'Tài khoản hợp nhất', '統合アカウント', '整合帳號'],
+    qWallet: ['내 쿠폰 지갑', 'My coupon wallet', 'Ví mã của tôi', 'クーポン財布', '我的優惠券錢包'],
+    qFamily: ['본국 가족 캄프 초대', 'Invite family to KAMF', 'Mời gia đình dùng KAMF', '母国家族をKAMFに招待', '邀請祖國家人在 KAMF'],
+    qQr: ['계산대 QR', 'Counter QR', 'QR tại quầy', 'レジQR', '櫃台 QR'],
+    qFree: ['무료 연장 현황', 'Free extension', 'Gia hạn miễn phí', '無料延長状況', '免費延長現況'],
+    flyQrH: ['📱 계산대 QR — 즉시 보여주기', '📱 Counter QR — show now', '📱 QR tại quầy — hiển thị ngay', '📱 レジQR — すぐ見せる', '📱 櫃台 QR — 立即顯示'],
+    flyQrHint: ['계산하실 때 이 화면을 손님에게 보여 주세요. 손님이 찍으면 단골 등록과 첫 방문 할인 쿠폰이 바로 나옵니다.', 'Show this screen to the guest at checkout. Scanning signs them up as a regular and issues the first-visit coupon right away.', 'Đưa màn hình này cho khách khi tính tiền. Quét là đăng ký khách quen và nhận ngay mã giảm giá lần đầu.', 'お会計のとき、この画面をお客様に見せてください。読み取ると常連登録と初回割引クーポンがすぐ出ます。', '結帳時把這個畫面給客人看。掃描後立即完成常客註冊並發放首次到訪折扣券。'],
+    flyShow: ['📱 즉시 보여주기 — 전체화면 QR', '📱 Show now — full-screen QR', '📱 Hiển thị ngay — QR toàn màn hình', '📱 すぐ見せる — 全画面QR', '📱 立即顯示 — 全螢幕 QR'],
+    flyQrNeedStore: ['매장을 등록하면 계산대 QR이 여기에 바로 나타납니다.', 'Register your store and the counter QR appears here right away.', 'Đăng ký quán để QR tại quầy hiện ngay tại đây.', '店舗を登録するとレジQRがここにすぐ表示されます。', '註冊店家後，櫃台 QR 會立即出現在這裡。'],
+    flyFreeH: ['🎁 무료 연장 현황 (50명 +1개월 · 100명 +3개월)', '🎁 Free extension status (50 +1 mo · 100 +3 mo)', '🎁 Gia hạn miễn phí (50 +1 tháng · 100 +3 tháng)', '🎁 無料延長状況（50人 +1か月・100人 +3か月）', '🎁 免費延長現況（50 位 +1 個月 · 100 位 +3 個月）'],
+    flyRule: ['기본 3개월 무료 + 보상 최대 9개월 = 총 12개월 상한 · 단골 50명 +1개월 · 100명 +3개월 · 200명 +6개월 (300명·500명 추가 구간은 상한 내 제안 기준)', 'Base 3 free months + up to 9 bonus months = 12 months total cap · 50 regulars +1 month · 100 +3 months · 200 +6 months (300/500 tiers are proposals within the cap)', '3 tháng miễn phí + tối đa 9 tháng thưởng = tối đa 12 tháng · 50 khách +1 tháng · 100 +3 tháng · 200 +6 tháng (mốc 300·500 là đề xuất)', '基本3か月無料＋報酬最大9か月＝合計12か月上限 · 常連50人 +1か月・100人 +3か月・200人 +6か月（300人・500人は上限内の提案基準）', '基本 3 個月免費 + 獎勵最多 9 個月 = 總計 12 個月上限 · 常客 50 位 +1 個月 · 100 位 +3 個月 · 200 位 +6 個月（300、500 位為上限內提案基準）'],
+    flyFreeNeed: ['매장을 등록하면 무료 기간과 연장 현황이 여기에 표시됩니다.', 'Register your store to see your free period and extensions here.', 'Đăng ký quán để xem thời gian miễn phí và gia hạn tại đây.', '店舗を登録すると無料期間と延長状況がここに表示されます。', '註冊店家後，免費期間與延長現況會顯示在這裡。'],
+    flyAutoH: ['🤖 자동 CRM 켜고 끄기', '🤖 Automatic CRM on/off', '🤖 Bật / tắt CRM tự động', '🤖 自動CRMのON／OFF', '🤖 自動 CRM 開關'],
+    flyAutoOnNote: ['켜짐 — 생일 쿠폰과 미방문 안내를 자동으로 준비합니다. 동의한 검증 단골에게만 보냅니다.', 'On — birthday coupons and we-miss-you notes are prepared automatically for consented verified regulars only.', 'Đang bật — tự chuẩn bị mã sinh nhật và lời hỏi thăm cho khách đã đồng ý.', 'オン — 誕生日クーポンとご無沙汰のご案内を自動で用意します。同意した検証済み常連のみ対象。', '開啟 — 自動準備生日券與久未到訪問候，只給同意的已驗證常客。'],
+    flyAutoOffNote: ['꺼짐 — 자동 CRM이 꺼져 있어 메시지를 준비하지 않습니다.', 'Off — automatic CRM is off and prepares nothing.', 'Đang tắt — CRM tự động đang tắt.', 'オフ — 自動CRMがオフのため準備しません。', '關閉 — 自動 CRM 已關閉，不會準備訊息。'],
+    flyAutoNeed: ['내 매장을 등록하면 자동 CRM을 켜고 끌 수 있습니다.', 'Register your store to turn automatic CRM on or off.', 'Đăng ký quán để bật / tắt CRM tự động.', '店舗を登録すると自動CRMをON／OFFできます。', '註冊店家後就能開關自動 CRM。'],
+    wCardH: ['🎟️ 내 쿠폰 지갑 · ✉️ 본국 가족 캄프 초대', '🎟️ My coupon wallet · ✉️ Invite family to KAMF', '🎟️ Ví mã của tôi · ✉️ Mời gia đình dùng KAMF', '🎟️ クーポン財布 · ✉️ 母国家族をKAMFに招待', '🎟️ 我的優惠券錢包 · ✉️ 邀請祖國家人在 KAMF'],
+    wLead: ['직원·근로자(일반 회원)는 여기서 쿠폰 지갑, 본국 가족 캄프 초대, Pay 급여·송금 복지 안내를 바로 쓸 수 있습니다. 사장님 전용 메뉴(내 매장 정보·자동 CRM·요금제)는 열리지 않습니다.', 'Employees and workers use this view for the coupon wallet, family invite to KAMF and the Pay payroll/remittance welfare guide. Owner-only menus stay closed.', 'Nhân viên dùng màn hình này cho ví mã, lời mời gia đình dùng KAMF và hướng dẫn Pay lương · chuyển tiền. Menu dành cho chủ quán được đóng.', '従業員・労働者はここでクーポン財布・母国家族のKAMF招待・Pay給与送金福利案内をすぐ使えます。オーナー専用メニューは開きません。', '員工與勞工在這裡直接使用優惠券錢包、邀請祖國家人在 KAMF，以及 Pay 薪資匯款福利指引。老闆專用選單不會開啟。'],
+    wWallet: ['🎟️ 내 쿠폰 지갑 열기', '🎟️ Open my coupon wallet', '🎟️ Mở ví mã của tôi', '🎟️ クーポン財布を開く', '🎟️ 開啟我的優惠券錢包'],
+    wFamily: ['✉️ 본국 가족 캄프 초대 링크 복사', '✉️ Copy family invite link', '✉️ Sao chép liên kết mời gia đình', '✉️ 母国家族の招待リンクをコピー', '✉️ 複製本國家人邀請連結'],
+    wFamilyCopied: ['본국 가족 캄프 초대 링크를 복사했습니다', 'Family invite link copied', 'Đã sao chép liên kết mời gia đình', '母国家族の招待リンクをコピーしました', '已複製本國家人邀請連結'],
+    wPay: ['🏭 Pay 급여·본국 송금 복지 — 관심 표시 ↓', '🏭 Pay payroll & remittance welfare — mark interest ↓', '🏭 Phúc lợi lương · chuyển tiền — bày tỏ quan tâm ↓', '🏭 Pay 給与・本国送金福利 — 関心表明 ↓', '🏭 Pay 薪資與本國匯款福利 — 表達興趣 ↓'],
+    acctPWorker: ['내 계정 정보와 로그인 상태는 통합 계정에서 관리합니다.', 'Your account details and sign-in are managed in the AIDODO account.', 'Thông tin tài khoản và đăng nhập được quản lý trong tài khoản hợp nhất.', 'アカウント情報とログイン状態は統合アカウントで管理します。', '帳號資訊與登入狀態在整合帳號管理。'],
     acctH: ['통합 계정 · KAMF MY', 'AIDODO account · KAMF MY', 'Tài khoản hợp nhất · KAMF MY', '統合アカウント・KAMF MY', '整合帳號 · KAMF MY'],
     acctP: ['역할·요금제·동의 관리는 통합 계정(KAMF MY)에서, 매장 운영은 사장님 관리 콘솔에서 이어집니다.', 'Roles, plans and consent are managed in the AIDODO account (KAMF MY); store operations continue in the owner console.', 'Vai trò, gói và đồng ý được quản lý trong tài khoản hợp nhất (KAMF MY); vận hành quán tiếp tục tại bảng chủ quán.', '権限・料金プラン・同意の管理は統合アカウント（KAMF MY）、店舗運営はオーナー管理コンソールで続きます。', '角色、方案與同意在整合帳號（KAMF MY）管理，店家營運在老闆管理主控台繼續。'],
     acctBtn: ['통합 계정 열기 ↗', 'Open AIDODO account ↗', 'Mở tài khoản hợp nhất ↗', '統合アカウントを開く ↗', '開啟整合帳號 ↗'],
@@ -225,6 +264,7 @@
     var nm = document.querySelector('#myDrawer [aria-label]'); if (nm) nm.setAttribute('aria-label', state.lang === 'en' ? 'Close' : state.lang === 'ko' ? '닫기' : 'Close');
     renderQuick();
     renderDrawer();
+    renderRoleHost();
     renderStatus();
   }
 
@@ -264,6 +304,8 @@
     var tiles = [];
     if (state.role === 'owner') {
       tiles = [
+        ['📱', S.qQr, '#myFlyCard', 'scroll'],
+        ['🎁', S.qFree, '#myFreeBox', 'scroll'],
         ['🏪', S.qStore, '/?mode=owner#edit'],
         ['📅', S.qReserve, '/?mode=owner#reserve'],
         ['🗂️', S.qCrm, '/?mode=owner#crm'],
@@ -275,7 +317,9 @@
       ];
     } else if (state.role === 'worker') {
       tiles = [
-        ['🏭', S.qWelfare, '#payWelfare', '#payWelfare'],
+        ['🎟️', S.qWallet, 'https://kamf.aidodo.kr/?wallet=1'],
+        ['✉️', S.qFamily, '#myWorkerCard', 'family'],
+        ['🏭', S.qWelfare, '#payWelfare', 'scroll'],
         ['💳', S.qPay, 'https://pay.aidodo.kr/#guardrails'],
         ['🔁', S.qRemit, 'https://pay.aidodo.kr/#remittance'],
         ['🏠', S.qHome, '/'],
@@ -283,34 +327,232 @@
       ];
     } else {
       tiles = [
+        ['🎟️', S.qWallet, 'https://kamf.aidodo.kr/?wallet=1'],
+        ['✉️', S.qFamily, '#myWorkerCard', 'family'],
         ['💳', S.qPay, 'https://pay.aidodo.kr/#guardrails'],
         ['🔁', S.qRemit, 'https://pay.aidodo.kr/#remittance'],
-        ['🏛️', S.qOwner, '/kamf-owner/'],
         ['🏠', S.qHome, '/']
       ];
     }
     box.innerHTML = tiles.map(function (t) {
+      var inner = '<span class="ic" aria-hidden="true">' + t[0] + '</span><span>' + esc(i5(t[1])) + '</span>';
+      if (t[3] === 'scroll') return '<a href="' + esc(t[2]) + '" data-my-scroll="' + esc(t[2].slice(1)) + '">' + inner + '</a>';
+      if (t[3] === 'family') return '<button type="button" data-my-copy-family>' + inner + '</button>';
       var ext = /^https?:/.test(t[2]) ? ' target="_blank" rel="noopener"' : '';
-      return '<a href="' + esc(t[2]) + '"' + ext + '><span class="ic" aria-hidden="true">' + t[0] + '</span><span>' + esc(i5(t[1])) + '</span></a>';
+      return '<a href="' + esc(t[2]) + '"' + ext + '>' + inner + '</a>';
     }).join('');
   }
 
   function renderDrawer() {
     var nav = document.getElementById('myDrawerNav');
     if (!nav) return;
-    var rows = [
-      ['🏠', S.dHome, '/'],
-      ['🪪', S.dMy, '/my/'],
-      ['🏛️', S.dOwner, '/kamf-owner/'],
-      ['🏪', S.dWorkspace, '/?mode=owner'],
-      ['💳', S.dPay, 'https://pay.aidodo.kr/#guardrails'],
-      ['🏭', S.dRemit, 'https://pay.aidodo.kr/#remittance'],
-      ['👤', S.dAccount, 'https://cloud.aidodo.kr/account/?site=kamf&stay=1']
-    ];
+    var rows;
+    if (state.role === 'owner') {
+      rows = [
+        ['🏠', S.dHome, '/'],
+        ['🪪', S.dMy, '/my/'],
+        ['🏛️', S.dOwner, '/kamf-owner/'],
+        ['🏪', S.dWorkspace, '/?mode=owner'],
+        ['💳', S.dPay, 'https://pay.aidodo.kr/#guardrails'],
+        ['🏭', S.dRemit, 'https://pay.aidodo.kr/#remittance'],
+        ['👤', S.dAccount, 'https://cloud.aidodo.kr/account/?site=kamf&stay=1']
+      ];
+    } else {
+      rows = [
+        ['🏠', S.dHome, '/'],
+        ['🪪', S.dMy, '/my/'],
+        ['🎟️', S.qWallet, 'https://kamf.aidodo.kr/?wallet=1'],
+        ['✉️', S.qFamily, '#myWorkerCard', 'family'],
+        ['💳', S.dPay, 'https://pay.aidodo.kr/#guardrails'],
+        ['🏭', S.dRemit, 'https://pay.aidodo.kr/#remittance'],
+        ['👤', S.dAccount, 'https://cloud.aidodo.kr/account/?site=kamf&stay=1']
+      ];
+    }
     nav.innerHTML = rows.map(function (r) {
+      var inner = '<span class="dw-emo" aria-hidden="true">' + r[0] + '</span><span>' + esc(i5(r[1])) + '</span>';
+      if (r[3] === 'family') return '<button type="button" class="dw-item" data-my-copy-family>' + inner + '</button>';
       var ext = /^https?:/.test(r[2]) ? ' target="_blank" rel="noopener"' : '';
-      return '<a class="dw-item" href="' + esc(r[2]) + '"' + ext + '><span class="dw-emo" aria-hidden="true">' + r[0] + '</span><span>' + esc(i5(r[1])) + '</span></a>';
+      return '<a class="dw-item" href="' + esc(r[2]) + '"' + ext + '>' + inner + '</a>';
     }).join('');
+  }
+
+  function familyLink() { return 'https://kamf.aidodo.kr/?lang=' + encodeURIComponent(state.lang) + '&ref=family'; }
+  function copyMyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).catch(function () { return legacyMyCopy(text); });
+    return legacyMyCopy(text);
+  }
+  function legacyMyCopy(text) {
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error('copy'));
+      } catch (e) { reject(e); }
+    });
+  }
+  function familyCopyText() {
+    try {
+      if (window.KAMF_PAY_WELFARE && typeof window.KAMF_PAY_WELFARE.familyInviteText === 'function') {
+        window.KAMF_PAY_WELFARE.setLang(state.lang);
+        return window.KAMF_PAY_WELFARE.familyInviteText();
+      }
+    } catch (e) {}
+    return i5(S.wFamily) + '\n' + familyLink();
+  }
+  function doFamilyCopy(btn) {
+    copyMyText(familyCopyText()).then(function () {
+      if (!btn) return;
+      var old = btn.getAttribute('data-my-label') || btn.innerHTML;
+      btn.setAttribute('data-my-label', old);
+      btn.textContent = i5(S.wFamilyCopied);
+      setTimeout(function () { btn.innerHTML = old; btn.removeAttribute('data-my-label'); }, 2200);
+    }).catch(function () {});
+  }
+
+  function memberCardHTML() {
+    return '' +
+      '<section class="card" id="myWorkerCard">' +
+        '<h2>' + esc(i5(S.wCardH)) + '</h2>' +
+        '<p>' + esc(i5(S.wLead)) + '</p>' +
+        '<div class="acts">' +
+          '<a class="btn p" id="myWalletBtn" href="https://kamf.aidodo.kr/?wallet=1" target="_blank" rel="noopener">' + esc(i5(S.wWallet)) + '</a>' +
+          '<button type="button" class="btn" id="myFamilyBtn" data-my-copy-family>' + esc(i5(S.wFamily)) + '</button>' +
+          '<a class="btn" href="#payWelfare" data-my-scroll="pwWorker">' + esc(i5(S.wPay)) + '</a>' +
+        '</div>' +
+        '<p class="lead" id="myFamilyLink">' + esc(familyLink()) + '</p>' +
+      '</section>';
+  }
+
+  function ownerFlyHTML() {
+    return '' +
+      '<section class="card" id="myFlyCard">' +
+        '<h2>' + esc(i5(S.flyQrH)) + '</h2>' +
+        '<div class="my-qr-grid">' +
+          '<div class="my-qr-box" id="myQrBox" aria-label="' + esc(i5(S.qQr)) + '"><span class="kfly-qr-wait">…</span></div>' +
+          '<div>' +
+            '<p>' + esc(i5(S.flyQrHint)) + '</p>' +
+            '<p class="my-link" id="myQrUrl"></p>' +
+            '<div class="acts">' +
+              '<button type="button" class="btn p" id="myQrFull" data-my-showqr disabled>' + esc(i5(S.flyShow)) + '</button>' +
+              '<a class="btn" href="/?mode=owner#crm">' + esc(i5(S.qCrm)) + ' ↗</a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="my-fly-cols">' +
+          '<div class="my-fly-box" id="myFreeBox">' +
+            '<h3>' + esc(i5(S.flyFreeH)) + '</h3>' +
+            '<p>' + esc(i5(S.flyRule)) + '</p>' +
+            '<p id="myFreeNow">' + esc(i5(S.flyFreeNeed)) + '</p>' +
+            '<div class="my-fly-bar" aria-hidden="true"><i id="myFreeBar" style="width:0%"></i></div>' +
+            '<p id="myFreeNext"></p>' +
+          '</div>' +
+          '<div class="my-fly-box" id="myAutoBox">' +
+            '<h3>' + esc(i5(S.flyAutoH)) + '</h3>' +
+            '<div class="my-auto-row">' +
+              '<span>' + esc(i5(S.flyAutoH).replace('🤖 ', '')) + '</span>' +
+              '<button type="button" class="ow-switch" id="myCrmToggle" role="switch" aria-checked="false" data-my-toggle-auto aria-label="' + esc(i5(S.flyAutoH)) + '" disabled><i aria-hidden="true"></i><b>OFF</b></button>' +
+            '</div>' +
+            '<p id="myAutoNote">' + esc(i5(S.flyAutoNeed)) + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</section>';
+  }
+
+  var myFly = { key: '', summary: null, busy: false };
+  function myFlyLabel(lbl) { if (!lbl) return ''; if (typeof lbl === 'string') return lbl; return lbl[state.lang] || lbl.ko || ''; }
+  function nfm(n) { return String(n == null ? 0 : n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function myPaintFly() {
+    var box = document.getElementById('myQrBox');
+    if (!box) return;
+    var s = myFly.summary;
+    var urlEl = document.getElementById('myQrUrl');
+    var btn = document.getElementById('myQrFull');
+    var now = document.getElementById('myFreeNow');
+    var nextEl = document.getElementById('myFreeNext');
+    var bar = document.getElementById('myFreeBar');
+    var tog = document.getElementById('myCrmToggle');
+    var note = document.getElementById('myAutoNote');
+    if (!myFly.key || !s) {
+      box.innerHTML = '<span class="kfly-qr-wait">' + esc(i5(S.flyQrNeedStore)) + '</span>';
+      return;
+    }
+    var qr = s.qr || null;
+    if (qr && qr.url) {
+      if (window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.qrSvgInto) window.KAMF_FLYWHEEL.qrSvgInto(box, qr.url);
+      else box.textContent = qr.url;
+      if (urlEl) urlEl.textContent = qr.url;
+      if (btn) btn.disabled = false;
+    }
+    var rec = s.recruited || {}; var free = s.free || {};
+    if (now) {
+      now.innerHTML = i5(['검증 단골 ', 'Verified regulars ', 'Khách quen đã xác minh ', '検証済み常連 ', '已驗證常客 ']) + '<b>' + nfm(rec.count) + '</b>' + i5(['명', '', ' khách', '人', ' 位']) +
+        (free.free_until ? ' · ' + i5(['무료 기간 ~ ', 'free until ', 'miễn phí đến ', '無料期間〜 ', '免費至 ']) + '<b>' + esc(String(free.free_until).slice(0, 10).replace(/-/g, '.')) + '</b>' : '');
+    }
+    var next = rec.next_tier || null;
+    if (bar && next) bar.style.width = Math.max(0, Math.min(100, Number(next.percent || 0))) + '%';
+    if (nextEl) nextEl.textContent = next
+      ? i5(['다음 목표: ' + myFlyLabel(next.label) + '까지 ' + nfm(next.remaining) + '명 남았어요.', nfm(next.remaining) + ' more to ' + myFlyLabel(next.label) + '.', 'Còn ' + nfm(next.remaining) + ' khách để đạt ' + myFlyLabel(next.label) + '.', myFlyLabel(next.label) + 'まであと' + nfm(next.remaining) + '人。', '還差 ' + nfm(next.remaining) + ' 位達成「' + myFlyLabel(next.label) + '」。'])
+      : i5(['모든 단계를 달성했습니다!', 'All milestones achieved!', 'Đã đạt mọi mốc!', 'すべての段階を達成しました！', '已達成所有階段！']);
+    var auto = s.automation || {};
+    if (tog) {
+      tog.disabled = false;
+      tog.classList.toggle('is-on', !!auto.enabled);
+      tog.setAttribute('aria-checked', auto.enabled ? 'true' : 'false');
+      var b = tog.querySelector('b'); if (b) b.textContent = auto.enabled ? 'ON' : 'OFF';
+    }
+    if (note) note.textContent = auto.enabled ? i5(S.flyAutoOnNote) : i5(S.flyAutoOffNote);
+  }
+  function hydrateMyFly() {
+    if (!document.getElementById('myFlyCard')) return;
+    if (myFly.busy) return;
+    myFly.busy = true;
+    var F = window.KAMF_FLYWHEEL;
+    var finish = function (key, summary) { myFly.busy = false; myFly.key = key || ''; myFly.summary = summary || null; myPaintFly(); };
+    if (!F || !F.resolveStoreKey) { finish('', null); return; }
+    F.resolveStoreKey().then(function (key) {
+      if (!key) { finish('', null); return; }
+      return F.fetchSummary(key).then(function (s) {
+        if (!s) { finish(key, null); return; }
+        return F.ensureSummaryQr(key, s).then(function (s2) { finish(key, s2 || s); });
+      });
+    }).catch(function () { finish('', null); });
+  }
+  function renderRoleHost() {
+    var host = document.getElementById('myRoleHost');
+    if (!host) return;
+    if (state.role === 'owner') {
+      host.innerHTML = ownerFlyHTML();
+      myFly.busy = false;
+      hydrateMyFly();
+    } else {
+      host.innerHTML = memberCardHTML();
+    }
+    var ob = document.getElementById('myOwnerBtn'); if (ob) ob.hidden = state.role !== 'owner';
+    var wb = document.getElementById('myWorkspaceBtn'); if (wb) wb.hidden = state.role !== 'owner';
+    var ap = document.getElementById('myAcctP'); if (ap) ap.textContent = i5(state.role === 'owner' ? S.acctP : S.acctPWorker);
+  }
+
+  function myFlyToggle() {
+    var F = window.KAMF_FLYWHEEL;
+    var tog = document.getElementById('myCrmToggle');
+    if (!F || !myFly.key || !myFly.summary || !tog || tog.disabled) return;
+    var auto = myFly.summary.automation || {};
+    var nextOn = !auto.enabled;
+    tog.disabled = true;
+    F.putAutomation(myFly.key, {
+      enabled: nextOn,
+      birthday_enabled: auto.birthday_enabled !== false,
+      dormant_enabled: auto.dormant_enabled !== false,
+      dormant_days: Number(auto.dormant_days || 60)
+    }).then(function (s) {
+      if (s) myFly.summary = s;
+      tog.disabled = false;
+      myPaintFly();
+    }).catch(function () { tog.disabled = false; });
   }
 
   function renderPay() {
@@ -333,7 +575,7 @@
       state.email = '';
       state.name = '';
     }
-    renderStatus(); renderQuick();
+    renderStatus(); renderQuick(); renderDrawer(); renderRoleHost();
     if (prev !== state.role) renderPay();
   }
 
@@ -395,10 +637,26 @@
   if (veil) veil.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDrawer(); });
   document.addEventListener('click', function (e) {
-    var sc = e.target && e.target.closest ? e.target.closest('[data-my-scroll]') : null;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var sc = t.closest('[data-my-scroll]');
     if (sc) {
-      var el = document.getElementById(sc.getAttribute('data-my-scroll'));
+      var target = sc.getAttribute('data-my-scroll');
+      if (target === 'pwWorker') { try { if (window.KAMF_PAY_WELFARE) window.KAMF_PAY_WELFARE.setLang(state.lang); } catch (err) {} }
+      var el = document.getElementById(target);
       if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      return;
+    }
+    var fam = t.closest('[data-my-copy-family]');
+    if (fam) { e.preventDefault(); closeDrawer(); doFamilyCopy(fam); return; }
+    var sw = t.closest('[data-my-toggle-auto]');
+    if (sw) { e.preventDefault(); myFlyToggle(); return; }
+    if (t.closest('[data-my-showqr]')) {
+      e.preventDefault();
+      if (myFly.key && myFly.summary && myFly.summary.qr && window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.showOwnerQr) {
+        window.KAMF_FLYWHEEL.showOwnerQr({ storeKey: myFly.key, data: myFly.summary, lang: state.lang });
+      }
+      return;
     }
   });
 

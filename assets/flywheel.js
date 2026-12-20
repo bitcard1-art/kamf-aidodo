@@ -32,8 +32,10 @@
   function pad(n) { return String(n).padStart(2, '0'); }
   function fmtDay(iso) { return String(iso || '').slice(0, 10).replace(/-/g, '.'); }
 
-  var API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/crm';
+  var API_ROOT = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '');
+  var API = API_ROOT + '/v1/kamf/crm';
   var LS_WALLET = 'kamf.wallet_token';
+  var LS_STORE = 'kamf.crm.storeKey';
 
   function api(path, opts) {
     var o = opts || {};
@@ -55,6 +57,64 @@
   }
   function setWalletToken(t) {
     try { if (t) localStorage.setItem(LS_WALLET, t); } catch (e) {}
+  }
+  function getSavedStoreKey() {
+    try { return localStorage.getItem(LS_STORE) || ''; } catch (e) { return ''; }
+  }
+  function saveStoreKey(k) {
+    try { if (k) localStorage.setItem(LS_STORE, k); } catch (e) {}
+  }
+
+  /* 로그인한 사장님의 내 매장 목록 — 기본 store_key('seoul') 없이도 내 매장을 찾는다. */
+  function listMyStores() {
+    return fetch(API_ROOT + '/v1/kamf/crm/console/my-stores', {
+      credentials: 'include', headers: { 'content-type': 'application/json' }, cache: 'no-store'
+    }).then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) { return (d && d.ok && Array.isArray(d.stores)) ? d.stores : []; })
+      .catch(function () { return []; });
+  }
+  /* 저장된 매장 키 → 없으면 내 매장 목록의 첫 매장 */
+  function resolveStoreKey() {
+    var saved = getSavedStoreKey();
+    if (saved) return Promise.resolve(saved);
+    return listMyStores().then(function (list) {
+      var k = list && list[0] ? String(list[0].store_key || '') : '';
+      if (k) saveStoreKey(k);
+      return k;
+    });
+  }
+  function fetchSummary(storeKey) {
+    if (!storeKey) return Promise.resolve(null);
+    return api('/console/flywheel?store=' + encodeURIComponent(storeKey)).then(function (r) {
+      return (r.status === 200 && r.data && r.data.ok) ? r.data : null;
+    }).catch(function () { return null; });
+  }
+  /* QR 이 없으면 발급(멱등) — 요약 반환 */
+  function ensureSummaryQr(storeKey, summary) {
+    if (!storeKey) return Promise.resolve(null);
+    if (summary && summary.qr) return Promise.resolve(summary);
+    return api('/console/flywheel/qr?store=' + encodeURIComponent(storeKey), { method: 'POST', body: {} }).then(function (r) {
+      if (r.status === 200 && r.data && r.data.ok) return r.data;
+      return summary || null;
+    }).catch(function () { return summary || null; });
+  }
+  function putAutomation(storeKey, patch) {
+    if (!storeKey) return Promise.resolve(null);
+    return api('/console/flywheel/automation?store=' + encodeURIComponent(storeKey), { method: 'PUT', body: patch || {} }).then(function (r) {
+      return (r.status === 200 && r.data && r.data.ok) ? r.data : null;
+    }).catch(function () { return null; });
+  }
+  function familyInviteLink() {
+    return 'https://kamf.aidodo.kr/?lang=' + encodeURIComponent(curLang()) + '&ref=family';
+  }
+  function familyInviteText() {
+    try {
+      if (window.KAMF_PAY_WELFARE && typeof window.KAMF_PAY_WELFARE.familyInviteText === 'function') {
+        window.KAMF_PAY_WELFARE.setLang && window.KAMF_PAY_WELFARE.setLang(curLang());
+        return window.KAMF_PAY_WELFARE.familyInviteText();
+      }
+    } catch (e) {}
+    return L5('KAMF(캄프)에서 본국 가족도 함께 써 보세요!', 'Family back home can use KAMF too!', 'Gia đình ở quê cũng dùng KAMF nhé!', '本国のご家族もKAMFを使ってみてください！', '在祖國の家人也一起使用 KAMF 吧！') + '\n' + familyInviteLink();
   }
 
   function copyText(text, btn, doneLabel) {
@@ -206,6 +266,10 @@
           '<button type="submit" class="fw-btn fw-btn-1 fw-btn-big" id="fwJoinBtn">' + esc(L5('단골 등록하고 첫 방문 할인 받기', 'Join and get my first-visit discount', 'Đăng ký khách quen và nhận giảm giá lần đầu', '常連登録して初回割引を受け取る', '註冊常客並領取首次到訪折扣')) + '</button>' +
           '<p class="fw-note">' + esc(L5('작성한 내용은 이 매장 사장님만 봅니다. 단골 수는 매장의 무료 이용 기간 연장에 쓰입니다.', 'Only this store’s owner sees what you write. Your sign-up counts toward the store’s free-period extension.', 'Chỉ chủ quán thấy nội dung bạn điền. Lượt đăng ký được tính để gia hạn thời gian miễn phí cho quán.', '入力内容はこの店のオーナーだけが見ます。登録は店舗の無料期間延長に反映されます。', '只有店家老闆會看到你填的內容。你的註冊會計入店家的免費期間延長。')) + '</p>' +
         '</form>' +
+        '<div class="fw-acts" style="margin-top:10px">' +
+          '<a class="fw-btn" href="/?wallet=1" target="_blank" rel="noopener">🎟️ ' + esc(L5('내 쿠폰 지갑', 'My coupon wallet', 'Ví mã của tôi', 'クーポン財布', '我的優惠券錢包')) + '</a>' +
+          '<button type="button" class="fw-btn" data-fw-family>✉️ ' + esc(L5('본국 가족 캄프 초대', 'Invite family back home to KAMF', 'Mời gia đình ở quê dùng KAMF', '母国の家族をKAMFに招待', '邀請祖國家人在 KAMF 使用')) + '</button>' +
+        '</div>' +
       '</div>';
     showOverlay(html);
     var form = document.getElementById('fwJoinForm');
@@ -306,8 +370,9 @@
         (d.coupons && d.coupons.length > 1 ? '<p class="fw-note">' + esc(L5('이 매장에서 받은 쿠폰 ' + d.coupons.length + '장은 내 쿠폰 지갑에서 모두 볼 수 있습니다.', 'All ' + d.coupons.length + ' coupons from this store are in your wallet.', 'Tất cả ' + d.coupons.length + ' mã từ quán này đều có trong ví.', 'この店で受け取った' + d.coupons.length + '枚はクーポン財布で確認できます。', '這家店的 ' + d.coupons.length + ' 張優惠券都在你的錢包裡。')) + '</p>' : '') +
         '<p class="fw-note">' + esc(L5('계산할 때 이 화면을 사장님께 보여 주세요.', 'Show this screen to the owner when you pay.', 'Hãy đưa màn hình này cho chủ quán khi thanh toán.', 'お会計の際にこの画面をオーナーに見せてください。', '結帳時請把這個畫面給老闆看。')) + '</p>' +
         '<div class="fw-acts">' +
-          '<button type="button" class="fw-btn" data-fw-open-wallet>' + esc(L5('내 쿠폰 지갑 보기', 'My coupon wallet', 'Ví mã của tôi', 'クーポン財布を見る', '查看我的優惠券錢包')) + '</button>' +
+          '<a class="fw-btn" href="/?wallet=1" target="_blank" rel="noopener">🎟️ ' + esc(L5('내 쿠폰 지갑 보기', 'My coupon wallet', 'Ví mã của tôi', 'クーポン財布を見る', '查看我的優惠券錢包')) + '</a>' +
           (d.invite_link ? '<button type="button" class="fw-btn" data-fw-share="' + esc(d.invite_link) + '">' + esc(L5('친구에게 공유(초대)', 'Share with a friend (invite)', 'Chia sẻ cho bạn bè (mời)', '友達に共有（招待）', '分享給朋友（邀請）')) + '</button>' : '') +
+          '<button type="button" class="fw-btn" data-fw-family>✉️ ' + esc(L5('본국 가족 캄프 초대 링크 복사', 'Copy the family invite link', 'Sao chép liên kết mời gia đình', '母国家族の招待リンクをコピー', '複製本國家人邀請連結')) + '</button>' +
         '</div>' +
         '<p class="fw-note">' + esc(L5('친구가 이 초대 링크로 가입하면 이 매장 단골이 한 명 더 늘어나요.', 'When a friend joins through your invite link, this store gains one more regular.', 'Khi bạn bè đăng ký qua liên kết mời, quán có thêm một khách quen.', '友達が招待リンクから登録すると、この店の常連が1人増えます。', '朋友透過你的邀請連結註冊，這家店就會多一位常客。')) + '</p>' +
       '</div>';
@@ -501,6 +566,8 @@
       return;
     }
     if (t.closest('[data-fw-open-wallet]')) { openWallet(); return; }
+    var famBtn = t.closest('[data-fw-family]');
+    if (famBtn) { copyText(familyInviteText(), famBtn, L5('가족 초대 링크를 복사했습니다', 'Family invite link copied', 'Đã chép liên kết mời gia đình', '家族招待リンクをコピーしました', '已複製家人邀請連結')); return; }
     var shareBtn = t.closest('[data-fw-share]');
     if (shareBtn) { shareLink(shareBtn.getAttribute('data-fw-share'), shareBtn); return; }
     var useBtn = t.closest('[data-fw-use]');
@@ -519,7 +586,7 @@
   });
   window.addEventListener('afterprint', function () { document.body.classList.remove('fw-printing'); });
 
-  /* ---------------- 공개 API (owner-crm.js 가 호출) ---------------- */
+  /* ---------------- 공개 API (owner-crm.js·app.js·/my/ 가 호출) ---------------- */
   window.KAMF_FLYWHEEL = {
     openQrLanding: openQrLanding,
     openWallet: openWallet,
@@ -532,7 +599,18 @@
       openPrintCard(opts);
     },
     closeAll: function () { closeOwnerQr(); closeOverlay(false); },
-    apiBase: API
+    apiBase: API,
+    apiRoot: API_ROOT,
+    qrSvgInto: qrSvgInto,
+    getSavedStoreKey: getSavedStoreKey,
+    saveStoreKey: saveStoreKey,
+    listMyStores: listMyStores,
+    resolveStoreKey: resolveStoreKey,
+    fetchSummary: fetchSummary,
+    ensureSummaryQr: ensureSummaryQr,
+    putAutomation: putAutomation,
+    familyInviteLink: familyInviteLink,
+    familyInviteText: familyInviteText
   };
 
   function boot() {
