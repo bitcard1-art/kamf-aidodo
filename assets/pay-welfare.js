@@ -39,6 +39,10 @@
   function fmt(s, vars) {
     return String(s).replace(/\{(\w+)\}/g, function (_, k) { return vars && vars[k] != null ? vars[k] : ''; });
   }
+  /* **굵게** 표시만 허용 — 나머지는 esc() 로 그대로 이스케이프한다. */
+  function rich(s) {
+    return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  }
 
   var SCALES = [
     ['1-2', ['1~2명 (소상공인·매장)', '1–2 (small business / store)', '1–2 (hộ kinh doanh / cửa hàng)', '1〜2名（小規模事業者・店舗）', '1～2 位（小微商家・店家）']],
@@ -82,21 +86,22 @@
       ownerPayNote: L(['내 매장·기업의 수금·지출 한도와 긴급정지는 pay.aidodo.kr에서 확인·시험할 수 있습니다.', 'You can check and try your store/company’s treasury and spending limits and emergency freeze on pay.aidodo.kr.', 'Bạn có thể xem và thử hạn mức thu/chi và dừng khẩn cấp của quán/công ty trên pay.aidodo.kr.', '自店・企業の収金・支出上限と緊急停止は pay.aidodo.kr で確認・試せます。', '可在 pay.aidodo.kr 查看並試用店家／企業的收款、支出上限與緊急凍結。']),
 
       remKicker: L(['글로벌 급여 · 송금 파트너 레일 · 비수탁', 'Global payroll · remittance partner rails · non-custodial', 'Lương toàn cầu · kênh đối tác chuyển tiền · phi lưu ký', 'グローバル給与・送金パートナーレール・非預託', '全球薪資 · 匯款夥伴通道 · 非託管']),
+      remHook: L(['근로자 송금, 급여일에 자동으로', 'Worker remittances, automatic on payday', 'Chuyển tiền của người lao động, tự động vào ngày trả lương', '従業員の送金は、給料日に自動で', '員工匯款，發薪日自動完成']),
       remHOwner: L(['🏭 외국인 근로자 복지 차원 — 급여·본국 송금 안내 서비스', '🏭 Foreign-worker welfare — payroll & home-country remittance guidance', '🏭 Phúc lợi lao động nước ngoài — hướng dẫn lương & chuyển tiền về quê', '🏭 外国人労働者の福利 — 給与・本国送金案内サービス', '🏭 外籍勞工福利 — 薪資與本國匯款指引服務']),
       remHWorker: L(['🏭 우리 회사·매장 복지 — 외국인 근로자 급여·본국 송금 안내', '🏭 Our company/store welfare — payroll & home-country remittance for foreign workers', '🏭 Phúc lợi công ty · cửa hàng — hướng dẫn lương & chuyển tiền về quê cho lao động nước ngoài', '🏭 当社・店舗の福利 — 外国人労働者の給与・本国送金案内', '🏭 我們公司／店家的福利 — 外籍勞工薪資與本國匯款指引']),
       remLeadOwner: L([
-        '외국인 근로자(직원)를 고용한 기업·소상공인 매장이라면 급여와 본국 송금 안내를 복지·정산 옵션으로 함께 제공하실 수 있습니다. 베트남·태국·인도네시아 등 주요 국적의 직원과 가족이 함께 쓸 수 있습니다.',
-        'If you employ foreign workers — a company or a neighbourhood store — you can offer payroll and home-country remittance guidance as a welfare and settlement option. It works for employees and families from Vietnam, Thailand, Indonesia and more.',
-        'Doanh nghiệp · cửa hàng (hộ kinh doanh) có thuê lao động nước ngoài có thể cung cấp hướng dẫn lương và chuyển tiền về quê như một lựa chọn phúc lợi · quyết toán. Phù hợp cho nhân viên và gia đình từ Việt Nam, Thái Lan, Indonesia…',
-        '外国人労働者（従業員）を雇用する企業・小規模店舗なら、給与と本国送金の案内を福利・精算オプションとして一緒に提供できます。ベトナム・タイ・インドネシアなど主要国籍の従業員と家族が使えます。',
-        '雇用外籍勞工（員工）的企業與小微店家，可將薪資與本國匯款指引作為福利・結算選項一併提供。越南、泰國、印尼等主要國籍的員工與家屬都能使用。'
+        '급여일과 본국 송금 비율을 한 번 등록해 두면 급여 명세·공제액을 자동으로 정리하고, 사장님 원클릭 승인으로 직원 본국 계좌 송금까지 이어집니다. 외국인 근로자(직원)를 고용한 기업·소상공인 매장의 복지·정산 옵션입니다. 베트남·태국·인도네시아 등 주요 국적의 직원과 가족이 함께 쓸 수 있습니다.',
+        'Register the payday and home-country remittance ratio once — the payslip and deduction are calculated automatically, and one click by the owner approves the transfer to the employee’s home account. It is a welfare and settlement option for companies and neighbourhood stores employing foreign workers, for employees and families from Vietnam, Thailand, Indonesia and more.',
+        'Chỉ cần đăng ký một lần ngày trả lương và tỷ lệ chuyển tiền về quê — phiếu lương và khoản khấu trừ được tính tự động, chủ quán duyệt một chạm là tiền được chuyển tới tài khoản ở quê của nhân viên. Đây là lựa chọn phúc lợi · quyết toán cho doanh nghiệp, hộ kinh doanh thuê lao động nước ngoài, dành cho nhân viên và gia đình từ Việt Nam, Thái Lan, Indonesia…',
+        '給料日と本国送金の割合を一度登録すれば、給与明細・控除額を自動で計算し、オーナーのワンクリック承認で従業員の本国口座への送金までつながります。外国人労働者（従業員）を雇用する企業・小規模店舗の福利・精算オプションです。ベトナム・タイ・インドネシアなど主要国籍の従業員と家族が使えます。',
+        '登記一次發薪日與本國匯款比例，薪資明細與扣款金額便自動計算，老闆一鍵核准後即連到員工本國帳戶匯款。這是雇用外籍勞工（員工）的企業與小微店家的福利・結算選項，越南、泰國、印尼等主要國籍的員工與家屬都能使用。'
       ]),
       remLeadWorker: L([
-        '외국인 근로자(직원)를 고용한 회사·매장에서 급여와 본국 송금 안내를 복지 차원에서 함께 볼 수 있습니다. 베트남·태국·인도네시아 등 주요 국적의 직원과 가족이 함께 씁니다.',
-        'Companies and stores employing foreign workers can offer payroll and home-country remittance guidance as part of welfare. It works for employees and families from Vietnam, Thailand, Indonesia and more.',
-        'Công ty · cửa hàng có thuê lao động nước ngoài có thể xem hướng dẫn lương và chuyển tiền về quê như một phần phúc lợi. Phù hợp cho nhân viên và gia đình từ Việt Nam, Thái Lan, Indonesia…',
-        '外国人労働者（従業員）を雇用する会社・店舗では、給与と本国送金の案内を福利として一緒に見られます。ベトナム・タイ・インドネシアなど主要国籍の従業員と家族が使えます。',
-        '雇用外籍勞工的公司與店家，可將薪資與本國匯款指引作為福利一併查看。越南、泰國、印尼等主要國籍的員工與家屬都能使用。'
+        '급여일과 본국 송금 비율을 등록해 두면 급여 명세·공제액이 자동으로 계산되고, 사장님 승인 뒤 본국 계좌로 송금됩니다. 외국인 근로자(직원)를 고용한 회사·매장의 복지 안내입니다. 베트남·태국·인도네시아 등 주요 국적의 직원과 가족이 함께 씁니다.',
+        'Once the payday and home-country remittance ratio are registered, your payslip and deduction are calculated automatically, and after the owner approves, the money is sent to your home account. This is the welfare guide for companies and stores employing foreign workers — for employees and families from Vietnam, Thailand, Indonesia and more.',
+        'Khi ngày trả lương và tỷ lệ chuyển tiền về quê được đăng ký, phiếu lương và khoản khấu trừ sẽ được tính tự động, và sau khi chủ quán duyệt, tiền được chuyển về tài khoản ở quê. Đây là hướng dẫn phúc lợi của công ty · cửa hàng có thuê lao động nước ngoài, dành cho nhân viên và gia đình từ Việt Nam, Thái Lan, Indonesia…',
+        '給料日と本国送金の割合を登録しておくと、給与明細・控除額が自動で計算され、オーナーの承認後に本国口座へ送金されます。外国人労働者（従業員）を雇用する会社・店舗の福利案内です。ベトナム・タイ・インドネシアなど主要国籍の従業員と家族が使えます。',
+        '登記發薪日與本國匯款比例後，薪資明細與扣款金額會自動計算，老闆核准後即匯入本國帳戶。這是雇用外籍勞工（員工）的公司與店家的福利指引，越南、泰國、印尼等主要國籍的員工與家屬都能使用。'
       ]),
       rail1t: L(['SentBe 센트비', 'SentBe', 'SentBe', 'SentBe セントビー', 'SentBe 센트비']),
       rail1d: L(['SENDA B2B API · Kala — 대량 급여 정산(최대 174개국 · 31개 통화) · x402 연계', 'SENDA B2B API · Kala — bulk payroll (up to 174 countries, 31 currencies) · x402 link', 'SENDA B2B API · Kala — chi lương hàng loạt (tối đa 174 quốc gia, 31 tiền tệ) · liên kết x402', 'SENDA B2B API・Kala — 大量給与精算（最大174か国・31通貨）・x402 連携', 'SENDA B2B API · Kala — 大量薪資結算（最多 174 國 · 31 種貨幣）· x402 串接']),
@@ -112,6 +117,59 @@
         'AIDODO 不保管、不匯款（非託管）。由取得許可的小額海外匯款夥伴以自身名義與執照匯款，正式合作預計於法人設立後進行（目前洽談中）。'
       ]),
       remLink: L(['pay.aidodo.kr에서 파트너 레일 자세히 보기 ↗', 'See partner rails on pay.aidodo.kr ↗', 'Xem chi tiết kênh đối tác trên pay.aidodo.kr ↗', 'pay.aidodo.kr でパートナーレールを見る ↗', '在 pay.aidodo.kr 查看夥伴通道 ↗']),
+
+      /* ── 외국인 근로자 고용 · 근로기준법 · 급여 이체 실무 가이드 (2026-12-20) ── */
+      lawKicker: L(['근로기준법 · 급여 이체 실무 가이드', 'Labor Standards Act · payroll transfer guide', 'Luật Tiêu chuẩn lao động · hướng dẫn chuyển lương', '労働基準法・給与振込 実務ガイド', '勞動基準法 · 薪資匯款實務指南']),
+      lawHOwner: L(['📋 외국인 근로자 고용 · 근로기준법 · 급여 이체 실무 가이드', '📋 Employing foreign workers — Labor Standards Act & payroll transfer checklist', '📋 Thuê lao động nước ngoài — Luật Tiêu chuẩn lao động & checklist chuyển lương', '📋 外国人労働者の雇用 — 労働基準法・給与振込チェックリスト', '📋 雇用外籍勞工 — 勞動基準法與薪資匯款檢查清單']),
+      lawHWorker: L(['📋 내 급여 · 본국 송금 — 꼭 알아야 할 권리와 동의 기준', '📋 Your pay & home-country remittance — rights and consent rules', '📋 Lương & chuyển tiền về quê — quyền lợi và điều kiện đồng ý', '📋 給与・本国送金 — 知っておきたい権利と同意の基準', '📋 我的薪資與本國匯款 — 必知的權利與同意標準']),
+      lawRuleT: L(['근로기준법 · 임금 전액불 원칙', 'Labor Standards Act · wages paid in full', 'Luật Tiêu chuẩn lao động · nguyên tắc trả đủ lương', '労働基準法・賃金全額払いの原則', '勞動基準法 · 薪資全額給付原則']),
+      lawRuleOwner: L([
+        '근로기준법은 임금을 통화로 직접 근로자에게 전액 지급하도록 정하고 있습니다(제43조). 급여에서 본국 송금액을 미리 떼어 보내려면 **직원 본인의 서면 또는 전자문서 사전 공제 동의서**가 필수입니다. 동의서에는 공제 금액·비율·송금처·기간을 적고, 급여명세서에 공제 내역을 표시하세요. 동의는 언제든 철회할 수 있으며, 철회하면 다음 급여일부터 공제를 멈춥니다.',
+        'The Labor Standards Act requires wages to be paid in full, in currency, directly to the worker (Article 43). To deduct a home-country remittance from pay in advance, **the employee’s own written or electronic prior deduction consent** is required. State the deduction amount, ratio, destination and period in the consent, and show the deduction on the payslip. Consent can be withdrawn at any time, and the deduction stops from the next payday.',
+        'Luật Tiêu chuẩn lao động quy định lương phải được trả đầy đủ, bằng tiền, trực tiếp cho người lao động (Điều 43). Muốn khấu trừ trước khoản chuyển tiền về quê từ lương thì **bắt buộc phải có văn bản hoặc điện tử đồng ý khấu trừ trước của chính nhân viên**. Ghi rõ số tiền, tỷ lệ, nơi nhận và thời hạn khấu trừ trong văn bản đồng ý, và thể hiện khoản khấu trừ trên phiếu lương. Có thể rút lại đồng ý bất cứ lúc nào; khi rút lại, việc khấu trừ dừng từ ngày trả lương kế tiếp.',
+        '労働基準法は、賃金を通貨で労働者本人に直接その全額を支払うよう定めています（第43条）。給与から本国送金額をあらかじめ差し引いて送るには、**従業員本人の書面または電子的な事前控除同意書**が必須です。同意書に控除額・割合・送金先・期間を記載し、給与明細に控除内訳を表示してください。同意はいつでも撤回でき、撤回すると次の給料日から控除を止めます。',
+        '勞動基準法規定薪資應以通貨全額直接給付給勞工（第43條）。若要從薪資中預先扣除本國匯款金額代為匯出，**必須取得員工本人的書面或電子事前扣款同意書**。同意書應載明扣款金額、比例、匯款對象與期間，並在薪資明細上顯示扣款內容。同意可隨時撤回，撤回後自下一個發薪日起停止扣款。'
+      ]),
+      lawRuleWorker: L([
+        '급여는 원칙적으로 전액 나에게 지급되어야 합니다(근로기준법 제43조). 회사가 본국 송금을 대신 떼어 보내려면 **내 서면·전자 사전 동의**가 있어야 하며, 동의 없이 공제할 수 없습니다. 공제 금액·비율은 급여명세서에서 확인할 수 있고, 언제든 철회할 수 있습니다.',
+        'In principle your wages must be paid to you in full (Labor Standards Act, Article 43). For the company to deduct and send a home-country remittance for you, **your own written or electronic prior consent** is required — no deduction without it. You can check the amount and ratio on your payslip, and withdraw your consent at any time.',
+        'Về nguyên tắc, lương phải được trả đầy đủ cho chính bạn (Luật Tiêu chuẩn lao động, Điều 43). Để công ty khấu trừ và chuyển tiền về quê thay bạn, **bạn phải có văn bản hoặc điện tử đồng ý trước**. Bạn có thể xem số tiền, tỷ lệ khấu trừ trên phiếu lương và rút lại đồng ý bất cứ lúc nào.',
+        '賃金は原則としてあなた本人に全額支払われなければなりません（労働基準法第43条）。会社が本国送金を代わりに差し引いて送るには、**あなた自身の書面・電子的な事前同意**が必要で、同意なしに控除はできません。控除額・割合は給与明細で確認でき、いつでも撤回できます。',
+        '薪資原則上應全額給付給你本人（勞動基準法第43條）。公司若要代為扣除並匯出本國匯款，必須有**你本人的書面或電子事前同意**，沒有同意不得扣款。扣款金額與比例可在薪資明細上查看，且可隨時撤回。'
+      ]),
+      lawChkOwnerT: L(['고용·노무 기본 체크리스트 (사장님)', 'Employment & labor checklist (owner)', 'Checklist nhân sự · lao động (chủ quán)', '雇用・労務 基本チェックリスト（オーナー）', '雇用與勞務基本檢查清單（老闆）']),
+      lawChkOwner1: L(['서면·전자 사전 공제 동의서 — 공제 금액·비율·송금처·기간 명시, 언제든 철회 가능', 'Written or electronic prior deduction consent — amount, ratio, destination and period; withdrawable anytime', 'Văn bản hoặc điện tử đồng ý khấu trừ trước — ghi rõ số tiền, tỷ lệ, nơi nhận, thời hạn; có thể rút lại bất cứ lúc nào', '書面・電子的な事前控除同意書 — 控除額・割合・送金先・期間を明記、いつでも撤回可', '書面或電子事前扣款同意書 — 載明金額、比例、匯款對象、期間，可隨時撤回']),
+      lawChkOwner2: L(['표준근로계약서 다국어본 작성·교부 — 직원 모국어 병기, 임금·근로시간·휴일 명시', 'Standard employment contract in multiple languages — employee’s language alongside Korean; state pay, hours and holidays', 'Hợp đồng lao động mẫu đa ngôn ngữ — kèm tiếng mẹ đẻ của nhân viên; ghi rõ lương, giờ làm, ngày nghỉ', '標準労働契約書の多言語版を作成・交付 — 従業員の母国語を併記し、賃金・労働時間・休日を明記', '標準勞動契約書多語版 — 附員工母語，載明薪資、工時與例假日']),
+      lawChkOwner3: L(['최저임금 이상 · 주휴수당(주 15시간 이상) · 연장근로 가산수당(통상임금의 50% 이상, 주 12시간 한도) 확인', 'At least the minimum wage · weekly holiday pay (15+ hours a week) · overtime premium (50%+ of ordinary wage, 12-hour weekly cap)', 'Tối thiểu bằng lương tối thiểu · lương ngày nghỉ tuần (từ 15 giờ/tuần) · phụ trội làm thêm giờ (từ 50% lương thường, giới hạn 12 giờ/tuần)', '最低賃金以上・週休手当（週15時間以上）・時間外労働の割増賃金（通常賃金の50%以上、週12時間上限）を確認', '不低於最低工資 · 週休津貼（每週 15 小時以上）· 加班加成（通常工資 50% 以上，每週上限 12 小時）']),
+      lawChkOwner4: L(['4대보험(국민연금·건강보험·고용보험·산재보험) 가입·신고 확인', 'Check enrolment and reporting for the four social insurances (pension, health, employment, industrial accident)', 'Kiểm tra việc tham gia, khai báo 4 bảo hiểm (hưu trí, y tế, thất nghiệp, tai nạn lao động)', '4大保険（国民年金・健康保険・雇用保険・労災保険）の加入・届出を確認', '確認四大保險（國民年金、健康保險、就業保險、工傷保險）加保與申報']),
+      lawChkOwner5: L(['체류자격(E-9 비전문취업 · H-2 방문취업 등) 취업 가능 범위와 체류 만료일 확인', 'Check the visa status (E-9 non-professional employment, H-2 working visit, etc.) — permitted work scope and expiry date', 'Kiểm tra diện cư trú (E-9 làm việc phi chuyên môn, H-2 thăm thân làm việc…) — phạm vi được phép làm việc và ngày hết hạn', '在留資格（E-9 非専門就業・H-2 訪問就業など）の就労可能範囲と在留期限を確認', '確認停留資格（E-9 非專業就業、H-2 訪問就業等）可工作範圍與居留到期日']),
+      lawChkOwner6: L(['급여명세서에 실지급액과 본국 송금 공제 내역을 구분해 표시', 'Show net pay and the home-country remittance deduction separately on the payslip', 'Ghi tách bạch lương thực lĩnh và khoản khấu trừ chuyển tiền về quê trên phiếu lương', '給与明細に手取り額と本国送金控除の内訳を分けて表示', '薪資明細上分開列示實領金額與本國匯款扣款內容']),
+      lawChkWorkerT: L(['내가 확인할 권리 · 동의 기준', 'Your rights & consent checklist', 'Quyền lợi & điều kiện đồng ý của bạn', 'あなたが確認する権利・同意の基準', '你要確認的權利與同意標準']),
+      lawChkWorker1: L(['동의 없이 급여에서 본국 송금액을 공제할 수 없어요 — 서면·전자 사전 동의가 있어야 합니다.', 'No one may deduct a home-country remittance from your pay without your written or electronic prior consent.', 'Không ai được khấu trừ tiền chuyển về quê từ lương của bạn khi chưa có văn bản hoặc điện tử đồng ý trước.', '書面・電子的な事前同意がなければ、給与から本国送金額を控除できません。', '沒有你的書面或電子事前同意，不得從薪資扣除本國匯款金額。']),
+      lawChkWorker2: L(['공제 금액·비율·송금처·기간이 동의서와 급여명세서에 적혀 있는지 확인하세요.', 'Check that the amount, ratio, destination and period appear on your consent and payslip.', 'Kiểm tra số tiền, tỷ lệ, nơi nhận và thời hạn có ghi trên văn bản đồng ý và phiếu lương không.', '控除額・割合・送金先・期間が同意書と給与明細に記載されているか確認しましょう。', '確認扣款金額、比例、匯款對象與期間是否載明於同意書與薪資明細。']),
+      lawChkWorker3: L(['동의는 언제든 철회할 수 있고, 철회하면 다음 급여일부터 공제가 멈춥니다.', 'You can withdraw your consent at any time; the deduction stops from the next payday.', 'Bạn có thể rút lại đồng ý bất cứ lúc nào; việc khấu trừ dừng từ ngày trả lương kế tiếp.', '同意はいつでも撤回でき、撤回すると次の給料日から控除が止まります。', '同意可隨時撤回，撤回後自下一個發薪日起停止扣款。']),
+      lawChkWorker4: L(['최저임금·주휴수당·연장수당과 4대보험 가입 여부를 확인할 수 있습니다.', 'You can check the minimum wage, weekly holiday pay, overtime pay and your four social insurances.', 'Bạn có thể kiểm tra lương tối thiểu, lương ngày nghỉ tuần, phụ trội làm thêm và việc tham gia 4 bảo hiểm.', '最低賃金・週休手当・時間外手当と4大保険の加入を確認できます。', '你可以確認最低工資、週休津貼、加班費與四大保險加保情形。']),
+      lawChkWorker5: L(['체류자격(E-9·H-2 등)에서 허용된 취업 범위와 체류 만료일을 확인하세요.', 'Check the work scope permitted by your visa status (E-9, H-2, etc.) and your expiry date.', 'Kiểm tra phạm vi làm việc được phép theo diện cư trú (E-9, H-2…) và ngày hết hạn cư trú.', '在留資格（E-9・H-2など）で認められた就労範囲と在留期限を確認しましょう。', '確認停留資格（E-9、H-2 等）允許的工作範圍與居留到期日。']),
+      lawFlowT: L(['급여일 자동 이체·송금 흐름', 'Payday auto-transfer & remittance flow', 'Luồng chuyển lương · chuyển tiền tự động ngày trả lương', '給料日の自動振込・送金の流れ', '發薪日自動轉帳與匯款流程']),
+      lawStep1t: L(['급여일·비율 등록', 'Register payday & ratio', 'Đăng ký ngày trả lương · tỷ lệ', '給料日・割合を登録', '登記發薪日與比例']),
+      lawStep1d: L(['직원별 급여일과 본국 송금 비율을 등록합니다.', 'Enter each employee’s payday and home-country remittance ratio.', 'Nhập ngày trả lương và tỷ lệ chuyển tiền về quê của từng nhân viên.', '従業員ごとの給料日と本国送金の割合を登録します。', '登記每位員工的發薪日與本國匯款比例。']),
+      lawStep2t: L(['급여 명세·공제액 자동 산출', 'Payslip & deduction calculated', 'Tự tính phiếu lương · khoản khấu trừ', '給与明細・控除額を自動計算', '自動計算薪資明細與扣款']),
+      lawStep2d: L(['동의한 공제액과 실지급액을 급여명세서로 자동 계산합니다.', 'The consented deduction and net pay are calculated automatically on the payslip.', 'Khoản khấu trừ đã đồng ý và lương thực lĩnh được tính tự động trên phiếu lương.', '同意済みの控除額と手取り額を給与明細として自動計算します。', '依同意內容自動計算扣款金額與實領金額並產生薪資明細。']),
+      lawStep3t: L(['사장님 원클릭 일괄 승인', 'One-click batch approval by the owner', 'Chủ quán duyệt hàng loạt một chạm', 'オーナーのワンクリック一括承認', '老闆一鍵批次核准']),
+      lawStep3d: L(['한 번 승인하면 일괄 처리합니다. 법인 설립 후 센트비 B2B 펌뱅킹 자동이체와 연계 예정입니다.', 'One approval processes the batch. After incorporation, it will connect to SentBe B2B firm-banking auto-transfer.', 'Duyệt một lần là xử lý hàng loạt. Sau khi thành lập pháp nhân sẽ liên kết chuyển khoản tự động ngân hàng doanh nghiệp SentBe B2B.', '一度承認すれば一括処理します。法人設立後、SentBe B2B ファームバンキング自動振込と連携予定です。', '核准一次即批次處理。法人設立後將串接 SentBe B2B 企業網銀自動轉帳。']),
+      lawStep4t: L(['본국 계좌 송금', 'Sent to home-country account', 'Chuyển về tài khoản ở quê', '本国口座へ送金', '匯入本國帳戶']),
+      lawStep4d: L(['인가받은 송금 파트너가 직원 본국 계좌로 송금합니다(비수탁 — AIDODO는 자금을 보관·송금하지 않음).', 'A licensed remittance partner sends the money to the employee’s home account (non-custodial — AIDODO does not hold or transfer funds).', 'Đối tác chuyển tiền được cấp phép chuyển vào tài khoản ở quê của nhân viên (phi lưu ký — AIDODO không giữ hay chuyển tiền).', '免許を持つ送金パートナーが従業員の本国口座へ送金します（非預託 — AIDODO は資金を保管・送金しません）。', '由取得許可的匯款夥伴匯入員工本國帳戶（非託管 — AIDODO 不保管、不匯款）。']),
+      lawFaqT: L(['자주 묻는 질문 — AI에게 바로 묻기', 'Quick answers — ask the AI right away', 'Hỏi nhanh — hỏi AI ngay', 'よくある質問 — AIにすぐ聞く', '常見問題 — 立即問 AI']),
+      lawFaq1q: L(['본국 송금액을 급여에서 미리 공제할 수 있나요?', 'Can a home-country remittance be deducted from pay in advance?', 'Có thể khấu trừ trước tiền chuyển về quê từ lương không?', '本国送金額を給与からあらかじめ控除できますか？', '可以從薪資預先扣除本國匯款金額嗎？']),
+      lawFaq1a: L(['직원 본인의 서면 또는 전자문서 사전 공제 동의가 있을 때만 가능합니다. 동의서에 금액·비율·송금처·기간을 적고 급여명세서에 표시하세요. 동의는 언제든 철회할 수 있습니다.', 'Only with the employee’s own written or electronic prior deduction consent. State amount, ratio, destination and period in the consent, and show it on the payslip. Consent can be withdrawn at any time.', 'Chỉ được khi có văn bản hoặc điện tử đồng ý khấu trừ trước của chính nhân viên. Ghi số tiền, tỷ lệ, nơi nhận, thời hạn trong văn bản đồng ý và thể hiện trên phiếu lương. Có thể rút lại bất cứ lúc nào.', '従業員本人の書面・電子的な事前控除同意がある場合のみ可能です。同意書に金額・割合・送金先・期間を記載し、給与明細に表示してください。同意はいつでも撤回できます。', '僅在有員工本人的書面或電子事前扣款同意時方可。同意書應載明金額、比例、匯款對象與期間，並於薪資明細顯示。同意可隨時撤回。']),
+      lawFaq2q: L(['외국인 근로자도 주휴수당·연장수당이 적용되나요?', 'Do foreign workers also get weekly holiday pay and overtime pay?', 'Lao động nước ngoài có được lương ngày nghỉ tuần và phụ trội làm thêm không?', '外国人労働者にも週休手当・時間外手当は適用されますか？', '外籍勞工也適用週休津貼與加班費嗎？']),
+      lawFaq2a: L(['네. 국적이나 체류자격과 관계없이 근로기준법이 적용됩니다. 주 15시간 이상 일하면 주휴수당, 연장근로에는 통상임금의 50% 이상 가산(주 12시간 한도) 기준을 확인하세요.', 'Yes. The Labor Standards Act applies regardless of nationality or visa status. For 15+ hours a week check weekly holiday pay, and for overtime check the 50%+ premium (12-hour weekly cap).', 'Có. Luật Tiêu chuẩn lao động áp dụng không phụ thuộc quốc tịch hay diện cư trú. Làm từ 15 giờ/tuần thì có lương ngày nghỉ tuần; làm thêm giờ cần kiểm tra mức phụ trội từ 50% (giới hạn 12 giờ/tuần).', 'はい。国籍や在留資格に関係なく労働基準法が適用されます。週15時間以上なら週休手当、時間外労働は通常賃金の50%以上の割増（週12時間上限）を確認してください。', '是。不論國籍或停留資格，勞動基準法都適用。每週工作 15 小時以上有週休津貼；加班則須確認 50% 以上加成（每週上限 12 小時）。']),
+      lawFaq3q: L(['4대보험과 체류자격은 어떻게 확인하나요?', 'How do I check the four social insurances and visa status?', 'Kiểm tra 4 bảo hiểm và diện cư trú thế nào?', '4大保険と在留資格はどう確認しますか？', '如何確認四大保險與停留資格？']),
+      lawFaq3a: L(['국민연금·건강보험·고용보험·산재보험 가입 대상과 신고 여부를 확인하고, 체류자격(E-9·H-2 등)별 취업 가능 범위와 체류 만료일을 확인하세요. 세부 판단은 전문가에게 확인하는 것이 안전합니다.', 'Check enrolment and reporting for the national pension, health, employment and industrial-accident insurances, and check the permitted work scope and expiry date for each visa status (E-9, H-2, etc.). For individual cases, confirm with a professional.', 'Kiểm tra đối tượng và việc khai báo 4 bảo hiểm (hưu trí, y tế, thất nghiệp, tai nạn lao động), đồng thời kiểm tra phạm vi làm việc được phép và ngày hết hạn theo từng diện cư trú (E-9, H-2…). Trường hợp cụ thể nên xác nhận với chuyên gia.', '国民年金・健康保険・雇用保険・労災保険の加入対象と届出を確認し、在留資格（E-9・H-2など）ごとの就労可能範囲と在留期限を確認してください。個別の判断は専門家に確認するのが安全です。', '確認國民年金、健康保險、就業保險、工傷保險的加保對象與申報情形，並確認各停留資格（E-9、H-2 等）可工作範圍與居留到期日。個別情形建議向專家確認。']),
+      lawDisc: L(['⚠️ 일반 실무 안내이며 개별 법적·노무 판단은 전문가 확인이 필요합니다.', '⚠️ This is general practical guidance; individual legal or labor decisions need expert confirmation.', '⚠️ Đây là hướng dẫn thực hành chung; quyết định pháp lý · lao động cụ thể cần chuyên gia xác nhận.', '⚠️ 一般的な実務案内であり、個別の法的・労務判断は専門家の確認が必要です。', '⚠️ 本為一般實務指引，個別法律與勞務判斷需由專家確認。']),
+      lawBtnPro: L(['🤖 Pro 노무·세무 전문가에게 질문 ↗', '🤖 Ask a Pro labor & tax expert ↗', '🤖 Hỏi chuyên gia lao động · thuế Pro ↗', '🤖 Pro 労務・税務の専門家に聞く ↗', '🤖 向 Pro 勞務與稅務專家提問 ↗']),
+      lawBtnAi: L(['💬 캄프 AI 매니저에게 바로 묻기 ↗', '💬 Ask the KAMF AI manager right now ↗', '💬 Hỏi ngay trợ lý AI KAMF ↗', '💬 KAMF AIマネージャーにすぐ聞く ↗', '💬 立即問 KAMF AI 經理 ↗']),
+      lawBtnNote: L(['Pro 노무·세무 전문가 상담은 pro.aidodo.kr, 캄프 AI 상담은 cs.aidodo.kr 에서 열립니다.', 'Pro labor & tax expert consultation opens on pro.aidodo.kr; KAMF AI chat opens on cs.aidodo.kr.', 'Tư vấn chuyên gia lao động · thuế Pro mở tại pro.aidodo.kr; tư vấn AI KAMF mở tại cs.aidodo.kr.', 'Pro 労務・税務の専門家相談は pro.aidodo.kr、KAMF AI 相談は cs.aidodo.kr で開きます。', 'Pro 勞務與稅務專家諮詢在 pro.aidodo.kr，KAMF AI 諮詢在 cs.aidodo.kr 開啟。']),
 
       applyH: L(['📝 외국인 근로자 복지 · 급여·본국 송금 안내 사전 신청', '📝 Foreign-worker welfare · payroll & home-country remittance pre-application', '📝 Phúc lợi lao động nước ngoài · đăng ký trước hướng dẫn lương & chuyển tiền về quê', '📝 外国人労働者の福利・給与・本国送金案内の事前申請', '📝 外籍勞工福利 · 薪資與本國匯款指引事前申請']),
       applyLead: L(['규모와 주요 국적을 남기면 담당자가 복지·송금 안내 가능 여부를 확인해 연락드립니다. 지금은 사전 접수만 하며 결제는 없습니다.', 'Leave your size and main nationalities — our staff will check availability and contact you. This is a pre-application only; no payment is taken.', 'Để lại quy mô và quốc tịch chính — nhân viên sẽ kiểm tra khả năng và liên hệ. Đây chỉ là đăng ký trước, không thanh toán.', '規模と主な国籍を記入すると、担当者が福利・送金案内の可否を確認して連絡します。今は事前受付のみで決済はありません。', '填寫規模與主要國籍後，承辦人會確認可提供性並與您聯絡。目前僅為事前登記，不會收費。']),
@@ -193,6 +251,7 @@
       '<article class="pw-card pw-remit" id="pwRemit">' +
         '<header class="pw-head">' +
           '<span class="pw-kicker">' + esc(t.remKicker) + '</span>' +
+          '<p class="pw-hook">' + esc(t.remHook) + '</p>' +
           '<h2>' + esc(worker ? t.remHWorker : t.remHOwner) + '</h2>' +
           '<p class="pw-lead">' + esc(worker ? t.remLeadWorker : t.remLeadOwner) + '</p>' +
         '</header>' +
@@ -205,6 +264,52 @@
         '<div class="pw-acts">' +
           '<a class="pw-btn" href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener" data-pw-link="remittance">' + esc(t.remLink) + '</a>' +
         '</div>' +
+      '</article>';
+  }
+
+  /* 🏛 외국인 근로자 고용 · 근로기준법 · 급여 이체 실무 가이드 + AI 조언 (2026-12-20)
+     사장님/기업 뷰: 핵심 체크리스트 · 직원 뷰: 권리/동의 기준.
+     일반 실무 안내이며 개별 법적·노무 판단은 전문가 확인이 필요하다는 경계를 항상 함께 적는다. */
+  function legalCard(view) {
+    var t = T();
+    var worker = view === 'worker';
+    var heading = worker ? t.lawHWorker : t.lawHOwner;
+    var rule = worker ? t.lawRuleWorker : t.lawRuleOwner;
+    var chks = worker
+      ? [t.lawChkWorker1, t.lawChkWorker2, t.lawChkWorker3, t.lawChkWorker4, t.lawChkWorker5]
+      : [t.lawChkOwner1, t.lawChkOwner2, t.lawChkOwner3, t.lawChkOwner4, t.lawChkOwner5, t.lawChkOwner6];
+    var chkTitle = worker ? t.lawChkWorkerT : t.lawChkOwnerT;
+    var steps = [
+      [t.lawStep1t, t.lawStep1d], [t.lawStep2t, t.lawStep2d],
+      [t.lawStep3t, t.lawStep3d], [t.lawStep4t, t.lawStep4d]
+    ];
+    var faqs = [[t.lawFaq1q, t.lawFaq1a], [t.lawFaq2q, t.lawFaq2a], [t.lawFaq3q, t.lawFaq3a]];
+    return '' +
+      '<article class="pw-card pw-law" id="pwLaw">' +
+        '<header class="pw-head">' +
+          '<span class="pw-kicker">' + esc(t.lawKicker) + '</span>' +
+          '<h2>' + esc(heading) + '</h2>' +
+        '</header>' +
+        '<div class="pw-rule" role="note">' +
+          '<p class="pw-rule-t">⚖️ ' + esc(t.lawRuleT) + '</p>' +
+          '<p class="pw-rule-d">' + rich(rule) + '</p>' +
+        '</div>' +
+        '<h3 class="pw-law-h">✅ ' + esc(chkTitle) + '</h3>' +
+        '<ul class="pw-chk">' + chks.map(function (c) { return '<li>' + rich(c) + '</li>'; }).join('') + '</ul>' +
+        '<h3 class="pw-law-h">🔄 ' + esc(t.lawFlowT) + '</h3>' +
+        '<ol class="pw-flow">' + steps.map(function (s, i) {
+          return '<li class="pw-step"><span class="pw-step-n" aria-hidden="true">' + (i + 1) + '</span><div><b>' + esc(s[0]) + '</b><p>' + esc(s[1]) + '</p></div></li>';
+        }).join('') + '</ol>' +
+        '<h3 class="pw-law-h">🤖 ' + esc(t.lawFaqT) + '</h3>' +
+        '<div class="pw-faq">' + faqs.map(function (f) {
+          return '<details class="pw-faq-it"><summary>' + esc(f[0]) + '</summary><p>' + esc(f[1]) + '</p></details>';
+        }).join('') + '</div>' +
+        '<p class="pw-disc" role="note">' + esc(t.lawDisc) + '</p>' +
+        '<div class="pw-acts pw-law-acts">' +
+          '<a class="pw-btn pw-btn-primary" href="https://pro.aidodo.kr/#market" target="_blank" rel="noopener" data-pw-link="pro-labor">' + esc(t.lawBtnPro) + '</a>' +
+          '<a class="pw-btn" href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener" data-pw-link="kamf-ai">' + esc(t.lawBtnAi) + '</a>' +
+        '</div>' +
+        '<p class="pw-small">' + esc(t.lawBtnNote) + '</p>' +
       '</article>';
   }
 
@@ -343,7 +448,7 @@
     var view = opts.view === 'owner' || opts.view === 'worker' ? opts.view : 'guest';
     var t = T();
     var html = '<section class="pw-wrap" data-pw-view="' + view + '" aria-label="AIDODO Pay · 외국인 근로자 복지">' +
-      payCard(view) + remitCard(view);
+      payCard(view) + remitCard(view) + legalCard(view);
     if (view === 'owner') html += ownerFormCard();
     else if (view === 'worker') html += workerCard();
     else html += guestCard(opts);
@@ -451,7 +556,7 @@
   }
 
   window.KAMF_PAY_WELFARE = {
-    version: '1.0.0',
+    version: '1.1.0',
     render: render,
     setLang: setLang,
     getLang: curLang,
