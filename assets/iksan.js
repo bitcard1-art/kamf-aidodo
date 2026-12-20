@@ -1877,6 +1877,11 @@
     if (state.cat) txt += ' · ' + catLabel(state.cat);
     if (state.dong) txt += ' · ' + dongLabel(state.dong);
     if (state.sit) txt += ' · ' + sitLabel(state.sit);
+    /* 총 건수·현재 노출 건수 — 20곳씩 「20곳 더 보기」로 이어 본다(2026-12-20 단테님 피드백). */
+    if (n > state.shown) {
+      var shownN = state.shown < n ? state.shown : n;
+      txt += ' · ' + TT(['총 ' + nfmt(n) + '곳 중 ' + nfmt(shownN) + '곳 표시', nfmt(shownN) + ' of ' + nfmt(n) + ' shown', 'Hiển thị ' + nfmt(shownN) + '/' + nfmt(n), '全' + nfmt(n) + '店中 ' + nfmt(shownN) + '店を表示', '共 ' + nfmt(n) + ' 家中顯示 ' + nfmt(shownN) + ' 家']);
+    }
     return txt;
   }
   function sitLabel(k) {

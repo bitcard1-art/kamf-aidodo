@@ -491,7 +491,7 @@
     syncConsentedStates();
     renderGuest();
     /* 통합 검색 카드도 바꾼 언어로 다시 그린다 */
-    if (gpLast.length && gpLastData) { try { gpRender(gpLastData, gpLastQ); } catch (e) {} }
+    if (gpLast.length && gpLastData) { try { gpRedraw(); } catch (e) {} }
     if (document.getElementById('dfDbStats')) dfRenderIntlDb();
     /* 피클 연동 시트가 열려 있으면 언어를 바꿀 때 그 자리에서 다시 그린다 */
     if (document.getElementById('pickleBody') && document.getElementById('pickleModal') && !document.getElementById('pickleModal').hidden) renderPickle();
@@ -4773,6 +4773,7 @@
               '<div class="ik-gp-h"><h2 id="ikGpH">' + L5('통합 검색 결과 — 소상공인 · 중소기업 · 공공기관', 'Unified results — small businesses · SMEs · public institutions', 'Kết quả hợp nhất — hộ kinh doanh · doanh nghiệp · cơ quan công', '統合検索結果 — 小規模事業者・中小企業・公共機関', '整合搜尋結果 — 小微商家 · 中小企業 · 公共機構') + '</h2><p id="ikGpCount"></p></div>' +
               '<p class="ik-gp-note" id="ikGpNote"></p>' +
               '<div class="ik-feed" id="ikGpGrid"></div>' +
+              '<button type="button" class="ik-more" id="ikGpMore" hidden>' + L5('20곳 더 보기', 'Show 20 more', 'Xem thêm 20', 'さらに20店を見る', '再看 20 家') + '</button>' +
             '</div>' +
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
             '<p class="df-note">' + L5('지도와 목록의 통합 DB 매장은 AIDODO가 통합·검증한 공개 기본 정보(상호·업종·주소·전화·영업시간)입니다. 사장님이 확인하지 않은 값은 “미등록(사장님 미확인) 정보”로 표시하고, 메뉴·예약·상담은 사장님이 등록·동의한 매장만 열립니다. 확인되지 않은 값을 AI가 지어내지 않습니다. 정보 정정·삭제 요청 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', 'Integrated-DB stores on the map and in the list are public basics AIDODO holds and verified (name, category, address, phone, hours). Values the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”; menu, bookings and enquiries open only for stores the owner has registered and consented to. The AI never invents an unconfirmed value. Correction or deletion requests → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', 'Quán trong CSDL tích hợp trên bản đồ và danh sách là thông tin cơ bản công khai AIDODO đã tích hợp, xác minh (tên, ngành, địa chỉ, điện thoại, giờ mở). Giá trị chủ quán chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; thực đơn, đặt chỗ, tư vấn chỉ mở với quán chủ đã đăng ký, đồng ý. AI không bịa giá trị chưa xác nhận. Yêu cầu chỉnh sửa, xóa → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', '地図と一覧の統合DB店舗は、AIDODOが統合・検証した公開基本情報（店名・業種・住所・電話・営業時間）です。オーナーが確認していない値は「未登録（オーナー未確認）情報」と表示し、メニュー・予約・問い合わせはオーナーが登録・同意した店舗だけ開きます。確認できない値をAIが作ることはありません。情報の訂正・削除のご要望 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', '地圖與清單中的整合資料庫店家，為 AIDODO 整合、驗證的公開基本資訊（店名、業別、地址、電話、營業時間）。老闆未確認的值標示為「未登錄（老闆未確認）資訊」，菜單、預約、諮詢只對老闆登錄並同意的店家開放。AI 不會編造未確認的值。資訊更正、刪除請求 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>') + '</p>' +
@@ -5420,12 +5421,31 @@
   const GP_API = 'https://api.aidodo.kr/v1/kamf/places-search';
   const GP_CONSENT_API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/consents';
   const GP_CACHE_MS = 5 * 60 * 1000;
+  const GP_PAGE = 20;
   let gpTimer = null, gpAbort = null, gpTick = 0;
   const gpCache = {};
   let gpLast = [];
   let gpLastData = null;
   let gpLastQ = '';
   let gpLayer = null;
+  /* '더 보기' — 2026-12-20 단테님 통화 피드백(20곳 제한 완화).
+     검색어는 지역명을 뺀 실제 검색어(eff)를 쓴다 — '나트랑 한식당'처럼 지역을 같이 써도 '나트랑'이
+     마사지·네일 이름에 걸려 엉뚱한 결과가 섞이지 않는다. 20곳씩 offset 으로 이어 받는다. */
+  let gpQuery = '';
+  let gpPrevQuery = '';
+  let gpNextOffset = null;
+  let gpTotal = 0;
+  let gpMoreBusy = false;
+
+  function gpMoreLabel(left) {
+    return L5(
+      '20곳 더 보기' + (left ? ' (' + left.toLocaleString() + '곳 남음)' : ''),
+      'Show 20 more' + (left ? ' (' + left.toLocaleString() + ' left)' : ''),
+      'Xem thêm 20' + (left ? ' (còn ' + left.toLocaleString() + ')' : ''),
+      'さらに20店を見る' + (left ? '（残り' + left.toLocaleString() + '店）' : ''),
+      '再看 20 家' + (left ? '（剩 ' + left.toLocaleString() + ' 家）' : '')
+    );
+  }
 
   function gpAreaName() {
     try { return (window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? (window.KAMF_IKSAN.regionName() || '') : ''; } catch (e) { return ''; }
@@ -5434,15 +5454,20 @@
   function gpClear() {
     if (gpAbort) { try { gpAbort.abort(); } catch (e) {} gpAbort = null; }
     if (gpTimer) { clearTimeout(gpTimer); gpTimer = null; }
-    gpLast = [];
+    gpLast = []; gpNextOffset = null; gpTotal = 0; gpMoreBusy = false;
     const box = document.getElementById('ikGp');
     if (box) { box.hidden = true; const g = document.getElementById('ikGpGrid'); if (g) g.innerHTML = ''; }
+    const more = document.getElementById('ikGpMore');
+    if (more) { more.hidden = true; more.disabled = false; }
+    const cnt = document.getElementById('ikGpCount');
+    if (cnt) cnt.textContent = '';
   }
 
   function gpSchedule() {
     if (gpTimer) clearTimeout(gpTimer);
-    const q = (dirQuery || '').trim();
+    const q = gpQuery;
     if (q.length < 2) { gpClear(); return; }
+    if (q !== gpPrevQuery) { gpPrevQuery = q; gpNextOffset = null; gpTotal = 0; }
     gpTimer = setTimeout(gpRun, 520);
   }
 
@@ -5453,8 +5478,10 @@
     const cnt = document.getElementById('ikGpCount');
     const note = document.getElementById('ikGpNote');
     if (!box || !grid) return;
-    gpLast = [];
+    gpLast = []; gpNextOffset = null; gpTotal = 0; gpMoreBusy = false;
     grid.innerHTML = '';
+    const more0 = document.getElementById('ikGpMore');
+    if (more0) { more0.hidden = true; more0.disabled = false; }
     if (cnt) cnt.textContent = '';
     if (note) note.textContent = L5('실시간 조회로 “' + q + '”을(를) 찾고 있습니다 — 보통 몇 초 걸립니다.', 'Looking up “' + q + '” live — this usually takes a few seconds.', 'Đang tra trực tiếp “' + q + '” — thường mất vài giây.', 'リアルタイム照会で「' + q + '」を探しています — 通常数秒かかります。', '正在即時查詢「' + q + '」 — 通常需要幾秒。');
     box.hidden = false;
@@ -5462,19 +5489,19 @@
 
   function gpRun() {
     gpTimer = null;
-    const q = (dirQuery || '').trim();
+    const q = gpQuery;
     const area = gpAreaName();
     if (q.length < 2 || !area) { gpClear(); return; }
     const key = [lang || 'ko', area, q].join('|');
     const hit = gpCache[key];
-    if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q); return; }
+    if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q, false); return; }
     gpLoading(q);
     const tick = ++gpTick;
     if (gpAbort) { try { gpAbort.abort(); } catch (e) {} }
     const ctrl = ('AbortController' in window) ? new AbortController() : null;
     gpAbort = ctrl;
     const url = GP_API + '?area=' + encodeURIComponent(area) + '&query=' + encodeURIComponent(q) +
-      '&limit=20&lang=' + encodeURIComponent(lang || 'ko');
+      '&limit=' + GP_PAGE + '&offset=0&lang=' + encodeURIComponent(lang || 'ko');
     fetch(url, { method: 'GET', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -5482,7 +5509,7 @@
         gpAbort = null;
         if (!d || !d.ok) { gpHide(); return; }
         gpCache[key] = { at: Date.now(), data: d };
-        gpRender(d, q);
+        gpRender(d, q, false);
       }, function (e) {
         if (tick !== gpTick) return;
         gpAbort = null;
@@ -5491,10 +5518,43 @@
       });
   }
 
+  /* '20곳 더 보기' — 다음 offset(20곳)을 이어 받아 뒤에 붙인다. */
+  function gpMore() {
+    if (gpMoreBusy || gpNextOffset == null) return;
+    const q = gpLastQ || gpQuery;
+    const area = gpAreaName();
+    if (q.length < 2 || !area) return;
+    gpMoreBusy = true;
+    const more = document.getElementById('ikGpMore');
+    if (more) {
+      more.disabled = true;
+      more.textContent = L5('불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…');
+    }
+    const offset = gpNextOffset;
+    const url = GP_API + '?area=' + encodeURIComponent(area) + '&query=' + encodeURIComponent(q) +
+      '&limit=' + GP_PAGE + '&offset=' + offset + '&lang=' + encodeURIComponent(lang || 'ko');
+    fetch(url, { method: 'GET', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        gpMoreBusy = false;
+        if (more) more.disabled = false;
+        if (!d || !d.ok) {
+          if (more) { more.hidden = false; more.textContent = gpMoreLabel(Math.max(0, gpTotal - gpLast.length)); }
+          return;
+        }
+        gpRender(d, q, true);
+      }, function () {
+        gpMoreBusy = false;
+        if (more) { more.disabled = false; more.hidden = false; more.textContent = gpMoreLabel(Math.max(0, gpTotal - gpLast.length)); }
+      });
+  }
+
   function gpHide() {
-    gpLast = [];
+    gpLast = []; gpNextOffset = null;
     const box = document.getElementById('ikGp');
     if (box) box.hidden = true;
+    const more = document.getElementById('ikGpMore');
+    if (more) more.hidden = true;
   }
 
   function gpNote(d) {
@@ -5566,27 +5626,56 @@
     });
     return out;
   }
-  function gpRender(d, q) {
+  function gpCountText(q, shown, total) {
+    return L5('총 ' + total.toLocaleString() + '곳 중 ' + shown.toLocaleString() + '곳 표시 · “' + q + '”',
+      shown.toLocaleString() + ' of ' + total.toLocaleString() + ' shown · “' + q + '”',
+      'Hiển thị ' + shown.toLocaleString() + '/' + total.toLocaleString() + ' quán · “' + q + '”',
+      '全' + total.toLocaleString() + '店中 ' + shown.toLocaleString() + '店を表示 · 「' + q + '」',
+      '共 ' + total.toLocaleString() + ' 家中顯示 ' + shown.toLocaleString() + ' 家 · 「' + q + '」');
+  }
+
+  /* 언어를 바꿨을 때 이미 받은 목록을 같은 진행 상태 그대로 다시 그린다(진행·offset 을 초기화하지 않는다). */
+  function gpRedraw() {
+    if (!gpLast.length) return;
+    const grid = document.getElementById('ikGpGrid');
+    if (grid) grid.innerHTML = gpLast.map(gpCard).join('');
+    const cnt = document.getElementById('ikGpCount');
+    if (cnt) cnt.textContent = gpCountText(gpLastQ, gpLast.length, Math.max(gpTotal, gpLast.length));
+    const more = document.getElementById('ikGpMore');
+    if (more) more.textContent = gpMoreLabel(Math.max(0, gpTotal - gpLast.length));
+  }
+
+  function gpRender(d, q, append) {
     const box = document.getElementById('ikGp');
     const grid = document.getElementById('ikGpGrid');
     const cnt = document.getElementById('ikGpCount');
     const note = document.getElementById('ikGpNote');
+    const more = document.getElementById('ikGpMore');
     if (!box || !grid) return;
-    const list = gpDedupe((d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : []);
-    if (!list.length) { box.hidden = true; gpLast = []; return; }
+    const raw = (d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
+    const list = gpDedupe(append ? gpLast.concat(raw) : raw);
+    if (!list.length) { box.hidden = true; gpLast = []; gpNextOffset = null; if (more) more.hidden = true; return; }
     gpLast = list;
     gpLastData = d;
     gpLastQ = q || '';
+    /* 총 건수·현재 노출 건수 — 서버가 준 전체(found_total)와 지금 그린 수(list.length)를 함께 보여 준다. */
+    const got = Number(d && d.store_count) || raw.length;
+    const hasMore = !!(d && (d.has_more === true || d.next_offset != null));
+    gpTotal = Math.max(Number(d && d.found_total) || 0, Number(d && d.store_total) || 0, gpTotal || 0, list.length);
+    gpNextOffset = hasMore ? (d.next_offset != null ? Number(d.next_offset) : ((Number(d.offset) || 0) + got)) : null;
     grid.innerHTML = list.map(gpCard).join('');
-    if (cnt) {
-      cnt.textContent = L5(list.length + '곳 · “' + q + '”', list.length + ' · “' + q + '”', list.length + ' · “' + q + '”', list.length + '店 · 「' + q + '」', list.length + ' 家 · 「' + q + '」');
-    }
+    if (cnt) cnt.textContent = gpCountText(q, list.length, gpTotal);
     if (note) {
       /* 서버가 주는 안내문(note_*)은 수집 경로를 드러내는 문구가 섞일 수 있어 쓰지 않고,
          다섯 언어로 같은 뜻의 자체 안내문만 표시한다. */
       note.textContent = L5('소상공인(매장) · 중소기업 · 공공기관을 함께 찾습니다. 각 카드의 동의 버튼으로 바로 시작합니다 — 소상공인은 캄프(kamf.aidodo.kr) 사장님 AI 매니저(등록·목록 무료 + 첫 3개월 무료), 중소기업은 cs.aidodo.kr · 도도 오피스(KR-OFFICE)의 기업 CS·영업·협업(첫 3개월 무료 시범), 공공기관은 퍼블릭(공공 전담 · 공공트랙)으로 이어집니다. 사업자 연락처는 표시하지 않으며, KAMF는 검색 순위를 보장하지 않습니다.', 'Small businesses (stores), SMEs and public institutions are searched together. Use the consent button on each card to start — small businesses go to the KAMF (kamf.aidodo.kr) owner AI manager (listing free + first 3 months free), SMEs to cs.aidodo.kr · Dodo Office (KR-OFFICE) for corporate CS, sales and collaboration (first 3 months free trial), public institutions to Public (dedicated public track). Business contact details are not shown, and KAMF does not guarantee ranking.', 'Tìm chung hộ kinh doanh (cửa hàng) · doanh nghiệp nhỏ và vừa · cơ quan công. Nhấn nút đồng ý trên mỗi thẻ để bắt đầu — hộ kinh doanh vào trợ lý AI chủ quán KAMF (kamf.aidodo.kr; đăng ký, danh bạ miễn phí + 3 tháng đầu miễn phí), doanh nghiệp vào cs.aidodo.kr · Dodo Office (KR-OFFICE) cho CS, bán hàng, cộng tác (dùng thử 3 tháng đầu miễn phí), cơ quan công vào Public (bộ phận công riêng). Không hiển thị liên hệ doanh nghiệp; KAMF không bảo đảm thứ hạng.', '小規模事業者（店舗）・中小企業・公共機関を一緒に探します。各カードの同意ボタンで開始 — 小規模事業者はKAMF（kamf.aidodo.kr）オーナーAIマネージャー（登録・掲載無料＋最初の3か月無料）、中小企業は cs.aidodo.kr・ドドオフィス（KR-OFFICE）の企業CS・営業・協業（最初の3か月無料パイロット）、公共機関はパブリック（公共専任・公共トラック）へ。事業者の連絡先は表示せず、KAMFは表示順位を保証しません。', '一起搜尋小微商家（店家）· 中小企業 · 公共機構。點擊卡片上的同意按鈕立即開始 — 小微商家連到 KAMF（kamf.aidodo.kr）老闆 AI 經理（上架、名錄免費 + 前 3 個月免費），中小企業連到 cs.aidodo.kr · 도도 오피스（KR-OFFICE）的企業客服、業務與協作（前 3 個月免費試辦），公共機構連到 퍼블릭（公共專責 · 公共軌道）。不顯示企業聯絡方式，KAMF 不保證排名。');
     }
     box.hidden = false;
+    if (more) {
+      more.hidden = gpNextOffset == null;
+      more.disabled = false;
+      more.textContent = gpMoreLabel(Math.max(0, gpTotal - list.length));
+    }
     /* 지도 핀은 공공데이터 결과를 그대로 두고, 구글 결과는 따로 찍어 누를 때만 보여 준다. */
     if (gpLayer) { try { gpLayer.clearLayers(); } catch (e) {} }
   }
@@ -5821,6 +5910,7 @@
       if (!dfPilotHere()) { try { dfMap.closePopup(); } catch (e) {} }
     }
     const eff = dfEffQuery();
+    gpQuery = String(eff || '').trim();
     const intent = dfIntent(eff);
     /* 검색어에서 동을 인식했고 이미 그 시·군·구에 있으면 행정동 필터로 걸어 "그 동 매장"만 남긴다. */
     const det = dfDetect();
@@ -5917,7 +6007,7 @@
     else dfUpdatePins(active ? pilotKeys : [], active);
     try { window.KAMF_IKSAN && window.KAMF_IKSAN.run(eff, dirChip, wantDong, dirSit); } catch (e) {}
     /* 구글 Places 실시간 합산 — 520ms 디바운스(타이핑마다 호출 금지) */
-    if ((dirQuery || '').trim().length >= 2) gpSchedule(); else gpClear();
+    if (gpQuery.length >= 2) gpSchedule(); else gpClear();
     if (animate && dfMap) {
       if (pilotKeys.length === 1) dfMapFocus(pilotKeys[0], true);
       else if (pilotKeys.length > 1) {
@@ -9641,6 +9731,12 @@
       if (gpBtn) {
         e.preventDefault();
         gpFocus(Number(gpBtn.getAttribute('data-gp-focus')) || 0);
+        return;
+      }
+      /* 통합 검색 결과 「20곳 더 보기」 — 다음 20곳을 offset 으로 이어 받는다 */
+      if (t.closest('#ikGpMore')) {
+        e.preventDefault();
+        gpMore();
         return;
       }
       if (t.closest('[data-ent-approve]')) {

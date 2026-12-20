@@ -1345,3 +1345,11 @@
 - 오래 열어 둔 탭이 옛 빌드를 붙들지 않게 `index.html` 에 빌드 감시 한 조각 추가(`sw.js` VERSION 이 바뀌면 그 탭에서 1회 새로고침). `sw.js` `kamf-v107-20261216seoul1`, 자산 지문 `20261216seoul1`.
 - 로컬 Playwright(390·360·1440) 확인: 위치 거부 → `서울특별시 / 중구`, [내 주변] 눌러도 동일, 나트랑 좌표(12.2388, 109.1967) 허용 → `나트랑` 지역으로 이동(익산 아님), 서울식당·옌 스파 텍스트 0건, 가로 넘침 0px.
 - 스크린샷: `screenshots/qa-seoul-default/A-denied-390.png`, `B-nhatrang-390.png`, `C-denied-1440.png`, `ent-bottom-390.png`
+
+## 2026-12-20 — '더 보기' 페이지네이션(20→100) · 나트랑 한식당 검색 보강 (단테님 통화 피드백)
+
+- 배경: 단테님 통화 피드백 — "구글은 한식당이 많이 나오는데 캄프는 열몇 개뿐", "20곳 제한을 없애고 '더 보기'를 살려 달라", "나트랑 한식당부터 채워 달라".
+- 백엔드(`b2b-aidodo-api` `d0cf668`): `/v1/kamf/places-search` API 1.2.0 — limit 상한 20→100, `offset`/`page` 페이지네이션, 응답에 `store_total`·`has_more`·`next_offset`·`query_original` 추가. 검색어에 섞인 지역명(`나트랑 한식당`) 제거, DB `query_keys` 반대 방향 부분문자열 제거, Overture 도시(o: 행) 1,000행 페이지 캐시, `match_score` 반영.
+- 데이터: Overture Maps 2026-12-16.0 릴리스에서 나트랑 `korean_restaurant` 50곳 추출 → 기존 23곳과 겹치지 않는 **새 27곳**을 `kamf_place_scores`에 `ignore-duplicates`로만 추가(기존 행 수정 없음). 나트랑 o: 행 10,044 → 10,071.
+- 프론트(`assets/app.js`·`assets/iksan.js`): 통합 검색 결과에 `#ikGpMore` 「20곳 더 보기」 버튼(20곳씩 offset 이어 받기, 중복 제거 누적), 카운트 `총 N곳 중 M곳 표시`, GP 검색어는 지역명을 뺀 eff 사용. 통합 DB 목록 카운트도 `총 N곳 중 M곳 표시` 표시.
+- `sw.js` VERSION `kamf-v137-20261220more1`, 자산 지문 `20261220more1`.
