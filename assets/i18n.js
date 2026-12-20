@@ -883,7 +883,17 @@ footTag: [
 
 
 /* 2026-12-20 — Pay Hub 링크 (월 구독 정산 · 12개 플랫폼 연결 현황) */
-window.KAMF_I18N.en.payHubNote = '💳 <b>See the KRW 29,000 monthly subscription settlement and links across 12 platforms</b> in one place at <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a>. The first 3 months have no billing; paid subscription and remittance rails start after incorporation.';
-window.KAMF_I18N.vi.payHubNote = '💳 <b>Tất toán gói thuê bao 29.000 KRW/tháng và liên kết 12 nền tảng</b> có thể xem ở một nơi tại <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a>. 3 tháng đầu không tính phí; thuê bao trả phí và kênh chuyển tiền thực hiện sau khi thành lập pháp nhân.';
-window.KAMF_I18N.ja.payHubNote = '💳 <b>月29,000ウォンのサブスク精算と12プラットフォームの連携状況</b>は <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a> で一覧できます。最初の3か月は請求なし、有料サブスクと送金レールの実決済は法人設立後です。';
-window.KAMF_I18N.zh.payHubNote = '💳 <b>每月 29,000 韩元订阅结算与 12 个平台连接现状</b>可在 <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a> 一目了然。前 3 个月不收款；付费订阅与汇款通道的实际结算在法人设立后进行。';
+window.KAMF_I18N.en.payHubNote = '💳 <b>See the KRW 29,000 monthly subscription settlement and links across 13 domains (11 core platforms)</b> in one place at <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a>. The first 3 months have no billing; paid subscription and remittance rails start after incorporation.';
+window.KAMF_I18N.vi.payHubNote = '💳 <b>Tất toán gói thuê bao 29.000 KRW/tháng và liên kết 13 tên miền · 11 nền tảng cốt lõi</b> có thể xem ở một nơi tại <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a>. 3 tháng đầu không tính phí; thuê bao trả phí và kênh chuyển tiền thực hiện sau khi thành lập pháp nhân.';
+window.KAMF_I18N.ja.payHubNote = '💳 <b>月29,000ウォンのサブスク精算と13ドメイン・11大核心プラットフォームの連携状況</b>は <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a> で一覧できます。最初の3か月は請求なし、有料サブスクと送金レールの実決済は法人設立後です。';
+window.KAMF_I18N.zh.payHubNote = '💳 <b>每月 29,000 韩元订阅结算与 13 个网域 · 11 大核心平台连接现状</b>可在 <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a> 一目了然。前 3 个月不收款；付费订阅与汇款通道的实际结算在法人设立后进行。';
+
+/* 2026-12-20 — 계정 링크·푸터 회사 정보 5개국어 + Pay Hub 13개 도메인 기준 */
+window.KAMF_I18N.en.owAcctLink = 'KAMF MY · My account';
+window.KAMF_I18N.vi.owAcctLink = 'KAMF MY · Tài khoản của tôi';
+window.KAMF_I18N.ja.owAcctLink = 'KAMF MY・マイアカウント';
+window.KAMF_I18N.zh.owAcctLink = 'KAMF MY · 我的帳戶';
+window.KAMF_I18N.en.footCopy = '© 2026 KRSYS Inc.';
+window.KAMF_I18N.vi.footCopy = '© 2026 Công ty KRSYS (KRSYS Inc.)';
+window.KAMF_I18N.ja.footCopy = '© 2026 株式会社KRSYS（KRSYS Inc.）';
+window.KAMF_I18N.zh.footCopy = '© 2026 KRSYS 股份有限公司（KRSYS Inc.）';

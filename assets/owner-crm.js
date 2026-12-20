@@ -1018,7 +1018,14 @@
       var tgBtn = t.closest('[data-fw-toggle-auto]');
       var curAuto = (state.fly && state.fly.automation) || {};
       var nextOn = !curAuto.enabled;
+      var prevAuto = Object.assign({}, curAuto);
+      /* 낙관적 즉시 반영 — 스위치·체크박스·안내 문구가 요청 중에도 같은 값으로 함께 바뀐다(실패 시 되돌림). */
       tgBtn.disabled = true;
+      tgBtn.classList.toggle('is-on', nextOn);
+      tgBtn.setAttribute('aria-checked', nextOn ? 'true' : 'false');
+      var tgB = tgBtn.querySelector('b'); if (tgB) tgB.textContent = nextOn ? 'ON' : 'OFF';
+      var tgCb = document.getElementById('fwAutoOn'); if (tgCb) tgCb.checked = nextOn;
+      if (state.fly) state.fly = Object.assign({}, state.fly, { automation: Object.assign({}, curAuto, { enabled: nextOn }) });
       act('/console/flywheel/automation?' + qStore(), {
         method: 'PUT',
         body: {
@@ -1033,7 +1040,12 @@
           state.notice = nextOn
             ? L5('자동 CRM을 켰습니다.', 'Automatic CRM is on.', 'Đã bật CRM tự động.', '自動CRMをオンにしました。', '已開啟自動 CRM。')
             : L5('자동 CRM을 껐습니다.', 'Automatic CRM is off.', 'Đã tắt CRM tự động.', '自動CRMをオフにしました。', '已關閉自動 CRM。');
+        } else {
+          if (state.fly) state.fly = Object.assign({}, state.fly, { automation: prevAuto });
         }
+        load(true);
+      }).catch(function () {
+        if (state.fly) state.fly = Object.assign({}, state.fly, { automation: prevAuto });
         load(true);
       });
       return;

@@ -7785,6 +7785,10 @@
     if (!F || !owFly.key || !owFly.summary || !tog || tog.disabled) return;
     const auto = owFly.summary.automation || {};
     const nextOn = !auto.enabled;
+    const prevAuto = Object.assign({}, auto);
+    /* 낙관적 즉시 반영 — 요청 중에도 스위치 상태와 안내 문구가 같은 값으로 함께 바뀐다(실패 시 되돌림). */
+    owFly.summary = Object.assign({}, owFly.summary, { automation: Object.assign({}, auto, { enabled: nextOn }) });
+    owFlyPaint();
     tog.disabled = true;
     F.putAutomation(owFly.key, {
       enabled: nextOn,
@@ -7792,10 +7796,17 @@
       dormant_enabled: auto.dormant_enabled !== false,
       dormant_days: Number(auto.dormant_days || 60)
     }).then(function (s) {
-      if (s) owFly.summary = s;
+      if (s) {
+        const a2 = (s.automation && typeof s.automation.enabled === 'boolean') ? s.automation : Object.assign({}, owFly.summary.automation, s.automation || {});
+        owFly.summary = Object.assign({}, s, { automation: a2 });
+      }
       tog.disabled = false;
       owFlyPaint();
-    }).catch(function () { tog.disabled = false; });
+    }).catch(function () {
+      if (owFly.summary) owFly.summary = Object.assign({}, owFly.summary, { automation: prevAuto });
+      tog.disabled = false;
+      owFlyPaint();
+    });
   }
 
   function renderOwnerHome() {
@@ -9556,6 +9567,45 @@
       (Boolean(s.canTestAllRoles) && testRole === 'owner');
   }
 
+  /* KAMF 사이트 안 로그아웃 — 캄프 로컬 상태(모드·캐시)와 통합 SSO 세션을 함께 지우고
+     즉시 손님 화면으로 전환한다(새로고침해도 사장님 화면으로 돌아오지 않는다). */
+  function kamfSignedOutCleanup() {
+    ownerGate.allowed = false;
+    ownerGate.pending = false;
+    ownerGate.redirected = false;
+    try { sessionStorage.removeItem('kamf.mode'); sessionStorage.removeItem('kamf.afterLogin'); sessionStorage.removeItem('aidodo.test.role'); } catch (e) {}
+    try {
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const k = sessionStorage.key(i);
+        if (k && (k.indexOf('kamf.') === 0 || k.indexOf('aidodo.sso') === 0)) sessionStorage.removeItem(k);
+      }
+    } catch (e) {}
+    try {
+      for (let j = localStorage.length - 1; j >= 0; j--) {
+        const k2 = localStorage.key(j);
+        if (k2 && (k2.indexOf('kamf.') === 0 || k2.indexOf('kamf_') === 0 || k2 === 'aidodo.sso.session')) localStorage.removeItem(k2);
+      }
+    } catch (e) {}
+    try { closeModal('loginModal'); } catch (e) {}
+    try {
+      const u = new URL(location.href);
+      u.searchParams.delete('mode');
+      if (u.hash) u.hash = '';
+      history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch (e) {}
+    try { if (mode === 'owner') setMode('guest', { noHistory: true, keepView: true }); else renderGuest(); } catch (e) {}
+    try { renderOwnerBanner(); } catch (e) {}
+  }
+  async function kamfLogout() {
+    try { if (window.aidodoAccount && window.aidodoAccount.logout) await window.aidodoAccount.logout(); } catch (e) {}
+    try {
+      await fetch('https://api.aidodo.kr/v1/auth/logout', { method: 'POST', credentials: 'include', headers: { accept: 'application/json' } });
+    } catch (e) {}
+    kamfSignedOutCleanup();
+    try { renderLogin(); } catch (e) {}
+    try { toast(L5('로그아웃했습니다. 손님 화면으로 전환했습니다.', 'Signed out. Switched to the guest view.', 'Đã đăng xuất. Chuyển sang giao diện khách.', 'ログアウトしました。お客様画面に切り替えました。', '已登出，並切換至顧客畫面。')); } catch (e) {}
+  }
+
   /* ?mode=owner 게이트 — 로그인한 사장님·관리자만 사장님 화면을 연다.
      비로그인이면 설명서 모달을 거치지 않고 바로 통합 로그인(account/?site=kamf&next=?mode=owner)으로 보낸다.
      로그인은 했지만 사장님 권한이 없으면 권한 안내 모달을 보여 준다. */
@@ -10381,8 +10431,7 @@
       if (t.closest('[data-lg-add-owner]')) { e.preventDefault(); addOwnerRoleFromModal(t.closest('[data-lg-add-owner]')); return; }
       if (t.closest('[data-lg-logout]')) {
         e.preventDefault();
-        try { if (window.aidodoAccount && window.aidodoAccount.logout) window.aidodoAccount.logout(); } catch (err) {}
-        setTimeout(function () { try { renderLogin(); } catch (err) {} }, 500);
+        kamfLogout();
         return;
       }
       if (t.closest('#placeMenuBtn')) {
@@ -10708,6 +10757,11 @@
       const d = ev && ev.detail ? ev.detail : {};
       tidyAccountWidget(d.status === 'member');   /* 로그인 전에는 위젯 로그인 링크를 숨겨 진입을 하나로 */
       if ($('#consentModal') && $('#consentModal').classList.contains('open')) consentApplySession();
+      /* 계정 메뉴에서 로그아웃하면(위젯이 guest 로 알려 옴) 사장님 화면을 닫고 손님 화면으로 전환한다. */
+      if (d.status === 'guest' && mode === 'owner' && !ownerGate.pending) {
+        kamfSignedOutCleanup();
+        return;
+      }
       let qm = '';
       try { qm = (new URLSearchParams(location.search).get('mode') || '').toLowerCase(); } catch (e) {}
       if (qm !== 'owner' || mode === 'owner' || ownerGate.pending) return;

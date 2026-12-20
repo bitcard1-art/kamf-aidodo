@@ -382,9 +382,48 @@
   /* ============================================================
      손님 — 내 쿠폰 지갑 (?wallet=1)
      ============================================================ */
-  function openWallet() {
+  /* 쿠폰 지갑은 로그인한 통합회원에게만 연다 — 비로그인은 빈 지갑 대신 로그인 유도 게이트. */
+  function walletLoginUrl() {
+    var back = 'https://kamf.aidodo.kr/?wallet=1';
+    return 'https://cloud.aidodo.kr/account/?site=kamf&next=' + encodeURIComponent(back) + '&lang=' + encodeURIComponent(curLang());
+  }
+  function renderWalletGate() {
+    showOverlay(topbar() +
+      '<div class="fw-card" id="fwWalletGate">' +
+        '<p class="fw-eyebrow">' + esc(L5('내 쿠폰 지갑', 'My coupon wallet', 'Ví mã của tôi', 'マイクーポン財布', '我的優惠券錢包')) + '</p>' +
+        '<h1>' + esc(L5('로그인하고 내 쿠폰 지갑을 여세요', 'Sign in to open your coupon wallet', 'Đăng nhập để mở ví mã của tôi', 'ログインしてクーポン財布を開く', '登入後開啟我的優惠券錢包')) + '</h1>' +
+        '<p class="fw-lead">' + esc(L5('AIDODO 통합회원(이메일 또는 Google)으로 로그인하면 내 쿠폰 지갑이 열립니다. 로그인 전에는 쿠폰 지갑이 열리지 않습니다.', 'Sign in with your AIDODO account (email or Google) to open your coupon wallet. The wallet does not open before sign-in.', 'Đăng nhập tài khoản AIDODO (email hoặc Google) để mở ví mã của tôi. Ví không mở trước khi đăng nhập.', 'AIDODO 統合会員（メールまたは Google）でログインするとクーポン財布が開きます。ログイン前は開きません。', '使用 AIDODO 統一會員（信箱或 Google）登入後即可開啟我的優惠券錢包。登入前不會開啟錢包。')) + '</p>' +
+        '<div class="fw-acts">' +
+          '<a class="fw-btn" id="fwWalletLogin" href="' + esc(walletLoginUrl()) + '">' + esc(L5('통합회원으로 로그인 →', 'Sign in with your AIDODO account →', 'Đăng nhập tài khoản AIDODO →', '統合会員でログイン →', '用統一會員登入 →')) + '</a>' +
+          '<button type="button" class="fw-btn fw-btn-1" data-fw-close>' + esc(L5('닫기', 'Close', 'Đóng', '閉じる', '關閉')) + '</button>' +
+        '</div>' +
+      '</div>');
+  }
+  function walletSignedIn() {
+    return new Promise(function (resolve) {
+      var probe = function () {
+        fetch('https://api.aidodo.kr/v1/account/session?probe=1', { credentials: 'include', headers: { accept: 'application/json' } })
+          .then(function (r) { return r.json().catch(function () { return null; }); })
+          .then(function (d) { resolve(Boolean(d && d.authenticated)); })
+          .catch(function () { resolve(false); });
+      };
+      try {
+        var acc = window.aidodoAccount;
+        var cur = acc && acc.getSession ? acc.getSession() : null;
+        if (cur && cur.authenticated) { resolve(true); return; }
+        if (acc && acc.refresh && acc.isVerified && !acc.isVerified()) {
+          acc.refresh().then(function (s) { resolve(Boolean(s && s.authenticated)); }).catch(probe);
+          return;
+        }
+      } catch (e) {}
+      probe();
+    });
+  }
+  async function openWallet() {
     var token = getWalletToken();
     showOverlay(topbar() + '<div class="fw-card"><div class="fw-msg"><div class="fw-spin"></div>' + esc(L5('쿠폰 지갑을 불러오는 중…', 'Loading your wallet…', 'Đang tải ví…', 'クーポン財布を読み込み中…', '正在載入錢包…')) + '</div></div>');
+    var signed = await walletSignedIn();
+    if (!signed) { renderWalletGate(); return; }
     if (!token) { renderWalletEmpty(); return; }
     api('/wallet?token=' + encodeURIComponent(token) + '&lang=' + curLang()).then(function (r) {
       if (r.status === 200 && r.data && r.data.ok) { renderWallet(r.data); return; }

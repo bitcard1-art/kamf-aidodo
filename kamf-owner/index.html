@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KAMF 사장님 관리 콘솔 (KAMF MY) · kamf.aidodo.kr</title>
-<meta name="description" content="KAMF 사장님 관리 콘솔 — 사장님 로그인 후 내 매장 관리·예약·AI 응대·동의 관리를 여는 입구입니다. 첫 3개월 무료 · 이후 월 29,000원부터.">
+<title data-i18n-title="docTitle">KAMF 사장님 관리 콘솔 (KAMF MY) · kamf.aidodo.kr</title>
+<meta name="description" content="KAMF 사장님 관리 콘솔 — 사장님 로그인 후 내 매장 관리·예약·AI 응대·동의 관리를 여는 입구입니다. 첫 3개월 무료 · 이후 월 29,000원부터." data-i18n-desc="docDesc">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0E5B52">
@@ -58,80 +58,83 @@
   .foot{max-width:1120px;margin:0 auto;padding:16px 20px 22px;font-size:11.6px;line-height:1.75;color:var(--muted-2)}
   .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
   @media (max-width:520px){main{padding:26px 16px 44px}.brand em{display:none}}
+  /* 비로그인·일반 회원에게는 사장님 전용 요금제·기능 소개·사전 신청 폼을 보이지 않는다 (2026-12-20) */
+  .non-owner .price, .non-owner .owner-feat { display:none!important; }
+  .is-guest #payWelfare { display:none!important; }
 </style>
 </head>
-<body>
+<body class="is-guest">
 <header class="hdr">
   <div class="hdr-in">
-    <a class="brand" href="/" aria-label="KAMF 홈">
+    <a class="brand" href="/" aria-label="KAMF 홈" data-i18n-aria="brandAria">
       <span class="logo" aria-hidden="true">K</span>
-      <span><b>KAMF</b> <em>AIDODO · 사장님 관리 콘솔</em></span>
+      <span><b>KAMF</b> <em data-i18n="brandEm">AIDODO · 사장님 관리 콘솔</em></span>
     </a>
-    <span style="display:flex;gap:7px;align-items:center"><a class="top" href="/my/">KAMF MY →</a><a class="top" href="/">홈으로 →</a></span>
+    <span style="display:flex;gap:7px;align-items:center"><a class="top" href="/my/">KAMF MY →</a><a class="top" href="/" data-i18n="topHome">홈으로 →</a></span>
   </div>
 </header>
 
 <main>
-  <span class="badge">KAMF MY · 사장님 관리 콘솔</span>
-  <h1>사장님 관리 콘솔</h1>
-  <p class="lead">사장님 계정으로 로그인하면 <b>내 매장 정보 · 예약/문의 · 사전 문진 · 자동 CRM · AI 응대 · 동의 관리</b>를 이 화면에서 바로 엽니다. 로그인한 사장님이면 이 주소로 들어오는 즉시 사장님 관리 화면으로 이동합니다.</p>
-  <p class="price">첫 3개월 무료 · 이후 월 29,000원부터<small>매장 1곳 기준 · 부가세 별도 · 첫 3개월 파일럿 기간에는 결제가 없습니다</small></p>
+  <span class="badge" data-i18n="badge">KAMF MY · 사장님 관리 콘솔</span>
+  <h1 data-i18n="h1">사장님 관리 콘솔</h1>
+  <p class="lead" data-i18n-html="lead">사장님 계정으로 로그인하면 <b>내 매장 정보 · 예약/문의 · 사전 문진 · 자동 CRM · AI 응대 · 동의 관리</b>를 이 화면에서 바로 엽니다. 로그인한 사장님이면 이 주소로 들어오는 즉시 사장님 관리 화면으로 이동합니다.</p>
+  <p class="price"><span data-i18n="priceMain">첫 3개월 무료 · 이후 월 29,000원부터</span><small data-i18n="priceSub">매장 1곳 기준 · 부가세 별도 · 첫 3개월 파일럿 기간에는 결제가 없습니다</small></p>
 
   <section class="card" id="checkCard" aria-live="polite">
     <div class="state" id="stateChecking">
-      <h2><span class="spin" aria-hidden="true"></span>사장님 로그인 상태를 확인하고 있습니다…</h2>
-      <p>잠시만 기다려 주세요.</p>
+      <h2><span class="spin" aria-hidden="true"></span><span data-i18n="chkH">사장님 로그인 상태를 확인하고 있습니다…</span></h2>
+      <p data-i18n="chkP">잠시만 기다려 주세요.</p>
     </div>
     <div class="state hidev" id="stateGuest">
-      <h2>사장님 로그인 후 관리 화면이 열립니다</h2>
-      <p>아직 로그인 전입니다. 통합 로그인으로 사장님 계정에 로그인하면 이 화면으로 돌아와 사장님 관리 화면이 바로 열립니다. 한 번 로그인하면 aidodo.kr의 여러 사이트에 그대로 적용됩니다.</p>
+      <h2 data-i18n="gH">사장님 로그인 후 관리 화면이 열립니다</h2>
+      <p data-i18n="gP">아직 로그인 전입니다. 통합 로그인으로 사장님 계정에 로그인하면 이 화면으로 돌아와 사장님 관리 화면이 바로 열립니다. 한 번 로그인하면 aidodo.kr의 여러 사이트에 그대로 적용됩니다.</p>
       <div class="acts">
-        <a class="btn p" id="loginBtn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;next=https%3A%2F%2Fkamf.aidodo.kr%2Fkamf-owner%2F&amp;lang=ko">사장님 로그인하고 관리 화면 열기 →</a>
-        <a class="btn" href="/?mode=owner">사장님 관리 화면 바로 가기</a>
+        <a class="btn p" id="loginBtn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;next=https%3A%2F%2Fkamf.aidodo.kr%2Fkamf-owner%2F&amp;lang=ko" data-i18n="gLogin">사장님 로그인하고 관리 화면 열기 →</a>
+        <a class="btn" href="/?mode=owner" data-i18n="gGo">사장님 관리 화면 바로 가기</a>
       </div>
-      <p class="note">계정이 없으신가요? 로그인 화면에서 이메일과 비밀번호로 가입할 수 있습니다. 손님으로 둘러보시려면 <a href="/">KAMF 홈</a>으로 가세요.</p>
+      <p class="note" data-i18n-html="gNote">계정이 없으신가요? 로그인 화면에서 이메일과 비밀번호로 가입할 수 있습니다. 손님으로 둘러보시려면 <a href="/">KAMF 홈</a>으로 가세요.</p>
     </div>
     <div class="state hidev" id="stateMember">
-      <h2>직원·손님(일반 회원)으로 로그인되어 있습니다</h2>
-      <p>지금 로그인한 계정은 <b id="memberRoleTxt">일반 회원 · 직원·손님</b>입니다. 쿠폰 지갑 · Pay 급여·송금 복지 · 본국 가족 캄프 초대는 KAMF MY(직원·손님 화면)에서 바로 쓰시고, 사장님 화면은 사장님 권한이 있는 계정에서만 열립니다.</p>
+      <h2 data-i18n="mH">직원·손님(일반 회원)으로 로그인되어 있습니다</h2>
+      <p data-i18n-html="mP">지금 로그인한 계정은 <b id="memberRoleTxt">일반 회원 · 직원·손님</b>입니다. 쿠폰 지갑 · Pay 급여·송금 복지 · 본국 가족 캄프 초대는 KAMF MY(직원·손님 화면)에서 바로 쓰시고, 사장님 화면은 사장님 권한이 있는 계정에서만 열립니다.</p>
       <div class="acts">
-        <a class="btn p" href="/my/">직원·손님 화면(KAMF MY) 열기 →</a>
-        <a class="btn" href="https://kamf.aidodo.kr/?wallet=1" target="_blank" rel="noopener">🎟️ 내 쿠폰 지갑 ↗</a>
+        <a class="btn p" href="/my/" data-i18n="mOpenMy">직원·손님 화면(KAMF MY) 열기 →</a>
+        <a class="btn" href="https://kamf.aidodo.kr/?wallet=1" target="_blank" rel="noopener" data-i18n="mWallet">🎟️ 내 쿠폰 지갑 ↗</a>
       </div>
       <details style="margin-top:12px">
-        <summary style="cursor:pointer;font-weight:750;font-size:13.5px">사장님이신가요? 사장님 권한 추가하기</summary>
-        <p>아래 3단계 중 어디서든 바로 이어서 사장님 권한을 받을 수 있습니다.</p>
+        <summary style="cursor:pointer;font-weight:750;font-size:13.5px" data-i18n="mAskSum">사장님이신가요? 사장님 권한 추가하기</summary>
+        <p data-i18n="mAskP">아래 3단계 중 어디서든 바로 이어서 사장님 권한을 받을 수 있습니다.</p>
         <ol class="steps">
-          <li><span class="n">1</span><span><b>사장님 역할 추가</b> — 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.<br><button type="button" class="btn p" id="addOwnerRoleBtn" style="margin-top:6px">사장님 역할 추가하기</button></span></li>
-          <li><span class="n">2</span><span><b>매장 등록·연결</b> — <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener">캄프 홈에서 매장 등록·연결</a>로 내 매장을 연결합니다.</span></li>
-          <li><span class="n">3</span><span><b>사장님 동의·개통</b> — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">동의·개통 신청</a>을 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·자동 CRM이 열립니다.</span></li>
+          <li><span class="n">1</span><span><b data-i18n="mS1b">사장님 역할 추가</b> <span data-i18n="mS1t">— 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.</span><br><button type="button" class="btn p" id="addOwnerRoleBtn" style="margin-top:6px" data-i18n="mAddBtn">사장님 역할 추가하기</button></span></li>
+          <li><span class="n">2</span><span><b data-i18n="mS2b">매장 등록·연결</b> <span data-i18n="mS2t">—</span> <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener" data-i18n="mS2a">캄프 홈에서 매장 등록·연결</a><span data-i18n="mS2e">로 내 매장을 연결합니다.</span></span></li>
+          <li><span class="n">3</span><span><b data-i18n="mS3b">사장님 동의·개통</b> <span data-i18n="mS3t">—</span> <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener" data-i18n="mS3a">동의·개통 신청</a><span data-i18n="mS3e">을 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·자동 CRM이 열립니다.</span></span></li>
         </ol>
         <p class="note" id="memberMsg" role="status" aria-live="polite"></p>
         <div class="acts">
-          <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1#role">역할 변경 · 사장님 권한 받기</a>
+          <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1#role" data-i18n="mRoleBtn">역할 변경 · 사장님 권한 받기</a>
         </div>
       </details>
     </div>
     <div class="state hidev" id="stateOwner">
-      <h2>사장님으로 확인되었습니다 — 관리 화면으로 이동합니다</h2>
-      <p>이동하지 않으면 <a href="https://kamf.aidodo.kr/?mode=owner">사장님 관리 화면 열기</a>를 눌러 주세요.</p>
+      <h2 data-i18n="oH">사장님으로 확인되었습니다 — 관리 화면으로 이동합니다</h2>
+      <p data-i18n-html="oP">이동하지 않으면 <a href="https://kamf.aidodo.kr/?mode=owner">사장님 관리 화면 열기</a>를 눌러 주세요.</p>
     </div>
   </section>
 
-  <section class="card">
-    <h2>사장님 관리 화면에서 할 수 있는 일</h2>
+  <section class="card owner-feat">
+    <h2 data-i18n="fH">사장님 관리 화면에서 할 수 있는 일</h2>
     <ul class="feat">
-      <li><span class="ic">1</span><span>내 주변 상권 · 옆집 10곳 비교, 시장분석</span></li>
-      <li><span class="ic">2</span><span>구글 · 네이버 · 카카오 평점/리뷰 통합 분석</span></li>
-      <li><span class="ic">3</span><span>인스타그램 · 홍보물 제작, 세금(부가세) · 매출 정리</span></li>
-      <li><span class="ic">4</span><span>예약 · 사전 문진 · 손님 장부(자동 CRM) · 생일 쿠폰</span></li>
-      <li><span class="ic">5</span><span>사장님 동의 항목 관리 — 동의 항목은 언제든 켜고 끄거나 철회</span></li>
+      <li><span class="ic">1</span><span data-i18n="f1">내 주변 상권 · 옆집 10곳 비교, 시장분석</span></li>
+      <li><span class="ic">2</span><span data-i18n="f2">구글 · 네이버 · 카카오 평점/리뷰 통합 분석</span></li>
+      <li><span class="ic">3</span><span data-i18n="f3">인스타그램 · 홍보물 제작, 세금(부가세) · 매출 정리</span></li>
+      <li><span class="ic">4</span><span data-i18n="f4">예약 · 사전 문진 · 손님 장부(자동 CRM) · 생일 쿠폰</span></li>
+      <li><span class="ic">5</span><span data-i18n="f5">사장님 동의 항목 관리 — 동의 항목은 언제든 켜고 끄거나 철회</span></li>
     </ul>
-    <p class="note">동의 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 등록·동의하면 예약·사전 문진·AI 응대가 활성화됩니다.</p>
-    <p class="note">🏭 <b>근로자 송금, 급여일에 자동으로</b> — 외국인 근로자를 고용한 매장이라면 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a>의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. 급여일·비율 등록 → 급여 명세·공제액 자동 산출 → 사장님 원클릭 일괄 승인 → 본국 계좌 송금 흐름으로 이어지며, AIDODO는 자금을 보관·송금하지 않고 인가받은 파트너가 송금합니다(법인 설립 후 정식 제휴).</p>
+    <p class="note" data-i18n="fNote1">동의 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 등록·동의하면 예약·사전 문진·AI 응대가 활성화됩니다.</p>
+    <p class="note" data-i18n-html="fNote2">🏭 <b>근로자 송금, 급여일에 자동으로</b> — 외국인 근로자를 고용한 매장이라면 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a>의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. 급여일·비율 등록 → 급여 명세·공제액 자동 산출 → 사장님 원클릭 일괄 승인 → 본국 송금까지 한 흐름으로 설계했습니다.</p>
     <div class="acts">
-      <a class="btn" href="/my/">KAMF MY — 내 매장 · Pay · 근로자 복지</a>
-      <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1">통합 계정 — 요금제 · 동의 관리 ↗</a>
+      <a class="btn" href="/my/" data-i18n="fBtnMy">KAMF MY — 내 매장 · Pay · 근로자 복지</a>
+      <a class="btn" href="https://cloud.aidodo.kr/account/?site=kamf&amp;stay=1" data-i18n="fBtnAcct">통합 계정 — 요금제 · 동의 관리 ↗</a>
     </div>
   </section>
 
@@ -143,8 +146,8 @@
 
 <footer>
   <div class="foot">
-    <p>KAMF · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · 사업자등록번호 214-87-82859</p>
-    <p><a href="/">kamf.aidodo.kr</a> · <a href="/my/">KAMF MY</a> · <a href="https://pay.aidodo.kr/#remittance">pay.aidodo.kr</a> · godori@aidodo.kr · 02-1544-7668</p>
+    <p data-i18n="footBiz">KAMF · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · 사업자등록번호 214-87-82859</p>
+    <p><a href="/">kamf.aidodo.kr</a> · <a href="/my/" data-i18n="footMy">KAMF MY</a> · <a href="https://pay.aidodo.kr/#remittance">pay.aidodo.kr</a> · godori@aidodo.kr · 02-1544-7668</p>
   </div>
 </footer>
 
@@ -155,6 +158,150 @@
 <script>
 (function () {
   'use strict';
+  var ORDER = ['ko', 'en', 'vi', 'ja', 'zh'];
+  var I18N = {
+    en: {
+      docTitle: 'KAMF Owner console (KAMF MY) · kamf.aidodo.kr',
+      docDesc: 'KAMF owner console — the door to your store management, bookings, AI responses and consent after owner sign-in. First 3 months free · then from KRW 29,000/month.',
+      brandAria: 'KAMF home', brandEm: 'AIDODO · Owner console', topHome: 'Home →',
+      badge: 'KAMF MY · Owner console', h1: 'Owner console',
+      lead: 'Sign in with an owner account to open <b>my store details · bookings &amp; enquiries · pre-visit intake · automatic CRM · AI responses · consent management</b> right from this screen. A signed-in owner is taken straight to the owner console.',
+      priceMain: 'First 3 months free · then from KRW 29,000/month', priceSub: 'One store · VAT excluded · no payment during the first 3-month pilot',
+      chkH: 'Checking your owner sign-in…', chkP: 'Just a moment.',
+      gH: 'Sign in as the owner to open the console',
+      gP: 'You are signed out. Sign in with your owner account through AIDODO sign-in and you will return here with the owner console open. One sign-in applies across the aidodo.kr sites.',
+      gLogin: 'Sign in as owner and open the console →', gGo: 'Go to the owner console',
+      gNote: 'No account yet? You can sign up with your email and password on the sign-in screen. To look around as a guest, go to the <a href="/">KAMF home</a>.',
+      mH: 'Signed in as an employee/guest (member)',
+      mP: 'The signed-in account is <b id="memberRoleTxt">Member · employee/guest</b>. Use the coupon wallet, Pay payroll &amp; remittance welfare and the family KAMF invite in KAMF MY (employee/guest view); the owner console opens only for accounts with the owner role.',
+      mOpenMy: 'Open the employee/guest view (KAMF MY) →', mWallet: '🎟️ My coupon wallet ↗',
+      mAskSum: 'Are you the store owner? Add the owner role', mAskP: 'You can get the owner role right away from any of the three steps below.',
+      mS1b: 'Add the owner role', mS1t: '— the button adds the owner role to this account immediately.', mAddBtn: 'Add the owner role',
+      mS2b: 'Register or link your store', mS2t: '—', mS2a: 'Register or link on the KAMF home', mS2e: 'to connect your store.',
+      mS3b: 'Owner consent and opening', mS3t: '—', mS3a: 'Consent & opening request', mS3e: 'opens AI responses, bookings and automatic CRM after our staff check (1–2 business days).',
+      mRoleBtn: 'Change role · get the owner role', roleAdmin: 'Administrator', roleMember: 'Member · employee/guest',
+      oH: 'Confirmed as the owner — moving to the console', oP: 'If it does not move, press <a href="https://kamf.aidodo.kr/?mode=owner">Open the owner console</a>.',
+      fH: 'What you can do in the owner console', f1: 'Neighbourhood market and 10 nearby shops comparison, market analysis', f2: 'Google · Naver · Kakao ratings and reviews in one analysis', f3: 'Instagram and promo materials, VAT and sales bookkeeping', f4: 'Bookings · pre-visit intake · guest ledger (automatic CRM) · birthday coupons', f5: 'Owner consent items — turn any item on, off or withdraw it anytime',
+      fNote1: 'Even before consent, basic store details (name, address, phone, hours) can be read by AI search as public information. Once the owner signs in, registers and consents, bookings, pre-visit intake and AI responses turn on.',
+      fNote2: '🏭 <b>Worker remittance, automatically on payday</b> — for stores with foreign workers, the non-custodial payroll and home-country remittance partner rails at <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> (SentBe, Hanpass, GME Remit planned) are offered as a welfare and settlement option. Payday and ratio setup → payslip and deductions → owner one-click batch approval → home remittance in one flow.',
+      fBtnMy: 'KAMF MY — my store · Pay · worker welfare', fBtnAcct: 'AIDODO account — plans · consent ↗',
+      footBiz: 'KAMF · AIDODO — KRSYS Inc. · CEO Youngdo Lee · Business registration no. 214-87-82859', footMy: 'KAMF MY',
+      addBusy: 'Adding…', addOk: 'Owner role added — moving to the console.', addDone: 'The role was added. Check KAMF MY and open this screen again.', addFail: 'Could not add the role. Try again shortly or add it from KAMF MY.'
+    },
+    vi: {
+      docTitle: 'Bảng quản lý chủ quán KAMF (KAMF MY) · kamf.aidodo.kr',
+      docDesc: 'Bảng quản lý chủ quán KAMF — cổng vào quản lý quán, đặt chỗ, AI trả lời và quản lý đồng ý sau khi chủ quán đăng nhập. 3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng.',
+      brandAria: 'Trang chủ KAMF', brandEm: 'AIDODO · Bảng chủ quán', topHome: 'Trang chủ →',
+      badge: 'KAMF MY · Bảng chủ quán', h1: 'Bảng chủ quán',
+      lead: 'Đăng nhập bằng tài khoản chủ quán để mở ngay <b>thông tin quán · đặt chỗ &amp; hỏi đáp · phiếu trước khi đến · CRM tự động · AI trả lời · quản lý đồng ý</b> tại màn hình này. Chủ quán đã đăng nhập sẽ được chuyển ngay đến màn hình quản lý.',
+      priceMain: '3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng', priceSub: '1 cửa hàng · chưa gồm VAT · không thanh toán trong 3 tháng thử miễn phí đầu tiên',
+      chkH: 'Đang kiểm tra trạng thái đăng nhập chủ quán…', chkP: 'Vui lòng chờ một chút.',
+      gH: 'Đăng nhập chủ quán để mở màn hình quản lý',
+      gP: 'Bạn chưa đăng nhập. Đăng nhập tài khoản chủ quán bằng đăng nhập hợp nhất, bạn sẽ quay lại đây và màn hình quản lý mở ngay. Một lần đăng nhập dùng cho nhiều site của aidodo.kr.',
+      gLogin: 'Đăng nhập chủ quán và mở màn hình quản lý →', gGo: 'Đến màn hình quản lý chủ quán',
+      gNote: 'Chưa có tài khoản? Bạn có thể đăng ký bằng email và mật khẩu ở màn hình đăng nhập. Muốn xem với tư cách khách, hãy về <a href="/">trang chủ KAMF</a>.',
+      mH: 'Đã đăng nhập với tư cách nhân viên/khách (thành viên)',
+      mP: 'Tài khoản đang đăng nhập là <b id="memberRoleTxt">Thành viên · nhân viên/khách</b>. Ví mã, phúc lợi Pay lương &amp; chuyển tiền, lời mời gia đình dùng KAMF dùng ngay ở KAMF MY (màn hình nhân viên/khách); màn hình chủ quán chỉ mở cho tài khoản có quyền chủ quán.',
+      mOpenMy: 'Mở màn hình nhân viên/khách (KAMF MY) →', mWallet: '🎟️ Ví mã của tôi ↗',
+      mAskSum: 'Bạn là chủ quán? Thêm vai trò chủ quán', mAskP: 'Bạn có thể nhận vai trò chủ quán ngay từ bất kỳ bước nào trong 3 bước dưới đây.',
+      mS1b: 'Thêm vai trò chủ quán', mS1t: '— nhấn nút là vai trò chủ quán gắn ngay vào tài khoản này.', mAddBtn: 'Thêm vai trò chủ quán',
+      mS2b: 'Đăng ký · liên kết quán', mS2t: '—', mS2a: 'Đăng ký · liên kết quán ở trang chủ KAMF', mS2e: 'để kết nối quán của bạn.',
+      mS3b: 'Chủ quán đồng ý · mở dịch vụ', mS3t: '—', mS3a: 'Đăng ký đồng ý · mở dịch vụ', mS3e: 'sau khi nhân viên xác nhận (1–2 ngày làm việc) sẽ mở AI trả lời, đặt chỗ và CRM tự động.',
+      mRoleBtn: 'Đổi vai trò · nhận quyền chủ quán', roleAdmin: 'Quản trị viên', roleMember: 'Thành viên · nhân viên/khách',
+      oH: 'Đã xác nhận là chủ quán — đang chuyển đến màn hình quản lý', oP: 'Nếu không tự chuyển, hãy nhấn <a href="https://kamf.aidodo.kr/?mode=owner">Mở màn hình quản lý chủ quán</a>.',
+      fH: 'Bạn có thể làm gì ở màn hình quản lý chủ quán', f1: 'So sánh khu vực quanh quán · 10 quán hàng xóm, phân tích thị trường', f2: 'Phân tích tổng hợp đánh giá/review Google · Naver · Kakao', f3: 'Làm Instagram · ấn phẩm quảng bá, sổ thuế (VAT) · doanh thu', f4: 'Đặt chỗ · phiếu trước khi đến · sổ khách (CRM tự động) · mã sinh nhật', f5: 'Quản lý mục đồng ý của chủ quán — bật, tắt hoặc rút lại bất cứ lúc nào',
+      fNote1: 'Trước khi đồng ý, thông tin cơ bản của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI đọc như thông tin công khai. Khi chủ quán đăng nhập, đăng ký và đồng ý, đặt chỗ, phiếu trước khi đến và AI trả lời sẽ được kích hoạt.',
+      fNote2: '🏭 <b>Chuyển tiền cho lao động, tự động vào ngày trả lương</b> — quán có lao động nước ngoài sẽ được giới thiệu kèm kênh chuyển lương · chuyển tiền về quê không lưu ký tại <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> (dự kiến hợp tác SentBe · Hanpass · GME Remit) như lựa chọn phúc lợi · quyết toán. Khai báo ngày lương · tỷ lệ → tính phiếu lương · khấu trừ → chủ quán duyệt hàng loạt một chạm → chuyển về quê trong một luồng.',
+      fBtnMy: 'KAMF MY — quán của tôi · Pay · phúc lợi lao động', fBtnAcct: 'Tài khoản hợp nhất — gói · đồng ý ↗',
+      footBiz: 'KAMF · AIDODO — Công ty KRSYS (KRSYS Inc.) · Tổng giám đốc Lee Young-do · Mã số doanh nghiệp 214-87-82859', footMy: 'KAMF MY',
+      addBusy: 'Đang thêm…', addOk: 'Đã thêm vai trò chủ quán — đang chuyển đến màn hình quản lý.', addDone: 'Đã thêm vai trò. Hãy kiểm tra ở KAMF MY rồi mở lại.', addFail: 'Không thêm được vai trò. Vui lòng thử lại sau hoặc thêm vai trò ở KAMF MY.'
+    },
+    ja: {
+      docTitle: 'KAMF オーナー管理コンソール（KAMF MY）・kamf.aidodo.kr',
+      docDesc: 'KAMF オーナー管理コンソール — オーナーログイン後に自店管理・予約・AI応答・同意管理を開く入口です。最初の3か月無料・以降 月29,000ウォンから。',
+      brandAria: 'KAMF ホーム', brandEm: 'AIDODO・オーナー管理コンソール', topHome: 'ホームへ →',
+      badge: 'KAMF MY・オーナー管理コンソール', h1: 'オーナー管理コンソール',
+      lead: 'オーナーアカウントでログインすると、<b>自店情報・予約／問い合わせ・事前問診・自動CRM・AI応答・同意管理</b>をこの画面からすぐ開きます。ログイン済みのオーナーはこの住所に来るとすぐオーナー管理画面へ移動します。',
+      priceMain: '最初の3か月無料・以降 月29,000ウォンから', priceSub: '1店舗基準・VAT別・最初の3か月のパイロット期間は決済なし',
+      chkH: 'オーナーのログイン状態を確認しています…', chkP: 'しばらくお待ちください。',
+      gH: 'オーナーログイン後に管理画面が開きます',
+      gP: 'まだログイン前です。統合ログインでオーナーアカウントにログインするとこの画面に戻り、オーナー管理画面がすぐ開きます。一度ログインすると aidodo.kr の複数サイトにそのまま適用されます。',
+      gLogin: 'オーナーログインして管理画面を開く →', gGo: 'オーナー管理画面へすぐ行く',
+      gNote: 'アカウントがありませんか？ログイン画面でメールとパスワードで登録できます。ゲストとして見るなら <a href="/">KAMF ホーム</a>へ。',
+      mH: '従業員・お客様（一般会員）でログイン中です',
+      mP: 'いまログイン中のアカウントは <b id="memberRoleTxt">一般会員・従業員／お客様</b> です。クーポン財布・Pay給与／送金福利・母国家族のKAMF招待は KAMF MY（従業員・お客様画面）からすぐ使え、オーナー画面はオーナー権限のあるアカウントでのみ開きます。',
+      mOpenMy: '従業員・お客様画面（KAMF MY）を開く →', mWallet: '🎟️ マイクーポン財布 ↗',
+      mAskSum: 'オーナーですか？オーナー権限を追加する', mAskP: '下の3ステップのどこからでも続けてオーナー権限を受け取れます。',
+      mS1b: 'オーナー権限を追加', mS1t: '— ボタンを押すとこのアカウントにオーナー権限がすぐ付きます。', mAddBtn: 'オーナー権限を追加する',
+      mS2b: '店舗登録・連携', mS2t: '—', mS2a: 'KAMF ホームで店舗登録・連携', mS2e: 'して自店を連携します。',
+      mS3b: 'オーナー同意・開通', mS3t: '—', mS3a: '同意・開通申請', mS3e: 'を入れると担当の確認（営業日1〜2日）の後に AI応答・予約・自動CRMが開きます。',
+      mRoleBtn: '権限変更・オーナー権限を受け取る', roleAdmin: '管理者', roleMember: '一般会員・従業員／お客様',
+      oH: 'オーナーとして確認されました — 管理画面へ移動します', oP: '移動しない場合は <a href="https://kamf.aidodo.kr/?mode=owner">オーナー管理画面を開く</a> を押してください。',
+      fH: 'オーナー管理画面でできること', f1: '周辺商圏・隣の10店との比較、市場分析', f2: 'Google・Naver・Kakao の評価／レビュー統合分析', f3: 'Instagram・宣伝物制作、税（付加価値税）・売上整理', f4: '予約・事前問診・お客様台帳（自動CRM）・誕生日クーポン', f5: 'オーナー同意項目の管理 — いつでもオン・オフ・撤回',
+      fNote1: '同意前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれることがあります。オーナーがログインして登録・同意すると予約・事前問診・AI応答が有効になります。',
+      fNote2: '🏭 <b>従業員の送金を給与日に自動で</b> — 外国人労働者を雇用する店舗なら、<a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> の非預託の給与・本国送金パートナーレール（SentBe・Hanpass・GME Remit 提携予定）を福利・精算オプションとしてご案内します。給与日・比率の登録 → 給与明細・控除額の自動算出 → オーナーのワンクリック一括承認 → 本国送金までを一つの流れで設計しました。',
+      fBtnMy: 'KAMF MY — 自店・Pay・従業員福利', fBtnAcct: '統合アカウント — 料金プラン・同意管理 ↗',
+      footBiz: 'KAMF · AIDODO — 株式会社KRSYS（KRSYS Inc.）· 代表取締役 イ・ヨンド · 事業者登録番号 214-87-82859', footMy: 'KAMF MY',
+      addBusy: '追加中…', addOk: 'オーナー権限を追加しました — 管理画面へ移動します。', addDone: '権限は追加されました。KAMF MY で確認してから再度開いてください。', addFail: '権限を追加できませんでした。しばらくして再試行するか、KAMF MY から権限を追加してください。'
+    },
+    zh: {
+      docTitle: 'KAMF 老闆管理主控台（KAMF MY）· kamf.aidodo.kr',
+      docDesc: 'KAMF 老闆管理主控台 — 老闆登入後開啟我的店家管理、預約、AI 應對與同意管理的入口。前 3 個月免費 · 之後每月 29,000 韓元起。',
+      brandAria: 'KAMF 首頁', brandEm: 'AIDODO · 老闆管理主控台', topHome: '回首頁 →',
+      badge: 'KAMF MY · 老闆管理主控台', h1: '老闆管理主控台',
+      lead: '以老闆帳號登入後，即可在此畫面直接開啟 <b>我的店家資訊 · 預約／詢問 · 事先問卷 · 自動 CRM · AI 應對 · 同意管理</b>。已登入的老闆造訪此網址會立即前往老闆管理畫面。',
+      priceMain: '前 3 個月免費 · 之後每月 29,000 韓元起', priceSub: '以 1 家店為準 · 增值稅另計 · 前 3 個月試辦期間不收款',
+      chkH: '正在確認老闆登入狀態…', chkP: '請稍候。',
+      gH: '老闆登入後即可開啟管理畫面',
+      gP: '尚未登入。透過整合登入以老闆帳號登入後，會回到此畫面並立即開啟老闆管理畫面。登入一次即可套用於 aidodo.kr 的多個網站。',
+      gLogin: '老闆登入並開啟管理畫面 →', gGo: '直接前往老闆管理畫面',
+      gNote: '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。想以訪客身分看看，請前往 <a href="/">KAMF 首頁</a>。',
+      mH: '已以員工／訪客（一般會員）身分登入',
+      mP: '目前登入的帳號是 <b id="memberRoleTxt">一般會員 · 員工／訪客</b>。優惠券錢包 · Pay 薪資與匯款福利 · 邀請祖國家人在 KAMF 可直接在 KAMF MY（員工／訪客畫面）使用；老闆畫面僅對具有老闆權限的帳號開放。',
+      mOpenMy: '開啟員工／訪客畫面（KAMF MY）→', mWallet: '🎟️ 我的優惠券錢包 ↗',
+      mAskSum: '您是老闆嗎？新增老闆角色', mAskP: '以下三個步驟中任一步都能直接取得老闆權限。',
+      mS1b: '新增老闆角色', mS1t: '— 按下按鈕即可立即將老闆角色加到這個帳號。', mAddBtn: '新增老闆角色',
+      mS2b: '店家註冊 · 連動', mS2t: '—', mS2a: '在 KAMF 首頁註冊 · 連動店家', mS2e: '來連結您的店家。',
+      mS3b: '老闆同意 · 開通', mS3t: '—', mS3a: '同意 · 開通申請', mS3e: '經同仁確認（1–2 個工作日）後，AI 應對、預約與自動 CRM 就會開放。',
+      mRoleBtn: '變更角色 · 取得老闆權限', roleAdmin: '管理員', roleMember: '一般會員 · 員工／訪客',
+      oH: '已確認為老闆 — 正在前往管理畫面', oP: '若沒有自動前往，請按 <a href="https://kamf.aidodo.kr/?mode=owner">開啟老闆管理畫面</a>。',
+      fH: '老闆管理畫面可以做的事', f1: '周邊商圈 · 鄰近 10 家店比較、市場分析', f2: 'Google · Naver · Kakao 評分／評論整合分析', f3: 'Instagram · 宣傳品製作、稅務（增值稅）· 營收整理', f4: '預約 · 事先問卷 · 顧客帳本（自動 CRM）· 生日優惠券', f5: '老闆同意項目管理 — 可隨時開關或撤回',
+      fNote1: '同意前，店家基本資訊（店名 · 地址 · 電話 · 營業時間）仍可能作為公開資訊被 AI 搜尋讀取。老闆登入、註冊並同意後，預約、事先問卷與 AI 應對才會啟用。',
+      fNote2: '🏭 <b>員工匯款，發薪日自動完成</b> — 聘用外籍勞工的店家，我們會一併介紹 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> 的非託管薪資 · 本國匯款夥伴通道（預計與 SentBe · Hanpass · GME Remit 合作）作為福利 · 結算選項。從登錄發薪日 · 比例 → 自動計算薪資明細 · 扣繳額 → 老闆一鍵批次核准 → 本國匯款，一條流程完成。',
+      fBtnMy: 'KAMF MY — 我的店家 · Pay · 勞工福利', fBtnAcct: '整合帳號 — 方案 · 同意管理 ↗',
+      footBiz: 'KAMF · AIDODO — KRSYS 股份有限公司（KRSYS Inc.）· 代表理事 李英道 · 營業登記號 214-87-82859', footMy: 'KAMF MY',
+      addBusy: '新增中…', addOk: '已新增老闆角色 — 正在前往管理畫面。', addDone: '角色已新增。請在 KAMF MY 確認後再開啟。', addFail: '無法新增角色，請稍後再試，或在 KAMF MY 新增角色。'
+    }
+  };
+  function pickLang() {
+    var q = '', saved = '';
+    try { q = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+    try { saved = String(localStorage.getItem('kamf.my.lang') || '').toLowerCase(); } catch (e) {}
+    var nav = String(navigator.language || '').toLowerCase();
+    var cand = q || saved || (nav.indexOf('vi') === 0 ? 'vi' : nav.indexOf('ja') === 0 ? 'ja' : nav.indexOf('zh') === 0 ? 'zh' : nav.indexOf('en') === 0 ? 'en' : 'ko');
+    return ORDER.indexOf(cand) >= 0 ? cand : 'ko';
+  }
+  var lang0 = pickLang();
+  function T(key, lang) { var d = I18N[lang]; return (d && d[key]) || null; }
+  function applyStatic(lang) {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+    var apply = function (el, key, attr) {
+      var v = lang === 'ko' ? null : T(key, lang);
+      if (v == null) return;
+      var a = el.getAttribute(attr);
+      if (a === 'data-i18n-html' || a === 'data-i18n-desc') el.innerHTML = v; else el.textContent = v;
+    };
+    document.querySelectorAll('[data-i18n]').forEach(function (el) { if (lang !== 'ko') { var v = T(el.getAttribute('data-i18n'), lang); if (v != null) el.textContent = v; } });
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) { if (lang !== 'ko') { var v = T(el.getAttribute('data-i18n-html'), lang); if (v != null) el.innerHTML = v; } });
+    var tt = document.querySelector('title[data-i18n-title]'); if (tt && lang !== 'ko') { var v1 = T('docTitle', lang); if (v1) tt.textContent = v1; }
+    var dm = document.querySelector('meta[data-i18n-desc]'); if (dm && lang !== 'ko') { var v2 = T('docDesc', lang); if (v2) dm.setAttribute('content', v2); }
+    var ba = document.querySelector('[data-i18n-aria]'); if (ba && lang !== 'ko') { var v3 = T(ba.getAttribute('data-i18n-aria'), lang); if (v3) ba.setAttribute('aria-label', v3); }
+    var lb = document.getElementById('loginBtn'); if (lb) lb.setAttribute('href', 'https://cloud.aidodo.kr/account/?site=kamf&next=' + encodeURIComponent('https://kamf.aidodo.kr/kamf-owner/?lang=' + lang) + '&lang=' + lang);
+    var mt = document.getElementById('memberRoleTxt'); if (mt && mt.getAttribute('data-role-set') !== '1') mt.textContent = lang === 'ko' ? '일반 회원 · 직원·손님' : (T('roleMember', lang) || mt.textContent);
+  }
+  function L(key, koText) { return lang0 === 'ko' ? koText : (T(key, lang0) || koText); }
+  applyStatic(lang0);
+
   var CHECKING = document.getElementById('stateChecking');
   var GUEST = document.getElementById('stateGuest');
   var MEMBER = document.getElementById('stateMember');
@@ -164,6 +311,8 @@
   var REDIRECTED = false;
   function show(el) {
     [CHECKING, GUEST, MEMBER, OWNER].forEach(function (x) { if (x) x.classList.toggle('hidev', x !== el); });
+    document.body.classList.toggle('is-guest', el === GUEST);
+    document.body.classList.toggle('non-owner', el !== OWNER);
   }
   function allowsOwner(s) {
     if (!s || !s.authenticated) return false;
@@ -183,26 +332,24 @@
     location.replace('https://kamf.aidodo.kr/?mode=owner' + hash);
   }
   /* 세션을 서버에서 확인한 뒤에만 판단한다 — 캐시된 옛 세션(권한 추가 전)으로 '권한 없음'을 띄우지 않게. */
-  var pwLang = 'ko';
-  try { var ql = String(new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if (['ko', 'en', 'vi', 'ja', 'zh'].indexOf(ql) >= 0) pwLang = ql; } catch (e) {}
+  var pwLang = lang0;
   function renderPay(view, email) {
     var host = document.getElementById('payWelfareHost');
     if (!host || !window.KAMF_PAY_WELFARE) return;
     window.KAMF_PAY_WELFARE.render(host, { view: view, lang: pwLang, email: email || '', source: view === 'worker' ? 'kamf_owner_worker' : 'kamf_owner_apply' });
   }
-  renderPay('owner');
   function decide(s) {
     if (REDIRECTED) return;
     if (s && s.authenticated && allowsOwner(s)) { goOwner(); return; }
     if (s && s.authenticated) {
       var u = s.user || {};
-      if (ROLE_TXT) ROLE_TXT.textContent = u.isAdmin ? '관리자' : '일반 회원 · 직원·손님';
+      if (ROLE_TXT) { ROLE_TXT.textContent = u.isAdmin ? L('roleAdmin', '관리자') : L('roleMember', '일반 회원 · 직원·손님'); ROLE_TXT.setAttribute('data-role-set', '1'); }
       show(MEMBER);
       renderPay('worker', u.email || '');
       return;
     }
     show(GUEST);
-    renderPay('owner');
+    var host = document.getElementById('payWelfareHost'); if (host) host.innerHTML = '';
   }
   function check() {
     var acc = window.aidodoAccount;
@@ -233,7 +380,7 @@
   var addBtn = document.getElementById('addOwnerRoleBtn');
   if (addBtn) addBtn.addEventListener('click', function () {
     if (addBtn.disabled) return;
-    addBtn.disabled = true; addBtn.textContent = '추가하는 중…';
+    addBtn.disabled = true; addBtn.textContent = L('addBusy', '추가하는 중…');
     if (MSG) MSG.textContent = '';
     fetch('https://api.aidodo.kr/v1/account/roles', {
       method: 'POST', credentials: 'include',
@@ -244,14 +391,14 @@
         if (!x.ok) throw new Error((x.d && x.d.error) || 'failed');
         var acc = window.aidodoAccount;
         return (acc && acc.refresh ? acc.refresh() : Promise.resolve(x.d)).then(function (s) {
-          addBtn.disabled = false; addBtn.textContent = '사장님 역할 추가하기';
-          if (s && s.authenticated && allowsOwner(s)) { if (MSG) MSG.textContent = '사장님 역할을 추가했습니다 — 관리 화면으로 이동합니다.'; goOwner(); return; }
-          if (MSG) MSG.textContent = '역할은 추가되었습니다. KAMF MY에서 확인한 뒤 다시 열어 주세요.';
+          addBtn.disabled = false; addBtn.textContent = L('mAddBtn', '사장님 역할 추가하기');
+          if (s && s.authenticated && allowsOwner(s)) { if (MSG) MSG.textContent = L('addOk', '사장님 역할을 추가했습니다 — 관리 화면으로 이동합니다.'); goOwner(); return; }
+          if (MSG) MSG.textContent = L('addDone', '역할은 추가되었습니다. KAMF MY에서 확인한 뒤 다시 열어 주세요.');
         });
       })
       .catch(function () {
-        addBtn.disabled = false; addBtn.textContent = '사장님 역할 추가하기';
-        if (MSG) MSG.textContent = '역할을 추가하지 못했습니다. 잠시 뒤 다시 시도하거나 KAMF MY에서 역할을 추가해 주세요.';
+        addBtn.disabled = false; addBtn.textContent = L('mAddBtn', '사장님 역할 추가하기');
+        if (MSG) MSG.textContent = L('addFail', '역할을 추가하지 못했습니다. 잠시 뒤 다시 시도하거나 KAMF MY에서 역할을 추가해 주세요.');
       });
   });
 })();

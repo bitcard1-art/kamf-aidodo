@@ -131,8 +131,8 @@
     <p id="myAcctP">역할·요금제·동의 관리는 통합 계정(KAMF MY)에서, 매장 운영은 사장님 관리 콘솔에서 이어집니다.</p>
     <div class="acts">
       <a class="btn p" id="myAcctBtn" href="https://cloud.aidodo.kr/account/?site=kamf&stay=1" target="_blank" rel="noopener">통합 계정 열기 ↗</a>
-      <a class="btn" id="myOwnerBtn" href="/kamf-owner/">사장님 관리 콘솔(/kamf-owner/) ↗</a>
-      <a class="btn" id="myWorkspaceBtn" href="/?mode=owner">사장님 워크스페이스(/?mode=owner) ↗</a>
+      <a class="btn" id="myOwnerBtn" href="/kamf-owner/" hidden>사장님 관리 콘솔(/kamf-owner/) ↗</a>
+      <a class="btn" id="myWorkspaceBtn" href="/?mode=owner" hidden>사장님 워크스페이스(/?mode=owner) ↗</a>
       <a class="btn" id="myPayBtn" href="https://pay.aidodo.kr/#guardrails" target="_blank" rel="noopener">pay.aidodo.kr 가드레일 ↗</a>
     </div>
   </section>
@@ -140,8 +140,8 @@
 
 <footer>
   <div class="foot">
-    <p>KAMF · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · 사업자등록번호 214-87-82859</p>
-    <p><a href="/">kamf.aidodo.kr</a> · <a href="/kamf-owner/">사장님 관리 콘솔</a> · <a href="https://pay.aidodo.kr/#remittance">pay.aidodo.kr 송금 파트너</a> · godori@aidodo.kr · 02-1544-7668</p>
+    <p id="myFootBiz">KAMF · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · 사업자등록번호 214-87-82859</p>
+    <p><a id="myFootHome" href="/">kamf.aidodo.kr</a> · <a id="myFootOwner" href="/kamf-owner/" hidden>사장님 관리 콘솔</a> · <a id="myFootRemit" href="https://pay.aidodo.kr/#remittance">pay.aidodo.kr 송금 파트너</a> · godori@aidodo.kr · 02-1544-7668</p>
   </div>
 </footer>
 
@@ -149,7 +149,7 @@
 <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light" style="display:none" aria-hidden="true"></div>
 <script src="/assets/pay-welfare.js?v=20261220cases1"></script>
 <script src="/assets/qrcode.min.js?v=20261220qr1"></script>
-<script src="/assets/flywheel.js?v=20261220qr1"></script>
+<script src="/assets/flywheel.js?v=20261220r2a"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
 <script>
 (function () {
@@ -222,7 +222,10 @@
     dPay: ['Pay 송수신 가드레일 · 한도', 'Pay guardrails & limits', 'Hàng rào & hạn mức Pay', 'Pay 送受信ガードレール・上限', 'Pay 收付防護機制與上限'],
     dRemit: ['급여 · 본국 송금 파트너 레일', 'Payroll & remittance partner rails', 'Kênh đối tác lương · chuyển tiền', '給与・本国送金パートナーレール', '薪資與本國匯款夥伴通道'],
     dAccount: ['통합 계정 · 내 계정', 'AIDODO account', 'Tài khoản hợp nhất', '統合アカウント', '整合帳號'],
-    footHome: ['kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr']
+    footHome: ['kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr'],
+    footBiz: ['KAMF · AIDODO — 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · 사업자등록번호 214-87-82859', 'KAMF · AIDODO — KRSYS Inc. · CEO Youngdo Lee · Business registration no. 214-87-82859', 'KAMF · AIDODO — Công ty KRSYS (KRSYS Inc.) · Tổng giám đốc Lee Young-do · Mã số doanh nghiệp 214-87-82859', 'KAMF · AIDODO — 株式会社KRSYS（KRSYS Inc.）· 代表取締役 イ・ヨンド · 事業者登録番号 214-87-82859', 'KAMF · AIDODO — KRSYS 股份有限公司（KRSYS Inc.）· 代表理事 李英道 · 營業登記號 214-87-82859'],
+    footOwner: ['사장님 관리 콘솔', 'Owner console', 'Bảng chủ quán', 'オーナー管理コンソール', '老闆管理主控台'],
+    footRemit: ['pay.aidodo.kr 송금 파트너', 'pay.aidodo.kr remittance partner', 'Đối tác chuyển tiền pay.aidodo.kr', 'pay.aidodo.kr 送金パートナー', 'pay.aidodo.kr 匯款夥伴']
   };
   function i5(a) { var i = ORDER.indexOf(state.lang); return a[i >= 0 && a[i] != null ? i : 0]; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -264,6 +267,7 @@
     set('myMenuLbl', S.menu); set('myDrawerTitle', S.drawerTitle);
     set('myAcctH', S.acctH); set('myAcctP', S.acctP); set('myAcctBtn', S.acctBtn); set('myOwnerBtn', S.ownerBtn);
     set('myWorkspaceBtn', S.workspaceBtn); set('myPayBtn', S.payBtn);
+    set('myFootBiz', S.footBiz); set('myFootHome', S.footHome); set('myFootOwner', S.footOwner); set('myFootRemit', S.footRemit);
     var sel = document.getElementById('myLangSel'); if (sel) sel.value = state.lang;
     var nm = document.querySelector('#myDrawer [aria-label]'); if (nm) nm.setAttribute('aria-label', state.lang === 'en' ? 'Close' : state.lang === 'ko' ? '닫기' : 'Close');
     renderQuick();
@@ -537,6 +541,7 @@
     }
     var ob = document.getElementById('myOwnerBtn'); if (ob) ob.hidden = state.role !== 'owner';
     var wb = document.getElementById('myWorkspaceBtn'); if (wb) wb.hidden = state.role !== 'owner';
+    var fo = document.getElementById('myFootOwner'); if (fo) fo.hidden = state.role !== 'owner';
     var ap = document.getElementById('myAcctP'); if (ap) ap.textContent = i5(state.role === 'owner' ? S.acctP : S.acctPWorker);
   }
 
@@ -546,6 +551,11 @@
     if (!F || !myFly.key || !myFly.summary || !tog || tog.disabled) return;
     var auto = myFly.summary.automation || {};
     var nextOn = !auto.enabled;
+    var prevAuto = Object.assign({}, auto);
+    /* 낙관적 즉시 반영 — 요청 중에도 스위치와 문구가 같은 값으로 함께 바뀐다(실패 시 되돌림). */
+    myFly.summary = Object.assign({}, myFly.summary, { automation: Object.assign({}, auto, { enabled: nextOn }) });
+    tog.disabled = true;
+    myPaintFly();
     tog.disabled = true;
     F.putAutomation(myFly.key, {
       enabled: nextOn,
@@ -553,10 +563,17 @@
       dormant_enabled: auto.dormant_enabled !== false,
       dormant_days: Number(auto.dormant_days || 60)
     }).then(function (s) {
-      if (s) myFly.summary = s;
+      if (s) {
+        var a2 = (s.automation && typeof s.automation.enabled === 'boolean') ? s.automation : Object.assign({}, myFly.summary.automation, s.automation || {});
+        myFly.summary = Object.assign({}, s, { automation: a2 });
+      }
       tog.disabled = false;
       myPaintFly();
-    }).catch(function () { tog.disabled = false; });
+    }).catch(function () {
+      if (myFly.summary) myFly.summary = Object.assign({}, myFly.summary, { automation: prevAuto });
+      tog.disabled = false;
+      myPaintFly();
+    });
   }
 
   function renderPay() {
