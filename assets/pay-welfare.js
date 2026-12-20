@@ -171,6 +171,76 @@
       lawBtnAi: L(['💬 캄프 AI 매니저에게 바로 묻기 ↗', '💬 Ask the KAMF AI manager right now ↗', '💬 Hỏi ngay trợ lý AI KAMF ↗', '💬 KAMF AIマネージャーにすぐ聞く ↗', '💬 立即問 KAMF AI 經理 ↗']),
       lawBtnNote: L(['Pro 노무·세무 전문가 상담은 pro.aidodo.kr, 캄프 AI 상담은 cs.aidodo.kr 에서 열립니다.', 'Pro labor & tax expert consultation opens on pro.aidodo.kr; KAMF AI chat opens on cs.aidodo.kr.', 'Tư vấn chuyên gia lao động · thuế Pro mở tại pro.aidodo.kr; tư vấn AI KAMF mở tại cs.aidodo.kr.', 'Pro 労務・税務の専門家相談は pro.aidodo.kr、KAMF AI 相談は cs.aidodo.kr で開きます。', 'Pro 勞務與稅務專家諮詢在 pro.aidodo.kr，KAMF AI 諮詢在 cs.aidodo.kr 開啟。']),
 
+      /* ── 외국인 직원 현장 상황별 대응 참고 사례 · 바로 묻기 (2026-12-20) ── */
+      casesKicker: L(['현장 상황별 참고 사례 · 바로 묻기', 'Field cases · ask right away', 'Tình huống thực tế · hỏi ngay', '現場の状況別 参考事例・すぐ聞く', '現場狀況參考案例 · 立即提問']),
+      casesHOwner: L(['🤝 외국인 직원 현장 상황별 대응 참고 사례 & 바로 묻기', '🤝 Foreign-worker field situations — reference cases & ask right away', '🤝 Tình huống thực tế với lao động nước ngoài — ví dụ tham khảo & hỏi ngay', '🤝 外国人従業員の現場状況別 対応参考事例＆すぐ聞く', '🤝 外籍員工現場狀況因應參考案例與立即提問']),
+      casesHWorker: L(['🤝 현장에서 겪는 상황 — 참고 사례 & 바로 묻기', '🤝 Situations at work — reference cases & ask right away', '🤝 Tình huống tại nơi làm việc — ví dụ tham khảo & hỏi ngay', '🤝 現場で起こる状況 — 参考事例＆すぐ聞く', '🤝 現場遇到的情況 — 參考案例與立即提問']),
+      casesLead: L(['공개된 행정 절차·신고 기한·현장 소통 방법을 참고 사례로 정리했습니다. 아래 내용은 법률·노무 자문이 아닌 일반 행정·현장 참고 안내입니다.', 'Reference cases summarising public administrative procedures, reporting deadlines and day-to-day communication steps. This is general administrative and field guidance, not legal or labor-law advice.', 'Các ví dụ tham khảo tổng hợp thủ tục hành chính công khai, thời hạn khai báo và cách giao tiếp tại nơi làm việc. Đây là hướng dẫn tham khảo chung, không phải tư vấn pháp lý hay lao động.', '公開されている行政手続き・届出期限・現場でのコミュニケーション方法を参考事例としてまとめました。法律・労務の助言ではなく、一般的な行政・現場の参考案内です。', '以參考案例整理公開的行政程序、申報期限與現場溝通方式。以下為一般行政與現場參考說明，並非法律或勞務諮詢。']),
+      casesDisc: L(['⚠️ 법률·노무 자문이 아닌 일반 행정·현장 참고 안내입니다. 개별 분쟁·처분 판단은 고용노동부(1350)·외국인력상담센터(1577-0071) 또는 공인노무사·Pro 전문가 상담을 이용하세요.', '⚠️ General administrative and field reference only — not legal or labor-law advice. For individual disputes or administrative decisions, use the Ministry of Employment and Labor (1350), the Foreign Worker Counseling Center (1577-0071), a certified labor consultant, or a Pro expert.', '⚠️ Chỉ là hướng dẫn tham khảo chung về hành chính và thực tế — không phải tư vấn pháp lý hay lao động. Với tranh chấp hay quyết định xử lý cụ thể, hãy liên hệ Bộ Việc làm và Lao động (1350), Trung tâm Tư vấn Lao động nước ngoài (1577-0071), chuyên gia lao động được cấp phép hoặc chuyên gia Pro.', '⚠️ 法律・労務の助言ではなく、一般的な行政・現場の参考案内です。個別の紛争・処分の判断は雇用労働部（1350）・外国人労働者相談センター（1577-0071）、または公認労務士・Pro専門家の相談をご利用ください。', '⚠️ 本為一般行政與現場參考說明，並非法律或勞務諮詢。個別爭議與處分判斷請洽雇傭勞動部（1350）、外籍勞動力諮詢中心（1577-0071）或公認勞務士、Pro 專家。']),
+      caseSitL: L(['상황', 'Situation', 'Tình huống', '状況', '情況']),
+      case1t: L(['의사소통·업무 지시 오해', 'Mistaken communication & instructions', 'Hiểu nhầm giao tiếp · chỉ dẫn công việc', 'コミュニケーション・業務指示の誤解', '溝通與工作指示誤解']),
+      case1s: L(['말이 잘 통하지 않아 업무 지시가 다르게 전달되거나 서로 오해가 쌓이는 경우', 'Instructions are passed on differently because of a language gap, or misunderstandings build up', 'Chỉ dẫn công việc bị hiểu khác đi do rào cản ngôn ngữ, hoặc hiểu nhầm kéo dài', '言葉が通じにくく業務指示が正しく伝わらない、または誤解が積み重なる場合', '因語言不通導致指示傳達有誤，或誤會累積的情況']),
+      case1a: L(['**다국어 근로계약서·업무 수칙 서면 교부** — 직원 모국어로 함께 확인하며 전달합니다.', '**Give the employment contract and work rules in writing, in multiple languages** — review them together in the employee’s language.', '**Giao hợp đồng lao động · nội quy công việc bằng văn bản đa ngôn ngữ** — cùng xem bằng tiếng mẹ đẻ của nhân viên.', '**多言語の労働契約書・就業規則を書面で交付** — 従業員の母国語で一緒に確認します。', '**以多語版書面交付勞動契約與工作守則** — 與員工用其母語一起確認。']),
+      case1b: L(['**통역·번역 앱·모국어 확인 체크** — 숫자·시간·장소는 메모로 보여 주고, 통역 가능한 동료를 활용합니다.', '**Check with an interpreter, translation app or the employee’s language** — show numbers, times and places in writing, and use a bilingual colleague where possible.', '**Kiểm tra qua phiên dịch, ứng dụng dịch hoặc tiếng mẹ đẻ** — số liệu, giờ giấc, địa điểm nên ghi ra giấy và nhờ đồng nghiệp biết tiếng hỗ trợ.', '**通訳・翻訳アプリ・母国語での確認チェック** — 数字・時間・場所はメモで示し、通訳できる同僚を活用します。', '**善用通譯、翻譯 App 與母語確認** — 數字、時間、地點以書面寫清楚，並請能翻譯的同事協助。']),
+      case1c: L(['**구두 지시만 하지 않고 기록 남기기** — 문자·카카오톡 등으로 남기고, 직원이 자기 말로 다시 설명하게 합니다.', '**Leave a record instead of verbal instructions alone** — send it by text/KakaoTalk and ask the employee to repeat it back in their own words.', '**Không chỉ chỉ dẫn bằng lời — hãy để lại ghi chép** — nhắn tin (SMS, KakaoTalk…) và đề nghị nhân viên nhắc lại bằng lời của mình.', '**口頭指示だけでなく記録を残す** — メッセージ・カカオトークなどに残し、従業員に自分の言葉で復唱してもらいます。', '**不只口頭指示，留下紀錄** — 以簡訊、KakaoTalk 等留存，並請員工用自己的話重述一次。']),
+      case1n: L(['참고: 표준근로계약서는 다국어 서식이 공개되어 있고, 외국인력상담센터(1577-0071)는 다국어 상담을 지원합니다.', 'Reference: standard employment contracts are published in multiple languages; the Foreign Worker Counseling Center (1577-0071) offers multilingual counselling.', 'Tham khảo: mẫu hợp đồng lao động chuẩn có sẵn nhiều ngôn ngữ; Trung tâm Tư vấn Lao động nước ngoài (1577-0071) hỗ trợ tư vấn đa ngôn ngữ.', '参考：標準労働契約書は多言語様式が公開されており、外国人労働者相談センター（1577-0071）は多言語相談に対応しています。', '參考：標準勞動契約書有公開多語版本，外籍勞動力諮詢中心（1577-0071）提供多語諮詢。']),
+      case1w: L(['직원이라면: 이해가 안 되면 바로 물어보고, 지시 내용을 문자로 받아 두세요.', 'If you are the employee: ask right away when something is unclear, and keep the instructions in a message.', 'Nếu bạn là nhân viên: hãy hỏi ngay khi chưa rõ và lưu lại chỉ dẫn bằng tin nhắn.', '従業員の方は：分からないときはすぐに聞き、指示の内容をメッセージでもらっておきましょう。', '如果你是員工：聽不懂就馬上問，並把指示內容用訊息留存。']),
+      case2t: L(['무단 이탈(연락 두절·도망)', 'Unauthorised absence (no contact / running away)', 'Nghỉ việc không báo (mất liên lạc · bỏ trốn)', '無断離脱（連絡がつかない・逃げる）', '未經許可離職（失聯、逃跑）']),
+      case2s: L(['직원이 출근하지 않고 연락이 닿지 않거나, 이탈·도망이 의심되는 경우', 'The employee stops coming to work and cannot be reached, or leaving/absconding is suspected', 'Nhân viên không đi làm và không liên lạc được, hoặc nghi ngờ bỏ đi', '従業員が出勤せず連絡が取れない、または離脱・逃亡が疑われる場合', '員工未出勤且無法聯絡，或疑似離職、逃跑的情況']),
+      case2a: L(['**5일 이상 결근·연락 두절 시 통화·문자 기록 확보** — 날짜·시간·시도 내용을 함께 남깁니다.', '**If absent or out of contact for 5+ days, keep call and message records** — include dates, times and what you tried.', '**Nếu vắng mặt hoặc mất liên lạc từ 5 ngày trở lên, lưu lại lịch sử cuộc gọi · tin nhắn** — kèm ngày, giờ và nội dung đã liên lạc.', '**5日以上の欠勤・連絡不通のときは通話・メッセージ記録を確保** — 日付・時刻・連絡した内容を残します。', '**若缺勤、失聯達 5 日以上，保留通話與簡訊紀錄** — 註明日期、時間與聯絡內容。']),
+      case2b: L(['**발생(또는 인지)일로부터 15일 이내 고용변동신고 절차 확인** — 고용센터(고용허가제)·출입국·외국인청(하이코리아) 창구에 확인해 진행합니다. 제도상 미신고 시 과태료·고용제한 등 불이익이 있을 수 있다고 안내됩니다.', '**Check the employment-change reporting procedure within 15 days of the incident (or of learning about it)** — confirm with the Employment Center (Employment Permit System) and the Immigration & Foreigner Office (Hi Korea). Guidance notes that missing the report may lead to fines or employment restrictions.', '**Kiểm tra thủ tục khai báo thay đổi việc làm trong vòng 15 ngày kể từ ngày xảy ra (hoặc ngày biết)** — xác nhận tại Trung tâm Việc làm (chế độ giấy phép lao động) và Cơ quan Xuất nhập cảnh · Người nước ngoài (Hi Korea). Theo quy định, không khai báo có thể bị phạt hoặc hạn chế tuyển dụng.', '**発生（または認知）日から15日以内に雇用変動の届出手続きを確認** — 雇用センター（雇用許可制）・出入国・外国人庁（ハイコリア）の窓口で確認して進めます。制度上、未届出の場合は過料・雇用制限などの不利益があり得ると案内されています。', '**自發生（或得知）日起 15 日內確認僱用變動申報程序** — 向僱用中心（僱用許可制）與出入境・外國人廳（Hi Korea）窗口確認辦理。制度上未申報可能會有罰鍰、限制僱用等不利情形。']),
+      case2c: L(['**미지급 급여는 임의로 떼지 말고 별도 정산·보관** — 실제 근로일수 기준으로 정산하고, 공탁 등 보관 방법을 확인해 내역을 기록합니다.', '**Do not simply withhold unpaid wages — settle and hold them separately** — calculate by actual days worked, check holding options such as deposit (gongtak), and keep a record.', '**Không tự ý giữ lại lương chưa trả — hãy quyết toán và bảo quản riêng** — tính theo ngày làm thực tế, tìm hiểu cách lưu giữ như ký gửi (gongtak) và ghi lại chi tiết.', '**未払い賃金は勝手に差し引かず、別途精算・保管** — 実際の勤務日数で精算し、供託などの保管方法を確認して内訳を記録します。', '**未付薪資不可逕自扣留，應另行結算保存** — 依實際工作天數結算，確認提存（공탁）等保存方式並記錄明細。']),
+      case2n: L(['참고: 고용센터(고용허가제), 출입국·외국인청(하이코리아), 외국인력상담센터 1577-0071에 절차를 확인할 수 있습니다.', 'Reference: confirm the procedure with the Employment Center (EPS), the Immigration & Foreigner Office (Hi Korea), or the Foreign Worker Counseling Center at 1577-0071.', 'Tham khảo: xác nhận thủ tục tại Trung tâm Việc làm (EPS), Cơ quan Xuất nhập cảnh · Người nước ngoài (Hi Korea) hoặc Trung tâm Tư vấn 1577-0071.', '参考：手続きは雇用センター（雇用許可制）・出入国・外国人庁（ハイコリア）・外国人労働者相談センター 1577-0071 で確認できます。', '參考：可向僱用中心（僱用許可制）、出入境・外國人廳（Hi Korea）、外籍勞動力諮詢中心 1577-0071 確認程序。']),
+      case2w: L(['직원이라면: 연락이 닿지 않을 때는 사정과 연락 가능한 날짜를 사장님·회사에 먼저 알려 주세요.', 'If you are the employee: when you cannot be reached, tell the owner/company your situation and when you will be back in contact first.', 'Nếu bạn là nhân viên: khi không thể liên lạc, hãy báo trước cho chủ quán · công ty tình hình và ngày bạn có thể liên lạc lại.', '従業員の方は：連絡が取れないときは、事情と連絡できる日を先にオーナー・会社へ知らせてください。', '如果你是員工：無法聯絡時，請先告知老闆／公司狀況與可聯絡的日期。']),
+      case3t: L(['급여·휴일·숙소비 의견 충돌', 'Disagreement over pay, days off, dormitory or meal costs', 'Bất đồng về lương · ngày nghỉ · tiền ở · tiền ăn', '給与・休日・宿舎費をめぐる意見の食い違い', '薪資、休假、宿舍費意見衝突']),
+      case3s: L(['급여 계산, 공제(기숙사비·식비), 휴일·수당을 두고 사장님과 직원의 의견이 다른 경우', 'Owner and employee disagree on pay calculation, deductions (dormitory/meal costs) or holidays and allowances', 'Chủ quán và nhân viên không thống nhất về cách tính lương, khoản khấu trừ (tiền ở · tiền ăn) hay ngày nghỉ, phụ cấp', '給与計算・控除（寮費・食事代）・休日・手当についてオーナーと従業員の意見が異なる場合', '老闆與員工對薪資計算、扣款（宿舍費、餐費）、休假與津貼有不同意見的情況']),
+      case3a: L(['**근로계약서·사전 공제 동의서 기준 확인** — 금액·비율·기간·송금처를 함께 펼쳐 놓고 확인합니다.', '**Check against the employment contract and prior deduction consent** — look at the amount, ratio, period and destination together.', '**Đối chiếu hợp đồng lao động và văn bản đồng ý khấu trừ trước** — cùng xem số tiền, tỷ lệ, thời hạn, nơi nhận.', '**労働契約書・事前控除同意書の記載を確認** — 金額・割合・期間・送金先を一緒に見て確認します。', '**核對勞動契約與事前扣款同意書** — 一起確認金額、比例、期間與匯款對象。']),
+      case3b: L(['**일방적 임금 공제는 피하고 · 급여명세서에 항목별 표시** — 합의한 공제는 급여명세서에 항목별로 남깁니다.', '**Avoid unilateral wage deductions — itemise agreed deductions on the payslip** — any agreed deduction is shown as a separate line on the payslip.', '**Tránh tự ý khấu trừ lương — thể hiện từng khoản trên phiếu lương** — khoản đã thỏa thuận ghi thành dòng riêng trên phiếu lương.', '**一方的な賃金控除は避け、給与明細に項目別に表示** — 合意した控除は給与明細に項目ごとに記載します。', '**避免單方面扣薪，薪資明細逐項列示** — 經同意的扣款應在薪資明細逐項記載。']),
+      case3c: L(['**외국인력상담센터(1577-0071)·고용노동부(1350) 상담 접수** — 다국어 상담으로 절차를 확인합니다.', '**Contact the Foreign Worker Counseling Center (1577-0071) or Ministry of Employment and Labor (1350)** — check the procedure through multilingual counselling.', '**Liên hệ Trung tâm Tư vấn Lao động nước ngoài (1577-0071) · Bộ Việc làm và Lao động (1350)** — xác nhận thủ tục qua tư vấn đa ngôn ngữ.', '**外国人労働者相談センター（1577-0071）・雇用労働部（1350）へ相談** — 多言語相談で手続きを確認します。', '**洽詢外籍勞動力諮詢中心（1577-0071）、雇傭勞動部（1350）** — 透過多語諮詢確認程序。']),
+      case3n: L(['참고: 외국인력상담센터 1577-0071(다국어 지원), 고용노동부 1350.', 'Reference: Foreign Worker Counseling Center 1577-0071 (multilingual), Ministry of Employment and Labor 1350.', 'Tham khảo: Trung tâm Tư vấn Lao động nước ngoài 1577-0071 (đa ngôn ngữ), Bộ Việc làm và Lao động 1350.', '参考：外国人労働者相談センター 1577-0071（多言語対応）、雇用労働部 1350。', '參考：外籍勞動力諮詢中心 1577-0071（多語支援）、雇傭勞動部 1350。']),
+      case3w: L(['직원이라면: 급여명세서를 받아 두고, 공제 금액·비율이 동의서와 같은지 확인하세요.', 'If you are the employee: keep your payslip and check the deducted amount and ratio match your consent.', 'Nếu bạn là nhân viên: hãy giữ phiếu lương và kiểm tra số tiền, tỷ lệ khấu trừ có khớp với văn bản đồng ý không.', '従業員の方は：給与明細を保管し、控除額・割合が同意書と一致するか確認しましょう。', '如果你是員工：保留薪資明細，並確認扣款金額與比例是否與同意書一致。']),
+      case4t: L(['중도 퇴사 · 사업장 변경 요청', 'Leaving mid-term / workplace change request', 'Nghỉ việc giữa kỳ · yêu cầu đổi nơi làm việc', '中途退職・事業場変更の申し出', '中途離職、要求更換工作場所']),
+      case4s: L(['직원이 갑자기 그만두겠다고 하거나 다른 사업장으로 옮기겠다고 하는 경우', 'The employee says they will quit suddenly or move to another workplace', 'Nhân viên đột ngột xin nghỉ hoặc muốn chuyển sang nơi làm việc khác', '従業員が急に辞めると伝えてきた、または他の事業場へ移りたいと言い出した場合', '員工突然表示要離職，或說要換到其他工作場所的情況']),
+      case4a: L(['**임의 퇴직 처리 전 사유·합의 여부 확인** — 사업장 변경 요청은 사유와 합의 내용을 서면·문자로 정리합니다.', '**Before processing a resignation, check the reason and whether both sides agree** — for a workplace-change request, put the reason and agreement in writing or a message.', '**Trước khi xử lý cho nghỉ, kiểm tra lý do và việc hai bên đồng ý hay chưa** — yêu cầu đổi nơi làm việc nên ghi lại lý do và nội dung thỏa thuận bằng văn bản · tin nhắn.', '**任意の退職処理の前に、理由・合意の有無を確認** — 事業場変更の申し出は理由と合意内容を書面・メッセージで整理します。', '**處理離職前先確認原因與雙方是否合意** — 更換工作場所的要求，把原因與協議內容以書面或訊息整理。']),
+      case4b: L(['**퇴직금(1년 이상)·금품 청산 기한(14일 이내) 확인** — 지급 대상과 내역을 기록합니다.', '**Check severance (1 year or more) and the settlement deadline for final payments (within 14 days)** — record who is entitled and what was paid.', '**Kiểm tra trợ cấp thôi việc (từ 1 năm) và thời hạn thanh toán (trong 14 ngày)** — ghi lại đối tượng và các khoản đã trả.', '**退職金（1年以上）・金品精算の期限（14日以内）を確認** — 支給対象と内訳を記録します。', '**確認退職金（滿 1 年）與金錢清償期限（14 日內）** — 記錄給付對象與明細。']),
+      case4c: L(['**행정 절차 기한 체크** — 4대보험 상실신고, 고용변동신고 등 창구와 기한을 확인합니다.', '**Check administrative deadlines** — confirm the desks and deadlines for four-insurance loss reports and the employment-change report.', '**Kiểm tra thời hạn thủ tục hành chính** — xác nhận cơ quan và hạn nộp cho báo giảm 4 bảo hiểm, khai báo thay đổi việc làm.', '**行政手続きの期限チェック** — 4大保険の資格喪失届、雇用変動の届出などの窓口と期限を確認します。', '**檢查行政程序期限** — 確認四大保險退保申報、僱用變動申報等窗口與期限。']),
+      case4n: L(['참고: 고용센터·출입국·외국인청(하이코리아), 고용노동부 1350, 외국인력상담센터 1577-0071.', 'Reference: Employment Center, Immigration & Foreigner Office (Hi Korea), Ministry of Employment and Labor 1350, Foreign Worker Counseling Center 1577-0071.', 'Tham khảo: Trung tâm Việc làm, Cơ quan Xuất nhập cảnh · Người nước ngoài (Hi Korea), Bộ Việc làm và Lao động 1350, Trung tâm Tư vấn 1577-0071.', '参考：雇用センター・出入国・外国人庁（ハイコリア）、雇用労働部 1350、外国人労働者相談センター 1577-0071。', '參考：僱用中心、出入境・外國人廳（Hi Korea）、雇傭勞動部 1350、外籍勞動力諮詢中心 1577-0071。']),
+      case4w: L(['직원이라면: 그만두기 전에 퇴직일·미지급 급여·체류자격(비자) 변경 절차를 확인하세요.', 'If you are the employee: before you leave, check your last day, unpaid wages and any visa-status change procedure.', 'Nếu bạn là nhân viên: trước khi nghỉ, hãy kiểm tra ngày nghỉ cuối, lương chưa nhận và thủ tục thay đổi diện cư trú (visa).', '従業員の方は：辞める前に退職日・未払い賃金・在留資格（ビザ）の変更手続きを確認しましょう。', '如果你是員工：離職前先確認最後工作日、未領薪資與停留資格（簽證）變更程序。']),
+      caseAskBtn: L(['이 상황으로 바로 묻기', 'Ask about this situation', 'Hỏi ngay về tình huống này', 'この状況ですぐ聞く', '用這個情況立即提問']),
+      caseAskFilled: L(['아래 질문창에 상황을 채워 두었습니다 — AI에게 바로 물어보기를 눌러 주세요.', 'The question box below is filled — press “Ask the AI right away”.', 'Đã điền tình huống vào ô câu hỏi bên dưới — hãy nhấn “Hỏi AI ngay”.', '下の質問欄に状況を入れておきました —「AIにすぐ聞く」を押してください。', '已把情況填入下方問題框 — 請按「立即問 AI」。']),
+      askH: L(['💬 상황을 적어 바로 묻기', '💬 Describe your situation and ask right away', '💬 Ghi tình huống và hỏi ngay', '💬 状況を書いてすぐ聞く', '💬 寫下情況立即提問']),
+      askLead: L(['자주 겪는 상황을 누르거나 직접 적어 주세요. 누르면 화면에서 바로 현장 체크포인트와 공인 상담처·Pro 전문가 연결을 보여 드립니다.', 'Tap a common situation or type your own. Pressing it shows on-the-spot field checkpoints plus official advice lines and Pro expert links right on this screen.', 'Nhấn vào tình huống thường gặp hoặc tự viết. Khi nhấn, màn hình sẽ hiện ngay các điểm cần kiểm tra tại hiện trường, nơi tư vấn chính thức và liên kết chuyên gia Pro.', 'よくある状況を押すか、自分で書いてください。押すとこの画面に現場チェックポイント・公的相談窓口・Pro専門家の連携がすぐ表示されます。', '點選常見情況或自行填寫。按下後會在畫面上立即顯示現場檢查重點、官方諮詢窗口與 Pro 專家連結。']),
+      askChip1: L(['직원이 며칠째 연락이 안 돼요', 'My employee hasn’t been reachable for days', 'Nhân viên mấy ngày nay không liên lạc được', '従業員が何日も連絡が取れません', '員工好幾天都聯絡不上']),
+      askChip2: L(['기숙사비·식비 공제 다툼이 있어요', 'Dispute over dormitory and meal deductions', 'Đang tranh cãi về khấu trừ tiền ở · tiền ăn', '寮費・食事代の控除で揉めています', '對宿舍費、餐費扣款有爭執']),
+      askChip3: L(['말이 안 통해서 지시가 전달 안 돼요', 'Language gap — instructions aren’t getting through', 'Không hiểu nhau nên chỉ dẫn không truyền đạt được', '言葉が通じず指示が伝わりません', '語言不通，指示傳達不到']),
+      askChip4: L(['갑자기 그만두고 다른 데 가겠다고 해요', 'They suddenly say they will quit and go elsewhere', 'Họ đột nhiên nói sẽ nghỉ và đi làm chỗ khác', '急に辞めて他のところへ行くと言います', '突然說要離職去別的地方']),
+      askPh: L(['예) 직원이 며칠째 연락이 안 돼요. 고용변동신고는 언제까지 해야 하나요?', 'e.g. My employee has been unreachable for days. When must the employment-change report be filed?', 'Ví dụ: Nhân viên mấy ngày không liên lạc được. Phải khai báo thay đổi việc làm đến khi nào?', '例）従業員が何日も連絡が取れません。雇用変動の届出はいつまでですか？', '例：員工好幾天聯絡不上，僱用變動申報要到什麼時候？']),
+      askBtn: L(['AI에게 바로 물어보기', 'Ask the AI right away', 'Hỏi AI ngay', 'AIにすぐ聞く', '立即問 AI']),
+      askNeed: L(['상황을 먼저 적어 주세요.', 'Please describe your situation first.', 'Vui lòng ghi tình huống trước.', '先に状況を書いてください。', '請先寫下情況。']),
+      askGuideT: L(['현장 체크포인트', 'Field checkpoints', 'Điểm kiểm tra tại hiện trường', '現場チェックポイント', '現場檢查重點']),
+      askGeneralT: L(['일반 안내 — 아래 사례를 펼쳐 확인해 보세요', 'General guide — open the cases below', 'Hướng dẫn chung — hãy mở các ví dụ bên dưới', '一般案内 — 下の事例を開いて確認してください', '一般說明 — 請展開下方案例查看']),
+      askGeneralD: L(['질문에서 특정 상황을 바로 찾지 못했습니다. 아래 네 가지 사례를 펼쳐 확인하시거나, 캄프 AI 상담으로 이어서 물어보세요.', 'We could not pin down one specific situation from your question. Open the four cases below, or continue by asking the KAMF AI chat.', 'Không xác định được tình huống cụ thể từ câu hỏi. Hãy mở bốn ví dụ bên dưới hoặc hỏi tiếp qua tư vấn AI KAMF.', '質問から特定の状況をすぐに見分けられませんでした。下の4つの事例を開くか、KAMF AI 相談で続けて聞いてください。', '無法從提問中直接判斷特定情況。請展開下方四個案例，或透過 KAMF AI 諮詢繼續提問。']),
+      askOfficialT: L(['공식 상담 창구', 'Official advice lines', 'Nơi tư vấn chính thức', '公的相談窓口', '官方諮詢窗口']),
+      askOfficial1: L(['고용노동부 1350', 'Ministry of Employment and Labor 1350', 'Bộ Việc làm và Lao động 1350', '雇用労働部 1350', '雇傭勞動部 1350']),
+      askOfficial2: L(['외국인력상담센터 1577-0071 (다국어)', 'Foreign Worker Counseling Center 1577-0071 (multilingual)', 'Trung tâm Tư vấn Lao động nước ngoài 1577-0071 (đa ngôn ngữ)', '外国人労働者相談センター 1577-0071（多言語）', '外籍勞動力諮詢中心 1577-0071（多語）']),
+      askExpertsT: L(['상황에 맞는 전문가 연결', 'Connect the right expert for your situation', 'Kết nối chuyên gia phù hợp', '状況に合った専門家への連携', '連結適合你情況的專家']),
+      askExpertsLead: L(['상황에 따라 필요한 전문가를 골라 Pro에서 상담하세요. (pro.aidodo.kr)', 'Pick the expert you need for your situation and consult on Pro (pro.aidodo.kr).', 'Chọn chuyên gia phù hợp với tình huống và tư vấn trên Pro (pro.aidodo.kr).', '状況に応じて必要な専門家を選び、Pro で相談してください（pro.aidodo.kr）。', '依情況選擇需要的專家，在 Pro 上諮詢（pro.aidodo.kr）。']),
+      askProNote: L(['상황에 맞는 전문가 상담은 pro.aidodo.kr에서 열립니다. 공식 창구 — 고용노동부 1350 · 외국인력상담센터 1577-0071.', 'Expert consultations open on pro.aidodo.kr. Official lines — Ministry of Employment and Labor 1350 · Foreign Worker Counseling Center 1577-0071.', 'Tư vấn chuyên gia mở tại pro.aidodo.kr. Nơi chính thức — Bộ Việc làm và Lao động 1350 · Trung tâm Tư vấn 1577-0071.', '専門家相談は pro.aidodo.kr で開きます。公的窓口 — 雇用労働部 1350・外国人労働者相談センター 1577-0071。', '專家諮詢在 pro.aidodo.kr 開啟。官方窗口 — 雇傭勞動部 1350 · 外籍勞動力諮詢中心 1577-0071。']),
+      exp1n: L(['공인노무사', 'Certified labor consultant', 'Chuyên gia lao động được cấp phép', '公認労務士', '公認勞務士']),
+      exp1r: L(['임금·근로계약·퇴직금·산재', 'Wages · employment contracts · severance · industrial accidents', 'Tiền lương · hợp đồng lao động · trợ cấp thôi việc · tai nạn lao động', '賃金・労働契約・退職金・労災', '薪資 · 勞動契約 · 退職金 · 工傷']),
+      exp2n: L(['변호사', 'Lawyer', 'Luật sư', '弁護士', '律師']),
+      exp2r: L(['민·형사 분쟁·손해배상·합의서', 'Civil & criminal disputes · damages · settlement agreements', 'Tranh chấp dân sự · hình sự · bồi thường thiệt hại · thỏa thuận', '民事・刑事紛争・損害賠償・合意書', '民事、刑事爭議 · 損害賠償 · 和解書']),
+      exp3n: L(['행정사', 'Administrative agent', 'Chuyên viên hành chính', '行政書士', '行政士']),
+      exp3r: L(['비자·체류자격·출입국 신고', 'Visas · residence status · immigration reports', 'Visa · diện cư trú · khai báo xuất nhập cảnh', 'ビザ・在留資格・出入国届出', '簽證 · 停留資格 · 出入境申報']),
+      exp4n: L(['세무사', 'Certified tax accountant', 'Chuyên gia thuế được cấp phép', '税理士', '稅務師']),
+      exp4r: L(['외국인 급여 원천세·4대보험·연말정산', 'Foreign-worker payroll withholding tax · four insurances · year-end tax settlement', 'Thuế thu nhập từ lương người nước ngoài · 4 bảo hiểm · quyết toán thuế cuối năm', '外国人給与の源泉税・4大保険・年末調整', '外籍薪資源泉稅 · 四大保險 · 年終結算']),
+      expCta: L(['상담 연결 ↗', 'Consult ↗', 'Tư vấn ↗', '相談 ↗', '諮詢 ↗']),
+      askCsBtn: L(['캄프 AI 상담으로 이어서 묻기 ↗', 'Continue in the KAMF AI chat ↗', 'Hỏi tiếp tại tư vấn AI KAMF ↗', 'KAMF AI 相談で続けて聞く ↗', '到 KAMF AI 諮詢繼續提問 ↗']),
+      askProBtn: L(['Pro 전문가 상담 ↗', 'Pro expert consultation ↗', 'Tư vấn chuyên gia Pro ↗', 'Pro 専門家相談 ↗', 'Pro 專家諮詢 ↗']),
+      askCopyBtn: L(['질문 복사', 'Copy question', 'Sao chép câu hỏi', '質問をコピー', '複製問題']),
+      askCopiedBtn: L(['복사됨 ✓', 'Copied ✓', 'Đã sao chép ✓', 'コピー済み ✓', '已複製 ✓']),
+      askCsNote: L(['질문을 담아 캄프 AI 상담이 새 창에서 열립니다.', 'The KAMF AI chat opens in a new window with your question filled in.', 'Tư vấn AI KAMF mở trong cửa sổ mới với câu hỏi đã được điền sẵn.', '質問を入れた状態で KAMF AI 相談が新しい窓で開きます。', 'KAMF AI 諮詢會在新視窗開啟並帶入你的問題。']),
+
       applyH: L(['📝 외국인 근로자 복지 · 급여·본국 송금 안내 사전 신청', '📝 Foreign-worker welfare · payroll & home-country remittance pre-application', '📝 Phúc lợi lao động nước ngoài · đăng ký trước hướng dẫn lương & chuyển tiền về quê', '📝 外国人労働者の福利・給与・本国送金案内の事前申請', '📝 外籍勞工福利 · 薪資與本國匯款指引事前申請']),
       applyLead: L(['규모와 주요 국적을 남기면 담당자가 복지·송금 안내 가능 여부를 확인해 연락드립니다. 지금은 사전 접수만 하며 결제는 없습니다.', 'Leave your size and main nationalities — our staff will check availability and contact you. This is a pre-application only; no payment is taken.', 'Để lại quy mô và quốc tịch chính — nhân viên sẽ kiểm tra khả năng và liên hệ. Đây chỉ là đăng ký trước, không thanh toán.', '規模と主な国籍を記入すると、担当者が福利・送金案内の可否を確認して連絡します。今は事前受付のみで決済はありません。', '填寫規模與主要國籍後，承辦人會確認可提供性並與您聯絡。目前僅為事前登記，不會收費。']),
       fEntity: L(['구분', 'Type', 'Loại hình', '区分', '類型']),
@@ -313,6 +383,202 @@
       '</article>';
   }
 
+  /* 🤝 외국인 직원 현장 상황별 대응 참고 사례 · 바로 묻기 (2026-12-20)
+     · 공개된 행정 절차·신고 기한·현장 소통 방법만 참고 사례로 안내한다(법률·노무 자문이 아님).
+     · 상단·답변 출력 모두에 법적 경계 고지를 함께 표시한다.
+     · 질문 입력 → 화면 내 1차 현장 체크포인트 + 공식 창구 + Pro 전문가 4종(노무사·변호사·행정사·세무사) 연결 → cs.aidodo.kr AI 상담. */
+  var PW_PRO = 'https://pro.aidodo.kr/#market';
+  var PW_CS = 'https://cs.aidodo.kr/?site=kamf';
+
+  function pwCases(t) {
+    return [
+      { id: 1, title: t.case1t, sit: t.case1s, steps: [t.case1a, t.case1b, t.case1c], note: t.case1n, wnote: t.case1w, chip: t.askChip3 },
+      { id: 2, title: t.case2t, sit: t.case2s, steps: [t.case2a, t.case2b, t.case2c], note: t.case2n, wnote: t.case2w, chip: t.askChip1 },
+      { id: 3, title: t.case3t, sit: t.case3s, steps: [t.case3a, t.case3b, t.case3c], note: t.case3n, wnote: t.case3w, chip: t.askChip2 },
+      { id: 4, title: t.case4t, sit: t.case4s, steps: [t.case4a, t.case4b, t.case4c], note: t.case4n, wnote: t.case4w, chip: t.askChip4 }
+    ];
+  }
+
+  function pwExpertList(t) {
+    return [
+      [t.exp1n, t.exp1r, 'pro-nomusa'],
+      [t.exp2n, t.exp2r, 'pro-lawyer'],
+      [t.exp3n, t.exp3r, 'pro-haengjeongsa'],
+      [t.exp4n, t.exp4r, 'pro-tax']
+    ];
+  }
+
+  function pwExpertGridHTML(t) {
+    return '<div class="pw-expert-grid" data-pw-experts="4">' + pwExpertList(t).map(function (e) {
+      return '<a class="pw-expert" href="' + PW_PRO + '" target="_blank" rel="noopener" data-pw-link="' + e[2] + '">' +
+        '<b>' + esc(e[0]) + '</b>' +
+        '<span>' + esc(e[1]) + '</span>' +
+        '<em>' + esc(t.expCta) + '</em>' +
+      '</a>';
+    }).join('') + '</div>';
+  }
+
+  function pwOfficialHTML(t) {
+    return '<div class="pw-official" data-pw-official="1">' +
+      '<b>' + esc(t.askOfficialT) + '</b>' +
+      '<a href="tel:1350" data-pw-link="official-1350">☎ ' + esc(t.askOfficial1) + '</a>' +
+      '<a href="tel:15770071" data-pw-link="official-1577">☎ ' + esc(t.askOfficial2) + '</a>' +
+    '</div>';
+  }
+
+  function pwDetectTopic(text) {
+    var s = String(text || '').toLowerCase();
+    if (!s) return 0;
+    var kws = [
+      [1, ['통역', '번역', '말이 안', '의사소통', '지시', '이해', 'misunder', 'language', 'translat', 'interpret', 'communicat', 'tiếng', 'dịch', 'hiểu', 'ngôn ngữ', '通訳', '翻訳', '言葉', '伝わ', '指示', '语言', '沟通', '翻译', '語言', '溝通', '翻譯']],
+      [2, ['연락', '두절', '도망', '이탈', '결근', '무단', '안 돼요', '안돼', 'abscond', 'disappear', 'no contact', 'reach', 'runaway', 'absent', 'missing', 'liên lạc', 'trốn', 'bỏ đi', '連絡', '無断', '逃げ', '欠勤', '联系', '聯繫', '聯絡', '联系', '失聯', '失联', '逃跑', '缺勤', '不上']],
+      [3, ['급여', '월급', '임금', '공제', '기숙사', '숙소', '식비', '휴일', '휴가', '수당', 'wage', 'salary', 'deduct', 'dorm', 'housing', 'meal', 'holiday', 'allowance', 'lương', 'khấu trừ', 'ký túc', 'tiền ở', 'tiền ăn', 'ngày nghỉ', '給料', '賃金', '控除', '寮', '食事', '休日', '手当', '工资', '工資', '薪资', '薪資', '扣款', '宿舍', '餐费', '餐費', '休假', '津贴', '津貼']],
+      [4, ['그만두', '퇴사', '사업장 변경', '다른 데', '옮기', '퇴직', 'resign', 'quit', 'leave job', 'workplace change', 'change workplace', 'severance', 'nghỉ', 'đổi nơi', 'thôi việc', 'chỗ khác', '辞め', '退職', '事業場変更', '转职', '转岗', '辭職', '辞职', '离职', '離職', '换工作', '換工作']]
+    ];
+    var best = 0, bestScore = 0;
+    for (var i = 0; i < kws.length; i++) {
+      var score = 0;
+      for (var j = 0; j < kws[i][1].length; j++) {
+        if (s.indexOf(kws[i][1][j]) >= 0) score++;
+      }
+      if (score > bestScore) { bestScore = score; best = kws[i][0]; }
+    }
+    return best;
+  }
+
+  function pwGuideHTML(topic, q, t) {
+    var body = '';
+    var title = t.askGeneralT;
+    if (topic) {
+      var c = pwCases(t)[topic - 1];
+      title = c.title;
+      body += '<p class="pw-guide-s"><b>' + esc(t.caseSitL) + '</b> · ' + esc(c.sit) + '</p>' +
+        '<ol class="pw-guide-list">' + c.steps.map(function (s) { return '<li>' + rich(s) + '</li>'; }).join('') + '</ol>' +
+        '<p class="pw-guide-n">' + esc(c.note) + '</p>';
+    } else {
+      body += '<p class="pw-guide-s">' + esc(t.askGeneralD) + '</p>';
+    }
+    var cs = PW_CS + '&lang=' + encodeURIComponent(curLang()) + '&q=' + encodeURIComponent(q || '');
+    return '<div class="pw-guide" data-pw-guide="1" data-pw-guide-topic="' + (topic || 'general') + '">' +
+      '<p class="pw-guide-h">🧭 ' + esc(t.askGuideT) + ' — ' + esc(title) + '</p>' +
+      body +
+      pwOfficialHTML(t) +
+      '<p class="pw-small pw-guide-et">' + esc(t.askExpertsT) + ' — ' + esc(t.askExpertsLead) + '</p>' +
+      pwExpertGridHTML(t) +
+      '<p class="pw-disc" role="note" data-pw-disc="answer">' + esc(t.casesDisc) + '</p>' +
+      '<div class="pw-acts">' +
+        '<a class="pw-btn pw-btn-primary" href="' + esc(cs) + '" target="_blank" rel="noopener" data-pw-link="ask-cs">' + esc(t.askCsBtn) + '</a>' +
+        '<a class="pw-btn" href="' + PW_PRO + '" target="_blank" rel="noopener" data-pw-link="ask-pro">' + esc(t.askProBtn) + '</a>' +
+        '<button type="button" class="pw-btn" id="pwAskCopy" data-pw-copy="1">' + esc(t.askCopyBtn) + '</button>' +
+      '</div>' +
+      '<p class="pw-small">' + esc(t.askCsNote) + '</p>' +
+    '</div>';
+  }
+
+  function casesCard(view) {
+    var t = T();
+    var worker = view === 'worker';
+    var list = pwCases(t);
+    var chips = [t.askChip1, t.askChip2, t.askChip3, t.askChip4];
+    return '' +
+      '<article class="pw-card pw-cases" id="pwCases">' +
+        '<header class="pw-head">' +
+          '<span class="pw-kicker">' + esc(t.casesKicker) + '</span>' +
+          '<h2>' + esc(worker ? t.casesHWorker : t.casesHOwner) + '</h2>' +
+          '<p class="pw-lead">' + esc(t.casesLead) + '</p>' +
+        '</header>' +
+        '<p class="pw-disc pw-disc-top" role="note" data-pw-disc="top">' + esc(t.casesDisc) + '</p>' +
+        '<div class="pw-case-list">' + list.map(function (c) {
+          return '<details class="pw-case" data-pw-case="' + c.id + '">' +
+            '<summary><span class="pw-case-tag">CASE ' + c.id + '</span><span class="pw-case-title">' + esc(c.title) + '</span></summary>' +
+            '<div class="pw-case-body">' +
+              '<p class="pw-case-s"><b>' + esc(t.caseSitL) + '</b> · ' + esc(c.sit) + '</p>' +
+              '<ol class="pw-case-steps">' + c.steps.map(function (s) { return '<li>' + rich(s) + '</li>'; }).join('') + '</ol>' +
+              '<p class="pw-guide-n">' + esc(c.note) + '</p>' +
+              (worker ? '<p class="pw-case-w">' + esc(c.wnote) + '</p>' : '') +
+              '<div class="pw-acts"><button type="button" class="pw-btn pw-btn-sm" data-pw-case-ask="' + c.id + '">' + esc(t.caseAskBtn) + '</button></div>' +
+            '</div>' +
+          '</details>';
+        }).join('') + '</div>' +
+        '<div class="pw-ask" id="pwAsk">' +
+          '<h3>' + esc(t.askH) + '</h3>' +
+          '<p class="pw-lead">' + esc(t.askLead) + '</p>' +
+          '<div class="pw-chips">' + chips.map(function (c, i) {
+            return '<button type="button" class="pw-chip" data-pw-chip="' + (i + 1) + '">' + esc(c) + '</button>';
+          }).join('') + '</div>' +
+          '<form class="pw-askform" id="pwAskForm" novalidate>' +
+            '<label class="pw-field"><span class="pw-sr">' + esc(t.askH) + '</span>' +
+              '<textarea id="pwAskInput" rows="2" maxlength="800" placeholder="' + esc(t.askPh) + '"></textarea>' +
+            '</label>' +
+            '<button type="submit" class="pw-btn pw-btn-primary" id="pwAskBtn">' + esc(t.askBtn) + '</button>' +
+          '</form>' +
+          '<p class="pw-msg" id="pwAskMsg" role="status" aria-live="polite"></p>' +
+          '<div class="pw-ask-out" id="pwAskOut" hidden></div>' +
+        '</div>' +
+        '<div class="pw-experts" id="pwExperts">' +
+          '<h3>' + esc(t.askExpertsT) + '</h3>' +
+          '<p class="pw-lead">' + esc(t.askExpertsLead) + '</p>' +
+          pwExpertGridHTML(t) +
+          pwOfficialHTML(t) +
+          '<p class="pw-small">' + esc(t.askProNote) + '</p>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function wireCases(host) {
+    var ask = host.querySelector('#pwAsk');
+    if (!ask) return;
+    var t = T();
+    var input = host.querySelector('#pwAskInput');
+    var form = host.querySelector('#pwAskForm');
+    var msg = host.querySelector('#pwAskMsg');
+    var out = host.querySelector('#pwAskOut');
+    var chips = host.querySelectorAll('[data-pw-chip]');
+    var caseBtns = host.querySelectorAll('[data-pw-case-ask]');
+    function say(text, cls) { if (msg) { msg.textContent = text || ''; msg.className = 'pw-msg' + (cls ? ' ' + cls : ''); } }
+    function run(text) {
+      var q = String(text == null ? (input ? input.value : '') : text).trim();
+      if (!q) { say(t.askNeed, 'err'); if (input) input.focus(); return false; }
+      if (input) input.value = q;
+      say('', '');
+      var topic = pwDetectTopic(q);
+      if (out) { out.innerHTML = pwGuideHTML(topic, q, t); out.hidden = false; }
+      ask.setAttribute('data-pw-guide-topic', String(topic || 'general'));
+      var copy = host.querySelector('#pwAskCopy');
+      if (copy) {
+        copy.addEventListener('click', function () {
+          copyText(q).then(function () {
+            copy.textContent = t.askCopiedBtn;
+            ask.setAttribute('data-pw-copied', '1');
+            setTimeout(function () { copy.textContent = t.askCopyBtn; }, 2200);
+          }).catch(function () { say(t.errCopy, 'err'); });
+        });
+      }
+      try { if (out && out.scrollIntoView) out.scrollIntoView({ block: 'nearest' }); } catch (e) {}
+      return true;
+    }
+    Array.prototype.forEach.call(chips, function (chip) {
+      chip.addEventListener('click', function () {
+        if (!input) return;
+        input.value = String(chip.textContent || '').trim();
+        input.focus();
+        say('', '');
+        try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+        ask.setAttribute('data-pw-chip-filled', chip.getAttribute('data-pw-chip') || '1');
+      });
+    });
+    Array.prototype.forEach.call(caseBtns, function (b) {
+      b.addEventListener('click', function () {
+        var c = pwCases(t)[Number(b.getAttribute('data-pw-case-ask')) - 1];
+        if (!c) return;
+        if (input) input.value = c.chip;
+        run(c.chip);
+        try { ask.scrollIntoView({ block: 'start' }); } catch (e) {}
+      });
+    });
+    if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); run(); });
+  }
+
   function ownerFormCard() {
     var t = T();
     var scaleOpts = '<option value="">' + esc(t.fScalePh) + '</option>' + SCALES.map(function (s) {
@@ -448,7 +714,7 @@
     var view = opts.view === 'owner' || opts.view === 'worker' ? opts.view : 'guest';
     var t = T();
     var html = '<section class="pw-wrap" data-pw-view="' + view + '" aria-label="AIDODO Pay · 외국인 근로자 복지">' +
-      payCard(view) + remitCard(view) + legalCard(view);
+      payCard(view) + remitCard(view) + legalCard(view) + casesCard(view);
     if (view === 'owner') html += ownerFormCard();
     else if (view === 'worker') html += workerCard();
     else html += guestCard(opts);
@@ -553,14 +819,18 @@
         });
       });
     }
+
+    /* 현장 상황별 참고 사례 · 바로 묻기 */
+    wireCases(host);
   }
 
   window.KAMF_PAY_WELFARE = {
-    version: '1.1.0',
+    version: '1.2.0',
     render: render,
     setLang: setLang,
     getLang: curLang,
     familyInviteText: familyInviteText,
-    _T: T
+    _T: T,
+    _detectTopic: pwDetectTopic
   };
 })();

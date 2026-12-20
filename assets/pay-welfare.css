@@ -93,3 +93,66 @@
   .pw-btn{width:100%}
   .pw-acts .pw-btn{width:100%}
 }
+
+/* ── 외국인 직원 현장 상황별 대응 참고 사례 · 바로 묻기 (2026-12-20) ── */
+.pw-disc-top{margin:12px 0 0}
+.pw-case-list{margin:12px 0 0;display:grid;gap:8px}
+.pw-case{border:1px solid var(--line,#DDE6E2);border-radius:12px;background:#fff;min-width:0;overflow:hidden}
+.pw-case summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;gap:8px;padding:11px 12px;font-size:13.4px;font-weight:820;line-height:1.45;color:#123D36;word-break:keep-all;overflow-wrap:anywhere}
+.pw-case summary::-webkit-details-marker{display:none}
+.pw-case summary::after{content:"＋";flex:none;margin-left:auto;font-weight:900;color:#0E5B52;font-size:14px;line-height:1.35}
+.pw-case[open] summary::after{content:"－"}
+.pw-case[open] summary{border-bottom:1px solid var(--line-2,#EEF3F1);background:#F7FBF9}
+.pw-case-tag{flex:none;display:inline-block;font-size:10.5px;font-weight:850;letter-spacing:.04em;color:#fff;background:#0E5B52;border-radius:6px;padding:3px 6px;line-height:1.25;margin-top:1px}
+.pw-case-title{min-width:0}
+.pw-case-body{padding:11px 12px 12px;min-width:0}
+.pw-case-s{margin:0;font-size:12.6px;line-height:1.62;color:#33443F;word-break:keep-all;overflow-wrap:anywhere}
+.pw-case-s b{font-weight:850;color:#0E5B52}
+.pw-case-steps{list-style:none;margin:9px 0 0;padding:0;display:grid;gap:6px;counter-reset:pwc}
+.pw-case-steps li{position:relative;padding:8px 10px 8px 32px;border:1px solid var(--line,#DDE6E2);border-radius:10px;background:#FBFDFC;font-size:12.5px;line-height:1.6;color:#2A3F39;word-break:keep-all;overflow-wrap:anywhere;min-width:0;counter-increment:pwc}
+.pw-case-steps li::before{content:counter(pwc);position:absolute;left:9px;top:9px;width:17px;height:17px;border-radius:50%;background:#0E5B52;color:#fff;font-size:10.5px;font-weight:900;display:grid;place-items:center;line-height:1}
+.pw-case-steps li strong{font-weight:850;color:#0A473F}
+.pw-guide-n{margin:9px 0 0;padding:8px 10px;border-left:3px solid #8FC9B4;border-radius:0 9px 9px 0;background:#F4FAF7;font-size:11.9px;line-height:1.6;color:#2E4A43;word-break:keep-all;overflow-wrap:anywhere}
+.pw-case-w{margin:8px 0 0;padding:8px 10px;border-radius:9px;background:#FFF8E8;border:1px solid #F0DCA8;font-size:12px;line-height:1.58;color:#5C4A16;font-weight:650;word-break:keep-all;overflow-wrap:anywhere}
+.pw-btn-sm{min-height:36px;padding:0 12px;font-size:12.3px}
+.pw-ask{margin:16px 0 0;padding-top:14px;border-top:1px dashed #BFE0D2;min-width:0}
+.pw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pw-chip{display:inline-flex;align-items:center;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid #BFE0D2;background:#F4FAF7;color:#123D36;font-family:inherit;font-size:12.1px;font-weight:750;line-height:1.35;cursor:pointer;text-align:left;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.pw-chip:hover{border-color:#8FC9B4;background:#E8F4EE}
+.pw-askform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end;margin-top:10px}
+.pw-askform textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 11px;border:1px solid var(--line,#DDE6E2);border-radius:10px;background:#fff;color:#16241F;font-family:inherit;font-size:13.2px;line-height:1.45;resize:vertical;min-height:64px}
+.pw-askform textarea:focus{outline:2px solid #8FC9B4;outline-offset:1px;border-color:#0E5B52}
+.pw-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pw-ask-out{margin-top:10px;min-width:0}
+.pw-guide{border:1px solid #BFE0D2;border-radius:12px;padding:12px 12px;background:#F7FBF9;min-width:0}
+.pw-guide-h{margin:0;font-size:13.4px;font-weight:880;line-height:1.4;color:#0A473F;word-break:keep-all;overflow-wrap:anywhere}
+.pw-guide-s{margin:8px 0 0;font-size:12.5px;line-height:1.6;color:#2A3F39;word-break:keep-all;overflow-wrap:anywhere}
+.pw-guide-s b{font-weight:850;color:#0E5B52}
+.pw-guide-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;counter-reset:pwg}
+.pw-guide-list li{position:relative;padding:8px 10px 8px 30px;border:1px solid var(--line,#DDE6E2);border-radius:9px;background:#fff;font-size:12.4px;line-height:1.58;color:#2A3F39;word-break:keep-all;overflow-wrap:anywhere;min-width:0;counter-increment:pwg}
+.pw-guide-list li::before{content:counter(pwg);position:absolute;left:9px;top:9px;width:16px;height:16px;border-radius:50%;background:#0E5B52;color:#fff;font-size:10px;font-weight:900;display:grid;place-items:center;line-height:1}
+.pw-guide-list li strong{font-weight:850;color:#0A473F}
+.pw-official{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;min-width:0}
+.pw-official b{font-size:12px;font-weight:850;color:#123D36;margin-right:2px}
+.pw-official a{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid #BFE0D2;background:#fff;color:#0E5B52;font-size:11.9px;font-weight:780;text-decoration:none;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+.pw-official a:hover{background:#EFF7F3}
+.pw-experts{margin:16px 0 0;padding-top:14px;border-top:1px dashed #BFE0D2;min-width:0}
+.pw-guide-et{margin:10px 0 0}
+.pw-expert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.pw-expert{display:grid;gap:3px;align-content:start;border:1px solid var(--line,#DDE6E2);border-radius:11px;padding:10px 10px;background:#fff;text-decoration:none;min-width:0;color:#2A3F39}
+.pw-expert:hover{border-color:#8FC9B4;background:#F4FAF7}
+.pw-expert b{font-size:12.8px;font-weight:850;color:#123D36;line-height:1.35;word-break:keep-all}
+.pw-expert span{font-size:11.4px;line-height:1.5;color:#4A5B55;word-break:keep-all;overflow-wrap:anywhere}
+.pw-expert em{margin-top:2px;font-style:normal;font-size:11.4px;font-weight:800;color:#0E5B52;line-height:1.3}
+@media (max-width:860px){
+  .pw-expert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .pw-askform{grid-template-columns:1fr}
+  .pw-askform .pw-btn{width:100%}
+  .pw-expert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pw-expert{padding:9px 9px}
+  .pw-case summary{padding:10px 10px}
+  .pw-case-body{padding:10px 10px 11px}
+  .pw-guide{padding:11px 10px}
+}
