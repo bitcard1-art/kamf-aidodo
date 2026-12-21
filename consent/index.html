@@ -154,7 +154,7 @@ footer a{color:inherit}
   <div class="wrap">
     <div class="selftest hide" id="selftestBar" role="status"></div>
     <noscript><div class="card"><h2>JavaScript가 필요합니다 · JavaScript required · Cần JavaScript · JavaScriptが必要です · 需要 JavaScript</h2>
-      <p class="tiny" style="font-size:13.5px">동의 링크를 열려면 브라우저에서 JavaScript를 켜 주세요. 켤 수 없으시면 godori@aidodo.kr 으로 매장명과 함께 회신해 주세요.<br>Please enable JavaScript, or reply to godori@aidodo.kr with your store name.<br>Vui lòng bật JavaScript, hoặc trả lời godori@aidodo.kr kèm tên quán.<br>JavaScriptを有効にするか、店名を添えて godori@aidodo.kr までご連絡ください。<br>請開啟 JavaScript，或來信 godori@aidodo.kr 並附上店名。</p>
+      <p class="tiny" style="font-size:13.5px">무료 시작 링크를 열려면 브라우저에서 JavaScript를 켜 주세요. 켤 수 없으시면 godori@aidodo.kr 으로 매장명과 함께 회신해 주세요.<br>Please enable JavaScript, or reply to godori@aidodo.kr with your store name.<br>Vui lòng bật JavaScript, hoặc trả lời godori@aidodo.kr kèm tên quán.<br>JavaScriptを有効にするか、店名を添えて godori@aidodo.kr までご連絡ください。<br>請開啟 JavaScript，或來信 godori@aidodo.kr 並附上店名。</p>
     </div></noscript>
 
     <!-- 상태: 로그인 = 무료 이용 동의 (체크박스 없음 · 결제 시에만 동의) -->
@@ -207,9 +207,9 @@ footer a{color:inherit}
           <input type="text" id="contact" autocomplete="email" inputmode="email" placeholder="이메일 또는 전화번호" data-i-ph="contactP" aria-describedby="contactReq">
         </label>
         <p class="tiny req hide" id="contactReq" role="alert"></p>
-        <p class="tiny" data-i="contactNote">동의 확인과 AI 연결 안내에만 쓰고, 다른 곳에는 쓰지 않습니다.</p>
+        <p class="tiny" data-i="contactNote">본인 확인과 AI 연결 안내에만 쓰고, 다른 곳에는 쓰지 않습니다.</p>
         <p class="tiny"><span data-i="agreeLead">계속을 누르면 매장 정보 등록 · AI 응대 연결 · 공개 디렉토리 노출에 동의하는 것으로 봅니다.</span> <a href="https://kamf.aidodo.kr/terms.html" target="_blank" rel="noopener" data-i="termsL1">이용약관</a> · <a href="https://kamf.aidodo.kr/privacy.html" target="_blank" rel="noopener" data-i="termsL2">개인정보처리방침</a></p>
-        <button type="button" class="primary" id="btn" disabled data-i="btn">동의하고 무료로 시작하기</button>
+        <button type="button" class="primary" id="btn" disabled data-i="btn">무료로 시작하기</button>
         <p class="tiny" data-i="tiny">지금은 무료로 시작하며 결제나 카드 등록은 없습니다. 결제 동의는 무료 기간 후 실제 결제 때 한 번에 받습니다.</p>
         <button type="button" class="linkbtn" id="later" data-i="later">지금은 하지 않겠습니다</button>
       </div>
@@ -243,7 +243,7 @@ footer a{color:inherit}
             <dt data-i="rItems">동의 항목</dt><dd id="rItems">—</dd>
           </dl>
         </div>
-        <p class="tiny hide" id="rDup" data-i="dupNote">이 매장은 24시간 안에 이미 접수된 동의가 있어 같은 접수번호를 보여 드립니다.</p>
+        <p class="tiny hide" id="rDup" data-i="dupNote">이 매장은 24시간 안에 이미 접수된 신청이 있어 같은 접수번호를 보여 드립니다.</p>
         <ol class="next">
           <li data-i="n1">매장 QR·자동 CRM에서 계산대 QR을 바로 보여 줄 수 있습니다.</li>
           <li data-i="n2">무료 기간은 기본 3개월 · 단골 QR 모집 시 최대 12개월입니다.</li>
@@ -262,11 +262,11 @@ footer a{color:inherit}
     <!-- 상태: 오류 -->
     <section id="viewErr" class="hide">
       <div class="card err">
-        <h2 data-i="errT">동의를 보내지 못했습니다</h2>
+        <h2 data-i="errT">접수하지 못했습니다</h2>
         <p class="tiny" style="font-size:13.5px" id="errMsg" data-i="errP">연결이 잠시 끊겼습니다. 다시 시도해 주세요.</p>
         <div class="acts">
           <button type="button" class="solid" id="retryBtn" data-i="retry">다시 시도</button>
-          <a id="mailFallback" href="#" data-i="mailBtn">메일로 동의 내용 보내기</a>
+          <a id="mailFallback" href="#" data-i="mailBtn">메일로 접수 내용 보내기</a>
         </div>
         <p class="tiny" data-i="errFoot">메일로 보내시면 담당자가 같은 내용으로 접수합니다.</p>
       </div>
@@ -354,26 +354,26 @@ footer a{color:inherit}
       honest:"노출 여부와 순위는 각 AI 서비스가 정합니다. KAMF는 노출을 보장하지 않습니다. 리뷰·평점은 조작하지 않고 확인된 값만 표시합니다.",
       guestH:"로그인 없이 계속하기",guestP:"로그인한 사장님은 별도 동의 없이 바로 시작됩니다. 로그인 없이 진행할 때만 연락처로 동의를 확인합니다.",
       contactL:"연락처 (이메일 또는 전화)",contactP:"이메일 또는 전화번호",
-      contactNote:"동의 확인과 AI 연결 안내에만 쓰고, 다른 곳에는 쓰지 않습니다.",
-      contactReq:"연락처를 적어 주세요. 동의 확인과 AI 연결 안내에 필요합니다.",contactBad:"이메일 주소나 전화번호 형식을 확인해 주세요.",
+      contactNote:"본인 확인과 AI 연결 안내에만 쓰고, 다른 곳에는 쓰지 않습니다.",
+      contactReq:"연락처를 적어 주세요. 본인 확인과 AI 연결 안내에 필요합니다.",contactBad:"이메일 주소나 전화번호 형식을 확인해 주세요.",
       agreeLead:"계속을 누르면 매장 정보 등록 · AI 응대 연결 · 공개 디렉토리 노출에 동의하는 것으로 봅니다.",termsL1:"이용약관",termsL2:"개인정보처리방침",
-      btn:"동의하고 무료로 시작하기",btnBusy:"보내는 중…",busyNote:"잠시만 기다려 주세요. 창을 닫지 마세요.",
+      btn:"무료로 시작하기",btnBusy:"보내는 중…",busyNote:"잠시만 기다려 주세요. 창을 닫지 마세요.",
       tiny:"지금은 무료로 시작하며 결제나 카드 등록은 없습니다. 결제 동의는 무료 기간 후 실제 결제 때 한 번에 받습니다.",
       later:"지금은 하지 않겠습니다",laterT:"지금은 하지 않겠습니다",
       laterP:"지금은 지도에 이름과 주소만 남고, AI는 확인되지 않은 정보를 안내하지 않습니다. 나중에 필요하실 때 이 링크로 다시 오시면 로그인만으로 바로 시작하실 수 있습니다.",
       doneT:"무료 시작이 열렸습니다",doneSub:"로그인이 곧 동의로 접수되었습니다. 별도 동의 체크 없이 바로 시작합니다. 매장 QR·AI 예약·문의 응대·자동 CRM·쿠폰이 열렸고, 무료 기간에는 결제·카드 등록이 없습니다. 무료 기간 종료 전에 별도로 안내해 드립니다.",
-      rStore:"매장",rCode:"접수번호",rAt:"접수 시각",rItems:"동의 항목",
-      dupNote:"이 매장은 24시간 안에 이미 접수된 동의가 있어 같은 접수번호를 보여 드립니다.",
+      rStore:"매장",rCode:"접수번호",rAt:"접수 시각",rItems:"접수 항목",
+      dupNote:"이 매장은 24시간 안에 이미 접수된 신청이 있어 같은 접수번호를 보여 드립니다.",
       n1:"매장 QR·자동 CRM에서 계산대 QR을 바로 보여 줄 수 있습니다.",n2:"무료 기간은 기본 3개월 · 단골 QR 모집 시 최대 12개월입니다.",
       n3:"유료 전환(월 29,000원) 때 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다.",
       mapBtn:"지도에서 매장 보기",printBtn:"이 화면 인쇄·저장",withdraw:"동의 철회",
       errT:"무료 시작을 보내지 못했습니다",errP:"연결이 잠시 끊겼습니다. 다시 시도해 주세요.",
       errReject:"접수하지 못했습니다. 연락처와 화면을 확인한 뒤 다시 시도해 주세요.",errRate:"짧은 시간에 여러 번 접수되었습니다. 잠시 뒤 다시 시도해 주세요.",
-      retry:"다시 시도",mailBtn:"메일로 동의 내용 보내기",errFoot:"메일로 보내시면 담당자가 같은 내용으로 접수합니다.",
+      retry:"다시 시도",mailBtn:"메일로 접수 내용 보내기",errFoot:"메일로 보내시면 담당자가 같은 내용으로 접수합니다.",
       selftestNote:"자체 점검 모드입니다. 이 화면에서 보내면 실제 동의 1건으로 원장에 기록되니, 시험 뒤에는 「동의 철회」로 알려 주세요.",
       itemsAll:"매장 정보 등록·AI 응대 연결 / 공개 디렉토리 노출",
       itemsAllLogin:"로그인 = 동의 · 매장 정보 등록·AI 응대 연결 / 공개 디렉토리 노출",
-      withdrawSubject:"KAMF 동의 철회 요청",mailSubject:"KAMF 동의 (메일 접수)",
+      withdrawSubject:"KAMF 동의 철회 요청",mailSubject:"KAMF 무료 시작 (메일 접수)",
       noCode:"접수번호 미발급"
     },
     en:{
@@ -394,26 +394,26 @@ footer a{color:inherit}
       honest:"Whether and how high a shop appears is decided by each AI service. KAMF does not guarantee placement. We never manipulate reviews or ratings — only confirmed values are shown.",
       guestH:"Continue without signing in",guestP:"A signed-in owner starts right away with no separate consent. Only when continuing without signing in do we confirm your consent by contact.",
       contactL:"Contact (email or phone)",contactP:"Email or phone",
-      contactNote:"Used only to confirm this consent and to reach you about the AI connection.",
-      contactReq:"Please add a contact — we need it to confirm the consent and to reach you about the AI connection.",contactBad:"Please check the email address or phone number format.",
+      contactNote:"Used only to confirm your request and to reach you about the AI connection.",
+      contactReq:"Please add a contact — we need it to confirm your request and to reach you about the AI connection.",contactBad:"Please check the email address or phone number format.",
       agreeLead:"By pressing continue you agree to store details registration, AI reception connection and public directory listing.",termsL1:"Terms of Service",termsL2:"Privacy Policy",
-      btn:"Agree and start free",btnBusy:"Sending…",busyNote:"Please wait a moment. Don't close this window.",
+      btn:"Start free",btnBusy:"Sending…",busyNote:"Please wait a moment. Don't close this window.",
       tiny:"You start free now — no payment or card. Payment consent is collected in one place only when you actually pay after the free period.",
       later:"Not now",laterT:"Not now",
       laterP:"For now the map keeps only the name and address, and AI will not answer with unconfirmed details. Come back to this link whenever you want — signing in starts it right away.",
       doneT:"Your free start is open",doneSub:"Your sign-in was recorded as consent. It started right away with no separate consent check: counter QR, AI replies for bookings and enquiries, automatic CRM and coupons are on, with no payment or card during the free period. We'll let you know before the free period ends.",
-      rStore:"Store",rCode:"Reference",rAt:"Received",rItems:"Consent",
-      dupNote:"This store already has a consent received in the last 24 hours, so the same reference is shown.",
+      rStore:"Store",rCode:"Reference",rAt:"Received",rItems:"Record",
+      dupNote:"This store already has a request received in the last 24 hours, so the same reference is shown.",
       n1:"You can show the counter QR right away in counter QR / automatic CRM.",n2:"The free period is 3 months base · up to 12 months with regulars QR.",
       n3:"Payment consent, Terms and Privacy Policy are collected together at the paid switch (KRW 29,000/month).",
       mapBtn:"See the store on the map",printBtn:"Print or save this page",withdraw:"Withdraw consent",
       errT:"We could not send your free start",errP:"The connection dropped. Please try again.",
       errReject:"It was not accepted. Please check the contact and the screen, then try again.",errRate:"Too many submissions in a short time. Please try again later.",
       retry:"Try again",mailBtn:"Send the same content by email",errFoot:"If you send it by email, our staff will register the same content.",
-      selftestNote:"Self-test mode. A submission here is recorded as one real consent in the ledger; after testing, tell us with “withdraw consent”.",
+      selftestNote:"Self-test mode. A submission here is recorded as one real entry in the ledger; after testing, tell us with “withdraw”.",
       itemsAll:"Store details and AI reception / public directory listing",
       itemsAllLogin:"Sign-in = consent · store details and AI reception / public directory listing",
-      withdrawSubject:"KAMF consent withdrawal",mailSubject:"KAMF consent (by email)",
+      withdrawSubject:"KAMF withdrawal request",mailSubject:"KAMF free start (by email)",
       noCode:"No reference issued"
     },
     vi:{
@@ -434,26 +434,26 @@ footer a{color:inherit}
       honest:"Việc hiển thị và thứ tự do từng dịch vụ AI quyết định. KAMF không bảo đảm thứ hạng. Chúng tôi không thao túng đánh giá — chỉ hiển thị giá trị đã xác nhận.",
       guestH:"Tiếp tục không đăng nhập",guestP:"Chủ quán đã đăng nhập bắt đầu ngay, không cần đồng ý riêng. Chỉ khi tiếp tục không đăng nhập chúng tôi mới xác nhận đồng ý qua liên hệ.",
       contactL:"Liên hệ (email hoặc điện thoại)",contactP:"Email hoặc số điện thoại",
-      contactNote:"Chỉ dùng để xác nhận đồng ý và liên hệ về việc kết nối AI.",
-      contactReq:"Vui lòng nhập liên hệ — cần để xác nhận đồng ý và liên hệ về kết nối AI.",contactBad:"Vui lòng kiểm tra định dạng email hoặc số điện thoại.",
+      contactNote:"Chỉ dùng để xác nhận yêu cầu và liên hệ về việc kết nối AI.",
+      contactReq:"Vui lòng nhập liên hệ — cần để xác nhận yêu cầu và liên hệ về kết nối AI.",contactBad:"Vui lòng kiểm tra định dạng email hoặc số điện thoại.",
       agreeLead:"Nhấn tiếp tục nghĩa là bạn đồng ý đăng ký thông tin quán · kết nối AI trả lời · hiển thị trên danh bạ công khai.",termsL1:"Điều khoản dịch vụ",termsL2:"Chính sách riêng tư",
-      btn:"Đồng ý và bắt đầu miễn phí",btnBusy:"Đang gửi…",busyNote:"Vui lòng chờ. Đừng đóng cửa sổ này.",
+      btn:"Bắt đầu miễn phí",btnBusy:"Đang gửi…",busyNote:"Vui lòng chờ. Đừng đóng cửa sổ này.",
       tiny:"Bạn bắt đầu miễn phí ngay — không cần thanh toán hay thẻ. Đồng ý thanh toán chỉ được thu một lần khi bạn thực sự thanh toán sau thời gian miễn phí.",
       later:"Để sau",laterT:"Để sau",
       laterP:"Hiện bản đồ chỉ giữ tên và địa chỉ, AI sẽ không trả lời bằng thông tin chưa xác nhận. Khi cần, bạn quay lại liên kết này — chỉ cần đăng nhập là bắt đầu ngay.",
       doneT:"Đã mở bắt đầu miễn phí",doneSub:"Đăng nhập của bạn đã được ghi nhận là đồng ý. Bắt đầu ngay, không cần tích thêm đồng ý: QR quầy, AI trả lời đặt chỗ · hỏi đáp, CRM tự động và mã giảm giá đã mở, không thanh toán hay cần thẻ trong thời gian miễn phí. Chúng tôi sẽ báo trước khi hết hạn miễn phí.",
       rStore:"Quán",rCode:"Mã tiếp nhận",rAt:"Thời điểm",rItems:"Nội dung",
-      dupNote:"Quán này đã có đồng ý được nhận trong 24 giờ qua nên hiển thị cùng mã tiếp nhận.",
+      dupNote:"Quán này đã có yêu cầu được nhận trong 24 giờ qua nên hiển thị cùng mã tiếp nhận.",
       n1:"Bạn có thể đưa QR tại quầy ngay trong QR quầy / CRM tự động.",n2:"Thời gian miễn phí cơ bản 3 tháng · tối đa 12 tháng khi mời khách quen bằng QR.",
       n3:"Đồng ý thanh toán, Điều khoản và Chính sách riêng tư được thu cùng lúc khi chuyển sang trả phí (29.000 KRW/tháng).",
       mapBtn:"Xem quán trên bản đồ",printBtn:"In hoặc lưu trang này",withdraw:"Rút lại đồng ý",
       errT:"Chưa gửi được bắt đầu miễn phí",errP:"Kết nối bị ngắt. Vui lòng thử lại.",
       errReject:"Chưa được tiếp nhận. Vui lòng kiểm tra liên hệ và màn hình rồi thử lại.",errRate:"Gửi quá nhiều lần trong thời gian ngắn. Vui lòng thử lại sau.",
       retry:"Thử lại",mailBtn:"Gửi nội dung qua email",errFoot:"Nếu gửi qua email, nhân viên sẽ ghi nhận cùng nội dung.",
-      selftestNote:"Chế độ tự kiểm tra. Gửi ở đây sẽ được ghi nhận là một đồng ý thật trong sổ; sau khi thử, hãy báo “rút đồng ý”.",
+      selftestNote:"Chế độ tự kiểm tra. Gửi ở đây sẽ được ghi nhận là một yêu cầu thật trong sổ; sau khi thử, hãy báo “rút lại”.",
       itemsAll:"Thông tin quán và kết nối AI / hiển thị danh bạ công khai",
       itemsAllLogin:"Đăng nhập = đồng ý · thông tin quán và kết nối AI / hiển thị danh bạ công khai",
-      withdrawSubject:"Yêu cầu rút lại đồng ý KAMF",mailSubject:"KAMF consent (by email)",
+      withdrawSubject:"Yêu cầu rút lại đồng ý KAMF",mailSubject:"KAMF free start (by email)",
       noCode:"Không có mã tiếp nhận"
     },
     ja:{
@@ -474,26 +474,26 @@ footer a{color:inherit}
       honest:"表示されるかどうか、順位は各AIサービスが決めます。KAMFは表示を保証しません。口コミ・評価は操作せず、確認できた値のみ表示します。",
       guestH:"ログインせずに続ける",guestP:"ログイン済みのオーナーは別同意なしですぐ開始します。ログインせずに進む場合のみ、連絡先で同意を確認します。",
       contactL:"ご連絡先（メールまたは電話番号）",contactP:"メールまたは電話番号",
-      contactNote:"同意の確認とAI接続のご連絡にのみ使用し、他の用途には使いません。",
-      contactReq:"ご連絡先を入力してください。同意の確認とAI接続のご連絡に必要です。",contactBad:"メールアドレスまたは電話番号の形式をご確認ください。",
+      contactNote:"本人確認とAI接続のご連絡にのみ使用し、他の用途には使いません。",
+      contactReq:"ご連絡先を入力してください。本人確認とAI接続のご連絡に必要です。",contactBad:"メールアドレスまたは電話番号の形式をご確認ください。",
       agreeLead:"続けるを押すと、店舗情報の登録・AI応答の接続・公開ディレクトリへの表示に同意したものとみなします。",termsL1:"利用規約",termsL2:"プライバシーポリシー",
-      btn:"同意して無料で開始",btnBusy:"送信中…",busyNote:"そのままお待ちください。画面を閉じないでください。",
+      btn:"無料で開始",btnBusy:"送信中…",busyNote:"そのままお待ちください。画面を閉じないでください。",
       tiny:"今すぐ無料で始められ、決済・カード登録はありません。決済の同意は無料期間後に実際に支払うときだけまとめて伺います。",
       later:"今はしない",laterT:"今はしない",
       laterP:"今は地図に店名と住所のみが残り、AIは未確認の情報を案内しません。必要になったときにこのリンクへ戻れば、ログインだけですぐ開始できます。",
       doneT:"無料開始が開きました",doneSub:"ログインがそのまま同意として受け付けられました。追加の同意チェックなしですぐ開始します。レジQR・AI応答（予約・問い合わせ）・自動CRM・クーポンが開き、無料期間中は決済・カード登録はありません。無料期間の終了前に別途ご案内します。",
-      rStore:"店舗",rCode:"受付番号",rAt:"受付日時",rItems:"同意内容",
-      dupNote:"この店舗は24時間以内に同意を受け付けているため、同じ受付番号を表示しています。",
+      rStore:"店舗",rCode:"受付番号",rAt:"受付日時",rItems:"受付内容",
+      dupNote:"この店舗は24時間以内に申請を受け付けているため、同じ受付番号を表示しています。",
       n1:"レジQR・自動CRMから計算台QRをすぐ見せられます。",n2:"無料期間は基本3か月・常連QR募集で最大12か月です。",
       n3:"有料切替（月29,000ウォン）のとき、決済の同意・利用規約・プライバシーポリシーをまとめて伺います。",
       mapBtn:"地図で店舗を見る",printBtn:"この画面を印刷・保存",withdraw:"同意を取り消す",
       errT:"無料開始を送信できませんでした",errP:"通信が切れました。もう一度お試しください。",
       errReject:"受け付けできませんでした。ご連絡先と画面をご確認のうえ、もう一度お試しください。",errRate:"短時間に何度も送信されました。しばらくしてからお試しください。",
       retry:"もう一度試す",mailBtn:"同じ内容をメールで送る",errFoot:"メールでお送りいただければ、担当が同じ内容で受け付けます。",
-      selftestNote:"自己点検モードです。ここから送ると実際の同意1件として台帳に記録されるため、試験後は「同意を取り消す」でお知らせください。",
+      selftestNote:"自己点検モードです。ここから送ると実際の受付1件として台帳に記録されるため、試験後は「同意を取り消す」でお知らせください。",
       itemsAll:"店舗情報の登録・AI応答の接続 / 公開ディレクトリへの表示",
       itemsAllLogin:"ログイン＝同意 · 店舗情報の登録・AI応答の接続 / 公開ディレクトリへの表示",
-      withdrawSubject:"KAMF 同意の取り消し",mailSubject:"KAMF consent (by email)",
+      withdrawSubject:"KAMF 同意の取り消し",mailSubject:"KAMF free start (by email)",
       noCode:"受付番号なし"
     },
     zh:{
@@ -514,26 +514,26 @@ footer a{color:inherit}
       honest:"是否曝光、排序先後由各家 AI 服務決定，KAMF 不保證曝光。我們不操作評論與評分，只顯示確認過的數值。",
       guestH:"不登入繼續",guestP:"已登入的老闆不用另外同意就立即開始。只有不登入繼續時，才用聯絡方式確認同意。",
       contactL:"聯絡方式（電子郵件或電話）",contactP:"電子郵件或電話",
-      contactNote:"只用於確認同意與聯繫 AI 連結事宜，不作其他用途。",
-      contactReq:"請填寫聯絡方式，確認同意與聯繫 AI 連結時需要。",contactBad:"請確認電子郵件或電話號碼格式。",
+      contactNote:"只用於確認與聯繫 AI 連結事宜，不作其他用途。",
+      contactReq:"請填寫聯絡方式，確認與聯繫 AI 連結時需要。",contactBad:"請確認電子郵件或電話號碼格式。",
       agreeLead:"按下繼續，即表示同意店家資訊登記 · AI 應答連結 · 公開目錄顯示。",termsL1:"服務條款",termsL2:"隱私權政策",
-      btn:"同意並免費開始",btnBusy:"傳送中…",busyNote:"請稍候，不要關閉這個視窗。",
+      btn:"免費開始",btnBusy:"傳送中…",busyNote:"請稍候，不要關閉這個視窗。",
       tiny:"現在免費開始，不需付款或綁卡。付款同意只在免費期間後實際付款時一次收集。",
       later:"現在先不要",laterT:"現在先不要",
       laterP:"目前地圖只保留名稱與地址，AI 不會用未確認的資訊回答。之後需要時，回到這個連結——只要登入就能立即開始。",
       doneT:"已開啟免費開始",doneSub:"您的登入已作為同意受理。不用再勾同意就立即開始：櫃台 QR、AI 預約與詢問應對、自動 CRM 與優惠券已開啟，免費期間內不需付款或綁卡。免費期間結束前會另行通知。",
-      rStore:"店家",rCode:"受理編號",rAt:"受理時間",rItems:"同意內容",
-      dupNote:"這家店 24 小時內已有受理的同意，因此顯示相同的受理編號。",
+      rStore:"店家",rCode:"受理編號",rAt:"受理時間",rItems:"受理內容",
+      dupNote:"這家店 24 小時內已有受理的申請，因此顯示相同的受理編號。",
       n1:"可在櫃台 QR／自動 CRM 立即出示櫃台 QR。",n2:"免費期間基本 3 個月 · 常客 QR 招募最多 12 個月。",
       n3:"轉為付費（每月 29,000 韓元）時，一次收集付款同意、服務條款與隱私權政策。",
       mapBtn:"在地圖上看這家店",printBtn:"列印或儲存本頁",withdraw:"撤回同意",
       errT:"免費開始沒有送出去",errP:"連線中斷了，請再試一次。",
       errReject:"沒有受理成功。請確認聯絡方式與畫面後再試一次。",errRate:"短時間內送出多次，請稍後再試。",
       retry:"再試一次",mailBtn:"用電子郵件寄出同樣內容",errFoot:"用郵件寄來，同仁會以同樣內容受理。",
-      selftestNote:"自我檢查模式。在此送出會以真實的一筆同意記入名冊，測試後請用「撤回同意」告知我們。",
+      selftestNote:"自我檢查模式。在此送出會以真實的一筆紀錄記入名冊，測試後請用「撤回同意」告知我們。",
       itemsAll:"店家資訊登記與 AI 應答連結 / 公開目錄顯示",
       itemsAllLogin:"登入＝同意 · 店家資訊登記與 AI 應答連結 / 公開目錄顯示",
-      withdrawSubject:"KAMF 撤回同意",mailSubject:"KAMF consent (by email)",
+      withdrawSubject:"KAMF 撤回同意",mailSubject:"KAMF free start (by email)",
       noCode:"未取得受理編號"
     }
   };
@@ -665,14 +665,14 @@ footer a{color:inherit}
   }
   function consentBody(isWithdraw){
     var L=[];
-    L.push("[KAMF "+(isWithdraw?"동의 철회":"매장 무료 시작 동의")+"]");
+    L.push("[KAMF "+(isWithdraw?"동의 철회":"매장 무료 시작 신청")+"]");
     L.push("매장명: "+(storeNameRaw||"(미상)"));
     if(storeId) L.push("매장 ID: "+storeId);
     if(cityCode) L.push("도시: "+(CITIES[cityCode]?CITIES[cityCode][0]+" ("+cityCode+")":cityCode));
     if(catRaw) L.push("업종: "+catRaw);
     if(addrRaw) L.push("주소: "+addrRaw);
     L.push("화면 언어: "+lang);
-    L.push(isWithdraw?"철회 항목: 매장 정보 등록·AI 응대 연결":"동의 항목: "+itemsLine());
+    L.push(isWithdraw?"철회 항목: 매장 정보 등록·AI 응대 연결":"접수 항목: "+itemsLine());
     if(isLogged()){
       var su=(session&&session.user)||{};
       L.push("사장님 계정: "+(su.email||"")+(su.name?(" ("+su.name+")"):""));
@@ -684,7 +684,7 @@ footer a{color:inherit}
     }
     if(isWithdraw) L.push("접수 코드: "+((done&&done.code)||"-"));
     else L.push("접수 시각: "+isoLocal(new Date())+" / "+new Date().toISOString());
-    L.push("동의 화면: "+location.href);
+    L.push("시작 화면: "+location.href);
     L.push("※ 이 내용은 KAMF 무료 시작 페이지에서 "+(isLogged()?"로그인한 사장님 계정으로":isWithdraw?"사장님이 직접 누른 철회 요청":"사장님이 직접 누른 무료 시작")+" 접수한 것입니다.");
     return L.join("\n");
   }

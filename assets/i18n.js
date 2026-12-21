@@ -31,8 +31,8 @@
     ariaMenu: ['Site menu', 'Menu trang', 'サイトメニュー', '網站選單'],
     viewAi: ['Store AI', 'AI cửa hàng', '店舗AI', '店家 AI'],
     viewAiSub: ['Demo · AI manager', 'Trải nghiệm · AI quản lý', 'デモ · AIマネージャー', '體驗區 · AI 管理者'],
-    viewDir: ['Store directory (consent demo)', 'Danh bạ cửa hàng (thử đồng ý)', '店舗ディレクトリ（同意デモ）', '店家目錄（同意示範）'],
-    viewDirSub: ['15 samples · one tap', '15 mẫu · một cú nhấn', 'サンプル15店 · ワンタップ', '15 家範例 · 一鍵同意'],
+    viewDir: ['Store directory (free-start demo)', 'Danh bạ cửa hàng (thử bắt đầu miễn phí)', '店舗ディレクトリ（無料開始デモ）', '店家目錄（免費開始示範）'],
+    viewDirSub: ['15 samples · one tap', '15 mẫu · một cú nhấn', 'サンプル15店 · ワンタップ', '15 家範例 · 一鍵免費開始'],
     viewVer: ['Verified', 'Xác minh', '検証', '驗證'],
     viewVerSub: ['Real visits only', 'Chỉ lượt đến thật', '実来店のみ', '僅真實到店'],
     viewAbout: ['About & pilot', 'Giới thiệu & dùng thử', '紹介・導入', '介紹・導入'],
@@ -61,10 +61,10 @@ heroH1: [
       '店家基本資訊早已公開。<br><span class="hl">我們整理成 AI 容易找到的樣貌</span>，<br>功能由老闆開啟。'
     ],
 heroLead: [
-      'Public store basics — name, address, phone and hours — are things you can check on Naver Place or Google Maps too. KAMF organises them so outside AI can find them easily (marked <b>unregistered (owner-unconfirmed) info</b>). Once the owner signs in and registers and consents, AI answers up to the <b>menu, parking, bookings and enquiries</b>. The same AI works as your <b>in-house assistant</b> for promo material, tax and settlement work.',
-      'Thông tin cơ bản của quán — tên, địa chỉ, điện thoại, giờ mở cửa — ai cũng xem được trên Naver Place hay Google Maps. KAMF sắp xếp để AI bên ngoài dễ tìm (<b>thông tin chưa đăng ký (chủ quán chưa xác nhận)</b>). Khi chủ quán đăng nhập, đăng ký và đồng ý, AI sẽ trả lời đến <b>thực đơn, chỗ đỗ xe, đặt chỗ và tư vấn</b>. Cùng AI đó làm <b>trợ lý nội bộ</b> cho ấn phẩm quảng cáo, thuế và đối soát.',
-      '店名・住所・電話・営業時間のような店舗の基本情報は、NAVERプレイスやGoogleマップでも確認できる公開情報です。KAMFは外部AIが探しやすい形に整理します（<b>未登録（オーナー未確認）情報</b>）。オーナーがログインして登録・同意すると、<b>メニュー・駐車場・予約・問い合わせ</b>までAIが応対します。同じAIを<b>社内業務のアシスタント</b>として販促物・税金・精算の整理にも使えます。',
-      '店名、地址、電話、營業時間這類店家基本資訊，在 Naver Place 或 Google 地圖也查得到。KAMF 將它們整理成外部 AI 容易找到的樣貌（<b>未登錄（老闆未確認）資訊</b>）。老闆登入、登錄並同意後，<b>菜單、停車、預約與諮詢</b>都由 AI 應對。同一個 AI 也當<b>內部工作助理</b>，處理宣傳物、稅務與結算。'
+      'Public store basics — name, address, phone and hours — are things you can check on Naver Place or Google Maps too. KAMF organises them so outside AI can find them easily (marked <b>unregistered (owner-unconfirmed) info</b>). Once the owner signs in and starts free, AI answers up to the <b>menu, parking, bookings and enquiries</b>. The same AI works as your <b>in-house assistant</b> for promo material, tax and settlement work.',
+      'Thông tin cơ bản của quán — tên, địa chỉ, điện thoại, giờ mở cửa — ai cũng xem được trên Naver Place hay Google Maps. KAMF sắp xếp để AI bên ngoài dễ tìm (<b>thông tin chưa đăng ký (chủ quán chưa xác nhận)</b>). Khi chủ quán đăng nhập và bắt đầu miễn phí, AI sẽ trả lời đến <b>thực đơn, chỗ đỗ xe, đặt chỗ và tư vấn</b>. Cùng AI đó làm <b>trợ lý nội bộ</b> cho ấn phẩm quảng cáo, thuế và đối soát.',
+      '店名・住所・電話・営業時間のような店舗の基本情報は、NAVERプレイスやGoogleマップでも確認できる公開情報です。KAMFは外部AIが探しやすい形に整理します（<b>未登録（オーナー未確認）情報</b>）。オーナーがログインして無料開始すると、<b>メニュー・駐車場・予約・問い合わせ</b>までAIが応対します。同じAIを<b>社内業務のアシスタント</b>として販促物・税金・精算の整理にも使えます。',
+      '店名、地址、電話、營業時間這類店家基本資訊，在 Naver Place 或 Google 地圖也查得到。KAMF 將它們整理成外部 AI 容易找到的樣貌（<b>未登錄（老闆未確認）資訊</b>）。老闆登入並免費開始後，<b>菜單、停車、預約與諮詢</b>都由 AI 應對。同一個 AI 也當<b>內部工作助理</b>，處理宣傳物、稅務與結算。'
     ],
     drawerAiFirst: ['Stores AI finds first', 'Quán AI tìm thấy trước', 'AIが先に見つける店', 'AI 優先找到的店'],
     afEyebrow: ['The AI search era · read instead of advertised', 'Thời đại tìm kiếm bằng AI · được đọc thay vì chạy quảng cáo', 'AI検索の時代 · 広告より読まれる情報', 'AI 搜尋時代 · 被讀懂勝過買廣告'],
@@ -126,16 +126,16 @@ dtEyebrow: [
       'AIDODO 整合資料庫 · 公開基本資訊（未登錄）與老闆已確認店家'
     ],
 dtH2: [
-      'Public basics are organised for AI; menu, bookings and enquiries open only for stores the owner has registered and consented to.',
-      'Thông tin cơ bản công khai được sắp xếp để AI dễ tìm; thực đơn, đặt chỗ, tư vấn chỉ mở với quán chủ đã đăng ký và đồng ý.',
-      '公開基本情報はAIが探しやすい形に整理し、メニュー・予約・問い合わせはオーナーが登録・同意した店舗だけ開きます。',
-      '公開基本資訊整理成 AI 容易尋找的樣貌；菜單、預約與諮詢只對老闆登錄並同意的店家開放。'
+      'Public basics are organised for AI; menu, bookings and enquiries open only for stores whose owner has signed in and started free.',
+      'Thông tin cơ bản công khai được sắp xếp để AI dễ tìm; thực đơn, đặt chỗ, tư vấn chỉ mở với quán chủ đã đăng nhập và bắt đầu miễn phí.',
+      '公開基本情報はAIが探しやすい形に整理し、メニュー・予約・問い合わせはオーナーがログインして無料開始した店舗だけ開きます。',
+      '公開基本資訊整理成 AI 容易尋找的樣貌；菜單、預約與諮詢只對老闆登入並免費開始的店家開放。'
     ],
 dtLead: [
-      'KAMF’s map carries the small businesses loaded in the AIDODO integrated DB as public basic info: 7,922,548 stores, plus 5,275,245+ business leads, 3,822,435 Korean SMEs and 180 public institutions. Separately, the full Overture Maps 2026-12-16.0 global source — 99,022,406 places (~100 million) — is connected live from S3, so cities not loaded yet can still be found. These figures are not owner-confirmed counts: they are public basics organised so AI can find them (unregistered). Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”, and from the stores the owner registered and consented to, AI answers with the menu, hours, bookings and enquiries.',
-      'Bản đồ KAMF có các quán đã nạp trong CSDL tích hợp AIDODO dưới dạng thông tin cơ bản công khai: 7.225.500+ hộ kinh doanh, cùng 5.275.245+ doanh nghiệp tiềm năng, 3.822.435 SME Hàn Quốc và 180 cơ quan công. Riêng nguồn toàn cầu Overture Maps 2026-12-16.0 — 99.022.406 địa điểm (~100 triệu) — được nối trực tiếp từ S3, nên thành phố chưa nạp vẫn tìm được ngay. Đây không phải số chủ quán đã xác nhận mà là thông tin cơ bản công khai được sắp xếp để AI tìm (chưa đăng ký). Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, và từ những quán chủ đã đăng ký, đồng ý, AI mới trả lời thực đơn, giờ mở cửa, đặt chỗ, tư vấn.',
-      'KAMFの地図には、AIDODO統合DBに適載済みの小規模事業者が公開基本情報として載っています。7,922,548店に加え、企業リード5,275,245+件・韓国中小企業3,822,435社・公共機関180機関です。別枠で、Overture Maps 2026-12-16.0の世界原典99,022,406行（約1億件）がS3からリアルタイム直結され、未適載の都市もすぐ探せます。この数はオーナー確認済みの数ではなく、AIが探せるように整理した公開基本情報（未登録）です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、オーナーが登録・同意した店舗からメニュー・営業時間・予約・問い合わせをAIが応対します。',
-      'KAMF 地圖以公開基本資訊形式載入 AIDODO 整合資料庫的小微商家：7,922,548 家，另加企業名單 5,275,245+ 筆、韓國中小企業 3,822,435 家、公共機構 180 家。另行，Overture Maps 2026-12-16.0 全球原始資料 99,022,406 筆（約 1 億筆）由 S3 即時直連，未載入的城市也能馬上查。這不是老闆已確認的數量，而是為了讓 AI 容易尋找所整理的公開基本資訊（未登錄）。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，老闆登錄並同意的店家才由 AI 應對菜單、營業時間、預約與諮詢。'
+      'KAMF’s map carries the small businesses loaded in the AIDODO integrated DB as public basic info: 7,922,548 stores, plus 5,275,245+ business leads, 3,822,435 Korean SMEs and 180 public institutions. Separately, the full Overture Maps 2026-12-16.0 global source — 99,022,406 places (~100 million) — is connected live from S3, so cities not loaded yet can still be found. These figures are not owner-confirmed counts: they are public basics organised so AI can find them (unregistered). Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”, and from the stores whose owner has signed in and started free, AI answers with the menu, hours, bookings and enquiries.',
+      'Bản đồ KAMF có các quán đã nạp trong CSDL tích hợp AIDODO dưới dạng thông tin cơ bản công khai: 7.225.500+ hộ kinh doanh, cùng 5.275.245+ doanh nghiệp tiềm năng, 3.822.435 SME Hàn Quốc và 180 cơ quan công. Riêng nguồn toàn cầu Overture Maps 2026-12-16.0 — 99.022.406 địa điểm (~100 triệu) — được nối trực tiếp từ S3, nên thành phố chưa nạp vẫn tìm được ngay. Đây không phải số chủ quán đã xác nhận mà là thông tin cơ bản công khai được sắp xếp để AI tìm (chưa đăng ký). Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, và từ những quán chủ đã đăng nhập, bắt đầu miễn phí, AI mới trả lời thực đơn, giờ mở cửa, đặt chỗ, tư vấn.',
+      'KAMFの地図には、AIDODO統合DBに適載済みの小規模事業者が公開基本情報として載っています。7,922,548店に加え、企業リード5,275,245+件・韓国中小企業3,822,435社・公共機関180機関です。別枠で、Overture Maps 2026-12-16.0の世界原典99,022,406行（約1億件）がS3からリアルタイム直結され、未適載の都市もすぐ探せます。この数はオーナー確認済みの数ではなく、AIが探せるように整理した公開基本情報（未登録）です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、オーナーがログインして無料開始した店舗からメニュー・営業時間・予約・問い合わせをAIが応対します。',
+      'KAMF 地圖以公開基本資訊形式載入 AIDODO 整合資料庫的小微商家：7,922,548 家，另加企業名單 5,275,245+ 筆、韓國中小企業 3,822,435 家、公共機構 180 家。另行，Overture Maps 2026-12-16.0 全球原始資料 99,022,406 筆（約 1 億筆）由 S3 即時直連，未載入的城市也能馬上查。這不是老闆已確認的數量，而是為了讓 AI 容易尋找所整理的公開基本資訊（未登錄）。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，老闆登入並免費開始的店家才由 AI 應對菜單、營業時間、預約與諮詢。'
     ],
     dt1n: ['7,922,548 stores', '7.225.500+ quán', '小規模事業者7,922,548店', '小微商家 7,922,548 家'],
     dt1t: ['Small-business loaded DB — AIDODO integrated DB base pool', 'CSDL hộ kinh doanh đã nạp — nền CSDL tích hợp AIDODO', '小規模事業者DB適載済み — AIDODO統合DBの基礎プール', '小微商家已載入資料庫 — AIDODO 整合資料庫基礎池'],
@@ -186,10 +186,10 @@ dt1p: [
       '以國民年金、地方行政許可、Overture KR 等公開原始資料載入的韓國中小企業 3,822,435 家與公共機構 180 家。'
     ],
 dtNote: [
-      'Figures are measured loaded-DB counts and the Overture Maps 2026-12-16.0 source as of 2026-12-18. Separately from the loaded DB (7,922,548 small businesses, etc.), the 99,022,406-row Overture global source is queried live from S3. KAMF organises public basics so AI can find them, and only stores the owner has registered and consented to open features such as menu, bookings and enquiries. Items not consented are not answered by AI, and private personal data (such as personal contact numbers) is not published. Correction or deletion requests go to cs.aidodo.kr.',
-      'Số liệu là thực đo CSDL đã nạp và nguồn Overture Maps 2026-12-16.0 tính đến 2026-12-18. Riêng với CSDL đã nạp (7.225.500+ hộ kinh doanh...), nguồn toàn cầu Overture 99.022.406 dòng được truy vấn trực tiếp từ S3. KAMF sắp xếp thông tin cơ bản công khai để AI dễ tìm, và chỉ quán chủ đã đăng ký, đồng ý mới mở các tính năng như thực đơn, đặt chỗ, tư vấn. Mục chưa đồng ý thì AI không trả lời, thông tin cá nhân riêng tư (số liên hệ cá nhân...) không công bố. Yêu cầu chỉnh sửa hay xóa gửi về cs.aidodo.kr.',
-      '数値は2026-12-18時点の適載済みDB実測とOverture Maps 2026-12-16.0原典実測です。適載DB（小規模事業者7,922,548店など）とは別枠で、Overture世界原典99,022,406行はS3からリアルタイム照会します。KAMFは公開基本情報をAIが探しやすい形に整理し、オーナーが登録・同意した店舗だけがメニュー・予約・問い合わせなどの機能を開きます。同意していない項目はAIが答えず、非公開の個人情報（個人の連絡先など）は公開しません。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。',
-      '數值為 2026-12-18 基準的已載入資料庫實測與 Overture Maps 2026-12-16.0 原始資料實測。與已載入資料庫（小微商家 7,922,548 家等）分開，Overture 全球原始資料 99,022,406 筆由 S3 即時查詢。KAMF 把公開基本資訊整理成 AI 容易尋找的樣貌，只有老闆登錄並同意的店家才開放菜單、預約、諮詢等功能。未同意的項目 AI 不回答，不公開非公開的個人資料（個人聯絡方式等）。資訊更正、刪除的請求請洽 cs.aidodo.kr。'
+      'Figures are measured loaded-DB counts and the Overture Maps 2026-12-16.0 source as of 2026-12-18. Separately from the loaded DB (7,922,548 small businesses, etc.), the 99,022,406-row Overture global source is queried live from S3. KAMF organises public basics so AI can find them, and only stores whose owner has signed in and started free open features such as menu, bookings and enquiries. Items left off are not answered by AI, and private personal data (such as personal contact numbers) is not published. Correction or deletion requests go to cs.aidodo.kr.',
+      'Số liệu là thực đo CSDL đã nạp và nguồn Overture Maps 2026-12-16.0 tính đến 2026-12-18. Riêng với CSDL đã nạp (7.225.500+ hộ kinh doanh...), nguồn toàn cầu Overture 99.022.406 dòng được truy vấn trực tiếp từ S3. KAMF sắp xếp thông tin cơ bản công khai để AI dễ tìm, và chỉ quán chủ đã đăng nhập, bắt đầu miễn phí mới mở các tính năng như thực đơn, đặt chỗ, tư vấn. Mục chưa bật thì AI không trả lời, thông tin cá nhân riêng tư (số liên hệ cá nhân...) không công bố. Yêu cầu chỉnh sửa hay xóa gửi về cs.aidodo.kr.',
+      '数値は2026-12-18時点の適載済みDB実測とOverture Maps 2026-12-16.0原典実測です。適載DB（小規模事業者7,922,548店など）とは別枠で、Overture世界原典99,022,406行はS3からリアルタイム照会します。KAMFは公開基本情報をAIが探しやすい形に整理し、オーナーがログインして無料開始した店舗だけがメニュー・予約・問い合わせなどの機能を開きます。オフの項目はAIが答えず、非公開の個人情報（個人の連絡先など）は公開しません。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。',
+      '數值為 2026-12-18 基準的已載入資料庫實測與 Overture Maps 2026-12-16.0 原始資料實測。與已載入資料庫（小微商家 7,922,548 家等）分開，Overture 全球原始資料 99,022,406 筆由 S3 即時查詢。KAMF 把公開基本資訊整理成 AI 容易尋找的樣貌，只有老闆登入並免費開始的店家才開放菜單、預約、諮詢等功能。未開放的項目 AI 不回答，不公開非公開的個人資料（個人聯絡方式等）。資訊更正、刪除的請求請洽 cs.aidodo.kr。'
     ],
 
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],
@@ -224,16 +224,16 @@ aiFoot: [
     /* steps */
     stepsEyebrow: ['Concept · How it works', 'Khái niệm · Cách hoạt động', 'コンセプト · 仕組み', '概念 · 運作方式'],
 stepsH2: [
-      'Discovery runs on public info; features open through the owner’s registration and consent.',
-      'Khám phá dựa trên thông tin công khai; tính năng mở bằng đăng ký và đồng ý của chủ quán.',
-      '発見は公開情報で、機能はオーナーの登録・同意で開きます。',
-      '發現靠公開資訊，功能靠老闆登錄與同意開啟。'
+      'Discovery runs on public info; features open through the owner’s sign-in and free start.',
+      'Khám phá dựa trên thông tin công khai; tính năng mở bằng đăng nhập và bắt đầu miễn phí của chủ quán.',
+      '発見は公開情報で、機能はオーナーのログイン・無料開始で開きます。',
+      '發現靠公開資訊，功能靠老闆登入與免費開始開啟。'
     ],
 stepsLead: [
-      'Store basics are already public, and KAMF organises them so outside AI can find them easily. Confirming the menu and prices, and opening bookings and enquiries, requires the owner to sign in and register and consent. The same AI also works inside the store.',
-      'Thông tin cơ bản của quán đã công khai, và KAMF sắp xếp để AI bên ngoài dễ tìm. Việc xác nhận thực đơn, giá và mở đặt chỗ, tư vấn chỉ xảy ra khi chủ quán đăng nhập, đăng ký và đồng ý. Cùng AI đó làm việc cả trong quán.',
-      '店舗の基本情報はすでに公開されており、KAMFが外部AIに探しやすい形に整理します。メニュー・価格の確定や予約・問い合わせの開放は、オーナーがログインして登録・同意してはじめて開きます。同じAIは店舗内の業務にも使えます。',
-      '店家基本資訊早已公開，KAMF 整理成外部 AI 容易找到的樣貌。菜單、價格的確認與預約、諮詢的開放，必須由老闆登入、登錄並同意後才會開啟。同一個 AI 也在店內工作。'
+      'Store basics are already public, and KAMF organises them so outside AI can find them easily. Confirming the menu and prices, and opening bookings and enquiries, requires the owner to sign in and start free. The same AI also works inside the store.',
+      'Thông tin cơ bản của quán đã công khai, và KAMF sắp xếp để AI bên ngoài dễ tìm. Việc xác nhận thực đơn, giá và mở đặt chỗ, tư vấn chỉ xảy ra khi chủ quán đăng nhập và bắt đầu miễn phí. Cùng AI đó làm việc cả trong quán.',
+      '店舗の基本情報はすでに公開されており、KAMFが外部AIに探しやすい形に整理します。メニュー・価格の確定や予約・問い合わせの開放は、オーナーがログインして無料開始してはじめて開きます。同じAIは店舗内の業務にも使えます。',
+      '店家基本資訊早已公開，KAMF 整理成外部 AI 容易找到的樣貌。菜單、價格的確認與預約、諮詢的開放，必須由老闆登入並免費開始後才會開啟。同一個 AI 也在店內工作。'
     ],
     s1t: ['The store database already exists', 'Cơ sở dữ liệu cửa hàng đã có sẵn', '店舗DBはすでにあります', '店家資料庫早已存在'],
     s1p: [
@@ -243,10 +243,10 @@ stepsLead: [
       '地址、業別、營業時間早已整理在 AIDODO 整合資料庫與地圖中。再加上老闆確認過的菜單、停車與訂位規則，AI 就有足夠資訊可以回答。'
     ],
 s2t: [
-      'Features open after registration and consent',
-      'Tính năng mở sau khi đăng ký, đồng ý',
-      '登録・同意後に機能が開きます',
-      '登錄與同意後功能才開放'
+      'Features open right after sign-in and free start',
+      'Tính năng mở ngay sau khi đăng nhập, bắt đầu miễn phí',
+      'ログイン・無料開始後に機能が開きます',
+      '登入並免費開始後功能才開放'
     ],
 s2p: [
       'Outside AI reads and answers only the items the owner has switched on. Items left off are answered as “needs confirmation”, and each consent item can be switched off and withdrawn at any time.',
@@ -436,10 +436,10 @@ s2p: [
     /* directory */
     dirEyebrow: ['Store directory', 'Danh bạ cửa hàng', '店舗ディレクトリ', '店家目錄'],
 dirH2: [
-      'Public basics organised for AI; features open after the owner registers and consents',
-      'Thông tin cơ bản công khai được sắp xếp cho AI; tính năng mở sau khi chủ đăng ký, đồng ý',
-      '公開基本情報はAIが探しやすい形に、機能はオーナーの登録・同意後に',
-      '公開基本資訊整理給 AI，功能在老闆登錄與同意後開放'
+      'Public basics organised for AI; features open after the owner signs in and starts free',
+      'Thông tin cơ bản công khai được sắp xếp cho AI; tính năng mở ngay sau khi chủ đăng nhập, bắt đầu miễn phí',
+      '公開基本情報はAIが探しやすい形に、機能はオーナーのログイン・無料開始後に',
+      '公開基本資訊整理給 AI，功能在老闆登入與免費開始後開放'
     ],
 dirLead: [
       'Example store cards for Korea, Vietnam, Japan and Taiwan. Real stores are found on the map around your location. Search, then press <b>[Start my store free]</b> — a signed-in owner starts right away, no separate consent.',
@@ -584,14 +584,14 @@ dirLead: [
     st15f3: ['10:00–22:00', '10:00–22:00', '10–22時', '10–22 時'],
 
     stateOn: ['AI on', 'AI đang bật', 'AIオン', 'AI 已開啟'],
-    stateWait: ['Awaiting consent', 'Chờ đồng ý', '同意待ち', '等待同意'],
+    stateWait: ['Awaiting free start', 'Chờ bắt đầu miễn phí', '無料開始待ち', '等待免費開始'],
     consentBtn: ['Start my store free', 'Bắt đầu miễn phí cho quán tôi', '自店を無料で開始', '免費開始我的店家'],
     consentOn: ['AI manager is on', 'AI quản lý đang bật', 'AIマネージャー稼働中', 'AI 管理者已開啟'],
     dirNote: [
-      'The cards below are examples that show the consent screen; they are used only for the search and consent demo. Real store details appear only after the owner links the store, and the AI never invents a value that has not been confirmed.',
-      'Các thẻ bên dưới là ví dụ để xem màn hình đồng ý; chỉ dùng cho phần tìm kiếm và đồng ý mẫu. Thông tin quán thật chỉ hiện sau khi chủ quán liên kết, và AI không tạo ra giá trị chưa được xác nhận.',
-      '下のカードは同意画面を見せるための例で、検索・同意デモにだけ使います。実際の店舗情報はオーナーが連携した後にだけ表示し、確認できない値をAIが作ることはありません。',
-      '下方卡片是為了展示同意畫面的範例，只用於搜尋與同意示範。實際店家資訊要在老闆連動後才顯示，AI 不會編造未確認的值。'
+      'The cards below are examples that show the free-start screen; they are used only for the search and free-start demo. Real store details appear only after the owner links the store, and the AI never invents a value that has not been confirmed.',
+      'Các thẻ bên dưới là ví dụ để xem màn hình bắt đầu miễn phí; chỉ dùng cho phần tìm kiếm và bắt đầu miễn phí mẫu. Thông tin quán thật chỉ hiện sau khi chủ quán liên kết, và AI không tạo ra giá trị chưa được xác nhận.',
+      '下のカードは無料開始画面を見せるための例で、検索・無料開始デモにだけ使います。実際の店舗情報はオーナーが連携した後にだけ表示し、確認できない値をAIが作ることはありません。',
+      '下方卡片是為了展示免費開始畫面的範例，只用於搜尋與免費開始示範。實際店家資訊要在老闆連動後才顯示，AI 不會編造未確認的值。'
     ],
 
     /* apply */
@@ -669,10 +669,10 @@ dirLead: [
     roleEyebrow: ['Roles · KAMF · AI search optimisation · AI assistant card', 'Vai trò · KAMF · tối ưu tìm kiếm AI · danh thiếp trợ lý AI', '役割 · KAMF・AI検索最適化・AI秘書名刺', '角色分工 · KAMF · AI 搜尋最佳化 · AI 助理名片'],
     roleKamfWho: ['Guest ↔ store', 'Khách ↔ quán', 'お客様 ↔ 店舗', '客人 ↔ 店家'],
 roleKamfDesc: [
-      'Public basics organised for AI, owner registration and consent, and <b>AI customer response</b> — menu, bookings and courses, <b>Verified by KAMF</b> proof of visit, and the owner’s in-house AI assistant',
-      'Sắp xếp thông tin cơ bản công khai cho AI, đăng ký·đồng ý của chủ quán và <b>AI trả lời khách</b> — thực đơn, đặt chỗ, gói dịch vụ, xác minh lượt đến <b>Verified by KAMF</b> và trợ lý AI nội bộ',
-      '公開基本情報のAI向け整理とオーナーの登録・同意、<b>AI顧客対応</b> — メニュー・予約・コース案内、<b>Verified by KAMF</b> の実来店検証、社内AI秘書',
-      '把公開基本資訊整理給 AI，老闆登錄與同意，以及 <b>AI 顧客應對</b> — 菜單、預約、課程說明，<b>Verified by KAMF</b> 到店驗證，與內部 AI 助理'
+      'Public basics organised for AI, owner sign-in and free start, and <b>AI customer response</b> — menu, bookings and courses, <b>Verified by KAMF</b> proof of visit, and the owner’s in-house AI assistant',
+      'Sắp xếp thông tin cơ bản công khai cho AI, đăng nhập·bắt đầu miễn phí của chủ quán và <b>AI trả lời khách</b> — thực đơn, đặt chỗ, gói dịch vụ, xác minh lượt đến <b>Verified by KAMF</b> và trợ lý AI nội bộ',
+      '公開基本情報のAI向け整理とオーナーのログイン・無料開始、<b>AI顧客対応</b> — メニュー・予約・コース案内、<b>Verified by KAMF</b> の実来店検証、社内AI秘書',
+      '把公開基本資訊整理給 AI，老闆登入與免費開始，以及 <b>AI 顧客應對</b> — 菜單、預約、課程說明，<b>Verified by KAMF</b> 到店驗證，與內部 AI 助理'
     ],
     roleGeoWho: ['Store ↔ AI search', 'Quán ↔ tìm kiếm AI', '店舗 ↔ AI検索', '店家 ↔ AI 搜尋'],
     roleGeoDesc: ['Technical measurement and improvement of how AI search reads the store — llms.txt, JSON-LD and citation checks (geo.aidodo.kr)', 'Đo và cải thiện kỹ thuật cách AI đọc quán — llms.txt, JSON-LD và kiểm tra trích dẫn (geo.aidodo.kr)', 'AI検索が店舗をどう読むかの<b>技術的な測定・改善</b> — llms.txt・JSON-LD・引用点検（geo.aidodo.kr）', 'AI 搜尋如何讀取店家的<b>技術測量與改善</b> — llms.txt、JSON-LD、引用檢查（geo.aidodo.kr）'],
@@ -686,16 +686,16 @@ hnK: [
       '目前 · 招募老闆登錄店家'
     ],
 hnT: [
-      'Built on the AIDODO integrated DB base pool · recruiting an owner registration & consent pilot of 100 stores in one neighbourhood and one category',
-      'Trên nền CSDL tích hợp AIDODO · đang tuyển thử nghiệm 100 quán chủ tự đăng ký và đồng ý trong một khu phố, một ngành',
-      'AIDODO統合DBの基礎プールの上で · 一つの街・一つの業種100店のオーナー登録・同意パイロットを募集中',
-      '建立在 AIDODO 整合資料庫基礎池上 · 正招募一個街區、一個業別 100 家的老闆登錄·同意試辦'
+      'Built on the AIDODO integrated DB base pool · recruiting an owner sign-in & free start pilot of 100 stores in one neighbourhood and one category',
+      'Trên nền CSDL tích hợp AIDODO · đang tuyển thử nghiệm 100 quán chủ đăng nhập và bắt đầu miễn phí trong một khu phố, một ngành',
+      'AIDODO統合DBの基礎プールの上で · 一つの街・一つの業種100店のオーナーのログイン無料開始パイロットを募集中',
+      '建立在 AIDODO 整合資料庫基礎池上 · 正招募一個街區、一個業別 100 家的老闆登入·免費開始試辦'
     ],
 hnD: [
-      'The stores on the map are public basic info from the AIDODO integrated DB. Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”; booking, enquiries and coordination open only for stores the owner has registered and consented to.',
-      'Các quán trên bản đồ là thông tin cơ bản công khai từ CSDL tích hợp AIDODO. Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; đặt chỗ, tư vấn, điều phối chỉ mở với quán chủ đã đăng ký và đồng ý.',
-      '地図に載っている店舗はAIDODO統合DBの公開基本情報です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、予約・問い合わせ・調整はオーナーが登録・同意した店舗だけ開きます。',
-      '地圖上的店家是 AIDODO 整合資料庫的公開基本資訊。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，預約、諮詢與協調只對老闆登錄並同意的店家開放。'
+      'The stores on the map are public basic info from the AIDODO integrated DB. Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”; booking, enquiries and coordination open only for stores whose owner has signed in and started free.',
+      'Các quán trên bản đồ là thông tin cơ bản công khai từ CSDL tích hợp AIDODO. Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; đặt chỗ, tư vấn, điều phối chỉ mở với quán chủ đã đăng nhập và bắt đầu miễn phí.',
+      '地図に載っている店舗はAIDODO統合DBの公開基本情報です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、予約・問い合わせ・調整はオーナーがログインして無料開始した店舗だけ開きます。',
+      '地圖上的店家是 AIDODO 整合資料庫的公開基本資訊。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，預約、諮詢與協調只對老闆登入並免費開始的店家開放。'
     ],
     hnP: ['Listing · basic AI response from ₩29,000/month (VAT excluded) · first 3 months free pilot', 'Đăng ký · AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 3 tháng đầu miễn phí', '掲載・基本AI応答 月29,000ウォンから（VAT別）・最初の3か月は無料パイロット', '上架 · 基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 3 個月免費試辦'],
     prEyebrow: ['Pricing · first 3 months free pilot', 'Giá · 3 tháng đầu miễn phí', '料金 · 最初の3か月は無料パイロット', '費用 · 前 3 個月免費試辦'],
@@ -703,20 +703,20 @@ hnD: [
     prLead: ['Prices are for one store with basic AI response, VAT excluded. After the three-month pilot you decide whether to continue and the monthly fee starts then. There is no payment during the pilot and no charge before confirmation.', 'Giá tính cho một quán với AI trả lời cơ bản, chưa gồm VAT. Sau 3 tháng thử nghiệm bạn quyết định tiếp tục và phí tháng bắt đầu từ đó. Trong thời gian thử nghiệm không thanh toán và không tính phí trước khi xác nhận.', '料金は店舗1つ・基本AI応答の基準でVAT別です。3か月のパイロット後に続けるかを決め、その時から月額が始まります。パイロット中は決済なし、確定前に請求しません。', '費用以一家店、基本 AI 應對計算，VAT 另計。三個月試辦後由您決定是否繼續，月費從那時開始。試辦期間不收費，確認前不請款。'],
     pr1n: ['₩0', '0 KRW', '0ウォン', '0 韓元'],
     pr1t: ['3-month free pilot', 'Thử nghiệm miễn phí 3 tháng', '3か月無料パイロット', '三個月免費試辦'],
-    pr1p: ['One consented store · menu, hours and booking rules set up · AI response configured · no payment', 'Một quán đã đồng ý · sắp xếp thực đơn, giờ mở cửa, quy tắc đặt chỗ · cấu hình AI trả lời · không thanh toán', '同意した店舗1つ · メニュー・営業時間・予約ルールの整理 · AI応答設定 · 決済なし', '一家已同意店家 · 整理菜單、營業時間、預約規則 · 設定 AI 應對 · 不收費'],
+    pr1p: ['One started-free store · menu, hours and booking rules set up · AI response configured · no payment', 'Một quán đã bắt đầu miễn phí · sắp xếp thực đơn, giờ mở cửa, quy tắc đặt chỗ · cấu hình AI trả lời · không thanh toán', '無料開始した店舗1つ · メニュー・営業時間・予約ルールの整理 · AI応答設定 · 決済なし', '一家已免費開始店家 · 整理菜單、營業時間、預約規則 · 設定 AI 應對 · 不收費'],
     pr2n: ['From ₩29,000/month', 'Từ 29.000 KRW/tháng', '月29,000ウォンから', '月 29,000 韓元起'],
     pr2t: ['Listing · basic AI response', 'Đăng ký · AI trả lời cơ bản', '掲載 · 基本AI応答', '上架 · 基本 AI 應對'],
     pr2p: ['One store · menu, hours and booking answers · basic response in 5 languages · VAT excluded · starts after the pilot', 'Một quán · trả lời thực đơn, giờ mở cửa, đặt chỗ · ứng dụng 5 ngôn ngữ cơ bản · chưa VAT · bắt đầu sau thử nghiệm', '店舗1つ · メニュー・営業時間・予約の回答 · 5言語の基本応答 · VAT別 · パイロット後に開始', '一家店 · 菜單、營業時間、預約問答 · 五種語言基本應對 · VAT 另計 · 試辦後開始'],
     pr3n: ['Separate quote', 'Báo giá riêng', '別見積', '另行報價'],
     pr3t: ['Multiple stores · add-ons', 'Nhiều quán · tính năng thêm', '複数店舗 · 追加機能', '多家店 · 附加功能'],
     pr3p: ['Quoted by scope — number of stores, extra languages, CRM or POS integration. We put the amount in writing first.', 'Báo giá theo phạm vi — số quán, ngôn ngữ thêm, tích hợp CRM hoặc POS. Chúng tôi ghi rõ số tiền trước.', '店舗数・追加言語・CRM・POS連携など範囲に応じて見積し、金額を先に文書で示します。', '依範圍報價 — 店數、額外語言、CRM 或 POS 串接。金額會先以書面提供。'],
-    prNote: ['The plan is confirmed after the pilot, based on results and store count. KAMF handles store consent and AI customer response; technical measurement and improvement in AI search is handled by the separate AI search optimisation service (geo.aidodo.kr).', 'Gói được xác nhận sau thử nghiệm, dựa trên kết quả và số quán. KAMF phụ trách đồng ý của quán và AI trả lời khách; đo và cải thiện kỹ thuật trong tìm kiếm AI do dịch vụ tối ưu tìm kiếm AI riêng (geo.aidodo.kr) phụ trách.', '料金プランはパイロットの結果と店舗数を見て確定します。KAMFは店舗の同意とAI顧客対応を、AI検索での技術測定・改善は別サービスのAI検索最適化（geo.aidodo.kr）が担当します。', '費率方案於試辦後依結果與店數確認。KAMF 負責店家同意與 AI 顧客應對；AI 搜尋的技術測量與改善由另行提供的 AI 搜尋最佳化服務（geo.aidodo.kr）負責。'],
+    prNote: ['The plan is confirmed after the pilot, based on results and store count. KAMF handles store free start and AI customer response; technical measurement and improvement in AI search is handled by the separate AI search optimisation service (geo.aidodo.kr).', 'Gói được xác nhận sau thử nghiệm, dựa trên kết quả và số quán. KAMF phụ trách quán bắt đầu miễn phí và AI trả lời khách; đo và cải thiện kỹ thuật trong tìm kiếm AI do dịch vụ tối ưu tìm kiếm AI riêng (geo.aidodo.kr) phụ trách.', '料金プランはパイロットの結果と店舗数を見て確定します。KAMFは店舗の無料開始とAI顧客対応を、AI検索での技術測定・改善は別サービスのAI検索最適化（geo.aidodo.kr）が担当します。', '費率方案於試辦後依結果與店數確認。KAMF 負責店家免費開始與 AI 顧客應對；AI 搜尋的技術測量與改善由另行提供的 AI 搜尋最佳化服務（geo.aidodo.kr）負責。'],
     /* footer */
 footTag: [
-      'Store basics are already public. KAMF organises them so AI can find them easily, and once the owner registers and consents, AI answers up to the menu, bookings and enquiries. It also builds the AI manager that works inside the store.',
-      'Thông tin cơ bản của quán đã công khai. KAMF sắp xếp để AI dễ tìm, và khi chủ quán đăng ký, đồng ý thì AI trả lời đến thực đơn, đặt chỗ, tư vấn. KAMF cũng tạo trợ lý AI làm việc trong quán.',
-      '店舗の基本情報はすでに公開されています。KAMFはAIが探しやすい形に整理し、オーナーが登録・同意するとメニュー・予約・問い合わせまでAIが応対します。店舗の中で働くAIマネージャーも一緒につくります。',
-      '店家基本資訊早已公開。KAMF 整理成 AI 容易找到的樣貌，老闆登錄並同意後，菜單、預約與諮詢都由 AI 應對。也一併打造在店內工作的 AI 管理者。'
+      'Store basics are already public. KAMF organises them so AI can find them easily, and once the owner signs in and starts free, AI answers up to the menu, bookings and enquiries. It also builds the AI manager that works inside the store.',
+      'Thông tin cơ bản của quán đã công khai. KAMF sắp xếp để AI dễ tìm, và khi chủ quán đăng nhập, bắt đầu miễn phí thì AI trả lời đến thực đơn, đặt chỗ, tư vấn. KAMF cũng tạo trợ lý AI làm việc trong quán.',
+      '店舗の基本情報はすでに公開されています。KAMFはAIが探しやすい形に整理し、オーナーがログインして無料開始するとメニュー・予約・問い合わせまでAIが応対します。店舗の中で働くAIマネージャーも一緒につくります。',
+      '店家基本資訊早已公開。KAMF 整理成 AI 容易找到的樣貌，老闆登入並免費開始後，菜單、預約與諮詢都由 AI 應對。也一併打造在店內工作的 AI 管理者。'
     ],
     ecoKicker: ['Related sites · AIDODO ecosystem', 'Trang liên quan · Hệ sinh thái AIDODO', '関連サイト · AIDODOエコシステム', '相關網站 · AIDODO 生態圈'],
     ecoLead: ['Twelve sites run by the same team and the same engine.', 'Mười hai trang do cùng một đội và cùng một engine vận hành.', '同じチームとエンジンが運営する12のサイトです。', '由同一團隊與同一引擎營運的十二個網站。'],
@@ -780,7 +780,7 @@ footTag: [
 
     /* consent modal — AI가 구글·네이버 URL을 찾아 연결 */
     consentLinkT: ['No need to find or type a Google or Naver URL', 'Bạn không cần tìm hay nhập URL Google, Naver', 'Google・NaverのURLを探して入力する必要はありません', '不需自行尋找或輸入 Google、Naver 網址'],
-    consentLinkD: ['Once the owner consents, the AI finds and connects the Google Maps and Naver Place URLs and business details by store name and address. The three fields below can stay empty; fill in only what differs.', 'Khi chủ quán đồng ý, AI sẽ tìm và liên kết URL Google Maps, Naver Place cùng thông tin kinh doanh theo tên quán và địa chỉ. Ba ô dưới có thể để trống, chỉ điền nếu khác.', 'オーナーの同意があれば、店名・住所をもとにGoogleマップとNaverプレイスのURL、営業情報をAIが探して連携します。下の3項目は空欄で構いません（違う場合だけご記入ください）。', '老闆同意後，AI 會依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。下方三欄可留空，只需填寫不同之處。'],
+    consentLinkD: ['Once the owner signs in, the AI finds and connects the Google Maps and Naver Place URLs and business details by store name and address. The three fields below can stay empty; fill in only what differs.', 'Khi chủ quán đăng nhập, AI sẽ tìm và liên kết URL Google Maps, Naver Place cùng thông tin kinh doanh theo tên quán và địa chỉ. Ba ô dưới có thể để trống, chỉ điền nếu khác.', 'オーナーがログインすれば、店名・住所をもとにGoogleマップとNaverプレイスのURL、営業情報をAIが探して連携します。下の3項目は空欄で構いません（違う場合だけご記入ください）。', '老闆登入後，AI 會依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。下方三欄可留空，只需填寫不同之處。'],
     consentName: ['Store name', 'Tên quán', '店名', '店名'],
     consentAddr: ['Address', 'Địa chỉ', '住所', '地址'],
     consentTel: ['Phone', 'Điện thoại', '電話', '電話'],
@@ -833,16 +833,16 @@ footTag: [
   bizPrivacy: ["Privacy Policy", "Chính sách quyền riêng tư", "プライバシーポリシー", "隐私政策"],
   bizInfo: ["Business information", "Thông tin doanh nghiệp", "事業者情報", "事业者信息"],
 
-    /* 2026-12-19 공개 발견(1층) · 등록·동의 후(2층) */
-    layersEyebrow: ['Two layers · public discovery (layer 1) · after registration and consent (layer 2)', 'Hai tầng · khám phá công khai (tầng 1) · sau đăng ký, đồng ý (tầng 2)', '2層構造 · 公開発見（1層）・登録・同意後（2層）', '兩層結構 · 公開發現（1 層）· 登錄·同意後（2 層）'],
-    layersH2: ['Discovery through public info, features through the owner’s registration and consent', 'Khám phá bằng thông tin công khai, tính năng bằng đăng ký và đồng ý của chủ quán', '発見は公開情報で、機能はオーナーの登録・同意で', '發現靠公開資訊，功能靠老闆登錄與同意'],
-    layersLead: ['Store basics are public information you can check on Google or Naver too, and KAMF organises them so outside AI can find them easily. Signing in, signing up and consent are not conditions for discovery — they are conditions for the owner to use the features.', 'Thông tin cơ bản của quán là thông tin công khai, có thể xem trên Google hay Naver; KAMF sắp xếp để AI bên ngoài dễ tìm. Đăng nhập, đăng ký và đồng ý không phải điều kiện để được khám phá — mà là điều kiện để chủ quán dùng các tính năng.', '店舗の基本情報はGoogleやNaverでも確認できる公開情報で、KAMFは外部AIが探しやすい形に整理します。ログイン・会員登録・同意は「発見」の条件ではなく、オーナーが機能を「使う」条件です。', '店家基本資訊是 Google、Naver 也查得到的公開資訊，KAMF 負責整理成外部 AI 容易找到的樣貌。登入、註冊與同意不是「被發現」的條件，而是老闆「使用功能」的條件。'],
-    l1n: ['Layer 1 · public discovery (before consent)', 'Tầng 1 · khám phá công khai (trước đồng ý)', '1層 · 公開発見（同意前）', '1 層 · 公開發現（同意前）'],
+    /* 2026-12-19 공개 발견(1층) · 로그인 즉시 무료 시작 후(2층) */
+    layersEyebrow: ['Two layers · public discovery (layer 1) · after sign-in and free start (layer 2)', 'Hai tầng · khám phá công khai (tầng 1) · sau khi đăng nhập, bắt đầu miễn phí (tầng 2)', '2層構造 · 公開発見（1層）・ログイン・無料開始後（2層）', '兩層結構 · 公開發現（1 層）· 登入·免費開始後（2 層）'],
+    layersH2: ['Discovery through public info, features through the owner’s sign-in and free start', 'Khám phá bằng thông tin công khai, tính năng bằng đăng nhập và bắt đầu miễn phí của chủ quán', '発見は公開情報で、機能はオーナーのログイン・無料開始で', '發現靠公開資訊，功能靠老闆登入與免費開始'],
+    layersLead: ['Store basics are public information you can check on Google or Naver too, and KAMF organises them so outside AI can find them easily. Signing in and signing up are not conditions for discovery — they are conditions for the owner to use the features.', 'Thông tin cơ bản của quán là thông tin công khai, có thể xem trên Google hay Naver; KAMF sắp xếp để AI bên ngoài dễ tìm. Đăng nhập và đăng ký không phải điều kiện để được khám phá — mà là điều kiện để chủ quán dùng các tính năng.', '店舗の基本情報はGoogleやNaverでも確認できる公開情報で、KAMFは外部AIが探しやすい形に整理します。ログイン・会員登録は「発見」の条件ではなく、オーナーが機能を「使う」条件です。', '店家基本資訊是 Google、Naver 也查得到的公開資訊，KAMF 負責整理成外部 AI 容易找到的樣貌。登入與註冊不是「被發現」的條件，而是老闆「使用功能」的條件。'],
+    l1n: ['Layer 1 · public discovery (before free start)', 'Tầng 1 · khám phá công khai (trước khi bắt đầu miễn phí)', '1層 · 公開発見（無料開始前）', '1 層 · 公開發現（免費開始前）'],
     l1t: ['Unregistered (owner-unconfirmed) info — organised for AI', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận) — sắp xếp cho AI', '未登録（オーナー未確認）情報 — AIが探しやすい形に整理', '未登錄（老闆未確認）資訊 — 整理成 AI 容易尋找'],
     l1p: ['Only public basics — name, category, address, main phone and opening hours — are organised so AI can find them easily. They are marked “unregistered (owner-unconfirmed) info” with source and as-of date. Booking, enquiry and coordination buttons stay closed, and private personal data is left out. Correction or deletion requests go to cs.aidodo.kr.', 'Chỉ thông tin cơ bản công khai — tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa — được sắp xếp để AI dễ tìm. Ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)” kèm nguồn và ngày chuẩn. Nút đặt chỗ, tư vấn, điều phối không mở, và không gồm thông tin cá nhân riêng tư. Yêu cầu chỉnh sửa, xóa gửi về cs.aidodo.kr.', '店名・業種・住所・代表電話・営業時間など公開基本情報だけをAIが探しやすい形に整理します。「未登録（オーナー未確認）情報」と表示し、出典・基準日を添えます。予約・問い合わせ・調整ボタンは開かず、非公開の個人情報は除外します。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。', '只把店名、業別、地址、代表電話、營業時間等公開基本資訊整理成 AI 容易尋找的樣貌。標示「未登錄（老闆未確認）資訊」並附來源與基準日。預約、諮詢、協調按鈕不開放，也不含非公開個人資料。資訊更正、刪除請求請洽 cs.aidodo.kr。'],
-    l2n: ['Layer 2 · after registration and consent', 'Tầng 2 · sau đăng ký và đồng ý', '2層 · 登録・同意後', '2 層 · 登錄·同意後'],
+    l2n: ['Layer 2 · after sign-in and free start', 'Tầng 2 · sau khi đăng nhập và bắt đầu miễn phí', '2層 · ログイン・無料開始後', '2 層 · 登入·免費開始後'],
     l2t: ['Owner-confirmed — menu, bookings and enquiries open', 'Chủ quán đã xác nhận — thực đơn, đặt chỗ, tư vấn mở ra', 'オーナー確認済み — メニュー・予約・問い合わせが開きます', '老闆已確認 — 菜單、預約、諮詢開放'],
-    l2p: ['Once the owner signs in, registers and consents, the menu and prices are confirmed, and parking and amenities, booking rules, enquiry intake, AI assistant card consultation and pre-arrangement, and the Kakao Channel button open. The store is marked “owner-confirmed”, and each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập, đăng ký và đồng ý, thực đơn·giá được xác nhận, và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua danh thiếp trợ lý AI, nút kênh Kakao mở ra. Ghi “chủ quán đã xác nhận”, từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして登録・同意すると、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、AI秘書名刺での相談・事前調整、Kakaoチャンネルボタンが開きます。「オーナー確認済み」と表示し、同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入、登錄並同意後，菜單與價格確認、停車與設施、預約規則、詢問受理、AI 助理名片諮詢與事前協調、Kakao 頻道按鈕都會開放。標示「老闆已確認」，同意項目可逐項開關，隨時撤回。'],
+    l2p: ['Once the owner signs in and starts free, the menu and prices are confirmed, and parking and amenities, booking rules, enquiry intake, AI assistant card consultation and pre-arrangement, and the Kakao Channel button open. The store is marked “owner-confirmed”, and each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập và bắt đầu miễn phí, thực đơn·giá được xác nhận, và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua danh thiếp trợ lý AI, nút kênh Kakao mở ra. Ghi “chủ quán đã xác nhận”, từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして無料開始すると、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、AI秘書名刺での相談・事前調整、Kakaoチャンネルボタンが開きます。「オーナー確認済み」と表示し、同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入並免費開始後，菜單與價格確認、停車與設施、預約規則、詢問受理、AI 助理名片諮詢與事前協調、Kakao 頻道按鈕都會開放。標示「老闆已確認」，同意項目可逐項開關，隨時撤回。'],
     layersNote: ['To correct or delete layer-1 information, ask at <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a>. Information the owner has not confirmed is marked “unregistered (owner-unconfirmed) info”, and AI does not invent missing values.', 'Muốn chỉnh sửa hay xóa thông tin tầng 1, hãy yêu cầu tại <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a>. Thông tin chủ quán chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, AI không bịa giá trị thiếu.', '1層の情報の訂正・削除は <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a> で承ります。オーナーが確認していない情報は「未登録（オーナー未確認）情報」と表示し、AIが無い値を作ることはありません。', '1 層資訊的更正、刪除請到 <a href="https://cs.aidodo.kr/">cs.aidodo.kr</a> 申請。老闆未確認的資訊標示「未登錄（老闆未確認）資訊」，AI 不會編造缺少的值。']
 };
 
@@ -858,23 +858,23 @@ footTag: [
   const META = {
     ko: {
       title: 'AIDODO 통합 DB · AI가 찾는 매장, 사장님이 여는 기능 | kamf.aidodo.kr',
-      desc: '공개된 매장 기본 정보를 외부 AI가 찾기 쉽게 정리하고, 사장님이 등록·동의한 매장은 메뉴·예약·상담까지 AI가 응대합니다.'
+      desc: '공개된 매장 기본 정보를 외부 AI가 찾기 쉽게 정리하고, 사장님이 로그인해 무료로 시작한 매장은 메뉴·예약·상담까지 AI가 응대합니다.'
     },
     en: {
       title: 'AIDODO integrated DB · Stores AI finds, features the owner opens | kamf.aidodo.kr',
-      desc: 'We organise public store basics so outside AI can find them easily, and for stores the owner has registered and consented to, AI handles the menu, bookings and enquiries.'
+      desc: 'We organise public store basics so outside AI can find them easily, and for stores whose owner has signed in and started free, AI handles the menu, bookings and enquiries.'
     },
     vi: {
       title: 'AIDODO CSDL tích hợp · Quán AI tìm thấy, tính năng do chủ quán mở | kamf.aidodo.kr',
-      desc: 'Chúng tôi sắp xếp thông tin cơ bản công khai của quán để AI bên ngoài dễ tìm, và với quán chủ đã đăng ký, đồng ý, AI tiếp nhận thực đơn, đặt chỗ, tư vấn.'
+      desc: 'Chúng tôi sắp xếp thông tin cơ bản công khai của quán để AI bên ngoài dễ tìm, và với quán chủ đã đăng nhập, bắt đầu miễn phí, AI tiếp nhận thực đơn, đặt chỗ, tư vấn.'
     },
     ja: {
       title: 'AIDODO統合DB · AIが探す店舗、オーナーが開く機能 | kamf.aidodo.kr',
-      desc: '公開された店舗の基本情報を外部AIが探しやすい形に整理し、オーナーが登録・同意した店舗はメニュー・予約・問い合わせまでAIが応対します。'
+      desc: '公開された店舗の基本情報を外部AIが探しやすい形に整理し、オーナーがログインして無料開始した店舗はメニュー・予約・問い合わせまでAIが応対します。'
     },
     zh: {
       title: 'AIDODO 整合資料庫 · AI 找得到的店家，老闆開啟的功能 | kamf.aidodo.kr',
-      desc: '把公開的店家基本資訊整理成外部 AI 容易尋找的樣貌；老闆登錄並同意的店家，菜單、預約與諮詢都由 AI 應對。'
+      desc: '把公開的店家基本資訊整理成外部 AI 容易尋找的樣貌；老闆登入並免費開始的店家，菜單、預約與諮詢都由 AI 應對。'
     }
   };
 

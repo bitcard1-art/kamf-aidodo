@@ -1640,7 +1640,7 @@
       (flags.length ? '<p class="ik-pop-flags">' + esc(flags.join(' · ')) + '</p>' : '') +
       '<div class="ik-pop-acts">' +
         '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['매장 정보 보기', 'Open store info', 'Xem thông tin quán', '店舗情報を見る', '查看店家資訊']) + '</button>' +
-        '<button type="button" class="ik-btn" data-ikclaim="' + esc(it.id) + '">' + TT(['사장님 동의', 'Owner consent', 'Chủ quán đồng ý', 'オーナー同意', '老闆同意']) + '</button>' +
+        '<button type="button" class="ik-btn" data-ikclaim="' + esc(it.id) + '">' + TT(['사장님 무료 시작', 'Start free', 'Chủ quán bắt đầu miễn phí', '無料開始', '免費開始']) + '</button>' +
       '</div></div>';
   }
 
@@ -1907,7 +1907,7 @@
     return '<a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + label + '</a>';
   }
   function unregNote() {
-    return TT(['미등록(사장님 미확인) 정보 · 예약·상담·조율은 사장님 등록·동의 후 열립니다.', 'Unregistered (owner-unconfirmed) info · booking, enquiries and coordination open after the owner registers and consents.', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận) · đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng ký, đồng ý.', '未登録（オーナー未確認）情報 · 予約・問い合わせ・調整はオーナー登録・同意後に開きます。', '未登錄（老闆未確認）資訊 · 預約、諮詢、協調在老闆登錄·同意後開放。']);
+    return TT(['미등록(사장님 미확인) 정보 · 예약·상담·조율은 로그인 즉시 무료 시작 후 열립니다.', 'Unregistered (owner-unconfirmed) info · booking, enquiries and coordination open after the owner signs in and starts free.', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận) · đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng nhập và bắt đầu miễn phí.', '未登録（オーナー未確認）情報 · 予約・問い合わせ・調整はログイン即時無料開始後に開きます。', '未登錄（老闆未確認）資訊 · 預約、諮詢、協調在老闆登入即免費開始後開放。']);
   }
 
   /* ---------------- results ---------------- */
@@ -1926,7 +1926,7 @@
         '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인) 정보', 'Unregistered (owner-unconfirmed) info', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）情報', '未登錄（老闆未確認）資訊']) + '</span>' +
         badge + '</div>' +
       '<p class="ik-menu">' + esc(catLine(it)) + '</p>' +
-      '<p class="ik-photo-note">' + TT(['사진 — 사장님 동의 시 매장 사진 연결', 'Photos — connected when the owner consents', 'Ảnh — liên kết khi chủ quán đồng ý', '写真 — オーナー同意後に店舗写真を連携', '照片 — 老闆同意後連結店家照片']) + '</p>' +
+      '<p class="ik-photo-note">' + TT(['사진 — 로그인 후 매장 사진 연결', 'Photos — connected after the owner signs in', 'Ảnh — liên kết sau khi chủ quán đăng nhập', '写真 — ログイン後に店舗写真を連携', '照片 — 老闆登入後連結店家照片']) + '</p>' +
       '<p class="ik-coupon"><span class="ik-coupon-k">' + TT(['쿠폰 혜택', 'Coupon', 'Ưu đãi', 'クーポン', '優惠券']) + '</span>' + TT(['등록된 쿠폰·혜택 없음 (사장님 연동 대기)', 'No coupon or offer registered (awaiting owner)', 'Chưa có ưu đãi (chờ chủ quán)', '登録クーポン・特典なし（オーナー連携待ち）', '尚無優惠券（待老闆連結）']) + '</p>' +
       '<div class="ik-chips">' +
         cardRateChip(it) +
@@ -1938,7 +1938,7 @@
       '<div class="ik-card-acts">' +
         '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['정보 보기', 'View info', 'Xem thông tin', '情報を見る', '查看資訊']) + '</button>' +
         '<button type="button" class="ik-btn" data-ikfocus="' + esc(it.id) + '">' + TT(['지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示']) + '</button>' +
-        '<button type="button" class="ik-btn" data-ikclaim="' + esc(it.id) + '">' + TT(['사장님 동의', 'Owner consent', 'Chủ quán đồng ý', 'オーナー同意', '老闆同意']) + '</button>' +
+        '<button type="button" class="ik-btn" data-ikclaim="' + esc(it.id) + '">' + TT(['사장님 무료 시작', 'Start free', 'Chủ quán bắt đầu miễn phí', '無料開始', '免費開始']) + '</button>' +
       '</div></article>';
   }
 
@@ -2321,18 +2321,18 @@
         (ex ? '' : '<div><dt>' + TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號']) + '</dt><dd>' + esc(it.id) + '</dd></div>') +
         (it.floor ? '<div><dt>' + TT(['층', 'Floor', 'Tầng', '階', '樓層']) + '</dt><dd>' + esc(it.floor) + '</dd></div>' : '') +
       '</dl>' +
-      '<p class="ik-m-warn">' + TT(['이 매장은 사장님이 확인하지 않은 공개 기본 정보(상호·업종·주소·대표 전화·영업시간)만 표시합니다. “미등록(사장님 미확인) 정보”이며, 메뉴·가격 확정과 예약·상담은 사장님이 로그인해 등록·동의한 매장만 열립니다. 확인되지 않은 값은 채우지 않습니다. 평점·리뷰는 아래에서 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'This store shows only public basics the owner has not confirmed (name, category, address, main phone, hours). It is “unregistered (owner-unconfirmed) info”; menu and price confirmation and bookings and enquiries open only for stores the owner has registered and consented to after signing in. Missing values are never filled in. Ratings and reviews below are read live from public pages, verified values only.', 'Quán này chỉ hiển thị thông tin cơ bản công khai mà chủ quán chưa xác nhận (tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa). Là “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; xác nhận thực đơn·giá và đặt chỗ·tư vấn chỉ mở với quán chủ đã đăng nhập, đăng ký, đồng ý. Giá trị chưa xác nhận không được điền. Điểm và đánh giá bên dưới chỉ là giá trị đọc trực tiếp từ trang công khai.', 'この店舗はオーナーが確認していない公開基本情報（店名・業種・住所・代表電話・営業時間）のみを表示します。「未登録（オーナー未確認）情報」で、メニュー・価格の確定と予約・問い合わせはオーナーがログインして登録・同意した店舗だけ開きます。確認できない値は埋めません。評価・口コミは下で公開ページからリアルタイムに確認した値のみ表示します。', '此店家只顯示老闆未確認的公開基本資訊（店名、業別、地址、代表電話、營業時間）。為「未登錄（老闆未確認）資訊」，菜單與價格確認、預約與諮詢只對老闆登入、登錄並同意的店家開放。未確認的值不補填。評分與評論只顯示下方即時自公開頁面確認的值。']) + '</p>' +
+      '<p class="ik-m-warn">' + TT(['이 매장은 사장님이 확인하지 않은 공개 기본 정보(상호·업종·주소·대표 전화·영업시간)만 표시합니다. “미등록(사장님 미확인) 정보”이며, 메뉴·가격 확정과 예약·상담은 사장님이 로그인해 무료로 시작한 매장만 열립니다. 확인되지 않은 값은 채우지 않습니다. 평점·리뷰는 아래에서 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'This store shows only public basics the owner has not confirmed (name, category, address, main phone, hours). It is “unregistered (owner-unconfirmed) info”; menu and price confirmation and bookings and enquiries open only for stores whose owner has signed in and started free. Missing values are never filled in. Ratings and reviews below are read live from public pages, verified values only.', 'Quán này chỉ hiển thị thông tin cơ bản công khai mà chủ quán chưa xác nhận (tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa). Là “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; xác nhận thực đơn·giá và đặt chỗ·tư vấn chỉ mở với quán chủ đã đăng nhập và bắt đầu miễn phí. Giá trị chưa xác nhận không được điền. Điểm và đánh giá bên dưới chỉ là giá trị đọc trực tiếp từ trang công khai.', 'この店舗はオーナーが確認していない公開基本情報（店名・業種・住所・代表電話・営業時間）のみを表示します。「未登録（オーナー未確認）情報」で、メニュー・価格の確定と予約・問い合わせはオーナーがログインして無料開始した店舗だけ開きます。確認できない値は埋めません。評価・口コミは下で公開ページからリアルタイムに確認した値のみ表示します。', '此店家只顯示老闆未確認的公開基本資訊（店名、業別、地址、代表電話、營業時間）。為「未登錄（老闆未確認）資訊」，菜單與價格確認、預約與諮詢只對老闆登入、登錄並同意的店家開放。未確認的值不補填。評分與評論只顯示下方即時自公開頁面確認的值。']) + '</p>' +
       '<div class="ik-locked">' +
-        '<b>' + TT(['예약·상담·조율은 사장님 등록·동의 후에 열립니다', 'Booking, enquiries and coordination open after the owner registers and consents', 'Đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng ký, đồng ý', '予約・問い合わせ・調整はオーナー登録・同意後に開きます', '預約、諮詢、協調在老闆登錄·同意後開放']) + '</b>' +
+        '<b>' + TT(['예약·상담·조율은 로그인 즉시 무료 시작 후에 열립니다', 'Booking, enquiries and coordination open after the owner signs in and starts free', 'Đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng nhập và bắt đầu miễn phí', '予約・問い合わせ・調整はログイン即時無料開始後に開きます', '預約、諮詢、協調在老闆登入即免費開始後開放']) + '</b>' +
         '<div class="ik-locked-acts">' +
           '<button type="button" class="ik-btn" disabled aria-disabled="true">' + TT(['예약·문의 (사장님 등록 후)', 'Booking · enquiry (after owner registration)', 'Đặt chỗ · hỏi (sau khi chủ đăng ký)', '予約・問い合わせ（オーナー登録後）', '預約 · 詢問（老闆登錄後）']) + '</button>' +
           '<button type="button" class="ik-btn" disabled aria-disabled="true">' + TT(['상담·사전 조율 (사장님 등록 후)', 'Consultation · pre-arrangement (after owner registration)', 'Tư vấn · sắp xếp trước (sau khi chủ đăng ký)', '相談・事前調整（オーナー登録後）', '諮詢 · 事前協調（老闆登錄後）']) + '</button>' +
         '</div>' +
-        '<p>' + TT(['사장님이 로그인해 등록·동의하면 메뉴·가격, 주차·편의, 예약 규칙, 문의 접수, 판크 상담·사전 조율, 카카오 채널 버튼이 열립니다. 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'Once the owner signs in, registers and consents, the menu and prices, parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. Each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập, đăng ký, đồng ý, thực đơn·giá, chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao sẽ mở. Từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして登録・同意すると、メニュー・価格、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルボタンが開きます。同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入、登錄並同意後，菜單與價格、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。同意項目可逐項開關，隨時撤回。']) + '</p>' +
+        '<p>' + TT(['사장님이 로그인해 무료로 시작하면 메뉴·가격, 주차·편의, 예약 규칙, 문의 접수, 판크 상담·사전 조율, 카카오 채널 버튼이 열립니다. 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'Once the owner signs in and starts free, the menu and prices, parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. Each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập và bắt đầu miễn phí, thực đơn·giá, chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao sẽ mở. Từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして無料開始すると、メニュー・価格、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルボタンが開きます。同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入並免費開始後，菜單與價格、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。同意項目可逐項開關，隨時撤回。']) + '</p>' +
       '</div>' +
       '<div class="ik-live-host" id="ikRateHost"></div>' +
       '<div class="ik-m-acts">' +
-        '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님입니다 — AI 연결 동의', 'I own this store — consent to AI linking', 'Tôi là chủ quán — đồng ý liên kết AI', 'この店舗のオーナーです — AI連携に同意', '我是這家店老闆 — 同意 AI 連結']) + '</button>' +
+        '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님입니다 — 무료로 시작', 'I own this store — start AI free', 'Tôi là chủ quán — bắt đầu AI miễn phí', 'この店舗のオーナーです — AIを無料開始', '我是這家店老闆 — 免費開始 AI 連結']) + '</button>' +
         (ex ? '' : '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>') +
         '<a class="ik-btn" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
         '<a class="ik-btn" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + TT(['정보 정정·삭제 요청', 'Correction / deletion request', 'Yêu cầu chỉnh sửa · xóa', '情報の訂正・削除のご要望', '資訊更正·刪除請求']) + ' ↗</a>' +
@@ -2373,7 +2373,7 @@
         cell('KAMF', kBody, k && k.foot, 'k') +
       '</div>' +
       (links ? '<p class="ik-rate-links">' + TT(['확인한 원본 페이지: ', 'Verified source pages: ', 'Trang nguồn đã kiểm tra: ', '確認した原本ページ: ', '已確認的來源頁面：']) + links + '</p>' : '') +
-      '<p class="ik-rate-note">' + TT(['평점·리뷰 숫자는 확인된 값만 표시합니다. 미연동 매장은 사장님이 동의하시면 AI가 상호·주소 기준으로 구글 지도·네이버 플레이스 URL과 영업정보를 찾아 연결합니다.', 'Only verified rating and review values are shown. For unlinked stores, once the owner consents, the AI finds the Google Maps and Naver Place URLs and business details by name and address and connects them.', 'Chỉ hiển thị điểm và đánh giá đã xác nhận. Với quán chưa liên kết, khi chủ quán đồng ý, AI sẽ tìm URL Google Maps và Naver Place cùng thông tin kinh doanh theo tên và địa chỉ để liên kết.', '評価・口コミの数値は確認できた値のみ表示します。未連携の店舗は、オーナーの同意後にAIが店名・住所でGoogleマップとNaverプレイスのURL、営業情報を探して連携します。', '評分與評論只顯示已確認的值。未連結的店家，老闆同意後 AI 會依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。']) + '</p>' +
+      '<p class="ik-rate-note">' + TT(['평점·리뷰 숫자는 확인된 값만 표시합니다. 미연동 매장은 사장님이 로그인하시면 AI가 상호·주소 기준으로 구글 지도·네이버 플레이스 URL과 영업정보를 찾아 연결합니다.', 'Only verified rating and review values are shown. For unlinked stores, once the owner signs in, the AI finds the Google Maps and Naver Place URLs and business details by name and address and connects them.', 'Chỉ hiển thị điểm và đánh giá đã xác nhận. Với quán chưa liên kết, khi chủ quán đăng nhập, AI sẽ tìm URL Google Maps và Naver Place cùng thông tin kinh doanh theo tên và địa chỉ để liên kết.', '評価・口コミの数値は確認できた値のみ表示します。未連携の店舗は、オーナーがログインした後にAIが店名・住所でGoogleマップとNaverプレイスのURL、営業情報を探して連携します。', '評分與評論只顯示已確認的值。未連結的店家，老闆登入後 AI 會依店名與地址找出 Google 地圖、Naver Place URL 與營業資訊並連結。']) + '</p>' +
       '</section>';
   }
 
