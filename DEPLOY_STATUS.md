@@ -1,5 +1,16 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-21 (62차) — 🖼️ 업종 대표 썸네일 세부 업종 51종 확장 — 전수 조사 기반 매칭 엔진 · SW v170
+
+의장님 지적("피자집을 여는데 삼겹살이 나와. 대충 그래도 전체 업종을 다 조사해 갖고 그걸 맞춰 줘야지.")에 따라 `kamf.aidodo.kr` 업종 대표 썸네일을 **실제 DB 전수 분포 조사 + 매장명/세부 카테고리 매칭**으로 확장했다.
+
+- **1단계 — DB 전수 조사**: 소상공인 상가정보 256개 시·군·구 **2,753,778곳**(소분류 247종) + 해외 97개 도시 **430,424곳**. 상위 소분류: 백반/한정식 180,122 · 미용실 120,460 · 카페 119,065 · 부동산 중개 100,598 · 슈퍼마켓 66,037 · 편의점 57,516 · 돼지고기 구이 52,662 · 요리 주점 51,915 · 펜션 47,244 · 김밥/분식 42,380 · 치킨 38,389 · 자동차 정비 38,024 · 피부 관리실 36,849 · 빵/도넛 30,507 · 네일숍 27,595 · 화장품 26,811 · 중국집 26,694 · 노래방 25,110 · 약국 25,017 · 청소 24,659 · 인테리어 23,585 · 피자 16,942 등.
+- **2단계 — 세부 업종 썸네일 38종 신규 생성 (총 51종)**: `images` 명령으로 에디토리얼/실사 스타일 → 240×240 WebP **11~18KB**(51장 800KB). pizza·chicken·burger·japanese·chinese·vietnamese·korean_bbq·korean_baekban·korean_soup·jokbal·bunsik·noodles·seafood·bar·western·bakery·hair·nail·skincare·dental·pharmacy·fitness·realestate·grocery·convenience·fashion·cosmetics·florist·auto·laundry·interior·karaoke·resort·cleaning·butcher·photo·print·travel + 기존 13종(food·cafe·dessert·spa·hotel·shop·clinic·edu·finance·service·corporate·leisure·default).
+- **3단계 — 매칭 엔진(`assets/thumbs.js`)**: ①실사진(photo_url·image_url·owner_photo·photos[0]·raw_sources) 우선 → ②소분류/명시 카테고리(category·catS) → ③한식 뭉뚱그림 버킷(`백반/한정식`·`음식`)은 상호의 구체 요리(찌개·국밥·족발·숯불갈비·칼국수·쌀국수…)로 보정 → ④매장명 키워드(카테고리가 뭉뚱그려져도 이름에 피자·스시·쌀국수·네일…이면 그 업종) → ⑤중분류 → ⑥대분류 넓은 규칙. 경계 낱말 오탐 수정(국일식당→일식, 시장 조사→시장, 청소년→청소, 스파게티→spa, 세탁·수선→laundry 등). 국내 2,753,778곳 중 50종 키가 모두 쓰이고 default 0건.
+- **캐시**: `sw.js` `VERSION = kamf-v170-20261221thumbs2`(셸 캐시에 51장 전부) · `index.html` `assets/thumbs.js?v=20261221thumbs2`.
+- **커밋·배포**: `397e0a5` + `97ac9f0` → `origin/main` → GitHub Pages 반영(`sw.js` v170 · thumbs.js v2 · 51장 200).
+- **4단계 라이브 검증(Playwright, https://kamf.aidodo.kr)**: 390px — 강남구(11680) `피자` **10/10 pizza** · `스시` **10/10 japanese** · `족발신선생` **1/1 jokbal**(상세 시트) · `네일` **10/10 nail** · 무주군(52730) `아이리조트` **1/1 resort**(상세 시트). 1440px — `피자`·`스시`·`네일` 각 **10/10**. 콘솔 에러 0 · 깨진 이미지 0. (검증 중 `api.aidodo.kr /v1/kamf/places-search`가 테스트 연속 호출로 429 제한 → 리셋 후 재검증 0건.) 스크린샷 `/workspace/downloads/kamf-thumbs-v2-390.png`(+ 보조 컷).
+
 ## 2026-12-21 (61차) — 🖐️ 지도 팝업이 열려 있어도 지도 드래그·핀치·휠 허용 · 접힌 시트 헤더 오프셋 재실측
 
 요청: 의장님 제보(2026-12-21 19:18) — 모바일에서 `아이리조트` 검색 후 하단 시트를 내리고 지도 팝업(`아이리조트 스파` 말풍선)이 떠 있을 때 "아이리조트 박스가 있어도 지도가 움직이게 해줘". 상단 헤더(`피클`·`메뉴`)가 살짝 위로 밀려 잘려 보이는 것도 함께 점검.
