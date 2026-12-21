@@ -6512,10 +6512,22 @@
     let hh = 61;
     try {
       const hdr = document.querySelector('.pl-hdr');
-      if (hdr) { const r = hdr.getBoundingClientRect(); if (r && r.height > 0) hh = Math.round(r.height); }
+      if (hdr) { const r = hdr.getBoundingClientRect(); if (r && r.height > 0) hh = Math.ceil(r.height); }
     } catch (e) {}
     try { document.documentElement.style.setProperty('--df-hdr-h', hh + 'px'); } catch (e2) {}
     return hh;
+  }
+  /* 즉시 스크롤 — html{scroll-behavior:smooth} 때문에 일부 모바일 WebView에서 scrollTo(options)가
+     부드럽게 움직이거나 무시돼 접힌 뒤에도 페이지가 스크롤된 채 남아 헤더가 잘려 보이는 것을 막는다 (2026-12-21). */
+  function dfScrollInstant(y) {
+    const yy = Number(y) > 0 ? Number(y) : 0;
+    try {
+      const html = document.documentElement;
+      const prev = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, yy);
+      html.style.scrollBehavior = prev;
+    } catch (e) { try { window.scrollTo(0, yy); } catch (e2) {} }
   }
   function dfSheetPeekText() {
     if (dfDetail && dfDetail.name) { dfSheetPeekCache = dfDetail.name; return dfDetail.name; }
@@ -6569,14 +6581,16 @@
       f.classList.add('df-sheet-collapsed');
       dfSheetSyncPeek();
       if (!opts.keepScroll) {
-        try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+        dfScrollInstant(0);
       }
+      /* 접힌 뒤 레이아웃·스크롤이 자리 잡은 다음 헤더 높이를 다시 실측한다(--df-hdr-h) */
+      try { requestAnimationFrame(function () { dfSheetMeasureHeader(); }); } catch (e) { setTimeout(dfSheetMeasureHeader, 16); }
+      setTimeout(dfSheetMeasureHeader, 60);
     } else {
       f.classList.remove('df-sheet-collapsed');
       dfSheetSyncPeek();
       if (!opts.keepScroll) {
-        const y = dfSheetPrevScroll || 0;
-        try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { try { window.scrollTo(0, y); } catch (e2) {} }
+        dfScrollInstant(dfSheetPrevScroll || 0);
       }
     }
     const redraw = function () { try { if (dfMap) dfMap.invalidateSize(); } catch (e) {} };
@@ -6652,6 +6666,14 @@
     window.addEventListener('resize', function () {
       if (dfSheetIsCollapsed()) dfSheetMeasureHeader();
     });
+    window.addEventListener('orientationchange', function () {
+      if (dfSheetIsCollapsed()) setTimeout(dfSheetMeasureHeader, 120);
+    });
+    try {
+      if (window.visualViewport) window.visualViewport.addEventListener('resize', function () {
+        if (dfSheetIsCollapsed()) dfSheetMeasureHeader();
+      });
+    } catch (e) {}
   }
 
   /* 목록 카드·지도 팝업에서 「매장 정보」를 누르면 다크 모달 대신 지도 아래 밝은 바텀 시트로 (2026-12-21) */
@@ -7402,6 +7424,33 @@
          처음에는 한 손가락 드래그를 꺼 두어 목록 스크롤이 지나가고, 지도를 한 번 누르면 드래그를 켠다. */
       const touchFirst = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
       dfMap = L.map(host, { scrollWheelZoom: false, zoomControl: false, attributionControl: true, dragging: !touchFirst });
+      /* 2026-12-21 · 팝업 박스가 열려 있어도 지도가 움직이게 — Leaflet 팝업 기본값은
+         disableClickPropagation(래퍼: mousedown·touchstart·dblclick 정지)과 disableScrollPropagation(내용: wheel 정지)으로
+         팝업 위 포인터·터치·휠을 지도에 전달하지 않는다. 팝업이 열릴 때마다 그 정지 리스너만 해제하고
+         (닫기 ×·버튼·링크 클릭은 유지, 팝업 밖 지도 클릭은 기존 map click 핸들러가 .leaflet-popup 제외로 무시),
+         팝업이 열린 동안은 휠 줌·모바일 드래그도 켠다. 닫으면 휠 줌은 원래(꺼짐)대로 되돌린다. */
+      function dfPopupFreeDrag(popup) {
+        try {
+          const wrap = popup && popup._wrapper;
+          const content = popup && popup._contentNode;
+          if (wrap && window.L && L.DomEvent) { try { L.DomEvent.off(wrap, 'mousedown touchstart dblclick'); } catch (e) {} }
+          if (content && window.L && L.DomEvent) { try { L.DomEvent.off(content, 'wheel'); } catch (e) {} }
+        } catch (e) {}
+      }
+      dfMap.on('popupopen', function (e) {
+        try {
+          const p = e && e.popup;
+          dfPopupFreeDrag(p);
+          setTimeout(function () { dfPopupFreeDrag(p); }, 0);
+          try { if (dfMap.dragging && !dfMap.dragging.enabled()) dfMap.dragging.enable(); } catch (e2) {}
+          try { if (dfMap.scrollWheelZoom && !dfMap.scrollWheelZoom.enabled()) { dfMap.scrollWheelZoom.enable(); dfMap._dfWheelByPopup = true; } } catch (e3) {}
+        } catch (err) {}
+      });
+      dfMap.on('popupclose', function () {
+        try {
+          if (dfMap._dfWheelByPopup) { dfMap._dfWheelByPopup = false; if (dfMap.scrollWheelZoom) dfMap.scrollWheelZoom.disable(); }
+        } catch (e) {}
+      });
       /* 줌 버튼은 지도 위 검색 오버레이와 겹치지 않게 왼쪽 아래로 — 구글 지도처럼 (+)·(−)만 둔다. */
       try { if (L.control && L.control.zoom) L.control.zoom({ position: 'bottomleft' }).addTo(dfMap); } catch (e) {}
       /* 사장님 모드에서처럼 지도가 숨겨진(높이·폭 0) 동안에는 flyTo 계열 애니메이션 중 unproject 가 NaN 좌표로 던진다(Leaflet).
