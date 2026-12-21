@@ -141,7 +141,7 @@
     ['spa',            /목욕탕|사우나|찜질방|마사지|안마|온천|욕탕|스파|\bspa\b|massage|sauna/i],
 
     /* 소매 */
-    ['service',        /수선/i],
+    ['service',        /수선업/i],
     ['realestate',     /부동산|공인\s?중개|real\s?estate|realty/i],
     ['butcher',        /정육|육류|butcher|meat\s?shop/i],
     ['florist',        /꽃집|꽃\s?배달|플라워|꽃\s?소매|florist|flower/i],

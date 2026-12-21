@@ -9,18 +9,19 @@ RULES = [
  ['pizza',          R(r'피자|pizza|pizzeria')],
  ['chicken',        R(r'치킨|닭강정|닭\s?\/?\s?오리고기|통닭|chicken|닭\s?구이|닭\s?찜')],
  ['jokbal',         R(r'족발|보쌈|jokbal|bossam')],
- ['chinese',        R(r'중국집|중식|중화|마라탕|훠궈|마라|chinese|짬뽕|탕수육|딤섬')],
+ ['chinese',        R(r'중국집|(^|[\s·/&,])중식|중화|마라탕|훠궈|마라|chinese|짬뽕|탕수육|딤섬')],
  ['korean_soup',    R(r'국\s?\/\s?탕|찌개|국밥|설렁탕|곰탕|해장국|순대국|순댓국|삼계탕|감자탕|수제비|추어탕')],
  ['bunsik',         R(r'김밥|만두|분식|떡볶이|순대|튀김|kimbap|mandu|snack\s?bar')],
  ['vietnamese',     R(r'베트남|쌀국수|동남아|phở|pho\b|vietnam|분짜|반미')],
  ['noodles',        R(r'국수|칼국수|냉면|밀면|우동|소바|라멘|일식\s?면|noodle|ramen|udon|soba')],
- ['japanese',       R(r'일식|초밥|사시미|스시|sushi|sashimi|돈가스|돈까스|카레|덮밥|오마카세|일본\s?요리|japanese')],
+ ['japanese',       R(r'(^|[\s·/&,])일식|초밥|사시미|스시|sushi|sashimi|돈가스|돈까스|카레|덮밥|오마카세|일본\s?요리|japanese')],
  ['seafood',        R(r'횟집|해산물|해물|복\s?요리|복어|수산물|건어물|젓갈|생선|조개|오징어|seafood|fish\s?market|회\s?\/\s?초밥')],
  ['korean_bbq',     R(r'돼지고기|소고기|구이\s?\/\s?찜|구이|곱창|숯불|바비큐|바베큐|bbq|갈비|고기\s?·?\s?구이|고깃집|육회|정육식당')],
  ['burger',         R(r'버거|햄버거|burger|패스트\s?푸드|fast\s?food')],
  ['bar',            R(r'주점|생맥주|호프|이자카야|유흥|나이트클럽|칵테일|와인\s?바|펍|pub\b|bar\b|wine|(^|\s)바(\s|$)|호프집')],
  ['western',        R(r'경양식|서양식|파스타|스테이크|패밀리레스토랑|이탈리안|프랑스|american|italian|steak|pasta|western|이태리')],
  ['bakery',         R(r'빵|제과|제빵|베이커리|도넛|패스트리|페이스트리|베이글|bakery|donut|pastry|bread|croissant|과자\s?·?\s?제과')],
+ ['edu',            R(r'독서실|스터디\s?카페')],
  ['cafe',           R(r'카페|커피|비알코올|찻집|버블티|다방|cafe|coffee|bubble\s?tea|tea\s?house')],
  ['dessert',        R(r'디저트|아이스크림|빙수|케이크|떡\s?\/?\s?한과|한과|떡집|초콜릿|젤라토|dessert|ice\s?cream|gelato|cake|chocolate|와플|마카롱')],
  ['korean_baekban', R(r'백반|한정식|한식|구내식당|뷔페|기타\s?한식|향토\s?음식|향토음식|한국\s?음식|korean')],
@@ -30,19 +31,22 @@ RULES = [
  ['pharmacy',       R(r'약국|약\s?방|건강보조식품|의약|드럭스토어|pharmacy|drug\s?store|drugstore|약사')],
  ['hair',           R(r'미용실|헤어|바버|살롱|이용\s?·\s?미용|뷰티\s?·\s?미용|이용|미용|hair\s?salon|barber|salon')],
  ['fitness',        R(r'헬스\s?장|헬스|피트니스|요가|필라테스|체력단련|gym|fitness|yoga|pilates')],
- ['spa',            R(r'목욕탕|사우나|찜질방|마사지|안마|온천|욕탕|스파|spa|massage|sauna')],
- ['realestate',     R(r'부동산|real\s?estate|realty')],
+ ['spa',            R(r'목욕탕|사우나|찜질방|마사지|안마|온천|욕탕|스파|\bspa\b|massage|sauna')],
+ ['service',        R(r'수선업')],
+ ['realestate',     R(r'부동산|공인\s?중개|real\s?estate|realty')],
  ['butcher',        R(r'정육|육류|butcher|meat\s?shop')],
  ['florist',        R(r'꽃집|꽃\s?배달|플라워|꽃\s?소매|florist|flower')],
  ['cosmetics',      R(r'화장품|cosmetic|beauty\s?supply|향수')],
  ['convenience',    R(r'편의점|convenience')],
- ['grocery',        R(r'슈퍼\s?마켓|슈퍼|마트|식료품|채소|과일|청과|반찬|곡물|곡분|종합\s?소매|종합소매|시장|델리|grocery|supermarket|\bmart\b|delicatessen')],
+ ['grocery',        R(r'슈퍼\s?마켓|슈퍼|마트|식료품|채소|과일|청과|반찬|곡물|곡분|종합\s?소매|종합소매|시장(?!\s?조사)|델리|grocery|supermarket|\bmart\b|delicatessen')],
+ ['corporate',      R(r'전문\s?디자인|시각\s?디자인|제품\s?디자인|패션\s?\/?\s?섬유')],
  ['fashion',        R(r'의류|의복|패션|신발|가방|잡화|한복|가발|유아용\s?의류|섬유\s?·\s?의복|boutique|clothing|fashion|apparel')],
- ['auto',           R(r'자동차|모터사이클|타이어|주유|충전소|오토바이|auto\s?repair|car\s?wash|car\s?repair|auto\s?shop')],
- ['laundry',        R(r'세탁|빨래방|드라이\s?크리닝|dry\s?clean|laundry|의류\s?\/\s?이불\s?수선')],
- ['cleaning',       R(r'청소|방제|소독|구충|cleaning|pest\s?control')],
+ ['auto',           R(r'자동차|모터사이클|타이어|주유|충전소|오토바이|카센터|정비\s?소|auto\s?repair|car\s?wash|car\s?repair|auto\s?shop')],
+ ['laundry',        R(r'세탁|빨래방|드라이\s?크리닝|크리닝|dry\s?clean|laundry|의류\s?\/\s?이불\s?수선')],
+ ['cleaning',       R(r'청소(?!년)|방제|소독|구충|cleaning|pest\s?control')],
  ['interior',       R(r'인테리어|건축\s?설계|실내\s?장식|리모델링|interior\s?design|remodel')],
  ['karaoke',        R(r'노래방|노래\s?연습장|코인\s?노래|karaoke|노래\s?바')],
+ ['leisure',        R(r'만화방|비디오방|PC\s?방|피시방|전자\s?게임장|당구|볼링|골프|수영장|테니스장|탁구장|스쿼시|낚시터|캠핑|글램핑|오락관련|오락장')],
  ['resort',         R(r'펜션|리조트|콘도|풀\s?빌라|풀빌라|resort|pool\s?villa')],
  ['photo',          R(r'사진\s?촬영|사진관|포토\s?스튜디오|photo\s?studio')],
  ['print',          R(r'명함|간판|광고물\s?제작|인쇄|복사|출력|print\s?shop|printing')],
@@ -72,11 +76,6 @@ def name_allowed(key, L):
     if key == 'corporate': return bool(re.search(r'사업|기술|과학|시설|임대|기타|교육|소매', L))
     return True
 
-def match_rules(s):
-    if not s: return ''
-    for k, rx in RULES:
-        if rx.search(s): return k
-    return ''
 
 BR = [
  ('cafe', R(r'카페|커피|다방|찻집|버블티|음료점|cafe|coffee|espresso|tea\s?house|teahouse|bubble\s?tea')),
@@ -109,10 +108,23 @@ def broad(L, cat):
     if re.search(r'과학|기술|시설|임대|사업', L): return 'corporate'
     return 'default'
 
+FOOD_KEYS = set(['pizza','chicken','jokbal','chinese','korean_soup','bunsik','vietnamese','noodles','japanese','seafood','korean_bbq','burger','bar','western','bakery','cafe','dessert','korean_baekban'])
+GENERIC_FOOD = set(['korean_baekban','food'])
+def match_rules(s, food_only=False):
+    if not s: return ''
+    for k, rx in RULES:
+        if food_only and k not in FOOD_KEYS: continue
+        if rx.search(s): return k
+    return ''
+
 def key_for(catS, catM, catL, name, category=''):
     spec = ' '.join([x for x in [category, catS] if x]).strip()
     k = match_rules(spec)
-    if k: return k, 'A'
+    if k and k not in GENERIC_FOOD: return k, 'A'
+    if k:
+        kn = match_rules(name, True)
+        if kn and name_allowed(kn, catL): return kn, "A'"
+        return k, 'A2'
     k = match_rules(name)
     if k and name_allowed(k, catL): return k, 'B'
     k = match_rules(catM)
