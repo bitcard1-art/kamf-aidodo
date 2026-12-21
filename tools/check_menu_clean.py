@@ -56,7 +56,8 @@ MEASURE_JS = r"""
     const r = s.getBoundingClientRect(); const cs = getComputedStyle(s);
     return r.width > 2 && r.height > 2 && cs.position !== 'absolute' && cs.visibility !== 'hidden' && cs.display !== 'none';
   }).map(s => (s.innerText || '').trim()).filter(Boolean).join(' ').trim();
-  const hdrIds = ['plPickleBtn','plHandoffBtn','ownerLoginBtn','placeMenuBtn'];
+  /* 2026-12-21 손님 화면 다이어트: 「안내문 복사」(plHandoffBtn)는 손님 헤더에서 제거됨 */
+  const hdrIds = ['plPickleBtn','ownerLoginBtn','placeMenuBtn'];
   const hdr = hdrIds.map(id => { const e = document.getElementById(id); if (!e) return {id, missing:true};
     const r = e.getBoundingClientRect(); return {id, label: visText(e), title: e.getAttribute('title')||'', aria: e.getAttribute('aria-label')||'', x: Math.round(r.x), w: Math.round(r.width), h: Math.round(r.height), right: Math.round(r.right)}; });
   return { hdr,
@@ -142,9 +143,8 @@ def run():
                 for a, c in zip(xs, xs[1:]):
                     check(a["right"] <= c["x"] + 1, f"[{tag}] 상단 버튼 겹침 {a['id']}→{c['id']}")
                 check(xs[-1]["right"] <= w, f"[{tag}] 상단 버튼이 화면 밖 {xs[-1]['right']}")
-                # 툴팁/라벨 — 확성기 복사 표기
-                hoff = [bt for bt in m["hdr"] if bt["id"] == "plHandoffBtn"][0]
-                check(HANDOFF_WORD[lang].lower() in (hoff.get("label","") + " " + hoff.get("aria","") + " " + hoff.get("title","")).lower() or "copy" in (hoff.get("label","")+hoff.get("title","")).lower() or "안내" in hoff.get("label",""), f"[{tag}] 확성기 라벨에 복사 표기 없음: {hoff}")
+                # 손님 헤더에는 「안내문 복사」 버튼이 없다 (2026-12-21)
+                check(pg.evaluate("()=>!document.querySelector('#guestApp #plHandoffBtn')"), f"[{tag}] 손님 헤더에 안내문 복사 버튼이 남음")
                 login = [bt for bt in m["hdr"] if bt["id"] == "ownerLoginBtn"][0]
                 check(LOGIN_WORD[lang].lower() in (login.get("label","")+login.get("title","")).lower() or "로그인" in login.get("label",""), f"[{tag}] 로그인 라벨 없음: {login}")
 

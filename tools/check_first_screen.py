@@ -9,7 +9,7 @@ usage
 무엇을 보는가
   1. (layout) 1440×900 · 390×844 — 콘솔/페이지 에러 0, 가로 넘침 0px, 빠른 칩·지도가 첫 화면에
   2. (ui) 「자세히 보기」 접기/펼치기, 「내 주변」+위치 허용 → 가장 가까운 시·군·구 자동 전환, 위치 거부 → 기본 지역 유지
-  3. (live) 지도 안내 바 지표 = GET api.aidodo.kr/v1/kamf/stats 값
+  3. (2026-12-21 손님 화면 다이어트) 지도 위 내부 DB 숫자판(#dfLiveStats)·필터 아래 출처 줄(#ikSourceLine)·「안내문 복사」(#plHandoffBtn)·1·2층 구조(#dfMore)·3대 인프라(.sec-infra)가 손님 화면에 없어야 한다.
 
 스크린샷: screenshots/qa-simplify/
 """
@@ -63,11 +63,12 @@ LAYOUT_JS = r"""
     mapVisibleInFirst: (function () { const e = document.querySelector('#dfMap'); if (!e) return null; const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })(),
     doc: document.documentElement.scrollHeight, vh: innerHeight,
     aboutHidden: about ? about.hidden : null,
-    stats: {
-      total: (document.getElementById('dfLsTotal') || {}).textContent,
-      consent: (document.getElementById('dfLsConsent') || {}).textContent,
-      ai: (document.getElementById('dfLsAi') || {}).textContent,
-      at: (document.getElementById('dfLsAt') || {}).textContent
+    removed: {
+      liveStats: !!document.getElementById('dfLiveStats'),
+      sourceLine: !!document.getElementById('ikSourceLine'),
+      handoff: !!document.getElementById('plHandoffBtn'),
+      dfMore: !!document.getElementById('dfMore'),
+      infra: !!document.querySelector('.sec-infra')
     },
     region: (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? window.KAMF_IKSAN.region() : null,
     regionName: (window.KAMF_IKSAN && window.KAMF_IKSAN.regionName) ? window.KAMF_IKSAN.regionName() : null,

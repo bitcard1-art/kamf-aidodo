@@ -3555,7 +3555,8 @@
   }
 
   function dfSetSector(s, opts) {
-    if (['local', 'enterprise', 'public'].indexOf(s) < 0) return;
+    /* 2026-12-21 손님 화면 다이어트 — 손님 화면은 동네 매장 하나만 둔다(기업·지자체 탭 제거). */
+    s = 'local';
     dfSector = s;
     try {
       const base = location.pathname + location.search;
@@ -4629,8 +4630,7 @@
   function renderDirFront() {
     const host = document.querySelector('#dirFront');
     if (!host) return;
-    const hs = dfSectorFromHash();
-    if (hs) dfSector = hs;
+    dfSector = 'local';
     const total = DIR_ORDER.length;
     const chips = [
       ['open', L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中')],
@@ -4639,11 +4639,10 @@
       ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')]
     ];
     host.innerHTML = '' +
-      /* 첫 화면 — 설명 문단 없이 콤팩트 3단 탭만. 이용 안내는 ☰ 메뉴의 「이용 안내 · AI 상담」으로 옮겼다. */
+      /* 첫 화면 — 손님에게 필요한 검색·지도·매장만 (2026-12-21 손님 화면 다이어트: 3단 탭·내부 지표 제거). */
       '<section class="sec-gate" id="secGate">' +
         '<div class="sec-gate-in">' +
-          '<h1 class="sec-h1-sr" id="secH1">' + (dfSectorMeta()[dfSector] || dfSectorMeta().local).h1 + '</h1>' +
-          '<div class="sec-tabs" role="tablist" aria-label="' + L5('정문 선택', 'Choose a front door', 'Chọn cổng chính', '玄関を選ぶ', '選擇入口') + '">' + dfSectorTabsHtml() + '</div>' +
+          '<h1 class="sec-h1-sr" id="secH1">' + dfSectorMeta().local.h1 + '</h1>' +
           /* 앱 설치 — 스마트폰에서 앱처럼 설치(홈 화면에 추가). Android 는 beforeinstallprompt, iOS·PC 는 안내 모달. */
           '<div class="sec-gate-inst">' +
             '<span class="sec-install-n">' + L5('홈 화면에 추가하면 앱처럼 열립니다', 'Add it to the home screen and it opens like an app', 'Thêm vào màn hình chính để mở như ứng dụng', 'ホーム画面に追加するとアプリのように開きます', '加到主畫面就像 App 一樣開啟') + '</span>' +
@@ -4658,12 +4657,8 @@
         '</div>' +
       '</section>' +
 
-      '<div id="dfLocalBody" role="tabpanel" aria-labelledby="secTab-local" data-sector-only="local"' + secHid('local') + '>' +
+      '<div id="dfLocalBody" role="tabpanel">' +
       '<section class="df-main" id="dfFind">' +
-        '<div class="df-pilotnote" role="note">' +
-          '<p class="df-pn-t">' + L5('AIDODO 통합 DB 기초 풀 위에서, 로그인 즉시 무료 시작 매장 파일럿을 모집 중입니다 — 한 동네·한 업종 100곳 목표', 'On top of the AIDODO integrated DB base pool, we are recruiting an owner sign-in & free start pilot — 100 stores in one neighbourhood and one category', 'Trên nền CSDL tích hợp AIDODO, đang tuyển thử nghiệm chủ quán đăng nhập·bắt đầu miễn phí — 100 quán trong một khu phố, một ngành', 'AIDODO統合DBの基礎プールの上で、オーナーのログイン無料開始店舗のパイロットを募集中 — 一つの街・一つの業種100店が目標', '在 AIDODO 整合資料庫基礎池之上，正招募老闆登入·免費開始店家試辦 — 一個街區、一個業別 100 家為目標') + '</p>' +
-          '<p class="df-pn-d">' + L5('지도에 깔린 수는 공개 기본 정보(미등록)입니다. 입점·기본 AI 응대 월 29,000원부터(VAT 별도) · 첫 3개월 무료 파일럿', 'The number on the map counts public basics (unregistered). Listing and basic AI response from ₩29,000/month (VAT excluded) · first 3 months free', 'Số trên bản đồ là thông tin cơ bản công khai (chưa đăng ký). Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT) · 3 tháng đầu miễn phí', '地図上の数は公開基本情報（未登録）です。掲載・基本AI応答は月29,000ウォンから（VAT別）・最初の3か月は無料パイロット', '地圖上的數字是公開基本資訊（未登錄）。上架與基本 AI 應對月 29,000 韓元起（VAT 另計）· 前 3 個月免費試辦') + '</p>' +
-        '</div>' +
         '<div class="df-searchwrap">' +
           '<div class="df-searchbig">' +
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
@@ -4708,18 +4703,6 @@
         '<div class="df-split">' +
           '<div class="df-map-wrap" id="dfMapWrap">' +
             '<div class="df-map-bar">' +
-              '<div class="df-livestats" id="dfLiveStats" role="status" aria-live="polite" title="' + L5('api.aidodo.kr/v1/kamf/stats 에서 60초마다 읽습니다. 적재 DB(소상공인·기업 리드·국내 중소기업·공공기관)와 Overture 전 세계 원천을 분리해 표시하고, 실제로 접수된 사장님 무료 시작과 AI 응대만 따로 셉니다.', 'Read from api.aidodo.kr/v1/kamf/stats every 60 seconds. Loaded DB counts (small businesses, business leads, Korean SMEs, public institutions) are shown separately from the Overture global source; only real owner free starts and AI replies are counted.', 'Đọc từ api.aidodo.kr/v1/kamf/stats mỗi 60 giây. CSDL đã nạp (hộ kinh doanh, doanh nghiệp tiềm năng, SME Hàn Quốc, cơ quan công) hiển thị tách biệt với nguồn toàn cầu Overture; chỉ đếm lượt chủ quán bắt đầu miễn phí và AI trả lời thật.', 'api.aidodo.kr/v1/kamf/stats を60秒ごとに読みます。適載済みDB（小規模事業者・企業リード・韓国中小企業・公共機関）とOverture世界原典を分けて表示し、実際に受け付けたオーナーの無料開始とAI応答だけを数えます。', '每 60 秒讀取 api.aidodo.kr/v1/kamf/stats。已載入資料庫（小微商家、企業名單、韓國中小企業、公共機構）與 Overture 全球原始資料分開顯示，只計真實收到的老闆免費開始與 AI 回覆。') + '">' +
-                '<span class="df-ls-live" aria-hidden="true"></span>' +
-                '<span class="df-ls is-unified"><span class="df-ls-k">' + L5('통합 DB 총합', 'Unified DB total', 'Tổng DB hợp nhất', '統合DB合計', '整合資料庫總計') + '</span><b id="dfLsUnified">—</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('소상공인 적재 DB', 'Loaded small-business DB', 'CSDL hộ kinh doanh đã nạp', '小規模事業者DB適載済み', '已載入小微商家DB') + '</span><b id="dfLsTotal">7,922,548</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('기업 리드', 'Business leads', 'Doanh nghiệp tiềm năng', '企業リード', '企業名單') + '</span><b id="dfLsLeads">5,275,245</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 筆') + '</span></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('국내 중소기업', 'Korean SMEs', 'SME Hàn Quốc', '韓国中小企業', '韓國中小企業') + '</span><b id="dfLsSme">3,822,435</b><span class="df-ls-u">' + L5('곳', '', '', '社', ' 家') + '</span></span>' +
-                '<span class="df-ls"><span class="df-ls-k">' + L5('공공기관', 'Public institutions', 'Cơ quan công', '公共機関', '公共機構') + '</span><b id="dfLsPublic">180</b><span class="df-ls-u">' + L5('곳', '', '', '機関', ' 家') + '</span></span>' +
-                '<span class="df-ls is-consent"><span class="df-ls-k">' + L5('무료 시작 매장', 'Started free', 'Quán bắt đầu miễn phí', '無料開始店舗', '免費開始店家') + '</span><b id="dfLsConsent">—</b><span class="df-ls-u">' + L5('곳', '', '', '店', ' 家') + '</span></span>' +
-                '<span class="df-ls is-ai"><span class="df-ls-k">' + L5('AI 응대', 'AI replies', 'AI trả lời', 'AI応答', 'AI 回覆') + '</span><b id="dfLsAi">—</b><span class="df-ls-u">' + L5('건', '', '', '件', ' 次') + '</span></span>' +
-                '<span class="df-ls-at" id="dfLsAt"></span>' +
-                '<span class="df-ls is-over" id="dfLsOverWrap" style="flex-basis:100%;margin-top:2px"><span class="df-ls-k">' + L5('Overture 전 세계 원천 — 적재 DB와 별도 · S3 실시간 직결', 'Overture global source — separate from loaded DB · live S3', 'Nguồn toàn cầu Overture — riêng với CSDL đã nạp · S3 trực tiếp', 'Overture世界原典 — 適載済みDBと別枠・S3リアルタイム直結', 'Overture 全球原始資料 — 與已載入資料庫分開 · S3 即時直連') + '</span><b id="dfLsOverture">99,022,406</b><span class="df-ls-u">' + L5('곳 · 약 1억 건', ' places · ~100M', ' địa điểm · ~100 triệu', '店 · 約1億件', ' 家 · 約 1 億筆') + '</span><span class="df-ls-at" id="dfLsOvertureAt"></span></span>' +
-              '</div>' +
               '<p id="dfScanHint">' + L5('「AI 스캔」을 누르면 지금 보이는 영역의 매장을 업종·동별로 집계합니다', 'Press “AI scan” to count the stores in the area you see now, by category and neighbourhood', 'Nhấn “AI quét” để đếm quán trong vùng đang thấy, theo ngành và phường', '「AIスキャン」を押すと、いま見えている範囲の店舗を業種・地域別に集計します', '按「AI 掃描」會統計目前可見範圍內的店家（依業別、區域）') + '</p>' +
               '<button type="button" class="df-scanbtn df-fitall" data-dnear title="' + L5('위치를 허용하시면 지금 계신 곳으로, 허용하지 않으시면 서울시청(37.5665, 126.9780) 중심으로 지도를 옮깁니다.', 'Allow location and the map moves to where you are; otherwise to the centre of Seoul City Hall (37.5665, 126.9780).', 'Cho phép vị trí để bản đồ tới chỗ bạn đang ở; nếu không, tới trung tâm Toà thị chính Seoul (37.5665, 126.9780).', '位置情報を許可すると現在地へ、許可しない場合はソウル市庁（37.5665, 126.9780）中心へ地図を移します。', '允許定位就移到您所在的位置；不允許則移到首爾市廳（37.5665, 126.9780）的中心。') + '">' + PL_ICON.pin + L5('내 위치', 'My location', 'Vị trí của tôi', '現在地', '我的位置') + '</button>' +
               '<button type="button" class="df-scanbtn is-ready" data-dscan title="' + L5('지금 화면에 보이는 지도 영역의 매장을 업종·동별로 집계합니다. 지도를 옮기면 그 영역을 다시 집계합니다.', 'Counts the stores in the map area you see now, by category and neighbourhood. Move the map to count another area.', 'Đếm quán trong vùng bản đồ đang thấy, theo ngành và phường. Di chuyển bản đồ để đếm vùng khác.', 'いま画面に見えている地図範囲の店舗を業種・地域別に集計します。地図を動かすとその範囲を集計し直します。', '統計目前畫面可見地圖範圍內的店家（依業別、區域）。移動地圖後會重新統計該範圍。') + '">' + PL_ICON.ai + L5('이 지도 안에서 AI 스캔', 'AI scan in this map', 'AI quét trong bản đồ này', 'この地図内をAIスキャン', '在此地圖內 AI 掃描') + '</button>' +
@@ -4747,162 +4730,21 @@
               '<div class="ik-more-s" id="ikGpMore" role="status" aria-live="polite" hidden></div>' +
             '</div>' +
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
-            '<p class="df-note">' + L5('지도와 목록의 통합 DB 매장은 AIDODO가 통합·검증한 공개 기본 정보(상호·업종·주소·전화·영업시간)입니다. 사장님이 확인하지 않은 값은 “미등록(사장님 미확인) 정보”로 표시하고, 메뉴·예약·상담은 사장님이 로그인해 무료로 시작한 매장만 열립니다. 확인되지 않은 값을 AI가 지어내지 않습니다. 정보 정정·삭제 요청 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', 'Integrated-DB stores on the map and in the list are public basics AIDODO holds and verified (name, category, address, phone, hours). Values the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”; menu, bookings and enquiries open only for stores whose owner has signed in and started free. The AI never invents an unconfirmed value. Correction or deletion requests → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', 'Quán trong CSDL tích hợp trên bản đồ và danh sách là thông tin cơ bản công khai AIDODO đã tích hợp, xác minh (tên, ngành, địa chỉ, điện thoại, giờ mở). Giá trị chủ quán chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; thực đơn, đặt chỗ, tư vấn chỉ mở với quán chủ đã đăng nhập, bắt đầu miễn phí. AI không bịa giá trị chưa xác nhận. Yêu cầu chỉnh sửa, xóa → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', '地図と一覧の統合DB店舗は、AIDODOが統合・検証した公開基本情報（店名・業種・住所・電話・営業時間）です。オーナーが確認していない値は「未登録（オーナー未確認）情報」と表示し、メニュー・予約・問い合わせはオーナーがログインして無料開始した店舗だけ開きます。確認できない値をAIが作ることはありません。情報の訂正・削除のご要望 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>', '地圖與清單中的整合資料庫店家，為 AIDODO 整合、驗證的公開基本資訊（店名、業別、地址、電話、營業時間）。老闆未確認的值標示為「未登錄（老闆未確認）資訊」，菜單、預約、諮詢只對老闆登入並免費開始的店家開放。AI 不會編造未確認的值。資訊更正、刪除請求 → <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a>') + '</p>' +
           '</aside>' +
         '</div>' +
         '<div class="df-scan-note" id="dfScanNote" hidden></div>' +
         '<div class="ik-scan" id="ikScan" hidden></div>' +
-        '<p class="df-map-note">' + L5('지도는 처음에 내 위치 근처에서 시작하고, 위치를 허용하지 않으면 서울시청(37.5665, 126.9780)을 중심으로 시작합니다. 위 시·도 → 시·군·구로 전국과 해외 95개 도시 어디든 바꿀 수 있습니다. 타일을 불러오지 못하면 지도 대신 목록으로 안내합니다.', 'The map opens around your current location; if location is not allowed it starts on Seoul City Hall (37.5665, 126.9780). Use Province → District above to move anywhere in Korea or to one of the 95 cities abroad. If tiles cannot load, the list stands in for the map.', 'Bản đồ mở quanh vị trí hiện tại; nếu không cho phép vị trí, bản đồ bắt đầu ở Toà thị chính Seoul (37.5665, 126.9780). Dùng Tỉnh → Quận/huyện ở trên để chuyển tới bất kỳ đâu ở Hàn Quốc hoặc 95 thành phố nước ngoài. Nếu không tải được bản đồ, danh sách thay thế.', '地図は最初に現在地の近くから始まり、位置情報を許可しない場合はソウル市庁（37.5665, 126.9780）中心で始まります。上の市·道→市区郡で韓国全国と海外95都市のどこへでも変えられます。タイルを読み込めない場合は一覧で案内します。', '地圖一開始會在您目前位置附近，若不允許定位則以首爾市廳（37.5665, 126.9780）為中心。用上方市·道→市郡區可切換韓國全國與海外 95 城市任何一處。若圖磚無法載入，以清單代替。') + '</p>' +
       '</section>' +
 
-      '<details class="df-more" id="dfMore">' +
-        '<summary class="df-more-s"><span>' + L5('지도 안내 · 매장 통계 · 매장 등록', 'About the map · store data · owner sign-up', 'Về bản đồ · dữ liệu quán · đăng ký chủ quán', '地図の説明・店舗統計・店舗登録', '地圖說明 · 店家統計 · 店家註冊') + '</span>' +
-          '<span class="df-more-i" aria-hidden="true">▾</span></summary>' +
-        '<div class="df-more-in">' +
-      '<section class="df-why" id="dfLayers">' +
-        '<div><b>' + L5('1층 · 공개 발견(무료 시작 전)', 'Layer 1 · public discovery (before free start)', 'Tầng 1 · khám phá công khai (trước khi bắt đầu miễn phí)', '1層 · 公開発見（無料開始前）', '1 層 · 公開發現（免費開始前）') + '</b><span>' + L5('상호·업종·주소·대표 전화·영업시간 등 공개 기본 정보만 AI가 찾기 쉽게 정리합니다. “미등록(사장님 미확인) 정보”로 표시하고 출처·기준일을 적으며, 예약·상담·조율 버튼은 열지 않습니다. 비공개 개인정보는 빼고, 정보 정정·삭제 요청은 cs.aidodo.kr에서 받습니다.', 'Only public basics — name, category, address, main phone, hours — are organised for AI to find. Marked “unregistered (owner-unconfirmed) info” with source and as-of date; booking, enquiry and coordination buttons stay closed. Private personal data is left out, and correction or deletion requests go to cs.aidodo.kr.', 'Chỉ thông tin cơ bản công khai — tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa — được sắp xếp để AI dễ tìm. Ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)” kèm nguồn, ngày chuẩn; nút đặt chỗ, tư vấn, điều phối không mở. Không gồm thông tin cá nhân riêng tư; yêu cầu chỉnh sửa, xóa gửi về cs.aidodo.kr.', '店名・業種・住所・代表電話・営業時間など公開基本情報だけをAIが探しやすい形に整理します。「未登録（オーナー未確認）情報」と表示し出典・基準日を添え、予約・問い合わせ・調整ボタンは開きません。非公開の個人情報は除き、訂正・削除のご要望は cs.aidodo.kr で承ります。', '只把店名、業別、地址、代表電話、營業時間等公開基本資訊整理成 AI 容易尋找的樣貌。標示「未登錄（老闆未確認）資訊」並附來源與基準日，預約、諮詢、協調按鈕不開放。不含非公開個人資料，資訊更正、刪除請求請洽 cs.aidodo.kr。') + '</span></div>' +
-        '<div><b>' + L5('2층 · 로그인 즉시 무료 시작 후', 'Layer 2 · after sign-in and free start', 'Tầng 2 · sau khi đăng nhập và bắt đầu miễn phí', '2層 · ログイン即時無料開始後', '2 層 · 登入即免費開始後') + '</b><span>' + L5('사장님이 로그인해 무료로 시작하면 메뉴·가격 확정, 주차·편의, 예약 규칙, 문의 접수, AI 비서 명함 상담·사전 조율, 카카오 채널 버튼이 열립니다. “사장님 확인 완료”로 표시하며, 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'Once the owner signs in and starts free, the menu and prices are confirmed and parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. Marked “owner-confirmed”; each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập và bắt đầu miễn phí, thực đơn·giá được xác nhận và chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao mở ra. Ghi “chủ quán đã xác nhận”; từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして無料開始すると、メニュー・価格の確定、駐車場・設備、予約ルール、問い合わせ受付、AI秘書名刺相談・事前調整、Kakaoチャンネルボタンが開きます。「オーナー確認済み」と表示し、同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入並免費開始後，菜單與價格確認、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。標示「老闆已確認」，同意項目可逐項開關，隨時撤回。') + '</span></div>' +
-      '</section>' +
-      '<section class="df-why">' +
-        '<div><b>' + L5('사람에게는', 'For people', 'Cho người', '人には', '對人') + '</b><span>' + L5('매장 플레이스 — 메뉴·영업시간·예약·정보', 'a store place page — menu, hours, bookings, info', 'trang quán — thực đơn, giờ, đặt chỗ, thông tin', '店舗プレイス — メニュー・営業時間・予約・情報', '店家頁 — 菜單、營業時間、訂位、資訊') + '</span></div>' +
-        '<div><b>' + L5('AI 비서에게는', 'For AI assistants', 'Cho trợ lý AI', 'AI秘書には', '對 AI 助理') + '</b><span>' + L5('JSON-LD·llms.txt — 같은 값을 읽습니다', 'JSON-LD and llms.txt — the same values', 'JSON-LD và llms.txt — cùng giá trị', 'JSON-LD・llms.txt — 同じ値を読みます', 'JSON-LD 與 llms.txt — 讀到相同內容') + '</span></div>' +
-        '<div><b>' + L5('실방문은', 'Real visits', 'Lượt đến thật', '実来店は', '真實到店') + '</b><span>' + L5('예약·QR 체크인·결제 기록으로 검증', 'verified by booking, QR check-in and payment records', 'xác minh bằng đặt chỗ, check-in QR, thanh toán', '予約・QRチェックイン・決済記録で検証', '以預約、QR 打卡、付款紀錄驗證') + '</span></div>' +
-      '</section>' +
-
-      '<section class="df-db" id="dfDb">' +
-        '<div class="df-sec-h"><h2>' + L5('전국 · 글로벌 소상공인 DB 현황', 'Nationwide & global small-business database', 'CSDL hộ kinh doanh toàn quốc & toàn cầu', '全国・グローバル小規模事業者DB', '全國 · 全球小微商家資料庫') + '</h2><p>' + L5('AIDODO 자체 검증·통합 데이터 기준 · 수집 전 매장은 올리지 않습니다', 'AIDODO’s own verified, integrated data · no store listed before collection', 'Dữ liệu AIDODO tự xác minh, tích hợp · không đăng trước khi thu thập', 'AIDODOが自ら検証・統合したデータ基準 · 収集前の店舗は載せません', 'AIDODO 自行驗證、整合的資料為準 · 收集前不先放店家') + '</p></div>' +
-        /* 숫자·권역·도시 목록은 아래 dfRenderIntlDb()가 window.KAMF_INTL 에서 읽어 그린다. */
-        '<div class="df-stats" id="dfDbStats"></div>' +
-        '<div class="df-dbregions" id="dfDbRegions"></div>' +
-        '<div class="df-dbcities" id="dfDbCities"></div>' +
-        '<p class="ik-dbsum" id="dfDbSum"></p>' +
-        '<p class="df-note">' + L5('전국 256개 시·군·구 통합 DB 매장은 공개 기본 정보(미등록·사장님 미확인)입니다. 메뉴·영업시간·예약은 사장님이 로그인해 무료로 시작한 매장만 열리며, 확인되지 않은 값을 AI가 지어내지 않습니다. 해외 95개 도시는 통합 DB 등록값만 보여 주고, 한국어 이름이 없으면 영어·현지 상호로 표기합니다.', 'Integrated-DB stores in all 256 Korean districts are public basics (unregistered · owner-unconfirmed). Menu, hours and bookings open only for stores whose owner has signed in and started free; the AI never invents an unconfirmed value. For the 95 cities abroad only integrated-DB values are shown; where a Korean name is missing the English or local name is used.', 'Quán trong CSDL tích hợp ở 256 quận/huyện Hàn Quốc là thông tin cơ bản công khai (chưa đăng ký · chủ quán chưa xác nhận). Thực đơn, giờ, đặt chỗ chỉ mở với quán chủ đã đăng nhập, bắt đầu miễn phí; AI không bịa giá trị chưa xác nhận. 95 thành phố nước ngoài chỉ hiển thị giá trị trong CSDL tích hợp; thiếu tên tiếng Hàn thì dùng tên tiếng Anh hoặc bản địa.', '韓国256市区郡の統合DB店舗は公開基本情報（未登録・オーナー未確認）です。メニュー・営業時間・予約はオーナーがログインして無料開始した店舗だけ開き、確認できていない値をAIが作ることはありません。海外95都市は統合DBの登録値のみ表示し、韓国語名がなければ英語・現地の店名で表記します。', '韓國 256 個市郡區的整合資料庫店家為公開基本資訊（未登錄 · 老闆未確認）。菜單、營業時間、預約只對老闆登入並免費開始的店家開放，AI 不會編造未確認的值。海外 95 城市只顯示整合資料庫登錄值，缺韓文名稱時以英文或當地店名標示。') + '</p>' +
-      '</section>' +
-
-      '<section class="df-b2b">' +
-        '<div class="df-b2b-txt">' +
-          '<p class="df-b2b-k">' + L5('중소기업 · 공공기관 · 해외 바이어', 'SMEs · public institutions · overseas buyers', 'Doanh nghiệp nhỏ và vừa · cơ quan công · người mua nước ngoài', '中小企業・公共機関・海外バイヤー', '中小企業 · 公共機構 · 海外買家') + '</p>' +
-          '<h2>' + L5('중소기업·공공기관·해외 바이어를 찾으시나요?', 'Looking for an SME, a public institution or overseas buyers?', 'Bạn tìm doanh nghiệp nhỏ và vừa, cơ quan công hoặc người mua nước ngoài?', '中小企業・公共機関・海外バイヤーをお探しですか？', '在找中小企業、公共機構或海外買家嗎？') + '</h2>' +
-          '<p>' + L5('이 통합 검색은 소상공인 매장·중소기업·공공기관을 함께 찾습니다. 소상공인은 캄프(kamf.aidodo.kr) 사장님 AI 매니저가 예약·문의·응대를 맡고(등록·목록 무료 + 첫 3개월 무료), 중소기업은 cs.aidodo.kr · 도도 오피스(KR-OFFICE)가 기업 CS·영업·협업을 맡습니다(첫 3개월 무료 시범). 공공기관은 퍼블릭(공공 전담 · KR-OFFICE 공공트랙)으로 이어집니다. 해외 바이어 32,379곳(190개국)은 b2b.aidodo.kr 에서 봅니다.', 'This unified search covers small-business stores, SMEs and public institutions together. Small businesses get the KAMF (kamf.aidodo.kr) owner AI manager for bookings, enquiries and replies (listing free + first 3 months free). SMEs are handled by cs.aidodo.kr · Dodo Office (KR-OFFICE) for corporate CS, sales and collaboration (first 3 months free trial). Public institutions connect to Public (dedicated public track at KR-OFFICE). The 32,379 overseas buyers (190 countries) are on b2b.aidodo.kr.', 'Tìm kiếm hợp nhất này gồm hộ kinh doanh (cửa hàng), doanh nghiệp nhỏ và vừa và cơ quan công. Hộ kinh doanh dùng trợ lý AI chủ quán KAMF (kamf.aidodo.kr) cho đặt chỗ, câu hỏi, trả lời (đăng ký, danh bạ miễn phí + 3 tháng đầu miễn phí). Doanh nghiệp nhỏ và vừa do cs.aidodo.kr · Dodo Office (KR-OFFICE) phụ trách CS, bán hàng, cộng tác (dùng thử 3 tháng đầu miễn phí). Cơ quan công kết nối tới Public (bộ phận công riêng · KR-OFFICE). 32.379 người mua nước ngoài (190 quốc gia) xem tại b2b.aidodo.kr.', 'この統合検索は小規模事業者の店舗・中小企業・公共機関を一緒に探します。小規模事業者はKAMF（kamf.aidodo.kr）のオーナーAIマネージャーが予約・問い合わせ・応対を担当（登録・掲載無料＋最初の3か月無料）、中小企業は cs.aidodo.kr・ドドオフィス（KR-OFFICE）が企業CS・営業・協業を担当（最初の3か月無料パイロット）、公共機関はパブリック（公共専任・KR-OFFICE 公共トラック）へつながります。海外バイヤー32,379社（190か国）は b2b.aidodo.kr で見られます。', '此整合搜尋一起找小微商家店家、中小企業與公共機構。小微商家由 KAMF（kamf.aidodo.kr）老闆 AI 經理負責預約、詢問與應對（上架、名錄免費 + 前 3 個月免費）；中小企業由 cs.aidodo.kr · 도도 오피스（KR-OFFICE）負責企業客服、業務與協作（前 3 個月免費試辦）；公共機構連到 퍼블릭（公共專責 · KR-OFFICE 公共軌道）。海外買家 32,379 家（190 國）請看 b2b.aidodo.kr。') + '</p>' +
-        '</div>' +
-        '<button type="button" class="pl-btn p" data-b2b>' + L5('b2b.aidodo.kr 열기', 'Open b2b.aidodo.kr', 'Mở b2b.aidodo.kr', 'b2b.aidodo.kr を開く', '開啟 b2b.aidodo.kr') + ' ↗</button>' +
-      '</section>' +
-
-      '<section class="df-owner">' +
-        '<div>' +
-          '<p class="df-owner-k">' + L5('② 사장님 — 내 매장 AI 연결', '② Owner — link my store to AI', '② Chủ quán — liên kết quán với AI', '② オーナー — 自店のAI連携', '② 老闆 — 串接我的店家 AI') + '</p>' +
-          '<h2 class="df-owner-h">' + L5('AI로 검색되지 않으면, 없는 가게와 같습니다', 'If AI cannot find you, it is the same as not being there', 'Nếu AI không tìm thấy, cũng như quán không tồn tại', 'AIで検索されなければ、ない店と同じです', 'AI 搜尋不到，就等於沒有這家店') + '</h2>' +
-          '<p>' + L5('고객도 옆집 경쟁 매장도 이미 AI로 묻고 찾고 있습니다. 사장님만 AI 밖에 서 있으면 손님 선택지에서도 뒤처집니다. 상호·주소 확인 후 로그인만 하시면 구글·네이버·AI 비서 연결은 저희가 대신 챙깁니다.', 'Customers — and the shop next door — already ask and search with AI. A shop that stays outside AI falls behind in the choices a guest sees. Once the name and address are confirmed and you sign in, we take care of the Google, Naver and AI-assistant connections for you.', 'Khách và cả quán bên cạnh đã hỏi và tìm bằng AI. Quán đứng ngoài AI sẽ bị bỏ lại trong lựa chọn của khách. Sau khi xác nhận tên, địa chỉ và đăng nhập, chúng tôi lo phần kết nối Google, Naver và trợ lý AI thay bạn.', 'お客様も隣の競合店も、すでにAIで尋ねて探しています。AIの外にいる店は、お客様の選択肢から外れていきます。店名・住所の確認とログインだけで、Google・Naver・AI秘書の接続はこちらで整えます。', '客人與隔壁競爭店家早已用 AI 詢問、搜尋。站在 AI 之外的店家，會在客人的選擇裡落後。確認店名與地址並登入後，Google、Naver 與 AI 助理的連結由我們代為處理。') + '</p>' +
-          '<p class="df-owner-n">' + L5('AI 검색이 읽을 수 있게 정보를 구조화해 둡니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.', 'The information is structured so AI search can read it. Ranking is decided by each AI; KAMF does not guarantee it.', 'Thông tin được cấu trúc để AI đọc được. Thứ hạng do từng AI quyết định; KAMF không bảo đảm.', 'AI検索が読めるよう情報を構造化します。表示順位は各AIが決め、KAMFは保証しません。', '把資訊結構化讓 AI 搜尋讀得到。曝光順序由各 AI 決定，KAMF 不保證。') + '</p>' +
-        '</div>' +
-        '<div class="df-owner-acts">' +
-          '<button type="button" class="pl-btn p" data-plogin>' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' →</button>' +
-          '<button type="button" class="pl-btn" data-plogin>' + L5('사장님 로그인 · 무료 도입 신청', 'Owner sign-in · apply for free', 'Đăng nhập chủ quán · đăng ký miễn phí', 'オーナーログイン・無料導入申し込み', '老闆登入 · 免費導入申請') + '</button>' +
-        '</div>' +
-      '</section>' +
-        '</div>' +
-      '</details>' +
       '</div>' +
-      dfEnterpriseHtml() +
-      dfPublicHtml() +
-      dfInfraHtml();
-    dfRenderEntDemo();
-    dfRenderEntSample();
-    dfRenderPubDemo();
-    dfRenderPubApprove();
-    dfRenderIntlDb();
     dfRenderMapFallback();
     dfRenderTrendChips();
-    /* 숨은 지도는 만들지 않는다 — 표시 폭 0에서 Leaflet 좌표 계산이 NaN이 되어
-       기업·공공 탭에서 페이지 에러(Invalid LatLng)가 났다(2026-12-16). 동네 매장 탭에서 만들고,
-       나중에 그 탭으로 돌아올 때 dfApplySector 가 만든다. */
-    if (dfSector === 'local') dfInitMap();
+    /* 첫 화면 지도 초기화 */
+    dfInitMap();
     dfRunSearch(false);
-    dfLoadStats();
     setTimeout(dfAutoLocation, 900);
   }
 
-  /* ---------------- 실전 지표 (GET api.aidodo.kr/v1/public/stats + /v1/kamf/stats) -------------
-     단일 정본(통합 DB 총합·소상공인·기업 리드·국내 중소기업·공공기관·Overture)은 /v1/public/stats 에서,
-     사장님 동의·AI 응대 실적은 /v1/kamf/stats 에서 읽는다. 둘 다 60초마다 갱신. */
-  const DF_PUBLIC_STATS_URL = 'https://api.aidodo.kr/v1/public/stats';
-  const DF_STATS_URL = 'https://api.aidodo.kr/v1/kamf/stats';
-  let dfStatsTimer = null;
-
-  function dfNum(n) {
-    const v = Number(n);
-    if (!isFinite(v)) return null;
-    try { return v.toLocaleString('en-US'); } catch (e) { return String(v); }
-  }
-
-  function dfStatsText(j, k) {
-    const total = document.getElementById('dfLsTotal');
-    const consent = document.getElementById('dfLsConsent');
-    const ai = document.getElementById('dfLsAi');
-    const at = document.getElementById('dfLsAt');
-    if (!total) return;
-    const okPub = !!(j && j.ok !== false);
-    const ok = !!(k && k.ok !== false);
-    const uni = (okPub && j && j.unified) || {};
-    const ub = uni.breakdown || {};
-    const c = (ok && k && k.db_counts) || {};
-    const ov = (ok && k && k.overture_source) || (okPub && j && j.unified && j.unified.overture) || {};
-    const setNum = function (id, v) { const el = document.getElementById(id); if (el) el.textContent = v == null ? '—' : dfNum(v); };
-    if (okPub) {
-      setNum('dfLsUnified', j.unified_total != null ? j.unified_total : uni.total);
-      setNum('dfLsTotal', ub.stores != null ? ub.stores : c.small_business_stores);
-      setNum('dfLsLeads', ub.leads != null ? ub.leads : c.business_leads);
-      setNum('dfLsSme', ub.kr_companies != null ? ub.kr_companies : c.domestic_sme);
-      setNum('dfLsPublic', ub.public_institutions != null ? ub.public_institutions : c.public_institutions);
-      setNum('dfLsOverture', ub.overture_rows != null ? ub.overture_rows : ov.rows);
-    } else if (ok) {
-      setNum('dfLsTotal', k.total_directory_stores != null ? k.total_directory_stores : c.small_business_stores);
-      setNum('dfLsLeads', c.business_leads);
-      setNum('dfLsSme', c.domestic_sme);
-      setNum('dfLsPublic', c.public_institutions);
-      setNum('dfLsOverture', ov.rows);
-    }
-    if (ov && ov.release) {
-      const ovAt = document.getElementById('dfLsOvertureAt');
-      if (ovAt) {
-        const cities = ov.cities || ov.cities_loaded;
-        ovAt.textContent = ' · ' + ov.release + (cities ? ' · ' + dfNum(cities) + '개 도시' : '') + ' · 실시간 직결';
-      }
-    }
-    if (!okPub && !ok) {
-      consent.textContent = '—';
-      ai.textContent = '—';
-      at.textContent = L5('실시간 지표를 읽지 못했습니다', 'live figures unavailable', 'không đọc được số liệu trực tiếp', 'リアルタイム指標を取得できません', '無法讀取即時指標');
-      at.classList.add('is-err');
-      return;
-    }
-    consent.textContent = (ok && dfNum(k.consented_stores) !== null) ? dfNum(k.consented_stores) : '—';
-    ai.textContent = (ok && dfNum(k.ai_responses_total) !== null) ? dfNum(k.ai_responses_total) : '—';
-    at.classList.remove('is-err');
-    let hhmm = '';
-    try {
-      const d = (j && j.updated_at) || (k && k.updated_at) || new Date();
-      const dt = new Date(d);
-      hhmm = dt.toLocaleTimeString(lang === 'ko' ? 'ko-KR' : 'en-GB', { hour: '2-digit', minute: '2-digit' });
-    } catch (e) {}
-    at.textContent = hhmm ? L5(hhmm + ' 기준', 'as of ' + hhmm, 'lúc ' + hhmm, hhmm + ' 時点', hhmm + ' 為止') : '';
-  }
-
-  function dfLoadStats() {
-    const host = document.getElementById('dfLiveStats');
-    if (!host) return;
-    if (dfStatsTimer) { clearInterval(dfStatsTimer); dfStatsTimer = null; }
-    const load = function () {
-      if (!document.getElementById('dfLiveStats')) return;
-      if (document.visibilityState === 'hidden') return;
-      const get = function (u) {
-        return fetch(u, { cache: 'no-store', mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).catch(function () { return null; });
-      };
-      Promise.all([get(DF_PUBLIC_STATS_URL), get(DF_STATS_URL)]).then(function (rs) { dfStatsText(rs[0], rs[1]); });
-    };
-    load();
-    dfStatsTimer = setInterval(load, 60000);
-  }
 
   /* ---------------- 내 위치 → 가장 가까운 지역 자동 선택 ----------------
      256개 시·군·구 + 해외 95개 도시 중심 좌표 중 현재 좌표에서 가장 가까운 곳을 고른다.
@@ -5392,7 +5234,6 @@
         '<a class="df-kh-link" href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener">' + L5('🪪 의장 AI 비서 명함', '🪪 Chairman’s AI assistant card', '🪪 Danh thiếp trợ lý AI Chủ tịch', '🪪 会長のAI秘書名刺', '🪪 董事長 AI 助理名片') + ' ↗</a>' +
         '<a class="df-kh-link" href="' + KRSYS_PANC_LS + '" target="_blank" rel="noopener">' + L5('🪪 이동수 이사 명함', '🪪 Director Lee Dongsu’s AI assistant card', '🪪 Danh thiếp PANC GĐ Lee Dongsu', '🪪 李東洙取締役のAI秘書名刺', '🪪 李東洙理事 AI 助理名片') + ' ↗</a>' +
       '</div>' +
-      '<button type="button" class="df-kh-more" data-sector-go="enterprise">' + L5('기업 탭에서 전체 보기', 'See it all in the Companies tab', 'Xem đầy đủ ở tab Doanh nghiệp', '企業タブで全体を見る', '在企業頁查看全部') + ' →</button>' +
     '</div>';
   }
 
@@ -6645,7 +6486,7 @@
     if (mode === 'owner') setMode('guest', { keepTab: true, keepView: true, noHistory: true });
     const secM = h.match(/^#sector=(local|enterprise|public)$/);
     if (secM) {
-      dfSector = secM[1];
+      dfSector = 'local';
       if (plView !== 'dir') {
         plView = 'dir';
         closePlaceDrawer();
@@ -9303,12 +9144,7 @@
       html += '<p class="dw-kicker is-main">' + L5('손님 · 매장 찾기', 'Guests · find a store', 'Khách · tìm quán', 'お客様・店を探す', '顧客 · 找店家') + '</p>';
       html += dwRow('📍', L5('매장 찾기', 'Find stores', 'Tìm quán', 'お店を探す', '找店家'), L5('전국·글로벌 지도', 'Nationwide and global map', 'Bản đồ toàn quốc và toàn cầu', '全国・グローバル地図', '全國 · 全球地圖'), 'data-pdirback');
       html += dwRow('🎟️', L5('내 쿠폰 지갑', 'My coupon wallet', 'Ví mã của tôi', 'マイクーポン財布', '我的優惠券錢包'), L5('단골 매장·보유 쿠폰·친구 초대', 'Regular stores, coupons and invites', 'Quán khách quen, mã và lời mời', '常連店舗・クーポン・招待', '常客店家、優惠券與邀請'), 'data-fw-wallet');
-      html += dwRow('🏪', L5('동네 매장 (소상공인)', 'Local shops (small business)', 'Quán quanh đây (hộ kinh doanh)', '近所の店（小規模事業者）', '附近店家（小微商家）'), L5('검색·지도', 'Search · map', 'Tìm kiếm · bản đồ', '検索・地図', '搜尋 · 地圖'), 'data-sector-go="local"');
-      html += dwRow('🏢', L5('기업', 'Companies', 'Doanh nghiệp', '企業', '企業'), L5('견적·계약·고객센터', 'Quotes, contracts, support', 'Báo giá, hợp đồng, CS', '見積・契約・カスタマーサービス', '報價、合約、客服'), 'data-sector-go="enterprise"');
-      html += dwRow('🌏', L5('기업 · 해외 바이어 (B2B)', 'Companies · overseas buyers (B2B)', 'Doanh nghiệp · người mua nước ngoài (B2B)', '企業・海外バイヤー（B2B）', '企業 · 海外買家（B2B）'), 'b2b.aidodo.kr', 'data-b2b');
-      html += dwRow('🏛️', L5('지자체·공공 (시범 샘플)', 'Government · public (sample)', 'Chính quyền · công (bản mẫu)', '自治体・公共（試作サンプル）', '地方政府 · 公共（示範樣本）'), L5('민원·지방세·상하수도 시범 샘플', 'Civil service, local tax, utilities — sample', 'Hành chính, thuế, cấp thoát nước — bản mẫu', '住民窓口・地方税・上下水道の試作サンプル', '民政、地方稅、上下水道示範樣本'), 'data-sector-go="public"');
       html += dwRow('💬', L5('이용 안내 · AI 상담', 'How to use it · AI support', 'Hướng dẫn · tư vấn AI', 'ご利用案内・AI相談', '使用說明 · AI 諮詢'), L5('사용법 · 요금 · AI 비서 연결', 'How it works · pricing · assistant link', 'Cách dùng · giá · kết nối trợ lý AI', '使い方・料金・AI秘書接続', '使用方式 · 費用 · AI 助理連接'), 'data-help="use"');
-      html += dwRow('📊', L5('지도 안내 · 매장 통계', 'About the map · store data', 'Về bản đồ · dữ liệu quán', '地図の説明・店舗統計', '地圖說明 · 店家統計'), L5('지도에 담긴 매장 수와 기준', 'Store counts and the basis', 'Số quán và tiêu chí trên bản đồ', '地図に載る店舗数と基準', '地圖收錄的店家數與基準'), 'data-dfmore');
       html += dwRow('📲', L5('홈 화면에 추가 · 앱 안내', 'Add to home screen · app guide', 'Thêm vào màn hình chính · hướng dẫn ứng dụng', 'ホーム画面に追加・アプリ案内', '加到主畫面 · App 說明'), L5('앱처럼 열기 · 오프라인에서도 열림', 'Opens like an app · works offline too', 'Mở như ứng dụng · dùng cả khi offline', 'アプリのように開く・オフラインでも開く', '像 App 一樣開啟 · 離線也能開'), 'data-appinstall');
 
       /* 실증 매장이 있을 때만 제목을 그린다 — 연동 매장이 없으면 빈 섹션을 만들지 않는다. */

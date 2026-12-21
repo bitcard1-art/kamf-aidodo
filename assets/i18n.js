@@ -21,6 +21,7 @@
     handoffTitleAttr: ['Press to copy the guide text to paste into your Pickle / AI assistant', 'Nhấn để sao chép bản hướng dẫn dán vào Pickle / trợ lý AI của bạn', '押すとPickle・AI秘書に貼る案内文を自動でコピーします', '按下會自動複製要貼給 Pickle・AI 助理的說明'],
     ownerLoginTitle: ['Owner sign-in · KAMF sign-in', 'Đăng nhập chủ quán · đăng nhập KAMF', 'オーナーログイン・KAMF統合ログイン', '老闆登入 · KAMF 整合登入'],
     footGuide: ['How to use it', 'Hướng dẫn sử dụng', 'ご利用案内', '使用說明'],
+    footCorrect: ['Info correction / deletion request', 'Yêu cầu chỉnh sửa · xóa thông tin', '情報の訂正・削除のご要望', '資訊更正 · 刪除請求'],
     footOwnerLogin: ['Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入'],
     ariaKMenu: ['KAMF menu', 'Menu KAMF', 'KAMFメニュー', 'KAMF 選單'],
     pickleAria: ['Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理'],

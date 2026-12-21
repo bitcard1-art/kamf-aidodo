@@ -1624,23 +1624,16 @@
     var real = [];
     if (it.phone) real.push(it.phone);
     if (it.hours) real.push(it.hours);
-    var srcKo = srcBadge(it, true);
-    var note = ex
-      ? (real.length
-        ? TT([srcKo + ' 공개 기본 정보 · 미등록(사장님 미확인)', 'Public basics from ' + srcKo + ' · unregistered (owner-unconfirmed)', 'Thông tin cơ bản công khai từ ' + srcKo + ' · chưa đăng ký (chủ quán chưa xác nhận)', srcKo + ' 公開基本情報 · 未登録（オーナー未確認）', srcKo + ' 公開基本資訊 · 未登錄（老闆未確認）'])
-        : TT(['사장님 연동 전 · 전화·영업시간 미등록', 'Owner not linked · phone, hours not registered', 'Chưa liên kết chủ quán · điện thoại, giờ chưa có', 'オーナー未連携 · 電話・営業時間は未登録', '老闆未連結 · 電話、營業時間未登録']))
-      : TT(['미등록(사장님 미확인) 정보 · 영업시간·메뉴·전화 미등록', 'Unregistered (owner-unconfirmed) info · hours, menu, phone not registered', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận) · giờ, thực đơn, điện thoại chưa có', '未登録（オーナー未確認）情報 · 営業時間・メニュー・電話は未登録', '未登錄（老闆未確認）資訊 · 營業時間、菜單、電話未登錄']);
+    var gmap = googleMapsHref(it);
     return '<div class="ik-pop">' +
-      '<span class="ik-badge">' + srcBadge(it) + '</span>' +
       '<b>' + esc(it.name) + '</b>' +
       (alt ? '<span class="ik-pop-alt">' + esc(alt) + '</span>' : '') +
       '<span class="ik-pop-cat">' + esc(catLine(it)) + '</span>' +
       '<p class="ik-pop-addr">' + esc(it.addr) + (real.length ? '<br>' + esc(real.join(' · ')) : '') + '</p>' +
-      '<p class="ik-pop-note">' + note + '</p>' +
       (flags.length ? '<p class="ik-pop-flags">' + esc(flags.join(' · ')) + '</p>' : '') +
       '<div class="ik-pop-acts">' +
         '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['매장 정보 보기', 'Open store info', 'Xem thông tin quán', '店舗情報を見る', '查看店家資訊']) + '</button>' +
-        '<button type="button" class="ik-btn" data-ikclaim="' + esc(it.id) + '">' + TT(['사장님 무료 시작', 'Start free', 'Chủ quán bắt đầu miễn phí', '無料開始', '免費開始']) + '</button>' +
+        '<a class="ik-btn" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['사진·리뷰', 'Photos · reviews', 'Ảnh · đánh giá', '写真・口コミ', '照片 · 評論']) + '</a>' +
       '</div></div>';
   }
 
@@ -1805,9 +1798,7 @@
           dongs.map(function (d) {
             return '<option value="' + esc(d) + '"' + (state.dong === d ? ' selected' : '') + '>' + esc(dongLabel(d)) + ' (' + nfmt(state.byDong[d]) + ')</option>';
           }).join('') + '</select></label>' +
-      '</div>' +
-      '<p class="ik-total">' + total + '</p>' +
-      '<p class="ik-source" id="ikSourceLine">' + esc(datasetMetaText()) + ' · ' + esc(TT(['1층 공개 기본 정보(미등록·사장님 미확인)만 표시합니다.', 'Layer 1 public basics only (unregistered · owner-unconfirmed).', 'Chỉ hiển thị thông tin cơ bản công khai tầng 1 (chưa đăng ký · chủ quán chưa xác nhận).', '1層の公開基本情報（未登録・オーナー未確認）のみ表示します。', '僅顯示 1 層公開基本資訊（未登錄 · 老闆未確認）。'])) + ' · ' + correctionAnchor(TT(['정보 정정·삭제 요청', 'Correction / deletion request', 'Yêu cầu chỉnh sửa · xóa', '情報の訂正・削除のご要望', '資訊更正·刪除請求'])) + '</p>';
+      '</div>';
     var selC = document.getElementById('ikCat'), selD = document.getElementById('ikDong');
     if (selC) {
       selC.value = catSelValue();
@@ -1910,33 +1901,91 @@
     return TT(['미등록(사장님 미확인) 정보 · 예약·상담·조율은 로그인 즉시 무료 시작 후 열립니다.', 'Unregistered (owner-unconfirmed) info · booking, enquiries and coordination open after the owner signs in and starts free.', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận) · đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng nhập và bắt đầu miễn phí.', '未登録（オーナー未確認）情報 · 予約・問い合わせ・調整はログイン即時無料開始後に開きます。', '未登錄（老闆未確認）資訊 · 預約、諮詢、協調在老闆登入即免費開始後開放。']);
   }
 
+
+  /* ── 손님 유입용 구글 링크 — 무료 URL 방식만 쓴다(유료 Google Places API 호출 없음). ──
+     · 지도: https://www.google.com/maps/search/?api=1&query=매장명+주소 (+ place_id 가 있으면 query_place_id)
+     · 검색: https://www.google.com/search?q=매장명+지역+메뉴+리뷰 */
+  function googlePlaceId(it) {
+    if (!it) return '';
+    var direct = it.place_id || it.google_place_id || it.placeId || '';
+    if (direct) return String(direct);
+    var u = String(it.google_maps_url || it.googleMapsUrl || it.maps_url || '');
+    if (u) {
+      var m = u.match(/query_place_id=([^&]+)/) || u.match(/place_id[:=]([A-Za-z0-9_-]+)/);
+      if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+    }
+    return '';
+  }
+  function googleMapsHref(it) {
+    var q = [it.name, it.addr].filter(Boolean).join(' ').trim();
+    var pid = googlePlaceId(it);
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + (pid ? '&query_place_id=' + encodeURIComponent(pid) : '');
+  }
+  function googleSearchHref(it) {
+    var area = dispDong(it) || RN(state.active, 0) || '';
+    var q = [it.name, area, '메뉴 리뷰'].filter(Boolean).join(' ');
+    return 'https://www.google.com/search?q=' + encodeURIComponent(q);
+  }
+  /* 업종 대표 썸네일 — 매장 사진이 아직 없어도 빈 칸 대신 업종 이모지 타일을 보여 준다. */
+  function thumbEmoji(it) {
+    var L = String((it && it.catL) || '');
+    var S = String((it && it.catM) || '') + ' ' + String((it && it.catS) || '');
+    if (/카페|커피|다방/.test(S)) return '☕';
+    if (/빵|제과|디저트|아이스크림/.test(S)) return '🥐';
+    if (/음식/.test(L)) return '🍽️';
+    if (/소매/.test(L)) return '🛍️';
+    if (/숙박/.test(L)) return '🛏️';
+    if (/보건/.test(L)) return '💊';
+    if (/교육/.test(L)) return '📚';
+    if (/부동산/.test(L)) return '🏠';
+    if (/과학/.test(L)) return '💻';
+    if (/시설|임대/.test(L)) return '🏢';
+    if (/수리|개인/.test(L)) return /미용|이용|헤어|네일/.test(S) ? '✂️' : '🔧';
+    if (/예술|스포츠/.test(L)) return '🎨';
+    return '📍';
+  }
+  function thumbHTML(it, cls) {
+    var img = it && (it.photo || it.image || it.thumbnail || it.thumb || (it.photos && it.photos[0] && (it.photos[0].src || it.photos[0])) || '');
+    if (img) {
+      var src = typeof img === 'string' ? img : (img.src || '');
+      if (src) return '<div class="ik-thumb ' + (cls || '') + '"><img src="' + esc(src) + '" alt="' + esc(it.name) + '" loading="lazy"></div>';
+    }
+    return '<div class="ik-thumb ' + (cls || '') + '" aria-hidden="true"><span>' + thumbEmoji(it) + '</span></div>';
+  }
+
   /* ---------------- results ---------------- */
   function cardHTML(it) {
     var ex = isExt(state.active);
     var badge = '';
     if (it.flags & 1) badge = '<span class="ik-tag gold">' + TT(['백년가게', '100-yr', '100 năm', '百年店', '百年店']) + '</span>';
     else if (it.flags & 2) badge = '<span class="ik-tag gold">' + TT(['백년소공인', '100-yr maker', 'cơ sở 100 năm', '百年小工人', '百年工匠']) + '</span>';
+    var gmap = googleMapsHref(it);
+    var gsearch = googleSearchHref(it);
     return '<article class="ik-card" data-ikid="' + esc(it.id) + '">' +
-      '<div class="ik-name-row"><h3 class="ik-name"><button type="button" class="ik-name-btn" data-ikopen="' + esc(it.id) + '">' + esc(it.name) + '</button></h3>' +
-        '<span class="ik-cat-inline">' + esc(it.catS || it.catM) + '</span></div>' +
-      '<p class="ik-stat">' + esc(srcBadge(it)) + ' · ' + TT(['평점·리뷰 실시간 조회', 'live ratings on demand', 'xem điểm trực tiếp', '評価をリアルタイム取得', '即時查詢評分']) + '</p>' +
-      '<div class="ik-badges">' +
+      '<div class="ik-card-top">' +
         '<span class="ik-pill">' + esc(it.catL) + '</span>' +
         '<span class="ik-pill wait">' + esc(dispDong(it)) + '</span>' +
-        '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인) 정보', 'Unregistered (owner-unconfirmed) info', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）情報', '未登錄（老闆未確認）資訊']) + '</span>' +
-        badge + '</div>' +
-      '<p class="ik-menu">' + esc(catLine(it)) + '</p>' +
-      '<p class="ik-photo-note">' + TT(['사진 — 로그인 후 매장 사진 연결', 'Photos — connected after the owner signs in', 'Ảnh — liên kết sau khi chủ quán đăng nhập', '写真 — ログイン後に店舗写真を連携', '照片 — 老闆登入後連結店家照片']) + '</p>' +
-      '<p class="ik-coupon"><span class="ik-coupon-k">' + TT(['쿠폰 혜택', 'Coupon', 'Ưu đãi', 'クーポン', '優惠券']) + '</span>' + TT(['등록된 쿠폰·혜택 없음 (사장님 연동 대기)', 'No coupon or offer registered (awaiting owner)', 'Chưa có ưu đãi (chờ chủ quán)', '登録クーポン・特典なし（オーナー連携待ち）', '尚無優惠券（待老闆連結）']) + '</p>' +
+        '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인)', 'Unregistered (owner-unconfirmed)', 'Chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）', '未登錄（老闆未確認）']) + '</span>' +
+        badge +
+      '</div>' +
+      '<div class="ik-lead">' +
+        thumbHTML(it, 'ik-thumb-sm') +
+        '<div class="ik-lead-body">' +
+          '<h3 class="ik-name"><button type="button" class="ik-name-btn" data-ikopen="' + esc(it.id) + '">' + esc(it.name) + '</button></h3>' +
+          '<p class="ik-cat-inline">' + esc([it.catM, it.catS].filter(Boolean).join(' · ') || it.catL) + '</p>' +
+          '<p class="ik-addr">' + esc(it.addr) + ((it.phone || it.hours) ? '<br>' + esc([it.phone, it.hours].filter(Boolean).join(' · ')) : '') + '</p>' +
+        '</div>' +
+      '</div>' +
       '<div class="ik-chips">' +
         cardRateChip(it) +
       '</div>' +
       cardAiLine(it) +
-      '<p class="ik-addr">' + esc(it.addr) + ((it.phone || it.hours) ? '<br>' + esc([it.phone, it.hours].filter(Boolean).join(' · ')) : '') + '</p>' +
-      '<p class="ik-unreg-note">' + unregNote() + '</p>' +
-      '<p class="ik-source">' + esc(datasetMetaText()) + ' · ' + correctionAnchor(TT(['정보 정정·삭제 요청', 'Correction / deletion request', 'Yêu cầu chỉnh sửa · xóa', '情報の訂正・削除のご要望', '資訊更正·刪除請求'])) + '</p>' +
+      '<div class="ik-glinks">' +
+        '<a class="ik-gbtn is-map" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['구글 지도에서 사진·리뷰 보기', 'See photos & reviews on Google Maps', 'Xem ảnh · đánh giá trên Google Maps', 'Googleマップで写真・口コミを見る', '在 Google 地圖看照片 · 評論']) + '</a>' +
+        '<a class="ik-gbtn" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + TT(['구글에서 메뉴·영업정보 보기', 'See menu & hours on Google', 'Xem thực đơn · giờ mở trên Google', 'Googleでメニュー・営業情報を見る', '在 Google 看菜單 · 營業資訊']) + '</a>' +
+      '</div>' +
       '<div class="ik-card-acts">' +
-        '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['정보 보기', 'View info', 'Xem thông tin', '情報を見る', '查看資訊']) + '</button>' +
+        '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['매장 정보', 'Store info', 'Thông tin quán', '店舗情報', '店家資訊']) + '</button>' +
         '<button type="button" class="ik-btn" data-ikfocus="' + esc(it.id) + '">' + TT(['지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示']) + '</button>' +
         '<button type="button" class="ik-btn" data-ikclaim="' + esc(it.id) + '">' + TT(['사장님 무료 시작', 'Start free', 'Chủ quán bắt đầu miễn phí', '無料開始', '免費開始']) + '</button>' +
       '</div></article>';
@@ -2306,22 +2355,34 @@
     if (it.flags & 1) flags.push(TT(['백년가게', '100-year store', 'quán 100 năm', '百年店', '百年老店']));
     if (it.flags & 2) flags.push(TT(['백년소공인', '100-year small maker', 'cơ sở 100 năm', '百年小工人', '百年小工匠']));
     var waNum = String(it.wa || '').replace(/[^0-9]/g, '');
+    var gmap = googleMapsHref(it);
+    var gsearch = googleSearchHref(it);
     document.getElementById('ikModalBody').innerHTML =
-      '<div class="ik-m-badges"><span class="ik-badge">' + srcBadge(it) + '</span>' +
-        '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인) 정보', 'Unregistered (owner-unconfirmed) info', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）情報', '未登錄（老闆未確認）資訊']) + '</span>' +
-        flags.map(function (f) { return '<span class="ik-tag gold">' + esc(f) + '</span>'; }).join('') + '</div>' +
+      '<div class="ik-m-hero">' +
+        thumbHTML(it, 'ik-thumb-lg') +
+        '<div class="ik-m-hero-t">' +
+          '<div class="ik-m-badges">' +
+            '<span class="ik-pill">' + esc(it.catL || '') + '</span>' +
+            '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인) 정보', 'Unregistered (owner-unconfirmed) info', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）情報', '未登錄（老闆未確認）資訊']) + '</span>' +
+            flags.map(function (f) { return '<span class="ik-tag gold">' + esc(f) + '</span>'; }).join('') +
+          '</div>' +
+          '<p class="ik-m-addr">' + esc(it.addr) + (it.phone ? ' · ' + esc(it.phone) : '') + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ik-glinks ik-glinks-modal">' +
+        '<a class="ik-gbtn is-map" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['구글 지도에서 사진·리뷰 보기', 'See photos & reviews on Google Maps', 'Xem ảnh · đánh giá trên Google Maps', 'Googleマップで写真・口コミを見る', '在 Google 地圖看照片 · 評論']) + '</a>' +
+        '<a class="ik-gbtn" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + TT(['구글에서 메뉴·영업정보 보기', 'See menu & hours on Google', 'Xem thực đơn · giờ mở trên Google', 'Googleでメニュー・営業情報を見る', '在 Google 看菜單 · 營業資訊']) + '</a>' +
+      '</div>' +
       '<dl class="ik-kv">' +
-        '<div><dt>' + TT(['출처·기준일', 'Source · as of', 'Nguồn · ngày chuẩn', '出典・基準日', '來源 · 基準日']) + '</dt><dd>' + esc(datasetMetaText()) + '</dd></div>' +
         '<div><dt>' + TT(['주소', 'Address', 'Địa chỉ', '住所', '地址']) + '</dt><dd>' + esc(it.addr) + '</dd></div>' +
         '<div><dt>' + TT(['행정동', 'Area', 'Phường', '行政洞', '行政區']) + '</dt><dd>' + esc(dongPair(it)) + '</dd></div>' +
         '<div><dt>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</dt><dd>' + esc([it.catL, it.catM, it.catS].filter(Boolean).join(' · ')) + '</dd></div>' +
         (it.phone ? '<div><dt>' + TT(['전화', 'Phone', 'Điện thoại', '電話', '電話']) + '</dt><dd>' + esc(it.phone) + '</dd></div>' : '') +
         (it.hours ? '<div><dt>' + TT(['영업시간', 'Hours', 'Giờ mở cửa', '営業時間', '營業時間']) + '</dt><dd>' + esc(it.hours) + '</dd></div>' : '') +
         (it.website ? '<div><dt>' + TT(['홈페이지', 'Website', 'Trang web', 'サイト', '網站']) + '</dt><dd><a href="' + esc(it.website.indexOf('http') === 0 ? it.website : 'http://' + it.website) + '" target="_blank" rel="noopener">' + esc(it.website) + ' ↗</a></dd></div>' : '') +
-        (ex ? '' : '<div><dt>' + TT(['상가업소번호', 'Shop record ID', 'Mã cửa hàng', '店舗ID', '店家編號']) + '</dt><dd>' + esc(it.id) + '</dd></div>') +
         (it.floor ? '<div><dt>' + TT(['층', 'Floor', 'Tầng', '階', '樓層']) + '</dt><dd>' + esc(it.floor) + '</dd></div>' : '') +
       '</dl>' +
-      '<p class="ik-m-warn">' + TT(['이 매장은 사장님이 확인하지 않은 공개 기본 정보(상호·업종·주소·대표 전화·영업시간)만 표시합니다. “미등록(사장님 미확인) 정보”이며, 메뉴·가격 확정과 예약·상담은 사장님이 로그인해 무료로 시작한 매장만 열립니다. 확인되지 않은 값은 채우지 않습니다. 평점·리뷰는 아래에서 공개 페이지를 실시간으로 확인한 값만 보여 드립니다.', 'This store shows only public basics the owner has not confirmed (name, category, address, main phone, hours). It is “unregistered (owner-unconfirmed) info”; menu and price confirmation and bookings and enquiries open only for stores whose owner has signed in and started free. Missing values are never filled in. Ratings and reviews below are read live from public pages, verified values only.', 'Quán này chỉ hiển thị thông tin cơ bản công khai mà chủ quán chưa xác nhận (tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa). Là “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; xác nhận thực đơn·giá và đặt chỗ·tư vấn chỉ mở với quán chủ đã đăng nhập và bắt đầu miễn phí. Giá trị chưa xác nhận không được điền. Điểm và đánh giá bên dưới chỉ là giá trị đọc trực tiếp từ trang công khai.', 'この店舗はオーナーが確認していない公開基本情報（店名・業種・住所・代表電話・営業時間）のみを表示します。「未登録（オーナー未確認）情報」で、メニュー・価格の確定と予約・問い合わせはオーナーがログインして無料開始した店舗だけ開きます。確認できない値は埋めません。評価・口コミは下で公開ページからリアルタイムに確認した値のみ表示します。', '此店家只顯示老闆未確認的公開基本資訊（店名、業別、地址、代表電話、營業時間）。為「未登錄（老闆未確認）資訊」，菜單與價格確認、預約與諮詢只對老闆登入、登錄並同意的店家開放。未確認的值不補填。評分與評論只顯示下方即時自公開頁面確認的值。']) + '</p>' +
+      '<p class="ik-m-warn">' + TT(['이 매장은 사장님이 확인하지 않은 공개 기본 정보(상호·업종·주소·대표 전화·영업시간)만 표시합니다. “미등록(사장님 미확인) 정보”이며, 메뉴·가격 확정과 예약·상담은 사장님이 로그인해 무료로 시작한 매장만 열립니다. 확인되지 않은 값은 채우지 않습니다. 사진·메뉴·리뷰는 위 구글 지도·검색에서 바로 확인하실 수 있습니다.', 'This store shows only public basics the owner has not confirmed (name, category, address, main phone, hours). It is “unregistered (owner-unconfirmed) info”; menu, prices and reservations open only for stores whose owner has signed in and started free. Missing values are never filled in. Photos, menu and reviews are available right away via the Google Maps and search links above.', 'Quán này chỉ hiển thị thông tin cơ bản công khai mà chủ quán chưa xác nhận (tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa). Là “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; thực đơn, giá và đặt chỗ chỉ mở với quán chủ đã đăng nhập và bắt đầu miễn phí. Giá trị chưa xác nhận không được điền. Ảnh, thực đơn và đánh giá xem ngay qua liên kết Google Maps và tìm kiếm ở trên.', 'この店舗はオーナーが確認していない公開基本情報（店名・業種・住所・代表電話・営業時間）のみを表示します。「未登録（オーナー未確認）情報」で、メニュー・価格の確定と予約・問い合わせはオーナーがログインして無料開始した店舗だけ開きます。確認できない値は埋めません。写真・メニュー・口コミは上のGoogleマップ・検索からすぐに確認できます。', '此店家只顯示老闆未確認的公開基本資訊（店名、業別、地址、代表電話、營業時間）。為「未登錄（老闆未確認）資訊」，菜單、價格與預約只對老闆登入、開始的店家開放。未確認的值不補填。照片、菜單與評論可透過上方 Google 地圖與搜尋連結立即查看。']) + '</p>' +
       '<div class="ik-locked">' +
         '<b>' + TT(['예약·상담·조율은 로그인 즉시 무료 시작 후에 열립니다', 'Booking, enquiries and coordination open after the owner signs in and starts free', 'Đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng nhập và bắt đầu miễn phí', '予約・問い合わせ・調整はログイン即時無料開始後に開きます', '預約、諮詢、協調在老闆登入即免費開始後開放']) + '</b>' +
         '<div class="ik-locked-acts">' +
@@ -2334,7 +2395,6 @@
       '<div class="ik-m-acts">' +
         '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님입니다 — 무료로 시작', 'I own this store — start AI free', 'Tôi là chủ quán — bắt đầu AI miễn phí', 'この店舗のオーナーです — AIを無料開始', '我是這家店老闆 — 免費開始 AI 連結']) + '</button>' +
         (ex ? '' : '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>') +
-        '<a class="ik-btn" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
         '<a class="ik-btn" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + TT(['정보 정정·삭제 요청', 'Correction / deletion request', 'Yêu cầu chỉnh sửa · xóa', '情報の訂正・削除のご要望', '資訊更正·刪除請求']) + ' ↗</a>' +
       '</div>';
     el.hidden = false;
@@ -2891,7 +2951,7 @@
     var sc = entry ? kamfScore(entry.data) : null;
     var label = entry ? recLabel(sc) : '';
     var cls = 'ik-chip live';
-    if (!label) label = TT(['구글·네이버·카카오 분석', 'Google · Naver · Kakao check', 'Phân tích Google · Naver · Kakao', 'Google・Naver・Kakao分析', 'Google · Naver · Kakao 分析']);
+    if (!label) label = TT(['⭐ 평점·리뷰 보기', '⭐ Ratings & reviews', '⭐ Điểm · đánh giá', '⭐ 評価・口コミを見る', '⭐ 評分 · 評論']);
     else if (sc && sc.score != null) cls += ' score';
     return '<button type="button" class="' + cls + '" data-ikrate-open="' + esc(it.id) + '">' + esc(label) + '</button>';
   }
