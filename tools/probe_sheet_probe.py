@@ -72,7 +72,11 @@ def run_mobile(b, base, errors):
     res['load'] = pg.evaluate(STATE_JS)
     step('loaded')
     pg.fill('#dirSearch', '안토이')
-    pg.wait_for_timeout(2400)
+    try:
+        pg.wait_for_function("()=>document.querySelectorAll('#dfSuggest .df-sg-row').length > 0", timeout=9000)
+    except Exception:
+        pass
+    pg.wait_for_timeout(400)
     res['suggest_count'] = pg.locator('#dfSuggest .df-sg-row').count()
     res['suggest_text'] = pg.evaluate("()=>Array.from(document.querySelectorAll('#dfSuggest .df-sg-row')).map(e=>e.innerText.replace(/\\s+/g,' ').slice(0,50))")
     step('suggest', res['suggest_count'])
