@@ -3489,6 +3489,8 @@
       if (!o || !o.name) return Promise.reject(new Error('no_name'));
       return fetchRate(o, !!force);
     },
+    /* 밝은 상세 시트의 「KAMF 추천 점수」 — 카드 배지·이전 상세와 같은 계산식(확인된 평점만 종합) */
+    scoreData: function (data) { return kamfScore(data); },
     /* 해외 거점(나트랑) 여부 — 출처 문구·연동 안내를 바꿀 때 쓴다. */
     isExt: function () { return isExt(state.active); },
     /* 검증용 — 지도 중심·줌(화면에는 영향 없음) */

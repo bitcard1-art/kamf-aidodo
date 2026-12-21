@@ -6009,15 +6009,21 @@
     const lat = Number(it && it.lat), lng = Number(it && it.lng);
     return isFinite(lat) && isFinite(lng) && lat >= 33 && lat <= 39 && lng >= 124 && lng <= 132;
   }
+  /* 한글 상호는 NFKD 가 자모로 풀어 가-힣 범위를 벗어난다 — 비교용으로는 다시 NFC 로 묶는다 */
+  function dfLinkedNameKey(s) {
+    try { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
+    catch (e) { return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
+  }
   function dfLinkedKeyFor(it) {
     if (!DIR_ORDER.length || !it) return '';
-    const nk = gpNameKey(it.name);
+    const nk = dfLinkedNameKey(it.name);
+    if (!nk) return '';
     for (let i = 0; i < DIR_ORDER.length; i++) {
       const k = DIR_ORDER[i];
       const b = PLACE_DATA[k];
       if (!b) continue;
       let nm = '';
-      try { nm = gpNameKey(T(b.name)); } catch (e) { nm = gpNameKey(b.name); }
+      try { nm = dfLinkedNameKey(T(b.name)); } catch (e) { nm = dfLinkedNameKey(b.name); }
       if (nm && nm === nk) return k;
     }
     return '';
@@ -6052,6 +6058,191 @@
   function dfConsentUrlFor(it) {
     const cat = it.category || '';
     return it.consent_url || ('https://kamf.aidodo.kr/consent/?name=' + encodeURIComponent(it.name) + '&cat=' + encodeURIComponent(cat) + '&city=' + encodeURIComponent(gpAreaName()));
+  }
+
+  /* KAMF 추천 점수 — 4대 평점 비교 바로 위 대표 점수.
+     내부 보정·알고리즘 설명은 쓰지 않고, 확인된 값만으로 점수와 1줄 근거만 보여 준다. */
+  function dfDtScoreOf(data) {
+    try {
+      if (window.KAMF_IKSAN && typeof window.KAMF_IKSAN.scoreData === 'function') return window.KAMF_IKSAN.scoreData(data);
+    } catch (e) {}
+    return null;
+  }
+  function dfDtSrcName(k) {
+    return ({ google: 'Google', naver: 'NAVER', kakao: 'Kakao' })[k] || '';
+  }
+  function dfDtRecBasis(sc) {
+    if (!sc) return '';
+    const who = (sc.used || []).map(dfDtSrcName).filter(Boolean).join(' · ');
+    const n = (sc.reviews != null && isFinite(Number(sc.reviews)) && Number(sc.reviews) > 0) ? Number(sc.reviews) : null;
+    if (n != null) {
+      const ns = n.toLocaleString();
+      return L5((who ? who + ' ' : '') + '리뷰 ' + ns + '건 기준',
+        (who || 'Confirmed') + ' · ' + ns + ' reviews',
+        (who || 'Xác nhận') + ' · ' + ns + ' đánh giá',
+        (who || '確認済み') + 'の口コミ' + ns + '件',
+        (who || '已確認') + ' 評論 ' + ns + ' 則');
+    }
+    if (who) return L5(who + ' 평점 기준', who + ' rating', who + ' rating', who + 'の評価', who + ' 評分');
+    return '';
+  }
+  function dfDtRecHtml(it, data, failed) {
+    if (failed) return '';
+    const waiting = (!data);
+    const sc = data ? dfDtScoreOf(data) : null;
+    const hasScore = !!(sc && sc.score != null);
+    const lbl = L5('KAMF 추천 점수', 'KAMF recommendation', 'Điểm KAMF gợi ý', 'KAMFおすすめスコア', 'KAMF 推薦分數');
+    const frame = L5('Google · NAVER · Kakao · KAMF 종합 기준', 'Google · NAVER · Kakao · KAMF combined', 'Google · NAVER · Kakao · KAMF tổng hợp', 'Google・NAVER・Kakao・KAMF 総合', 'Google · NAVER · Kakao · KAMF 綜合');
+    let val;
+    if (waiting) val = '<b class="df-dt-rec-v is-wait">' + L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…') + '</b>';
+    else if (hasScore) val = '<b class="df-dt-rec-v">★ ' + Number(sc.score).toFixed(1) + '</b>';
+    else val = '<b class="df-dt-rec-v is-none">' + L5('평점 없음', 'No rating', 'Chưa có điểm', '評価なし', '尚無評分') + '</b>';
+    const basis = (!waiting && hasScore) ? dfDtRecBasis(sc) : '';
+    return '<section class="df-dt-rec' + (hasScore ? '' : ' is-none') + '" id="dfDtRec" aria-label="' + esc(lbl) + '">' +
+      '<div class="df-dt-rec-top"><span class="df-dt-rec-k">' + esc(lbl) + '</span>' + val + '</div>' +
+      (basis ? '<p class="df-dt-rec-b">' + esc(basis) + '</p>' : '') +
+      '<p class="df-dt-rec-sub">' + esc(frame) + '</p>' +
+    '</section>';
+  }
+
+  /* KAMF 리뷰 분석 — place-analyze 응답에 실제로 있는 값(요약·키워드·메뉴 언급·스니펫)만 카드로.
+     리뷰 텍스트가 없으면 해명문 없이 «리뷰 키워드 준비 중» 1줄만 남긴다. */
+  function dfDtReviewKws(data) {
+    const p = (data && data.platforms) || {};
+    const kinds = ['google', 'naver', 'kakao'];
+    const out = [], seen = {};
+    function add(label, count, src) {
+      label = String(label == null ? '' : label).trim();
+      if (!label) return;
+      const key = label.toLowerCase();
+      if (!seen[key]) { seen[key] = { label: label, count: 0, src: [] }; out.push(seen[key]); }
+      if (count != null && isFinite(Number(count)) && Number(count) > 0) seen[key].count += Number(count);
+      if (src && dfDtSrcName(src) && seen[key].src.indexOf(src) < 0) seen[key].src.push(src);
+    }
+    kinds.forEach(function (k) {
+      let ks = p[k] && p[k].keywords;
+      if (typeof ks === 'string') { try { ks = JSON.parse(ks); } catch (e) { ks = []; } }
+      if (!Array.isArray(ks)) return;
+      ks.forEach(function (kw) {
+        if (kw == null) return;
+        if (typeof kw === 'string') add(kw, null, k);
+        else add(kw.label, kw.count, k);
+      });
+    });
+    let extra = data && (data.reviewKeywords || data.review_keywords);
+    if (typeof extra === 'string') { try { extra = JSON.parse(extra); } catch (e) { extra = []; } }
+    if (Array.isArray(extra)) extra.forEach(function (kw) {
+      if (kw == null) return;
+      if (typeof kw === 'string') add(kw, null, '');
+      else add(kw.label, kw.count, '');
+    });
+    return out.slice(0, 10);
+  }
+  function dfDtReviewGroups(data) {
+    const a = (data && (data.reviewAnalysis || data.review_analysis)) || null;
+    if (!a || typeof a !== 'object') return [];
+    const groups = [];
+    function push(title, vals) {
+      if (typeof vals === 'string') vals = [vals];
+      if (!Array.isArray(vals)) return;
+      const items = vals.map(function (v) {
+        if (v == null) return '';
+        if (typeof v === 'string') return v.trim();
+        return String(v.label || v.text || v.title || '').trim();
+      }).filter(Boolean).slice(0, 6);
+      if (items.length) groups.push({ title: title, items: items });
+    }
+    push(L5('장점', 'Strengths', 'Điểm mạnh', '長所', '優點'), a.pros || a.strengths || a.good || a.advantages);
+    push(L5('방문 팁', 'Visit tips', 'Mẹo ghé quán', '訪問のコツ', '到訪小提醒'), a.tips || a.visitTips || a.visit_tips || a.visit_tip);
+    push(L5('아쉬운 점', 'Points to note', 'Điểm cần lưu ý', '気になる点', '需留意'), a.cons || a.weaknesses || a.cautions || a.notes);
+    return groups;
+  }
+  function dfDtReviewHtml(it, data, failed) {
+    const waiting = (!data && !failed);
+    const lbl = L5('KAMF 리뷰 분석', 'KAMF review analysis', 'Phân tích đánh giá KAMF', 'KAMF口コミ分析', 'KAMF 評論分析');
+    const pending = L5('리뷰 키워드 준비 중 (확인된 평점·리뷰 수 기준)', 'Review keywords coming soon (based on confirmed ratings and review counts)', 'Từ khoá đánh giá đang chuẩn bị (dựa trên điểm và số đánh giá đã xác nhận)', '口コミキーワード準備中（確認済みの評価・口コミ数基準）', '評論關鍵字準備中（依據已確認的評分與評論數）');
+    let inner = '';
+    if (waiting) {
+      inner = '<p class="df-dt-rev-none is-wait">' + L5('리뷰 분석 확인 중…', 'Checking review analysis…', 'Đang kiểm tra phân tích đánh giá…', '口コミ分析を確認中…', '正在確認評論分析…') + '</p>';
+    } else if (data) {
+      const d = data;
+      const summary = String(d.reviewSummary || d.review_summary || d.kamf_review_summary || '').trim();
+      const groups = dfDtReviewGroups(d);
+      const kws = dfDtReviewKws(d);
+      let menus = [];
+      try { menus = (d.platforms && d.platforms.naver && Array.isArray(d.platforms.naver.menus)) ? d.platforms.naver.menus : []; } catch (e) { menus = []; }
+      menus = menus.filter(function (m) { return m && m.label; }).slice(0, 5);
+      let snips = d.reviewSnippets || d.review_snippets || [];
+      if (typeof snips === 'string') { try { snips = JSON.parse(snips); } catch (e) { snips = []; } }
+      if (!Array.isArray(snips)) snips = [];
+      if (summary) inner += '<p class="df-dt-rev-sum">' + esc(summary) + '</p>';
+      if (groups.length) {
+        inner += '<div class="df-dt-rev-groups">' + groups.map(function (g) {
+          return '<div class="df-dt-rev-g"><span class="df-dt-rev-gk">' + esc(g.title) + '</span>' +
+            g.items.map(function (t) { return '<span class="df-dt-rev-kw">' + esc(t) + '</span>'; }).join('') + '</div>';
+        }).join('') + '</div>';
+      }
+      if (kws.length) {
+        const srcSet = [];
+        kws.forEach(function (t) { t.src.forEach(function (k) { if (srcSet.indexOf(k) < 0) srcSet.push(k); }); });
+        const oneSrc = (srcSet.length === 1) ? dfDtSrcName(srcSet[0]) : '';
+        inner += '<p class="df-dt-rev-k">' + L5('리뷰 키워드', 'Review keywords', 'Từ khoá đánh giá', '口コミキーワード', '評論關鍵字') + (oneSrc ? ' · ' + oneSrc : '') + '</p>' +
+          '<div class="df-dt-rev-kws">' + kws.map(function (t) {
+            return '<span class="df-dt-rev-kw">' + esc(t.label) +
+              (t.count > 0 ? ' <b>' + Number(t.count).toLocaleString() + '</b>' : '') +
+              ((!oneSrc && t.src.length) ? '<i>' + esc(t.src.map(dfDtSrcName).join('·')) + '</i>' : '') +
+              '</span>';
+          }).join('') + '</div>';
+      }
+      if (menus.length) {
+        inner += '<p class="df-dt-rev-k">' + L5('많이 언급된 메뉴', 'Most-mentioned menu', 'Món được nhắc nhiều', 'よく言及されるメニュー', '最常被提及的菜單') + '</p>' +
+          '<div class="df-dt-rev-kws">' + menus.map(function (m) {
+            return '<span class="df-dt-rev-kw">' + esc(m.label) + (m.count ? ' <b>' + Number(m.count).toLocaleString() + '</b>' : '') + '</span>';
+          }).join('') + '</div>';
+      }
+      const rows = [];
+      for (let i = 0; i < snips.length && rows.length < 5; i++) {
+        const s = snips[i];
+        const txt = (typeof s === 'string') ? s : ((s && (s.text || s.quote)) || '');
+        if (!txt) continue;
+        const who = (s && s.platform) ? dfDtSrcName(String(s.platform).toLowerCase()) : '';
+        rows.push('<li><q>' + esc(String(txt)) + '</q>' + (who ? '<span>' + esc(who) + '</span>' : '') + '</li>');
+      }
+      if (rows.length) inner += '<ul class="df-dt-rev-sn">' + rows.join('') + '</ul>';
+      if (!inner) inner = '<p class="df-dt-rev-none">' + esc(pending) + '</p>';
+    } else {
+      inner = '<p class="df-dt-rev-none">' + esc(pending) + '</p>';
+    }
+    return '<section class="df-dt-rev" id="dfDtReview" aria-label="' + esc(lbl) + '">' +
+      '<h3 class="df-dt-rev-h">' + esc(lbl) + '</h3>' + inner + '</section>';
+  }
+  function dfDtLiveHtml(it, data, failed) {
+    return dfDtRecHtml(it, data, failed) + dfDtRatesHtml(it, data, failed) + dfDtReviewHtml(it, data, failed);
+  }
+
+  /* 캄프 고유 기능 (하단) — 사장님 연결 매장은 예약·단골 쿠폰·사전 문진·AI 상담이 열리고,
+     미연결 매장은 해명문·회색 가짜 버튼 없이 안내 1줄 + «사장님이신가요? 무료 등록 →» 링크만. */
+  function dfDtKamfHtml(it, linkedKey, consent) {
+    const head = L5('KAMF에서 바로', 'Right on KAMF', 'Ngay trên KAMF', 'KAMFでそのまま', '在 KAMF 直接使用');
+    if (linkedKey) {
+      const b = PLACE_DATA[linkedKey] || {};
+      const tok = b.qrToken || (b.qr && b.qr.token) || '';
+      const couponHref = tok ? ('https://kamf.aidodo.kr/?qr=' + encodeURIComponent(tok)) : 'https://kamf.aidodo.kr/?wallet=1';
+      const intakeHref = 'https://kamf.aidodo.kr/crm/?store=' + encodeURIComponent(linkedKey) + '&lang=' + encodeURIComponent(lang || 'ko');
+      return '<section class="df-dt-kamf" aria-label="' + esc(head) + '">' +
+        '<p class="df-dt-kamf-h">' + esc(head) + '</p>' +
+        '<div class="df-dt-kamf-acts">' +
+          '<button type="button" class="df-dt-feat is-p" data-pstore="' + esc(linkedKey) + '" data-ptab="reserve">📅 ' + L5('예약·문의', 'Booking · enquiry', 'Đặt chỗ · liên hệ', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
+          '<a class="df-dt-feat" href="' + esc(couponHref) + '" target="_blank" rel="noopener">🎟️ ' + L5('단골 쿠폰 받기', 'Regular coupon', 'Mã khách quen', '常連クーポン', '常客優惠券') + '</a>' +
+          '<a class="df-dt-feat" href="' + esc(intakeHref) + '" target="_blank" rel="noopener">📝 ' + L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷') + '</a>' +
+          '<button type="button" class="df-dt-feat" data-pstore="' + esc(linkedKey) + '">🤖 ' + L5('AI 상담', 'Ask AI', 'Hỏi AI', 'AI相談', 'AI 諮詢') + '</button>' +
+        '</div>' +
+      '</section>';
+    }
+    return '<section class="df-dt-kamf is-soon">' +
+      '<p class="df-dt-kamf-soon">' + L5('예약·쿠폰 · 사장님 연결 시 바로 이용 가능', 'Booking · coupons — available once the owner connects', 'Đặt chỗ · mã — dùng được ngay khi chủ quán kết nối', '予約・クーポン — オーナー連携後すぐ利用可能', '訂位 · 優惠券 — 老闆連結後即可使用') + '</p>' +
+      '<a class="df-dt-ownerline" href="' + esc(consent) + '" target="_blank" rel="noopener noreferrer">' + L5('이 매장 사장님이신가요? 무료 등록 →', 'Do you own this store? List it free →', 'Bạn là chủ quán? Đăng ký miễn phí →', 'この店舗のオーナーですか？無料登録 →', '您是這家店老闆？免費登錄 →') + '</a>' +
+    '</section>';
   }
 
   /* 3단 4대 평점 비교 카드 — data: place-analyze 응답(없으면 null=확인 중, failed=true면 미확인) */
@@ -6148,16 +6339,7 @@
     const kakao = dfKakaoHref(it);
     const linkedKey = dfLinkedKeyFor(it);
     const consent = dfConsentUrlFor(it);
-    let bottom = '';
-    if (linkedKey) {
-      bottom = '<div class="df-dt-bottom">' +
-        '<button type="button" class="df-dt-book" data-pstore="' + esc(linkedKey) + '">' + L5('예약·문의', 'Booking · enquiry', 'Đặt chỗ · liên hệ', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
-      '</div>';
-    } else {
-      bottom = '<div class="df-dt-bottom">' +
-        '<a class="df-dt-ownerline" href="' + esc(consent) + '" target="_blank" rel="noopener noreferrer">' + L5('이 매장 사장님이신가요? 무료 등록 →', 'Do you own this store? List it free →', 'Bạn là chủ quán? Đăng ký miễn phí →', 'この店舗のオーナーですか？無料登録 →', '您是這家店老闆？免費登錄 →') + '</a>' +
-      '</div>';
-    }
+    const kamfBlock = dfDtKamfHtml(it, linkedKey, consent);
     const total = Math.max(dfSgTotal || 0, 0);
     return '<article class="df-dt" data-dt-kind="' + (it.entity_type || 'smb') + '">' +
       /* 1단 헤더 */
@@ -6181,10 +6363,10 @@
         (tel ? '<a class="df-dt-pill" href="' + esc(tel) + '">📞 ' + L5('전화', 'Call', 'Gọi', '電話', '電話') + '</a>' : '') +
         '<button type="button" class="df-dt-pill" data-dtshare="1">🔗 ' + L5('공유', 'Share', 'Chia sẻ', '共有', '分享') + '</button>' +
       '</div>' +
-      /* 3단 4대 평점 비교 (2×2) */
-      dfDtRatesHtml(it, data, failed) +
-      /* 4단 하단 */
-      bottom +
+      /* 3단 KAMF 추천 점수 → 4대 평점 비교(2×2) → KAMF 리뷰 분석 */
+      '<div class="df-dt-live" id="dfDtLive">' + dfDtLiveHtml(it, data, failed) + '</div>' +
+      /* 4단 하단 — 캄프 고유 기능 (연결 매장 활성 버튼 / 미연결 매장 안내 + 무료 등록) */
+      kamfBlock +
       '<div class="df-dt-foot">' +
         '<button type="button" class="df-dt-all" data-dtall="1">← ' + L5('전체 결과 보기', 'See all results', 'Xem tất cả kết quả', 'すべての結果を見る', '查看全部結果') + (total > 1 ? ' (' + total.toLocaleString() + L5('곳', ' places', ' quán', '店', ' 家') + ')' : '') + '</button>' +
       '</div>' +
@@ -6193,13 +6375,8 @@
 
   function dfDtApplyRate(it, token, data, failed) {
     if (dfDetail !== it || token !== dfDetailToken) return;
-    const rr = document.getElementById('dfDtRates');
-    if (rr) {
-      const box = document.createElement('div');
-      box.innerHTML = dfDtRatesHtml(it, data, failed);
-      const next = box.firstElementChild;
-      if (next) rr.parentNode.replaceChild(next, rr);
-    }
+    const live = document.getElementById('dfDtLive');
+    if (live) live.innerHTML = dfDtLiveHtml(it, data, failed);
     const hr = document.getElementById('dfDtRate');
     if (hr && hr.hidden) {
       const h = dfDtHeadRateHtml(it, data);
@@ -10836,7 +11013,7 @@
       const storeBtn = t.closest('[data-pstore]');
       if (storeBtn) {
         e.preventDefault();
-        plOpenStore(storeBtn.dataset.pstore);
+        plOpenStore(storeBtn.dataset.pstore, storeBtn.dataset.ptab || undefined);
         return;
       }
       if (t.closest('[data-pdirback]')) {
