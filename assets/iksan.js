@@ -32,10 +32,10 @@
   function x_name(v) { return String(v == null ? '' : v).replace(/\s+/g, ''); }
 
   /* ---------------- 지역 정의 ---------------- */
-  /* 기본 지역은 서울 중구(11140, 서울시청 일대) — 위치를 쓸 수 없을 때의 안전한 시작점이다.
-     실제 첫 화면은 브라우저 위치(navigator.geolocation)로 지금 계신 곳에서 가장 가까운 시·군·구를
-     골라 지도·매장 목록을 그 지역으로 맞춘다(app.js dfAutoLocation → dfApplyMyLocation).
-     거부·미지원·실패·타임아웃이면 서울시청(37.5665, 126.9780)이 센터가 된다.
+  /* 기본 지역은 서울 중구(11140, 서울시청 일대) — GPS·IP 위치 둘 다 쓸 수 없을 때의 마지막 안전한 시작점이다.
+     첫 화면은 index.html 의 KAMF_GEO 가 페이지 열림 즉시 GPS(첫 방문자는 권한 팝업)와 IP 위치(api.aidodo.kr/v1/kamf/geoip → ipwho.is)를
+     병렬로 잡아 지금 계신 곳에서 가장 가까운 시·군·구·해외 도시를 골라 지도·매장 목록을 그 지역으로 맞춘다(app.js dfAutoLocation → dfApplyMyLocation).
+     GPS·IP 모두 실패·거부·타임아웃이면 비로소 이 기본 지역(서울시청 37.5665, 126.9780)이 센터가 된다.
      레거시 파일(data/iksan-merchants.json, data/giheung-merchants.json)은 더 읽지 않고,
      전국 시·군·구 256개와 같은 data/regions/{code}.json 을 그대로 쓴다. */
   var DEFAULT_CODE = '11140';
@@ -797,10 +797,10 @@
     return true;
   }
 
-  /* ── 위치 힌트로 첫 지역 정하기 (2026-12-21 첫 화면 경량화) ──
-     위치 권한이 이미 허용된 기기(재방문·설치 앱)에서는 index.html 의 KAMF_GEO_HINT 가 현재 위치를 먼저 받는다.
-     그 위치에 맞는 지역이 정해질 때까지 기본 지역(서울 중구=2.4MB·24,847곳) JSON 을 받지 않고 기다린다 —
-     나트랑에 있으면서 서울 중구를 먼저 받으면 첫 화면이 그만큼 늦어진다. */
+  /* ── 위치 힌트로 첫 지역 정하기 (2026-12-21 · 디폴트 현위치) ──
+     index.html 의 KAMF_GEO_HINT 가 페이지 열림 즉시 GPS(첫 방문자는 권한 팝업)와 IP 위치(자체 api.aidodo.kr/v1/kamf/geoip → ipwho.is)를
+     병렬로 조회한다. 그 결과가 정해질 때까지 기본 지역(서울 중구=2.4MB·24,847곳) JSON 을 받지 않고 기다린다 —
+     나트랑에 있으면서 서울 중구를 먼저 받으면 첫 화면이 그만큼 늦어지기 때문이다. GPS·IP 둘 다 없을 때만 기본 지역이 마지막 fallback 이다. */
   var START = null;          /* 위치·목록 준비가 끝나 첫 지역을 정하는 동안의 Promise */
   var START_CENTERS = null;  /* 행정동 매장 중심 색인(data/region-centers.json) */
   function loadStartCenters() {
@@ -3431,13 +3431,14 @@
       ensureDongIndex();
       return;
     }
-    /* 위치 권한이 이미 허용된 기기 — 위치에 맞는 지역을 먼저 정하고 그 지역 JSON 만 받는다.
-       (기본 지역 서울 중구를 먼저 받으면 나트랑 등 다른 도시에서는 2.4MB 를 그냥 버리게 된다) */
+    /* 위치 힌트(첫 방문자도 GPS 즉시 요청 + IP 위치 병렬) — 위치에 맞는 지역을 먼저 정하고 그 지역 JSON 만 받는다.
+       (기본 지역 서울 중구를 먼저 받으면 나트랑 등 다른 도시에서는 2.4MB 를 그냥 버리게 된다)
+       KAMF_GEO_HINT 는 GPS 8초 대기·IP 폴백(1.4초+1.2초)까지 기다리므로 상한을 3.2초로 둔다 — 그 뒤에는 기본 지역. */
     var hint = (!code && window.KAMF_GEO_HINT && window.KAMF_GEO_HINT.then) ? window.KAMF_GEO_HINT : null;
     if (hint) {
       START = Promise.all([
         ensureManifest(),
-        Promise.race([hint, new Promise(function (r) { setTimeout(function () { r(null); }, 1600); })]),
+        Promise.race([hint, new Promise(function (r) { setTimeout(function () { r(null); }, 3200); })]),
         loadStartCenters()
       ]).then(function (res) {
         var h = res[1], pick = '';

@@ -2637,3 +2637,10 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .pl-netnotice{margin:10px 16px 0;padding:10px 14px;border:1px solid #F0C27A;border-radius:12px;background:#FFF6E8;color:#7A4A00;font-size:13px;font-weight:700;line-height:1.5;text-align:center;word-break:keep-all;}
 .pl-netnotice[hidden]{display:none !important;}
 @media (min-width:761px){.pl-netnotice{max-width:1040px;margin-left:auto;margin-right:auto;}}
+
+/* 2026-12-21 · 디폴트 현위치 — GPS 로 잡힌 현재 위치 파란 점(구글 지도 스타일) */
+.df-me-icon{background:none!important;border:0!important;pointer-events:none!important;}
+.df-me-icon .df-me-dot{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#1A73E8;border:2.5px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.35);box-sizing:border-box;}
+.df-me-icon .df-me-pulse{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:rgba(26,115,232,.25);animation:dfMePulse 2.4s ease-out infinite;}
+@keyframes dfMePulse{0%{transform:scale(.55);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.df-me-icon .df-me-pulse{animation:none;opacity:.2;}}

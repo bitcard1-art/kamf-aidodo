@@ -4804,17 +4804,41 @@
     /* 첫 화면 지도 초기화 */
     dfInitMap();
     dfRunSearch(false);
-    setTimeout(dfAutoLocation, 900);
+    /* index.html 이 페이지 열림과 동시에 시작한 현위치 조회(GPS+IP) 결과를 이어받는다 — 900ms 기다릴 필요가 없다. */
+    setTimeout(dfAutoLocation, 60);
   }
 
 
-  /* ---------------- 내 위치 → 가장 가까운 지역 자동 선택 ----------------
+  /* ---------------- 내 위치 → 가장 가까운 지역 자동 선택 (2026-12-21 · 디폴트 현위치) ----------------
      256개 시·군·구 + 해외 95개 도시 중심 좌표 중 현재 좌표에서 가장 가까운 곳을 고른다.
-     거부·미지원·실패·타임아웃이면 확정 폴백인 서울시청(37.5665, 126.9780)으로 센터를 옮긴다.
+     첫 화면은 index.html 의 KAMF_GEO 가 페이지 열림 즉시 GPS(첫 방문자는 권한 팝업)와 IP 위치를 병렬로 조회하고,
+     그 결과(KAMF_GEO_HINT)로 iksan.js 가 첫 지역 JSON 만 받는다. 여기서는 그 약속을 이어받는다 —
+     · GPS 가 잡히면 정확한 지점으로 지도 중심을 옮기고 현위치 마커(파란 점)를 찍는다
+     · GPS 가 없으면(거부·미지원·타임아웃) IP 도시 위치로 먼저 중심을 잡는다
+     · GPS·IP 둘 다 없을 때만 확정 폴백인 서울 중구(11140)·서울시청(37.5665, 126.9780)으로 센터를 옮긴다.
      「내 위치」 버튼(data-dnear)으로 언제든 다시 조회한다. */
   let dfGeoBusy = false;
   let dfGeoDone = false;
   let dfGeoAsked = false;
+  let dfMeMarker = null;      /* 현위치 파란 점(GPS 로 잡힌 정확한 위치에만) */
+  let dfLastGps = null;       /* 지도가 다시 만들어질 때(화면 재렌더) 마커를 다시 얹기 위해 */
+  let dfGeoFocus = null;      /* 방금 현위치로 지도를 옮겼을 때의 목표({lat,lng,z,at}) — 뒤따르는 지역 경계 보기가 덮어쓰지 않게 */
+
+  /* GPS 로 잡힌 현위치 표시 — 파란 점 + 반투명 파동. 지도 조작을 가로채지 않는다(interactive:false). */
+  function dfShowMeMarker(lat, lng) {
+    if (!dfMap || !isFinite(lat) || !isFinite(lng) || typeof L === 'undefined') return;
+    try {
+      if (dfMeMarker) { try { if (dfMap.hasLayer(dfMeMarker)) dfMap.removeLayer(dfMeMarker); } catch (e) {} dfMeMarker = null; }
+      const icon = L.divIcon({
+        className: 'df-me-icon',
+        html: '<span class="df-me-pulse"></span><span class="df-me-dot"></span>',
+        iconSize: [22, 22],
+        iconAnchor: [11, 11]
+      });
+      dfMeMarker = L.marker([lat, lng], { icon: icon, interactive: false, keyboard: false, zIndexOffset: 1000 });
+      dfMeMarker.addTo(dfMap);
+    } catch (e) {}
+  }
   /* 위치를 쓸 수 없을 때의 확정 폴백 — 서울시청 */
   const DF_HOME = { lat: 37.5665, lng: 126.9780, zoom: 14 };
   /* 모바일(≤600px)에서는 기본 서울시청 뷰를 한 단계 넓게(zoom 12) — 가장자리 마커 클러스터가 화면 밖으로 잘려 보이지 않게 (2026-12-21) */
@@ -4829,8 +4853,26 @@
     return true;
   }
 
-  /* 위치를 쓸 수 없을 때: 기본 지역(서울 중구)으로 맞추고 센터를 서울시청으로 확정한다. */
+  /* 위치를 쓸 수 없을 때(거부·차단·실패·타임아웃):
+     · IP 위치가 이미 있으면 그 도시 기준을 그대로 둔다 — 서울 중구로 끌어오지 않는다.
+     · IP 위치조차 없을 때만 기본 지역(서울 중구)으로 맞추고 센터를 서울시청으로 확정한다. */
   function dfGeoFallback(manual) {
+    const G = window.KAMF_GEO && window.KAMF_GEO.state;
+    const ipLoc = (G && G.ip && isFinite(G.ip.lat) && isFinite(G.ip.lng)) ? G.ip : null;
+    if (ipLoc) {
+      dfWithRegions(function () {
+        if (!manual) { dfCenterRegion(); return; }
+        const near = dfNearestRegion(ipLoc.lat, ipLoc.lng);
+        const label = near ? dfRegionLabel(near) : '';
+        dfApplyMyLocation(ipLoc.lat, ipLoc.lng, false, 'ip');
+        toast(L5('위치 권한을 쓸 수 없어 접속 IP 기준 위치로 옮겼습니다 — ' + label + '. 정확한 위치는 브라우저 위치 권한을 허용하면 잡힙니다.',
+          'Location permission is off, so the map moved to your approximate network location — ' + label + '. Allow location in the browser for an exact position.',
+          'Không có quyền vị trí nên bản đồ đã chuyển tới khu vực theo IP — ' + label + '. Hãy cho phép vị trí trên trình duyệt để biết vị trí chính xác.',
+          '位置情報の権限がないため、接続 IP の位置へ地図を移しました — ' + label + '。正確な位置はブラウザの位置情報を許可すると取得できます。',
+          '未取得位置權限，已將地圖移到依 IP 判斷的區域 — ' + label + '。允許瀏覽器定位即可取得精確位置。'));
+      });
+      return;
+    }
     const code = (window.KAMF_IKSAN && window.KAMF_IKSAN.defaultCode) ? window.KAMF_IKSAN.defaultCode : '';
     const run = function () {
       const cur = dfCurRegion();
@@ -4971,21 +5013,29 @@
     return true;
   }
 
-  function dfApplyMyLocation(lat, lng, manual) {
+  /* src: 'gps'(기본) | 'ip' — IP 좌표는 도시 수준이라 현위치 마커·GPS 완료 표시·확대(15)는 GPS 일 때만 한다. */
+  function dfApplyMyLocation(lat, lng, manual, src) {
+    const isIp = src === 'ip';
     const near = dfNearestRegion(lat, lng);
     if (!near) {
       if (manual) toast(L5('지역 목록을 아직 넣지 못했습니다. 잠시 뒤 다시 눌러 주세요.', 'The region list is not loaded yet. Please try again in a moment.', 'Danh sách khu vực chưa tải xong. Vui lòng thử lại sau giây lát.', '地域リストをまだ読み込めていません。少し後でもう一度お試しください。', '地區清單尚未載入，請稍後再試。'));
       return;
     }
-    dfGeoDone = true;
-    document.querySelectorAll('[data-dnear]').forEach(function (b) { b.classList.add('is-on'); });
+    if (!isIp) {
+      dfGeoDone = true;
+      dfLastGps = { lat: lat, lng: lng };
+      dfShowMeMarker(lat, lng);
+      document.querySelectorAll('[data-dnear]').forEach(function (b) { b.classList.add('is-on'); });
+    }
+    const zoom = isIp ? 13 : 15;
+    dfGeoFocus = { lat: lat, lng: lng, z: zoom, at: Date.now() };
     const cur = (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? window.KAMF_IKSAN.region() : '';
     const label = dfRegionLabel(near);
     const nearTxt = near.km < 1
       ? L5('내 위치에서 ' + Math.round(near.km * 1000) + 'm', Math.round(near.km * 1000) + ' m from you', 'cách bạn ' + Math.round(near.km * 1000) + ' m', '現在地から' + Math.round(near.km * 1000) + 'm', '距您 ' + Math.round(near.km * 1000) + ' 公尺')
       : L5('내 위치에서 약 ' + Math.round(near.km) + 'km', 'about ' + Math.round(near.km) + ' km from you', 'cách bạn khoảng ' + Math.round(near.km) + ' km', '現在地から約' + Math.round(near.km) + 'km', '距您約 ' + Math.round(near.km) + ' 公里');
     if (cur === near.code) {
-      dfFlyTo(lat, lng, 15);
+      dfFlyTo(lat, lng, zoom);
       if (manual) toast(L5('지금 계신 곳입니다 — ' + label + ' (' + nearTxt + '). 지도를 내 위치로 옮겼습니다.', 'You are here — ' + label + ' (' + nearTxt + '). The map moved to your position.', 'Bạn đang ở đây — ' + label + ' (' + nearTxt + '). Bản đồ đã chuyển tới vị trí của bạn.', '現在地です — ' + label + '（' + nearTxt + '）。地図を現在地へ移しました。', '這是你所在的位置 — ' + label + '（' + nearTxt + '）。地圖已移到您的位置。'));
       return;
     }
@@ -4993,8 +5043,8 @@
     try {
       if (window.KAMF_IKSAN && window.KAMF_IKSAN.setRegion) moved = window.KAMF_IKSAN.setRegion(near.code);
     } catch (e) { moved = null; }
-    if (moved && moved.then) moved.then(function () { dfFlyTo(lat, lng, 15); }, function () { dfFlyTo(lat, lng, 15); });
-    else dfFlyTo(lat, lng, 15);
+    if (moved && moved.then) moved.then(function () { dfFlyTo(lat, lng, zoom); }, function () { dfFlyTo(lat, lng, zoom); });
+    else dfFlyTo(lat, lng, zoom);
     if (manual) {
       toast(L5('내 위치 기준 가장 가까운 지역으로 옮겼습니다 — ' + label + ' (' + nearTxt + '). 다른 지역은 시·도 → 시·군·구에서 바꿀 수 있습니다.', 'Moved to the nearest area — ' + label + ' (' + nearTxt + '). Change it above with Province → District.', 'Đã chuyển tới khu vực gần nhất — ' + label + ' (' + nearTxt + '). Đổi khu vực ở Tỉnh → Quận/huyện phía trên.', '現在地に一番近い地域へ移しました — ' + label + '（' + nearTxt + '）。他の地域は上の市・道→市区郡で変えられます。', '已移到最近的地區 — ' + label + '（' + nearTxt + '）。其他地區可在上方市·道 → 市郡區更改。'));
     }
@@ -5033,20 +5083,40 @@
       navigator.geolocation.getCurrentPosition(function (pos) {
         dfGeoBusy = false;
         on();
-        dfWithRegions(function () { dfApplyMyLocation(pos.coords.latitude, pos.coords.longitude, manual); });
+        dfWithRegions(function () { dfApplyMyLocation(pos.coords.latitude, pos.coords.longitude, manual, 'gps'); });
       }, fail, { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 });
     } catch (e) { fail(); }
   }
 
-  /* 첫 화면 — 위치 권한이 이미 허용돼 있든 아니든 한 번은 지금 위치를 물어 가까운 지역으로 맞춘다.
-     거부·미지원·타임아웃이면 서울시청(37.5665, 126.9780)이 센터가 된다(dfGeoFallback).
+  /* 첫 화면 — 페이지 열림과 함께 index.html 이 시작한 '디폴트 현위치' 조회(KAMF_GEO)를 이어받는다.
+     ① GPS 가 잡히면 정확한 지점으로(현위치 마커·센터·가까운 지역)
+     ② GPS 가 없으면 IP 도시 위치로 먼저 센터를 잡는다
+     ③ 둘 다 없을 때만 기본 지역(서울 중구·서울시청) — 그 경우 iksan.js 가 기본 지역을 올려 둔다.
+     여기서 getCurrentPosition 을 다시 부르지 않는다 — 첫 방문자 권한 팝업이 두 번 뜨지 않게.
      주소에 지역(?region=)이나 검색어가 있으면 그 선택을 덮지 않는다. */
   function dfAutoLocation() {
     if (dfGeoDone || dfGeoAsked) return;
     if (dirQuery) return;
-    try { if (/[?&]region=/.test(location.search)) return; } catch (e) {}
+    /* 첫 진입 주소에 ?region=\?q= 가 있었다면(사용자가 직접 고른 지역·검색) 덮지 않는다.
+       iksan.js 의 syncUrl 이 자동 선택 지역을 주소에 되쓴 뒤일 수 있어 '첫 진입 주소'로 판단한다. */
+    try {
+      const initSearch = (typeof window.KAMF_GEO_INIT_SEARCH === 'string') ? window.KAMF_GEO_INIT_SEARCH : location.search;
+      if (/[?&](region|q)=/.test(initSearch)) return;
+    } catch (e) {}
     dfGeoAsked = true;
-    dfMyLocation(false);
+    const G = window.KAMF_GEO || {};
+    const gps = (G.gps && typeof G.gps.then === 'function') ? G.gps : (window.KAMF_GEO_GPS && typeof window.KAMF_GEO_GPS.then === 'function' ? window.KAMF_GEO_GPS : null);
+    const hint = (G.hint && typeof G.hint.then === 'function') ? G.hint : (window.KAMF_GEO_HINT && typeof window.KAMF_GEO_HINT.then === 'function' ? window.KAMF_GEO_HINT : null);
+    if (!gps) { dfMyLocation(false); return; }  /* 구형 브라우저 폴백 — 인라인 스크립트가 없을 때 */
+    /* ② IP 결과로 먼저 센터(지역은 iksan.js 가 이미 그 좌표로 올렸다) */
+    if (hint) hint.then(function (h) {
+      if (h && h.src !== 'gps' && !dfGeoDone) dfWithRegions(function () { if (!dfGeoDone) dfApplyMyLocation(h.lat, h.lng, false, 'ip'); });
+    });
+    /* ① GPS 좌표 — 잡히는 즉시 정확한 지점으로 */
+    gps.then(function (g) {
+      if (g) { dfWithRegions(function () { dfApplyMyLocation(g.lat, g.lng, false, 'gps'); }); return; }
+      /* 거부·타임아웃 — IP 결과가 있으면 그 도시 기준 유지, 없으면 기본 지역(서울 중구) 그대로. */
+    });
   }
 
   function plStateFor(key) {
@@ -7462,6 +7532,7 @@
       try { dfMap.remove(); } catch (e) {}
       dfMap = null;
     }
+    dfMeMarker = null;   /* 이전 지도와 함께 사라진 현위치 점 — 아래에서 다시 얹는다 */
     dfMarkers = {};
     dfScanned = false;
     dfScanInside = null;
@@ -7589,6 +7660,8 @@
       dfMapFailHide();
       dfUpdatePins([]);
       try { window.KAMF_IKSAN && window.KAMF_IKSAN.attach(dfMap); } catch (e) {}
+      /* 화면을 다시 그려 지도가 새로 만들어졌어도 GPS 로 잡아 둔 현위치 점은 그대로 유지한다. */
+      if (dfLastGps) dfShowMeMarker(dfLastGps.lat, dfLastGps.lng);
       /* 검증용 읽기 전용 훅 — 지도 중심·배율만 돌려준다 */
       window.KAMF_MAP_STATE = function () {
         try { const c = dfMap.getCenter(); return { lat: c.lat, lng: c.lng, zoom: dfMap.getZoom() }; }
@@ -11121,6 +11194,14 @@
       dfUpdatePins([]);
       if (dirQuery) dfRunSearch(false);
       try {
+        /* 방금 GPS·IP 위치로 지도를 옮겼으면(2.5초 안) 지역 경계 보기로 덮어쓰지 않고 그 위치·배율을 유지한다.
+           한 번 처리하고 dfGeoFocus 를 비운다 — 그 뒤 사용자가 다른 지역을 고르면 평소처럼 경계로 이동한다. */
+        if (dfGeoFocus && (Date.now() - dfGeoFocus.at) < 2500) {
+          const f = dfGeoFocus;
+          dfGeoFocus = null;
+          dfFlyTo(f.lat, f.lng, f.z);
+          return;
+        }
         const b = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionBounds) ? window.KAMF_IKSAN.regionBounds() : null;
         if (b && b.length === 2) {
           const box = L.latLngBounds(b);
