@@ -4596,99 +4596,17 @@
     '</section>';
   }
 
-  /* ── 지역별 트렌드 검색 칩 (2026-12-19) ─────────────────────────────────────────
-     지역(국가·도시·시·군·구)을 고르면 그 지역에서 많이 찾는 키워드를 5개국어 칩으로 보여 준다.
-     · 공식 칩에는 상표권 침해·위조품 알선으로 오해받을 말(짝퉁·이미테이션·미러급·가품·레플리카 등)을
-       절대 쓰지 않는다 — 구글·네이버 검색 정책과 PG 결제 심사에 안전한 현지 인기 키워드만 노출한다.
-     · 그런 말을 사용자가 직접 검색창에 입력했을 때만 iksan.js·places-search 안쪽에서
-       시장·쇼핑몰·의류·잡화·기념품 매장으로 조용히 이어 준다(화면의 추천 칩·문구에는 쓰지 않는다).
-     · 칩을 누르면 검색창(#dirSearch)에 들어가 검색이 돌고, 다시 누르면 지운다. */
-  const DF_TREND_W = {
-    foodLocal: ['로컬 맛집', 'Local food', 'Món địa phương', 'ローカルグルメ', '在地美食'],
-    cafeMood: ['감성 카페', 'Cozy cafe', 'Cà phê đẹp', '雰囲気カフェ', '氛圍咖啡'],
-    shop: ['시장·쇼핑', 'Market · shopping', 'Chợ · mua sắm', '市場・ショッピング', '市場 · 購物'],
-    family: ['가족·단체', 'Family dining', 'Bữa ăn gia đình', '家族での食事', '家庭聚餐'],
-    night: ['야시장', 'Night market', 'Chợ đêm', 'ナイトマーケット', '夜市'],
-    spaLoc: ['로컬 스파', 'Local spa', 'Spa địa phương', 'ローカルスパ', '在地 Spa'],
-    seafood: ['해산물', 'Seafood', 'Hải sản', 'シーフード', '海鮮'],
-    coconut: ['코코넛·에그커피', 'Coconut · egg coffee', 'Cà phê dừa · egg coffee', 'ココナッツ・エッグコーヒー', '椰子 · 蛋咖啡'],
-    rattan: ['라탄·기념품', 'Rattan · souvenirs', 'Mây tre · quà lưu niệm', 'ラタン・お土産', '藤編 · 紀念品'],
-    ramen: ['라멘·이자카야', 'Ramen · izakaya', 'Ramen · izakaya', 'ラーメン・居酒屋', '拉麵 · 居酒屋'],
-    drug: ['드럭스토어·쇼핑', 'Drugstore · shopping', 'Nhà thuốc · mua sắm', 'ドラッグストア・ショッピング', '藥妝 · 購物'],
-    dessert: ['디저트·카페', 'Dessert · cafe', 'Tráng miệng · cà phê', 'スイーツ・カフェ', '甜點 · 咖啡'],
-    onsen: ['온천·료칸', 'Onsen · ryokan', 'Suối nước nóng · ryokan', '温泉・旅館', '溫泉 · 旅館'],
-    thaiMassage: ['타이 마사지', 'Thai massage', 'Massage Thái', 'タイマッサージ', '泰式按摩'],
-    padthai: ['팟타이·태국요리', 'Pad Thai · Thai food', 'Pad Thái · món Thái', 'パッタイ・タイ料理', '泰式炒河粉 · 泰國菜'],
-    rooftop: ['루프탑·카페', 'Rooftop · cafe', 'Rooftop · cà phê', 'ルーフトップ・カフェ', '露台 · 咖啡'],
-    bubble: ['버블티·디저트', 'Bubble tea · dessert', 'Trà sữa · tráng miệng', 'タピオカ・スイーツ', '珍珠奶茶 · 甜點'],
-    beefnoodle: ['우육면·맛집', 'Beef noodle · food', 'Mì bò · quán ăn', '牛肉麺・グルメ', '牛肉麵 · 美食'],
-    dimsum: ['딤섬·마사지', 'Dim sum · massage', 'Dim sum · massage', '飲茶・マッサージ', '點心 · 按摩'],
-    massage: ['마사지·스파', 'Massage · spa', 'Massage · spa', 'マッサージ・スパ', '按摩 · Spa'],
-    bar: ['주점·바', 'Bars · pubs', 'Quán bar · bia', 'バー・パブ', '酒吧 · 夜店']
-  };
-  const DF_TREND_SETS = (function () {
-    const w = DF_TREND_W;
-    const eu = [w.foodLocal, w.dessert, w.shop, w.bar];
-    return {
-      KR: [w.foodLocal, w.cafeMood, w.shop, w.family],
-      EXTVN: [w.night, w.spaLoc, w.seafood, w.coconut, w.rattan],
-      EXTJP: [w.ramen, w.drug, w.dessert, w.onsen],
-      EXTTH: [w.night, w.thaiMassage, w.padthai, w.rooftop],
-      EXTTW: [w.night, w.bubble, w.beefnoodle, w.dimsum],
-      EXTHK: [w.dimsum, w.shop, w.night, w.dessert],
-      EXTSG: [w.foodLocal, w.shop, w.night, w.dessert],
-      EXTMY: [w.night, w.foodLocal, w.shop, w.massage],
-      EXTID: [w.night, w.massage, w.shop, w.foodLocal],
-      EXTPH: [w.night, w.seafood, w.massage, w.shop],
-      EXTCN: [w.dimsum, w.night, w.shop, w.foodLocal],
-      EXTUS: [w.foodLocal, w.dessert, w.shop, w.drug],
-      EXTCA: [w.foodLocal, w.dessert, w.shop, w.drug],
-      EXTGB: [w.foodLocal, w.dessert, w.shop, w.massage],
-      EXTFR: eu, EXTES: eu, EXTIT: eu, EXTDE: eu, EXTPT: eu, EXTAT: eu, EXTCH: eu,
-      EXTNL: eu, EXTBE: eu, EXTCZ: eu, EXTHU: eu, EXTPL: eu, EXTSE: eu, EXTDK: eu,
-      EXTIE: eu, EXTGR: eu, EXTTR: eu,
-      EXTBR: [w.foodLocal, w.dessert, w.night, w.shop],
-      EXTAR: [w.foodLocal, w.dessert, w.night, w.shop],
-      EXTCL: [w.foodLocal, w.dessert, w.night, w.shop],
-      EXTCO: [w.foodLocal, w.dessert, w.night, w.shop],
-      EXTPE: [w.foodLocal, w.dessert, w.night, w.shop],
-      EXTMX: [w.foodLocal, w.dessert, w.night, w.shop],
-      EXTIN: [w.foodLocal, w.dessert, w.shop, w.massage],
-      DEFAULT: [w.foodLocal, w.dessert, w.shop, w.massage]
-    };
-  })();
-
-  function dfTrendSetFor() {
-    let meta = null;
-    try { meta = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionMeta) ? window.KAMF_IKSAN.regionMeta() : null; } catch (e) {}
-    if (!meta || !meta.ext) return DF_TREND_SETS.KR;
-    return DF_TREND_SETS[meta.group] || DF_TREND_SETS.DEFAULT;
-  }
-
-  function dfRenderTrendChips() {
-    const wrap = document.getElementById('dfTrendWrap');
-    const host = document.getElementById('dfTrendChips');
-    if (!wrap || !host) return;
-    const set = dfTrendSetFor();
-    const q = String(dirQuery || '').trim();
-    host.innerHTML = set.map(function (t) {
-      const label = L5.apply(null, t);
-      const on = !!q && q === label;
-      return '<button type="button" class="df-chip df-trendchip' + (on ? ' is-on' : '') + '" data-dtrend="' + esc(label) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>';
-    }).join('');
-    wrap.hidden = !set.length;
-  }
-
   function renderDirFront() {
     const host = document.querySelector('#dirFront');
     if (!host) return;
     dfSector = 'local';
     const total = DIR_ORDER.length;
-    /* 「단체 가능」 칩은 거를 데이터 속성이 없어 누르면 전체 매장(978곳 등)이 그대로 나오던 가짜 칩이라 뺐다(2026-12-21). */
+    /* 첫 화면 빠른 칩은 [내 주변] + 맛집·카페·호텔 3개만 (2026-12-21).
+       「지금 영업중」은 해외·국내 구분 없이 뺐고, 누르면 엉망이던 지역 트렌드 줄도 뺐다. */
     const chips = [
-      ['open', L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中')],
       ['음식', L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食')],
-      ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')]
+      ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')],
+      ['숙박', L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店')]
     ];
     host.innerHTML = '' +
       /* 구글 지도형(map-first) 첫 화면 (2026-12-21) —
@@ -4717,11 +4635,6 @@
                 chips.map(function (c) {
                   return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>';
                 }).join('') +
-              '</div>' +
-              /* 지역별 트렌드 검색 칩 — 고른 지역(국가·도시·시·군·구)에 맞는 안전한 인기 키워드 (2026-12-19) */
-              '<div class="df-trendwrap" id="dfTrendWrap" role="group" aria-label="' + L5('지역별 트렌드 검색어', 'Trending searches in this area', 'Từ khoá thịnh hành tại khu vực', '地域別トレンド検索', '地區熱門搜尋') + '" hidden>' +
-                '<span class="df-trend-k">' + L5('🔥 지역 트렌드', '🔥 Area trends', '🔥 Xu hướng khu vực', '🔥 地域トレンド', '🔥 地區熱門') + '</span>' +
-                '<div class="df-trendchips" id="dfTrendChips"></div>' +
               '</div>' +
             '</div>' +
             '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('매장 지도', 'Store map', 'Bản đồ quán', '店舗地図', '店家地圖') + '"></div>' +
@@ -4799,7 +4712,6 @@
     dfSheetWireOnce();
     dfSheetReset();
     dfRenderMapFallback();
-    dfRenderTrendChips();
     dfSyncSearchClear();
     /* 첫 화면 지도 초기화 */
     dfInitMap();
@@ -7117,8 +7029,6 @@
   }
 
   function dfRunSearch(animate) {
-    /* 「지금 영업중」 칩은 영업시간 정보가 있는 지역에서만 보인다 — 다른 지역으로 넘어오면 조건을 푼다. */
-    dfSyncOpenChip();
     /* 삼성 키보드 등 한글 조합 중에는 input 이벤트가 늦거나 값이 비어 있다 —
        ‘AI로 찾기’를 눌렀을 때도 검색칸 값을 직접 읽어 조합 중 입력을 놓치지 않는다. */
     const liveInput = document.getElementById('dirSearch');
@@ -7154,7 +7064,7 @@
         let ok = true;
         if (dirChip === '비알코올') ok = b.tags.indexOf('cafe') >= 0 || /카페|커피|베이커리|디저트/.test(String(T(b.kind)));
         else if (dirChip === '음식') ok = b.type === 'restaurant';
-        else if (dirChip === 'open') ok = plStateFor(r.key).kind === 'open';
+        else if (dirChip === '숙박') ok = b.type === 'hotel' || (b.tags || []).indexOf('hotel') >= 0 || /호텔|숙박|리조트|모텔|펜션|게스트하우스|호스텔/.test(String(T(b.kind)));
         if (!ok) r.m.ok = false;
       });
     }
@@ -7184,11 +7094,6 @@
     document.querySelectorAll('[data-dsit]').forEach(function (b) {
       const on = dirSit && b.dataset.dsit === dirSit;
       b.classList.toggle('is-on', !!on);
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    document.querySelectorAll('[data-dtrend]').forEach(function (b) {
-      const on = !!b.getAttribute('data-dtrend') && b.getAttribute('data-dtrend') === String(dirQuery || '').trim();
-      b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     const ikCount = (window.KAMF_IKSAN && window.KAMF_IKSAN.matchCount) ? window.KAMF_IKSAN.matchCount(eff, dirSit, wantDong, dirChip) : 0;
@@ -7763,32 +7668,12 @@
 
   function dirChipLabel(k) {
     return {
-      open: L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中'),
       '음식': L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食'),
-      '비알코올': L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')
+      '비알코올': L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'),
+      '숙박': L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'),
+      '호텔': L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'),
+      'hotel': L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店')
     }[k] || k;
-  }
-
-  /* 「지금 영업중」 칩은 그 지역 매장에 영업시간(hours) 정보가 있을 때만 보여 준다(해외 OSM 데이터).
-     국내 상가정보에는 영업시간이 없어 누르면 거를 수 없으므로(가짜 칩) 그 지역에서는 칩을 숨긴다.
-     숨기는 지역으로 넘어오면 켜져 있던 「지금 영업중」 조건도 함께 푼다. */
-  let dfOpenChipSyncBusy = false;
-  function dfSyncOpenChip() {
-    const btn = document.querySelector('[data-dchip="open"]');
-    if (!btn) return;
-    let n = 0;
-    try { n = (window.KAMF_IKSAN && window.KAMF_IKSAN.hoursCount) ? window.KAMF_IKSAN.hoursCount() : 0; } catch (e) {}
-    const has = n > 0;
-    btn.hidden = !has;
-    if (!has && dirChip === 'open' && !dfOpenChipSyncBusy) {
-      dirChip = '';
-      btn.classList.remove('is-on');
-      btn.setAttribute('aria-pressed', 'false');
-      if (!dirQuery) {
-        dfOpenChipSyncBusy = true;
-        try { dfRunSearch(false); } finally { dfOpenChipSyncBusy = false; }
-      }
-    }
   }
 
   /* 헤더는 언제나 한 줄 — 폭이 모자라면 브랜드 타이틀이 잘리는 대신 로그인 버튼 문구를 아이콘만으로 줄인다.
@@ -11207,8 +11092,6 @@
     /* 지역(시·군·구·해외 도시)이 바뀌면 — 열려 있던 팝업을 닫고, 실증 매장 핀을 새 지역 기준으로 맞추고,
        지도가 이전 지역에 머물러 있으면 새 지역으로 옮긴다. */
     document.addEventListener('kamf:ikregion', function () {
-      dfRenderTrendChips();
-      dfSyncOpenChip();
       dfRenderMapFallback();
       if (!dfMap) return;
       try { dfMap.closePopup(); } catch (e) {}
@@ -11447,20 +11330,6 @@
         const input = document.getElementById('dirSearch');
         if (input) input.value = q;
         dfRunSearch(true);
-        return;
-      }
-      const trendBtn = t.closest('[data-dtrend]');
-      if (trendBtn) {
-        e.preventDefault();
-        const v = trendBtn.getAttribute('data-dtrend') || '';
-        const clearing = String(dirQuery || '').trim() === v;
-        dirQuery = clearing ? '' : v;
-        if (!clearing) { dirChip = ''; dirSit = ''; }
-        dfRegionTried = '';
-        const input = document.getElementById('dirSearch');
-        if (input) input.value = dirQuery;
-        dfRenderTrendChips();
-        dfRunSearch(!clearing);
         return;
       }
       const chipBtn = t.closest('[data-dchip]');

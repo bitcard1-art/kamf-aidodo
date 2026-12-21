@@ -113,6 +113,13 @@
     return /카페|커피|제과|베이커리|디저트|cafe|cà\s*phê|ca\s*phe|coffee|espresso|roastery|bakery|tea\s*house|찻집|아이스크림|ice\s*cream|gelato|버블티|bubble\s*tea|주스|juice|도넛|donut|디저트|egg\s*coffee|tráng\s*miệng|trang\s*mieng|sweets?|スイーツ|タピオカ|珍珠奶茶|甜點|甜点|蛋咖啡|boba/i.test(textOf(it));
   }
   function FOOD_TEST(it) { return it.catL === '음식'; }
+  /* 호텔 칩 — 공공데이터(국내)·OpenStreetMap(해외) 모두 대분류 '숙박'이 호텔·리조트·모텔·게스트하우스·호스텔·펜션 등 실제 숙박업이다.
+     단, 공공데이터 대분류 '숙박'에 섞여 있는 기숙사·고시원은 여행 숙박이 아니라 호텔 칩에서 뺀다. */
+  function STAY_TEST(it) {
+    if (it.catL !== '숙박') return false;
+    if (/기숙사|고시원/.test(String(it.catS || ''))) return false;
+    return true;
+  }
   /* 한식 — 국내 공공데이터는 중분류 '한식'이 있지만, 해외(OpenStreetMap) 데이터에는
      '한식' 중분류가 아예 없는 도시가 있다(나트랑·푸꾸옥 등). 그런 도시에서는 상호·소분류에
      남은 한국어 표기(korean·seoul·김치·삼겹…)나 한글 상호로 한식당을 잡는다.
@@ -308,8 +315,8 @@
       test: function (it) { return /슈퍼마켓|편의점|마트|종합 소매|종합소매/.test(it.catS + ' ' + it.catM); } },
     { match: ['관광', '명소', '여행지', 'sightseeing', 'attraction', '観光', '観光地', '景點', '景点'],
       test: function (it) { return it.catL === '관광·여가' || /관광지|명소/.test(it.catS); } },
-    { match: ['숙박', '호텔', '모텔', '펜션', '여관', 'hotel', 'motel', 'khách sạn', 'ホテル', '旅館', '飯店', '료칸', 'ryokan', '旅馆', '民宿'],
-      test: function (it) { return it.catL === '숙박'; } },
+    { match: ['숙박', '호텔', '모텔', '펜션', '여관', 'hotel', 'motel', 'khách sạn', 'ホテル', '旅館', '飯店', '료칸', 'ryokan', '旅馆', '民宿', '리조트', '게스트하우스', '호스텔', 'resort', 'guesthouse', 'hostel'],
+      test: STAY_TEST },
     { match: ['학원', '교육', 'academy', 'school', 'giáo dục', '塾', '教育', '補習'],
       test: function (it) { return it.catL === '교육'; } },
     { match: ['부동산', 'real estate', 'bất động sản', '不動産', '房仲'],
@@ -511,14 +518,17 @@
     function rule(test) { return { test: test }; }
     var cafe = rule(CAFE_TEST);
     var food = rule(FOOD_TEST);
+    var stay = rule(STAY_TEST);
     CAT_CHIP['비알코올'] = cafe; CAT_CHIP['카페'] = cafe; CAT_CHIP['커피'] = cafe;
     CAT_CHIP['음식'] = food; CAT_CHIP['맛집'] = food;
+    /* 「호텔」 칩 — 대분류 '숙박'만 정확히 거른다(식당·약국 등 다른 업종이 섞이지 않는다). */
+    CAT_CHIP['숙박'] = stay; CAT_CHIP['호텔'] = stay; CAT_CHIP['hotel'] = stay;
     /* 「지금 영업중」 — 영업시간이 지금 시각을 포함하는 매장만 (hours 없는 매장·해석 못한 시간은 제외) */
     CAT_CHIP['open'] = rule(ohOpenNow);
   })();
   /* 업종 선택기 값 — 카페는 대분류가 아니라 중분류(비알코올)라 선택기에도 이 별칭을 넣는다.
      「지금 영업중」은 업종 선택기와 무관하므로 '' (전체 업종)으로 둔다. */
-  var CAT_CHIP_VALUE = { '카페': '비알코올', '커피': '비알코올', '맛집': '음식', 'open': '' };
+  var CAT_CHIP_VALUE = { '카페': '비알코올', '커피': '비알코올', '맛집': '음식', 'open': '', '호텔': '숙박', 'hotel': '숙박' };
   function catSelValue() {
     var c = state.cat || '';
     return Object.prototype.hasOwnProperty.call(CAT_CHIP_VALUE, c) ? CAT_CHIP_VALUE[c] : c;
@@ -542,7 +552,7 @@
   function stripChipTerms(q) {
     return terms(q).filter(function (t) {
       var rules = tokenTest(t);
-      return !rules || !rules.some(function (r) { return r.test === CAFE_TEST || r.test === FOOD_TEST; });
+      return !rules || !rules.some(function (r) { return r.test === CAFE_TEST || r.test === FOOD_TEST || r.test === STAY_TEST; });
     }).join(' ').trim();
   }
   var CAT_CHIP_LABEL = {
@@ -551,6 +561,9 @@
     '커피': ['카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'],
     '음식': ['맛집', 'Food', 'Món ăn', 'グルメ', '美食'],
     '맛집': ['맛집', 'Food', 'Món ăn', 'グルメ', '美食'],
+    '숙박': ['호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'],
+    '호텔': ['호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'],
+    'hotel': ['호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'],
     'open': ['지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中']
   };
   function catLabel(key) { var a = CAT_CHIP_LABEL[key]; return a ? TT(a) : String(key || ''); }
@@ -1959,6 +1972,11 @@
     (state.items || []).forEach(function (it) { if (CAFE_TEST(it)) cafeN++; });
     if (cats.indexOf('비알코올') < 0) {
       out += '<option value="비알코올"' + (cur === '비알코올' ? ' selected' : '') + '>' + TT(CAT_CHIP_LABEL['카페']) + ' (' + nfmt(cafeN) + ')</option>';
+    }
+    var stayN = 0;
+    (state.items || []).forEach(function (it) { if (STAY_TEST(it)) stayN++; });
+    if (cats.indexOf('숙박') < 0) {
+      out += '<option value="숙박"' + (cur === '숙박' ? ' selected' : '') + '>' + TT(CAT_CHIP_LABEL['숙박']) + ' (' + nfmt(stayN) + ')</option>';
     }
     cats.forEach(function (c) {
       out += '<option value="' + esc(c) + '"' + (cur === c ? ' selected' : '') + '>' + esc(c) + ' (' + nfmt(state.byCatL[c]) + ')</option>';
