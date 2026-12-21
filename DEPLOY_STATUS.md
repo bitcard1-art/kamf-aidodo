@@ -1667,3 +1667,27 @@
   - 호텔 활성 카드: 상단 AI 요약 “**‘호텔’ 관련 매장 268곳을 찾았습니다.**”, 카드 분류 `숙박 / 호텔·호텔`(Aaron Boutique·An Hoa 등).
   - 스크린샷 `/workspace/downloads/kamf-3chips-hotel-390.png` (보조: `/workspace/downloads/kamf-3chips-hotel-390-active.png`·`kamf-3chips-hotel-1440.png`).
 - **정직한 한계**: 공공데이터 대분류 '숙박'에는 여관/모텔·펜션·캠핑/글램핑·그 외 기타 숙박업이 포함돼 국내 호텔 칩에는 이런 소규모 숙박업도 함께 나온다(기숙사·고시원만 제외). 해외 OSM 데이터의 숙박은 호텔·호스텔·게스트하우스·아파트먼트·모텔이다. 호텔 칩의 5개국어 라벨은 칩·AI 요약에 적용되며 접힌 「업종 직접 고르기」 선택기 option 표시는 기존처럼 대분류명(숙박…, 국내·해외 공통 한국어)을 쓴다. '카페' 칩은 기존 CAFE_TEST 규칙 그대로라 국내에서 카페 소분류 매장 일부(예: 익산 예술·스포츠 52곳 등)가 포함된다(이번 변경 전과 동일).
+
+## 2026-12-22 (68차) — 🔎 KAMF 한·영 음차 검색(하바나↔Havana) · 현위치(lat·lng) 주변 우선 정렬 · 영업 상태 신선도
+
+의장님 지시 — 나트랑에서 `"하바나"` 검색 시 현지 Havana Nha Trang Hotel 이 아니라 국내 법인만 나오던 문제, 현위치 주변 매장 최우선 정렬, 근거 없는 "영업 중" 오표시를 보강했다.
+
+- **① 한글↔영문/베트남어 음차 검색 (`b2b-aidodo-api`)**:
+  - 새 파일 `src/mcp-server/data/kamf-translit.js` — 주요 도시·명소·호텔·브랜드 음차 사전(하바나↔havana · 쉐라톤↔sheraton · 인터컨티넨탈↔intercontinental · 빈펄↔vinpearl · 안토이↔an thoi · 콩카페↔cong caphe · 나트랑↔nha trang · 다낭·하노이·호치민·하이랜드… 약 150쌍) + 한글 로마자 + 베트남어 발음키(ph→p·th→t·v→b·c/g/k/q→k·d→t…) + bigram 유사도(0.78, 첫소리 일치 가드) + 라틴→한글 역사전.
+  - `kamiPlacesSearch`·`kamfPlacesStore.queryKeyHits`·`kamf-directory.matchNameScore`·`kamfCorporateSearch`·`/v1/kamf/stores?q=`(storeProfileStore OR 확장)에 연결. 디렉토리 음차 일치(90+)는 직접 상호 일치 급(`name`)으로 랭킹 가산. 사전 브랜드(콩카페)는 업종어(카페) 그룹으로 번지지 않게 했다.
+  - 구글 질의에는 음차 라틴어를 덧붙이지 않고(서울 `하바나`에 방콕 Havana Social 이 끌려오는 것 방지), 구글 결과가 검색 지역 중심에서 80km 밖이면 버린다.
+  - 국내 382만 스냅샷(kr_companies)은 라틴 음차 대안어 전수 스캔을 하지 않는다(해외 global_sme·해외 mined 에만 — 1.2GB heap OOM 실측 후 제한).
+- **② 현위치(lat·lng) 주변 우선 정렬**:
+  - `GET /v1/kamf/places-search`·`/v1/kamf/search` 가 `lat`·`lng`(또는 latitude·longitude)를 받는다. area 없이 좌표만으로 도시를 찾는다 — `overture/catalog.findCityByCoords`(해외 도시) → `kamf-directory.resolveAreaByCoords`(국내 시·군·구 대표 좌표) → `liveSearch.reverseGeocode`(Nominatim) → 현위치 ±0.08° 임시 영역 순.
+  - 거리 가중치(`proximityBoost`: ≤500m +62 · ≤1.5km +54 · ≤3km +46 · ≤5km +38 · ≤10km +30 · ≤25km +18 · ≤60km +8)를 검색 점수에 더하고, 구글 질의 중심을 현위치로 둔다. 다른 도시를 먼저 지정하면(80km 밖) 기존 정렬을 유지한다.
+  - 응답에 `user_location`·`proximity_applied`·`proximity_anchor`·`area_from_coords`·`query_translit`·`distance_m`·`proximity_boost` 를 싣는다.
+  - 프론트(`assets/app.js`): 현위치 좌표가 있으면 `places-search` 호출 3곳(gpRun·gpMore·dfSgRun)에 `lat·lng` 를 붙이고 캐시 키에도 좌표를 반영. `assets/iksan.js` 지역 목록 검색에도 축약 음차 사전(하바나·쉐라톤·빈펄·안토이·콩카페 등) + 로마자 근사 추가.
+- **③ 영업 상태("구글은 영업종료, 캠프는 영업 중") 오표시 방지**:
+  - `google-places.js` 캐시에서 `open_now` 는 적재 후 10분이 지나면 비운다(`open_now_stale`). `kamfPlacesStore` DB 행은 `fetched_at` 기준 15분이 지난 `open_now` 를 버린다. 최근 확인 값에는 `open_now_checked_at`(ISO 시각)을 붙인다.
+  - 상세 화면 `openTxt` 는 `open_now === true` 이고 `open_now_checked_at` 이 15분 안일 때만 “영업 중 · Google 최근 확인”으로 표시한다. MCP 라벨도 “영업 중(Google 최근 확인)”·“영업시간 아님(Google 최근 확인)”.
+- **버전·배포**: API `kamf-places-search 1.3.0` (`b2b-aidodo-api` `eaa475e` → 서울 Lightsail `/opt/b2b-aidodo-api` 배포·재시작 완료). 프론트 `4f076c2` → GitHub Pages · `sw.js` `kamf-v176-20261222translit1` · `index.html` `?v=20261222translit1`.
+- **검증**:
+  - 새 테스트 `test/kamf-search-boost.test.js` 11건 + 기존 KAMF/관련 테스트 192건 통과.
+  - 라이브 API `GET /v1/kamf/places-search?q=하바나&lat=12.2388&lng=109.1967` → `area.code=NT`(area_from_coords), `store_total=4`, 1순위 **Havana Nha Trang Hotel**(dist 524m · boost 54 · score 184). `area=나트랑&query=하바나`도 1순위 동일. `/v1/kamf/search` 2단 검색도 1순위. 쉐라톤·인터컨티넨탈·빈펄·안토이·콩카페 모두 최상단 음차 매칭. 서울 중구 `하바나` 검색 회귀 없음(Havana 클럽 하바나 상단, 방콕 Havana Social 제거 — 테스트 중 오염된 `kamf_place_scores` 행 `g:chijpzdk6bgf4jarin43300if4y` 삭제). 서울 마사지 228곳 등 정상.
+  - 라이브 Playwright(390×844, GPS 나트랑/서울): 나트랑 `하바나` 4곳 중 1순위 **Havana Nha Trang Hotel**, 요청 URL 에 `lat=12.23880&lng=109.19670` 동봉 · 서울 `하바나` 9곳 상단 Havana 클럽 하바나 · 쉐라톤 2곳(쉐라톤 냐짱→Sheraton Nha Trang Hotel & Spa) · 콘솔 에러 0. 결과 `tools/qa_translit_live_result.json`, 스크린샷 `screenshots/qa-translit-live/`.
+  - 정직한 한계: 서버 재시작 후 첫 국내 기업 검색은 382만 스냅샷 워밍업과 겹치면 수 초 걸린다(기존 특성, 워밍 후 0.8~1.9초). 서버 메모리는 부팅 워밍업 후 약 1.2GB(기존 스냅샷 상주)로 여유가 크지 않아, 국내 스냅샷 라틴 스캔 금지 조치를 유지해야 한다.

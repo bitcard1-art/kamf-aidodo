@@ -1,0 +1,161 @@
+{
+ "nhatrang_havana_390": {
+  "label": "nhatrang-havana-390",
+  "geo": {
+   "latitude": 12.2388,
+   "longitude": 109.1967
+  },
+  "region": "auto",
+  "query": "하바나",
+  "search": {
+   "cards": [
+    {
+     "name": "Havana Nha Trang Hotel",
+     "cat": "숙박 / 호텔 / 호텔",
+     "addr": "38 Trần Phú, Nha Trang",
+     "kind": "smb"
+    },
+    {
+     "name": "Havana Spa & beauty",
+     "cat": "스파",
+     "addr": "38 Trần Phú, Nha Trang, Khánh Hòa 650000",
+     "kind": "smb"
+    },
+    {
+     "name": "HK Club Nha Trang (Havana Club cũ)",
+     "cat": "술집",
+     "addr": "38 Trần Phú, Nha Trang, Khánh Hòa 57100",
+     "kind": "smb"
+    },
+    {
+     "name": "하바나 호텔스파 베트남",
+     "cat": "스파",
+     "addr": "65VW+9F5 Nha Trang Khánh Hòa nhatrang, Trần Phú, Nha Trang, Khánh Hòa 650000",
+     "kind": "smb"
+    }
+   ],
+   "countText": "총 4곳 중 4곳 표시 · “하바나”",
+   "gpVisible": true,
+   "hasOpenLabel": false,
+   "bodyHasError": false
+  },
+  "places_search_reqs": [
+   "https://api.aidodo.kr/v1/kamf/places-search?query=%ED%95%98%EB%B0%94%EB%82%98&area=%EB%82%98%ED%8A%B8%EB%9E%91&limit=20&offset=0&lang=ko&lat=12.23880&lng=109.19670"
+  ],
+  "detail": {
+   "open": true,
+   "name": "Havana Nha Trang Hotel",
+   "cat": "호텔 · 호텔",
+   "hasConfirmLabel": false,
+   "openWords": [],
+   "text": "Havana Nha Trang Hotel\n\n호텔 · 호텔\n\n★ 4.5 (5,436)\n\n38 Trần Phú, Nha Trang\n\n+84 258 388 9999 · 24/7\n\n🗺️\n구글 지도\n🟢\n네이버\n🟡\n카카오\n🔗\n공유\nKAMF 추천 점수\n★ 4.5\n\nGoogle 리뷰 5,436건 기준\n\nGoogle · NAVER · Kakao · KAMF 종합 기준\n\nGoogle\n★ 4.5\n리뷰 5,436\n↗\nNAVER\n미확인\n↗\nKakao\n미확인\n↗\nKAMF\n리뷰 0\n↗\nKAMF 리뷰 분석\n\n리뷰 키워드 준비 중 (확인된 평점·리뷰 수 "
+  },
+  "errors": []
+ },
+ "seoul_havana_390": {
+  "label": "seoul-havana-390",
+  "geo": {
+   "latitude": 37.5665,
+   "longitude": 126.978
+  },
+  "region": "auto",
+  "query": "하바나",
+  "search": {
+   "cards": [
+    {
+     "name": "Havana 클럽 하바나",
+     "cat": "스포츠 동호회",
+     "addr": "서울특별시 마포구 어울마당로 53",
+     "kind": "smb"
+    },
+    {
+     "name": "호빈",
+     "cat": "중국 음식점",
+     "addr": "서울특별시 중구 동호로 287",
+     "kind": "smb"
+    },
+    {
+     "name": "하바나",
+     "cat": "술집",
+     "addr": "서울특별시 용산구 이태원동 번지 1층 112-6",
+     "kind": "smb"
+    },
+    {
+     "name": "하바나24시",
+     "cat": "관심 지점",
+     "addr": "대한민국 서울특별시",
+     "kind": "smb"
+    },
+    {
+     "name": "하빈",
+     "cat": "관심 지점",
+     "addr": "서울특별시 중구 만리재로 207",
+     "kind": "smb"
+    },
+    {
+     "name": "HAVANA하바나",
+     "cat": "술집",
+     "addr": "경기도 성남시 분당구 삼평동 682번지 유스페이스 2 1층 127호",
+     "kind": "smb"
+    }
+   ],
+   "countText": "총 9곳 중 9곳 표시 · “하바나”",
+   "gpVisible": true,
+   "hasOpenLabel": false,
+   "bodyHasError": false
+  },
+  "places_search_reqs": [
+   "https://api.aidodo.kr/v1/kamf/places-search?query=%ED%95%98%EB%B0%94%EB%82%98&area=%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A4%91%EA%B5%AC&limit=20&offset=0&lang=ko&lat=37.56650&lng=126.97800"
+  ],
+  "detail": {
+   "open": true,
+   "name": "Havana 클럽 하바나",
+   "cat": "스포츠 동호회",
+   "hasConfirmLabel": false,
+   "openWords": [],
+   "text": "Havana 클럽 하바나\n\n스포츠 동호회\n\n★ 4.7 (80)\n\n서울특별시 마포구 어울마당로 53\n\n🗺️\n구글 지도\n🟢\n네이버\n🟡\n카카오\n🔗\n공유\nKAMF 추천 점수\n★ 4.6\n\nGoogle 리뷰 80건 기준\n\nGoogle · NAVER · Kakao · KAMF 종합 기준\n\nGoogle\n★ 4.7\n리뷰 80\n↗\nNAVER\n미확인\n↗\nKakao\n미확인\n↗\nKAMF\n리뷰 0\n↗\nKAMF 리뷰 분석\n\n리뷰 키워드 준비 중 (확인된 평점·리뷰 수 기준)\n\n예약·쿠폰 · 사장님 연결 시 바로 이용 가능\n\n이 매장 사장님이신가요? 무"
+  },
+  "errors": []
+ },
+ "nhatrang_sheraton_390": {
+  "label": "nhatrang-sheraton-390",
+  "geo": {
+   "latitude": 12.2388,
+   "longitude": 109.1967
+  },
+  "region": "auto",
+  "query": "쉐라톤",
+  "search": {
+   "cards": [
+    {
+     "name": "쉐라톤 냐짱",
+     "cat": "호텔",
+     "addr": "26-28 Trần Phú, Nha Trang, Khánh Hòa 650000",
+     "kind": "smb"
+    },
+    {
+     "name": "Sheraton Nha Trang Hotel & Spa",
+     "cat": "숙박 / 호텔 / 호텔",
+     "addr": "26-28 Đường Trần Phú, Nha Trang",
+     "kind": "smb"
+    }
+   ],
+   "countText": "총 2곳 중 2곳 표시 · “쉐라톤”",
+   "gpVisible": true,
+   "hasOpenLabel": false,
+   "bodyHasError": false
+  },
+  "places_search_reqs": [
+   "https://api.aidodo.kr/v1/kamf/places-search?query=%EC%89%90%EB%9D%BC%ED%86%A4&area=%EB%82%98%ED%8A%B8%EB%9E%91&limit=20&offset=0&lang=ko&lat=12.23880&lng=109.19670"
+  ],
+  "detail": {
+   "open": true,
+   "name": "Sheraton Nha Trang Hotel & Spa",
+   "cat": "호텔 · 호텔",
+   "hasConfirmLabel": false,
+   "openWords": [],
+   "text": "Sheraton Nha Trang Hotel & Spa\n\n호텔 · 호텔\n\n★ 4.6 (4,161)\n\n26-28 Đường Trần Phú, Nha Trang\n\n+84583880000\n\n🗺️\n구글 지도\n🟢\n네이버\n🟡\n카카오\n🔗\n공유\nKAMF 추천 점수\n★ 4.6\n\nGoogle 리뷰 4,161건 기준\n\nGoogle · NAVER · Kakao · KAMF 종합 기준\n\nGoogle\n★ 4.6\n리뷰 4,161\n↗\nNAVER\n미확인\n↗\nKakao\n미확인\n↗\nKAMF\n리뷰 0\n↗\nKAMF 리뷰 분석\n\n리뷰 키워드 준비 중 (확인된 평점"
+  },
+  "errors": []
+ }
+}
