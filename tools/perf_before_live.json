@@ -1,0 +1,481 @@
+[
+ {
+  "fcp": 256,
+  "lcp": 3812,
+  "domInteractive": 386.5,
+  "dcl": 472.90000000037253,
+  "load": 555.7999999998137,
+  "responseStart": 85.90000000037253,
+  "responseEnd": 88.1000000005588,
+  "longtaskCount": 4,
+  "longtaskTotal": 2403,
+  "longtaskMax": 1513,
+  "scripts": [
+   {
+    "name": "/assets/native-bridge.js?v=20261216live1",
+    "start": 129,
+    "dur": 16,
+    "enc": 5523
+   },
+   {
+    "name": "https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1",
+    "start": 129,
+    "dur": 85,
+    "enc": 0
+   },
+   {
+    "name": "/assets/i18n.js?v=20261221qa1",
+    "start": 129,
+    "dur": 24,
+    "enc": 51222
+   },
+   {
+    "name": "/assets/pay-welfare.js?v=20261220r2a",
+    "start": 129,
+    "dur": 56,
+    "enc": 38334
+   },
+   {
+    "name": "/assets/vendor/leaflet.js?v=20261212az",
+    "start": 129,
+    "dur": 53,
+    "enc": 43194
+   },
+   {
+    "name": "/assets/vendor/leaflet.markercluster.js?v=20261212ba",
+    "start": 129,
+    "dur": 56,
+    "enc": 8840
+   },
+   {
+    "name": "/assets/thumbs.js?v=20261221thumbs2",
+    "start": 129,
+    "dur": 59,
+    "enc": 8212
+   },
+   {
+    "name": "/assets/jsqr.min.js?v=20261214ai1",
+    "start": 129,
+    "dur": 61,
+    "enc": 57888
+   },
+   {
+    "name": "/assets/qrcode.min.js?v=20261212az",
+    "start": 129,
+    "dur": 57,
+    "enc": 7773
+   },
+   {
+    "name": "/assets/app.js?v=20261221thumbs1",
+    "start": 129,
+    "dur": 68,
+    "enc": 314707
+   },
+   {
+    "name": "/assets/intl-regions.js?v=20261219trend1",
+    "start": 129,
+    "dur": 67,
+    "enc": 28936
+   },
+   {
+    "name": "/assets/iksan.js?v=20261221thumbs1",
+    "start": 129,
+    "dur": 68,
+    "enc": 70856
+   },
+   {
+    "name": "/assets/owner-crm.js?v=20261221login1",
+    "start": 129,
+    "dur": 63,
+    "enc": 37655
+   },
+   {
+    "name": "/assets/owner-area.js?v=20261221map1",
+    "start": 129,
+    "dur": 57,
+    "enc": 15647
+   },
+   {
+    "name": "/assets/flywheel.js?v=20261220r2a",
+    "start": 130,
+    "dur": 62,
+    "enc": 15912
+   },
+   {
+    "name": "/assets/aidodo-brand.js?v=20261221b",
+    "start": 130,
+    "dur": 58,
+    "enc": 11809
+   },
+   {
+    "name": "https://cs.aidodo.kr/widget.js?v=20261219fix1",
+    "start": 130,
+    "dur": 86,
+    "enc": 0
+   }
+  ],
+  "scriptBytes": 716508,
+  "resourcesAtLoad": 105,
+  "dataRequests": [
+   {
+    "name": "/data/regions/manifest.json",
+    "start": 454,
+    "enc": 10508
+   },
+   {
+    "name": "/data/regions/11140.json",
+    "start": 485,
+    "enc": 632137
+   },
+   {
+    "name": "/data/dong-index.json",
+    "start": 486,
+    "enc": 26661
+   },
+   {
+    "name": "/data/region-centers.json",
+    "start": 2855,
+    "enc": 96837
+   },
+   {
+    "name": "/data/region-bounds.json",
+    "start": 2855,
+    "enc": 11249
+   },
+   {
+    "name": "/data/nhatrang-merchants.json",
+    "start": 2983,
+    "enc": 163410
+   }
+  ],
+  "fetchReqs": [
+   "https://api.aidodo.kr/v1/account/session?probe=1",
+   "data/regions/manifest.json",
+   "data/regions/11140.json",
+   "data/dong-index.json",
+   "data/region-centers.json",
+   "data/region-bounds.json",
+   "data/nhatrang-merchants.json"
+  ],
+  "region": "NT",
+  "regionName": "나트랑",
+  "ikCount": 978,
+  "markers": 21,
+  "clusters": 19,
+  "thumbs": 13,
+  "cards": 20,
+  "readyMs": 4198,
+  "suggest": {
+   "items": 0,
+   "visible": false,
+   "req": 1,
+   "total": 1
+  },
+  "afterSearch": {
+   "cards": 12,
+   "thumbs": 12,
+   "count": "나트랑 매장 12곳 · “피자”"
+  },
+  "drag": {
+   "ok": true,
+   "points": 3
+  },
+  "errors": [],
+  "errorCount": 0,
+  "initialRequests": [
+   "/",
+   "/assets/aidodo-logo-mark.png",
+   "/assets/vendor/leaflet.css?v=20261212az",
+   "/assets/vendor/MarkerCluster.css?v=20261212ba",
+   "/assets/vendor/MarkerCluster.Default.css?v=20261212ba",
+   "/assets/styles.css?v=20261221clean1",
+   "/assets/place.css?v=20261221thumbs1",
+   "/assets/owner-crm.css?v=20261220pay1",
+   "/assets/flywheel.css?v=20261220login1",
+   "/assets/pay-welfare.css?v=20261220cases1",
+   "/assets/legal.css?v=20261212a",
+   "/assets/native-bridge.js?v=20261216live1",
+   "/assets/i18n.js?v=20261221qa1",
+   "/assets/pay-welfare.js?v=20261220r2a",
+   "/assets/vendor/leaflet.js?v=20261212az",
+   "/assets/vendor/leaflet.markercluster.js?v=20261212ba",
+   "/assets/qrcode.min.js?v=20261212az",
+   "/assets/jsqr.min.js?v=20261214ai1",
+   "/assets/thumbs.js?v=20261221thumbs2",
+   "/assets/app.js?v=20261221thumbs1",
+   "/assets/intl-regions.js?v=20261219trend1",
+   "/assets/iksan.js?v=20261221thumbs1",
+   "/assets/owner-area.js?v=20261221map1",
+   "/assets/owner-crm.js?v=20261221login1",
+   "/assets/flywheel.js?v=20261220r2a",
+   "/assets/aidodo-brand.js?v=20261221b",
+   "/data/regions/manifest.json",
+   "/data/regions/11140.json",
+   "/data/dong-index.json",
+   "/assets/thumbs/hair.webp",
+   "/assets/thumbs/korean_baekban.webp",
+   "/assets/thumbs/noodles.webp",
+   "/assets/thumbs/seafood.webp",
+   "/assets/thumbs/western.webp",
+   "/assets/thumbs/hair.webp",
+   "/assets/thumbs/korean_baekban.webp",
+   "/assets/thumbs/noodles.webp",
+   "/assets/thumbs/seafood.webp",
+   "/assets/thumbs/western.webp",
+   "/data/region-centers.json",
+   "/data/region-bounds.json",
+   "/data/nhatrang-merchants.json",
+   "/assets/thumbs/bar.webp",
+   "/assets/thumbs/shop.webp",
+   "/assets/thumbs/fashion.webp",
+   "/assets/thumbs/pharmacy.webp",
+   "/assets/thumbs/cafe.webp",
+   "/assets/thumbs/convenience.webp",
+   "/assets/thumbs/hotel.webp",
+   "/assets/thumbs/burger.webp",
+   "/assets/aidodo-logo-mark.png",
+   "/assets/thumbs/pizza.webp"
+  ],
+  "viewport": "390x844"
+ },
+ {
+  "fcp": 692,
+  "lcp": 3036,
+  "domInteractive": 706,
+  "dcl": 764,
+  "load": 888.4000000003725,
+  "responseStart": 252.20000000018626,
+  "responseEnd": 254.29999999981374,
+  "longtaskCount": 3,
+  "longtaskTotal": 1529,
+  "longtaskMax": 1380,
+  "scripts": [
+   {
+    "name": "/assets/i18n.js?v=20261221qa1",
+    "start": 260,
+    "dur": 89,
+    "enc": 51222
+   },
+   {
+    "name": "/assets/native-bridge.js?v=20261216live1",
+    "start": 260,
+    "dur": 100,
+    "enc": 5523
+   },
+   {
+    "name": "https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1",
+    "start": 260,
+    "dur": 195,
+    "enc": 0
+   },
+   {
+    "name": "/assets/pay-welfare.js?v=20261220r2a",
+    "start": 260,
+    "dur": 330,
+    "enc": 38334
+   },
+   {
+    "name": "/assets/qrcode.min.js?v=20261212az",
+    "start": 260,
+    "dur": 125,
+    "enc": 7773
+   },
+   {
+    "name": "/assets/vendor/leaflet.markercluster.js?v=20261212ba",
+    "start": 260,
+    "dur": 311,
+    "enc": 8840
+   },
+   {
+    "name": "/assets/vendor/leaflet.js?v=20261212az",
+    "start": 260,
+    "dur": 325,
+    "enc": 43194
+   },
+   {
+    "name": "/assets/app.js?v=20261221thumbs1",
+    "start": 260,
+    "dur": 247,
+    "enc": 314707
+   },
+   {
+    "name": "/assets/jsqr.min.js?v=20261214ai1",
+    "start": 260,
+    "dur": 258,
+    "enc": 57888
+   },
+   {
+    "name": "/assets/thumbs.js?v=20261221thumbs2",
+    "start": 260,
+    "dur": 308,
+    "enc": 8212
+   },
+   {
+    "name": "/assets/intl-regions.js?v=20261219trend1",
+    "start": 260,
+    "dur": 262,
+    "enc": 28936
+   },
+   {
+    "name": "/assets/owner-area.js?v=20261221map1",
+    "start": 260,
+    "dur": 268,
+    "enc": 15647
+   },
+   {
+    "name": "/assets/iksan.js?v=20261221thumbs1",
+    "start": 260,
+    "dur": 275,
+    "enc": 70856
+   },
+   {
+    "name": "https://cs.aidodo.kr/widget.js?v=20261219fix1",
+    "start": 261,
+    "dur": 183,
+    "enc": 0
+   },
+   {
+    "name": "/assets/flywheel.js?v=20261220r2a",
+    "start": 261,
+    "dur": 247,
+    "enc": 15912
+   },
+   {
+    "name": "/assets/owner-crm.js?v=20261221login1",
+    "start": 261,
+    "dur": 269,
+    "enc": 37655
+   },
+   {
+    "name": "/assets/aidodo-brand.js?v=20261221b",
+    "start": 261,
+    "dur": 129,
+    "enc": 11809
+   }
+  ],
+  "scriptBytes": 716508,
+  "resourcesAtLoad": 145,
+  "dataRequests": [
+   {
+    "name": "/data/regions/manifest.json",
+    "start": 749,
+    "enc": 10508
+   },
+   {
+    "name": "/data/regions/11140.json",
+    "start": 955,
+    "enc": 632137
+   },
+   {
+    "name": "/data/dong-index.json",
+    "start": 956,
+    "enc": 26661
+   },
+   {
+    "name": "/data/region-centers.json",
+    "start": 2593,
+    "enc": 29023
+   },
+   {
+    "name": "/data/region-bounds.json",
+    "start": 2593,
+    "enc": 4131
+   },
+   {
+    "name": "/data/nhatrang-merchants.json",
+    "start": 2620,
+    "enc": 47971
+   }
+  ],
+  "fetchReqs": [
+   "https://api.aidodo.kr/v1/account/session?probe=1",
+   "data/regions/manifest.json",
+   "data/regions/11140.json",
+   "data/dong-index.json",
+   "data/region-centers.json",
+   "data/region-bounds.json",
+   "data/nhatrang-merchants.json"
+  ],
+  "region": "NT",
+  "regionName": "나트랑",
+  "ikCount": 978,
+  "markers": 91,
+  "clusters": 59,
+  "thumbs": 15,
+  "cards": 20,
+  "readyMs": 3567,
+  "suggest": {
+   "items": 0,
+   "visible": false,
+   "req": 1,
+   "total": 1
+  },
+  "afterSearch": {
+   "cards": 12,
+   "thumbs": 12,
+   "count": "나트랑 매장 12곳 · “피자”"
+  },
+  "drag": {
+   "ok": true,
+   "points": 3
+  },
+  "errors": [],
+  "errorCount": 0,
+  "initialRequests": [
+   "/",
+   "/assets/aidodo-logo-mark.png",
+   "/assets/vendor/leaflet.css?v=20261212az",
+   "/assets/vendor/MarkerCluster.css?v=20261212ba",
+   "/assets/vendor/MarkerCluster.Default.css?v=20261212ba",
+   "/assets/styles.css?v=20261221clean1",
+   "/assets/place.css?v=20261221thumbs1",
+   "/assets/owner-crm.css?v=20261220pay1",
+   "/assets/flywheel.css?v=20261220login1",
+   "/assets/pay-welfare.css?v=20261220cases1",
+   "/assets/legal.css?v=20261212a",
+   "/assets/native-bridge.js?v=20261216live1",
+   "/assets/i18n.js?v=20261221qa1",
+   "/assets/pay-welfare.js?v=20261220r2a",
+   "/assets/vendor/leaflet.js?v=20261212az",
+   "/assets/vendor/leaflet.markercluster.js?v=20261212ba",
+   "/assets/qrcode.min.js?v=20261212az",
+   "/assets/jsqr.min.js?v=20261214ai1",
+   "/assets/thumbs.js?v=20261221thumbs2",
+   "/assets/app.js?v=20261221thumbs1",
+   "/assets/intl-regions.js?v=20261219trend1",
+   "/assets/iksan.js?v=20261221thumbs1",
+   "/assets/owner-area.js?v=20261221map1",
+   "/assets/owner-crm.js?v=20261221login1",
+   "/assets/flywheel.js?v=20261220r2a",
+   "/assets/aidodo-brand.js?v=20261221b",
+   "/data/regions/manifest.json",
+   "/data/regions/11140.json",
+   "/data/dong-index.json",
+   "/assets/thumbs/hair.webp",
+   "/assets/thumbs/korean_baekban.webp",
+   "/assets/thumbs/noodles.webp",
+   "/assets/thumbs/seafood.webp",
+   "/assets/thumbs/western.webp",
+   "/assets/thumbs/bakery.webp",
+   "/assets/thumbs/bar.webp",
+   "/data/region-centers.json",
+   "/data/region-bounds.json",
+   "/data/nhatrang-merchants.json",
+   "/assets/thumbs/shop.webp",
+   "/assets/thumbs/fashion.webp",
+   "/assets/thumbs/pharmacy.webp",
+   "/assets/thumbs/cafe.webp",
+   "/assets/thumbs/convenience.webp",
+   "/assets/thumbs/hotel.webp",
+   "/assets/thumbs/burger.webp",
+   "/assets/thumbs/spa.webp",
+   "/assets/thumbs/leisure.webp",
+   "/assets/aidodo-logo-mark.png",
+   "/assets/thumbs/burger.webp",
+   "/assets/thumbs/pizza.webp",
+   "/assets/thumbs/western.webp",
+   "/assets/thumbs/cafe.webp"
+  ],
+  "viewport": "1440x900"
+ }
+]

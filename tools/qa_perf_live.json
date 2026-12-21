@@ -1,0 +1,196 @@
+[
+ {
+  "viewport": "390x844",
+  "loading": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "markers": 8,
+   "clusters": 7,
+   "cards": 20,
+   "thumbsOk": 10,
+   "thumbsThumb": 20,
+   "lazyLoaded": [
+    "https://kamf.aidodo.kr/assets/flywheel.css",
+    "https://kamf.aidodo.kr/assets/pay-welfare.css",
+    "https://kamf.aidodo.kr/assets/owner-crm.css"
+   ],
+   "data": [
+    "regions/manifest.json",
+    "region-centers.json",
+    "dong-index.json",
+    "nhatrang-merchants.json"
+   ],
+   "mapCenter": {
+    "lat": 12.243850465854466,
+    "lng": 109.18442840000004,
+    "zoom": 12
+   },
+   "mapZoom": 12
+  },
+  "initialRequests11140": false,
+  "initialLazyRequests": [],
+  "afterDrag": {
+   "center": {
+    "lat": 12.221582190636493,
+    "lng": 109.2305374145508,
+    "zoom": 12
+   },
+   "markers": 8
+  },
+  "suggest": {
+   "rows": 10,
+   "visible": true,
+   "names": [
+    "Domino's Pizza",
+    "Hoang Nguyen, Pizza",
+    "IL MIO 3 - Nhà Hàng Ý - Pizza & Pasta",
+    "La Cala"
+   ]
+  },
+  "searchRequests": [
+   "https://api.aidodo.kr/v1/kamf/places-search?area=%EB%82%98%ED%8A%B8%EB%9E%91&query=%ED%94%BC%EC%9E%90&limit=20&offset=0&lang=ko"
+  ],
+  "result": {
+   "cards": 12,
+   "count": "나트랑 매장 12곳 · “피자”",
+   "thumbs": 12,
+   "thumbsThumb": 12,
+   "pizzas": 6
+  },
+  "detail": {
+   "open": true,
+   "text": "Hoang Nguyen, Pizza일반 음식점 · 음식점★ 4.9 (542)39 Tôn Đàn, Nha Trang🗺️ 구글 지도🔍 구글 검색🟢 네이버🟡 카카오🔗 공유KAMF 추천 점수★ 4.9Google 리",
+   "img": 1
+  },
+  "share": {
+   "noBtn": true,
+   "url": "https://kamf.aidodo.kr/?region=NT#store-seoul"
+  },
+  "storePageErrors": [],
+  "lazy": {
+   "hook": true,
+   "jsQR": true,
+   "qrcode": true,
+   "payWelfare": true,
+   "flywheel": true,
+   "ownerArea": true,
+   "ownerCrm": true,
+   "ownerCrmRender": true,
+   "areaRender": true,
+   "payRender": true
+  },
+  "footer": {
+   "present": true,
+   "links": 7,
+   "names": [
+    "박세라",
+    "이아름",
+    "최하은",
+    "장우석",
+    "신지우",
+    "권소라",
+    "오재민"
+   ],
+   "sampleHref": "https://panc.krsys.net/c/cmxx4v6d300l8kewdoe1pcwsi"
+  },
+  "errors": []
+ },
+ {
+  "viewport": "1440x900",
+  "loading": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "markers": 8,
+   "clusters": 7,
+   "cards": 20,
+   "thumbsOk": 12,
+   "thumbsThumb": 20,
+   "lazyLoaded": [
+    "https://kamf.aidodo.kr/assets/owner-crm.css",
+    "https://kamf.aidodo.kr/assets/flywheel.css",
+    "https://kamf.aidodo.kr/assets/pay-welfare.css"
+   ],
+   "data": [
+    "regions/manifest.json",
+    "region-centers.json",
+    "dong-index.json",
+    "nhatrang-merchants.json"
+   ],
+   "mapCenter": {
+    "lat": 12.243850465854466,
+    "lng": 109.18442840000004,
+    "zoom": 12
+   },
+   "mapZoom": 12
+  },
+  "initialRequests11140": false,
+  "initialLazyRequests": [],
+  "afterDrag": {
+   "center": {
+    "lat": 12.221582190636493,
+    "lng": 109.23036575317383,
+    "zoom": 12
+   },
+   "markers": 8
+  },
+  "suggest": {
+   "rows": 10,
+   "visible": true,
+   "names": [
+    "Domino's Pizza",
+    "Hoang Nguyen, Pizza",
+    "IL MIO 3 - Nhà Hàng Ý - Pizza & Pasta",
+    "La Cala"
+   ]
+  },
+  "searchRequests": [
+   "https://api.aidodo.kr/v1/kamf/places-search?area=%EB%82%98%ED%8A%B8%EB%9E%91&query=%ED%94%BC%EC%9E%90&limit=20&offset=0&lang=ko"
+  ],
+  "result": {
+   "cards": 12,
+   "count": "나트랑 매장 12곳 · “피자”",
+   "thumbs": 12,
+   "thumbsThumb": 12,
+   "pizzas": 6
+  },
+  "detail": {
+   "open": true,
+   "text": "Hoang Nguyen, Pizza일반 음식점 · 음식점★ 4.9 (542)39 Tôn Đàn, Nha Trang🗺️ 구글 지도🔍 구글 검색🟢 네이버🟡 카카오🔗 공유KAMF 추천 점수★ 4.9Google 리",
+   "img": 1
+  },
+  "share": {
+   "noBtn": true,
+   "url": "https://kamf.aidodo.kr/?region=NT#store-seoul"
+  },
+  "storePageErrors": [],
+  "lazy": {
+   "hook": true,
+   "jsQR": true,
+   "qrcode": true,
+   "payWelfare": true,
+   "flywheel": true,
+   "ownerArea": true,
+   "ownerCrm": true,
+   "ownerCrmRender": true,
+   "areaRender": true,
+   "payRender": true
+  },
+  "footer": {
+   "present": true,
+   "links": 7,
+   "names": [
+    "박세라",
+    "이아름",
+    "최하은",
+    "장우석",
+    "신지우",
+    "권소라",
+    "오재민"
+   ],
+   "sampleHref": "https://panc.krsys.net/c/cmxx4v6d300l8kewdoe1pcwsi"
+  },
+  "errors": []
+ }
+]

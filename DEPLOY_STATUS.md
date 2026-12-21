@@ -1552,3 +1552,29 @@
   - 증거: `work/_pay_welfare_cases_verify/` (`local_result.json`·`live_result.json`·`shots_local/`·`shots_live/`) · 대표 라이브 스크린샷 `/workspace/downloads/kamf-my-cases-guest-390.png`·`-1440.png`·`kamf-my-cases-guest-en-1440.png`·`kamf-my-cases-worker-390.png`·`kamf-owner-cases-1440.png`·`kamf-owner-workspace-cases-1440.png`·`kamf-cs-q-live-390.png`.
 - **도도 광장 TRACE**: `POST /v1/dodo/worklog` → **201** · **`TRACE-395`** (담당 `d4:배은영` · `dev` · `done` · 협업 `d7`).
 - **정직한 한계**: 법률·노무 자문이 아닌 일반 행정·현장 참고 안내. 개별 분쟁·처분 판단은 1350·1577-0071·공인 전문가 상담으로 안내. `b2b-aidodo-api`는 수정하지 않음.
+
+---
+
+## 2026-12-21 (63차) — ⚡ 첫 화면 경량화·지도 렌더링 최적화 · 푸터 업종별 전문 영업 7명 판크 명함 · llms.txt 100명 체제
+
+요청: 의장 "캄프가 속도가 느리다고 계속 그래" → 서버(api.aidodo.kr `c52a8ae`)에 이은 프론트엔드 경량화. 추가 지시: ① 라이브 안내 파일의 옛 `61명` 표기를 100명 체제(AI 직원 99명 · 전문 영업 39명)로 교정 ② KAMF 업종별 신규 영업 7명 판크 명함을 손님 첫 화면을 어지럽히지 않는 팀 영역에 반영.
+
+- **원인 진단(수정 전 라이브 실측, 나트랑 위치·390×844)**: 첫 화면에서 서울 중구 `/data/regions/11140.json`(2.44MB raw·24,847곳, gzip 632KB)이 먼저 내려와 파싱·클러스터 생성 → 900ms 뒤 지오로케이션이 나트랑(NT 978곳)으로 전환. 이 한 번의 헛로딩이 **1,513ms 롱태스크**(총 2,403ms, 4건)와 ready 4.2초의 주원인. 여기에 사장님·QR·복지 전용 6종 스크립트(jsqr 251KB·owner-crm 114KB·pay-welfare 114KB·flywheel 52KB·owner-area 46KB·qrcode 21KB, 합 ~600KB)까지 동기 로드.
+- **비핵심 스크립트 지연 로딩**: `index.html` 에서 pay-welfare·qrcode·jsqr·owner-area·owner-crm·flywheel 태그 제거 → `app.js` `kamfEnsureScript(name)` 가 ① 자동 CRM 화면(`owner-crm`, qrcode·flywheel 선행) ② 주변 상권(`owner-area`) ③ Pay(`pay-welfare`) ④ 공유 QR(`qrcode`) ⑤ QR 사진 인식(`jsqr`) ⑥ 사장님 계산대 QR(`flywheel`) 를 처음 열 때 동적 로드. 핵심 8종은 `defer` 병렬 로드(순서 유지) · defer 실행 시 `readyState='interactive'` 라 init 이 iksan.js 보다 먼저 돌던 문제를 DOMContentLoaded 대기로 수정. `sw.js` 셸에서도 6종 제외(처음 쓸 때 RUNTIME_CACHE).
+- **초기 지역 JSON 최소화**: `index.html` 인라인 `KAMF_GEO_HINT` — **위치 권한이 이미 허용된 기기(재방문·설치 앱)만** 현재 위치를 조용히 미리 조회(새 권한 팝업 없음, prompt/거부/미지원이면 즉시 null → 기존 동작 유지). `iksan.js` 가 `data/region-centers.json` 의 행정동 매장 중심으로 가장 가까운 지역(app.js `dfNearestRegion` 과 같은 기준)을 먼저 결정하고 **그 지역 JSON 만** 받는다. 나트랑에서는 11140.json 을 아예 요청하지 않음.
+- **지도·검색 최적화**: `dedupeNear` 상호 변형 중복 제거를 O(n²)→좌표 0.001° 격자(서울 중구 24,847곳 같은 대형 지역 대비) · 기본 클러스터 `chunkedLoading:true`(chunkInterval 100·chunkDelay 25)·`removeOutsideVisibleBounds:true` · 검색 결과 핀 클러스터도 `chunkedLoading:true` · 자동완성 디바운스 200→240ms(이전 요청 AbortController 유지).
+- **실측(라이브, 지오로케이션 나트랑, 비교 전→후)**
+
+  | 항목 | 390×844 전 | 390×844 후 | 1440×900 전 | 1440×900 후 |
+  | --- | --- | --- | --- | --- |
+  | 지도·목록 준비(ready) | 4,198ms | **1,623ms(-61%)** | 3,567ms | **1,374ms(-61%)** |
+  | 롱태스크 합계 / 최대 | 2,403ms / 1,513ms | **309ms / 149ms(-87%/-90%)** | 1,529ms / 1,380ms | **209ms / 129ms(-86%/-91%)** |
+  | 초기 JS 전송(gzip) · 개수 | 716,508B · 17개 | **547,696B(-23.6%) · 11개** | 716,508B · 17개 | **547,696B · 11개** |
+  | 초기 data 요청 | manifest·11140(632KB gz)·dong·centers·bounds·nhatrang | **manifest·centers·dong·nhatrang 만** | (동일) | (동일) |
+  | 콘솔 에러 | 0 | **0** | 0 | **0** |
+
+- **라이브 기능 검증(Playwright 390·1440)**: 나트랑 지도 드래그·휠줌 정상(중심 이동·마커 유지) · `피자` 자동완성 후보 10개·places-search 요청 1회(디바운스) · 검색 결과 12곳·썸네일 12/12 정상(업종 51종 유지) · 상세 시트 열림(평점·주소·공유) · QR 사진 인식 경로에서 `jsqr.min.js` 가 사진 선택 때만 로드 · 나머지 5종 지연 로더 전부 로드·전역 노출 확인 · 에러 0.
+- **푸터 판크 명함 7명**: `index.html` 푸터(`.foot-legal`)에 「업종별 전문 영업」 줄 추가 — 박세라(요식·카페)·이아름(뷰티·스파·네일)·최하은(숙박·리조트)·장우석(병원·치과·한의원)·신지우(학원·어학·교육)·권소라(인테리어·리모델링·생활서비스)·오재민(피트니스·자동차정비), 각 `panc.krsys.net/c/...` 링크 · 5개국어(`i18n.js` `headSalesTeam`). 첫 화면에는 노출하지 않음.
+- **llms.txt 100명 체제**: `61명 AI 명함` → `100명 체제 (AI 직원 99명 · 전문 영업 39명)` (국·영문 3곳) + KAMF 업종별 전문 영업 7명 판크 명함 링크 bullet 추가. `.well-known/mcp.json`·`agent-card.json`·`ai-catalog.json`·`ard.json` 에는 `61명` 표기 없음(점검 완료).
+- **캐시·커밋**: `sw.js` `VERSION = kamf-v171-20261221perf1` · 커밋 `9fede64` → `origin/main` 푸시 → GitHub Pages 반영 확인(sw v171, `?v=20261221perf1`). 증거: `tools/perf_before_live.json`·`tools/perf_after_live2.json`·`tools/qa_perf_live.json`·`tools/perf_kamf.py`·`tools/qa_kamf_perf.py`.
+- **남은 것**: 위치 권한을 거부한 국내 첫 방문자는 여전히 기본 지역(서울 중구 2.44MB)을 받는다(기본 지역 정책 유지). 서울 중구처럼 2만 곳 넘는 지역은 dedupe 격자로 줄었지만 마커 24,847개 생성에 약 1.1초 롱태스크가 남아 있어, 필요하면 마커 생성 청크 분할이 다음 후보.
