@@ -1544,7 +1544,7 @@
   - **CASE 4 중도 퇴사·사업장 변경 요청**: 임의 퇴직 처리 전 사유·합의 확인 / 퇴직금(1년 이상)·금품 청산 기한(14일 이내) 확인 / 4대보험 상실신고·고용변동신고 기한 체크.
   - 직원 뷰에는 사례별 「직원이라면」 안내 4줄 추가, 제목·리드 직원 눈높이로 분리.
 - **바로 묻기 Q&A (`#pwAsk`)**: 자주 겪는 상황 칩 4종(`직원이 며칠째 연락이 안 돼요`·`기숙사비·식비 공제 다툼이 있어요`·`말이 안 통해서 지시가 전달 안 돼요`·`갑자기 그만두고 다른 데 가겠다고 해요`, 5개국어) 클릭 → 질문창 자동 입력. `AI에게 바로 묻어보기` → 화면 내 1차 가이드(주제 매칭: 의사소통/이탈/급여·숙소/퇴사·사업장 변경/일반) 즉시 표시 — 고지 + 공식 창구(1350·1577-0071) + **Pro 전문가 4종**(공인노무사·변호사·행정사·세무사) + `캄프 AI 상담으로 이어서 묻기`(`https://cs.aidodo.kr/?site=kamf&lang=..&q=질문`)·`Pro 전문가 상담`·`질문 복사`. 카드 하단 `#pwExperts`에도 전문가 4종 + 공식 창구 상시 노출. 사례 펼침의 `이 상황으로 바로 묻기` 버튼으로도 입력·가이드 실행.
-- **cs-aidodo 연동**: `work/cs-aidodo/index.html`에 `?q=` 질문 자동 입력·전송 추가(캠프 「AI에게 바로 묻기」 연동). 커밋 `c5a0494` → `origin/main` 푸시 → 라이브 확인.
+- **cs-aidodo 연동**: `work/cs-aidodo/index.html`에 `?q=` 질문 자동 입력·전송 추가(캄프 「AI에게 바로 묻기」 연동). 커밋 `c5a0494` → `origin/main` 푸시 → 라이브 확인.
 - **캐시·지문**: `sw.js` `VERSION = kamf-v144-20261220cases1` · `index.html`·`my/index.html`·`kamf-owner/index.html` `?v=20261220cases1`(i18n·pay-welfare·app·owner-crm 포함).
 - **커밋·배포**: `kamf-aidodo` `7ead694` → `origin/main` → GitHub Pages 반영 확인(`sw.js` `kamf-v144-20261220cases1`, `/my/`·`assets/pay-welfare.js` `pwCases` 200).
 - **검증**: 로컬·라이브 Playwright **각 24/24 통과** (`work/_pay_welfare_cases_verify/local_check.py`, 390×844·1440×900 × KO/EN + vi/ja/zh 모바일 390): 사례 4종 펼침·상단/답변 고지·칩 자동 입력·커스텀 질문 주제 매칭(2·3·1·4·일반)·공식 링크(tel:1350·tel:15770071)·Pro 전문가 4종 전 링크 `pro.aidodo.kr/#market`·cs 링크 `site=kamf&q=` 인코딩·질문 복사·사전 신청 폼·법 가이드 6/5항목 회귀·5개국어 문자열 174키·**콘솔 오류 0 · 가로 넘침 0px**.
@@ -1674,7 +1674,7 @@
 
 - **① 한글↔영문/베트남어 음차 검색 (`b2b-aidodo-api`)**:
   - 새 파일 `src/mcp-server/data/kamf-translit.js` — 주요 도시·명소·호텔·브랜드 음차 사전(하바나↔havana · 쉐라톤↔sheraton · 인터컨티넨탈↔intercontinental · 빈펄↔vinpearl · 안토이↔an thoi · 콩카페↔cong caphe · 나트랑↔nha trang · 다낭·하노이·호치민·하이랜드… 약 150쌍) + 한글 로마자 + 베트남어 발음키(ph→p·th→t·v→b·c/g/k/q→k·d→t…) + bigram 유사도(0.78, 첫소리 일치 가드) + 라틴→한글 역사전.
-  - `kamiPlacesSearch`·`kamfPlacesStore.queryKeyHits`·`kamf-directory.matchNameScore`·`kamfCorporateSearch`·`/v1/kamf/stores?q=`(storeProfileStore OR 확장)에 연결. 디렉토리 음차 일치(90+)는 직접 상호 일치 급(`name`)으로 랭킹 가산. 사전 브랜드(콩카페)는 업종어(카페) 그룹으로 번지지 않게 했다.
+  - `kamfPlacesSearch`·`kamfPlacesStore.queryKeyHits`·`kamf-directory.matchNameScore`·`kamfCorporateSearch`·`/v1/kamf/stores?q=`(storeProfileStore OR 확장)에 연결. 디렉토리 음차 일치(90+)는 직접 상호 일치 급(`name`)으로 랭킹 가산. 사전 브랜드(콩카페)는 업종어(카페) 그룹으로 번지지 않게 했다.
   - 구글 질의에는 음차 라틴어를 덧붙이지 않고(서울 `하바나`에 방콕 Havana Social 이 끌려오는 것 방지), 구글 결과가 검색 지역 중심에서 80km 밖이면 버린다.
   - 국내 382만 스냅샷(kr_companies)은 라틴 음차 대안어 전수 스캔을 하지 않는다(해외 global_sme·해외 mined 에만 — 1.2GB heap OOM 실측 후 제한).
 - **② 현위치(lat·lng) 주변 우선 정렬**:
@@ -1682,7 +1682,7 @@
   - 거리 가중치(`proximityBoost`: ≤500m +62 · ≤1.5km +54 · ≤3km +46 · ≤5km +38 · ≤10km +30 · ≤25km +18 · ≤60km +8)를 검색 점수에 더하고, 구글 질의 중심을 현위치로 둔다. 다른 도시를 먼저 지정하면(80km 밖) 기존 정렬을 유지한다.
   - 응답에 `user_location`·`proximity_applied`·`proximity_anchor`·`area_from_coords`·`query_translit`·`distance_m`·`proximity_boost` 를 싣는다.
   - 프론트(`assets/app.js`): 현위치 좌표가 있으면 `places-search` 호출 3곳(gpRun·gpMore·dfSgRun)에 `lat·lng` 를 붙이고 캐시 키에도 좌표를 반영. `assets/iksan.js` 지역 목록 검색에도 축약 음차 사전(하바나·쉐라톤·빈펄·안토이·콩카페 등) + 로마자 근사 추가.
-- **③ 영업 상태("구글은 영업종료, 캠프는 영업 중") 오표시 방지**:
+- **③ 영업 상태("구글은 영업종료, 캄프는 영업 중") 오표시 방지**:
   - `google-places.js` 캐시에서 `open_now` 는 적재 후 10분이 지나면 비운다(`open_now_stale`). `kamfPlacesStore` DB 행은 `fetched_at` 기준 15분이 지난 `open_now` 를 버린다. 최근 확인 값에는 `open_now_checked_at`(ISO 시각)을 붙인다.
   - 상세 화면 `openTxt` 는 `open_now === true` 이고 `open_now_checked_at` 이 15분 안일 때만 “영업 중 · Google 최근 확인”으로 표시한다. MCP 라벨도 “영업 중(Google 최근 확인)”·“영업시간 아님(Google 최근 확인)”.
 - **버전·배포**: API `kamf-places-search 1.3.0` (`b2b-aidodo-api` `eaa475e` → 서울 Lightsail `/opt/b2b-aidodo-api` 배포·재시작 완료). 프론트 `4f076c2` → GitHub Pages · `sw.js` `kamf-v176-20261222translit1` · `index.html` `?v=20261222translit1`.
