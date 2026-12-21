@@ -2510,10 +2510,10 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-dt-addr{margin:8px 0 0;font-size:13px;line-height:1.5;color:#33443F;word-break:keep-all;}
 .df-dt-meta{margin:4px 0 0;font-size:12.4px;line-height:1.45;color:#5A6F6A;}
 .df-dt-meta a{color:#0E5B52;font-weight:770;text-decoration:none;}
-/* 2단 알약 액션 버튼 — 가로 스크롤 1줄 */
-.df-dt-pills{display:flex;gap:7px;margin:11px -16px 0;padding:0 16px 4px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
-.df-dt-pills::-webkit-scrollbar{display:none;}
-.df-dt-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 14px;border-radius:999px;border:1px solid #DCE7E3;background:#F3F8F6;font-family:inherit;font-size:12.6px;font-weight:770;color:#123B33;text-decoration:none;white-space:nowrap;cursor:pointer;box-sizing:border-box;}
+/* 2단 알약 액션 버튼 — 구글 지도·네이버·카카오·공유 4열 균등 배치 (2026-12-21 · 가로 스크롤 제거, 390px 안에 공유까지 전부 보임) */
+.df-dt-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:11px 0 0;padding:0 0 4px;overflow:visible;}
+.df-dt-pill{min-width:0;width:100%;justify-content:center;display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 8px;border-radius:999px;border:1px solid #DCE7E3;background:#F3F8F6;font-family:inherit;font-size:12.2px;font-weight:770;color:#123B33;text-decoration:none;white-space:nowrap;cursor:pointer;box-sizing:border-box;overflow:hidden;}
+.df-dt-pill-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .df-dt-pill:hover{background:#E7F2EE;border-color:var(--mint-2);}
 .df-dt-pill.is-on{background:var(--teal);border-color:var(--teal);color:#fff;}
 .df-dt-pill.is-on:hover{background:var(--teal-2);}
@@ -2582,9 +2582,15 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
   .df-dt-name{font-size:19px;}
   .df-dt-rc{min-height:60px;padding:8px 26px 8px 10px;}
   .df-dt-rv{font-size:14.2px;}
-  .df-dt-pill{height:38px;padding:0 12px;font-size:12.2px;}
+  .df-dt-pills{gap:5px;}
+  .df-dt-pill{height:38px;padding:0 5px;font-size:11.4px;gap:3px;letter-spacing:-.01em;}
   .df-dt-rec-v{font-size:23px;}
   .df-dt-feat{min-height:40px;font-size:12.2px;}
+}
+@media (max-width:420px){
+  /* 좁은 화면 — 구글 지도(라벨이 김) 칸을 살짝 넓혀 'Google Maps'·'Googleマップ' 까지 잘리지 않게 */
+  .df-dt-pills{grid-template-columns:1.28fr 1fr 1fr 1fr;}
+  .df-dt-pill{padding:0 3px;font-size:10.9px;gap:2px;}
 }
 @media (prefers-reduced-motion:reduce){.df-sg-spin{animation:none;}}
 

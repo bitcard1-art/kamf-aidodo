@@ -6107,7 +6107,7 @@
 
   /* ── 1곳 상세 바텀 시트 (구글 지도 손님 화면, 2026-12-21 확정) ──────────────
      1단 헤더  매장명 · 업종 · ★ 4.8 (12,156) · 주소 · 전화(있으면) · ✕
-     2단 알약  구글 지도 · 구글 검색 · 네이버 · 카카오 · 전화(있으면) · 공유 (가로 스크롤 1줄)
+     2단 알약  구글 지도 · 네이버 · 카카오 · 공유 (4열 균등 배치 — 390px 안에 전부 보임. 전화는 바로 위 번호 링크)
      3단 2×2  Google · NAVER · Kakao · KAMF — 별점·리뷰수·바로가기↗ 만
      4단 하단  연결 매장 = 예약·문의 버튼 / 미연결 = «이 매장 사장님이신가요? 무료 등록 →» 1줄 */
   function dfNaverHref(it) {
@@ -6395,7 +6395,6 @@
     const phone = it.phone || '';
     const tel = dfTelHref(phone);
     const gmap = (it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it);
-    const gsearch = gpSearchHref(it);
     const naver = dfNaverHref(it);
     const kakao = dfKakaoHref(it);
     const linkedKey = dfLinkedKeyFor(it);
@@ -6415,14 +6414,13 @@
       '</div>' +
       (addr ? '<p class="df-dt-addr">' + esc(addr) + '</p>' : '') +
       (phone ? '<p class="df-dt-meta"><a href="' + esc(tel) + '">' + esc(phone) + '</a>' + (it.hours ? ' · ' + esc(it.hours) : '') + '</p>' : (it.hours ? '<p class="df-dt-meta">' + esc(it.hours) + '</p>' : '')) +
-      /* 2단 알약 액션 버튼 (가로 스크롤 1줄) */
+      /* 2단 알약 액션 버튼 — 구글 검색 제거(2026-12-21 의장 지시), 구글 지도·네이버·카카오·공유 4열 균등 배치.
+         전화번호는 바로 위 .df-dt-meta 의 tel: 링크로 이미 걸 수 있다. */
       '<div class="df-dt-pills" role="group" aria-label="' + L5('바로가기', 'Quick actions', 'Truy cập nhanh', 'クイック移動', '快速前往') + '">' +
-        '<a class="df-dt-pill is-on" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + L5('구글 지도', 'Google Maps', 'Google Maps', 'Googleマップ', 'Google 地圖') + '</a>' +
-        '<a class="df-dt-pill" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + L5('구글 검색', 'Google Search', 'Tìm Google', 'Google検索', 'Google 搜尋') + '</a>' +
-        '<a class="df-dt-pill" href="' + esc(naver) + '" target="_blank" rel="noopener noreferrer">🟢 ' + L5('네이버', 'Naver', 'Naver', 'ネイバー', 'Naver') + '</a>' +
-        '<a class="df-dt-pill" href="' + esc(kakao) + '" target="_blank" rel="noopener noreferrer">🟡 ' + L5('카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao') + '</a>' +
-        (tel ? '<a class="df-dt-pill" href="' + esc(tel) + '">📞 ' + L5('전화', 'Call', 'Gọi', '電話', '電話') + '</a>' : '') +
-        '<button type="button" class="df-dt-pill" data-dtshare="1">🔗 ' + L5('공유', 'Share', 'Chia sẻ', '共有', '分享') + '</button>' +
+        '<a class="df-dt-pill is-on" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ <span class="df-dt-pill-t">' + L5('구글 지도', 'Google Maps', 'Google Maps', 'Googleマップ', 'Google 地圖') + '</span></a>' +
+        '<a class="df-dt-pill" href="' + esc(naver) + '" target="_blank" rel="noopener noreferrer">🟢 <span class="df-dt-pill-t">' + L5('네이버', 'Naver', 'Naver', 'ネイバー', 'Naver') + '</span></a>' +
+        '<a class="df-dt-pill" href="' + esc(kakao) + '" target="_blank" rel="noopener noreferrer">🟡 <span class="df-dt-pill-t">' + L5('카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao') + '</span></a>' +
+        '<button type="button" class="df-dt-pill" data-dtshare="1">🔗 <span class="df-dt-pill-t">' + L5('공유', 'Share', 'Chia sẻ', '共有', '分享') + '</span></button>' +
       '</div>' +
       /* 3단 KAMF 추천 점수 → 4대 평점 비교(2×2) → KAMF 리뷰 분석 */
       '<div class="df-dt-live" id="dfDtLive">' + dfDtLiveHtml(it, data, failed) + '</div>' +

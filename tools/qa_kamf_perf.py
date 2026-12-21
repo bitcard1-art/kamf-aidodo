@@ -94,11 +94,20 @@ def run(pw, w, h):
     if btn.count():
         btn.click()
         p.wait_for_timeout(800)
-        out["detail"] = p.evaluate("""() => ({
-          open: !!(document.getElementById('dfDetail') && !document.getElementById('dfDetail').hidden),
-          text: (document.getElementById('dfDetail') && document.getElementById('dfDetail').textContent || '').replace(/\s+/g,' ').slice(0, 120),
-          img: document.querySelectorAll('#dfDetail img').length
-        })""")
+        out["detail"] = p.evaluate("""() => {
+          const box = document.querySelector('.df-dt-pills');
+          const pills = box ? Array.from(box.querySelectorAll('.df-dt-pill')) : [];
+          return {
+            open: !!(document.getElementById('dfDetail') && !document.getElementById('dfDetail').hidden),
+            text: (document.getElementById('dfDetail') && document.getElementById('dfDetail').textContent || '').replace(/\\s+/g,' ').slice(0, 80),
+            img: document.querySelectorAll('#dfDetail img').length,
+            pills: pills.map(a => { const r = a.getBoundingClientRect(); const t = a.querySelector('.df-dt-pill-t'); return { txt: a.textContent.trim(), left: Math.round(r.left), right: Math.round(r.right), w: Math.round(r.width), ellipsis: t ? (t.scrollWidth > t.clientWidth + 1) : null }; }),
+            pillsScrollW: box ? box.scrollWidth : null,
+            pillsClientW: box ? box.clientWidth : null,
+            vw: window.innerWidth,
+            googleSearchGone: (document.getElementById('dfDetail') || {}).textContent ? !/구글 검색|Google Search|Google検索/.test(document.getElementById('dfDetail').textContent) : null
+          };
+        }""")
     # share modal on store page (qrcode lazy)
     p2 = ctx.new_page()
     errs2 = []
