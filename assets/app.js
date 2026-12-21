@@ -1681,7 +1681,7 @@
     const f = ok ? $('#modalConfirm') : $('#consentGate a');
     if (f && f.focus) { try { f.focus(); } catch (e) {} }
     /* 계정 위젯이 아직 세션을 확인 중이면 잠시 뒤 한 번 더 반영한다. */
-    [500, 1200, 2400].forEach(function (ms) {
+    [400, 1000, 2000, 4000, 7000].forEach(function (ms) {
       setTimeout(function () { if ($('#consentModal').classList.contains('open')) consentApplySession(); }, ms);
     });
   }
