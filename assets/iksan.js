@@ -1571,11 +1571,70 @@
   }
   /* 검색어·상호를 공백·구두점 없이 비교할 때 쓰는 형태 ("Yen Spa" ↔ "Yenspa", "Yen's" ↔ "Yens"). */
   function compactQ(t) { return String(t == null ? '' : t).toLowerCase().replace(/[\s'’"“”`&.,·\-_/\\]+/g, ''); }
+  /* 한글↔영문/베트남어 음차(간단) — "하바나"로 Havana 매장을 지역 목록에서도 찾게 한다(2026-12-22).
+     서버(kamf-translit.js)의 전체 규칙 중 대표 예시 사전 + 한글 로마자 근사를 축약해 둔다. */
+  var TRANSLIT_DICT = {
+    '하바나': ['havana'], '쉐라톤': ['sheraton'], '셰라톤': ['sheraton'],
+    '인터컨티넨탈': ['intercontinental'], '인터콘티넨탈': ['intercontinental'],
+    '빈펄': ['vinpearl'], '빈펄랜드': ['vinpearlland'], '빈원더스': ['vinwonders'],
+    '안토이': ['anthoi', 'antoi'], '콩카페': ['congcaphe', 'kongkape'],
+    '나트랑': ['nhatrang'], '냐짱': ['nhatrang'], '다낭': ['danang'], '하노이': ['hanoi'],
+    '호치민': ['hochiminh'], '푸꾸옥': ['phuquoc'], '달랏': ['dalat'], '호이안': ['hoian'],
+    '하롱': ['halong'], '롱비치': ['longbeach'], '하이랜드': ['highlands'],
+    '메리어트': ['marriott'], '힐튼': ['hilton'], '하얏트': ['hyatt'], '노보텔': ['novotel'],
+    '소피텔': ['sofitel'], '풀만': ['pullman'], '리젠시': ['regency'], '웨스틴': ['westin'],
+    '스타벅스': ['starbucks'], '맥도날드': ['mcdonalds'], '버거킹': ['burgerking'],
+    '롯데': ['lotte'], '롯데마트': ['lottemart'], '이마트': ['emart'], '빅씨': ['bigc'],
+    '세븐일레븐': ['seveneleven'], '써클케이': ['circlek'], '하이랜드커피': ['highlandscoffee'],
+    '쯔엉응우옌': ['trungnguyen'], '네이버': ['naver'], '카카오': ['kakao'], '삼성': ['samsung'],
+    '현대': ['hyundai'], '기아': ['kia'], '포스코': ['posco']
+  };
+  var TR_CHO = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+  var TR_JUNG = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+  var TR_JONG = ['','k','k','k','n','n','n','t','l','k','m','p','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','h'];
+  function translitRomanize(s) {
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var code = s.charCodeAt(i);
+      if (code >= 0xac00 && code <= 0xd7a3) {
+        var idx = code - 0xac00;
+        var c = TR_CHO[Math.floor(idx / 588)] || '';
+        if (c === 'r' && out.length) c = 'l';
+        out += c + (TR_JUNG[Math.floor((idx % 588) / 28)] || '') + (TR_JONG[idx % 28] || '');
+      }
+    }
+    return out;
+  }
+  var TRANSLIT_CACHE = {};
+  function translitVariants(t) {
+    var key = String(t || '');
+    if (TRANSLIT_CACHE[key]) return TRANSLIT_CACHE[key];
+    var out = [];
+    if (TRANSLIT_DICT[key]) out = out.concat(TRANSLIT_DICT[key]);
+    if (/[가-힣]/.test(key)) {
+      var r = translitRomanize(key);
+      if (r && r.length >= 2 && out.indexOf(r) < 0) out.push(r);
+    }
+    TRANSLIT_CACHE[key] = out;
+    return out;
+  }
+  function translitNameHit(it, t) {
+    var nm = String(it.name || '').toLowerCase();
+    if (!/[a-z]/.test(nm)) return false;
+    var vs = translitVariants(t);
+    if (!vs.length) return false;
+    var compactNm = String(it.ns || nm).replace(/[^a-z0-9]/g, '');
+    for (var i = 0; i < vs.length; i++) {
+      if (nm.indexOf(vs[i]) >= 0 || (compactNm && compactNm.indexOf(vs[i]) >= 0)) return true;
+    }
+    return false;
+  }
   function nameHit(it, t) {
     var nm = String(it.name || '').toLowerCase();
     if (nm.indexOf(t) >= 0) return true;
     var c = compactQ(t);
-    return !!c && !!it.ns && it.ns.indexOf(c) >= 0;
+    if (!!c && !!it.ns && it.ns.indexOf(c) >= 0) return true;
+    return /[가-힣]/.test(t) ? translitNameHit(it, t) : false;
   }
 
   function ruleHit(it, rules) {

@@ -5290,6 +5290,32 @@
   const GP_CONSENT_API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '') + '/v1/kamf/consents';
   const GP_CACHE_MS = 5 * 60 * 1000;
   const GP_PAGE = 20;
+  /* 현위치 좌표 — GPS·IP 위치가 있으면 검색 API 에 lat·lng 를 보낸다.
+     서버는 이 좌표로 ① area 없이도 주변 도시를 찾고 ② 가까운 매장을 점수로 위로 올린다(2026-12-22). */
+  function gpUserCoord() {
+    try {
+      const st = window.KAMF_GEO_STATE || {};
+      if (st.lat != null && st.lng != null && isFinite(Number(st.lat)) && isFinite(Number(st.lng))) {
+        return { lat: Number(st.lat), lng: Number(st.lng) };
+      }
+      if (dfLastGps && isFinite(Number(dfLastGps.lat)) && isFinite(Number(dfLastGps.lng))) {
+        return { lat: Number(dfLastGps.lat), lng: Number(dfLastGps.lng) };
+      }
+      if (dfGeoFocus && isFinite(Number(dfGeoFocus.lat)) && isFinite(Number(dfGeoFocus.lng))) {
+        return { lat: Number(dfGeoFocus.lat), lng: Number(dfGeoFocus.lng) };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function gpGeoQs() {
+    const c = gpUserCoord();
+    return c ? '&lat=' + c.lat.toFixed(5) + '&lng=' + c.lng.toFixed(5) : '';
+  }
+  function gpGeoKey() {
+    const c = gpUserCoord();
+    return c ? (c.lat.toFixed(2) + ',' + c.lng.toFixed(2)) : '';
+  }
+  function gpAreaParam(area) { return area ? '&area=' + encodeURIComponent(area) : ''; }
   let gpTimer = null, gpAbort = null, gpTick = 0;
   const gpCache = {};
   let gpLast = [];
@@ -5433,8 +5459,8 @@
     gpTimer = null;
     const q = gpQuery;
     const area = gpAreaName();
-    if (q.length < 2 || !area) { gpClear(); return; }
-    const key = [lang || 'ko', area, q].join('|');
+    if (q.length < 2 || (!area && !gpUserCoord())) { gpClear(); return; }
+    const key = [lang || 'ko', area, q, gpGeoKey()].join('|');
     const hit = gpCache[key];
     if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q, false); return; }
     gpLoading(q);
@@ -5444,8 +5470,8 @@
     gpAbort = ctrl;
     let gpTimedOut = false;
     if (ctrl) setTimeout(function () { if (gpAbort === ctrl) { gpTimedOut = true; try { ctrl.abort(); } catch (e) {} } }, 25000);
-    const url = GP_API + '?area=' + encodeURIComponent(area) + '&query=' + encodeURIComponent(q) +
-      '&limit=' + GP_PAGE + '&offset=0&lang=' + encodeURIComponent(lang || 'ko');
+    const url = GP_API + '?query=' + encodeURIComponent(q) + gpAreaParam(area) +
+      '&limit=' + GP_PAGE + '&offset=0&lang=' + encodeURIComponent(lang || 'ko') + gpGeoQs();
     fetch(url, { method: 'GET', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -5468,7 +5494,7 @@
     if (!gpInRange()) return;
     const q = gpLastQ || gpQuery;
     const area = gpAreaName();
-    if (q.length < 2 || !area) return;
+    if (q.length < 2 || (!area && !gpUserCoord())) return;
     gpMoreBusy = true;
     const more = document.getElementById('ikGpMore');
     if (more) {
@@ -5478,8 +5504,8 @@
       more.setAttribute('aria-busy', 'true');
     }
     const offset = gpNextOffset;
-    const url = GP_API + '?area=' + encodeURIComponent(area) + '&query=' + encodeURIComponent(q) +
-      '&limit=' + GP_PAGE + '&offset=' + offset + '&lang=' + encodeURIComponent(lang || 'ko');
+    const url = GP_API + '?query=' + encodeURIComponent(q) + gpAreaParam(area) +
+      '&limit=' + GP_PAGE + '&offset=' + offset + '&lang=' + encodeURIComponent(lang || 'ko') + gpGeoQs();
     fetch(url, { method: 'GET', credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -5863,7 +5889,7 @@
       photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || (it && (it.photo || it.image || it.thumbnail || it.thumb)) || '',
       google_url: (it && it.google_url) || '', google_place_id: (it && (it.google_place_id || it.place_id)) || '',
       consent_url: (it && it.consent_url) || '', entity_type: (it && it.entity_type) || 'smb',
-      open_now: it ? it.open_now : undefined, area_code: (it && it.area_code) || ''
+      open_now: it ? it.open_now : undefined, open_now_checked_at: (it && it.open_now_checked_at) || null, area_code: (it && it.area_code) || ''
     };
   }
   function dfSgFromIk(it) {
@@ -5975,20 +6001,20 @@
     dfSgBusy = true;
     dfSgShow();
     const area = gpAreaName();
-    if (q.length < 2 || !area) {
+    if (q.length < 2 || (!area && !gpUserCoord())) {
       dfSgBusy = false;
       if (seq === dfSgSeq) dfSgRender();
       return Promise.resolve(dfSgItems);
     }
-    const key = [lang || 'ko', area, q].join('|');
+    const key = [lang || 'ko', area, q, gpGeoKey()].join('|');
     const hit = gpCache[key];
     if (hit && (Date.now() - hit.at) < GP_CACHE_MS) return Promise.resolve(dfSgApplyGp(seq, q, hit.data));
     const ctrl = ('AbortController' in window) ? new AbortController() : null;
     dfSgAbort = ctrl;
     let timedOut = false;
     if (ctrl) setTimeout(function () { if (dfSgAbort === ctrl) { timedOut = true; try { ctrl.abort(); } catch (e) {} } }, 25000);
-    const url = GP_API + '?area=' + encodeURIComponent(area) + '&query=' + encodeURIComponent(q) +
-      '&limit=' + GP_PAGE + '&offset=0&lang=' + encodeURIComponent(lang || 'ko');
+    const url = GP_API + '?query=' + encodeURIComponent(q) + gpAreaParam(area) +
+      '&limit=' + GP_PAGE + '&offset=0&lang=' + encodeURIComponent(lang || 'ko') + gpGeoQs();
     return fetch(url, { method: 'GET', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
@@ -6371,7 +6397,15 @@
     const cat = it.category || '';
     const addr = it.address || '';
     const thumb = gpThumbHTML(it, 'df-dt-thumb');
-    const openTxt = (it.open_now === true) ? L5('지금 영업 중', 'Open now', 'Đang mở cửa', '営業中', '營業中') : '';
+    /* 영업 여부는 구글이 방금 확인한 값(open_now_checked_at 이 15분 안)만 보여 준다 —
+       오래된 캐시·DB 값으로 "구글은 영업종료, 캄프는 영업 중"처럼 단정하지 않는다(2026-12-22). */
+    const openFresh = (function () {
+      if (!it || it.open_now !== true) return false;
+      if (!it.open_now_checked_at) return false;
+      const t = Date.parse(it.open_now_checked_at);
+      return isFinite(t) && (Date.now() - t) <= 15 * 60 * 1000;
+    })();
+    const openTxt = openFresh ? L5('영업 중 · Google 최근 확인', 'Open now · recently confirmed by Google', 'Đang mở · Google xác nhận gần đây', '営業中 · Google 直近確認', '營業中 · Google 最近確認') : '';
     const subLine = [cat, openTxt].filter(Boolean).join(' · ');
     const headRate = dfDtHeadRateHtml(it, data);
     const phone = it.phone || '';
