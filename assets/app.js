@@ -1652,7 +1652,10 @@
     const sess = aidodoSessionNow();
     if (sessionAllowsOwner(sess)) {
       gate.hidden = true; gate.innerHTML = '';
-      form.hidden = false;
+      /* 이미 무료 시작 완료 화면이면 재시도 타이머가 폼을 다시 보여 주지 않게 한다. */
+      const doneEl = $('#consentDone');
+      const finished = doneEl && !doneEl.hidden;
+      if (!finished) form.hidden = false;
       if (modalStore && !modalStore.autoStarted) {
         modalStore.autoStarted = true;
         /* 로그인 = 동의 — 체크박스 없이 바로 접수한다. */
