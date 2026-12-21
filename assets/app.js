@@ -23,7 +23,7 @@
     qrcode: { src: 'assets/qrcode.min.js?v=20261221perf1', ok: function () { return typeof window.qrcode === 'function'; } },
     jsqr: { src: 'assets/jsqr.min.js?v=20261221perf1', ok: function () { return typeof window.jsQR === 'function'; } },
     'pay-welfare': { src: 'assets/pay-welfare.js?v=20261221perf1', ok: function () { return !!window.KAMF_PAY_WELFARE; } },
-    flywheel: { src: 'assets/flywheel.js?v=20261221perf1', deps: ['qrcode'], ok: function () { return !!window.KAMF_FLYWHEEL; } },
+    flywheel: { src: 'assets/flywheel.js?v=20261222qrfix1', deps: ['qrcode'], ok: function () { return !!window.KAMF_FLYWHEEL; } },
     'owner-area': { src: 'assets/owner-area.js?v=20261221perf1', ok: function () { return !!window.KAMF_OWNER_AREA; } },
     'owner-crm': { src: 'assets/owner-crm.js?v=20261221perf1', deps: ['qrcode', 'flywheel'], ok: function () { return !!window.KAMF_OWNER_CRM; } }
   };
@@ -11954,6 +11954,18 @@
     wire();
     wirePlace();
     applyLang(start);
+
+    /* ?qr=<qr_token> 단골 등록 랜딩 · ?wallet=1 쿠폰 지갑 — flywheel.js 는 첫 화면 경량화로 지연 로딩한다.
+       이 주소로 들어오면 첫 화면 로딩 직후 즉시 받아서 연다 (2026-12-22 회귀 수정: 9fede64 에서 URL 진입 분기가 빠졌다).
+       applyLang 뒤에 불러야 documentElement.lang 이 flywheel API 의 lang 으로 반영된다. */
+    try {
+      const spQR = new URLSearchParams(location.search);
+      if (spQR.get('qr') || spQR.get('wallet')) {
+        kamfEnsureScript('flywheel').then(function () {
+          try { if (window.KAMF_FLYWHEEL && typeof window.KAMF_FLYWHEEL.boot === 'function') window.KAMF_FLYWHEEL.boot(); } catch (e) {}
+        });
+      }
+    } catch (e) {}
 
     /* ?consent=<매장명> — 로그인 뒤 돌아온 사장님에게 그 매장 동의 모달을 바로 이어서 연다. */
     let pendingConsentName = '';

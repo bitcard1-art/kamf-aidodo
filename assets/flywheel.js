@@ -652,7 +652,12 @@
     familyInviteText: familyInviteText
   };
 
+  /* flywheel.js 는 첫 화면 경량화로 필요할 때 지연 로딩된다 — app.js init() 이 ?qr=·?wallet=1 주소를 보면
+     이 스크립트를 받아 오고, 로드 직후(또는 명시 호출 시) boot() 가 한 번만 랜딩·지갑을 연다. */
+  var booted = false;
   function boot() {
+    if (booted) return;
+    booted = true;
     try {
       var p = new URLSearchParams(location.search);
       var qr = p.get('qr');
@@ -660,6 +665,7 @@
       if (p.get('wallet')) { openWallet(); return; }
     } catch (e) {}
   }
+  window.KAMF_FLYWHEEL.boot = boot;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
