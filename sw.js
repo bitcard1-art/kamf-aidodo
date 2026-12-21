@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v150-20261221consent1';
+const VERSION = 'kamf-v151-20261221brand1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -28,6 +28,9 @@ const SHELL = [
   '/assets/crm.js',
   '/assets/crm.css',
   '/assets/i18n.js',
+  '/assets/aidodo-brand.js?v=20261221a',
+  '/assets/aidodo-logo-mark.png',
+  '/assets/aidodo-logo-full.png',
   '/assets/pay-welfare.js',
   '/assets/pay-welfare.css',
   '/assets/native-bridge.js',
