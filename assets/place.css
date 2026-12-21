@@ -2491,7 +2491,7 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .gp-pinwrap.has-label.df-onepin .kamf-pin-label{font-size:12.4px;padding:4px 9px 4px 6px;}
 /* 하단 시트 — 1곳 상세 카드만 (나머지 목록·필터는 숨김) */
 .df-detail[hidden]{display:none !important;}
-#dirFront.df-detail-on .df-results > *:not(.df-sheet-grab):not(#dfDetail){display:none !important;}
+#dirFront.df-detail-on .df-results > *:not(.df-sheet-grab):not(.df-sheet-peek):not(#dfDetail){display:none !important;}
 .df-dt{padding:2px 0 8px;}
 .df-dt-head{display:flex;align-items:flex-start;gap:12px;}
 .df-dt-thumb{flex:none;width:58px;height:58px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#EFF4F2;display:grid;place-items:center;font-size:28px;line-height:1;}
@@ -2586,3 +2586,42 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
   .df-dt-feat{min-height:40px;font-size:12.2px;}
 }
 @media (prefers-reduced-motion:reduce){.df-sg-spin{animation:none;}}
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-21 · 하단 시트 접기/펼치기 — 구글 지도 모바일처럼 시트를 아래로 내려 지도 크게 보기
+   · 핸들(.df-sheet-grab)·접힌 요약 바(.df-sheet-peek) 드래그/탭, 지도 빈 영역 탭
+   · 접힘(.df-sheet-collapsed): 지도는 헤더 아래 화면 끝까지(≈93%) 채우고
+     시트는 핸들 + 한 줄 요약만 남긴 채 화면 아래 고정(≈45px).
+   ════════════════════════════════════════════════════════════ */
+.df-sheet-grab{display:flex;align-items:center;justify-content:center;width:100%;height:22px;margin:-4px 0 3px;padding:0;border:0;border-radius:10px;background:transparent;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
+.df-sheet-grab::before{content:"";display:block;width:44px;height:5px;border-radius:99px;background:#C9D8D3;transition:background .15s,width .15s;}
+.df-sheet-grab:hover::before,.df-sheet-grab:focus-visible::before{background:#9FB8B1;width:52px;}
+.df-sheet-grab.is-dragging{cursor:grabbing;}
+.df-sheet-grab.is-dragging::before{background:var(--teal-3);width:56px;}
+.df-sheet-grab:focus-visible{outline:2px solid var(--teal-3);outline-offset:-2px;}
+.df-sheet-peek{display:none;align-items:center;gap:10px;width:100%;min-height:24px;margin:0;padding:0 0 2px;border:0;border-radius:0;background:transparent;font-family:inherit;text-align:left;color:#12231F;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;}
+.df-sheet-peek-t{flex:1 1 auto;min-width:0;font-size:13px;font-weight:790;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.df-sheet-peek-c{flex:none;display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--mint-2);background:var(--mint);font-size:11.6px;font-weight:790;color:var(--teal-ink);white-space:nowrap;}
+.df-sheet-peek-c svg{width:12px;height:12px;display:block;}
+.df-sheet-peek:focus-visible{outline:2px solid var(--teal-3);outline-offset:2px;border-radius:10px;}
+
+/* 접힘 — 접힌 상태에서만 보이는 최소 높이 시트 */
+#dirFront.df-sheet-collapsed .df-results > *{display:none !important;}
+#dirFront.df-sheet-collapsed .df-results > .df-sheet-grab{display:flex !important;}
+#dirFront.df-sheet-collapsed .df-results > .df-sheet-peek{display:flex !important;}
+
+@media (max-width:900px){
+  #dirFront.df-sheet-collapsed .df-map-wrap{position:fixed;top:var(--df-hdr-h,61px);left:0;right:0;bottom:0;z-index:1;border:0;border-radius:0;background:#EEF3F1;}
+  #dirFront.df-sheet-collapsed .df-map-canvas{height:auto;flex:1 1 auto;min-height:0;}
+  #dirFront.df-sheet-collapsed .df-map-fabs{bottom:calc(58px + env(safe-area-inset-bottom,0px));}
+  #dirFront.df-sheet-collapsed .df-map-wrap .leaflet-bottom.leaflet-left{bottom:50px;}
+  #dirFront.df-sheet-collapsed .df-results{position:fixed;left:0;right:0;bottom:0;z-index:60;margin:0;padding:0 16px calc(3px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;background:#fff;box-shadow:0 -10px 30px -12px rgba(12,31,28,.5);overflow:hidden;}
+  #dirFront.df-sheet-collapsed .df-results > .df-sheet-grab{height:18px;margin:0 0 1px;}
+  #dirFront.df-sheet-collapsed .df-results > .df-sheet-grab::before{background:#B7CBC4;}
+}
+@media (min-width:901px){
+  #dirFront.df-sheet-collapsed .df-split{grid-template-columns:1fr;}
+  #dirFront.df-sheet-collapsed .df-map-canvas{height:clamp(560px,80vh,820px);}
+  #dirFront.df-sheet-collapsed .df-results{position:fixed;left:auto;right:20px;bottom:20px;z-index:65;width:320px;max-width:calc(100vw - 40px);margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 34px rgba(12,31,28,.28);overflow:hidden;}
+  #dirFront.df-sheet-collapsed .df-results > .df-sheet-grab{display:none !important;}
+}

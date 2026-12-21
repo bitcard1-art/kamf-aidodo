@@ -4685,7 +4685,13 @@
             '<p id="dfScanHint" hidden>' + L5('지금 보이는 영역의 매장을 찾습니다', 'Finds the stores in the area you see now', 'Tìm quán trong vùng đang thấy', 'いま見えている範囲の店舗を探します', '尋找目前可見範圍內的店家') + '</p>' +
           '</div>' +
           '<aside class="df-results" aria-label="' + L5('매장 목록', 'Store list', 'Danh sách quán', '店舗一覧', '店家清單') + '">' +
-            '<div class="df-sheet-grab" aria-hidden="true"></div>' +
+            /* 하단 시트 핸들 — 아래로 드래그/탭하면 시트를 접어 지도를 크게 본다 (2026-12-21) */
+            '<div class="df-sheet-grab" role="button" tabindex="0" aria-label="' + L5('시트 접기 — 지도 크게 보기', 'Collapse panel — see the map', 'Thu gọn bảng — xem bản đồ', 'シートを閉じる — 地図を広く', '收合面板 — 放大地圖') + '" aria-expanded="true"></div>' +
+            /* 접힌 시트 — 핸들 + 한 줄 요약 + 펼치기 (접힌 상태에서만 보인다) */
+            '<button type="button" class="df-sheet-peek" id="dfSheetPeek" aria-label="' + L5('시트 펼치기', 'Expand panel', 'Mở rộng bảng', 'シートを開く', '展開面板') + '">' +
+              '<span class="df-sheet-peek-t" id="dfSheetPeekT"></span>' +
+              '<span class="df-sheet-peek-c" aria-hidden="true">' + L5('펼치기', 'Expand', 'Mở rộng', '開く', '展開') + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span>' +
+            '</button>' +
             /* 후보 1곳을 고르면 하단 시트에는 이 상세 카드 1장만 남긴다 (2026-12-21) */
             '<div class="df-detail" id="dfDetail" hidden></div>' +
             '<div class="df-ainote" id="dfAiNote" hidden></div>' +
@@ -4738,6 +4744,8 @@
       '</div>';
     /* 다시 그리면 자동완성·상세 1곳 상태는 초기화한다 */
     dfSgItems = []; dfSgOpen = false; dfSgActive = -1; dfSgBusy = false; dfDetail = null;
+    dfSheetWireOnce();
+    dfSheetReset();
     dfRenderMapFallback();
     dfRenderTrendChips();
     dfSyncSearchClear();
@@ -6421,6 +6429,7 @@
     if (topEl) topEl.classList.remove('is-detail');
     if (dfDetailLayer) { try { dfDetailLayer.clearLayers(); } catch (e) {} }
     try { if (dfMap) dfMap.closePopup(); } catch (e) {}
+    dfSheetSyncPeek();
   }
   /* 상세 닫기 — 검색어를 유지한 채 목록 결과로 돌아간다(검색어가 없으면 기본 지역 화면) */
   function dfCloseDetail() {
@@ -6431,6 +6440,8 @@
   /* 선택한 매장 1곳만 — 지도에는 이 핀 하나만 zoom 17, 하단 시트에는 4단 상세 카드 한 장만 */
   function dfShowDetail(it) {
     if (!it || !it.name) return;
+    /* 접힌 시트에서 매장을 고르면 상세가 보이도록 시트를 다시 펼친다 */
+    if (dfSheetIsCollapsed()) dfSheetSetCollapsed(false, { keepScroll: true });
     dfDetail = it;
     const token = ++dfDetailToken;
     const host = document.getElementById('dirFront');
@@ -6440,6 +6451,7 @@
     try { entry = (window.KAMF_IKSAN && window.KAMF_IKSAN.rateCache) ? window.KAMF_IKSAN.rateCache(ro) : null; } catch (e) { entry = null; }
     const box = document.getElementById('dfDetail');
     if (box) { box.innerHTML = dfDetailHtml(it, entry ? entry.data : null, false); box.hidden = false; }
+    dfSheetSyncPeek();
     const topEl = document.getElementById('dfMapTop');
     if (topEl) { topEl.classList.remove('is-suggesting'); topEl.classList.add('is-detail'); }
     gpClearPins();
@@ -6475,6 +6487,169 @@
         }
       } catch (e) { dfDtApplyRate(it, token, null, true); }
     }
+  }
+
+  /* ── 하단 시트 접기/펼치기 — 구글 지도 모바일처럼 시트를 아래로 내려 지도 크게 보기 (2026-12-21) ──
+     · .df-sheet-grab(핸들)·.df-sheet-peek(접힌 요약 바)를 아래로 드래그하거나 한 번 탭 → 접힘.
+     · 접힌 상태에서 위로 드래그하거나 탭 → 다시 펼침.
+     · 지도 빈 영역 탭(마커·라벨·팝업·컨트롤 제외) → 시트가 열려 있으면 접힘. 핀/마커 탭은 기존대로 매장 선택.
+     · 접힘(.df-sheet-collapsed): 지도는 헤더 아래 화면 끝까지(약 93%) 채우고, 시트는 핸들+한 줄 요약만 남은 채
+       화면 아래 고정(약 45px). 펼치면 이전 스크롤 위치로 돌아간다. */
+  let dfSheetPrevScroll = 0;
+  let dfSheetPeekCache = '';
+  let dfSheetDrag = null;
+  let dfSheetSuppressClick = 0;
+  let dfSheetWired = false;
+
+  function dfFrontEl() { return document.getElementById('dirFront'); }
+  function dfSheetIsCollapsed() {
+    const f = dfFrontEl();
+    return !!(f && f.classList.contains('df-sheet-collapsed'));
+  }
+  function dfSheetMeasureHeader() {
+    let hh = 61;
+    try {
+      const hdr = document.querySelector('.pl-hdr');
+      if (hdr) { const r = hdr.getBoundingClientRect(); if (r && r.height > 0) hh = Math.round(r.height); }
+    } catch (e) {}
+    try { document.documentElement.style.setProperty('--df-hdr-h', hh + 'px'); } catch (e2) {}
+    return hh;
+  }
+  function dfSheetPeekText() {
+    if (dfDetail && dfDetail.name) { dfSheetPeekCache = dfDetail.name; return dfDetail.name; }
+    const pick = function (sel) {
+      const el = document.querySelector(sel);
+      if (!el) return '';
+      let shown = false;
+      try { shown = el.checkVisibility ? el.checkVisibility({ checkVisibilityCSS: true }) : !!(el.getClientRects && el.getClientRects().length); } catch (e) { shown = false; }
+      if (!shown) return '';
+      return (el.textContent || '').replace(/\s+/g, ' ').trim();
+    };
+    const hit = pick('#ikGpCount') || pick('#ikCount') || pick('#dirCount') || pick('#ikResultsTitle');
+    if (hit) { dfSheetPeekCache = hit; return hit; }
+    /* 접힌 상태에서는 시트 내용이 display:none 이라 위에서 못 읽는다 — 접히기 직전에 읽어 둔 한 줄을 그대로 쓴다 */
+    return dfSheetPeekCache || L5('매장 목록', 'Store list', 'Danh sách quán', '店舗一覧', '店家清單');
+  }
+  function dfSheetSyncPeek() {
+    const el = document.getElementById('dfSheetPeekT');
+    if (el) el.textContent = dfSheetPeekText();
+    const f = dfFrontEl();
+    const grab = f && f.querySelector('.df-sheet-grab');
+    const collapsed = dfSheetIsCollapsed();
+    if (grab) {
+      grab.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+      grab.setAttribute('aria-label', collapsed
+        ? L5('시트 펼치기', 'Expand panel', 'Mở rộng bảng', 'シートを開く', '展開面板')
+        : L5('시트 접기 — 지도 크게 보기', 'Collapse panel — see the map', 'Thu gọn bảng — xem bản đồ', 'シートを閉じる — 地図を広く', '收合面板 — 放大地圖'));
+    }
+    const peek = document.getElementById('dfSheetPeek');
+    if (peek) peek.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
+  }
+  function dfSheetReset() {
+    dfSheetDrag = null;
+    const f = dfFrontEl();
+    if (f) f.classList.remove('df-sheet-collapsed');
+    dfSheetSyncPeek();
+  }
+  /* keepScroll: 현재 스크롤을 기억/복원하지 않고 상태만 바꾼다(검색 후 결과로 이동할 때 등) */
+  function dfSheetSetCollapsed(collapsed, opts) {
+    const f = dfFrontEl();
+    if (!f) return;
+    opts = opts || {};
+    if (dfSheetIsCollapsed() === !!collapsed) { dfSheetSyncPeek(); return; }
+    if (collapsed) {
+      dfSheetMeasureHeader();
+      if (!opts.keepScroll) {
+        try { dfSheetPrevScroll = window.scrollY || window.pageYOffset || 0; } catch (e) { dfSheetPrevScroll = 0; }
+      }
+      /* 접기 직전에 시트가 보이는 상태에서 한 줄 요약을 먼저 읽어 둔다(접힌 뒤엔 시트 내용이 display:none) */
+      dfSheetSyncPeek();
+      f.classList.add('df-sheet-collapsed');
+      dfSheetSyncPeek();
+      if (!opts.keepScroll) {
+        try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch (e) { try { window.scrollTo(0, 0); } catch (e2) {} }
+      }
+    } else {
+      f.classList.remove('df-sheet-collapsed');
+      dfSheetSyncPeek();
+      if (!opts.keepScroll) {
+        const y = dfSheetPrevScroll || 0;
+        try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { try { window.scrollTo(0, y); } catch (e2) {} }
+      }
+    }
+    const redraw = function () { try { if (dfMap) dfMap.invalidateSize(); } catch (e) {} };
+    try { requestAnimationFrame(redraw); } catch (e) { setTimeout(redraw, 16); }
+    setTimeout(redraw, 80);
+    setTimeout(redraw, 280);
+  }
+  function dfSheetWireOnce() {
+    if (dfSheetWired) return;
+    dfSheetWired = true;
+    /* 핸들·접힌 요약 바 드래그 시작 */
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      const t = e.target;
+      if (!t || !t.closest || !dfFrontEl()) return;
+      const handle = t.closest('.df-sheet-grab, .df-sheet-peek');
+      if (!handle) return;
+      dfSheetDrag = { id: e.pointerId, y: e.clientY, x: e.clientX, t: Date.now(), moved: false, collapsed: dfSheetIsCollapsed(), handle: handle };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!dfSheetDrag || e.pointerId !== dfSheetDrag.id) return;
+      const dy = e.clientY - dfSheetDrag.y;
+      const dx = e.clientX - dfSheetDrag.x;
+      if (!dfSheetDrag.moved && (Math.abs(dy) >= 8 || Math.abs(dx) >= 14)) {
+        dfSheetDrag.moved = true;
+        if (dfSheetDrag.handle) dfSheetDrag.handle.classList.add('is-dragging');
+      }
+      if (dfSheetDrag.moved && Math.abs(dy) > Math.abs(dx) && e.cancelable) {
+        try { e.preventDefault(); } catch (err) {}
+      }
+    }, { passive: false });
+    const finish = function (e) {
+      if (!dfSheetDrag || (e.pointerId != null && e.pointerId !== dfSheetDrag.id)) return;
+      const d = dfSheetDrag;
+      dfSheetDrag = null;
+      if (d.handle) d.handle.classList.remove('is-dragging');
+      if (!d.moved) return; /* 가만히 누른 탭은 click 핸들러가 처리 */
+      const dy = (e.clientY || 0) - d.y;
+      const dt = Date.now() - d.t;
+      dfSheetSuppressClick = Date.now() + 400;
+      const fast = dt < 300 && Math.abs(dy) >= 16;
+      if (!d.collapsed) {
+        if (dy >= 28 || (fast && dy >= 16)) dfSheetSetCollapsed(true);
+      } else {
+        if (dy <= -24 || (fast && dy <= -14)) dfSheetSetCollapsed(false);
+      }
+    };
+    document.addEventListener('pointerup', finish);
+    document.addEventListener('pointercancel', function () {
+      if (!dfSheetDrag) return;
+      if (dfSheetDrag.handle) dfSheetDrag.handle.classList.remove('is-dragging');
+      dfSheetDrag = null;
+    });
+    /* 한 번 탭(클릭) → 접기/펼치기 토글 */
+    document.addEventListener('click', function (e) {
+      const t = e.target;
+      if (!t || !t.closest || !dfFrontEl()) return;
+      const h = t.closest('.df-sheet-grab, .df-sheet-peek');
+      if (!h) return;
+      e.preventDefault();
+      if (Date.now() < dfSheetSuppressClick) return;
+      dfSheetSetCollapsed(!dfSheetIsCollapsed());
+    });
+    /* 키보드 Enter/Space 로도 토글 */
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const t = e.target;
+      if (!t || !t.closest || !dfFrontEl()) return;
+      if (!t.closest('.df-sheet-grab, .df-sheet-peek')) return;
+      e.preventDefault();
+      dfSheetSetCollapsed(!dfSheetIsCollapsed());
+    });
+    window.addEventListener('resize', function () {
+      if (dfSheetIsCollapsed()) dfSheetMeasureHeader();
+    });
   }
 
   /* 목록 카드·지도 팝업에서 「매장 정보」를 누르면 다크 모달 대신 지도 아래 밝은 바텀 시트로 (2026-12-21) */
@@ -6772,6 +6947,7 @@
       if (box && !gpLast.length) box.hidden = true;
     }
     dfRenderAiNote();
+    dfSheetSyncPeek();
   }
 
   /* 사용자가 직접 검색(「AI로 찾기」·Enter·트렌드 칩·예시·조건 칩)했을 때만 결과 영역으로 이동한다.
@@ -6780,6 +6956,8 @@
     clearTimeout(dfScrollTimer);
     const run = function () {
       try {
+        /* 검색 결과로 이동할 때 접힌 시트는 먼저 펼친다 */
+        if (dfSheetIsCollapsed()) dfSheetSetCollapsed(false, { keepScroll: true });
         const host = document.querySelector('#dirFront .df-results') || document.getElementById('ikResultsTitle') || document.getElementById('dfAiNote') || document.getElementById('dfFind');
         if (!host) return;
         host.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -7253,6 +7431,15 @@
         };
         dfMap.on('click', enableDrag);
       }
+      /* 지도 빈 영역 탭 → 열려 있는 하단 시트를 아래로 접어 지도를 크게 (2026-12-21).
+         핀·라벨·팝업·컨트롤을 누른 경우는 기존 동작(매장 선택·팝업·확대)만 한다. */
+      dfMap.on('click', function (ev) {
+        const oe = ev && ev.originalEvent;
+        const t = oe && oe.target;
+        if (t && t.closest && t.closest('.leaflet-marker-icon, .kamf-pin-label, .leaflet-popup, .leaflet-control, .leaflet-tooltip')) return;
+        if (dfSheetIsCollapsed()) return;
+        dfSheetSetCollapsed(true);
+      });
       /* 2026-12-21 — 느린 OSM 단일 서버 대신 Esri 글로벌 CDN(World Street Map) 타일로 바꾸고,
          패닝·줌 중 빈 타일 멈칫거림을 줄이는 옵션을 켠다. Esri 가 막히면 OSM 으로 조용히 폴백. */
       const FAST_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
