@@ -7431,8 +7431,12 @@
          팝업이 열린 동안은 휠 줌·모바일 드래그도 켠다. 닫으면 휠 줌은 원래(꺼짐)대로 되돌린다. */
       function dfPopupFreeDrag(popup) {
         try {
+          const cont = popup && popup._container;
           const wrap = popup && popup._wrapper;
           const content = popup && popup._contentNode;
+          /* Leaflet 1.9.4 는 팝업 '컨테이너'(.leaflet-popup)에 mousedown·touchstart·dblclick·contextmenu 정지를,
+             내용 노드(.leaflet-popup-content)에 wheel 정지를 건다 — 둘 다 해제한다(contextmenu 정지는 유지). */
+          if (cont && window.L && L.DomEvent) { try { L.DomEvent.off(cont, 'mousedown touchstart dblclick'); } catch (e) {} }
           if (wrap && window.L && L.DomEvent) { try { L.DomEvent.off(wrap, 'mousedown touchstart dblclick'); } catch (e) {} }
           if (content && window.L && L.DomEvent) { try { L.DomEvent.off(content, 'wheel'); } catch (e) {} }
         } catch (e) {}
