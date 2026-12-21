@@ -109,7 +109,7 @@
         <ol class="steps">
           <li><span class="n">1</span><span><b data-i18n="mS1b">사장님 역할 추가</b> <span data-i18n="mS1t">— 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.</span><br><button type="button" class="btn p" id="addOwnerRoleBtn" style="margin-top:6px" data-i18n="mAddBtn">사장님 역할 추가하기</button></span></li>
           <li><span class="n">2</span><span><b data-i18n="mS2b">매장 등록·연결</b> <span data-i18n="mS2t">—</span> <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener" data-i18n="mS2a">캄프 홈에서 매장 등록·연결</a><span data-i18n="mS2e">로 내 매장을 연결합니다.</span></span></li>
-          <li><span class="n">3</span><span><b data-i18n="mS3b">사장님 동의·개통</b> <span data-i18n="mS3t">—</span> <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener" data-i18n="mS3a">동의·개통 신청</a><span data-i18n="mS3e">을 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·자동 CRM이 열립니다.</span></span></li>
+          <li><span class="n">3</span><span><b data-i18n="mS3b">로그인 = 무료 시작</b> <span data-i18n="mS3t">—</span> <span data-i18n="mS3e">사장님 권한으로 로그인하면 로그인이 곧 동의입니다. 별도 동의 없이 바로 첫 3개월 무료로 시작하고 매장 QR·AI 응대·예약·자동 CRM이 열립니다. 결제 동의는 유료 결제 때 한 번에 받습니다.</span></span></li>
         </ol>
         <p class="note" id="memberMsg" role="status" aria-live="polite"></p>
         <div class="acts">
@@ -132,7 +132,7 @@
       <li><span class="ic">4</span><span data-i18n="f4">예약 · 사전 문진 · 손님 장부(자동 CRM) · 생일 쿠폰</span></li>
       <li><span class="ic">5</span><span data-i18n="f5">사장님 동의 항목 관리 — 동의 항목은 언제든 켜고 끄거나 철회</span></li>
     </ul>
-    <p class="note" data-i18n="fNote1">동의 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 등록·동의하면 예약·사전 문진·AI 응대가 활성화됩니다.</p>
+    <p class="note" data-i18n="fNote1">매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 매장을 등록하면 로그인이 곧 동의입니다 — 별도 동의 없이 예약·사전 문진·AI 응대가 바로 활성화됩니다.</p>
     <p class="note" data-i18n-html="fNote2">🏭 <b>근로자 송금, 급여일에 자동으로</b> — 외국인 근로자를 고용한 매장이라면 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a>의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. 급여일·비율 등록 → 급여 명세·공제액 자동 산출 → 사장님 원클릭 일괄 승인 → 본국 송금까지 한 흐름으로 설계했습니다.</p>
     <div class="acts">
       <a class="btn" href="/my/" data-i18n="fBtnMy">KAMF MY — 내 매장 · Pay · 근로자 복지</a>
@@ -180,11 +180,11 @@
       mAskSum: 'Are you the store owner? Add the owner role', mAskP: 'You can get the owner role right away from any of the three steps below.',
       mS1b: 'Add the owner role', mS1t: '— the button adds the owner role to this account immediately.', mAddBtn: 'Add the owner role',
       mS2b: 'Register or link your store', mS2t: '—', mS2a: 'Register or link on the KAMF home', mS2e: 'to connect your store.',
-      mS3b: 'Owner consent and opening', mS3t: '—', mS3a: 'Consent & opening request', mS3e: 'opens AI responses, bookings and automatic CRM after our staff check (1–2 business days).',
+      mS3b: 'Sign-in = free start', mS3t: '—', mS3a: 'Consent & opening request', mS3e: 'Once you are signed in with the owner role, your sign-in is the consent — you start the first 3 months free right away with no separate consent, and your counter QR, AI replies, bookings and automatic CRM open. Payment consent is collected together only when you pay.',
       mRoleBtn: 'Change role · get the owner role', roleAdmin: 'Administrator', roleMember: 'Member · employee/guest',
       oH: 'Confirmed as the owner — moving to the console', oP: 'If it does not move, press <a href="https://kamf.aidodo.kr/?mode=owner">Open the owner console</a>.',
       fH: 'What you can do in the owner console', f1: 'Neighbourhood market and 10 nearby shops comparison, market analysis', f2: 'Google · Naver · Kakao ratings and reviews in one analysis', f3: 'Instagram and promo materials, VAT and sales bookkeeping', f4: 'Bookings · pre-visit intake · guest ledger (automatic CRM) · birthday coupons', f5: 'Owner consent items — turn any item on, off or withdraw it anytime',
-      fNote1: 'Even before consent, basic store details (name, address, phone, hours) can be read by AI search as public information. Once the owner signs in, registers and consents, bookings, pre-visit intake and AI responses turn on.',
+      fNote1: 'Basic store details (name, address, phone, hours) can be read by AI search as public information. Once the owner signs in and registers the store, the sign-in is the consent — bookings, pre-visit intake and AI responses turn on right away with no separate consent.',
       fNote2: '🏭 <b>Worker remittance, automatically on payday</b> — for stores with foreign workers, the non-custodial payroll and home-country remittance partner rails at <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> (SentBe, Hanpass, GME Remit planned) are offered as a welfare and settlement option. Payday and ratio setup → payslip and deductions → owner one-click batch approval → home remittance in one flow.',
       fBtnMy: 'KAMF MY — my store · Pay · worker welfare', fBtnAcct: 'AIDODO account — plans · consent ↗',
       payAria: 'Pay in & out · foreign worker remittance welfare',
@@ -209,11 +209,11 @@
       mAskSum: 'Bạn là chủ quán? Thêm vai trò chủ quán', mAskP: 'Bạn có thể nhận vai trò chủ quán ngay từ bất kỳ bước nào trong 3 bước dưới đây.',
       mS1b: 'Thêm vai trò chủ quán', mS1t: '— nhấn nút là vai trò chủ quán gắn ngay vào tài khoản này.', mAddBtn: 'Thêm vai trò chủ quán',
       mS2b: 'Đăng ký · liên kết quán', mS2t: '—', mS2a: 'Đăng ký · liên kết quán ở trang chủ KAMF', mS2e: 'để kết nối quán của bạn.',
-      mS3b: 'Chủ quán đồng ý · mở dịch vụ', mS3t: '—', mS3a: 'Đăng ký đồng ý · mở dịch vụ', mS3e: 'sau khi nhân viên xác nhận (1–2 ngày làm việc) sẽ mở AI trả lời, đặt chỗ và CRM tự động.',
+      mS3b: 'Đăng nhập = bắt đầu miễn phí', mS3t: '—', mS3a: 'Đăng ký đồng ý · mở dịch vụ', mS3e: 'Khi đăng nhập bằng quyền chủ quán, đăng nhập là đồng ý — bắt đầu ngay 3 tháng đầu miễn phí không cần đồng ý riêng, và QR quầy, AI trả lời, đặt chỗ, CRM tự động mở ra. Đồng ý thanh toán chỉ thu cùng lúc khi bạn trả phí.',
       mRoleBtn: 'Đổi vai trò · nhận quyền chủ quán', roleAdmin: 'Quản trị viên', roleMember: 'Thành viên · nhân viên/khách',
       oH: 'Đã xác nhận là chủ quán — đang chuyển đến màn hình quản lý', oP: 'Nếu không tự chuyển, hãy nhấn <a href="https://kamf.aidodo.kr/?mode=owner">Mở màn hình quản lý chủ quán</a>.',
       fH: 'Bạn có thể làm gì ở màn hình quản lý chủ quán', f1: 'So sánh khu vực quanh quán · 10 quán hàng xóm, phân tích thị trường', f2: 'Phân tích tổng hợp đánh giá/review Google · Naver · Kakao', f3: 'Làm Instagram · ấn phẩm quảng bá, sổ thuế (VAT) · doanh thu', f4: 'Đặt chỗ · phiếu trước khi đến · sổ khách (CRM tự động) · mã sinh nhật', f5: 'Quản lý mục đồng ý của chủ quán — bật, tắt hoặc rút lại bất cứ lúc nào',
-      fNote1: 'Trước khi đồng ý, thông tin cơ bản của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI đọc như thông tin công khai. Khi chủ quán đăng nhập, đăng ký và đồng ý, đặt chỗ, phiếu trước khi đến và AI trả lời sẽ được kích hoạt.',
+      fNote1: 'Thông tin cơ bản của quán (tên, địa chỉ, điện thoại, giờ mở cửa) có thể được AI đọc như thông tin công khai. Khi chủ quán đăng nhập và đăng ký quán, đăng nhập là đồng ý — đặt chỗ, phiếu trước khi đến và AI trả lời được kích hoạt ngay, không cần đồng ý riêng.',
       fNote2: '🏭 <b>Chuyển tiền cho lao động, tự động vào ngày trả lương</b> — quán có lao động nước ngoài sẽ được giới thiệu kèm kênh chuyển lương · chuyển tiền về quê không lưu ký tại <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> (dự kiến hợp tác SentBe · Hanpass · GME Remit) như lựa chọn phúc lợi · quyết toán. Khai báo ngày lương · tỷ lệ → tính phiếu lương · khấu trừ → chủ quán duyệt hàng loạt một chạm → chuyển về quê trong một luồng.',
       fBtnMy: 'KAMF MY — quán của tôi · Pay · phúc lợi lao động', fBtnAcct: 'Tài khoản hợp nhất — gói · đồng ý ↗',
       payAria: 'Pay thu chi · phúc lợi chuyển tiền lao động nước ngoài',
@@ -238,11 +238,11 @@
       mAskSum: 'オーナーですか？オーナー権限を追加する', mAskP: '下の3ステップのどこからでも続けてオーナー権限を受け取れます。',
       mS1b: 'オーナー権限を追加', mS1t: '— ボタンを押すとこのアカウントにオーナー権限がすぐ付きます。', mAddBtn: 'オーナー権限を追加する',
       mS2b: '店舗登録・連携', mS2t: '—', mS2a: 'KAMF ホームで店舗登録・連携', mS2e: 'して自店を連携します。',
-      mS3b: 'オーナー同意・開通', mS3t: '—', mS3a: '同意・開通申請', mS3e: 'を入れると担当の確認（営業日1〜2日）の後に AI応答・予約・自動CRMが開きます。',
+      mS3b: 'ログイン＝無料開始', mS3t: '—', mS3a: '同意・開通申請', mS3e: 'オーナー権限でログインするとログインがそのまま同意です。別同意なしですぐ最初の3か月無料で開始し、レジQR・AI応答・予約・自動CRMが開きます。決済の同意は有料決済のときにまとめて伺います。',
       mRoleBtn: '権限変更・オーナー権限を受け取る', roleAdmin: '管理者', roleMember: '一般会員・従業員／お客様',
       oH: 'オーナーとして確認されました — 管理画面へ移動します', oP: '移動しない場合は <a href="https://kamf.aidodo.kr/?mode=owner">オーナー管理画面を開く</a> を押してください。',
       fH: 'オーナー管理画面でできること', f1: '周辺商圏・隣の10店との比較、市場分析', f2: 'Google・Naver・Kakao の評価／レビュー統合分析', f3: 'Instagram・宣伝物制作、税（付加価値税）・売上整理', f4: '予約・事前問診・お客様台帳（自動CRM）・誕生日クーポン', f5: 'オーナー同意項目の管理 — いつでもオン・オフ・撤回',
-      fNote1: '同意前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれることがあります。オーナーがログインして登録・同意すると予約・事前問診・AI応答が有効になります。',
+      fNote1: '店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれることがあります。オーナーがログインして店舗を登録すると、ログインがそのまま同意となり、別同意なしに予約・事前問診・AI応答がすぐ有効になります。',
       fNote2: '🏭 <b>従業員の送金を給与日に自動で</b> — 外国人労働者を雇用する店舗なら、<a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> の非預託の給与・本国送金パートナーレール（SentBe・Hanpass・GME Remit 提携予定）を福利・精算オプションとしてご案内します。給与日・比率の登録 → 給与明細・控除額の自動算出 → オーナーのワンクリック一括承認 → 本国送金までを一つの流れで設計しました。',
       fBtnMy: 'KAMF MY — 自店・Pay・従業員福利', fBtnAcct: '統合アカウント — 料金プラン・同意管理 ↗',
       payAria: 'Pay 送受信・外国人労働者の送金福利',
@@ -267,11 +267,11 @@
       mAskSum: '您是老闆嗎？新增老闆角色', mAskP: '以下三個步驟中任一步都能直接取得老闆權限。',
       mS1b: '新增老闆角色', mS1t: '— 按下按鈕即可立即將老闆角色加到這個帳號。', mAddBtn: '新增老闆角色',
       mS2b: '店家註冊 · 連動', mS2t: '—', mS2a: '在 KAMF 首頁註冊 · 連動店家', mS2e: '來連結您的店家。',
-      mS3b: '老闆同意 · 開通', mS3t: '—', mS3a: '同意 · 開通申請', mS3e: '經同仁確認（1–2 個工作日）後，AI 應對、預約與自動 CRM 就會開放。',
+      mS3b: '登入＝免費開始', mS3t: '—', mS3a: '同意 · 開通申請', mS3e: '以老闆權限登入，登入即為同意 —— 不用另外同意就立即開始前 3 個月免費，並開啟櫃台 QR、AI 應對、預約與自動 CRM。付款同意只在實際付費時一次收集。',
       mRoleBtn: '變更角色 · 取得老闆權限', roleAdmin: '管理員', roleMember: '一般會員 · 員工／訪客',
       oH: '已確認為老闆 — 正在前往管理畫面', oP: '若沒有自動前往，請按 <a href="https://kamf.aidodo.kr/?mode=owner">開啟老闆管理畫面</a>。',
       fH: '老闆管理畫面可以做的事', f1: '周邊商圈 · 鄰近 10 家店比較、市場分析', f2: 'Google · Naver · Kakao 評分／評論整合分析', f3: 'Instagram · 宣傳品製作、稅務（增值稅）· 營收整理', f4: '預約 · 事先問卷 · 顧客帳本（自動 CRM）· 生日優惠券', f5: '老闆同意項目管理 — 可隨時開關或撤回',
-      fNote1: '同意前，店家基本資訊（店名 · 地址 · 電話 · 營業時間）仍可能作為公開資訊被 AI 搜尋讀取。老闆登入、註冊並同意後，預約、事先問卷與 AI 應對才會啟用。',
+      fNote1: '店家基本資訊（店名 · 地址 · 電話 · 營業時間）可能作為公開資訊被 AI 搜尋讀取。老闆登入並註冊店家後，登入即為同意 —— 不用另外同意，預約、事先問卷與 AI 應對立即啟用。',
       fNote2: '🏭 <b>員工匯款，發薪日自動完成</b> — 聘用外籍勞工的店家，我們會一併介紹 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> 的非託管薪資 · 本國匯款夥伴通道（預計與 SentBe · Hanpass · GME Remit 合作）作為福利 · 結算選項。從登錄發薪日 · 比例 → 自動計算薪資明細 · 扣繳額 → 老闆一鍵批次核准 → 本國匯款，一條流程完成。',
       fBtnMy: 'KAMF MY — 我的店家 · Pay · 勞工福利', fBtnAcct: '整合帳號 — 方案 · 同意管理 ↗',
       payAria: 'Pay 收付 · 外籍勞工匯款福利',

@@ -1607,30 +1607,16 @@
   }
 
   /* ---------------- consent modal ----------------
-     2026-12-19 — 사전 체크 제거(직접 확인) · 무료 시작 안내(결제·카드 등록 없음 · 무료 기간 종료 전 별도 안내) ·
-     약관 동의 · 비로그인 차단(로그인 후 이어서 동의) · 실제 접수(POST /v1/kamf/consents) ·
-     접수 완료 뒤 다음 단계 + 사장님 관리 콘솔(/kamf-owner/) / KAMF MY 바로 가기. */
+     2026-12-21 — 로그인 = 무료 이용 동의 (의장님 지시)
+     · 로그인한 사장님이 「내 가게 무료로 시작」을 누르면 별도 동의 체크 없이 바로 접수한다
+       (POST /v1/kamf/consents · credentials include → 로그인 세션 = 동의 · status active).
+     · 접수되면 즉시 첫 3개월 무료 시작 · 매장 QR · AI 예약·문의 응대 · 자동 CRM·쿠폰이 열린다.
+     · 비로그인·일반 회원에게는 로그인 안내만 보인다. 로그인하면 그 매장으로 돌아와 바로 시작된다.
+     · 유료 결제 동의(월 29,000원·이용약관·개인정보)는 돈이 나가는 결제 단계에서 한 번에 받는다. */
   let modalStore = null;
   let lastFocus = null;
   const CONSENT_API = 'https://api.aidodo.kr/v1/kamf/consents';
 
-  function consentItemBoxes() { return $$('#consentModal [data-consent-item]'); }
-  function consentCheckedKeys() {
-    const keys = {};
-    consentItemBoxes().forEach(function (c) { keys[c.getAttribute('data-consent-item')] = !!c.checked; });
-    return keys;
-  }
-  function consentSyncBtn() {
-    const btn = $('#modalConfirm');
-    if (!btn) return;
-    const boxes = consentItemBoxes();
-    const any = boxes.some(function (c) { return c.checked; });
-    const allOn = boxes.length && boxes.every(function (c) { return c.checked; });
-    const all = $('#consentAll');
-    if (all) all.checked = !!allOn;
-    const oc = $('#ownerConfirm'), tm = $('#consentTerms');
-    btn.disabled = !(any && oc && oc.checked && tm && tm.checked);
-  }
   function consentErr(msg) {
     const el = $('#consentErr');
     if (!el) return;
@@ -1638,10 +1624,12 @@
     el.hidden = !msg;
   }
   function consentResetForm() {
-    consentItemBoxes().forEach(function (c) { c.checked = false; });
-    ['#consentAll', '#ownerConfirm', '#consentTerms'].forEach(function (sel) { const el = $(sel); if (el) el.checked = false; });
     consentErr('');
-    consentSyncBtn();
+    const btn = $('#modalConfirm');
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = L5('지금 무료로 시작', 'Start free now', 'Bắt đầu miễn phí ngay', '今すぐ無料で開始', '立即免費開始');
+    }
   }
   function consentLoginUrl() {
     const next = location.origin + location.pathname + '?consent=' + encodeURIComponent((modalStore && modalStore.name) || '');
@@ -1650,13 +1638,13 @@
   function consentGateHTML(kind) {
     if (kind === 'member') {
       return '<h4>' + L5('사장님 권한이 있는 계정으로 로그인해 주세요', 'Please sign in with a store-owner account', 'Vui lòng đăng nhập bằng tài khoản chủ quán', 'オーナー権限のあるアカウントでログインしてください', '請以擁有老闆權限的帳號登入') + '</h4>' +
-        '<p>' + L5('지금 계정은 사장님 권한이 없어 동의를 접수할 수 없습니다. 사장님 권한을 받거나 매장 사장님 계정으로 로그인한 뒤 이어서 동의해 주세요.', 'This account has no owner permission, so consent cannot be received. Get owner permission or sign in with a store-owner account, then continue.', 'Tài khoản này chưa có quyền chủ quán nên chưa thể tiếp nhận đồng ý. Hãy nhận quyền chủ quán hoặc đăng nhập bằng tài khoản chủ quán rồi tiếp tục.', 'このアカウントにはオーナー権限がないため、同意を受け付けられません。オーナー権限を得るか、店舗オーナーのアカウントでログインしてから続けてください。', '目前帳號沒有老闆權限，無法受理同意。請取得老闆權限或以店家老闆帳號登入後再繼續。') + '</p>' +
-        '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '">' + L5('사장님 계정으로 로그인하고 계속하기', 'Sign in as a store owner and continue', 'Đăng nhập chủ quán và tiếp tục', 'オーナーアカウントでログインして続ける', '以老闆帳號登入並繼續') + ' ↗</a>';
+        '<p>' + L5('사장님 권한이 있는 계정으로 로그인하면 로그인이 곧 동의입니다 — 별도 동의 체크 없이 바로 무료로 시작됩니다.', 'With an owner account, signing in is the consent — you start free right away with no extra consent check.', 'Với tài khoản chủ quán, đăng nhập là đồng ý — bạn bắt đầu miễn phí ngay, không cần tích thêm đồng ý.', 'オーナー権限のアカウントなら、ログインがそのまま同意です — 追加の同意チェックなしで無料開始します。', '以老闆權限帳號登入，登入即為同意 —— 不用再勾同意，立即免費開始。') + '</p>' +
+        '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '">' + L5('사장님 계정으로 로그인하고 무료로 시작하기', 'Sign in as a store owner and start free', 'Đăng nhập chủ quán và bắt đầu miễn phí', 'オーナーアカウントでログインして無料開始', '以老闆帳號登入並免費開始') + ' ↗</a>';
     }
-    return '<h4>' + L5('동의하려면 먼저 로그인해 주세요', 'Sign in first to consent', 'Hãy đăng nhập trước khi đồng ý', '同意の前にログインしてください', '請先登入再同意') + '</h4>' +
-      '<p>' + L5('동의는 사장님으로 로그인한 뒤에만 접수됩니다. 로그인하면 이 매장의 동의 화면으로 바로 돌아옵니다.', 'Consent is received only after you sign in as the owner. After signing in you come straight back to this store’s consent screen.', 'Đồng ý chỉ được tiếp nhận sau khi bạn đăng nhập chủ quán. Đăng nhập xong sẽ quay lại ngay màn hình đồng ý của quán này.', '同意はオーナーでログインした後にのみ受け付けます。ログインするとこの店舗の同意画面にすぐ戻ります。', '同意只會在老闆登入後受理。登入後會立即回到這家店的同意畫面。') + '</p>' +
-      '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '" data-consent-login>' + L5('통합 로그인하고 계속하기', 'Sign in and continue', 'Đăng nhập và tiếp tục', '統合ログインして続ける', '整合登入並繼續') + ' ↗</a>' +
-      '<p class="modal-note" style="margin:0">' + L5('아직 계정이 없으면 로그인 화면에서 이메일·비밀번호로 가입하면 됩니다. 지금은 무료로 시작하며 결제·카드 등록은 없습니다. 무료 기간 종료 전에 별도로 안내해 드립니다.', 'No account yet? Create one with your email and password on the sign-in screen. You start free now — no payment or card. We\'ll let you know before the free period ends.', 'Chưa có tài khoản? Hãy tạo bằng email và mật khẩu ở màn hình đăng nhập. Bạn bắt đầu miễn phí ngay — không cần thanh toán hay thẻ. Chúng tôi sẽ báo trước khi hết hạn miễn phí.', 'アカウントがない場合はログイン画面でメール・パスワードで登録できます。今すぐ無料で始められ、決済・カード登録はありません。無料期間の終了前に別途ご案内します。', '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。立即免費開始，不需付款或綁卡。免費期間結束前會另行通知。') + '</p>';
+    return '<h4>' + L5('로그인만 하면 별도 동의 없이 무료로 시작됩니다', 'Just sign in — no separate consent, start free', 'Chỉ cần đăng nhập — không cần đồng ý riêng, bắt đầu miễn phí', 'ログインだけで別同意なしに無料開始', '只要登入，不必另外同意，立即免費開始') + '</h4>' +
+      '<p>' + L5('동의 체크박스도, 연락처 입력도 없습니다. 사장님 계정으로 로그인하면 이 매장의 무료 시작으로 바로 돌아옵니다.', 'No consent checkboxes, no contact form. Sign in with your owner account and you come straight back to start this store free.', 'Không có ô đồng ý hay nhập liên hệ. Đăng nhập chủ quán xong sẽ quay lại ngay để bắt đầu miễn phí cho quán này.', '同意チェックも連絡先入力もありません。オーナーアカウントでログインすると、この店舗の無料開始にすぐ戻ります。', '沒有同意勾選，也不用填聯絡方式。以老闆帳號登入後，會立即回到這家店的免費開始畫面。') + '</p>' +
+      '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '" data-consent-login>' + L5('통합 로그인하고 무료로 시작하기', 'Sign in and start free', 'Đăng nhập và bắt đầu miễn phí', '統合ログインして無料開始', '整合登入並免費開始') + ' ↗</a>' +
+      '<p class="modal-note" style="margin:0">' + L5('아직 계정이 없으면 로그인 화면에서 이메일·비밀번호로 가입하면 됩니다. 지금은 무료로 시작하며 결제·카드 등록은 없습니다. 결제는 무료 기간이 끝난 뒤 사장님이 직접 할 때만 동의를 받습니다.', 'No account yet? Create one with your email and password on the sign-in screen. You start free now — no payment or card. Payment consent is asked only when you choose to pay after the free period.', 'Chưa có tài khoản? Hãy tạo bằng email và mật khẩu ở màn hình đăng nhập. Bạn bắt đầu miễn phí ngay — không cần thanh toán hay thẻ. Đồng ý thanh toán chỉ được hỏi khi bạn tự chuyển sang trả phí sau thời gian miễn phí.', 'アカウントがない場合はログイン画面でメール・パスワードで登録できます。今すぐ無料で始められ、決済・カード登録はありません。決済の同意は無料期間後にご自身で支払うときだけ伺います。', '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。立即免費開始，不需付款或綁卡。付款同意只會在免費期間結束後您自行付款時才詢問。') + '</p>';
   }
   function consentApplySession() {
     const gate = $('#consentGate'), form = $('#consentForm');
@@ -1665,6 +1653,11 @@
     if (sessionAllowsOwner(sess)) {
       gate.hidden = true; gate.innerHTML = '';
       form.hidden = false;
+      if (modalStore && !modalStore.autoStarted) {
+        modalStore.autoStarted = true;
+        /* 로그인 = 동의 — 체크박스 없이 바로 접수한다. */
+        setTimeout(function () { if ($('#consentModal').classList.contains('open')) confirmConsent(); }, 0);
+      }
       return true;
     }
     gate.innerHTML = consentGateHTML(sess ? 'member' : 'guest');
@@ -1673,30 +1666,26 @@
     return false;
   }
   function openConsent(name, triggerEl, storeId) {
-    modalStore = { name: name || '', el: triggerEl || null, id: storeId || null };
+    modalStore = { name: name || '', el: triggerEl || null, id: storeId || null, autoStarted: false };
     lastFocus = document.activeElement;
     $('#modalStore').textContent = modalStore.name || L5('내 가게', 'My store', 'Quán của tôi', '自店', '我的店家');
     consentResetForm();
     const done = $('#consentDone'), form = $('#consentForm');
     if (done) { done.hidden = true; done.innerHTML = ''; }
     if (form) form.hidden = false;
-    const nm = $('#consentName'), ad = $('#consentAddr'), tl = $('#consentTel');
-    if (nm) nm.value = modalStore.name || '';
-    if (ad) ad.value = '';
-    if (tl) tl.value = '';
     $('#consentModal').hidden = false;
     $('#consentModal').classList.add('open');
     document.body.style.overflow = 'hidden';
     try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
     const ok = consentApplySession();
-    const f = ok ? $('#ownerConfirm') : $('#consentGate a');
+    const f = ok ? $('#modalConfirm') : $('#consentGate a');
     if (f && f.focus) { try { f.focus(); } catch (e) {} }
     /* 계정 위젯이 아직 세션을 확인 중이면 잠시 뒤 한 번 더 반영한다. */
     [500, 1200, 2400].forEach(function (ms) {
       setTimeout(function () { if ($('#consentModal').classList.contains('open')) consentApplySession(); }, ms);
     });
   }
-  /* 공공데이터 매장 카드·모달에서 ‘사장님 동의’를 눌렀을 때 */
+  /* 공공데이터 매장 카드·모달에서 ‘내 가게 무료로 시작’을 눌렀을 때 */
   window.KAMF_OPEN_CONSENT = function (name, id) {
     openConsent(name || L5('내 가게', 'My store', 'Quán của tôi', '自店', '我的店家'), null, id || null);
   };
@@ -1716,13 +1705,13 @@
         if (state) {
           state.classList.add('on');
           const lab = state.querySelector('span:last-child');
-          if (lab) lab.textContent = L5('AI 켜짐', 'AI on', 'AI đang bật', 'AIオン', 'AI 已開啟');
+          if (lab) lab.textContent = L5('무료 시작', 'Started free', 'Đã bắt đầu miễn phí', '無料開始', '已免費開始');
         }
         card.dataset.consented = '1';
       }
       el.disabled = true;
       el.dataset.on = '1';
-      el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span>' + L5('접수 완료', 'Received', 'Đã tiếp nhận', '受付済み', '已受理') + '</span>';
+      el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg><span>' + L5('무료 시작됨', 'Started free', 'Đã bắt đầu', '無料開始済み', '已免費開始') + '</span>';
     }
     const code = String(body.receipt_code || '');
     const done = $('#consentDone'), form = $('#consentForm');
@@ -1730,78 +1719,45 @@
     if (done) {
       done.hidden = false;
       done.innerHTML = '' +
-        '<h4>' + L5('동의가 접수되었습니다', 'Your consent has been received', 'Đã tiếp nhận sự đồng ý', '同意を受け付けました', '已收到您的同意') + '</h4>' +
-        '<p class="cd-lead">' + L5('‘' + shopName + '’ 동의를 KAMF 접수 원장에 기록했습니다. 다음 단계로 이어집니다.', 'Consent for “' + shopName + '” was recorded in the KAMF ledger. Here is what happens next.', 'Đồng ý cho “' + shopName + '” đã được ghi vào sổ tiếp nhận KAMF. Các bước tiếp theo:', '「' + shopName + '」の同意をKAMF受付台帳に記録しました。次は以下のとおりです。', '已將「' + shopName + '」的同意記入 KAMF 受理名冊。接下來：') + '</p>' +
+        '<h4>' + L5('로그인으로 바로 무료 시작되었습니다', 'Started free with your sign-in', 'Bắt đầu miễn phí ngay bằng đăng nhập', 'ログインでそのまま無料開始しました', '已透過登入立即免費開始') + '</h4>' +
+        '<p class="cd-lead">' + L5('‘' + shopName + '’ — 로그인이 곧 동의로 접수되어 별도 동의 체크 없이 바로 시작합니다. 첫 3개월 무료 · 결제·카드 등록 없음.', '“' + shopName + '” — your sign-in is the consent, so it started right away with no extra check. First 3 months free · no payment or card.', '“' + shopName + '” — đăng nhập là đồng ý nên bắt đầu ngay, không cần tích thêm. 3 tháng đầu miễn phí · không cần thanh toán hay thẻ.', '「' + shopName + '」 — ログインがそのまま同意として記録され、追加チェックなしですぐ開始しました。最初の3か月無料・決済・カード登録なし。', '「' + shopName + '」—— 登入即為同意，不用再勾選就立即開始。前 3 個月免費 · 不需付款或綁卡。') + '</p>' +
         '<span class="cd-code">' + L5('접수번호 ', 'Reference ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + esc(code) + '</span>' +
         (body.duplicate ? '<p class="cd-note">' + L5('24시간 안에 같은 매장에서 접수된 동의가 있어 같은 접수번호를 보여드립니다.', 'A consent for this store was received within 24 hours, so the same reference is shown.', 'Trong 24 giờ đã có đồng ý từ cùng quán nên hiển thị cùng mã tiếp nhận.', '24時間以内に同じ店舗で同意を受け付けているため、同じ受付番号を表示しています。', '這家店 24 小時內已有受理的同意，因此顯示相同受理編號。') + '</p>' : '') +
         '<ol>' +
-          '<li>' + L5('담당자가 매장 정보(상호·주소·영업시간)를 확인합니다.', 'Our staff check the store details (name, address, opening hours).', 'Nhân viên kiểm tra thông tin quán (tên, địa chỉ, giờ mở cửa).', '担当が店舗情報（店名・住所・営業時間）を確認します。', '同仁會確認店家資訊（店名、地址、營業時間）。') + '</li>' +
-          '<li>' + L5('확인 뒤 예약·사전 문진·AI 응대가 열립니다. 지금은 무료로 시작하며(기본 3개월 · 단골 QR 모집 시 최대 12개월), 무료 기간 종료 전에 별도로 안내해 드립니다(자동결제 없음).', 'Once confirmed, booking, pre-visit intake and AI replies open. You start free now (base 3 months · up to 12 months with regulars QR), and we\'ll let you know separately before the free period ends (no automatic billing).', 'Sau khi xác nhận, đặt chỗ · phiếu trước khi đến · AI trả lời sẽ mở. Bạn bắt đầu miễn phí ngay (cơ bản 3 tháng · tối đa 12 tháng khi mời khách quen bằng QR), và chúng tôi sẽ báo riêng trước khi hết hạn (không tự động trừ tiền).', '確認後に予約・事前問診・AI応答が開きます。今すぐ無料で始められ（基本3か月・常連QR募集で最大12か月）、無料期間の終了前に別途ご案内します（自動請求なし）。', '確認後會開放預約、事先問卷與 AI 應對。立即免費開始（基本 3 個月 · 常客 QR 招募最多 12 個月），免費期間結束前會另行通知（不會自動扣款）。') + '</li>' +
-          '<li>' + L5('메뉴·가격·예약 규칙은 고르신 항목만 공개합니다. 동의 항목은 언제든 켜고 끄거나 철회할 수 있습니다.', 'Only the items you chose are made public. You can turn consent items on or off or withdraw at any time.', 'Chỉ những mục bạn chọn mới được công khai. Bạn có thể bật/tắt hoặc rút lại bất cứ lúc nào.', 'メニュー・価格・予約ルールは選んだ項目のみ公開します。同意項目はいつでもオン・オフ・撤回できます。', '菜單、價格、預約規則只公開您勾選的項目。同意項目可隨時開關或撤回。') + '</li>' +
+          '<li>' + L5('매장 QR 발급 · AI 예약·문의 응대 · 자동 CRM·쿠폰이 열렸습니다. 동의 항목은 로그인한 사장님 계정으로 기록됩니다.', 'Your counter QR, AI replies for bookings and enquiries, and automatic CRM and coupons are on. Consent is recorded on your signed-in owner account.', 'QR tại quầy, AI trả lời đặt chỗ · hỏi đáp, CRM tự động và mã giảm giá đã mở. Đồng ý được ghi trên tài khoản chủ quán đang đăng nhập.', 'レジQR・AIの予約／問い合わせ応答・自動CRM・クーポンが開きました。同意はログイン中のオーナーアカウントに記録されます。', '櫃台 QR、AI 預約與詢問應對、自動 CRM 與優惠券已開啟。同意記在登入的老闆帳號上。') + '</li>' +
+          '<li>' + L5('무료 기간은 기본 3개월 · 단골 QR 모집 시 최대 12개월이며, 무료 기간에는 결제·카드 등록이 없습니다.', 'The free period is 3 months base · up to 12 months with regulars QR — no payment or card during it.', 'Thời gian miễn phí cơ bản 3 tháng · tối đa 12 tháng khi mời khách quen bằng QR — không thanh toán hay thẻ trong thời gian này.', '無料期間は基本3か月・常連QR募集で最大12か月。無料期間中は決済・カード登録はありません。', '免費期間基本 3 個月 · 常客 QR 招募最多 12 個月；免費期間內不需付款或綁卡。') + '</li>' +
+          '<li>' + L5('유료 전환(월 29,000원)처럼 돈이 나가는 결제 때에만 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다. 지금은 별도 동의가 없습니다.', 'Only when you pay — the paid plan at KRW 29,000/month — do we collect in one place the payment consent, Terms and Privacy Policy. Nothing else to agree to now.', 'Chỉ khi thanh toán — gói trả phí 29.000 KRW/tháng — chúng tôi thu một lần đồng ý thanh toán, Điều khoản và Chính sách riêng tư. Bây giờ không cần đồng ý gì thêm.', '有料プラン（月29,000ウォン）など実際に支払う決済のときだけ、決済の同意・利用規約・プライバシーポリシーをまとめて伺います。今は追加の同意はありません。', '只有在付款時（付費方案每月 29,000 韓元）才會一次收集付款同意、服務條款與隱私權政策。現在不需另外同意。') + '</li>' +
         '</ol>' +
         '<div class="cd-acts">' +
-          '<a class="btn btn-primary btn-block" href="/kamf-owner/">' + L5('사장님 관리 콘솔 열기', 'Open the owner console', 'Mở màn hình quản lý chủ quán', 'オーナー管理コンソールを開く', '開啟老闆管理主控台') + ' →</a>' +
-          '<a class="btn btn-ghost btn-block" href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">' + L5('KAMF MY로 이동', 'Open KAMF MY', 'Mở KAMF MY', 'KAMF MYを開く', '前往 KAMF MY') + ' ↗</a>' +
+          '<a class="btn btn-primary btn-block" href="/?mode=owner#crm">' + L5('내 매장 QR · 자동 CRM 열기', 'Open my counter QR & automatic CRM', 'Mở QR quầy · CRM tự động', 'レジQR・自動CRMを開く', '開啟我的櫃台 QR 與自動 CRM') + ' →</a>' +
+          '<a class="btn btn-ghost btn-block" href="/kamf-owner/">' + L5('사장님 관리 콘솔 열기', 'Open the owner console', 'Mở màn hình quản lý chủ quán', 'オーナー管理コンソールを開く', '開啟老闆管理主控台') + ' →</a>' +
           '<button type="button" class="btn btn-ghost btn-block" data-close>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button>' +
         '</div>';
       done.querySelectorAll('[data-close]').forEach(function (btn) { btn.addEventListener('click', closeConsent); });
     }
-    toast(L5('‘' + shopName + '’ 동의가 접수되었습니다 (' + code + '). 다음 단계는 사장님 관리 콘솔에서 이어서 보세요.', 'Consent for “' + shopName + '” received (' + code + '). Continue from the owner console.', 'Đã tiếp nhận đồng ý cho “' + shopName + '” (' + code + '). Tiếp tục ở màn hình chủ quán.', '「' + shopName + '」の同意を受け付けました（' + code + '）。続きはオーナー管理コンソールから。', '已受理「' + shopName + '」的同意（' + code + '）。接下來請到老闆管理主控台繼續。'));
+    toast(L5('‘' + shopName + '’ 무료 시작 완료 (' + code + ') — 별도 동의 없이 로그인으로 바로 시작했습니다.', '“' + shopName + '” started free (' + code + ') — signed in, no separate consent needed.', '“' + shopName + '” đã bắt đầu miễn phí (' + code + ') — đăng nhập là đồng ý.', '「' + shopName + '」無料開始（' + code + '）— ログインが同意で追加チェックなし。', '「' + shopName + '」已免費開始（' + code + '）—— 登入即同意，不用另外勾選。'));
   }
   async function confirmConsent() {
     consentErr('');
-    const oc = $('#ownerConfirm'), tm = $('#consentTerms');
-    if (!oc || !oc.checked) {
-      toast(T(S.toastNeedOwner));
-      if (oc) oc.focus();
-      return;
-    }
-    if (!tm || !tm.checked) {
-      consentErr(L5('이용약관 및 개인정보처리방침에 동의해 주세요 (필수).', 'Please agree to the Terms and the Privacy Policy (required).', 'Vui lòng đồng ý Điều khoản và Chính sách riêng tư (bắt buộc).', '利用規約・プライバシーポリシーへの同意が必要です（必須）。', '請同意服務條款與隱私權政策（必填）。'));
-      if (tm) tm.focus();
-      return;
-    }
-    const keys = consentCheckedKeys();
-    if (!Object.keys(keys).some(function (k) { return keys[k]; })) {
-      consentErr(L5('동의할 항목을 하나 이상 골라 주세요.', 'Please check at least one item to share.', 'Vui lòng chọn ít nhất một mục để chia sẻ.', '共有する項目を1つ以上選んでください。', '請至少勾選一個要公開的項目。'));
-      return;
-    }
     const sess = aidodoSessionNow();
     if (!sessionAllowsOwner(sess)) { consentApplySession(); return; }
     const u = (sess && sess.user) || {};
-    const nm = $('#consentName'), ad = $('#consentAddr'), tl = $('#consentTel');
-    const shopName = ((nm && nm.value.trim()) || (modalStore && modalStore.name) || '').trim();
-    const tel = (tl && tl.value.trim()) || '';
+    const shopName = ((modalStore && modalStore.name) || '').trim();
     const email = String(u.email || '').trim();
     if (!shopName) {
       consentErr(L5('상호를 입력해 주세요.', 'Please enter the store name.', 'Vui lòng nhập tên quán.', '店名を入力してください。', '請輸入店名。'));
-      if (nm) nm.focus();
       return;
     }
-    if (!tel && !email) {
-      consentErr(L5('연락처(전화번호 또는 이메일)를 입력해 주세요.', 'Please enter a contact (phone or email).', 'Vui lòng nhập liên hệ (điện thoại hoặc email).', '連絡先（電話番号またはメール）を入力してください。', '請輸入聯絡方式（電話或電子郵件）。'));
-      if (tl) tl.focus();
-      return;
-    }
-    const labels = {
-      cb1: L5('기본 정보', 'Basic info', 'Thông tin cơ bản', '基本情報', '基本資訊'),
-      cb2: L5('메뉴와 가격', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格'),
-      cb3: L5('주차·교통·편의시설', 'Parking, transport and amenities', 'Đỗ xe · giao thông · tiện ích', '駐車・交通・設備', '停車、交通與設施'),
-      cb4: L5('예약 규칙과 문의 접수', 'Booking rules and enquiries', 'Quy định đặt chỗ và tiếp nhận câu hỏi', '予約ルールと問い合わせ受付', '預約規則與詢問受理'),
-      cb5: L5('AI 비서 명함 연결', 'AI assistant card link', 'Liên kết danh thiếp trợ lý AI', 'AI秘書名刺の連携', 'AI 助理名片連結')
-    };
-    const on = [], off = [];
-    Object.keys(labels).forEach(function (k) { (keys[k] ? on : off).push(labels[k]); });
     const payload = {
       store_name: shopName,
       owner_name: (String(u.name || '').trim() || undefined),
-      contact_value: tel || email || undefined,
+      contact_value: email || undefined,
       email: email || undefined,
       language: lang || 'ko',
-      memo: '동의 항목: ' + on.join(', ') + (off.length ? ' / 미동의: ' + off.join(', ') : '') + ((ad && ad.value.trim()) ? ' / 주소: ' + ad.value.trim() : '') + ' (KAMF 매장 동의 모달)',
-      consent_ai_reply: !!(keys.cb2 || keys.cb3 || keys.cb4 || keys.cb5),
-      consent_directory: !!keys.cb1,
-      source: 'kamf_modal'
+      memo: '로그인 사장님 — 로그인 = 무료 이용 동의 (KAMF 매장 시작)',
+      consent_ai_reply: true,
+      consent_directory: true,
+      source: 'kamf_login'
     };
     if (modalStore && modalStore.id) payload.store_id = String(modalStore.id).slice(0, 120);
     try {
@@ -1809,12 +1765,12 @@
     } catch (e) {}
     const btn = $('#modalConfirm');
     const oldTxt = btn ? btn.textContent : '';
-    if (btn) { btn.disabled = true; btn.textContent = L5('접수 중…', 'Submitting…', 'Đang gửi…', '送信中…', '送出中…'); }
+    if (btn) { btn.disabled = true; btn.textContent = L5('무료로 여는 중…', 'Starting free…', 'Đang bắt đầu…', '無料開始中…', '正在免費開始…'); }
     let ok = false;
     try {
       const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
       const timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : null;
-      const res = await fetch(CONSENT_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
+      const res = await fetch(CONSENT_API, { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined });
       if (timer) clearTimeout(timer);
       let body = null;
       try { body = await res.json(); } catch (e) {}
@@ -1828,12 +1784,12 @@
       consentFinish(modalStore, shopName, body);
     } catch (err) {
       const m = String((err && err.message) || '');
-      consentErr(L5('접수하지 못했습니다', 'Could not submit', 'Chưa gửi được', '受け付けできませんでした', '未能送出') +
+      consentErr(L5('시작하지 못했습니다', 'Could not start', 'Chưa bắt đầu được', '開始できませんでした', '未能開始') +
         (m === 'rate' ? L5(' — 잠시 뒤 다시 시도해 주세요.', ' — please try again shortly.', ' — vui lòng thử lại sau.', ' — しばらくしてからもう一度お試しください。', ' — 請稍後再試。')
                       : ' (' + (m || 'network') + ')' + L5(' — 다시 시도하거나 godori@aidodo.kr 로 알려 주세요.', ' — try again or tell us at godori@aidodo.kr.', ' — thử lại hoặc báo godori@aidodo.kr.', ' — もう一度お試しいただくか godori@aidodo.kr へご連絡ください。', ' — 請再試一次或來信 godori@aidodo.kr。')));
+      if (modalStore) modalStore.autoStarted = false;
     } finally {
-      if (btn && !ok) { btn.textContent = oldTxt || L5('동의하고 AI 매니저 켜기', 'Agree and turn on the AI manager', 'Đồng ý và bật AI quản lý', '同意してAIマネージャーをオンにする', '同意並開啟 AI 管理者'); }
-      consentSyncBtn();
+      if (btn && !ok) { btn.disabled = false; btn.textContent = oldTxt || L5('지금 무료로 시작', 'Start free now', 'Bắt đầu miễn phí ngay', '今すぐ無料で開始', '立即免費開始'); }
     }
   }
 
@@ -2092,17 +2048,10 @@
       b.addEventListener('click', () => openConsent(b.closest('.store').querySelector('.store-name').textContent, b));
     });
 
-    // modal
+    // modal — 로그인 = 무료 이용 동의(체크박스 없음). 비UI 없이 버튼 하나로 시작한다.
     $$('#consentModal [data-close]').forEach(b => b.addEventListener('click', closeConsent));
-    $('#modalConfirm').addEventListener('click', confirmConsent);
-    consentItemBoxes().forEach(function (c) { c.addEventListener('change', consentSyncBtn); });
-    const cAll = $('#consentAll');
-    if (cAll) cAll.addEventListener('change', function () {
-      consentItemBoxes().forEach(function (c) { c.checked = cAll.checked; });
-      consentSyncBtn();
-    });
-    ['#ownerConfirm', '#consentTerms'].forEach(function (sel) { const el = $(sel); if (el) el.addEventListener('change', consentSyncBtn); });
-    consentSyncBtn();
+    const mc = $('#modalConfirm');
+    if (mc) mc.addEventListener('click', confirmConsent);
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if ($('#consentModal').classList.contains('open')) closeConsent();
@@ -5669,7 +5618,7 @@
       '<div class="ik-card-acts">' +
         (it.google_url ? '<a class="ik-btn" href="' + esc(it.google_url) + '" target="_blank" rel="noopener">' + L5('구글 지도 ↗', 'Open in Google Maps ↗', 'Google Maps ↗', 'Googleマップ ↗', 'Google 地圖 ↗') + '</a>' : '') +
         (!isCorp ? '<button type="button" class="ik-btn" data-gp-focus="' + i + '">' + L5('캄프 지도에서 보기', 'Show on the KAMF map', 'Xem trên bản đồ KAMF', 'KAMF地図で表示', '在 KAMF 地圖查看') + '</button>' : '') +
-        '<button type="button" class="ik-btn p gp-consent-btn" data-gp-consent="' + i + '">' + L5('동의하고 AI 바로 시작하기', 'Agree and start AI now', 'Đồng ý và bắt đầu AI ngay', '同意してAIを今すぐ開始', '同意並立即開始 AI') + '</button>' +
+        '<button type="button" class="ik-btn p gp-consent-btn" data-gp-consent="' + i + '">' + L5('무료로 시작하기', 'Start free now', 'Bắt đầu miễn phí ngay', '今すぐ無料で開始', '立即免費開始') + '</button>' +
       '</div></article>';
   }
 
@@ -5823,7 +5772,12 @@
   }
 
   function gpcSubmitLabel() {
-    return L5('동의하고 AI 바로 시작하기', 'Agree and start AI now', 'Đồng ý và bắt đầu AI ngay', '同意してAIを今すぐ開始', '同意並立即開始 AI');
+    return L5('동의하고 무료로 시작하기', 'Agree and start free', 'Đồng ý và bắt đầu miễn phí', '同意して無料で開始', '同意並免費開始');
+  }
+  /* 2026-12-21 — 로그인한 사장님은 로그인이 곧 동의: 체크박스·연락처 없이 바로 시작한다. */
+  function gpcSessionNow() {
+    const s = aidodoSessionNow();
+    return (s && s.authenticated) ? s : null;
   }
 
   function ensureGpConsentModal() {
@@ -5881,6 +5835,7 @@
     const it = gpLast[i];
     if (!it) return;
     gpcItem = it;
+    const sess = gpcSessionNow();
     const kind = gpKind(it).k;
     const T2 = gpcT(kind);
     const el = ensureGpConsentModal();
@@ -5888,27 +5843,42 @@
     el.querySelector('#gpConsentStore').textContent = it.name || '';
     el.querySelector('#gpConsentLead').textContent = T2.lead;
     el.querySelector('#gpConsentRoute').textContent = T2.route;
+    const ownerCb = el.querySelector('#gpConsentOwner');
+    const ownerLbl = ownerCb.closest('label');
+    const contactWrap = el.querySelector('#gpConsentContact').closest('.consent-link-grid');
     el.querySelector('#gpConsentOwnerT').textContent = L5('나는 이 사업장(기관)의 대표이거나 위임받은 담당자입니다.', 'I am the owner or an authorised representative of this business (institution).', 'Tôi là chủ hoặc người được ủy quyền của cơ sở (cơ quan) này.', '私はこの事業所（機関）の代表または委任を受けた担当者です。', '我是本營業場所（機構）的代表人或獲授權承辦人。');
     el.querySelector('#gpConsentOwnerD').textContent = L5('아니라면 동의가 접수되지 않습니다.', 'Otherwise the consent is not recorded.', 'Nếu không, đồng ý sẽ không được ghi nhận.', 'そうでない場合、同意は受け付けられません。', '否則不會受理同意。');
     el.querySelector('#gpConsentContactL').textContent = L5('연락처 (이메일 또는 전화 — 필수)', 'Contact (email or phone — required)', 'Liên hệ (email hoặc điện thoại — bắt buộc)', '連絡先（メールまたは電話 — 必須）', '聯絡方式（電子郵件或電話 — 必填）');
     const inp = el.querySelector('#gpConsentContact');
     inp.value = '';
     inp.placeholder = L5('예: name@company.co.kr 또는 010-0000-0000', 'e.g. name@company.co.kr or 010-0000-0000', 'Ví dụ: name@company.co.kr hoặc 010-0000-0000', '例：name@company.co.kr または 010-0000-0000', '例：name@company.co.kr 或 010-0000-0000');
-    el.querySelector('#gpConsentOwner').checked = false;
+    ownerCb.checked = false;
     const st = el.querySelector('#gpConsentStatus');
     st.textContent = '';
     st.className = 'gp-consent-status';
-    el.querySelector('#gpConsentNote').textContent = L5('업체 본인이 직접 누른 동의만 접수합니다. 외부 메일 발송·유료 결제는 없습니다.', 'Only consent pressed by the business itself is recorded. No external emails and no paid charges.', 'Chỉ ghi nhận đồng ý do chính cơ sở bấm. Không gửi email ra ngoài, không thu phí.', '事業者本人が押した同意のみ受け付けます。外部メール送信・有料決済はありません。', '只受理由企業本人按下的同意。不會對外寄送郵件，也不會收費。');
-    el.querySelector('#gpConsentCancel').textContent = L5('취소', 'Cancel', 'Hủy', 'キャンセル', '取消');
     const sub = el.querySelector('#gpConsentSubmit');
     sub.disabled = false;
-    sub.textContent = gpcSubmitLabel();
+    if (sess) {
+      /* 로그인 = 동의 — 체크박스·연락처 없이 바로 시작한다. */
+      ownerLbl.hidden = true;
+      contactWrap.hidden = true;
+      el.querySelector('#gpConsentNote').textContent = L5('로그인한 계정은 로그인이 곧 동의입니다 — 별도 체크·연락처 입력 없이 바로 시작합니다(' + String((sess.user || {}).email || '') + '). 유료 결제 동의는 결제 단계에서 따로 받습니다.', 'Your sign-in is the consent — you start right away with no extra checkbox or contact form (' + String((sess.user || {}).email || '') + '). Payment consent is collected separately at the payment step.', 'Đăng nhập là đồng ý — bắt đầu ngay, không cần tích thêm hay nhập liên hệ (' + String((sess.user || {}).email || '') + '). Đồng ý thanh toán được thu riêng ở bước thanh toán.', 'ログインがそのまま同意です — 追加チェック・連絡先入力なしで開始します（' + String((sess.user || {}).email || '') + '）。決済の同意は決済ステップで別に伺います。', '登入即為同意 —— 不需勾選或填聯絡方式就開始（' + String((sess.user || {}).email || '') + '）。付款同意會在付款時另行取得。');
+      sub.textContent = L5('지금 바로 시작 (별도 동의 없음)', 'Start now — no extra consent', 'Bắt đầu ngay — không cần đồng ý thêm', '今すぐ開始（別同意なし）', '立即開始（不必另外同意）');
+    } else {
+      ownerLbl.hidden = false;
+      contactWrap.hidden = false;
+      el.querySelector('#gpConsentNote').textContent = L5('업체 본인이 직접 누른 동의만 접수합니다. 외부 메일 발송·유료 결제는 없습니다. 로그인한 사장님은 로그인이 곧 동의로 별도 체크 없이 바로 시작합니다.', 'Only consent pressed by the business itself is recorded. No external emails and no paid charges. Signed-in owners: your sign-in is the consent — no extra check.', 'Chỉ ghi nhận đồng ý do chính cơ sở bấm. Không gửi email ra ngoài, không thu phí. Chủ quán đã đăng nhập: đăng nhập là đồng ý, không cần tích thêm.', '事業者本人が押した同意のみ受け付けます。外部メール送信・有料決済はありません。ログイン済みのオーナーはログインがそのまま同意で追加チェック不要です。', '只受理由企業本人按下的同意。不會對外寄送郵件，也不會收費。已登入的老闆：登入即為同意，不用再勾選。');
+      sub.textContent = gpcSubmitLabel();
+    }
+    el.querySelector('#gpConsentCancel').textContent = L5('취소', 'Cancel', 'Hủy', 'キャンセル', '取消');
     el.querySelector('#gpConsentForm').hidden = false;
     el.querySelector('#gpConsentResult').hidden = true;
     el.hidden = false;
     el.classList.add('open');
     document.body.style.overflow = 'hidden';
-    try { el.querySelector('#gpConsentOwner').focus(); } catch (e) {}
+    try { (sess ? sub : ownerCb).focus(); } catch (e) {}
+    /* 로그인 사장님은 클릭 즉시 — 별도 확인 없이 접수한다. */
+    if (sess) setTimeout(function () { if (el.classList.contains('open')) gpcSubmit(); }, 0);
   }
 
   function gpcShowResult(data, kind) {
@@ -5938,19 +5908,28 @@
     const st = el.querySelector('#gpConsentStatus');
     const setErr = function (m) { st.textContent = m; st.className = 'gp-consent-status is-err'; };
     const kind = gpKind(gpcItem).k;
-    if (!el.querySelector('#gpConsentOwner').checked) {
-      setErr(L5('대표이거나 위임받은 담당자임을 확인해 주세요.', 'Please confirm you are the owner or an authorised representative.', 'Hãy xác nhận bạn là chủ hoặc người được ủy quyền.', '代表または委任を受けた担当者であることを確認してください。', '請確認您是代表人或獲授權承辦人。'));
-      try { el.querySelector('#gpConsentOwner').focus(); } catch (e) {}
-      return;
-    }
-    const inp = el.querySelector('#gpConsentContact');
-    const contact = String(inp.value || '').trim();
-    const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
-    const isPhone = /^[+\d][\d\s()-]{5,}$/.test(contact);
-    if (!contact || (!isEmail && !isPhone)) {
-      setErr(L5('연락처를 이메일 또는 전화번호로 정확히 넣어 주세요.', 'Please enter a valid email or phone number as the contact.', 'Hãy nhập email hoặc số điện thoại hợp lệ.', '連絡先に正しいメールまたは電話番号を入力してください。', '請輸入正確的電子郵件或電話號碼。'));
-      try { inp.focus(); } catch (e) {}
-      return;
+    const sess = gpcSessionNow();
+    let contact = '';
+    let isEmail = false;
+    if (sess) {
+      /* 로그인 = 동의 — 체크박스·연락처 없이 로그인 계정 메일로 바로 접수한다. */
+      contact = String((sess.user || {}).email || '').trim();
+      isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+    } else {
+      if (!el.querySelector('#gpConsentOwner').checked) {
+        setErr(L5('대표이거나 위임받은 담당자임을 확인해 주세요.', 'Please confirm you are the owner or an authorised representative.', 'Hãy xác nhận bạn là chủ hoặc người được ủy quyền.', '代表または委任を受けた担当者であることを確認してください。', '請確認您是代表人或獲授權承辦人。'));
+        try { el.querySelector('#gpConsentOwner').focus(); } catch (e) {}
+        return;
+      }
+      const inp = el.querySelector('#gpConsentContact');
+      contact = String(inp.value || '').trim();
+      isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(contact);
+      const isPhone = /^[+\d][\d\s()-]{5,}$/.test(contact);
+      if (!contact || (!isEmail && !isPhone)) {
+        setErr(L5('연락처를 이메일 또는 전화번호로 정확히 넣어 주세요.', 'Please enter a valid email or phone number as the contact.', 'Hãy nhập email hoặc số điện thoại hợp lệ.', '連絡先に正しいメールまたは電話番号を入力してください。', '請輸入正確的電子郵件或電話號碼。'));
+        try { inp.focus(); } catch (e) {}
+        return;
+      }
     }
     const payload = {
       store_name: String(gpcItem.name || '').slice(0, 200),
@@ -5958,13 +5937,14 @@
       country: String(gpcItem.country || '').slice(0, 60) || undefined,
       category: String(gpcItem.category || '').slice(0, 120) || undefined,
       language: (lang === 'ko' || lang === 'en' || lang === 'vi' || lang === 'ja' || lang === 'zh') ? lang : 'ko',
-      contact_value: contact.slice(0, 200),
+      contact_value: contact ? contact.slice(0, 200) : undefined,
       consent_ai_reply: true,
       consent_directory: true,
       entity_type: kind,
-      source: 'kamf_search_' + kind,
-      memo: 'KAMF 검색 결과 카드에서 동의 · ' + String(gpcItem.name || ''),
+      source: sess ? ('kamf_login_' + kind) : ('kamf_search_' + kind),
+      memo: (sess ? '로그인 사장님 — 로그인 = 동의 (검색 카드) · ' : 'KAMF 검색 결과 카드에서 동의 · ') + String(gpcItem.name || ''),
     };
+    if (sess && sess.user && String(sess.user.name || '').trim()) payload.owner_name = String(sess.user.name).trim().slice(0, 80);
     if (gpcItem.record_id) payload.store_id = String(gpcItem.record_id).slice(0, 120);
     if (isEmail) payload.email = contact.slice(0, 160);
     const sub = el.querySelector('#gpConsentSubmit');
@@ -7142,12 +7122,12 @@
           '<ol class="lg-guide lg-guide-num">' +
             '<li><b>' + L5('① 사장님 역할 추가', '① Add the owner role', '① Thêm vai trò chủ quán', '① オーナー権限を追加', '① 新增老闆角色') + '</b><span>' + L5('아래 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.', 'The button below adds the owner role to this account right away.', 'Nút bên dưới thêm ngay vai trò chủ quán cho tài khoản này.', '下のボタンを押すと、このアカウントにオーナー権限がすぐ付きます。', '按下按鈕，這個帳號馬上取得老闆角色。') + '</span></li>' +
             '<li><b>' + L5('② 매장 등록·연결', '② Register or link your store', '② Đăng ký · liên kết quán', '② 店舗登録・連携', '② 店家註冊 · 連動') + '</b><span>' + L5('캄프에서 매장 이름·주소를 등록하거나 내 매장을 연결합니다.', 'Register the store name and address on KAMF, or link your store.', 'Nhập tên, địa chỉ quán trên KAMF hoặc liên kết quán của bạn.', 'KAMFで店名・住所を登録するか、自店を連携します。', '在 KAMF 輸入店名、地址或連動您的店家。') + '</span></li>' +
-            '<li><b>' + L5('③ 사장님 동의·개통', '③ Owner consent and opening', '③ Đồng ý · mở dịch vụ', '③ オーナー同意・開通', '③ 老闆同意 · 開通') + '</b><span>' + L5('동의를 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·사전 문진·자동 CRM이 열립니다.', 'Once you consent, AI replies, bookings, pre-visit intake and automatic CRM open after our staff check it (1–2 business days).', 'Sau khi đồng ý, nhân viên xác nhận (1–2 ngày làm việc) rồi AI trả lời, đặt chỗ, phiếu và CRM tự động mở.', '同意を入れると、担当の確認（営業日1〜2日）の後、AI応答・予約・事前問診・自動CRMが開きます。', '送出同意後，經同仁確認（1～2 個工作日），AI 應對、預約、事先問卷與自動 CRM 就會開放。') + '</span></li>' +
+            '<li><b>' + L5('③ 로그인 = 무료 시작', '③ Sign-in = free start', '③ Đăng nhập = bắt đầu miễn phí', '③ ログイン＝無料開始', '③ 登入＝免費開始') + '</b><span>' + L5('사장님 권한으로 로그인하면 로그인이 곧 동의입니다 — 별도 동의 없이 바로 무료로 시작하고 AI 응대·예약·사전 문진·자동 CRM이 열립니다. 결제 동의는 유료 결제 때 한 번에 받습니다.', 'Once you are signed in with the owner role, your sign-in is the consent — you start free right away with no separate consent, and AI replies, bookings, pre-visit intake and automatic CRM open. Payment consent is collected in one place only when you pay.', 'Khi đã đăng nhập với quyền chủ quán, đăng nhập là đồng ý — bắt đầu miễn phí ngay không cần đồng ý riêng, và AI trả lời, đặt chỗ, phiếu, CRM tự động sẽ mở. Đồng ý thanh toán chỉ thu một lần khi bạn trả phí.', 'オーナー権限でログインすると、ログインがそのまま同意です — 別同意なしですぐ無料開始し、AI応答・予約・事前問診・自動CRMが開きます。決済の同意は有料決済のときにまとめて伺います。', '以老闆權限登入後，登入即為同意 —— 不用另外同意就立即免費開始，AI 應對、預約、事先問卷與自動 CRM 也會開啟。付款同意只在付費時一次收集。') + '</span></li>' +
           '</ol>' +
           '<p class="modal-note" id="lgMemberMsg" role="status" aria-live="polite"></p>' +
           '<div class="lg-member-acts">' +
             '<button type="button" class="btn btn-primary btn-block" data-lg-add-owner>' + L5('사장님 역할 추가하기', 'Add the owner role', 'Thêm vai trò chủ quán', 'オーナー権限を追加する', '新增老闆角色') + '</button>' +
-            '<a class="pl-btn p" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">' + L5('사장님 동의·개통 신청', 'Owner consent & opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通申請', '老闆同意 · 開通申請') + ' ↗</a>' +
+            '<a class="pl-btn p" href="https://kamf.aidodo.kr/kamf-owner/" target="_blank" rel="noopener">' + L5('사장님 권한 받고 무료로 시작', 'Get the owner role and start free', 'Nhận quyền chủ quán và bắt đầu miễn phí', 'オーナー権限を得て無料開始', '取得老闆權限並免費開始') + ' ↗</a>' +
           '</div>' +
         '</details>' +
       '</div>';
@@ -7478,7 +7458,7 @@
       : K === 'area' ? L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực', '周辺商圏の比較', '周邊商圈比較')
       : L5('사장님 워크스페이스', 'Owner workspace', 'Không gian chủ quán', 'オーナーワークスペース', '老闆工作區');
     const lead = K === 'reserve'
-      ? L5('아직 이 계정에 연결된 매장이 없어 들어온 예약·문의가 없습니다. 매장을 연결하고 사장님 동의·개통이 끝나면 손님 예약·문의가 이 화면에 모입니다.', 'No store is linked to this account yet, so there are no bookings or enquiries. Once the store is linked and the owner consent and opening are done, guest bookings and questions collect on this screen.', 'Tài khoản này chưa liên kết quán nên chưa có đặt chỗ hay câu hỏi. Khi liên kết quán và hoàn tất đồng ý · mở dịch vụ, đặt chỗ và câu hỏi của khách sẽ về đây.', 'このアカウントに連携された店舗がまだないため、予約・問い合わせはありません。店舗を連携し、オーナー同意・開通が終わると、お客様の予約・問い合わせがこの画面に集まります。', '此帳號尚未連動店家，所以沒有訂位與詢問。連動店家並完成老闆同意、開通後，客人訂位與詢問會累積在這裡。')
+      ? L5('아직 이 계정에 연결된 매장이 없어 들어온 예약·문의가 없습니다. 매장을 연결하면 별도 동의 없이 로그인만으로 바로 시작되고, 손님 예약·문의가 이 화면에 모입니다.', 'No store is linked to this account yet, so there are no bookings or enquiries. Once the store is linked, your sign-in is the consent and it starts right away — guest bookings and questions collect on this screen.', 'Tài khoản này chưa liên kết quán nên chưa có đặt chỗ hay câu hỏi. Khi liên kết quán, đăng nhập là đồng ý và bắt đầu ngay, đặt chỗ và câu hỏi của khách sẽ về đây.', 'このアカウントに連携された店舗がまだないため、予約・問い合わせはありません。店舗を連携するとログインが同意となりすぐ開始、お客様の予約・問い合わせがこの画面に集まります。', '此帳號尚未連動店家，所以沒有訂位與詢問。連動店家後，登入即為同意並立即開始，客人訂位與詢問會累積在這裡。')
       : K === 'intake'
         ? L5('손님이 매장의 QR로 1분 사전 문진을 쓰면 자동 CRM 장부에 쌓입니다. 매장을 연결하면 손님용 문진 QR·링크가 만들어집니다.', 'When a guest fills the 1-minute pre-visit intake by QR, it lands in the automatic CRM ledger. Link your store and the guest intake QR and link are created.', 'Khi khách điền phiếu 1 phút bằng QR, dữ liệu vào sổ CRM tự động. Liên kết quán để tạo QR và liên kết phiếu cho khách.', 'お客様が店舗のQRで1分の事前問診を書くと、自動CRM台帳に貯まります。店舗を連携すると、お客様用の問診QR・リンクが作られます。', '客人用店家 QR 填寫 1 分鐘事先問卷後，會累積到自動 CRM 帳本。連動店家後會產生客人用的問卷 QR 與連結。')
         : K === 'edit'
@@ -7487,22 +7467,21 @@
             ? L5('아직 연결된 매장이 없어 평점·리뷰를 불러올 매장이 없습니다. 매장을 연결하면 구글·네이버·카카오 평점과 리뷰를 여기서 봅니다.', 'No store is linked yet, so there are no ratings or reviews to load. Link your store to see Google, Naver and Kakao ratings and reviews here.', 'Chưa liên kết quán nên chưa có điểm · đánh giá. Liên kết quán để xem điểm và đánh giá Google · Naver · Kakao tại đây.', '連携された店舗がまだないため、評価・口コミを読み込む店舗がありません。店舗を連携するとGoogle・Naver・Kakaoの評価と口コミをここで見られます。', '尚未連動店家，所以沒有可載入的評分與評論。連動店家後，就能在這裡查看 Google、Naver、Kakao 的評分與評論。')
             : K === 'area'
               ? L5('아직 연결된 매장이 없어 기준 상권을 정할 수 없습니다. 매장을 연결하면 내 동네 기준으로 주변 상권을 비교합니다.', 'No store is linked yet, so there is no home market to compare. Link your store to compare nearby markets from your area.', 'Chưa liên kết quán nên chưa có khu vực gốc để so sánh. Liên kết quán để so sánh khu vực quanh quán.', '連携された店舗がまだないため、基準商圏を決められません。店舗を連携すると自店の地域を基準に周辺商圏を比較します。', '尚未連動店家，無法設定基準商圈。連動店家後，會以您的區域為基準比較周邊商圈。')
-              : L5('아직 이 계정에 연결된 매장이 없습니다. 매장을 연결하거나 사장님 동의를 마치면 내 매장 정보·예약/문의·사전 문진·자동 CRM이 이 화면에 채워집니다.', 'No store is linked to this account yet. Link your store or finish owner consent and my store info, bookings/enquiries, pre-visit intake and automatic CRM fill this screen.', 'Tài khoản này chưa liên kết quán nào. Khi liên kết quán hoặc hoàn tất đồng ý của chủ quán, thông tin quán · đặt chỗ/hỏi đáp · phiếu trước khi đến · CRM tự động sẽ hiện ở đây.', 'このアカウントに連携された店舗はまだありません。店舗を連携するかオーナー同意を済ませると、店舗情報・予約/問い合わせ・事前問診・自動CRMがこの画面に表示されます。', '此帳號尚未連動店家。連動店家或完成老闆同意後，我的店家資訊、預約／詢問、事先問卷與自動 CRM 會顯示在這裡。');
+              : L5('아직 이 계정에 연결된 매장이 없습니다. 매장을 연결하면 로그인이 곧 동의로 별도 동의 없이 바로 시작되고, 내 매장 정보·예약/문의·사전 문진·자동 CRM이 이 화면에 채워집니다.', 'No store is linked to this account yet. Once you link your store, your sign-in is the consent and it starts right away with no separate step — my store info, bookings/enquiries, pre-visit intake and automatic CRM fill this screen.', 'Tài khoản này chưa liên kết quán nào. Khi liên kết quán, đăng nhập là đồng ý và bắt đầu ngay không cần bước đồng ý riêng — thông tin quán · đặt chỗ/hỏi đáp · phiếu trước khi đến · CRM tự động sẽ hiện ở đây.', 'このアカウントに連携された店舗はまだありません。店舗を連携するとログインがそのまま同意となり、別手続きなしですぐ開始 — 店舗情報・予約/問い合わせ・事前問診・自動CRMがこの画面に表示されます。', '此帳號尚未連動店家。連動店家後，登入即為同意並立即開始，不用另外同意 —— 我的店家資訊、預約／詢問、事先問卷與自動 CRM 會顯示在這裡。');
     return '<div class="ow-nostore">' +
       '<p class="eyebrow">' + title + '</p>' +
       '<h2 class="ow-why-h">' + (K === 'owner' ? L5('내 매장을 연동하면 여기서 관리합니다', 'Link my store and manage it here', 'Liên kết quán của tôi để quản lý tại đây', '自店を連携するとここで管理します', '連動我的店家後就能在這裡管理') : title) + '</h2>' +
       '<p class="ow-why-d">' + lead + '</p>' +
       owNoStoreTiles(K) +
       '<div class="ow-steps3">' +
-        '<p class="ow-steps3-h">' + L5('매장 연결·사장님 권한 3단계', '3 steps: link your store and owner permission', '3 bước: liên kết quán và quyền chủ quán', '店舗連携・オーナー権限の3ステップ', '店家連動與老闆權限 3 步驟') + '</p>' +
+        '<p class="ow-steps3-h">' + L5('매장 연결 — 로그인이 곧 동의입니다 (별도 동의 없음)', 'Link your store — signing in is the consent (nothing else to agree to)', 'Liên kết quán — đăng nhập là đồng ý (không cần đồng ý riêng)', '店舗連携 — ログインがそのまま同意です（別同意なし）', '店家連動 —— 登入即為同意（不必另外同意）') + '</p>' +
         '<ol>' +
-          '<li><b>' + L5('매장 등록·연결', 'Register or link your store', 'Đăng ký · liên kết quán', '店舗登録・連携', '店家註冊 · 連動') + '</b> — ' + L5('캄프 홈에서 매장 정보를 입력하거나 내 매장을 찾아 연결합니다.', 'Enter the store details on the KAMF home page, or find your store and link it.', 'Nhập thông tin quán ở trang chủ KAMF hoặc tìm quán và liên kết.', 'KAMFホームで店舗情報を入力するか、自店を探して連携します。', '在 KAMF 首頁輸入店家資訊，或找出您的店家並連動。') + '</li>' +
-          '<li><b>' + L5('사장님 동의·개통', 'Owner consent and opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通', '老闆同意 · 開通') + '</b> — ' + L5('동의를 넣으면 담당자 확인(영업일 기준 1~2일) 뒤 AI 응대·예약·사전 문진·자동 CRM이 열립니다.', 'Once you consent, AI replies, bookings, pre-visit intake and automatic CRM open after our staff check it (1–2 business days).', 'Sau khi đồng ý, nhân viên xác nhận (1–2 ngày làm việc) rồi AI trả lời, đặt chỗ, phiếu và CRM tự động mở.', '同意を入れると、担当の確認（営業日1〜2日）の後、AI応答・予約・事前問診・自動CRMが開きます。', '送出同意後，經同仁確認（1～2 個工作日），AI 應對、預約、事先問卷與自動 CRM 就會開放。') + '</li>' +
-          '<li><b>' + L5('무료 기간 시작', 'Free period starts', 'Bắt đầu miễn phí', '無料期間の開始', '免費期間開始') + '</b> — ' + L5('동의·개통 확인이 끝난 날부터 첫 3개월 무료이고, 그 전에는 결제가 없습니다.', 'First 3 months free from the day consent and opening are confirmed — no payment before that.', '3 tháng đầu miễn phí từ ngày xác nhận đồng ý · mở dịch vụ; trước đó không thanh toán.', '同意・開通確認が終わった日から最初の3か月無料、それまでは決済なし。', '同意與開通確認完成當天起前 3 個月免費，之前不會扣款。') + '</li>' +
+          '<li><b>' + L5('① 로그인 = 무료 이용 동의', '① Sign-in = free-use consent', '① Đăng nhập = đồng ý dùng miễn phí', '① ログイン＝無料利用の同意', '① 登入＝免費使用同意') + '</b> — ' + L5('로그인한 사장님이면 별도 동의 체크 없이 바로 첫 3개월 무료로 시작합니다.', 'A signed-in owner starts the first 3 months free right away with no consent checkbox.', 'Chủ quán đã đăng nhập bắt đầu ngay 3 tháng đầu miễn phí, không cần tích đồng ý.', 'ログイン済みのオーナーは同意チェックなしで最初の3か月無料をすぐ開始します。', '登入的老闆不用勾同意，立即開始前 3 個月免費。') + '</li>' +
+          '<li><b>' + L5('② 매장 등록 → QR·AI 바로 열림', '② Register the store → QR and AI open', '② Đăng ký quán → QR và AI mở ngay', '② 店舗登録 → QR・AIがすぐ開く', '② 註冊店家 → 立即開啟 QR 與 AI') + '</b> — ' + L5('매장을 등록하면 매장 QR 발급 · AI 예약·문의 응대 · 자동 CRM·쿠폰이 바로 활성화됩니다.', 'Once the store is registered, the counter QR, AI replies for bookings and enquiries, and automatic CRM and coupons turn on right away.', 'Khi đăng ký quán, QR tại quầy · AI trả lời đặt chỗ · hỏi đáp · CRM tự động và mã giảm giá được bật ngay.', '店舗を登録するとレジQR・AI応答（予約・問い合わせ）・自動CRM・クーポンがすぐ有効になります。', '註冊店家後，櫃台 QR、AI 預約與詢問應對、自動 CRM 與優惠券立即啟用。') + '</li>' +
+          '<li><b>' + L5('③ 유료 결제 시에만 동의', '③ Consent only when you pay', '③ Chỉ đồng ý khi thanh toán', '③ 有料決済のときだけ同意', '③ 只有付費時才同意') + '</b> — ' + L5('무료 기간 종료 후 월 29,000원 등 결제는 사장님이 직접 할 때만 시작되고, 그때 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다(자동결제 없음).', 'After the free period, the KRW 29,000/month plan starts only when you pay yourself — payment consent, Terms and Privacy Policy are collected together at that point (no automatic billing).', 'Sau thời gian miễn phí, gói 29.000 KRW/tháng chỉ bắt đầu khi bạn tự thanh toán — đồng ý thanh toán, Điều khoản và Chính sách riêng tư được thu cùng lúc (không tự động trừ tiền).', '無料期間終了後の月29,000ウォンなどはオーナーがご自身で支払うときだけ始まり、そのとき決済同意・利用規約・プライバシーポリシーをまとめて伺います（自動請求なし）。', '免費期間結束後，每月 29,000 韓元等付款只在老闆自行付款時開始，並一次收取付款同意、服務條款與隱私權政策（不會自動扣款）。') + '</li>' +
         '</ol>' +
       '</div>' +
       '<p class="pl-actions"><button type="button" class="pl-btn p" data-qrreg>' + L5('매장 정보 입력 · 등록', 'Enter store details · register', 'Nhập thông tin quán · đăng ký', '店舗情報の入力・登録', '輸入店家資訊 · 登錄') + '</button> ' +
-      '<a class="pl-btn" href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">' + L5('사장님 동의·개통 신청', 'Owner consent & opening', 'Đồng ý · mở dịch vụ', 'オーナー同意・開通申請', '老闆同意 · 開通申請') + ' ↗</a> ' +
       '<a class="pl-btn" href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">' + L5('KAMF MY · 내 매장·Pay·복지', 'KAMF MY · my store, Pay, welfare', 'KAMF MY · quán, Pay, phúc lợi', 'KAMF MY・自店・Pay・福利', 'KAMF MY · 我的店家、Pay、福利') + ' ↗</a> ' +
       '<button type="button" class="pl-btn" data-help-open>' + L5('도입 문의', 'Ask about joining', 'Hỏi về việc tham gia', '導入の相談', '詢問導入') + '</button></p>' +
       '</div>';
@@ -7519,7 +7498,7 @@
     host.innerHTML = '<div class="ow-head">' +
       '<p class="eyebrow">' + L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問') + '</p>' +
       '<h2 class="ow-why-h">' + L5('손님 예약·문의를 한 화면에서 확인합니다', 'See guest bookings and questions in one screen', 'Xem đặt chỗ và câu hỏi của khách trên một màn hình', 'お客様の予約・問い合わせを1画面で確認します', '在一個畫面確認客人訂位與詢問') + '</h2>' +
-      '<p class="ow-lead">' + L5('연결된 매장의 온라인 예약·문의 접수는 아직 연동 전입니다. 사장님 동의·개통이 끝나면 손님이 남긴 예약·문의가 이 화면에 모입니다. 사전 문진으로 들어온 손님 기록은 자동 CRM 장부에서 바로 볼 수 있습니다.', 'Online bookings and enquiries for the linked store are not connected yet. Once owner consent and opening are done, guest bookings and questions collect on this screen. Guest records from the pre-visit intake are already visible in the automatic CRM ledger.', 'Đặt chỗ và câu hỏi trực tuyến của quán đã liên kết chưa được kết nối. Sau khi đồng ý · mở dịch vụ, đặt chỗ và câu hỏi của khách sẽ về đây. Bản ghi khách từ phiếu trước khi đến đã có trong sổ CRM tự động.', '連携店舗のオンライン予約・問い合わせ受付はまだ接続前です。オーナー同意・開通が終わると、お客様の予約・問い合わせがこの画面に集まります。事前問診で来たお客様の記録は自動CRM台帳ですぐ見られます。', '已連動店家的線上訂位與詢問尚未串接。完成老闆同意、開通後，客人留下的訂位與詢問會累積在這個畫面。透過事先問卷進來的客人紀錄，可直接在自動 CRM 帳本查看。') + '</p>' +
+      '<p class="ow-lead">' + L5('연결된 매장의 온라인 예약·문의 접수는 아직 연동 전입니다. 매장을 연결하면 로그인이 곧 동의로 바로 시작되고, 손님이 남긴 예약·문의가 이 화면에 모입니다. 사전 문진으로 들어온 손님 기록은 자동 CRM 장부에서 바로 볼 수 있습니다.', 'Online bookings and enquiries for the linked store are not connected yet. Once the store is linked, your sign-in is the consent and it starts right away — guest bookings and questions collect on this screen. Guest records from the pre-visit intake are already visible in the automatic CRM ledger.', 'Đặt chỗ và câu hỏi trực tuyến của quán đã liên kết chưa được kết nối. Khi liên kết quán, đăng nhập là đồng ý và bắt đầu ngay, đặt chỗ và câu hỏi của khách sẽ về đây. Bản ghi khách từ phiếu trước khi đến đã có trong sổ CRM tự động.', '連携店舗のオンライン予約・問い合わせ受付はまだ接続前です。店舗を連携するとログインが同意となりすぐ開始、お客様の予約・問い合わせがこの画面に集まります。事前問診で来たお客様の記録は自動CRM台帳ですぐ見られます。', '已連動店家的線上訂位與詢問尚未串接。連動店家後，登入即為同意並立即開始，客人留下的訂位與詢問會累積在這個畫面。透過事先問卷進來的客人紀錄，可直接在自動 CRM 帳本查看。') + '</p>' +
       '<div class="ow-acts">' +
         '<button type="button" class="btn btn-primary btn-sm" data-ow="crm">' + L5('자동 CRM — 손님 장부 열기', 'Open automatic CRM — guest ledger', 'Mở CRM tự động — sổ khách', '自動CRM — お客様台帳を開く', '開啟自動 CRM — 客人帳本') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +

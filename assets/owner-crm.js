@@ -374,7 +374,7 @@
         '<p class="ow-sub kcrm-claim-hint">' + L5('매장 키(store key)는 이 매장을 가리키는 영문·숫자 값입니다. 이미 쓰는 키가 있으면 그대로 넣고, 없으면 기억하기 쉬운 값(예: nhatrang-myshop)으로 정하세요. 매장 키는 나중에 매장 설정에서 바꿀 수 있습니다.', 'The store key is the short English/number code for this store. If you already use one, keep it; otherwise pick something you remember (e.g. nhatrang-myshop). You can change it later in store settings.', 'Khoá quán là mã chữ·số ngắn của quán này. Nếu đã có thì giữ nguyên; nếu chưa, hãy chọn mã dễ nhớ (ví dụ nhatrang-myshop). Có thể đổi sau trong cài đặt quán.', '店舗キーはこの店舗を指す英数字の短いコードです。すでに使っているキーがあればそのまま、なければ覚えやすい値（例：nhatrang-myshop）にしてください。後から店舗設定で変えられます。', '店家代碼是代表這家店的簡短英文、數字代碼。已有就照填，沒有就選個好記的（例如 nhatrang-myshop）。之後可在店家設定變更。') + '</p>' +
         storeForm(s, true) +
         railNoteHtml() +
-        '<p class="ow-sub">' + L5('매장 등록 다음 단계 — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">사장님 동의·개통 신청 ↗</a> · <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>', 'After registering — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">owner consent & opening ↗</a> · <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>', 'Sau khi đăng ký — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">đồng ý · mở dịch vụ ↗</a> · <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>', '店舗登録の次は — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">オーナー同意・開通申請 ↗</a> · <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>', '店家登記後 — <a href="https://kamf.aidodo.kr/consent/" target="_blank" rel="noopener">老闆同意 · 開通申請 ↗</a> · <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>') + '</p>' +
+        '<p class="ow-sub">' + L5('매장을 등록하면 로그인이 곧 동의로 바로 첫 3개월 무료 시작 · 매장 QR 발급 · AI 예약·쿠폰이 열립니다. <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>', 'Once registered, your sign-in is the consent and it starts free right away — first 3 months free, counter QR, AI bookings and coupons. <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>', 'Sau khi đăng ký, đăng nhập là đồng ý và bắt đầu miễn phí ngay — 3 tháng đầu miễn phí, QR quầy, AI đặt chỗ và mã giảm giá. <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>', '店舗を登録するとログインがそのまま同意となり、最初の3か月無料・レジQR・AI予約・クーポンがすぐ始まります。 <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>', '註冊店家後，登入即為同意並立即免費開始 —— 前 3 個月免費、櫃台 QR、AI 預約與優惠券。 <a href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">KAMF MY ↗</a>') + '</p>' +
       '</article>';
   }
 
@@ -487,6 +487,9 @@
             ' ' + L5('검증 단골(verified 이상)만 집계', 'verified regulars only', 'chỉ tính khách đã xác minh', '検証済み常連のみ集計', '僅計已驗證常客') +
             (extHist ? '<ul class="kfly-hist">' + extHist + '</ul>' : '') + '</p>' +
           '<p class="kfly-free">' + L5('유료 전환', 'Paid plan', 'Gói trả phí', '有料プラン', '付費方案') + ': ' + esc(billing.note || L5('무료 기간 종료 후 월 29,000원(VAT 별도) — 자동결제 없음 · 사장님 직접 결제로만 전환', 'After the free period: KRW 29,000/month (VAT excluded) — no auto-charge, owner pays manually', 'Sau thời gian miễn phí: 29.000 KRW/tháng (chưa VAT) — không tự động trừ tiền', '無料期間終了後：月29,000ウォン（VAT別）— 自動決済なし・オーナーが直接決済', '免費期間結束後：每月 29,000 韓元（VAT 另計）— 無自動扣款，僅由老闆自行付款')) + '</p>' +
+          '<p class="kfly-payconsent">' + (billing.consent
+            ? L5('✓ 결제 동의 저장됨 (' + fmtDay(billing.consent.at) + ') — 결제는 사장님이 직접 진행할 때만 시작됩니다(자동결제 없음).', '✓ Payment consent saved (' + fmtDay(billing.consent.at) + ') — payment starts only when you pay yourself (no automatic billing).', '✓ Đã lưu đồng ý thanh toán (' + fmtDay(billing.consent.at) + ') — chỉ thanh toán khi bạn tự thực hiện (không tự động trừ tiền).', '✓ 決済の同意を保存済み（' + fmtDay(billing.consent.at) + '）— 決済はオーナー様がご自身で行うときだけです（自動請求なし）。', '✓ 已儲存付款同意（' + fmtDay(billing.consent.at) + '）—— 只在老闆自行付款時開始（無自動扣款）。')
+            : L5('유료 전환(월 29,000원)은 실제 결제 때 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다.', 'The paid switch (KRW 29,000/month) collects payment consent, Terms and Privacy Policy together when you actually pay.', 'Việc chuyển trả phí (29.000 KRW/tháng) thu đồng ý thanh toán, Điều khoản và Chính sách riêng tư cùng lúc khi bạn thực sự thanh toán.', '有料切替（月29,000ウォン）は実際に支払うとき、決済の同意・利用規約・プライバシーポリシーをまとめて伺います。', '轉為付費（每月 29,000 韓元）時，實際付款時一次收集付款同意、服務條款與隱私權政策。') + ' <button type="button" class="btn btn-ghost btn-sm" data-fw-payconsent>' + L5('결제 동의 보기', 'View payment consent', 'Xem đồng ý thanh toán', '決済の同意を見る', '查看付款同意') + '</button>') + '</p>' +
         '</article>' +
 
         '<article class="ow-card kcrm-card"><h3>' + L5('자동 CRM — 생일 쿠폰 · 미방문 안내', 'Auto CRM — birthday coupons & dormant guests', 'CRM tự động — mã sinh nhật · khách lâu không đến', '自動CRM — 誕生日クーポン・ご無沙汰', '自動 CRM — 生日券 · 久未到訪問候') + ' <span class="kcrm-tag ' + (auto.enabled ? '' : 'off') + '">' + (auto.enabled ? L5('켜짐 ON', 'On', 'Bật', 'オン', '開啟') : L5('꺼짐 OFF', 'Off', 'Tắt', 'オフ', '關閉')) + '</span></h3>' +
@@ -889,6 +892,109 @@
     box.appendChild(a);
   }
 
+  /* ── 유료 전환 · 결제 동의 (2026-12-21) ──
+     무료 시작은 로그인이 곧 동의다. 돈이 나가는 유료 전환(월 29,000원 · VAT 별도) 때만
+     결제 동의·이용약관·개인정보처리방침을 한 번에 받는다. */
+  function ensurePayConsentModal() {
+    var el = document.getElementById('payConsentModal');
+    if (el) return el;
+    el = document.createElement('div');
+    el.className = 'modal';
+    el.id = 'payConsentModal';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-labelledby', 'payConsentTitle');
+    el.hidden = true;
+    el.innerHTML = '<div class="modal-veil" data-pc-close></div>' +
+      '<div class="modal-card" role="document">' +
+        '<div class="modal-head"><div>' +
+          '<h3 id="payConsentTitle"></h3>' +
+          '<p><b id="payConsentStore"></b> · <span id="payConsentLead"></span></p>' +
+        '</div>' +
+        '<button type="button" class="modal-x" data-pc-close aria-label="닫기">✕</button></div>' +
+        '<div class="modal-body">' +
+          '<div class="consent-price" role="note"><b id="payConsentPriceT"></b><span id="payConsentPriceD"></span></div>' +
+          '<label class="cbox all"><input type="checkbox" id="payConsentAll"><span><b id="payConsentAllT"></b></span></label>' +
+          '<label class="cbox"><input type="checkbox" id="payConsentPayment"><span><b id="payConsentPayT"></b><em id="payConsentPayD"></em></span></label>' +
+          '<label class="cbox"><input type="checkbox" id="payConsentTerms"><span><b id="payConsentTermsT"></b><em><a id="payConsentTermsLink" href="https://kamf.aidodo.kr/terms.html" target="_blank" rel="noopener" onclick="event.stopPropagation()"></a></em></span></label>' +
+          '<label class="cbox"><input type="checkbox" id="payConsentPrivacy"><span><b id="payConsentPrivacyT"></b><em><a id="payConsentPrivacyLink" href="https://kamf.aidodo.kr/privacy.html" target="_blank" rel="noopener" onclick="event.stopPropagation()"></a></em></span></label>' +
+          '<p class="modal-note" id="payConsentNote"></p>' +
+          '<p class="consent-err" id="payConsentErr" role="alert" hidden></p>' +
+          '<div class="modal-acts">' +
+            '<button type="button" class="btn btn-ghost" data-pc-close id="payConsentCancel"></button>' +
+            '<button type="button" class="btn btn-primary" id="payConsentSubmit" disabled></button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(el);
+    el.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('[data-pc-close]')) { e.preventDefault(); closePayConsent(); return; }
+      if (e.target && e.target.id === 'payConsentSubmit') { e.preventDefault(); submitPayConsent(); }
+    });
+    el.addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'payConsentAll') {
+        ['payConsentPayment', 'payConsentTerms', 'payConsentPrivacy'].forEach(function (x) { var c = document.getElementById(x); if (c) c.checked = !!e.target.checked; });
+      }
+      syncPayConsent();
+    });
+    return el;
+  }
+  function syncPayConsent() {
+    var ids = ['payConsentPayment', 'payConsentTerms', 'payConsentPrivacy'];
+    var allOn = ids.every(function (x) { var c = document.getElementById(x); return c && c.checked; });
+    var all = document.getElementById('payConsentAll'); if (all) all.checked = allOn;
+    var sub = document.getElementById('payConsentSubmit'); if (sub) sub.disabled = !allOn;
+  }
+  function closePayConsent() {
+    var el = document.getElementById('payConsentModal');
+    if (!el) return;
+    el.classList.remove('open'); el.hidden = true; document.body.style.overflow = '';
+  }
+  function openPayConsent() {
+    var el = ensurePayConsentModal();
+    var store = (state.data && state.data.store) || {};
+    var storeName = store.name || (store.name_i18n && store.name_i18n.ko) || state.storeKey || '';
+    el.querySelector('#payConsentTitle').textContent = L5('유료 전환 · 결제 동의', 'Paid switch · payment consent', 'Chuyển trả phí · đồng ý thanh toán', '有料切替・決済の同意', '轉為付費・付款同意');
+    el.querySelector('#payConsentStore').textContent = storeName;
+    el.querySelector('#payConsentLead').textContent = L5('무료 시작은 로그인만으로 동의였습니다. 유료 결제 때 아래 동의를 한 번에 받습니다.', 'Free start was consent by sign-in only. Payment consent is collected together here when you pay.', 'Bắt đầu miễn phí chỉ cần đăng nhập. Đồng ý thanh toán được thu cùng lúc ở đây khi bạn trả phí.', '無料開始はログインだけが同意でした。有料決済のときに下の同意をまとめて伺います。', '免費開始只要登入即為同意。付款時在此一次收集下方同意。');
+    el.querySelector('#payConsentPriceT').textContent = L5('월 29,000원 (VAT 별도) · 자동결제 없음 · 사장님이 직접 결제할 때만', 'KRW 29,000/month (VAT excluded) · no auto-charge · only when you pay yourself', '29.000 KRW/tháng (chưa VAT) · không tự động trừ tiền · chỉ khi bạn tự thanh toán', '月29,000ウォン（VAT別）・自動請求なし・オーナーがご自身で支払うときだけ', '每月 29,000 韓元（增值稅另計）· 無自動扣款 · 只在老闆自行付款時');
+    el.querySelector('#payConsentPriceD').textContent = L5('무료 기간 종료 후 유료로 전환할 때 이 화면의 동의가 함께 기록됩니다.', 'When you switch to paid after the free period, the consents on this screen are recorded together.', 'Khi chuyển sang trả phí sau thời gian miễn phí, các đồng ý trên màn hình này được ghi nhận cùng lúc.', '無料期間後に有料へ切り替えるとき、この画面の同意が一緒に記録されます。', '免費期間後轉為付費時，本畫面的同意會一併記錄。');
+    el.querySelector('#payConsentAllT').textContent = L5('전체 동의 (아래 3개 항목)', 'Agree to all (3 items below)', 'Đồng ý tất cả (3 mục dưới)', 'すべて同意（下の3項目）', '全部同意（下方 3 項）');
+    el.querySelector('#payConsentPayT').textContent = L5('(필수) 유료 이용료 결제 — 월 29,000원(VAT 별도) · 자동결제 없음', '(Required) Paid fee — KRW 29,000/month (VAT excluded) · no auto-charge', '(Bắt buộc) Phí trả phí — 29.000 KRW/tháng (chưa VAT) · không tự động trừ tiền', '（必須）有料利用料の支払い — 月29,000ウォン（VAT別）・自動請求なし', '（必填）付費使用費 —— 每月 29,000 韓元（增值稅另計）· 無自動扣款');
+    el.querySelector('#payConsentPayD').textContent = L5('무료 기간이 끝난 뒤 사장님이 직접 결제할 때만 청구됩니다. 청구 전에 별도로 안내합니다.', 'Charged only when you pay yourself after the free period. We notify you before any charge.', 'Chỉ tính phí khi bạn tự thanh toán sau thời gian miễn phí. Chúng tôi báo trước khi tính phí.', '無料期間後にオーナー様ご自身が支払うときだけ請求されます。請求前に別途ご案内します。', '只在免費期間後您自行付款時收費，收費前會另行通知。');
+    el.querySelector('#payConsentTermsT').textContent = L5('(필수) 이용약관 동의', '(Required) Terms of Service', '(Bắt buộc) Điều khoản dịch vụ', '（必須）利用規約への同意', '（必填）同意服務條款');
+    el.querySelector('#payConsentTermsLink').textContent = L5('이용약관 보기', 'View Terms of Service', 'Xem Điều khoản dịch vụ', '利用規約を見る', '查看服務條款');
+    el.querySelector('#payConsentPrivacyT').textContent = L5('(필수) 개인정보처리방침 동의', '(Required) Privacy Policy', '(Bắt buộc) Chính sách riêng tư', '（必須）プライバシーポリシーへの同意', '（必填）同意隱私權政策');
+    el.querySelector('#payConsentPrivacyLink').textContent = L5('개인정보처리방침 보기', 'View Privacy Policy', 'Xem Chính sách riêng tư', 'プライバシーポリシーを見る', '查看隱私權政策');
+    el.querySelector('#payConsentNote').textContent = L5('결제 동의는 이 유료 전환 때만 받습니다. 무료 시작 때는 별도 동의가 없습니다.', 'Payment consent is collected only here at the paid switch. No separate consent at free start.', 'Đồng ý thanh toán chỉ thu ở bước chuyển trả phí này. Khi bắt đầu miễn phí không có đồng ý riêng.', '決済の同意はこの有料切替のときだけ伺います。無料開始時は別同意はありません。', '付款同意只在這個轉為付費時收集。免費開始時不需另外同意。');
+    el.querySelector('#payConsentCancel').textContent = L5('취소', 'Cancel', 'Hủy', 'キャンセル', '取消');
+    el.querySelector('#payConsentSubmit').textContent = L5('동의하고 결제 동의 저장', 'Agree and save payment consent', 'Đồng ý và lưu đồng ý thanh toán', '同意して決済同意を保存', '同意並儲存付款同意');
+    var err = el.querySelector('#payConsentErr'); err.hidden = true; err.textContent = '';
+    ['payConsentPayment', 'payConsentTerms', 'payConsentPrivacy', 'payConsentAll'].forEach(function (x) { var c = document.getElementById(x); if (c) c.checked = false; });
+    syncPayConsent();
+    el.hidden = false; el.classList.add('open'); document.body.style.overflow = 'hidden';
+    try { el.querySelector('#payConsentAll').focus(); } catch (e) {}
+  }
+  function submitPayConsent() {
+    var err = document.getElementById('payConsentErr');
+    var sub = document.getElementById('payConsentSubmit');
+    if (!document.getElementById('payConsentPayment').checked || !document.getElementById('payConsentTerms').checked || !document.getElementById('payConsentPrivacy').checked) return;
+    sub.disabled = true;
+    sub.textContent = L5('저장 중…', 'Saving…', 'Đang lưu…', '保存中…', '儲存中…');
+    act('/console/flywheel/payment-consent?' + qStore(), { method: 'POST', body: { payment: true, terms: true, privacy: true } }).then(function (r) {
+      if (r && r.status === 200 && r.data && r.data.ok) {
+        state.fly = r.data;
+        state.notice = r.data.notice || L5('결제 동의를 저장했습니다.', 'Payment consent saved.', 'Đã lưu đồng ý thanh toán.', '決済の同意を保存しました。', '已儲存付款同意。');
+        closePayConsent();
+        render();
+        return;
+      }
+      if (err) { err.textContent = L5('저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 'Could not save. Please try again shortly.', 'Chưa lưu được. Vui lòng thử lại sau.', '保存できませんでした。しばらくして再試行してください。', '未能儲存，請稍後再試。'); err.hidden = false; }
+      sub.disabled = false;
+      sub.textContent = L5('동의하고 결제 동의 저장', 'Agree and save payment consent', 'Đồng ý và lưu đồng ý thanh toán', '同意して決済同意を保存', '同意並儲存付款同意');
+    });
+  }
+
   /* ---------------- 이벤트 ---------------- */
   function customerDetail(id) {
     state.selectedCustomer = id;
@@ -1057,6 +1163,7 @@
       return;
     }
     if (t.closest('[data-fw-print-card]')) { openPrintCard(); return; }
+    if (t.closest('[data-fw-payconsent]')) { openPayConsent(); return; }
     var vf = t.closest('[data-fw-verify]');
     if (vf) {
       vf.disabled = true;
