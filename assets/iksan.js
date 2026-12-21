@@ -474,7 +474,7 @@
   var state = {
     active: DEFAULT_CODE, cache: {}, pending: {}, loading: '', err: '',
     items: null, byDong: null, byCatL: null, meta: null, bounds: null,
-    map: null, cluster: null, hits: null,
+    map: null, cluster: null, hits: null, hitPlain: null,
     focusId: '', focusMark: null, focusLayer: null,
     results: [], shown: 20, rendered: 0, key: '', cat: '', dong: '', sit: '', zoomedKey: '',
     flyAt: 0, regionFly: DEFAULT_CODE,
@@ -1561,6 +1561,20 @@
       popupAnchor: [0, -size / 2 - 2]
     });
   }
+  /* 검색 결과 핀 — 구글 지도처럼 핀 옆에 상호 라벨(흰색 알약 + 업종 아이콘)을 붙인다 (2026-12-21).
+     라벨을 핀 아이콘(DivIcon) 안에 함께 두면 확대/축소와 무관하게 항상 보이고,
+     라벨을 눌러도 마커 클릭으로 이어져 바로 매장 팝업(상세)이 열린다. */
+  function searchPinIcon(it, withLabel) {
+    var html = '<span class="ik-pin" style="background:' + hitColor(it) + '"></span>' +
+      (withLabel
+        ? '<span class="kamf-pin-label"><span class="kamf-pin-ico" aria-hidden="true">' + thumbEmoji(it) + '</span><span class="kamf-pin-tx">' + esc(it.name) + '</span></span>'
+        : '');
+    return L.divIcon({
+      className: 'ik-pinwrap ik-hitpin' + (withLabel ? ' has-label' : ''),
+      html: html,
+      iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -10]
+    });
+  }
   /* 카페(중분류 비알코올)는 대분류가 음식이라 식당과 같은 색으로 찍혔다 — 카페를 찾을 땐 카페 색으로 보여 준다. */
   function hitColor(it) {
     if (it.catM === '비알코올' || it.catM === '카페') return '#8A5A1F';
@@ -1713,6 +1727,7 @@
     if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} state.hits = null; }
     /* 조건 핀도 클러스터로 묶어 수백 곳이 겹치지 않게 한다(확대하면 개별 카페 핀).
        기본 클러스터(. marker-cluster)와 구분되는 아이콘 클래스를 써서 필터 클래스의 숨김 규칙에 걸리지 않는다. */
+    state.hitPlain = L.layerGroup().addTo(map);
     state.hits = (L.markerClusterGroup) ? L.markerClusterGroup({
       disableClusteringAtZoom: 15, maxClusterRadius: 46, showCoverageOnHover: false,
       spiderfyOnMaxZoom: true, animate: false, chunkedLoading: false,
@@ -1744,6 +1759,7 @@
     if (state.focusLayer) { try { if (state.map && state.map.hasLayer(state.focusLayer)) state.map.removeLayer(state.focusLayer); } catch (e) {} state.focusLayer = null; }
     if (state.cluster) { try { state.cluster.clearLayers(); } catch (e) {} state.cluster = null; }
     if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} state.hits = null; }
+    if (state.hitPlain) { try { if (state.map && state.map.hasLayer(state.hitPlain)) state.map.removeLayer(state.hitPlain); } catch (e) {} state.hitPlain = null; }
     state.map = null;
     state.mounted = false;
     state.zoomedKey = '';
@@ -1833,6 +1849,7 @@
   function applyRegion(key) {
     if (!applyCache(key)) return;
     if (state.hits) { try { state.hits.clearLayers(); } catch (e) {} }
+    if (state.hitPlain) { try { state.hitPlain.clearLayers(); } catch (e) {} }
     if (state.cluster) {
       try { if (state.map && state.map.hasLayer(state.cluster)) state.map.removeLayer(state.cluster); } catch (e) {}
       try { state.cluster.clearLayers(); } catch (e) {}
@@ -2226,16 +2243,23 @@
     setClusterVisible(!active);
     if (state.map && state.hits) {
       state.hits.clearLayers();
+      if (state.hitPlain) state.hitPlain.clearLayers();
       /* 결과가 많지 않으면(800곳 이하) 결과 전체를 핀으로 찍어 목록과 핀 수를 맞춘다.
          800곳을 넘으면 지도 성능을 위해 앞 300곳만 찍고, 목록은 더 보기로 이어진다. */
       var capN = active ? (res.list.length <= 800 ? res.list.length : 300) : 0;
       var cap = res.list.slice(0, capN);
-      cap.forEach(function (it) {
-        var m = L.marker([it.lat, it.lng], { icon: pinIcon(hitColor(it), true, 'ik-hitpin'), keyboard: false, title: it.name })
+      /* 결과가 20곳 이하면 클러스터 없이 개별 핀으로 찍어, 지도 배율과 무관하게
+         상호 라벨이 항상 보이게 한다. 그보다 많으면 클러스터로 묶고 라벨은 상위 15곳만. */
+      var plainSmall = !!(active && state.hitPlain && res.list.length <= 20);
+      var labelCap = plainSmall ? res.list.length : 15;
+      cap.forEach(function (it, idx) {
+        var withLabel = active && idx < labelCap;
+        var m = L.marker([it.lat, it.lng], { icon: active ? searchPinIcon(it, withLabel) : pinIcon(hitColor(it), true, 'ik-hitpin'), keyboard: false, title: it.name })
           .bindPopup(popupHTML(it), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [18, 18] });
         m.__ik = it.id;
         m.on('click', function () { ensurePopupRoom(m); });
-        state.hits.addLayer(m);
+        if (plainSmall) state.hitPlain.addLayer(m);
+        else state.hits.addLayer(m);
       });
       if (active) {
         var zk = state.key + '|' + state.cat + '|' + state.dong;
@@ -2263,20 +2287,47 @@
     if (!state.map || !b) return false;
     var o = opts || {};
     try {
-      state.map.flyToBounds(b, {
+      var fo = {
         maxZoom: o.maxZoom || 15,
         duration: (o.duration || FLY_MS) / 1000,
         easeLinearity: 0.22
-      });
+      };
+      if (o.paddingTopLeft) fo.paddingTopLeft = o.paddingTopLeft;
+      if (o.paddingBottomRight) fo.paddingBottomRight = o.paddingBottomRight;
+      else if (o.padding) fo.padding = o.padding;
+      state.map.flyToBounds(b, fo);
       state.flyAt = Date.now();
       return true;
     } catch (e) { return false; }
   }
-  /* 결과 핀 전체(없으면 지역 경계)로 이동 — "보라동 맛집"이면 보라동 매장이 꽉 차게. */
+  /* 결과 핀 전체(없으면 지역 경계)로 이동 — "보라동 맛집"이면 보라동 매장이 꽉 차게.
+     2026-12-21 — 결과 1곳이면 그 매장으로 바로 줌인(17), 2곳 이상이면 검색된 매장들이
+     한눈에 꽉 차게 fitBounds(상·하·좌·우 여백 56, 최대 17). 상단 검색 오버레이가 있는
+     화면에서는 오버레이 높이만큼 위쪽 여백을 더 줘서 핀·라벨이 가리지 않게 한다. */
   function flyActive() {
     var list = state.results || [];
     if (list.length) {
-      return flyToBounds(L.latLngBounds(list.slice(0, 300).map(function (i) { return [i.lat, i.lng]; })).pad(0.12), { maxZoom: 15 });
+      var pts = [];
+      for (var i = 0; i < list.length && i < 300; i++) {
+        var a = Number(list[i].lat), o = Number(list[i].lng);
+        if (isFinite(a) && isFinite(o) && Math.abs(a) <= 90 && Math.abs(o) <= 180 && !(a === 0 && o === 0)) pts.push([a, o]);
+      }
+      if (!pts.length) return flyRegion();
+      if (pts.length === 1) {
+        try {
+          var c = state.map && state.map.getContainer ? state.map.getContainer() : null;
+          var vis = !!(c && c.offsetWidth && c.offsetHeight);
+          state.map.setView(pts[0], 17, { animate: vis });
+          state.flyAt = Date.now();
+          return true;
+        } catch (e) { return flyRegion(); }
+      }
+      var topPad = 56;
+      try {
+        var topEl = document.getElementById('dfMapTop');
+        if (topEl && topEl.offsetHeight) topPad = Math.max(56, Math.min(190, topEl.offsetHeight + 14));
+      } catch (e) {}
+      return flyToBounds(L.latLngBounds(pts), { maxZoom: 17, duration: 800, paddingTopLeft: [56, topPad], paddingBottomRight: [56, 56] });
     }
     return flyRegion();
   }
@@ -3451,11 +3502,24 @@
     ownerStats: ownerStats,
     linkInfo: function (regionKey) { return (LINKED[resolveKey(regionKey) || state.active] || []).length; },
     count: function () { return state.items ? state.items.length : 0; },
+    /* 검색 결과 좌표 — 통합 검색(gp)이 지도 이동·핀을 합칠 때 쓴다 (2026-12-21). */
+    resultPoints: function () {
+      var out = [];
+      (state.results || []).slice(0, 300).forEach(function (it) {
+        var a = Number(it.lat), o = Number(it.lng);
+        if (isFinite(a) && isFinite(o) && Math.abs(a) <= 90 && Math.abs(o) <= 180 && !(a === 0 && o === 0)) out.push([a, o]);
+      });
+      return out;
+    },
     /* 검증용 — 조건 검색 결과 수·상호만 일치해 분리한 다른 업종 수·지도 핀 수 */
     stats: function () {
       var pins = [], pinCats = {};
       try {
         if (state.hits) state.hits.eachLayer(function (l) {
+          var it = l.__ik ? findItem(l.__ik) : null;
+          if (it) { pins.push(it.name); pinCats[it.catL] = (pinCats[it.catL] || 0) + 1; }
+        });
+        if (state.hitPlain) state.hitPlain.eachLayer(function (l) {
           var it = l.__ik ? findItem(l.__ik) : null;
           if (it) { pins.push(it.name); pinCats[it.catL] = (pinCats[it.catL] || 0) + 1; }
         });
@@ -3467,7 +3531,7 @@
         catIntent: !!state.lastCatIntent,
         cat: state.cat || '',
         catSel: (function () { var s = document.getElementById('ikCat'); return s ? s.value : ''; })(),
-        hiddenPins: state.hits ? state.hits.getLayers().length : 0,
+        hiddenPins: (state.hits ? state.hits.getLayers().length : 0) + (state.hitPlain ? state.hitPlain.getLayers().length : 0),
         pinCats: pinCats,
         filtering: !!(document.getElementById('dfMap') || {}).classList && document.getElementById('dfMap').classList.contains('ik-filtering')
       };

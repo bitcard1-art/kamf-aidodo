@@ -5254,6 +5254,9 @@
   let dfUserSearchQ = '';
   let dfScrollTimer = 0;
   let gpLayer = null;
+  /* 통합 검색 결과 핀 레이어 — 검색 결과 좌표를 지도에 찍고 상호 라벨을 붙인다 (2026-12-21).
+     gpLayer 는 카드의 「캄프 지도에서 보기」 포커스 핀 전용으로 따로 둔다. */
+  let gpPinsLayer = null;
   /* 무한 스크롤 — 2026-12-20 단테님 통화 피드백 + 대표 지시(더 보기 버튼 없이).
      검색어는 지역명을 뺀 실제 검색어(eff)를 쓴다 — '나트랑 한식당'처럼 지역을 같이 써도 '나트랑'이
      마사지·네일 이름에 걸려 엉뚱한 결과가 섞이지 않는다. 20곳씩 offset 으로 이어 받는다.
@@ -5334,6 +5337,7 @@
     if (gpTimer) { clearTimeout(gpTimer); gpTimer = null; }
     gpLast = []; gpNextOffset = null; gpTotal = 0; gpMoreBusy = false;
     gpDoneQ = ''; gpDoneCount = 0; gpSkelQ = '';
+    gpClearPins();
     const box = document.getElementById('ikGp');
     if (box) { box.hidden = true; const g = document.getElementById('ikGpGrid'); if (g) g.innerHTML = ''; }
     gpMoreReset();
@@ -5445,6 +5449,7 @@
 
   function gpHide() {
     gpLast = []; gpNextOffset = null;
+    gpClearPins();
     const box = document.getElementById('ikGp');
     if (box) { box.hidden = true; box.removeAttribute('aria-busy'); }
     gpMoreReset();
@@ -5481,6 +5486,92 @@
     if (/교육|학원|school|academy/i.test(s)) return '📚';
     return '📍';
   }
+  function gpValidCoord(it) {
+    const lat = Number(it && it.lat), lng = Number(it && it.lng);
+    return isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+  }
+  /* 통합 검색 결과 핀 — 구글 지도처럼 핀 옆에 상호 라벨(흰색 알약 + 업종 아이콘)이 항상 보인다.
+     라벨을 핀 아이콘(DivIcon) 안에 함께 두어 확대/축소와 무관하게 보이고,
+     라벨을 누르면 마커 클릭으로 이어져 매장 정보 팝업이 바로 열린다. */
+  function gpPinIcon(it, withLabel) {
+    const html = '<span class="gp-pin"></span>' +
+      (withLabel
+        ? '<span class="kamf-pin-label"><span class="kamf-pin-ico" aria-hidden="true">' + gpThumbEmoji(it) + '</span><span class="kamf-pin-tx">' + esc(it.name) + '</span></span>'
+        : '');
+    return L.divIcon({
+      className: 'gp-pinwrap' + (withLabel ? ' has-label' : ''),
+      html: html,
+      iconSize: [16, 16], iconAnchor: [8, 8], popupAnchor: [0, -12]
+    });
+  }
+  function gpPopupHTML(it, i) {
+    const rating = (typeof it.rating === 'number' && it.rating > 0) ? it.rating.toFixed(1) : '';
+    const reviews = (typeof it.review_count === 'number' && it.review_count > 0) ? it.review_count : 0;
+    const addr = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
+    return '<div class="df-pop gp-pop">' +
+      '<b>' + esc(it.name) + '</b>' +
+      (it.category ? '<span class="df-pop-cat">' + esc(it.category) + '</span>' : '') +
+      (rating ? '<p class="df-pop-line">★ ' + rating + (reviews ? ' · ' + L5('리뷰', 'reviews', 'đánh giá', 'レビュー', '評論') + ' ' + reviews.toLocaleString() : '') + '</p>' : '') +
+      (addr ? '<p class="df-pop-addr">' + esc(addr) + '</p>' : '') +
+      '<button type="button" class="pl-btn p" data-gp-open="' + i + '">' + L5('목록에서 보기', 'Show in the list', 'Xem trong danh sách', '一覧で見る', '在清單中查看') + ' →</button>' +
+    '</div>';
+  }
+  function gpClearPins() {
+    if (gpPinsLayer) { try { gpPinsLayer.clearLayers(); } catch (e) {} }
+  }
+  /* 검색 결과 좌표를 지도에 마커로 찍는다 — 결과가 20곳 이하면 라벨은 전부,
+     그보다 많으면 겹침을 피해 상위 15곳만 라벨을 달고 핀은 최대 60곳까지 찍는다. */
+  function gpPaintSearchPins(list) {
+    gpClearPins();
+    if (!dfMap || !window.L) return;
+    if (!gpPinsLayer) gpPinsLayer = L.layerGroup().addTo(dfMap);
+    const arr = list || [];
+    const labelCap = arr.length <= 20 ? arr.length : 15;
+    const pinCap = Math.min(arr.length, 60);
+    for (let i = 0; i < pinCap; i++) {
+      const it = arr[i];
+      if (!it || !gpValidCoord(it)) continue;
+      const withLabel = i < labelCap;
+      const m = L.marker([Number(it.lat), Number(it.lng)], {
+        icon: gpPinIcon(it, withLabel), title: it.name, keyboard: true,
+        zIndexOffset: withLabel ? 200 : 0
+      }).addTo(gpPinsLayer);
+      m.bindPopup(gpPopupHTML(it, i), { maxWidth: 270, minWidth: 200, closeButton: true, autoPanPadding: [20, 20] });
+      m.on('click', function () { gpHighlightCard(i); });
+    }
+  }
+  function gpHighlightCard(i) {
+    document.querySelectorAll('#ikGpGrid .ik-gp-card.is-target').forEach(function (c) { c.classList.remove('is-target'); });
+    const card = document.querySelector('#ikGpGrid .ik-gp-card[data-gp-idx="' + i + '"]');
+    if (card) card.classList.add('is-target');
+  }
+  /* 검색 결과 좌표로 지도 이동 — 1곳이면 그 매장으로 줌인(17),
+     2곳 이상이면 결과가 한눈에 꽉 차게 fitBounds(여백 56, 최대 17). */
+  function gpFitSearchPoints(pts) {
+    if (!dfMap || !pts || !pts.length) return;
+    let vis = false;
+    try { const c = dfMap.getContainer(); vis = !!(c && c.offsetWidth && c.offsetHeight); } catch (e) {}
+    dfProgramMove = true;
+    try {
+      if (pts.length === 1) {
+        dfMap.setView(pts[0], 17, { animate: vis });
+      } else {
+        const b = L.latLngBounds(pts);
+        if (vis) {
+          let topPad = 56;
+          try {
+            const topEl = document.getElementById('dfMapTop');
+            if (topEl && topEl.offsetHeight) topPad = Math.max(56, Math.min(190, topEl.offsetHeight + 14));
+          } catch (e) {}
+          dfMap.fitBounds(b, { paddingTopLeft: [56, topPad], paddingBottomRight: [56, 56], maxZoom: 17, animate: true });
+        } else {
+          const c = b.getCenter();
+          dfMap.setView([c.lat, c.lng], Math.min(dfMap.getZoom() || 12, 17), { animate: false });
+        }
+      }
+    } catch (e) {}
+    setTimeout(function () { dfProgramMove = false; }, 900);
+  }
   function gpMapsHref(it) {
     const q = [it.name, it.address].filter(Boolean).join(' ').trim();
     const pid = it.google_place_id || it.place_id || '';
@@ -5508,7 +5599,7 @@
     const gmap = it.google_url || gpMapsHref(it);
     const lat = Number(it.lat), lng = Number(it.lng);
     const hasCoord = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
-    return '<article class="ik-card ik-gp-card" data-gp-kind="' + (isCorp ? 'corp' : 'smb') + '">' +
+    return '<article class="ik-card ik-gp-card" data-gp-kind="' + (isCorp ? 'corp' : 'smb') + '" data-gp-idx="' + i + '">' +
       '<div class="ik-lead">' +
         thumb +
         '<div class="ik-lead-body">' +
@@ -5584,6 +5675,7 @@
     const list = gpDedupe(append ? gpLast.concat(raw) : raw);
     if (!list.length) {
       box.hidden = true; gpLast = []; gpNextOffset = null; gpMoreReset();
+      gpClearPins();
       gpSkelQ = ''; box.removeAttribute('aria-busy');
       gpDoneQ = q || ''; gpDoneCount = 0;
       if (note) note.textContent = '';
@@ -5613,8 +5705,21 @@
       more.hidden = gpNextOffset == null;
       if (gpNextOffset != null) gpEnsureObserver(more);
     }
-    /* 지도 핀은 지역 매장 결과를 그대로 두고, 통합 검색 결과는 따로 찍어 누를 때만 보여 준다. */
+    /* 새 결과가 오면 이전 포커스 핀은 정리하고, 검색 결과 좌표를 지도에 핀+상호 라벨로 찍는다. */
     if (gpLayer) { try { gpLayer.clearLayers(); } catch (e) {} }
+    gpPaintSearchPins(list);
+    if (!append) {
+      /* 통합 검색 결과 좌표와 지역 목록 좌표를 합쳐 지도가 검색 결과로 바로 이동·줌인한다. */
+      const pts = [];
+      list.forEach(function (it) { if (gpValidCoord(it)) pts.push([Number(it.lat), Number(it.lng)]); });
+      try {
+        if (window.KAMF_IKSAN && window.KAMF_IKSAN.resultPoints) {
+          const lp = window.KAMF_IKSAN.resultPoints() || [];
+          for (let li = 0; li < lp.length; li++) pts.push(lp[li]);
+        }
+      } catch (e) {}
+      if (pts.length) gpFitSearchPoints(pts);
+    }
     /* 세로가 긴 화면에서 20곳을 붙여도 아직 화면 안이면 이어서 불러온다 */
     try { requestAnimationFrame(gpMaybeFill); } catch (e) { setTimeout(gpMaybeFill, 30); }
     dfSyncResultView();
@@ -6093,6 +6198,7 @@
       if (gpQuery !== gpLastQ) {
         gpLast = []; gpNextOffset = null; gpTotal = 0;
         gpSkelQ = '';
+        gpClearPins();
         const gg = document.getElementById('ikGpGrid'); if (gg) gg.innerHTML = '';
         gpMoreReset();
       }
@@ -6361,6 +6467,8 @@
       try { dfMap.remove(); } catch (e) {}
       dfMap = null;
     }
+    gpLayer = null;
+    gpPinsLayer = null;
   }
   function dfMapFailHide() {
     const wrap = document.getElementById('dfMapWrap');
@@ -6379,6 +6487,8 @@
     dfMarkers = {};
     dfScanned = false;
     dfScanInside = null;
+    gpLayer = null;
+    gpPinsLayer = null;
     if (typeof L === 'undefined' || !L.map) { dfMapFail(); return; }
     try {
       /* 모바일에서는 손가락이 지도 위에 닿으면 페이지 스크롤이 잡혀 "지도가 먹통"처럼 느껴졌다.
@@ -9968,6 +10078,7 @@
       dfRenderMapFallback();
       if (!dfMap) return;
       try { dfMap.closePopup(); } catch (e) {}
+      gpClearPins();
       dfSyncPilotMarkers();
       dfUpdatePins([]);
       if (dirQuery) dfRunSearch(false);
@@ -10055,6 +10166,17 @@
       if (gpBtn) {
         e.preventDefault();
         gpFocus(Number(gpBtn.getAttribute('data-gp-focus')) || 0);
+        return;
+      }
+      /* 지도 핀·라벨 팝업의 「목록에서 보기」 → 해당 카드로 이동·강조 */
+      const gpOpenBtn = t.closest('[data-gp-open]');
+      if (gpOpenBtn) {
+        e.preventDefault();
+        const gi = Number(gpOpenBtn.getAttribute('data-gp-open')) || 0;
+        gpHighlightCard(gi);
+        const card = document.querySelector('#ikGpGrid .ik-gp-card[data-gp-idx="' + gi + '"]');
+        if (card) { try { card.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) { try { card.scrollIntoView(); } catch (err2) {} } }
+        try { dfMap && dfMap.closePopup(); } catch (err) {}
         return;
       }
       /* 통합 DB 카드의 「지도에서 보기」를 누르면 앱 쪽 포커스 핀(GP)은 정리한다 — 핀·팝업이 겹치지 않게 */

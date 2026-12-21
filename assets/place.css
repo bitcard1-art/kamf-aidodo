@@ -2427,6 +2427,18 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-filterrow .df-region-bar{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;}
 .df-filterrow .df-situ-wrap > summary::after,.df-filterrow .df-regionfold > summary::after{content:"▾";margin-left:2px;}
 
+/* 2026-12-21 · 지도 매장 상호 라벨 (구글 지도 스타일) — 검색 결과 핀 옆에 흰색 알약 + 업종 아이콘 */
+.leaflet-marker-icon.has-label{overflow:visible;}
+.kamf-pin-label{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:4px;max-width:156px;padding:3px 8px 3px 5px;border-radius:999px;background:rgba(255,255,255,.96);border:1px solid rgba(12,31,28,.16);box-shadow:0 2px 8px rgba(12,31,28,.24);font-family:var(--font);font-size:11.4px;font-weight:790;line-height:1.25;letter-spacing:-.01em;color:#12231F;white-space:nowrap;pointer-events:auto;cursor:pointer;user-select:none;box-sizing:border-box;}
+.kamf-pin-label:hover{background:#fff;border-color:var(--teal-3);}
+.kamf-pin-ico{flex:none;font-size:12px;line-height:1;font-weight:400;}
+.kamf-pin-tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.ik-pinwrap.has-label,.gp-pinwrap.has-label{z-index:2;}
+.gp-pinwrap{background:none;border:0;}
+.gp-pin{display:block;width:16px;height:16px;border-radius:50%;background:#0B5D50;border:2.5px solid #fff;box-shadow:0 0 0 2px rgba(11,93,80,.35),0 2px 7px rgba(12,31,28,.4);box-sizing:border-box;}
+.ik-gp-card.is-target{border-color:var(--teal-3);box-shadow:0 0 0 2px rgba(19,122,108,.18);}
+@media (max-width:600px){.kamf-pin-label{font-size:11px;max-width:132px;padding:2px 7px 2px 5px;}}
+
 /* 2026-12-21 · 레이어 순서 — 지도 오버레이·플로팅 버튼·결과 시트가 sticky 헤더(z70) 위로 올라오지 않게 */
 .df-map-wrap{position:relative;z-index:0;}
 .df-results{position:relative;z-index:1;}
