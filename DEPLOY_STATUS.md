@@ -6,8 +6,8 @@
 
 - **팝업 위에서도 지도 드래그·핀치·휠 동작** — Leaflet 팝업은 기본으로 `disableClickPropagation(래퍼: mousedown·touchstart·dblclick 정지)`과 `disableScrollPropagation(내용: wheel 정지)`을 걸어 팝업 박스 위 포인터·터치·휠을 지도에 전달하지 않는다. `dfMap.on('popupopen')`에서 Leaflet 1.9.4가 정지 리스너를 거는 팝업 컨테이너(`popup._container`)의 `mousedown·touchstart·dblclick`과 내용 노드(`popup._contentNode`)의 `wheel`을 `L.DomEvent.off(...)`로 해제한다(contextmenu 정지는 유지). 닫기 `×`·팝업 내 버튼/링크 클릭은 그대로 두고(닫기 버튼 리스너는 별도), 팝업 안 클릭은 기존 map click 핸들러가 `.leaflet-popup`을 제외해 시트 접힘을 건드리지 않는다. 팝업이 열린 동안은 `dragging`(모바일 첫 터치 제한 포함)과 `scrollWheelZoom`(기본 꺼짐 → 팝업 열림 동안만 켬, `popupclose`에서 원복)을 켠다.
 - **접힌 시트(`.df-sheet-collapsed`) 헤더 오프셋** — `html{scroll-behavior:smooth}` 환경에서 `window.scrollTo({behavior:'instant'})`가 먹지 않는 모바일 WebView를 대비해 `dfScrollInstant()`(html의 scroll-behavior를 잠시 `auto`로 바꿔 숫자형 `scrollTo(0, y)` 실행)로 즉시 스크롤한다. 접힌 직후 rAF·60ms·`orientationchange`·`visualViewport.resize`에서 `dfSheetMeasureHeader()`로 헤더 높이(`--df-hdr-h`)를 다시 실측해 지도 `top`과 어긋나지 않게 했다.
-- **캐시** — `sw.js` `kamf-v168-20261221qa3` · `place.css` `?v=20261221qa2`·`app.js` `?v=20261221qa3`.
-- **검증(Playwright 390×844 모바일 컨텍스트 · 로컬/라이브 실측)** — 시트 접힘 후 `scrollY=0`·헤더 top 0·높이 61px = 지도 `top` 61px, 팝업 열린 상태에서 팝업 박스 위 마우스 드래그·터치 드래그·휠 줌 모두 지도 중심/배율 실제 이동(자동 원복 없음), `×` 닫기 정상.
+- **캐시** — `sw.js` `kamf-v168-20261221qa3` · `place.css`·`app.js` `?v=20261221qa3`.
+- **검증(Playwright 390×844 모바일 컨텍스트 · `?region=NT` 아이리조트 검색 → 시트 접힘 → 핀 라벨 탭 팝업 · 라이브 실측)** — 시트 접힘 후 `scrollY=0`·헤더 top 0·높이 61px = 지도 `top` 61px. 팝업(`아이리조트 스파`) 열린 상태에서 팝업 박스 위 ① 마우스 드래그 중심 `12.2858,109.1849 → 12.3190,109.1670`(1.5초 뒤에도 유지 — autoPan 원복 없음) ② 터치 드래그 `→ 12.2949,109.1794` ③ 휠 줌 `12 → 14` ④ 두 손가락 핀치 줌 `14 → 16` ⑤ `×` 닫기 정상(popup false), pageerror 0. 스크린샷 `downloads/kamf-popup-drag-390.png`.
 
 ## 2026-12-21 (60차) — 🧹 검수미 QA 6건 치유: 닫힌 필터 잘림 · 모바일 초기 지도 클러스터 가장자리 · API 장애 안내 배너
 
