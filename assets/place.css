@@ -2426,6 +2426,8 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-filterrow .df-situ{display:flex;flex-wrap:wrap;gap:6px;padding:9px 10px;border:0;background:transparent;border-radius:0;}
 .df-filterrow .df-region-bar{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;}
 .df-filterrow .df-situ-wrap > summary::after,.df-filterrow .df-regionfold > summary::after{content:"▾";margin-left:2px;}
+/* 2026-12-21 · 닫힌 필터 details 내부 컨트롤은 레이아웃에서 숨긴다 — closed 상태에서도 폭이 남아 우측 잘림으로 잡히던 문제 수정 */
+.df-filterrow > details:not([open]) > *:not(summary){display:none;}
 
 /* 2026-12-21 · 지도 매장 상호 라벨 (구글 지도 스타일) — 검색 결과 핀 옆에 흰색 알약 + 업종 아이콘 */
 .leaflet-marker-icon.has-label{overflow:visible;}
@@ -2625,3 +2627,8 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
   #dirFront.df-sheet-collapsed .df-results{position:fixed;left:auto;right:20px;bottom:20px;z-index:65;width:320px;max-width:calc(100vw - 40px);margin:0;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 12px 34px rgba(12,31,28,.28);overflow:hidden;}
   #dirFront.df-sheet-collapsed .df-results > .df-sheet-grab{display:none !important;}
 }
+
+/* 2026-12-21 · API 장애(503·네트워크 끊김) 사용자 안내 배너 — 정상 상태에서는 hidden */
+.pl-netnotice{margin:10px 16px 0;padding:10px 14px;border:1px solid #F0C27A;border-radius:12px;background:#FFF6E8;color:#7A4A00;font-size:13px;font-weight:700;line-height:1.5;text-align:center;word-break:keep-all;}
+.pl-netnotice[hidden]{display:none !important;}
+@media (min-width:761px){.pl-netnotice{max-width:1040px;margin-left:auto;margin-right:auto;}}

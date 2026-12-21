@@ -1,5 +1,15 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-21 (60차) — 🧹 검수미 QA 6건 치유: 닫힌 필터 잘림 · 모바일 초기 지도 클러스터 가장자리 · API 장애 안내 배너
+
+검수미 v2.0 18:54(TRACE-635) A등급 잔존 6건(KAMF `btn_clip` 3 · `occlusion` 3)을 치유하고, API 503/네트워크 장애 시 사용자 안내 문구를 보강했다.
+
+- **닫힌 필터 details 내부 컨트롤 잘림(`btn_clip` 1440 ×3)** — `details#dfRegionFold`가 닫혀 있을 때(summary 알약 폭 141px) 내부 4단 드롭다운(`#ikSido`·`#ikSigungu`·`#ikCat`·`#ikDong`)이 레이아웃 폭을 유지해 부모 오른쪽(`1105px`) 밖으로 나와 잘림으로 잡혔다. `assets/place.css`에 `.df-filterrow > details:not([open]) > *:not(summary){display:none;}`를 추가해 닫힘 상태에서는 컨트롤이 레이아웃에서 빠지게 했다(펼침 상태는 기존과 동일 — 1440·390 모두 컨트롤이 부모 안에 들어옴).
+- **모바일 지도 마커 클러스터 가장자리(`occlusion` 390 ×3)** — 위치 거부 시 기본 서울시청 뷰가 zoom 14라 390px에서 클러스터(`54`·`2563`)가 화면 오른쪽 밖으로 5~15px 걸쳤다. `assets/app.js`의 `dfHomeZoom()`으로 모바일(≤600px) 기본 뷰를 zoom 12로 넓히고, `fitBounds` 패딩을 `.pad(0.03)` → `.pad(0.10)`으로 늘려 클러스터가 화면 안에 온전히 들어오게 했다(360·390·412px에서 가장자리 클러스터 0).
+- **API 장애 안내 배너** — `api.aidodo.kr` 요청이 5xx거나 네트워크 오류로 끊기면(예: 503·timedout) `#plNetNotice` 배너가 뜬다: “서버 연결이 원활하지 않아 일부 정보를 불러오지 못할 수 있습니다. 잠시 후 다시 시도해 주세요.”(5개국어 `netNotice`). `window.fetch`를 감싸 실패를 감지하며 정상 상태에서는 `hidden`이다.
+- **캐시** — `sw.js` `kamf-v166-20261221qa1` · `place.css`·`i18n.js`·`app.js` `?v=20261221qa1`.
+- **검증(로컬 Playwright)** — 1440 닫힘 시 `#dfRegionBar` `display:none`, 열림 시 select 우측 1124/1013/1007/1200 ≤ details 우측 1240; 390 zoom 12, 가장자리 클러스터 0, 가로 넘침 0; API 503/abort 모두 배너 표시, pageerror 0.
+
 ## 2026-12-21 (59차) — 🗺️ 하단 시트 아래로 드래그·탭 접기 — 지도 화면 대부분(93%) 크게 보기
 
 요청: 모바일을 포함해 사용자가 지도를 크게 볼 수 있도록 하단 시트(검색 결과 목록 시트 및 상세 시트 `#dfDetail`)를 아래로 내리기(접기) 기능 구현·배포.

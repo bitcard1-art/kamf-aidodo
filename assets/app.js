@@ -4765,12 +4765,14 @@
   let dfGeoAsked = false;
   /* 위치를 쓸 수 없을 때의 확정 폴백 — 서울시청 */
   const DF_HOME = { lat: 37.5665, lng: 126.9780, zoom: 14 };
+  /* 모바일(≤600px)에서는 기본 서울시청 뷰를 한 단계 넓게(zoom 12) — 가장자리 마커 클러스터가 화면 밖으로 잘려 보이지 않게 (2026-12-21) */
+  function dfHomeZoom() { try { return (window.innerWidth && window.innerWidth <= 600) ? 12 : DF_HOME.zoom; } catch (e) { return DF_HOME.zoom; } }
 
   /* 서울시청을 지도 중심으로 — 위치를 쓸 수 없을 때의 기본 화면 */
   function dfHomeCenter(animate) {
     if (!dfMap) return false;
     dfProgramMove = true;
-    try { dfMap.setView([DF_HOME.lat, DF_HOME.lng], DF_HOME.zoom, { animate: !!animate }); } catch (e) {}
+    try { dfMap.setView([DF_HOME.lat, DF_HOME.lng], dfHomeZoom(), { animate: !!animate }); } catch (e) {}
     setTimeout(function () { dfProgramMove = false; }, animate ? 900 : 80);
     return true;
   }
@@ -4910,7 +4912,7 @@
     const b = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionBounds) ? window.KAMF_IKSAN.regionBounds() : null;
     dfProgramMove = true;
     try {
-      if (b && b.length === 2) dfMap.flyToBounds(L.latLngBounds(b).pad(0.03), { maxZoom: 12, duration: 0.7 });
+      if (b && b.length === 2) dfMap.flyToBounds(L.latLngBounds(b).pad(0.10), { maxZoom: 12, duration: 0.7 });
       else return false;
     } catch (e) { return false; }
     setTimeout(function () { dfProgramMove = false; }, 800);
@@ -7474,7 +7476,7 @@
       /* 연동 매장이 없는 지역이면 지금 지역 경계(없으면 전국)에서 시작한다. */
       const homeBounds = pilotHere0 ? null : ((window.KAMF_IKSAN && window.KAMF_IKSAN.regionBounds) ? window.KAMF_IKSAN.regionBounds() : null);
       if (focusKey) dfMap.setView([PLACE_DATA[focusKey].lat, PLACE_DATA[focusKey].lng], DF_FOCUS_ZOOM);
-      else if (homeBounds && homeBounds.length === 2) dfMap.fitBounds(L.latLngBounds(homeBounds).pad(0.03), { maxZoom: 12, animate: false });
+      else if (homeBounds && homeBounds.length === 2) dfMap.fitBounds(L.latLngBounds(homeBounds).pad(0.10), { maxZoom: 12, animate: false });
       else if (pts.length) dfMap.setView(pts[0], 12);
       else dfMap.setView([36.4, 127.8], 6);
       dfMap.on('dragend', function () { dfMapEnableScan(); });

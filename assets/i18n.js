@@ -898,3 +898,9 @@ window.KAMF_I18N.en.footCopy = '© 2026 KRSYS Inc.';
 window.KAMF_I18N.vi.footCopy = '© 2026 Công ty KRSYS (KRSYS Inc.)';
 window.KAMF_I18N.ja.footCopy = '© 2026 株式会社KRSYS（KRSYS Inc.）';
 window.KAMF_I18N.zh.footCopy = '© 2026 KRSYS 股份有限公司（KRSYS Inc.）';
+
+/* 2026-12-21 · API 장애(503·네트워크 끊김) 안내 배너 4개 언어 */
+window.KAMF_I18N.en.netNotice = 'The server connection is unstable, so some information may not load. Please try again shortly.';
+window.KAMF_I18N.vi.netNotice = 'Kết nối máy chủ không ổn định nên một số thông tin có thể không tải được. Vui lòng thử lại sau ít phút.';
+window.KAMF_I18N.ja.netNotice = 'サーバー接続が不安定なため、一部の情報を読み込めない場合があります。しばらくしてからもう一度お試しください。';
+window.KAMF_I18N.zh.netNotice = '伺服器連線不穩定，部分資訊可能無法載入。請稍後再試。';
