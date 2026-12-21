@@ -4639,23 +4639,9 @@
       ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')]
     ];
     host.innerHTML = '' +
-      /* 첫 화면 — 손님에게 필요한 검색·지도·매장만 (2026-12-21 손님 화면 다이어트: 3단 탭·내부 지표 제거). */
-      '<section class="sec-gate" id="secGate">' +
-        '<div class="sec-gate-in">' +
-          '<h1 class="sec-h1-sr" id="secH1">' + dfSectorMeta().local.h1 + '</h1>' +
-          /* 앱 설치 — 스마트폰에서 앱처럼 설치(홈 화면에 추가). Android 는 beforeinstallprompt, iOS·PC 는 안내 모달. */
-          '<div class="sec-gate-inst">' +
-            '<span class="sec-install-n">' + L5('홈 화면에 추가하면 앱처럼 열립니다', 'Add it to the home screen and it opens like an app', 'Thêm vào màn hình chính để mở như ứng dụng', 'ホーム画面に追加するとアプリのように開きます', '加到主畫面就像 App 一樣開啟') + '</span>' +
-            '<span class="sec-gate-btns">' +
-              /* 모바일에서는 플로팅 상담 버튼이 본문을 가리지 않게, 첫 화면의 이 버튼으로 AI 상담을 연다 (2026-12-19) */
-              '<button type="button" class="sec-install sec-cs-ai" data-csopen-hero>' +
-                '<span class="sec-install-e" aria-hidden="true">💬</span>' + L5('AI 상담', 'AI chat', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
-              '<button type="button" class="sec-install" data-appinstall aria-haspopup="dialog" aria-controls="appInstallModal">' +
-                '<span class="sec-install-e" aria-hidden="true">📲</span>' + L5('홈 화면에 추가 · 앱 안내', 'Add to home screen · app guide', 'Thêm vào màn hình chính · hướng dẫn ứng dụng', 'ホーム画面に追加・アプリ案内', '加到主畫面 · App 說明') + '</button>' +
-            '</span>' +
-          '</div>' +
-        '</div>' +
-      '</section>' +
+      /* 첫 화면 — 손님에게 필요한 검색·지도·매장만. 설치 배너·모집 안내도 내렸다(앱 안내·AI 상담은 ☰ 메뉴와 플로팅 버튼에 있음). */
+      '<h1 class="sec-h1-sr" id="secH1">' + dfSectorMeta().local.h1 + '</h1>' +
+
 
       '<div id="dfLocalBody" role="tabpanel">' +
       '<section class="df-main" id="dfFind">' +
