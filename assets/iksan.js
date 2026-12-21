@@ -398,6 +398,111 @@
     return m;
   })();
 
+  /* ── 「지금 영업중」 칩 — OSM opening_hours(hours)로 지금 문을 연 매장만 거른다 (2026-12-21) ──
+     해외 OSM 데이터에만 영업시간 문자열이 있다("Mo-Fr 09:00-22:00; Sa 10:00-18:00", "24/7" 등).
+     국내 상가정보에는 영업시간이 없어 대상이 없다 — 앱(app.js)이 그 지역에 hours 가 없으면 칩을 숨긴다.
+     해석하지 못한 문자열은 '영업중'으로 치지 않는다(지어내지 않는다). */
+  var OH_DAY = { mo: 0, tu: 1, we: 2, th: 3, fr: 4, sa: 5, su: 6 };
+  var OH_LEAD = /^((?:mo|tu|we|th|fr|sa|su|ph|mon|tue|wed|thu|fri|sat|sun)(?:\s*-\s*(?:mo|tu|we|th|fr|sa|su|mon|tue|wed|thu|fri|sat|sun))?(?:\s+(?:mo|tu|we|th|fr|sa|su|ph|mon|tue|wed|thu|fri|sat|sun)(?:\s*-\s*(?:mo|tu|we|th|fr|sa|su|mon|tue|wed|thu|fri|sat|sun))?)*)\s*/i;
+  var OH_RANGE = /(\d{1,2}:\d{1,3})\s*[-–]\s*(\d{1,2}:\d{1,3})/g;
+  function ohDayList(s) {
+    /* "Mo-Fr", "Mo, Tu, Th-Sa" → [0..]; PH(공휴일)는 요일 판정에서 무시한다. */
+    var out = [], saw = false;
+    String(s || '').replace(/\s*-\s*/g, '-').split(/[,\s]+/).forEach(function (tok) {
+      tok = tok.toLowerCase();
+      if (!tok || tok === 'ph') return;
+      var mm = /^([a-z]{2,3})-([a-z]{2,3})$/.exec(tok);
+      if (mm) {
+        var a = OH_DAY[mm[1].slice(0, 2)], b = OH_DAY[mm[2].slice(0, 2)];
+        if (a == null || b == null) return;
+        saw = true;
+        for (var i = a; ; i = (i + 1) % 7) { if (out.indexOf(i) < 0) out.push(i); if (i === b) break; }
+        return;
+      }
+      var d = OH_DAY[tok.slice(0, 2)];
+      if (d != null) { saw = true; if (out.indexOf(d) < 0) out.push(d); }
+    });
+    return saw ? out : null;
+  }
+  function ohMin(s) {
+    var m = /^(\d{1,2}):(\d{1,3})/.exec(String(s || ''));
+    if (!m) return null;
+    return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);  /* 1:90 같은 값도 분으로 환산해 받아준다 */
+  }
+  function ohParse(str) {
+    var raw = String(str || '').trim();
+    if (!raw) return null;
+    var low = raw.toLowerCase();
+    if (low === '24/7' || /open\s*24\s*hours/.test(low)) return { all: true, days: null };
+    if (low === 'off' || low === 'closed') return { all: false, days: [[], [], [], [], [], [], []] };
+    var days = [[], [], [], [], [], [], []];
+    var any = false;
+    var ALL = [0, 1, 2, 3, 4, 5, 6];
+    raw.split(';').forEach(function (rule) {
+      var cur = ALL, buf = '';
+      rule.split(',').forEach(function (piece) {
+        var seg = piece.trim();
+        if (!seg) return;
+        var dm = OH_LEAD.exec(seg);
+        var dts = dm ? dm[1] : '';
+        var rest = dm ? seg.slice(dm[0].length) : seg;
+        var closed = /(?:^|\s)(off|closed)(?:\s|$)/i.test(rest);
+        var ranges = rest.match(OH_RANGE);
+        var dl = null;
+        if (ranges || closed) {
+          var joined = dts ? (buf ? buf + ' ' + dts : dts) : buf;
+          if (joined) { dl = ohDayList(joined); buf = ''; }
+          if (closed) {
+            if (!ranges) {
+              if (dl) dl.forEach(function (d) { days[d] = []; });              /* "Su off" — 그 요일 휴무 */
+              else if (!joined) for (var di = 0; di < 7; di++) days[di] = [];     /* 조건 없는 "off" — 전체 휴무 */
+            }
+            return;  /* "Mo-Fr 12:30-14:00 off"(휴게시간 예외)는 단순화해 무시 */
+          }
+          if (dl === null && joined) return;      /* PH(공휴일) 전용 규칙 → 요일 판정에서 무시 */
+          if (dl) cur = dl;                        /* 날짜 지정자가 있으면 이 조각부터 그 요일로 바꾼다 */
+          var target = cur;
+          OH_RANGE.lastIndex = 0;
+          var m;
+          while ((m = OH_RANGE.exec(rest))) {
+            var s = ohMin(m[1]), e = ohMin(m[2]);
+            if (s == null || e == null) continue;
+            target.forEach(function (d) { days[d].push([s, e]); });
+            any = true;
+          }
+        } else if (dts) {
+          buf = buf ? buf + ' ' + dts : dts;      /* "Mo, Tu, Th, Fr 09:00-20:00" 처럼 쉼표로 나뉜 요일을 모아 둔다 */
+        }
+      });
+    });
+    if (!any) return null;
+    return { all: false, days: days };
+  }
+  function ohIsOpen(str, now) {
+    if (!str) return false;
+    var p = ohParse(str);
+    var val = false;
+    if (p && p.all) val = true;
+    else if (p) {
+      var today = (now.getDay() + 6) % 7;      /* 0=Mo … 6=Su */
+      var m = now.getHours() * 60 + now.getMinutes();
+      var t = p.days[today] || [], y = p.days[(today + 6) % 7] || [];
+      for (var i = 0; i < t.length; i++) {
+        var s = t[i][0], e = t[i][1];
+        if (e > s) { if (m >= s && m < e) { val = true; break; } }
+        else if (m >= s) { val = true; break; }   /* 자정 넘김: 오늘 시작한 영업(16:00-03:00)의 앞부분 */
+      }
+      if (!val) {
+        for (var j = 0; j < y.length; j++) {
+          var s2 = y[j][0], e2 = y[j][1];
+          if (e2 <= s2 && m < e2) { val = true; break; }   /* 어제 시작해 자정을 넘긴 영업의 뒷부분 */
+        }
+      }
+    }
+    return val;
+  }
+  function ohOpenNow(it) { return !!(it && it.hours) && ohIsOpen(it.hours, new Date()); }
+
   /* 첫 화면 칩 이름 → 업종 조건.
      '비알코올'은 대분류(catL)가 아니라 중분류라 예전에는 칩을 눌러도 필터가 걸리지 않았다(카페 필터 불일치).
      대분류 이름은 그대로 catL 로 거르고, 카페·맛집 칩은 SYN 의 업종 규칙으로 거른다 — 요약·목록·지도가 같은 조건을 쓴다. */
@@ -408,12 +513,15 @@
     var food = rule(FOOD_TEST);
     CAT_CHIP['비알코올'] = cafe; CAT_CHIP['카페'] = cafe; CAT_CHIP['커피'] = cafe;
     CAT_CHIP['음식'] = food; CAT_CHIP['맛집'] = food;
+    /* 「지금 영업중」 — 영업시간이 지금 시각을 포함하는 매장만 (hours 없는 매장·해석 못한 시간은 제외) */
+    CAT_CHIP['open'] = rule(ohOpenNow);
   })();
-  /* 업종 선택기 값 — 카페는 대분류가 아니라 중분류(비알코올)라 선택기에도 이 별칭을 넣는다. */
-  var CAT_CHIP_VALUE = { '카페': '비알코올', '커피': '비알코올', '맛집': '음식' };
+  /* 업종 선택기 값 — 카페는 대분류가 아니라 중분류(비알코올)라 선택기에도 이 별칭을 넣는다.
+     「지금 영업중」은 업종 선택기와 무관하므로 '' (전체 업종)으로 둔다. */
+  var CAT_CHIP_VALUE = { '카페': '비알코올', '커피': '비알코올', '맛집': '음식', 'open': '' };
   function catSelValue() {
     var c = state.cat || '';
-    return CAT_CHIP_VALUE[c] || c;
+    return Object.prototype.hasOwnProperty.call(CAT_CHIP_VALUE, c) ? CAT_CHIP_VALUE[c] : c;
   }
   /* 검색어 전체가 한 업종 낱말("카페"·"맛집")이면 그 별칭을 돌려준다 — 업종 선택기와 같은 조건으로 묶기 위해. */
   function chipKeyForQuery(q) {
@@ -442,7 +550,8 @@
     '카페': ['카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'],
     '커피': ['카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'],
     '음식': ['맛집', 'Food', 'Món ăn', 'グルメ', '美食'],
-    '맛집': ['맛집', 'Food', 'Món ăn', 'グルメ', '美食']
+    '맛집': ['맛집', 'Food', 'Món ăn', 'グルメ', '美食'],
+    'open': ['지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中']
   };
   function catLabel(key) { var a = CAT_CHIP_LABEL[key]; return a ? TT(a) : String(key || ''); }
   /* 동행·분위기 조건 — 상가정보에는 없는 속성이다.
@@ -575,7 +684,7 @@
   function emptyLine() {
     var q = (state.key || '').trim();
     var region = RN(state.active, 0);
-    var cond = q ? '“' + q + '”' : (state.dong || state.cat || '');
+    var cond = q ? '“' + q + '”' : (state.dong || (state.cat ? catLabel(state.cat) : ''));
     return [
       '현재 지역(' + region + ')에서 ' + cond + '에 맞는 매장이 없습니다. 다른 지역이나 다른 검색어로 찾아보세요.',
       'No store in ' + RN(state.active, 1) + ' matches ' + (q ? '“' + q + '”' : 'these filters') + '. Try another area or search words.',
@@ -3492,6 +3601,14 @@
     dongReady: function () { return !!DONG.idx; },
     /* 실증 매장이 있는 지역인가(익산시) — 아니면 실증 카드를 검색 결과에 올리지 않는다. */
     pilotHere: function () { return (LINKED[resolveKey(state.active)] || []).length > 0; },
+    /* 영업시간 정보가 있는 매장 수 — 앱이 「지금 영업중」 칩 표시 여부를 정할 때 쓴다 (2026-12-21). */
+    hoursCount: function () {
+      var n = 0;
+      (state.items || []).forEach(function (it) { if (it.hours) n++; });
+      return n;
+    },
+    /* 검증용 — 지금 영업중 판정 (2026-12-21) */
+    openNowAt: function (hours, d) { return ohIsOpen(hours, d || new Date()); },
     defaultCode: DEFAULT_CODE,
     countOf: countOf,
     /* 구글 플레이스에서 받은 매장이 섞여 있는지 — 화면 문구의 출처 표기에 쓴다. */

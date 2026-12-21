@@ -4684,9 +4684,9 @@
     if (!host) return;
     dfSector = 'local';
     const total = DIR_ORDER.length;
+    /* 「단체 가능」 칩은 거를 데이터 속성이 없어 누르면 전체 매장(978곳 등)이 그대로 나오던 가짜 칩이라 뺐다(2026-12-21). */
     const chips = [
       ['open', L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中')],
-      ['group', L5('단체 가능', 'Groups OK', 'Nhận nhóm', '団体可', '可接團體')],
       ['음식', L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食')],
       ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')]
     ];
@@ -7117,6 +7117,8 @@
   }
 
   function dfRunSearch(animate) {
+    /* 「지금 영업중」 칩은 영업시간 정보가 있는 지역에서만 보인다 — 다른 지역으로 넘어오면 조건을 푼다. */
+    dfSyncOpenChip();
     /* 삼성 키보드 등 한글 조합 중에는 input 이벤트가 늦거나 값이 비어 있다 —
        ‘AI로 찾기’를 눌렀을 때도 검색칸 값을 직접 읽어 조합 중 입력을 놓치지 않는다. */
     const liveInput = document.getElementById('dirSearch');
@@ -7153,7 +7155,6 @@
         if (dirChip === '비알코올') ok = b.tags.indexOf('cafe') >= 0 || /카페|커피|베이커리|디저트/.test(String(T(b.kind)));
         else if (dirChip === '음식') ok = b.type === 'restaurant';
         else if (dirChip === 'open') ok = plStateFor(r.key).kind === 'open';
-        else if (dirChip === 'group') ok = !!b.groupNum;
         if (!ok) r.m.ok = false;
       });
     }
@@ -7763,10 +7764,31 @@
   function dirChipLabel(k) {
     return {
       open: L5('지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中'),
-      group: L5('단체 가능', 'Groups OK', 'Nhận nhóm', '団体可', '可接團體'),
       '음식': L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食'),
       '비알코올': L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')
     }[k] || k;
+  }
+
+  /* 「지금 영업중」 칩은 그 지역 매장에 영업시간(hours) 정보가 있을 때만 보여 준다(해외 OSM 데이터).
+     국내 상가정보에는 영업시간이 없어 누르면 거를 수 없으므로(가짜 칩) 그 지역에서는 칩을 숨긴다.
+     숨기는 지역으로 넘어오면 켜져 있던 「지금 영업중」 조건도 함께 푼다. */
+  let dfOpenChipSyncBusy = false;
+  function dfSyncOpenChip() {
+    const btn = document.querySelector('[data-dchip="open"]');
+    if (!btn) return;
+    let n = 0;
+    try { n = (window.KAMF_IKSAN && window.KAMF_IKSAN.hoursCount) ? window.KAMF_IKSAN.hoursCount() : 0; } catch (e) {}
+    const has = n > 0;
+    btn.hidden = !has;
+    if (!has && dirChip === 'open' && !dfOpenChipSyncBusy) {
+      dirChip = '';
+      btn.classList.remove('is-on');
+      btn.setAttribute('aria-pressed', 'false');
+      if (!dirQuery) {
+        dfOpenChipSyncBusy = true;
+        try { dfRunSearch(false); } finally { dfOpenChipSyncBusy = false; }
+      }
+    }
   }
 
   /* 헤더는 언제나 한 줄 — 폭이 모자라면 브랜드 타이틀이 잘리는 대신 로그인 버튼 문구를 아이콘만으로 줄인다.
@@ -11186,6 +11208,7 @@
        지도가 이전 지역에 머물러 있으면 새 지역으로 옮긴다. */
     document.addEventListener('kamf:ikregion', function () {
       dfRenderTrendChips();
+      dfSyncOpenChip();
       dfRenderMapFallback();
       if (!dfMap) return;
       try { dfMap.closePopup(); } catch (e) {}
