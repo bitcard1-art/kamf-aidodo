@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "site": "kamf.aidodo.kr",
+  "created_at": "2026-12-21",
+  "title": "소상공인 해외 상권·AI 검색 길목·야간 수요 전환 실전 사례 (조사미 고충 자산 1차)",
+  "source_asset": "work/research-team/pain-points/pain-points.jsonl (2026-12-21, 91건)",
+  "disclaimer": "공개 보도·소비자 후기 요약이며 개별 매장의 매출·효과를 보장하지 않습니다. 매장별 손익·유동인구 추정치는 만들지 않습니다. 인용 시 출처(Pain Point ID·URL)를 함께 표기합니다.",
+  "playbook": {
+    "id": "p2-ai-highway-3step",
+    "name": "AI 길목 3단계 전환 (P2)",
+    "steps": [
+      {
+        "step": 1,
+        "title": "AI 검색(GEO) 길목 선점",
+        "what": "ChatGPT·Gemini·Perplexity가 읽을 수 있는 형식(robots.txt·sitemap·llms.txt·JSON-LD)과 손님 질문에 대한 답을 갖춘다. geo.aidodo.kr 무료 실측 진단으로 빠진 항목을 확인한다.",
+        "evidence_pp": [
+          "PP-20261221-057",
+          "PP-20261221-055",
+          "PP-20261221-056"
+        ]
+      },
+      {
+        "step": 2,
+        "title": "1차 집중·9시 이후 홈술/야식·픽업 상품 재설계",
+        "what": "저녁 9시 전 1차 종료와 야간 회식 감소는 식당 홀 매출을 줄이고 편의점 홈술·야간 디저트로 수요를 옮겼다. 매장은 1차 메뉴·시간대별 가격/세트·포장·픽업 동선을 같은 기준으로 다시 본다.",
+        "evidence_pp": [
+          "PP-20261221-073",
+          "PP-20261221-074",
+          "PP-20261221-075",
+          "PP-20261221-076",
+          "PP-20261221-077",
+          "PP-20261221-090",
+          "PP-20261221-091"
+        ]
+      },
+      {
+        "step": 3,
+        "title": "QR 단골 CRM·예약·노쇼 관리",
+        "what": "배달·예약 플랫폼 수수료와 노쇼·이중 예약을 줄이려면 매장 자체 QR·단골 기록·예약 확인 메시지를 병행한다. KAMF 예약·동의 매장 기능과 owner-crm 화면에서 관리한다.",
+        "evidence_pp": [
+          "PP-20261221-042",
+          "PP-20261221-043",
+          "PP-20261221-044",
+          "PP-20261221-045",
+          "PP-20261221-046",
+          "PP-20261221-047",
+          "PP-20261221-048",
+          "PP-20261221-049"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "market-night-shift-sinchon",
+      "theme": "night_demand",
+      "market": "KR",
+      "pp_id": "PP-20261221-073",
+      "title": "신촌 대학가 고깃집 — 밤 10시면 손님이 뚝, 27년 주점은 새벽 4~5시→밤 11시~자정으로 단축",
+      "fact": "예전에는 새벽 2시까지 북적였는데 요즘은 밤 10시만 되면 손님이 뚝 끊긴다. 27년째 주점은 영업시간을 새벽 4~5시에서 밤 11시~자정으로 줄였다.",
+      "source": {
+        "url": "https://www.yna.co.kr/view/AKR20260325088100505",
+        "publisher": "연합뉴스",
+        "date": "2026-03-26",
+        "asset_title": "[샷!] \"술이 아예 안 나가는 날도 많다\" (연합뉴스)"
+      },
+      "lesson": "야간 매출이 사라진 것이 아니라 9시 전 1차와 편의점·배달·야간 디저트로 옮겨 갔다. 매장은 시간대별 매출·객단가를 같은 기준으로 다시 보고, 1차·포장·픽업 상품을 재설계한다.",
+      "action": "① 저녁 9시 전후 시간대별 주문·객단가 확인 ② 1차 세트·포장·픽업 메뉴 정리 ③ 영업시간·인력 배치를 실제 수요에 맞춤"
+    },
+    {
+      "id": "market-night-shift-sinchon2",
+      "theme": "night_demand",
+      "market": "KR",
+      "pp_id": "PP-20261221-074",
+      "title": "신촌 20년 고깃집 — 밤 9시가 넘으면 사람 보기 힘들고, 술 안 마시는데 인건비·물가는 오른다",
+      "fact": "밤 9시만 넘어도 사람 보기 힘들고, 술은 안 마시는데 인건비와 물가는 오르니 '장사를 계속해야 하나 싶다'고 했다.",
+      "source": {
+        "url": "https://www.newsis.com/view/NISX20260908_0003781328",
+        "publisher": "뉴시스",
+        "date": "2026-09-09",
+        "asset_title": "\"7명이 와도 한두 병\"…술 문화 바뀐 대학생들, 상인들 '한숨' (뉴시스)"
+      },
+      "lesson": "주류 의존 매출 구조를 비주류 손님·식사·포장 수요로 넓힐 필요가 있다. 배달·포장 수수료까지 겹치면 마진이 남지 않는다.",
+      "action": "① 술 없는 손님용 세트·음료·디저트 구성 ② 포장·픽업 비중 점검 ③ 인건비 대비 시간대별 손익 확인"
+    },
+    {
+      "id": "market-night-shift-yearend",
+      "theme": "night_demand",
+      "market": "KR",
+      "pp_id": "PP-20261221-075",
+      "title": "신촌 20년 치킨집 — 홀 손님이 아예 없다, 연말 매출 지난해의 절반",
+      "fact": "신촌에서 20년 넘게 치킨집을 하는 사장은 '홀 손님이 아예 없다', 연말 매출이 지난해의 절반이고 '대출 받아쓰는 식으로 밀고 나간다'고 했다. 2·3차 회식 문화가 사라진 것도 매출에 영향을 줬다.",
+      "source": {
+        "url": "https://www.newsis.com/view/NISX20261211_0003906002",
+        "publisher": "뉴시스",
+        "date": "2026-12-13",
+        "asset_title": "\"요즘 누가 종강총회해요?\"…한파 덮친 대학상권 (뉴시스) / \"코로나19 때보다 장사 힘들다\" (머니투데이)"
+      },
+      "lesson": "홀 매출 하락을 포장·배달만으로 메우면 수수료가 이익을 먹는다. 자체 주문·단골 채널과 픽업 동선을 함께 봐야 한다.",
+      "action": "① 홀·포장·배달 매출 비중 분리 기록 ② 자체 QR 주문·재방문 쿠폰 ③ 수수료율이 다른 채널과 정산액 비교"
+    },
+    {
+      "id": "market-night-shift-mokdong",
+      "theme": "night_demand",
+      "market": "KR",
+      "pp_id": "PP-20261221-076",
+      "title": "목동 횟집·신정역 20년 상인 — 밤 11시 손님 없다, 소상공인 18.9%가 내년 폐업 고려",
+      "fact": "목동 횟집 사장은 '밤 11시만 되면 손님이 없다, 예약도 한 달 몇 건뿐', 신정역 20년 상인은 '새로 유입되는 손님이 거의 없다'고 했다. 소상공인 49.7%가 올해 경기가 악화됐고 18.9%가 내년 폐업을 고려한다.",
+      "source": {
+        "url": "https://www.mt.co.kr/society/2026/12/16/2026121611532418741",
+        "publisher": "머니투데이",
+        "date": "2026-12-16",
+        "asset_title": "\"코로나19 때보다 장사 힘들다\"…송년회 대목 잃은 동네 상권 (머니투데이)"
+      },
+      "lesson": "예약 한 달 몇 건 수준이면 새 손님 유입이 목구멍이다. AI 검색·지도에서 매장 정보가 읽히는지부터 점검하고, 단골 예약을 다시 부르는 채널이 필요하다.",
+      "action": "① AI 검색에서 매장 정보 노출(기술 항목) 무료 실측 ② 예약·재방문 기록을 QR로 매장에 모음 ③ 폐업·휴업 전환 전 고정비·시간대 손익 재점검"
+    },
+    {
+      "id": "market-night-shift-card",
+      "theme": "night_demand",
+      "market": "KR",
+      "pp_id": "PP-20261221-077",
+      "title": "NH농협카드 분석 — 주점 카드 결제 건수 2023년 대비 76.6% 수준, 20대 주점 소비 -20.9%",
+      "fact": "NH농협 카드 분석에서 주점 카드 결제 건수는 최근 1년간 2023년 대비 76.6% 수준으로 줄었고, 20대 주점 소비는 전년 대비 20.9% 감소했다. 주요 대학가 호프집 점포는 3년 새 최대 22.3% 줄었다.",
+      "source": {
+        "url": "https://www.edaily.co.kr/news/read?mediaCodeNo=257&newsId=01538326645383976",
+        "publisher": "이데일리",
+        "date": "2026-03-16",
+        "asset_title": "술 안마시는 MZ...대학상권 '개강특수' 실종 (이데일리) / [샷!] (연합뉴스)"
+      },
+      "lesson": "주류·호프 중심 매출은 구조적으로 줄었다. 메뉴·영업시간·가격대를 비주류·식사·야간 디저트 수요에 맞춰 바꿔야 한다.",
+      "action": "① 주류·비주류 매출 비중 확인 ② 비주류·심야 메뉴 테스트 ③ 시간대별 가격·세트 실험"
+    },
+    {
+      "id": "market-night-shift-alcohol",
+      "theme": "night_demand",
+      "market": "KR",
+      "pp_id": "PP-20261221-090",
+      "title": "2025년 주류 출고량 300만㎘ 아래(298.7만㎘) — 편의점 홈술 GS25 주류 3년 연속 두 자릿수 성장",
+      "fact": "2025년 국내 주류 출고량이 IMF 이후 처음으로 300만 킬로리터 아래(298.7만 킬로리터)로 떨어졌고, 식당 저녁 홀 손님이 급감한 반면 혼술·홈술 수요가 편의점·대형마트로 이동하며 GS25 주류는 3년 연속 두 자릿수 성장했다.",
+      "source": {
+        "url": "https://www.mt.co.kr/living/2026/12/15/2026121514065033352",
+        "publisher": "머니투데이",
+        "date": "2026-12-15",
+        "asset_title": "머니투데이 - 부장님, 저 먼저 갈게요...회식 빠진 김 대리 손엔 편의점 맥주"
+      },
+      "lesson": "수요가 사라진 게 아니라 장소가 바뀌었다. 식당은 홈술·픽업 포장 상품(안주·세트)으로 그 수요를 일부 가져올 수 있다.",
+      "action": "① 포장 안주·세트 상품 구성 ② 픽업·예약 동선 정리 ③ 배달 수수료 대비 포장 마진 비교"
+    },
+    {
+      "id": "market-night-shift-dessert",
+      "theme": "night_demand",
+      "market": "KR",
+      "pp_id": "PP-20261221-091",
+      "title": "9시 전 1차 종료가 표준 — 편의점 야간 냉장 디저트 매출 +94.2%",
+      "fact": "저녁 회식은 밤 9시 전 1차 종료가 표준이 되면서 2차 술자리 대신 커피·야간 디저트(번화가 편의점 저녁 8시~새벽 2시 냉장 디저트 매출 +94.2%)로 소비가 이동하고 있다.",
+      "source": {
+        "url": "https://www.hankyung.com/article/202605116870i",
+        "publisher": "한국경제",
+        "date": "2026-05-12",
+        "asset_title": "한국경제 - 술 먹는 돈 아까워...한국인들 여기엔 아낌없이 긁는다"
+      },
+      "lesson": "건전한 카페·디저트 수요가 저녁 8시~자정에 생긴다. 식당·카페는 저녁 시간대 디저트·커피 메뉴를 별도로 볼 수 있다.",
+      "action": "① 저녁 8시~자정 디저트·커피 주문 확인 ② 야간 디저트 메뉴·포장 추가 ③ 1차 후 카페 전환 동선 안내"
+    },
+    {
+      "id": "market-fee-delivery",
+      "theme": "platform_fee",
+      "market": "KR",
+      "pp_id": "PP-20261221-042",
+      "title": "소상공인 99% '배달앱 수수료·광고비 불공정', 66.9%가 매출의 20% 이상 지출",
+      "fact": "소상공인 839명 설문에서 99%가 배달앱 수수료·광고비 정책이 불공정하다고 답했고, 66.9%가 매출의 20% 이상을 수수료·광고비로 쓴다. 87.8%는 악성 리뷰, 70.7%는 배달 지연까지 점주 책임으로 전가된다고 했다.",
+      "source": {
+        "url": "https://www.sidae.com/article/2025101421104556629",
+        "publisher": "시대포스트",
+        "date": "2025-10-14",
+        "asset_title": "김승원 의원, '배달앱 실태조사' 발표… \"자영업자 99%, 불공정 체감\" (시대)"
+      },
+      "lesson": "플랫폼 수수료·광고비는 매출의 20%를 넘길 수 있다. 자체 주문·단골 채널과의 정산액을 비교해야 한다.",
+      "action": "① 플랫폼별 수수료·광고비·정산액 장부 정리 ② 자체 QR·단골 채널 병행 ③ 악성 리뷰 대응 기록"
+    },
+    {
+      "id": "market-fee-packaging",
+      "theme": "platform_fee",
+      "market": "KR",
+      "pp_id": "PP-20261221-043",
+      "title": "배민 포장 주문 6.8% 수수료 — 수수료 부담 vs 노쇼 위험 진퇴양난",
+      "fact": "배민이 포장 주문에도 6.8% 수수료를 붙이자 사장님들은 '수수료를 내자니 부담, 서비스를 끊자니 노쇼 위험'으로 진퇴양난이라고 말했다.",
+      "source": {
+        "url": "https://www.hankyung.com/article/2025041806857",
+        "publisher": "한국경제",
+        "date": "2025-04-20",
+        "asset_title": "\"배달도 아니고 포장인데…\" 사장님들 '멘붕' 터졌다 (한국경제)"
+      },
+      "lesson": "포장 주문도 수수료를 내면 마진이 준다. 자체 예약·노쇼 방지 메시지를 병행할 수 있다.",
+      "action": "① 포장 주문 수수료·마진 계산 ② 자체 예약 확인 메시지·노쇼 대응 ③ 채널별 정산 비교"
+    },
+    {
+      "id": "market-fee-settlement",
+      "theme": "platform_fee",
+      "market": "KR",
+      "pp_id": "PP-20261221-044",
+      "title": "1만 5,000원 커피·디저트 세트에서 4,807원 빠져 1만 193원만 정산 — 국밥 12,900원은 5,694원",
+      "fact": "1만 5,000원 커피·디저트 세트를 팔면 수수료·배달비·부가세로 4,807원이 빠져 1만 193원만 들어간다. 국밥 12,900원은 5,694원만 정산됐다.",
+      "source": {
+        "url": "https://news.kbs.co.kr/news/pc/view/view.do?ncd=8278730",
+        "publisher": "KBS",
+        "date": "2025-06-14",
+        "asset_title": "100원이 44원이 되는 기묘한 배달의 세계 (KBS) / '매출 30%가 수수료·배달비' (연합뉴스)"
+      },
+      "lesson": "매출과 실제 입금액이 다르다. 메뉴별 정산 단가를 보여 주는 계산이 필요하다.",
+      "action": "① 메뉴별 배달 정산액 계산 ② 포장·자체 주문 마진 비교 ③ 수수료 낮은 채널 비중 실험"
+    },
+    {
+      "id": "market-reserve-catchtable-noshow",
+      "theme": "platform_fee",
+      "market": "KR",
+      "pp_id": "PP-20261221-045",
+      "title": "캐치테이블 노쇼 — 예약보다 먼저 도착했는데 '자리 없다'로 취소, 다음 날 4만 원 결제",
+      "fact": "예약보다 일찍 도착했더니 매장이 '자리 없다, 취소해 드릴까요'라고 안내해 취소했는데, 다음 날 노쇼로 4만 원이 결제됐고 캐치테이블은 매장 말만 들었다는 소비자 불만이 올라왔다.",
+      "source": {
+        "url": "https://www.teamblind.com/kr/post/%EC%BA%90%EC%B9%98%ED%85%8C%EC%9D%B4%EB%B8%94-%EA%B1%B0%EC%9D%98-%EC%82%AC%EA%B8%B4%EB%8D%B0-JuKzATfV",
+        "publisher": "블라인드",
+        "date": "2025-01-15",
+        "asset_title": "캐치테이블 거의 사긴데? (블라인드)"
+      },
+      "lesson": "노쇼 수수료 정산 기준이 명확하지 않으면 양쪽 모두 불만이 남는다. 매장 도착·취소 시각을 남기고 예약 정책을 안내해야 한다.",
+      "action": "① 도착 체크인 시각 기록 ② 취소·노쇼 기준 문자 안내 ③ 예약금·노쇼 수수료 정책 명시"
+    },
+    {
+      "id": "market-reserve-double-booking",
+      "theme": "platform_fee",
+      "market": "KR",
+      "pp_id": "PP-20261221-046",
+      "title": "네이버예약·캐치테이블 병행한 매장에서 이중 예약 — 손님이 매장 수보다 많아져 취소 안내 문자",
+      "fact": "네이버예약과 캐치테이블을 함께 쓰는 매장이 예약 관리가 안 돼 손님이 매장 수보다 많아졌고 취소 안내 문자를 보내야 했다.",
+      "source": {
+        "url": "https://www.threads.com/@aumoins2fois/post/DUNw8fZASt3",
+        "publisher": "Threads",
+        "date": "2026-02-01",
+        "asset_title": "Threads @aumoins2fois"
+      },
+      "lesson": "여러 예약 채널을 쓰면 좌석이 겹친다. 한 화면에서 예약 현황을 확인하는 CRM이 필요하다.",
+      "action": "① 예약 채널을 한 표에서 확인 ② 좌석·시간대별 한도 설정 ③ 중복 예약 자동 안내"
+    },
+    {
+      "id": "market-reserve-lockin",
+      "theme": "platform_fee",
+      "market": "KR",
+      "pp_id": "PP-20261221-047",
+      "title": "테이블링 월 9만 9,000원 · 캐치테이블 월 3만 3,000~9만 9,000원 — '제2의 배달앱' 우려",
+      "fact": "테이블링 월 9만 9,000원, 캐치테이블 월 3만 3,000~9만 9,000원. 사장님들은 '무료로 시작해 회원이 늘면 유료로 전환하는 전형적인 플랫폼 기업 수법', '제2의 배달앱'이라는 인식이 번졌다.",
+      "source": {
+        "url": "https://www.ajunews.com/view/20230222130047601",
+        "publisher": "아주경제",
+        "date": "2023-02-22",
+        "asset_title": "식당 예약‧줄서기 앱 전성시대…소상공인 \"울며 겨자먹기로 이용\" (아주경제)"
+      },
+      "lesson": "예약 플랫폼 구독료도 고정비다. 단골 고객은 매장 자체 채널로 모으고, 플랫폼은 신규 유입 채널로 분리해 볼 필요가 있다.",
+      "action": "① 예약 플랫폼 월 구독료·수수료 합산 ② 단골 고객 자체 QR·문자 채널 확보 ③ 신규 유입 대비 비용 점검"
+    },
+    {
+      "id": "market-reserve-global-saas",
+      "theme": "platform_fee",
+      "market": "US",
+      "pp_id": "PP-20261221-048",
+      "title": "Mindbody 월 $79부터, 90일 후 12·24·36개월 계약 중도 해지 불가 — BBB 3년 103건 불만",
+      "fact": "Mindbody는 월 $79부터, 90일 최소 후 12·24·36개월 계약은 중도 해지 불가이고 BBB에 3년간 103건(청구 관련 59건) 불만이 올라와 있다.",
+      "source": {
+        "url": "https://bestforsmallbusiness.reviews/booking-software/mindbody/",
+        "publisher": "Best For Small Business",
+        "date": "2026-12-04",
+        "asset_title": "Mindbody: what small businesses should know before signing (Best4SMB)"
+      },
+      "lesson": "해외 예약 SaaS는 장기 계약·해지 조건을 먼저 확인해야 한다. KAMF는 월 단위(월 29,000원부터)로 표기한다.",
+      "action": "① 계약 기간·해지 위약금 확인 ② 월 단위 요금·환불 조건 비교 ③ 해외 지점은 결제·세금 조건 확인"
+    },
+    {
+      "id": "market-reserve-fresha",
+      "theme": "platform_fee",
+      "market": "US",
+      "pp_id": "PP-20261221-049",
+      "title": "Fresha — 매장 안 QR로 기존 고객이 예약해도 '신규 고객'으로 분류해 20% 수수료(최소 $6)",
+      "fact": "매장 안 QR로 기존 고객이 예약했는데도 'Fresha 마켓에서 온 신규 고객'으로 분류돼 20% 수수료(최소 $6)를 낸다는 항의가 있다.",
+      "source": {
+        "url": "https://www.capterra.com/p/142138/Shedul-com/reviews/?page=2",
+        "publisher": "Capterra",
+        "date": "2025-10-14",
+        "asset_title": "Fresha Reviews (Capterra)"
+      },
+      "lesson": "플랫폼이 '신규 고객'을 어떻게 정의하는지 확인해야 한다. 매장 QR로 들어온 단골에 수수료가 붙지 않도록 정책을 확인한다.",
+      "action": "① 신규 고객 정의·수수료 조건 확인 ② 매장 QR과 플랫폼 마켓 예약 분리 ③ 정산 내역 대조"
+    },
+    {
+      "id": "market-nhatrang-taxi-swap",
+      "theme": "overseas_market",
+      "market": "VN",
+      "pp_id": "PP-20261221-051",
+      "title": "나트랑 택시 지폐 바꿔치기 — 20만 동을 1만 동으로 바꿔 잔액 요구",
+      "fact": "나트랑에서 한국인 관광객이 20만 동 지폐를 건넸는데 택시 기사가 1만 동으로 바꿔치기해 잔액을 더 요구한 사건이 영상으로 확산됐다.",
+      "source": {
+        "url": "https://e.vnexpress.net/news/travel/nha-trang-taxi-driver-accused-of-swapping-banknotes-from-foreign-tourist-5001674.html",
+        "publisher": "VnExpress",
+        "date": "2026-01-05",
+        "asset_title": "Nha Trang taxi driver accused of swapping banknotes from foreign tourist (VnExpress)"
+      },
+      "lesson": "해외 매장·투어·스파를 찾는 손님이 첫날 겪는 사기다. 매장 안내·픽업 정보에 공식 앱·요금·신고 창구를 함께 적으면 신뢰를 만든다.",
+      "action": "① 나트랑 매장 페이지에 공항→매장 이동 팁·공식 앱 안내 ② 요금·결제 통화 명시 ③ 불편 신고 창구 안내"
+    },
+    {
+      "id": "market-nhatrang-taxi-airport",
+      "theme": "overseas_market",
+      "market": "VN",
+      "pp_id": "PP-20261221-052",
+      "title": "나트랑 공항 호객 택시 미터기 65만 동(정상 30~35만 동) — VPN 때문에 앱 인증문자 안 옴",
+      "fact": "한국인 여행자가 공항에서 호객 택시를 타 미터기가 65만 동까지 올랐다(정상 30~35만 동). VPN 때문에 우버·인드라이브 인증문자가 안 와서 앱을 못 썼다.",
+      "source": {
+        "url": "https://m.blog.naver.com/iamdooboo2/224052952308",
+        "publisher": "네이버 블로그",
+        "date": "2025-10-25",
+        "asset_title": "나트랑 여행 : 택시 사기 당한 후기 (네이버 블로그)"
+      },
+      "lesson": "해외 고객 응대에는 '도착 전 첫 관문'인 공항 이동 정보가 중요하다. 매장·예약 확인 메시지에 이동 방법과 예상 요금을 넣는다.",
+      "action": "① 예약 확정 메시지에 공항 이동 방법·예상 요금 ② 공식 호출 앱·픽업 위치 안내 ③ 5개국어로 안내"
+    },
+    {
+      "id": "market-review-fake",
+      "theme": "geo_ai_search",
+      "market": "GLOBAL",
+      "pp_id": "PP-20261221-053",
+      "title": "트립어드바이저 2024년 리뷰 3,110만 건 중 약 8% 가짜로 식별 — 베트남 유료·인센티브 리뷰 14%",
+      "fact": "트립어드바이저 2024년 리뷰 3,110만 건 중 약 8%가 가짜로 식별됐고, 유료·인센티브 리뷰는 인도네시아 20%·베트남 14%였다. 베트남에선 식당이 QR을 내밀며 자기 이름까지 언급해 5점 리뷰를 요구했다.",
+      "source": {
+        "url": "https://www.vacationstravel.com/google-reviews/",
+        "publisher": "Vacations & Travel",
+        "date": "2026-02-05",
+        "asset_title": "Google reviews are a scam in Vietnam – this is why (Vacations & Travel)"
+      },
+      "lesson": "리뷰 수보다 '실방문·실결제' 근거가 신뢰를 만든다. KAMF Verified by KAMF(예약·체크인·결제 기록)가 이 빈틈을 겨냥한다.",
+      "action": "① 리뷰 요청 시 QR·예약·방문 기록 연동 ② 가짜 리뷰·보상 리뷰 금지 ③ 실방문 검증 배지 안내"
+    },
+    {
+      "id": "market-review-score",
+      "theme": "geo_ai_search",
+      "market": "GLOBAL",
+      "pp_id": "PP-20261221-054",
+      "title": "같은 루브르 최신 리뷰 50개 평균이 트립어드바이저 4.50 vs Klook 3.22 — 사이트별 점수 불일치",
+      "fact": "같은 루브르의 최신 리뷰 50개 평균이 트립어드바이저 4.50, Klook 3.22였고, 유니버셜 스튜디오 싱가포르는 3.64 대 4.60이었다. 긴 리뷰일수록 불만(최장 리뷰 38%가 3점 이하)이 많았다.",
+      "source": {
+        "url": "https://dev.to/knagymate/the-louvre-scores-45-on-tripadvisor-and-32-on-klook-i-compared-10-attractions-on-10-review-sites-4ddl",
+        "publisher": "DEV Community",
+        "date": "2026-12-20",
+        "asset_title": "The Louvre scores 4.5 on TripAdvisor and 3.2 on Klook (DEV Community)"
+      },
+      "lesson": "사이트별 점수는 표본·수집 방식에 따라 달라진다. KAMF는 실방문·실결제 기록과 함께 한 기준으로 보여 주는 쪽이 신뢰를 만든다.",
+      "action": "① 리뷰 출처·표본을 함께 표기 ② 별점보다 방문·결제 근거 우선 ③ 악성·장기 리뷰 대응"
+    },
+    {
+      "id": "market-geo-search-shift",
+      "theme": "geo_ai_search",
+      "market": "KR",
+      "pp_id": "PP-20261221-057",
+      "title": "2026년 7월 구글 앱 MAU 4,702만이 네이버 앱 4,684만을 처음 추월, 챗GPT 앱 MAU 1,646만",
+      "fact": "2026년 7월 구글 앱 MAU 4,702만이 네이버 앱 4,684만을 처음 추월했고 챗GPT MAU는 1,646만(모바일인덱스). 네이버는 AI 브리핑 적용을 27%→연내 40%, AI탭 MAU 1,000만으로 키우고 있다.",
+      "source": {
+        "url": "https://www.dataeconomy.co.kr/news/articleView.html?idxno=41880",
+        "publisher": "데이터이코노미",
+        "date": "2026-08-19",
+        "asset_title": "AI 검색 확산에 네이버 잡혔다… 구글 MAU 첫 역전 (한국데이터경제신문)"
+      },
+      "lesson": "손님이 AI 비서에게 먼저 묻는 검색 지형으로 이동했다. 매장 정보가 AI에게 읽히는지(robots·llms·JSON-LD)가 새 '길목'이다.",
+      "action": "① geo.aidodo.kr 무료 실측으로 AI 검색 기술 준비도 확인 ② 매장 FAQ·메뉴·예약 정보를 AI가 읽는 형식으로 정리 ③ 월 1회 재점검"
+    },
+    {
+      "id": "market-geo-tools",
+      "theme": "geo_ai_search",
+      "market": "GLOBAL",
+      "pp_id": "PP-20261221-055",
+      "title": "Profound 월 $99~$499·엔터프라이즈 월 수천 달러, 리뷰어 '정보가 너무 많고 우선순위를 모르겠다'",
+      "fact": "Profound는 월 $99~$499, 엔터프라이즈는 월 수천 달러 수준이고, 리뷰어는 '정보가 너무 많고 우선순위를 모르겠다'고 한다. 2026년 2월 $96M 시리즈 C로 기업가치 $1B.",
+      "source": {
+        "url": "https://www.trustradius.com/compare-products/brightlocal-vs-profound",
+        "publisher": "TrustRadius",
+        "date": "2025-12-20",
+        "asset_title": "BrightLocal vs Profound (TrustRadius) / Best AI Search Optimization Tools (Astro SEO)"
+      },
+      "lesson": "소상공인에게는 비싸고 복잡한 도구보다 '빠진 항목·바로 고칠 항목'을 우선순위로 주는 진단이 맞다.",
+      "action": "① 진단 결과를 우선순위 3개로 요약 ② 무료 실측 → 필요한 항목만 보완 ③ 월 구독은 필요할 때"
+    },
+    {
+      "id": "market-geo-yext",
+      "theme": "geo_ai_search",
+      "market": "GLOBAL",
+      "pp_id": "PP-20261221-056",
+      "title": "Yext 연 $199~$999, 리뷰에서 '비싸고 매년 가격 인상·경직된 계약' 지적",
+      "fact": "Yext는 연 $199~$999지만 리뷰에서 '비싸고, 매년 가격 인상, 특히 소기업에 경직된 계약 조건'으로 전환 이탈이 잦다.",
+      "source": {
+        "url": "https://www.g2.com/compare/brightlocal-vs-yext",
+        "publisher": "G2",
+        "date": "2026-12-21",
+        "asset_title": "BrightLocal vs. Yext Comparison (G2)"
+      },
+      "lesson": "연 단위 고정 계약보다 월 단위로 확인하고 필요 없는 기능은 빼는 편이 소상공인에게 안전하다.",
+      "action": "① 계약 기간·가격 인상 조항 확인 ② 월 단위로 비용 확인 ③ 필요한 기능만 선택"
+    },
+    {
+      "id": "market-ai-cs-human",
+      "theme": "geo_ai_search",
+      "market": "US",
+      "pp_id": "PP-20261221-058",
+      "title": "AI 고객센터 조사 — 85%가 상담원 선호, 31%는 AI 연결되면 끊는다",
+      "fact": "2026년 6,000명 조사에서 85%가 상담원을 선호하고, 31%는 AI에 연결되면 끊는다. 59%가 AI 상담을 frustrating하다고(전년 54%), 55%는 AI가 받으면 구매 가능성이 낮아진다, 57%는 신뢰가 떨어진다고 했다.",
+      "source": {
+        "url": "https://assets.answerconnect.com/answerconnect/us/pdf/Human-AI-Report.pdf",
+        "publisher": "AnswerConnect",
+        "date": "2026-05-20",
+        "asset_title": "The case for keeping it human (AnswerConnect/OnePoll, 6,000명)"
+      },
+      "lesson": "AI 응대는 빠르지만 '사람에게 넘기는 버튼'이 없으면 손님이 이탈한다. AI 매장 매니저에는 항상 사장님·상담원 연결이 있어야 한다.",
+      "action": "① AI 응대 첫 화면에 '사람에게 연결' 상시 노출 ② AI가 못 풀면 대화 요약과 함께 전달 ③ 응답 시간·해결률 기록"
+    },
+    {
+      "id": "market-ai-cs-ivr",
+      "theme": "geo_ai_search",
+      "market": "US",
+      "pp_id": "PP-20261221-059",
+      "title": "IVR 조사 — 93%가 일관되게 해결 못 함, 55.5%는 3분 안에 이탈, 61.2%는 봇에게 소리를 질렀다",
+      "fact": "Parloa 2026 조사(1,001명)에서 93%가 IVR이 문제를 일관되게 해결하지 못한다고 했고, 55.5%는 3분 안에 이탈, 61.2%는 상담원 연결을 위해 봇에게 소리를 질렀다. 34.9%는 브랜드를 바꿨고 44.1%는 구독을 즉시 해지했다.",
+      "source": {
+        "url": "https://go.parloa.com/consumer-patience-index",
+        "publisher": "Parloa",
+        "date": "2026-05-01",
+        "asset_title": "Parloa Consumer Patience Index 2026"
+      },
+      "lesson": "대기·반복 질문이 길면 손님이 떠난다. 매장 예약·문의 AI는 3분 안에 사람 또는 결론으로 연결해야 한다.",
+      "action": "① 첫 응답 3분 내 결론·사람 연결 ② 같은 질문 반복 금지 ③ 이탈·재문의 기록"
+    }
+  ]
+}
