@@ -652,7 +652,7 @@
     if (m.role === 'me') {
       av.textContent = T(store().initial);
     } else {
-      av.innerHTML = '<img class="pl-ai-ic" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:17px;width:auto;max-width:none;display:block" loading="eager" decoding="sync">';
+      av.innerHTML = '<img class="pl-ai-ic" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:17px;width:auto;max-width:none;display:block" loading="eager" decoding="sync" fetchpriority="high">';
     }
     const bubble = document.createElement('div');
     bubble.className = 'bubble';
@@ -696,7 +696,7 @@
     const log = $('#chatLog');
     const typing = document.createElement('div');
     typing.className = 'msg msg-ai';
-    typing.innerHTML = '<span class="mav ai"><img class="pl-ai-ic" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:17px;width:auto;max-width:none;display:block" loading="eager" decoding="sync"></span><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>';
+    typing.innerHTML = '<span class="mav ai"><img class="pl-ai-ic" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:17px;width:auto;max-width:none;display:block" loading="eager" decoding="sync" fetchpriority="high"></span><div class="bubble"><span class="typing"><i></i><i></i><i></i></span></div>';
     log.appendChild(typing);
     log.scrollTop = log.scrollHeight;
 
@@ -2119,7 +2119,7 @@
     map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4L4 6.2V20l5.5-2.2L15 20l5-2.2V4.6L15 6.8z"/><path d="M9.5 4v13.8M15 6.8V20"/></svg>',
     qr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.6" y="3.6" width="6.2" height="6.2" rx="1.4"/><rect x="14.2" y="3.6" width="6.2" height="6.2" rx="1.4"/><rect x="3.6" y="14.2" width="6.2" height="6.2" rx="1.4"/><path d="M14.2 14.2h2.6v2.6h-2.6zM18.4 18.4h2v2h-2zM18.4 14.2h2M14.2 18.4v2"/></svg>',
     cam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 8.6h3l1.4-2.2h6l1.4 2.2h3v9.2H3.6z"/><circle cx="11.6" cy="12.8" r="2.8"/></svg>',
-    ai: '<img class="pl-ai-ic" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:1.05em;width:auto;max-width:none;vertical-align:-.15em;display:inline-block;flex:0 0 auto" loading="eager" decoding="sync">',
+    ai: '<img class="pl-ai-ic" src="/assets/aidodo-logo-mark.png" alt="" width="512" height="269" style="height:1.05em;width:auto;max-width:none;vertical-align:-.15em;display:inline-block;flex:0 0 auto" loading="eager" decoding="sync" fetchpriority="high">',
     doc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h5"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.4V4.2M8.4 7.6L12 4l3.6 3.6"/><path d="M5 13.6v5.8h14v-5.8"/></svg>',
     copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 6.6V5a1.6 1.6 0 0 0-1.6-1.6H5A1.6 1.6 0 0 0 3.4 5v8.4A1.6 1.6 0 0 0 5 15h1.6"/></svg>',
