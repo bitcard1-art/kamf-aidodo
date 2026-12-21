@@ -1,0 +1,1501 @@
+{
+ "390": {
+  "label": "nt-390",
+  "size": "390x844",
+  "default": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "open_on": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 54곳 · 지금 영업중 · 총 54곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“지금 영업중” 관련 매장 54곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.262976651290158,
+    "lng": 109.183672,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "open_check": {
+   "firstNames": [
+    "길이네",
+    "32 KVADRATA",
+    "나트랑 맛집 족발신선생 JokSin NhaHang",
+    "오꾸꼬 오븐치킨 (okuko oven chicken)",
+    "코리아킹짬뽕 Korea KING JJAMPPONG"
+   ],
+   "n": 20,
+   "match": 54,
+   "all": 978
+  },
+  "open_off": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.262976651290158,
+    "lng": 109.183672,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "chip_음식": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 559곳 · 맛집 · 총 559곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“맛집” 관련 매장 559곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.284108300703643,
+    "lng": 109.18284045000001,
+    "zoom": 11
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "chip_비알코올": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 216곳 · 카페 · 총 216곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“카페” 관련 매장 216곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.283644074881714,
+    "lng": 109.18202030000003,
+    "zoom": 11
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "trend": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 108곳 · “야시장” · 총 108곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“야시장” 관련 매장 491곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "야시장",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.263710818346404,
+    "lng": 109.18503485000001,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "detail": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "inline-flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "inline-block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "inline-block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "inline-block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": true,
+   "detailName": "Adidas",
+   "pills": [
+    "🗺️ 구글 지도",
+    "🟢 네이버",
+    "🟡 카카오",
+    "🔗 공유"
+   ],
+   "mapState": {
+    "lat": 12.247470067085986,
+    "lng": 109.191130399704,
+    "zoom": 17
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "after_detail_close": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.247470067085986,
+    "lng": 109.191130399704,
+    "zoom": 17
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "errors": []
+ },
+ "1440": {
+  "label": "nt-1440",
+  "size": "1440x900",
+  "default": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "open_on": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 54곳 · 지금 영업중 · 총 54곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“지금 영업중” 관련 매장 54곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.26096370859895,
+    "lng": 109.183672,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "open_check": {
+   "firstNames": [
+    "길이네",
+    "32 KVADRATA",
+    "나트랑 맛집 족발신선생 JokSin NhaHang",
+    "오꾸꼬 오븐치킨 (okuko oven chicken)",
+    "코리아킹짬뽕 Korea KING JJAMPPONG"
+   ],
+   "n": 20,
+   "match": 54,
+   "all": 978
+  },
+  "open_off": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.26096370859895,
+    "lng": 109.183672,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "chip_음식": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 559곳 · 맛집 · 총 559곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“맛집” 관련 매장 559곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.261966861243167,
+    "lng": 109.18284045000001,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "chip_비알코올": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 216곳 · 카페 · 총 216곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“카페” 관련 매장 216곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.261502596394115,
+    "lng": 109.18202030000003,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "trend": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 108곳 · “야시장” · 총 108곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“야시장” 관련 매장 491곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "야시장",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.261697881261252,
+    "lng": 109.18503485000001,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "detail": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "inline-flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "inline-block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "inline-block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "inline-block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": true,
+   "detailName": "Adidas",
+   "pills": [
+    "🗺️ 구글 지도",
+    "🟢 네이버",
+    "🟡 카카오",
+    "🔗 공유"
+   ],
+   "mapState": {
+    "lat": 12.247470067085986,
+    "lng": 109.19113576412201,
+    "zoom": 17
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "after_detail_close": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.247470067085986,
+    "lng": 109.19113576412201,
+    "zoom": 17
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "errors": []
+ },
+ "kr": {
+  "label": "kr-seoul",
+  "default": {
+   "region": "11140",
+   "hoursCount": 0,
+   "ikCount": "서울특별시 중구 매장 24,449곳 · 총 24,449곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": true,
+     "display": "none",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "로컬 맛집",
+    "감성 카페",
+    "시장·쇼핑",
+    "가족·단체"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 37.5583976629581,
+    "lng": 126.9941835,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     37.545977,
+     126.961712
+    ],
+    [
+     37.570816,
+     127.026655
+    ]
+   ]
+  },
+  "chip_음식": {
+   "region": "11140",
+   "hoursCount": 0,
+   "ikCount": "서울특별시 중구 매장 6,085곳 · 맛집 · 총 6,085곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“맛집” 관련 매장 6085곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": true,
+     "display": "none",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "로컬 맛집",
+    "감성 카페",
+    "시장·쇼핑",
+    "가족·단체"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 37.57531980406589,
+    "lng": 126.99327800000003,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     37.545977,
+     126.961712
+    ],
+    [
+     37.570816,
+     127.026655
+    ]
+   ]
+  },
+  "chip_비알코올": {
+   "region": "11140",
+   "hoursCount": 0,
+   "ikCount": "서울특별시 중구 매장 1,131곳 · 카페 · 총 1,131곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“카페” 관련 매장 1131곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": true,
+     "display": "none",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "로컬 맛집",
+    "감성 카페",
+    "시장·쇼핑",
+    "가족·단체"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 37.57472553104234,
+    "lng": 126.99353949999998,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     37.545977,
+     126.961712
+    ],
+    [
+     37.570816,
+     127.026655
+    ]
+   ]
+  },
+  "errors": []
+ },
+ "switch": {
+  "before": {
+   "region": "NT",
+   "hoursCount": 227,
+   "ikCount": "나트랑 매장 54곳 · 지금 영업중 · 총 54곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“지금 영업중” 관련 매장 54곳을 찾았습니다.",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": false,
+     "display": "block",
+     "on": true
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "야시장",
+    "로컬 스파",
+    "해산물",
+    "코코넛·에그커피",
+    "라탄·기념품"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 12.262976651290158,
+    "lng": 109.183672,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     12.1887195,
+     109.1424387
+    ],
+    [
+     12.2989685,
+     109.2264181
+    ]
+   ]
+  },
+  "after": {
+   "region": "11140",
+   "hoursCount": 0,
+   "ikCount": "서울특별시 중구 매장 24,449곳 · 총 24,449곳 중 20곳 표시",
+   "aiNote": "",
+   "chipBtns": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true
+    },
+    {
+     "k": "open",
+     "t": "지금 영업중",
+     "hidden": true,
+     "display": "none",
+     "on": false
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false
+    }
+   ],
+   "groupChipCount": 0,
+   "groupTextInQuick": false,
+   "groupTextAnyChip": false,
+   "trends": [
+    "로컬 맛집",
+    "감성 카페",
+    "시장·쇼핑",
+    "가족·단체"
+   ],
+   "searchVal": "",
+   "cards": 20,
+   "detailOpen": false,
+   "detailName": "",
+   "pills": [],
+   "mapState": {
+    "lat": 37.5583976629581,
+    "lng": 126.9941835,
+    "zoom": 12
+   },
+   "regionCenter": [
+    [
+     37.545977,
+     126.961712
+    ],
+    [
+     37.570816,
+     127.026655
+    ]
+   ]
+  },
+  "errors": []
+ },
+ "near": {
+  "region": "VN_DANANG",
+  "hoursCount": 485,
+  "ikCount": "다낭 매장 3,297곳 · 총 3,297곳 중 20곳 표시",
+  "aiNote": "",
+  "chipBtns": [
+   {
+    "k": "@near",
+    "t": "내 주변",
+    "hidden": false,
+    "display": "flex",
+    "on": true
+   },
+   {
+    "k": "open",
+    "t": "지금 영업중",
+    "hidden": false,
+    "display": "block",
+    "on": false
+   },
+   {
+    "k": "음식",
+    "t": "맛집",
+    "hidden": false,
+    "display": "block",
+    "on": false
+   },
+   {
+    "k": "비알코올",
+    "t": "카페",
+    "hidden": false,
+    "display": "block",
+    "on": false
+   }
+  ],
+  "groupChipCount": 0,
+  "groupTextInQuick": false,
+  "groupTextAnyChip": false,
+  "trends": [
+   "야시장",
+   "로컬 스파",
+   "해산물",
+   "코코넛·에그커피",
+   "라탄·기념품"
+  ],
+  "searchVal": "",
+  "cards": 20,
+  "detailOpen": false,
+  "detailName": "",
+  "pills": [],
+  "mapState": {
+   "lat": 16.0562,
+   "lng": 108.2219,
+   "zoom": 15
+  },
+  "regionCenter": [
+   [
+    16.012613,
+    108.180083
+   ],
+   [
+    16.099829,
+    108.263744
+   ]
+  ]
+ }
+}

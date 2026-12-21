@@ -11,8 +11,8 @@
    "thumbsOk": 10,
    "thumbsThumb": 20,
    "lazyLoaded": [
-    "https://kamf.aidodo.kr/assets/owner-crm.css",
     "https://kamf.aidodo.kr/assets/flywheel.css",
+    "https://kamf.aidodo.kr/assets/owner-crm.css",
     "https://kamf.aidodo.kr/assets/pay-welfare.css"
    ],
    "data": [
@@ -35,7 +35,7 @@
   "afterDrag": {
    "center": {
     "lat": 12.23605203325821,
-    "lng": 109.20242786407472,
+    "lng": 109.20247077941895,
     "zoom": 15
    },
    "markers": 63
@@ -144,9 +144,9 @@
    "thumbsOk": 12,
    "thumbsThumb": 20,
    "lazyLoaded": [
-    "https://kamf.aidodo.kr/assets/flywheel.css",
     "https://kamf.aidodo.kr/assets/owner-crm.css",
-    "https://kamf.aidodo.kr/assets/pay-welfare.css"
+    "https://kamf.aidodo.kr/assets/pay-welfare.css",
+    "https://kamf.aidodo.kr/assets/flywheel.css"
    ],
    "data": [
     "regions/manifest.json",
@@ -168,7 +168,7 @@
   "afterDrag": {
    "center": {
     "lat": 12.23605203325821,
-    "lng": 109.20244932174683,
+    "lng": 109.2024064064026,
     "zoom": 15
    },
    "markers": 88
