@@ -1578,3 +1578,14 @@
 - **llms.txt 100명 체제**: `61명 AI 명함` → `100명 체제 (AI 직원 99명 · 전문 영업 39명)` (국·영문 3곳) + KAMF 업종별 전문 영업 7명 판크 명함 링크 bullet 추가. `.well-known/mcp.json`·`agent-card.json`·`ai-catalog.json`·`ard.json` 에는 `61명` 표기 없음(점검 완료).
 - **캐시·커밋**: `sw.js` `VERSION = kamf-v171-20261221perf1` · 커밋 `9fede64` → `origin/main` 푸시 → GitHub Pages 반영 확인(sw v171, `?v=20261221perf1`). 증거: `tools/perf_before_live.json`·`tools/perf_after_live2.json`·`tools/qa_perf_live.json`·`tools/perf_kamf.py`·`tools/qa_kamf_perf.py`.
 - **남은 것**: 위치 권한을 거부한 국내 첫 방문자는 여전히 기본 지역(서울 중구 2.44MB)을 받는다(기본 지역 정책 유지). 서울 중구처럼 2만 곳 넘는 지역은 dedupe 격자로 줄었지만 마커 24,847개 생성에 약 1.1초 롱태스크가 남아 있어, 필요하면 마커 생성 청크 분할이 다음 후보.
+
+---
+
+## 2026-12-21 (64차) — 📱 상세 시트 액션 줄 정리 — 구글 검색 제거 · 구글 지도·네이버·카카오·공유 4열 균등(390px 안에 전부)
+
+요청: 의장 모바일 캡처와 "구글 검색은 빼주고 그다음에 그게 너무 많으니까 공유 부분이 이탈했어."
+
+- `assets/app.js` `dfDetailHtml()` `.df-dt-pills`: **🔍 구글 검색 알약 제거**(구글 지도는 유지) · 전화 알약도 제거(바로 위 `.df-dt-meta` 의 `tel:` 번호 링크로 계속 걸 수 있음) → 남은 4개 `[구글 지도] [네이버] [카카오] [공유]`.
+- `assets/place.css`: `.df-dt-pills` 가로 스크롤(flex nowrap) → **4열 균등 grid**(`repeat(4,minmax(0,1fr))`), 알약 라벨은 `.df-dt-pill-t` 로 말줄임 안전. ≤420px 에서 `1.28fr 1fr 1fr 1fr`·11px 미세 조정 — `Google Maps`·`Googleマップ`·`Google 地圖` 같은 긴 라벨도 잘리지 않음.
+- **라이브 실측(390×844·Playwright)**: 버튼 4개가 x=16..119 / 124..204 / 209..289 / 294..374 (콘텐츠 우측 374 ≤ 뷰포트 390) · 행 `scrollWidth == clientWidth == 358` · 말줄임 0 · `구글 검색` 텍스트 없음 · 5개국어(ko·en·vi·ja·zh) 전부 넘침·말줄임 0 · 320px 까지 ko 안전 · 콘솔 에러 0. 스크린샷 `/workspace/downloads/kamf-detail-pills-390.png`.
+- **캐시·커밋**: `sw.js` `VERSION = kamf-v172-20261221perf2` · `app.js`·`place.css` `?v=20261221perf2` · 커밋 `2e383cc` → `origin/main` → GitHub Pages 반영 확인(v172). 증거 `tools/qa_perf_live.json`.

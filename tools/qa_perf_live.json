@@ -11,9 +11,9 @@
    "thumbsOk": 10,
    "thumbsThumb": 20,
    "lazyLoaded": [
+    "https://kamf.aidodo.kr/assets/owner-crm.css",
     "https://kamf.aidodo.kr/assets/flywheel.css",
-    "https://kamf.aidodo.kr/assets/pay-welfare.css",
-    "https://kamf.aidodo.kr/assets/owner-crm.css"
+    "https://kamf.aidodo.kr/assets/pay-welfare.css"
    ],
    "data": [
     "regions/manifest.json",
@@ -33,13 +33,13 @@
   "afterDrag": {
    "center": {
     "lat": 12.221582190636493,
-    "lng": 109.2305374145508,
+    "lng": 109.23019409179689,
     "zoom": 12
    },
    "markers": 8
   },
   "suggest": {
-   "rows": 10,
+   "rows": 5,
    "visible": true,
    "names": [
     "Domino's Pizza",
@@ -60,8 +60,42 @@
   },
   "detail": {
    "open": true,
-   "text": "Hoang Nguyen, Pizza일반 음식점 · 음식점★ 4.9 (542)39 Tôn Đàn, Nha Trang🗺️ 구글 지도🔍 구글 검색🟢 네이버🟡 카카오🔗 공유KAMF 추천 점수★ 4.9Google 리",
-   "img": 1
+   "text": "Hoang Nguyen, Pizza일반 음식점 · 음식점★ 4.9 (542)39 Tôn Đàn, Nha Trang🗺️ 구글 지도🟢 네이버🟡",
+   "img": 1,
+   "pills": [
+    {
+     "txt": "🗺️ 구글 지도",
+     "left": 16,
+     "right": 119,
+     "w": 103,
+     "ellipsis": false
+    },
+    {
+     "txt": "🟢 네이버",
+     "left": 124,
+     "right": 204,
+     "w": 80,
+     "ellipsis": false
+    },
+    {
+     "txt": "🟡 카카오",
+     "left": 209,
+     "right": 289,
+     "w": 80,
+     "ellipsis": false
+    },
+    {
+     "txt": "🔗 공유",
+     "left": 294,
+     "right": 374,
+     "w": 80,
+     "ellipsis": false
+    }
+   ],
+   "pillsScrollW": 358,
+   "pillsClientW": 358,
+   "vw": 390,
+   "googleSearchGone": true
   },
   "share": {
    "noBtn": true,
@@ -108,8 +142,8 @@
    "thumbsOk": 12,
    "thumbsThumb": 20,
    "lazyLoaded": [
-    "https://kamf.aidodo.kr/assets/owner-crm.css",
     "https://kamf.aidodo.kr/assets/flywheel.css",
+    "https://kamf.aidodo.kr/assets/owner-crm.css",
     "https://kamf.aidodo.kr/assets/pay-welfare.css"
    ],
    "data": [
@@ -130,7 +164,7 @@
   "afterDrag": {
    "center": {
     "lat": 12.221582190636493,
-    "lng": 109.23036575317383,
+    "lng": 109.23002243041992,
     "zoom": 12
    },
    "markers": 8
@@ -157,8 +191,42 @@
   },
   "detail": {
    "open": true,
-   "text": "Hoang Nguyen, Pizza일반 음식점 · 음식점★ 4.9 (542)39 Tôn Đàn, Nha Trang🗺️ 구글 지도🔍 구글 검색🟢 네이버🟡 카카오🔗 공유KAMF 추천 점수★ 4.9Google 리",
-   "img": 1
+   "text": "Hoang Nguyen, Pizza일반 음식점 · 음식점★ 4.9 (542)39 Tôn Đàn, Nha Trang🗺️ 구글 지도🟢 네이버🟡",
+   "img": 1,
+   "pills": [
+    {
+     "txt": "🗺️ 구글 지도",
+     "left": 821,
+     "right": 921,
+     "w": 100,
+     "ellipsis": false
+    },
+    {
+     "txt": "🟢 네이버",
+     "left": 927,
+     "right": 1027,
+     "w": 100,
+     "ellipsis": false
+    },
+    {
+     "txt": "🟡 카카오",
+     "left": 1033,
+     "right": 1134,
+     "w": 100,
+     "ellipsis": false
+    },
+    {
+     "txt": "🔗 공유",
+     "left": 1140,
+     "right": 1240,
+     "w": 100,
+     "ellipsis": false
+    }
+   ],
+   "pillsScrollW": 419,
+   "pillsClientW": 419,
+   "vw": 1440,
+   "googleSearchGone": true
   },
   "share": {
    "noBtn": true,
