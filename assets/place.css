@@ -2444,3 +2444,109 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-results{position:relative;z-index:1;}
 @media (max-width:900px){ .df-results{z-index:1;} }
 .ik-batchnote:empty{display:none;}
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-21 · 구글 지도식 검색 전환 — 알약 검색창(✕ 지우기) + 자동완성 드롭다운 + 1곳 상세 바텀 시트
+   · [AI로 찾기] 녹색 버튼 제거. 좌측 돋보기 / 입력 시 우측 ✕.
+   · 입력 중에는 검색창 바로 아래 후보 목록만 띄운다(하단 시트·지도는 그대로).
+   · 후보 1곳을 고르면 지도에는 그 매장 핀 1개(zoom 17), 하단 시트에는 밝은 화이트 상세 시트 1장만.
+   ════════════════════════════════════════════════════════════ */
+.df-aifind{display:none !important;}
+.df-sgwrap{position:relative;}
+.df-searchbig{position:relative;}
+#dirSearch::-webkit-search-cancel-button,
+#dirSearch::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none;}
+.df-search-clear{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border:0;border-radius:50%;background:transparent;color:#51635E;cursor:pointer;padding:0;}
+.df-search-clear:hover{background:#F1F5F3;color:#22352F;}
+.df-search-clear svg{width:18px;height:18px;display:block;}
+.df-search-clear[hidden]{display:none !important;}
+.df-suggest{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:60;background:#fff;border-radius:16px;border:1px solid rgba(12,31,28,.08);box-shadow:0 16px 40px rgba(12,31,28,.26),0 2px 8px rgba(12,31,28,.12);overflow:hidden;}
+.df-suggest[hidden]{display:none !important;}
+.df-sg-list{max-height:min(54vh,360px);overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.df-sg-row{display:flex;align-items:center;gap:11px;width:100%;padding:9px 14px;border:0;border-bottom:1px solid #EEF2F0;background:#fff;font-family:inherit;text-align:left;cursor:pointer;}
+.df-sg-row:last-child{border-bottom:0;}
+.df-sg-row:hover,.df-sg-row.is-active{background:#F1F7F5;}
+.df-sg-ico{flex:none;width:34px;height:34px;border-radius:50%;background:#EEF3F1;color:#0E5B52;display:grid;place-items:center;}
+.df-sg-ico svg{width:17px;height:17px;display:block;}
+.df-sg-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px;}
+.df-sg-name{font-size:14.8px;font-weight:780;color:#12231F;line-height:1.3;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.df-sg-addr{font-size:12.3px;color:#6A7C77;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.df-sg-rate{flex:none;font-size:11.8px;font-weight:780;color:#8A6524;white-space:nowrap;}
+.df-sg-load{display:flex;align-items:center;gap:9px;padding:11px 14px;font-size:12.6px;color:#6A7C77;}
+.df-sg-spin{width:14px;height:14px;flex:none;border:2px solid #D7E5E1;border-top-color:#0E5B52;border-radius:50%;animation:dfspin .8s linear infinite;}
+.df-sg-all{display:flex;align-items:center;gap:11px;width:100%;padding:9px 14px;border:0;border-top:1px solid #EEF2F0;background:#FBFDFC;font-family:inherit;text-align:left;cursor:pointer;}
+.df-sg-all:hover{background:#F1F8F5;}
+.df-sg-all .df-sg-ico{background:#FFECE4;color:#D9532B;}
+.df-sg-all-t{font-size:13.2px;font-weight:770;color:#0E5B52;line-height:1.35;}
+/* 입력 중·1곳 상세 중에는 칩 줄을 접어 지도·드롭다운을 깨끗하게 */
+.df-map-top.is-suggesting .df-quickchips,.df-map-top.is-suggesting .df-trendwrap,
+.df-map-top.is-detail .df-quickchips,.df-map-top.is-detail .df-trendwrap{display:none !important;}
+/* 1곳 상세 — 지역 클러스터·검색 핀은 감추고 선택한 핀 하나만 */
+#dfMap.df-detail .marker-cluster,
+#dfMap.df-detail .ik-hitpin,
+#dfMap.df-detail .ik-basepin,
+#dfMap.df-detail .ik-focuspin{display:none !important;opacity:0 !important;pointer-events:none !important;}
+.gp-pinwrap.df-onepin{z-index:5;}
+.gp-pin.df-dt-pin{width:22px;height:22px;background:#D93A2B;box-shadow:0 0 0 2.5px rgba(217,58,43,.28),0 3px 9px rgba(12,31,28,.45);}
+.gp-pinwrap.has-label.df-onepin .kamf-pin-label{font-size:12.4px;padding:4px 9px 4px 6px;}
+/* 하단 시트 — 1곳 상세 카드만 (나머지 목록·필터는 숨김) */
+.df-detail[hidden]{display:none !important;}
+#dirFront.df-detail-on .df-results > *:not(.df-sheet-grab):not(#dfDetail){display:none !important;}
+.df-dt{padding:2px 0 8px;}
+.df-dt-head{display:flex;align-items:flex-start;gap:12px;}
+.df-dt-thumb{flex:none;width:58px;height:58px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#EFF4F2;display:grid;place-items:center;font-size:28px;line-height:1;}
+.df-dt-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.df-dt-info{flex:1 1 auto;min-width:0;}
+.df-dt-name{margin:0;font-size:20px;font-weight:820;letter-spacing:-.02em;line-height:1.22;color:#12231F;word-break:keep-all;}
+.df-dt-cat{margin:3px 0 0;font-size:12.5px;font-weight:640;color:#4A625C;}
+.df-dt-rate{margin:4px 0 0;font-size:13px;color:#7A6631;font-weight:700;}
+.df-dt-rate[hidden]{display:none !important;}
+.df-dt-star{color:#B97A12;font-weight:830;}
+.df-dt-cnt{font-weight:680;}
+.df-dt-close{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#3C514B;display:grid;place-items:center;cursor:pointer;padding:0;}
+.df-dt-close:hover{background:#F2F7F5;}
+.df-dt-close svg{width:16px;height:16px;display:block;}
+.df-dt-addr{margin:8px 0 0;font-size:13px;line-height:1.5;color:#33443F;word-break:keep-all;}
+.df-dt-meta{margin:4px 0 0;font-size:12.4px;line-height:1.45;color:#5A6F6A;}
+.df-dt-meta a{color:#0E5B52;font-weight:770;text-decoration:none;}
+/* 2단 알약 액션 버튼 — 가로 스크롤 1줄 */
+.df-dt-pills{display:flex;gap:7px;margin:11px -16px 0;padding:0 16px 4px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.df-dt-pills::-webkit-scrollbar{display:none;}
+.df-dt-pill{flex:none;display:inline-flex;align-items:center;gap:5px;height:40px;padding:0 14px;border-radius:999px;border:1px solid #DCE7E3;background:#F3F8F6;font-family:inherit;font-size:12.6px;font-weight:770;color:#123B33;text-decoration:none;white-space:nowrap;cursor:pointer;box-sizing:border-box;}
+.df-dt-pill:hover{background:#E7F2EE;border-color:var(--mint-2);}
+.df-dt-pill.is-on{background:var(--teal);border-color:var(--teal);color:#fff;}
+.df-dt-pill.is-on:hover{background:var(--teal-2);}
+/* 3단 4대 평점 비교 2×2 */
+.df-dt-rates{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0 0;}
+.df-dt-rc{position:relative;display:flex;flex-direction:column;gap:2px;padding:9px 28px 9px 11px;border-radius:12px;border:1px solid var(--line-2);background:#FBFDFC;text-decoration:none;color:inherit;min-height:64px;box-sizing:border-box;}
+.df-dt-rc:hover{background:#F3F9F7;border-color:var(--mint-2);}
+.df-dt-rh{font-size:11.6px;font-weight:820;letter-spacing:.01em;color:#4A625C;}
+.df-dt-rc.google .df-dt-rh{color:#1A73E8;}
+.df-dt-rc.naver .df-dt-rh{color:#03C75A;}
+.df-dt-rc.kakao .df-dt-rh{color:#B8860B;}
+.df-dt-rc.kamf .df-dt-rh{color:var(--teal);}
+.df-dt-rv{font-size:15px;font-weight:830;color:#12231F;line-height:1.25;}
+.df-dt-rv.is-wait,.df-dt-rv.is-none{font-size:12px;font-weight:680;color:#8A9A95;}
+.df-dt-rn{font-size:11.6px;color:#5A6F6A;font-weight:640;}
+.df-dt-rgo{position:absolute;right:10px;top:8px;font-size:12.6px;color:#8A9A95;font-weight:700;}
+.df-dt-rc:hover .df-dt-rgo{color:var(--teal);}
+/* 4단 하단 */
+.df-dt-bottom{margin:11px 0 0;}
+.df-dt-book{display:flex;align-items:center;justify-content:center;width:100%;height:46px;border-radius:13px;border:0;background:var(--teal);color:#fff;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px -10px rgba(14,91,82,.7);}
+.df-dt-book:hover{background:var(--teal-2);}
+.df-dt-ownerline{display:inline-block;font-size:11.8px;font-weight:680;color:#6A7C77;text-decoration:none;}
+.df-dt-ownerline:hover{color:var(--teal-ink);text-decoration:underline;}
+.df-dt-foot{display:flex;align-items:center;justify-content:flex-start;margin:5px 0 0;}
+.df-dt-all{border:0;background:transparent;padding:4px 0;font-family:inherit;font-size:12px;font-weight:760;color:var(--teal-ink);cursor:pointer;}
+.df-dt-all:hover{text-decoration:underline;}
+@media (max-width:760px){
+  .df-search-clear{width:36px;height:36px;}
+  .df-sg-row{padding:9px 12px;gap:10px;}
+  .df-sg-name{font-size:14.4px;}
+  .df-sg-addr{font-size:12px;}
+  .df-dt-name{font-size:19px;}
+  .df-dt-rc{min-height:60px;padding:8px 26px 8px 10px;}
+  .df-dt-rv{font-size:14.2px;}
+  .df-dt-pill{height:38px;padding:0 12px;font-size:12.2px;}
+}
+@media (prefers-reduced-motion:reduce){.df-sg-spin{animation:none;}}

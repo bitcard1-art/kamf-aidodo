@@ -1982,7 +1982,6 @@
       '<div class="ik-card-top">' +
         '<span class="ik-pill">' + esc(it.catL) + '</span>' +
         '<span class="ik-pill wait">' + esc(dispDong(it)) + '</span>' +
-        '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인)', 'Unregistered (owner-unconfirmed)', 'Chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）', '未登錄（老闆未確認）']) + '</span>' +
         badge +
       '</div>' +
       '<div class="ik-lead">' +
@@ -2393,6 +2392,10 @@
   function openDetail(id, focusRate) {
     var it = findItem(id);
     if (!it) return;
+    /* 2026-12-21 — 다크 모달로 지도를 가리지 않고, 지도 아래 밝은 화이트 바텀 시트(앱)로 연다 */
+    if (typeof window.KAMF_STORE_DETAIL_BY_ID === 'function') {
+      if (window.KAMF_STORE_DETAIL_BY_ID(id, { focusRate: !!focusRate })) return;
+    }
     var ex = isExt(state.active);
     lastOpenedId = id;
     var el = modal();
@@ -2411,15 +2414,16 @@
         '<div class="ik-m-hero-t">' +
           '<div class="ik-m-badges">' +
             '<span class="ik-pill">' + esc(it.catL || '') + '</span>' +
-            '<span class="ik-pill wait">' + TT(['미등록(사장님 미확인) 정보', 'Unregistered (owner-unconfirmed) info', 'Thông tin chưa đăng ký (chủ quán chưa xác nhận)', '未登録（オーナー未確認）情報', '未登錄（老闆未確認）資訊']) + '</span>' +
             flags.map(function (f) { return '<span class="ik-tag gold">' + esc(f) + '</span>'; }).join('') +
           '</div>' +
           '<p class="ik-m-addr">' + esc(it.addr) + (it.phone ? ' · ' + esc(it.phone) : '') + '</p>' +
         '</div>' +
       '</div>' +
       '<div class="ik-glinks ik-glinks-modal">' +
-        '<a class="ik-gbtn is-map" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['구글 지도에서 사진·리뷰 보기', 'See photos & reviews on Google Maps', 'Xem ảnh · đánh giá trên Google Maps', 'Googleマップで写真・口コミを見る', '在 Google 地圖看照片 · 評論']) + '</a>' +
-        '<a class="ik-gbtn" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + TT(['구글에서 메뉴·영업정보 보기', 'See menu & hours on Google', 'Xem thực đơn · giờ mở trên Google', 'Googleでメニュー・営業情報を見る', '在 Google 看菜單 · 營業資訊']) + '</a>' +
+        '<a class="ik-gbtn is-map" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['구글 지도에서 보기', 'Open in Google Maps', 'Xem trên Google Maps', 'Googleマップで見る', '在 Google 地圖查看']) + '</a>' +
+        '<a class="ik-gbtn" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + TT(['구글에서 검색', 'Search on Google', 'Tìm trên Google', 'Googleで検索', '在 Google 搜尋']) + '</a>' +
+        (ex ? '' : '<a class="ik-gbtn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버', 'Naver', 'Naver', 'ネイバー', 'Naver']) + ' ↗</a>') +
+        '<a class="ik-gbtn" href="https://map.kakao.com/?q=' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao']) + ' ↗</a>' +
       '</div>' +
       '<dl class="ik-kv">' +
         '<div><dt>' + TT(['주소', 'Address', 'Địa chỉ', '住所', '地址']) + '</dt><dd>' + esc(it.addr) + '</dd></div>' +
@@ -2430,20 +2434,9 @@
         (it.website ? '<div><dt>' + TT(['홈페이지', 'Website', 'Trang web', 'サイト', '網站']) + '</dt><dd><a href="' + esc(it.website.indexOf('http') === 0 ? it.website : 'http://' + it.website) + '" target="_blank" rel="noopener">' + esc(it.website) + ' ↗</a></dd></div>' : '') +
         (it.floor ? '<div><dt>' + TT(['층', 'Floor', 'Tầng', '階', '樓層']) + '</dt><dd>' + esc(it.floor) + '</dd></div>' : '') +
       '</dl>' +
-      '<p class="ik-m-warn">' + TT(['이 매장은 사장님이 확인하지 않은 공개 기본 정보(상호·업종·주소·대표 전화·영업시간)만 표시합니다. “미등록(사장님 미확인) 정보”이며, 메뉴·가격 확정과 예약·상담은 사장님이 로그인해 무료로 시작한 매장만 열립니다. 확인되지 않은 값은 채우지 않습니다. 사진·메뉴·리뷰는 위 구글 지도·검색에서 바로 확인하실 수 있습니다.', 'This store shows only public basics the owner has not confirmed (name, category, address, main phone, hours). It is “unregistered (owner-unconfirmed) info”; menu, prices and reservations open only for stores whose owner has signed in and started free. Missing values are never filled in. Photos, menu and reviews are available right away via the Google Maps and search links above.', 'Quán này chỉ hiển thị thông tin cơ bản công khai mà chủ quán chưa xác nhận (tên, ngành, địa chỉ, điện thoại chính, giờ mở cửa). Là “thông tin chưa đăng ký (chủ quán chưa xác nhận)”; thực đơn, giá và đặt chỗ chỉ mở với quán chủ đã đăng nhập và bắt đầu miễn phí. Giá trị chưa xác nhận không được điền. Ảnh, thực đơn và đánh giá xem ngay qua liên kết Google Maps và tìm kiếm ở trên.', 'この店舗はオーナーが確認していない公開基本情報（店名・業種・住所・代表電話・営業時間）のみを表示します。「未登録（オーナー未確認）情報」で、メニュー・価格の確定と予約・問い合わせはオーナーがログインして無料開始した店舗だけ開きます。確認できない値は埋めません。写真・メニュー・口コミは上のGoogleマップ・検索からすぐに確認できます。', '此店家只顯示老闆未確認的公開基本資訊（店名、業別、地址、代表電話、營業時間）。為「未登錄（老闆未確認）資訊」，菜單、價格與預約只對老闆登入、開始的店家開放。未確認的值不補填。照片、菜單與評論可透過上方 Google 地圖與搜尋連結立即查看。']) + '</p>' +
-      '<div class="ik-locked">' +
-        '<b>' + TT(['예약·상담·조율은 로그인 즉시 무료 시작 후에 열립니다', 'Booking, enquiries and coordination open after the owner signs in and starts free', 'Đặt chỗ, tư vấn, điều phối mở sau khi chủ quán đăng nhập và bắt đầu miễn phí', '予約・問い合わせ・調整はログイン即時無料開始後に開きます', '預約、諮詢、協調在老闆登入即免費開始後開放']) + '</b>' +
-        '<div class="ik-locked-acts">' +
-          '<button type="button" class="ik-btn" disabled aria-disabled="true">' + TT(['예약·문의 (사장님 등록 후)', 'Booking · enquiry (after owner registration)', 'Đặt chỗ · hỏi (sau khi chủ đăng ký)', '予約・問い合わせ（オーナー登録後）', '預約 · 詢問（老闆登錄後）']) + '</button>' +
-          '<button type="button" class="ik-btn" disabled aria-disabled="true">' + TT(['상담·사전 조율 (사장님 등록 후)', 'Consultation · pre-arrangement (after owner registration)', 'Tư vấn · sắp xếp trước (sau khi chủ đăng ký)', '相談・事前調整（オーナー登録後）', '諮詢 · 事前協調（老闆登錄後）']) + '</button>' +
-        '</div>' +
-        '<p>' + TT(['사장님이 로그인해 무료로 시작하면 메뉴·가격, 주차·편의, 예약 규칙, 문의 접수, 판크 상담·사전 조율, 카카오 채널 버튼이 열립니다. 동의 항목은 항목별로 켜고 끌 수 있고 언제든 철회할 수 있습니다.', 'Once the owner signs in and starts free, the menu and prices, parking and amenities, booking rules, enquiry intake, PANC consultation and pre-arrangement, and the Kakao Channel button open. Each consent item can be switched on or off and withdrawn at any time.', 'Khi chủ quán đăng nhập và bắt đầu miễn phí, thực đơn·giá, chỗ đỗ xe·tiện ích, quy định đặt chỗ, tiếp nhận câu hỏi, tư vấn·sắp xếp trước qua PANC, nút kênh Kakao sẽ mở. Từng mục đồng ý có thể bật tắt và thu hồi bất cứ lúc nào.', 'オーナーがログインして無料開始すると、メニュー・価格、駐車場・設備、予約ルール、問い合わせ受付、PANC相談・事前調整、Kakaoチャンネルボタンが開きます。同意項目は項目ごとにオン・オフでき、いつでも撤回できます。', '老闆登入並免費開始後，菜單與價格、停車與設施、預約規則、詢問受理、PANC 諮詢與事前協調、Kakao 頻道按鈕都會開放。同意項目可逐項開關，隨時撤回。']) + '</p>' +
-      '</div>' +
       '<div class="ik-live-host" id="ikRateHost"></div>' +
       '<div class="ik-m-acts">' +
-        '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님입니다 — 무료로 시작', 'I own this store — start AI free', 'Tôi là chủ quán — bắt đầu AI miễn phí', 'この店舗のオーナーです — AIを無料開始', '我是這家店老闆 — 免費開始 AI 連結']) + '</button>' +
-        (ex ? '' : '<a class="ik-btn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버 지도에서 검색', 'Search on Naver Map', 'Tìm trên Naver Map', 'Naver地図で検索', '在 Naver 地圖搜尋']) + ' ↗</a>') +
-        '<a class="ik-btn" href="https://cs.aidodo.kr/" target="_blank" rel="noopener">' + TT(['정보 정정·삭제 요청', 'Correction / deletion request', 'Yêu cầu chỉnh sửa · xóa', '情報の訂正・削除のご要望', '資訊更正·刪除請求']) + ' ↗</a>' +
+        '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님이신가요? 무료 등록', 'Do you own this store? List it free', 'Bạn là chủ quán? Đăng ký miễn phí', 'この店舗のオーナーですか？無料登録', '您是這家店老闆？免費登錄']) + '</button>' +
       '</div>';
     el.hidden = false;
     el.classList.add('open');
@@ -2757,23 +2750,17 @@
     var url = (p && p.url) || fbUrl;
     if (!p) {
       return '<article class="' + cls + '"><p class="ik-rate-h">' + label + '</p>' +
-        '<a class="ik-rate-v await" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(RL('unverified')) + '</a>' +
-        '<p class="ik-rate-n">' + esc(RL('errOther')) + '</p></article>';
+        '<a class="ik-rate-v await" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(RL('unverified')) + '</a></article>';
     }
     if (p.status !== 'ok') {
       var head = (p.reason === 'no_rating_on_place') ? RL('noRatingYet') : (p.status === 'link_only') ? RL('unverified') : RL('notListed');
       return '<article class="' + cls + '"><p class="ik-rate-h">' + label + '</p>' +
-        '<a class="ik-rate-v await" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(head) + '</a>' +
-        '<p class="ik-rate-n">' + esc(reasonText(p)) + '</p></article>';
+        '<a class="ik-rate-v await" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(head) + '</a></article>';
     }
     var cl = countLine(p), kw = keywordLine(p);
-    var note = '';
-    if (p.rating == null) note = RL('noRating');
-    else if (!cl) note = '';
     return '<article class="' + cls + '"><p class="ik-rate-h">' + label + '</p>' +
       '<p class="ik-rate-v">' + esc(mainValue(p)) + '</p>' +
       (cl ? '<p class="ik-rate-n">' + esc(cl) + '</p>' : '') +
-      (note ? '<p class="ik-rate-n">' + esc(LV(note)) + '</p>' : '') +
       (kw ? '<p class="ik-rate-kw">' + kw + '</p>' : '') +
       '<a class="ik-rate-go" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(RL('open')) + '</a></article>';
   }
@@ -2790,16 +2777,10 @@
   function kamfCell(k) {
     var n = (k && typeof k.reviewCount === 'number') ? k.reviewCount : null;
     var r = (k && k.rating != null && isFinite(Number(k.rating))) ? Number(k.rating) : null;
-    var body, note;
-    if (!n) {
-      body = '<p class="ik-rate-v">' + esc(RL('kamfReview')) + '</p>';
-      note = RL('kamfNote');
-    } else {
-      body = '<p class="ik-rate-v">' + esc((r != null ? '★ ' + ratingText(r) + ' · ' : '') + kamfCountLabel(n)) + '</p>';
-      note = RL('kamfNoteN');
-    }
-    return '<article class="ik-rate kk"><p class="ik-rate-h">' + esc(RL('kamfOwn')) + '</p>' + body +
-      '<p class="ik-rate-n">' + esc(note) + '</p></article>';
+    var body;
+    if (!n) body = '<p class="ik-rate-v">' + esc(RL('kamfReview')) + '</p>';
+    else body = '<p class="ik-rate-v">' + esc((r != null ? '★ ' + ratingText(r) + ' · ' : '') + kamfCountLabel(n)) + '</p>';
+    return '<article class="ik-rate kk"><p class="ik-rate-h">' + esc(RL('kamfOwn')) + '</p>' + body + '</article>';
   }
   function summaryLine(data) {
     var p = (data && data.platforms) || {};
@@ -2815,7 +2796,7 @@
         return nm + ' ' + RL('found');
       }
       if (x.reason === 'no_rating_on_place') return nm + ' ' + TT(['평점 없음', 'no rating', 'chưa có điểm', '評価なし', '尚無評分']);
-      return nm + ' ' + (x.status === 'link_only' ? TT(['미확인(링크)', 'unverified (link)', 'chưa xác nhận (link)', '未確認（リンク）', '未確認（連結）']) : TT(['미등록', 'not listed', 'chưa đăng ký', '未登録', '未登錄']));
+      return nm + ' ' + TT(['미확인', 'unverified', 'chưa xác nhận', '未確認', '未確認']);
     }
     return [part('google'), part('naver'), part('kakao')].join(' · ');
   }
@@ -2826,15 +2807,13 @@
     var big = (sc.score != null) ? '★' + ratingText(sc.score) : RL('noRating');
     var basis = recBasisLine(sc);
     if (!basis && sc.reviews == null) basis = RL('doneNoRating');
-    var note = RL('recNote');
-    if (sc.score == null && sc.reviews != null && sc.reviews > 0) note = RL('recNoRatingYet') + ' ' + note;
     var ai = aiLine(data);
     return '<div class="ik-rec' + (sc.score != null ? '' : ' none') + '">' +
       '<div class="ik-rec-top"><span class="ik-rec-k">' + esc(RL('pickHead')) + '</span>' +
         '<b class="ik-rec-v">' + esc(big) + '</b></div>' +
       (basis ? '<p class="ik-rec-b">' + esc(basis) + '</p>' : '') +
       (ai ? '<p class="ik-rec-ai">' + PL_AI_ICON + '<span>' + esc(ai) + '</span></p>' : '') +
-      '<p class="ik-rec-n">' + esc(note) + '</p></div>';
+      '</div>';
   }
 
   /* 리뷰 분석 블록 — 응답에 실제로 있는 값(키워드·요약·스니펫)만 그린다.
@@ -2883,7 +2862,7 @@
       }
       if (rows.length) body += '<ul class="ik-an-sn">' + rows.join('') + '</ul>';
     }
-    if (!body) body = '<p class="ik-an-none">' + esc(RL('reviewPending')) + '</p>';
+    if (!body) return '';
     return '<div class="ik-analysis"><h5>' + esc(RL('reviewHead')) + '</h5>' + body + '</div>';
   }
 
@@ -2897,7 +2876,6 @@
     return '<section class="ik-ratings ik-live">' +
       '<div class="ik-rate-top"><h4>' + esc(RL('head')) + '</h4>' +
         '<button type="button" class="ik-rate-re" data-ikrate-refresh="' + esc(o.id || '') + '">' + esc(RL('refresh')) + '</button></div>' +
-      '<p class="ik-rate-src">' + esc(fresh) + esc(RL('verifiedOnly')) + '</p>' +
       recHeroHTML(kamfScore(data), data) +
       '<div class="ik-rate-grid ik-four">' +
         rateCell('google', p.google, fb.google) +
@@ -2911,7 +2889,6 @@
         '<a href="' + esc((p.google && p.google.url) || fb.google) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
         '<a href="' + esc(nurl) + '" target="_blank" rel="noopener">NAVER Place ↗</a>' +
         '<a href="' + esc(kurl) + '" target="_blank" rel="noopener">Kakao Map ↗</a></p>' +
-      '<p class="ik-rate-note">' + esc(RL('note')) + '</p>' +
       '</section>';
   }
 
@@ -2924,7 +2901,6 @@
       '<div class="ik-rate-top"><h4>' + esc(RL('head')) + '</h4></div>' +
       '<p class="ik-rate-load"><span class="ik-spin" aria-hidden="true"></span>' + esc(RL('loading')) + '</p>' +
       '<div class="ik-rate-grid ik-four">' + sk + '</div>' +
-      '<p class="ik-rate-note">' + esc(RL('loadingN')) + '</p>' +
       '</section>';
   }
 
@@ -2941,7 +2917,6 @@
         rateCell('kakao', null, fb.kakao) +
         kamfCell() +
       '</div>' +
-      '<p class="ik-rate-note">' + esc(RL('note')) + '</p>' +
       '</section>';
   }
 
@@ -3460,6 +3435,29 @@
       var n = compute().list.length;
       state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit; state.showNameOnly = saved.show;
       return n;
+    },
+    /* 검색창 자동완성 후보 — 화면을 다시 그리지 않고 현재 지역에서 맞는 매장 상위 N곳만 돌려준다 (2026-12-21).
+       state.results·목록·지도 핀은 그대로 둔다(후보만 고르는 단계). */
+    suggest: function (q, limit) {
+      if (!state.items || !state.items.length || !String(q || '').trim()) return [];
+      var saved = { key: state.key, cat: state.cat, dong: state.dong, sit: state.sit, show: state.showNameOnly, lastNo: state.lastNameOnly, lastCat: state.lastCatIntent };
+      state.key = q;
+      state.cat = '';
+      state.dong = '';
+      state.sit = '';
+      state.showNameOnly = false;
+      var res = compute();
+      state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit; state.showNameOnly = saved.show;
+      state.lastNameOnly = saved.lastNo; state.lastCatIntent = saved.lastCat;
+      return (res.list || []).slice(0, limit || 5).map(function (it) {
+        return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '' };
+      });
+    },
+    /* 앱의 1곳 상세 바텀 시트가 현재 지역 매장을 id로 찾을 때 쓴다 (2026-12-21) */
+    getItem: function (id) {
+      var it = findItem(id);
+      if (!it) return null;
+      return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', dong: it.dong || '' };
     },
     termHit: function (t) {
       if (!state.items) return false;

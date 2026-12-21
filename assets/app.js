@@ -4649,10 +4649,16 @@
         '<div class="df-split">' +
           '<div class="df-map-wrap" id="dfMapWrap">' +
             '<div class="df-map-top" id="dfMapTop">' +
-              '<div class="df-searchbig">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
-                '<input id="dirSearch" type="search" value="' + esc(dirQuery) + '" placeholder="' + dirSearchPlaceholder() + '" aria-label="' + L5('매장 검색', 'Search stores', 'Tìm quán', '店舗検索', '搜尋店家') + '">' +
-                '<button type="button" class="df-aifind" data-daifind>' + PL_ICON.ai + L5('AI로 찾기', 'Ask AI', 'Hỏi AI', 'AIで探す', '用 AI 找') + '</button>' +
+              /* 구글 지도형 알약 검색창 (2026-12-21) — 녹색 [AI로 찾기] 버튼을 없애고,
+                 좌측 돋보기 아이콘 + 입력 시 우측 ✕ 지우기 버튼만 둔다.
+                 입력 중에는 검색창 바로 아래 #dfSuggest 후보 드롭다운이 뜬다. */
+              '<div class="df-sgwrap">' +
+                '<div class="df-searchbig" id="dfSearchBox" role="search">' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>' +
+                  '<input id="dirSearch" type="search" value="' + esc(dirQuery) + '" placeholder="' + dirSearchPlaceholder() + '" aria-label="' + L5('매장 검색', 'Search stores', 'Tìm quán', '店舗検索', '搜尋店家') + '" autocomplete="off" enterkeyhint="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dfSuggest">' +
+                  '<button type="button" id="dfSearchClear" class="df-search-clear" aria-label="' + L5('검색어 지우기', 'Clear search', 'Xoá từ khoá', '検索語を消す', '清除搜尋字') + '" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+                '</div>' +
+                '<div class="df-suggest" id="dfSuggest" role="listbox" aria-label="' + L5('검색 후보', 'Search suggestions', 'Gợi ý tìm kiếm', '検索候補', '搜尋建議') + '" hidden></div>' +
               '</div>' +
               '<div class="df-quickchips" role="group" aria-label="' + L5('빠른 조건', 'Quick filters', 'Bộ lọc nhanh', 'クイック条件', '快速條件') + '">' +
                 '<button type="button" class="df-nearchip" data-dnear title="' + L5('위치를 허용하시면 지금 계신 곳에서 가장 가까운 시·군·구(국내 256곳·해외 95개 도시)로 지도를 옮깁니다.', 'Allow location and the map moves to the nearest district — 256 in Korea and 95 cities abroad.', 'Cho phép vị trí để bản đồ chuyển tới quận/huyện gần nhất — 256 ở Hàn Quốc và 95 thành phố nước ngoài.', '位置情報を許可すると、今いる場所に一番近い市区郡（韓国256・海外95都市）へ地図を移します。', '允許位置後，地圖會移到離您最近的市郡區（韓國 256 處、海外 95 城市）。') + '">' + PL_ICON.pin + '<span>' + L5('내 주변', 'Near me', 'Quanh đây', '近く', '附近') + '</span></button>' +
@@ -4680,6 +4686,8 @@
           '</div>' +
           '<aside class="df-results" aria-label="' + L5('매장 목록', 'Store list', 'Danh sách quán', '店舗一覧', '店家清單') + '">' +
             '<div class="df-sheet-grab" aria-hidden="true"></div>' +
+            /* 후보 1곳을 고르면 하단 시트에는 이 상세 카드 1장만 남긴다 (2026-12-21) */
+            '<div class="df-detail" id="dfDetail" hidden></div>' +
             '<div class="df-ainote" id="dfAiNote" hidden></div>' +
             '<p class="df-searchhint df-hint-one" id="dfSearchHint" hidden></p>' +
             /* 「케이알시스」·「KRSYS」 검색에서만 결과 맨 위에 공식 카드를 띄운다 — 매장 숫자·필터에는 관여하지 않는다. */
@@ -4728,8 +4736,11 @@
       '</section>' +
 
       '</div>';
+    /* 다시 그리면 자동완성·상세 1곳 상태는 초기화한다 */
+    dfSgItems = []; dfSgOpen = false; dfSgActive = -1; dfSgBusy = false; dfDetail = null;
     dfRenderMapFallback();
     dfRenderTrendChips();
+    dfSyncSearchClear();
     /* 첫 화면 지도 초기화 */
     dfInitMap();
     dfRunSearch(false);
@@ -5705,6 +5716,8 @@
       more.hidden = gpNextOffset == null;
       if (gpNextOffset != null) gpEnsureObserver(more);
     }
+    /* 매장 1곳 상세를 보는 중에는 전체 핀·지도 이동을 하지 않는다 — 선택한 1곳만 남긴다. */
+    if (dfDetail) { dfSyncResultView(); return; }
     /* 새 결과가 오면 이전 포커스 핀은 정리하고, 검색 결과 좌표를 지도에 핀+상호 라벨로 찍는다. */
     if (gpLayer) { try { gpLayer.clearLayers(); } catch (e) {} }
     gpPaintSearchPins(list);
@@ -5767,6 +5780,539 @@
       setTimeout(function () { try { m.openPopup(); } catch (e) {} }, 60);
     } catch (e) {}
   }
+
+  /* ── 검색창 자동완성 드롭다운 + 매장 1곳 상세 (구글 지도 순서, 2026-12-21) ────────
+     · 입력(200ms 디바운스) → 통합 검색(places-search) + 지역 검색(iksan) 후보를
+       검색창 바로 아래 #dfSuggest 드롭다운으로 보여 준다. 이때 하단 시트·지도는 건드리지 않는다.
+     · 후보 1곳을 누르면 드롭다운을 닫고, 지도에는 그 매장 1곳만 zoom 17로 찍고,
+       하단 시트에는 그 매장 상세 카드 1장만 보여 준다. */
+  let dfSgItems = [];
+  let dfSgQ = '';
+  let dfSgOpen = false;
+  let dfSgActive = -1;
+  let dfSgSeq = 0;
+  let dfSgTimer = 0;
+  let dfSgAbort = null;
+  let dfSgBusy = false;
+  let dfSgTotal = 0;
+  let dfDetail = null;
+  let dfDetailLayer = null;
+
+  function dfSgIcoSvg(kind) {
+    if (kind === 'search') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M16 16l4.4 4.4"/></svg>';
+    if (kind === 'clock') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.9"/></svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.4-5.5 6.4-10.8a6.4 6.4 0 1 0-12.8 0C5.6 15.5 12 21 12 21z"/><circle cx="12" cy="10.1" r="2.3"/></svg>';
+  }
+
+  function dfSgFromGp(it) {
+    const rating = Number(it && it.rating);
+    const reviews = Number(it && it.review_count);
+    return {
+      src: 'gp', name: String((it && it.name) || ''), category: (it && it.category) || '',
+      address: (it && (it.address || [it.region || it.city, it.country].filter(Boolean).join(' · '))) || '',
+      lat: it && it.lat, lng: it && it.lng,
+      rating: isFinite(rating) && rating > 0 ? rating : 0,
+      review_count: isFinite(reviews) && reviews > 0 ? reviews : 0,
+      photo: (it && (it.photo || it.image || it.thumbnail || it.thumb)) || '',
+      google_url: (it && it.google_url) || '', google_place_id: (it && (it.google_place_id || it.place_id)) || '',
+      consent_url: (it && it.consent_url) || '', entity_type: (it && it.entity_type) || 'smb',
+      open_now: it ? it.open_now : undefined, area_code: (it && it.area_code) || ''
+    };
+  }
+  function dfSgFromIk(it) {
+    return {
+      src: 'ik', id: it.id, name: String((it && it.name) || ''),
+      category: [it.catM, it.catS].filter(Boolean).join(' · ') || it.catL || '',
+      catL: it.catL || '', address: it.addr || '', lat: it.lat, lng: it.lng,
+      rating: 0, review_count: 0, photo: '', phone: it.phone || '', hours: it.hours || '',
+      entity_type: 'smb'
+    };
+  }
+  function dfSgDist(a, b) {
+    const la1 = Number(a.lat), lo1 = Number(a.lng), la2 = Number(b.lat), lo2 = Number(b.lng);
+    if (!isFinite(la1) || !isFinite(lo1) || !isFinite(la2) || !isFinite(lo2)) return -1;
+    return Math.hypot((la1 - la2) * 111320, (lo1 - lo2) * 111320 * Math.cos(la1 * Math.PI / 180));
+  }
+  function dfSgDedupe(list) {
+    const out = [];
+    (list || []).forEach(function (it) {
+      const nk = gpNameKey(it && it.name);
+      const dup = out.some(function (p) {
+        if (!nk || nk !== gpNameKey(p.name)) return false;
+        const ak = gpNameKey(it.address || ''), bk = gpNameKey(p.address || '');
+        if (ak && ak === bk) return true;
+        const d = dfSgDist(it, p);
+        return d >= 0 && d <= 80;
+      });
+      if (!dup) out.push(it);
+    });
+    return out;
+  }
+
+  function dfSgHide() {
+    dfSgOpen = false;
+    dfSgActive = -1;
+    dfSgBusy = false;
+    const box = document.getElementById('dfSuggest');
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+    const topEl = document.getElementById('dfMapTop');
+    if (topEl) {
+      topEl.classList.remove('is-suggesting');
+      if (dfDetail) topEl.classList.add('is-detail');
+    }
+    const inp = document.getElementById('dirSearch');
+    if (inp) inp.setAttribute('aria-expanded', 'false');
+  }
+
+  function dfSgRender() {
+    const box = document.getElementById('dfSuggest');
+    if (!box) return;
+    if (!dfSgOpen || (!dfSgItems.length && !dfSgBusy)) { box.hidden = true; box.innerHTML = ''; return; }
+    const q = dfSgQ;
+    const rows = dfSgItems.map(function (it, i) {
+      const rate = it.rating ? '<span class="df-sg-rate">★ ' + it.rating.toFixed(1) + '</span>' : '';
+      const sub = it.address || it.category || '';
+      return '<button type="button" class="df-sg-row' + (i === dfSgActive ? ' is-active' : '') + '" role="option" id="dfSgOpt' + i + '" aria-selected="' + (i === dfSgActive ? 'true' : 'false') + '" data-sg-idx="' + i + '">' +
+        '<span class="df-sg-ico" aria-hidden="true">' + dfSgIcoSvg('pin') + '</span>' +
+        '<span class="df-sg-tx"><b class="df-sg-name">' + esc(it.name) + '</b>' +
+        (sub ? '<span class="df-sg-addr">' + esc(sub) + '</span>' : '') +
+        '</span>' + rate + '</button>';
+    }).join('');
+    const loadRow = dfSgBusy
+      ? '<div class="df-sg-load" role="status"><span class="df-sg-spin" aria-hidden="true"></span>' +
+        L5('“' + q + '” 찾는 중…', 'Searching “' + q + '”…', 'Đang tìm “' + q + '”…', '「' + q + '」を検索中…', '正在尋找「' + q + '」…') + '</div>'
+      : '';
+    const total = dfSgTotal > 0 ? dfSgTotal : (dfSgBusy ? 0 : dfSgItems.length);
+    const allRow = q
+      ? '<button type="button" class="df-sg-all" data-sg-all="1"><span class="df-sg-ico" aria-hidden="true">' + dfSgIcoSvg('search') + '</span><span class="df-sg-all-t">' +
+        L5('“' + q + '” 전체 결과 보기', 'See all results for “' + q + '”', 'Xem tất cả kết quả cho “' + q + '”', '「' + q + '」のすべての結果を見る', '查看「' + q + '」的全部結果') +
+        (total > 1 ? ' · ' + total.toLocaleString() + L5('곳', ' places', ' quán', '店', ' 家') : '') + '</span></button>'
+      : '';
+    box.innerHTML = '<div class="df-sg-list" role="listbox" aria-label="' + L5('검색 후보', 'Search suggestions', 'Gợi ý tìm kiếm', '検索候補', '搜尋建議') + '">' + rows + loadRow + '</div>' + allRow;
+    box.hidden = false;
+  }
+
+  function dfSgShow() {
+    dfSgOpen = true;
+    const topEl = document.getElementById('dfMapTop');
+    if (topEl) topEl.classList.add('is-suggesting');
+    const inp = document.getElementById('dirSearch');
+    if (inp) inp.setAttribute('aria-expanded', 'true');
+    dfSgRender();
+  }
+
+  function dfSgApplyGp(seq, q, d) {
+    if (seq !== dfSgSeq) return dfSgItems;
+    dfSgBusy = false;
+    const raw = (d && d.ok && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
+    dfSgTotal = Math.max(Number(d && d.found_total) || 0, Number(d && d.store_total) || 0, raw.length);
+    const local = dfSgItems.filter(function (x) { return x.src === 'ik'; });
+    dfSgItems = dfSgDedupe(local.concat(raw.map(dfSgFromGp))).slice(0, 10);
+    dfSgRender();
+    return dfSgItems;
+  }
+
+  /* 입력 → 후보 받기 — 지역 검색(iksan)은 즉시, 통합 검색(places-search)은 비동기로 합친다.
+     응답 데이터는 gpCache 와 같은 모양(limit=GP_PAGE)으로 받아 두어, 「전체 결과 보기」 때 즉시 뜨게 한다. */
+  function dfSgRun(q) {
+    q = String(q || '').trim();
+    const seq = ++dfSgSeq;
+    if (dfSgAbort) { try { dfSgAbort.abort(); } catch (e) {} dfSgAbort = null; }
+    if (!q) { dfSgHide(); return Promise.resolve([]); }
+    let local = [];
+    try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.suggest) local = (window.KAMF_IKSAN.suggest(q, 5) || []).map(dfSgFromIk); } catch (e) { local = []; }
+    dfSgQ = q;
+    dfSgItems = dfSgDedupe(local).slice(0, 8);
+    dfSgTotal = 0;
+    dfSgActive = -1;
+    dfSgBusy = true;
+    dfSgShow();
+    const area = gpAreaName();
+    if (q.length < 2 || !area) {
+      dfSgBusy = false;
+      if (seq === dfSgSeq) dfSgRender();
+      return Promise.resolve(dfSgItems);
+    }
+    const key = [lang || 'ko', area, q].join('|');
+    const hit = gpCache[key];
+    if (hit && (Date.now() - hit.at) < GP_CACHE_MS) return Promise.resolve(dfSgApplyGp(seq, q, hit.data));
+    const ctrl = ('AbortController' in window) ? new AbortController() : null;
+    dfSgAbort = ctrl;
+    let timedOut = false;
+    if (ctrl) setTimeout(function () { if (dfSgAbort === ctrl) { timedOut = true; try { ctrl.abort(); } catch (e) {} } }, 25000);
+    const url = GP_API + '?area=' + encodeURIComponent(area) + '&query=' + encodeURIComponent(q) +
+      '&limit=' + GP_PAGE + '&offset=0&lang=' + encodeURIComponent(lang || 'ko');
+    return fetch(url, { method: 'GET', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (seq !== dfSgSeq) return dfSgItems;
+        dfSgAbort = null;
+        if (d && d.ok) { try { gpCache[key] = { at: Date.now(), data: d }; } catch (e) {} }
+        return dfSgApplyGp(seq, q, d);
+      }, function (e) {
+        if (seq !== dfSgSeq) return dfSgItems;
+        dfSgAbort = null;
+        if (e && e.name === 'AbortError' && !timedOut) return dfSgItems;
+        dfSgBusy = false;
+        dfSgRender();
+        return dfSgItems;
+      });
+  }
+
+  function dfSyncSearchClear() {
+    const input = document.getElementById('dirSearch');
+    const btn = document.getElementById('dfSearchClear');
+    if (!btn) return;
+    const has = !!(input && input.value);
+    if (has) btn.removeAttribute('hidden'); else btn.setAttribute('hidden', '');
+  }
+
+  /* 후보 1곳 선택 → 드롭다운을 닫고 그 매장 상세 1곳만 보여 준다 */
+  function dfPickSuggest(i) {
+    const it = dfSgItems[i];
+    if (!it || !it.name) return;
+    dfSgHide();
+    dirQuery = it.name;
+    const input = document.getElementById('dirSearch');
+    if (input) { input.value = it.name; try { input.blur(); } catch (e) {} }
+    dfSyncSearchClear();
+    dfShowDetail(it);
+  }
+  /* 「전체 결과 보기」 — 상세를 닫고 전체 목록 검색으로 */
+  function dfSgAll() {
+    dfSgHide();
+    dfRunSearch(true);
+  }
+  function dfEnterAction() {
+    const q = String(dirQuery || '').trim();
+    if (!q) { dfSgHide(); dfRunSearch(true); return; }
+    if (!dfSgOpen || dfSgQ !== q || (!dfSgItems.length && dfSgBusy)) {
+      dfSgRun(q).then(function (items) { if (dfSgQ === q) dfEnterResolve(items); });
+      return;
+    }
+    dfEnterResolve(dfSgItems);
+  }
+  /* Enter: 화살표로 고른 후보 → 1곳이면 그 매장 → 여러 곳이면 전체 목록 */
+  function dfEnterResolve(items) {
+    const list = items || [];
+    if (dfSgActive >= 0 && dfSgActive < list.length) { dfPickSuggest(dfSgActive); return; }
+    if (list.length === 1) { dfPickSuggest(0); return; }
+    dfSgHide();
+    dfRunSearch(true);
+  }
+
+  function dfIsDomesticStore(it) {
+    try {
+      const m = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionMeta) ? window.KAMF_IKSAN.regionMeta() : null;
+      if (m) return !m.ext;
+    } catch (e) {}
+    const lat = Number(it && it.lat), lng = Number(it && it.lng);
+    return isFinite(lat) && isFinite(lng) && lat >= 33 && lat <= 39 && lng >= 124 && lng <= 132;
+  }
+  function dfLinkedKeyFor(it) {
+    if (!DIR_ORDER.length || !it) return '';
+    const nk = gpNameKey(it.name);
+    for (let i = 0; i < DIR_ORDER.length; i++) {
+      const k = DIR_ORDER[i];
+      const b = PLACE_DATA[k];
+      if (!b) continue;
+      let nm = '';
+      try { nm = gpNameKey(T(b.name)); } catch (e) { nm = gpNameKey(b.name); }
+      if (nm && nm === nk) return k;
+    }
+    return '';
+  }
+  let dfDetailToken = 0;
+  function dfDetailPinIcon(it) {
+    const html = '<span class="gp-pin df-dt-pin"></span>' +
+      '<span class="kamf-pin-label"><span class="kamf-pin-ico" aria-hidden="true">' + gpThumbEmoji({ category: it.category || '' }) + '</span><span class="kamf-pin-tx">' + esc(it.name) + '</span></span>';
+    return L.divIcon({ className: 'gp-pinwrap has-label df-onepin', html: html, iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -16] });
+  }
+  function dfDetailPopup(it) {
+    return '<div class="df-pop gp-pop"><b>' + esc(it.name) + '</b>' +
+      (it.category ? '<span class="df-pop-cat">' + esc(it.category) + '</span>' : '') +
+      (it.address ? '<p class="df-pop-addr">' + esc(it.address) + '</p>' : '') + '</div>';
+  }
+
+  /* ── 1곳 상세 바텀 시트 (구글 지도 손님 화면, 2026-12-21 확정) ──────────────
+     1단 헤더  매장명 · 업종 · ★ 4.8 (12,156) · 주소 · 전화(있으면) · ✕
+     2단 알약  구글 지도 · 구글 검색 · 네이버 · 카카오 · 전화(있으면) · 공유 (가로 스크롤 1줄)
+     3단 2×2  Google · NAVER · Kakao · KAMF — 별점·리뷰수·바로가기↗ 만
+     4단 하단  연결 매장 = 예약·문의 버튼 / 미연결 = «이 매장 사장님이신가요? 무료 등록 →» 1줄 */
+  function dfNaverHref(it) {
+    return 'https://map.naver.com/p/search/' + encodeURIComponent([it.name, it.address].filter(Boolean).join(' '));
+  }
+  function dfKakaoHref(it) {
+    return 'https://map.kakao.com/?q=' + encodeURIComponent([it.name, it.address].filter(Boolean).join(' '));
+  }
+  function dfTelHref(phone) {
+    const d = String(phone || '').replace(/[^0-9+]/g, '');
+    return d ? ('tel:' + d) : '';
+  }
+  function dfConsentUrlFor(it) {
+    const cat = it.category || '';
+    return it.consent_url || ('https://kamf.aidodo.kr/consent/?name=' + encodeURIComponent(it.name) + '&cat=' + encodeURIComponent(cat) + '&city=' + encodeURIComponent(gpAreaName()));
+  }
+
+  /* 3단 4대 평점 비교 카드 — data: place-analyze 응답(없으면 null=확인 중, failed=true면 미확인) */
+  function dfDtRatesHtml(it, data, failed) {
+    const p = (data && data.platforms) || {};
+    const waiting = (!data && !failed);
+    const fb = {
+      google: (it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it),
+      naver: dfNaverHref(it),
+      kakao: dfKakaoHref(it)
+    };
+    const LBL = { google: 'Google', naver: 'NAVER', kakao: 'Kakao', kamf: 'KAMF' };
+    function cell(kind) {
+      const cls = 'df-dt-rc ' + kind;
+      const label = LBL[kind];
+      let rating = null, count = null, url = '', state = 'none';
+      if (kind === 'kamf') {
+        const k = data && data.kamf;
+        url = it.kamf_url || ('https://kamf.aidodo.kr/?q=' + encodeURIComponent(it.name));
+        if (k && typeof k.reviewCount === 'number') {
+          count = k.reviewCount;
+          if (k.rating != null && isFinite(Number(k.rating))) rating = Number(k.rating);
+          state = 'ok';
+        } else if (waiting) { state = 'wait'; }
+        else { count = 0; state = 'ok'; }
+      } else {
+        const x = p[kind];
+        if (x) {
+          url = x.url || x.searchUrl || fb[kind];
+          if (x.status === 'ok') {
+            state = 'ok';
+            if (x.rating != null && isFinite(Number(x.rating))) rating = Number(x.rating);
+            if (x.reviewCount != null && isFinite(Number(x.reviewCount))) count = Number(x.reviewCount);
+          } else if (x.status === 'link_only') { state = 'link'; }
+          else { state = 'none'; }
+        } else if (kind === 'google' && it.rating) {
+          /* 통합 검색 응답에 이미 있는 구글 평점은 조회 전에도 바로 보여 준다 */
+          state = 'ok'; rating = it.rating; count = it.review_count || null; url = fb.google;
+        } else if (kind === 'google' && it.src !== 'gp') {
+          state = 'none'; url = fb.google;
+        } else if (waiting) { state = 'wait'; url = fb[kind]; }
+        else { state = 'none'; url = fb[kind]; }
+      }
+      let body = '';
+      if (state === 'wait') {
+        body = '<span class="df-dt-rv is-wait">' + L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…') + '</span>';
+      } else if (state === 'ok' && (rating != null || (kind === 'kamf' && count != null))) {
+        body = (rating != null ? '<span class="df-dt-rv">★ ' + Number(rating).toFixed(1) + '</span>' : '') +
+          (count != null ? '<span class="df-dt-rn">' + (kind === 'kamf' ? L5('리뷰 ', 'reviews ', 'đánh giá ', '口コミ ', '評論 ') : L5('리뷰 ', 'reviews ', 'đánh giá ', '口コミ ', '評論 ')) + Number(count).toLocaleString() + '</span>' : '');
+        if (!body) body = '<span class="df-dt-rv is-none">' + L5('평점 없음', 'No rating', 'Chưa có điểm', '評価なし', '尚無評分') + '</span>';
+      } else if (state === 'ok') {
+        body = '<span class="df-dt-rv is-none">' + L5('평점 없음', 'No rating', 'Chưa có điểm', '評価なし', '尚無評分') + '</span>';
+      } else {
+        body = '<span class="df-dt-rv is-none">' + L5('미확인', 'Unverified', 'Chưa xác nhận', '未確認', '未確認') + '</span>';
+      }
+      const inner = '<span class="df-dt-rh">' + label + '</span>' + body + '<span class="df-dt-rgo" aria-hidden="true">↗</span>';
+      const href = url || fb[kind] || '';
+      return href
+        ? '<a class="' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>'
+        : '<div class="' + cls + '">' + inner + '</div>';
+    }
+    return '<div class="df-dt-rates" id="dfDtRates" aria-label="' + L5('4대 평점 비교', 'Ratings across four sources', 'So sánh điểm 4 nền tảng', '4サイトの評価比較', '四家評分比較') + '">' +
+      cell('google') + cell('naver') + cell('kakao') + cell('kamf') + '</div>';
+  }
+
+  function dfDtHeadRateHtml(it, data) {
+    let rating = it.rating || 0, count = it.review_count || 0;
+    const g = data && data.platforms && data.platforms.google;
+    if (g && g.status === 'ok') {
+      if (!rating && g.rating != null && isFinite(Number(g.rating))) rating = Number(g.rating);
+      if (!count && g.reviewCount != null && isFinite(Number(g.reviewCount))) count = Number(g.reviewCount);
+    }
+    if (!rating) return '';
+    return '<span class="df-dt-star">★ ' + Number(rating).toFixed(1) + '</span>' + (count ? ' <span class="df-dt-cnt">(' + Number(count).toLocaleString() + ')</span>' : '');
+  }
+
+  function dfDetailHtml(it, data, failed) {
+    const name = esc(it.name);
+    const cat = it.category || '';
+    const addr = it.address || '';
+    const img = it.photo || '';
+    const srcStr = typeof img === 'string' ? img : (img && img.src) || '';
+    const thumb = srcStr
+      ? '<div class="df-dt-thumb"><img src="' + esc(srcStr) + '" alt="' + name + '" loading="lazy"></div>'
+      : '<div class="df-dt-thumb" aria-hidden="true">' + gpThumbEmoji({ category: cat || (it.catL || '') }) + '</div>';
+    const openTxt = (it.open_now === true) ? L5('지금 영업 중', 'Open now', 'Đang mở cửa', '営業中', '營業中') : '';
+    const subLine = [cat, openTxt].filter(Boolean).join(' · ');
+    const headRate = dfDtHeadRateHtml(it, data);
+    const phone = it.phone || '';
+    const tel = dfTelHref(phone);
+    const gmap = (it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it);
+    const gsearch = gpSearchHref(it);
+    const naver = dfNaverHref(it);
+    const kakao = dfKakaoHref(it);
+    const linkedKey = dfLinkedKeyFor(it);
+    const consent = dfConsentUrlFor(it);
+    let bottom = '';
+    if (linkedKey) {
+      bottom = '<div class="df-dt-bottom">' +
+        '<button type="button" class="df-dt-book" data-pstore="' + esc(linkedKey) + '">' + L5('예약·문의', 'Booking · enquiry', 'Đặt chỗ · liên hệ', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
+      '</div>';
+    } else {
+      bottom = '<div class="df-dt-bottom">' +
+        '<a class="df-dt-ownerline" href="' + esc(consent) + '" target="_blank" rel="noopener noreferrer">' + L5('이 매장 사장님이신가요? 무료 등록 →', 'Do you own this store? List it free →', 'Bạn là chủ quán? Đăng ký miễn phí →', 'この店舗のオーナーですか？無料登録 →', '您是這家店老闆？免費登錄 →') + '</a>' +
+      '</div>';
+    }
+    const total = Math.max(dfSgTotal || 0, 0);
+    return '<article class="df-dt" data-dt-kind="' + (it.entity_type || 'smb') + '">' +
+      /* 1단 헤더 */
+      '<div class="df-dt-head">' +
+        thumb +
+        '<div class="df-dt-info">' +
+          '<h2 class="df-dt-name">' + name + '</h2>' +
+          (subLine ? '<p class="df-dt-cat">' + esc(subLine) + '</p>' : '') +
+          (headRate ? '<p class="df-dt-rate" id="dfDtRate">' + headRate + '</p>' : '<p class="df-dt-rate" id="dfDtRate" hidden></p>') +
+        '</div>' +
+        '<button type="button" class="df-dt-close" data-dtclose="1" aria-label="' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '</div>' +
+      (addr ? '<p class="df-dt-addr">' + esc(addr) + '</p>' : '') +
+      (phone ? '<p class="df-dt-meta"><a href="' + esc(tel) + '">' + esc(phone) + '</a>' + (it.hours ? ' · ' + esc(it.hours) : '') + '</p>' : (it.hours ? '<p class="df-dt-meta">' + esc(it.hours) + '</p>' : '')) +
+      /* 2단 알약 액션 버튼 (가로 스크롤 1줄) */
+      '<div class="df-dt-pills" role="group" aria-label="' + L5('바로가기', 'Quick actions', 'Truy cập nhanh', 'クイック移動', '快速前往') + '">' +
+        '<a class="df-dt-pill is-on" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + L5('구글 지도', 'Google Maps', 'Google Maps', 'Googleマップ', 'Google 地圖') + '</a>' +
+        '<a class="df-dt-pill" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + L5('구글 검색', 'Google Search', 'Tìm Google', 'Google検索', 'Google 搜尋') + '</a>' +
+        '<a class="df-dt-pill" href="' + esc(naver) + '" target="_blank" rel="noopener noreferrer">🟢 ' + L5('네이버', 'Naver', 'Naver', 'ネイバー', 'Naver') + '</a>' +
+        '<a class="df-dt-pill" href="' + esc(kakao) + '" target="_blank" rel="noopener noreferrer">🟡 ' + L5('카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao') + '</a>' +
+        (tel ? '<a class="df-dt-pill" href="' + esc(tel) + '">📞 ' + L5('전화', 'Call', 'Gọi', '電話', '電話') + '</a>' : '') +
+        '<button type="button" class="df-dt-pill" data-dtshare="1">🔗 ' + L5('공유', 'Share', 'Chia sẻ', '共有', '分享') + '</button>' +
+      '</div>' +
+      /* 3단 4대 평점 비교 (2×2) */
+      dfDtRatesHtml(it, data, failed) +
+      /* 4단 하단 */
+      bottom +
+      '<div class="df-dt-foot">' +
+        '<button type="button" class="df-dt-all" data-dtall="1">← ' + L5('전체 결과 보기', 'See all results', 'Xem tất cả kết quả', 'すべての結果を見る', '查看全部結果') + (total > 1 ? ' (' + total.toLocaleString() + L5('곳', ' places', ' quán', '店', ' 家') + ')' : '') + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function dfDtApplyRate(it, token, data, failed) {
+    if (dfDetail !== it || token !== dfDetailToken) return;
+    const rr = document.getElementById('dfDtRates');
+    if (rr) {
+      const box = document.createElement('div');
+      box.innerHTML = dfDtRatesHtml(it, data, failed);
+      const next = box.firstElementChild;
+      if (next) rr.parentNode.replaceChild(next, rr);
+    }
+    const hr = document.getElementById('dfDtRate');
+    if (hr && hr.hidden) {
+      const h = dfDtHeadRateHtml(it, data);
+      if (h) { hr.innerHTML = h; hr.hidden = false; }
+    }
+  }
+
+  function dfShareDetail() {
+    const it = dfDetail;
+    if (!it) return;
+    const url = (it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it);
+    const txt = [it.name, it.address].filter(Boolean).join(' · ');
+    try {
+      if (navigator.share) {
+        navigator.share({ title: it.name, text: txt, url: url }).catch(function () {});
+        return;
+      }
+    } catch (e) {}
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () {
+          toast(L5('매장 링크를 복사했습니다.', 'Store link copied.', 'Đã sao chép liên kết quán.', '店舗リンクをコピーしました。', '已複製店家連結。'));
+        }, function () { toast(url); });
+        return;
+      }
+    } catch (e) {}
+    toast(url);
+  }
+
+  /* 상세 1곳 보기 종료(UI만 정리) */
+  function dfExitDetailUi() {
+    if (!dfDetail) return;
+    dfDetail = null;
+    dfDetailToken += 1;
+    const host = document.getElementById('dirFront');
+    if (host) host.classList.remove('df-detail-on');
+    const box = document.getElementById('dfDetail');
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+    const mapEl = document.getElementById('dfMap');
+    if (mapEl) mapEl.classList.remove('df-detail');
+    const topEl = document.getElementById('dfMapTop');
+    if (topEl) topEl.classList.remove('is-detail');
+    if (dfDetailLayer) { try { dfDetailLayer.clearLayers(); } catch (e) {} }
+    try { if (dfMap) dfMap.closePopup(); } catch (e) {}
+  }
+  /* 상세 닫기 — 검색어를 유지한 채 목록 결과로 돌아간다(검색어가 없으면 기본 지역 화면) */
+  function dfCloseDetail() {
+    dfExitDetailUi();
+    dfRunSearch(false);
+  }
+
+  /* 선택한 매장 1곳만 — 지도에는 이 핀 하나만 zoom 17, 하단 시트에는 4단 상세 카드 한 장만 */
+  function dfShowDetail(it) {
+    if (!it || !it.name) return;
+    dfDetail = it;
+    const token = ++dfDetailToken;
+    const host = document.getElementById('dirFront');
+    if (host) host.classList.add('df-detail-on');
+    const ro = { id: it.id || '', name: it.name, address: it.address || '', lat: it.lat, lng: it.lng };
+    let entry = null;
+    try { entry = (window.KAMF_IKSAN && window.KAMF_IKSAN.rateCache) ? window.KAMF_IKSAN.rateCache(ro) : null; } catch (e) { entry = null; }
+    const box = document.getElementById('dfDetail');
+    if (box) { box.innerHTML = dfDetailHtml(it, entry ? entry.data : null, false); box.hidden = false; }
+    const topEl = document.getElementById('dfMapTop');
+    if (topEl) { topEl.classList.remove('is-suggesting'); topEl.classList.add('is-detail'); }
+    gpClearPins();
+    try { window.KAMF_IKSAN && window.KAMF_IKSAN.clearFocus && window.KAMF_IKSAN.clearFocus(); } catch (e) {}
+    if (dfMap && window.L) {
+      const mapEl = document.getElementById('dfMap');
+      if (mapEl) mapEl.classList.add('df-detail');
+      const lat = Number(it.lat), lng = Number(it.lng);
+      const ok = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+      if (ok) {
+        if (!dfDetailLayer) dfDetailLayer = L.layerGroup();
+        dfDetailLayer.clearLayers();
+        if (!dfMap.hasLayer(dfDetailLayer)) { try { dfDetailLayer.addTo(dfMap); } catch (e) {} }
+        const m = L.marker([lat, lng], { icon: dfDetailPinIcon(it), title: it.name, keyboard: false, zIndexOffset: 1200 }).addTo(dfDetailLayer);
+        m.bindPopup(dfDetailPopup(it), { maxWidth: 270, minWidth: 200, closeButton: true, autoPanPadding: [20, 20] });
+        dfProgramMove = true;
+        try { dfMap.setView([lat, lng], 17, { animate: false }); } catch (e) {}
+        setTimeout(function () { dfProgramMove = false; }, 90);
+        setTimeout(function () { try { dfMap.invalidateSize(); } catch (e) {} }, 60);
+      }
+    }
+    /* 3단 4대 평점 비교 — 구글·네이버·카카오·KAMF 실시간 조회(6시간 캐시)로 채운다 */
+    if (!entry || !entry.data) {
+      try {
+        if (window.KAMF_IKSAN && window.KAMF_IKSAN.rateGet) {
+          window.KAMF_IKSAN.rateGet(ro, false).then(function (j) {
+            dfDtApplyRate(it, token, j, false);
+          }, function () {
+            dfDtApplyRate(it, token, null, true);
+          });
+        } else {
+          dfDtApplyRate(it, token, null, true);
+        }
+      } catch (e) { dfDtApplyRate(it, token, null, true); }
+    }
+  }
+
+  /* 목록 카드·지도 팝업에서 「매장 정보」를 누르면 다크 모달 대신 지도 아래 밝은 바텀 시트로 (2026-12-21) */
+  window.KAMF_STORE_DETAIL_BY_ID = function (id, opts) {
+    let raw = null;
+    try { raw = (window.KAMF_IKSAN && window.KAMF_IKSAN.getItem) ? window.KAMF_IKSAN.getItem(id) : null; } catch (e) { raw = null; }
+    if (!raw) return false;
+    dfSgHide();
+    dfShowDetail(dfSgFromIk(raw));
+    if (opts && opts.focusRate) {
+      const rr = document.getElementById('dfDtRates');
+      if (rr && rr.scrollIntoView) { try { rr.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
+    }
+    return true;
+  };
 
   /* ── 통합 검색 카드 동의 → 3갈래 즉시 분기 (2026-12-18 확정) ──
      소상공인(매장) → 캄프 사장님 AI 매니저
@@ -6080,6 +6626,10 @@
       const liveVal = liveInput.value;
       if (liveVal && liveVal !== dirQuery) { dirQuery = liveVal; dfRegionTried = ''; }
     }
+    /* 전체 목록 검색을 시작하면 1곳 상세·후보 드롭다운은 닫는다 */
+    if (dfDetail) dfExitDetailUi();
+    if (dfSgOpen) dfSgHide();
+    dfSyncSearchClear();
     /* 매장 이름이 다른 도시 매장이면 그 도시로 먼저 이동한다. */
     if (dfStoreNameJump(animate)) return;
     /* 검색어에 지역명(강남구·해운대구·제주시…)이 있으면 그 지역으로 넘어간 뒤 다시 돈다. */
@@ -10367,9 +10917,42 @@
         dfMapFocus(focusBtn.dataset.dfocus, true);
         return;
       }
-      if (t.closest('[data-daifind]')) {
+      /* ── 자동완성 후보 · 1곳 상세 · 검색어 지우기 (2026-12-21) ── */
+      const sgRow = t.closest('[data-sg-idx]');
+      if (sgRow) {
         e.preventDefault();
-        dfRunSearch(true);
+        dfPickSuggest(Number(sgRow.getAttribute('data-sg-idx')) || 0);
+        return;
+      }
+      if (t.closest('[data-sg-all]')) {
+        e.preventDefault();
+        dfSgAll();
+        return;
+      }
+      if (t.closest('#dfSearchClear')) {
+        e.preventDefault();
+        const input = document.getElementById('dirSearch');
+        if (input) { input.value = ''; try { input.focus(); } catch (e2) {} }
+        dirQuery = '';
+        dfSyncSearchClear();
+        dfSgHide();
+        if (dfDetail) dfExitDetailUi();
+        dfRunSearch(false);
+        return;
+      }
+      if (t.closest('[data-dtclose]')) {
+        e.preventDefault();
+        dfCloseDetail();
+        return;
+      }
+      if (t.closest('[data-dtshare]')) {
+        e.preventDefault();
+        dfShareDetail();
+        return;
+      }
+      if (t.closest('[data-dtall]')) {
+        e.preventDefault();
+        dfSgAll();
         return;
       }
       const jumpBtn = t.closest('[data-djump]');
@@ -10724,8 +11307,19 @@
       if (e.target && e.target.id === 'dirSearch') {
         if ((e.target.value || '') !== dirQuery) dfRegionTried = '';
         dirQuery = e.target.value || '';
+        dfSyncSearchClear();
         clearTimeout(dirDebounce);
-        dirDebounce = setTimeout(function () { dfRunSearch(false); }, 160);
+        clearTimeout(dfSgTimer);
+        const v = dirQuery.trim();
+        if (!v) {
+          /* 검색어를 지우면 후보·상세를 닫고 기본 지역 화면으로 돌아간다 */
+          dfSgHide();
+          if (dfDetail) dfExitDetailUi();
+          dfRunSearch(false);
+          return;
+        }
+        /* 입력 중에는 하단 시트·지도를 건드리지 않고, 200ms 뒤 후보 드롭다운만 띄운다 */
+        dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 200);
         return;
       }
       if (e.target && e.target.matches && e.target.matches('[data-rvwnote]')) {
@@ -10746,18 +11340,41 @@
       if (e.target && e.target.id === 'dirSearch' && e.key === 'Enter') {
         e.preventDefault();
         clearTimeout(dirDebounce);
-        dfRunSearch(true);
+        clearTimeout(dfSgTimer);
+        /* 후보가 1곳이면 그 매장 상세로, 여러 곳이면 전체 목록으로 (화살표 선택이 있으면 그 후보) */
+        dfEnterAction();
+        return;
+      }
+      if (e.target && e.target.id === 'dirSearch' && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+        if (!dfSgOpen || !dfSgItems.length) return;
+        e.preventDefault();
+        const n = dfSgItems.length;
+        let i = dfSgActive;
+        if (e.key === 'ArrowDown') i = (i + 1) % n;
+        else i = (i <= 0 ? n - 1 : i - 1);
+        dfSgActive = i;
+        dfSgRender();
+        const el = document.getElementById('dfSgOpt' + i);
+        if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'nearest' }); } catch (e2) {} }
+        return;
+      }
+      if (e.target && e.target.id === 'dirSearch' && e.key === 'Escape') {
+        if (dfSgOpen) { e.preventDefault(); dfSgHide(); }
       }
     });
 
-    /* 한글 조합(삼성 키보드 등)이 끝나는 순간 바로 검색한다 —
-       조합 중 input 이벤트만으로는 마지막 글자가 검색어에 안 들어오거나, Enter 없이 결과가 안 나오던 문제. */
+    /* 한글 조합(삼성 키보드 등)이 끝나는 순간 바로 후보를 찾는다 —
+       조합 중 input 이벤트만으로는 마지막 글자가 검색어에 안 들어오거나, Enter 없이 후보가 안 나오던 문제. */
     document.addEventListener('compositionend', function (e) {
       if (!e.target || e.target.id !== 'dirSearch') return;
       if ((e.target.value || '') !== dirQuery) dfRegionTried = '';
       dirQuery = e.target.value || '';
+      dfSyncSearchClear();
       clearTimeout(dirDebounce);
-      dfRunSearch(false);
+      clearTimeout(dfSgTimer);
+      const v = dirQuery.trim();
+      if (!v) { dfSgHide(); if (dfDetail) dfExitDetailUi(); dfRunSearch(false); return; }
+      dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 120);
     });
 
     document.addEventListener('submit', function (e) {
