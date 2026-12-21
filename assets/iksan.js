@@ -577,11 +577,11 @@
     var region = RN(state.active, 0);
     var cond = q ? '“' + q + '”' : (state.dong || state.cat || '');
     return [
-      '현재 지역(' + region + ')에서 ' + cond + '에 맞는 매장을 찾지 못했습니다. ① 위 시·도 → 시·군·구에서 다른 지역을 고르거나 ② “강남구 카페”, “나트랑 스파”처럼 지역명을 함께 넣어 보세요. ③ 업종·행정동 조건을 줄이면 결과가 넓어집니다.',
-      'No store in ' + RN(state.active, 1) + ' matches ' + (q ? '“' + q + '”' : 'these filters') + '. Pick another district above, or include the area in the search, such as “Gangnam cafe” or “Nha Trang spa”. Loosening the category and neighbourhood filters also widens the results.',
-      'Không có quán nào ở ' + RN(state.active, 2) + ' phù hợp ' + (q ? '“' + q + '”' : 'bộ lọc này') + '. Hãy chọn quận/huyện khác ở trên, hoặc nhập kèm khu vực như “quán cà phê Gangnam”, “spa Nha Trang”. Bỏ bớt điều kiện ngành/phường cũng sẽ mở rộng kết quả.',
-      RN(state.active, 3) + 'で ' + cond + ' に合う店舗が見つかりませんでした。上の市区郡で別の地域を選ぶか、「江南カフェ」「ニャチャンスパ」のように地域名を一緒に入れてください。業種・行政区の条件を減らすと結果が広がります。',
-      RN(state.active, 4) + '找不到符合 ' + cond + ' 的店家。請在上方改選市郡區，或像「江南咖啡」「芽莊 Spa」一樣把地區名一起輸入。減少業別、行政區條件也會擴大結果。'
+      '현재 지역(' + region + ')에서 ' + cond + '에 맞는 매장이 없습니다. 다른 지역이나 다른 검색어로 찾아보세요.',
+      'No store in ' + RN(state.active, 1) + ' matches ' + (q ? '“' + q + '”' : 'these filters') + '. Try another area or search words.',
+      'Không có quán nào ở ' + RN(state.active, 2) + ' phù hợp ' + (q ? '“' + q + '”' : 'bộ lọc này') + '. Hãy thử khu vực hoặc từ khoá khác.',
+      RN(state.active, 3) + 'で ' + cond + ' に合う店舗がありません。別の地域や検索語でお試しください。',
+      RN(state.active, 4) + '找不到符合 ' + cond + ' 的店家。請換個地區或搜尋字詞再試。'
     ];
   }
 
@@ -2150,8 +2150,6 @@
       if (cnt) cnt.textContent = headText(res);
       if (note) {
         var bits = [];
-        if (res.unknown.length) bits.push(TT(['AIDODO 통합 DB에 없는 조건: ', 'Conditions not in the integrated DB: ', 'Điều kiện không có trong CSDL tích hợp: ', 'AIDODO統合DBにない条件: ', 'AIDODO 整合資料庫中沒有的條件：']) + res.unknown.join(', '));
-        if (state.sit) bits.push(TT(['동행·분위기 조건은 통합 DB에 없습니다. 통합 DB 매장은 업종·상호로 후보를 추린 추정이고, 사장님 AI 연동 매장만 확인된 속성으로 매칭합니다.', 'Companions and mood are not in the integrated DB. Stores from it are an estimate from category and name; only linked stores match on confirmed attributes.', 'Đồng hành và không khí không có trong CSDL tích hợp. Quán từ CSDL này chỉ là ước lượng theo ngành và tên; chỉ quán đã liên kết mới khớp theo thuộc tính đã xác nhận.', '同行・雰囲気は統合DBにありません。統合DB店舗は業種・店名からの推定で、連携店のみ確認済み属性で照合します。', '同行與氣氛不在整合資料庫中。整合資料庫店家僅以業別、店名推定，只有已連結店家依確認屬性比對。']));
         if (res.catIntent && res.nameOnly) bits.push(TT(['상호에 같은 글자가 들어간 다른 업종 ' + nfmt(res.nameOnly) + '곳은 업종이 달라 목록·지도·집계에서 빼 두었습니다.', nfmt(res.nameOnly) + ' shop(s) with the same word in the name but another category are left out of the list, map and count.', nfmt(res.nameOnly) + ' quán có cùng chữ trong tên nhưng khác ngành đã được tách khỏi danh sách, bản đồ và số đếm.', '店名に同じ文字が入る別業種 ' + nfmt(res.nameOnly) + '店は、業種が違うため一覧・地図・集計から外しました。', '店名含相同字詞但業別不同的 ' + nfmt(res.nameOnly) + ' 家，已從清單、地圖與計數中排除。']));
         if (res.dishFallback) bits.push(TT(['이 지역에 “' + (state.key || '') + '” 전용 매장이 없어 한식 매장 전체를 보여 줍니다. 지역을 넓히거나 다른 음식으로 찾아보세요.', 'No dedicated “' + (state.key || '') + '” shop in this area, so all Korean-food shops are shown. Widen the area or try another dish.', 'Không có quán chuyên “' + (state.key || '') + '” ở khu vực này nên hiển thị toàn bộ quán món Hàn. Hãy mở rộng khu vực hoặc thử món khác.', 'この地域に「' + (state.key || '') + '」専門店がないため、韓食店全体を表示します。地域を広げるか別の料理でお試しください。', '此地區沒有「' + (state.key || '') + '」專門店，因此顯示韓式店家全部。請擴大範圍或改找其他料理。']));
         /* 해외 도시에서 '한식' 등록 매장이 없거나 1~2곳뿐일 때 — 가까운 업종을 함께 보여 준 이유를 밝힌다. */
@@ -2165,18 +2163,17 @@
           var hanN = nfmt(res.hanCount || 0);
           var allN = nfmt(res.list.length);
           bits.push(res.hanCount
-            ? TT(['이 지역 AIDODO 통합 DB에 “한식”으로 등록된 매장이 ' + hanN + '곳뿐이라, 바비큐·아시아 음식처럼 결이 가까운 업종도 함께 보여 줍니다(모두 ' + allN + '곳). 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
-                'Only ' + hanN + ' shop in the AIDODO integrated DB for this area is registered as “Korean”, so nearby categories such as BBQ and Asian food are shown as well (' + allN + ' in total). Korean restaurants appear here once their owner connects.',
-                'CSDL tích hợp AIDODO ở khu vực này chỉ có ' + hanN + ' quán đăng ký ngành “món Hàn”, nên hiển thị thêm các ngành gần như BBQ và món Á (tổng ' + allN + ' quán). Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
-                'この地域のAIDODO統合DBで「韓食」業種に登録されているのは ' + hanN + '店だけのため、焼肉（BBQ）・アジア料理など近い業種も合わせて表示します（計 ' + allN + '店）。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
-                '此地區的AIDODO 整合資料庫只有 ' + hanN + ' 家登記為「韓式」業別，因此一併顯示燒烤、亞洲料理等鄰近業別（共 ' + allN + ' 家）。實際的韓式餐廳會在老闆連結後出現在這裡。'])
-            : TT(['이 지역 AIDODO 통합 DB에 “한식” 업종으로 등록된 매장이 없어, 대신 바비큐·아시아 음식처럼 결이 가까운 업종 ' + allN + '곳을 보여 줍니다. 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
-                'The AIDODO integrated DB has no shop registered under “Korean” in this area, so ' + allN + ' nearby shops such as BBQ and Asian food are shown instead. Korean restaurants appear here once their owner connects.',
-                'CSDL tích hợp AIDODO ở khu vực này chưa có quán đăng ký ngành “món Hàn”, nên tạm hiển thị ' + allN + ' quán thuộc ngành gần như BBQ và món Á. Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
-                'この地域のAIDODO統合DBには「韓食」業種の店舗が登録されていないため、代わりに焼肉（BBQ）・アジア料理など近い業種 ' + allN + '店を表示します。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
-                '此地區的AIDODO 整合資料庫沒有登記為「韓式」業別的店家，因此改為顯示燒烤、亞洲料理等鄰近業別 ' + allN + ' 家。實際的韓式餐廳會在老闆連結後出現在這裡。']));
+            ? TT(['이 지역에 “한식”으로 등록된 매장이 ' + hanN + '곳뿐이라, 바비큐·아시아 음식처럼 결이 가까운 업종도 함께 보여 줍니다(모두 ' + allN + '곳). 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
+                'Only ' + hanN + ' shop in this area is listed as “Korean”, so nearby categories such as BBQ and Asian food are shown as well (' + allN + ' in total). Korean restaurants appear here once their owner connects.',
+                'Khu vực này chỉ có ' + hanN + ' quán đăng ký ngành “món Hàn”, nên hiển thị thêm các ngành gần như BBQ và món Á (tổng ' + allN + ' quán). Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
+                'この地域で「韓食」業種に登録されているのは ' + hanN + '店だけのため、焼肉（BBQ）・アジア料理など近い業種も合わせて表示します（計 ' + allN + '店）。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
+                '此地區只有 ' + hanN + ' 家登記為「韓式」業別，因此一併顯示燒烤、亞洲料理等鄰近業別（共 ' + allN + ' 家）。實際的韓式餐廳會在老闆連結後出現在這裡。'])
+            : TT(['이 지역에 “한식”으로 등록된 매장이 없어, 대신 바비큐·아시아 음식처럼 결이 가까운 업종 ' + allN + '곳을 보여 줍니다. 실제 한식당은 사장님이 연동하면 이 목록에 올라갑니다.',
+                'No shop is listed under “Korean” in this area, so ' + allN + ' nearby shops such as BBQ and Asian food are shown instead. Korean restaurants appear here once their owner connects.',
+                'Khu vực này chưa có quán đăng ký ngành “món Hàn”, nên tạm hiển thị ' + allN + ' quán thuộc ngành gần như BBQ và món Á. Quán Hàn thật sẽ xuất hiện khi chủ quán liên kết.',
+                'この地域に「韓食」業種の店舗が登録されていないため、代わりに焼肉（BBQ）・アジア料理など近い業種 ' + allN + '店を表示します。実際の韓国食堂はオーナー連携後にここへ掲載されます。',
+                '此地區沒有登記為「韓式」業別的店家，因此改為顯示燒烤、亞洲料理等鄰近業別 ' + allN + ' 家。實際的韓式餐廳會在老闆連結後出現在這裡。']));
         }
-        if (!res.list.length) bits.push(TT(emptyLine()));
         /* 결과가 5곳 미만이면 「구글 지도에서 더 찾기」 — 공공데이터에 적은 지역·업종만 보여 주는 한계를
            숨기지 않고, 지금 바로 더 찾을 수 있는 길을 준다. (Google Places 보강 API가 준비되면 이 자리에 합산) */
         var gmore = !!(state.key && res.list.length < 5);
@@ -2189,7 +2186,7 @@
           ga.target = '_blank';
           ga.rel = 'noopener';
           ga.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([state.key, RN(state.active, 0)].filter(Boolean).join(' '));
-          ga.textContent = TT(['통합 DB에 적은 곳이에요 — 구글 지도에서 더 찾기 ↗', 'Only a few in the integrated DB — see more on Google Maps ↗', 'CSDL tích hợp có ít quán — xem thêm trên Google Maps ↗', '統合DBには少ない地域です — Googleマップでさらに探す ↗', '整合資料庫中較少 — 在 Google 地圖找更多 ↗']);
+          ga.textContent = TT(['구글 지도에서 더 찾기 ↗', 'See more on Google Maps ↗', 'Xem thêm trên Google Maps ↗', 'Googleマップでさらに探す ↗', '在 Google 地圖找更多 ↗']);
           note.appendChild(ga);
         }
         if (res.catIntent && res.nameOnly) {

@@ -687,9 +687,9 @@
       try {
         map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
       } catch (e) { return; }
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        maxZoom: 19, keepBuffer: 4, updateWhenIdle: false, updateWhenZooming: false,
+        attribution: 'Tiles © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
       }).addTo(map);
       L.circle([c.ref.lat, c.ref.lng], {
         radius: 1000, color: '#0E5B52', weight: 1, opacity: .75, dashArray: '4 5', fill: false

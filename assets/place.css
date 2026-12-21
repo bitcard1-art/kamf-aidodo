@@ -2335,3 +2335,100 @@ body.is-owner .foot-links .foot-guest{display:none;}
 /* 2026-12-19 — AI 상담(고객센터) 플로팅 버튼이 동의 모달·하단 CTA를 가리지 않게: 모달이 열린 동안 숨김 */
 body:has(.modal.open) [data-aidodo-cs],
 body:has(.modal.open) #aidodoCsBtn {display:none!important;}
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-21 · 구글 지도형 첫 화면(Map-first) + 통합 검색 결과 정리
+   · 지도가 첫 화면 상단을 크게 채우고, 그 위에 알약형 검색창·빠른 칩을 올린다.
+   · 시·도/시·군·구/업종/행정동 선택기는 접힌 「지역·업종 직접 고르기」 안으로 숨긴다.
+   · 지도 아래 시트(.df-results)에 결과 카드가 바로 이어진다.
+   ════════════════════════════════════════════════════════════ */
+.df-main{margin:8px 0 0;}
+.df-split{margin:0;align-items:start;}
+.df-map-top{position:absolute;top:10px;left:10px;right:10px;z-index:450;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
+.df-map-top > *{pointer-events:auto;}
+.df-map-top .df-searchbig{border-radius:999px;border-color:rgba(255,255,255,.9);background:#fff;box-shadow:0 6px 20px rgba(12,31,28,.18);min-height:50px;padding:5px 5px 5px 16px;}
+.df-map-top .df-quickchips,.df-map-top .df-trendwrap{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px 0 3px;max-width:100%;}
+.df-map-top .df-quickchips::-webkit-scrollbar,.df-map-top .df-trendwrap::-webkit-scrollbar{display:none;}
+.df-map-top .df-quickchips > *,.df-map-top .df-trendwrap > *{flex:none;}
+.df-map-top .df-trendchips{flex-wrap:nowrap;flex:none;}
+.df-map-top .df-chip,.df-map-top .df-nearchip,.df-map-top .df-trend-k{background:#fff;border-color:#DFE7E4;box-shadow:0 2px 8px rgba(12,31,28,.14);}
+.df-map-top .df-nearchip{background:#F2FBF7;}
+.df-map-top .df-trendchip{background:#FFF8F1;border-color:#F0D4BC;}
+.df-map-top .df-trend-k{display:inline-flex;align-items:center;height:32px;padding:0 10px;border-radius:999px;border:1px solid #DFE7E4;font-size:11px;}
+.df-trendwrap[hidden]{display:none !important;}
+.df-map-canvas{height:clamp(520px,68vh,660px);}
+.df-map-fabs{position:absolute;right:10px;bottom:32px;z-index:440;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
+.df-fab{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;box-shadow:0 4px 16px rgba(12,31,28,.2);font-family:inherit;font-size:12px;font-weight:790;color:var(--teal-ink);cursor:pointer;white-space:nowrap;}
+.df-fab svg{width:16px;height:16px;color:var(--teal-3);flex:none;}
+.df-fab-loc{width:42px;padding:0;}
+.df-fab-scan{background:var(--teal);border-color:var(--teal);color:#fff;}
+.df-fab-scan svg{color:#fff;}
+.df-fab-scan.is-ready{box-shadow:0 6px 18px -6px rgba(14,91,82,.7);}
+.df-fab:active{transform:scale(.97);}
+.df-sheet-grab{display:none;}
+.df-regionfold{margin:2px 0 0;border:1px solid var(--line-2);border-radius:12px;background:#FBFDFC;}
+.df-regionfold > summary{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;}
+.df-regionfold > summary::-webkit-details-marker{display:none;}
+.df-regionfold > summary::after{content:"▾";margin-left:auto;font-size:10px;color:var(--muted-2);}
+.df-regionfold[open] > summary::after{content:"▴";}
+.df-regionfold .df-region-bar{margin:0;border:0;border-top:1px solid var(--line-2);border-radius:0 0 12px 12px;box-shadow:none;}
+.df-results{scroll-margin-top:68px;}
+.df-results .df-ainote{margin:2px 0 8px;}
+.df-results .df-situ-wrap{margin:2px 0 6px;}
+.ik-results-head[hidden],.ik-note[hidden],.ik-gp[hidden],.df-ainote[hidden],.df-map-fallback[hidden]{display:none !important;}
+#ikGrid[hidden],#dirGrid[hidden],#dfKrsysHit[hidden],#dfSearchHint[hidden],#dirEmpty[hidden],#dfScanNote[hidden],#ikScan[hidden]{display:none !important;}
+.ik-gp-note:empty{display:none;}
+.ik-gp-card .ik-lead{margin-top:0;}
+.ik-gp-card .ik-gp-src{margin:2px 0 0;}
+.ik-gp-card .ik-gp-star{font-size:12px;font-weight:800;color:#8A6524;}
+.ik-gp-card .ik-card-acts{margin-top:8px;}
+
+@media (max-width:900px){
+  .df-split{grid-template-columns:1fr;gap:0;}
+  .df-map-wrap{border-radius:0;border-left:0;border-right:0;border-top:0;}
+  .df-map-canvas{height:clamp(430px,62vh,640px);}
+  .df-results{position:relative;margin-top:-18px;padding:9px 16px 0;border-radius:22px 22px 0 0;background:#fff;box-shadow:0 -10px 28px -18px rgba(12,31,28,.4);z-index:1;}
+  .df-sheet-grab{display:block;width:42px;height:4px;border-radius:99px;background:#D5DFDB;margin:0 auto 9px;}
+  .df-results{scroll-margin-top:64px;}
+}
+@media (max-width:760px){
+  .df-split{margin-left:-16px;margin-right:-16px;}
+  .df-map-top{top:8px;left:8px;right:8px;gap:7px;}
+  .df-map-top .df-searchbig{padding:4px 4px 4px 14px;}
+  .df-map-top .df-searchbig input{height:42px;}
+  .df-map-top .df-aifind{height:38px;}
+  .df-map-canvas{height:clamp(430px,60vh,620px);}
+  .df-fab{height:40px;font-size:11.6px;padding:0 12px;}
+  .df-fab-loc{width:40px;padding:0;}
+  .df-results{padding:8px 16px 0;margin-top:-18px;}
+}
+
+/* 2026-12-21 · 로딩 스켈레톤·스피너 (API 응답 대기 중 즉시 표시) */
+.ik-skel{pointer-events:none;}
+.ik-skel .skel-b{background:linear-gradient(90deg,#EDF2F0 25%,#F7FAF9 37%,#EDF2F0 63%);background-size:400% 100%;animation:kamfSkel 1.25s ease infinite;border-color:transparent;}
+.skel-l{height:12px;margin:7px 0 0;border-radius:7px;background:linear-gradient(90deg,#EDF2F0 25%,#F7FAF9 37%,#EDF2F0 63%);background-size:400% 100%;animation:kamfSkel 1.25s ease infinite;}
+.skel-l.skel-gap{margin-top:12px;}
+.skel-l.w30{width:30%;}.skel-l.w55{width:55%;}.skel-l.w75{width:75%;}.skel-l.w95{width:95%;}
+@keyframes kamfSkel{0%{background-position:100% 0;}100%{background-position:0 0;}}
+.df-ainote.is-loading .df-ai-body::before{content:"";display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-2px;border:2px solid #CFE7E1;border-top-color:var(--teal);border-radius:50%;animation:dfspin .8s linear infinite;}
+@keyframes dfspin{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.ik-skel .skel-b,.skel-l{animation:none;}.df-ainote.is-loading .df-ai-body::before{animation:none;}}
+
+/* 2026-12-21 · 접힌 필터 칩 두 개를 한 줄로 (첫 화면 시트를 구글 지도처럼 간결하게) */
+.df-filterrow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;}
+.df-filterrow > details{flex:0 1 auto;margin:0;border:1px solid var(--line-2);border-radius:999px;background:#F7FAF9;overflow:hidden;}
+.df-filterrow > details[open]{flex:1 1 100%;border-radius:12px;background:#FBFDFC;}
+.df-filterrow > details > summary{padding:7px 12px;gap:6px;white-space:nowrap;}
+.df-filterrow > details[open] > summary{border-bottom:1px solid var(--line-2);border-radius:0;}
+.df-filterrow .df-situ-k{font-size:11.6px;font-weight:780;letter-spacing:.01em;text-transform:none;color:#3C514B;}
+.df-filterrow .df-situ-c{font-size:10.8px;display:none;}
+.df-filterrow > details[open] .df-situ-c{display:inline;}
+.df-filterrow .df-situ{display:flex;flex-wrap:wrap;gap:6px;padding:9px 10px;border:0;background:transparent;border-radius:0;}
+.df-filterrow .df-region-bar{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent;}
+.df-filterrow .df-situ-wrap > summary::after,.df-filterrow .df-regionfold > summary::after{content:"▾";margin-left:2px;}
+
+/* 2026-12-21 · 레이어 순서 — 지도 오버레이·플로팅 버튼·결과 시트가 sticky 헤더(z70) 위로 올라오지 않게 */
+.df-map-wrap{position:relative;z-index:0;}
+.df-results{position:relative;z-index:1;}
+@media (max-width:900px){ .df-results{z-index:1;} }
+.ik-batchnote:empty{display:none;}
