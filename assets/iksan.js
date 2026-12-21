@@ -685,18 +685,31 @@
       if (dup) return;
       seen.push(x); out.push(x);
     });
-    /* 상호 변형 — 같은 대분류·80m 안에서만 */
+    /* 상호 변형 — 같은 대분류·80m 안에서만. 좌표 0.001°(약 110m) 격자로 후보를 좁혀
+       매장 수만 곳(서울 중구 24,847곳)에서도 결과를 그리는 동안 멈칫하지 않게 한다 (2026-12-21). */
     var kept = [];
+    var grid = {};
     out.forEach(function (x) {
-      if (normKey(x.name)) {
-        for (var i = 0; i < kept.length; i++) {
-          var p = kept[i];
-          if (x.catL && p.catL && x.catL !== p.catL) continue;
-          if (Math.abs(x.lat - p.lat) > 0.001 || Math.abs(x.lng - p.lng) > 0.001) continue;
-          if (distM(x, p) <= 80 && sameStoreName(x.name, p.name)) return;
+      var gx = Math.floor(Number(x.lat) * 1000), gy = Math.floor(Number(x.lng) * 1000);
+      if (normKey(x.name) && isFinite(gx) && isFinite(gy)) {
+        for (var dx = -1; dx <= 1; dx++) {
+          for (var dy = -1; dy <= 1; dy++) {
+            var arr = grid[(gx + dx) + ',' + (gy + dy)];
+            if (!arr) continue;
+            for (var i = 0; i < arr.length; i++) {
+              var p = arr[i];
+              if (x.catL && p.catL && x.catL !== p.catL) continue;
+              if (Math.abs(x.lat - p.lat) > 0.001 || Math.abs(x.lng - p.lng) > 0.001) continue;
+              if (distM(x, p) <= 80 && sameStoreName(x.name, p.name)) return;
+            }
+          }
         }
       }
       kept.push(x);
+      if (isFinite(gx) && isFinite(gy)) {
+        var gk = gx + ',' + gy;
+        (grid[gk] || (grid[gk] = [])).push(x);
+      }
     });
     return kept;
   }
@@ -784,8 +797,65 @@
     return true;
   }
 
+  /* ── 위치 힌트로 첫 지역 정하기 (2026-12-21 첫 화면 경량화) ──
+     위치 권한이 이미 허용된 기기(재방문·설치 앱)에서는 index.html 의 KAMF_GEO_HINT 가 현재 위치를 먼저 받는다.
+     그 위치에 맞는 지역이 정해질 때까지 기본 지역(서울 중구=2.4MB·24,847곳) JSON 을 받지 않고 기다린다 —
+     나트랑에 있으면서 서울 중구를 먼저 받으면 첫 화면이 그만큼 늦어진다. */
+  var START = null;          /* 위치·목록 준비가 끝나 첫 지역을 정하는 동안의 Promise */
+  var START_CENTERS = null;  /* 행정동 매장 중심 색인(data/region-centers.json) */
+  function loadStartCenters() {
+    if (START_CENTERS) return Promise.resolve(START_CENTERS);
+    return fetch('data/region-centers.json', { cache: 'force-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { START_CENTERS = (j && j.c) || null; return START_CENTERS; })
+      .catch(function () { return null; });
+  }
+  function nearestStartCode(lat, lng) {
+    var best = null;
+    var km = function (aLat, aLng, bLat, bLng) {
+      var rad = Math.PI / 180;
+      var dLat = (bLat - aLat) * rad, dLng = (bLng - aLng) * rad;
+      var s = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 6371 * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
+    };
+    var consider = function (code, cLat, cLng) {
+      if (!REGIONS[code]) return;
+      var d = km(lat, lng, cLat, cLng);
+      if (!best || d < best.km) best = { km: d, code: code };
+    };
+    /* ① 행정동 매장 중심 — 가장 촘촘한 색인 (app.js dfNearestRegion 과 같은 기준) */
+    if (START_CENTERS) {
+      Object.keys(START_CENTERS).forEach(function (code) {
+        var pts = START_CENTERS[code] || [];
+        for (var i = 0; i < pts.length; i++) consider(code, pts[i][0], pts[i][1]);
+      });
+    }
+    /* ② 시·군·구 대표점 — 색인을 못 읽었을 때의 대안 */
+    if (NAT.manifest && NAT.manifest.sido) {
+      NAT.manifest.sido.forEach(function (sd) {
+        (sd.sigungu || []).forEach(function (sg) {
+          if (sg && sg.code && sg.center) consider(sg.code, sg.center[0], sg.center[1]);
+        });
+      });
+    }
+    /* ③ 해외 95개 도시 — 더 가까우면 그 도시 */
+    EXT_CODES.forEach(function (k) {
+      var c = EXT[k];
+      if (c && c.center) consider(k, c.center[0], c.center[1]);
+    });
+    return best ? best.code : '';
+  }
+
   function load(key) {
     var k = resolveKey(key || state.active);
+    /* 위치 힌트로 첫 지역을 정하는 동안에는 기본 지역(서울 중구) JSON 을 받지 않고 기다린다. */
+    if (START && k === DEFAULT_CODE && !state.cache[k]) {
+      var sx = START;
+      return sx.then(function () {
+        var k2 = resolveKey(state.active);
+        return load(k2 || k);
+      }, function () { return load(k); });
+    }
     if (!REGIONS[k]) {
       /* 아직 manifest 를 읽기 전이면 읽은 뒤 같은 키로 다시 시도한다(한 번만). */
       return ensureManifest().then(function () {
@@ -1592,10 +1662,12 @@
 
   function buildCluster() {    if (state.cluster || !state.items) return;
     var opts = {
-      chunkedLoading: true, chunkInterval: 140, chunkDelay: 40,
+      chunkedLoading: true, chunkInterval: 100, chunkDelay: 25,
       disableClusteringAtZoom: 16, maxClusterRadius: 58,
       spiderfyOnMaxZoom: false, showCoverageOnHover: false,
-      zoomToBoundsOnClick: true, animate: false
+      zoomToBoundsOnClick: true, animate: false,
+      /* 뷰포트 밖 마커는 지도에서 떼어 둔다 — 드래그·줌 때 화면 밖 마커까지 움직이지 않게 (기본값 true 명시) */
+      removeOutsideVisibleBounds: true
     };
     var g = (L.markerClusterGroup && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches === false)
       ? L.markerClusterGroup(opts)
@@ -1730,7 +1802,9 @@
     state.hitPlain = L.layerGroup().addTo(map);
     state.hits = (L.markerClusterGroup) ? L.markerClusterGroup({
       disableClusteringAtZoom: 15, maxClusterRadius: 46, showCoverageOnHover: false,
-      spiderfyOnMaxZoom: true, animate: false, chunkedLoading: false,
+      spiderfyOnMaxZoom: true, animate: false,
+      /* 검색 결과 핀도 한 번에 다 붙이지 않고 프레임을 나눠 붙인다 — 드래그·줌 버벅임 방지 (2026-12-21) */
+      chunkedLoading: true, chunkInterval: 100, chunkDelay: 25, removeOutsideVisibleBounds: true,
       iconCreateFunction: function (c) {
         var n = c.getChildCount();
         var size = n < 10 ? 34 : (n < 100 ? 42 : 48);
@@ -3355,6 +3429,28 @@
       setRegion(target);
       ensureManifest();
       ensureDongIndex();
+      return;
+    }
+    /* 위치 권한이 이미 허용된 기기 — 위치에 맞는 지역을 먼저 정하고 그 지역 JSON 만 받는다.
+       (기본 지역 서울 중구를 먼저 받으면 나트랑 등 다른 도시에서는 2.4MB 를 그냥 버리게 된다) */
+    var hint = (!code && window.KAMF_GEO_HINT && window.KAMF_GEO_HINT.then) ? window.KAMF_GEO_HINT : null;
+    if (hint) {
+      START = Promise.all([
+        ensureManifest(),
+        Promise.race([hint, new Promise(function (r) { setTimeout(function () { r(null); }, 1600); })]),
+        loadStartCenters()
+      ]).then(function (res) {
+        var h = res[1], pick = '';
+        try { if (h && isFinite(h.lat) && isFinite(h.lng)) pick = nearestStartCode(h.lat, h.lng); } catch (e) {}
+        var t2 = (pick && REGIONS[pick]) ? pick : target;
+        START = null;
+        if (REGIONS[t2]) { var p = setRegion(t2); ensureDongIndex(); return p; }
+        ensureDongIndex();
+        return [];
+      }).catch(function () {
+        START = null;
+        if (REGIONS[target]) setRegion(target);
+      });
       return;
     }
     /* 지역 목록(manifest)을 먼저 읽고 기본 지역(서울 중구)을 올린다.

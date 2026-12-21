@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v170-20261221thumbs2';
+const VERSION = 'kamf-v171-20261221perf1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -15,8 +15,8 @@ const SHELL = [
   '/assets/vendor/leaflet.markercluster.js',
   '/assets/vendor/MarkerCluster.css',
   '/assets/vendor/MarkerCluster.Default.css',
-  '/assets/qrcode.min.js',
-  '/assets/jsqr.min.js',
+  /* qrcode·jsqr·owner-area·owner-crm·pay-welfare·flywheel 은 첫 화면 경량화로 필요할 때 로드한다
+     (2026-12-21) — 셸 install 에서 미리 받지 않고, 처음 쓸 때 RUNTIME_CACHE 에 캐시된다. */
   '/assets/thumbs.js',
   '/assets/thumbs/auto.webp',
   '/assets/thumbs/bakery.webp',
@@ -72,10 +72,7 @@ const SHELL = [
   '/assets/app.js',
   '/assets/intl-regions.js',
   '/assets/iksan.js',
-  '/assets/owner-area.js',
-  '/assets/owner-crm.js',
   '/assets/owner-crm.css',
-  '/assets/flywheel.js',
   '/assets/flywheel.css',
   '/assets/crm.js',
   '/assets/crm.css',
@@ -83,7 +80,6 @@ const SHELL = [
   '/assets/aidodo-brand.js?v=20261221b',
   '/assets/aidodo-logo-mark.png',
   '/assets/aidodo-logo-full.png',
-  '/assets/pay-welfare.js',
   '/assets/pay-welfare.css',
   '/assets/native-bridge.js',
   '/assets/icon-192.png',

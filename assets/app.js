@@ -16,6 +16,42 @@
   }
   const KAMF_LOGIN_URL = kamfAccountUrl(KAMF_OWNER_URL);
 
+  /* ── 비핵심 스크립트 지연 로더 (2026-12-21 첫 화면 경량화) ──
+     손님 첫 화면에는 쓰지 않는 사장님·QR·복지 모듈(약 600KB)은 index.html 에서 빼고,
+     해당 화면·버튼을 열 때 그때 받는다. 이미 로드돼 있으면 즉시 resolve. */
+  const KAMF_LAZY_SCRIPTS = {
+    qrcode: { src: 'assets/qrcode.min.js?v=20261221perf1', ok: function () { return typeof window.qrcode === 'function'; } },
+    jsqr: { src: 'assets/jsqr.min.js?v=20261221perf1', ok: function () { return typeof window.jsQR === 'function'; } },
+    'pay-welfare': { src: 'assets/pay-welfare.js?v=20261221perf1', ok: function () { return !!window.KAMF_PAY_WELFARE; } },
+    flywheel: { src: 'assets/flywheel.js?v=20261221perf1', deps: ['qrcode'], ok: function () { return !!window.KAMF_FLYWHEEL; } },
+    'owner-area': { src: 'assets/owner-area.js?v=20261221perf1', ok: function () { return !!window.KAMF_OWNER_AREA; } },
+    'owner-crm': { src: 'assets/owner-crm.js?v=20261221perf1', deps: ['qrcode', 'flywheel'], ok: function () { return !!window.KAMF_OWNER_CRM; } }
+  };
+  const kamfLazyPending = {};
+  function kamfEnsureScript(name) {
+    const d = KAMF_LAZY_SCRIPTS[name];
+    if (!d) return Promise.resolve();
+    if (d.ok()) return Promise.resolve();
+    if (kamfLazyPending[name]) return kamfLazyPending[name];
+    const deps = (d.deps || []).map(kamfEnsureScript);
+    kamfLazyPending[name] = Promise.all(deps).then(function () {
+      if (d.ok()) return;
+      return new Promise(function (resolve) {
+        const s = document.createElement('script');
+        s.src = d.src;
+        s.async = false;
+        s.setAttribute('data-kamf-lazy', name);
+        s.onload = function () { resolve(); };
+        s.onerror = function () { delete kamfLazyPending[name]; resolve(); };
+        document.head.appendChild(s);
+      });
+    });
+    return kamfLazyPending[name];
+  }
+  /* 검증용 훅 — 비핵심 스크립트 지연 로딩 상태 확인(화면에는 영향 없음) */
+  try { window.KAMF_ENSURE_SCRIPT = kamfEnsureScript; } catch (e) {}
+  const KAMF_LOADING_TEXT = function () { return L5('불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…'); };
+
   const LI = { ko: 0, en: 1, vi: 2, ja: 3, zh: 4 };
   let lang = 'ko';
   let T = (v) => (Array.isArray(v) ? v[0] : v);
@@ -336,6 +372,31 @@
     Array.prototype.forEach.call(root.querySelectorAll('.rv'), function (el) { el.classList.add('in'); });
   }
 
+  /* 자동 CRM·주변 상권 화면 — 스크립트(owner-crm / owner-area)는 이 화면을 처음 열 때 받는다. */
+  function dfRenderCrm() {
+    const cb = document.getElementById('crmBody');
+    /* 매장이 아직 연결되지 않아도 자동 CRM 화면은 연다 — CRM 이 매장 등록(소유자 연결) 카드를 직접 보여 준다. */
+    if (window.KAMF_OWNER_CRM) { window.KAMF_OWNER_CRM.render({ storeKey: plKey() || '', lang: lang, force: false }); return; }
+    if (!plData()) { if (cb) cb.innerHTML = owNoStorePanel('crm'); return; }
+    if (cb && !cb.innerHTML.trim()) cb.innerHTML = '<p class="ow-sub" role="status">' + KAMF_LOADING_TEXT() + '</p>';
+    kamfEnsureScript('owner-crm').then(function () {
+      if (activeView !== 'crm') return;
+      if (window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey() || '', lang: lang, force: false });
+      else if (cb) cb.innerHTML = '<p class="ow-sub">' + L5('자동 CRM 화면을 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the automatic CRM screen. Please refresh.', 'Không tải được màn hình CRM tự động. Vui lòng làm mới.', '自動CRM画面を読み込めませんでした。更新してください。', '無法載入自動 CRM 畫面，請重新整理。') + '</p>';
+    });
+  }
+  function dfRenderArea() {
+    const ab = document.getElementById('oaBody');
+    if (!plData()) { if (ab) ab.innerHTML = owNoStorePanel('area'); return; }
+    if (window.KAMF_OWNER_AREA) { window.KAMF_OWNER_AREA.render(); return; }
+    if (ab && !ab.innerHTML.trim()) ab.innerHTML = '<p class="ow-sub" role="status">' + KAMF_LOADING_TEXT() + '</p>';
+    kamfEnsureScript('owner-area').then(function () {
+      if (activeView !== 'area') return;
+      if (window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
+      else if (ab) ab.innerHTML = '<p class="ow-sub">' + L5('주변 상권 비교를 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the nearby market comparison. Please refresh.', 'Không tải được so sánh khu vực lân cận. Vui lòng làm mới.', '周辺商圏の比較を読み込めませんでした。更新してください。', '無法載入周邊商圈比較，請重新整理。') + '</p>';
+    });
+  }
+
   function switchView(name, opts) {
     opts = opts || {};
     if (VIEWS.indexOf(name) < 0) name = 'owner';
@@ -358,17 +419,8 @@
     if (name === 'reserve') renderOwnerReserve();
     if (name === 'intake') renderOwnerIntake();
     if (name === 'pay') renderOwnerPay();
-    if (name === 'crm') {
-      const cb = document.getElementById('crmBody');
-      /* 매장이 아직 연결되지 않아도 자동 CRM 화면은 연다 — CRM 이 매장 등록(소유자 연결) 카드를 직접 보여 준다. */
-      if (window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey() || '', lang: lang, force: false });
-      else if (!plData() && cb) cb.innerHTML = owNoStorePanel('crm');
-    }
-    if (name === 'area') {
-      const ab = document.getElementById('oaBody');
-      if (!plData()) { if (ab) ab.innerHTML = owNoStorePanel('area'); }
-      else if (window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
-    }
+    if (name === 'crm') dfRenderCrm();
+    if (name === 'area') dfRenderArea();
     if (opts.scrollTo) {
       const t = document.querySelector(opts.scrollTo.charAt(0) === '#' ? opts.scrollTo : '#' + opts.scrollTo);
       if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -8072,15 +8124,23 @@
       '</div>' +
       '<p class="ar-note">' + L5('같은 주소를 손님의 AI 비서에게 보내도 됩니다. AI 비서는 이 페이지의 JSON-LD·llms.txt를 읽고 영업시간·메뉴·예약을 대신 확인합니다.', 'You can send the same URL to a guest’s AI assistant: it reads this page’s JSON-LD and llms.txt to check hours, menu and bookings.', 'Bạn có thể gửi cùng địa chỉ cho trợ lý AI của khách: nó đọc JSON-LD và llms.txt của trang để kiểm tra giờ, thực đơn, đặt bàn.', '同じURLをお客様のAI秘書に送ることもできます。AI秘書はこのページのJSON-LD・llms.txtを読み、営業時間・メニュー・予約を確認します。', '也可把同一網址傳給客人的 AI 助理：它會讀取本頁的 JSON-LD 與 llms.txt，代為確認營業時間、菜單與訂位。') + '</p>';
     const qrBox = document.querySelector('#shareQr');
-    if (qrBox && typeof qrcode === 'function') {
-      try {
-        const qr = qrcode(0, 'M');
-        qr.addData(url);
-        qr.make();
-        qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
-      } catch (e) { qrBox.hidden = true; }
-    } else if (qrBox) {
-      qrBox.hidden = true;
+    const paintQr = function () {
+      if (typeof qrcode === 'function') {
+        try {
+          const qr = qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          qrBox.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 1, scalable: true });
+        } catch (e) { qrBox.hidden = true; }
+      } else { qrBox.hidden = true; }
+    };
+    if (qrBox) {
+      if (typeof qrcode === 'function') paintQr();
+      else {
+        /* qrcode.min.js 는 공유 창을 열 때 처음 필요할 때 받는다 (2026-12-21) */
+        qrBox.hidden = true;
+        kamfEnsureScript('qrcode').then(function () { if (document.body.contains(qrBox)) { qrBox.hidden = false; paintQr(); } });
+      }
     }
     const cp = document.querySelector('#shareCopy');
     if (cp) cp.addEventListener('click', function () {
@@ -8740,11 +8800,16 @@
     const acc = window.aidodoAccount;
     const sess = acc && acc.getSession ? acc.getSession() : null;
     const email = sess && sess.user ? (sess.user.email || '') : '';
-    if (window.KAMF_PAY_WELFARE) {
-      window.KAMF_PAY_WELFARE.render(host, { view: 'owner', lang: lang, email: email, source: 'kamf_owner_workspace' });
-    } else {
-      host.innerHTML = '<p class="ow-sub">' + L5('Pay 송수신 · 외국인 근로자 송금 복지 안내를 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the Pay and foreign-worker remittance welfare guide. Please refresh.', 'Không tải được hướng dẫn Pay và phúc lợi chuyển tiền cho lao động nước ngoài. Vui lòng làm mới.', 'Pay 送受信・外国人労働者の送金福利案内を読み込めませんでした。更新してください。', '無法載入 Pay 收付與外籍勞工匯款福利指引，請重新整理。') + '</p>';
-    }
+    const paint = function () {
+      if (window.KAMF_PAY_WELFARE) {
+        window.KAMF_PAY_WELFARE.render(host, { view: 'owner', lang: lang, email: email, source: 'kamf_owner_workspace' });
+      } else {
+        host.innerHTML = '<p class="ow-sub">' + L5('Pay 송수신 · 외국인 근로자 송금 복지 안내를 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the Pay and foreign-worker remittance welfare guide. Please refresh.', 'Không tải được hướng dẫn Pay và phúc lợi chuyển tiền cho lao động nước ngoài. Vui lòng làm mới.', 'Pay 送受信・外国人労働者の送金福利案内を読み込めませんでした。更新してください。', '無法載入 Pay 收付與外籍勞工匯款福利指引，請重新整理。') + '</p>';
+      }
+    };
+    if (window.KAMF_PAY_WELFARE) { paint(); return; }
+    if (!host.innerHTML.trim()) host.innerHTML = '<p class="ow-sub" role="status">' + KAMF_LOADING_TEXT() + '</p>';
+    kamfEnsureScript('pay-welfare').then(function () { if (activeView === 'pay') paint(); });
   }
 
   /* ── 사장님 홈 상단 — 계산대 QR(실제 이미지) · 무료 연장 현황 · 자동 CRM ON/OFF 토글 ──
@@ -8849,12 +8914,15 @@
     const F = window.KAMF_FLYWHEEL;
     const finish = function (key, summary) { owFly.busy = false; owFly.retries = 0; owFly.key = key || ''; owFly.summary = summary || null; owFlyPaint(); };
     if (!F || !F.resolveStoreKey) {
-      /* flywheel.js 가 app.js 뒤에 로드되는 순서를 고려해 잠시 재시도한다. */
+      /* flywheel.js 는 첫 화면 경량화를 위해 필요할 때 받는다 — 도착하면 다시 그린다. */
       owFly.busy = false;
-      owFly.retries = (owFly.retries || 0) + 1;
-      if (owFly.retries < 25) { setTimeout(owFlyHydrate, 200); return; }
-      owFly.retries = 0;
-      finish('', null); return;
+      kamfEnsureScript('flywheel').then(function () {
+        if (document.getElementById('owFlyHome')) {
+          if (window.KAMF_FLYWHEEL) owFlyHydrate();
+          else finish('', null);
+        }
+      });
+      return;
     }
     F.resolveStoreKey().then(function (key) {
       if (!key) { finish('', null); return; }
@@ -10325,8 +10393,12 @@
     openModal('qrModal');
   }
 
-  /* 사진 → QR 문자열. jsQR(번들)로 읽고, 못 읽으면 예외 message 'not_found'. */
+  /* 사진 → QR 문자열. jsQR(번들)로 읽고, 못 읽으면 예외 message 'not_found'.
+     jsqr.min.js(251KB)는 이 기능을 처음 쓸 때 받는다 (2026-12-21). */
   function qrDecodeFile(file) {
+    return kamfEnsureScript('jsqr').then(function () { return qrDecodeFileNow(file); });
+  }
+  function qrDecodeFileNow(file) {
     return new Promise(function (resolve, reject) {
       const url = URL.createObjectURL(file);
       const img = new Image();
@@ -11708,9 +11780,13 @@
       }
       if (t.closest('[data-owfly-showqr]')) {
         e.preventDefault();
-        if (owFly.key && owFly.summary && owFly.summary.qr && window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.showOwnerQr) {
-          window.KAMF_FLYWHEEL.showOwnerQr({ storeKey: owFly.key, data: owFly.summary, lang: lang });
-        }
+        const showQr = function () {
+          if (owFly.key && owFly.summary && owFly.summary.qr && window.KAMF_FLYWHEEL && window.KAMF_FLYWHEEL.showOwnerQr) {
+            window.KAMF_FLYWHEEL.showOwnerQr({ storeKey: owFly.key, data: owFly.summary, lang: lang });
+          }
+        };
+        if (window.KAMF_FLYWHEEL) showQr();
+        else kamfEnsureScript('flywheel').then(showQr);
         return;
       }
       if (t.closest('[data-owfly-toggle]')) { e.preventDefault(); owFlyToggle(); return; }
@@ -11737,7 +11813,7 @@
           return;
         }
         /* 입력 중에는 하단 시트·지도를 건드리지 않고, 200ms 뒤 후보 드롭다운만 띄운다 */
-        dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 200);
+        dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 240);
         return;
       }
       if (e.target && e.target.matches && e.target.matches('[data-rvwnote]')) {
@@ -11792,7 +11868,7 @@
       clearTimeout(dfSgTimer);
       const v = dirQuery.trim();
       if (!v) { dfSgHide(); if (dfDetail) dfExitDetailUi(); dfRunSearch(false); return; }
-      dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 120);
+      dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 240);
     });
 
     document.addEventListener('submit', function (e) {
@@ -11980,8 +12056,10 @@
     }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
+  /* defer 스크립트는 readyState='interactive' 인 채로 실행된다 — 이때 바로 init() 하면 뒤에 있는
+     intl-regions·iksan.js 보다 먼저 돌아 지도·지역이 비어 버린다. DOMContentLoaded(모든 defer 실행 뒤)까지 기다린다 (2026-12-21). */
+  if (document.readyState === 'complete') init();
+  else document.addEventListener('DOMContentLoaded', init);
 
   /* ---------------- PWA: 앱 설치 · 다운받기 ----------------
      Android(Chrome·삼성 인터넷)는 beforeinstallprompt 로 바로 설치창을 띄우고,
