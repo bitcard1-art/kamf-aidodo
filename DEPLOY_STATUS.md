@@ -1589,3 +1589,39 @@
 - `assets/place.css`: `.df-dt-pills` 가로 스크롤(flex nowrap) → **4열 균등 grid**(`repeat(4,minmax(0,1fr))`), 알약 라벨은 `.df-dt-pill-t` 로 말줄임 안전. ≤420px 에서 `1.28fr 1fr 1fr 1fr`·11px 미세 조정 — `Google Maps`·`Googleマップ`·`Google 地圖` 같은 긴 라벨도 잘리지 않음.
 - **라이브 실측(390×844·Playwright)**: 버튼 4개가 x=16..119 / 124..204 / 209..289 / 294..374 (콘텐츠 우측 374 ≤ 뷰포트 390) · 행 `scrollWidth == clientWidth == 358` · 말줄임 0 · `구글 검색` 텍스트 없음 · 5개국어(ko·en·vi·ja·zh) 전부 넘침·말줄임 0 · 320px 까지 ko 안전 · 콘솔 에러 0. 스크린샷 `/workspace/downloads/kamf-detail-pills-390.png`.
 - **캐시·커밋**: `sw.js` `VERSION = kamf-v172-20261221perf2` · `app.js`·`place.css` `?v=20261221perf2` · 커밋 `2e383cc` → `origin/main` → GitHub Pages 반영 확인(v172). 증거 `tools/qa_perf_live.json`.
+
+---
+
+## 2026-12-21 (65차) — 📍 첫 화면 '디폴트 현위치' 전환 — 첫 방문자도 GPS 즉시 요청 + IP 위치 병렬 폴백(11140 헛로딩 제거) · 현위치 마커
+
+요청: 의장 "디볼트 현위치로 해줘" (2026-12-21 22:50 +07). 63차까지는 위치 권한이 **이미 허용된 기기**(재방문·설치 앱)만 조용히 GPS 를 미리 조회하고, 첫 방문(prompt)·거부·미지원이면 서울 중구 `11140.json`(2.44MB·24,573곳)을 먼저 받은 뒤 900ms 뒤 지오로케이션으로 전환하는 구조였다. 이를 **진짜 현위치 디폴트**로 바꿨다.
+
+- **① 첫 방문자도 앱이 열리면 바로 GPS 요청** — `index.html` 인라인 `KAMF_GEO`(구 `KAMF_GEO_HINT` 자리): `navigator.permissions` 게이트를 없애고 페이지 파싱 시점에 `navigator.geolocation.getCurrentPosition({timeout:8000, maximumAge:300000})` 을 바로 호출한다. 응답이 오면 즉시 `region-centers.json`(행정동 매장 중심)으로 가장 가까운 시·군·구 / 해외 도시를 골라 **그 지역 JSON 하나만** 받고 지도를 그 좌표로 센터링(zoom 15) + 현위치 점.
+- **② GPS 를 기다리는 동안 IP 위치로 먼저 도시를 잡는다** — 같은 인라인 스크립트가 병렬로 IP 위치를 조회: ① 자체 **`GET https://api.aidodo.kr/v1/kamf/geoip`** (서버가 요청 IP 로 ipwho.is 조회·6시간 캐시·IP당 120회/시간·IP 원문 미저장, Cloudflare 헤더가 있으면 외부 호출 0) → 실패 시 ② 브라우저에서 공개 무료 GeoIP(`ipwho.is`) → 둘 다 없으면 ③ 마지막 fallback 으로만 기본 지역 서울 중구(11140). GPS 에 400ms 우선권을 주고(`ipLagged`), `KAMF_GEO_HINT` = GPS/IP 중 먼저 잡힌 좌표, `KAMF_GEO_GPS` = GPS 전용 약속. 권한 거부·미지원·타임아웃이면 IP 도시 위치 유지(서울로 끌어오지 않음).
+- **③ 현위치 마커·「내 위치」 버튼 연동** — GPS 가 잡히면 `dfShowMeMarker()` 가 파란 점(`.df-me-icon`·`.df-me-dot`·`.df-me-pulse`, `interactive:false`)을 찍고 `dfApplyMyLocation(lat,lng,manual,'gps')` 가 지도 중심·`is-on` 표시를 맞춘다. 화면 재렌더로 지도가 새로 만들어져도 `dfLastGps` 로 점을 다시 얹는다. IP 좌표는 도시 수준이라 마커 없이 zoom 13 으로만 센터. 「내 위치」 버튼은 기존처럼 `dfMyLocation(true)` 로 새로 조회하고, 거부 시에는 `dfGeoFallback` 이 **IP 기준 위치를 유지**하며 안내 토스트(권한 없음 → 접속 IP 기준 위치)를 띄운다 — 서울 중구로 이동하지 않는다.
+- **④ 기본 지역 헛로딩 제거** — `iksan.js initNation()` 의 `KAMF_GEO_HINT` 경합 상한을 1.6초 → 3.2초(GPS 8초 대기·IP 폴백 1.4초+1.2초를 덮게)로 올리고, `app.js` `dfAutoLocation()` 은 900ms 지연 대신 60ms 에서 같은 약속을 이어받는다(재조회 없음 → 첫 방문자 권한 팝업이 두 번 뜨지 않음). `?region=`/`?q=` 로 **처음 진입한 주소**는 자동 위치로 덮지 않으며(`KAMF_GEO_INIT_SEARCH` — `syncUrl` 이 자동 선택 지역을 주소에 되쓴 뒤에도 오판하지 않게), 방금 위치로 옮긴 직후의 지역 전환(`dfGeoFocus`, 2.5초)은 지역 경계 보기로 덮어쓰지 않는다.
+- **백엔드 `work/b2b-aidodo-api` 신설 `GET /v1/kamf/geoip`** (`src/kamfGeoip.js`·`src/kamf.js`·`src/app.js`, API 1.0.0)
+  - 응답 `{ok, api_version:'1.0.0', lat, lng, city, region, country_code, source:'ipwho.is'|'cf-headers', accuracy:'city', cached}` · `Cache-Control: private, max-age=600` · `X-Kamf-Geoip: v1.0.0`. 실패·한도 초과·사설 IP 도 HTTP 200 `{ok:false}` (첫 화면 콘솔 4xx/5xx 오염 방지).
+  - 서버 캐시 6시간(최대 4천 IP)·실패 캐시 60초·IP당 120회/시간·조회 타임아웃 1.8초 · `X-Forwarded-For` 첫 홉 → `X-Real-IP` → `req.ip` · IP 원문은 응답·로그 어디에도 남기지 않음.
+  - `/v1/kamf/health` 에 `geoip` 블록 추가 · **단위 테스트 `test/kamf-geoip.test.js` 6/6 PASS** (IP 추출·사설 IP·ipwho 조회·캐시 1회 호출·CF 헤더·실패/한도 200 ok:false). 기존 `kamf` 계열 86건 중 85 PASS — 실패 1건(`GET stats` 전체 매장 수 658 vs 7594158)은 이번 변경과 무관한 로컬 DB 스냅샷 파일 차이.
+  - 커밋 `bace8cc` → `origin/main` 푸시 → 서울 Lightsail(`/opt/b2b-aidodo-api`) `git archive` 없이 변경 3파일 tgz 적재(백업 `/tmp/b2b-geoip-backup/`) · `.deploy-commit=bace8cc` · `node --check` ok · `systemctl restart b2b-aidodo-api` **active** · `GET /v1/kamf/health` 200 `geoip {apiVersion:'1.0.0', provider:'https://ipwho.is', cacheTtlSeconds:21600, rateLimitPerHour:120}`. 라이브 실측: `x-forwarded-for: 8.8.8.8` → `{ok:true, lat:37.3393939, lng:-121.8949553, city:'San Jose', country_code:'US', source:'ipwho.is'}` · `203.0.113.9` → `{ok:false, error:'lookup_failed'}` · 브라우저(kamf.aidodo.kr 오리진) → `{ok:true, city:'Boardman', region:'Oregon', source:'ipwho.is'}` 200.
+- **캐시·지문**: `sw.js` `VERSION = kamf-v173-20261221geodefault1` · `index.html` `app.js`·`iksan.js`·`place.css` `?v=20261221geodefault1`.
+- **커밋·배포**: `kamf-aidodo` `23b63c5` → `origin/main` → GitHub Pages 반영 확인(약 83초 뒤 `sw.js` `kamf-v173-20261221geodefault1`, `index.html` `KAMF_GEO_INIT_SEARCH`, `app.js`/`iksan.js`/`place.css` `?v=20261221geodefault1`).
+- **Playwright 검증 — 로컬·라이브 각 14/14 통과** (`tools/qa_geo_default.py`, 증거 `tools/qa_geo_default_local.json`·`tools/qa_geo_default_live.json`; 시나리오 7종 × 390×844·1440×900, IP 위치 응답은 시나리오 값으로 요청 가로채):
+
+  | 시나리오 | 결과(라이브) | 11140 요청 | 현위치 점 | 지도 중심 | 콘솔 오류 | 썸네일 |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | nt_gps (나트랑 GPS 허용) | NT 나트랑 978곳 · `src=gps` | **없음** | 1 | 12.2388, 109.1967 · z15 | 0 | 20/20 |
+  | nt_prompt (나트랑 첫 방문 prompt) | NT 나트랑 978곳 · `src=ip-api` | **없음** | 0 | 12.2388, 109.1967 · z13 | 0 | 20/20 |
+  | seoul_gps (서울시청 GPS 허용) | 11140 서울 중구 24,573곳 · `src=gps` | 있음(정상) | 1 | 37.5665, 126.9780 · z15 | 0 | 20/20 |
+  | seoul_prompt (서울시청 첫 방문 prompt) | 11140 서울 중구 · `src=ip-api` | 있음(정상) | 0 | 37.5665, 126.9780 · z13 | 0 | 20/20 |
+  | busan_prompt (부산 IP) | 26230 부산진구 · `src=ip-api` | **없음** | 0 | 35.1796, 129.0756 · z13 | 0 | 20/20 |
+  | late_gps (IP 다낭 → 2.6초 뒤 GPS 나트랑) | VN_DANANG 먼저 → NT 로 전환 · `src=gps` | **없음** | 1 | 12.2388, 109.1967 · z15 | 0 | 20/20 |
+  | no_geo (GPS 거부 + IP 실패) | 11140 서울 중구(마지막 fallback) | 있음(fallback) | 0 | 서울 경계 · z12 | 0 | 20/20 |
+
+  - 「내 위치」 버튼 클릭: GPS 허용 → 현위치 토스트("지금 계신 곳입니다 — …")·파란 점 유지, prompt(거부) → "위치 권한을 쓸 수 없어 접속 IP 기준 위치로 옮겼습니다 — …" 토스트·IP 위치 유지(모든 시나리오 오류 0).
+  - `?region=NT` 로 직접 진입(서울 IP·나트랑 GPS 여도): 자동 위치로 덮지 않음(구역 NT 유지·11140 요청 0·geoip 미조회).
+  - 실서버 엔드포인트 무가로채기 라이브 확인: GPS 나트랑 허용 + 실 `/v1/kamf/geoip`(Boardman 응답) → NT 나트랑 978곳·z15·점 1·11140 없음·오류 0 / prompt + 실 geoip → 가장 가까운 해외 도시 `US_SEATTLE`(시애틀 3,106곳)·11140 없음·오류 0.
+  - 기존 라이브 회귀 `tools/qa_kamf_perf.py live`: 390·1440 모두 통과 — `11140? False`, `지도 중심 12.2388,109.1967 z15`, 검색 "피자" 12곳·썸네일 12/12, 상세 시트 4열 유지, 지연 로딩 6종 유지, 콘솔 오류 0.
+  - 대표 스크린샷 `/workspace/downloads/kamf-geodefault-nt-gps-390.png`·`kamf-geodefault-nt-prompt-390.png`·`kamf-geodefault-seoul-gps-1440.png`·`kamf-geodefault-seoul-prompt-390.png`.
+- **정직한 한계**: IP 좌표는 도시 수준(수 km 오차)이라 IP 경로는 마커 없이 zoom 13 센터링만 하고 정확한 위치는 GPS 가 잡히면 그때 정밀 표시한다. IP 조회는 서버가 ipwho.is(무료)에 의존하며, 서버가 실패하면 브라우저가 ipwho.is 로 직접 폴백하고 둘 다 실패하면 서울 중구가 마지막 fallback 이다. 첫 방문자에게는 페이지가 열리자마자 브라우저 위치 권한 팝업이 뜬다(의장 요청대로 첫 방문자도 바로 요청 — 거부해도 IP 위치로 동작).

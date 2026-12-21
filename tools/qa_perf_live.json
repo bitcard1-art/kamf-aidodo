@@ -5,8 +5,8 @@
    "region": "NT",
    "regionName": "나트랑",
    "count": 978,
-   "markers": 8,
-   "clusters": 7,
+   "markers": 70,
+   "clusters": 48,
    "cards": 20,
    "thumbsOk": 10,
    "thumbsThumb": 20,
@@ -19,24 +19,26 @@
     "regions/manifest.json",
     "region-centers.json",
     "dong-index.json",
-    "nhatrang-merchants.json"
+    "nhatrang-merchants.json",
+    "region-centers.json",
+    "region-bounds.json"
    ],
    "mapCenter": {
-    "lat": 12.243850465854466,
-    "lng": 109.18442840000004,
-    "zoom": 12
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
    },
-   "mapZoom": 12
+   "mapZoom": 15
   },
   "initialRequests11140": false,
   "initialLazyRequests": [],
   "afterDrag": {
    "center": {
-    "lat": 12.221582190636493,
-    "lng": 109.23019409179689,
-    "zoom": 12
+    "lat": 12.23605203325821,
+    "lng": 109.20242786407472,
+    "zoom": 15
    },
-   "markers": 8
+   "markers": 63
   },
   "suggest": {
    "rows": 5,
@@ -136,8 +138,8 @@
    "region": "NT",
    "regionName": "나트랑",
    "count": 978,
-   "markers": 8,
-   "clusters": 7,
+   "markers": 92,
+   "clusters": 59,
    "cards": 20,
    "thumbsOk": 12,
    "thumbsThumb": 20,
@@ -150,24 +152,26 @@
     "regions/manifest.json",
     "region-centers.json",
     "dong-index.json",
-    "nhatrang-merchants.json"
+    "nhatrang-merchants.json",
+    "region-centers.json",
+    "region-bounds.json"
    ],
    "mapCenter": {
-    "lat": 12.243850465854466,
-    "lng": 109.18442840000004,
-    "zoom": 12
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
    },
-   "mapZoom": 12
+   "mapZoom": 15
   },
   "initialRequests11140": false,
   "initialLazyRequests": [],
   "afterDrag": {
    "center": {
-    "lat": 12.221582190636493,
-    "lng": 109.23002243041992,
-    "zoom": 12
+    "lat": 12.23605203325821,
+    "lng": 109.20244932174683,
+    "zoom": 15
    },
-   "markers": 8
+   "markers": 88
   },
   "suggest": {
    "rows": 10,

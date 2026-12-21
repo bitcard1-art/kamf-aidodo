@@ -1,0 +1,1384 @@
+[
+ {
+  "scenario": "nt_gps",
+  "viewport": "390x844",
+  "loading": {
+   "perm": "granted",
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "markers": 70,
+   "clusters": 48,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 10,
+   "meDot": 1,
+   "nearOn": 2,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
+   },
+   "geoState": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 0,
+     "src": "gps",
+     "at": 1797869701919
+    },
+    "ip": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "city": "Nha Trang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869701933
+    },
+    "t0": 1797869701876
+   },
+   "geo": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 0,
+     "src": "gps",
+     "at": 1797869701919
+    },
+    "ip": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "city": "Nha Trang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869701933
+    },
+    "t0": 1797869701876
+   },
+   "geoPromise": true,
+   "url": "/?region=NT"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "nhatrang-merchants.json",
+   "region-centers.json",
+   "region-bounds.json"
+  ],
+  "req11140": false,
+  "reqNhatrang": true,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 861,
+  "afterNearClick": {
+   "toast": "지금 계신 곳입니다 — 나트랑 · 베트남 (내 위치에서 0m). 지도를 내 위치로 옮겼습니다.",
+   "region": "NT",
+   "meDot": 1,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "nt_gps",
+  "viewport": "1440x900",
+  "loading": {
+   "perm": "granted",
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "markers": 92,
+   "clusters": 59,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 12,
+   "meDot": 1,
+   "nearOn": 2,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
+   },
+   "geoState": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 0,
+     "src": "gps",
+     "at": 1797869709384
+    },
+    "ip": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "city": "Nha Trang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869709385
+    },
+    "t0": 1797869709269
+   },
+   "geo": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 0,
+     "src": "gps",
+     "at": 1797869709384
+    },
+    "ip": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "city": "Nha Trang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869709385
+    },
+    "t0": 1797869709269
+   },
+   "geoPromise": true,
+   "url": "/?region=NT"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "nhatrang-merchants.json",
+   "region-centers.json",
+   "region-bounds.json"
+  ],
+  "req11140": false,
+  "reqNhatrang": true,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 276,
+  "afterNearClick": {
+   "toast": "지금 계신 곳입니다 — 나트랑 · 베트남 (내 위치에서 0m). 지도를 내 위치로 옮겼습니다.",
+   "region": "NT",
+   "meDot": 1,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "nt_prompt",
+  "viewport": "390x844",
+  "loading": {
+   "perm": "prompt",
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "markers": 25,
+   "clusters": 16,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 10,
+   "meDot": 0,
+   "nearOn": 0,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 13
+   },
+   "geoState": {
+    "src": "ip-api",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "Nha Trang",
+    "country": "VN",
+    "gps": null,
+    "ip": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "city": "Nha Trang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869716541
+    },
+    "t0": 1797869716367
+   },
+   "geo": {
+    "src": "ip-api",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "Nha Trang",
+    "country": "VN",
+    "gps": null,
+    "ip": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "city": "Nha Trang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869716541
+    },
+    "t0": 1797869716367
+   },
+   "geoPromise": true,
+   "url": "/?region=NT"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "region-centers.json",
+   "region-bounds.json",
+   "nhatrang-merchants.json"
+  ],
+  "req11140": false,
+  "reqNhatrang": true,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 697,
+  "afterNearClick": {
+   "toast": "위치 권한을 쓸 수 없어 접속 IP 기준 위치로 옮겼습니다 — 나트랑 · 베트남. 정확한 위치는 브라우저 위치 권한을 허용하면 잡힙니다.",
+   "region": "NT",
+   "meDot": 0,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 13
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "nt_prompt",
+  "viewport": "1440x900",
+  "loading": {
+   "perm": "prompt",
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "markers": 25,
+   "clusters": 16,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 12,
+   "meDot": 0,
+   "nearOn": 0,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 13
+   },
+   "geoState": {
+    "src": "ip-api",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "Nha Trang",
+    "country": "VN",
+    "gps": null,
+    "ip": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "city": "Nha Trang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869724077
+    },
+    "t0": 1797869723957
+   },
+   "geo": {
+    "src": "ip-api",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "Nha Trang",
+    "country": "VN",
+    "gps": null,
+    "ip": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "city": "Nha Trang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869724077
+    },
+    "t0": 1797869723957
+   },
+   "geoPromise": true,
+   "url": "/?region=NT"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "region-centers.json",
+   "region-bounds.json",
+   "nhatrang-merchants.json"
+  ],
+  "req11140": false,
+  "reqNhatrang": true,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 670,
+  "afterNearClick": {
+   "toast": "위치 권한을 쓸 수 없어 접속 IP 기준 위치로 옮겼습니다 — 나트랑 · 베트남. 정확한 위치는 브라우저 위치 권한을 허용하면 잡힙니다.",
+   "region": "NT",
+   "meDot": 0,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 13
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "seoul_gps",
+  "viewport": "390x844",
+  "loading": {
+   "perm": "granted",
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "count": 24573,
+   "markers": 73,
+   "clusters": 67,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 10,
+   "meDot": 1,
+   "nearOn": 2,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 15
+   },
+   "geoState": {
+    "src": "gps",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "acc": 0,
+     "src": "gps",
+     "at": 1797869731481
+    },
+    "ip": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "city": "Seoul",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869731478
+    },
+    "t0": 1797869731463
+   },
+   "geo": {
+    "src": "gps",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "acc": 0,
+     "src": "gps",
+     "at": 1797869731481
+    },
+    "ip": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "city": "Seoul",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869731478
+    },
+    "t0": 1797869731463
+   },
+   "geoPromise": true,
+   "url": "/"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "regions/11140.json",
+   "region-centers.json",
+   "region-bounds.json"
+  ],
+  "req11140": true,
+  "reqNhatrang": false,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 479,
+  "afterNearClick": {
+   "toast": "지금 계신 곳입니다 — 서울특별시 중구 (내 위치에서 156m). 지도를 내 위치로 옮겼습니다.",
+   "region": "11140",
+   "meDot": 1,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 15
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "seoul_gps",
+  "viewport": "1440x900",
+  "loading": {
+   "perm": "granted",
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "count": 24573,
+   "markers": 107,
+   "clusters": 100,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 13,
+   "meDot": 1,
+   "nearOn": 2,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 15
+   },
+   "geoState": {
+    "src": "gps",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "acc": 0,
+     "src": "gps",
+     "at": 1797869740956
+    },
+    "ip": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "city": "Seoul",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869740961
+    },
+    "t0": 1797869740786
+   },
+   "geo": {
+    "src": "gps",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "acc": 0,
+     "src": "gps",
+     "at": 1797869740956
+    },
+    "ip": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "city": "Seoul",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869740961
+    },
+    "t0": 1797869740786
+   },
+   "geoPromise": true,
+   "url": "/"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "regions/11140.json",
+   "region-centers.json",
+   "region-bounds.json"
+  ],
+  "req11140": true,
+  "reqNhatrang": false,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 667,
+  "afterNearClick": {
+   "toast": "지금 계신 곳입니다 — 서울특별시 중구 (내 위치에서 156m). 지도를 내 위치로 옮겼습니다.",
+   "region": "11140",
+   "meDot": 1,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 15
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "seoul_prompt",
+  "viewport": "390x844",
+  "loading": {
+   "perm": "prompt",
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "count": 24573,
+   "markers": 9,
+   "clusters": 9,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 10,
+   "meDot": 0,
+   "nearOn": 0,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 13
+   },
+   "geoState": {
+    "src": "ip-api",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "city": "Seoul",
+    "country": "KR",
+    "gps": null,
+    "ip": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "city": "Seoul",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869748978
+    },
+    "t0": 1797869748858
+   },
+   "geo": {
+    "src": "ip-api",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "city": "Seoul",
+    "country": "KR",
+    "gps": null,
+    "ip": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "city": "Seoul",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869748978
+    },
+    "t0": 1797869748858
+   },
+   "geoPromise": true,
+   "url": "/"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "region-centers.json",
+   "region-bounds.json",
+   "regions/11140.json"
+  ],
+  "req11140": true,
+  "reqNhatrang": false,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 718,
+  "afterNearClick": {
+   "toast": "위치 권한을 쓸 수 없어 접속 IP 기준 위치로 옮겼습니다 — 서울특별시 중구. 정확한 위치는 브라우저 위치 권한을 허용하면 잡힙니다.",
+   "region": "11140",
+   "meDot": 0,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 13
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "seoul_prompt",
+  "viewport": "1440x900",
+  "loading": {
+   "perm": "prompt",
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "count": 24573,
+   "markers": 9,
+   "clusters": 9,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 12,
+   "meDot": 0,
+   "nearOn": 0,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 13
+   },
+   "geoState": {
+    "src": "ip-api",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "city": "Seoul",
+    "country": "KR",
+    "gps": null,
+    "ip": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "city": "Seoul",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869757275
+    },
+    "t0": 1797869757165
+   },
+   "geo": {
+    "src": "ip-api",
+    "lat": 37.5665,
+    "lng": 126.978,
+    "city": "Seoul",
+    "country": "KR",
+    "gps": null,
+    "ip": {
+     "lat": 37.5665,
+     "lng": 126.978,
+     "city": "Seoul",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869757275
+    },
+    "t0": 1797869757165
+   },
+   "geoPromise": true,
+   "url": "/"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "region-centers.json",
+   "region-bounds.json",
+   "regions/11140.json"
+  ],
+  "req11140": true,
+  "reqNhatrang": false,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 711,
+  "afterNearClick": {
+   "toast": "위치 권한을 쓸 수 없어 접속 IP 기준 위치로 옮겼습니다 — 서울특별시 중구. 정확한 위치는 브라우저 위치 권한을 허용하면 잡힙니다.",
+   "region": "11140",
+   "meDot": 0,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 13
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "busan_prompt",
+  "viewport": "390x844",
+  "loading": {
+   "perm": "prompt",
+   "region": "26230",
+   "regionName": "부산광역시 부산진구",
+   "count": 20519,
+   "markers": 16,
+   "clusters": 16,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 10,
+   "meDot": 0,
+   "nearOn": 0,
+   "map": {
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "zoom": 13
+   },
+   "geoState": {
+    "src": "ip-api",
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "city": "Busan",
+    "country": "KR",
+    "gps": null,
+    "ip": {
+     "lat": 35.1796,
+     "lng": 129.0756,
+     "city": "Busan",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869765618
+    },
+    "t0": 1797869765601
+   },
+   "geo": {
+    "src": "ip-api",
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "city": "Busan",
+    "country": "KR",
+    "gps": null,
+    "ip": {
+     "lat": 35.1796,
+     "lng": 129.0756,
+     "city": "Busan",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869765618
+    },
+    "t0": 1797869765601
+   },
+   "geoPromise": true,
+   "url": "/?region=26230"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "regions/26230.json",
+   "region-centers.json",
+   "region-bounds.json"
+  ],
+  "req11140": false,
+  "reqNhatrang": false,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 901,
+  "afterNearClick": {
+   "toast": "위치 권한을 쓸 수 없어 접속 IP 기준 위치로 옮겼습니다 — 부산광역시 부산진구. 정확한 위치는 브라우저 위치 권한을 허용하면 잡힙니다.",
+   "region": "26230",
+   "meDot": 0,
+   "map": {
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "zoom": 13
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "busan_prompt",
+  "viewport": "1440x900",
+  "loading": {
+   "perm": "prompt",
+   "region": "26230",
+   "regionName": "부산광역시 부산진구",
+   "count": 20519,
+   "markers": 16,
+   "clusters": 16,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 12,
+   "meDot": 0,
+   "nearOn": 0,
+   "map": {
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "zoom": 13
+   },
+   "geoState": {
+    "src": "ip-api",
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "city": "Busan",
+    "country": "KR",
+    "gps": null,
+    "ip": {
+     "lat": 35.1796,
+     "lng": 129.0756,
+     "city": "Busan",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869773772
+    },
+    "t0": 1797869773651
+   },
+   "geo": {
+    "src": "ip-api",
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "city": "Busan",
+    "country": "KR",
+    "gps": null,
+    "ip": {
+     "lat": 35.1796,
+     "lng": 129.0756,
+     "city": "Busan",
+     "country": "KR",
+     "src": "ip-api",
+     "at": 1797869773772
+    },
+    "t0": 1797869773651
+   },
+   "geoPromise": true,
+   "url": "/?region=26230"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "region-centers.json",
+   "region-bounds.json",
+   "regions/26230.json"
+  ],
+  "req11140": false,
+  "reqNhatrang": false,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 676,
+  "afterNearClick": {
+   "toast": "위치 권한을 쓸 수 없어 접속 IP 기준 위치로 옮겼습니다 — 부산광역시 부산진구. 정확한 위치는 브라우저 위치 권한을 허용하면 잡힙니다.",
+   "region": "26230",
+   "meDot": 0,
+   "map": {
+    "lat": 35.1796,
+    "lng": 129.0756,
+    "zoom": 13
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "late_gps",
+  "viewport": "390x844",
+  "loading": {
+   "perm": "prompt",
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "markers": 1,
+   "clusters": 0,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 10,
+   "meDot": 1,
+   "nearOn": 2,
+   "map": {
+    "lat": 12.474947821689591,
+    "lng": 109.13685266643272,
+    "zoom": 8.501240921458445
+   },
+   "geoState": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 15,
+     "src": "gps",
+     "at": 1797869784560
+    },
+    "ip": {
+     "lat": 16.0562,
+     "lng": 108.2219,
+     "city": "Da Nang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869782087
+    },
+    "t0": 1797869781955
+   },
+   "geo": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 15,
+     "src": "gps",
+     "at": 1797869784560
+    },
+    "ip": {
+     "lat": 16.0562,
+     "lng": 108.2219,
+     "city": "Da Nang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869782087
+    },
+    "t0": 1797869781955
+   },
+   "geoPromise": true,
+   "url": "/?region=NT"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "region-centers.json",
+   "region-bounds.json",
+   "danang-merchants.json",
+   "nhatrang-merchants.json"
+  ],
+  "req11140": false,
+  "reqNhatrang": true,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 3084,
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": [],
+  "afterLateGps": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "meDot": 1,
+   "nearOn": 2,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
+   },
+   "geo": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 15,
+     "src": "gps",
+     "at": 1797869784560
+    },
+    "ip": {
+     "lat": 16.0562,
+     "lng": 108.2219,
+     "city": "Da Nang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869782087
+    },
+    "t0": 1797869781955
+   }
+  }
+ },
+ {
+  "scenario": "late_gps",
+  "viewport": "1440x900",
+  "loading": {
+   "perm": "prompt",
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "markers": 1,
+   "clusters": 0,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 12,
+   "meDot": 1,
+   "nearOn": 2,
+   "map": {
+    "lat": 12.422560936948598,
+    "lng": 109.15013383452559,
+    "zoom": 8.946130897842275
+   },
+   "geoState": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 15,
+     "src": "gps",
+     "at": 1797869794626
+    },
+    "ip": {
+     "lat": 16.0562,
+     "lng": 108.2219,
+     "city": "Da Nang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869792180
+    },
+    "t0": 1797869792020
+   },
+   "geo": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 15,
+     "src": "gps",
+     "at": 1797869794626
+    },
+    "ip": {
+     "lat": 16.0562,
+     "lng": 108.2219,
+     "city": "Da Nang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869792180
+    },
+    "t0": 1797869792020
+   },
+   "geoPromise": true,
+   "url": "/?region=NT"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "region-centers.json",
+   "region-bounds.json",
+   "danang-merchants.json",
+   "nhatrang-merchants.json"
+  ],
+  "req11140": false,
+  "reqNhatrang": true,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip"
+  ],
+  "regionJsonMs": 2843,
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": [],
+  "afterLateGps": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "count": 978,
+   "meDot": 1,
+   "nearOn": 2,
+   "map": {
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "zoom": 15
+   },
+   "geo": {
+    "src": "gps",
+    "lat": 12.2388,
+    "lng": 109.1967,
+    "city": "",
+    "country": "",
+    "gps": {
+     "lat": 12.2388,
+     "lng": 109.1967,
+     "acc": 15,
+     "src": "gps",
+     "at": 1797869794626
+    },
+    "ip": {
+     "lat": 16.0562,
+     "lng": 108.2219,
+     "city": "Da Nang",
+     "country": "VN",
+     "src": "ip-api",
+     "at": 1797869792180
+    },
+    "t0": 1797869792020
+   }
+  }
+ },
+ {
+  "scenario": "no_geo",
+  "viewport": "390x844",
+  "loading": {
+   "perm": "prompt",
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "count": 24573,
+   "markers": 3,
+   "clusters": 3,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 10,
+   "meDot": 0,
+   "nearOn": 0,
+   "map": {
+    "lat": 37.5583976629581,
+    "lng": 126.9941835,
+    "zoom": 12
+   },
+   "geoState": {
+    "src": "",
+    "lat": null,
+    "lng": null,
+    "city": "",
+    "country": "",
+    "gps": null,
+    "ip": null,
+    "t0": 1797869800734
+   },
+   "geo": {
+    "src": "",
+    "lat": null,
+    "lng": null,
+    "city": "",
+    "country": "",
+    "gps": null,
+    "ip": null,
+    "t0": 1797869800734
+   },
+   "geoPromise": true,
+   "url": "/"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "regions/11140.json"
+  ],
+  "req11140": true,
+  "reqNhatrang": false,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip",
+   "https://ipwho.is/?fields=success,latitude,longitude,city,country_code"
+  ],
+  "regionJsonMs": 899,
+  "afterNearClick": {
+   "toast": "위치를 확인할 수 없어 지도를 서울시청(37.5665, 126.9780) 중심으로 옮겼습니다. 위 시·도 → 시·군·구에서 지역을 바꿀 수 있습니다.",
+   "region": "11140",
+   "meDot": 0,
+   "map": {
+    "lat": 37.56662335853239,
+    "lng": 126.97792053222658,
+    "zoom": 12
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ },
+ {
+  "scenario": "no_geo",
+  "viewport": "1440x900",
+  "loading": {
+   "perm": "prompt",
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "count": 24573,
+   "markers": 3,
+   "clusters": 3,
+   "cards": 20,
+   "imgs": 20,
+   "thumbsOk": 12,
+   "meDot": 0,
+   "nearOn": 0,
+   "map": {
+    "lat": 37.5583976629581,
+    "lng": 126.9941835,
+    "zoom": 12
+   },
+   "geoState": {
+    "src": "",
+    "lat": null,
+    "lng": null,
+    "city": "",
+    "country": "",
+    "gps": null,
+    "ip": null,
+    "t0": 1797869809174
+   },
+   "geo": {
+    "src": "",
+    "lat": null,
+    "lng": null,
+    "city": "",
+    "country": "",
+    "gps": null,
+    "ip": null,
+    "t0": 1797869809174
+   },
+   "geoPromise": true,
+   "url": "/"
+  },
+  "dataRequests": [
+   "regions/manifest.json",
+   "region-centers.json",
+   "dong-index.json",
+   "regions/11140.json"
+  ],
+  "req11140": true,
+  "reqNhatrang": false,
+  "geoipReq": [
+   "https://api.aidodo.kr/v1/kamf/geoip",
+   "https://ipwho.is/?fields=success,latitude,longitude,city,country_code"
+  ],
+  "regionJsonMs": 710,
+  "afterNearClick": {
+   "toast": "위치를 확인할 수 없어 지도를 서울시청(37.5665, 126.9780) 중심으로 옮겼습니다. 위 시·도 → 시·군·구에서 지역을 바꿀 수 있습니다.",
+   "region": "11140",
+   "meDot": 0,
+   "map": {
+    "lat": 37.5665,
+    "lng": 126.978,
+    "zoom": 14
+   }
+  },
+  "thumbs": {
+   "total": 20,
+   "ok": 20,
+   "broken": 0,
+   "pending": 0,
+   "srcThumb": 20,
+   "srcPhoto": 0,
+   "fallback": 0
+  },
+  "errors": []
+ }
+]
