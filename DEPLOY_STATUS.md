@@ -1648,3 +1648,22 @@
   - 기존 라이브 회귀 `tools/qa_kamf_perf.py live`: 390·1440 모두 통과(`11140? False`, 검색 `피자` 12곳·썸네일 12/12, 상세 4열, 지연 로딩 6종, 에러 0).
   - 스크린샷 `/workspace/downloads/kamf-no-group-chip-390.png` (보조: `kamf-no-group-chip-390-open.png`·`-390-detail.png`·`-1440.png`·`-1440-open.png`·`-1440-detail.png`).
 - **정직한 한계**: OSM opening_hours 는 해외 도시에만 있어(나트랑 227/978곳) 국내는 칩을 숨긴다. 영업중 판정은 브라우저 로컬 시각 기준이라 기기 시간대가 그 도시와 같을 때 정확하다(원격 해외 도시 조회는 시차만큼 어긋날 수 있음). 휴게시간 예외(`Mo-Fr 12:30-14:00 off`)와 공휴일(PH) 규칙은 단순화해 무시했고, 해석하지 못한 문자열은 '영업중'으로 세지 않는다.
+
+## 2026-12-21 (67차) — 🧹 지역 트렌드 줄 제거 · '지금 영업중' 칩 제거(해외·국내 모두) · 빠른 칩 [내 주변][맛집][카페][호텔] 4개 · 호텔=숙박 실필터 · SW v175
+
+요청: 의장님 지적(2026-12-21 23:51 +07) — "현재 확인해 보니까 지역 트렌드는 누르면 다 엉망이야. 그래서 일단 그건 제거해. 그리고 내 위치에 보면 거기에 호텔만 하나 더 추가해 줘. 어, 내 주변에 맛집, 카페, 호텔만 3개 이렇게 딱 남겨줘" + 추가 지시(23:52) — "해외에서도 지금 영업 좀 빼."
+
+- **지역 트렌드 줄 완전 제거** (`assets/app.js`): `DF_TREND_W`·`DF_TREND_SETS`·`dfTrendSetFor`·`dfRenderTrendChips` 삭제, `renderDirFront` 의 `.df-trendwrap`(`#dfTrendWrap`·`#dfTrendChips`) 마크업 삭제, `[data-dtrend]` 클릭 핸들러·하이라이트 루프·`kamf:ikregion`·첫 렌더의 `dfRenderTrendChips()` 호출 삭제. `assets/place.css` 의 `.df-trend*` 규칙(데스크톱·모바일·지도 상단) 삭제. (검색창에 직접 입력하는 「야시장」 등 트렌드 검색어 폴백 로직은 검색 기능이라 그대로 둠.)
+- **'지금 영업중' 칩 제거** (`assets/app.js`): `renderDirFront` chips 배열에서 `['open', …]` 삭제, `dfRunSearch` 의 `dfSyncOpenChip()` 호출·필터 분기·함수 삭제, `dirChipLabel` 의 `open` 삭제, `kamf:ikregion` 의 `dfSyncOpenChip()` 삭제 → 해외·국내 구분 없이 첫 화면에서 사라짐. (iksan.js 의 OSM 영업시간 해석기·`CAT_CHIP['open']` 내부 규칙은 미사용 상태로 남김 — UI 진입점 없음.)
+- **빠른 칩 4개 = `[내 주변] [맛집] [카페] [호텔]`**: `renderDirFront` chips 배열에 `['숙박', L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店')]` 추가. 390px 한 줄 44px(한 줄), 가로 overflow 0 · 1440px 한 줄 34px.
+- **호텔 실필터** (`assets/iksan.js`): 공유 규칙 `STAY_TEST(it)` 신설 — 대분류 `catL === '숙박'` 만 통과, 공공데이터 '숙박'에 섞인 기숙사·고시원(`catS` 매칭) 제외. SYN 의 '호텔/숙박/hotel…' 규칙과 `CAT_CHIP['숙박']`·`CAT_CHIP['호텔']`·`CAT_CHIP['hotel']` 이 같은 `STAY_TEST` 를 쓴다. `CAT_CHIP_VALUE`('호텔'·'hotel'→'숙박'), `CAT_CHIP_LABEL['숙박']` 5개국어(호텔/Hotels/Khách sạn/ホテル/飯店), `stripChipTerms`·`chipKeyForQuery`·업종 선택기(숙박 없는 지역엔 호텔 옵션 추가) 연동. `assets/app.js` `dirChipLabel` 에 숙박·호텔·hotel 라벨, 실증 매장 필터에 숙박 분기 추가.
+- **캐시** — `sw.js` `kamf-v175-20261221hotel1` · `index.html` `place.css`·`app.js`·`iksan.js` 모두 `?v=20261221hotel1`.
+- **커밋·배포** — `07d7133` → `origin/main` → GitHub Pages 반영(`sw.js` v175 200 · 새 쿼리 자산 200). 라이브 자산에서 `df-trend*`·`data-dtrend` 0건, `STAY_TEST`·`CAT_CHIP['숙박']` 존재 확인.
+- **라이브 검증(Playwright, https://kamf.aidodo.kr, `tools/qa_3chips.py live`, 결과 `tools/qa_3chips_live.json`)**:
+  - `390×844`·`1440×900`(GPS 나트랑): 빠른 칩 **`내 주변 · 맛집 · 카페 · 호텔` 정확히 4개**, `[data-dtrend]`/`.df-trendwrap` **0건**, '지역 트렌드' 문구 0건, `[data-dchip="open"]` **0건**·'영업중' 칩 문구 0건, 콘솔/페이지 에러 **0건**(모든 컨텍스트 0건), 390px 칩 줄 한 줄(overflow 0).
+  - 나트랑(NT, 978곳): `맛집` **559곳**(카드 20/20 `음식`, 핀 559 `음식`) · `카페` **216곳**(카드 20/20 `음식`(카페 포함 기존 규칙), 핀 216) · `호텔` **268곳**(카드 20/20 `숙박`, 핀 268 전부 `숙박` — 호텔 216·아파트먼트 22·호스텔 16·게스트하우스 11·모텔 3, 식당·약국 0). 호텔 OFF → 978곳 복귀.
+  - 서울 중구(`11140`, 390): `맛집` 6,085 · `카페` 1,131 · `호텔` **844곳**(카드 20/20 `숙박`, 핀 300 전부 `숙박`) · `지금 영업중` 없음.
+  - 익산시(`52140`, 390): `맛집` 4,267 · `카페` 704 · `호텔` **219곳**(카드 20/20 `숙박`, 핀 219 전부 `숙박`, 기숙사·고시원 13곳 제외) · `지금 영업중` 없음.
+  - 호텔 활성 카드: 상단 AI 요약 “**‘호텔’ 관련 매장 268곳을 찾았습니다.**”, 카드 분류 `숙박 / 호텔·호텔`(Aaron Boutique·An Hoa 등).
+  - 스크린샷 `/workspace/downloads/kamf-3chips-hotel-390.png` (보조: `/workspace/downloads/kamf-3chips-hotel-390-active.png`·`kamf-3chips-hotel-1440.png`).
+- **정직한 한계**: 공공데이터 대분류 '숙박'에는 여관/모텔·펜션·캠핑/글램핑·그 외 기타 숙박업이 포함돼 국내 호텔 칩에는 이런 소규모 숙박업도 함께 나온다(기숙사·고시원만 제외). 해외 OSM 데이터의 숙박은 호텔·호스텔·게스트하우스·아파트먼트·모텔이다. 호텔 칩의 5개국어 라벨은 칩·AI 요약에 적용되며 접힌 「업종 직접 고르기」 선택기 option 표시는 기존처럼 대분류명(숙박…, 국내·해외 공통 한국어)을 쓴다. '카페' 칩은 기존 CAFE_TEST 규칙 그대로라 국내에서 카페 소분류 매장 일부(예: 익산 예술·스포츠 52곳 등)가 포함된다(이번 변경 전과 동일).

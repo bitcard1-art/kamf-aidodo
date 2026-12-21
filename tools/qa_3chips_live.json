@@ -1,0 +1,2696 @@
+{
+ "390": {
+  "label": "nhatrang-390",
+  "size": "390x844",
+  "url": "https://kamf.aidodo.kr/?lang=ko",
+  "default": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 8,
+      "y": 137,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 978,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "",
+    "catSel": "",
+    "hiddenPins": 0,
+    "pinCats": {},
+    "filtering": false
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "보건의료": 1,
+    "음식": 13,
+    "소매": 3,
+    "숙박": 1,
+    "수리·개인": 1,
+    "과학·기술": 1
+   },
+   "cardCatMS": {
+    "기타 보건 / 약국": 1,
+    "비알코올 / 카페": 3,
+    "주점 / 주점": 1,
+    "가전·통신 소매 / 컴퓨터": 1,
+    "종합 소매 / 편의점": 1,
+    "기타 숙박 / 아파트먼트(숙박)": 1,
+    "섬유·의복·신발 소매 / 의류": 1,
+    "기타 간이 / 패스트푸드": 1,
+    "이용·미용 / 마사지": 1,
+    "기타 사업 서비스 / 여행·티켓": 1,
+    "한식 / 한식": 8
+   },
+   "sample": [
+    {
+     "id": "osm:node/4456497789",
+     "name": "1001",
+     "catL": "보건의료",
+     "catM": "기타 보건",
+     "catS": "약국"
+    },
+    {
+     "id": "osm:node/7291289462",
+     "name": "1975 - Tiệm Trà Chanh",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "osm:node/13432480001",
+     "name": "32 KVADRATA",
+     "catL": "음식",
+     "catM": "주점",
+     "catS": "주점"
+    },
+    {
+     "id": "osm:node/5422742221",
+     "name": "39q dong bai",
+     "catL": "소매",
+     "catM": "가전·통신 소매",
+     "catS": "컴퓨터"
+    },
+    {
+     "id": "osm:node/4975436723",
+     "name": "3F Food Mart",
+     "catL": "소매",
+     "catM": "종합 소매",
+     "catS": "편의점"
+    }
+   ],
+   "searchVal": ""
+  },
+  "matches": {
+   "all": 978,
+   "food": 559,
+   "cafe": 216,
+   "hotel": 268,
+   "hotelAlias": 268,
+   "hotelEn": 268
+  },
+  "chip_음식": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 559곳 · 맛집 · 총 559곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“맛집” 관련 매장 559곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 559,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "음식",
+    "catSel": "음식",
+    "hiddenPins": 559,
+    "pinCats": {
+     "음식": 559
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "음식": 20
+   },
+   "cardCatMS": {
+    "한식 / 한식": 15,
+    "주점 / 주점": 1,
+    "비알코올 / 카페": 3,
+    "기타 간이 / 패스트푸드": 1
+   },
+   "sample": [
+    {
+     "id": "gplace:ChIJHYmUIaFncDER_3vLplFcjCs",
+     "name": "고대감 (안꿍 An Cung)Nhà bếp Go",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "한식"
+    },
+    {
+     "id": "gplace:ChIJJbywegBncDER725AqBocyp4",
+     "name": "길이네",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "한식"
+    },
+    {
+     "id": "osm:node/13432480001",
+     "name": "32 KVADRATA",
+     "catL": "음식",
+     "catM": "주점",
+     "catS": "주점"
+    },
+    {
+     "id": "gplace:ChIJuWqpJQBncDERtIlhgKurYlg",
+     "name": "나트랑 맛집 족발신선생 JokSin NhaHang",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "한식"
+    },
+    {
+     "id": "gplace:ChIJ-4ynBABncDERyFkWG3iK8R8",
+     "name": "나트랑 왕뚜껑 Korean BBQ & Samgyeopsal",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "한식"
+    }
+   ],
+   "searchVal": ""
+  },
+  "chip_비알코올": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 216곳 · 카페 · 총 216곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“카페” 관련 매장 216곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 216,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "비알코올",
+    "catSel": "비알코올",
+    "hiddenPins": 216,
+    "pinCats": {
+     "음식": 216
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "음식": 20
+   },
+   "cardCatMS": {
+    "비알코올 / 카페": 14,
+    "서양식 / 미국식": 1,
+    "비알코올 / 아이스크림": 2,
+    "기타 간이 / 패스트푸드": 1,
+    "비알코올 / 베이커리": 1,
+    "비알코올 / 제과": 1
+   },
+   "sample": [
+    {
+     "id": "osm:node/4595891989",
+     "name": "Alpaca Homestyle Café",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "osm:node/13608756401",
+     "name": "Alam Coffee Roastery",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "osm:node/4566245992",
+     "name": "Alley Cafe",
+     "catL": "음식",
+     "catM": "서양식",
+     "catS": "미국식"
+    },
+    {
+     "id": "osm:node/12571144101",
+     "name": "Ai-cha",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "아이스크림"
+    },
+    {
+     "id": "osm:node/13182720401",
+     "name": "Amore Garden",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    }
+   ],
+   "searchVal": ""
+  },
+  "chip_숙박": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 268곳 · 호텔 · 총 268곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“호텔” 관련 매장 268곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 268,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "숙박",
+    "catSel": "숙박",
+    "hiddenPins": 268,
+    "pinCats": {
+     "숙박": 268
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "숙박": 20
+   },
+   "cardCatMS": {
+    "호텔 / 호텔": 16,
+    "기타 숙박 / 호스텔": 3,
+    "기타 숙박 / 아파트먼트(숙박)": 1
+   },
+   "sample": [
+    {
+     "id": "osm:way/1509468206",
+     "name": "Aaron Boutique",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/4157178694",
+     "name": "An Hoa",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/11613570997",
+     "name": "Aaron Hotel in Nha Trang",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/4343811690",
+     "name": "Abode",
+     "catL": "숙박",
+     "catM": "기타 숙박",
+     "catS": "호스텔"
+    },
+    {
+     "id": "osm:node/12189361130",
+     "name": "Alana",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    }
+   ],
+   "searchVal": ""
+  },
+  "after_off": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 8,
+      "y": 137,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 978,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "",
+    "catSel": "",
+    "hiddenPins": 0,
+    "pinCats": {},
+    "filtering": false
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "숙박": 12,
+    "보건의료": 1,
+    "음식": 4,
+    "소매": 3
+   },
+   "cardCatMS": {
+    "호텔 / 호텔": 10,
+    "기타 숙박 / 호스텔": 1,
+    "기타 보건 / 약국": 1,
+    "비알코올 / 카페": 3,
+    "주점 / 주점": 1,
+    "가전·통신 소매 / 컴퓨터": 1,
+    "종합 소매 / 편의점": 1,
+    "기타 숙박 / 아파트먼트(숙박)": 1,
+    "섬유·의복·신발 소매 / 의류": 1
+   },
+   "sample": [
+    {
+     "id": "osm:way/1509468206",
+     "name": "Aaron Boutique",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/4157178694",
+     "name": "An Hoa",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/11613570997",
+     "name": "Aaron Hotel in Nha Trang",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/4343811690",
+     "name": "Abode",
+     "catL": "숙박",
+     "catM": "기타 숙박",
+     "catS": "호스텔"
+    },
+    {
+     "id": "osm:node/12189361130",
+     "name": "Alana",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    }
+   ],
+   "searchVal": ""
+  },
+  "errors": []
+ },
+ "1440": {
+  "label": "nhatrang-1440",
+  "size": "1440x900",
+  "url": "https://kamf.aidodo.kr/?lang=ko",
+  "default": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 211,
+      "y": 147,
+      "w": 80,
+      "h": 34
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 297,
+      "y": 147,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 351,
+      "y": 147,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 405,
+      "y": 147,
+      "w": 48,
+      "h": 34
+     }
+    }
+   ],
+   "chipRowHeightPx": 34,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 978,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "",
+    "catSel": "",
+    "hiddenPins": 0,
+    "pinCats": {},
+    "filtering": false
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "보건의료": 1,
+    "음식": 13,
+    "소매": 3,
+    "숙박": 1,
+    "수리·개인": 1,
+    "과학·기술": 1
+   },
+   "cardCatMS": {
+    "기타 보건 / 약국": 1,
+    "비알코올 / 카페": 3,
+    "주점 / 주점": 1,
+    "가전·통신 소매 / 컴퓨터": 1,
+    "종합 소매 / 편의점": 1,
+    "기타 숙박 / 아파트먼트(숙박)": 1,
+    "섬유·의복·신발 소매 / 의류": 1,
+    "기타 간이 / 패스트푸드": 1,
+    "이용·미용 / 마사지": 1,
+    "기타 사업 서비스 / 여행·티켓": 1,
+    "한식 / 한식": 8
+   },
+   "sample": [
+    {
+     "id": "osm:node/4456497789",
+     "name": "1001",
+     "catL": "보건의료",
+     "catM": "기타 보건",
+     "catS": "약국"
+    },
+    {
+     "id": "osm:node/7291289462",
+     "name": "1975 - Tiệm Trà Chanh",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "osm:node/13432480001",
+     "name": "32 KVADRATA",
+     "catL": "음식",
+     "catM": "주점",
+     "catS": "주점"
+    },
+    {
+     "id": "osm:node/5422742221",
+     "name": "39q dong bai",
+     "catL": "소매",
+     "catM": "가전·통신 소매",
+     "catS": "컴퓨터"
+    },
+    {
+     "id": "osm:node/4975436723",
+     "name": "3F Food Mart",
+     "catL": "소매",
+     "catM": "종합 소매",
+     "catS": "편의점"
+    }
+   ],
+   "searchVal": ""
+  },
+  "matches": {
+   "all": 978,
+   "food": 559,
+   "cafe": 216,
+   "hotel": 268,
+   "hotelAlias": 268,
+   "hotelEn": 268
+  },
+  "chip_음식": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 559곳 · 맛집 · 총 559곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“맛집” 관련 매장 559곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 211,
+      "y": 146,
+      "w": 80,
+      "h": 34
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 297,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 351,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 405,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    }
+   ],
+   "chipRowHeightPx": 34,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 559,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "음식",
+    "catSel": "음식",
+    "hiddenPins": 559,
+    "pinCats": {
+     "음식": 559
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "음식": 20
+   },
+   "cardCatMS": {
+    "한식 / 한식": 15,
+    "주점 / 주점": 1,
+    "비알코올 / 카페": 3,
+    "기타 간이 / 패스트푸드": 1
+   },
+   "sample": [
+    {
+     "id": "gplace:ChIJHYmUIaFncDER_3vLplFcjCs",
+     "name": "고대감 (안꿍 An Cung)Nhà bếp Go",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "한식"
+    },
+    {
+     "id": "gplace:ChIJJbywegBncDER725AqBocyp4",
+     "name": "길이네",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "한식"
+    },
+    {
+     "id": "osm:node/13432480001",
+     "name": "32 KVADRATA",
+     "catL": "음식",
+     "catM": "주점",
+     "catS": "주점"
+    },
+    {
+     "id": "gplace:ChIJuWqpJQBncDERtIlhgKurYlg",
+     "name": "나트랑 맛집 족발신선생 JokSin NhaHang",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "한식"
+    },
+    {
+     "id": "gplace:ChIJ-4ynBABncDERyFkWG3iK8R8",
+     "name": "나트랑 왕뚜껑 Korean BBQ & Samgyeopsal",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "한식"
+    }
+   ],
+   "searchVal": ""
+  },
+  "chip_비알코올": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 216곳 · 카페 · 총 216곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“카페” 관련 매장 216곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 211,
+      "y": 146,
+      "w": 80,
+      "h": 34
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 297,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 351,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 405,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    }
+   ],
+   "chipRowHeightPx": 34,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 216,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "비알코올",
+    "catSel": "비알코올",
+    "hiddenPins": 216,
+    "pinCats": {
+     "음식": 216
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "음식": 20
+   },
+   "cardCatMS": {
+    "비알코올 / 카페": 14,
+    "서양식 / 미국식": 1,
+    "비알코올 / 아이스크림": 2,
+    "기타 간이 / 패스트푸드": 1,
+    "비알코올 / 베이커리": 1,
+    "비알코올 / 제과": 1
+   },
+   "sample": [
+    {
+     "id": "osm:node/4595891989",
+     "name": "Alpaca Homestyle Café",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "osm:node/13608756401",
+     "name": "Alam Coffee Roastery",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "osm:node/4566245992",
+     "name": "Alley Cafe",
+     "catL": "음식",
+     "catM": "서양식",
+     "catS": "미국식"
+    },
+    {
+     "id": "osm:node/12571144101",
+     "name": "Ai-cha",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "아이스크림"
+    },
+    {
+     "id": "osm:node/13182720401",
+     "name": "Amore Garden",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    }
+   ],
+   "searchVal": ""
+  },
+  "chip_숙박": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 268곳 · 호텔 · 총 268곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“호텔” 관련 매장 268곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 211,
+      "y": 146,
+      "w": 80,
+      "h": 34
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 297,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 351,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 405,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    }
+   ],
+   "chipRowHeightPx": 34,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 268,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "숙박",
+    "catSel": "숙박",
+    "hiddenPins": 268,
+    "pinCats": {
+     "숙박": 268
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "숙박": 20
+   },
+   "cardCatMS": {
+    "호텔 / 호텔": 16,
+    "기타 숙박 / 호스텔": 3,
+    "기타 숙박 / 아파트먼트(숙박)": 1
+   },
+   "sample": [
+    {
+     "id": "osm:way/1509468206",
+     "name": "Aaron Boutique",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/4157178694",
+     "name": "An Hoa",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/11613570997",
+     "name": "Aaron Hotel in Nha Trang",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/4343811690",
+     "name": "Abode",
+     "catL": "숙박",
+     "catM": "기타 숙박",
+     "catS": "호스텔"
+    },
+    {
+     "id": "osm:node/12189361130",
+     "name": "Alana",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    }
+   ],
+   "searchVal": ""
+  },
+  "after_off": {
+   "region": "NT",
+   "regionName": "나트랑",
+   "total": 978,
+   "ikCount": "나트랑 매장 978곳 · 총 978곳 중 20곳 표시",
+   "aiNote": "",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": true,
+     "rect": {
+      "x": 211,
+      "y": 146,
+      "w": 80,
+      "h": 34
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 297,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 351,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 405,
+      "y": 146,
+      "w": 48,
+      "h": 34
+     }
+    }
+   ],
+   "chipRowHeightPx": 34,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 978,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "",
+    "catSel": "",
+    "hiddenPins": 0,
+    "pinCats": {},
+    "filtering": false
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "숙박": 12,
+    "보건의료": 1,
+    "음식": 4,
+    "소매": 3
+   },
+   "cardCatMS": {
+    "호텔 / 호텔": 10,
+    "기타 숙박 / 호스텔": 1,
+    "기타 보건 / 약국": 1,
+    "비알코올 / 카페": 3,
+    "주점 / 주점": 1,
+    "가전·통신 소매 / 컴퓨터": 1,
+    "종합 소매 / 편의점": 1,
+    "기타 숙박 / 아파트먼트(숙박)": 1,
+    "섬유·의복·신발 소매 / 의류": 1
+   },
+   "sample": [
+    {
+     "id": "osm:way/1509468206",
+     "name": "Aaron Boutique",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/4157178694",
+     "name": "An Hoa",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/11613570997",
+     "name": "Aaron Hotel in Nha Trang",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    },
+    {
+     "id": "osm:node/4343811690",
+     "name": "Abode",
+     "catL": "숙박",
+     "catM": "기타 숙박",
+     "catS": "호스텔"
+    },
+    {
+     "id": "osm:node/12189361130",
+     "name": "Alana",
+     "catL": "숙박",
+     "catM": "호텔",
+     "catS": "호텔"
+    }
+   ],
+   "searchVal": ""
+  },
+  "errors": []
+ },
+ "seoul390": {
+  "label": "seoul-390",
+  "size": "390x844",
+  "url": "https://kamf.aidodo.kr/?lang=ko&region=11140",
+  "default": {
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "total": 24573,
+   "ikCount": "서울특별시 중구 매장 24,449곳 · 총 24,449곳 중 20곳 표시",
+   "aiNote": "",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": 137,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 24449,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "",
+    "catSel": "",
+    "hiddenPins": 0,
+    "pinCats": {},
+    "filtering": false
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "수리·개인": 1,
+    "음식": 12,
+    "과학·기술": 4,
+    "소매": 3
+   },
+   "cardCatMS": {
+    "이용·미용 / 미용실": 1,
+    "한식 / 백반/한정식": 5,
+    "한식 / 냉면/밀면": 1,
+    "한식 / 복 요리 전문": 2,
+    "서양식 / 경양식": 1,
+    "기타 간이 / 빵/도넛": 1,
+    "주점 / 요리 주점": 1,
+    "인쇄·제품제작 / 명함/간판/광고물 제작": 1,
+    "광고 / 광고물 설계/제작업": 1,
+    "오락용품 소매 / 운동용품 소매업": 1,
+    "기타 상품 소매 / 그 외 기타 상품 전문 소매업": 1,
+    "광고 / 광고 대행업": 1,
+    "구내식당·뷔페 / 구내식당": 1,
+    "전문 디자인 / 패션/섬유/기타 전문 디자인업": 1,
+    "섬유·의복·신발 소매 / 신발 소매업": 1
+   },
+   "sample": [
+    {
+     "id": "MA010120220803601021",
+     "name": "고운미용실",
+     "catL": "수리·개인",
+     "catM": "이용·미용",
+     "catS": "미용실"
+    },
+    {
+     "id": "MA010120220803596969",
+     "name": "뚱뚱이할머니집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    },
+    {
+     "id": "MA010120220803588381",
+     "name": "뚱보냉면",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "냉면/밀면"
+    },
+    {
+     "id": "MA010120220803470470",
+     "name": "부산복집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "복 요리 전문"
+    },
+    {
+     "id": "MA010120220809994544",
+     "name": "부산복집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "복 요리 전문"
+    }
+   ],
+   "searchVal": ""
+  },
+  "matches": {
+   "all": 24449,
+   "food": 6085,
+   "cafe": 1131,
+   "hotel": 844,
+   "hotelAlias": 844,
+   "hotelEn": 844
+  },
+  "chip_음식": {
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "total": 24573,
+   "ikCount": "서울특별시 중구 매장 6,085곳 · 맛집 · 총 6,085곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“맛집” 관련 매장 6085곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 6085,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "음식",
+    "catSel": "음식",
+    "hiddenPins": 300,
+    "pinCats": {
+     "음식": 300
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "음식": 20
+   },
+   "cardCatMS": {
+    "서양식 / 경양식": 1,
+    "한식 / 백반/한정식": 6,
+    "한식 / 복 요리 전문": 2,
+    "주점 / 요리 주점": 1,
+    "한식 / 냉면/밀면": 1,
+    "기타 간이 / 빵/도넛": 1,
+    "구내식당·뷔페 / 구내식당": 1,
+    "비알코올 / 카페": 6,
+    "일식 / 일식 면 요리": 1
+   },
+   "sample": [
+    {
+     "id": "MA010120220803586263",
+     "name": "촛불",
+     "catL": "음식",
+     "catM": "서양식",
+     "catS": "경양식"
+    },
+    {
+     "id": "MA010120220803596969",
+     "name": "뚱뚱이할머니집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    },
+    {
+     "id": "MA010120220803470470",
+     "name": "부산복집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "복 요리 전문"
+    },
+    {
+     "id": "MA010120220803337983",
+     "name": "신한양식당",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    },
+    {
+     "id": "MA010120220800136471",
+     "name": "풍남",
+     "catL": "음식",
+     "catM": "주점",
+     "catS": "요리 주점"
+    }
+   ],
+   "searchVal": ""
+  },
+  "chip_비알코올": {
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "total": 24573,
+   "ikCount": "서울특별시 중구 매장 1,131곳 · 카페 · 총 1,131곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“카페” 관련 매장 1131곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 1131,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "비알코올",
+    "catSel": "비알코올",
+    "hiddenPins": 300,
+    "pinCats": {
+     "음식": 294,
+     "예술·스포츠": 6
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "음식": 19,
+    "예술·스포츠": 1
+   },
+   "cardCatMS": {
+    "비알코올 / 카페": 19,
+    "도서관·사적지 / 독서실/스터디 카페": 1
+   },
+   "sample": [
+    {
+     "id": "MA0101202406A0260526",
+     "name": "10스퀘어남산",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "MA010120220803494289",
+     "name": "10꼬르소꼬모",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "MA0101202508A0026157",
+     "name": "10스퀘어오슬로회현",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "MA0101202509A0032434",
+     "name": "1020룸",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "MA0101202303A0084925",
+     "name": "24시무인카페만월경점",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    }
+   ],
+   "searchVal": ""
+  },
+  "chip_숙박": {
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "total": 24573,
+   "ikCount": "서울특별시 중구 매장 844곳 · 호텔 · 총 844곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“호텔” 관련 매장 844곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 844,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "숙박",
+    "catSel": "숙박",
+    "hiddenPins": 300,
+    "pinCats": {
+     "숙박": 300
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "숙박": 20
+   },
+   "cardCatMS": {
+    "일반 숙박 / 펜션": 17,
+    "일반 숙박 / 여관/모텔": 2,
+    "일반 숙박 / 호텔/리조트": 1
+   },
+   "sample": [
+    {
+     "id": "MA0101202506A0002212",
+     "name": "101호",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "펜션"
+    },
+    {
+     "id": "MA010120220814283868",
+     "name": "24게스트하우스남산가든2",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "펜션"
+    },
+    {
+     "id": "MA010120220802500912",
+     "name": "24게스트하우스명동에비뉴",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "펜션"
+    },
+    {
+     "id": "MA0101202306A0027108",
+     "name": "24게스트하우스명동타운",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "펜션"
+    },
+    {
+     "id": "MA010120220811720829",
+     "name": "24게스트하우스서울",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "펜션"
+    }
+   ],
+   "searchVal": ""
+  },
+  "after_off": {
+   "region": "11140",
+   "regionName": "서울특별시 중구",
+   "total": 24573,
+   "ikCount": "서울특별시 중구 매장 24,449곳 · 총 24,449곳 중 20곳 표시",
+   "aiNote": "",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": 137,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 24449,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "",
+    "catSel": "",
+    "hiddenPins": 0,
+    "pinCats": {},
+    "filtering": false
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "수리·개인": 1,
+    "음식": 12,
+    "과학·기술": 4,
+    "소매": 3
+   },
+   "cardCatMS": {
+    "이용·미용 / 미용실": 1,
+    "한식 / 백반/한정식": 5,
+    "한식 / 냉면/밀면": 1,
+    "한식 / 복 요리 전문": 2,
+    "서양식 / 경양식": 1,
+    "기타 간이 / 빵/도넛": 1,
+    "주점 / 요리 주점": 1,
+    "인쇄·제품제작 / 명함/간판/광고물 제작": 1,
+    "광고 / 광고물 설계/제작업": 1,
+    "오락용품 소매 / 운동용품 소매업": 1,
+    "기타 상품 소매 / 그 외 기타 상품 전문 소매업": 1,
+    "광고 / 광고 대행업": 1,
+    "구내식당·뷔페 / 구내식당": 1,
+    "전문 디자인 / 패션/섬유/기타 전문 디자인업": 1,
+    "섬유·의복·신발 소매 / 신발 소매업": 1
+   },
+   "sample": [
+    {
+     "id": "MA010120220803601021",
+     "name": "고운미용실",
+     "catL": "수리·개인",
+     "catM": "이용·미용",
+     "catS": "미용실"
+    },
+    {
+     "id": "MA010120220803596969",
+     "name": "뚱뚱이할머니집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    },
+    {
+     "id": "MA010120220803588381",
+     "name": "뚱보냉면",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "냉면/밀면"
+    },
+    {
+     "id": "MA010120220803470470",
+     "name": "부산복집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "복 요리 전문"
+    },
+    {
+     "id": "MA010120220809994544",
+     "name": "부산복집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "복 요리 전문"
+    }
+   ],
+   "searchVal": ""
+  },
+  "errors": []
+ },
+ "iksan390": {
+  "label": "iksan-390",
+  "size": "390x844",
+  "url": "https://kamf.aidodo.kr/?lang=ko&region=52140",
+  "default": {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "total": 13760,
+   "ikCount": "전북특별자치도 익산시 매장 13,723곳 · 총 13,723곳 중 20곳 표시",
+   "aiNote": "",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": 137,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 13723,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "",
+    "catSel": "",
+    "hiddenPins": 0,
+    "pinCats": {},
+    "filtering": false
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "소매": 6,
+    "음식": 14
+   },
+   "cardCatMS": {
+    "오락용품 소매 / 서점": 1,
+    "오락용품 소매 / 운동용품 소매업": 1,
+    "중식 / 중국집": 1,
+    "한식 / 돼지고기 구이/찜": 1,
+    "한식 / 백반/한정식": 8,
+    "기타 간이 / 빵/도넛": 2,
+    "구내식당·뷔페 / 구내식당": 1,
+    "서양식 / 경양식": 1,
+    "섬유·의복·신발 소매 / 여성 의류 소매업": 1,
+    "안경·정밀기기 소매 / 안경렌즈 소매업": 3
+   },
+   "sample": [
+    {
+     "id": "MA010120220807322055",
+     "name": "대한서림",
+     "catL": "소매",
+     "catM": "오락용품 소매",
+     "catS": "서점"
+    },
+    {
+     "id": "MA010120220807317851",
+     "name": "대한체육사",
+     "catL": "소매",
+     "catM": "오락용품 소매",
+     "catS": "운동용품 소매업"
+    },
+    {
+     "id": "MA010120220807301154",
+     "name": "모성",
+     "catL": "음식",
+     "catM": "중식",
+     "catS": "중국집"
+    },
+    {
+     "id": "MA010120220807304176",
+     "name": "무진장갈비촌",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "돼지고기 구이/찜"
+    },
+    {
+     "id": "MA0101202307A0093605",
+     "name": "물머리집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    }
+   ],
+   "searchVal": ""
+  },
+  "matches": {
+   "all": 13723,
+   "food": 4267,
+   "cafe": 704,
+   "hotel": 219,
+   "hotelAlias": 219,
+   "hotelEn": 219
+  },
+  "chip_음식": {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "total": 13760,
+   "ikCount": "전북특별자치도 익산시 매장 4,267곳 · 맛집 · 총 4,267곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“맛집” 관련 매장 4267곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 4267,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "음식",
+    "catSel": "음식",
+    "hiddenPins": 300,
+    "pinCats": {
+     "음식": 300
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "음식": 20
+   },
+   "cardCatMS": {
+    "중식 / 중국집": 1,
+    "한식 / 돼지고기 구이/찜": 1,
+    "한식 / 백반/한정식": 8,
+    "기타 간이 / 빵/도넛": 2,
+    "구내식당·뷔페 / 구내식당": 1,
+    "서양식 / 경양식": 2,
+    "기타 간이 / 치킨": 1,
+    "한식 / 국/탕/찌개류": 1,
+    "주점 / 요리 주점": 1,
+    "동남아시아 / 베트남식 전문": 1,
+    "한식 / 해산물 구이/찜": 1
+   },
+   "sample": [
+    {
+     "id": "MA010120220807301154",
+     "name": "모성",
+     "catL": "음식",
+     "catM": "중식",
+     "catS": "중국집"
+    },
+    {
+     "id": "MA010120220807304176",
+     "name": "무진장갈비촌",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "돼지고기 구이/찜"
+    },
+    {
+     "id": "MA0101202307A0093605",
+     "name": "물머리집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    },
+    {
+     "id": "MA010120220807300864",
+     "name": "백제가든",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    },
+    {
+     "id": "MA010120220807330792",
+     "name": "백제가든",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    }
+   ],
+   "searchVal": ""
+  },
+  "chip_비알코올": {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "total": 13760,
+   "ikCount": "전북특별자치도 익산시 매장 704곳 · 카페 · 총 704곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“카페” 관련 매장 704곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 704,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "비알코올",
+    "catSel": "비알코올",
+    "hiddenPins": 704,
+    "pinCats": {
+     "음식": 652,
+     "예술·스포츠": 52
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "음식": 16,
+    "예술·스포츠": 4
+   },
+   "cardCatMS": {
+    "비알코올 / 카페": 16,
+    "도서관·사적지 / 독서실/스터디 카페": 4
+   },
+   "sample": [
+    {
+     "id": "MA0101202406A0104155",
+     "name": "1월14일카페",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "MA0101202311A0033786",
+     "name": "1퍼센트익산",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "MA0101202306A0085292",
+     "name": "30초커피부송점",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "MA010120220807325428",
+     "name": "가비",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    },
+    {
+     "id": "MA0101202406A0431617",
+     "name": "가비맨션",
+     "catL": "음식",
+     "catM": "비알코올",
+     "catS": "카페"
+    }
+   ],
+   "searchVal": ""
+  },
+  "chip_숙박": {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "total": 13760,
+   "ikCount": "전북특별자치도 익산시 매장 219곳 · 호텔 · 총 219곳 중 20곳 표시",
+   "aiNote": "AI 한 줄 요약“호텔” 관련 매장 219곳을 찾았습니다.",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": -357,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": true,
+     "rect": {
+      "x": 205,
+      "y": -357,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 219,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "숙박",
+    "catSel": "숙박",
+    "hiddenPins": 219,
+    "pinCats": {
+     "숙박": 219
+    },
+    "filtering": true
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "숙박": 20
+   },
+   "cardCatMS": {
+    "일반 숙박 / 펜션": 6,
+    "일반 숙박 / 여관/모텔": 13,
+    "기타 숙박 / 그 외 기타 숙박업": 1
+   },
+   "sample": [
+    {
+     "id": "MA010120220800925024",
+     "name": "1947익산펜션",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "펜션"
+    },
+    {
+     "id": "MA0101202406A0410927",
+     "name": "가볼가",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "여관/모텔"
+    },
+    {
+     "id": "MA0101202501A0061694",
+     "name": "가볼까",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "여관/모텔"
+    },
+    {
+     "id": "MA010120220814095573",
+     "name": "경도장모텔",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "여관/모텔"
+    },
+    {
+     "id": "MA010120220810174590",
+     "name": "고은",
+     "catL": "숙박",
+     "catM": "일반 숙박",
+     "catS": "펜션"
+    }
+   ],
+   "searchVal": ""
+  },
+  "after_off": {
+   "region": "52140",
+   "regionName": "전북특별자치도 익산시",
+   "total": 13760,
+   "ikCount": "전북특별자치도 익산시 매장 13,723곳 · 총 13,723곳 중 20곳 표시",
+   "aiNote": "",
+   "quickchips": [
+    {
+     "k": "@near",
+     "t": "내 주변",
+     "hidden": false,
+     "display": "flex",
+     "on": false,
+     "rect": {
+      "x": 8,
+      "y": 137,
+      "w": 79,
+      "h": 44
+     }
+    },
+    {
+     "k": "음식",
+     "t": "맛집",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 93,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "비알코올",
+     "t": "카페",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 149,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    },
+    {
+     "k": "숙박",
+     "t": "호텔",
+     "hidden": false,
+     "display": "block",
+     "on": false,
+     "rect": {
+      "x": 205,
+      "y": 137,
+      "w": 50,
+      "h": 44
+     }
+    }
+   ],
+   "chipRowHeightPx": 44,
+   "quickOverflowPx": 0,
+   "trendEls": 0,
+   "trendText": false,
+   "openChipCount": 0,
+   "openChipText": false,
+   "stats": {
+    "results": 13723,
+    "shown": 20,
+    "nameOnly": 0,
+    "catIntent": false,
+    "cat": "",
+    "catSel": "",
+    "hiddenPins": 0,
+    "pinCats": {},
+    "filtering": false
+   },
+   "cardsShown": 20,
+   "cardCatL": {
+    "소매": 6,
+    "음식": 14
+   },
+   "cardCatMS": {
+    "오락용품 소매 / 서점": 1,
+    "오락용품 소매 / 운동용품 소매업": 1,
+    "중식 / 중국집": 1,
+    "한식 / 돼지고기 구이/찜": 1,
+    "한식 / 백반/한정식": 8,
+    "기타 간이 / 빵/도넛": 2,
+    "구내식당·뷔페 / 구내식당": 1,
+    "서양식 / 경양식": 1,
+    "섬유·의복·신발 소매 / 여성 의류 소매업": 1,
+    "안경·정밀기기 소매 / 안경렌즈 소매업": 3
+   },
+   "sample": [
+    {
+     "id": "MA010120220807322055",
+     "name": "대한서림",
+     "catL": "소매",
+     "catM": "오락용품 소매",
+     "catS": "서점"
+    },
+    {
+     "id": "MA010120220807317851",
+     "name": "대한체육사",
+     "catL": "소매",
+     "catM": "오락용품 소매",
+     "catS": "운동용품 소매업"
+    },
+    {
+     "id": "MA010120220807301154",
+     "name": "모성",
+     "catL": "음식",
+     "catM": "중식",
+     "catS": "중국집"
+    },
+    {
+     "id": "MA010120220807304176",
+     "name": "무진장갈비촌",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "돼지고기 구이/찜"
+    },
+    {
+     "id": "MA0101202307A0093605",
+     "name": "물머리집",
+     "catL": "음식",
+     "catM": "한식",
+     "catS": "백반/한정식"
+    }
+   ],
+   "searchVal": ""
+  },
+  "errors": []
+ }
+}
