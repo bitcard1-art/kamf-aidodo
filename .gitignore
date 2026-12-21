@@ -4,3 +4,4 @@ node_modules/
 tool-results/
 __pycache__/
 *.pyc
+tools/_thumbs_src/
