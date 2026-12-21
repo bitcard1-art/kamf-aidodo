@@ -603,6 +603,7 @@ section[id]{scroll-margin-top:76px;}
 .modal-pilot b{font-weight:820;color:#241C04;}
 .consent-err{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#FEF3F2;border:1px solid #FDA29B;color:#B42318;font-size:13px;line-height:1.55;font-weight:700;}
 .consent-gate{display:grid;gap:10px;padding:16px 14px;border-radius:14px;background:#F6FAF8;border:1px solid var(--mint-2,#BFE0D2);}
+.consent-gate[hidden],.consent-done[hidden]{display:none!important;}
 .consent-gate h4{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink,#16241F);}
 .consent-gate p{margin:0;font-size:13.4px;line-height:1.65;color:#3B4C47;}
 .consent-gate .btn{--bh:46px;}
