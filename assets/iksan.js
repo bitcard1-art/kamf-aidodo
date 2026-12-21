@@ -1961,13 +1961,10 @@
     if (/예술|스포츠/.test(L)) return '🎨';
     return '📍';
   }
+  /* 카드·상세 썸네일 — 실사진 우선, 없으면 업종별 컬러 대표 이미지(assets/thumbs/*.webp, 2026-12-21). */
   function thumbHTML(it, cls) {
-    var img = it && (it.photo || it.image || it.thumbnail || it.thumb || (it.photos && it.photos[0] && (it.photos[0].src || it.photos[0])) || '');
-    if (img) {
-      var src = typeof img === 'string' ? img : (img.src || '');
-      if (src) return '<div class="ik-thumb ' + (cls || '') + '"><img src="' + esc(src) + '" alt="' + esc(it.name) + '" loading="lazy"></div>';
-    }
-    return '<div class="ik-thumb ' + (cls || '') + '" aria-hidden="true"><span>' + thumbEmoji(it) + '</span></div>';
+    if (window.KAMF_THUMB && window.KAMF_THUMB.html) return window.KAMF_THUMB.html(it, 'ik-thumb ' + (cls || ''));
+    return '<div class="ik-thumb ' + (cls || '') + ' thumb-cat" aria-hidden="true"><img src="assets/thumbs/default.webp" alt="" loading="lazy"></div>';
   }
 
   /* ---------------- results ---------------- */

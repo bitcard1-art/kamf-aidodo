@@ -826,12 +826,11 @@ body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
 .ik-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
 /* 2026-12-21 손님 카드 — 업종 대표 썸네일 + 구글 지도·검색 유입 버튼(무료 URL) */
 .ik-lead{display:flex;gap:11px;align-items:flex-start;margin-top:9px;min-width:0;}
-.ik-thumb{flex:none;display:flex;align-items:center;justify-content:center;border-radius:13px;border:1px solid var(--line-2);background:linear-gradient(135deg,#EAF6F1 0%,#F7FBF3 100%);overflow:hidden;}
-.ik-thumb span{font-size:30px;line-height:1;}
-.ik-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.ik-thumb{flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--line-2);background:#EEF2EF;overflow:hidden;box-shadow:0 2px 8px rgba(12,31,28,.08);}
+.ik-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
 .ik-thumb-sm{width:64px;height:64px;}
 .ik-thumb-lg{width:88px;height:88px;}
-.ik-thumb-lg span{font-size:40px;}
+.ik-thumb.thumb-cat img,.df-dt-thumb.thumb-cat img{filter:saturate(1.04) contrast(1.02);}
 .ik-lead-body{min-width:0;flex:1 1 auto;}
 .ik-lead-body .ik-name{margin:0;font-size:16.4px;}
 .ik-lead-body .ik-cat-inline{display:block;margin:3px 0 0;font-size:12px;font-weight:730;color:var(--teal-3);}
@@ -2496,8 +2495,8 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 #dirFront.df-detail-on .df-results > *:not(.df-sheet-grab):not(.df-sheet-peek):not(#dfDetail){display:none !important;}
 .df-dt{padding:2px 0 8px;}
 .df-dt-head{display:flex;align-items:flex-start;gap:12px;}
-.df-dt-thumb{flex:none;width:58px;height:58px;border-radius:14px;overflow:hidden;border:1px solid var(--line-2);background:#EFF4F2;display:grid;place-items:center;font-size:28px;line-height:1;}
-.df-dt-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.df-dt-thumb{flex:none;width:60px;height:60px;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#EEF2EF;display:grid;place-items:center;box-shadow:0 2px 8px rgba(12,31,28,.08);}
+.df-dt-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
 .df-dt-info{flex:1 1 auto;min-width:0;}
 .df-dt-name{margin:0;font-size:20px;font-weight:820;letter-spacing:-.02em;line-height:1.22;color:#12231F;word-break:keep-all;}
 .df-dt-cat{margin:3px 0 0;font-size:12.5px;font-weight:640;color:#4A625C;}

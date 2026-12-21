@@ -5507,6 +5507,12 @@
     if (/교육|학원|school|academy/i.test(s)) return '📚';
     return '📍';
   }
+  /* 카드·상세 시트 썸네일 — 실사진 우선, 없으면 업종별 컬러 대표 이미지(assets/thumbs/*.webp).
+     (지도 핀 라벨의 작은 아이콘은 위 gpThumbEmoji 를 그대로 쓴다.) */
+  function gpThumbHTML(it, cls) {
+    if (window.KAMF_THUMB && window.KAMF_THUMB.html) return window.KAMF_THUMB.html(it, cls || 'ik-thumb ik-thumb-sm');
+    return '<div class="' + (cls || 'ik-thumb ik-thumb-sm') + ' thumb-cat" aria-hidden="true"><img src="assets/thumbs/default.webp" alt="" loading="lazy"></div>';
+  }
   function gpValidCoord(it) {
     const lat = Number(it && it.lat), lng = Number(it && it.lng);
     return isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
@@ -5613,10 +5619,7 @@
       ? '<span class="ik-gp-star">★ ' + rating + (reviews ? ' · ' + L5('리뷰', 'reviews', 'đánh giá', 'レビュー', '評論') + ' ' + reviews.toLocaleString() : '') + '</span>'
       : '';
     const placeLine = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
-    const img = it.photo || it.image || it.thumbnail || it.thumb || '';
-    const thumb = img
-      ? '<div class="ik-thumb ik-thumb-sm"><img src="' + esc(typeof img === 'string' ? img : (img.src || '')) + '" alt="' + esc(it.name) + '" loading="lazy"></div>'
-      : '<div class="ik-thumb ik-thumb-sm" aria-hidden="true"><span>' + gpThumbEmoji(it) + '</span></div>';
+    const thumb = gpThumbHTML(it, 'ik-thumb ik-thumb-sm');
     const gmap = it.google_url || gpMapsHref(it);
     const lat = Number(it.lat), lng = Number(it.lng);
     const hasCoord = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
@@ -5823,7 +5826,7 @@
       lat: it && it.lat, lng: it && it.lng,
       rating: isFinite(rating) && rating > 0 ? rating : 0,
       review_count: isFinite(reviews) && reviews > 0 ? reviews : 0,
-      photo: (it && (it.photo || it.image || it.thumbnail || it.thumb)) || '',
+      photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || (it && (it.photo || it.image || it.thumbnail || it.thumb)) || '',
       google_url: (it && it.google_url) || '', google_place_id: (it && (it.google_place_id || it.place_id)) || '',
       consent_url: (it && it.consent_url) || '', entity_type: (it && it.entity_type) || 'smb',
       open_now: it ? it.open_now : undefined, area_code: (it && it.area_code) || ''
@@ -5833,8 +5836,8 @@
     return {
       src: 'ik', id: it.id, name: String((it && it.name) || ''),
       category: [it.catM, it.catS].filter(Boolean).join(' · ') || it.catL || '',
-      catL: it.catL || '', address: it.addr || '', lat: it.lat, lng: it.lng,
-      rating: 0, review_count: 0, photo: '', phone: it.phone || '', hours: it.hours || '',
+      catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', address: it.addr || '', lat: it.lat, lng: it.lng,
+      rating: 0, review_count: 0, photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || it.photo || '', phone: it.phone || '', hours: it.hours || '',
       entity_type: 'smb'
     };
   }
@@ -6333,11 +6336,7 @@
     const name = esc(it.name);
     const cat = it.category || '';
     const addr = it.address || '';
-    const img = it.photo || '';
-    const srcStr = typeof img === 'string' ? img : (img && img.src) || '';
-    const thumb = srcStr
-      ? '<div class="df-dt-thumb"><img src="' + esc(srcStr) + '" alt="' + name + '" loading="lazy"></div>'
-      : '<div class="df-dt-thumb" aria-hidden="true">' + gpThumbEmoji({ category: cat || (it.catL || '') }) + '</div>';
+    const thumb = gpThumbHTML(it, 'df-dt-thumb');
     const openTxt = (it.open_now === true) ? L5('지금 영업 중', 'Open now', 'Đang mở cửa', '営業中', '營業中') : '';
     const subLine = [cat, openTxt].filter(Boolean).join(' · ');
     const headRate = dfDtHeadRateHtml(it, data);
