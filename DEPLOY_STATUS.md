@@ -1837,4 +1837,4 @@
   - `tools/qa_home_3sections_20261222.py live` **19 PASS**: 3섹션 표시(8/8/8장) · 가로 스크롤 3줄 모두 `1171>362` · 더보기 버튼 3개 · 기본에서 `#ikGrid`/`#dfLandmarks`/결과 헤더 hidden · 넘침 0 · 핫플·숙박 전 카드 `★` 표시 · 명소 썸네일 · 핫플 카드 → `Louisiane Brewhouse ★ 4.3 (4,737)` 상세 → 닫으면 3섹션 유지 · 명소 카드 → `탑 뽀 나가` 상세 · 숙박 카드 → `Havana Nha Trang Hotel ★ 4.5 (5,437)` 상세 · `더보기 ›` → 전체 목록(카드 80곳·구 랜드마크 복귀) · `모든 호텔 보기 ›` → 숙박 칩 활성·호텔 목록 · 콘솔 에러 0.
   - 스크린샷 `/workspace/downloads/kamf-home-3sections-390.png`(3섹션 스크롤 뷰) · `kamf-home-3sections-top-390.png`(최초 화면 — 지도+검색+칩+첫 섹션).
   - 회귀(라이브 v187): `tools/qa_chivas_clean_20261222.py live` **27 PASS** · `qa_clean_card_20261222.py live` **18 PASS** · `qa_linkfix.py live` **39 PASS** · `test_deeplink_regression.py live` **9 PASS**.
-- **정직한 한계**: ① 검증 136곳은 나트랑만 병합했다 — 다른 도시(국내 등) 첫 화면 캐러셀은 기본 정렬의 음식·카페/숙박 상위로 채워지며 검증 별점·대표 명소 섹션(landmarks.json)은 없다. ② 명소 썸네일은 실사진이 아니라 업종 기본 이미지다. ③ 중력 많은 `places-search` 동작(티핏·배지 등)은 종전과 같다.
+- **정직한 한계**: ① 검증 136곳은 나트랑만 병합했다 — 다른 도시(국내 등) 첫 화면 캐러셀은 기본 정렬의 음식·카페/숙박 상위로 채워지며 검증 별점·대표 명소 섹션(landmarks.json)은 없다. ② 명소 썸네일은 실사진이 아니라 업종 기본 이미지다. ③ 검색·칩·더보기 이후의 목록·지도·실시간 통합 검색(places-search) 동작은 종전과 같다.
