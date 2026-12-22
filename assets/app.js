@@ -12175,7 +12175,8 @@
     document.addEventListener('kamf:ikregion', function () {
       dfRenderMapFallback();
       try { dfRenderLandmarks(); } catch (e0) {}
-      try { dfRenderHome3(); } catch (e0b) {}
+      /* 지역이 바뀌면 3섹션 캐러셀을 다시 그리고, 첫 화면이면 목록 숨김 상태도 함께 맞춘다. */
+      try { dfSyncResultView(); } catch (e0b) {}
       if (!dfMap) return;
       try { dfMap.closePopup(); } catch (e) {}
       gpClearPins();
