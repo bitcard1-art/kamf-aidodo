@@ -372,17 +372,18 @@
     Array.prototype.forEach.call(root.querySelectorAll('.rv'), function (el) { el.classList.add('in'); });
   }
 
-  /* 자동 CRM·주변 상권 화면 — 스크립트(owner-crm / owner-area)는 이 화면을 처음 열 때 받는다. */
+  /* 단골 관리·주변 상권 화면 — 스크립트(owner-crm / owner-area)는 이 화면을 처음 열 때 받는다. */
   function dfRenderCrm() {
     const cb = document.getElementById('crmBody');
-    /* 매장이 아직 연결되지 않아도 자동 CRM 화면은 연다 — CRM 이 매장 등록(소유자 연결) 카드를 직접 보여 준다. */
+    if (owDemoIsOn()) { owDemoCrmRender(cb); return; }
+    /* 매장이 아직 연결되지 않아도 단골 관리 화면은 연다 — CRM 이 매장 등록(소유자 연결) 카드를 직접 보여 준다. */
     if (window.KAMF_OWNER_CRM) { window.KAMF_OWNER_CRM.render({ storeKey: plKey() || '', lang: lang, force: false }); return; }
     if (!plData()) { if (cb) cb.innerHTML = owNoStorePanel('crm'); return; }
     if (cb && !cb.innerHTML.trim()) cb.innerHTML = '<p class="ow-sub" role="status">' + KAMF_LOADING_TEXT() + '</p>';
     kamfEnsureScript('owner-crm').then(function () {
       if (activeView !== 'crm') return;
       if (window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: plKey() || '', lang: lang, force: false });
-      else if (cb) cb.innerHTML = '<p class="ow-sub">' + L5('자동 CRM 화면을 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the automatic CRM screen. Please refresh.', 'Không tải được màn hình CRM tự động. Vui lòng làm mới.', '自動CRM画面を読み込めませんでした。更新してください。', '無法載入自動 CRM 畫面，請重新整理。') + '</p>';
+      else if (cb) cb.innerHTML = '<p class="ow-sub">' + L5('단골 관리 화면을 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the regulars screen. Please refresh.', 'Không tải được màn hình quản lý khách quen. Vui lòng làm mới.', '常連管理画面を読み込めませんでした。更新してください。', '無法載入常客管理 畫面，請重新整理。') + '</p>';
     });
   }
   function dfRenderArea() {
@@ -1663,7 +1664,7 @@
      2026-12-21 — 로그인 = 무료 이용 동의 (의장님 지시)
      · 로그인한 사장님이 「내 가게 무료로 시작」을 누르면 별도 동의 체크 없이 바로 접수한다
        (POST /v1/kamf/consents · credentials include → 로그인 세션 = 동의 · status active).
-     · 접수되면 즉시 첫 3개월 무료 시작 · 매장 QR · AI 예약·문의 응대 · 자동 CRM·쿠폰이 열린다.
+     · 접수되면 즉시 첫 3개월 무료 시작 · 매장 QR · AI 예약·문의 응대 · 단골 관리·쿠폰이 열린다.
      · 비로그인·일반 회원에게는 로그인 안내만 보인다. 로그인하면 그 매장으로 돌아와 바로 시작된다.
      · 유료 결제 동의(월 29,000원·이용약관·개인정보)는 돈이 나가는 결제 단계에서 한 번에 받는다. */
   let modalStore = null;
@@ -1781,12 +1782,12 @@
         '<span class="cd-code">' + L5('접수번호 ', 'Reference ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + esc(code) + '</span>' +
         (body.duplicate ? '<p class="cd-note">' + L5('24시간 안에 같은 매장에서 접수된 신청이 있어 같은 접수번호를 보여드립니다.', 'A request for this store was received within 24 hours, so the same reference is shown.', 'Trong 24 giờ đã có yêu cầu từ cùng quán nên hiển thị cùng mã tiếp nhận.', '24時間以内に同じ店舗で申請を受け付けているため、同じ受付番号を表示しています。', '這家店 24 小時內已有受理的申請，因此顯示相同受理編號。') + '</p>' : '') +
         '<ol>' +
-          '<li>' + L5('매장 QR 발급 · AI 예약·문의 응대 · 자동 CRM·쿠폰이 열렸습니다. 접수 기록은 로그인한 사장님 계정에 남습니다.', 'Your counter QR, AI replies for bookings and enquiries, and automatic CRM and coupons are on. The record is kept on your signed-in owner account.', 'QR tại quầy, AI trả lời đặt chỗ · hỏi đáp, CRM tự động và mã giảm giá đã mở. Bản ghi nằm trên tài khoản chủ quán đang đăng nhập.', 'レジQR・AIの予約／問い合わせ応答・自動CRM・クーポンが開きました。記録はログイン中のオーナーアカウントに保存されます。', '櫃台 QR、AI 預約與詢問應對、自動 CRM 與優惠券已開啟。紀錄保存在登入的老闆帳號上。') + '</li>' +
+          '<li>' + L5('매장 QR 발급 · AI 예약·문의 응대 · 단골 관리·쿠폰이 열렸습니다. 접수 기록은 로그인한 사장님 계정에 남습니다.', 'Your counter QR, AI replies for bookings and enquiries, and regulars and coupons are on. The record is kept on your signed-in owner account.', 'QR tại quầy, AI trả lời đặt chỗ · hỏi đáp, quản lý khách quen và mã giảm giá đã mở. Bản ghi nằm trên tài khoản chủ quán đang đăng nhập.', 'レジQR・AIの予約／問い合わせ応答・常連管理・クーポンが開きました。記録はログイン中のオーナーアカウントに保存されます。', '櫃台 QR、AI 預約與詢問應對、常客管理 與優惠券已開啟。紀錄保存在登入的老闆帳號上。') + '</li>' +
           '<li>' + L5('무료 기간은 기본 3개월 · 단골 QR 모집 시 최대 12개월이며, 무료 기간에는 결제·카드 등록이 없습니다.', 'The free period is 3 months base · up to 12 months with regulars QR — no payment or card during it.', 'Thời gian miễn phí cơ bản 3 tháng · tối đa 12 tháng khi mời khách quen bằng QR — không thanh toán hay thẻ trong thời gian này.', '無料期間は基本3か月・常連QR募集で最大12か月。無料期間中は決済・カード登録はありません。', '免費期間基本 3 個月 · 常客 QR 招募最多 12 個月；免費期間內不需付款或綁卡。') + '</li>' +
           '<li>' + L5('유료 전환(월 29,000원)처럼 돈이 나가는 결제 때에만 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다. 지금은 별도 동의가 없습니다.', 'Only when you pay — the paid plan at KRW 29,000/month — do we collect in one place the payment consent, Terms and Privacy Policy. Nothing else to agree to now.', 'Chỉ khi thanh toán — gói trả phí 29.000 KRW/tháng — chúng tôi thu một lần đồng ý thanh toán, Điều khoản và Chính sách riêng tư. Bây giờ không cần đồng ý gì thêm.', '有料プラン（月29,000ウォン）など実際に支払う決済のときだけ、決済の同意・利用規約・プライバシーポリシーをまとめて伺います。今は追加の同意はありません。', '只有在付款時（付費方案每月 29,000 韓元）才會一次收集付款同意、服務條款與隱私權政策。現在不需另外同意。') + '</li>' +
         '</ol>' +
         '<div class="cd-acts">' +
-          '<a class="btn btn-primary btn-block" href="/?mode=owner#crm">' + L5('내 매장 QR · 자동 CRM 열기', 'Open my counter QR & automatic CRM', 'Mở QR quầy · CRM tự động', 'レジQR・自動CRMを開く', '開啟我的櫃台 QR 與自動 CRM') + ' →</a>' +
+          '<a class="btn btn-primary btn-block" href="/?mode=owner#crm">' + L5('내 매장 QR · 단골 관리 열기', 'Open my counter QR & regulars', 'Mở QR quầy · quản lý khách quen', 'レジQR・常連管理を開く', '開啟我的櫃台 QR 與常客管理') + ' →</a>' +
           '<a class="btn btn-ghost btn-block" href="/kamf-owner/">' + L5('사장님 관리 콘솔 열기', 'Open the owner console', 'Mở màn hình quản lý chủ quán', 'オーナー管理コンソールを開く', '開啟老闆管理主控台') + ' →</a>' +
           '<button type="button" class="btn btn-ghost btn-block" data-close>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button>' +
         '</div>';
@@ -2250,7 +2251,7 @@
 
   function plDataFor(key) {
     const k = PLACE_DATA[key] ? key : '';
-    const b = PLACE_DATA[k];
+    const b = PLACE_DATA[k] || (key === OW_DEMO_KEY && mode === 'owner' ? owDemoStore() : null);
     if (!b) return null;   /* 연동된 매장이 없으면 플레이스 데이터도 없다 */
     const o = (k === 'seoul' && plOverride) ? plOverride : {};
     const hours = Object.assign({}, b.hours, o.hours || {});
@@ -2528,7 +2529,7 @@
       '</div></div>';
   }
 
-  function plKey() { return PLACE_DATA[plStore] ? plStore : (Object.keys(PLACE_DATA)[0] || ''); }
+  function plKey() { return PLACE_DATA[plStore] ? plStore : (Object.keys(PLACE_DATA)[0] || (mode === 'owner' ? OW_DEMO_KEY : '')); }
 
   /* 리뷰 카드의 입력값을 상태로 읽어 둔다(별점 클릭·초안·저장 모두 같은 값을 쓰게). */
   function plReviewRead() {
@@ -6435,7 +6436,7 @@
     return rec + rates + dfDtReviewHtml(it, data, failed);
   }
 
-  /* 캄프 고유 기능 (하단) — 사장님 연결 매장은 예약·단골 쿠폰·사전 문진·AI 상담이 열리고,
+  /* 캄프 고유 기능 (하단) — 사장님 연결 매장은 예약·단골 쿠폰·손님 질문지·AI 상담이 열리고,
      미연결 매장은 해명문·회색 가짜 버튼 없이 안내 1줄 + «사장님이신가요? 무료 등록 →» 링크만. */
   function dfDtKamfHtml(it, linkedKey, consent) {
     const head = L5('KAMF에서 바로', 'Right on KAMF', 'Ngay trên KAMF', 'KAMFでそのまま', '在 KAMF 直接使用');
@@ -6449,7 +6450,7 @@
         '<div class="df-dt-kamf-acts">' +
           '<button type="button" class="df-dt-feat is-p" data-pstore="' + esc(linkedKey) + '" data-ptab="reserve">📅 ' + L5('예약·문의', 'Booking · enquiry', 'Đặt chỗ · liên hệ', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
           '<a class="df-dt-feat" href="' + esc(couponHref) + '" target="_blank" rel="noopener">🎟️ ' + L5('단골 쿠폰 받기', 'Regular coupon', 'Mã khách quen', '常連クーポン', '常客優惠券') + '</a>' +
-          '<a class="df-dt-feat" href="' + esc(intakeHref) + '" target="_blank" rel="noopener">📝 ' + L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷') + '</a>' +
+          '<a class="df-dt-feat" href="' + esc(intakeHref) + '" target="_blank" rel="noopener">📝 ' + L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題') + '</a>' +
           '<button type="button" class="df-dt-feat" data-pstore="' + esc(linkedKey) + '">🤖 ' + L5('AI 상담', 'Ask AI', 'Hỏi AI', 'AI相談', 'AI 諮詢') + '</button>' +
         '</div>' +
       '</section>';
@@ -9275,8 +9276,10 @@
     const lead = document.querySelector('#aiReadLead');
     if (!body) return;
     if (lead) lead.textContent = L5('사람이 보는 이 페이지와, AI 비서가 읽는 구조화 정보는 같은 값입니다.', 'The page people see and the structured data AI assistants read hold the same values.', 'Trang người xem và dữ liệu AI đọc có cùng giá trị.', '人が見るページとAI秘書が読む構造化情報は同じ値です。', '人看的頁面與 AI 助理讀的結構化資料是同一組數值。');
-    const node = jsonLdStore();
-    const json = node ? JSON.stringify(node, null, 2) : L5('구조화 데이터를 읽지 못했습니다.', 'Could not read the structured data.', 'Không đọc được dữ liệu cấu trúc.', '構造化データを読み取れませんでした。', '無法讀取結構化資料。');
+    const demoOn = owDemoIsOn();
+    if (demoOn && lead) lead.textContent = L5('[예시 데이터] 테스트 체험용 구조화 정보 예시예요. 손님 화면에 공개되면 실제 공개 값으로 바뀝니다.', '[Sample data] Example structured data for the test trial. It is replaced with the real published values once shown on the guest screen.', '[Dữ liệu mẫu] Dữ liệu cấu trúc ví dụ cho bản thử nghiệm. Khi hiện trên trang khách sẽ chuyển thành giá trị công khai thật.', '[サンプルデータ] テスト体験用の構造化情報の例です。お客様画面に公開されると実際の公開値に変わります。', '[範例資料] 測試體驗用結構化資訊範例。公開到顧客畫面後會改為實際公開值。');
+    const node = demoOn ? null : jsonLdStore();
+    const json = demoOn ? JSON.stringify(owDemoJsonLd(), null, 2) : (node ? JSON.stringify(node, null, 2) : L5('구조화 데이터를 읽지 못했습니다.', 'Could not read the structured data.', 'Không đọc được dữ liệu cấu trúc.', '構造化データを読み取れませんでした。', '無法讀取結構化資料。'));
     body.innerHTML = '' +
       '<div class="ar-tabs">' +
         '<button type="button" class="ar-tab' + (plAiReadTab === 'json' ? ' is-on' : '') + '" data-artab="json">JSON-LD · Schema.org</button>' +
@@ -9288,7 +9291,7 @@
         '<a href="robots.txt" target="_blank" rel="noopener">robots.txt ↗</a>' +
         '<a href="sitemap.xml" target="_blank" rel="noopener">sitemap.xml ↗</a>' +
       '</div>' +
-      '<p class="ar-note">' + L5('이 화면은 실제로 공개된 파일과 이 페이지의 구조화 데이터를 그대로 보여 줍니다. 어떤 AI가 이 정보를 인용할지, 노출 순위가 어떻게 될지는 각 AI가 정하며 KAMF는 보장하지 않습니다.', 'This shows the actual published files and this page’s structured data as they are. Which AI cites them and how they rank is decided by each AI; KAMF does not guarantee ranking.', 'Màn hình này hiển thị đúng các tệp đã công bố và dữ liệu cấu trúc của trang. Việc AI nào trích dẫn và thứ hạng ra sao do từng AI quyết định; KAMF không bảo đảm thứ hạng.', 'この画面は実際に公開されているファイルと、このページの構造化データをそのまま表示します。どのAIが引用するか、表示順位は各AIが決めるもので、KAMFは順位を保証しません。', '此畫面如實顯示已公開的檔案與本頁的結構化資料。哪個 AI 會引用、排序如何由各 AI 決定，KAMF 不保證排名。') + '</p>';
+      '<p class="ar-note">' + (demoOn ? L5('[예시 데이터] 아래 JSON은 체험용 예시예요. 공개 파일은 llms.txt·robots.txt·sitemap.xml 링크에서 실제 파일 그대로 열립니다. ', '[Sample data] The JSON below is a trial example. The published files open as they are from the llms.txt / robots.txt / sitemap.xml links below. ', '[Dữ liệu mẫu] JSON dưới đây là ví dụ thử nghiệm. Các tệp công khai mở nguyên văn từ liên kết llms.txt / robots.txt / sitemap.xml bên dưới. ', '[サンプルデータ] 下のJSONは体験用の例です。公開ファイルは下のllms.txt・robots.txt・sitemap.xmlリンクからそのまま開けます。 ', '[範例資料] 下方 JSON 為體驗範例。公開檔案可從下方 llms.txt、robots.txt、sitemap.xml 連結直接開啟。 ') : '') + L5('이 화면은 실제로 공개된 파일과 이 페이지의 구조화 데이터를 그대로 보여 줍니다. 어떤 AI가 이 정보를 인용할지, 노출 순위가 어떻게 될지는 각 AI가 정하며 KAMF는 보장하지 않습니다.', 'This shows the actual published files and this page’s structured data as they are. Which AI cites them and how they rank is decided by each AI; KAMF does not guarantee ranking.', 'Màn hình này hiển thị đúng các tệp đã công bố và dữ liệu cấu trúc của trang. Việc AI nào trích dẫn và thứ hạng ra sao do từng AI quyết định; KAMF không bảo đảm thứ hạng.', 'この画面は実際に公開されているファイルと、このページの構造化データをそのまま表示します。どのAIが引用するか、表示順位は各AIが決めるもので、KAMFは順位を保証しません。', '此畫面如實顯示已公開的檔案與本頁的結構化資料。哪個 AI 會引用、排序如何由各 AI 決定，KAMF 不保證排名。') + '</p>';
     if (plAiReadTab === 'llms' && !llmsCache) {
       fetch('llms.txt', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (txt) {
         llmsCache = txt;
@@ -9388,7 +9391,7 @@
           '<ol class="lg-guide lg-guide-num">' +
             '<li><b>' + L5('① 사장님 역할 추가', '① Add the owner role', '① Thêm vai trò chủ quán', '① オーナー権限を追加', '① 新增老闆角色') + '</b><span>' + L5('아래 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.', 'The button below adds the owner role to this account right away.', 'Nút bên dưới thêm ngay vai trò chủ quán cho tài khoản này.', '下のボタンを押すと、このアカウントにオーナー権限がすぐ付きます。', '按下按鈕，這個帳號馬上取得老闆角色。') + '</span></li>' +
             '<li><b>' + L5('② 매장 등록·연결', '② Register or link your store', '② Đăng ký · liên kết quán', '② 店舗登録・連携', '② 店家註冊 · 連動') + '</b><span>' + L5('캄프에서 매장 이름·주소를 등록하거나 내 매장을 연결합니다.', 'Register the store name and address on KAMF, or link your store.', 'Nhập tên, địa chỉ quán trên KAMF hoặc liên kết quán của bạn.', 'KAMFで店名・住所を登録するか、自店を連携します。', '在 KAMF 輸入店名、地址或連動您的店家。') + '</span></li>' +
-            '<li><b>' + L5('③ 로그인 = 무료 시작', '③ Sign-in = free start', '③ Đăng nhập = bắt đầu miễn phí', '③ ログイン＝無料開始', '③ 登入＝免費開始') + '</b><span>' + L5('사장님 권한으로 로그인하면 로그인이 곧 동의입니다 — 별도 동의 없이 바로 무료로 시작하고 AI 응대·예약·사전 문진·자동 CRM이 열립니다. 결제 동의는 유료 결제 때 한 번에 받습니다.', 'Once you are signed in with the owner role, your sign-in is the consent — you start free right away with no separate consent, and AI replies, bookings, pre-visit intake and automatic CRM open. Payment consent is collected in one place only when you pay.', 'Khi đã đăng nhập với quyền chủ quán, đăng nhập là đồng ý — bắt đầu miễn phí ngay không cần đồng ý riêng, và AI trả lời, đặt chỗ, phiếu, CRM tự động sẽ mở. Đồng ý thanh toán chỉ thu một lần khi bạn trả phí.', 'オーナー権限でログインすると、ログインがそのまま同意です — 別同意なしですぐ無料開始し、AI応答・予約・事前問診・自動CRMが開きます。決済の同意は有料決済のときにまとめて伺います。', '以老闆權限登入後，登入即為同意 —— 不用另外同意就立即免費開始，AI 應對、預約、事先問卷與自動 CRM 也會開啟。付款同意只在付費時一次收集。') + '</span></li>' +
+            '<li><b>' + L5('③ 로그인 = 무료 시작', '③ Sign-in = free start', '③ Đăng nhập = bắt đầu miễn phí', '③ ログイン＝無料開始', '③ 登入＝免費開始') + '</b><span>' + L5('사장님 권한으로 로그인하면 로그인이 곧 동의입니다 — 별도 동의 없이 바로 무료로 시작하고 AI 응대·예약·손님 질문지·단골 관리이 열립니다. 결제 동의는 유료 결제 때 한 번에 받습니다.', 'Once you are signed in with the owner role, your sign-in is the consent — you start free right away with no separate consent, and AI replies, bookings, guest questions and regulars open. Payment consent is collected in one place only when you pay.', 'Khi đã đăng nhập với quyền chủ quán, đăng nhập là đồng ý — bắt đầu miễn phí ngay không cần đồng ý riêng, và AI trả lời, đặt chỗ, phiếu, quản lý khách quen sẽ mở. Đồng ý thanh toán chỉ thu một lần khi bạn trả phí.', 'オーナー権限でログインすると、ログインがそのまま同意です — 別同意なしですぐ無料開始し、AI応答・予約・お客様への質問・常連管理が開きます。決済の同意は有料決済のときにまとめて伺います。', '以老闆權限登入後，登入即為同意 —— 不用另外同意就立即免費開始，AI 應對、預約、客人問題與常客管理 也會開啟。付款同意只在付費時一次收集。') + '</span></li>' +
           '</ol>' +
           '<p class="modal-note" id="lgMemberMsg" role="status" aria-live="polite"></p>' +
           '<div class="lg-member-acts">' +
@@ -9411,7 +9414,7 @@
       o.hidden = false;
       document.body.classList.add('is-owner');
       closePlaceDrawer();
-      plStore = 'seoul';
+      plStore = PLACE_DATA.seoul ? 'seoul' : (Object.keys(PLACE_DATA)[0] || OW_DEMO_KEY);
       /* 첫 진입은 항상 큰 버튼 2개(내부·외부)만 — 세부 메뉴는 눌렀을 때만 펼친다. */
       owAxis = '';
       owVerifyKind = '';
@@ -9453,20 +9456,16 @@
   function renderOwnerBanner() {
     const p = document.querySelector('#owBannerText');
     if (!p) return;
-    const s = aidodoSessionNow();
-    const who = (s && s.user && (s.user.name || s.user.email)) || '';
     const verified = kamfIsVerified();
     const chip = document.getElementById('owChip');
     if (chip) chip.textContent = verified
       ? L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
-      : L5('체험 모드', 'Trial mode', 'Chế độ thử', '体験モード', '體驗模式');
+      : L5('테스트 체험 중', 'Test trial', 'Đang thử nghiệm', 'テスト体験中', '測試體驗中');
     p.innerHTML = verified
       ? '<b>' + L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證') + '</b> · ' +
-        L5('내 매장이 손님 화면에 공개되고 있어요.', 'Your store is shown on the guest screen.', 'Quán của bạn đang hiển thị cho khách.', 'お店はお客様画面に公開中です。', '您的店家正在顧客畫面公開中。') +
-        (who ? ' · ' + esc(who) : '')
-      : '<b>' + L5('체험 모드 · 공개 정보 미반영', 'Trial mode · not shown to guests', 'Chế độ thử · chưa đăng cho khách', '体験モード · 公開情報は未反映', '體驗模式 · 公開資訊未更新') + '</b> · ' +
-        L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면의 주소·별점·지도·영업정보는 바뀌지 않아요.', 'Changes here show only on your screen. The address, rating, map and hours on the guest screen stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Địa chỉ, điểm, bản đồ và giờ trên trang khách không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面の住所・評価・地図・営業情報は変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面的地址、評分、地圖與營業資訊不會改變。') +
-        (who ? ' · ' + esc(who) : '');
+        L5('내 매장이 손님 화면에 공개되고 있어요.', 'Your store is shown on the guest screen.', 'Quán của bạn đang hiển thị cho khách.', 'お店はお客様画面に公開中です。', '您的店家正在顧客畫面公開中。')
+      : '<b>' + L5('테스트 체험 중 · 공개 화면 미반영', 'Test trial · not shown to guests', 'Đang thử nghiệm · chưa đăng cho khách', 'テスト体験中 · 公開画面は未反映', '測試體驗中 · 公開畫面未反映') + '</b>' +
+        '<span class="ow-banner-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면·공개 DB는 바뀌지 않아요.', 'Changes here show only on your screen. The guest screen and public DB stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Trang khách và CSDL công khai không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面・公開DBは変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面與公開資料庫不會改變。') + '</span>';
     /* 원점 복귀 — 사장님 모드 어디서든 손님 화면(매장 지도)으로 한 번에 */
     const acts = document.querySelector('.ow-banner-acts');
     if (acts) {
@@ -9617,7 +9616,7 @@
 
   /* ================= 시장분석 카드 (사장님 홈 · 2026-12-15) =================
      · 있는 숫자만 쓴다 — 공개 상가(상권)정보 원본을 지금 다시 센 실측값(시·군·구·반경 500m·1km)과
-       자동 CRM 장부에서 실제로 읽은 값뿐이다. 없는 값은 숫자로 만들지 않는다.
+       단골 관리 장부에서 실제로 읽은 값뿐이다. 없는 값은 숫자로 만들지 않는다.
      · CRM: 로그인한 매장 소유자에게만 부르고, 기록이 0건이면 안내 문장만 둔다(401 요청을 매번 보내지 않는다). */
   const MA_SRC = {
     google_map: ['구글 지도', 'Google Maps', 'Google Maps', 'Googleマップ', 'Google 地圖'],
@@ -9665,7 +9664,7 @@
   }
 
   function maCrmHTML() {
-    const openBtn = '<button type="button" class="pl-btn p" data-ow="crm">' + L5('자동 CRM 열기', 'Open the CRM', 'Mở CRM', '自動CRMを開く', '開啟自動 CRM') + '</button>';
+    const openBtn = '<button type="button" class="pl-btn p" data-ow="crm">' + L5('단골 관리 열기', 'Open the CRM', 'Mở CRM', '常連管理を開く', '開啟常客管理') + '</button>';
     const againBtn = '<button type="button" class="pl-btn" data-owma-crm>' + L5('다시 확인', 'Check again', 'Kiểm tra lại', '再確認', '再確認') + '</button>';
     if (maCrm.state === 'loading') {
       return '<p class="ow-ma-note">' + L5('장부를 확인하는 중…', 'Checking the ledger…', 'Đang kiểm tra sổ…', '台帳を確認中…', '正在確認帳本…') + '</p>';
@@ -9697,7 +9696,7 @@
     const msg = maCrm.state === 'empty'
       ? L5('장부는 연결됐고 아직 손님 기록이 0건입니다. 손님 문진 1건이 쌓이면 유입 경로·재방문율이 자동 집계됩니다.', 'The ledger is linked but has no guest record yet. One intake is enough for the system to count source and return rate.', 'Sổ đã liên kết nhưng chưa có khách. Chỉ cần 1 phiếu là hệ thống tự đếm nguồn khách và tỷ lệ quay lại.', '台帳は連携済みで、まだお客様記録が0件です。問診1件が貯まれば流入経路・再訪率が自動集計されます。', '帳本已連結，尚無客人紀錄。累積 1 筆問診後，來源與回訪率會自動統計。')
       : maCrm.state === 'noconfig'
-        ? L5('이 매장은 아직 자동 CRM 장부가 연결되지 않았습니다. 손님 문진 1건이 쌓이면 유입 경로·재방문율이 자동 집계됩니다.', 'This store has no CRM ledger yet. One guest intake is enough for source and return rate to count automatically.', 'Quán này chưa liên kết sổ CRM. Chỉ cần 1 phiếu là tự đếm nguồn khách và tỷ lệ quay lại.', 'この店舗はまだ自動CRM台帳が未接続です。問診1件が貯まれば流入経路・再訪率が自動集計されます。', '此店尚未連結自動 CRM 帳本。累積 1 筆問診後，來源與回訪率會自動統計。')
+        ? L5('이 매장은 아직 단골 관리 장부가 연결되지 않았습니다. 손님 문진 1건이 쌓이면 유입 경로·재방문율이 자동 집계됩니다.', 'This store has no CRM ledger yet. One guest intake is enough for source and return rate to count automatically.', 'Quán này chưa liên kết sổ CRM. Chỉ cần 1 phiếu là tự đếm nguồn khách và tỷ lệ quay lại.', 'この店舗はまだ常連管理台帳が未接続です。問診1件が貯まれば流入経路・再訪率が自動集計されます。', '此店尚未連結常客管理 帳本。累積 1 筆問診後，來源與回訪率會自動統計。')
         : maCrm.state === 'other'
           ? L5('이 매장 장부는 매장 소유자 계정으로 열립니다. 손님 문진 1건이 쌓이면 유입 경로·재방문율이 자동 집계됩니다.', 'This ledger opens for the store owner account. One guest intake is enough for source and return rate to count.', 'Sổ này mở cho tài khoản chủ quán. Chỉ cần 1 phiếu là tự đếm nguồn khách và tỷ lệ quay lại.', 'この台帳は店舗オーナーアカウントで開きます。問診1件が貯まれば流入経路・再訪率が自動集計されます。', '此帳本以店鋪擁有者帳號開啟。累積 1 筆問診後，來源與回訪率會自動統計。')
           : maCrm.state === 'error'
@@ -9707,56 +9706,51 @@
       (maCrm.state === 'error' ? againBtn : '') + '</div>';
   }
 
-  /* 매장이 아직 연결되지 않아도 바로 눌러 들어갈 수 있는 사장님 메뉴 — 내 매장 정보·예약/문의·사전 문진·자동 CRM */
+  /* 매장이 아직 연결되지 않아도 바로 눌러 들어갈 수 있는 사장님 메뉴 — 내 매장 정보·예약/문의·손님 질문지·단골 관리 */
   function owNoStoreTiles(activeKind) {
     const tiles = [
       ['edit', '🏪', L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊'), L5('상호·주소·메뉴·영업시간', 'Name, address, menu, hours', 'Tên, địa chỉ, thực đơn, giờ', '店名・住所・メニュー・営業時間', '店名、地址、菜單、營業時間')],
       ['reserve', '📅', L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問'), L5('손님 예약·문의 확인', 'Guest bookings and questions', 'Đặt chỗ và câu hỏi của khách', 'お客様の予約・問い合わせ', '客人訂位與詢問')],
-      ['intake', '🧾', L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷'), L5('손님이 쓰는 1분 문진', 'The 1-minute guest intake', 'Phiếu 1 phút cho khách', 'お客様が書く1分の問診', '客人填寫的 1 分鐘問卷')],
-      ['crm', '🗂️', L5('자동 CRM', 'Automatic CRM', 'CRM tự động', '自動CRM', '自動 CRM'), L5('손님 장부·안부·쿠폰', 'Guest ledger, hellos, coupons', 'Sổ khách, hỏi thăm, mã', 'お客様台帳・ご挨拶・クーポン', '客人帳本、問候、優惠券')],
+      ['intake', '🧾', L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題'), L5('손님이 쓰는 1분 질문', 'The 1-minute guest questions', 'Câu hỏi 1 phút cho khách', 'お客様が書く1分の質問', '客人填寫的 1 分鐘問題')],
+      ['crm', '🗂️', L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理'), L5('단골 메모·재검진 쿠폰', 'Guest notes, check-up coupons', 'Ghi chú khách quen, mã tái khám', '常連メモ・再診クーポン', '常客備註、回診優惠券')]
     ];
     return '<div class="ow-qtiles">' + tiles.map(function (x) {
-      return '<button type="button" class="ow-qtile' + (x[0] === activeKind ? ' is-on' : '') + '" data-ow="' + x[0] + '">' +
+      return '<button type="button" class="ow-qtile' + (x[0] === activeKind ? ' is-on' : '') + '" data-ow="' + x[0] + '"' + (x[0] === activeKind ? ' aria-current="page"' : '') + '>' +
         '<span class="ow-qi" aria-hidden="true">' + x[1] + '</span>' +
         '<span class="ow-qt"><b>' + x[2] + '</b><em>' + x[3] + '</em></span></button>';
     }).join('') + '</div>';
   }
-  /* 매장 연동 전 사장님 화면 — 메뉴 + 매장 연결·동의 3단계 */
+  /* 매장 연동 전 사장님 화면 — 지금은 체험 중 · 공개하기 버튼으로 연결 */
   function owNoStorePanel(kind) {
     const K = kind || 'owner';
     const title = K === 'edit' ? L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊')
       : K === 'reserve' ? L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問')
-      : K === 'intake' ? L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷')
+      : K === 'intake' ? L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題')
       : K === 'reviews' ? L5('평점·리뷰 분석', 'Ratings & reviews', 'Điểm · đánh giá', '評価・口コミ分析', '評分 · 評論分析')
       : K === 'area' ? L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực', '周辺商圏の比較', '周邊商圈比較')
       : L5('사장님 워크스페이스', 'Owner workspace', 'Không gian chủ quán', 'オーナーワークスペース', '老闆工作區');
     const lead = K === 'reserve'
-      ? L5('아직 이 계정에 연결된 매장이 없어 들어온 예약·문의가 없습니다. 매장을 연결하면 별도 동의 없이 로그인만으로 바로 시작되고, 손님 예약·문의가 이 화면에 모입니다.', 'No store is linked to this account yet, so there are no bookings or enquiries. Once the store is linked, your sign-in is the consent and it starts right away — guest bookings and questions collect on this screen.', 'Tài khoản này chưa liên kết quán nên chưa có đặt chỗ hay câu hỏi. Khi liên kết quán, đăng nhập là đồng ý và bắt đầu ngay, đặt chỗ và câu hỏi của khách sẽ về đây.', 'このアカウントに連携された店舗がまだないため、予約・問い合わせはありません。店舗を連携するとログインが同意となりすぐ開始、お客様の予約・問い合わせがこの画面に集まります。', '此帳號尚未連動店家，所以沒有訂位與詢問。連動店家後，登入即為同意並立即開始，客人訂位與詢問會累積在這裡。')
+      ? L5('지금은 체험 중이에요. 손님 화면에 공개하면 손님 예약·문의가 이 화면에 모입니다. 아래 [손님 화면에 공개하기] 버튼으로 공개를 시작해 주세요.', 'You are in trial mode. Once your store is shown on the guest screen, guest bookings and questions collect on this screen. Press [Show on the guest screen] below to start.', 'Bạn đang ở chế độ thử. Khi quán hiện trên trang khách, đặt chỗ và câu hỏi của khách sẽ về đây. Nhấn [Đăng lên trang khách] bên dưới để bắt đầu.', '今は体験中です。お客様画面に公開すると、お客様の予約・問い合わせがこの画面に集まります。下の［お客様画面に公開する］ボタンから始めてください。', '現在是體驗中。公開到顧客畫面後，客人的訂位與詢問會累積在這個畫面。請按下方「公開到顧客畫面」按鈕開始。')
       : K === 'intake'
-        ? L5('손님이 매장의 QR로 1분 사전 문진을 쓰면 자동 CRM 장부에 쌓입니다. 매장을 연결하면 손님용 문진 QR·링크가 만들어집니다.', 'When a guest fills the 1-minute pre-visit intake by QR, it lands in the automatic CRM ledger. Link your store and the guest intake QR and link are created.', 'Khi khách điền phiếu 1 phút bằng QR, dữ liệu vào sổ CRM tự động. Liên kết quán để tạo QR và liên kết phiếu cho khách.', 'お客様が店舗のQRで1分の事前問診を書くと、自動CRM台帳に貯まります。店舗を連携すると、お客様用の問診QR・リンクが作られます。', '客人用店家 QR 填寫 1 分鐘事先問卷後，會累積到自動 CRM 帳本。連動店家後會產生客人用的問卷 QR 與連結。')
+        ? L5('지금은 체험 중이에요. 손님이 매장의 QR로 1분 질문지를 쓰면 단골 관리 장부에 쌓입니다. 손님 화면에 공개하면 질문지 QR·링크가 만들어집니다.', 'You are in trial mode. When a guest fills the 1-minute questions by QR, it lands in the regular guest notes. Once shown on the guest screen, the question QR and link are created.', 'Bạn đang ở chế độ thử. Khi khách điền câu hỏi 1 phút bằng QR, dữ liệu vào sổ khách quen. Khi hiện trên trang khách, QR và liên kết câu hỏi sẽ được tạo.', '今は体験中です。お客様が店舗のQRで1分の質問票を書くと常連管理の台帳に貯まります。お客様画面に公開すると、質問QR・リンクが作られます。', '現在是體驗中。客人用店家 QR 填寫 1 分鐘問題單後，會累積到常客管理帳本。公開到顧客畫面後會產生問題 QR 與連結。')
         : K === 'edit'
-          ? L5('아직 연결된 매장이 없습니다. 매장을 등록하거나 찾아서 연결하면 상호·주소·메뉴·영업시간을 여기서 관리합니다.', 'No store linked yet. Register or find and link your store, then manage its name, address, menu and hours here.', 'Chưa liên kết quán. Hãy đăng ký hoặc tìm và liên kết quán để quản lý tên, địa chỉ, thực đơn, giờ mở tại đây.', '連携された店舗がまだありません。店舗を登録または探して連携すると、店名・住所・メニュー・営業時間をここで管理します。', '尚未連動店家。註冊或尋找並連動店家後，就能在這裡管理店名、地址、菜單與營業時間。')
+          ? L5('지금은 체험 중이에요. 매장을 등록하거나 찾아서 연결하면 상호·주소·메뉴·영업시간을 여기서 관리합니다.', 'You are in trial mode. Register or find and link your store, then manage its name, address, menu and hours here.', 'Bạn đang ở chế độ thử. Đăng ký hoặc tìm và liên kết quán để quản lý tên, địa chỉ, thực đơn, giờ mở tại đây.', '今は体験中です。店舗を登録または探して連携すると、店名・住所・メニュー・営業時間をここで管理します。', '現在是體驗中。註冊或尋找並連動店家後，就能在這裡管理店名、地址、菜單與營業時間。')
           : K === 'reviews'
-            ? L5('아직 연결된 매장이 없어 평점·리뷰를 불러올 매장이 없습니다. 매장을 연결하면 구글·네이버·카카오 평점과 리뷰를 여기서 봅니다.', 'No store is linked yet, so there are no ratings or reviews to load. Link your store to see Google, Naver and Kakao ratings and reviews here.', 'Chưa liên kết quán nên chưa có điểm · đánh giá. Liên kết quán để xem điểm và đánh giá Google · Naver · Kakao tại đây.', '連携された店舗がまだないため、評価・口コミを読み込む店舗がありません。店舗を連携するとGoogle・Naver・Kakaoの評価と口コミをここで見られます。', '尚未連動店家，所以沒有可載入的評分與評論。連動店家後，就能在這裡查看 Google、Naver、Kakao 的評分與評論。')
+            ? L5('지금은 체험 중이에요. 손님 화면에 공개하면 구글·네이버·카카오 평점과 리뷰를 여기서 봅니다.', 'You are in trial mode. Once shown on the guest screen, see Google, Naver and Kakao ratings and reviews here.', 'Bạn đang ở chế độ thử. Khi hiện trên trang khách, xem điểm và đánh giá Google · Naver · Kakao tại đây.', '今は体験中です。お客様画面に公開すると、Google・Naver・Kakaoの評価と口コミをここで見られます。', '現在是體驗中。公開到顧客畫面後，就能在這裡查看 Google、Naver、Kakao 的評分與評論。')
             : K === 'area'
-              ? L5('아직 연결된 매장이 없어 기준 상권을 정할 수 없습니다. 매장을 연결하면 내 동네 기준으로 주변 상권을 비교합니다.', 'No store is linked yet, so there is no home market to compare. Link your store to compare nearby markets from your area.', 'Chưa liên kết quán nên chưa có khu vực gốc để so sánh. Liên kết quán để so sánh khu vực quanh quán.', '連携された店舗がまだないため、基準商圏を決められません。店舗を連携すると自店の地域を基準に周辺商圏を比較します。', '尚未連動店家，無法設定基準商圈。連動店家後，會以您的區域為基準比較周邊商圈。')
-              : L5('아직 이 계정에 연결된 매장이 없습니다. 매장을 연결하면 로그인이 곧 동의로 별도 동의 없이 바로 시작되고, 내 매장 정보·예약/문의·사전 문진·자동 CRM이 이 화면에 채워집니다.', 'No store is linked to this account yet. Once you link your store, your sign-in is the consent and it starts right away with no separate step — my store info, bookings/enquiries, pre-visit intake and automatic CRM fill this screen.', 'Tài khoản này chưa liên kết quán nào. Khi liên kết quán, đăng nhập là đồng ý và bắt đầu ngay không cần bước đồng ý riêng — thông tin quán · đặt chỗ/hỏi đáp · phiếu trước khi đến · CRM tự động sẽ hiện ở đây.', 'このアカウントに連携された店舗はまだありません。店舗を連携するとログインがそのまま同意となり、別手続きなしですぐ開始 — 店舗情報・予約/問い合わせ・事前問診・自動CRMがこの画面に表示されます。', '此帳號尚未連動店家。連動店家後，登入即為同意並立即開始，不用另外同意 —— 我的店家資訊、預約／詢問、事先問卷與自動 CRM 會顯示在這裡。');
+              ? L5('지금은 체험 중이에요. 손님 화면에 공개하면 내 동네 기준으로 주변 상권을 비교합니다.', 'You are in trial mode. Once shown on the guest screen, compare nearby markets from your area.', 'Bạn đang ở chế độ thử. Khi hiện trên trang khách, so sánh khu vực quanh quán.', '今は体験中です。お客様画面に公開すると、自店の地域を基準に周辺商圏を比較します。', '現在是體驗中。公開到顧客畫面後，會以您的區域為基準比較周邊商圈。')
+              : L5('지금은 체험 중이에요. 내 매장 정보·예약/문의·손님 질문지·단골 관리는 손님 화면에 공개한 뒤 이 화면에 채워집니다.', 'You are in trial mode. My store info, bookings/enquiries, guest questions and regulars fill this screen once your store is shown on the guest screen.', 'Bạn đang ở chế độ thử. Thông tin quán · đặt chỗ/hỏi đáp · câu hỏi cho khách · quản lý khách quen sẽ hiện ở đây sau khi quán hiện trên trang khách.', '今は体験中です。店舗情報・予約/問い合わせ・お客様への質問・常連管理は、お客様画面に公開されたあとこの画面に表示されます。', '現在是體驗中。我的店家資訊、預約／詢問、客人問題與常客管理會在公開到顧客畫面後顯示在這裡。');
     return '<div class="ow-nostore">' +
       '<p class="eyebrow">' + title + '</p>' +
       '<h2 class="ow-why-h">' + (K === 'owner' ? L5('내 매장을 연동하면 여기서 관리합니다', 'Link my store and manage it here', 'Liên kết quán của tôi để quản lý tại đây', '自店を連携するとここで管理します', '連動我的店家後就能在這裡管理') : title) + '</h2>' +
       '<p class="ow-why-d">' + lead + '</p>' +
       owNoStoreTiles(K) +
       '<div class="ow-steps3">' +
-        '<p class="ow-steps3-h">' + L5('매장 연결 — 로그인이 곧 동의입니다 (별도 동의 없음)', 'Link your store — signing in is the consent (nothing else to agree to)', 'Liên kết quán — đăng nhập là đồng ý (không cần đồng ý riêng)', '店舗連携 — ログインがそのまま同意です（別同意なし）', '店家連動 —— 登入即為同意（不必另外同意）') + '</p>' +
-        '<ol>' +
-          '<li><b>' + L5('① 로그인 = 무료 이용 동의', '① Sign-in = free-use consent', '① Đăng nhập = đồng ý dùng miễn phí', '① ログイン＝無料利用の同意', '① 登入＝免費使用同意') + '</b> — ' + L5('로그인한 사장님이면 별도 동의 체크 없이 바로 첫 3개월 무료로 시작합니다.', 'A signed-in owner starts the first 3 months free right away with no consent checkbox.', 'Chủ quán đã đăng nhập bắt đầu ngay 3 tháng đầu miễn phí, không cần tích đồng ý.', 'ログイン済みのオーナーは同意チェックなしで最初の3か月無料をすぐ開始します。', '登入的老闆不用勾同意，立即開始前 3 個月免費。') + '</li>' +
-          '<li><b>' + L5('② 매장 등록 → QR·AI 바로 열림', '② Register the store → QR and AI open', '② Đăng ký quán → QR và AI mở ngay', '② 店舗登録 → QR・AIがすぐ開く', '② 註冊店家 → 立即開啟 QR 與 AI') + '</b> — ' + L5('매장을 등록하면 매장 QR 발급 · AI 예약·문의 응대 · 자동 CRM·쿠폰이 바로 활성화됩니다.', 'Once the store is registered, the counter QR, AI replies for bookings and enquiries, and automatic CRM and coupons turn on right away.', 'Khi đăng ký quán, QR tại quầy · AI trả lời đặt chỗ · hỏi đáp · CRM tự động và mã giảm giá được bật ngay.', '店舗を登録するとレジQR・AI応答（予約・問い合わせ）・自動CRM・クーポンがすぐ有効になります。', '註冊店家後，櫃台 QR、AI 預約與詢問應對、自動 CRM 與優惠券立即啟用。') + '</li>' +
-          '<li><b>' + L5('③ 유료 결제 시에만 동의', '③ Consent only when you pay', '③ Chỉ đồng ý khi thanh toán', '③ 有料決済のときだけ同意', '③ 只有付費時才同意') + '</b> — ' + L5('무료 기간 종료 후 월 29,000원 등 결제는 사장님이 직접 할 때만 시작되고, 그때 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다(자동결제 없음).', 'After the free period, the KRW 29,000/month plan starts only when you pay yourself — payment consent, Terms and Privacy Policy are collected together at that point (no automatic billing).', 'Sau thời gian miễn phí, gói 29.000 KRW/tháng chỉ bắt đầu khi bạn tự thanh toán — đồng ý thanh toán, Điều khoản và Chính sách riêng tư được thu cùng lúc (không tự động trừ tiền).', '無料期間終了後の月29,000ウォンなどはオーナーがご自身で支払うときだけ始まり、そのとき決済同意・利用規約・プライバシーポリシーをまとめて伺います（自動請求なし）。', '免費期間結束後，每月 29,000 韓元等付款只在老闆自行付款時開始，並一次收取付款同意、服務條款與隱私權政策（不會自動扣款）。') + '</li>' +
-        '</ol>' +
+        '<p class="ow-steps3-h">' + L5('지금은 체험 중이에요 · 손님 화면에 올리려면 [공개하기] 버튼을 눌러 주세요', 'You are in trial mode · press [Show on the guest screen] to publish', 'Bạn đang ở chế độ thử · nhấn [Đăng lên trang khách] để công khai', '今は体験中です · お客様画面に公開するには［公開する］ボタンを押してください', '現在是體驗中 · 公開到顧客畫面請按「公開」按鈕') + '</p>' +
+        '<div class="pl-actions"><button type="button" class="pl-btn p" data-owverify>' + L5('손님 화면에 공개하기 →', 'Show on the guest screen →', 'Đăng lên trang khách →', 'お客様画面に公開する →', '公開到顧客畫面 →') + '</button>' +
+        '<button type="button" class="pl-btn" data-qrreg>' + L5('매장 정보 입력 · 등록', 'Enter store details · register', 'Nhập thông tin quán · đăng ký', '店舗情報の入力・登録', '輸入店家資訊 · 登錄') + '</button>' +
+        '<button type="button" class="pl-btn" data-help="use">' + L5('도입 문의', 'Ask about joining', 'Hỏi về việc tham gia', '導入の相談', '詢問導入') + '</button></div>' +
       '</div>' +
-      '<p class="pl-actions"><button type="button" class="pl-btn p" data-qrreg>' + L5('매장 정보 입력 · 등록', 'Enter store details · register', 'Nhập thông tin quán · đăng ký', '店舗情報の入力・登録', '輸入店家資訊 · 登錄') + '</button> ' +
-      '<a class="pl-btn" href="https://kamf.aidodo.kr/my/" target="_blank" rel="noopener">' + L5('KAMF MY · 내 매장·Pay·복지', 'KAMF MY · my store, Pay, welfare', 'KAMF MY · quán, Pay, phúc lợi', 'KAMF MY・自店・Pay・福利', 'KAMF MY · 我的店家、Pay、福利') + ' ↗</a> ' +
-      '<button type="button" class="pl-btn" data-help-open>' + L5('도입 문의', 'Ask about joining', 'Hỏi về việc tham gia', '導入の相談', '詢問導入') + '</button></p>' +
       '</div>';
   }
   /* 연동된 매장이 없을 때 사장님 화면에 보여 주는 안내 — 테스트 매장 시드는 두지 않는다. */
@@ -9766,40 +9760,41 @@
   function renderOwnerReserve() {
     const host = document.querySelector('#owReserveBody');
     if (!host) return;
+    if (owDemoIsOn()) { renderOwnerReserveDemo(host); return; }
     const d = plData();
     if (!d) { host.innerHTML = owNoStorePanel('reserve'); return; }
     host.innerHTML = '<div class="ow-head">' +
       '<p class="eyebrow">' + L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問') + '</p>' +
       '<h2 class="ow-why-h">' + L5('손님 예약·문의를 한 화면에서 확인합니다', 'See guest bookings and questions in one screen', 'Xem đặt chỗ và câu hỏi của khách trên một màn hình', 'お客様の予約・問い合わせを1画面で確認します', '在一個畫面確認客人訂位與詢問') + '</h2>' +
-      '<p class="ow-lead">' + L5('연결된 매장의 온라인 예약·문의 접수는 아직 연동 전입니다. 매장을 연결하면 로그인이 곧 동의로 바로 시작되고, 손님이 남긴 예약·문의가 이 화면에 모입니다. 사전 문진으로 들어온 손님 기록은 자동 CRM 장부에서 바로 볼 수 있습니다.', 'Online bookings and enquiries for the linked store are not connected yet. Once the store is linked, your sign-in is the consent and it starts right away — guest bookings and questions collect on this screen. Guest records from the pre-visit intake are already visible in the automatic CRM ledger.', 'Đặt chỗ và câu hỏi trực tuyến của quán đã liên kết chưa được kết nối. Khi liên kết quán, đăng nhập là đồng ý và bắt đầu ngay, đặt chỗ và câu hỏi của khách sẽ về đây. Bản ghi khách từ phiếu trước khi đến đã có trong sổ CRM tự động.', '連携店舗のオンライン予約・問い合わせ受付はまだ接続前です。店舗を連携するとログインが同意となりすぐ開始、お客様の予約・問い合わせがこの画面に集まります。事前問診で来たお客様の記録は自動CRM台帳ですぐ見られます。', '已連動店家的線上訂位與詢問尚未串接。連動店家後，登入即為同意並立即開始，客人留下的訂位與詢問會累積在這個畫面。透過事先問卷進來的客人紀錄，可直接在自動 CRM 帳本查看。') + '</p>' +
+      '<p class="ow-lead">' + L5('연결된 매장의 온라인 예약·문의 접수는 아직 연동 전입니다. 손님 화면에 공개되면 손님이 남긴 예약·문의가 이 화면에 모입니다.', 'Online bookings and enquiries for the linked store are not connected yet. Once it is shown on the guest screen, guest bookings and questions collect on this screen.', 'Đặt chỗ và câu hỏi trực tuyến của quán đã liên kết chưa được kết nối. Khi hiện trên trang khách, đặt chỗ và câu hỏi của khách sẽ về đây.', '連携店舗のオンライン予約・問い合わせ受付はまだ接続前です。お客様画面に公開されると、お客様の予約・問い合わせがこの画面に集まります。', '已連動店家的線上訂位與詢問尚未串接。公開到顧客畫面後，客人留下的訂位與詢問會累積在這個畫面。') + '</p>' +
       '<div class="ow-acts">' +
-        '<button type="button" class="btn btn-primary btn-sm" data-ow="crm">' + L5('자동 CRM — 손님 장부 열기', 'Open automatic CRM — guest ledger', 'Mở CRM tự động — sổ khách', '自動CRM — お客様台帳を開く', '開啟自動 CRM — 客人帳本') + '</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-ow="crm">' + L5('단골 관리 — 손님 장부 열기', 'Open regulars — guest ledger', 'Mở quản lý khách quen — sổ khách', '常連管理 — お客様台帳を開く', '開啟常客管理 — 客人帳本') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
-        '<a class="btn btn-ghost btn-sm" href="https://kamf.aidodo.kr/kamf-owner/">' + L5('KAMF MY · 내 계정', 'KAMF MY', 'KAMF MY', 'KAMF MY', 'KAMF MY') + ' ↗</a>' +
       '</div>' +
       '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + '</p>' +
       '</div>';
   }
 
-  /* 사장님 — 사전 문진 화면 */
+  /* 사장님 — 손님 질문지 화면 */
   function renderOwnerIntake() {
     const host = document.querySelector('#owIntakeBody');
     if (!host) return;
+    if (owDemoIsOn()) { renderOwnerIntakeDemo(host); return; }
     const d = plData();
     if (!d) { host.innerHTML = owNoStorePanel('intake'); return; }
     const key = plKey();
     const guestUrl = 'https://kamf.aidodo.kr/crm/?store=' + encodeURIComponent(key) + '&lang=ko';
     host.innerHTML = '<div class="ow-head">' +
-      '<p class="eyebrow">' + L5('사전 문진', 'Pre-visit intake', 'Phiếu trước khi đến', '事前問診', '事先問卷') + '</p>' +
-      '<h2 class="ow-why-h">' + L5('손님이 쓰는 1분 사전 문진', 'The 1-minute pre-visit intake for guests', 'Phiếu 1 phút trước khi đến cho khách', 'お客様が書く1分の事前問診', '客人填寫的 1 分鐘事先問卷') + '</h2>' +
-      '<p class="ow-lead">' + L5('손님이 매장 QR로 사전 문진을 쓰면 자동 CRM 장부에 쌓입니다. 시술 뒤 만족도(4~5점)는 구글 리뷰로, 아쉬움(1~3점)은 이 장부에만 들어옵니다.', 'When a guest fills the pre-visit intake by QR, it lands in the automatic CRM ledger. After the service, 4–5 stars lead to a Google review and 1–3 stars come only here.', 'Khi khách điền phiếu bằng QR, dữ liệu vào sổ CRM tự động. Sau khi làm, 4–5 sao dẫn tới đánh giá Google, 1–3 sao chỉ vào đây.', 'お客様がQRで事前問診を書くと自動CRM台帳に貯まります。施術後の4〜5はGoogleクチコミへ、1〜3はここにだけ届きます。', '客人用 QR 填寫事先問卷後會累積到自動 CRM 帳本。服務後的 4～5 星引導到 Google 評論，1～3 星只會進到這裡。') + '</p>' +
+      '<p class="eyebrow">' + L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題') + '</p>' +
+      '<h2 class="ow-why-h">' + L5('손님이 쓰는 1분 손님 질문지', 'The 1-minute guest questions', 'Câu hỏi 1 phút cho khách', 'お客様が書く1分の質問票', '客人填寫的 1 分鐘問題') + '</h2>' +
+      '<p class="ow-lead">' + L5('손님이 매장 QR로 손님 질문지를 쓰면 단골 관리 장부에 쌓입니다. 시술 뒤 만족도(4~5점)는 구글 리뷰로, 아쉬움(1~3점)은 이 장부에만 들어옵니다.', 'When a guest fills the guest questions by QR, it lands in the regular guest notes. After the service, 4–5 stars lead to a Google review and 1–3 stars come only here.', 'Khi khách điền câu hỏi bằng QR, dữ liệu vào sổ khách quen. Sau khi làm, 4–5 sao dẫn tới đánh giá Google, 1–3 sao chỉ vào đây.', 'お客様がQRで質問票を書くと常連管理の台帳に貯まります。施術後の4〜5はGoogleクチコミへ、1〜3はここにだけ届きます。', '客人用 QR 填寫問題單後會累積到常客管理帳本。服務後的 4～5 星引導到 Google 評論，1～3 星只會進到這裡。') + '</p>' +
       '<div class="ow-acts">' +
-        '<a class="btn btn-primary btn-sm" href="' + guestUrl + '" target="_blank" rel="noopener">' + L5('손님 문진 화면 열기', 'Open the guest intake form', 'Mở phiếu cho khách', 'お客様問診画面を開く', '開啟客人事先問卷') + ' ↗</a>' +
-        '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + L5('자동 CRM — 쌓인 문진 보기', 'Open automatic CRM', 'Mở CRM tự động', '自動CRMを開く', '開啟自動 CRM') + '</button>' +
+        '<a class="btn btn-primary btn-sm" href="' + guestUrl + '" target="_blank" rel="noopener">' + L5('손님 질문지 화면 열기', 'Open the guest question form', 'Mở màn hình câu hỏi cho khách', 'お客様質問画面を開く', '開啟客人問題畫面') + ' ↗</a>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + L5('단골 관리 — 쌓인 기록 보기', 'Open regulars', 'Mở quản lý khách quen', '常連管理を開く', '開啟常客管理') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
-      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + ' · ' + L5('문진 QR·링크는 자동 CRM > 매장 설정에서도 볼 수 있습니다.', 'The intake QR and link are also in automatic CRM > store settings.', 'QR và liên kết phiếu cũng có trong CRM tự động > cài đặt quán.', '問診QR・リンクは自動CRM＞店舗設定でも見られます。', '問卷 QR 與連結也可在自動 CRM ＞ 店家設定中查看。') + '</p>' +
+      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + ' · ' + L5('질문 QR·링크는 단골 관리 > 매장 설정에서도 볼 수 있습니다.', 'The question QR and link are also in regulars > store settings.', 'QR và liên kết câu hỏi có trong quản lý khách quen > cài đặt quán.', '質問QR・リンクは常連管理＞店舗設定でも見られます。', '問題 QR 與連結也可在常客管理 ＞ 店家設定中查看。') + '</p>' +
       '</div>';
   }
 
@@ -9848,7 +9843,7 @@
         '</div>' +
         '<div class="ow-ma-sec">' +
           '<p class="ow-ma-k">' + L5('② 고객 유입 · 재방문', '② Guest flow and return visits', '② Nguồn khách và quay lại', '② 客の流入・再訪', '② 客人來源 · 回訪') +
-            ' <span class="kcrm-tag">' + L5('자동 CRM 실측 연동', 'Live CRM ledger', 'Sổ CRM thực tế', '自動CRM連携', '自動 CRM 連結') + '</span></p>' +
+            ' <span class="kcrm-tag">' + L5('단골 관리 실측 연동', 'Live CRM ledger', 'Sổ CRM thực tế', '常連管理連携', '常客管理 連結') + '</span></p>' +
           '<div id="owMaCrm">' + maCrmHTML() + '</div>' +
         '</div>' +
         '<div class="ow-ma-sec">' +
@@ -9878,11 +9873,11 @@
     }
     return '<article class="ow-card ow-ma" id="owMarketAnalysis">' +
       '<h3>' + PL_ICON.chart + L5('시장분석', 'Market analysis', 'Phân tích thị trường', '市場分析', '市場分析') + '</h3>' +
-      '<p class="ow-sub">' + L5('시·군·구 실측 상가 데이터와 자동 CRM 장부를 한 장에 모았습니다. 확인되지 않은 값은 숫자로 만들지 않습니다.',
+      '<p class="ow-sub">' + L5('시·군·구 실측 상가 데이터와 단골 관리 장부를 한 장에 모았습니다. 확인되지 않은 값은 숫자로 만들지 않습니다.',
         'Measured shop data for the district plus your live CRM ledger, on one card. Nothing unconfirmed becomes a number.',
         'Dữ liệu quán thực đo của quận và sổ CRM thực tế trên một thẻ. Giá trị chưa xác nhận không thành số.',
-        '市区郡の実測商街データと自動CRM台帳を1枚にまとめました。確認できない値は数値にしません。',
-        '市郡區實測商街資料與自動 CRM 帳本集中在這張卡。未確認的值不會變成數字。') + '</p>' +
+        '市区郡の実測商街データと常連管理台帳を1枚にまとめました。確認できない値は数値にしません。',
+        '市郡區實測商街資料與常客管理 帳本集中在這張卡。未確認的值不會變成數字。') + '</p>' +
       core +
       '<div class="pl-actions">' +
         '<button type="button" class="pl-btn" data-ow="edit">' + L5('매장 정보 편집', 'Edit store info', 'Sửa thông tin quán', '店舗情報の編集', '編輯店家資料') + '</button>' +
@@ -9919,7 +9914,7 @@
     kamfEnsureScript('pay-welfare').then(function () { if (activeView === 'pay') paint(); });
   }
 
-  /* ── 사장님 홈 상단 — 계산대 QR(실제 이미지) · 무료 연장 현황 · 자동 CRM ON/OFF 토글 ──
+  /* ── 사장님 홈 상단 — 계산대 QR(실제 이미지) · 무료 연장 현황 · 단골 관리 ON/OFF 토글 ──
      기본 store_key('seoul') 없이 내 매장을 찾는다: 저장된 키 → /console/my-stores → /console/flywheel */
   let owFly = { key: '', summary: null, busy: false };
   function owFlyRuleLine() {
@@ -9940,7 +9935,7 @@
             '<p class="ow-fly-link" id="owFlyQrUrl"></p>' +
             '<div class="ow-acts">' +
               '<button type="button" class="btn btn-primary btn-sm" data-owfly-showqr disabled>' + esc(L5('📱 즉시 보여주기 — 전체화면 QR', '📱 Show now — full-screen QR', '📱 Hiển thị ngay — QR toàn màn hình', '📱 すぐ見せる — 全画面QR', '📱 立即顯示 — 全螢幕 QR')) + '</button>' +
-              '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + esc(L5('🗂️ 자동 CRM에서 관리', '🗂️ Manage in automatic CRM', '🗂️ Quản lý trong CRM tự động', '🗂️ 自動CRMで管理', '🗂️ 在自動 CRM 管理')) + '</button>' +
+              '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + esc(L5('🗂️ 단골 관리에서 관리', '🗂️ Manage in regulars', '🗂️ Quản lý trong quản lý khách quen', '🗂️ 常連管理で管理', '🗂️ 在常客管理 管理')) + '</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -9953,12 +9948,12 @@
             '<p id="owFlyFreeNext"></p>' +
           '</div>' +
           '<div class="ow-fly-box" id="owFlyAuto">' +
-            '<h4>🤖 ' + L5('자동 CRM', 'Automatic CRM', 'CRM tự động', '自動CRM', '自動 CRM') + '</h4>' +
+            '<h4>🤖 ' + L5('단골 관리', 'Regulars', 'quản lý khách quen', '常連管理', '常客管理') + '</h4>' +
             '<div class="ow-fly-auto-row">' +
-              '<span>' + L5('자동 CRM 켜고 끄기', 'Automatic CRM on/off', 'Bật / tắt CRM tự động', '自動CRMのON／OFF', '自動 CRM 開關') + '</span>' +
-              '<button type="button" class="ow-switch" id="owFlyAutoToggle" role="switch" aria-checked="false" data-owfly-toggle aria-label="' + esc(L5('자동 CRM 켜고 끄기', 'Automatic CRM on/off', 'Bật / tắt CRM tự động', '自動CRMのON／OFF', '自動 CRM 開關')) + '" disabled><i aria-hidden="true"></i><b>OFF</b></button>' +
+              '<span>' + L5('단골 관리 켜고 끄기', 'Regulars on/off', 'Bật / tắt quản lý khách quen', '常連管理のON／OFF', '常客管理 開關') + '</span>' +
+              '<button type="button" class="ow-switch" id="owFlyAutoToggle" role="switch" aria-checked="false" data-owfly-toggle aria-label="' + esc(L5('단골 관리 켜고 끄기', 'Regulars on/off', 'Bật / tắt quản lý khách quen', '常連管理のON／OFF', '常客管理 開關')) + '" disabled><i aria-hidden="true"></i><b>OFF</b></button>' +
             '</div>' +
-            '<p class="ow-sub" id="owFlyAutoState">' + esc(L5('내 매장을 등록하면 자동 CRM을 켜고 끌 수 있습니다.', 'Register your store to turn automatic CRM on or off.', 'Đăng ký quán để bật / tắt CRM tự động.', '店舗を登録すると自動CRMをON／OFFできます。', '註冊店家後就能開關自動 CRM。')) + '</p>' +
+            '<p class="ow-sub" id="owFlyAutoState">' + esc(L5('내 매장을 등록하면 단골 관리을 켜고 끌 수 있습니다.', 'Register your store to turn regulars on or off.', 'Đăng ký quán để bật / tắt quản lý khách quen.', '店舗を登録すると常連管理をON／OFFできます。', '註冊店家後就能開關常客管理。')) + '</p>' +
           '</div>' +
         '</div>' +
       '</article>';
@@ -10012,7 +10007,7 @@
     }
     if (stEl) stEl.textContent = auto.enabled
       ? L5('켜짐 — 생일 쿠폰과 미방문 안내를 자동으로 준비합니다. 동의한 검증 단골에게만 보냅니다.', 'On — birthday coupons and we-miss-you notes are prepared automatically, only for consented verified regulars.', 'Đang bật — tự chuẩn bị mã sinh nhật và lời hỏi thăm cho khách đã đồng ý.', 'オン — 誕生日クーポンとご無沙汰のご案内を自動で用意します。同意した検証済み常連のみ対象。', '開啟 — 自動準備生日券與久未到訪問候，只給同意的已驗證常客。')
-      : L5('꺼짐 — 자동 CRM이 꺼져 있어 메시지를 준비하지 않습니다.', 'Off — automatic CRM is off and prepares nothing.', 'Đang tắt — CRM tự động đang tắt.', 'オフ — 自動CRMがオフのため準備しません。', '關閉 — 自動 CRM 已關閉，不會準備訊息。');
+      : L5('꺼짐 — 단골 관리이 꺼져 있어 메시지를 준비하지 않습니다.', 'Off — regulars is off and prepares nothing.', 'Đang tắt — quản lý khách quen đang tắt.', 'オフ — 常連管理がオフのため準備しません。', '關閉 — 常客管理 已關閉，不會準備訊息。');
   }
   function owFlyHydrate() {
     if (!document.getElementById('owFlyHome')) return;
@@ -10117,8 +10112,8 @@
       return [
         ['reserve', '📅', L5('손님 예약·문의 보기', 'See guest bookings & questions', 'Xem đặt chỗ & câu hỏi của khách', 'お客様の予約・問い合わせを見る', '查看客人預約與詢問'), L5('손님이 남긴 예약과 질문', 'Bookings and questions from guests', 'Đặt chỗ và câu hỏi từ khách', 'お客様からの予約と質問', '客人留下的預約與問題')],
         ['edit', '📝', L5('가게 정보·메뉴 고치기', 'Edit store info & menu', 'Sửa thông tin & thực đơn', '店舗情報・メニューを直す', '修改店家資訊與菜單'), L5('주소·영업시간·메뉴·가격', 'Address, hours, menu, prices', 'Địa chỉ, giờ, thực đơn, giá', '住所・営業時間・メニュー・価格', '地址、營業時間、菜單、價格')],
-        ['intake', '🧾', L5('손님이 미리 쓰는 문진', 'Guest pre-visit form', 'Phiếu khách điền trước', 'お客様の事前問診', '客人事先填寫的問卷'), L5('1분 문진으로 손님 정보를 받아요', 'A 1-minute form before the visit', 'Phiếu 1 phút trước khi đến', '1分の問診で事前に情報を受け取る', '1 分鐘問卷，事先了解客人')],
-        ['crm', '🗂️', L5('단골 손님 장부', 'Regular guest ledger', 'Sổ khách quen', '常連さん台帳', '常客名冊'), L5('자동 CRM — 안부 인사·생일 쿠폰', 'Automatic CRM — hello messages, birthday coupons', 'CRM tự động — hỏi thăm, mã sinh nhật', '自動CRM — 挨拶・誕生日クーポン', '自動 CRM — 問候、生日優惠券')],
+        ['intake', '🧾', L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題'), L5('1분 질문 3개 — 켜고 끄기', 'Three 1-minute questions — on/off', 'Ba câu hỏi 1 phút — bật/tắt', '1分の質問3つ — オン・オフ', '3 個 1 分鐘問題 — 開關')],
+        ['crm', '🗂️', L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理'), L5('단골 메모·재검진 쿠폰', 'Guest notes, check-up coupons', 'Ghi chú khách quen, mã tái khám', '常連メモ・再診クーポン', '常客備註、回診優惠券')],
         ['area', '📊', L5('주변 가게와 비교하기', 'Compare with nearby shops', 'So sánh với quán quanh đây', '周りのお店と比べる', '與附近店家比較'), L5('같은 동네 같은 업종', 'Same category, same area', 'Cùng ngành, cùng khu', '同じ地域・同じ業種', '同地區、同業別')],
         ['ai', '🤖', L5('가게 안내 AI 써보기', 'Try the store AI', 'Thử AI của quán', 'お店のAIを試す', '試用店家 AI'), L5('매장 AI와 바로 대화해 보기', 'Chat with the store AI right away', 'Trò chuyện ngay với AI của quán', '店舗AIとすぐ話す', '立即與店家 AI 對話')]
       ];
@@ -10214,7 +10209,8 @@
           '<h2 class="s2-title">' + L5('무엇을 도와드릴까요?', 'What can I help you with?', 'Tôi giúp gì được cho bạn?', '何をお手伝いしましょうか？', '我可以幫您什麼？') + '</h2>' +
           '<div class="s2-state ' + (verified ? 'is-ok' : 'is-trial') + '" id="owStatusBadge">' + (verified
             ? L5('✓ 인증 완료 · 손님 화면에 공개 중', '✓ Verified · shown to guests', '✓ Đã xác minh · đang hiển thị cho khách', '✓ 認証済み・お客様画面に公開中', '✓ 已驗證 · 正顯示在顧客畫面')
-            : L5('체험 모드 · 공개 정보 미반영', 'Trial mode · not shown to guests', 'Chế độ thử · chưa đăng cho khách', '体験モード · 公開情報は未反映', '體驗模式 · 公開資訊未更新')) + '</div>' +
+            : L5('테스트 체험 중 · 공개 화면 미반영', 'Test trial · not shown to guests', 'Đang thử nghiệm · chưa đăng cho khách', 'テスト体験中 · 公開画面は未反映', '測試體驗中 · 公開畫面未反映')) + '</div>' +
+          owDemoStoreCardHTML() +
           (verified ? '' :
             '<p class="s2-state-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면의 주소·별점·지도·영업정보는 바뀌지 않아요.', 'Changes here show only on your screen. The address, rating, map and hours on the guest screen stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Địa chỉ, điểm, bản đồ và giờ trên trang khách không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面の住所・評価・地図・営業情報は変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面的地址、評分、地圖與營業資訊不會改變。') + '</p>') +
           (verified ? '' : '<button type="button" class="s2-pub" data-owverify>' + L5('손님 화면에 공개하기', 'Show on the guest screen', 'Đăng lên trang khách', 'お客様画面に公開する', '公開到顧客畫面') + ' →</button>') +
@@ -10233,6 +10229,7 @@
   function renderOwnerEdit() {
     const host = document.querySelector('#ownerEdit');
     if (!host) return;
+    if (owDemoIsOn()) { renderOwnerEditDemo(host); return; }
     const d = plData();
     if (!d) { host.innerHTML = owNoStorePanel('edit'); return; }
     const h = d.hours;
@@ -11022,11 +11019,11 @@
       chip: ['사장님 등록·요금', 'Owner sign-up · pricing', 'Đăng ký chủ quán · giá', 'オーナー登録・料金', '老闆登錄 · 費用'],
       kw: ['사장', '등록', '무료', '가입', '오너', 'owner', 'register', 'free', 'sign', 'chủ quán', 'đăng ký', 'miễn phí', 'オーナー', '登録', '無料', '老闆', '登錄', '免費'],
       a: [
-        '로그인 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·사전 문진·AI 응대가 활성화됩니다. 요금은 매장 기본 등록·지도 목록 무료(등록비 0원), 입점·기본 AI 응대 첫 3개월 무료 · 이후 월 29,000원부터(VAT 별도)입니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
-        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, pre-visit intake and AI replies are activated. Basic registration and map listing are free (KRW 0 setup fee); onboarding and basic AI response are free for the first 3 months, then from KRW 29,000/month (VAT excluded). Ranking is decided by each AI; KAMF does not guarantee it.',
-        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · phiếu trước khi đến · AI trả lời sẽ được bật. Đăng ký cơ bản và hiển thị trên bản đồ miễn phí (0 KRW); đăng ký và AI trả lời cơ bản miễn phí 3 tháng đầu, sau đó từ 29.000 KRW/tháng (chưa VAT). Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
-        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・事前問診・AI応答が有効になります。基本登録・地図掲載は無料（登録料0円）、掲載・基本AI応答は最初の3か月無料・以降月29,000ウォンから（VAT別）です。表示順位は各AIが決め、KAMFは保証しません。',
-        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、事先問卷與 AI 應對才會啟用。基本登錄與地圖上架免費（登錄費 0 元）；上架與基本 AI 應對前 3 個月免費，之後月 29,000 韓元起（VAT 另計）。曝光順序由各 AI 決定，KAMF 不保證。'
+        '로그인 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·손님 질문지·AI 응대가 활성화됩니다. 요금은 매장 기본 등록·지도 목록 무료(등록비 0원), 입점·기본 AI 응대 첫 3개월 무료 · 이후 월 29,000원부터(VAT 별도)입니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
+        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic registration and map listing are free (KRW 0 setup fee); onboarding and basic AI response are free for the first 3 months, then from KRW 29,000/month (VAT excluded). Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. Đăng ký cơ bản và hiển thị trên bản đồ miễn phí (0 KRW); đăng ký và AI trả lời cơ bản miễn phí 3 tháng đầu, sau đó từ 29.000 KRW/tháng (chưa VAT). Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本登録・地図掲載は無料（登録料0円）、掲載・基本AI応答は最初の3か月無料・以降月29,000ウォンから（VAT別）です。表示順位は各AIが決め、KAMFは保証しません。',
+        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本登錄與地圖上架免費（登錄費 0 元）；上架與基本 AI 應對前 3 個月免費，之後月 29,000 韓元起（VAT 另計）。曝光順序由各 AI 決定，KAMF 不保證。'
       ],
       act: 'login'
     },
@@ -11723,8 +11720,8 @@
     const inner = [
       ['📅', L5('손님 예약·문의 보기', 'Guest bookings & questions', 'Đặt chỗ & câu hỏi', '予約・問い合わせ', '客人預約與詢問'), 'data-ow="reserve"'],
       ['📝', L5('가게 정보·메뉴 고치기', 'Edit store info & menu', 'Sửa thông tin & thực đơn', '店舗情報・メニュー', '店家資訊與菜單'), 'data-ow="edit"'],
-      ['🧾', L5('손님이 미리 쓰는 문진', 'Guest pre-visit form', 'Phiếu khách điền trước', 'お客様の事前問診', '客人事先問卷'), 'data-ow="intake"'],
-      ['🗂️', L5('단골 손님 장부', 'Regular guest ledger', 'Sổ khách quen', '常連さん台帳', '常客名冊'), 'data-ow="crm"'],
+      ['🧾', L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題'), 'data-ow="intake"'],
+      ['🗂️', L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理'), 'data-ow="crm"'],
       ['📊', L5('주변 가게와 비교하기', 'Compare nearby shops', 'So sánh quán quanh đây', '周りのお店と比べる', '與附近店家比較'), 'data-ow="area"'],
       ['🤖', L5('가게 안내 AI 써보기', 'Try the store AI', 'Thử AI của quán', 'お店のAIを試す', '試用店家 AI'), 'data-ow="ai"']
     ];
@@ -11734,9 +11731,12 @@
       ['🗺️', L5('지도 정보 고치기', 'Fix map info', 'Sửa thông tin bản đồ', '地図情報を直す', '修改地圖資訊'), 'data-ow="edit"']
     ];
     nav.innerHTML =
+      '<button type="button" class="dw-item" data-ow="owner" style="margin-bottom:6px">' +
+        '<span class="dw-emo" aria-hidden="true">🏠</span>' +
+        '<span class="dw-txt"><b>' + L5('사장님 홈', 'Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁') + '</b></span></button>' +
       '<div class="dw-verify ' + (verified ? 'is-ok' : 'is-trial') + '">' + (verified
         ? '✓ ' + L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
-        : L5('체험 모드 · 공개 정보 미반영', 'Trial mode · not shown to guests', 'Chế độ thử · chưa đăng cho khách', '体験モード · 公開情報は未反映', '體驗模式 · 公開資訊未更新')) + '</div>' +
+        : L5('테스트 체험 중 · 공개 화면 미반영', 'Test trial · not shown to guests', 'Đang thử nghiệm · chưa đăng cho khách', 'テスト体験中 · 公開画面は未反映', '測試體驗中 · 公開畫面未反映')) + '</div>' +
       '<p class="dw-kicker is-main">🏠 ' + L5('내부 AI 매니저', 'Inside AI manager', 'Trợ lý AI bên trong', '内側のAIマネージャー', '內部 AI 經理') + '</p>' +
       inner.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
       '<p class="dw-kicker is-main">🌐 ' + L5('외부 AI 매니저', 'Outside AI manager', 'Trợ lý AI bên ngoài', '外側のAIマネージャー', '外部 AI 經理') + '</p>' +
@@ -12159,6 +12159,7 @@
   function renderOwnerReviews() {
     const host = document.querySelector('#ownerReviews');
     if (!host) return;
+    if (owDemoIsOn()) { renderOwnerReviewsDemo(host); return; }
     if (!plData()) { host.innerHTML = owNoStorePanel('reviews'); return; }
     const ik = (window.KAMF_IKSAN && window.KAMF_IKSAN.ready())
       ? window.KAMF_IKSAN.ownerStats(PLACE_DATA.seoul.lat, PLACE_DATA.seoul.lng, '한식')
@@ -12226,6 +12227,425 @@
         '<div class="pl-actions"><button type="button" class="pl-btn p" data-ow="area">' + L5('전국·해외 상권과 비교', 'Compare with any market nationwide or abroad', 'So sánh với khu khác toàn quốc, nước ngoài', '全国・海外の商圏と比較', '與全國、海外商圈比較') + '</button></div>' +
         '<p class="ow-note">' + L5('주변 점포 수는 상가정보 실시간 집계입니다. 주변 매장의 평점·리뷰는 사장님 연동 전이라 수집하지 않아 표에 넣지 않았습니다.', 'The nearby shop counts are live from the shop dataset. Ratings and reviews of nearby shops are not collected before their owners link, so they are left out of the table.', 'Số quán quanh đây là thống kê trực tiếp từ dữ liệu cửa hàng. Điểm và đánh giá của quán lân cận chưa được thu thập nên không đưa vào bảng.', '周辺店舗数は商街情報の実集計です。周辺店舗の評価・口コミはオーナー未連携のため収集しておらず、表には入れていません。', '周邊店家數為商街資料即時統計。周邊店家的評分與評論尚未收集，因此未放入表內。') + '</p>' +
       '</article>';
+  }
+
+  /* ============================================================
+     사장님 테스트 체험 매장 — 체험용 Opal Dental Clinic (Nha Trang · 병원·치과)
+     · 로그인한 체험 모드에서만 이 브라우저 안에서 연결된 것처럼 보인다.
+     · 공개 PLACE_DATA · 손님 화면 · 공개 DB는 절대 바꾸지 않는다.
+     · 입력·저장·메모·질문지·예약 처리는 전부 localStorage(이 브라우저)에만 남는다.
+     ============================================================ */
+  const OW_DEMO_KEY = 'owtrial';
+  const OW_DEMO_LS = 'kamf.owdemo.v1';
+  let owDemoMem = null;
+  let owDemoOpenReply = '';
+  let owDemoCouponId = '';
+  let owDemoRules = [];
+
+  function owDemoDefaults() {
+    return {
+      info: {
+        name: 'Opal Dental Clinic',
+        kind: '병원·치과',
+        area: 'Nha Trang',
+        addr: 'Nha Trang, Khánh Hòa, Vietnam (테스트 체험용)',
+        phone: '+84 258 000 0000',
+        open: '09:00', close: '18:00', breakStart: '12:00', breakEnd: '13:30', last: '17:30', closed: 1,
+        rating: '4.9 (1,821)',
+        services: [
+          { id: 's1', name: '스케일링', price: 600000 },
+          { id: 's2', name: '미백', price: 3500000 },
+          { id: 's3', name: '임플란트', price: 18000000 }
+        ]
+      },
+      reserve: [
+        { id: 'rv1', name: 'Nguyen Minh Anh', kind: '예약', when: '12월 23일 (수) 10:00', note: '스케일링 예약 — 잇몸 출혈이 있어요. 베트남어 통역 필요.', status: 'new', reply: '' },
+        { id: 'rv2', name: 'Tran Thi Lan', kind: '문의', when: '12월 23일 (수) 14:30', note: '미백 비용과 걸리는 시간을 알고 싶어요.', status: 'new', reply: '' },
+        { id: 'rv3', name: '김서연', kind: '예약', when: '12월 24일 (목) 16:00', note: '임플란트 상담 희망 — 한국어 가능한 선생님 계신가요?', status: 'new', reply: '' }
+      ],
+      intake: {
+        on: true,
+        items: [
+          { id: 'q1', text: '어느 부위가 불편하신가요?', on: true },
+          { id: 'q2', text: '방문 희망일을 알려 주세요.', on: true },
+          { id: 'q3', text: '통역이 필요하신가요?', on: true }
+        ]
+      },
+      crm: [
+        { id: 'c1', name: 'Nguyen Minh Anh', visit: '12월 20일', memo: '스케일링 정기 내원 · 6개월마다 재검진 예정', coupon: '정기 재검진 10% 할인' },
+        { id: 'c2', name: '김서연', visit: '12월 18일', memo: '임플란트 상담 후 경과 확인 예약 필요', coupon: '재검진 쿠폰 50,000₫ 할인' }
+      ]
+    };
+  }
+  function owDemoLoad() {
+    if (owDemoMem) return owDemoMem;
+    const base = owDemoDefaults();
+    let sv = {};
+    try { sv = JSON.parse(localStorage.getItem(OW_DEMO_LS) || '{}') || {}; } catch (e) { sv = {}; }
+    const st = {
+      info: Object.assign({}, base.info, sv.info || {}),
+      reserve: Array.isArray(sv.reserve) ? sv.reserve : base.reserve,
+      intake: Object.assign({}, base.intake, sv.intake || {}),
+      crm: Array.isArray(sv.crm) ? sv.crm : base.crm
+    };
+    if (!Array.isArray(st.info.services) || !st.info.services.length) st.info.services = base.info.services;
+    if (!Array.isArray(st.intake.items)) st.intake.items = base.intake.items;
+    owDemoMem = st;
+    return st;
+  }
+  function owDemoSaveState() {
+    try { localStorage.setItem(OW_DEMO_LS, JSON.stringify(owDemoLoad())); } catch (e) {}
+  }
+  function owDemoReset() { owDemoMem = null; try { localStorage.removeItem(OW_DEMO_LS); } catch (e) {} }
+  function owDemoIsOn() { return mode === 'owner' && plStore === OW_DEMO_KEY && !PLACE_DATA[OW_DEMO_KEY]; }
+  function owDemoStore() {
+    const st = owDemoLoad();
+    const i = st.info;
+    const A = function (v) { return [v, v, v, v, v]; };
+    const KIND_L = {
+      '병원·치과': ['병원·치과', 'Hospital · Dental', 'Bệnh viện · Nha khoa', '病院・歯科', '醫院 · 牙科']
+    };
+    const kindArr = KIND_L[i.kind] ? KIND_L[i.kind].slice() : A(i.kind);
+    return {
+      region: 'vn-nhatrang', type: 'dental', tz: 'Asia/Ho_Chi_Minh',
+      lat: 12.2388, lng: 109.1967, zoom: 15, country: 'vn', tags: ['dental'],
+      market: A('VN · Nha Trang'), name: A(i.name), initial: [String(i.name || 'O').trim().charAt(0).toUpperCase()],
+      kind: kindArr, area: A(i.area), tag: A(kindArr[0] + ' · ' + i.area + ' · 테스트 체험용'),
+      phone: i.phone, addr: A(i.addr), addrShort: A(i.area),
+      hours: { open: i.open, close: i.close, breakStart: i.breakStart, breakEnd: i.breakEnd, last: i.last, closedDow: i.closed ? [0] : [] },
+      menu: (i.services || []).map(function (s) { return { n: A(s.name), p: Number(s.price) || 0, cur: 'VND', d: A(s.name) }; }),
+      menuTitle: A('진료 항목 (예시)'), features: [], photos: [], ratingRef: i.rating
+    };
+  }
+  function owDemoKindT(k) {
+    if (k === '병원·치과') return L5('병원·치과', 'Hospital · Dental', 'Bệnh viện · Nha khoa', '病院・歯科', '醫院 · 牙科');
+    return k;
+  }
+  function owDemoBadge(text) {
+    return '<span class="ow-demo-badge">' + (text || L5('[예시 데이터]', '[Sample data]', '[Dữ liệu mẫu]', '[サンプルデータ]', '[範例資料]')) + '</span>';
+  }
+  function owDemoTabsHTML(active) {
+    const tabs = [
+      ['edit', '🏪', L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊')],
+      ['reserve', '📅', L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問')],
+      ['intake', '🧾', L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題')],
+      ['crm', '🗂️', L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理')]
+    ];
+    return '<div class="ow-qtiles ow-demo-tabs" role="group" aria-label="' + L5('체험 화면 고르기', 'Choose a trial screen', 'Chọn màn hình thử', '体験画面を選ぶ', '選擇體驗畫面') + '">' + tabs.map(function (x) {
+      return '<button type="button" class="ow-qtile' + (x[0] === active ? ' is-on' : '') + '" data-ow="' + x[0] + '"' + (x[0] === active ? ' aria-current="page"' : '') + '>' +
+        '<span class="ow-qi" aria-hidden="true">' + x[1] + '</span><span class="ow-qt"><b>' + x[2] + '</b></span></button>';
+    }).join('') + '</div>';
+  }
+  function owDemoStoreCardHTML() {
+    if (!owDemoIsOn()) return '';
+    const i = owDemoLoad().info;
+    const s = aidodoSessionNow();
+    const who = (s && s.user && (s.user.name || s.user.email)) || '';
+    return '<div class="ow-demo-link">' +
+      '<span class="ow-demo-ico" aria-hidden="true">🦷</span>' +
+      '<div class="ow-demo-t">' +
+        '<b>' + esc(i.name) + ' <span class="ow-tag wait">' + L5('테스트 체험용', 'Test trial', 'Bản thử nghiệm', 'テスト体験用', '測試體驗用') + '</span></b>' +
+        '<em>' + esc(owDemoKindT(i.kind)) + ' · ' + esc(i.area) + ' · ' + L5('참고 평점', 'reference rating', 'điểm tham khảo', '参考評価', '參考評分') + ' ★ ' + esc(i.rating) + '</em>' +
+        '<span class="ow-demo-sub">' + (who ? esc(who) + ' · ' : '') + L5('이 계정의 테스트 체험 화면에만 연결된 체험 매장이에요. 공개 화면·공개 DB는 바뀌지 않아요.', 'A trial store linked only to this account’s test view. The public screen and public DB stay unchanged.', 'Quán thử nghiệm chỉ liên kết với màn hình thử nghiệm của tài khoản này. Trang công khai và CSDL công khai không đổi.', 'このアカウントのテスト体験画面にだけ連携された体験店舗です。公開画面・公開DBは変わりません。', '僅連結到此帳號測試體驗畫面的體驗店家。公開畫面與公開資料庫不會改變。') + '</span>' +
+      '</div>' +
+      '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('고치기', 'Edit', 'Sửa', '編集', '修改') + '</button>' +
+    '</div>';
+  }
+
+  function owDemoJsonLd() {
+    const st = owDemoLoad();
+    const i = st.info;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Dentist',
+      '_note': '테스트 체험용 예시 데이터 · 공개 화면 미반영',
+      name: i.name,
+      medicalSpecialty: 'Dentistry',
+      description: i.kind + ' · ' + i.area + ' · 테스트 체험용 예시',
+      areaServed: i.area,
+      address: { '@type': 'PostalAddress', addressLocality: i.area, addressCountry: 'VN' },
+      telephone: i.phone,
+      openingHours: i.open + '-' + i.close,
+      aggregateRating: { '@type': 'AggregateRating', ratingValue: (i.rating || '').split(' ')[0], reviewCount: '1821', description: 'Google 공개 화면 참고 값 · 테스트 체험용' },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: '진료 항목 (예시)',
+        itemListElement: (i.services || []).map(function (s) {
+          return { '@type': 'Offer', itemOffered: { '@type': 'MedicalProcedure', name: s.name }, price: s.price, priceCurrency: 'VND' };
+        })
+      }
+    };
+  }
+
+  /* ── 예약·문의 (테스트 체험) ── */
+  function owDemoStatusLabel(status) {
+    if (status === 'ok') return L5('확인됨', 'Confirmed', 'Đã xác nhận', '確認済み', '已確認');
+    if (status === 'replied') return L5('답장 보냄', 'Replied', 'Đã trả lời', '返信済み', '已回覆');
+    if (status === 'rejected') return L5('거절됨', 'Declined', 'Đã từ chối', 'お断り済み', '已婉拒');
+    return L5('새로 접수', 'New', 'Mới', '新着', '新收到');
+  }
+  function owDemoReplyDraft(r) {
+    if (r && r.kind === '예약') {
+      return L5('안녕하세요, ' + r.name + ' 님. ' + r.when + ' 예약 가능합니다. 방문 전 불편한 부위를 알려 주세요.',
+        'Hello ' + r.name + ', ' + r.when + ' is available. Please tell us which area is uncomfortable before your visit.',
+        'Xin chào ' + r.name + ', ' + r.when + ' còn lịch. Vui lòng cho biết vùng nào đang khó chịu trước khi đến.',
+        r.name + '様、' + r.when + ' のご予約は可能です。来院前に気になる部位をお知らせください。',
+        r.name + ' 您好，' + r.when + ' 可以預約。來診前請告訴我們哪個部位不舒服。');
+    }
+    return L5('안녕하세요, ' + r.name + ' 님. 문의 감사합니다. 원하시는 시간을 알려 주시면 예약을 도와드릴게요.',
+      'Hello ' + r.name + ', thank you for your question. Tell us a time that suits you and we will help with the booking.',
+      'Xin chào ' + r.name + ', cảm ơn câu hỏi của bạn. Cho biết thời gian mong muốn, chúng tôi sẽ hỗ trợ đặt lịch.',
+      r.name + '様、お問い合わせありがとうございます。ご希望の日時をお知らせいただければ予約をお手伝いします。',
+      r.name + ' 您好，感謝您的詢問。請告知方便的時間，我們會協助您預約。');
+  }
+  function renderOwnerReserveDemo(host) {
+    const st = owDemoLoad();
+    const items = st.reserve || [];
+    host.innerHTML =
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問') + ' · ' + L5('테스트 체험용', 'Test trial', 'Bản thử nghiệm', 'テスト体験用', '測試體驗用') + '</p>' +
+        '<h2 class="ow-why-h">' + L5('손님 예약·문의를 한 화면에서 확인합니다', 'See guest bookings and questions in one screen', 'Xem đặt chỗ và câu hỏi của khách trên một màn hình', 'お客様の予約・問い合わせを1画面で確認します', '在一個畫面確認客人訂位與詢問') + '</h2>' +
+        '<p class="ow-demo-flag">' + owDemoBadge() + ' ' + L5('아래 카드는 화면 체험용 예시 데이터예요. 실제 손님 예약·문의가 아니며 공개 DB·손님 화면에는 저장되지 않아요.', 'The cards below are sample data for the trial screen. They are not real guest bookings and are not saved to the public DB or guest screen.', 'Các thẻ dưới đây là dữ liệu mẫu cho màn hình thử. Không phải đặt chỗ thật và không lưu vào CSDL công khai hay trang khách.', '下のカードは画面体験用のサンプルデータです。実際のお客様の予約ではなく、公開DB・お客様画面には保存されません。', '下方卡片為畫面體驗用範例資料。不是真的客人預約，也不會存到公開資料庫或顧客畫面。') + '</p>' +
+      '</div>' +
+      owDemoTabsHTML('reserve') +
+      '<div class="ow-demo-list">' + items.map(function (r) {
+        const open = owDemoOpenReply === r.id;
+        return '<article class="ow-card ow-demo-card" data-rvid="' + esc(r.id) + '">' +
+          '<div class="ow-demo-card-h"><b>' + esc(r.name) + '</b>' +
+            '<span class="ow-tag">' + esc(r.kind === '예약' ? L5('예약', 'Booking', 'Đặt chỗ', '予約', '預約') : L5('문의', 'Question', 'Hỏi đáp', '問い合わせ', '詢問')) + '</span>' +
+            '<span class="ow-demo-st st-' + esc(r.status) + '">' + owDemoStatusLabel(r.status) + '</span></div>' +
+          '<p class="ow-demo-when">🕒 ' + esc(r.when) + '</p>' +
+          '<p class="ow-demo-note">' + esc(r.note) + '</p>' +
+          (r.reply ? '<p class="ow-demo-reply"><b>' + L5('답장', 'Reply', 'Trả lời', '返信', '回覆') + ':</b> ' + esc(r.reply) + ' <em>(' + L5('체험 · 실제 발송 안 함', 'trial · not sent for real', 'thử · không gửi thật', '体験 · 実際には送信しません', '體驗 · 不會真的發送') + ')</em></p>' : '') +
+          (open ? '<form class="ow-demo-reply-form" data-rvform="' + esc(r.id) + '">' +
+            '<textarea name="reply" rows="3" aria-label="' + L5('답장 내용', 'Reply text', 'Nội dung trả lời', '返信内容', '回覆內容') + '">' + esc(r.reply || owDemoReplyDraft(r)) + '</textarea>' +
+            '<div class="ow-form-acts"><button type="submit" class="btn btn-primary btn-sm">' + L5('답장 보내기 (체험)', 'Send reply (trial)', 'Gửi trả lời (thử)', '返信を送る（体験）', '送出回覆（體驗）') + '</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-rvcancel="' + esc(r.id) + '">' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button></div>' +
+          '</form>' : '') +
+          '<div class="ow-demo-btns">' +
+            '<button type="button" class="btn btn-primary btn-sm" data-rvact="ok" data-rvid="' + esc(r.id) + '">' + L5('확인', 'Confirm', 'Xác nhận', '確認', '確認') + '</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-rvact="reply" data-rvid="' + esc(r.id) + '">' + L5('답장', 'Reply', 'Trả lời', '返信', '回覆') + '</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-rvact="reject" data-rvid="' + esc(r.id) + '">' + L5('거절', 'Decline', 'Từ chối', 'お断り', '婉拒') + '</button>' +
+          '</div>' +
+        '</article>';
+      }).join('') + '</div>' +
+      '<div class="ow-acts">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="intake">' + L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理') + '</button>' +
+      '</div>' +
+      '<p class="ow-note">' + L5('연결된 체험 매장: ', 'Trial store: ', 'Quán thử nghiệm: ', '体験店舗：', '體驗店家：') + esc(T(plData().name)) + ' · ' + esc(owDemoKindT(owDemoLoad().info.kind)) + ' · ' + esc(owDemoLoad().info.area) + ' · ' + L5('테스트 체험용', 'Test trial', 'Bản thử nghiệm', 'テスト体験用', '測試體驗用') + '</p>';
+  }
+
+  /* ── 손님 질문지 (테스트 체험) ── */
+  function renderOwnerIntakeDemo(host) {
+    const st = owDemoLoad();
+    const it = st.intake;
+    const items = it.items || [];
+    const preview = (!it.on || !items.some(function (q) { return q.on; }))
+      ? '<p class="ow-note">' + L5('질문지가 꺼져 있거나 켜 둔 질문이 없어요. 질문을 켜면 손님 화면 미리보기에 바로 보여요.', 'The questions are switched off or none are on. Turn one on and it appears in the guest preview right away.', 'Bộ câu hỏi đang tắt hoặc chưa bật câu nào. Bật câu hỏi để hiện ngay trong bản xem trước cho khách.', '質問票がオフ、またはオンにした質問がありません。オンにするとお客様プレビューにすぐ表示されます。', '問題表已關閉或沒有開啟的問題。開啟問題後會立即顯示在顧客預覽中。') + '</p>'
+      : '<div class="ow-qprev">' + items.filter(function (q) { return q.on; }).map(function (q, idx) {
+          const isYn = /통역/.test(q.text);
+          return '<div class="ow-qprev-row"><span class="ow-qprev-n">' + (idx + 1) + '</span><span class="ow-qprev-t">' + esc(q.text) + '</span>' +
+            (isYn
+              ? '<span class="ow-qprev-in"><select disabled><option>' + L5('아니요', 'No', 'Không', 'いいえ', '否') + '</option><option>' + L5('네, 통역이 필요해요', 'Yes, I need an interpreter', 'Có, tôi cần phiên dịch', 'はい、通訳が必要です', '是，我需要口譯') + '</option></select></span>'
+              : '<span class="ow-qprev-in"><input type="text" disabled placeholder="' + esc(L5('손님 입력란 (예시)', 'Guest answer field (sample)', 'Ô trả lời của khách (mẫu)', 'お客様の入力欄（例）', '客人填寫欄（範例）')) + '"></span>') +
+          '</div>';
+        }).join('') + '</div>';
+    host.innerHTML =
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題') + ' · ' + L5('테스트 체험용', 'Test trial', 'Bản thử nghiệm', 'テスト体験用', '測試體驗用') + '</p>' +
+        '<h2 class="ow-why-h">' + L5('손님이 예약 전에 쓰는 1분 질문지', 'The 1-minute questions a guest answers before booking', 'Câu hỏi 1 phút khách trả lời trước khi đặt chỗ', 'お客様が予約前に書く1分の質問票', '客人預約前填寫的 1 分鐘問題') + '</h2>' +
+        '<p class="ow-demo-flag">' + owDemoBadge() + ' ' + L5('치과용 예시 질문 3개예요. 켜고 끄거나 질문을 추가해 보세요. 이 브라우저 화면에만 저장돼요.', 'Three sample dental questions. Switch them on or off, or add a question — saved only in this browser view.', 'Ba câu hỏi mẫu cho nha khoa. Bật/tắt hoặc thêm câu hỏi — chỉ lưu trên trình duyệt này.', '歯科用のサンプル質問3つです。オン・オフしたり追加したりできます。このブラウザ画面にだけ保存されます。', '三個牙科用範例問題。可開關或新增問題，只會儲存在此瀏覽器畫面。') + '</p>' +
+      '</div>' +
+      owDemoTabsHTML('intake') +
+      '<div class="ow-card ow-demo-card">' +
+        '<div class="ow-qall"><b>' + L5('손님 질문지 켜기', 'Turn guest questions on', 'Bật câu hỏi cho khách', 'お客様への質問をオン', '開啟客人問題') + '</b>' +
+          '<button type="button" class="s2-switch" role="switch" aria-checked="' + (it.on ? 'true' : 'false') + '" data-qon="1" aria-label="' + esc(L5('손님 질문지 켜기', 'Turn guest questions on', 'Bật câu hỏi cho khách', 'お客様への質問をオン', '開啟客人問題')) + '"><span></span></button></div>' +
+        '<div class="ow-qlist">' + items.map(function (q) {
+          return '<div class="ow-qrow"><span class="ow-qrow-t">' + esc(q.text) + '</span>' +
+            '<button type="button" class="s2-switch sm" role="switch" aria-checked="' + (q.on ? 'true' : 'false') + '" data-qtog="' + esc(q.id) + '" aria-label="' + esc(q.text) + '"><span></span></button>' +
+            '<button type="button" class="ow-qdel" data-qdel="' + esc(q.id) + '" aria-label="' + esc(L5('질문 삭제', 'Delete question', 'Xoá câu hỏi', '質問を削除', '刪除問題')) + '">✕</button></div>';
+        }).join('') + '</div>' +
+        '<form id="owQAdd" class="ow-qadd">' +
+          '<input name="q" type="text" maxlength="80" placeholder="' + esc(L5('새 질문을 적어 주세요 (예: 알레르기가 있으신가요?)', 'Type a new question (e.g. Do you have any allergies?)', 'Nhập câu hỏi mới (ví dụ: Bạn có bị dị ứng không?)', '新しい質問を書いてください（例：アレルギーはありますか？）', '請輸入新問題（例：您有過敏嗎？）')) + '" aria-label="' + esc(L5('새 질문', 'New question', 'Câu hỏi mới', '新しい質問', '新問題')) + '">' +
+          '<button type="submit" class="btn btn-primary btn-sm">' + L5('질문 추가', 'Add question', 'Thêm câu hỏi', '質問を追加', '新增問題') + '</button>' +
+        '</form>' +
+      '</div>' +
+      '<article class="ow-card ow-demo-preview">' +
+        '<h3>👀 ' + L5('손님 화면 미리보기', 'Guest preview', 'Xem trước màn hình khách', 'お客様画面プレビュー', '顧客畫面預覽') + ' ' + owDemoBadge() + '</h3>' +
+        preview +
+        '<p class="ow-note">' + L5('여기서 켠 질문만 손님 화면에 보여요. (체험 중 · 실제 저장·전송 없음)', 'Only the questions switched on here appear on the guest screen. (trial · nothing saved or sent)', 'Chỉ câu hỏi được bật mới hiện cho khách. (thử nghiệm · không lưu hay gửi thật)', 'ここでオンにした質問だけお客様画面に出ます。（体験中・保存・送信なし）', '只有這裡開啟的問題會顯示在顧客畫面。（體驗中 · 不會真的儲存或傳送）') + '</p>' +
+      '</article>' +
+      '<div class="ow-acts">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="reserve">' + L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理') + '</button>' +
+      '</div>';
+  }
+
+  /* ── 내 매장 정보 (테스트 체험) ── */
+  function renderOwnerEditDemo(host) {
+    const i = owDemoLoad().info;
+    const svcs = i.services || [];
+    host.innerHTML =
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊') + ' · ' + L5('테스트 체험용', 'Test trial', 'Bản thử nghiệm', 'テスト体験用', '測試體驗用') + '</p>' +
+        '<h2>' + L5('매장 정보를 직접 고쳐 보세요', 'Try editing your store info', 'Thử sửa thông tin quán', '店舗情報を編集してみましょう', '試試修改店家資訊') + '</h2>' +
+        '<p class="ow-demo-flag">' + owDemoBadge() + ' ' + L5('아래 정보는 체험용 예시로 미리 채워 둔 값이에요. 저장하면 이 브라우저 화면에만 남고 공개 DB·손님 화면은 바뀌지 않아요.', 'These values are prefilled as trial samples. Saving keeps them only in this browser view — the public DB and guest screen do not change.', 'Các giá trị dưới đây được điền sẵn làm mẫu. Lưu chỉ giữ trên trình duyệt này — CSDL công khai và trang khách không đổi.', '下の情報は体験用のサンプルとして入力済みです。保存してもこのブラウザ画面にだけ残り、公開DB・お客様画面は変わりません。', '以下資料為體驗用範例預先填入的值。儲存只會留在這個瀏覽器畫面，公開資料庫與顧客畫面不會改變。') + '</p>' +
+      '</div>' +
+      owDemoTabsHTML('edit') +
+      '<div class="ow-demo-facts">' +
+        '<div><span>' + L5('상호', 'Name', 'Tên', '店名', '店名') + '</span><b>' + esc(i.name) + '</b></div>' +
+        '<div><span>' + L5('업종', 'Category', 'Ngành', '業種', '業別') + '</span><b>' + esc(owDemoKindT(i.kind)) + '</b></div>' +
+        '<div><span>' + L5('지역', 'Area', 'Khu vực', '地域', '地區') + '</span><b>' + esc(i.area) + '</b></div>' +
+        '<div><span>' + L5('참고 평점', 'Reference rating', 'Điểm tham khảo', '参考評価', '參考評分') + '</span><b>★ ' + esc(i.rating) + '</b><em>' + L5('Google 공개 화면 기준 · 참고 표시', 'from the public Google screen · reference only', 'theo màn hình Google công khai · chỉ tham khảo', 'Google公開画面基準・参考表示', '依 Google 公開畫面 · 僅供參考') + '</em></div>' +
+      '</div>' +
+      '<form id="owDemoForm" class="ow-card" style="margin-top:14px">' +
+        '<div class="ow-form-grid">' +
+          '<label class="ow-f wide">' + L5('상호', 'Store name', 'Tên quán', '店名', '店名') + '<input name="name" type="text" value="' + esc(i.name) + '" maxlength="60"></label>' +
+          '<label class="ow-f">' + L5('업종', 'Category', 'Ngành', '業種', '業別') + '<input name="kind" type="text" value="' + esc(i.kind) + '" maxlength="30"></label>' +
+          '<label class="ow-f">' + L5('지역', 'Area', 'Khu vực', '地域', '地區') + '<input name="area" type="text" value="' + esc(i.area) + '" maxlength="40"></label>' +
+          '<label class="ow-f">' + L5('전화', 'Phone', 'Điện thoại', '電話', '電話') + '<input name="phone" type="tel" value="' + esc(i.phone) + '"></label>' +
+          '<label class="ow-f wide">' + L5('주소', 'Address', 'Địa chỉ', '住所', '地址') + '<input name="addr" type="text" value="' + esc(i.addr) + '"></label>' +
+          '<label class="ow-f">' + L5('오픈', 'Opens', 'Mở', '開店', '開始') + '<input name="open" type="time" value="' + esc(i.open) + '"></label>' +
+          '<label class="ow-f">' + L5('마감', 'Closes', 'Đóng', '閉店', '結束') + '<input name="close" type="time" value="' + esc(i.close) + '"></label>' +
+          '<label class="ow-f">' + L5('라스트오더', 'Last order', 'Món cuối', 'ラストオーダー', '最後點餐') + '<input name="last" type="time" value="' + esc(i.last) + '"></label>' +
+          '<label class="ow-f">' + L5('브레이크 시작', 'Break start', 'Nghỉ từ', '休憩開始', '休息開始') + '<input name="breakStart" type="time" value="' + esc(i.breakStart) + '"></label>' +
+          '<label class="ow-f">' + L5('브레이크 끝', 'Break end', 'Nghỉ đến', '休憩終了', '休息結束') + '<input name="breakEnd" type="time" value="' + esc(i.breakEnd) + '"></label>' +
+          '<label class="ow-f">' + L5('휴무', 'Closing day', 'Ngày nghỉ', '定休日', '公休') + '<select name="closed"><option value="1"' + (i.closed ? ' selected' : '') + '>' + L5('매주 일요일', 'Sundays', 'Chủ nhật', '毎週日曜日', '每週日') + '</option><option value=""' + (i.closed ? '' : ' selected') + '>' + L5('휴무 없음', 'No closing day', 'Không nghỉ', '定休日なし', '無公休') + '</option></select></label>' +
+        '</div>' +
+        '<p class="ow-demo-svc-h">🦷 ' + L5('진료 항목 (예시)', 'Services (sample)', 'Dịch vụ (mẫu)', '診療項目（例）', '診療項目（範例）') + ' · <span>' + L5('가격은 동 (₫) 단위', 'prices in VND (₫)', 'giá tính bằng VND (₫)', '価格はドン（₫）', '價格以越南盾（₫）計') + '</span></p>' +
+        '<div class="ow-demo-svcs">' + svcs.map(function (s, idx) {
+          return '<div class="ow-demo-svc">' +
+            '<span class="ow-demo-svc-ic" aria-hidden="true">' + ['🪥', '✨', '🦷'][idx % 3] + '</span>' +
+            '<input name="svcN' + idx + '" type="text" value="' + esc(s.name) + '" aria-label="' + esc(L5('진료 항목', 'Service', 'Dịch vụ', '診療項目', '診療項目')) + ' ' + (idx + 1) + '" maxlength="30">' +
+            '<input name="svcP' + idx + '" type="number" min="0" step="10000" value="' + esc(s.price) + '" aria-label="' + esc(L5('가격 (동)', 'Price (VND)', 'Giá (VND)', '価格（ドン）', '價格（越南盾）')) + '">' +
+          '</div>';
+        }).join('') + '</div>' +
+        '<div class="ow-form-acts">' +
+          '<button type="submit" class="btn btn-primary btn-sm">' + L5('저장 (체험 · 내 화면에만)', 'Save (trial · this screen only)', 'Lưu (thử · chỉ màn hình này)', '保存（体験・この画面だけ）', '儲存（體驗 · 僅此畫面）') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" id="owDemoReset">' + L5('처음 값으로', 'Reset to defaults', 'Đặt lại mặc định', '初期値に戻す', '還原預設值') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-ow="crm">' + L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理') + '</button>' +
+        '</div>' +
+        '<p class="ow-note">' + L5('저장해도 이 브라우저 화면에만 남아요. 공개 DB·손님 화면·실제 매장 정보는 바뀌지 않아요.', 'Saving keeps it only in this browser view. The public DB, guest screen and real store info are not changed.', 'Lưu chỉ giữ trên trình duyệt này. CSDL công khai, trang khách và thông tin quán thật không đổi.', '保存してもこのブラウザ画面にだけ残ります。公開DB・お客様画面・実際の店舗情報は変わりません。', '儲存只會留在這個瀏覽器畫面。公開資料庫、顧客畫面與實際店家資訊不會改變。') + '</p>' +
+      '</form>';
+    const f = document.getElementById('owDemoForm');
+    if (f) {
+      const fv = function (n) { const el = f.elements.namedItem(n); return el ? String(el.value || '') : ''; };
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const st = owDemoLoad();
+        const info = st.info;
+        info.name = fv('name').trim() || info.name;
+        info.kind = fv('kind').trim() || info.kind;
+        info.area = fv('area').trim() || info.area;
+        info.phone = fv('phone').trim() || info.phone;
+        info.addr = fv('addr').trim() || info.addr;
+        info.open = fv('open') || info.open;
+        info.close = fv('close') || info.close;
+        info.last = fv('last') || info.last;
+        info.breakStart = fv('breakStart') || info.breakStart;
+        info.breakEnd = fv('breakEnd') || info.breakEnd;
+        info.closed = fv('closed') ? 1 : 0;
+        info.services = (info.services || []).map(function (s, idx) {
+          const nm = fv('svcN' + idx).trim();
+          const pr = parseInt(fv('svcP' + idx), 10);
+          return { id: s.id || ('s' + idx), name: nm || s.name, price: isNaN(pr) ? s.price : pr };
+        });
+        owDemoSaveState();
+        toast(L5('테스트 체험에 저장했어요. 이 브라우저 화면에만 적용되고 공개 DB·손님 화면은 바뀌지 않아요.', 'Saved in the test trial. It applies only to this browser view — the public DB and guest screen stay unchanged.', 'Đã lưu vào bản thử nghiệm. Chỉ áp dụng trên trình duyệt này — CSDL công khai và trang khách không đổi.', 'テスト体験に保存しました。このブラウザ画面にだけ適用され、公開DB・お客様画面は変わりません。', '已儲存到測試體驗。只套用於這個瀏覽器畫面，公開資料庫與顧客畫面不會改變。'));
+        renderOwnerEdit();
+        renderOwnerHome();
+        renderOwnerBanner();
+      });
+      const rst = document.getElementById('owDemoReset');
+      if (rst) rst.addEventListener('click', function () {
+        owDemoReset();
+        renderOwnerEdit();
+        renderOwnerHome();
+        toast(L5('처음 값으로 되돌렸어요.', 'Reset to the defaults.', 'Đã đặt lại mặc định.', '初期値に戻しました。', '已還原預設值。'));
+      });
+    }
+  }
+
+  /* ── 단골 관리 (테스트 체험) ── */
+  function owDemoCrmRender(cb) {
+    const host = cb || document.getElementById('crmBody');
+    if (!host) return;
+    const st = owDemoLoad();
+    const items = st.crm || [];
+    const info = st.info;
+    host.innerHTML =
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理') + ' · ' + L5('테스트 체험용', 'Test trial', 'Bản thử nghiệm', 'テスト体験用', '測試體驗用') + '</p>' +
+        '<h2 class="ow-why-h">' + L5('단골 손님 메모와 재검진 쿠폰을 미리 써 봅니다', 'Try guest notes and check-up coupons', 'Thử ghi chú khách quen và mã tái khám', '常連メモと再診クーポンを試してみます', '試用常客備註與回診優惠券') + '</h2>' +
+        '<p class="ow-demo-flag">' + owDemoBadge() + ' ' + L5('아래 단골 손님 2명은 화면 체험용 예시 데이터예요. 메모는 이 브라우저에만 저장되고, 쿠폰은 미리보기만 보여 줘요(실제 발급·발송 없음).', 'The two regulars below are sample data for the trial screen. Notes are saved only in this browser, and coupons are previews only (nothing is issued or sent).', 'Hai khách quen dưới đây là dữ liệu mẫu. Ghi chú chỉ lưu trên trình duyệt này, mã chỉ xem trước (không phát hành hay gửi thật).', '下の常連2名は画面体験用のサンプルデータです。メモはこのブラウザにだけ保存され、クーポンはプレビューのみ（発行・送信なし）。', '下方兩位常客為畫面體驗用範例資料。備註只儲存在此瀏覽器，優惠券僅預覽（不會真的發行或發送）。') + '</p>' +
+      '</div>' +
+      owDemoTabsHTML('crm') +
+      '<div class="ow-demo-list">' + items.map(function (c) {
+        const open = owDemoCouponId === c.id;
+        return '<article class="ow-card ow-demo-card" data-crmid="' + esc(c.id) + '">' +
+          '<div class="ow-demo-card-h"><b>👤 ' + esc(c.name) + '</b><span class="ow-tag">' + L5('마지막 내원', 'Last visit', 'Lần khám gần nhất', '最終来院', '上次就診') + ' ' + esc(c.visit) + '</span></div>' +
+          '<label class="ow-f ow-demo-memo">' + L5('단골 메모', 'Guest note', 'Ghi chú khách quen', '常連メモ', '常客備註') +
+            '<textarea rows="2" data-crmmemo="' + esc(c.id) + '">' + esc(c.memo) + '</textarea></label>' +
+          '<div class="ow-demo-btns">' +
+            '<button type="button" class="btn btn-primary btn-sm" data-crmsave="' + esc(c.id) + '">' + L5('메모 저장', 'Save note', 'Lưu ghi chú', 'メモを保存', '儲存備註') + '</button>' +
+            '<button type="button" class="btn btn-ghost btn-sm" data-crmcoupon="' + esc(c.id) + '">' + (open ? L5('미리보기 닫기', 'Close preview', 'Đóng xem trước', 'プレビューを閉じる', '關閉預覽') : L5('쿠폰 발송 미리보기', 'Coupon send preview', 'Xem trước gửi mã', 'クーポン送信プレビュー', '優惠券發送預覽')) + '</button>' +
+          '</div>' +
+          (open ? '<div class="ow-demo-coupon">' +
+            '<p class="ow-demo-coupon-k">📨 ' + L5('보내질 내용 미리보기', 'What would be sent (preview)', 'Nội dung sẽ gửi (xem trước)', '送信される内容プレビュー', '將發送的內容預覽') + ' ' + owDemoBadge() + '</p>' +
+            '<p class="ow-demo-coupon-t"><b>[' + esc(info.name) + ']</b> ' + esc(c.name) + ' ' + L5('님, 재검진 때 이 쿠폰을 보여 주세요 → ', '— show this coupon at your check-up → ', '— hãy xuất trình mã này khi tái khám → ', '様、再診の際にこのクーポンをご提示ください → ', '您好，回診時請出示此優惠券 → ') + '<b>' + esc(c.coupon) + '</b></p>' +
+            '<p class="ow-note">' + L5('미리보기만 보여 주고 실제로 발급·발송하지 않아요. (테스트 체험용)', 'Preview only — nothing is issued or sent. (test trial)', 'Chỉ xem trước — không phát hành hay gửi thật. (bản thử nghiệm)', 'プレビューのみで発行・送信はしません。（テスト体験用）', '僅供預覽，不會真的發行或發送。（測試體驗用）') + '</p>' +
+          '</div>' : '') +
+        '</article>';
+      }).join('') + '</div>' +
+      '<div class="ow-acts">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="intake">' + L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊') + '</button>' +
+      '</div>';
+  }
+
+  /* ── 평점·리뷰 분석 (테스트 체험) ── */
+  function renderOwnerReviewsDemo(host) {
+    const i = owDemoLoad().info;
+    const rules = [
+      { k: 'd1', t: L5('예약 전 손님 질문지 3개 안내', 'Mention the three pre-booking questions', 'Nêu ba câu hỏi trước khi đặt chỗ', '予約前の質問3つを案内', '說明預約前三個問題'), d: L5('어느 부위가 불편한지, 방문 희망일, 통역 필요 여부를 먼저 확인합니다.', 'Ask which area is uncomfortable, the preferred date and whether an interpreter is needed.', 'Hỏi vùng khó chịu, ngày mong muốn và nhu cầu phiên dịch.', 'どの部位が不調か、希望日、通訳の要否を先に確認します。', '先確認哪個部位不適、希望日期與是否需要口譯。') },
+      { k: 'd2', t: L5('통역 가능 여부를 답변에 명시', 'State interpreter availability in answers', 'Ghi rõ khả năng phiên dịch trong câu trả lời', '通訳可否を回答に明記', '在回覆中註明是否提供口譯'), d: L5('베트남어·한국어 통역 가능 여부를 먼저 알려 줍니다.', 'Say first whether Vietnamese and Korean interpretation is available.', 'Nói rõ có phiên dịch tiếng Việt và tiếng Hàn hay không.', 'ベトナム語・韓国語の通訳可否を先に伝えます。', '先告知是否提供越南語與韓語口譯。') },
+      { k: 'd3', t: L5('치료 후 주의사항을 첫 줄에 안내', 'Put after-care first', 'Đưa dặn dò sau điều trị lên đầu', '治療後の注意点を最初の行に', '把術後注意事項放在第一行'), d: L5('시술 후 주의사항과 재검진 권장 시기를 답변 첫 줄에 넣습니다.', 'Lead with after-care and when to come back for a check-up.', 'Mở đầu bằng dặn dò sau điều trị và thời điểm tái khám.', '施術後の注意点と再診の目安を回答の最初に入れます。', '在回覆第一行說明術後注意事項與建議回診時間。') }
+    ];
+    host.innerHTML =
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + L5('평점 · 리뷰 분석', 'Ratings and review analysis', 'Điểm và phân tích đánh giá', '評価・口コミ分析', '評分 · 評論分析') + ' · ' + L5('테스트 체험용', 'Test trial', 'Bản thử nghiệm', 'テスト体験用', '測試體驗用') + '</p>' +
+        '<h2>' + L5('구글 평점과 리뷰를 한곳에서', 'Google ratings and reviews in one place', 'Điểm và đánh giá Google ở một nơi', 'グーグルの評価と口コミを一か所に', 'Google 評分與評論集中在一處') + '</h2>' +
+        '<p class="ow-demo-flag">' + owDemoBadge() + ' ' + L5('실제 리뷰 수집·연동 전이라 아래의 평점은 공개 Google 화면에서 볼 수 있는 참고 값만 표시해요. 분석 요약은 화면 형태를 보여 주는 예시입니다.', 'Reviews are not collected or linked yet, so only the reference rating visible on the public Google screen is shown. The summary below is a sample of the layout.', 'Chưa thu thập/liên kết đánh giá nên chỉ hiện điểm tham khảo trên trang Google công khai. Phần tóm tắt là mẫu giao diện.', '口コミの収集・連携前のため、公開Google画面で見られる参考値のみ表示します。分析サマリーは画面形式のサンプルです。', '尚未收集／連結評論，因此只顯示公開 Google 畫面可見的參考評分。分析摘要為版面範例。') + '</p>' +
+      '</div>' +
+      '<article class="ow-card ow-demo-rating">' +
+        '<h3>⭐ Google ' + L5('공개 평점 (참고)', 'public rating (reference)', 'điểm công khai (tham khảo)', '公開評価（参考）', '公開評分（參考）') + '</h3>' +
+        '<p class="ow-demo-rating-big">★ ' + esc(i.rating) + '</p>' +
+        '<p class="ow-sub">' + esc(i.name) + ' · ' + esc(owDemoKindT(i.kind)) + ' · ' + esc(i.area) + ' · ' + L5('공개 화면에 보이는 값 그대로예요. (테스트 체험용 · 참고 표시)', 'exactly what the public screen shows. (test trial · reference only)', 'đúng như trang công khai. (bản thử nghiệm · chỉ tham khảo)', '公開画面の表示どおり。（テスト体験用・参考）', '與公開畫面顯示相同。（測試體驗用 · 僅供參考）') + '</p>' +
+      '</article>' +
+      '<article class="ow-card" style="margin-top:13px">' +
+        '<h3>' + PL_ICON.ai + L5('리뷰 AI 분석 요약 (예시)', 'AI review summary (sample)', 'Tóm tắt đánh giá AI (mẫu)', '口コミAI分析サマリー（例）', '評論 AI 分析摘要（範例）') + ' ' + owDemoBadge() + '</h3>' +
+        '<div class="rv-cols">' +
+          '<div><p class="rv-h">' + L5('자주 언급되는 강점', 'Strengths mentioned often', 'Điểm mạnh được nhắc nhiều', 'よく挙がる強み', '常被提到的優點') + '</p><div class="rv-tags"><span>' + L5('친절한 설명', 'Clear explanations', 'Giải thích rõ', '丁寧な説明', '親切說明') + '</span><span>' + L5('예약이 편함', 'Easy booking', 'Đặt chỗ dễ', '予約しやすい', '預約方便') + '</span><span>' + L5('깨끗한 시설', 'Clean clinic', 'Sạch sẽ', '清潔な院内', '乾淨的環境') + '</span></div></div>' +
+          '<div><p class="rv-h">' + L5('개선·불만 포인트', 'Points to fix', 'Điểm cần cải thiện', '改善・不満点', '待改善 · 抱怨點') + '</p><div class="rv-tags warn"><span>' + L5('대기 시간', 'Wait time', 'Thời gian chờ', '待ち時間', '等候時間') + '</span><span>' + L5('주차 안내', 'Parking info', 'Thông tin đỗ xe', '駐車案内', '停車資訊') + '</span></div></div>' +
+        '</div>' +
+        '<p class="rv-h" style="margin-top:14px">' + L5('AI 매장 매니저 응대 개선 제안', 'Suggested fixes for the AI manager', 'Đề xuất cải thiện cho AI quản lý', 'AI店舗マネージャー改善の提案', 'AI 店家管理者回覆改善建議') + '</p>' +
+        '<ul class="rv-sug">' + rules.map(function (r) {
+          const on = owDemoRules.indexOf(r.k) >= 0;
+          return '<li><div class="rv-sug-t"><b>' + r.t + '</b><span>' + r.d + '</span></div>' +
+            (on ? '<span class="ow-tag">' + L5('반영됨 · 체험', 'Applied · trial', 'Đã áp dụng · thử', '反映済み · 体験', '已套用 · 體驗') + '</span>' : '<button type="button" class="pl-btn" data-demorule="' + r.k + '">' + L5('AI 답변 규칙에 반영', 'Apply to AI answers', 'Áp dụng cho câu trả lời AI', 'AI回答ルールに反映', '套用到 AI 回覆規則') + '</button>') + '</li>';
+        }).join('') + '</ul>' +
+        '<p class="ow-note">' + L5('반영을 눌러도 실제 손님 화면 AI 답변은 공개 전까지 바뀌지 않아요. (화면 체험용)', 'Pressing apply does not change the real guest AI answers before publishing. (trial screen)', 'Nhấn áp dụng cũng không đổi câu trả lời AI thật trước khi công khai. (bản thử)', '反映を押しても公開前は実際のお客様画面のAI回答は変わりません。（画面体験用）', '按下套用也不會在公開前改變實際顧客畫面的 AI 回覆。（畫面體驗用）') + '</p>' +
+      '</article>' +
+      '<div class="ow-acts">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="edit">' + L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊') + '</button>' +
+      '</div>';
   }
 
   /* ---------------- 배선 ---------------- */
@@ -12853,6 +13273,104 @@
         el.setAttribute('aria-checked', st[key] ? 'true' : 'false');
         return;
       }
+      /* ── 2026-12-22 · 사장님 테스트 체험(Opal Dental Clinic) 화면 안 동작 — 전부 localStorage만 사용 ── */
+      const demoRv = t.closest('[data-rvact]');
+      if (demoRv) {
+        e.preventDefault();
+        const id = demoRv.getAttribute('data-rvid');
+        const act = demoRv.getAttribute('data-rvact');
+        const st = owDemoLoad();
+        const r = (st.reserve || []).filter(function (x) { return x.id === id; })[0];
+        if (r) {
+          if (act === 'ok') {
+            r.status = 'ok';
+            owDemoOpenReply = '';
+            owDemoSaveState();
+            toast(L5('예약·문의를 확인 처리했어요. (체험 · 내 화면에만 저장)', 'Marked as confirmed. (trial · saved on this screen only)', 'Đã xác nhận. (thử · chỉ lưu trên màn hình này)', '確認済みにしました。（体験・この画面にだけ保存）', '已標記為確認。（體驗 · 只儲存在此畫面）'));
+          } else if (act === 'reject') {
+            r.status = 'rejected';
+            owDemoOpenReply = '';
+            owDemoSaveState();
+            toast(L5('거절 처리했어요. (체험 · 내 화면에만 저장)', 'Marked as declined. (trial · saved on this screen only)', 'Đã từ chối. (thử · chỉ lưu trên màn hình này)', 'お断りにしました。（体験・この画面にだけ保存）', '已標記為婉拒。（體驗 · 只儲存在此畫面）'));
+          } else if (act === 'reply') {
+            owDemoOpenReply = (owDemoOpenReply === id) ? '' : id;
+          }
+          renderOwnerReserve();
+          if (act === 'reply' && owDemoOpenReply) {
+            const ta = document.querySelector('[data-rvform="' + id + '"] textarea');
+            if (ta) { try { ta.focus(); } catch (err) {} }
+          }
+        }
+        return;
+      }
+      const demoRvCancel = t.closest('[data-rvcancel]');
+      if (demoRvCancel) {
+        e.preventDefault();
+        owDemoOpenReply = '';
+        renderOwnerReserve();
+        return;
+      }
+      const demoQOn = t.closest('[data-qon]');
+      if (demoQOn) {
+        e.preventDefault();
+        const st = owDemoLoad();
+        st.intake.on = !st.intake.on;
+        owDemoSaveState();
+        renderOwnerIntake();
+        toast(st.intake.on ? L5('손님 질문지를 켰어요. (체험)', 'Guest questions turned on. (trial)', 'Đã bật câu hỏi cho khách. (thử)', 'お客様への質問をオンにしました。（体験）', '已開啟客人問題。（體驗）') : L5('손님 질문지를 껐어요. (체험)', 'Guest questions turned off. (trial)', 'Đã tắt câu hỏi cho khách. (thử)', 'お客様への質問をオフにしました。（体験）', '已關閉客人問題。（體驗）'));
+        return;
+      }
+      const demoQTog = t.closest('[data-qtog]');
+      if (demoQTog) {
+        e.preventDefault();
+        const qid = demoQTog.getAttribute('data-qtog');
+        const st = owDemoLoad();
+        const q = (st.intake.items || []).filter(function (x) { return x.id === qid; })[0];
+        if (q) q.on = !q.on;
+        owDemoSaveState();
+        renderOwnerIntake();
+        return;
+      }
+      const demoQDel = t.closest('[data-qdel]');
+      if (demoQDel) {
+        e.preventDefault();
+        const qid = demoQDel.getAttribute('data-qdel');
+        const st = owDemoLoad();
+        st.intake.items = (st.intake.items || []).filter(function (x) { return x.id !== qid; });
+        owDemoSaveState();
+        renderOwnerIntake();
+        toast(L5('질문을 삭제했어요. (체험)', 'Question removed. (trial)', 'Đã xoá câu hỏi. (thử)', '質問を削除しました。（体験）', '已刪除問題。（體驗）'));
+        return;
+      }
+      const demoCrmSave = t.closest('[data-crmsave]');
+      if (demoCrmSave) {
+        e.preventDefault();
+        const cid = demoCrmSave.getAttribute('data-crmsave');
+        const ta = document.querySelector('[data-crmmemo="' + cid + '"]');
+        const st = owDemoLoad();
+        const c = (st.crm || []).filter(function (x) { return x.id === cid; })[0];
+        if (c && ta) c.memo = ta.value.trim();
+        owDemoSaveState();
+        toast(L5('단골 메모를 저장했어요. (체험 · 내 화면에만)', 'Guest note saved. (trial · this screen only)', 'Đã lưu ghi chú. (thử · chỉ màn hình này)', '常連メモを保存しました。（体験・この画面だけ）', '已儲存常客備註。（體驗 · 僅此畫面）'));
+        return;
+      }
+      const demoCrmCoupon = t.closest('[data-crmcoupon]');
+      if (demoCrmCoupon) {
+        e.preventDefault();
+        const cid = demoCrmCoupon.getAttribute('data-crmcoupon');
+        owDemoCouponId = (owDemoCouponId === cid) ? '' : cid;
+        owDemoCrmRender();
+        return;
+      }
+      const demoRule = t.closest('[data-demorule]');
+      if (demoRule) {
+        e.preventDefault();
+        const rk = demoRule.getAttribute('data-demorule');
+        const at = owDemoRules.indexOf(rk);
+        if (at >= 0) owDemoRules.splice(at, 1); else owDemoRules.push(rk);
+        renderOwnerReviews();
+        return;
+      }
       if (t.closest('[data-owverify]')) { e.preventDefault(); openVerify(); return; }
       if (t.closest('[data-vclose]')) { e.preventDefault(); dfUserCloseModal('verifyModal'); return; }
       if (t.closest('[data-vkind]')) {
@@ -13175,6 +13693,35 @@
       if (f && f.id === 'plReqForm') { plSubmitReq(e); }
       if (f && f.id === 'verifyKrForm') { owVerifyKrSubmit(e, f); }
       if (f && f.id === 'dfEntApplyForm') { dfEntApplySubmit(e); }
+      if (f && f.matches && f.matches('[data-rvform]')) {
+        e.preventDefault();
+        const id = f.getAttribute('data-rvform');
+        const tael = f.querySelector('textarea[name="reply"]');
+        const txt = tael ? tael.value.trim() : '';
+        if (!txt) { toast(L5('답장 내용을 적어 주세요.', 'Please write a reply.', 'Vui lòng nhập nội dung trả lời.', '返信内容を入力してください。', '請輸入回覆內容。')); return; }
+        const st = owDemoLoad();
+        const r = (st.reserve || []).filter(function (x) { return x.id === id; })[0];
+        if (r) { r.reply = txt; r.status = 'replied'; }
+        owDemoOpenReply = '';
+        owDemoSaveState();
+        renderOwnerReserve();
+        toast(L5('답장을 저장했어요. (체험 · 실제로 손님에게 발송되지 않아요)', 'Reply saved. (trial · not sent to the guest)', 'Đã lưu trả lời. (thử · không gửi cho khách)', '返信を保存しました。（体験・お客様には送信されません）', '已儲存回覆。（體驗 · 不會真的發送給客人）'));
+        return;
+      }
+      if (f && f.id === 'owQAdd') {
+        e.preventDefault();
+        const inp = f.querySelector('input[name="q"]');
+        const q = inp ? inp.value.trim() : '';
+        if (!q) { toast(L5('새 질문을 적어 주세요.', 'Please type a new question.', 'Nhập câu hỏi mới.', '新しい質問を書いてください。', '請輸入新問題。')); return; }
+        const st = owDemoLoad();
+        st.intake.items = st.intake.items || [];
+        st.intake.items.push({ id: 'q' + Date.now(), text: q, on: true });
+        st.intake.on = true;
+        owDemoSaveState();
+        renderOwnerIntake();
+        toast(L5('질문을 추가했어요. (체험)', 'Question added. (trial)', 'Đã thêm câu hỏi. (thử)', '質問を追加しました。（体験）', '已新增問題。（體驗）'));
+        return;
+      }
     });
 
     const sel = document.querySelector('#plLangSel');

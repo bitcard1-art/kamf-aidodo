@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261221clean1">
-<link rel="stylesheet" href="assets/place.css?v=20261222simple2">
+<link rel="stylesheet" href="assets/place.css?v=20261222ownerfix1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220login1">
 <link rel="stylesheet" href="assets/pay-welfare.css?v=20261220cases1">
@@ -215,7 +215,7 @@
       "name": "매장 정보는 어떻게 AI가 읽을 수 있게 되나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "상호·주소·전화·영업시간처럼 이미 공개된 매장 기본 정보는 구글·네이버에서 확인할 수 있는 정보이며, KAMF는 외부 AI가 찾기 쉽게 정리해 둡니다. 로그인 전에도 공개 기본 정보는 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·사전 문진·AI 응대가 활성화되고 메뉴·가격이 확정됩니다. 다만 사장님이 확인하지 않은 정보는 '미등록 정보'로 표시됩니다. 동의 항목은 항목별로 끌 수 있고 언제든 철회할 수 있습니다."
+        "text": "상호·주소·전화·영업시간처럼 이미 공개된 매장 기본 정보는 구글·네이버에서 확인할 수 있는 정보이며, KAMF는 외부 AI가 찾기 쉽게 정리해 둡니다. 로그인 전에도 공개 기본 정보는 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·손님 질문지·AI 응대가 활성화되고 메뉴·가격이 확정됩니다. 다만 사장님이 확인하지 않은 정보는 '미등록 정보'로 표시됩니다. 동의 항목은 항목별로 끌 수 있고 언제든 철회할 수 있습니다."
       }
     },
     {
@@ -414,7 +414,7 @@
         <span class="pl-pickle-e" aria-hidden="true">📣</span><span class="pl-pickle-l" data-i18n="handoffCta">안내문 자동 복사</span><span class="pl-pickle-s" data-i18n="handoffShort">안내문 복사</span>
       </button>
       <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light"></div>
-      <span class="ow-chip" id="owChip" data-i18n="owChip">사장님 모드 · KAMF MY</span>
+      <span class="ow-chip" id="owChip" data-i18n="owChip">테스트 체험 중</span>
       <button type="button" class="btn btn-ghost btn-sm ow-exit" id="owExit">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H6a1.6 1.6 0 0 0-1.6 1.6v10.8A1.6 1.6 0 0 0 6 19h4"/><path d="M14.5 8.5L18 12l-3.5 3.5M18 12H9.5"/></svg>
         <span data-i18n="owExit">손님 화면</span>
@@ -432,7 +432,6 @@
   <div class="ow-banner-in">
     <p class="ow-banner-t" id="owBannerText"></p>
     <div class="ow-banner-acts">
-      <a href="/my/" id="owAccountLink" data-i18n="owAcctLink">KAMF MY · 내 계정</a>
     </div>
   </div>
 </div>
@@ -1262,7 +1261,7 @@
   <div class="container ow" id="ownerReviews"></div>
 </section>
 
-<!-- ═══════════ 뷰 0-3b. 자동 CRM (손님 장부·안부 인사·생일 쿠폰) ═══════════ -->
+<!-- ═══════════ 뷰 0-3b. 단골 관리 (손님 장부·안부 인사·생일 쿠폰) ═══════════ -->
 <section class="view view-crm" id="view-crm" data-view="crm" hidden>
   <div class="container ow">
     <div id="crmBody"></div>
@@ -1276,7 +1275,7 @@
   </div>
 </section>
 
-<!-- ═══════════ 뷰 0-3d. 사전 문진 (사장님) ═══════════ -->
+<!-- ═══════════ 뷰 0-3d. 손님 질문지 (사장님) ═══════════ -->
 <section class="view view-intake" id="view-intake" data-view="intake" hidden>
   <div class="container ow">
     <div id="owIntakeBody"></div>
@@ -1457,7 +1456,7 @@
       <div id="consentForm">
         <ol class="consent-steps">
           <li data-i18n="consentStep1">① 로그인 = 무료 이용 동의 — 로그인한 사장님은 별도 체크 없이 바로 첫 3개월 무료로 시작합니다.</li>
-          <li data-i18n="consentStep2">② 바로 시작 — 매장 QR 발급 · AI 예약·문의 응대 · 자동 CRM·쿠폰이 열립니다.</li>
+          <li data-i18n="consentStep2">② 바로 시작 — 매장 QR 발급 · AI 예약·문의 응대 · 단골 관리·쿠폰이 열립니다.</li>
           <li data-i18n="consentStep3">③ 결제 시에만 동의 — 무료 기간이 끝나고 유료로 전환할 때 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다.</li>
         </ol>
         <p class="modal-pilot" data-i18n-html="modalNote"><b>로그인이 곧 동의입니다.</b> 로그인한 사장님이 매장을 시작하면 별도의 동의 체크 없이 바로 접수됩니다. <b>지금은 무료 시작 · 결제·카드 등록 없음</b>. 기본 3개월, 단골 QR 모집 시 최대 12개월이며, 무료 기간 종료 전에 별도로 안내해 드립니다(연장은 사장님 직접 선택 · 자동결제 없음). 결제 동의와 이용약관·개인정보처리방침은 무료 기간 종료 후 실제 결제 때 한 번에 받습니다. 동의는 언제든 철회할 수 있습니다.</p>
@@ -1779,12 +1778,12 @@
 <!-- 핵심 스크립트는 defer 로 병렬 다운로드(순서 유지) · 사장님·QR·복지 전용(pay-welfare·qrcode·jsqr·owner-area·owner-crm·flywheel)은
      app.js 의 kamfEnsureScript() 가 해당 화면·버튼을 열 때 그때 받는다 (2026-12-21 첫 화면 경량화). -->
 <script defer src="assets/native-bridge.js?v=20261222auth1"></script>
-<script defer src="assets/i18n.js?v=20261222terms1"></script>
+<script defer src="assets/i18n.js?v=20261222ownerfix1"></script>
 <script defer src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/real-photos.js?v=20261222rp1"></script>
 <script defer src="assets/thumbs.js?v=20261222rp1"></script>
-<script defer src="assets/app.js?v=20261222simple2"></script>
+<script defer src="assets/app.js?v=20261222ownerfix1"></script>
 <script defer src="assets/intl-regions.js?v=20261219trend1"></script>
 <script defer src="assets/iksan.js?v=20261222home3d"></script>
 <script src="/assets/agent-finder.js?v=20261222lang1" defer></script>

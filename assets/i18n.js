@@ -754,7 +754,7 @@ footTag: [
     consentFreeStartT: ['When does the free period start? — from the day you sign in and start', 'Thời gian miễn phí bắt đầu khi nào? — từ ngày bạn đăng nhập và bắt đầu', '無料期間はいつから？ — ログインして開始した日から', '免費期間從何時開始？—— 從登入並開始的當天起'],
     consentFreeStartD: ['Free time starts the day you sign in and start your store — not after a staff check. Base 3 months, up to 12 months when you recruit regulars with the QR code. We let you know separately before it ends (no payment, no card, no automatic billing).', 'Thời gian miễn phí bắt đầu ngày bạn đăng nhập và bắt đầu quán — không phải chờ nhân viên xác nhận. Cơ bản 3 tháng, tối đa 12 tháng khi mời khách quen bằng mã QR. Chúng tôi báo riêng trước khi hết hạn (không thanh toán, không cần thẻ, không tự động trừ tiền).', 'ログインして店舗を開始した日から無料期間が始まります（担当の確認待ちはありません）。基本3か月、常連QRの募集で最大12か月。終了前に別途ご案内します（決済・カード登録なし・自動請求なし）。', '從您登入並開始店家的當天起算免費期間（不用等同仁確認）。基本 3 個月，常客 QR 招募最多可延長至 12 個月。結束前會另行通知（不需付款、不需綁卡、不會自動扣款）。'],
     consentStep1: ['① Sign-in = free-use consent — a signed-in owner starts the first 3 months free right away, with no extra checkbox.', '① Đăng nhập = đồng ý dùng miễn phí — chủ quán đã đăng nhập bắt đầu ngay 3 tháng đầu miễn phí, không cần tích thêm.', '① ログイン＝無料利用の同意 — ログイン済みのオーナーは追加チェックなしで最初の3か月無料をすぐ開始します。', '① 登入＝免費使用同意 —— 登入的老闆不用再勾選，立即開始前 3 個月免費。'],
-    consentStep2: ['② Starts now — your counter QR, AI replies for bookings and enquiries, automatic CRM and coupons turn on.', '② Bắt đầu ngay — QR tại quầy, AI trả lời đặt chỗ · hỏi đáp, CRM tự động và mã giảm giá được bật.', '② すぐ開始 — レジQR・AI応答（予約・問い合わせ）・自動CRM・クーポンが開きます。', '② 立即開始 —— 櫃台 QR、AI 預約與詢問應對、自動 CRM 與優惠券都會開啟。'],
+    consentStep2: ['② Starts now — your counter QR, AI replies for bookings and enquiries, regular guest notes and coupons turn on.', '② Bắt đầu ngay — QR tại quầy, AI trả lời đặt chỗ · hỏi đáp, quản lý khách quen và mã giảm giá được bật.', '② すぐ開始 — レジQR・AI応答（予約・問い合わせ）・常連管理・クーポンが開きます。', '② 立即開始 —— 櫃台 QR、AI 預約與詢問應對、常客管理與優惠券都會開啟。'],
     consentStep3: ['③ Consent only when you pay — when the free period ends and you switch to paid, payment consent, Terms and Privacy Policy are collected together.', '③ Chỉ đồng ý khi thanh toán — khi hết thời gian miễn phí và bạn chuyển sang trả phí, đồng ý thanh toán, Điều khoản và Chính sách riêng tư được thu cùng lúc.', '③ 同意は決済のときだけ — 無料期間が終わって有料に切り替えるとき、決済の同意・利用規約・プライバシーポリシーをまとめて伺います。', '③ 只有付款時才同意 —— 免費期間結束轉為付費時，一次收集付款同意、服務條款與隱私權政策。'],
     consentAllT: ['Agree to all', 'Đồng ý tất cả', 'すべて同意', '全部同意'],
     consentAllD: ['Checks all five items below after you review them. You can still pick items one by one.', 'Chọn cả 5 mục bên dưới sau khi bạn xem. Bạn vẫn có thể chọn từng mục.', '下の5項目をすべて確認してオンにします。項目ごとに選ぶこともできます。', '確認後勾選下方 5 個項目。也可以逐項選擇。'],
@@ -820,7 +820,7 @@ footTag: [
     oaH2: ['My market next to another town, on the same basis', 'Khu của tôi và khu khác, cùng một tiêu chí', '自店の商圏を他の町と同じ基準で並べます', '把我的商圈與別的商圈用同一基準並排比較'],
     oaLead: ['Pick a base market (your neighbourhood) and one or two markets to compare, then see store counts, category mix and competition density within 500 m and 1 km on the same basis. Any of the 256 Korean districts (3,941 neighbourhoods) or 95 cities abroad can be chosen, and every number is counted again on the spot from the loaded shop register. No foot-traffic or sales estimates are made.', 'Chọn khu gốc (khu của bạn) và một hoặc hai khu để so sánh, rồi xem số quán, cơ cấu ngành và mật độ cạnh tranh trong 500 m và 1 km trên cùng một tiêu chí. Có thể chọn bất kỳ quận/huyện nào trong 256 quận/huyện Hàn Quốc (3.941 phường) hoặc 95 thành phố nước ngoài; mọi con số được đếm lại ngay từ dữ liệu cửa hàng đã nạp. Không tạo số liệu ước tính lưu lượng khách hay doanh thu.', '基準商圏（自店周辺）と比較商圏を1〜2つ選び、店舗数・業種構成・半径500m/1kmの競合密度を同じ基準で比較します。韓国256市区郡（3,941行政区）と海外95都市のどこでも選べ、数値は搭載した商街情報からその場で数え直した実測値です。人流・売上の推計値は作りません。', '選擇基準商圈（我的商圈）與一到兩個比較商圈，以同一基準比較店家數、業別結構與半徑 500 公尺、1 公里的競爭密度。韓國 256 個市郡區（3,941 個行政區）與海外 95 城市皆可選，數值為從已載入商街資料當場重算的實測值，不製作人流或營收推估。'],
     oaHome: ['Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁'],
-    owChip: ['Owner mode · KAMF MY', 'Chế độ chủ quán · KAMF MY', 'オーナーモード · KAMF MY', '老闆模式 · KAMF MY'],
+    owChip: ['Test trial · not shown to guests', 'Đang thử nghiệm · chưa đăng cho khách', 'テスト体験中 · 公開画面は未反映', '測試體驗中 · 公開畫面未反映'],
     owExit: ['Guest view', 'Màn hình khách', 'お客様画面', '顧客畫面'],
     drawerGuest: ['Public view · store directory', 'Màn hình công khai · danh bạ', '公開画面・店舗ディレクトリ', '公開畫面 · 店家目錄'],
     drawerAiRead: ['What AI reads', 'Thông tin AI đọc', 'AIが読む情報', 'AI 讀取的資訊']
@@ -890,10 +890,6 @@ window.KAMF_I18N.ja.payHubNote = '💳 <b>月29,000ウォンのサブスク精�
 window.KAMF_I18N.zh.payHubNote = '💳 <b>每月 29,000 韩元订阅结算与 13 个网域 · 11 大核心平台连接现状</b>可在 <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a> 一目了然。前 3 个月不收款；付费订阅与汇款通道的实际结算在法人设立后进行。';
 
 /* 2026-12-20 — 계정 링크·푸터 회사 정보 5개국어 + Pay Hub 13개 도메인 기준 */
-window.KAMF_I18N.en.owAcctLink = 'KAMF MY · My account';
-window.KAMF_I18N.vi.owAcctLink = 'KAMF MY · Tài khoản của tôi';
-window.KAMF_I18N.ja.owAcctLink = 'KAMF MY・マイアカウント';
-window.KAMF_I18N.zh.owAcctLink = 'KAMF MY · 我的帳戶';
 window.KAMF_I18N.en.footCopy = '© 2026 KRSYS Inc.';
 window.KAMF_I18N.vi.footCopy = '© 2026 Công ty KRSYS (KRSYS Inc.)';
 window.KAMF_I18N.ja.footCopy = '© 2026 株式会社KRSYS（KRSYS Inc.）';
