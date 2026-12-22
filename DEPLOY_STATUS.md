@@ -1768,3 +1768,26 @@
 - **커밋**: `6984488` → `origin/main`.
 - **라이브 검증(Playwright 390×844 · kamf.aidodo.kr · GPS Havana)**: `tools/qa_linkfix.py live` 전 항목 PASS — 첫 화면 상위 20 카테고리 `hotel 4·food 4·cafe 3·service 3·shop 3·landmark 3`(이전: 호텔 20/20) · 연속 같은 카테고리 0 · 1위 Havana Nha Trang Hotel · 기준점 `📍 트램흐엉 타워 근처 (360m)` · 맛집 칩 상위 10 `McDonald's · Luận 20 · Olivia · Shawarma · thong dong · Fami cafe · Уголок · La Bella Crepe · Pho Burn · Au Lac`(한식 0곳; 이전: 상위 10 전부 한식) · `40` `Google ★4.3 · 리뷰 6` / `A.teo` `Google ★5.0 · 리뷰 17` / `77 Hoàng Diệu` `평점 없음` / `A'memoir` `평점 미확인` · 콘솔 에러 0. 6개 URL 모두 두 버튼 동일: `…query=C%C3%A0%20Ph%C3%AA%2040&query_place_id=ChIJw3ge7YBncDERTBR7Sl_ED5M` · `…query=B%C3%B2%20N%C3%A9%20A.T%C3%88O&query_place_id=ChIJ2UlacQBncDERfdWoEUke9lM` · `…query=77%20Ho%C3%A0ng%20Di%C3%AAu&query_place_id=ChIJQeWSnFxncDERiD4SmvtahWA`. 스크린샷 `/workspace/downloads/kamf-linkfix-390.png`.
 - **남은 것(범위 밖)**: 백엔드 `b2b-aidodo-api` 매처가 `A'memoir Cafe & Kitchen`(score -1)을 받아주는 `chosen = confidence==='low' ? candidates[0] : candidate` 와 Supabase `kamf_place_scores` 캐시 행(2026-12-28 만료)은 그대로 — 프론트 가드는 적용됐지만 API 쪽 후속 수정 필요.
+
+## 2026-12-22 (72차) — 🧹 목록 카드 버튼 1개(「매장 정보」)로 단순화 · 나트랑 업종 오분류 12건 교정 · place_id 없는 매장 구글 링크 좌표 핀 우선 · SW v184
+
+의장님 현장 제보(2026-12-22 12:54 +07 · 사진 2장): 목록 카드 하나에 버튼이 4~5개씩 붙어 헷갈린다("4개가 다 있어야 해? … 하나만 놔두면 되는 거잖아") + `Hai sam kho 36 tran phu`(건해삼)가 `종합 소매 · 슈퍼마켓`으로 나오고, 구글 지도를 누르면 스폰서 광고(Roy Sushiya·Làng Ngon Corner)만 뜬다 + "이런 게 50%가 넘는다".
+
+- **앞단 목록 카드 단순화(`assets/iksan.js` `cardHTML`, `assets/app.js` `gpCard`)**:
+  - 전(前) 카드: 구글 지도·리뷰 / 구글 메뉴·영업정보 / 매장 정보 / 지도에서 보기 / 사장님 무료 시작 + `⭐ 평점·리뷰 보기` 칩 = **상호작용 6개**(실제 버튼 5개 + 칩).
+  - 후(後) 카드: **「매장 정보」 버튼 1개** + 카드 아무 곳이나 누르면 상세. `ik-glinks`·`ik-card-acts` 삭제. 평점 배지는 배치 분석 캐시가 있을 때만 보이는 버튼 아닌 `span`(분석 전 `hidden`).
+  - 나머지는 상세 시트 안으로 이동: 구글 지도(4대 평점 비교·구글 지도 알약) · 구글에서 이름으로 찾아보기(보조 텍스트 링크) · `📍 지도에서 보기`(`[data-dtmap]` → 상세를 닫고 `KAMF_IKSAN.focus(id)` 로 그 매장 핀·팝업, 통합검색 자동 fitBounds 가 덮지 않게 6초 억제) · `이 매장 사장님이신가요? 무료 등록 →`. 지도 팝업의 구글 버튼도 place_id 없으면 `📍 구글 지도 위치`(좌표 핀)로 라벨 변경.
+- **업종 오분류 교정(`tools/fix_nhatrang_cat_20261222.py` → `data/nhatrang-merchants.json` · `work/kamf-merchant-db/build_nhatrang.py` `NAME_CAT_FIX`)**:
+  - 원인: 코드에 `shop → 슈퍼마켓` 무조건 매핑은 없다. OSM 기여자가 작은 식료품점·전문점에도 `shop=supermarket`/`convenience` 를 붙인 태그를 `build_nhatrang.py` 가 그대로 라벨로 옮긴 것.
+  - 실측: 나트랑 978곳 중 `슈퍼마켓` **14건 → 7건**(-7건 교정, 7건 유지: Bách hoá XANH×2·Co.opmart·Lotte Mart×2·WinMart×2). 교정: `Hai sam kho 36 tran phu`→`식료품 소매 · 건어물`, `Doen may Xanh`→`가전·통신 소매 · 전자제품`, `Siêu Thị Sách Tân Tiến`→`도서·문구 소매 · 서점`, `Circle K`→`편의점`, `korean market`→`식료품 소매 · 식료품`, `Cho Hang Nhat`·`La rosa 17 ly tu trong`→`기타 상품 소매 · 소매점`(중립 라벨).
+  - 같은 계열(포괄 shop 태그) 오분류 5건 추가 교정: `Hai San Khô`(철물→건어물), `Cửa hàng bán vé tàu lửa 15 thái nguyên`(편의점→여행·티켓), `kem Ngon`(편의점→아이스크림), `Cay xang so 4 duong 23/10`(음료→주유소), `VLXD Sáu Đô`(가구→철물). 합계 **12행 교정**. 새 소분류: `건어물`·`소매점`·`주유소`. 감사 원본: `tools/nhatrang-cat-audit-20261222.json`.
+  - 남은 OSM 태그 오류(범위 밖): `Chùa Long Sơn`(사찰, shop=gift→기념품) 등 확인 불가 소수.
+- **place_id 없는 매장 링크 — 좌표 핀 우선(`iksan.js` `googleMapsHref`/`googleNameSearchHref`, `app.js` `dfGoogleHref`/`dfGoogleNameHref`)**:
+  - 진짜 `place_id`('ChIJ…')가 있으면 그대로 `query=<상호>&query_place_id=<pid>` 직행.
+  - 없으면(무료 OSM/Overture — 나트랑 **978곳 중 922곳(94.3%)**, place_id 보유 56곳: Google Places 한식당 52 + OSM 매칭 4) 상호 텍스트 검색 대신 `https://www.google.com/maps/search/?api=1&query=<lat>,<lng>` 좌표 핀. 예: `…query=12.2440631%2C109.1962554`.
+  - `구글에서 이름으로 찾아보기`는 상세 시트 보조 텍스트 링크로만(`…query=Hai sam kho 36 tran phu Nha Trang`, "같은 이름의 다른 가게·광고가 섞일 수 있어요" 안내). place_id 검증 매장에는 이 보조 링크 없음.
+- **기본 첫 화면 검증 매장 우선(`iksan.js` `landmarkWeight`)**: 진짜 `place_id` 매장에 +45 가중치. 상위 20곳 중 place_id 검증 **0곳 → 6곳**, 이름 랜드마크 3곳 → **9/20(45%)**. 카테고리 분산은 유지(`hotel 4·korean 4·cafe 3·service 3·shop 3·landmark 3`, 1위 Havana).
+- **캐시**: `sw.js` `kamf-v184-20261222clean1` · `index.html` app.js·iksan.js·place.css `?v=20261222clean1`.
+- **커밋**: `47cc72a` → `origin/main`.
+- **라이브 검증(Playwright 390×844 · kamf.aidodo.kr · GPS Havana)**: `tools/qa_clean_card_20261222.py live` 전 항목 PASS — 첫 화면 카드 12장 모두 버튼 1개(`매장 정보`), `.ik-glinks` 0, 지도보기/사장님버튼 0 · `Hai sam kho 36 tran phu` 카드 `식료품 소매 · 건어물` · 카드 클릭 → 상세 구글 지도 `…query=12.2440631%2C109.1962554`(query_place_id 없음) · 보조 링크 `…query=Hai%20sam%20kho%2036%20tran%20phu%20Nha%20Trang` · `📍 지도에서 보기` → 상세 닫히고 핀·팝업(zoom 17, 중심 12.24406,109.19626) · `Cà Phê 40` 상세 `query_place_id=ChIJw3ge7YBncDERTBR7Sl_ED5M` 직행·보조 링크 없음 · 콘솔 에러 0. `tools/test_deeplink_regression.py live` 9검사 PASS, `tools/qa_linkfix.py live` 전 항목 PASS(카드 링크 검사는 상세 시트 기준으로 갱신). 스크린샷 `/workspace/downloads/kamf-clean-card-390.png`(후) · `/workspace/downloads/kamf-card-before-390.png`(전) · `/workspace/downloads/kamf-detail-coord-390.png`(상세).
+- **남은 것(후속)**: ① 서버 `kamf_place_scores`·`place-analyze` 캐시도 같은 규칙으로 — `match.score <= 0`/저신뢰 Google 후보는 저장·노출하지 말고 `links.google`도 place_id 없으면 좌표 핀으로 내려주기. ② OSM `shop=supermarket|convenience|grocery` 포괄 태그 전 도시(해외 95개 도시) 재감사 + `categories.json` 에 "포괄 태그 → 과대 라벨 금지(전문점이면 중립 소매점)" 규칙 추가.
