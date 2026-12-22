@@ -6575,8 +6575,19 @@
     try { if (dfMap) dfMap.closePopup(); } catch (e) {}
     dfSheetSyncPeek();
     dfHistReturnScroll = -1;
-    /* 모바일 상세 동안 숨겼던 지도가 다시 보이므로 크기를 다시 잰다 (2026-12-22) */
-    const redraw = function () { try { if (dfMap && !dfDetail) dfMap.invalidateSize(); } catch (e) {} };
+    /* 모바일 상세 동안 숨겼던 지도가 다시 보이므로 크기를 다시 잰다 (2026-12-22).
+       레이아웃이 아직 잡히지 않아 지도 크기가 0 이면 invalidateSize 가 Leaflet (NaN, NaN) 오류를 내므로
+       실제 크기가 있을 때만 부르고, 아니면 잠시 뒤 다시 시도한다. */
+    let tries = 0;
+    const redraw = function () {
+      try {
+        if (!dfMap || dfDetail) return;
+        const sz = dfMap.getSize();
+        if (sz && sz.x > 0 && sz.y > 0) { dfMap.invalidateSize(); return; }
+      } catch (e) { return; }
+      tries += 1;
+      if (tries < 8) setTimeout(redraw, 80);
+    };
     try { requestAnimationFrame(redraw); } catch (e) { setTimeout(redraw, 16); }
     setTimeout(redraw, 120);
   }
@@ -6615,16 +6626,22 @@
       if (mapEl) mapEl.classList.add('df-detail');
       const lat = Number(it.lat), lng = Number(it.lng);
       const ok = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+      /* 모바일 상세(.df-detail-on)에서는 지도를 접어 두므로(map display:none) 보이지 않을 때는
+         setView·invalidateSize 를 부르지 않는다 — 크기 0 인 지도에 Leaflet 이 (NaN, NaN) 오류를 낸다. */
+      let mapVisible = false;
+      try { const sz0 = dfMap.getSize(); mapVisible = !!(sz0 && sz0.x > 0 && sz0.y > 0); } catch (e) { mapVisible = false; }
       if (ok) {
         if (!dfDetailLayer) dfDetailLayer = L.layerGroup();
         dfDetailLayer.clearLayers();
         if (!dfMap.hasLayer(dfDetailLayer)) { try { dfDetailLayer.addTo(dfMap); } catch (e) {} }
         const m = L.marker([lat, lng], { icon: dfDetailPinIcon(it), title: it.name, keyboard: false, zIndexOffset: 1200 }).addTo(dfDetailLayer);
         m.bindPopup(dfDetailPopup(it), { maxWidth: 270, minWidth: 200, closeButton: true, autoPanPadding: [20, 20] });
-        dfProgramMove = true;
-        try { dfMap.setView([lat, lng], 17, { animate: false }); } catch (e) {}
-        setTimeout(function () { dfProgramMove = false; }, 90);
-        setTimeout(function () { try { dfMap.invalidateSize(); } catch (e) {} }, 60);
+        if (mapVisible) {
+          dfProgramMove = true;
+          try { dfMap.setView([lat, lng], 17, { animate: false }); } catch (e) {}
+          setTimeout(function () { dfProgramMove = false; }, 90);
+          setTimeout(function () { try { const s = dfMap.getSize(); if (s && s.x > 0) dfMap.invalidateSize(); } catch (e) {} }, 60);
+        }
       }
     }
     /* 3단 4대 평점 비교 — 구글·네이버·카카오·KAMF 실시간 조회(6시간 캐시)로 채운다 */
