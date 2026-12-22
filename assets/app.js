@@ -8639,6 +8639,9 @@
     return true;
   }
   function dfH3ThumbHtml(it) {
+    /* 첫 화면 3섹션 24곳 전용 실제 사진(assets/real-photos.js)을 최우선 — 업종 기본 이미지 재사용 제거 (2026-12-22). */
+    const rp = (window.KAMF_REAL_PHOTO && it) ? window.KAMF_REAL_PHOTO(it) : '';
+    if (rp) return '<div class="ik-thumb df-h3-th thumb-photo"><img src="' + esc(rp) + '" alt="' + esc((it && it.name) || '') + '" loading="lazy" decoding="async" data-fb="assets/thumbs/default.webp" onerror="KAMF_THUMB.fallback(this)"></div>';
     if (window.KAMF_THUMB && window.KAMF_THUMB.html) return window.KAMF_THUMB.html(it, 'ik-thumb df-h3-th');
     return '<div class="ik-thumb df-h3-th thumb-cat" aria-hidden="true"><img src="assets/thumbs/default.webp" alt="" loading="lazy"></div>';
   }
@@ -8671,7 +8674,7 @@
     const nm = lang === 'ko' ? (it.ko || it.en || it.name) : (it.en || it.ko || it.name);
     const kindLbl = dfLmkKindLabel(it.k);
     const sub = [kindLbl, it.dist != null ? dfDistText(it.dist) : ''].filter(Boolean).join(' · ');
-    const pseudo = { name: nm, catL: '관광', catM: kindLbl, catS: kindLbl };
+    const pseudo = { id: it.id, google_place_id: it.google_place_id || it.id, name: nm, catL: '관광', catM: kindLbl, catS: kindLbl };
     return '<article class="df-h3-c" role="button" tabindex="0" data-h3-kind="lmk" data-h3-idx="' + idx + '" aria-label="' + esc(nm) + '">' +
       dfH3ThumbHtml(pseudo) +
       '<div class="df-h3-b"><b class="df-h3-n">' + esc(nm) + '</b>' +

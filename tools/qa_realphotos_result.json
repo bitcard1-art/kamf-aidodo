@@ -1,0 +1,320 @@
+{
+ "mode": "local",
+ "asserts": {
+  "home3-24-cards": {
+   "ok": true,
+   "detail": "n=24"
+  },
+  "home3-all-real-photos": {
+   "ok": true,
+   "detail": "real=24 missing=[]"
+  },
+  "home3-photos-load-no-broken": {
+   "ok": true,
+   "detail": "broken=[]"
+  },
+  "home3-unique-24-photos": {
+   "ok": true,
+   "detail": "unique=24"
+  },
+  "home3-no-http-4xx-photos": {
+   "ok": true,
+   "detail": ""
+  },
+  "home3-3-sections-8-each": {
+   "ok": true,
+   "detail": "{'주변 핫플 둘러보기': 8, '대표 명소': 8, '숙박시설': 8}"
+  },
+  "detail-hot-header-real-photo": {
+   "ok": true,
+   "detail": "{\"name\": \"Louisiane Brewhouse\", \"src\": \"assets/real-photos/louisiane-brewhouse.jpg\", \"nw\": 600}"
+  },
+  "detail-lmk-header-real-photo": {
+   "ok": true,
+   "detail": "{\"name\": \"탑 뽀 나가\", \"src\": \"assets/real-photos/po-nagar-towers.jpg\", \"nw\": 600}"
+  },
+  "detail-stay-header-real-photo": {
+   "ok": true,
+   "detail": "{\"name\": \"Havana Nha Trang Hotel\", \"src\": \"assets/real-photos/havana-nha-trang.jpg\", \"nw\": 600}"
+  },
+  "console-errors-0": {
+   "ok": true,
+   "detail": "[]"
+  }
+ },
+ "cards": [
+  {
+   "section": "주변 핫플 둘러보기",
+   "kind": "hot",
+   "idx": "0",
+   "name": "Louisiane Brewhouse",
+   "src": "assets/real-photos/louisiane-brewhouse.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/louisiane-brewhouse.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "주변 핫플 둘러보기",
+   "kind": "hot",
+   "idx": "1",
+   "name": "Oc Ngon",
+   "src": "assets/real-photos/oc-ngon.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/oc-ngon.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "주변 핫플 둘러보기",
+   "kind": "hot",
+   "idx": "2",
+   "name": "Nom nom",
+   "src": "assets/real-photos/nom-nom.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/nom-nom.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "주변 핫플 둘러보기",
+   "kind": "hot",
+   "idx": "3",
+   "name": "Quán Cơm M&K",
+   "src": "assets/real-photos/quan-com-mk.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/quan-com-mk.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "주변 핫플 둘러보기",
+   "kind": "hot",
+   "idx": "4",
+   "name": "Galangal",
+   "src": "assets/real-photos/galangal.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/galangal.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "주변 핫플 둘러보기",
+   "kind": "hot",
+   "idx": "5",
+   "name": "Bogosov Cactus Mexican food",
+   "src": "assets/real-photos/bogosov-cactus.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/bogosov-cactus.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "주변 핫플 둘러보기",
+   "kind": "hot",
+   "idx": "6",
+   "name": "Nha Hang Yen's Restaurant",
+   "src": "assets/real-photos/yens-restaurant.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/yens-restaurant.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "주변 핫플 둘러보기",
+   "kind": "hot",
+   "idx": "7",
+   "name": "Grill Garden 2 (BBQ Buffet)",
+   "src": "assets/real-photos/grill-garden-2.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/grill-garden-2.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "대표 명소",
+   "kind": "lmk",
+   "idx": "0",
+   "name": "탑 뽀 나가",
+   "src": "assets/real-photos/po-nagar-towers.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/po-nagar-towers.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "대표 명소",
+   "kind": "lmk",
+   "idx": "1",
+   "name": "담시장",
+   "src": "assets/real-photos/dam-market.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/dam-market.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "대표 명소",
+   "kind": "lmk",
+   "idx": "2",
+   "name": "롱선사",
+   "src": "assets/real-photos/long-son-pagoda.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/long-son-pagoda.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "대표 명소",
+   "kind": "lmk",
+   "idx": "3",
+   "name": "트램흐엉 타워",
+   "src": "assets/real-photos/tram-huong-tower.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/tram-huong-tower.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "대표 명소",
+   "kind": "lmk",
+   "idx": "4",
+   "name": "나트랑 센터",
+   "src": "assets/real-photos/nha-trang-center.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/nha-trang-center.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "대표 명소",
+   "kind": "lmk",
+   "idx": "5",
+   "name": "세일링 클럽",
+   "src": "assets/real-photos/sailing-club.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/sailing-club.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "대표 명소",
+   "kind": "lmk",
+   "idx": "6",
+   "name": "나트랑 야시장",
+   "src": "assets/real-photos/nha-trang-night-market.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/nha-trang-night-market.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "대표 명소",
+   "kind": "lmk",
+   "idx": "7",
+   "name": "나트랑 대성당",
+   "src": "assets/real-photos/nha-trang-cathedral.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/nha-trang-cathedral.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "숙박시설",
+   "kind": "stay",
+   "idx": "0",
+   "name": "Havana Nha Trang Hotel",
+   "src": "assets/real-photos/havana-nha-trang.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/havana-nha-trang.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "숙박시설",
+   "kind": "stay",
+   "idx": "1",
+   "name": "InterContinental Nha Trang",
+   "src": "assets/real-photos/intercontinental-nha-trang.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/intercontinental-nha-trang.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "숙박시설",
+   "kind": "stay",
+   "idx": "2",
+   "name": "Sheraton Nha Trang Hotel & Spa",
+   "src": "assets/real-photos/sheraton-nha-trang.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/sheraton-nha-trang.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "숙박시설",
+   "kind": "stay",
+   "idx": "3",
+   "name": "PANAMA HOTEL",
+   "src": "assets/real-photos/panama-hotel.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/panama-hotel.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "숙박시설",
+   "kind": "stay",
+   "idx": "4",
+   "name": "Ks Star City 城市星星",
+   "src": "assets/real-photos/starcity-bayfront.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/starcity-bayfront.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "숙박시설",
+   "kind": "stay",
+   "idx": "5",
+   "name": "Sunrise Nha Trang Beach Hotel & Spa",
+   "src": "assets/real-photos/sunrise-nha-trang.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/sunrise-nha-trang.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "숙박시설",
+   "kind": "stay",
+   "idx": "6",
+   "name": "Diamond Bay Hotel",
+   "src": "assets/real-photos/diamond-bay-hotel.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/diamond-bay-hotel.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  },
+  {
+   "section": "숙박시설",
+   "kind": "stay",
+   "idx": "7",
+   "name": "Viễn Đông Hotel",
+   "src": "assets/real-photos/vien-dong-hotel.jpg",
+   "cur": "http://127.0.0.1:8797/assets/real-photos/vien-dong-hotel.jpg",
+   "nw": 600,
+   "nh": 400,
+   "fb": ""
+  }
+ ],
+ "shots": [
+  "/workspace/downloads/kamf-realphotos-top-390.png",
+  "/workspace/downloads/kamf-realphotos-hotels-390.png"
+ ],
+ "console": {
+  "total": 2,
+  "errors": []
+ },
+ "fails": []
+}

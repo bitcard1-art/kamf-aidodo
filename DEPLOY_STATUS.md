@@ -1839,3 +1839,19 @@
   - 스크린샷 `/workspace/downloads/kamf-home-3sections-390.png`(3섹션 스크롤 뷰) · `kamf-home-3sections-top-390.png`(최초 화면 — 지도+검색+칩+첫 섹션).
   - 회귀(라이브 v189): `tools/qa_chivas_clean_20261222.py live` **28 PASS**(Chivas 카드 ★ 제거 체크 추가) · `qa_home_3sections_20261222.py live` **19 PASS** · `qa_clean_card_20261222.py live` **18 PASS** · `qa_linkfix.py live` **39 PASS** · `test_deeplink_regression.py live` **9 PASS**.
 - **정직한 한계**: ① 검증 136곳은 나트랑만 병합했다 — 다른 도시(국내 등) 첫 화면 캐러셀은 기본 정렬의 음식·카페/숙박 상위로 채워지며 검증 별점·대표 명소 섹션(landmarks.json)은 없다. ② 명소 썸네일은 실사진이 아니라 업종 기본 이미지다. ③ 검색·칩·더보기 이후의 목록·지도·실시간 통합 검색(places-search) 동작은 종전과 같다.
+
+## 2026-12-22 (75차) — 🖼️ 첫 화면 3섹션 24장 실제 사진 교체 (위키미디어 공용·공식 홈페이지 · $0) · SW v190
+
+의장님 현장 캡처 피드백(2026-12-22 14:32 +07): 첫 화면 3섹션 가로 캐러셀 24장이 업종 기본 이미지를 재사용해 호텔 3곳이 같은 침대, 사원 2곳이 같은 바다·호텔, 루이지애나·Oc Ngon 이 같은 고기 사진으로 보임.
+
+- **① 24장 실제 사진 확보 (`tools/build_realphotos.py` → `assets/real-photos/{slug}.jpg` + `credits.json`)** — 600×400 · JPEG q80 · 장당 34~70KB(총 약 1.2MB) · **비용 $0**(유료 Google Places Photos 호출 없음):
+  - **위키미디어 공용 CC/PD 13장**: Po Nagar(CC BY-SA 3.0) · 담시장·롱선사(CC BY-SA 4.0) · 트램흐엉 타워(CC BY-SA 3.0) · 나트랑 센터(CC BY-SA 3.0) · 나트랑 야시장(CC BY 3.0) · 나트랑 대성당(CC BY-SA 3.0) · Havana(CC BY-SA 4.0) · InterContinental(CC BY-SA 4.0) · Sheraton(CC BY-SA 4.0) + 대체 3장(Oc Ngon 해산물 숯불구이 CC0 · Bogosov 타코 CC BY-SA 2.0 · Grill Garden 2 구이·해산물 차림 PD).
+  - **매장 공식 홈페이지 7장**: Louisiane Brewhouse(공식 커버 수제맥주) · Nom nom(공식 피자 사진) · Quán Cơm M&K(공식 페이스북 매장 전경) · Galangal(공식 히어로 매장 전경) · PANAMA HOTEL(공식 갤러리 외관) · Starcity Bayfront(공식 외관) · Diamond Bay(공식 외관) · Viễn Đông(공식 외관).
+  - **공식 홈페이지 보관본(Wayback) 3장**: Yen's Restaurant(2016 UTC 보관 매장 내부) · Sailing Club(2025 보관 비치 바) · Sunrise Nha Trang(2026 보관 항공 외관).
+  - 출처·라이선스·작가 메타데이터는 `assets/real-photos/credits.json` 에 24건 전부 기록. Oc Ngon/Bogosov/Grill Garden 2 는 공식 사진이 없어(확인한 quanocngon.vn 는 호치민의 다른 「Quán Ốc 879」, bogosov.com 은 도메인 점유) 업종이 어긋나지 않는 서로 다른 무료 사진으로 대체 — 같은 사진 재사용 0.
+- **② 반영 (`assets/real-photos.js` · `assets/thumbs.js` · `assets/app.js`)**:
+  - `window.KAMF_REAL_PHOTOS`(Google place_id 24개 → `assets/real-photos/{slug}.jpg`) · `KAMF_REAL_PHOTO(it)` 헬퍼.
+  - `thumbs.js` `photo(it)` 가 real-photo 매핑을 최우선 적용 → 카드·상세 헤더 전부 자동 적용. `app.js` `dfH3ThumbHtml(it)` 도 realPhoto 우선 분기, `dfH3CardLmk` 의사 객체에 `id`/`google_place_id` 전달. 상세 헤더(`df-dt-thumb`)도 핫플·명소·숙박 모두 해당 실사진 사용.
+- **캐시**: `sw.js` `kamf-v190-20261222realphotos` — SHELL 에 `real-photos.js` + 24장 추가(오프라인 캐시) · `index.html` real-photos.js·thumbs.js·app.js `?v=20261222rp1`.
+- **검증(Playwright 390×844 · GPS Havana · `tools/qa_realphotos_20261222.py local`) 10 PASS**: 홈 카드 24장(8/8/8) 전부 `assets/real-photos/*` · `naturalWidth 600×400` 깨짐 0 · 고유 URL 24 · 4xx 0 · 상세 헤더 hot(Louisiane Brewhouse)·lmk(탑 뽀 나가)·stay(Havana Nha Trang Hotel) 모두 실사진 · 콘솔 에러 0. 스크린샷 `/workspace/downloads/kamf-realphotos-top-390.png` · `kamf-realphotos-hotels-390.png`.
+- **정직한 한계**: Oc Ngon · Bogosov Cactus · Grill Garden 2 3곳은 매장 자체 사진이 아니라 업종에 맞는 무료 대체 사진(서로 다름)이다. 공식 사진이 확보되면 `credits.json`·`real-photos.js` 의 해당 slug 만 교체하면 된다.

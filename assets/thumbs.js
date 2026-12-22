@@ -88,6 +88,11 @@
   /* 실사진 URL — 없으면 ''. */
   function photo(it) {
     if (!it) return '';
+    /* 첫 화면 3섹션 24곳 전용 실제 사진(assets/real-photos.js)이 최우선 (2026-12-22). */
+    if (window.KAMF_REAL_PHOTO) {
+      var rp = window.KAMF_REAL_PHOTO(it);
+      if (rp) return rp;
+    }
     var direct = [
       it.photo_url, it.image_url, it.owner_photo, it.owner_photo_url, it.ownerPhoto,
       it.registered_photo, it.kamf_photo, it.photo, it.image, it.thumbnail, it.thumb,

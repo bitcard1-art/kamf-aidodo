@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v189-20261222home3d';
+const VERSION = 'kamf-v190-20261222realphotos';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -17,6 +17,32 @@ const SHELL = [
   '/assets/vendor/MarkerCluster.Default.css',
   /* qrcode·jsqr·owner-area·owner-crm·pay-welfare·flywheel 은 첫 화면 경량화로 필요할 때 로드한다
      (2026-12-21) — 셸 install 에서 미리 받지 않고, 처음 쓸 때 RUNTIME_CACHE 에 캐시된다. */
+  /* 첫 화면 3섹션 24곳 실제 사진 (2026-12-22) — 출처 assets/real-photos/credits.json, $0 위키미디어·공식 홈페이지 */
+  '/assets/real-photos.js',
+  '/assets/real-photos/louisiane-brewhouse.jpg',
+  '/assets/real-photos/oc-ngon.jpg',
+  '/assets/real-photos/nom-nom.jpg',
+  '/assets/real-photos/quan-com-mk.jpg',
+  '/assets/real-photos/galangal.jpg',
+  '/assets/real-photos/bogosov-cactus.jpg',
+  '/assets/real-photos/yens-restaurant.jpg',
+  '/assets/real-photos/grill-garden-2.jpg',
+  '/assets/real-photos/po-nagar-towers.jpg',
+  '/assets/real-photos/dam-market.jpg',
+  '/assets/real-photos/long-son-pagoda.jpg',
+  '/assets/real-photos/tram-huong-tower.jpg',
+  '/assets/real-photos/nha-trang-center.jpg',
+  '/assets/real-photos/sailing-club.jpg',
+  '/assets/real-photos/nha-trang-night-market.jpg',
+  '/assets/real-photos/nha-trang-cathedral.jpg',
+  '/assets/real-photos/havana-nha-trang.jpg',
+  '/assets/real-photos/intercontinental-nha-trang.jpg',
+  '/assets/real-photos/sheraton-nha-trang.jpg',
+  '/assets/real-photos/panama-hotel.jpg',
+  '/assets/real-photos/starcity-bayfront.jpg',
+  '/assets/real-photos/sunrise-nha-trang.jpg',
+  '/assets/real-photos/diamond-bay-hotel.jpg',
+  '/assets/real-photos/vien-dong-hotel.jpg',
   '/assets/thumbs.js',
   '/assets/thumbs/auto.webp',
   '/assets/thumbs/bakery.webp',
