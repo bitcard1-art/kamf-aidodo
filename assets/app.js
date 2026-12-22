@@ -8633,7 +8633,12 @@
     const it = (kind === 'stay' ? dfH3Stay : dfH3Hot)[idx];
     if (!it) return '';
     const parts = [it.catM, it.catS].filter(Boolean);
-    const cat = parts.filter(function (v, i) { return parts.indexOf(v) === i; }).join(' · ') || it.catL || '';
+    /* '호텔 · 호텔' · '일반 음식점 · 음식점' 같은 겹침 표기는 한 번만 */
+    const uniq = parts.filter(function (v, i) {
+      if (parts.indexOf(v) !== i) return false;
+      return !parts.some(function (w, j) { return j !== i && w.length > v.length && w.indexOf(v) >= 0; });
+    });
+    const cat = uniq.join(' · ') || it.catL || '';
     const sub = [cat, it.dist != null ? dfDistText(it.dist) : ''].filter(Boolean).join(' · ');
     return '<article class="df-h3-c" role="button" tabindex="0" data-h3-kind="' + kind + '" data-h3-idx="' + idx + '" aria-label="' + esc(it.name) + '">' +
       dfH3ThumbHtml(it) +
