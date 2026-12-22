@@ -105,9 +105,15 @@ def snap(pg):
 
 
 def real_errs(errs):
-    if MODE == "live":
-        return errs
-    return [e for e in errs if not ("CORS" in e or "ERR_FAILED" in e or "blocked" in e or "Access to fetch" in e or "Failed to load resource" in e)]
+    """JS 오류만 센다. local 모드의 CORS·리소스 실패와, 라이브 반복 테스트로 뜨는 API 429(속도 제한)는 제외."""
+    out = []
+    for e in errs:
+        if "Failed to load resource" in e and ("429" in e or "ERR_FAILED" in e or "CORS" in e):
+            continue
+        if MODE != "live" and ("CORS" in e or "ERR_FAILED" in e or "blocked" in e or "Access to fetch" in e or "Failed to load resource" in e):
+            continue
+        out.append(e)
+    return out
 
 
 def check_detail_top(s, label):

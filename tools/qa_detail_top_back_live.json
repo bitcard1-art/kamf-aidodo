@@ -1,0 +1,32 @@
+{
+ "s1": {
+  "detailName": "Havana Nha Trang Hotel",
+  "detailTop": 73,
+  "hdrBottom": 61,
+  "scrollY": 0,
+  "preScroll": 1078,
+  "state": "detail",
+  "backState": "exit",
+  "backScroll": 1078
+ },
+ "s2": {
+  "detailName": "Havana Nha Trang Hotel",
+  "detailTop": 73,
+  "backState": "results",
+  "backInput": "호텔",
+  "backScroll": 1005,
+  "preScroll": 1005,
+  "back2State": "exit"
+ },
+ "s3": {
+  "detailName": "Vincom Plaza Lê Thánh Tôn",
+  "detailTop": 73,
+  "backState": "exit",
+  "preScroll": 446,
+  "backScroll": 446
+ },
+ "s4": {
+  "toast": "한 번 더 누르면 나가요",
+  "leftUrl": "about:blank"
+ }
+}
