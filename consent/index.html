@@ -56,6 +56,14 @@ h2{margin:0 0 10px;font-size:16.5px;line-height:1.4;letter-spacing:-.01em}
 .steps .no{width:30px;height:30px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
 .steps b{display:block;font-size:14.5px}
 .steps p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.flowlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.flowlist li{display:grid;grid-template-columns:28px 1fr;gap:9px;border:1px solid var(--line);border-radius:11px;padding:9px 11px;background:#fff}
+.flowlist .fn{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.flowlist li.fw{background:#FBF7F1;border-color:#EBDCC6}
+.flowlist li.fw .fn{background:#A6621B}
+.flowlist b{display:block;font-size:13.8px}
+.flowlist p{margin:2px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.exbadge{display:inline-block;font-size:11px;font-weight:800;color:#8A4B12;background:#FBF1E2;border:1px solid #E7CFA6;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .note{
   margin:12px 0 0;padding:10px 12px;background:#FBF7F1;border:1px solid #EBDCC6;border-radius:10px;
   font-size:12.5px;color:#5A4A31;line-height:1.6;
@@ -197,6 +205,17 @@ footer a{color:inherit}
           <li><span class="no">2</span><div><b data-i="fs2h">② 바로 시작 — 매장 QR·AI·CRM 활성화</b><p data-i="fs2p">매장 QR 발급, AI 예약·문의 응대, 자동 CRM·쿠폰이 즉시 열립니다.</p></div></li>
           <li><span class="no">3</span><div><b data-i="fs3h">③ 결제 시에만 동의</b><p data-i="fs3p">무료 기간이 끝나고 유료(월 29,000원 · VAT 별도 · 자동결제 없음)로 전환할 때 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다.</p></div></li>
         </ol>
+      </div>
+
+      <!-- 예약 승인 대기 흐름 (가상 예시) — 손님 예약 요청 → 사장님 승인 대기 → 승인/거절 확정 -->
+      <div class="card" id="reserveFlowCard">
+        <h2><span data-i="rfH">예약은 이렇게 처리됩니다 — 손님 예약 요청 → 사장님 승인 대기 → 승인/거절 확정</span><span class="exbadge" data-i="rfBadge">가상 예시</span></h2>
+        <ol class="flowlist">
+          <li><span class="fn">1</span><div><b data-i="rf1h">① 손님 예약 요청</b><p data-i="rf1p">손님(또는 손님의 AI 비서)이 날짜·시간·인원을 적어 예약을 ‘요청’합니다. 이 단계는 예약 확정이 아닙니다.</p></div></li>
+          <li class="fw"><span class="fn">2</span><div><b data-i="rf2h">② 사장님 승인 대기</b><p data-i="rf2p">요청은 사장님 확인을 기다리는 승인 대기(pending_owner) 상태로 남습니다.</p></div></li>
+          <li><span class="fn">3</span><div><b data-i="rf3h">③ 승인/거절 확정</b><p data-i="rf3p">사장님이 승인하면 예약이 확정되고, 거절하면 거절로 닫힙니다. 확정은 사장님(사람)만 합니다.</p></div></li>
+        </ol>
+        <p class="note" data-i="rfNote">가상 예시입니다 — 실제 예약이 아니며, 2026-12-22 기준 사장님 연결·동의 매장은 0곳입니다. 연결 전 매장은 ‘사장님 연결 전 · 공식 지도/정보만 안내’로 표시합니다.</p>
       </div>
 
       <!-- 로그인 없이 계속할 때만 보이는 간단한 확인 카드 -->
@@ -349,6 +368,11 @@ footer a{color:inherit}
       fs1h:"① 로그인 — 접수번호가 바로 발급됩니다 (1분)",fs1p:"로그인한 사장님은 로그인이 곧 동의입니다. 별도 체크 없이 바로 접수됩니다.",
       fs2h:"② 바로 시작 — 매장 QR·AI·CRM 활성화",fs2p:"매장 QR 발급, AI 예약·문의 응대, 자동 CRM·쿠폰이 즉시 열립니다.",
       fs3h:"③ 결제 시에만 동의",fs3p:"무료 기간이 끝나고 유료(월 29,000원 · VAT 별도 · 자동결제 없음)로 전환할 때 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다.",
+      rfH:"예약은 이렇게 처리됩니다 — 손님 예약 요청 → 사장님 승인 대기 → 승인/거절 확정",rfBadge:"가상 예시",
+      rf1h:"① 손님 예약 요청",rf1p:"손님(또는 손님의 AI 비서)이 날짜·시간·인원을 적어 예약을 ‘요청’합니다. 이 단계는 예약 확정이 아닙니다.",
+      rf2h:"② 사장님 승인 대기",rf2p:"요청은 사장님 확인을 기다리는 승인 대기(pending_owner) 상태로 남습니다.",
+      rf3h:"③ 승인/거절 확정",rf3p:"사장님이 승인하면 예약이 확정되고, 거절하면 거절로 닫힙니다. 확정은 사장님(사람)만 합니다.",
+      rfNote:"가상 예시입니다 — 실제 예약이 아니며, 2026-12-22 기준 사장님 연결·동의 매장은 0곳입니다. 연결 전 매장은 ‘사장님 연결 전 · 공식 지도/정보만 안내’로 표시합니다.",
       w1h:"로그인이 곧 동의입니다",w1p:"사장님 계정으로 로그인하면 별도 동의 체크 없이 바로 첫 3개월 무료로 시작합니다.",
       w2h:"매장 QR · AI · CRM이 바로 열립니다",w2p:"매장 QR 발급, AI 예약·문의 응대, 자동 CRM·쿠폰이 바로 활성화됩니다. 손님의 AI 비서도 확인된 정보로 매장을 안내할 수 있게 됩니다.",
       w3h:"결제 시에만 동의 · 언제든 철회",w3p:"무료 기간에는 결제·카드 등록이 없습니다. 무료 기간이 끝나고 유료(월 29,000원)로 전환할 때 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다. 이 페이지에 다시 오시거나 메일 한 통으로 언제든 철회할 수 있습니다.",
@@ -389,6 +413,11 @@ footer a{color:inherit}
       fs1h:"① Sign in — a reference code is issued right away (1 minute)",fs1p:"For a signed-in owner, signing in is the consent. It is recorded right away with no extra check.",
       fs2h:"② Starts now — counter QR · AI · CRM turn on",fs2p:"Your counter QR, AI replies for bookings and enquiries, and automatic CRM and coupons open immediately.",
       fs3h:"③ Consent only when you pay",fs3p:"When the free period ends and you switch to paid (KRW 29,000/month · VAT excluded · no auto-charge), payment consent, Terms and Privacy Policy are collected together.",
+      rfH:"How a booking is handled — guest request → owner approval pending → approved/declined",rfBadge:"Example only",
+      rf1h:"① Guest booking request",rf1p:"A guest (or their AI assistant) sends a booking REQUEST with date, time and party size. This step is not a confirmation.",
+      rf2h:"② Owner approval pending",rf2p:"The request stays in the pending_owner state waiting for the owner's review.",
+      rf3h:"③ Approved / declined",rf3p:"When the owner approves, the booking is confirmed; if declined, it closes as declined. Only the owner (a person) confirms.",
+      rfNote:"Example only — not a real booking. As of 2026-12-22 there are 0 owner-connected stores. Stores before connection are shown as 'owner not connected · official map/info only'.",
       w1h:"Your sign-in is the consent",w1p:"A signed-in owner starts the first 3 months free right away, with no consent checkbox.",
       w2h:"Counter QR · AI · CRM open right away",w2p:"Your counter QR, AI replies for bookings and enquiries, and automatic CRM and coupons turn on. A guest's AI assistant can also introduce your shop with confirmed details.",
       w3h:"Consent only when you pay · withdraw anytime",w3p:"No payment or card during the free period. When the free period ends and you switch to paid (KRW 29,000/month), payment consent, Terms and Privacy Policy are collected together. You can withdraw anytime from this page or by one email.",
@@ -429,6 +458,11 @@ footer a{color:inherit}
       fs1h:"① Đăng nhập — mã tiếp nhận được cấp ngay (1 phút)",fs1p:"Chủ quán đã đăng nhập: đăng nhập là đồng ý. Được ghi nhận ngay, không cần tích thêm.",
       fs2h:"② Bắt đầu ngay — QR quầy · AI · CRM mở",fs2p:"QR tại quầy, AI trả lời đặt chỗ · hỏi đáp, CRM tự động và mã giảm giá mở ngay lập tức.",
       fs3h:"③ Chỉ đồng ý khi thanh toán",fs3p:"Khi hết thời gian miễn phí và chuyển sang trả phí (29.000 KRW/tháng · chưa VAT · không tự động trừ tiền), đồng ý thanh toán, Điều khoản và Chính sách riêng tư được thu cùng lúc.",
+      rfH:"Đặt chỗ được xử lý như sau — khách gửi yêu cầu → chờ chủ quán duyệt → duyệt/từ chối",rfBadge:"Ví dụ minh họa",
+      rf1h:"① Khách gửi yêu cầu đặt chỗ",rf1p:"Khách (hoặc trợ lý AI của khách) gửi YÊU CẦU đặt chỗ kèm ngày, giờ, số người. Đây chưa phải xác nhận.",
+      rf2h:"② Chờ chủ quán duyệt",rf2p:"Yêu cầu nằm ở trạng thái pending_owner, chờ chủ quán xem xét.",
+      rf3h:"③ Duyệt / từ chối",rf3p:"Chủ quán duyệt thì đặt chỗ được xác nhận; từ chối thì đóng là từ chối. Chỉ chủ quán (người thật) mới xác nhận.",
+      rfNote:"Ví dụ minh họa — không phải đặt chỗ thật. Tính đến 2026-12-22 có 0 quán đã được chủ quán kết nối. Quán chưa kết nối hiển thị 'chưa kết nối chủ quán · chỉ thông tin/bản đồ chính thức'.",
       w1h:"Đăng nhập là đồng ý",w1p:"Chủ quán đã đăng nhập bắt đầu ngay 3 tháng đầu miễn phí, không cần tích đồng ý.",
       w2h:"QR quầy · AI · CRM mở ngay",w2p:"QR tại quầy, AI trả lời đặt chỗ · hỏi đáp, CRM tự động và mã giảm giá được bật. Trợ lý AI của khách cũng có thể giới thiệu quán bằng thông tin đã xác nhận.",
       w3h:"Chỉ đồng ý khi thanh toán · rút lại bất cứ lúc nào",w3p:"Trong thời gian miễn phí không thanh toán hay cần thẻ. Khi hết hạn và chuyển sang trả phí (29.000 KRW/tháng), đồng ý thanh toán, Điều khoản và Chính sách riêng tư được thu cùng lúc. Có thể rút lại bất cứ lúc nào tại trang này hoặc qua một email.",
@@ -469,6 +503,11 @@ footer a{color:inherit}
       fs1h:"① ログイン — 受付番号がすぐ発行されます（1分）",fs1p:"ログイン済みのオーナーはログインがそのまま同意です。追加チェックなしですぐ受け付けます。",
       fs2h:"② すぐ開始 — レジQR・AI・CRMが有効に",fs2p:"レジQR発行、AI応答（予約・問い合わせ）、自動CRM・クーポンがすぐに開きます。",
       fs3h:"③ 同意は決済のときだけ",fs3p:"無料期間が終わり有料（月29,000ウォン・VAT別・自動請求なし）へ切り替えるとき、決済の同意・利用規約・プライバシーポリシーをまとめて伺います。",
+      rfH:"予約の流れ — お客様の予約リクエスト → オーナー承認待ち → 承認／拒否で確定",rfBadge:"仮想例",
+      rf1h:"① お客様の予約リクエスト",rf1p:"お客様（またはお客様のAI秘書）が日時・人数を書いて予約を「リクエスト」します。この段階は予約確定ではありません。",
+      rf2h:"② オーナー承認待ち",rf2p:"リクエストはオーナーの確認を待つ承認待ち（pending_owner）として残ります。",
+      rf3h:"③ 承認／拒否で確定",rf3p:"オーナーが承認すれば予約確定、拒否すれば拒否として閉じます。確定はオーナー（人）だけが行います。",
+      rfNote:"仮想例です — 実際の予約ではありません。2026-12-22時点でオーナー連携・同意済みの店舗は0店です。連携前の店舗は「オーナー未連携・公式マップ／情報のみ案内」と表示します。",
       w1h:"ログインがそのまま同意です",w1p:"オーナーアカウントでログインすると、追加の同意チェックなしで最初の3か月無料をすぐ開始します。",
       w2h:"レジQR・AI・CRMがすぐ開きます",w2p:"レジQR発行、AI応答（予約・問い合わせ）、自動CRM・クーポンが有効になります。お客様のAIアシスタントも確認済みの情報で店舗を案内できます。",
       w3h:"同意は決済のときだけ・いつでも撤回",w3p:"無料期間中は決済・カード登録はありません。無料期間が終わり有料（月29,000ウォン）へ切り替えるとき、決済の同意・利用規約・プライバシーポリシーをまとめて伺います。このページに戻るか、メール1通でいつでも撤回できます。",
@@ -509,6 +548,11 @@ footer a{color:inherit}
       fs1h:"① 登入 —— 受理編號馬上發給（1 分鐘）",fs1p:"已登入的老闆，登入即為同意。不用再勾選就立即受理。",
       fs2h:"② 立即開始 —— 櫃台 QR · AI · CRM 開啟",fs2p:"櫃台 QR 發放、AI 預約與詢問應對、自動 CRM 與優惠券會立即開啟。",
       fs3h:"③ 只有付款時才同意",fs3p:"免費期間結束轉為付費（每月 29,000 韓元 · 增值稅另計 · 不會自動扣款）時，一次收集付款同意、服務條款與隱私權政策。",
+      rfH:"預約這樣處理 — 客人預約請求 → 老闆核准待定 → 核准／拒絕確定",rfBadge:"虛擬範例",
+      rf1h:"① 客人預約請求",rf1p:"客人（或客人的 AI 助理）填寫日期、時間、人數送出預約「請求」。這一步不是預約確認。",
+      rf2h:"② 老闆核准待定",rf2p:"請求會留在等待老闆確認的核准待定（pending_owner）狀態。",
+      rf3h:"③ 核准／拒絕確定",rf3p:"老闆核准就確認為預約，拒絕就以拒絕結束。只有老闆（人）能確認。",
+      rfNote:"僅為虛擬範例 — 非實際預約。2026-12-22 為止，老闆連結／同意的店家為 0 家。未連結店家顯示「老闆尚未連結 · 只提供官方地圖／資訊」。",
       w1h:"登入即為同意",w1p:"以老闆帳號登入，不用勾同意就立即開始前 3 個月免費。",
       w2h:"櫃台 QR · AI · CRM 立即開啟",w2p:"櫃台 QR 發放、AI 預約與詢問應對、自動 CRM 與優惠券立即啟用。客人的 AI 助理也能用確認過的資訊介紹店家。",
       w3h:"只有付款時才同意 · 可隨時撤回",w3p:"免費期間內不需付款或綁卡。免費期間結束轉為付費（每月 29,000 韓元）時，一次收集付款同意、服務條款與隱私權政策。回到這個頁面或寄一封信，隨時都能撤回。",

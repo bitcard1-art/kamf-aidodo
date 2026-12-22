@@ -2564,6 +2564,7 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-dt-feat.is-p:hover{background:var(--teal-2);}
 .df-dt-kamf.is-soon{padding:10px 13px;background:#F7FAF9;border-color:var(--line-2);}
 .df-dt-kamf-soon{margin:0;font-size:11.8px;font-weight:700;color:#5A6F6A;}
+.df-dt-kamf-sub{margin:3px 0 0;font-size:11.4px;line-height:1.5;color:#7A8C87;}
 .df-dt-kamf.is-soon .df-dt-ownerline{display:block;margin-top:5px;}
 .df-dt-ownerline{display:inline-block;font-size:11.8px;font-weight:680;color:#6A7C77;text-decoration:none;}
 .df-dt-ownerline:hover{color:var(--teal-ink);text-decoration:underline;}

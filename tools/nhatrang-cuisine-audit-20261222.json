@@ -1,0 +1,153 @@
+{
+ "audit": "2026-12-22 KAMF Nha Trang restaurant 취급품목(cuisine) 오분류 — MCP kamf_search_stores 라이브 실측",
+ "endpoint": "https://api.aidodo.kr/mcp · tool kamf_search_stores (area=나트랑, include_google=false, entity_type=smb, limit=20)",
+ "queries": [
+  "맛집",
+  "음식",
+  "음식점",
+  "베트남",
+  "쌀국수",
+  "pho",
+  "카페",
+  "레스토랑",
+  "restaurant",
+  "분식",
+  "한식",
+  "치킨",
+  "피자",
+  "해산물",
+  "고기",
+  "스시",
+  "초밥",
+  "국밥",
+  "찌개"
+ ],
+ "root_cause": {
+  "repo": "work/b2b-aidodo-api",
+  "file": "src/overture/tailored.js",
+  "rule": "INDUSTRY_HS_MAP → restaurant_food_service",
+  "detail": "restaurant_food_service 규칙의 products_ko 가 [\"한식\",\"국밥\",\"찌개\",\"분식\",\"외식\"] 하나뿐이고 terms 에 generic 'restaurant'·'음식점' 이 있어, 베트남·일본·중국·양식·카페 등 모든 음식점의 product_keywords 에 한식 품목이 붙었다. (MCP kamf_search_stores 응답의 '맞춤 … 품목 한식/국밥/찌개/분식' 줄)",
+  "fix_commit": "50430b0",
+  "fix": "기본 품목을 [\"외식\",\"음식점\"] 만 두고, 업종(우선)·상호에서 요리를 판별하는 inferRestaurantCuisine + RESTAURANT_CUISINES 로 한식/베트남 음식/일식/중식/카페·디저트/양식/해산물/치킨/패스트푸드 품목을 붙인다. beverage_coffee 로 잡힌 카페 업종 매장은 맨 앞에 '카페/디저트' 추가."
+ },
+ "before": {
+  "rows": 155,
+  "korean_keyword_hit": 99,
+  "non_korean_misclassified": 79,
+  "vietnamese_food": 0,
+  "cafe_dessert": 0,
+  "korean_food": 99,
+  "generic": 0
+ },
+ "after": {
+  "rows": 170,
+  "korean_keyword_hit": 38,
+  "non_korean_misclassified": 0,
+  "vietnamese_food": 27,
+  "cafe_dessert": 22,
+  "korean_food": 38,
+  "generic": 14
+ },
+ "common_stores": {
+  "count": 152,
+  "before_misclassified_non_korean": 77,
+  "after_misclassified_non_korean": 0,
+  "note": "같은 이름 기준 중복 제거(152곳). before/after 모두 같은 19개 쿼리."
+ },
+ "before_misclassified_by_category": {
+  "음식점": {
+   "count": 27,
+   "examples": [
+    "An Kitchen",
+    "K.HOUSE Restaurant",
+    "Tiệm Phở Khói - Steamy Pho Restaurant",
+    "알파카 홈스타일 카페",
+    "라라 씨푸드"
+   ]
+  },
+  "베트남 음식점": {
+   "count": 18,
+   "examples": [
+    "Huyền Hương Cơm Bắc, Cơm Niêu Restaurant 후엔흐엉 북부밥 및 나짱 뚝배기밥",
+    "감동식당",
+    "Quán Cơm M&K",
+    "안토이",
+    "Mắm Restaurant - Hidden Vietnamese Flavors"
+   ]
+  },
+  "그리스 음식점": {
+   "count": 2,
+   "examples": [
+    "그릭 키친",
+    "그릭 수블라키 냐짱"
+   ]
+  },
+  "중국 음식점": {
+   "count": 1,
+   "examples": [
+    "하이디라오"
+   ]
+  },
+  "브런치 식당": {
+   "count": 5,
+   "examples": [
+    "Stockholm Bistro & Co-working",
+    "Set cafe",
+    "Artisan Cafe & Eatery",
+    "Cafe Culture brunch club nha trang",
+    "atelier"
+   ]
+  },
+  "퓨전 음식점": {
+   "count": 1,
+   "examples": [
+    "Atlas Café"
+   ]
+  },
+  "이탈리아 음식점": {
+   "count": 4,
+   "examples": [
+    "목목 레스토랑 - 스테이크 엔 파스타",
+    "Pinsa De Roma - Authentic Roma Pizza-Pasta Restaurant.",
+    "라 칼라 구스토 이탈리아노",
+    "Bottega 26"
+   ]
+  },
+  "일본 음식점": {
+   "count": 17,
+   "examples": [
+    "스시 테이크아웃 레스토랑 -Sushi Take Away- 31 Vo Tru",
+    "MITAMI Japanese Restaurant",
+    "Hanami japanese restaurant",
+    "Kaito Sushi Nha Trang (카이토 스시 나트랑, Kайто суши ня транг , 海斗寿司 )",
+    "Momonosuke Izakaya"
+   ]
+  },
+  "스테이크 전문점": {
+   "count": 1,
+   "examples": [
+    "MaXi's 1 Steak & Pizza – International Restaurant | 나트랑 맥시1 | Нячанг (1)"
+   ]
+  },
+  "서양음식전문점": {
+   "count": 1,
+   "examples": [
+    "MaXi’s 2 Steak & Pizza – International Restaurant /나트랑 맥시2"
+   ]
+  },
+  "비스트로": {
+   "count": 1,
+   "examples": [
+    "Little Corner Restaurant"
+   ]
+  },
+  "스시/초밥집": {
+   "count": 1,
+   "examples": [
+    "Kanpai Izakaya & Sushi"
+   ]
+  }
+ },
+ "after_non_korean_misclassified": 0,
+ "note": "before 155곳(19개 쿼리 합집합) 중 99곳에 한식 키워드(한식/국밥/찌개/분식)가 붙었고 그중 비한식 79곳(베트남·일본·중국·양식·카페 등)이 오분류였다. after 170곳 중 한식 키워드 38곳은 모두 한식당 계열이고 비한식 오분류 0곳. 공통 152곳(이름 기준) 기준 오분류 77→0. after 에는 검색 순위 변화로 새로 잡힌 15곳이 더해졌다. 베트남 음식 27곳 · 카페/디저트 22곳 · 일반 외식·음식점 14곳."
+}

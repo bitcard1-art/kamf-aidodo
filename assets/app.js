@@ -6441,8 +6441,11 @@
         '</div>' +
       '</section>';
     }
-    return '<section class="df-dt-kamf is-soon">' +
-      '<p class="df-dt-kamf-soon">' + L5('예약·쿠폰 · 사장님 연결 시 바로 이용 가능', 'Booking · coupons — available once the owner connects', 'Đặt chỗ · mã — dùng được ngay khi chủ quán kết nối', '予約・クーポン — オーナー連携後すぐ利用可能', '訂位 · 優惠券 — 老闆連結後即可使用') + '</p>' +
+    /* 2026-12-22 — 사장님 미연결(미동의) 매장은 "예약 가능"처럼 읽히지 않게 정직하게 표시한다.
+       공개 기본 정보(상호·주소·업종)만 안내하고, 메뉴·가격·예약·쿠폰은 사장님 연결 후에 열린다. */
+    return '<section class="df-dt-kamf is-soon" data-owner-connected="0">' +
+      '<p class="df-dt-kamf-soon">' + L5('사장님 연결 전 · 공식 지도/정보만 안내', 'Owner not connected · official map/info only', 'Chủ quán chưa kết nối · chỉ thông tin/bản đồ chính thức', 'オーナー未連携・公式マップ／情報のみ案内', '老闆尚未連結 · 只提供官方地圖／資訊') + '</p>' +
+      '<p class="df-dt-kamf-sub">' + L5('예약·쿠폰·메뉴는 사장님 연결 후 열립니다', 'Booking, coupons and the menu open after the owner connects', 'Đặt chỗ, mã và thực đơn mở sau khi chủ quán kết nối', '予約・クーポン・メニューはオーナー連携後に開きます', '訂位、優惠券與菜單於老闆連結後開放') + '</p>' +
       '<a class="df-dt-ownerline" href="' + esc(consent) + '" target="_blank" rel="noopener noreferrer">' + L5('이 매장 사장님이신가요? 무료 등록 →', 'Do you own this store? List it free →', 'Bạn là chủ quán? Đăng ký miễn phí →', 'この店舗のオーナーですか？無料登録 →', '您是這家店老闆？免費登錄 →') + '</a>' +
     '</section>';
   }

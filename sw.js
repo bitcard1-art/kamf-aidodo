@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v193-20261222auth1';
+const VERSION = 'kamf-v194-20261222owners1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -113,6 +113,7 @@ const SHELL = [
   '/assets/icon-512.png',
   '/assets/apple-touch-icon.png',
   '/llms.txt',
+  '/for-owners/',
   '/kamf-owner/',
   '/my/',
   '/data/dong-index.json',

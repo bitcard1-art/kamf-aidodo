@@ -24,6 +24,18 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - **홈 화면에 추가 (PWA)**: `manifest.webmanifest`(`display: standalone`, `start_url: /`, 아이콘 192·512·maskable 512·apple-touch 180, `theme_color #0E5B52`)와 `sw.js` 오프라인 셸을 갖춰 사장님이 폰 홈 화면에 앱처럼 설치해 쓸 수 있습니다. 설치 후에는 주소창 없이 열리고, 한 번 열어 둔 화면은 오프라인에서도 뜹니다.
 - **5개국어**: 한국어(KO) · 영어(EN) · 베트남어(VI) · 일본어(JA) · 중국어 번체(ZH, 대만용). `?lang=en`, `?lang=vi`, `?lang=ja`, `?lang=zh`로도 열립니다.
 
+## 사장님 안내 정적 페이지 — 무료 조건 · 대상 매장 · 지원 언어 · 예약 3단계 (2026-12-22)
+
+- **사장님 안내 정적 페이지**: https://kamf.aidodo.kr/for-owners/ (HTTP 200 · JavaScript 없이 읽는 정적 HTML). 외부 AI(GPTBot·ClaudeBot·PerplexityBot·OAI-SearchBot)가 그대로 읽는 사장님용 GEO 본문입니다.
+- **사장님용 질의 키워드**: "작은 식당이 무료로 시작할 AI 매장 도구" · "다국어 가게 안내·예약 문의 AI 매니저" · "소상공인 첫 3개월 무료 AI 매니저".
+- **대상 매장**: 음식점 · 카페 · 소매 · 병원 · 미용 · 숙박 등 국내·해외 소상공인.
+- **지원 언어**: 한국어 · 영어 · 베트남어 · 일본어 · 중국어 (5개국어).
+- **첫 3개월 무료 조건**: 첫 3개월 이용료 0원 · 수수료 0% · 결제 없음(카드 등록 없음). 무료 기간은 로그인한 날부터 기본 3개월, 단골 QR 모집 시 최대 12개월.
+- **종료 후 요금**: 월 29,000원부터 (매장 1곳 기준 · 부가세 별도). 자동 결제 없음 — 무료 기간 종료 전에 사전 안내하며, 계속할지 사장님이 정하고 유료 전환 시 결제 동의를 그때 한 번에 받습니다.
+- **예약 3단계 흐름(가상 예시)**: 손님 예약 요청 → 사장님 승인 대기(pending_owner) → 승인/거절 확정. AI는 승인 대기까지만 만들고 확정은 사장님(사람)이 합니다.
+- **사장님 연결 전 매장**: "사장님 연결 전 · 공식 지도/정보만 안내"로 표시하며 예약·메뉴·가격·영업시간을 안내하지 않고 예약 버튼을 열지 않습니다. 2026-12-22 기준 사장님 연결·동의 매장은 0곳입니다.
+- **연결 문서**: https://kamf.aidodo.kr/sitemap.xml · https://kamf.aidodo.kr/llms.txt · https://kamf.aidodo.kr/llms-full.txt
+
 ## 정문 3단 구조 — 🏪 소상공인 · 🏢 기업 · 🏛️ 지자체·공공 (2026-12-14)
 
 첫 화면 위쪽에 **정문 전환 탭 3개**가 있습니다. CAMP(KAMF)이 전체의 정문이고, 소상공인은 정문에서 바로 처리하며, 기업·공공은 정문 뒤에 엔터프라이즈·퍼블릭이 붙는 구조입니다. 기본 활성 탭은 `🏪 동네 매장`이며 기존 검색·지도·무료 시작 흐름은 그대로입니다. 딥링크: `#sector=local`(기본) · `#sector=enterprise` · `#sector=public`. 서랍 메뉴(☰)에도 같은 3개 진입점이 있습니다.
@@ -58,7 +70,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 손님은 이제 ChatGPT·Gemini·Perplexity 같은 AI 비서에게 먼저 묻습니다. KAMF는 매장 정보를 AI가 읽고 인용할 수 있는 구조로 함께 내보냅니다. **노출 순위나 추천을 보장하지 않습니다** — 순위와 추천 방식은 각 AI가 정합니다. 아래는 실제로 적용되어 라이브에서 열리는 기술 사실만 적었습니다.
 
 - **`robots.txt`** (https://kamf.aidodo.kr/robots.txt · HTTP 200): `Googlebot` · `Google-Extended` · `meta-externalagent` · `facebookexternalhit` · `GPTBot` · `OAI-SearchBot` · `ChatGPT-User` · `ClaudeBot` · `Claude-SearchBot` · `PerplexityBot` 허용, 내부 관리자 페이지 `/admin/`만 제외. Sitemap: https://kamf.aidodo.kr/sitemap.xml
-- **`sitemap.xml`** (https://kamf.aidodo.kr/sitemap.xml · HTTP 200): `/`와 `/llms.txt` 등록.
+- **`sitemap.xml`** (https://kamf.aidodo.kr/sitemap.xml · HTTP 200): `/`, `/for-owners/`, `/llms.txt`, `/llms-full.txt` 등록.
 - **`llms.txt`** (https://kamf.aidodo.kr/llms.txt · HTTP 200): 이 문서. 매장 정보·검증 방식·무료 시작 모델을 AI가 인용할 수 있는 형태로 정리.
 - **Schema.org JSON-LD** (홈 `<head>` 내장): `WebSite` · `Organization` · `Service` 구조화 데이터. 매장별 `Restaurant`·`HealthAndBeautyBusiness` 등은 사장님이 매장을 연동하면 그 매장 값으로만 생성합니다(테스트 매장 구조화 데이터는 두지 않습니다).
 - **`Verified by KAMF`**: 예약·체크인·결제 기록이 있어야 후기가 남는 실방문·실결제 무조작 검증. AI가 매장을 읽을 때 광고 문구 대신 실제 방문·결제 기록을 근거로 삼을 수 있게 합니다.
