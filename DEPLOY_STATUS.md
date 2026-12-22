@@ -1831,10 +1831,11 @@
   - 카드: 대표 사진(`assets/thumbs` 업종 썸네일 또는 실사진) · 상호(2줄) · **검증된 별점(있을 때만)** `★ 4.5 리뷰 5,437` · 업종/거리 1줄(`호텔 · 10m`, 중복 표기는 한 번만) · 버튼 0개(카드 탭 → 상세). 가로 스크롤(`rowW 1171 / clientW 362`, 390px 넘침 0).
   - `더보기 ›`(핫플·명소) → 기본 전체 목록 + 구 랜드마크 2묶음 다시 표시(이후 뒤로 가기·검색어 지우기 시 3섹션 첫 화면 복귀). `모든 호텔 보기 ›` → 숙박 칩 활성 + 호텔 전체 목록. 상단 6칩·검색어 입력 시 기존 검색·필터 목록 그대로.
   - 검증 매장이 없는 지역(예: 서울)은 `homeSections` 가 기본 정렬(state.results)의 음식·카페/숙박 상위로 대체(별점 없음); `landmarks.json` 에 없는 지역은 대표 명소 섹션 생략 → 섹션이 하나도 없으면 기존 목록 그대로 보인다.
-- **캐시**: `sw.js` `kamf-v186-20261222home3` → `kamf-v187-20261222home3b` · `index.html` app.js·iksan.js·place.css `?v=20261222home3b`.
-- **커밋**: `ae4bad4`(v186 병합+3섹션) → `37274e0`(v187 업종 표기) → `origin/main`.
+- **추가 수정(v188·v189)**: ① `kamf:ikregion`(지역 전환) 때 `dfSyncResultView()` 를 함께 불러 3섹션 첫 화면에서 목록 숨김을 동기화(서울 등 첫 로드 뒤 목록이 남던 문제). ② 같은 시각 백엔드 `places-search` 가 디렉토리 매장에 `kamf_place_scores` 평점(Chivas ★4.3·144, `google_place_id:"osmnode4673988068"`)을 섞어 내려보내자 — 프론트 `gpStoreRating`/`gpStoreReviews` 로 **진짜 Google `place_id`(ChIJ…) 보유 결과의 평점만** 사용(카드 배지·지도 팝업·후보 비교·상세 헤더 전부).
+- **캐시**: `sw.js` `kamf-v186-20261222home3` → `v187-20261222home3b` → `v188-20261222home3c` → `kamf-v189-20261222home3d` · `index.html` app.js·iksan.js·place.css `?v=20261222home3d`.
+- **커밋**: `ae4bad4`(v186 병합+3섹션) → `37274e0`(v187) → `a437f73`(v188) → `047fd23`(v189) → `origin/main`.
 - **라이브 검증(Playwright 390×844 · kamf.aidodo.kr · GPS Havana)**:
   - `tools/qa_home_3sections_20261222.py live` **19 PASS**: 3섹션 표시(8/8/8장) · 가로 스크롤 3줄 모두 `1171>362` · 더보기 버튼 3개 · 기본에서 `#ikGrid`/`#dfLandmarks`/결과 헤더 hidden · 넘침 0 · 핫플·숙박 전 카드 `★` 표시 · 명소 썸네일 · 핫플 카드 → `Louisiane Brewhouse ★ 4.3 (4,737)` 상세 → 닫으면 3섹션 유지 · 명소 카드 → `탑 뽀 나가` 상세 · 숙박 카드 → `Havana Nha Trang Hotel ★ 4.5 (5,437)` 상세 · `더보기 ›` → 전체 목록(카드 80곳·구 랜드마크 복귀) · `모든 호텔 보기 ›` → 숙박 칩 활성·호텔 목록 · 콘솔 에러 0.
   - 스크린샷 `/workspace/downloads/kamf-home-3sections-390.png`(3섹션 스크롤 뷰) · `kamf-home-3sections-top-390.png`(최초 화면 — 지도+검색+칩+첫 섹션).
-  - 회귀(라이브 v187): `tools/qa_chivas_clean_20261222.py live` **27 PASS** · `qa_clean_card_20261222.py live` **18 PASS** · `qa_linkfix.py live` **39 PASS** · `test_deeplink_regression.py live` **9 PASS**.
+  - 회귀(라이브 v189): `tools/qa_chivas_clean_20261222.py live` **28 PASS**(Chivas 카드 ★ 제거 체크 추가) · `qa_home_3sections_20261222.py live` **19 PASS** · `qa_clean_card_20261222.py live` **18 PASS** · `qa_linkfix.py live` **39 PASS** · `test_deeplink_regression.py live` **9 PASS**.
 - **정직한 한계**: ① 검증 136곳은 나트랑만 병합했다 — 다른 도시(국내 등) 첫 화면 캐러셀은 기본 정렬의 음식·카페/숙박 상위로 채워지며 검증 별점·대표 명소 섹션(landmarks.json)은 없다. ② 명소 썸네일은 실사진이 아니라 업종 기본 이미지다. ③ 검색·칩·더보기 이후의 목록·지도·실시간 통합 검색(places-search) 동작은 종전과 같다.
