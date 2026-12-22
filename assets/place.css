@@ -17,8 +17,8 @@
 .pl-login svg{width:15px;height:15px;color:var(--muted);flex:none;}
 .pl-login:hover{border-color:var(--mint-2);background:var(--mint);}
 .pl-login-s{display:none;}
-/* 통합 로그인(SSO) 상태에서는 「사장님 로그인」 버튼을 숨긴다 — 프로필 옆에 「로그인」이 겹쳐 보이지 않게 (2026-12-17) */
-body.pl-sso-member .pl-hdr #ownerLoginBtn{display:none!important;}
+/* 2026-12-22 의장 지시 — 로그인 후에도 헤더의 단일 전환 버튼(「내 매장」)은 숨기지 않는다.
+   (예전에는 SSO 회원일 때 이 버튼을 숨겼다 — 프로필 옆에서 [손님 ↔ 내 매장]을 오가는 버튼 1개로 쓴다.) */
 .pl-menu{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none;}
 .pl-menu svg{width:18px;height:18px;}
 .pl-menu:hover{background:var(--mint);border-color:var(--mint-2);}
@@ -2760,3 +2760,109 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
   #dirFront.df-detail-on .df-results > .df-sheet-grab,
   #dirFront.df-detail-on .df-results > .df-sheet-peek{display:none !important;}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-22 의장 지시 — KAMF 2축 단순화 (초등학생 수준 · 큰 버튼 · 큰 글씨)
+   · 사장님 첫 화면: 딱 2개 큰 버튼 🏠 내부 AI 매니저 · 🌐 외부 AI 매니저
+   · 세부 기능은 누른 매니저 안에서만 펼침 · 추가 기능은 기본 OFF 토글
+   · 체험 모드(미인증) ↔ 인증 완료 배지 분리
+   ══════════════════════════════════════════════════════════════ */
+.s2{max-width:820px;margin:0 auto;padding:4px 0 12px;}
+.s2-head{margin:0 0 14px;}
+.s2-title{margin:6px 0 10px;font-size:clamp(22px,5.4vw,28px);line-height:1.3;font-weight:830;letter-spacing:-.035em;color:var(--ink);word-break:keep-all;}
+.s2-state{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 13px;border-radius:999px;font-size:14px;font-weight:820;letter-spacing:-.01em;border:1.5px solid transparent;line-height:1.25;}
+.s2-state.is-trial{background:#FBF1E3;border-color:#EFD9B4;color:#8A5A12;}
+.s2-state.is-ok{background:#E7F5EE;border-color:#BFE0D6;color:#0B6B4F;}
+.s2-state-d{margin:9px 0 0;font-size:14px;line-height:1.65;color:#4A5A55;word-break:keep-all;}
+.s2-pub{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;margin:12px 0 0;padding:10px 16px;border:0;border-radius:16px;background:var(--teal,#0B6B5B);color:#fff;font-family:inherit;font-size:17px;font-weight:820;letter-spacing:-.02em;cursor:pointer;box-shadow:0 2px 10px rgba(11,107,91,.18);}
+.s2-pub:hover{filter:brightness(1.05);}
+.s2-req{margin:9px 0 0;font-size:12.5px;line-height:1.55;color:#8A6524;background:#FBF5E8;border-radius:10px;padding:8px 10px;}
+.s2-axes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 0;}
+.s2-axis{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;padding:14px 15px;border:1.5px solid var(--line,#DDE3DF);border-radius:18px;background:#fff;font-family:inherit;text-align:left;cursor:pointer;box-shadow:var(--shadow-sm,0 1px 4px rgba(0,0,0,.05));transition:.15s;color:var(--ink,#16211E);}
+.s2-axis:hover{border-color:var(--mint-2,#9FD4C7);}
+.s2-axis.is-on{border-color:var(--teal,#0B6B5B);background:#F0FAF6;}
+.s2-axis-ico{flex:0 0 auto;font-size:30px;line-height:1;}
+.s2-axis-t{flex:1 1 auto;min-width:0;}
+.s2-axis-t b{display:block;font-size:18px;line-height:1.25;font-weight:830;letter-spacing:-.025em;}
+.s2-axis-t em{display:block;margin-top:3px;font-style:normal;font-size:12.5px;line-height:1.4;color:var(--muted,#5D6C68);word-break:keep-all;}
+.s2-axis-go{flex:0 0 auto;font-size:18px;font-weight:800;color:var(--muted,#5D6C68);}
+.s2-pane{margin:16px 0 0;}
+.s2-pane-h{margin:0 0 10px;font-size:16px;font-weight:820;letter-spacing:-.02em;color:var(--ink,#16211E);word-break:keep-all;}
+.s2-items{display:grid;gap:10px;}
+.s2-item{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:11px 14px;border:1.5px solid var(--line,#DDE3DF);border-radius:16px;background:#fff;font-family:inherit;text-align:left;cursor:pointer;color:var(--ink,#16211E);transition:.15s;}
+.s2-item:hover{border-color:var(--mint-2,#9FD4C7);background:#F7FBF9;}
+.s2-item-ico{flex:0 0 auto;font-size:24px;line-height:1;}
+.s2-item-t{flex:1 1 auto;min-width:0;}
+.s2-item-t b{display:block;font-size:16.5px;line-height:1.25;font-weight:790;letter-spacing:-.02em;}
+.s2-item-t em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;line-height:1.4;color:var(--muted,#5D6C68);word-break:keep-all;}
+.s2-item-go{flex:0 0 auto;font-size:18px;font-weight:800;color:var(--muted,#5D6C68);}
+.s2-extra{margin:24px 0 0;padding:14px 0 0;border-top:1px solid var(--line,#DDE3DF);}
+.s2-extra-h{margin:0 0 4px;font-size:16px;font-weight:820;letter-spacing:-.02em;color:var(--ink,#16211E);}
+.s2-extra-sub{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:var(--muted,#5D6C68);}
+.s2-extra-row{display:flex;align-items:center;gap:10px;min-height:58px;padding:7px 2px;border-bottom:1px solid var(--line-2,#ECEFED);}
+.s2-extra-ico{flex:0 0 auto;font-size:22px;line-height:1;}
+.s2-extra-t{flex:1 1 auto;min-width:0;}
+.s2-extra-t b{display:block;font-size:15.5px;line-height:1.25;font-weight:760;letter-spacing:-.02em;}
+.s2-extra-t em{display:block;font-style:normal;font-size:12px;line-height:1.35;color:var(--muted,#5D6C68);}
+.s2-switch{flex:0 0 auto;position:relative;width:58px;height:34px;border-radius:999px;border:0;background:#C9D3D0;cursor:pointer;padding:0;transition:background .15s;}
+.s2-switch span{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s;}
+.s2-switch[aria-checked="true"]{background:#0B6B5B;}
+.s2-switch[aria-checked="true"] span{transform:translateX(24px);}
+.s2-extra-body{margin:8px 0 14px;padding:12px;border:1px dashed var(--line,#DDE3DF);border-radius:14px;background:#FAFCFB;}
+.s2-backwrap{margin:18px 0 0;display:flex;justify-content:center;}
+.s2-back{width:100%;min-height:56px;border:1.5px solid var(--line,#DDE3DF);border-radius:16px;background:#fff;font-family:inherit;font-size:16px;font-weight:760;color:var(--ink,#16211E);cursor:pointer;}
+.dw-verify{display:block;margin:0 0 10px;padding:7px 10px;border-radius:10px;font-size:12.5px;font-weight:800;text-align:center;line-height:1.35;}
+.dw-verify.is-trial{background:#FBF1E3;color:#8A5A12;}
+.dw-verify.is-ok{background:#E7F5EE;color:#0B6B4F;}
+@media (max-width:600px){
+  .s2-axes{grid-template-columns:1fr;}
+  .s2-axis{min-height:68px;padding:12px 13px;}
+}
+
+/* ── 손님 화면에 공개하기 — 초간단 인증 시트 ── */
+.vf-q{margin:4px 0 10px;font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink,#16211E);word-break:keep-all;}
+.vf-big{display:grid;gap:10px;}
+.vf-bigbtn{display:block;width:100%;min-height:66px;padding:13px 15px;border:1.5px solid var(--line,#DDE3DF);border-radius:16px;background:#fff;font-family:inherit;font-size:16px;text-align:left;cursor:pointer;color:var(--ink,#16211E);line-height:1.3;}
+.vf-bigbtn b{display:block;font-size:17px;font-weight:820;letter-spacing:-.02em;}
+.vf-bigbtn em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;color:var(--muted,#5D6C68);}
+.vf-bigbtn:hover{border-color:var(--mint-2,#9FD4C7);background:#F7FBF9;}
+.vf-or{display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--muted,#5D6C68);font-size:12.5px;}
+.vf-or::before,.vf-or::after{content:"";flex:1 1 auto;height:1px;background:var(--line,#DDE3DF);}
+.vf-phone{border:1.5px solid var(--line,#DDE3DF);border-radius:16px;padding:12px;background:#FAFCFB;}
+.vf-phone-k{margin:0 0 2px;font-size:13.5px;font-weight:760;line-height:1.4;word-break:keep-all;}
+.vf-phone-n{margin:0 0 8px;font-size:19px;font-weight:840;letter-spacing:.01em;color:var(--ink,#16211E);}
+.vf-code-row{display:flex;gap:8px;margin-bottom:8px;}
+.vf-code-row input{flex:1 1 auto;min-width:0;height:50px;border:1.5px solid var(--line,#DDE3DF);border-radius:12px;font-family:inherit;font-size:20px;font-weight:700;letter-spacing:.24em;text-align:center;}
+.vf-code-row .vf-btn{flex:0 0 auto;width:auto;min-height:50px;padding:0 14px;font-size:14.5px;}
+.vf-form{display:grid;gap:10px;}
+.vf-f{display:block;font-size:13px;font-weight:700;color:#3E4F4A;}
+.vf-f input{display:block;width:100%;height:50px;margin-top:4px;padding:0 12px;border:1.5px solid var(--line,#DDE3DF);border-radius:12px;font-family:inherit;font-size:16px;box-sizing:border-box;}
+.vf-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:0 16px;border:1.5px solid var(--line,#DDE3DF);border-radius:14px;background:#fff;font-family:inherit;font-size:16px;font-weight:780;color:var(--ink,#16211E);cursor:pointer;letter-spacing:-.01em;}
+.vf-btn.primary{background:#0B6B5B;border-color:#0B6B5B;color:#fff;}
+.vf-btn:hover{filter:brightness(1.03);}
+.vf-note{margin:10px 0 0;font-size:12px;line-height:1.6;color:var(--muted,#5D6C68);word-break:keep-all;}
+.vf-ok{margin:0 0 8px;padding:12px;border-radius:12px;background:#E7F5EE;color:#0B6B4F;font-size:14.5px;font-weight:760;line-height:1.55;word-break:keep-all;}
+.vf-ok.wait{background:#FBF1E3;color:#8A5A12;}
+.vf-acts{display:flex;gap:8px;margin-top:10px;}
+.vf-acts .vf-btn{flex:1 1 0;min-height:52px;}
+.vf-back{display:inline-block;margin:0 0 8px;padding:4px 0;border:0;background:none;font-family:inherit;font-size:13px;font-weight:700;color:var(--muted,#5D6C68);text-decoration:underline;cursor:pointer;}
+
+/* ── 손님 내 기록 모달 (내 예약/문의 · 내 리뷰/찜) ── */
+.gmy-h{margin:14px 0 7px;font-size:15.5px;font-weight:820;letter-spacing:-.02em;}
+.gmy-h:first-child{margin-top:0;}
+.gmy-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.gmy-list li{border:1px solid var(--line,#DDE3DF);border-radius:12px;padding:10px 12px;background:#fff;}
+.gmy-list li b{display:block;font-size:14.5px;font-weight:780;}
+.gmy-list li span{display:block;margin-top:2px;font-size:12.5px;color:var(--muted,#5D6C68);line-height:1.45;}
+.gmy-list li em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;color:#3E4F4A;}
+.gmy-list li small{display:block;margin-top:2px;font-size:11px;color:var(--muted,#5D6C68);}
+.gmy-empty{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted,#5D6C68);word-break:keep-all;}
+.gmy-note{margin:8px 0 0;font-size:12px;color:var(--muted,#5D6C68);}
+.gmy-acts{margin-top:14px;}
+
+/* 2026-12-22 의장 지시 — 캄프 안에서는 오직 캄프 기능만.
+   다른 플랫폼(생태계 13개 사이트) 카드·링크 묶음은 푸터에서도 숨긴다. */
+.foot .eco,.foot .foot-head,.foot .foot-sales,.foot-dev a[href^="https://"]{display:none !important;}
+/* 2026-12-22 — 캄프 밖 다른 도메인으로 나가는 링크는 메인·푸터에서 숨긴다 (통합 로그인 위젯만 예외) */
+.agent-finder__all{display:none !important;}
+.foot-links a[href^="https://"]{display:none !important;}

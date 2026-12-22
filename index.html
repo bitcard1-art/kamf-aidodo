@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261221clean1">
-<link rel="stylesheet" href="assets/place.css?v=20261222owners1">
+<link rel="stylesheet" href="assets/place.css?v=20261222simple2">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220login1">
 <link rel="stylesheet" href="assets/pay-welfare.css?v=20261220cases1">
@@ -319,9 +319,9 @@
         </button>
         <!-- 2026-12-21 손님 화면 다이어트: 「안내문 복사」 버튼은 손님 헤더에서 내렸다(사장님 헤더에만 유지). -->
         <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light"></div>
-        <button type="button" class="pl-login" id="ownerLoginBtn" title="사장님 로그인 · KAMF 통합 로그인" data-i18n-title="ownerLoginTitle">
+        <button type="button" class="pl-login" id="ownerLoginBtn" title="사장님 등록(인증) · 내 매장" aria-label="사장님 등록(인증) · 내 매장">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c0-3.5 3.1-5.6 7-5.6s7 2.1 7 5.6"/></svg>
-          <span data-pl="login">사장님 로그인</span><span class="pl-login-s" data-pl="loginShort">로그인</span>
+          <span data-pl="login">사장님 등록(인증)</span><span class="pl-login-s" data-pl="loginShort">사장님 등록</span>
         </button>
         <button type="button" class="pl-menu" id="placeMenuBtn" aria-controls="placeDrawer" aria-expanded="false" aria-haspopup="dialog" aria-label="메뉴" data-i18n-aria="menu" title="메뉴" data-i18n-title="menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -1519,6 +1519,36 @@
   </div>
 </div>
 
+<!-- 손님 화면에 공개하기 — 초간단 10~20초 인증 시트 (국내 3칸 / 해외 Google·매장 전화 6자리) -->
+<div class="modal" id="verifyModal" role="dialog" aria-modal="true" aria-labelledby="verifyTitle" hidden>
+  <div class="modal-veil" data-vclose></div>
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="verifyTitle">손님 화면에 공개하기</h3>
+        <p id="verifyLead"></p>
+      </div>
+      <button type="button" class="modal-x" data-vclose aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
+    </div>
+    <div class="modal-body" id="verifyBody"></div>
+  </div>
+</div>
+
+<!-- 손님 — 내 예약/문의 · 내 리뷰/찜 -->
+<div class="modal" id="gmyModal" role="dialog" aria-modal="true" aria-labelledby="gmyTitle" hidden>
+  <div class="modal-veil" data-gmclose></div>
+  <div class="modal-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="gmyTitle">내 예약/문의</h3>
+        <p id="gmyLead"></p>
+      </div>
+      <button type="button" class="modal-x" data-gmclose aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
+    </div>
+    <div class="modal-body" id="gmyBody"></div>
+  </div>
+</div>
+
 <!-- 매장 정보 입력 · QR 등록 (손님·새 사장님) -->
 <div class="modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
   <div class="modal-veil" data-qclose></div>
@@ -1754,7 +1784,7 @@
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/real-photos.js?v=20261222rp1"></script>
 <script defer src="assets/thumbs.js?v=20261222rp1"></script>
-<script defer src="assets/app.js?v=20261222terms1"></script>
+<script defer src="assets/app.js?v=20261222simple2"></script>
 <script defer src="assets/intl-regions.js?v=20261219trend1"></script>
 <script defer src="assets/iksan.js?v=20261222home3d"></script>
 <script src="/assets/agent-finder.js?v=20261222lang1" defer></script>
