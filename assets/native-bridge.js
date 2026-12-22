@@ -111,10 +111,24 @@
       else if (P.App.exitApp) P.App.exitApp();
     });
 
+    // 로그인 복귀 — 앱 안 WebView 는 Google OAuth 를 직접 열면 disallowed_useragent 로 막히므로
+    // OAuth 는 외부 브라우저에서 끝나고, cloud.aidodo.kr/account/ 가 앱 스킴
+    // (aidodo-kamf://auth-return?to=<콜백 주소>)으로 토큰 주소를 넘긴다. 그 주소를 WebView 에서 다시 연다.
+    var tryAuthReturn = function (url) {
+      try {
+        var au = new URL(url);
+        if (au.protocol === SCHEME + ':' && (au.host === 'auth-return' || au.pathname === '/auth-return')) {
+          var to = au.searchParams.get('to') || '';
+          if (/^https:\/\/cloud\.aidodo\.kr\/account\//i.test(to)) { location.href = to; return true; }
+        }
+      } catch (e) { /* noop */ }
+      return false;
+    };
+
     // 딥링크: aidodo-showcase://memo?x=1  또는 https://showcase.aidodo.kr/#memo
     P.App.addListener('appUrlOpen', function (ev) {
       var url = ev && ev.url;
-      if (!url) return;
+      if (!url || tryAuthReturn(url)) return;
       var path = '';
       try {
         var u = new URL(url);
@@ -125,6 +139,10 @@
       } catch (e) { path = ''; }
       if (path) location.hash = path.indexOf('#') === 0 ? path : '#' + path;
     });
+    // 앱이 종료된 상태에서 로그인 복귀 딥링크로 열린 경우
+    try {
+      if (P.App.getLaunchUrl) P.App.getLaunchUrl().then(function (r) { if (r && r.url) tryAuthReturn(r.url); }).catch(function () {});
+    } catch (e) { /* noop */ }
   }
 
   // ── 4. 외부 링크 라우팅 ─────────────────────────────────────
