@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "generated": "2026-12-22",
+  "source": "OSM Map Features · Overture Places taxonomy · Google Places API(New) Place Types · Kakao Local category_group_code",
+  "note": "KAMF 카테고리 정규화 1파일 — 칩·검색어 별칭·OSM/Overture/Google/Kakao 코드·5개 언어 라벨. 해외 한글 '맛집'은 food 카테고리 + 현지 기본 정렬, 한식은 상위 10곳 중 최대 korean.max_in_top10곳으로만 강등(명시 검색 '한식'은 cuisine 필터로 정상 검색).",
+  "categories": {
+    "food": {
+      "labels": {"ko": "맛집", "en": "Food", "vi": "Món ăn", "ja": "グルメ", "zh": "美食"},
+      "osm": ["amenity=restaurant", "amenity=fast_food", "amenity=food_court", "amenity=pub", "amenity=bar", "cuisine=*"],
+      "overture": ["restaurant", "fast_food_restaurant", "vietnamese_restaurant", "pub", "bar"],
+      "google_types": ["restaurant", "fast_food_restaurant", "vietnamese_restaurant", "korean_restaurant", "seafood_restaurant", "bar", "pub"],
+      "kakao": ["FD6"],
+      "kamf": {"catL": ["음식"]},
+      "aliases": {
+        "ko": ["맛집", "음식", "음식점", "식당", "먹거리", "밥집", "한끼", "식사", "점심", "저녁"],
+        "en": ["food", "restaurant", "eat", "meal", "dining", "eatery"],
+        "vi": ["quán ăn", "nhà hàng", "đồ ăn", "quán"],
+        "ja": ["レストラン", "料理", "食事", "グルメ"],
+        "zh": ["美食", "餐厅", "料理", "餐廳"]
+      }
+    },
+    "cafe": {
+      "labels": {"ko": "카페", "en": "Cafe", "vi": "Cà phê", "ja": "カフェ", "zh": "咖啡"},
+      "osm": ["amenity=cafe", "shop=coffee", "shop=bakery"],
+      "overture": ["cafe", "coffee_shop", "bakery", "dessert_shop"],
+      "google_types": ["cafe", "coffee_shop", "bakery", "dessert_shop"],
+      "kakao": ["CE7"],
+      "kamf": {"catM": ["비알코올", "카페"]},
+      "aliases": {
+        "ko": ["카페", "커피", "커피숍", "디저트", "베이커리", "제과"],
+        "en": ["cafe", "coffee", "bakery", "dessert"],
+        "vi": ["cà phê", "cafe", "tiệm bánh"],
+        "ja": ["カフェ", "喫茶店", "ベーカリー"],
+        "zh": ["咖啡", "咖啡廳", "麵包店"]
+      }
+    },
+    "hotel": {
+      "labels": {"ko": "호텔", "en": "Hotels", "vi": "Khách sạn", "ja": "ホテル", "zh": "飯店"},
+      "osm": ["tourism=hotel", "tourism=motel", "tourism=hostel", "tourism=guest_house", "tourism=apartment"],
+      "overture": ["hotel", "motel", "hostel", "guest_house", "bed_and_breakfast"],
+      "google_types": ["hotel", "lodging", "resort_hotel", "motel", "hostel"],
+      "kakao": ["AD5"],
+      "kamf": {"catL": ["숙박"]},
+      "aliases": {
+        "ko": ["호텔", "숙박", "숙소", "리조트"],
+        "en": ["hotel", "stay", "hostel", "resort"],
+        "vi": ["khách sạn", "resort", "nhà nghỉ"],
+        "ja": ["ホテル", "宿泊", "旅館"],
+        "zh": ["飯店", "酒店", "住宿"]
+      }
+    },
+    "hospital": {
+      "labels": {"ko": "병원", "en": "Hospitals", "vi": "Bệnh viện", "ja": "病院", "zh": "醫院"},
+      "osm": ["amenity=hospital", "amenity=clinic", "amenity=doctors", "amenity=pharmacy"],
+      "overture": ["hospital", "clinic", "pharmacy", "dentist"],
+      "google_types": ["hospital", "doctor", "dentist", "pharmacy"],
+      "kakao": ["HP8", "PM9"],
+      "kamf": {"catL": ["보건의료"]},
+      "aliases": {
+        "ko": ["병원", "의원", "치과", "한의원", "약국"],
+        "en": ["hospital", "clinic", "doctor", "dentist", "pharmacy"],
+        "vi": ["bệnh viện", "phòng khám", "nha khoa", "nhà thuốc"],
+        "ja": ["病院", "クリニック", "歯科"],
+        "zh": ["醫院", "診所", "牙科"]
+      }
+    },
+    "fuel": {
+      "labels": {"ko": "주유소", "en": "Gas", "vi": "Trạm xăng", "ja": "ガソリン", "zh": "加油站"},
+      "osm": ["amenity=fuel", "amenity=charging_station"],
+      "overture": ["gas_station", "electric_vehicle_charging_station"],
+      "google_types": ["gas_station", "electric_vehicle_charging_station"],
+      "kakao": ["OL7"],
+      "kamf": {"catS": ["주유소"]},
+      "aliases": {
+        "ko": ["주유소", "주차"],
+        "en": ["gas", "fuel", "petrol"],
+        "vi": ["trạm xăng", "cây xăng"],
+        "ja": ["ガソリンスタンド", "ガソリン"],
+        "zh": ["加油站"]
+      }
+    },
+    "landmark": {
+      "labels": {"ko": "랜드마크", "en": "Landmark", "vi": "Địa danh", "ja": "ランドマーク", "zh": "地標"},
+      "osm": ["tourism=attraction", "tourism=museum", "tourism=viewpoint", "tourism=gallery", "historic=*", "place=suburb", "place=quarter", "amenity=marketplace", "leisure=park"],
+      "overture": ["tourist_attraction", "museum", "market", "park", "landmark"],
+      "google_types": ["tourist_attraction", "museum", "market", "park", "church", "place_of_worship"],
+      "kakao": ["AT4", "CT1"],
+      "kamf": {"cats": ["관광·여가"], "exclude_kinds": ["club"]},
+      "aliases": {
+        "ko": ["랜드마크", "관광", "명소", "관광지"],
+        "en": ["landmark", "attraction", "sightseeing"],
+        "vi": ["địa danh", "du lịch", "điểm tham quan"],
+        "ja": ["ランドマーク", "観光", "名所"],
+        "zh": ["地標", "景點", "觀光"]
+      }
+    },
+    "shop": {
+      "labels": {"ko": "쇼핑", "en": "Shop", "vi": "Mua sắm", "ja": "ショッピング", "zh": "購物"},
+      "osm": ["shop=*", "amenity=marketplace"],
+      "overture": ["shopping_center", "department_store", "supermarket", "convenience_store"],
+      "google_types": ["shopping_mall", "department_store", "supermarket", "store"],
+      "kakao": ["MT1", "CS2"],
+      "kamf": {"catL": ["소매", "예술·스포츠"]},
+      "aliases": {
+        "ko": ["쇼핑", "쇼핑몰", "마트", "편의점"],
+        "en": ["shop", "shopping", "mall", "supermarket"],
+        "vi": ["mua sắm", "siêu thị", "chợ"],
+        "ja": ["ショッピング", "スーパー"],
+        "zh": ["購物", "超市", "商場"]
+      }
+    },
+    "service": {
+      "labels": {"ko": "편의시설", "en": "Services", "vi": "Tiện ích", "ja": "生活施設", "zh": "生活設施"},
+      "osm": ["amenity=bank", "amenity=post_office", "amenity=atm", "amenity=car_repair", "shop=laundry"],
+      "overture": ["bank", "post_office", "laundry", "auto_repair"],
+      "google_types": ["bank", "post_office", "atm", "car_repair", "laundry"],
+      "kakao": ["BK9", "PO3", "AG2", "PK6"],
+      "kamf": {"catL": ["수리·개인", "과학·기술", "교육", "부동산", "보건의료"]},
+      "aliases": {
+        "ko": ["은행", "편의시설", "세탁", "미용실"],
+        "en": ["bank", "service", "laundry", "salon"],
+        "vi": ["ngân hàng", "tiện ích"],
+        "ja": ["銀行", "生活施設"],
+        "zh": ["銀行", "生活設施"]
+      }
+    }
+  },
+  "chips": {
+    "음식": "food",
+    "맛집": "food",
+    "비알코올": "cafe",
+    "카페": "cafe",
+    "커피": "cafe",
+    "숙박": "hotel",
+    "호텔": "hotel",
+    "hotel": "hotel",
+    "병원": "hospital",
+    "hospital": "hospital",
+    "주유소": "fuel",
+    "gas": "fuel",
+    "open": "open"
+  },
+  "korean": {
+    "cuisine_aliases": ["한식", "한국", "korean", "hàn quốc", "han quoc", "한식당", "한식집", "한국음식", "한국요리"],
+    "max_in_top10": 2,
+    "note": "해외 도시에서 카테고리 브라우즈(칩·'맛집')일 때만 한식을 상위 10곳 중 최대 max_in_top10곳으로 강등. '한식'을 직접 검색하면 cuisine 필터로 정상 검색한다."
+  },
+  "local_food_query": {
+    "VN": "nhà hàng",
+    "JP": "レストラン",
+    "TH": "ร้านอาหาร",
+    "TW": "餐廳",
+    "HK": "餐廳",
+    "CN": "餐厅",
+    "MY": "restaurant",
+    "SG": "restaurant",
+    "ID": "restaurant",
+    "PH": "restaurant",
+    "KR": "",
+    "default": "restaurant"
+  }
+}

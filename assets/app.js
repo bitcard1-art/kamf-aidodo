@@ -5670,16 +5670,51 @@
     } catch (e) {}
     setTimeout(function () { dfProgramMove = false; }, 900);
   }
+  /* 구글 링크 — place_id 가 진짜 Google place_id('ChIJ…')면 그 매장 1곳으로 고정한다.
+     통합 검색 응답의 디렉토리 레코드는 google_place_id 자리에 내부 id('osmnode…')가 올 때도 있어
+     그대로 query_place_id 에 실으면 구글이 엉뚱한 결과를 낸다(2026-12-22 제보).
+     place_id 가 없으면 상호 + 주소 + 좌표로 좁히고, '40'·'A.teo' 같은 짧은·숫자 상호는 좌표만으로 찾는다. */
+  function gpValidPlaceId(pid) {
+    return /^Ch[A-Za-z0-9_-]{10,}$/.test(String(pid || ''));
+  }
+  function gpNameAmbiguous(name) {
+    const n = String(name || '').trim();
+    if (!n) return true;
+    if (/^\d+[A-Za-z]?$/.test(n)) return true;
+    if (/^\d+[A-Za-z]?\s+[\p{L}\s.'’-]+$/u.test(n)) return true;
+    return n.replace(/[\s.'’`-]/g, '').length <= 4;
+  }
   function gpMapsHref(it) {
-    const q = [it.name, it.address].filter(Boolean).join(' ').trim();
-    const pid = it.google_place_id || it.place_id || '';
-    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + (pid ? '&query_place_id=' + encodeURIComponent(pid) : '');
+    const name = String((it && it.name) || '').trim();
+    const addr = String((it && (it.address || it.addr)) || '').trim();
+    const pid = it ? (gpValidPlaceId(it.google_place_id) ? it.google_place_id : (gpValidPlaceId(it.place_id) ? it.place_id : '')) : '';
+    if (pid) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name || pid) + '&query_place_id=' + encodeURIComponent(pid);
+    }
+    const lat = Number(it && it.lat), lng = Number(it && it.lng);
+    const hasCoord = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
+    const coord = hasCoord ? (lat + ',' + lng) : '';
+    if (coord && gpNameAmbiguous(name)) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(coord);
+    }
+    const area = gpAreaName();
+    const parts = [name, addr || area];
+    if (coord) parts.push(coord);
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(parts.filter(Boolean).join(' ').trim());
   }
   function gpSearchHref(it) {
-    const area = gpAreaName();
-    const q = [it.name, area, '메뉴 리뷰'].filter(Boolean).join(' ');
-    return 'https://www.google.com/search?q=' + encodeURIComponent(q);
+    /* 두 번째 버튼(메뉴·영업정보)도 같은 정확한 매장 1곳을 연다 — 이름+지역 웹검색은 동명이인을 먼저 보여 줬다. */
+    return gpMapsHref(it);
   }
+  /* 상세 화면 공용 구글 링크 — 진짜 place_id 가 있으면 /maps/search?api=1&query=…&query_place_id=… 로 고정,
+     없으면 통합 검색이 준 google_url(cid), 그것도 없으면 좌표·주소로 좁힌 검색 링크. */
+  function dfGoogleHref(it) {
+    if (it && (gpValidPlaceId(it.google_place_id) || gpValidPlaceId(it.place_id))) return gpMapsHref(it);
+    return (it && it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it);
+  }
+
+  /* 딥링크 회귀 테스트용(읽기 전용) — P0-3 */
+  try { window.KAMF_LINK_TEST = { gpMapsHref: gpMapsHref, gpSearchHref: gpSearchHref, gpValidPlaceId: gpValidPlaceId }; } catch (e) {}
 
   /* 손님 화면 카드 — 매장명 · 업종 · 평점/리뷰 · 주소 · 구글 지도/검색 버튼 · 캄프 지도에서 보기만. */
   function gpCard(it, i) {
@@ -5691,7 +5726,7 @@
       : '';
     const placeLine = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
     const thumb = gpThumbHTML(it, 'ik-thumb ik-thumb-sm');
-    const gmap = it.google_url || gpMapsHref(it);
+    const gmap = (gpValidPlaceId(it.google_place_id) || gpValidPlaceId(it.place_id)) ? gpMapsHref(it) : (it.google_url || gpMapsHref(it));
     const lat = Number(it.lat), lng = Number(it.lng);
     const hasCoord = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
     return '<article class="ik-card ik-gp-card" data-gp-kind="' + (isCorp ? 'corp' : 'smb') + '" data-gp-idx="' + i + '">' +
@@ -5759,6 +5794,14 @@
     if (more && !gpMoreBusy) more.textContent = '';
   }
 
+  /* 해외 맛집 검색 결과에 섞여 오는 비음식(호텔·약국·마트 등)을 거른다 — 현지어 'nhà hàng' 검색이
+     이름이 비슷한 다른 업종을 함께 돌려줄 때가 있다. 음식 업종만 남긴다. */
+  function gpFoodCategoryOk(s) {
+    const c = String((s && s.category) || '') + ' ' + String((s && s.basic_category) || '');
+    if (!c.trim()) return true;
+    if (/호텔|숙박|모텔|리조트|약국|병원|의원|치과|마트|슈퍼|편의점|부동산|미용|스파|마사지|은행|세탁|주유|학원|여행사|렌터카|차량/.test(c)) return false;
+    return /음식|식당|레스토랑|주점|카페|커피|베이커리|제과|분식|치킨|피자|스시|초밥|고기|해산물|요리|뷔페|호프|스테이크|일식|중식|양식|이탈리안|프랑스|인도|태국|멕시코|베트남|쌀국수|국수|restaurant|cafe|food|bistro|bar|pub/i.test(c);
+  }
   function gpRender(d, q, append) {
     const box = document.getElementById('ikGp');
     const grid = document.getElementById('ikGpGrid');
@@ -5766,7 +5809,13 @@
     const note = document.getElementById('ikGpNote');
     const more = document.getElementById('ikGpMore');
     if (!box || !grid) return;
-    const raw = (d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
+    let raw = (d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
+    /* 해외 맛집 칩·검색(현지어 대표 낱말로 보낸 검색)이면 음식 업종만 남긴다. */
+    const foodQ = dfOverseasFoodQuery();
+    if (foodQ && q === foodQ) {
+      const foodOnly = raw.filter(gpFoodCategoryOk);
+      if (foodOnly.length) raw = foodOnly;
+    }
     const list = gpDedupe(append ? gpLast.concat(raw) : raw);
     if (!list.length) {
       box.hidden = true; gpLast = []; gpNextOffset = null; gpMoreReset();
@@ -5909,6 +5958,7 @@
       category: [it.catM, it.catS].filter(Boolean).join(' · ') || it.catL || '',
       catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', address: it.addr || '', lat: it.lat, lng: it.lng,
       rating: 0, review_count: 0, photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || it.photo || '', phone: it.phone || '', hours: it.hours || '',
+      google_place_id: (it && (it.google_place_id || it.place_id)) || '', google_maps_url: (it && (it.google_maps_url || it.google_url)) || '',
       entity_type: 'smb'
     };
   }
@@ -6180,12 +6230,22 @@
     if (failed) return '';
     const waiting = (!data);
     const sc = data ? dfDtScoreOf(data) : null;
-    const hasScore = !!(sc && sc.score != null);
-    const lbl = L5('KAMF 추천 점수', 'KAMF recommendation', 'Điểm KAMF gợi ý', 'KAMFおすすめスコア', 'KAMF 推薦分數');
-    const frame = L5('Google · NAVER · Kakao · KAMF 종합 기준', 'Google · NAVER · Kakao · KAMF combined', 'Google · NAVER · Kakao · KAMF tổng hợp', 'Google・NAVER・Kakao・KAMF 総合', 'Google · NAVER · Kakao · KAMF 綜合');
+    /* 평점이 한 플랫폼(Google)뿐이면 보정 점수 대신 그 플랫폼의 실제 평점을 그대로 보여 준다 —
+       카드 배지의 'Google ★4.3' 과 이 점수가 같은 숫자가 된다(2026-12-22: ★4.2 vs 4.3 불일치). */
+    const single = (sc && sc.single) ? sc.single : null;
+    const shown = single ? single.rating : (sc ? sc.score : null);
+    const hasScore = (shown != null);
+    const sNm = single ? dfDtSrcName(single.kind) : '';
+    const lbl = single
+      ? L5(sNm + ' 평점', sNm + ' rating', 'Điểm ' + sNm, sNm + 'の評価', sNm + ' 評分')
+      : L5('KAMF 추천 점수', 'KAMF recommendation', 'Điểm KAMF gợi ý', 'KAMFおすすめスコア', 'KAMF 推薦分數');
+    const frame = single
+      ? L5('KAMF 추천 · ' + sNm + ' 공개 평점 그대로', 'KAMF pick · ' + sNm + ' public rating as shown', 'KAMF gợi ý · điểm công khai ' + sNm + ' nguyên gốc', 'KAMFおすすめ · ' + sNm + 'の公開評価そのまま', 'KAMF 推薦 · ' + sNm + ' 公開評分原樣')
+      : L5('Google · NAVER · Kakao · KAMF 종합 기준', 'Google · NAVER · Kakao · KAMF combined', 'Google · NAVER · Kakao · KAMF tổng hợp', 'Google・NAVER・Kakao・KAMF 総合', 'Google · NAVER · Kakao · KAMF 綜合');
     let val;
     if (waiting) val = '<b class="df-dt-rec-v is-wait">' + L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…') + '</b>';
-    else if (hasScore) val = '<b class="df-dt-rec-v">★ ' + Number(sc.score).toFixed(1) + '</b>';
+    else if (hasScore) val = '<b class="df-dt-rec-v">★ ' + Number(shown).toFixed(1) + '</b>';
+    else if (sc && sc.untrusted) val = '<b class="df-dt-rec-v is-none">' + L5('평점 미확인', 'Rating unverified', 'Chưa xác nhận điểm', '評価未確認', '評分未確認') + '</b>';
     else val = '<b class="df-dt-rec-v is-none">' + L5('평점 없음', 'No rating', 'Chưa có điểm', '評価なし', '尚無評分') + '</b>';
     const basis = (!waiting && hasScore) ? dfDtRecBasis(sc) : '';
     return '<section class="df-dt-rec' + (hasScore ? '' : ' is-none') + '" id="dfDtRec" aria-label="' + esc(lbl) + '">' +
@@ -6340,7 +6400,7 @@
     const p = (data && data.platforms) || {};
     const waiting = (!data && !failed);
     const fb = {
-      google: (it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it),
+      google: dfGoogleHref(it),
       naver: dfNaverHref(it),
       kakao: dfKakaoHref(it)
     };
@@ -6427,7 +6487,7 @@
     const headRate = dfDtHeadRateHtml(it, data);
     const phone = it.phone || '';
     const tel = dfTelHref(phone);
-    const gmap = (it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it);
+    const gmap = dfGoogleHref(it);
     const naver = dfNaverHref(it);
     const kakao = dfKakaoHref(it);
     const linkedKey = dfLinkedKeyFor(it);
@@ -6479,7 +6539,7 @@
   function dfShareDetail() {
     const it = dfDetail;
     if (!it) return;
-    const url = (it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it);
+    const url = dfGoogleHref(it);
     const txt = [it.name, it.address].filter(Boolean).join(' · ');
     try {
       if (navigator.share) {
@@ -7541,8 +7601,10 @@
     }
     const eff = dfEffQuery();
     /* 검색어가 없어도 병원·주유소 칩은 라이브 통합 검색(places-search)으로 결과를 채운다 —
-       해외(OSM) 데이터에는 주유소가 거의 없고 병원도 적어 지역 DB만으로는 결과가 비거나 빈약하다. */
-    gpQuery = String(eff || '').trim() || dfChipGpQuery();
+       해외(OSM) 데이터에는 주유소가 거의 없고 병원도 적어 지역 DB만으로는 결과가 비거나 빈약하다.
+       해외 맛집 칩은 한글 '맛집' 대신 현지어/영문 대표 낱말('nhà hàng'·'restaurant')로 찾는다. */
+    const effTxt = String(eff || '').trim();
+    gpQuery = dfFoodWordQuery(effTxt) || effTxt || dfChipGpQuery();
     const intent = dfIntent(eff);
     /* 검색어에서 동을 인식했고 이미 그 시·군·구에 있으면 행정동 필터로 걸어 "그 동 매장"만 남긴다. */
     const det = dfDetect();
@@ -8175,8 +8237,46 @@
     }[k] || k;
   }
   /* 병원·주유소 칩 → 라이브 통합 검색(places-search) 검색어. 해외·국내 모두 이 말로 결과가 확인되었다(2026-12-22 실측). */
+  /* P0-2 categories.json — 칩→카테고리 ID · OSM/Overture/Google/Kakao 코드 · 5개 언어 라벨 (data/categories.json).
+     여기서는 해외 도시 '맛집' 검색어(local_food_query: VN 'nhà hàng', JP 'レストラン', 그 외 'restaurant')를 읽는다. */
+  let dfCategoriesData = null, dfCategoriesTried = false;
+  function dfCategories() {
+    if (!dfCategoriesTried) {
+      dfCategoriesTried = true;
+      try {
+        fetch('data/categories.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          if (j && j.categories) dfCategoriesData = j;
+        }, function () {});
+      } catch (e) {}
+    }
+    return dfCategoriesData;
+  }
+  /* 해외 도시 대표 음식 검색어 — 한글 '맛집'을 그대로 Google 에 보내면 한식당 위주로 돌아온다(2026-12-22 제보).
+     해외(비한국) 도시에서는 현지어·영문 대표 낱말을 쓴다: 베트남 'nhà hàng', 그 외 'restaurant'. 국내는 ''(지역 DB로 충분). */
+  function dfOverseasFoodQuery() {
+    try {
+      const m = (window.KAMF_IKSAN && window.KAMF_IKSAN.regionMeta) ? window.KAMF_IKSAN.regionMeta() : null;
+      if (!m || !m.ext) return '';
+      const g = String(m.group || ''), sido = String(m.sido || '');
+      const cc = g.indexOf('EXT') === 0 ? g.slice(3) : '';
+      const cat = dfCategories();
+      const map = (cat && cat.local_food_query) || null;
+      if (cc && map && Object.prototype.hasOwnProperty.call(map, cc)) return String(map[cc] || '');
+      if (g === 'EXTVN' || /베트남|vietnam|việt nam/i.test(sido)) return 'nhà hàng';
+      return (map && map.default) || 'restaurant';
+    } catch (e) { return ''; }
+  }
+  /* 해외에서 사용자가 입력한 낱말이 '맛집' 같은 한글 업종 낱말뿐이면 null → 현지어 대표 낱말로 바꾼다. */
+  function dfFoodWordQuery(s) {
+    const q = String(s || '').trim().toLowerCase();
+    if (!q) return '';
+    return /^(맛집|음식|음식점|식당|맛집\s*추천|맛있는\s*곳|로컬\s*맛집)$/.test(q) ? dfOverseasFoodQuery() : '';
+  }
+  /* 업종 칩 → 라이브 통합 검색(places-search) 검색어.
+     병원·주유소(2026-12-22) + 해외 도시의 맛집 칩(현지어/영문 대표 낱말 — 2026-12-22 추가). */
   function dfChipGpQuery() {
     if (!dirChip) return '';
+    if (dirChip === '음식' || dirChip === '맛집') return dfOverseasFoodQuery();
     return ({ '병원': '병원', '주유소': '주유소' })[dirChip] || '';
   }
 
@@ -8231,7 +8331,7 @@
     const bits = [];
     if (c.cat) bits.push(c.cat);
     if (c.score != null) bits.push(L5('KAMF 추천 ★' + Number(c.score).toFixed(1), 'KAMF score ★' + Number(c.score).toFixed(1), 'Điểm KAMF ★' + Number(c.score).toFixed(1), 'KAMF推薦 ★' + Number(c.score).toFixed(1), 'KAMF 推薦 ★' + Number(c.score).toFixed(1)) + (c.reviews ? L5(' · 리뷰 ' + Number(c.reviews).toLocaleString(), ' · ' + Number(c.reviews).toLocaleString() + ' reviews', ' · ' + Number(c.reviews).toLocaleString() + ' đánh giá', ' · 口コミ ' + Number(c.reviews).toLocaleString(), ' · 評論 ' + Number(c.reviews).toLocaleString()) : ''));
-    else if (c.rating != null) bits.push('★ ' + Number(c.rating).toFixed(1) + (c.reviews ? ' (' + Number(c.reviews).toLocaleString() + ')' : ''));
+    else if (c.rating != null) bits.push((c.ratingSrc ? ({ google: 'Google', naver: 'NAVER', kakao: 'Kakao' }[c.ratingSrc] || '') + ' ' : '') + '★ ' + Number(c.rating).toFixed(1) + (c.reviews ? ' (' + Number(c.reviews).toLocaleString() + ')' : ''));
     if (c.flag === 1) bits.push(L5('백년가게', '100-year store', 'quán 100 năm', '百年店', '百年老店'));
     else if (c.flag === 2) bits.push(L5('백년소공인', '100-year maker', 'cơ sở 100 năm', '百年小工人', '百年小工匠'));
     if (!bits.length) bits.push(L5('검색 결과 상위', 'Top search result', 'Kết quả đầu bảng', '検索結果の上位', '搜尋結果前段'));
@@ -8368,7 +8468,7 @@
       address: it.addr || '', lat: it.lat, lng: it.lng,
       rating: (typeof it.r === 'number' && it.r > 0) ? it.r : 0,
       review_count: (typeof it.n === 'number' && it.n > 0) ? it.n : 0,
-      google_url: it.google_url || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([nm, it.addr || ''].filter(Boolean).join(' ')) + (it.id ? '&query_place_id=' + encodeURIComponent(it.id) : '')),
+      google_url: it.google_url || gpMapsHref({ name: nm, address: it.addr || '', lat: it.lat, lng: it.lng, google_place_id: gpValidPlaceId(it.id) ? it.id : '' }),
       entity_type: 'smb'
     };
     try { dfSgHide(); } catch (e) {}
@@ -9081,7 +9181,7 @@
   function owRateFb(n) {
     const q = String(n.name || '') + ' ' + String(n.addr || '');
     return {
-      google: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q),
+      google: gpMapsHref({ name: n.name, address: n.addr, lat: n.lat, lng: n.lng, google_place_id: n.google_place_id || '' }),
       naver: 'https://map.naver.com/p/search/' + encodeURIComponent(q),
       kakao: 'https://map.kakao.com/?q=' + encodeURIComponent(q)
     };

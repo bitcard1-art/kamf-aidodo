@@ -2690,3 +2690,10 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
   .df-cmp-b{padding:8px 8px;}
   .df-cmp-name{font-size:13.2px;}
 }
+
+/* P0-4 기준점 카드 — 첫 화면 목록 맨 위 '📍 ○○ 근처' (2026-12-22) */
+.ik-anchor{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #BFE2CC;border-radius:14px;background:linear-gradient(180deg,#F4FBF7,#ECF7F1);color:#0B4A42;min-width:0;}
+.ik-anchor-ico{font-size:16px;line-height:1;}
+.ik-anchor-tx{display:flex;flex-direction:column;min-width:0;}
+.ik-anchor-tx b{font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ik-anchor-tx small{font-size:10.5px;color:#3C6B60;line-height:1.35;}

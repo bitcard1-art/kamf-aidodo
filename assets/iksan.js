@@ -769,6 +769,8 @@
       /* 띄어쓰기·구두점을 무시한 문자열 — "Yenspa"·"Yens"로 붙여 써도 "Yen Spa"·"Yen's" 매장이 걸린다. */
       x.sc = compactQ(x.s);
       x.ns = compactQ([x.name, x.nameLocal, x.nameEn, x.nameKo, x.nameVi].filter(Boolean).join(' '));
+      /* 발음기호(베트남어 è·ò…)를 접은 이름 문자열 — 'A.teo' 로 'Bò Né A.TÈO' 를 찾게 한다(2026-12-22). */
+      try { x.nsf = compactQ(String([x.name, x.nameLocal, x.nameEn, x.nameKo, x.nameVi].filter(Boolean).join(' ')).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')); } catch (e) { x.nsf = ''; }
       if (dongCanon[x.dong]) x.dong = dongCanon[x.dong];
       byDong[x.dong] = (byDong[x.dong] || 0) + 1;
       byCatL[x.catL] = (byCatL[x.catL] || 0) + 1;
@@ -932,6 +934,7 @@
         lat: r[9], lng: r[10], flags: r[13] || 0, floor: r[11] || '', ho: r[12] || '',
         sido: j.sido, sigungu: j.sigungu,
         phone: ex.phone || '', website: ex.website || '', hours: ex.hours || '',
+        google_place_id: ex.gp || '', google_maps_url: ex.gmaps || '',
         nameEn: ex.en || '', nameKo: ex.ko || '', nameVi: ex.vi || '', cuisine: '',
         line: ex.line || '', wa: ex.wa || '', src: ex.src || '', tour: ex.tourism || '',
         ai: linked.some(function (l) { return x_name(name0) === l.name && addr.indexOf(l.road) >= 0; }),
@@ -1667,6 +1670,11 @@
     if (nm.indexOf(t) >= 0) return true;
     var c = compactQ(t);
     if (!!c && !!it.ns && it.ns.indexOf(c) >= 0) return true;
+    if (!!c && it.nsf) {
+      var cf = c;
+      try { cf = compactQ(String(t).normalize('NFKD').replace(/[\u0300-\u036f]/g, '')); } catch (e) {}
+      if (cf && it.nsf.indexOf(cf) >= 0) return true;
+    }
     return /[가-힣]/.test(t) ? translitNameHit(it, t) : false;
   }
 
@@ -1785,6 +1793,191 @@
     return w;
   }
 
+  /* 번호·주소만 있는 이름(40 · 77 Hoàng Diệu · 43 Phước Huệ)은 OSM에 주소가 상호 자리에 들어온 레코드다.
+     점수가 같을 때 이름 알파벳순으로만 줄 세우면 숫자 이름이 카페·패스트푸드 목록 맨 위로 올라온다(2026-12-22 제보).
+     같은 관련도 안에서는 실제 상호가 있는 매장을 먼저 보여 준다. */
+  function addrLikeName(name) {
+    var n = String(name || '').trim();
+    if (!n) return true;
+    if (/^\d+[A-Za-z]?$/.test(n)) return true;
+    return /^\d+[A-Za-z]?\s+[\p{L}]+(?:\s+[\p{L}]+){0,2}$/u.test(n);
+  }
+
+  /* ── P0-1 재정렬 1함수 (2026-12-22 의장 지시 · research §3-5 · §11) ─────────────
+     score = wr·rel + wd·exp(−dist/1000) + wp·log1p(reviews)
+     · rel      검색어 관련도(0~1.2) — 첫 화면은 랜드마크·대표성, 검색은 termScore 정규화
+     · dist     현위치(없으면 도시 중심)까지 직선거리(m)
+     · reviews  확인된 리뷰 수(묶음 분석 캐시에 있는 값만 — 없는 값은 0, 지어내지 않음)
+     라운드 로빈으로 카테고리당 상위 cap(3)곳 · 같은 브랜드 1곳만 앞줄에 두고, 나머지는 점수순으로 강등한다.
+     이름순 정렬은 더 이상 쓰지 않는다 — 이름·전화번호 검색어는 termScore 가 rel 로 반영한다.
+     '호텔'처럼 카테고리를 명시하면 그 카테고리 안에서만 돌기 때문에 cap 이 사실상 풀린다. */
+  var RR_WR = 1.0, RR_WD = 0.9, RR_WP = 0.08, RR_K = 20, RR_CAT_CAP = 3, RR_BRAND_CAP = 1;
+  var HOME_RADIUS_M = 3000;
+  var HOME_LANDMARK_RE = /(mall|plaza|tower|market|chợ|museum|bảo tàng|pagoda|chùa|church|cathedral|station|airport|sân bay|bridge|island|vinpearl|vincom|백화점|쇼핑몰|시장|박물관|미술관|공원|터미널|성당|교회|사찰|사원|광장|square|관광|명소|夜市)/i;
+  function homeBucket(it) {
+    var cs = String(it.catS || '') + ' ' + String(it.catM || '');
+    var nm = String(it.name || '');
+    if (it.catL !== '숙박' && !HANGUK_TEST(it) && HOME_LANDMARK_RE.test(nm)) return 'landmark';
+    if (it.catL === '숙박') return 'stay';
+    if (/카페|비알코올/.test(cs)) return 'cafe';
+    if (it.catL === '음식') return 'food';
+    if (it.catL === '소매' || it.catL === '예술·스포츠') return 'shop';
+    return 'service';
+  }
+  function homeCenter(coord) {
+    if (coord) return coord;
+    var c = state.meta && state.meta.center;
+    if (c && c.length === 2 && isFinite(Number(c[0])) && isFinite(Number(c[1]))) return { lat: Number(c[0]), lng: Number(c[1]) };
+    if (state.bounds && state.bounds.length === 2) return { lat: (state.bounds[0][0] + state.bounds[1][0]) / 2, lng: (state.bounds[0][1] + state.bounds[1][1]) / 2 };
+    return null;
+  }
+  function homeDistM(it, c) {
+    var lat = Number(it.lat), lng = Number(it.lng);
+    if (!c || !isFinite(lat) || !isFinite(lng)) return Infinity;
+    return Math.hypot((lat - c.lat) * 111320, (lng - c.lng) * 111320 * Math.cos(lat * Math.PI / 180));
+  }
+  function rrScore(it) {
+    var rel = (it._rel != null) ? it._rel : 1;
+    var dist = (it._dist != null && isFinite(it._dist)) ? it._dist : 0;
+    var rev = (it._rev != null && isFinite(it._rev)) ? it._rev : 0;
+    return RR_WR * rel + RR_WD * Math.exp(-dist / 1000) + RR_WP * Math.log(1 + rev);
+  }
+  /* 같은 브랜드·체인 1곳만 앞줄에 — 괄호 지점명·부호를 떼고 첫 낱말(짧으면 두 낱말)을 브랜드 키로 본다. */
+  function brandKeyOf(name) {
+    var s = String(name || '').toLowerCase().replace(/[\(\[（【].*?[\)\]）】]/g, ' ').replace(/['’`".,!?&·\/-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!s) return '';
+    var t = s.split(' ');
+    return t[0].length >= 4 ? t[0] : t.slice(0, 2).join(' ');
+  }
+  /* 리뷰 수(홍보 가중) — 묶음 분석 캐시(RATE_MEM)에 실제로 받은 값만. 없으면 0. */
+  function rrItemReviews(it) {
+    try {
+      var e = RATE_MEM[rateKey({ id: it.id, name: it.name, address: it.addr || '' })];
+      if (!e || !e.data || !e.at || (Date.now() - e.at) >= RATE_TTL) return 0;
+      var sc = kamfScore(e.data);
+      if (sc && sc.single && sc.single.reviews) return Number(sc.single.reviews) || 0;
+      if (sc && sc.reviews) return Number(sc.reviews) || 0;
+    } catch (err) {}
+    return 0;
+  }
+  /* 다시 세우기 — 라운드 로빈: 1라운드에 각 카테고리 1등끼리 점수순, 2라운드에 2등끼리…
+     상위 K(20) 안에서는 카테고리당 catCap(3)곳(cap 에 닿으면 그 뒤로는 한 칸씩 늘려감) ·
+     같은 브랜드 1곳(RR_BRAND_CAP) · 해외 맛집 브라우즈면 한식은 상위 10곳 중 koCap곳까지.
+     상한에 밀린 나머지는 지우지 않고 계속 라운드 로빈으로 뒤에 붙인다(강등). */
+  function rerankPois(list, opts) {
+    opts = opts || {};
+    var K = opts.K || RR_K;
+    var catCap = opts.catCap || RR_CAT_CAP;
+    var koCap = opts.koCap || 0;
+    var bucket = opts.bucket || homeBucket;
+    var scored = (list || []).slice();
+    scored.forEach(function (x) { x._rr = rrScore(x); });
+    scored.sort(function (a, b) { return (b._rr - a._rr) || String(a.name).localeCompare(String(b.name), 'ko'); });
+    var buckets = {};
+    scored.forEach(function (x) { var c = bucket(x); x._rrCat = c; (buckets[c] || (buckets[c] = [])).push(x); });
+    var cats = Object.keys(buckets);
+    var catCount = {}, brandCount = {}, picked = [], pickedIds = {}, koInTop = 0;
+    for (var round = 0; picked.length < scored.length; round++) {
+      var capNow = catCap + Math.max(0, round - catCap + 1);
+      var capOn = picked.length < K;
+      var heads = [];
+      cats.forEach(function (c) {
+        if (capOn && (catCount[c] || 0) >= capNow) return;
+        var arr = buckets[c];
+        for (var i = 0; i < arr.length; i++) {
+          var x = arr[i];
+          if (pickedIds[x.id]) continue;
+          if (capOn) {
+            var bk = brandKeyOf(x.name);
+            if (bk && (brandCount[bk] || 0) >= RR_BRAND_CAP) continue;
+          }
+          /* 해외 맛집 브라우즈 — 한식은 상위 10곳 중 koCap곳까지만 (명시 '한식' 검색은 koCap 없음) */
+          if (koCap && picked.length < 10 && HANGUK_TEST(x) && koInTop >= koCap) continue;
+          heads.push(x);
+          break;
+        }
+      });
+      if (!heads.length) break;
+      heads.sort(function (a, b) { return b._rr - a._rr; });
+      var progressed = false;
+      for (var j = 0; j < heads.length && picked.length < scored.length; j++) {
+        var y = heads[j];
+        if (pickedIds[y.id]) continue;
+        picked.push(y); pickedIds[y.id] = 1; progressed = true;
+        catCount[y._rrCat] = (catCount[y._rrCat] || 0) + 1;
+        var bk2 = brandKeyOf(y.name);
+        if (bk2) brandCount[bk2] = (brandCount[bk2] || 0) + 1;
+        if (HANGUK_TEST(y)) koInTop++;
+      }
+      if (!progressed) break;
+    }
+    var rest = scored.filter(function (x) { return !pickedIds[x.id]; });
+    return picked.concat(rest);
+  }
+
+  /* ── P0-4 기준점 카드 — 현위치 500m(없으면 2km) 안 대표 랜드마크 1곳 '📍 ○○ 근처' ──
+     data/landmarks.json(places-search 실측에서 선별한 랜드마크)에서 importance(리뷰 수 n) 순.
+     호텔·약국·술집(club)은 기준점에서 뺀다. */
+  var LMK_BY_REGION = null;
+  var LMK_EXCLUDE_K = { club: 1 };
+  function ensureLandmarks() {
+    if (LMK_BY_REGION !== null) return;
+    LMK_BY_REGION = {};
+    try {
+      fetch('data/landmarks.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        var regs = (j && j.regions) || {};
+        Object.keys(regs).forEach(function (k) { LMK_BY_REGION[k] = (regs[k] && regs[k].items) || []; });
+        if (state.items) { try { paint(); } catch (e) {} }
+      }, function () {});
+    } catch (e) {}
+  }
+  /* P0-2 categories.json — 칩→카테고리 ID · OSM/Overture/Google/Kakao 코드 · 5개 언어 라벨 1파일. */
+  var CATEGORIES = null;
+  function ensureCategories() {
+    if (CATEGORIES !== null) return;
+    CATEGORIES = {};
+    try {
+      fetch('data/categories.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (j && j.categories) CATEGORIES = j;
+      }, function () {});
+    } catch (e) {}
+  }
+  function anchorLandmark() {
+    if (!LMK_BY_REGION) { ensureLandmarks(); return null; }
+    var items = LMK_BY_REGION[state.active] || [];
+    if (!items.length) return null;
+    var c = homeCenter(userCoord());
+    if (!c) return null;
+    var pool = items.filter(function (it) {
+      if (LMK_EXCLUDE_K[it.k]) return false;
+      var nm = String(it.ko || it.en || it.name || '').toLowerCase();
+      if (/호텔|hotel|약국|pharmacy|nhà thuốc/.test(nm)) return false;
+      return isFinite(Number(it.lat)) && isFinite(Number(it.lng));
+    });
+    if (!pool.length) return null;
+    function pick(maxD) {
+      var cands = pool.map(function (it) {
+        return { it: it, d: homeDistM({ lat: Number(it.lat), lng: Number(it.lng) }, c) };
+      }).filter(function (x) { return x.d <= maxD; });
+      if (!cands.length) return null;
+      cands.sort(function (a, b) { return (Number(b.it.n || 0) - Number(a.it.n || 0)) || (a.d - b.d); });
+      return cands[0];
+    }
+    return pick(500) || pick(2000);
+  }
+  function anchorLandmarkHtml() {
+    var an = anchorLandmark();
+    if (!an) return '';
+    var it = an.it;
+    var nm = (curLang() === 'ko' ? (it.ko || it.en || it.name) : (it.en || it.ko || it.name)) || '';
+    var dTxt = an.d < 1000 ? (Math.round(an.d / 10) * 10) + 'm' : (Math.round(an.d / 100) / 10) + 'km';
+    return '<div class="ik-anchor" role="note" data-ikanchor="' + esc(it.id || '') + '">' +
+      '<span class="ik-anchor-ico" aria-hidden="true">📍</span>' +
+      '<span class="ik-anchor-tx"><b>' + esc(TT(['{n} 근처', 'Near {n}', 'Gần {n}', '{n} 付近', '{n} 附近']).replace('{n}', nm)) + '</b>' +
+      '<small>' + esc(TT(['현위치에서 ' + dTxt + ' · 이 주변의 대표 장소', dTxt + ' from you · landmark for this area', 'cách bạn ' + dTxt + ' · địa danh đại diện', '現在地から' + dTxt + ' · この周辺の代表スポット', '距您 ' + dTxt + ' · 這附近的代表地標'])) + '</small></span>' +
+    '</div>';
+  }
+
   function compute() {
     var q = state.key;
     var ts = terms(q);
@@ -1887,22 +2080,45 @@
       it._han = cuisineFallback ? HANGUK_TEST(it) : false;
       out.push(it);
     }
-    /* 기본 첫 화면(검색어·업종·동·동행 조건 없음)만 랜드마크+거리 가중 정렬 — 그 외는 기존 관련도·점수 정렬. */
+    /* P0-1 재정렬 한 함수 — rel·거리·리뷰 점수(rrScore)로 다시 세운다.
+       기본 첫 화면은 카테고리 6묶음(랜드마크·호텔·음식점·카페·쇼핑/관광·편의시설)을 라운드 로빈으로 섞고,
+       해외 '맛집' 칩·검색은 한식을 상위 10곳 중 최대 2곳으로 강등한다. 이름순 정렬은 쓰지 않는다. */
     var defaultMode = !ts.length && !state.cat && !state.dong && !state.sit;
-    if (defaultMode) {
-      var dcoord = userCoord();
-      var dcity = cityTokens();
-      out.forEach(function (x) { x._dr = defaultRank(x, dcoord, dcity); });
-      out.sort(function (a, b) {
-        if (b._dr !== a._dr) return b._dr - a._dr;
-        return String(a.name).localeCompare(String(b.name), 'ko');
-      });
+    var onlyFoodTerms = ts.length > 0 && ts.every(function (t) {
+      var rs = ruleMap[t] || [];
+      return rs.length > 0 && rs.every(function (r) { return r.test === FOOD_TEST; });
+    });
+    var foodCatOn = !!(state.cat && CAT_CHIP[state.cat] && CAT_CHIP[state.cat].test === FOOD_TEST);
+    var foodBrowseOverseas = isExt(state.active) && !cuisineFallback && (ts.length ? onlyFoodTerms : foodCatOn);
+    var dcoord = userCoord();
+    var dcenter = homeCenter(dcoord);
+    var dcity = cityTokens();
+    var maxScore = 0;
+    out.forEach(function (x) { if (x._score > maxScore) maxScore = x._score; });
+    out.forEach(function (x) {
+      x._dist = dcenter ? homeDistM(x, dcenter) : 0;
+      if (!isFinite(x._dist)) x._dist = 50000;
+      x._rev = rrItemReviews(x);
+      if (defaultMode) {
+        var dnm = String(x.name || '').toLowerCase(), cb = 0;
+        for (var ci = 0; ci < dcity.length; ci++) if (dnm.indexOf(dcity[ci]) >= 0) { cb = 6; break; }
+        x._rel = Math.max(0, Math.min(1.2, (landmarkWeight(x) + cb) / 60));
+      } else {
+        x._rel = maxScore > 0 ? Math.max(0, Math.min(1.2, x._score / maxScore)) : 1;
+        if (cuisineFallback && HANGUK_TEST(x)) x._rel += 0.5;   /* 한식 거의 없는 도시의 '한식' 검색 — 한식 등록 매장을 위로 */
+        if (foodBrowseOverseas) {
+          /* 해외 '맛집' 브라우즈의 관련도 — 로컬 식당(1.0) > 카페(0.65) > 한식(0.55) > 주점·나이트클럽(0.45).
+             '맛집'은 식사집이라는 의도(현지 식당 우선 · 한식은 강등 · 주점은 뒤로). */
+          var fcs = String(x.catS || '') + ' ' + String(x.catM || '');
+          var fmul = HANGUK_TEST(x) ? 0.45 : (/카페|비알코올/.test(fcs) ? 0.65 : (/주점|nightclub|ナイトクラブ|bar|pub/i.test(fcs) ? 0.45 : 1));
+          x._rel = x._rel * fmul;
+        }
+      }
+    });
+    if (foodBrowseOverseas) {
+      out = rerankPois(out, { koCap: (CATEGORIES && CATEGORIES.korean && Number(CATEGORIES.korean.max_in_top10)) || 2, bucket: function () { return 'food'; } });
     } else {
-      out.sort(function (a, b) {
-        if (cuisineFallback && !!b._han !== !!a._han) return b._han ? 1 : -1;
-        if (b._score !== a._score) return b._score - a._score;
-        return String(a.name).localeCompare(String(b.name), 'ko');
-      });
+      out = rerankPois(out, { bucket: homeBucket });
     }
     /* 업종 일치가 하나라도 있으면 상호만 같은 다른 업종은 기본으로 숨기고(사용자가 원하면 다시 보이게),
        업종 일치가 전혀 없을 때만 상호 일치 결과를 보여 준다 — "카페"로 찾았는데 다른 업종이 먼저 나오지 않게. */
@@ -1922,7 +2138,7 @@
       var any = items.some(function (it) { return itemTextHit(it, t); });
       if (!any && unknown.indexOf(t) < 0) unknown.push(t);
     });
-    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback, cuisineFallback: cuisineFallback, hanCount: hanCount, wideFallback: wideFallback, trendFallback: trendFallback };
+    return { list: out, terms: ts, unknown: unknown, nameOnly: nameOnly, catIntent: catIntent, dishFallback: dishFallback, cuisineFallback: cuisineFallback, hanCount: hanCount, wideFallback: wideFallback, trendFallback: trendFallback, defaultMode: defaultMode };
   }
 
   /* ---------------- map ---------------- */
@@ -2272,6 +2488,8 @@
     if (state.map) { try { state.map.closePopup(); } catch (e) {} }
     clearFocusMark();   /* 이전 지역에서 연 「지도에서 보기」 포커스 핀·팝업도 함께 정리 */
     state.active = key;
+    ensureLandmarks();
+    ensureCategories();
     state.err = '';
     state.loading = '';
     state.dong = '';
@@ -2314,28 +2532,65 @@
 
 
   /* ── 손님 유입용 구글 링크 — 무료 URL 방식만 쓴다(유료 Google Places API 호출 없음). ──
-     · 지도: https://www.google.com/maps/search/?api=1&query=매장명+주소 (+ place_id 가 있으면 query_place_id)
-     · 검색: https://www.google.com/search?q=매장명+지역+메뉴+리뷰 */
+     · place_id 가 있으면 그 매장 1곳으로 고정: /maps/search/?api=1&query=<상호>&query_place_id=<place_id>
+     · 없으면 상호만 넘기지 않는다 — 구글에 같은 이름의 다른 가게가 먼저 떠서 '40'·'A.teo' 같은
+       짧은 상호가 엉뚱한 곳(오토바이 가게 등)으로 갔다(2026-12-22 의장 제보).
+       상호 + 주소 + 좌표로 좁히고, 숫자·주소형 상호는 좌표(query=<lat>,<lng>)만으로 찾는다.
+     · 두 버튼(지도·리뷰 / 메뉴·영업정보)은 같은 정확한 매장 링크를 공유한다. */
+  function googlePlaceIdLooksReal(pid) {
+    /* 실제 Google place_id는 'ChIJ…' 형태다. 디렉토리 내부 id('osmnode…')·OSM id를 그대로
+       query_place_id 에 실으면 구글이 엉뚱한 결과를 낸다. */
+    return /^Ch[A-Za-z0-9_-]{10,}$/.test(String(pid || ''));
+  }
   function googlePlaceId(it) {
     if (!it) return '';
     var direct = it.place_id || it.google_place_id || it.placeId || '';
-    if (direct) return String(direct);
+    if (direct && googlePlaceIdLooksReal(direct)) return String(direct);
     var u = String(it.google_maps_url || it.googleMapsUrl || it.maps_url || '');
     if (u) {
       var m = u.match(/query_place_id=([^&]+)/) || u.match(/place_id[:=]([A-Za-z0-9_-]+)/);
-      if (m) { try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; } }
+      if (m) {
+        var v = m[1];
+        try { v = decodeURIComponent(m[1]); } catch (e) {}
+        if (googlePlaceIdLooksReal(v)) return v;
+      }
     }
     return '';
   }
+  function googleCoordText(it) {
+    var lat = Number(it && it.lat), lng = Number(it && it.lng);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || (lat === 0 && lng === 0)) return '';
+    return lat + ',' + lng;
+  }
+  function googleNameAmbiguous(name) {
+    var n = String(name || '').trim();
+    if (!n) return true;
+    if (/^\d+[A-Za-z]?$/.test(n)) return true;                   /* 40 · 80 · 1001 */
+    if (/^\d+[A-Za-z]?\s+[\p{L}\s.'’-]+$/u.test(n)) return true;  /* 77 Hoàng Diệu · 43 Phước Huệ */
+    return n.replace(/[\s.'’`-]/g, '').length <= 4;              /* A.teo · ABC · AP */
+  }
   function googleMapsHref(it) {
-    var q = [it.name, it.addr].filter(Boolean).join(' ').trim();
+    if (!it) return 'https://www.google.com/maps/search/?api=1&query=';
+    var name = String(it.name || '').trim();
     var pid = googlePlaceId(it);
-    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + (pid ? '&query_place_id=' + encodeURIComponent(pid) : '');
+    if (pid) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name || pid) + '&query_place_id=' + encodeURIComponent(pid);
+    }
+    var coord = googleCoordText(it);
+    if (coord && googleNameAmbiguous(name)) {
+      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(coord);
+    }
+    var addr = String(it.addr || it.address || '').trim();
+    var area = dispDong(it) || RN(state.active, 0) || '';
+    var parts = [name];
+    if (addr) parts.push(addr);
+    else if (area) parts.push(area);
+    if (coord) parts.push(coord);
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(parts.filter(Boolean).join(' ').trim());
   }
   function googleSearchHref(it) {
-    var area = dispDong(it) || RN(state.active, 0) || '';
-    var q = [it.name, area, '메뉴 리뷰'].filter(Boolean).join(' ');
-    return 'https://www.google.com/search?q=' + encodeURIComponent(q);
+    /* 「구글에서 메뉴·영업정보 보기」도 같은 정확한 매장을 연다 — 이름+지역 웹검색은 동명이인을 먼저 보여 줬다. */
+    return googleMapsHref(it);
   }
   /* 업종 대표 썸네일 — 매장 사진이 아직 없어도 빈 칸 대신 업종 이모지 타일을 보여 준다. */
   function thumbEmoji(it) {
@@ -2535,8 +2790,8 @@
     if (moreTimer) { clearTimeout(moreTimer); moreTimer = null; }
     moreBusy = false;
     var res = compute();
-    /* 묶음 3사 분석이 끝난 매장이 있으면 점수순으로 다시 세운다(점수 없는 매장은 뒤에). */
-    if (hasBatchScores()) res.list = batchSortList(res.list);
+    /* 묶음 3사 분석이 끝난 매장의 리뷰 수는 compute() 의 재정렬 점수(rrScore)가 이미 반영한다 —
+       예전처럼 점수순으로 따로 다시 세우지 않는다(카테고리 cap·브랜드 cap·한식 강등을 지키기 위해 · 2026-12-22). */
     state.results = res.list;
     /* 포커스 핀(「지도에서 보기」)이 새 결과에 없으면 정리한다 — 목록이 바뀌어도 남아 있지 않게. */
     if (state.focusId) {
@@ -2552,7 +2807,9 @@
     var cnt = document.getElementById('ikCount');
     if (host) {
       var slice = res.list.slice(0, state.shown);
-      host.innerHTML = slice.map(cardHTML).join('');
+      /* P0-4 기준점 카드 — 첫 화면(기본 목록) 맨 위에 '📍 ○○ 근처' 1장 */
+      var anchorTop = res.defaultMode ? anchorLandmarkHtml() : '';
+      host.innerHTML = anchorTop + slice.map(cardHTML).join('');
       state.rendered = slice.length;
       if (cnt) cnt.textContent = headText(res);
       if (note) {
@@ -2833,7 +3090,7 @@
     el.classList.add('open');
     document.body.style.overflow = 'hidden';
     var host = document.getElementById('ikRateHost');
-    mountRate(host, { id: it.id, name: it.name, address: it.addr, dong: it.dong, lat: it.lat, lng: it.lng }, false);
+    mountRate(host, { id: it.id, name: it.name, address: it.addr, dong: it.dong, lat: it.lat, lng: it.lng, google_place_id: it.google_place_id || '' }, false);
     if (focusRate && host) {
       setTimeout(function () {
         try { host.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
@@ -2882,6 +3139,43 @@
   function rateKey(o) {
     return [o.id || '', x_name(o.name), x_name(o.address || ''), o.store_key || ''].join('|');
   }
+  /* 구글 후보 확정 가드 — 매처()는 근거가 없거나 2km 넘게 떨어진 후보에 score<=0 을 준다.
+     예: 'A'memoir cafe & sweets'(81 Nguyễn Thiện Thuật) 에 4km 밖 'A'memoir Cafe & Kitchen'이
+     후보 1번으로 붙어 4.2점(257) 평점이 올라왔다(2026-12-22). score<=0 인 링크·평점·AI 요약은
+     같은 이름의 다른 매장일 수 있으므로 쓰지 않고 '평점 미확인'으로 둔다. */
+  function sanitizeRateData(data) {
+    if (!data || !data.platforms) return data;
+    var g = data.platforms.google;
+    if (!g || (g.status !== 'ok' && g.status !== 'link_only')) return data;
+    if (!(g.match && typeof g.match.score === 'number' && g.match.score <= 0)) return data;
+    var out = {}, k;
+    for (k in data) if (Object.prototype.hasOwnProperty.call(data, k)) out[k] = data[k];
+    var plats = {};
+    for (k in data.platforms) if (Object.prototype.hasOwnProperty.call(data.platforms, k)) plats[k] = data.platforms[k];
+    var g2 = {};
+    for (k in g) if (Object.prototype.hasOwnProperty.call(g, k)) g2[k] = g[k];
+    g2.status = 'unavailable';
+    g2.reason = 'no_match';
+    g2.url = null;
+    g2.rating = null;
+    g2.reviewCount = null;
+    g2.keywords = [];
+    g2.rejected = 'match_unverified';
+    plats.google = g2;
+    out.platforms = plats;
+    out.kamf_score = null;   /* 남은 플랫폼이 있으면 그것만으로 다시 계산한다 */
+    var used = (data.score_basis && data.score_basis.used) ? data.score_basis.used.filter(function (x) { return x !== 'google'; }) : [];
+    out.score_basis = { used: used, reviews: null, weight: 0 };
+    out.ai_summary = '';     /* 잘못 매칭된 매장 수치로 만든 요약은 싣지 않는다 */
+    out.match_untrusted = true;
+    if (out.links) {
+      var lk = {};
+      for (k in out.links) if (Object.prototype.hasOwnProperty.call(out.links, k)) lk[k] = out.links[k];
+      lk.google = null;
+      out.links = lk;
+    }
+    return out;
+  }
   function rateCacheGet(key) {
     var m = RATE_MEM[key];
     if (m && m.at && (Date.now() - m.at) < RATE_TTL) return m;
@@ -2889,12 +3183,13 @@
       var raw = window.localStorage.getItem(RATE_LS + key);
       if (raw) {
         var j = JSON.parse(raw);
-        if (j && j.at && j.data && (Date.now() - j.at) < RATE_TTL) { RATE_MEM[key] = j; return j; }
+        if (j && j.at && j.data && (Date.now() - j.at) < RATE_TTL) { j.data = sanitizeRateData(j.data); RATE_MEM[key] = j; return j; }
       }
     } catch (e) {}
     return null;
   }
   function rateCacheSet(key, data, live) {
+    data = sanitizeRateData(data);
     var j = { at: Date.now(), data: data };
     if (live) j.live = true;
     RATE_MEM[key] = j;
@@ -2921,8 +3216,9 @@
   }
   function fallbackLinks(o) {
     var q = String(o.name || '') + ' ' + String(o.address || '');
+    var g = googleMapsHref({ name: o.name, addr: o.address, lat: o.lat, lng: o.lng, google_place_id: o.google_place_id || '' });
     return {
-      google: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q),
+      google: g,
       naver: 'https://map.naver.com/p/search/' + encodeURIComponent(q),
       kakao: 'https://map.kakao.com/?q=' + encodeURIComponent(q)
     };
@@ -2939,6 +3235,7 @@
     add('lat', o.lat);
     add('lng', o.lng);
     add('store_key', o.store_key);
+    add('google_place_id', o.google_place_id);
     if (force) add('refresh', '1');
     var url = RATE_API + (qs.length ? '?' + qs.join('&') : '');
     var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -2950,6 +3247,7 @@
       })
       .then(function (j) {
         if (!j || j.ok !== true) { var e2 = new Error('api_' + ((j && j.error) || 'error')); e2.status = 400; throw e2; }
+        j = sanitizeRateData(j);
         rateCacheSet(key, j);
         return j;
       });
@@ -2989,6 +3287,8 @@
     basisOne: ['{n} 기준', '{n} only', 'chỉ {n}', '{n}のみ', '僅 {n}'],
     analysing: ['분석 중', 'analysing', 'đang phân tích', '分析中', '分析中'],
     doneNoRating: ['KAMF 분석 완료 · 평점 없음', 'KAMF checked · no rating', 'KAMF đã kiểm tra · chưa có điểm', 'KAMF確認済み · 評価なし', 'KAMF 已查 · 無評分'],
+    noMatch: ['평점 미확인', 'Rating unverified', 'Chưa xác nhận điểm', '評価未確認', '評分未確認'],
+    srcRating: ['{n} 평점', '{n} rating', 'Điểm {n}', '{n}の評価', '{n} 評分'],
     recNote: ['확인된 공개 평점만 리뷰 수로 가중 평균하고, 표본이 적은 매장은 평균(4.2) 쪽으로 보정합니다. 만점(5.0)은 표시하지 않으며, 없는 점수는 만들지 않습니다.', 'A review-weighted average of the public ratings actually read; small samples are pulled toward the average (4.2). A perfect 5.0 is never shown, and no score is invented.', 'Trung bình có trọng số theo số đánh giá của các điểm công khai đọc được; mẫu ít được kéo về mức trung bình (4.2). Không hiển thị điểm tuyệt đối 5.0 và không tạo điểm giả.', '公開ページで確認できた評価のみを口コミ数で加重平均し、件数が少ない店は平均（4.2）側に補正します。満点（5.0）は表示せず、ない点数は作りません。', '僅以實際讀取到的公開評分依評論數加權平均，樣本少的店家會向平均（4.2）校正。不顯示滿分 5.0，也不編造分數。'],
     recBasisRev: ['리뷰 ', 'reviews ', 'đánh giá ', '口コミ', '評論 '],
     recNoRatingYet: ['확인된 리뷰만 있고 별점은 아직 없습니다.', 'Reviews were found but no star score yet.', 'Có đánh giá nhưng chưa có điểm sao.', '口コミは確認できましたが星評価はまだありません。', '已確認評論，但尚無星等。'],
@@ -3044,18 +3344,38 @@
      평균 4.2 · 가중 20건의 사전값으로 보정하고, 만점(5.0)은 표시하지 않는다.
      평점이 하나도 없으면 점수를 만들지 않는다 (가짜 5.0 금지). 확인된 리뷰 수만 돌려준다. */
   var REC_PRIOR_MEAN = 4.2, REC_PRIOR_WEIGHT = 20;
+  /* 평점을 읽은 플랫폼이 하나뿐이면 '종합'할 것이 없다 — 평균(4.2) 쪽으로 보정한 KAMF 점수(40: 4.3→4.2)를
+     대표값으로 내보내면 바로 아래 AI 요약·4대 평점 칸의 원본 평점(4.3)과 달라 보인다(2026-12-22 제보).
+     단일 출처는 그 플랫폼의 실제 평점을 그대로 정본으로 쓰고, 2~3사가 모두 있을 때만 가중 평균 KAMF 점수를 쓴다. */
+  function singleSourceOf(data, used) {
+    if (!used || used.length !== 1) return null;
+    var k = used[0], x = ((data && data.platforms) || {})[k];
+    if (!x || x.status !== 'ok') return null;
+    var r = (x.rating != null && isFinite(Number(x.rating))) ? Number(x.rating) : NaN;
+    if (!isFinite(r) || r <= 0) return null;
+    var scale = (x.ratingScale != null && isFinite(Number(x.ratingScale)) && Number(x.ratingScale) > 0) ? Number(x.ratingScale) : 5;
+    var r5 = r * 5 / scale;
+    if (r5 > 5) r5 = 5;
+    var cnt = null;
+    if (typeof x.reviewCount === 'number' && x.reviewCount > 0) cnt = x.reviewCount;
+    else if (x.reviewCounts && typeof x.reviewCounts.visitor === 'number' && x.reviewCounts.visitor > 0) cnt = x.reviewCounts.visitor;
+    return { kind: k, rating: Math.round(r5 * 10) / 10, reviews: cnt };
+  }
   function kamfScore(data) {
     /* 묶음 분석(places-batch-score)이 준 점수가 있으면 서버 계산값을 그대로 쓴다 —
        카드 배지와 상세 히어로가 같은 숫자를 쓰게 하기 위해서다. */
     if (data && data.kamf_score != null && isFinite(Number(data.kamf_score))) {
       var b = data.score_basis || {};
+      var bu = b.used || [];
       return {
         score: Number(data.kamf_score),
-        used: b.used || [],
+        used: bu,
+        single: singleSourceOf(data, bu),
         reviews: (b.reviews != null && isFinite(Number(b.reviews))) ? Number(b.reviews) : null,
         weight: b.weight || 0,
         done: true,
-        server: true
+        server: true,
+        untrusted: !!(data && data.match_untrusted)
       };
     }
     var p = (data && data.platforms) || {};
@@ -3079,7 +3399,7 @@
       var w = cnt > 0 ? cnt : ((typeof x.ratingCount === 'number' && x.ratingCount > 0) ? x.ratingCount : 1);
       num += r5 * w; den += w; used.push(k);
     }
-    var out = { score: null, used: used, reviews: reviews, weight: den, done: !!data };
+    var out = { score: null, used: used, single: singleSourceOf(data, used), reviews: reviews, weight: den, done: !!data, untrusted: !!(data && data.match_untrusted) };
     if (den > 0) {
       var s = (num + REC_PRIOR_MEAN * REC_PRIOR_WEIGHT) / (den + REC_PRIOR_WEIGHT);
       s = Math.round(s * 10) / 10;
@@ -3097,9 +3417,15 @@
     return '';
   }
   /* 카드 앞면·상세 상단 공용 — 'KAMF 추천 ★4.3 · 3사 종합' 같은 대표 표기 하나만 만든다.
-     네이버·카카오 수치를 앞면에 직접 노출하지 않기 위한 단일 배지. */
+     네이버·카카오 수치를 앞면에 직접 노출하지 않기 위한 단일 배지.
+     단일 출처(예: Google만)면 보정 점수 대신 그 플랫폼의 실제 평점을 그대로 보여 준다 — 'Google ★4.3 · 리뷰 6'. */
   function recLabel(sc) {
     if (!sc) return '';
+    if (sc.untrusted && sc.score == null && sc.reviews == null) return RL('noMatch');
+    if (sc.single) {
+      var s1 = sc.single;
+      return srcShort(s1.kind) + ' ★' + ratingText(s1.rating) + ((s1.reviews != null && s1.reviews > 0) ? ' · ' + RL('reviews') + nfmt(s1.reviews) : '');
+    }
     if (sc.score != null) {
       var b = scoreBasisText(sc);
       return RL('pick') + ' ★' + ratingText(sc.score) + (b ? ' · ' + b : '');
@@ -3192,15 +3518,17 @@
     return [part('google'), part('naver'), part('kakao')].join(' · ');
   }
 
-  /* 상세 상단의 대표 배지 — 카드 앞면과 같은 점수를 크게 보여 준다. */
+  /* 상세 상단의 대표 배지 — 카드 앞면과 같은 점수를 크게 보여 준다(단일 출처면 그 플랫폼 평점 그대로). */
   function recHeroHTML(sc, data) {
     if (!sc) return '';
-    var big = (sc.score != null) ? '★' + ratingText(sc.score) : RL('noRating');
+    var shown = sc.single ? sc.single.rating : sc.score;
+    var big = (shown != null) ? '★' + ratingText(shown) : (sc.untrusted ? RL('noMatch') : RL('noRating'));
+    var head = sc.single ? RL('srcRating').replace('{n}', srcShort(sc.single.kind)) : RL('pickHead');
     var basis = recBasisLine(sc);
-    if (!basis && sc.reviews == null) basis = RL('doneNoRating');
+    if (!basis && sc.reviews == null) basis = sc.untrusted ? RL('noMatch') : RL('doneNoRating');
     var ai = aiLine(data);
-    return '<div class="ik-rec' + (sc.score != null ? '' : ' none') + '">' +
-      '<div class="ik-rec-top"><span class="ik-rec-k">' + esc(RL('pickHead')) + '</span>' +
+    return '<div class="ik-rec' + (shown != null ? '' : ' none') + '">' +
+      '<div class="ik-rec-top"><span class="ik-rec-k">' + esc(head) + '</span>' +
         '<b class="ik-rec-v">' + esc(big) + '</b></div>' +
       (basis ? '<p class="ik-rec-b">' + esc(basis) + '</p>' : '') +
       (ai ? '<p class="ik-rec-ai">' + PL_AI_ICON + '<span>' + esc(ai) + '</span></p>' : '') +
@@ -3578,7 +3906,7 @@
       var item = findItem(id) || null;
       if (!item) continue;
       var opt = batchOptionOf(item);
-      var data = {
+      var data = sanitizeRateData({
         platforms: r.platforms || {},
         kamf_score: (r.kamf_score == null ? null : r.kamf_score),
         score_basis: r.score_basis || {},
@@ -3586,9 +3914,10 @@
         summary: r.summary || null,
         links: r.links || null,
         batch: true
-      };
+      });
       rateCacheSet(rateKey(opt), data, true);
-      if (r.kamf_score != null && isFinite(Number(r.kamf_score))) batchRun.scores[item.id] = Number(r.kamf_score);
+      var scb = kamfScore(data);
+      if (scb && scb.score != null) batchRun.scores[item.id] = scb.score;
       got += 1;
     }
     batchRun.done = got;
@@ -3793,6 +4122,8 @@
   /* ---------------- public API ---------------- */
   window.KAMF_IKSAN = {
     load: load,
+    /* 딥링크 회귀 테스트용(읽기 전용) — P0-3 */
+    googleMapsHref: googleMapsHref, googleSearchHref: googleSearchHref, googlePlaceId: googlePlaceId,
     attach: attach,
     setRegion: setRegion,
     detach: detach,
@@ -3874,14 +4205,14 @@
       state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit; state.showNameOnly = saved.show;
       state.lastNameOnly = saved.lastNo; state.lastCatIntent = saved.lastCat;
       return (res.list || []).slice(0, limit || 5).map(function (it) {
-        return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '' };
+        return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '' };
       });
     },
     /* 앱의 1곳 상세 바텀 시트가 현재 지역 매장을 id로 찾을 때 쓴다 (2026-12-21) */
     getItem: function (id) {
       var it = findItem(id);
       if (!it) return null;
-      return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', dong: it.dong || '' };
+      return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', dong: it.dong || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '' };
     },
     termHit: function (t) {
       if (!state.items) return false;
@@ -3909,13 +4240,19 @@
         var cparts = [];
         if (it.catM) cparts.push(it.catM);
         if (it.catS && it.catS !== it.catM) cparts.push(it.catS);
-        var o = { id: it.id, name: it.name, cat: cparts.join(' · ') || it.catL || '', catL: it.catL || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', flag: it.flags || 0, score: null, reviews: null, dist: null, src: 'ik' };
+        var o = { id: it.id, name: it.name, cat: cparts.join(' · ') || it.catL || '', catL: it.catL || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', flag: it.flags || 0, score: null, rating: null, ratingSrc: '', reviews: null, dist: null, src: 'ik' };
         var e = null;
         try { e = rateCacheGet(rateKey({ id: it.id, name: it.name, address: it.addr || '' })); } catch (err) { e = null; }
         if (e && e.data) {
           var sc = kamfScore(e.data);
-          if (sc && sc.score != null) o.score = sc.score;
-          if (sc && sc.reviews != null) o.reviews = sc.reviews;
+          if (sc && sc.single) {
+            o.rating = sc.single.rating; o.ratingSrc = sc.single.kind; o.reviews = sc.single.reviews;
+          } else if (sc && sc.score != null) {
+            o.score = sc.score;
+            if (sc.reviews != null) o.reviews = sc.reviews;
+          } else if (sc && !sc.untrusted && sc.reviews != null) {
+            o.reviews = sc.reviews;
+          }
         }
         if (up && isFinite(Number(it.lat)) && isFinite(Number(it.lng))) {
           o.dist = Math.round(Math.hypot((Number(it.lat) - up.lat) * 111320, (Number(it.lng) - up.lng) * 111320 * Math.cos(Number(it.lat) * Math.PI / 180)));
