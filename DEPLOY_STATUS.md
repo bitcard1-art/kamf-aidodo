@@ -1846,7 +1846,7 @@
 
 - **① 24장 실제 사진 확보 (`tools/build_realphotos.py` → `assets/real-photos/{slug}.jpg` + `credits.json`)** — 600×400 · JPEG q80 · 장당 34~70KB(총 약 1.2MB) · **비용 $0**(유료 Google Places Photos 호출 없음):
   - **위키미디어 공용 CC/PD 13장**: Po Nagar(CC BY-SA 3.0) · 담시장·롱선사(CC BY-SA 4.0) · 트램흐엉 타워(CC BY-SA 3.0) · 나트랑 센터(CC BY-SA 3.0) · 나트랑 야시장(CC BY 3.0) · 나트랑 대성당(CC BY-SA 3.0) · Havana(CC BY-SA 4.0) · InterContinental(CC BY-SA 4.0) · Sheraton(CC BY-SA 4.0) + 대체 3장(Oc Ngon 해산물 숯불구이 CC0 · Bogosov 타코 CC BY-SA 2.0 · Grill Garden 2 구이·해산물 차림 PD).
-  - **매장 공식 홈페이지 7장**: Louisiane Brewhouse(공식 커버 수제맥주) · Nom nom(공식 피자 사진) · Quán Cơm M&K(공식 페이스북 매장 전경) · Galangal(공식 히어로 매장 전경) · PANAMA HOTEL(공식 갤러리 외관) · Starcity Bayfront(공식 외관) · Diamond Bay(공식 외관) · Viễn Đông(공식 외관).
+  - **매장 공식 홈페이지 8장**: Louisiane Brewhouse(공식 커버 수제맥주) · Nom nom(공식 피자 사진) · Quán Cơm M&K(공식 페이스북 매장 전경) · Galangal(공식 히어로 매장 전경) · PANAMA HOTEL(공식 갤러리 외관) · Starcity Bayfront(공식 외관) · Diamond Bay(공식 외관) · Viễn Đông(공식 외관).
   - **공식 홈페이지 보관본(Wayback) 3장**: Yen's Restaurant(2016 UTC 보관 매장 내부) · Sailing Club(2025 보관 비치 바) · Sunrise Nha Trang(2026 보관 항공 외관).
   - 출처·라이선스·작가 메타데이터는 `assets/real-photos/credits.json` 에 24건 전부 기록. Oc Ngon/Bogosov/Grill Garden 2 는 공식 사진이 없어(확인한 quanocngon.vn 는 호치민의 다른 「Quán Ốc 879」, bogosov.com 은 도메인 점유) 업종이 어긋나지 않는 서로 다른 무료 사진으로 대체 — 같은 사진 재사용 0.
 - **② 반영 (`assets/real-photos.js` · `assets/thumbs.js` · `assets/app.js`)**:
