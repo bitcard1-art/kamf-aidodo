@@ -935,6 +935,10 @@
         sido: j.sido, sigungu: j.sigungu,
         phone: ex.phone || '', website: ex.website || '', hours: ex.hours || '',
         google_place_id: ex.gp || '', google_maps_url: ex.gmaps || '',
+        /* 2026-12-22 — 핀셋 검증 배치(80곳) 병합: 구글 평점·리뷰 수(extra.gr/gc, 검증된 place_id 에만).
+           Ha Van Hotel Nha Trang·Sea Moon 은 rating null(리뷰 0) → gr 없음(null) → 평점 타일 숨김. */
+        g_rating: (ex.gr != null && isFinite(Number(ex.gr)) && Number(ex.gr) > 0) ? Number(ex.gr) : null,
+        g_count: (ex.gc != null && isFinite(Number(ex.gc)) && Number(ex.gc) > 0) ? Number(ex.gc) : null,
         nameEn: ex.en || '', nameKo: ex.ko || '', nameVi: ex.vi || '', cuisine: '',
         line: ex.line || '', wa: ex.wa || '', src: ex.src || '', tour: ex.tourism || '',
         ai: linked.some(function (l) { return x_name(name0) === l.name && addr.indexOf(l.road) >= 0; }),
@@ -4249,14 +4253,14 @@
       state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit; state.showNameOnly = saved.show;
       state.lastNameOnly = saved.lastNo; state.lastCatIntent = saved.lastCat;
       return (res.list || []).slice(0, limit || 5).map(function (it) {
-        return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '' };
+        return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '', g_rating: it.g_rating != null ? it.g_rating : null, g_count: it.g_count != null ? it.g_count : null };
       });
     },
     /* 앱의 1곳 상세 바텀 시트가 현재 지역 매장을 id로 찾을 때 쓴다 (2026-12-21) */
     getItem: function (id) {
       var it = findItem(id);
       if (!it) return null;
-      return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', dong: it.dong || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '' };
+      return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', dong: it.dong || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '', g_rating: it.g_rating != null ? it.g_rating : null, g_count: it.g_count != null ? it.g_count : null };
     },
     termHit: function (t) {
       if (!state.items) return false;
@@ -4303,6 +4307,57 @@
         }
         out.push(o);
       });
+      return out;
+    },
+    /* 첫 화면 3섹션 가로 캐러셀 (2026-12-22 의장 지시 · Google Maps 모바일 참고)
+       — 검증된 place_id 보유 매장만 먼저 채운다(오매칭·빈 타일 체감 0).
+       · hot: 검증된 맛집·카페(주점 제외) 인기순(리뷰 수) 최대 n곳
+       · stay: 검증된 숙박(호텔·리조트) 인기순 최대 n곳
+       검증 매장이 없는 지역은 기본 정렬(state.results)의 해당 업종 상위로 대체한다. */
+    homeSections: function (n) {
+      var lim = Math.max(1, Math.min(12, Number(n) || 8));
+      var out = { hot: [], stay: [], verified: 0, total: (state.items || []).length };
+      var all = state.items || [];
+      if (!all.length) return out;
+      var base = userCoord();
+      function distM(it) {
+        if (!base) return null;
+        var la = Number(it.lat), lo = Number(it.lng);
+        if (!isFinite(la) || !isFinite(lo)) return null;
+        return Math.round(Math.hypot((la - base.lat) * 111320, (lo - base.lng) * 111320 * Math.cos(la * Math.PI / 180)));
+      }
+      function pack(it) {
+        return {
+          id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '',
+          addr: it.addr || '', lat: it.lat, lng: it.lng,
+          google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '',
+          g_rating: (it.g_rating != null && isFinite(Number(it.g_rating))) ? Number(it.g_rating) : null,
+          g_count: (it.g_count != null && isFinite(Number(it.g_count))) ? Number(it.g_count) : null,
+          dist: distM(it)
+        };
+      }
+      function isFood(it) {
+        return it.catL === '음식' || /카페|커피|비알코올|제과|베이커리/.test(String(it.catM || '') + ' ' + String(it.catS || ''));
+      }
+      function isBar(it) {
+        return it.catM === '주점' || /주점|나이트클럽|호프|pub\b|bar\b/i.test(String(it.catS || ''));
+      }
+      function isStay(it) {
+        return it.catL === '숙박' || /호텔|리조트|숙박|게스트하우스|호스텔/.test(String(it.catM || '') + ' ' + String(it.catS || ''));
+      }
+      function isVer(it) { return googlePlaceIdLooksReal(it && it.google_place_id); }
+      function pop(a, b) { return (b.g_count || 0) - (a.g_count || 0) || (b.g_rating || 0) - (a.g_rating || 0); }
+      var ver = all.filter(isVer);
+      out.verified = ver.length;
+      var hot = ver.filter(function (it) { return isFood(it) && !isBar(it) && it.g_rating != null && it.g_count != null; }).sort(pop);
+      var stay = ver.filter(function (it) { return isStay(it) && it.g_rating != null && it.g_count != null; }).sort(pop);
+      if (!hot.length || !stay.length) {
+        var res = (state.results && state.results.length) ? state.results : all;
+        if (!hot.length) hot = res.filter(function (it) { return isFood(it) && !isBar(it); }).slice(0, lim);
+        if (!stay.length) stay = res.filter(isStay).slice(0, lim);
+      }
+      out.hot = hot.slice(0, lim).map(pack);
+      out.stay = stay.slice(0, lim).map(pack);
       return out;
     },
     /* 현위치 좌표(앱이 읽은 GPS·IP 포함) */

@@ -4666,6 +4666,9 @@
             '<div class="df-ainote" id="dfAiNote" hidden></div>' +
             /* 주변 대표 랜드마크 — 거리 구간 2묶음 (2026-12-22). 첫 화면(검색 없음)에서만 채워진다. */
             '<section class="df-lmk" id="dfLandmarks" hidden></section>' +
+            /* 2026-12-22 의장 지시 — 첫 화면 3섹션 가로 캐러셀(주변 핫플 둘러보기·대표 명소·숙박시설).
+               검색어·칩·필터 없음(기본 첫 화면)일 때만 보이고, 더보기/검색/칩을 누르면 기존 목록으로 간다. */
+            '<section class="df-home3" id="dfHome3" hidden></section>' +
             '<p class="df-searchhint df-hint-one" id="dfSearchHint" hidden></p>' +
             /* 「케이알시스」·「KRSYS」 검색에서만 결과 맨 위에 공식 카드를 띄운다 — 매장 숫자·필터에는 관여하지 않는다. */
             '<div class="df-krsys-hit" id="dfKrsysHit" hidden></div>' +
@@ -5977,7 +5980,10 @@
       src: 'ik', id: it.id, name: String((it && it.name) || ''),
       category: [it.catM, it.catS].filter(Boolean).join(' · ') || it.catL || '',
       catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', address: it.addr || '', lat: it.lat, lng: it.lng,
-      rating: 0, review_count: 0, photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || it.photo || '', phone: it.phone || '', hours: it.hours || '',
+      /* 2026-12-22 — 핀셋 검증 배치로 병합된 검증 구글 평점(g_rating·g_count)을 상세 헤더·타일에 바로 쓴다. */
+      rating: (it && Number(it.g_rating) > 0) ? Number(it.g_rating) : 0,
+      review_count: (it && Number(it.g_count) > 0) ? Number(it.g_count) : 0,
+      photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || it.photo || '', phone: it.phone || '', hours: it.hours || '',
       google_place_id: (it && (it.google_place_id || it.place_id)) || '', google_maps_url: (it && (it.google_maps_url || it.google_url)) || '',
       entity_type: 'smb'
     };
@@ -7044,6 +7050,7 @@
       if (dfDetail) dfExitDetailUi();
       if (dfSheetIsCollapsed()) dfSheetSetCollapsed(false, { keepScroll: true });
       const isRes = !!(st && st.kamf === 'results');
+      if (!isRes) dfHomeOpen = false;   /* 첫 화면으로 돌아오면 3섹션 캐러셀 첫 화면을 다시 보여 준다 (2026-12-22) */
       dfHistSetSearchCtx(isRes ? st.q : '', isRes ? st.chip : '', isRes ? st.sit : '');
       const fresh = dfHistEnsureDirView();
       dfUserSearchQ = '';
@@ -7634,6 +7641,8 @@
     const gpPending = gpUsable && !gpDone;
     const localEmpty = active && local === 0;
     const hideLocalEmpty = localEmpty && gpUsable && (gpPending || gpCount > 0);
+    /* 2026-12-22 — 기본 첫 화면은 3섹션 가로 캐러셀만. 전체 목록은 더보기·검색·칩을 눌렀을 때 그대로 나온다. */
+    const home = dfRenderHome3();
 
     const head = document.querySelector('#dirFront .ik-results-head');
     const ikNote = document.getElementById('ikNote');
@@ -7644,9 +7653,10 @@
     const grid = document.getElementById('ikGpGrid');
     const cnt = document.getElementById('ikGpCount');
 
-    if (head) head.hidden = hideLocalEmpty;
-    if (ikGrid) ikGrid.hidden = hideLocalEmpty;
-    if (ikNote) ikNote.hidden = hideLocalEmpty ? true : dfIkNoteWasHidden;
+    if (head) head.hidden = hideLocalEmpty || home;
+    if (ikGrid) ikGrid.hidden = hideLocalEmpty || home;
+    if (ikNote) ikNote.hidden = (hideLocalEmpty || home) ? true : dfIkNoteWasHidden;
+    if (home) { const moreEl = document.getElementById('ikMore'); if (moreEl) moreEl.hidden = true; }
     if (empty) empty.hidden = true;   /* 빈 상태 문구는 AI 한 줄 요약 하나로 통일 */
 
     if (gpUsable && gpPending) {
@@ -7719,6 +7729,8 @@
        해외(OSM) 데이터에는 주유소가 거의 없고 병원도 적어 지역 DB만으로는 결과가 비거나 빈약하다.
        해외 맛집 칩은 한글 '맛집' 대신 현지어/영문 대표 낱말('nhà hàng'·'restaurant')로 찾는다. */
     const effTxt = String(eff || '').trim();
+    /* 검색어·칩·동행 조건이 있으면 기본 첫 화면(3섹션 캐러셀)에서 빠져나와 전체 목록을 그대로 보여 준다. */
+    if (effTxt || dirChip || dirSit) dfHomeOpen = false;
     gpQuery = dfFoodWordQuery(effTxt) || effTxt || dfChipGpQuery();
     const intent = dfIntent(eff);
     /* 검색어에서 동을 인식했고 이미 그 시·군·구에 있으면 행정동 필터로 걸어 "그 동 매장"만 남긴다. */
@@ -8515,13 +8527,15 @@
       dfLmkData = (j && j.regions) ? j.regions : {};
       dfLmkLoading = false;
       dfRenderLandmarks();
+      try { dfRenderHome3(); } catch (e) {}
     }, function () { dfLmkLoading = false; });
   }
   function dfRenderLandmarks() {
     const box = document.getElementById('dfLandmarks');
     if (!box) return;
-    /* 첫 화면(검색·조건·상세 없음)에서만 보여 준다 — 검색 결과 목록을 방해하지 않는다. */
-    const active = !!(String(dirQuery || '').trim() || dirChip || dirSit || dfDetail);
+    /* 첫 화면(검색·조건·상세 없음)에서만 보여 준다 — 검색 결과 목록을 방해하지 않는다.
+       기본 첫 화면은 3섹션 캐러셀(dfHome3)이 대표 명소를 맡으므로 그때는 숨긴다(더보기 후에 다시 보인다). */
+    const active = !!(String(dirQuery || '').trim() || dirChip || dirSit || dfDetail) || dfHomeMode();
     if (active) { box.hidden = true; return; }
     if (!dfLmkData) { dfLmkEnsure(); box.hidden = true; return; }
     const region = (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? window.KAMF_IKSAN.region() : '';
@@ -8588,6 +8602,142 @@
     };
     try { dfSgHide(); } catch (e) {}
     try { dfShowDetail(item); } catch (e) {}
+  }
+
+  /* ── 첫 화면 3섹션 가로 캐러셀 (2026-12-22 추가 지시 · Google Maps 모바일 참고) ────────
+     "우리는 전부 풀어 갖고 밑에 내가 요구하지도 않는 그 매장을 다 보여 주고 있어" —
+     기본 첫 화면(검색어·칩·필터·상세 없음)에서는 전체 978곳을 쏟아내지 않고
+       ① 주변 핫플 둘러보기 — 검증된 place_id 맛집·카페 인기순 최대 8장
+       ② 대표 명소 — data/landmarks.json 랜드마크 인기순 최대 8장
+       ③ 숙박시설 — 검증된 호텔·리조트 인기순 최대 8장
+     음 가로 스크롤 카드로만 보여 준다. 카드 탭 → 상세. 더보기/모든 호텔 보기·칩·검색어를 누르면 기존 목록 그대로. */
+  let dfHomeOpen = false;   /* 「더보기 ›」로 전체 목록을 연 상태 (기본 첫 화면 아님) */
+  let dfH3Hot = [], dfH3Lmk = [], dfH3Stay = [];
+  function dfHomeMode() {
+    if (dfHomeOpen) return false;
+    if (String(dirQuery || '').trim() || dirChip || dirSit || dfDetail) return false;
+    if (typeof mode !== 'undefined' && mode !== 'guest') return false;
+    if (typeof plView !== 'undefined' && plView !== 'dir') return false;
+    return true;
+  }
+  function dfH3ThumbHtml(it) {
+    if (window.KAMF_THUMB && window.KAMF_THUMB.html) return window.KAMF_THUMB.html(it, 'ik-thumb df-h3-th');
+    return '<div class="ik-thumb df-h3-th thumb-cat" aria-hidden="true"><img src="assets/thumbs/default.webp" alt="" loading="lazy"></div>';
+  }
+  function dfH3RateHtml(rating, count) {
+    if (rating == null || !(Number(rating) > 0)) return '';
+    return '<span class="df-h3-r">★ ' + Number(rating).toFixed(1) +
+      (count ? '<i>' + L5('리뷰 ', 'reviews ', 'đánh giá ', '口コミ ', '評論 ') + Number(count).toLocaleString() + '</i>' : '') + '</span>';
+  }
+  function dfH3CardIk(kind, idx) {
+    const it = (kind === 'stay' ? dfH3Stay : dfH3Hot)[idx];
+    if (!it) return '';
+    const parts = [it.catM, it.catS].filter(Boolean);
+    const cat = parts.filter(function (v, i) { return parts.indexOf(v) === i; }).join(' · ') || it.catL || '';
+    const sub = [cat, it.dist != null ? dfDistText(it.dist) : ''].filter(Boolean).join(' · ');
+    return '<article class="df-h3-c" role="button" tabindex="0" data-h3-kind="' + kind + '" data-h3-idx="' + idx + '" aria-label="' + esc(it.name) + '">' +
+      dfH3ThumbHtml(it) +
+      '<div class="df-h3-b"><b class="df-h3-n">' + esc(it.name) + '</b>' +
+        dfH3RateHtml(it.g_rating, it.g_count) +
+        (sub ? '<span class="df-h3-s">' + esc(sub) + '</span>' : '') +
+      '</div></article>';
+  }
+  function dfH3CardLmk(idx) {
+    const it = dfH3Lmk[idx];
+    if (!it) return '';
+    const nm = lang === 'ko' ? (it.ko || it.en || it.name) : (it.en || it.ko || it.name);
+    const kindLbl = dfLmkKindLabel(it.k);
+    const sub = [kindLbl, it.dist != null ? dfDistText(it.dist) : ''].filter(Boolean).join(' · ');
+    const pseudo = { name: nm, catL: '관광', catM: kindLbl, catS: kindLbl };
+    return '<article class="df-h3-c" role="button" tabindex="0" data-h3-kind="lmk" data-h3-idx="' + idx + '" aria-label="' + esc(nm) + '">' +
+      dfH3ThumbHtml(pseudo) +
+      '<div class="df-h3-b"><b class="df-h3-n">' + esc(nm) + '</b>' +
+        dfH3RateHtml(it.r, it.n) +
+        (sub ? '<span class="df-h3-s">' + esc(sub) + '</span>' : '') +
+      '</div></article>';
+  }
+  /* 3섹션을 그린다. 기본 첫 화면이 아니면 숨기고 false 를 돌려준다. */
+  function dfRenderHome3() {
+    const box = document.getElementById('dfHome3');
+    if (!box) return false;
+    if (!dfHomeMode()) { if (!box.hidden) { box.hidden = true; box.innerHTML = ''; } return false; }
+    let sec = { hot: [], stay: [] };
+    try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.homeSections) sec = window.KAMF_IKSAN.homeSections(8) || sec; } catch (e) {}
+    dfH3Hot = sec.hot || [];
+    dfH3Stay = sec.stay || [];
+    if (!dfLmkData) dfLmkEnsure();
+    dfH3Lmk = [];
+    try {
+      const region = (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? window.KAMF_IKSAN.region() : '';
+      const reg = dfLmkData && dfLmkData[region];
+      if (reg && reg.items && reg.items.length) {
+        let base = dfBasePoint();
+        if (!base && reg.center) base = { lat: reg.center[0], lng: reg.center[1] };
+        const arr = reg.items.filter(function (x) { return isFinite(Number(x.lat)) && isFinite(Number(x.lng)); }).map(function (x) {
+          const d = base ? Math.round(Math.hypot((Number(x.lat) - base.lat) * 111320, (Number(x.lng) - base.lng) * 111320 * Math.cos(Number(x.lat) * Math.PI / 180))) : null;
+          return Object.assign({}, x, { dist: d });
+        });
+        arr.sort(function (a, b) { return (b.n || 0) - (a.n || 0); });
+        dfH3Lmk = arr.slice(0, 8);
+      }
+    } catch (e) { dfH3Lmk = []; }
+    const MORE = L5('더보기', 'See more', 'Xem thêm', 'もっと見る', '查看更多') + ' ›';
+    const row = function (title, sub, cards, foot) {
+      if (!cards.length) return '';
+      return '<section class="df-h3"><div class="df-h3-h"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div>' +
+        '<div class="df-h3-row">' + cards.join('') + '</div>' + foot + '</section>';
+    };
+    const hotCards = dfH3Hot.map(function (_, i) { return dfH3CardIk('hot', i); });
+    const lmkCards = dfH3Lmk.map(function (_, i) { return dfH3CardLmk(i); });
+    const stayCards = dfH3Stay.map(function (_, i) { return dfH3CardIk('stay', i); });
+    const html =
+      row(L5('주변 핫플 둘러보기', 'Popular around here', 'Quán hot quanh đây', '周辺の人気スポット', '周邊熱門店家'),
+        L5('검증된 맛집·카페 인기순', 'verified food & cafés, by popularity', 'món ăn · cà phê đã xác nhận, theo độ phổ biến', '確認済みグルメ・カフェ 人気順', '已驗證美食・咖啡 依人氣'),
+        hotCards, hotCards.length ? '<button type="button" class="df-h3-more" data-h3-more="hot">' + MORE + '</button>' : '') +
+      row(L5('대표 명소', 'Top landmarks', 'Địa danh nổi bật', '代表的な名所', '代表景點'),
+        L5('주요 랜드마크', 'key landmarks', 'địa danh tiêu biểu', '主なランドマーク', '主要地標'),
+        lmkCards, lmkCards.length ? '<button type="button" class="df-h3-more" data-h3-more="landmark">' + MORE + '</button>' : '') +
+      row(L5('숙박시설', 'Stay', 'Khách sạn', '宿泊施設', '住宿'),
+        L5('호텔·리조트', 'hotels & resorts', 'khách sạn · resort', 'ホテル・リゾート', '飯店・度假村'),
+        stayCards, stayCards.length ? '<button type="button" class="df-h3-more" data-h3-more="stay">' + L5('모든 호텔 보기', 'See all hotels', 'Xem tất cả khách sạn', 'すべてのホテルを見る', '查看所有飯店') + ' ›</button>' : '');
+    box.innerHTML = html;
+    box.hidden = !html;
+    return !!html;
+  }
+  function dfH3Open(kind, idx) {
+    if (kind === 'lmk') {
+      const it = dfH3Lmk[idx];
+      if (!it) return;
+      const nm = lang === 'ko' ? (it.ko || it.en || it.name) : (it.en || it.ko || it.name);
+      const item = {
+        src: 'gp', id: it.id, name: nm, category: [dfLmkKindLabel(it.k), it.catEn || ''].filter(Boolean).join(' · '),
+        address: it.addr || '', lat: it.lat, lng: it.lng,
+        rating: (typeof it.r === 'number' && it.r > 0) ? it.r : 0,
+        review_count: (typeof it.n === 'number' && it.n > 0) ? it.n : 0,
+        google_url: it.google_url || gpMapsHref({ name: nm, address: it.addr || '', lat: it.lat, lng: it.lng, google_place_id: gpValidPlaceId(it.id) ? it.id : '' }),
+        entity_type: 'smb'
+      };
+      try { dfSgHide(); } catch (e) {}
+      try { dfShowDetail(item); } catch (e) {}
+      return;
+    }
+    const it = (kind === 'stay' ? dfH3Stay : dfH3Hot)[idx];
+    if (!it) return;
+    try { if (window.KAMF_STORE_DETAIL_BY_ID && window.KAMF_STORE_DETAIL_BY_ID(it.id)) return; } catch (e) {}
+  }
+  function dfH3More(kind) {
+    /* 「모든 호텔 보기 ›」 — 호텔(숙박) 칩과 같은 전체 숙박 목록으로. 그 외 더보기 — 기존 전체 목록으로. */
+    if (kind === 'stay') {
+      dirChip = '숙박';
+      dfHomeOpen = false;
+      try { dfHistPushResults(); } catch (e) {}
+      dfRunSearch(true);
+      return;
+    }
+    dfHomeOpen = true;
+    try { dfScrollResultsNow(60); } catch (e) {}
+    try { dfRunSearch(false); } catch (e2) {}
+    try { dfSyncResultView(); } catch (e3) {}
   }
 
   /* 헤더는 언제나 한 줄 — 폭이 모자라면 브랜드 타이틀이 잘리는 대신 로그인 버튼 문구를 아이콘만으로 줄인다.
@@ -11997,6 +12147,7 @@
     document.addEventListener('kamf:ikbatch', function () {
       try { dfRenderAiNote(); } catch (e) {}
       try { dfRenderLandmarks(); } catch (e2) {}
+      try { dfRenderHome3(); } catch (e3) {}
     });
     /* 업종 선택기(#ikCat)를 바꾸면 빠른 조건 칩과 같은 상태로 맞춘다 — 다음 검색에도 유지된다.
        검색어에 남은 업종 낱말(카페·맛집)은 검색칸에서 덜어내 선택기 하나만 조건으로 남긴다. */
@@ -12019,6 +12170,7 @@
     document.addEventListener('kamf:ikregion', function () {
       dfRenderMapFallback();
       try { dfRenderLandmarks(); } catch (e0) {}
+      try { dfRenderHome3(); } catch (e0b) {}
       if (!dfMap) return;
       try { dfMap.closePopup(); } catch (e) {}
       gpClearPins();
@@ -12279,6 +12431,19 @@
       if (lmkBtn) {
         e.preventDefault();
         dfLmkOpen(Number(lmkBtn.getAttribute('data-lmk-idx')) || 0);
+        return;
+      }
+      /* 첫 화면 3섹션 캐러셀 — 카드 열기 · 더보기 (2026-12-22) */
+      const h3c = t.closest('[data-h3-kind]');
+      if (h3c) {
+        e.preventDefault();
+        dfH3Open(h3c.getAttribute('data-h3-kind'), Number(h3c.getAttribute('data-h3-idx')) || 0);
+        return;
+      }
+      const h3m = t.closest('[data-h3-more]');
+      if (h3m) {
+        e.preventDefault();
+        dfH3More(h3m.getAttribute('data-h3-more'));
         return;
       }
       const chipBtn = t.closest('[data-dchip]');
