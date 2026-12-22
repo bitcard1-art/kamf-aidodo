@@ -1740,6 +1740,10 @@
     else if (id.indexOf('osm:relation/') === 0) w += 18;
     if (LANDMARK_NAME_RE.test(nm)) w += 10;
     if (/^\s*\d/.test(nm)) w -= 12;   /* '1001'·'1975 - …' 처럼 숫자로 시작하는 소형 상호 */
+    /* 2026-12-22 의장 지시 — 검증된 매장(진짜 Google place_id) 우선.
+       기본 첫 화면 추천에서 구글 place_id 로 검증된 매장과 랜드마크를 앞으로 올려
+       “동네 소형 점포”가 먼저 뜨는 체감을 없앤다. (거리 가중 0.9·exp(−d/1000) 를 넘도록 충분히 크게) */
+    if (googlePlaceId(it)) w += 45;
     it._lw = w;
     return w;
   }
@@ -2239,7 +2243,9 @@
       (flags.length ? '<p class="ik-pop-flags">' + esc(flags.join(' · ')) + '</p>' : '') +
       '<div class="ik-pop-acts">' +
         '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['매장 정보 보기', 'Open store info', 'Xem thông tin quán', '店舗情報を見る', '查看店家資訊']) + '</button>' +
-        '<a class="ik-btn" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['사진·리뷰', 'Photos · reviews', 'Ảnh · đánh giá', '写真・口コミ', '照片 · 評論']) + '</a>' +
+        (googleHasPlaceId(it)
+          ? '<a class="ik-btn" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['사진·리뷰', 'Photos · reviews', 'Ảnh · đánh giá', '写真・口コミ', '照片 · 評論']) + '</a>'
+          : '<a class="ik-btn" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">📍 ' + TT(['구글 지도 위치', 'Google Maps pin', 'Vị trí trên Google Maps', 'Googleマップの位置', 'Google 地圖位置']) + '</a>') +
       '</div></div>';
   }
 
@@ -2532,11 +2538,12 @@
 
 
   /* ── 손님 유입용 구글 링크 — 무료 URL 방식만 쓴다(유료 Google Places API 호출 없음). ──
-     · place_id 가 있으면 그 매장 1곳으로 고정: /maps/search/?api=1&query=<상호>&query_place_id=<place_id>
-     · 없으면 상호만 넘기지 않는다 — 구글에 같은 이름의 다른 가게가 먼저 떠서 '40'·'A.teo' 같은
-       짧은 상호가 엉뚱한 곳(오토바이 가게 등)으로 갔다(2026-12-22 의장 제보).
-       상호 + 주소 + 좌표로 좁히고, 숫자·주소형 상호는 좌표(query=<lat>,<lng>)만으로 찾는다.
-     · 두 버튼(지도·리뷰 / 메뉴·영업정보)은 같은 정확한 매장 링크를 공유한다. */
+     · 진짜 Google place_id('ChIJ…')가 있으면 그 매장 1곳으로 고정:
+       /maps/search/?api=1&query=<상호>&query_place_id=<place_id>
+     · place_id 가 없는 무료 OSM/Overture 매장은 상호 텍스트 검색을 주 링크로 쓰지 않는다 —
+       구글이 이름을 못 찾으면 스폰서 광고만 먼저 띄운다(2026-12-22 의장 제보: Hai sam kho).
+       대신 실제 좌표 핀(query=<lat>,<lng>)으로 그 자리를 연다.
+     · 이름으로 찾기는 보조 텍스트 링크(googleNameSearchHref)로만 내려 둔다. */
   function googlePlaceIdLooksReal(pid) {
     /* 실제 Google place_id는 'ChIJ…' 형태다. 디렉토리 내부 id('osmnode…')·OSM id를 그대로
        query_place_id 에 실으면 구글이 엉뚱한 결과를 낸다. */
@@ -2562,13 +2569,7 @@
     if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || (lat === 0 && lng === 0)) return '';
     return lat + ',' + lng;
   }
-  function googleNameAmbiguous(name) {
-    var n = String(name || '').trim();
-    if (!n) return true;
-    if (/^\d+[A-Za-z]?$/.test(n)) return true;                   /* 40 · 80 · 1001 */
-    if (/^\d+[A-Za-z]?\s+[\p{L}\s.'’-]+$/u.test(n)) return true;  /* 77 Hoàng Diệu · 43 Phước Huệ */
-    return n.replace(/[\s.'’`-]/g, '').length <= 4;              /* A.teo · ABC · AP */
-  }
+  function googleHasPlaceId(it) { return !!googlePlaceId(it); }
   function googleMapsHref(it) {
     if (!it) return 'https://www.google.com/maps/search/?api=1&query=';
     var name = String(it.name || '').trim();
@@ -2577,19 +2578,21 @@
       return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(name || pid) + '&query_place_id=' + encodeURIComponent(pid);
     }
     var coord = googleCoordText(it);
-    if (coord && googleNameAmbiguous(name)) {
-      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(coord);
-    }
+    if (coord) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(coord);
     var addr = String(it.addr || it.address || '').trim();
     var area = dispDong(it) || RN(state.active, 0) || '';
-    var parts = [name];
-    if (addr) parts.push(addr);
-    else if (area) parts.push(area);
-    if (coord) parts.push(coord);
-    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(parts.filter(Boolean).join(' ').trim());
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([name, addr || area].filter(Boolean).join(' ').trim());
   }
+  /* 보조 링크 — place_id 가 없는 매장을 '이름'으로 구글 지도에서 찾아본다(같은 이름의 다른 가게·광고가 섞일 수 있음). */
+  function googleNameSearchHref(it) {
+    if (!it) return 'https://www.google.com/maps/search/?api=1&query=';
+    var name = String(it.name || '').trim();
+    var addr = String(it.addr || it.address || '').trim();
+    var area = dispDong(it) || RN(state.active, 0) || '';
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([name, addr || area].filter(Boolean).join(' ').trim());
+  }
+  /* 하위 호환 — 두 버튼(지도·리뷰 / 메뉴·영업정보)은 같은 링크를 공유한다. */
   function googleSearchHref(it) {
-    /* 「구글에서 메뉴·영업정보 보기」도 같은 정확한 매장을 연다 — 이름+지역 웹검색은 동명이인을 먼저 보여 줬다. */
     return googleMapsHref(it);
   }
   /* 업종 대표 썸네일 — 매장 사진이 아직 없어도 빈 칸 대신 업종 이모지 타일을 보여 준다. */
@@ -2617,14 +2620,16 @@
   }
 
   /* ---------------- results ---------------- */
+  /* 손님 목록 카드 — 앞단은 깔끔하게 버튼 1개(「매장 정보」)만.
+     2026-12-22 의장 지시: 카드에 구글 지도·구글 검색·매장 정보·지도에서 보기·사장님 무료 시작이
+     덕지덕지 붙어 헷갈린다("4개가 다 있어야 해? 하나만 놔두면 되는 거잖아").
+     구글 링크·지도에서 보기·사장님 무료 시작은 상세 화면 안으로 옮겼다(2026-12-22).
+     카드 아무 곳을 눌러도 상세(매장 정보)가 열린다. */
   function cardHTML(it) {
-    var ex = isExt(state.active);
     var badge = '';
     if (it.flags & 1) badge = '<span class="ik-tag gold">' + TT(['백년가게', '100-yr', '100 năm', '百年店', '百年店']) + '</span>';
     else if (it.flags & 2) badge = '<span class="ik-tag gold">' + TT(['백년소공인', '100-yr maker', 'cơ sở 100 năm', '百年小工人', '百年工匠']) + '</span>';
-    var gmap = googleMapsHref(it);
-    var gsearch = googleSearchHref(it);
-    return '<article class="ik-card" data-ikid="' + esc(it.id) + '">' +
+    return '<article class="ik-card ik-card-one" data-ikid="' + esc(it.id) + '" data-ikopen="' + esc(it.id) + '">' +
       '<div class="ik-card-top">' +
         '<span class="ik-pill">' + esc(it.catL) + '</span>' +
         '<span class="ik-pill wait">' + esc(dispDong(it)) + '</span>' +
@@ -2638,18 +2643,10 @@
           '<p class="ik-addr">' + esc(it.addr) + ((it.phone || it.hours) ? '<br>' + esc([it.phone, it.hours].filter(Boolean).join(' · ')) : '') + '</p>' +
         '</div>' +
       '</div>' +
-      '<div class="ik-chips">' +
-        cardRateChip(it) +
-      '</div>' +
       cardAiLine(it) +
-      '<div class="ik-glinks">' +
-        '<a class="ik-gbtn is-map" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['구글 지도에서 사진·리뷰 보기', 'See photos & reviews on Google Maps', 'Xem ảnh · đánh giá trên Google Maps', 'Googleマップで写真・口コミを見る', '在 Google 地圖看照片 · 評論']) + '</a>' +
-        '<a class="ik-gbtn" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + TT(['구글에서 메뉴·영업정보 보기', 'See menu & hours on Google', 'Xem thực đơn · giờ mở trên Google', 'Googleでメニュー・営業情報を見る', '在 Google 看菜單 · 營業資訊']) + '</a>' +
-      '</div>' +
-      '<div class="ik-card-acts">' +
-        '<button type="button" class="ik-btn p" data-ikopen="' + esc(it.id) + '">' + TT(['매장 정보', 'Store info', 'Thông tin quán', '店舗情報', '店家資訊']) + '</button>' +
-        '<button type="button" class="ik-btn" data-ikfocus="' + esc(it.id) + '">' + TT(['지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示']) + '</button>' +
-        '<button type="button" class="ik-btn" data-ikclaim="' + esc(it.id) + '">' + TT(['사장님 무료 시작', 'Start free', 'Chủ quán bắt đầu miễn phí', '無料開始', '免費開始']) + '</button>' +
+      '<div class="ik-card-foot">' +
+        cardRateChip(it) +
+        '<button type="button" class="ik-btn p ik-card-more" data-ikopen="' + esc(it.id) + '">' + TT(['매장 정보', 'Store info', 'Thông tin quán', '店舗情報', '店家資訊']) + '</button>' +
       '</div></article>';
   }
 
@@ -3055,7 +3052,7 @@
     if (it.flags & 2) flags.push(TT(['백년소공인', '100-year small maker', 'cơ sở 100 năm', '百年小工人', '百年小工匠']));
     var waNum = String(it.wa || '').replace(/[^0-9]/g, '');
     var gmap = googleMapsHref(it);
-    var gsearch = googleSearchHref(it);
+    var gsearch = googleNameSearchHref(it);
     document.getElementById('ikModalBody').innerHTML =
       '<div class="ik-m-hero">' +
         thumbHTML(it, 'ik-thumb-lg') +
@@ -3069,7 +3066,7 @@
       '</div>' +
       '<div class="ik-glinks ik-glinks-modal">' +
         '<a class="ik-gbtn is-map" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + TT(['구글 지도에서 보기', 'Open in Google Maps', 'Xem trên Google Maps', 'Googleマップで見る', '在 Google 地圖查看']) + '</a>' +
-        '<a class="ik-gbtn" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + TT(['구글에서 검색', 'Search on Google', 'Tìm trên Google', 'Googleで検索', '在 Google 搜尋']) + '</a>' +
+        (googleHasPlaceId(it) ? '' : '<a class="ik-gbtn ik-gbtn-sub" href="' + esc(gsearch) + '" target="_blank" rel="noopener noreferrer">🔍 ' + TT(['구글에서 이름으로 찾아보기', 'Search on Google by name', 'Tìm trên Google theo tên', 'Googleで名前で探す', '在 Google 依名稱搜尋']) + '</a>') +
         (ex ? '' : '<a class="ik-gbtn" href="https://map.naver.com/p/search/' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['네이버', 'Naver', 'Naver', 'ネイバー', 'Naver']) + ' ↗</a>') +
         '<a class="ik-gbtn" href="https://map.kakao.com/?q=' + encodeURIComponent(it.name + ' ' + it.addr) + '" target="_blank" rel="noopener">' + TT(['카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao']) + ' ↗</a>' +
       '</div>' +
@@ -3084,6 +3081,7 @@
       '</dl>' +
       '<div class="ik-live-host" id="ikRateHost"></div>' +
       '<div class="ik-m-acts">' +
+        '<button type="button" class="ik-btn" data-ikfocus="' + esc(it.id) + '">' + TT(['지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示']) + '</button>' +
         '<button type="button" class="ik-btn p" data-ikconsent="' + esc(it.name) + '">' + TT(['이 매장 사장님이신가요? 무료 등록', 'Do you own this store? List it free', 'Bạn là chủ quán? Đăng ký miễn phí', 'この店舗のオーナーですか？無料登録', '您是這家店老闆？免費登錄']) + '</button>' +
       '</div>';
     el.hidden = false;
@@ -3648,6 +3646,7 @@
     for (var i = 0; i < nodes.length; i++) {
       if (!nodes[i].classList.contains('ik-chip')) continue;
       nodes[i].textContent = label;
+      nodes[i].hidden = false;
       if (sc.score != null) nodes[i].classList.add('score');
     }
   }
@@ -3686,16 +3685,15 @@
   }
 
   /* 카드 앞면 평점 자리 — 플랫폼별 수치 대신 KAMF가 3사를 종합한 대표 점수만 보여 준다.
-     분석 전에는 '구글·네이버·카카오 분석' 버튼, 분석 뒤에는 'KAMF 추천 ★4.x' 배지만. */
+     분석 전에는 빈 자리(hidden) — 카드에는 「매장 정보」 버튼 하나만 둔다(2026-12-22 의장 지시).
+     버튼이 아닌 배지(span)라 카드를 누르면 상세로 들어간다. */
   function cardRateChip(it) {
     var o = { id: it.id, name: it.name, address: it.addr };
     var entry = rateCacheGet(rateKey(o));
     var sc = entry ? kamfScore(entry.data) : null;
     var label = entry ? recLabel(sc) : '';
-    var cls = 'ik-chip live';
-    if (!label) label = TT(['⭐ 평점·리뷰 보기', '⭐ Ratings & reviews', '⭐ Điểm · đánh giá', '⭐ 評価・口コミを見る', '⭐ 評分 · 評論']);
-    else if (sc && sc.score != null) cls += ' score';
-    return '<button type="button" class="' + cls + '" data-ikrate-open="' + esc(it.id) + '">' + esc(label) + '</button>';
+    var cls = 'ik-chip live' + (label && sc && sc.score != null ? ' score' : '');
+    return '<span class="' + cls + '" data-ikrate-open="' + esc(it.id) + '"' + (label ? '' : ' hidden') + '>' + esc(label) + '</span>';
   }
 
   /* 카드 앞면 AI 한 줄 평가 — 묶음 분석 전에는 자리가 비어 있다(지어내지 않는다). */
@@ -4045,6 +4043,7 @@
     var f = t.closest('[data-ikfocus]');
     if (f) {
       var focusItem = findItem(f.getAttribute('data-ikfocus'));
+      closeModal();
       if (focusItem) focusItemOnMap(focusItem);
       return;
     }
@@ -4123,7 +4122,17 @@
   window.KAMF_IKSAN = {
     load: load,
     /* 딥링크 회귀 테스트용(읽기 전용) — P0-3 */
-    googleMapsHref: googleMapsHref, googleSearchHref: googleSearchHref, googlePlaceId: googlePlaceId,
+    googleMapsHref: googleMapsHref, googleSearchHref: googleSearchHref, googleNameSearchHref: googleNameSearchHref,
+    googleHasPlaceId: googleHasPlaceId, googlePlaceId: googlePlaceId,
+    /* 「지도에서 보기」 — 상세 시트에서 돌아와 그 매장으로 지도를 옮기고 핀·팝업을 연다. */
+    focus: function (id) {
+      var it = findItem(id);
+      if (!it) return false;
+      focusItemOnMap(it);
+      return true;
+    },
+    /* 상세 시트가 그 매장을 캄프 지도에서 볼 수 있는 항목인지(= 현재 지역 DB 에 있는지) */
+    hasItem: function (id) { return !!findItem(id); },
     attach: attach,
     setRegion: setRegion,
     detach: detach,

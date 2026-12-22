@@ -1,0 +1,331 @@
+{
+ "file": "data/nhatrang-merchants.json",
+ "supermarket_total": 14,
+ "supermarket": [
+  {
+   "id": "osm:node/12765905102",
+   "name": "Bách hoá XANH",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/12709306801",
+   "name": "Bách hóa Xanh.com",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/13839305801",
+   "name": "Cho Hang Nhat",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 기타 상품 소매 · 소매점",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/12566975801",
+   "name": "Circle K",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 편의점",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/3394048955",
+   "name": "Co.opmart",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/12713749501",
+   "name": "Doen may Xanh",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 가전·통신 소매 · 전자제품",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/4888981124",
+   "name": "Hai sam kho 36 tran phu",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 식료품 소매 · 건어물",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/7218151888",
+   "name": "korean market",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 식료품 소매 · 식료품",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/4906962421",
+   "name": "La rosa 17 ly tu trong",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 기타 상품 소매 · 소매점",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/12735698301",
+   "name": "Lotte Mart (23 Tháng 10)",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/13165027201",
+   "name": "Lotte Mart (1 Trần Hưng Đạo)",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:way/162816084",
+   "name": "Siêu Thị Sách Tân Tiến",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 도서·문구 소매 · 서점",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/1817686618",
+   "name": "WinMart (Hẻm 18 Thái Nguyên)",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/5641455922",
+   "name": "WinMart (66 Mai Xuân Thưởng)",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  }
+ ],
+ "fixed": [
+  {
+   "id": "osm:node/4914465521",
+   "name": "Cay xang so 4 duong 23/10",
+   "osm_shop": "beverages",
+   "before": "소매 · 식료품 소매 · 음료",
+   "after": "소매 · 기타 상품 소매 · 주유소",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/13839305801",
+   "name": "Cho Hang Nhat",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 기타 상품 소매 · 소매점",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/12566975801",
+   "name": "Circle K",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 편의점",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/4938146221",
+   "name": "Cửa hàng bán vé tàu lửa 15 thái nguyên",
+   "osm_shop": "convenience",
+   "before": "소매 · 종합 소매 · 편의점",
+   "after": "과학·기술 · 기타 사업 서비스 · 여행·티켓",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/12713749501",
+   "name": "Doen may Xanh",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 가전·통신 소매 · 전자제품",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/4888981124",
+   "name": "Hai sam kho 36 tran phu",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 식료품 소매 · 건어물",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/12749846501",
+   "name": "Hai San Khô",
+   "osm_shop": "hardware",
+   "before": "소매 · 철물·건설자재 소매 · 철물",
+   "after": "소매 · 식료품 소매 · 건어물",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/7218151888",
+   "name": "korean market",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 식료품 소매 · 식료품",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/4835940826",
+   "name": "kem Ngon",
+   "osm_shop": "convenience",
+   "before": "소매 · 종합 소매 · 편의점",
+   "after": "음식 · 비알코올 · 아이스크림",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/4906962421",
+   "name": "La rosa 17 ly tu trong",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 기타 상품 소매 · 소매점",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:way/162816084",
+   "name": "Siêu Thị Sách Tân Tiến",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 도서·문구 소매 · 서점",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/7021729585",
+   "name": "VLXD Sáu Đô",
+   "osm_shop": "furniture",
+   "before": "소매 · 가구 소매 · 가구",
+   "after": "소매 · 철물·건설자재 소매 · 철물",
+   "verdict": "fix"
+  }
+ ],
+ "kept_supermarket": [
+  {
+   "id": "osm:node/12765905102",
+   "name": "Bách hoá XANH",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/12709306801",
+   "name": "Bách hóa Xanh.com",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/3394048955",
+   "name": "Co.opmart",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/12735698301",
+   "name": "Lotte Mart (23 Tháng 10)",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/13165027201",
+   "name": "Lotte Mart (1 Trần Hưng Đạo)",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/1817686618",
+   "name": "WinMart (Hẻm 18 Thái Nguyên)",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  },
+  {
+   "id": "osm:node/5641455922",
+   "name": "WinMart (66 Mai Xuân Thưởng)",
+   "osm_shop": "supermarket",
+   "before": "소매 · 종합 소매 · 슈퍼마켓",
+   "after": "소매 · 종합 소매 · 슈퍼마켓",
+   "verdict": "keep"
+  }
+ ],
+ "other_fixed": [
+  {
+   "id": "osm:node/4914465521",
+   "name": "Cay xang so 4 duong 23/10",
+   "osm_shop": "beverages",
+   "before": "소매 · 식료품 소매 · 음료",
+   "after": "소매 · 기타 상품 소매 · 주유소",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/4938146221",
+   "name": "Cửa hàng bán vé tàu lửa 15 thái nguyên",
+   "osm_shop": "convenience",
+   "before": "소매 · 종합 소매 · 편의점",
+   "after": "과학·기술 · 기타 사업 서비스 · 여행·티켓",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/12749846501",
+   "name": "Hai San Khô",
+   "osm_shop": "hardware",
+   "before": "소매 · 철물·건설자재 소매 · 철물",
+   "after": "소매 · 식료품 소매 · 건어물",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/4835940826",
+   "name": "kem Ngon",
+   "osm_shop": "convenience",
+   "before": "소매 · 종합 소매 · 편의점",
+   "after": "음식 · 비알코올 · 아이스크림",
+   "verdict": "fix"
+  },
+  {
+   "id": "osm:node/7021729585",
+   "name": "VLXD Sáu Đô",
+   "osm_shop": "furniture",
+   "before": "소매 · 가구 소매 · 가구",
+   "after": "소매 · 철물·건설자재 소매 · 철물",
+   "verdict": "fix"
+  }
+ ],
+ "counts": {
+  "supermarket_before": 14,
+  "supermarket_mislabelled": 7,
+  "supermarket_kept": 7,
+  "supermarket_after": 7,
+  "other_broad_tag_fixed": 5,
+  "total_rows_changed": 12,
+  "rows_total": 978,
+  "with_google_place_id": 56
+ },
+ "new_subcategories": [
+  "주유소",
+  "소매점",
+  "건어물"
+ ]
+}

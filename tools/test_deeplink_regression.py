@@ -2,8 +2,8 @@
 """P0-3 딥링크 회귀 테스트 (2026-12-22) — Playwright 로 실제 페이지의 링크 생성 함수를 직접 호출해 확인한다.
 
   1) 진짜 Google place_id(ChIJ…) 가 있으면  → /maps/search/?api=1&query=<상호>&query_place_id=<pid>
-  2) 내부 id(osmnode…)·없음 → 무시하고 좌표 query=<lat>,<lng> (4자 이하·숫자·주소형 상호 '40'·'A.teo' 이름 단독 금지)
-  3) 좌표도 없으면 → 이름+주소.  긴 이름+좌표 → 이름+주소+좌표.
+  2) 내부 id(osmnode…)·없음 → 무시하고 좌표 query=<lat>,<lng> (place_id 없는 매장은 좌표 핀 우선 — 2026-12-22 의장 지시)
+  3) 좌표도 없으면 → 이름+주소.  이름 찾기(googleNameSearchHref)는 보조 링크로 따로 있다.
   4) 지도 버튼(googleMapsHref)과 메뉴·영업정보 버튼(googleSearchHref)은 같은 매장 링크를 공유한다.
 
 usage: python3 tools/test_deeplink_regression.py local|live [port]
@@ -61,15 +61,19 @@ CASES = [
     {"id": "case2-short-name-noPid-ik", "fn": "ik",
      "it": {"name": "A.teo", "addr": "Nha Trang", "lat": 12.2435559, "lng": 109.1918159},
      "must": ["query=12.2435559%2C109.1918159"], "must_not": ["query_place_id"]},
-    # 3) 좌표 없음 → 이름+주소 / 긴 이름+좌표 → 이름+주소+좌표
+    # 3) 좌표 없음 → 이름+주소 / 좌표 있으면 place_id 없이는 좌표 핀(이름 찾기는 보조 링크)
     {"id": "case3-no-coord", "fn": "ik",
      "it": {"name": "Some Long Name Place", "addr": "123 Main St"},
      "must": ["query=Some%20Long%20Name%20Place%20123%20Main%20St"], "must_not": ["query_place_id"]},
-    {"id": "case3-name-addr-coord", "fn": "ik",
+    {"id": "case3-coord-pin", "fn": "ik",
      "it": {"name": "Aaron Hotel in Nha Trang", "addr": "16/1, Nha Trang", "lat": 12.2359581, "lng": 109.1948441},
-     "must": ["query=Aaron%20Hotel%20in%20Nha%20Trang%2016%2F1%2C%20Nha%20Trang%2012.2359581%2C109.1948441"],
-     "must_not": ["query_place_id"]},
+     "must": ["query=12.2359581%2C109.1948441"],
+     "must_not": ["query_place_id", "Aaron"]},
 ]
+
+# 이름 찾기 보조 링크 — place_id 없는 매장을 상호+주소로 찾는다(지도 버튼과 달리 텍스트 검색)
+NAME_CASE = {"id": "name-search-secondary", "it": {"name": "Hai sam kho 36 tran phu", "addr": "Nha Trang", "lat": 12.2440631, "lng": 109.1962554},
+             "must": ["query=Hai%20sam%20kho%2036%20tran%20phu%20Nha%20Trang"]}
 
 
 def main():
@@ -107,6 +111,12 @@ def main():
                 fails.append(c["id"])
 
         # 4) 실제 데이터 레코드(나트랑 40·Bò Né A.TÈO·77 Hoàng Diệu·A'memoir) — 진짜 place_id는 ChIJ… 만 통과
+        nhref = pg.evaluate("(it)=>window.KAMF_IKSAN.googleNameSearchHref(it)", NAME_CASE["it"])
+        nok = all(m in nhref for m in NAME_CASE["must"])
+        print(("PASS" if nok else "FAIL"), NAME_CASE["id"], nhref)
+        out.append({"id": NAME_CASE["id"], "href": nhref, "ok": nok})
+        if not nok:
+            fails.append(NAME_CASE["id"])
         ids = pg.evaluate("""()=>{
           const g = window.KAMF_LINK_TEST.gpValidPlaceId;
           return { chij: g('ChIJw3ge7YBncDERTBR7Sl_ED5M'), osm: g('osmnode14266774501'), empty: g('') };

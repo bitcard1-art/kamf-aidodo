@@ -216,15 +216,25 @@ def main():
             L = card["links"]
             url = L[0] if L else ""
             both = len(L) >= 2 and L[0] == L[1]
-            report["urls"][t["term"]] = {"name": card["name"], "map": L[0] if L else "", "menu": L[1] if len(L) > 1 else "",
-                                         "chip": card["chip"], "ai": card["ai"]}
+            # 2026-12-22 카드 버튼 1개로 단순화 — 구글 링크·이름 찾기 보조 링크는 상세 시트 안에서 읽는다.
+            pg.evaluate("(id)=>{const c=document.querySelector('#ikGrid .ik-card[data-ikid=\"'+id+'\"]'); if(c) c.click();}", card["id"])
+            pg.wait_for_timeout(900)
+            det = pg.evaluate("""()=>{
+              const d=document.getElementById('dfDetail');
+              const a=[...document.querySelectorAll('#dfDetail .df-dt-pill')].map(x=>x.getAttribute('href')||'').filter(h=>h.indexOf('google.com/maps')>=0);
+              return {on:!!(d&&!d.hidden), g:a[0]||'', sub:!!document.querySelector('#dfDetail .df-dt-gnamesub a')};
+            }""")
+            url = det["g"]
+            both = bool(det["on"]) and ("api=1" in url)
+            report["urls"][t["term"]] = {"name": card["name"], "map": url,
+                                         "chip": card["chip"], "ai": card["ai"], "nameSub": det["sub"]}
             print("CARD", t["term"], "|", card["name"], "|", card["chip"], "|", card["ai"])
-            print("   map :", L[0] if L else "")
-            print("   menu:", L[1] if len(L) > 1 else "")
+            print("   detail google :", url)
             check("card-found-" + t["term"], True, card["name"])
-            check("links-same-" + t["term"], both)
+            check("links-same-" + t["term"], both, "detail google link ok")
             check("pid-" + t["term"], ("query_place_id=" + t["pid"]) in url and "api=1" in url, url[:120])
             check("no-osmnode-pid-" + t["term"], "osmnode" not in url)
+            check("pid-no-name-sub-" + t["term"], det["sub"] is False, str(det["sub"]))
             for s in t["chipMust"]:
                 check("chip-" + t["term"] + "-" + s, s in card["chip"], card["chip"])
             for s in t["aiMust"]:
@@ -233,12 +243,17 @@ def main():
             if t["term"] == "40":
                 # 스크린샷 — 40 카드(평점 4.3 · 리뷰 6 · 정확한 링크)를 화면 가운데로
                 try:
+                    pg.click("#dfDetail [data-dtclose]")
+                    pg.wait_for_timeout(700)
                     pg.evaluate("(id)=>{const c=document.querySelector('#ikGrid .ik-card[data-ikid=\"'+id+'\"]'); if(c) c.scrollIntoView({block:'center'});}", t["id"])
                     pg.wait_for_timeout(500)
                     os.makedirs(os.path.dirname(SHOT), exist_ok=True)
                     pg.screenshot(path=SHOT)
                 except Exception as e:
                     print("shot err", e)
+            else:
+                pg.click("#dfDetail [data-dtclose]")
+                pg.wait_for_timeout(700)
 
         live_errs = [e for e in errs if not (MODE == "local" and ("CORS" in e or "ERR_FAILED" in e or "ERR_CONNECTION_REFUSED" in e or "account-widget" in e))]
         report["console"] = {"total": len(errs), "filtered": len(errs) - len(live_errs), "errors": live_errs[:5]}

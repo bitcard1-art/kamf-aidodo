@@ -5645,7 +5645,10 @@
   }
   /* 검색 결과 좌표로 지도 이동 — 1곳이면 그 매장으로 줌인(17),
      2곳 이상이면 결과가 한눈에 꽉 차게 fitBounds(여백 56, 최대 17). */
+  /* 상세 「지도에서 보기」 직후에는 통합 검색(gp) 결과의 자동 fitBounds 가 포커스 비행을 덮어쓰지 않게 잠시 막는다 (2026-12-22). */
+  let dfSuppressGpFitUntil = 0;
   function gpFitSearchPoints(pts) {
+    if (Date.now() < dfSuppressGpFitUntil) return;
     if (!dfMap || !pts || !pts.length) return;
     let vis = false;
     try { const c = dfMap.getContainer(); vis = !!(c && c.offsetWidth && c.offsetHeight); } catch (e) {}
@@ -5706,17 +5709,40 @@
     /* 두 번째 버튼(메뉴·영업정보)도 같은 정확한 매장 1곳을 연다 — 이름+지역 웹검색은 동명이인을 먼저 보여 줬다. */
     return gpMapsHref(it);
   }
-  /* 상세 화면 공용 구글 링크 — 진짜 place_id 가 있으면 /maps/search?api=1&query=…&query_place_id=… 로 고정,
-     없으면 통합 검색이 준 google_url(cid), 그것도 없으면 좌표·주소로 좁힌 검색 링크. */
+  /* 상세 화면 공용 구글 링크 —
+     · 진짜 Google place_id('ChIJ…') → 그 매장 1곳으로 고정(/maps/search?api=1&query=…&query_place_id=…)
+     · 통합 검색(gp)이 준 google_url(cid) → 그 매장
+     · 그 외(무료 OSM/Overture, place_id 없음) → 상호 텍스트 검색 대신 실제 좌표 핀(query=lat,lng).
+       place_id 없이 이름을 넘기면 구글이 못 찾고 스폰서 광고만 먼저 띄운다(2026-12-22 의장 제보).
+     · 이름으로 찾기는 보조 링크(dfGoogleNameHref)로만 내려 둔다. */
+  function gpCoordQuery(it) {
+    const lat = Number(it && it.lat), lng = Number(it && it.lng);
+    if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180 || (lat === 0 && lng === 0)) return '';
+    return lat + ',' + lng;
+  }
+  function dfGoogleVerified(it) {
+    return !!(it && (gpValidPlaceId(it.google_place_id) || gpValidPlaceId(it.place_id) || (it.src === 'gp' && it.google_url)));
+  }
   function dfGoogleHref(it) {
     if (it && (gpValidPlaceId(it.google_place_id) || gpValidPlaceId(it.place_id))) return gpMapsHref(it);
-    return (it && it.src === 'gp' && it.google_url) ? it.google_url : gpMapsHref(it);
+    if (it && it.src === 'gp' && it.google_url) return it.google_url;
+    const c = gpCoordQuery(it);
+    if (c) return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c);
+    return gpMapsHref(it);
+  }
+  /* '구글에서 이름으로 찾아보기' — place_id 가 없는 매장의 보조 텍스트 링크(광고·동명이인이 섞일 수 있음). */
+  function dfGoogleNameHref(it) {
+    const name = String((it && it.name) || '').trim();
+    const addr = String((it && (it.address || it.addr)) || '').trim();
+    const area = gpAreaName();
+    return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([name, addr || area].filter(Boolean).join(' ').trim());
   }
 
   /* 딥링크 회귀 테스트용(읽기 전용) — P0-3 */
   try { window.KAMF_LINK_TEST = { gpMapsHref: gpMapsHref, gpSearchHref: gpSearchHref, gpValidPlaceId: gpValidPlaceId }; } catch (e) {}
 
-  /* 손님 화면 카드 — 매장명 · 업종 · 평점/리뷰 · 주소 · 구글 지도/검색 버튼 · 캄프 지도에서 보기만. */
+  /* 손님 통합 검색 카드 — 앞단은 버튼 1개(「매장 정보」)만. 구글 링크·지도에서 보기는 상세 시트 안에 있다 (2026-12-22 의장 지시).
+     카드 아무 곳이나 누르면 상세 시트(dfShowDetail)가 열린다. */
   function gpCard(it, i) {
     const isCorp = it.entity_type === 'sme' || it.entity_type === 'public' || it.kind === 'company';
     const rating = (typeof it.rating === 'number' && it.rating > 0) ? it.rating.toFixed(1) : '';
@@ -5726,10 +5752,7 @@
       : '';
     const placeLine = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
     const thumb = gpThumbHTML(it, 'ik-thumb ik-thumb-sm');
-    const gmap = (gpValidPlaceId(it.google_place_id) || gpValidPlaceId(it.place_id)) ? gpMapsHref(it) : (it.google_url || gpMapsHref(it));
-    const lat = Number(it.lat), lng = Number(it.lng);
-    const hasCoord = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && !(lat === 0 && lng === 0);
-    return '<article class="ik-card ik-gp-card" data-gp-kind="' + (isCorp ? 'corp' : 'smb') + '" data-gp-idx="' + i + '">' +
+    return '<article class="ik-card ik-gp-card ik-card-one" data-gp-kind="' + (isCorp ? 'corp' : 'smb') + '" data-gp-idx="' + i + '" data-gp-detail="' + i + '">' +
       '<div class="ik-lead">' +
         thumb +
         '<div class="ik-lead-body">' +
@@ -5739,12 +5762,8 @@
           (placeLine ? '<p class="ik-addr">' + esc(placeLine) + '</p>' : '') +
         '</div>' +
       '</div>' +
-      '<div class="ik-glinks">' +
-        (gmap ? '<a class="ik-gbtn is-map" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ ' + L5('구글 지도에서 사진·리뷰 보기', 'See photos & reviews on Google Maps', 'Xem ảnh · đánh giá trên Google Maps', 'Googleマップで写真・口コミを見る', '在 Google 地圖看照片 · 評論') + '</a>' : '') +
-        '<a class="ik-gbtn" href="' + esc(gpSearchHref(it)) + '" target="_blank" rel="noopener noreferrer">🔍 ' + L5('구글에서 메뉴·영업정보 보기', 'See menu & hours on Google', 'Xem thực đơn · giờ mở trên Google', 'Googleでメニュー・営業情報を見る', '在 Google 看菜單 · 營業資訊') + '</a>' +
-      '</div>' +
-      '<div class="ik-card-acts">' +
-        (hasCoord ? '<button type="button" class="ik-btn" data-gp-focus="' + i + '">' + L5('캄프 지도에서 보기', 'Show on the KAMF map', 'Xem trên bản đồ KAMF', 'KAMF地図で表示', '在 KAMF 地圖查看') + '</button>' : '') +
+      '<div class="ik-card-foot">' +
+        '<button type="button" class="ik-btn p ik-card-more" data-gp-detail="' + i + '">' + L5('매장 정보', 'Store info', 'Thông tin quán', '店舗情報', '店家資訊') + '</button>' +
       '</div></article>';
   }
 
@@ -5930,6 +5949,7 @@
   let dfSgTotal = 0;
   let dfDetail = null;
   let dfDetailLayer = null;
+  let dfPendingFocusId = '';   /* 상세 「지도에서 보기」 — 목록으로 돌아가 이 매장으로 지도 포커스 (2026-12-22) */
 
   function dfSgIcoSvg(kind) {
     if (kind === 'search') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.2"/><path d="M16 16l4.4 4.4"/></svg>';
@@ -6469,6 +6489,11 @@
     return '<span class="df-dt-star">★ ' + Number(rating).toFixed(1) + '</span>' + (count ? ' <span class="df-dt-cnt">(' + Number(count).toLocaleString() + ')</span>' : '');
   }
 
+  /* 상세 시트의 「지도에서 보기」 — 캄프 지도(iksan 현재 지역 DB)에 있는 매장만. */
+  function dfHasKamfMapItem(it) {
+    try { return !!(it && it.id && window.KAMF_IKSAN && window.KAMF_IKSAN.hasItem && window.KAMF_IKSAN.hasItem(it.id)); } catch (e) { return false; }
+  }
+
   function dfDetailHtml(it, data, failed) {
     const name = esc(it.name);
     const cat = it.category || '';
@@ -6515,11 +6540,14 @@
         '<a class="df-dt-pill" href="' + esc(kakao) + '" target="_blank" rel="noopener noreferrer">🟡 <span class="df-dt-pill-t">' + L5('카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao') + '</span></a>' +
         '<button type="button" class="df-dt-pill" data-dtshare="1">🔗 <span class="df-dt-pill-t">' + L5('공유', 'Share', 'Chia sẻ', '共有', '分享') + '</span></button>' +
       '</div>' +
+      /* place_id 가 없는 매장 — 구글 지도 버튼은 좌표 핀(정확한 위치)으로 열고, 이름 찾기는 보조 텍스트 링크로만 둔다 (2026-12-22). */
+      (!dfGoogleVerified(it) ? '<p class="df-dt-gnamesub"><a href="' + esc(dfGoogleNameHref(it)) + '" target="_blank" rel="noopener noreferrer">🔍 ' + L5('구글에서 이름으로 찾아보기', 'Search on Google by name', 'Tìm trên Google theo tên', 'Googleで名前で探す', '在 Google 依名稱搜尋') + ' ↗</a><span>' + L5(' · 같은 이름의 다른 가게·광고가 섞일 수 있어요', ' · other places or ads with the same name may appear', ' · có thể lẫn quán khác hoặc quảng cáo cùng tên', ' · 同名の別店舗・広告が混じることがあります', ' · 可能混入同名店家或廣告') + '</span></p>' : '') +
       /* 3단 KAMF 추천 점수 → 4대 평점 비교(2×2) → KAMF 리뷰 분석 */
       '<div class="df-dt-live" id="dfDtLive">' + dfDtLiveHtml(it, data, failed) + '</div>' +
       /* 4단 하단 — 캄프 고유 기능 (연결 매장 활성 버튼 / 미연결 매장 안내 + 무료 등록) */
       kamfBlock +
       '<div class="df-dt-foot">' +
+        (dfHasKamfMapItem(it) ? '<button type="button" class="df-dt-all df-dt-maplink" data-dtmap="1">📍 ' + L5('지도에서 보기', 'Show on map', 'Xem trên bản đồ', '地図で表示', '在地圖顯示') + '</button>' : '') +
         '<button type="button" class="df-dt-all" data-dtall="1">← ' + L5('전체 결과 보기', 'See all results', 'Xem tất cả kết quả', 'すべての結果を見る', '查看全部結果') + (total > 1 ? ' (' + total.toLocaleString() + L5('곳', ' places', ' quán', '店', ' 家') + ')' : '') + '</button>' +
       '</div>' +
     '</article>';
@@ -6596,6 +6624,9 @@
   function dfCloseDetail() {
     dfExitDetailUi();
     dfRunSearch(false);
+    const pf = dfPendingFocusId;
+    dfPendingFocusId = '';
+    if (pf) { dfSuppressGpFitUntil = Date.now() + 6000; setTimeout(function () { try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.focus) window.KAMF_IKSAN.focus(pf); } catch (e) {} }, 160); }
   }
 
   /* 선택한 매장 1곳만 — 지도에는 이 핀 하나만 zoom 17, 하단 시트에는 4단 상세 카드 한 장만 */
@@ -6992,7 +7023,9 @@
   }
   function dfHistApplyView(st) {
     /* 상세를 닫고 이전 화면으로 돌아오는 것이면 그 목록 스크롤 위치를 복원한다 */
-    const restSc = dfDetail ? dfHistReturnScroll : -1;
+    const pFocus = dfPendingFocusId;
+    dfPendingFocusId = '';
+    const restSc = (dfDetail && !pFocus) ? dfHistReturnScroll : -1;
     dfHistExitAt = 0;
     dfHistScrollSeq += 1;   /* 이전 화면의 스크롤 복원 재시도는 취소 */
     dfHistApplying = true;
@@ -7025,6 +7058,8 @@
     if (!(st && st.kamf === 'results')) {
       if (dfHistRawKind() === 'exit') dfHistGuardTop = true; else dfHistArmExit();
     }
+    /* 상세 「지도에서 보기」 — 목록이 그려진 뒤 그 매장으로 지도를 옮기고 핀·팝업을 연다 */
+    if (pFocus) { dfSuppressGpFitUntil = Date.now() + 6000; setTimeout(function () { try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.focus) window.KAMF_IKSAN.focus(pFocus); } catch (e) {} }, 160); }
   }
   function dfHistApplyDetail(st) {
     const item = st && st.d ? dfHistDetailMap[st.d] : null;
@@ -12061,6 +12096,15 @@
         dfRunEntSample(null);
         return;
       }
+      /* 통합 검색 카드 → 캄프 상세 시트 (2026-12-22) — 앞단 카드는 「매장 정보」 버튼 하나만 */
+      const gpDetailBtn = t.closest('[data-gp-detail]');
+      if (gpDetailBtn) {
+        e.preventDefault();
+        const gi = Number(gpDetailBtn.getAttribute('data-gp-detail')) || 0;
+        const git = gpLast[gi];
+        if (git && typeof dfShowDetail === 'function' && typeof dfSgFromGp === 'function') dfShowDetail(dfSgFromGp(git));
+        return;
+      }
       /* 통합 검색 카드의 동의 버튼 → 3갈래 즉시 분기 모달 */
       const gpConsentBtn = t.closest('[data-gp-consent]');
       if (gpConsentBtn) {
@@ -12302,6 +12346,15 @@
       }
       if (t.closest('[data-dtclose]')) {
         e.preventDefault();
+        dfHistCloseDetail();
+        return;
+      }
+      /* 상세 시트 「지도에서 보기」 — 목록으로 돌아가 그 매장으로 지도를 옮기고 핀·팝업을 연다 */
+      if (t.closest('[data-dtmap]')) {
+        e.preventDefault();
+        const id = dfDetail && dfDetail.id;
+        if (!id || !window.KAMF_IKSAN || !window.KAMF_IKSAN.focus) return;
+        dfPendingFocusId = id;
         dfHistCloseDetail();
         return;
       }
