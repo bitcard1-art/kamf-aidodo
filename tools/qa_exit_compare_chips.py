@@ -138,10 +138,11 @@ def main():
 
         # ── ② 칩 필터 — 주유소 · 병원 ──────────────────────────────
         chip_res = {}
-        for chip, wait_form, wait_ms in [("주유소", '#ikGpGrid .ik-card', 18000), ("병원", '#ikGpGrid .ik-card', 18000)]:
+        for chip, wait_form, wait_ms in [("주유소", '#ikGpGrid .ik-card:not(.ik-skel)', 60000), ("병원", '#ikGpGrid .ik-card:not(.ik-skel)', 60000)]:
             pg.click(f'[data-dchip="{chip}"]')
             try:
-                pg.wait_for_selector(wait_form, timeout=wait_ms)
+                # 라이브 통합 검색이 끝날 때까지(스켈레톤 카드 → 실제 카드, 또는 0건으로 닫힘) 기다린다
+                pg.wait_for_function("()=>{const b=document.getElementById('ikGp'); if(!b) return false; const busy=b.getAttribute('aria-busy')==='true'; const n=document.querySelectorAll('#ikGpGrid .ik-card:not(.ik-skel)').length; return !busy && (n>0 || b.hidden);}", timeout=wait_ms)
             except Exception as e:
                 print("  (wait warn)", chip, str(e)[:80])
             pg.wait_for_timeout(1500)
@@ -163,7 +164,11 @@ def main():
         pg.wait_for_timeout(700)
         pg.wait_for_selector("#dfSuggest [data-sg-all]", timeout=15000)
         pg.click("#dfSuggest [data-sg-all]")
-        pg.wait_for_timeout(2600)
+        try:
+            pg.wait_for_function("()=>{const b=document.getElementById('ikGp'); if(!b) return false; const busy=b.getAttribute('aria-busy')==='true'; const n=document.querySelectorAll('#ikGpGrid .ik-card:not(.ik-skel)').length; return !busy && (n>0 || b.hidden);}", timeout=60000)
+        except Exception as e:
+            print("  (gp wait warn)", str(e)[:80])
+        pg.wait_for_timeout(1600)
         s = pg.evaluate(SNAP)
         print("[RESULTS]", json.dumps({"state": s["state"], "ik": s["ikCards"], "gp": s["gpCards"], "cmp": s["cmp"], "tag": s["cmpTag"], "ai": s["ai"][:120]}, ensure_ascii=False)[:1400])
         assert s["state"] == "results" and len(s["cmp"]) == 5, s["cmp"]
