@@ -1,0 +1,212 @@
+{
+ "mode": "live",
+ "asserts": {
+  "owner-http-200": {
+   "ok": true,
+   "detail": "200"
+  },
+  "owner-text:작은 식당이 무료로 시작할 AI 매장 도구": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:다국어 가게 안내·예약 문의 AI 매니저": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:소상공인 첫 3개월 무료 AI 매니저": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:음식점 · 카페 · 소매 · 병원 · 미용 · 숙박": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:국내·해외 소상공인": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:한국어 · 영어 · 베트남어 · 일본어 · 중국어": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:5개국어": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:첫 3개월": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:이용료 0원": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:수수료 0%": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:결제 없음": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:종료 후 요금": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:월 29,000원부터": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:부가세": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:자동 결제 없음": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:손님 예약 요청": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:사장님 승인 대기": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:승인 / 거절 확정": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:가상 예시": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:사장님 연결 전 · 공식 지도/정보만 안내": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-text:0곳": {
+   "ok": true,
+   "detail": ""
+  },
+  "owner-link:sitemap.xml": {
+   "ok": true,
+   "detail": "sitemap.xml"
+  },
+  "owner-link:llms.txt": {
+   "ok": true,
+   "detail": "llms.txt"
+  },
+  "owner-link:llms-full.txt": {
+   "ok": true,
+   "detail": "llms-full.txt"
+  },
+  "owner-overflow-0": {
+   "ok": true,
+   "detail": "{\"sw\": 390, \"iw\": 390}"
+  },
+  "owner-shot-saved": {
+   "ok": true,
+   "detail": "/workspace/downloads/kamf-owner-guide-390.png"
+  },
+  "consent-http-200": {
+   "ok": true,
+   "detail": "200"
+  },
+  "consent-flow-visible": {
+   "ok": true,
+   "detail": "{\"ok\": true, \"visible\": true, \"text\": \"\\uc608\\uc57d\\uc740 \\uc774\\ub807\\uac8c \\ucc98\\ub9ac\\ub429\\ub2c8\\ub2e4 \\u2014 \\uc190\\ub2d8 \\uc608\\uc57d \\uc694\\uccad \\u2192 \\uc0ac\\uc7a5\\ub2d8 \\uc2b9\\uc778 \\ub300\\"
+  },
+  "consent-flow-text:손님 예약 요청": {
+   "ok": true,
+   "detail": ""
+  },
+  "consent-flow-text:사장님 승인 대기": {
+   "ok": true,
+   "detail": ""
+  },
+  "consent-flow-text:승인/거절 확정": {
+   "ok": true,
+   "detail": ""
+  },
+  "consent-flow-text:가상 예시": {
+   "ok": true,
+   "detail": ""
+  },
+  "consent-flow-badge": {
+   "ok": true,
+   "detail": "가상 예시"
+  },
+  "consent-overflow-0": {
+   "ok": true,
+   "detail": "{\"sw\": 390, \"iw\": 390}"
+  },
+  "consent-flow-en": {
+   "ok": true,
+   "detail": "How a booking is handled — guest request → owner approval pending → approved/declinedExample only\n1\n① Guest booking request\n\nA guest (or their AI assistant) sen"
+  },
+  "home-card-found": {
+   "ok": true,
+   "detail": "{\"id\": \"osm:way/650959856\", \"name\": \"Havana Nha Trang Hotel\"}"
+  },
+  "detail-opens": {
+   "ok": true,
+   "detail": "Havana Nha Trang Hotel"
+  },
+  "detail-unlinked-label": {
+   "ok": true,
+   "detail": "사장님 연결 전 · 공식 지도/정보만 안내"
+  },
+  "detail-unlinked-sub": {
+   "ok": true,
+   "detail": "예약·쿠폰·메뉴는 사장님 연결 후 열립니다"
+  },
+  "detail-no-reserve-button": {
+   "ok": true,
+   "detail": "False"
+  },
+  "detail-no-reserve-available": {
+   "ok": true,
+   "detail": "absent"
+  },
+  "home-overflow-0": {
+   "ok": true,
+   "detail": "{\"sw\": 390, \"iw\": 390}"
+  },
+  "console-errors-0": {
+   "ok": true,
+   "detail": "[]"
+  }
+ },
+ "console": {
+  "total": 0,
+  "errors": []
+ },
+ "owner_status": 200,
+ "owner_len": 4350,
+ "owner_overflow": {
+  "sw": 390,
+  "iw": 390
+ },
+ "shot_owner": "/workspace/downloads/kamf-owner-guide-390.png",
+ "consent_flow": {
+  "visible": true,
+  "badge": "가상 예시",
+  "text": "예약은 이렇게 처리됩니다 — 손님 예약 요청 → 사장님 승인 대기 → 승인/거절 확정가상 예시\n1\n① 손님 예약 요청\n\n손님(또는 손님의 AI 비서)이 날짜·시간·인원을 적어 예약을 ‘요청’합니다. 이 단계는 예약 확정이 아닙니다.\n\n2\n② 사장님 승인 대기\n\n요청은 사장님 확인을 기다리는 승인 대기(pending_owner) 상태로 남습니다.\n\n3\n③ 승인/거절 확정\n\n사장님이 승인하면 예약이 확정되고, 거절하면 거절로 닫힙니다. 확정은 사장님(사람)만 합니다.\n\n가상 예시입니다 — 실제 예약이 아니며, 2026-12-22 기준 사장님 연결·동의 매장은 0곳입니다. 연결 전 매장은 ‘사장님 연결 전 · 공식 지도/정보만 안내’로 표시합니다."
+ },
+ "shot_consent": "/workspace/downloads/kamf-owner-consent-flow-390.png",
+ "home_card": {
+  "id": "osm:way/650959856",
+  "name": "Havana Nha Trang Hotel"
+ },
+ "detail": {
+  "on": true,
+  "name": "Havana Nha Trang Hotel",
+  "soon": "사장님 연결 전 · 공식 지도/정보만 안내",
+  "sub": "예약·쿠폰·메뉴는 사장님 연결 후 열립니다",
+  "ownerLine": true,
+  "hasReserveBtn": false,
+  "text": "Havana Nha Trang Hotel\n\n호텔 · 호텔\n\n★ 4.5 (5,437)\n\n38 Trần Phú, Nha Trang\n\n+84 258 388 9999 · 24/7\n\n🗺️\n구글 지도\n🔗\n공유\nGoogle 평점\n★ 4.5\n\nGoogle 리뷰 5,441건 기준\n\nKAMF 추천 · Google 공개 평점 그대로\n\nGoogle\n★ 4.5\n리뷰 5,441\n↗"
+ },
+ "fails": []
+}
