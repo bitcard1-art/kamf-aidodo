@@ -1814,3 +1814,27 @@
   - `Hai sam kho 36 tran phu` 상세: 오매칭 ★3.3(217) 사라짐 · 빈 카드 없음. 국내 서울(`백남관광주`) 상세: `네이버`·`카카오` 알약 유지(해외만 숨김).
   - 기존 회귀: `qa_clean_card_20261222.py live` 18 PASS · `qa_linkfix.py live` 39 PASS(카드 칩 40 `Google ★4.3 · 리뷰 6` / A.teo `★5.0 · 17` / 77 `평점 없음` / A'memoir `평점 미확인` 유지) · `test_deeplink_regression.py live` 9 PASS.
 - **남은 것(후속)**: 백엔드 `place-analyze`/`places-batch-score` 가 `confidence:"low"` 후보도 `status:"ok"` 로 내려주고 `kamf_place_scores` 에 저장하는 것은 프론트 가드만 막았다 — API 쪽 후속 수정 필요(이번엔 `work/b2b-aidodo-api` 미수정).
+
+## 2026-12-22 (74차) — 🗺️ 첫 화면 Google 지도형 3섹션 가로 캐러셀(주변 핫플·대표 명소·숙박시설) · 나트랑 검증 80곳 병합(총 136곳) · SW v187
+
+의장님 추가 지시(2026-12-22 13:42 +07 · Google Maps 모바일 캡처 3장 — "우리는 전부 풀어 갖고 밑에 내가 요구하지도 않는 그 매장을 다 보여 주고 있어") + 신규 검증 배치(`data/nhatrang-verified-places-batch.json`, 80곳) 도착.
+
+- **① 검증 80곳 병합 (`tools/merge_verified_batch_20261222.py` → `data/nhatrang-merchants.json`)**:
+  - `extra[key]` 에 `gp`(place_id)·`gmaps`(googleMapsUri)·`gr`(평점)·`gc`(리뷰 수) 병합. 기존 56곳과 겹침 0 → **총 136곳 검증 place_id**(그중 평점 보유 78곳).
+  - `Ha Van Hotel Nha Trang` · `Sea Moon` 2곳은 `rating: null`(리뷰 0) → `gr` 생략 → 평점 타일·별점 숨김(상세 타일 규칙·카드 별점 모두 자동 미표시).
+  - `assets/iksan.js` `buildNation` → 아이템에 `g_rating`·`g_count` 추가, `getItem`/`suggest` 반환에 포함, `app.js` `dfSgFromIk` 가 상세 `rating`·`review_count` 로 실어 헤더 ●★ 이 검증값으로 바로 표시(+ 상세 분석 결과가 오면 그대로 유지). 원본 배치 JSON 도 저장소에 함께 커밋.
+- **② 첫 화면 3섹션 가로 캐러셀 (`assets/app.js` `dfRenderHome3`/`dfH3Open`/`dfH3More`/`dfHomeMode`, `assets/iksan.js` `homeSections`, `assets/place.css` `.df-home3`/`.df-h3*`)**:
+  - 기본 첫 화면(검색어·칩·동행 조건·상세 없음)에서만 `#dfHome3` 표시 — 기존 전체 목록(`#ikGrid` 978곳)·구 `#dfLandmarks` 2묶음·결과 헤더는 숨김(무작정 전체를 쏟아내지 않음). 필터 줄(누구랑/지역·업종 직접 고르기)은 유지.
+  - ① **주변 핫플 둘러보기** — 검증 place_id 보유 맛집·카페(주점 제외) 인기순(리뷰 수) 8장: `Louisiane Brewhouse ★4.3·4,737` · `Oc Ngon ★4.4·3,793` · `Nôm Nôm Restaurant & Cafe ★4.5·3,349` · `Quán Cơm M&K ★4.9·3,081` · `Galangal ★4.2·2,654` · `Bogosov Cactus Mexican food ★4.5·1,847` · `Nha Hang Yen's Restaurant ★4.1·1,497` · `Vườn Nướng ★4.3·1,456` + 하단 `더보기 ›`.
+  - ② **대표 명소** — `data/landmarks.json` 랜드마크 인기순(리뷰 수) 8장: `탑 뽀 나가 ★4.5·33,289` · `담시장 ★3.9·19,402` · `롱선사 ★4.3·15,966` · `트램흐엉 타워 ★4.5·13,506` · `나트랑 센터 ★4.2·12,192` · `세일링 클럽 ★4.2·11,206` · `나트랑 야시장 ★3.8·6,951` · `나트랑 대성당 ★4.1·3,342` + 하단 `더보기 ›`.
+  - ③ **숙박시설** — 검증 호텔·리조트 인기순 8장: `Havana Nha Trang Hotel ★4.5·5,437` · `InterContinental Nha Trang ★4.7·5,098` · `Sheraton Nha Trang Hotel & Spa ★4.6·4,172` · `PANAMA HOTEL ★4.8·3,384` · `Star City Hotel ★4.6·3,151` · `Sunrise Nha Trang Beach Hotel & Spa ★4.5·1,683` · `Diamond Bay Hotel ★4.3·1,464` · `Viễn Đông Hotel ★4.2·1,335` + 하단 `모든 호텔 보기 ›`.
+  - 카드: 대표 사진(`assets/thumbs` 업종 썸네일 또는 실사진) · 상호(2줄) · **검증된 별점(있을 때만)** `★ 4.5 리뷰 5,437` · 업종/거리 1줄(`호텔 · 10m`, 중복 표기는 한 번만) · 버튼 0개(카드 탭 → 상세). 가로 스크롤(`rowW 1171 / clientW 362`, 390px 넘침 0).
+  - `더보기 ›`(핫플·명소) → 기본 전체 목록 + 구 랜드마크 2묶음 다시 표시(이후 뒤로 가기·검색어 지우기 시 3섹션 첫 화면 복귀). `모든 호텔 보기 ›` → 숙박 칩 활성 + 호텔 전체 목록. 상단 6칩·검색어 입력 시 기존 검색·필터 목록 그대로.
+  - 검증 매장이 없는 지역(예: 서울)은 `homeSections` 가 기본 정렬(state.results)의 음식·카페/숙박 상위로 대체(별점 없음); `landmarks.json` 에 없는 지역은 대표 명소 섹션 생략 → 섹션이 하나도 없으면 기존 목록 그대로 보인다.
+- **캐시**: `sw.js` `kamf-v186-20261222home3` → `kamf-v187-20261222home3b` · `index.html` app.js·iksan.js·place.css `?v=20261222home3b`.
+- **커밋**: `ae4bad4`(v186 병합+3섹션) → `37274e0`(v187 업종 표기) → `origin/main`.
+- **라이브 검증(Playwright 390×844 · kamf.aidodo.kr · GPS Havana)**:
+  - `tools/qa_home_3sections_20261222.py live` **19 PASS**: 3섹션 표시(8/8/8장) · 가로 스크롤 3줄 모두 `1171>362` · 더보기 버튼 3개 · 기본에서 `#ikGrid`/`#dfLandmarks`/결과 헤더 hidden · 넘침 0 · 핫플·숙박 전 카드 `★` 표시 · 명소 썸네일 · 핫플 카드 → `Louisiane Brewhouse ★ 4.3 (4,737)` 상세 → 닫으면 3섹션 유지 · 명소 카드 → `탑 뽀 나가` 상세 · 숙박 카드 → `Havana Nha Trang Hotel ★ 4.5 (5,437)` 상세 · `더보기 ›` → 전체 목록(카드 80곳·구 랜드마크 복귀) · `모든 호텔 보기 ›` → 숙박 칩 활성·호텔 목록 · 콘솔 에러 0.
+  - 스크린샷 `/workspace/downloads/kamf-home-3sections-390.png`(3섹션 스크롤 뷰) · `kamf-home-3sections-top-390.png`(최초 화면 — 지도+검색+칩+첫 섹션).
+  - 회귀(라이브 v187): `tools/qa_chivas_clean_20261222.py live` **27 PASS** · `qa_clean_card_20261222.py live` **18 PASS** · `qa_linkfix.py live` **39 PASS** · `test_deeplink_regression.py live` **9 PASS**.
+- **정직한 한계**: ① 검증 136곳은 나트랑만 병합했다 — 다른 도시(국내 등) 첫 화면 캐러셀은 기본 정렬의 음식·카페/숙박 상위로 채워지며 검증 별점·대표 명소 섹션(landmarks.json)은 없다. ② 명소 썸네일은 실사진이 아니라 업종 기본 이미지다. ③ 중력 많은 `places-search` 동작(티핏·배지 등)은 종전과 같다.
