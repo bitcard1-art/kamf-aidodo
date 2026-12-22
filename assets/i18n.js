@@ -90,12 +90,12 @@ heroLead: [
       '店家資訊與服務運作方式，以 AI 讀得懂的格式公開（kamf.aidodo.kr/llms.txt），是 AI 產生回答時可以引用的文件。'
     ],
     af2n: ['Schema.org', 'Schema.org', 'Schema.org', 'Schema.org'],
-    af2t: ['JSON-LD structured data', 'Dữ liệu có cấu trúc JSON-LD', 'JSON-LD 構造化データ', 'JSON-LD 結構化資料'],
+    af2t: ['Search- and AI-readable structured data (JSON-LD)', 'Dữ liệu có cấu trúc để tìm kiếm và AI đọc được (JSON-LD)', '検索・AIが読む構造化データ（JSON-LD）', '搜尋與 AI 讀得到的結構化資料（JSON-LD）'],
     af2p: [
-      'Store name, category and address are marked up with standard schema (Restaurant · LocalBusiness), so maps, search and AI do not read the same facts differently.',
-      'Tên quán, ngành và địa chỉ được đánh dấu bằng schema chuẩn (Restaurant · LocalBusiness) để bản đồ, tìm kiếm và AI không đọc cùng một sự thật theo cách khác nhau.',
-      '店名・業種・住所を標準スキーマ（Restaurant · LocalBusiness）で示し、地図・検索・AIが同じ事実を別々に読まないようにします。',
-      '店名、業別、地址以標準 schema（Restaurant · LocalBusiness）標示，讓地圖、搜尋與 AI 不會把同一件事讀成不同版本。'
+      'Store name, category and address are shown in a standard format that search and AI can read easily (Restaurant · LocalBusiness), so maps, search and AI do not read the same facts differently.',
+      'Tên quán, ngành và địa chỉ được hiển thị theo định dạng chuẩn mà tìm kiếm và AI dễ đọc (Restaurant · LocalBusiness) để bản đồ, tìm kiếm và AI không đọc cùng một sự thật theo cách khác nhau.',
+      '店名・業種・住所を検索・AIが読みやすい標準形式（Restaurant · LocalBusiness）で示し、地図・検索・AIが同じ事実を別々に読まないようにします。',
+      '店名、業別、地址以搜尋與 AI 容易讀取的標準格式（Restaurant · LocalBusiness）標示，讓地圖、搜尋與 AI 不會把同一件事讀成不同版本。'
     ],
     af3n: ['robots.txt · sitemap', 'robots.txt · sitemap', 'robots.txt · sitemap', 'robots.txt · sitemap'],
     af3t: ['A structure open to AI crawlers', 'Cấu trúc mở cho trình thu thập AI', 'AIクローラーに開いた構造', '對 AI 爬蟲開放的結構'],
@@ -114,10 +114,10 @@ heroLead: [
       '沒有訂位、報到與付款紀錄，評論就不會存在。AI 讀一家店時，能依據真實到店與付款紀錄，而不是廣告文案。'
     ],
     afNote: [
-      'Ranking and how a recommendation is made are decided by each AI, and KAMF does not guarantee a position. What KAMF does is put store information into a form AI can read and verify (robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD) and attach the evidence of real visits and payments. It is not a structure that pays for ads — it is a structure that gets read without them.',
-      'Thứ hạng và cách gợi ý do từng AI quyết định; KAMF không bảo đảm vị trí. KAMF chuẩn bị thông tin quán ở dạng AI đọc và xác minh được (robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD) và gắn bằng chứng đến thật, thanh toán thật. Đây không phải cấu trúc trả tiền quảng cáo, mà là cấu trúc được đọc mà không cần quảng cáo.',
-      '表示順位や推薦の方法は各AIが決め、KAMFは順位を保証しません。KAMFが行うのは、店の情報をAIが読んで確認できる形（robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD）に整え、実来店・実決済の記録を根拠として添えることです。広告費を肩代わりする仕組みではなく、広告費なしでも読まれる仕組みです。',
-      '曝光順序與推薦方式由各家 AI 決定，KAMF 不保證排名。KAMF 做的是把店家資訊整理成 AI 讀得到、驗證得了的形式（robots.txt · sitemap.xml · llms.txt · Schema.org JSON-LD），並附上真實到店與付款的依據。這不是替你付廣告費的機制，而是不靠廣告也能被讀到的機制。'
+      'Ranking and how a recommendation is made are decided by each AI, and KAMF does not guarantee a position. What KAMF does is put store information into a form AI can read and verify (robots.txt · sitemap.xml · llms.txt · search and AI structured data) and attach the evidence of real visits and payments. It is not a structure that pays for ads — it is a structure that gets read without them.',
+      'Thứ hạng và cách gợi ý do từng AI quyết định; KAMF không bảo đảm vị trí. KAMF chuẩn bị thông tin quán ở dạng AI đọc và xác minh được (robots.txt · sitemap.xml · llms.txt · dữ liệu có cấu trúc cho tìm kiếm và AI) và gắn bằng chứng đến thật, thanh toán thật. Đây không phải cấu trúc trả tiền quảng cáo, mà là cấu trúc được đọc mà không cần quảng cáo.',
+      '表示順位や推薦の方法は各AIが決め、KAMFは順位を保証しません。KAMFが行うのは、店の情報をAIが読んで確認できる形（robots.txt · sitemap.xml · llms.txt · 検索・AI向け構造化データ）に整え、実来店・実決済の記録を根拠として添えることです。広告費を肩代わりする仕組みではなく、広告費なしでも読まれる仕組みです。',
+      '曝光順序與推薦方式由各家 AI 決定，KAMF 不保證排名。KAMF 做的是把店家資訊整理成 AI 讀得到、驗證得了的形式（robots.txt · sitemap.xml · llms.txt · 給搜尋與 AI 的結構化資料），並附上真實到店與付款的依據。這不是替你付廣告費的機制，而是不靠廣告也能被讀到的機制。'
     ],
 
 dtEyebrow: [
@@ -133,18 +133,18 @@ dtH2: [
       '公開基本資訊整理成 AI 容易尋找的樣貌；菜單、預約與諮詢只對老闆登入並免費開始的店家開放。'
     ],
 dtLead: [
-      'KAMF’s map carries the small businesses loaded in the AIDODO integrated DB as public basic info: 7,922,548 stores, plus 5,275,245+ business leads, 3,822,435 Korean SMEs and 180 public institutions. Separately, the full Overture Maps 2026-12-16.0 global source — 99,022,406 places (~100 million) — is connected live from S3, so cities not loaded yet can still be found. These figures are not owner-confirmed counts: they are public basics organised so AI can find them (unregistered). Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”, and from the stores whose owner has signed in and started free, AI answers with the menu, hours, bookings and enquiries.',
-      'Bản đồ KAMF có các quán đã nạp trong CSDL tích hợp AIDODO dưới dạng thông tin cơ bản công khai: 7.225.500+ hộ kinh doanh, cùng 5.275.245+ doanh nghiệp tiềm năng, 3.822.435 SME Hàn Quốc và 180 cơ quan công. Riêng nguồn toàn cầu Overture Maps 2026-12-16.0 — 99.022.406 địa điểm (~100 triệu) — được nối trực tiếp từ S3, nên thành phố chưa nạp vẫn tìm được ngay. Đây không phải số chủ quán đã xác nhận mà là thông tin cơ bản công khai được sắp xếp để AI tìm (chưa đăng ký). Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, và từ những quán chủ đã đăng nhập, bắt đầu miễn phí, AI mới trả lời thực đơn, giờ mở cửa, đặt chỗ, tư vấn.',
-      'KAMFの地図には、AIDODO統合DBに適載済みの小規模事業者が公開基本情報として載っています。7,922,548店に加え、企業リード5,275,245+件・韓国中小企業3,822,435社・公共機関180機関です。別枠で、Overture Maps 2026-12-16.0の世界原典99,022,406行（約1億件）がS3からリアルタイム直結され、未適載の都市もすぐ探せます。この数はオーナー確認済みの数ではなく、AIが探せるように整理した公開基本情報（未登録）です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、オーナーがログインして無料開始した店舗からメニュー・営業時間・予約・問い合わせをAIが応対します。',
-      'KAMF 地圖以公開基本資訊形式載入 AIDODO 整合資料庫的小微商家：7,922,548 家，另加企業名單 5,275,245+ 筆、韓國中小企業 3,822,435 家、公共機構 180 家。另行，Overture Maps 2026-12-16.0 全球原始資料 99,022,406 筆（約 1 億筆）由 S3 即時直連，未載入的城市也能馬上查。這不是老闆已確認的數量，而是為了讓 AI 容易尋找所整理的公開基本資訊（未登錄）。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，老闆登入並免費開始的店家才由 AI 應對菜單、營業時間、預約與諮詢。'
+      'KAMF’s map carries 7,922,548 small-business stores across Korea as public basic info, plus 5,275,245+ business leads, 3,822,435 Korean SMEs, 180 public institutions and 99,022,406 places (~100 million) across 943 cities worldwide — so overseas cities can be found too. These figures are not owner-confirmed counts: they are public basics organised so AI can find them (unregistered). Stores the owner has not confirmed are marked “unregistered (owner-unconfirmed) info”, and from the stores whose owner has signed in and started free, AI answers with the menu, hours, bookings and enquiries.',
+      'Bản đồ KAMF có 7.225.500+ hộ kinh doanh trên toàn Hàn Quốc dưới dạng thông tin cơ bản công khai, cùng 5.275.245+ doanh nghiệp tiềm năng, 3.822.435 SME Hàn Quốc, 180 cơ quan công và 99.022.406 địa điểm (~100 triệu) tại 943 thành phố trên toàn thế giới — nên thành phố nước ngoài cũng tìm được ngay. Đây không phải số chủ quán đã xác nhận mà là thông tin cơ bản công khai được sắp xếp để AI tìm (chưa đăng ký). Quán chủ chưa xác nhận được ghi “thông tin chưa đăng ký (chủ quán chưa xác nhận)”, và từ những quán chủ đã đăng nhập, bắt đầu miễn phí, AI mới trả lời thực đơn, giờ mở cửa, đặt chỗ, tư vấn.',
+      'KAMFの地図には、全国の小規模事業者店舗7,922,548店が公開基本情報として載っています。ここに企業リード5,275,245+件・韓国中小企業3,822,435社・公共機関180機関、そして世界943都市の店舗情報99,022,406件（約1億件）を合わせて収録し、海外の都市もすぐ探せます。この数はオーナー確認済みの数ではなく、AIが探せるように整理した公開基本情報（未登録）です。オーナーが確認していない店舗は「未登録（オーナー未確認）情報」と表示し、オーナーがログインして無料開始した店舗からメニュー・営業時間・予約・問い合わせをAIが応対します。',
+      'KAMF 地圖以公開基本資訊收錄全國 7,922,548 家小微商家，另加企業名單 5,275,245+ 筆、韓國中小企業 3,822,435 家、公共機構 180 家，以及全球 943 個城市的店家資訊 99,022,406 筆（約 1 億筆），海外城市也能馬上查。這不是老闆已確認的數量，而是為了讓 AI 容易尋找所整理的公開基本資訊（未登錄）。老闆未確認的店家標示為「未登錄（老闆未確認）資訊」，老闆登入並免費開始的店家才由 AI 應對菜單、營業時間、預約與諮詢。'
     ],
     dt1n: ['7,922,548 stores', '7.225.500+ quán', '小規模事業者7,922,548店', '小微商家 7,922,548 家'],
-    dt1t: ['Small-business loaded DB — AIDODO integrated DB base pool', 'CSDL hộ kinh doanh đã nạp — nền CSDL tích hợp AIDODO', '小規模事業者DB適載済み — AIDODO統合DBの基礎プール', '小微商家已載入資料庫 — AIDODO 整合資料庫基礎池'],
+    dt1t: ['Small-business store info — AIDODO integrated base list', 'Thông tin quán hộ kinh doanh toàn quốc — danh sách nền tích hợp AIDODO', '全国小規模事業者の店舗情報 — AIDODO統合基礎リスト', '全國小微商家店家資訊 — AIDODO 整合基礎清單'],
 dt1p: [
-      'Stores loaded from Overture Maps 2026-12-16.0 and public data (as of 2026-12-18; public basics · unregistered). Together with 5,275,245+ business leads, 3,822,435 Korean SMEs and 180 public institutions.',
-      'Quán được nạp từ Overture Maps 2026-12-16.0 và dữ liệu công (đến 2026-12-18; thông tin cơ bản công khai · chưa đăng ký). Cùng 5.275.245+ doanh nghiệp tiềm năng, 3.822.435 SME Hàn Quốc và 180 cơ quan công.',
-      'Overture Maps 2026-12-16.0と公共データから適載した店舗（2026-12-18時点・公開基本情報・未登録）。企業リード5,275,245+件・韓国中小企業3,822,435社・公共機関180機関と合わせて適載しています。',
-      '以 Overture Maps 2026-12-16.0 與公共資料載入的店家（2026-12-18 基準 · 公開基本資訊 · 未登錄）。並含企業名單 5,275,245+ 筆、韓國中小企業 3,822,435 家、公共機構 180 家。'
+      'Small-business store info compiled from public store listings and public data (as of 2026-12-18; public basics · unregistered). Together with 5,275,245+ business leads, 3,822,435 Korean SMEs and 180 public institutions.',
+      'Thông tin quán hộ kinh doanh được tổng hợp từ dữ liệu cửa hàng công khai và dữ liệu công (đến 2026-12-18; thông tin cơ bản công khai · chưa đăng ký). Cùng 5.275.245+ doanh nghiệp tiềm năng, 3.822.435 SME Hàn Quốc và 180 cơ quan công.',
+      '公開された店舗情報と公共データから整理した小規模事業者の店舗情報です（2026-12-18時点・公開基本情報・未登録）。企業リード5,275,245+件・韓国中小企業3,822,435社・公共機関180機関と合わせて掲載しています。',
+      '以公開店家資訊與公共資料整理的店家資訊（2026-12-18 基準 · 公開基本資訊 · 未登錄）。並含企業名單 5,275,245+ 筆、韓國中小企業 3,822,435 家、公共機構 180 家。'
     ],
     dt2n: ['247 categories', '247 ngành', '247業種', '247個業別'],
     dt2t: ['Every category, not only food and retail', 'Mọi ngành, không chỉ ăn uống và bán lẻ', '飲食・小売だけでなく全業種', '不只餐飲與零售，而是全業別'],
@@ -155,12 +155,12 @@ dt1p: [
       '餐飲29.6% · 零售23.6% · 修理與個人服務12.0% · 科學技術10.7% 等。五金、修理、設備、洗衣、不動產與生活服務都接上同一個 AI 管理者。'
     ],
     dt3n: ['99,022,406 rows', '99.022.406 dòng', '99,022,406行（約1億件）', '99,022,406 筆（約 1 億筆）'],
-    dt3t: ['Overture global source — separate · live S3', 'Nguồn toàn cầu Overture — riêng · S3 trực tiếp', 'Overture世界原典 — 別枠・S3リアルタイム直結', 'Overture 全球原始資料 — 另行 · S3 即時直連'],
+    dt3t: ['Store info for 943 cities worldwide — live lookup', 'Thông tin cửa hàng tại 943 thành phố toàn cầu — tra cứu trực tiếp', '世界943都市の店舗情報 — リアルタイム検索', '全球 943 個城市店家資訊 — 即時查詢'],
     dt3p: [
-      'Overture Maps 2026-12-16.0 places global source: 99,022,406 rows (~100 million · 16 partitions · 943-city catalogue). Separate from the loaded DB, cities not loaded yet are queried live from Overture S3 with DuckDB.',
-      'Nguồn toàn cầu Overture Maps 2026-12-16.0 places: 99.022.406 dòng (~100 triệu · 16 phân vùng · 943 thành phố). Riêng với CSDL đã nạp, thành phố chưa nạp được truy vấn trực tiếp từ Overture S3 bằng DuckDB.',
-      'Overture Maps 2026-12-16.0 places の世界原典 99,022,406行（約1億件・16パーティション・943都市カタログ）。適載済みDBとは別枠で、未適載都市はOverture S3原典をDuckDBでリアルタイム照会します。',
-      'Overture Maps 2026-12-16.0 places 全球原始資料 99,022,406 筆（約 1 億筆 · 16 個分區 · 943 個城市目錄）。與已載入資料庫分開，未載入城市以 DuckDB 即時查詢 Overture S3 原始資料。'
+      'Store info for 943 cities worldwide — 99,022,406 places (~100 million). Cities not in the Korean list can still be found live on the map.',
+      'Thông tin cửa hàng tại 943 thành phố trên toàn thế giới — 99.022.406 địa điểm (~100 triệu). Thành phố không có trong danh sách Hàn Quốc vẫn tìm được trực tiếp trên bản đồ.',
+      '世界943都市の店舗情報 99,022,406件（約1億件）です。韓国のリストにない都市も地図からそのままリアルタイムで探せます。',
+      '全球 943 個城市的店家資訊 99,022,406 筆（約 1 億筆）。不在韓國清單中的城市也能在地圖上即時查詢。'
     ],
     dt4n: ['1,511 + 1,007', '1.511 + 1.007', '1,511 + 1,007', '1,511 + 1,007'],
     dt4t: ['Century shops · Century small manufacturers', 'Quán trăm năm · Hộ sản xuất nhỏ trăm năm', '百年店・百年小商工人', '百年店家 · 百年小商工人'],
@@ -173,24 +173,24 @@ dt1p: [
     dt5n: ['5,275,245+ leads', '5.275.245+ doanh nghiệp', '企業リード5,275,245+件', '企業名單 5,275,245+ 筆'],
     dt5t: ['Business leads — global and Korean B2B leads', 'Doanh nghiệp tiềm năng — toàn cầu và Hàn Quốc', '企業リード — グローバル・韓国B2B発掘リード', '企業名單 — 全球與韓國 B2B 開發名單'],
     dt5p: [
-      'Business leads loaded in the mined_leads ledger (as of 2026-12-18). We also load whether an email, SNS or website exists, for company search and sales execution.',
-      'Doanh nghiệp tiềm năng đã nạp trong sổ mined_leads (đến 2026-12-18). Nạp kèm việc có email, SNS hay website để dùng cho tìm kiếm doanh nghiệp và bán hàng.',
-      'mined_leads 台帳に適載した企業リードです（2026-12-18時点）。メール・SNS・ウェブサイトの有無も一緒に適載し、企業検索と営業実行に使います。',
-      '載入 mined_leads 名單的企業名單（2026-12-18 基準）。同時載入是否擁有電子郵件、SNS、網站，用於企業搜尋與銷售執行。'
+      'A list of public company information and discovered leads (as of 2026-12-18). We also include whether an email, SNS or website exists, for company search and sales.',
+      'Danh sách thông tin doanh nghiệp công khai và doanh nghiệp tiềm năng đã phát hiện (đến 2026-12-18). Bao gồm cả việc có email, SNS hay website để dùng cho tìm kiếm doanh nghiệp và bán hàng.',
+      '公開された企業情報と発掘リードを整理したリストです（2026-12-18時点）。メール・SNS・ウェブサイトの有無も一緒に収録し、企業検索と営業に活用します。',
+      '整理公開企業資訊與開發名單的清單（2026-12-18 基準）。同時收錄是否擁有電子郵件、SNS、網站，用於企業搜尋與銷售。'
     ],
     dt6n: ['3,822,435 + 180', '3.822.435 + 180', '3,822,435社 + 180機関', '3,822,435 家 + 180 家'],
     dt6t: ['Korean SMEs · public institutions', 'SME Hàn Quốc · cơ quan công', '韓国中小企業・公共機関', '韓國中小企業 · 公共機構'],
     dt6p: [
-      'Korean SMEs 3,822,435 and public institutions 180, loaded from public sources such as the National Pension Service, local licensing data and Overture KR.',
-      'SME Hàn Quốc 3.822.435 và cơ quan công 180, nạp từ các nguồn công như Quốc dân hưu trí (NPS), dữ liệu giấy phép địa phương và Overture KR.',
-      '国民年金・地方行政許可・Overture KR などの公開原典から適載した韓国中小企業3,822,435社と公共機関180機関です。',
-      '以國民年金、地方行政許可、Overture KR 等公開原始資料載入的韓國中小企業 3,822,435 家與公共機構 180 家。'
+      'Korean SMEs 3,822,435 and public institutions 180, compiled from public data such as the National Pension Service and local licensing data.',
+      'SME Hàn Quốc 3.822.435 và cơ quan công 180, tổng hợp từ dữ liệu công như Quốc dân hưu trí (NPS) và dữ liệu giấy phép địa phương.',
+      '国民年金・地方行政許可などの公開データから整理した韓国中小企業3,822,435社と公共機関180機関です。',
+      '以國民年金、地方行政許可等公開資料整理的韓國中小企業 3,822,435 家與公共機構 180 家。'
     ],
 dtNote: [
-      'Figures are measured loaded-DB counts and the Overture Maps 2026-12-16.0 source as of 2026-12-18. Separately from the loaded DB (7,922,548 small businesses, etc.), the 99,022,406-row Overture global source is queried live from S3. KAMF organises public basics so AI can find them, and only stores whose owner has signed in and started free open features such as menu, bookings and enquiries. Items left off are not answered by AI, and private personal data (such as personal contact numbers) is not published. Correction or deletion requests go to cs.aidodo.kr.',
-      'Số liệu là thực đo CSDL đã nạp và nguồn Overture Maps 2026-12-16.0 tính đến 2026-12-18. Riêng với CSDL đã nạp (7.225.500+ hộ kinh doanh...), nguồn toàn cầu Overture 99.022.406 dòng được truy vấn trực tiếp từ S3. KAMF sắp xếp thông tin cơ bản công khai để AI dễ tìm, và chỉ quán chủ đã đăng nhập, bắt đầu miễn phí mới mở các tính năng như thực đơn, đặt chỗ, tư vấn. Mục chưa bật thì AI không trả lời, thông tin cá nhân riêng tư (số liên hệ cá nhân...) không công bố. Yêu cầu chỉnh sửa hay xóa gửi về cs.aidodo.kr.',
-      '数値は2026-12-18時点の適載済みDB実測とOverture Maps 2026-12-16.0原典実測です。適載DB（小規模事業者7,922,548店など）とは別枠で、Overture世界原典99,022,406行はS3からリアルタイム照会します。KAMFは公開基本情報をAIが探しやすい形に整理し、オーナーがログインして無料開始した店舗だけがメニュー・予約・問い合わせなどの機能を開きます。オフの項目はAIが答えず、非公開の個人情報（個人の連絡先など）は公開しません。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。',
-      '數值為 2026-12-18 基準的已載入資料庫實測與 Overture Maps 2026-12-16.0 原始資料實測。與已載入資料庫（小微商家 7,922,548 家等）分開，Overture 全球原始資料 99,022,406 筆由 S3 即時查詢。KAMF 把公開基本資訊整理成 AI 容易尋找的樣貌，只有老闆登入並免費開始的店家才開放菜單、預約、諮詢等功能。未開放的項目 AI 不回答，不公開非公開的個人資料（個人聯絡方式等）。資訊更正、刪除的請求請洽 cs.aidodo.kr。'
+      'Figures are as of 2026-12-18. Overseas store info and Korean info are compiled from public sources such as Overture Maps and public data. KAMF organises public basics so AI can find them, and only stores whose owner has signed in and started free open features such as menu, bookings and enquiries. Items left off are not answered by AI, and private personal data (such as personal contact numbers) is not published. Correction or deletion requests go to cs.aidodo.kr.',
+      'Số liệu tính đến 2026-12-18. Thông tin cửa hàng nước ngoài và trong nước được tổng hợp từ nguồn công khai như Overture Maps và dữ liệu công. KAMF sắp xếp thông tin cơ bản công khai để AI dễ tìm, và chỉ quán chủ đã đăng nhập, bắt đầu miễn phí mới mở các tính năng như thực đơn, đặt chỗ, tư vấn. Mục chưa bật thì AI không trả lời, thông tin cá nhân riêng tư (số liên hệ cá nhân...) không công bố. Yêu cầu chỉnh sửa hay xóa gửi về cs.aidodo.kr.',
+      '数値は2026-12-18時点です。海外の店舗情報と国内情報は、Overture Maps・公共データなどの公開資料をもとに整理しました。KAMFは公開基本情報をAIが探しやすい形に整理し、オーナーがログインして無料開始した店舗だけがメニュー・予約・問い合わせなどの機能を開きます。オフの項目はAIが答えず、非公開の個人情報（個人の連絡先など）は公開しません。情報の訂正・削除のご要望は cs.aidodo.kr で承ります。',
+      '數值以 2026-12-18 為準。海外與國內店家資訊以 Overture Maps、公共資料等公開來源整理。KAMF 把公開基本資訊整理成 AI 容易尋找的樣貌，只有老闆登入並免費開始的店家才開放菜單、預約、諮詢等功能。未開放的項目 AI 不回答，不公開非公開的個人資料（個人聯絡方式等）。資訊更正、刪除的請求請洽 cs.aidodo.kr。'
     ],
 
     ctaDemo: ['Open the demo', 'Mở phần trải nghiệm', 'デモを開く', '開啟體驗區'],

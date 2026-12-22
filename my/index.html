@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KAMF MY — 캄프 사장님·근로자 MY · kamf.aidodo.kr</title>
-<meta name="description" content="KAMF MY — 캄프 사장님(기업·매장 관리자)과 직원·근로자가 함께 보는 MY. 내 매장 관리, AIDODO Pay 송수신 요약(수금 금고·지출 버킷·한도·긴급정지), 외국인 근로자 급여·본국 송금 복지 안내를 한 곳에서 확인합니다.">
+<meta name="description" content="KAMF MY — 캄프 사장님(기업·매장 관리자)과 직원·근로자가 함께 보는 MY. 내 매장 관리, AIDODO Pay 송수신 요약(수금 금고·지출 한도·한도·긴급정지), 외국인 근로자 급여·본국 송금 복지 안내를 한 곳에서 확인합니다.">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0E5B52">
@@ -136,7 +136,7 @@
       <a class="btn p" id="myAcctBtn" href="https://cloud.aidodo.kr/account/?site=kamf&stay=1" target="_blank" rel="noopener">통합 계정 열기 ↗</a>
       <a class="btn" id="myOwnerBtn" href="/kamf-owner/" hidden>사장님 관리 콘솔(/kamf-owner/) ↗</a>
       <a class="btn" id="myWorkspaceBtn" href="/?mode=owner" hidden>사장님 워크스페이스(/?mode=owner) ↗</a>
-      <a class="btn" id="myPayBtn" href="https://pay.aidodo.kr/#guardrails" target="_blank" rel="noopener">pay.aidodo.kr 가드레일 ↗</a>
+      <a class="btn" id="myPayBtn" href="https://pay.aidodo.kr/#guardrails" target="_blank" rel="noopener">pay.aidodo.kr 안전장치 ↗</a>
     </div>
   </section>
 </main>
@@ -150,7 +150,7 @@
 
 <!-- AIDODO 통합 계정 위젯 (상태 확인용, 화면에는 숨김) -->
 <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light" style="display:none" aria-hidden="true"></div>
-<script src="/assets/pay-welfare.js?v=20261220r2a"></script>
+<script src="/assets/pay-welfare.js?v=20261222terms1"></script>
 <script src="/assets/qrcode.min.js?v=20261220qr1"></script>
 <script src="/assets/flywheel.js?v=20261220r2a"></script>
 <script src="https://cloud.aidodo.kr/assets/account-widget.js?v=20261219role1" defer></script>
@@ -184,7 +184,7 @@
     qReserve: ['예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問'],
     qCrm: ['자동 CRM', 'Automatic CRM', 'CRM tự động', '自動CRM', '自動 CRM'],
     qOwner: ['사장님 관리 콘솔', 'Owner console', 'Bảng chủ quán', 'オーナー管理コンソール', '老闆管理主控台'],
-    qPay: ['Pay 가드레일', 'Pay guardrails', 'Hàng rào Pay', 'Pay ガードレール', 'Pay 防護機制'],
+    qPay: ['Pay 안전장치', 'Pay safeguards', 'Cơ chế an toàn Pay', 'Pay 安全装置', 'Pay 安全機制'],
     qRemit: ['송금 파트너 레일', 'Remittance rails', 'Kênh chuyển tiền', '送金パートナーレール', '匯款夥伴通道'],
     qHome: ['캄프 홈', 'KAMF home', 'Trang chủ KAMF', 'KAMF ホーム', 'KAMF 首頁'],
     qAccount: ['통합 계정', 'AIDODO account', 'Tài khoản hợp nhất', '統合アカウント', '整合帳號'],
@@ -215,14 +215,14 @@
     acctBtn: ['통합 계정 열기 ↗', 'Open AIDODO account ↗', 'Mở tài khoản hợp nhất ↗', '統合アカウントを開く ↗', '開啟整合帳號 ↗'],
     ownerBtn: ['사장님 관리 콘솔(/kamf-owner/) ↗', 'Owner console (/kamf-owner/) ↗', 'Bảng chủ quán (/kamf-owner/) ↗', 'オーナー管理コンソール(/kamf-owner/) ↗', '老闆管理主控台(/kamf-owner/) ↗'],
     workspaceBtn: ['사장님 워크스페이스(/?mode=owner) ↗', 'Owner workspace (/?mode=owner) ↗', 'Không gian chủ quán (/?mode=owner) ↗', 'オーナーワークスペース(/?mode=owner) ↗', '老闆工作區(/?mode=owner) ↗'],
-    payBtn: ['pay.aidodo.kr 가드레일 ↗', 'pay.aidodo.kr guardrails ↗', 'Hàng rào pay.aidodo.kr ↗', 'pay.aidodo.kr ガードレール ↗', 'pay.aidodo.kr 防護機制 ↗'],
+    payBtn: ['pay.aidodo.kr 안전장치 ↗', 'pay.aidodo.kr safeguards ↗', 'Cơ chế an toàn pay.aidodo.kr ↗', 'pay.aidodo.kr 安全装置 ↗', 'pay.aidodo.kr 安全機制 ↗'],
     menu: ['메뉴', 'Menu', 'Menu', 'メニュー', '選單'],
     drawerTitle: ['메뉴', 'Menu', 'Menu', 'メニュー', '選單'],
     dHome: ['캄프 홈', 'KAMF home', 'Trang chủ KAMF', 'KAMF ホーム', 'KAMF 首頁'],
     dMy: ['KAMF MY (현재)', 'KAMF MY (current)', 'KAMF MY (hiện tại)', 'KAMF MY（現在）', 'KAMF MY（目前）'],
     dOwner: ['사장님 관리 콘솔 (/kamf-owner/)', 'Owner console (/kamf-owner/)', 'Bảng chủ quán (/kamf-owner/)', 'オーナー管理コンソール (/kamf-owner/)', '老闆管理主控台 (/kamf-owner/)'],
     dWorkspace: ['사장님 워크스페이스 (/?mode=owner)', 'Owner workspace (/?mode=owner)', 'Không gian chủ quán (/?mode=owner)', 'オーナーワークスペース (/?mode=owner)', '老闆工作區 (/?mode=owner)'],
-    dPay: ['Pay 송수신 가드레일 · 한도', 'Pay guardrails & limits', 'Hàng rào & hạn mức Pay', 'Pay 送受信ガードレール・上限', 'Pay 收付防護機制與上限'],
+    dPay: ['Pay 송수신 안전장치 · 한도', 'Pay safeguards & limits', 'Cơ chế an toàn & hạn mức Pay', 'Pay 送受信安全装置・上限', 'Pay 收付安全機制與上限'],
     dRemit: ['급여 · 본국 송금 파트너 레일', 'Payroll & remittance partner rails', 'Kênh đối tác lương · chuyển tiền', '給与・本国送金パートナーレール', '薪資與本國匯款夥伴通道'],
     dAccount: ['통합 계정 · 내 계정', 'AIDODO account', 'Tài khoản hợp nhất', '統合アカウント', '整合帳號'],
     footHome: ['kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr', 'kamf.aidodo.kr'],

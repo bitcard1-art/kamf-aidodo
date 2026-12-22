@@ -64,24 +64,24 @@
 
   function T() {
     return {
-      payKicker: L(['AIDODO Pay · 비수탁 결제 오케스트레이션', 'AIDODO Pay · non-custodial payment orchestration', 'AIDODO Pay · điều phối thanh toán phi lưu ký', 'AIDODO Pay・非預託決済オーケストレーション', 'AIDODO Pay · 非託管支付協調']),
+      payKicker: L(['AIDODO Pay · 비수탁 결제 경로 자동 연결', 'AIDODO Pay · non-custodial payment routing', 'AIDODO Pay · kết nối tuyến thanh toán phi lưu ký', 'AIDODO Pay・非預託決済経路の自動接続', 'AIDODO Pay · 非託管支付路徑自動串接']),
       payH: L(['💳 Pay 송수신 — 들어오는 돈과 나가는 돈을 분리해 통제합니다', '💳 Pay in & out — incoming and outgoing money, separated and controlled', '💳 Pay thu & chi — tách bạch tiền vào và tiền ra để kiểm soát', '💳 Pay 送受信 — 入るお金と出るお金を分けて統制します', '💳 Pay 收付 — 將收入與支出分開控管']),
       payLead: L([
-        '들어오는 돈(수금 금고 · Safe 2-of-3)과 AI가 쓰는 돈(지출 버킷)을 나누고, 건당 · 일일 · 월간 한도와 원클릭 긴급정지로 막습니다. AIDODO는 자금을 보관·송금하지 않는 비수탁 구조이며, 현재는 참조 구현(시범) 단계입니다.',
-        'Incoming money (Treasury · Safe 2-of-3) is separated from what AI spends (spending buckets), blocked by per-transaction, daily and monthly limits and a one-click emergency freeze. AIDODO is non-custodial and does not hold or transfer funds; this is currently a reference implementation (pilot).',
-        'Tiền thu vào (Két thu · Safe 2-of-3) được tách khỏi tiền AI chi (ngân sách theo nền tảng), chặn bởi hạn mức mỗi giao dịch, mỗi ngày, mỗi tháng và nút dừng khẩn cấp một chạm. AIDODO không giữ và không chuyển tiền (phi lưu ký); hiện là bản tham chiếu (thí điểm).',
-        '入るお金（収金金庫・Safe 2-of-3）とAIが使うお金（支出バケット）を分け、1件・1日・月間の上限とワンクリック緊急停止で止めます。AIDODO は資金を保管・送金しない非預託構造で、現在は参照実装（パイロット）段階です。',
-        '把收入的錢（收款金庫・Safe 2-of-3）與 AI 花費的錢（支出桶）分開，以每筆、每日、每月上限與一鍵緊急凍結攔阻。AIDODO 不保管、不匯款（非託管），目前為參考實作（試辦）階段。'
+        '들어오는 돈(수금 금고 · Safe 2-of-3)과 AI가 쓰는 돈(지출 한도)을 나누고, 건당 · 일일 · 월간 한도와 원클릭 긴급정지로 막습니다. AIDODO는 자금을 보관·송금하지 않는 비수탁 구조이며, 현재는 시범 서비스 단계입니다.',
+        'Incoming money (Treasury · Safe 2-of-3) is separated from what AI spends (spending limits), blocked by per-transaction, daily and monthly limits and a one-click emergency freeze. AIDODO is non-custodial and does not hold or transfer funds; this is currently a pilot service.',
+        'Tiền thu vào (Két thu · Safe 2-of-3) được tách khỏi tiền AI chi (hạn mức theo nền tảng), chặn bởi hạn mức mỗi giao dịch, mỗi ngày, mỗi tháng và nút dừng khẩn cấp một chạm. AIDODO không giữ và không chuyển tiền (phi lưu ký); hiện là dịch vụ thử nghiệm.',
+        '入るお金（収金金庫・Safe 2-of-3）とAIが使うお金（支出上限）を分け、1件・1日・月間の上限とワンクリック緊急停止で止めます。AIDODO は資金を保管・送金しない非預託構造で、現在は試行サービス段階です。',
+        '把收入的錢（收款金庫・Safe 2-of-3）與 AI 花費的錢（支出上限）分開，以每筆、每日、每月上限與一鍵緊急凍結攔阻。AIDODO 不保管、不匯款（非託管），目前為試行服務階段。'
       ]),
       pay1t: L(['🏦 수금 금고 (Safe 2-of-3)', '🏦 Treasury (Safe 2-of-3)', '🏦 Két thu (Safe 2-of-3)', '🏦 収金金庫（Safe 2-of-3）', '🏦 收款金庫（Safe 2-of-3）']),
       pay1d: L(['입금 전용 — AI(에이전트) 출금 0원 · 사람 2-of-3 승인만', 'Deposit only — AI (agent) withdrawal ₩0 · human 2-of-3 approval only', 'Chỉ nhận tiền — AI (agent) rút 0 · chỉ người duyệt 2-of-3', '入金専用 — AI（エージェント）出金 0・人による 2-of-3 承認のみ', '僅限收款 — AI（代理）提領 0 · 僅人工 2-of-3 核准']),
-      pay2t: L(['🧾 지출 버킷 (플랫폼별)', '🧾 Spending buckets (per platform)', '🧾 Ngân sách chi (theo nền tảng)', '🧾 支出バケット（プラットフォーム別）', '🧾 支出桶（依平台）']),
+      pay2t: L(['🧾 지출 한도 (플랫폼별)', '🧾 Spending limits (per platform)', '🧾 Hạn mức chi (theo nền tảng)', '🧾 支出上限（プラットフォーム別）', '🧾 支出上限（依平台）']),
       pay2d: L(['플랫폼별 일일 한도 · 개별 긴급정지 — 하나를 멈춰도 나머지는 그대로', 'Per-platform daily limit and its own emergency freeze — freezing one leaves the rest intact', 'Hạn mức ngày và dừng khẩn cấp riêng cho từng nền tảng — dừng một cái không ảnh hưởng cái khác', 'プラットフォーム別の1日上限・個別緊急停止 — 一つ止めても他はそのまま', '各平台每日上限與個別緊急凍結 — 凍結一個，其餘不受影響']),
       pay3t: L(['📏 건당 · 일일 · 월간 한도', '📏 Per-transaction, daily, monthly limits', '📏 Hạn mức mỗi giao dịch · ngày · tháng', '📏 1件・1日・月間の上限', '📏 每筆、每日、每月上限']),
       pay3d: L(['하나라도 걸리면 서명 자체를 만들지 않습니다(fail-closed)', 'If any limit is hit, no signature is created at all (fail-closed)', 'Chỉ cần chạm một giới hạn là không tạo chữ ký (fail-closed)', '一つでも引っかかれば署名自体を作りません（fail-closed）', '任一項觸發就不產生簽章（fail-closed）']),
       pay4t: L(['⏻ 원클릭 긴급정지', '⏻ One-click emergency freeze', '⏻ Dừng khẩn cấp một chạm', '⏻ ワンクリック緊急停止', '⏻ 一鍵緊急凍結']),
       pay4d: L(['모든 에이전트 서명·결제를 즉시 차단 — 다시 누르면 해제', 'Instantly blocks every agent signature and payment — press again to release', 'Chặn ngay mọi chữ ký và thanh toán của agent — nhấn lại để mở lại', 'すべてのエージェント署名・決済を即時遮断 — もう一度押すと解除', '立即封鎖所有代理簽章與付款 — 再按一次解除']),
-      guardLink: L(['pay.aidodo.kr에서 가드레일 · 한도 보기 ↗', 'See guardrails & limits on pay.aidodo.kr ↗', 'Xem hàng rào an toàn & hạn mức trên pay.aidodo.kr ↗', 'pay.aidodo.kr でガードレール・上限を見る ↗', '在 pay.aidodo.kr 查看防護機制與上限 ↗']),
+      guardLink: L(['pay.aidodo.kr에서 안전장치 · 한도 보기 ↗', 'See safeguards & limits on pay.aidodo.kr ↗', 'Xem cơ chế an toàn & hạn mức trên pay.aidodo.kr ↗', 'pay.aidodo.kr で安全装置・上限を見る ↗', '在 pay.aidodo.kr 查看安全機制與上限 ↗']),
       workerPayNote: L(['사장님·기업이 설정한 한도와 긴급정지는 직원도 같은 화면에서 확인할 수 있습니다.', 'Employees can check the limits and emergency freeze set by the owner/company on the same screen.', 'Nhân viên cũng xem được hạn mức và nút dừng khẩn cấp do chủ quán/công ty đặt trên cùng màn hình.', 'オーナー・企業が設定した上限と緊急停止は、従業員も同じ画面で確認できます。', '員工也能在同一畫面查看老闆／企業設定的上限與緊急凍結。']),
       ownerPayNote: L(['내 매장·기업의 수금·지출 한도와 긴급정지는 pay.aidodo.kr에서 확인·시험할 수 있습니다.', 'You can check and try your store/company’s treasury and spending limits and emergency freeze on pay.aidodo.kr.', 'Bạn có thể xem và thử hạn mức thu/chi và dừng khẩn cấp của quán/công ty trên pay.aidodo.kr.', '自店・企業の収金・支出上限と緊急停止は pay.aidodo.kr で確認・試せます。', '可在 pay.aidodo.kr 查看並試用店家／企業的收款、支出上限與緊急凍結。']),
 

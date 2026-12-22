@@ -22,7 +22,7 @@
   const KAMF_LAZY_SCRIPTS = {
     qrcode: { src: 'assets/qrcode.min.js?v=20261221perf1', ok: function () { return typeof window.qrcode === 'function'; } },
     jsqr: { src: 'assets/jsqr.min.js?v=20261221perf1', ok: function () { return typeof window.jsQR === 'function'; } },
-    'pay-welfare': { src: 'assets/pay-welfare.js?v=20261221perf1', ok: function () { return !!window.KAMF_PAY_WELFARE; } },
+    'pay-welfare': { src: 'assets/pay-welfare.js?v=20261222terms1', ok: function () { return !!window.KAMF_PAY_WELFARE; } },
     flywheel: { src: 'assets/flywheel.js?v=20261222qrfix1', deps: ['qrcode'], ok: function () { return !!window.KAMF_FLYWHEEL; } },
     'owner-area': { src: 'assets/owner-area.js?v=20261221perf1', ok: function () { return !!window.KAMF_OWNER_AREA; } },
     'owner-crm': { src: 'assets/owner-crm.js?v=20261221perf1', deps: ['qrcode', 'flywheel'], ok: function () { return !!window.KAMF_OWNER_CRM; } }
@@ -4577,7 +4577,7 @@
        'https://cloud.aidodo.kr/account/', L5('내 계정', 'My account', 'Tài khoản', 'マイアカウント', '我的帳號')],
       ['②',
        L5('위임 권한', 'Delegated authority', 'Quyền uỷ quyền', '委任権限', '委派權限'),
-       L5('dt_ 위임 토큰과 가드레일. AI가 사람 대신 결제·계약에 서명하지 못하도록 범위를 정해 넘깁니다.', 'A dt_ delegation token and guardrails — the scope is set so an AI cannot pay or sign a contract in place of a person.', 'Token uỷ quyền dt_ và rào chắn — đặt phạm vi để AI không thể thanh toán hay ký hợp đồng thay người.', 'dt_委任トークンとガードレール。AIが人の代わりに決済・契約署名をしないよう範囲を定めて渡します。', 'dt_ 委派權杖與護欄。設定範圍，讓 AI 不能代替人付款或簽約。'),
+       L5('dt_ 위임 토큰과 안전장치. AI가 사람 대신 결제·계약에 서명하지 못하도록 범위를 정해 넘깁니다.', 'A dt_ delegation token and safeguards — the scope is set so an AI cannot pay or sign a contract in place of a person.', 'Token uỷ quyền dt_ và cơ chế an toàn — đặt phạm vi để AI không thể thanh toán hay ký hợp đồng thay người.', 'dt_委任トークンと安全装置。AIが人の代わりに決済・契約署名をしないよう範囲を定めて渡します。', 'dt_ 委派權杖與安全機制。設定範圍，讓 AI 不能代替人付款或簽約。'),
        'https://aidodo.kr/mcp/', L5('위임·MCP 안내', 'Delegation and MCP', 'Uỷ quyền · MCP', '委任・MCP案内', '委派 · MCP 說明')],
       ['③',
        L5('접속 기록', 'Access record', 'Bản ghi truy cập', 'アクセス記録', '存取紀錄'),
