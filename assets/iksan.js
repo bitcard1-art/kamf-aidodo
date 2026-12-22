@@ -3139,13 +3139,46 @@
   }
   /* 구글 후보 확정 가드 — 매처()는 근거가 없거나 2km 넘게 떨어진 후보에 score<=0 을 준다.
      예: 'A'memoir cafe & sweets'(81 Nguyễn Thiện Thuật) 에 4km 밖 'A'memoir Cafe & Kitchen'이
-     후보 1번으로 붙어 4.2점(257) 평점이 올라왔다(2026-12-22). score<=0 인 링크·평점·AI 요약은
-     같은 이름의 다른 매장일 수 있으므로 쓰지 않고 '평점 미확인'으로 둔다. */
-  function sanitizeRateData(data) {
+     후보 1번으로 붙어 4.2점(257) 평점이 올라왔다(2026-12-22).
+     2026-12-22 의장 제보: 'Chivas'(나트랑 식료품·주류) 에 44m 밖 'Cigar & Wine Nha Trang'이
+     좌표 근접(44m) 하나로 붙어 4.7점(62) 이 올라왔는데, 매처는 confidence 가 low 면 후보 1번을
+     그대로 고르므로(low·score 20·evidence 에 상호 근거 없음) score<=0 가드를 통과했다.
+     → 저신뢰 매칭(score<=0 · confidence low · 상호 근거 없음)이나 검증 안 된 place_id 의
+     평점·리뷰·링크·AI 요약은 쓰지 않고 '평점 미확인'으로 둔다. */
+  function ratePidValid(pid) { return /^Ch[A-Za-z0-9_-]{10,}$/.test(String(pid || '')); }
+  function googleRateTrusted(g, o, data) {
+    if (!g) return false;
+    var qpid = (o && (o.google_place_id || o.place_id)) || '';
+    /* ① 함께 가진 진짜 Google place_id 와 응답 placeId 가 같은 구글 장소면 검증된 매칭이다
+       (예: 'GoGi House' → 구글 상호 '고기 하우스', '77 Hoàng Diêu' → '77 Hoàng Diệu'). */
+    if (ratePidValid(qpid) && g.placeId && String(g.placeId) === String(qpid)) return true;
+    var m = g.match;
+    if (!m || typeof m.score !== 'number' || !isFinite(m.score) || m.score <= 0) return false;
+    /* ② 매장 DB 가 검증한 place_id 보유 매장의 묶음 분석(places-batch-score)은 placeId·name 을
+       내려주지 않는다 — 위치 좌표도 구글에서 온 값이므로 점수>0 인 구글 후보는 같은 매장으로 본다
+       (예: 'GoGi House' 묶음 결과: 좌표 근접(0m)·score 20·placeId 없음). */
+    if (data && data.batch && ratePidValid(qpid) && !g.placeId) return true;
+    /* ③ 근거는 상호 일치(40점) 또는 상호 포함(25점)+좌표·주소 근거(≥20점, score≥45)만 인정.
+       좌표 근접만으로 붙은 후보(상호 불일치)는 점수가 있어도 차단한다. */
+    var ev = (m.evidence && m.evidence.length) ? m.evidence : null;
+    if (!ev) return false;
+    var exact = false, part = false, far = false;
+    for (var i = 0; i < ev.length; i++) {
+      var s = String(ev[i] || '');
+      if (s.indexOf('상호명 일치') === 0) exact = true;
+      else if (s.indexOf('상호명 포함') === 0) part = true;
+      if (s.indexOf('좌표 멀음') === 0) far = true;
+    }
+    if (far) return false;
+    if (exact && m.score >= 25) return true;
+    if (part && m.score >= 45) return true;
+    return false;
+  }
+  function sanitizeRateData(data, o) {
     if (!data || !data.platforms) return data;
     var g = data.platforms.google;
     if (!g || (g.status !== 'ok' && g.status !== 'link_only')) return data;
-    if (!(g.match && typeof g.match.score === 'number' && g.match.score <= 0)) return data;
+    if (googleRateTrusted(g, o, data)) return data;
     var out = {}, k;
     for (k in data) if (Object.prototype.hasOwnProperty.call(data, k)) out[k] = data[k];
     var plats = {};
@@ -3174,20 +3207,22 @@
     }
     return out;
   }
-  function rateCacheGet(key) {
+  /* 캐시에는 응답 원본을 그대로 저장하고, 매장별 검증(저장 place_id · 상호 일치)은 읽을 때
+     o(매장의 google_place_id 포함)와 함께 sanitizeRateData 로 한다 — 같은 캐시라도 불러오는
+     매장 정보에 따라 오매칭을 걸러 낼 수 있다(2026-12-22). */
+  function rateCacheGet(key, o) {
     var m = RATE_MEM[key];
-    if (m && m.at && (Date.now() - m.at) < RATE_TTL) return m;
+    if (m && m.at && (Date.now() - m.at) < RATE_TTL) return { at: m.at, live: m.live, data: sanitizeRateData(m.data, o) };
     try {
       var raw = window.localStorage.getItem(RATE_LS + key);
       if (raw) {
         var j = JSON.parse(raw);
-        if (j && j.at && j.data && (Date.now() - j.at) < RATE_TTL) { j.data = sanitizeRateData(j.data); RATE_MEM[key] = j; return j; }
+        if (j && j.at && j.data && (Date.now() - j.at) < RATE_TTL) { RATE_MEM[key] = j; return { at: j.at, live: j.live, data: sanitizeRateData(j.data, o) }; }
       }
     } catch (e) {}
     return null;
   }
   function rateCacheSet(key, data, live) {
-    data = sanitizeRateData(data);
     var j = { at: Date.now(), data: data };
     if (live) j.live = true;
     RATE_MEM[key] = j;
@@ -3245,9 +3280,8 @@
       })
       .then(function (j) {
         if (!j || j.ok !== true) { var e2 = new Error('api_' + ((j && j.error) || 'error')); e2.status = 400; throw e2; }
-        j = sanitizeRateData(j);
         rateCacheSet(key, j);
-        return j;
+        return sanitizeRateData(j, o);
       });
     p.then(function () { clearTimeout(timer); }, function () { clearTimeout(timer); });
     RATE_INFLIGHT[key] = p;
@@ -3657,7 +3691,7 @@
     var token = (host.__rateToken || 0) + 1;
     host.__rateToken = token;
     if (LIVE_HOSTS.indexOf(host) < 0) LIVE_HOSTS.push(host);
-    var entry = rateCacheGet(rateKey(o));
+    var entry = rateCacheGet(rateKey(o), o);
     if (entry) host.innerHTML = liveHTML(o, entry);
     else host.innerHTML = liveLoadingHTML();
     if (entry && !force) return;
@@ -3677,7 +3711,7 @@
     LIVE_HOSTS.forEach(function (h) {
       var o = h.__rateOpts;
       if (!o) return;
-      var entry = rateCacheGet(rateKey(o));
+      var entry = rateCacheGet(rateKey(o), o);
       if (entry) h.innerHTML = liveHTML(o, entry);
     });
     var el = document.getElementById('ikModal');
@@ -3688,8 +3722,8 @@
      분석 전에는 빈 자리(hidden) — 카드에는 「매장 정보」 버튼 하나만 둔다(2026-12-22 의장 지시).
      버튼이 아닌 배지(span)라 카드를 누르면 상세로 들어간다. */
   function cardRateChip(it) {
-    var o = { id: it.id, name: it.name, address: it.addr };
-    var entry = rateCacheGet(rateKey(o));
+    var o = { id: it.id, name: it.name, address: it.addr, google_place_id: it.google_place_id || '' };
+    var entry = rateCacheGet(rateKey(o), o);
     var sc = entry ? kamfScore(entry.data) : null;
     var label = entry ? recLabel(sc) : '';
     var cls = 'ik-chip live' + (label && sc && sc.score != null ? ' score' : '');
@@ -3698,8 +3732,8 @@
 
   /* 카드 앞면 AI 한 줄 평가 — 묶음 분석 전에는 자리가 비어 있다(지어내지 않는다). */
   function cardAiLine(it) {
-    var o = { id: it.id, name: it.name, address: it.addr };
-    var entry = rateCacheGet(rateKey(o));
+    var o = { id: it.id, name: it.name, address: it.addr, google_place_id: it.google_place_id || '' };
+    var entry = rateCacheGet(rateKey(o), o);
     var line = entry ? aiLine(entry.data) : '';
     if (!line) return '';
     return '<p class="ik-ai-line">' + PL_AI_ICON + '<span>' + esc(line) + '</span></p>';
@@ -3726,13 +3760,14 @@
   var batchRun = { seq: 0, timer: null, key: '', running: false, scores: {}, done: 0, at: 0, state: 'idle', deferred: false };
 
   function batchOptionOf(it) {
-    return { id: it.id, name: it.name, address: it.addr || it.address || '' };
+    return { id: it.id, name: it.name, address: it.addr || it.address || '', google_place_id: it.google_place_id || '' };
   }
   function batchQueryKey() {
     return [state.active, state.key, state.cat, state.dong, state.sit].join('|');
   }
   function batchEntry(it) {
-    return rateCacheGet(rateKey(batchOptionOf(it)));
+    var o = batchOptionOf(it);
+    return rateCacheGet(rateKey(o), o);
   }
   function batchScores() { return batchRun.scores; }
   function hasBatchScores() {
@@ -3904,7 +3939,7 @@
       var item = findItem(id) || null;
       if (!item) continue;
       var opt = batchOptionOf(item);
-      var data = sanitizeRateData({
+      var data = {
         platforms: r.platforms || {},
         kamf_score: (r.kamf_score == null ? null : r.kamf_score),
         score_basis: r.score_basis || {},
@@ -3912,9 +3947,9 @@
         summary: r.summary || null,
         links: r.links || null,
         batch: true
-      });
+      };
       rateCacheSet(rateKey(opt), data, true);
-      var scb = kamfScore(data);
+      var scb = kamfScore(sanitizeRateData(data, opt));
       if (scb && scb.score != null) batchRun.scores[item.id] = scb.score;
       got += 1;
     }
@@ -4251,7 +4286,7 @@
         if (it.catS && it.catS !== it.catM) cparts.push(it.catS);
         var o = { id: it.id, name: it.name, cat: cparts.join(' · ') || it.catL || '', catL: it.catL || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', flag: it.flags || 0, score: null, rating: null, ratingSrc: '', reviews: null, dist: null, src: 'ik' };
         var e = null;
-        try { e = rateCacheGet(rateKey({ id: it.id, name: it.name, address: it.addr || '' })); } catch (err) { e = null; }
+        try { e = rateCacheGet(rateKey({ id: it.id, name: it.name, address: it.addr || '' }), { id: it.id, name: it.name, address: it.addr || '', google_place_id: it.google_place_id || '' }); } catch (err) { e = null; }
         if (e && e.data) {
           var sc = kamfScore(e.data);
           if (sc && sc.single) {
@@ -4281,7 +4316,7 @@
     /* 사장님 화면 등 다른 곳에서 같은 6시간 캐시로 실시간 조회를 재사용할 때 */
     rateCache: function (o) {
       if (!o || !o.name) return null;
-      var e = rateCacheGet(rateKey(o));
+      var e = rateCacheGet(rateKey(o), o);
       return e ? { at: e.at, data: e.data } : null;
     },
     rateGet: function (o, force) {

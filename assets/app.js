@@ -6169,6 +6169,15 @@
     const lat = Number(it && it.lat), lng = Number(it && it.lng);
     return isFinite(lat) && isFinite(lng) && lat >= 33 && lat <= 39 && lng >= 124 && lng <= 132;
   }
+  /* 상세 시트용 — 이 매장이 국내(한국) 매장인가. 좌표가 있으면 한국 좌표 범위로 먼저 판정하고
+     (해외 나트랑 매장 등), 좌표가 없을 때만 현재 지역 메타(dfIsDomesticStore)로 본다. */
+  function dfIsKoreanStore(it) {
+    const lat = Number(it && it.lat), lng = Number(it && it.lng);
+    if (isFinite(lat) && isFinite(lng) && !(lat === 0 && lng === 0)) {
+      return lat >= 33 && lat <= 39 && lng >= 124 && lng <= 132;
+    }
+    return dfIsDomesticStore(it);
+  }
   /* 한글 상호는 NFKD 가 자모로 풀어 가-힣 범위를 벗어난다 — 비교용으로는 다시 NFC 로 묶는다 */
   function dfLinkedNameKey(s) {
     try { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
@@ -6255,6 +6264,9 @@
     const single = (sc && sc.single) ? sc.single : null;
     const shown = single ? single.rating : (sc ? sc.score : null);
     const hasScore = (shown != null);
+    const hasRev = !!(sc && sc.reviews != null && Number(sc.reviews) > 0);
+    /* 2026-12-22 — 확인된 평점·리뷰가 하나도 없으면 「평점 미확인」 빈 카드를 남기지 않는다. */
+    if (waiting || (!hasScore && !hasRev)) return '';
     const sNm = single ? dfDtSrcName(single.kind) : '';
     const lbl = single
       ? L5(sNm + ' 평점', sNm + ' rating', 'Điểm ' + sNm, sNm + 'の評価', sNm + ' 評分')
@@ -6328,13 +6340,11 @@
     return groups;
   }
   function dfDtReviewHtml(it, data, failed) {
-    const waiting = (!data && !failed);
+    /* 2026-12-22 — 확인 중이거나 보여 줄 리뷰 내용(요약·키워드·메뉴·스니펫)이 없으면 빈 카드를 띄우지 않는다. */
+    if (!data) return '';
     const lbl = L5('KAMF 리뷰 분석', 'KAMF review analysis', 'Phân tích đánh giá KAMF', 'KAMF口コミ分析', 'KAMF 評論分析');
-    const pending = L5('리뷰 키워드 준비 중 (확인된 평점·리뷰 수 기준)', 'Review keywords coming soon (based on confirmed ratings and review counts)', 'Từ khoá đánh giá đang chuẩn bị (dựa trên điểm và số đánh giá đã xác nhận)', '口コミキーワード準備中（確認済みの評価・口コミ数基準）', '評論關鍵字準備中（依據已確認的評分與評論數）');
     let inner = '';
-    if (waiting) {
-      inner = '<p class="df-dt-rev-none is-wait">' + L5('리뷰 분석 확인 중…', 'Checking review analysis…', 'Đang kiểm tra phân tích đánh giá…', '口コミ分析を確認中…', '正在確認評論分析…') + '</p>';
-    } else if (data) {
+    {
       const d = data;
       const summary = String(d.reviewSummary || d.review_summary || d.kamf_review_summary || '').trim();
       const groups = dfDtReviewGroups(d);
@@ -6379,9 +6389,7 @@
         rows.push('<li><q>' + esc(String(txt)) + '</q>' + (who ? '<span>' + esc(who) + '</span>' : '') + '</li>');
       }
       if (rows.length) inner += '<ul class="df-dt-rev-sn">' + rows.join('') + '</ul>';
-      if (!inner) inner = '<p class="df-dt-rev-none">' + esc(pending) + '</p>';
-    } else {
-      inner = '<p class="df-dt-rev-none">' + esc(pending) + '</p>';
+      if (!inner) return '';
     }
     return '<section class="df-dt-rev" id="dfDtReview" aria-label="' + esc(lbl) + '">' +
       '<h3 class="df-dt-rev-h">' + esc(lbl) + '</h3>' + inner + '</section>';
@@ -6415,7 +6423,10 @@
     '</section>';
   }
 
-  /* 3단 4대 평점 비교 카드 — data: place-analyze 응답(없으면 null=확인 중, failed=true면 미확인) */
+  /* 3단 4대 평점 비교 카드 — data: place-analyze 응답(없으면 null=확인 중, failed=true면 실패)
+     2026-12-22 의장 지시: 미확인·리뷰 0 인 빈 타일은 숨기고 확인된 데이터가 있는 플랫폼만 보여 준다.
+     하나도 없으면 그리드 자체를 통째로 숨긴다. Google 타일 링크는 상단 「구글 지도」 버튼과 같은
+     dfGoogleHref — 검증된 place_id 가 있으면 그 매장 직행, 없으면 좌표 핀(같은 URL)이다. */
   function dfDtRatesHtml(it, data, failed) {
     const p = (data && data.platforms) || {};
     const waiting = (!data && !failed);
@@ -6428,54 +6439,43 @@
     function cell(kind) {
       const cls = 'df-dt-rc ' + kind;
       const label = LBL[kind];
-      let rating = null, count = null, url = '', state = 'none';
+      let rating = null, count = null, href = '', show = false;
       if (kind === 'kamf') {
         const k = data && data.kamf;
-        url = it.kamf_url || ('https://kamf.aidodo.kr/?q=' + encodeURIComponent(it.name));
-        if (k && typeof k.reviewCount === 'number') {
-          count = k.reviewCount;
-          if (k.rating != null && isFinite(Number(k.rating))) rating = Number(k.rating);
-          state = 'ok';
-        } else if (waiting) { state = 'wait'; }
-        else { count = 0; state = 'ok'; }
+        if (k && typeof k.reviewCount === 'number' && k.reviewCount > 0) count = k.reviewCount;
+        if (k && k.rating != null && isFinite(Number(k.rating)) && Number(k.rating) > 0) rating = Number(k.rating);
+        show = (rating != null) || (count != null);
+        if (show) href = it.kamf_url || ('https://kamf.aidodo.kr/?q=' + encodeURIComponent(it.name));
       } else {
         const x = p[kind];
         if (x) {
-          url = x.url || x.searchUrl || fb[kind];
           if (x.status === 'ok') {
-            state = 'ok';
-            if (x.rating != null && isFinite(Number(x.rating))) rating = Number(x.rating);
-            if (x.reviewCount != null && isFinite(Number(x.reviewCount))) count = Number(x.reviewCount);
-          } else if (x.status === 'link_only') { state = 'link'; }
-          else { state = 'none'; }
-        } else if (kind === 'google' && it.rating) {
-          /* 통합 검색 응답에 이미 있는 구글 평점은 조회 전에도 바로 보여 준다 */
-          state = 'ok'; rating = it.rating; count = it.review_count || null; url = fb.google;
-        } else if (kind === 'google' && it.src !== 'gp') {
-          state = 'none'; url = fb.google;
-        } else if (waiting) { state = 'wait'; url = fb[kind]; }
-        else { state = 'none'; url = fb[kind]; }
+            if (x.rating != null && isFinite(Number(x.rating)) && Number(x.rating) > 0) rating = Number(x.rating);
+            if (x.reviewCount != null && isFinite(Number(x.reviewCount)) && Number(x.reviewCount) > 0) count = Number(x.reviewCount);
+            show = (rating != null) || (count != null);
+          }
+          if (show) href = (kind === 'google') ? fb.google : (x.url || x.searchUrl || fb[kind]);
+        } else if (!waiting && !failed && kind === 'google' && it.rating && dfGoogleVerified(it)) {
+          /* 통합 검색 응답에 이미 있는 구글 평점 — 검증된 place_id 를 가진 매장(그 구글 장소)만. */
+          rating = Number(it.rating) > 0 ? Number(it.rating) : null;
+          count = (typeof it.review_count === 'number' && it.review_count > 0) ? it.review_count : null;
+          show = (rating != null);
+          if (show) href = fb.google;
+        }
       }
-      let body = '';
-      if (state === 'wait') {
-        body = '<span class="df-dt-rv is-wait">' + L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…') + '</span>';
-      } else if (state === 'ok' && (rating != null || (kind === 'kamf' && count != null))) {
-        body = (rating != null ? '<span class="df-dt-rv">★ ' + Number(rating).toFixed(1) + '</span>' : '') +
-          (count != null ? '<span class="df-dt-rn">' + (kind === 'kamf' ? L5('리뷰 ', 'reviews ', 'đánh giá ', '口コミ ', '評論 ') : L5('리뷰 ', 'reviews ', 'đánh giá ', '口コミ ', '評論 ')) + Number(count).toLocaleString() + '</span>' : '');
-        if (!body) body = '<span class="df-dt-rv is-none">' + L5('평점 없음', 'No rating', 'Chưa có điểm', '評価なし', '尚無評分') + '</span>';
-      } else if (state === 'ok') {
-        body = '<span class="df-dt-rv is-none">' + L5('평점 없음', 'No rating', 'Chưa có điểm', '評価なし', '尚無評分') + '</span>';
-      } else {
-        body = '<span class="df-dt-rv is-none">' + L5('미확인', 'Unverified', 'Chưa xác nhận', '未確認', '未確認') + '</span>';
-      }
+      if (!show) return '';
+      const body = (rating != null ? '<span class="df-dt-rv">★ ' + Number(rating).toFixed(1) + '</span>' : '') +
+        (count != null ? '<span class="df-dt-rn">' + L5('리뷰 ', 'reviews ', 'đánh giá ', '口コミ ', '評論 ') + Number(count).toLocaleString() + '</span>' : '');
       const inner = '<span class="df-dt-rh">' + label + '</span>' + body + '<span class="df-dt-rgo" aria-hidden="true">↗</span>';
-      const href = url || fb[kind] || '';
       return href
         ? '<a class="' + cls + '" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>'
         : '<div class="' + cls + '">' + inner + '</div>';
     }
-    return '<div class="df-dt-rates" id="dfDtRates" aria-label="' + L5('4대 평점 비교', 'Ratings across four sources', 'So sánh điểm 4 nền tảng', '4サイトの評価比較', '四家評分比較') + '">' +
-      cell('google') + cell('naver') + cell('kakao') + cell('kamf') + '</div>';
+    const cells = ['google', 'naver', 'kakao', 'kamf'].map(cell).filter(Boolean);
+    if (!cells.length) return '';
+    const gridCls = 'df-dt-rates' + (cells.length === 1 ? ' is-one' : (cells.length === 3 ? ' is-three' : ''));
+    return '<div class="' + gridCls + '" id="dfDtRates" aria-label="' + L5('4대 평점 비교', 'Ratings across four sources', 'So sánh điểm 4 nền tảng', '4サイトの評価比較', '四家評分比較') + '">' +
+      cells.join('') + '</div>';
   }
 
   function dfDtHeadRateHtml(it, data) {
@@ -6519,6 +6519,8 @@
     const consent = dfConsentUrlFor(it);
     const kamfBlock = dfDtKamfHtml(it, linkedKey, consent);
     const total = Math.max(dfSgTotal || 0, 0);
+    const korean = dfIsKoreanStore(it);
+    const gVer = dfGoogleVerified(it);
     return '<article class="df-dt" data-dt-kind="' + (it.entity_type || 'smb') + '">' +
       /* 1단 헤더 */
       '<div class="df-dt-head">' +
@@ -6532,12 +6534,18 @@
       '</div>' +
       (addr ? '<p class="df-dt-addr">' + esc(addr) + '</p>' : '') +
       (phone ? '<p class="df-dt-meta"><a href="' + esc(tel) + '">' + esc(phone) + '</a>' + (it.hours ? ' · ' + esc(it.hours) : '') + '</p>' : (it.hours ? '<p class="df-dt-meta">' + esc(it.hours) + '</p>' : '')) +
-      /* 2단 알약 액션 버튼 — 구글 검색 제거(2026-12-21 의장 지시), 구글 지도·네이버·카카오·공유 4열 균등 배치.
-         전화번호는 바로 위 .df-dt-meta 의 tel: 링크로 이미 걸 수 있다. */
-      '<div class="df-dt-pills" role="group" aria-label="' + L5('바로가기', 'Quick actions', 'Truy cập nhanh', 'クイック移動', '快速前往') + '">' +
-        '<a class="df-dt-pill is-on" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">🗺️ <span class="df-dt-pill-t">' + L5('구글 지도', 'Google Maps', 'Google Maps', 'Googleマップ', 'Google 地圖') + '</span></a>' +
-        '<a class="df-dt-pill" href="' + esc(naver) + '" target="_blank" rel="noopener noreferrer">🟢 <span class="df-dt-pill-t">' + L5('네이버', 'Naver', 'Naver', 'ネイバー', 'Naver') + '</span></a>' +
-        '<a class="df-dt-pill" href="' + esc(kakao) + '" target="_blank" rel="noopener noreferrer">🟡 <span class="df-dt-pill-t">' + L5('카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao') + '</span></a>' +
+      /* 2단 알약 액션 버튼 — 2026-12-22 의장 지시:
+         · 해외 매장(!korean)은 네이버·카카오 버튼을 숨긴다(국내 매장만).
+         · 검증된 place_id 가 있는 매장만 「구글 지도」 직행, 없는 매장은 좌표 핀인 「지도에서 위치 보기」로
+           라벨을 정직하게 구분한다. */
+      '<div class="df-dt-pills' + (korean ? (gVer ? '' : ' is-unverified') : ' is-ext') + '" role="group" aria-label="' + L5('바로가기', 'Quick actions', 'Truy cập nhanh', 'クイック移動', '快速前往') + '">' +
+        '<a class="df-dt-pill is-on" href="' + esc(gmap) + '" target="_blank" rel="noopener noreferrer">' +
+          (gVer
+            ? '🗺️ <span class="df-dt-pill-t">' + L5('구글 지도', 'Google Maps', 'Google Maps', 'Googleマップ', 'Google 地圖') + '</span>'
+            : '📍 <span class="df-dt-pill-t">' + L5('지도에서 위치 보기', 'View location', 'Xem vị trí', '地図で位置を見る', '在地圖看位置') + '</span>') +
+        '</a>' +
+        (korean ? '<a class="df-dt-pill" href="' + esc(naver) + '" target="_blank" rel="noopener noreferrer">🟢 <span class="df-dt-pill-t">' + L5('네이버', 'Naver', 'Naver', 'ネイバー', 'Naver') + '</span></a>' +
+        '<a class="df-dt-pill" href="' + esc(kakao) + '" target="_blank" rel="noopener noreferrer">🟡 <span class="df-dt-pill-t">' + L5('카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao') + '</span></a>' : '') +
         '<button type="button" class="df-dt-pill" data-dtshare="1">🔗 <span class="df-dt-pill-t">' + L5('공유', 'Share', 'Chia sẻ', '共有', '分享') + '</span></button>' +
       '</div>' +
       /* place_id 가 없는 매장 — 구글 지도 버튼은 좌표 핀(정확한 위치)으로 열고, 이름 찾기는 보조 텍스트 링크로만 둔다 (2026-12-22). */
@@ -6643,7 +6651,8 @@
     const token = ++dfDetailToken;
     const host = document.getElementById('dirFront');
     if (host) host.classList.add('df-detail-on');
-    const ro = { id: it.id || '', name: it.name, address: it.address || '', lat: it.lat, lng: it.lng };
+    const ro = { id: it.id || '', name: it.name, address: it.address || '', lat: it.lat, lng: it.lng,
+      google_place_id: gpValidPlaceId(it.google_place_id) ? it.google_place_id : (gpValidPlaceId(it.place_id) ? it.place_id : '') };
     let entry = null;
     try { entry = (window.KAMF_IKSAN && window.KAMF_IKSAN.rateCache) ? window.KAMF_IKSAN.rateCache(ro) : null; } catch (e) { entry = null; }
     const box = document.getElementById('dfDetail');

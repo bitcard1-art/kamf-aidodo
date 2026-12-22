@@ -2503,13 +2503,18 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-dt-meta a{color:#0E5B52;font-weight:770;text-decoration:none;}
 /* 2단 알약 액션 버튼 — 구글 지도·네이버·카카오·공유 4열 균등 배치 (2026-12-21 · 가로 스크롤 제거, 390px 안에 공유까지 전부 보임) */
 .df-dt-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:11px 0 0;padding:0 0 4px;overflow:visible;}
+/* 2026-12-22 — 해외 매장은 네이버·카카오 숨김(2열: 위치+공유), 국내 미검증 매장은 라벨이 긴 첫 버튼에 폭을 더 준다 */
+.df-dt-pills.is-ext{grid-template-columns:1.5fr 1fr;}
+.df-dt-pills.is-unverified{grid-template-columns:1.7fr 1fr 1fr 1fr;}
 .df-dt-pill{min-width:0;width:100%;justify-content:center;display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 8px;border-radius:999px;border:1px solid #DCE7E3;background:#F3F8F6;font-family:inherit;font-size:12.2px;font-weight:770;color:#123B33;text-decoration:none;white-space:nowrap;cursor:pointer;box-sizing:border-box;overflow:hidden;}
 .df-dt-pill-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .df-dt-pill:hover{background:#E7F2EE;border-color:var(--mint-2);}
 .df-dt-pill.is-on{background:var(--teal);border-color:var(--teal);color:#fff;}
 .df-dt-pill.is-on:hover{background:var(--teal-2);}
-/* 3단 4대 평점 비교 2×2 */
+/* 3단 4대 평점 비교 — 확인된 타일만(1개면 전체 폭, 3개는 3열) */
 .df-dt-rates{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:11px 0 0;}
+.df-dt-rates.is-one{grid-template-columns:1fr;}
+.df-dt-rates.is-three{grid-template-columns:repeat(3,minmax(0,1fr));}
 .df-dt-rc{position:relative;display:flex;flex-direction:column;gap:2px;padding:9px 28px 9px 11px;border-radius:12px;border:1px solid var(--line-2);background:#FBFDFC;text-decoration:none;color:inherit;min-height:64px;box-sizing:border-box;}
 .df-dt-rc:hover{background:#F3F9F7;border-color:var(--mint-2);}
 .df-dt-rh{font-size:11.6px;font-weight:820;letter-spacing:.01em;color:#4A625C;}
@@ -2585,6 +2590,8 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 @media (max-width:420px){
   /* 좁은 화면 — 구글 지도(라벨이 김) 칸을 살짝 넓혀 'Google Maps'·'Googleマップ' 까지 잘리지 않게 */
   .df-dt-pills{grid-template-columns:1.28fr 1fr 1fr 1fr;}
+  .df-dt-pills.is-ext{grid-template-columns:1.45fr 1fr;}
+  .df-dt-pills.is-unverified{grid-template-columns:1.85fr 1fr 1fr 1fr;}
   .df-dt-pill{padding:0 3px;font-size:10.9px;gap:2px;}
 }
 @media (prefers-reduced-motion:reduce){.df-sg-spin{animation:none;}}

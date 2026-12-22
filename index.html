@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261221clean1">
-<link rel="stylesheet" href="assets/place.css?v=20261222clean1">
+<link rel="stylesheet" href="assets/place.css?v=20261222clean2">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220login1">
 <link rel="stylesheet" href="assets/pay-welfare.css?v=20261220cases1">
@@ -1583,7 +1583,9 @@
 </div>
 
 <script>
-/* 2026-12-21 · api.aidodo.kr 장애(5xx·네트워크 끊김) 감지 → 사용자 안내 배너 표시 (정상 시 hidden) */
+/* 2026-12-21 · api.aidodo.kr 장애(5xx·네트워크 끊김) 감지 → 사용자 안내 배너 표시 (정상 시 hidden)
+   2026-12-22 — 검색어를 치는 동안 앞선 자동완성·검색 요청을 앱이 AbortController 로 취소하면(AbortError)
+   그 거절이 연결 장애로 오인돼 배너가 떴다. AbortError 는 서버 장애가 아니므로 배너를 띄우지 않는다. */
 (function () {
   var shown = false;
   function netNotice() {
@@ -1599,7 +1601,10 @@
         var p = of.apply(this, arguments);
         if (url.indexOf('api.aidodo.kr') !== -1) {
           try {
-            p.then(function (res) { if (res && res.status >= 500) netNotice(); }, function () { netNotice(); });
+            p.then(function (res) { if (res && res.status >= 500) netNotice(); }, function (e) {
+              if (e && e.name === 'AbortError') return;   /* 앱이 스스로 취소한 요청 — 서버 장애 아님 */
+              netNotice();
+            });
           } catch (e) {}
         }
         return p;
@@ -1722,9 +1727,9 @@
 <script defer src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/thumbs.js?v=20261221thumbs2"></script>
-<script defer src="assets/app.js?v=20261222clean1"></script>
+<script defer src="assets/app.js?v=20261222clean2"></script>
 <script defer src="assets/intl-regions.js?v=20261219trend1"></script>
-<script defer src="assets/iksan.js?v=20261222clean1"></script>
+<script defer src="assets/iksan.js?v=20261222clean2"></script>
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js?v=20261219fix1" data-site="kamf" data-mobile-fab="hide" defer></script>
 <script>
