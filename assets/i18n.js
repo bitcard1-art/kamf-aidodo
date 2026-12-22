@@ -858,8 +858,8 @@ footTag: [
   /* meta per language */
   const META = {
     ko: {
-      title: 'AIDODO 통합 DB · AI가 찾는 매장, 사장님이 여는 기능 | kamf.aidodo.kr',
-      desc: '공개된 매장 기본 정보를 외부 AI가 찾기 쉽게 정리하고, 사장님이 로그인해 무료로 시작한 매장은 메뉴·예약·상담까지 AI가 응대합니다.'
+      title: '매장 찾기 · 소상공인 예약 · AI 매니저 — AIDODO KAMF | kamf.aidodo.kr',
+      desc: '매장 찾기 · 소상공인 예약 · AI 매니저 — 공개된 매장 기본 정보를 외부 AI가 찾기 쉽게 정리하고, 사장님이 로그인해 무료로 시작한 매장은 메뉴·예약·상담까지 AI가 응대합니다. 공개 매장은 누구나 검색하고, 사장님은 첫 3개월 무료 파일럿으로 시작합니다.'
     },
     en: {
       title: 'AIDODO integrated DB · Stores AI finds, features the owner opens | kamf.aidodo.kr',
