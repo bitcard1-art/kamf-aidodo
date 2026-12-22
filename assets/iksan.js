@@ -900,7 +900,7 @@
         sido: j.sido, sigungu: j.sigungu,
         phone: ex.phone || '', website: ex.website || '', hours: ex.hours || '',
         nameEn: ex.en || '', nameKo: ex.ko || '', nameVi: ex.vi || '', cuisine: '',
-        line: ex.line || '', wa: ex.wa || '', src: ex.src || '',
+        line: ex.line || '', wa: ex.wa || '', src: ex.src || '', tour: ex.tourism || '',
         ai: linked.some(function (l) { return x_name(name0) === l.name && addr.indexOf(l.road) >= 0; }),
         s: [name, name0, catL, catM, catS, dong, DK[dong] || '', addr, ex.en || '', ex.ko || '', ex.vi || '', ex.al || ''].join(' ').toLowerCase()
       };
@@ -1674,6 +1674,84 @@
     return 0;
   }
 
+  /* ── 기본 첫 화면 정렬 (2026-12-22) ─────────────────────────────
+     이름(숫자→알파벳)순으로 앞 20곳을 그대로 보여 주면 '1001' 같은 숫자 상호 소형 점포가 1등이 된다.
+     검색어·업종·동·동행 조건이 없는 기본 화면(지역 전체)에서만 아래 랜드마크+거리 가중 정렬을 쓴다.
+     · 현위치 좌표가 있으면  점수 = 랜드마크 가중치 − 거리(m)/100
+       (같은 반경 안에서는 약국·소형 점포보다 호텔·큰 건물·랜드마크가 먼저, 가까울수록 위로)
+     · 좌표가 없으면        점수 = 랜드마크 가중치 (호텔·큰 건물·주요 업종 우선, 숫자 상호는 뒤로)
+     검색어·업종 필터가 걸리면 기존 관련도·3사 종합 점수 정렬을 그대로 쓴다. */
+  var LANDMARK_NAME_RE = /(hotel|resort|khách sạn|khach san|mall|plaza|center|centre|complex|tower|market|chợ|museum|bảo tàng|pagoda|chùa|church|cathedral|hospital|bệnh viện|university|station|airport|sân bay|bridge|beach|bãi biển|island|vinpearl|vincom|havana|호텔|리조트|백화점|쇼핑몰|시장|병원|박물관|미술관|공원|터미널|성당|교회|사찰|관광)/i;
+  function landmarkWeight(it) {
+    if (it._lw != null) return it._lw;
+    var w = 0, cs = String(it.catS || '') + ' ' + String(it.catM || ''), nm = String(it.name || ''), id = String(it.id || '');
+    if (/호텔|리조트/.test(cs) || it.tour === 'hotel') w += 30;
+    else if (/게스트하우스|호스텔|모텔|여관|아파트먼트/.test(cs)) w += 10;
+    else if (/숙박/.test(cs)) w += 8;
+    if (/백화점|쇼핑몰|대형마트|할인점|면세점|아울렛/.test(cs)) w += 24;
+    if (/관광|박물관|미술관|사적지|유원지|공원|터미널|기차역|공항|경기장|극장/.test(cs)) w += 16;
+    if (/병원/.test(cs) && !/동물/.test(cs)) w += 12;
+    if (/약국/.test(cs)) w -= 10;
+    if (/편의점/.test(cs)) w -= 6;
+    if (/카페|비알코올/.test(cs)) w += 5;
+    else if (it.catL === '음식') w += 5;
+    if (id.indexOf('osm:way/') === 0) w += 14;
+    else if (id.indexOf('osm:relation/') === 0) w += 18;
+    if (LANDMARK_NAME_RE.test(nm)) w += 10;
+    if (/^\s*\d/.test(nm)) w -= 12;   /* '1001'·'1975 - …' 처럼 숫자로 시작하는 소형 상호 */
+    it._lw = w;
+    return w;
+  }
+  /* 현위치 좌표 — index.html 의 KAMF_GEO_STATE(GPS·IP) 또는 app.js 가 잡은 GPS(KAMF_USER_COORD).
+     좌표가 현재 지역 경계 밖이면(다른 지역을 보고 있을 때) 거리 계산에 쓰지 않는다. */
+  function userCoord() {
+    var c = null;
+    try {
+      var u = window.KAMF_USER_COORD;
+      if (u && isFinite(Number(u.lat)) && isFinite(Number(u.lng)) && Math.abs(u.lat) <= 90 && Math.abs(u.lng) <= 180 && !(Number(u.lat) === 0 && Number(u.lng) === 0)) c = { lat: Number(u.lat), lng: Number(u.lng) };
+      if (!c) {
+        var st = window.KAMF_GEO_STATE;
+        if (st && st.lat != null && st.lng != null && isFinite(Number(st.lat)) && isFinite(Number(st.lng)) && Math.abs(st.lat) <= 90 && Math.abs(st.lng) <= 180 && !(Number(st.lat) === 0 && Number(st.lng) === 0)) c = { lat: Number(st.lat), lng: Number(st.lng) };
+      }
+    } catch (e) { c = null; }
+    if (!c) return null;
+    var b = state.bounds;
+    if (b && b.length === 2) {
+      var lat0 = Math.min(b[0][0], b[1][0]) - 0.4, lat1 = Math.max(b[0][0], b[1][0]) + 0.4;
+      var lng0 = Math.min(b[0][1], b[1][1]) - 0.4, lng1 = Math.max(b[0][1], b[1][1]) + 0.4;
+      if (c.lat < lat0 || c.lat > lat1 || c.lng < lng0 || c.lng > lng1) return null;
+    }
+    return c;
+  }
+  function cityTokens() {
+    var out = [], seen = {};
+    try {
+      for (var i = 0; i < 2; i++) {
+        String(RN(state.active, i) || '').split(/\s+/).forEach(function (t) {
+          t = t.trim(); if (t.length >= 3 && !seen[t.toLowerCase()]) { seen[t.toLowerCase()] = 1; out.push(t.toLowerCase()); }
+        });
+      }
+    } catch (e) {}
+    return out;
+  }
+  function defaultRank(it, coord, city) {
+    var w = landmarkWeight(it);
+    if (city && city.length) {
+      var nm = String(it.name || '').toLowerCase();
+      for (var i = 0; i < city.length; i++) if (nm.indexOf(city[i]) >= 0) { w += 6; break; }
+    }
+    if (coord) {
+      var plat = Number(it.lat), plng = Number(it.lng);
+      if (isFinite(plat) && isFinite(plng)) {
+        var dm = Math.hypot((plat - coord.lat) * 111320, (plng - coord.lng) * 111320 * Math.cos(plat * Math.PI / 180));
+        w -= dm / 100;
+      } else {
+        w -= 1000;
+      }
+    }
+    return w;
+  }
+
   function compute() {
     var q = state.key;
     var ts = terms(q);
@@ -1776,11 +1854,23 @@
       it._han = cuisineFallback ? HANGUK_TEST(it) : false;
       out.push(it);
     }
-    out.sort(function (a, b) {
-      if (cuisineFallback && !!b._han !== !!a._han) return b._han ? 1 : -1;
-      if (b._score !== a._score) return b._score - a._score;
-      return String(a.name).localeCompare(String(b.name), 'ko');
-    });
+    /* 기본 첫 화면(검색어·업종·동·동행 조건 없음)만 랜드마크+거리 가중 정렬 — 그 외는 기존 관련도·점수 정렬. */
+    var defaultMode = !ts.length && !state.cat && !state.dong && !state.sit;
+    if (defaultMode) {
+      var dcoord = userCoord();
+      var dcity = cityTokens();
+      out.forEach(function (x) { x._dr = defaultRank(x, dcoord, dcity); });
+      out.sort(function (a, b) {
+        if (b._dr !== a._dr) return b._dr - a._dr;
+        return String(a.name).localeCompare(String(b.name), 'ko');
+      });
+    } else {
+      out.sort(function (a, b) {
+        if (cuisineFallback && !!b._han !== !!a._han) return b._han ? 1 : -1;
+        if (b._score !== a._score) return b._score - a._score;
+        return String(a.name).localeCompare(String(b.name), 'ko');
+      });
+    }
     /* 업종 일치가 하나라도 있으면 상호만 같은 다른 업종은 기본으로 숨기고(사용자가 원하면 다시 보이게),
        업종 일치가 전혀 없을 때만 상호 일치 결과를 보여 준다 — "카페"로 찾았는데 다른 업종이 먼저 나오지 않게. */
     var nameOnly = 0;
@@ -3761,6 +3851,8 @@
       return !!(fb && state.items.some(function (it) { return fb.test(it); }));
     },
     setFilters: function (cat, dong) { state.cat = cat || ''; state.dong = dong || ''; paint(); },
+    /* 현위치 좌표가 새로 잡혔을 때(GPS 도착·내 위치 버튼) 기본 화면 정렬을 다시 계산해 그린다. */
+    reorder: function () { if (state.items && state.items.length) paint(); },
     scan: scan,
     openDetail: openDetail,
     ratingBlock: ratingBlock,

@@ -532,7 +532,8 @@
     try {
       const u = new URL(location.href);
       if (l === 'ko') u.searchParams.delete('lang'); else u.searchParams.set('lang', l);
-      history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+      /* 히스토리 상태(검색·상세 단계)를 지우지 않고 주소의 lang 만 맞춘다. */
+      history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
     } catch (e) {}
 
     renderDirCount();
@@ -1732,6 +1733,7 @@
     $('#consentModal').classList.add('open');
     document.body.style.overflow = 'hidden';
     try { document.documentElement.style.overflow = 'hidden'; } catch (e) {}
+    try { dfHistPushOverlay('modal:consentModal'); } catch (e) {}
     const ok = consentApplySession();
     const f = ok ? $('#modalConfirm') : $('#consentGate a');
     if (f && f.focus) { try { f.focus(); } catch (e) {} }
@@ -2104,7 +2106,7 @@
     });
 
     // modal — 로그인 = 무료 이용 동의(체크박스 없음). 비UI 없이 버튼 하나로 시작한다.
-    $$('#consentModal [data-close]').forEach(b => b.addEventListener('click', closeConsent));
+    $$('#consentModal [data-close]').forEach(b => b.addEventListener('click', function () { closeConsent(); try { dfHistPopOverlay('modal:consentModal'); } catch (e) {} }));
     const mc = $('#modalConfirm');
     if (mc) mc.addEventListener('click', confirmConsent);
     document.addEventListener('keydown', (e) => {
@@ -3612,7 +3614,7 @@
     dfSector = s;
     try {
       const base = location.pathname + location.search;
-      history.replaceState(null, '', s === 'local' ? base : base + '#sector=' + s);
+      history.replaceState(history.state, '', s === 'local' ? base : base + '#sector=' + s);
     } catch (e) {}
     const scrollToGate = function () {
       if (!opts || !opts.scroll) return;
@@ -4941,6 +4943,10 @@
     }
     const zoom = isIp ? 13 : 15;
     dfGeoFocus = { lat: lat, lng: lng, z: zoom, at: Date.now() };
+    /* 첫 화면 기본 목록의 거리·랜드마크 가중 정렬(iksan.js)이 이 좌표를 읽는다 — GPS 가 늦게 잡혀도 다시 계산한다. */
+    try { window.KAMF_USER_COORD = { lat: lat, lng: lng }; } catch (e) {}
+    try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.reorder) window.KAMF_IKSAN.reorder(); } catch (e) {}
+    setTimeout(function () { try { if (!dfDetail && !dirQuery && !dirChip && !dirSit && window.KAMF_IKSAN && window.KAMF_IKSAN.reorder) window.KAMF_IKSAN.reorder(); } catch (e) {} }, 500);
     const cur = (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? window.KAMF_IKSAN.region() : '';
     const label = dfRegionLabel(near);
     const nearTxt = near.km < 1
@@ -5966,11 +5972,13 @@
   }
 
   function dfSgShow() {
+    const wasOpen = dfSgOpen;
     dfSgOpen = true;
     const topEl = document.getElementById('dfMapTop');
     if (topEl) topEl.classList.add('is-suggesting');
     const inp = document.getElementById('dirSearch');
     if (inp) inp.setAttribute('aria-expanded', 'true');
+    if (!wasOpen) { try { dfHistPushSuggest(); } catch (e) {} }
     dfSgRender();
   }
 
@@ -6044,16 +6052,19 @@
   function dfPickSuggest(i) {
     const it = dfSgItems[i];
     if (!it || !it.name) return;
+    const input = document.getElementById('dirSearch');
+    /* 뒤로 가기로 결과 목록에 돌아올 때는 상호가 아니라 방금 친 검색어를 유지한다. */
+    const typedQ = String((input && input.value) || dfSgQ || '').trim();
     dfSgHide();
     dirQuery = it.name;
-    const input = document.getElementById('dirSearch');
     if (input) { input.value = it.name; try { input.blur(); } catch (e) {} }
     dfSyncSearchClear();
-    dfShowDetail(it);
+    dfShowDetail(it, { baseQ: typedQ || dfSgQ || it.name });
   }
   /* 「전체 결과 보기」 — 상세를 닫고 전체 목록 검색으로 */
   function dfSgAll() {
     dfSgHide();
+    try { dfHistPushResults(); } catch (e) {}
     dfRunSearch(true);
   }
   function dfEnterAction() {
@@ -6071,6 +6082,7 @@
     if (dfSgActive >= 0 && dfSgActive < list.length) { dfPickSuggest(dfSgActive); return; }
     if (list.length === 1) { dfPickSuggest(0); return; }
     dfSgHide();
+    try { dfHistPushResults(); } catch (e) {}
     dfRunSearch(true);
   }
 
@@ -6505,8 +6517,10 @@
   }
 
   /* 선택한 매장 1곳만 — 지도에는 이 핀 하나만 zoom 17, 하단 시트에는 4단 상세 카드 한 장만 */
-  function dfShowDetail(it) {
+  function dfShowDetail(it, opts) {
     if (!it || !it.name) return;
+    /* 히스토리 스택: 아래에 결과 목록 항목이 없으면 먼저 쌓고 이 위에 detail 항목을 쌓는다. */
+    if (!opts || !opts.fromHist) { try { dfHistOnDetailOpen(it, opts); } catch (e) {} }
     /* 접힌 시트에서 매장을 고르면 상세가 보이도록 시트를 다시 펼친다 */
     if (dfSheetIsCollapsed()) dfSheetSetCollapsed(false, { keepScroll: true });
     dfDetail = it;
@@ -6554,6 +6568,336 @@
         }
       } catch (e) { dfDtApplyRate(it, token, null, true); }
     }
+  }
+
+  /* ── 손님(지도) 화면 SPA 히스토리 스택 (2026-12-22) ────────────────────────
+     이영도 의장 제보: "검색을 하고 매장 정보를 찾으면 하단 뒤로 가기 버튼을 눌렀을 때
+     이전 화면이 아니라 사이트 밖으로 빠져나간다."
+     원인: 검색 실행(결과 목록)·매장 상세(바텀 시트)·자동완성·접힌 시트·모달이
+     history 에 기록을 남기지 않아, Android 하단 뒤로 가기(popstate)가 첫 항목의 앞으로 나갔다.
+     해결: 아래 상태를 history.pushState({kamf:...}) 로 한 단계씩 쌓고 popstate 에서 되돌린다.
+       dir(첫 화면) → results(검색 결과) → detail(매장 상세) → [suggest(후보) · sheet(시트 접힘) · overlay(모달)]
+     뒤로 가기: detail→results→dir→(한 번 더 눌러야 사이트 이탈). URL 쿼리(?qr= 등)는 건드리지 않는다. */
+  const DF_HIST_KINDS = { dir: 1, results: 1, detail: 1, suggest: 1, sheet: 1, overlay: 1 };
+  const dfHistDetailMap = {};
+  let dfHistDetailSeq = 0;
+  let dfHistSkipPop = false;     /* 오버레이 닫기 버튼·시트 펼치기로 직접 되돌릴 때 popstate 재적용을 건너뛴다 */
+  let dfHistApplying = false;    /* popstate 로 상태를 적용하는 중 — 기록을 다시 쌓지 않는다 */
+  let dfHistHandledAt = 0;       /* 마지막 popstate 처리 시각 — hashchange 의 syncFromLocation 중복 처리·스크롤 초기화 방지 */
+  let dfHistPopTimer = 0;
+
+  function dfHistState() { try { return history.state || null; } catch (e) { return null; } }
+  function dfHistKind() { const s = dfHistState(); return (s && s.kamf) || ''; }
+  function dfHistUrl() { return location.pathname + location.search + location.hash; }
+  function dfHistCtx(extra) {
+    return Object.assign({ q: String(dirQuery || ''), chip: String(dirChip || ''), sit: String(dirSit || '') }, extra || {});
+  }
+  function dfHistReplace(state) {
+    try { history.replaceState(Object.assign({ kamf: 'dir' }, state), '', dfHistUrl()); } catch (e) {}
+  }
+  function dfHistPush(state) {
+    try {
+      history.pushState(Object.assign({ kamf: 'dir', q: '', chip: '', sit: '' }, state), '', dfHistUrl());
+    } catch (e) {}
+  }
+
+  /* 검색어 입력칸·전역 검색 조건을 상태값으로 맞춘다. */
+  function dfHistSetSearchCtx(q, chip, sit) {
+    dirQuery = String(q || '');
+    dirChip = String(chip || '');
+    dirSit = String(sit || '');
+    dfRegionTried = '';
+    const input = document.getElementById('dirSearch');
+    if (input) input.value = dirQuery;
+    dfSyncSearchClear();
+  }
+
+  /* 손님 첫 화면(dirFront)이 실제로 그려져 있는지 보장한다. 새로 그렸으면 true. */
+  function dfHistEnsureDirView() {
+    const host0 = document.getElementById('dirFront');
+    const hadDir = !!(host0 && host0.querySelector('#dfFind'));
+    const wasOwner = (mode === 'owner');
+    if (wasOwner) { try { setMode('guest', { keepView: true, noHistory: true }); } catch (e) {} }
+    const host = document.getElementById('dirFront');
+    const place = document.getElementById('place');
+    let fresh = !hadDir || wasOwner;
+    if (plView !== 'dir' || (place && !place.hidden) || !host || !host.querySelector('#dfFind')) {
+      plView = 'dir';
+      closePlaceDrawer();
+      renderGuest();
+      fresh = true;
+    }
+    return fresh;
+  }
+
+  /* 열려 있는 모달·드로어를 기록 없이 닫는다(popstate 적용용). */
+  function dfHistCloseOverlays() {
+    document.querySelectorAll('.modal.open').forEach(function (m) {
+      try { closeModal(m.id); } catch (e) { m.classList.remove('open'); m.hidden = true; }
+    });
+    const dr = document.getElementById('placeDrawer');
+    if (dr && dr.classList.contains('on')) { try { closePlaceDrawer(); } catch (e) {} }
+    try { if (!document.querySelector('.modal.open')) document.body.style.overflow = ''; } catch (e) {}
+  }
+  /* 자동완성 후보 드롭다운과 진행 중인 요청을 닫는다. */
+  function dfHistCloseSuggestUi() {
+    clearTimeout(dfSgTimer);
+    dfSgSeq += 1;
+    if (dfSgAbort) { try { dfSgAbort.abort(); } catch (e) {} dfSgAbort = null; }
+    dfSgBusy = false;
+    dfSgOpen = false;
+    try { dfSgHide(); } catch (e) {}
+  }
+
+  /* 오버레이(모달·드로어) 열기 — 현재 항목 위에 overlay 항목을 쌓는다(이미 오버레이면 교체). */
+  function dfHistPushOverlay(key) {
+    if (dfHistApplying) return;
+    clearTimeout(dfHistPopTimer);
+    const cur = dfHistKind();
+    if (cur === 'overlay') {
+      const cs = dfHistState() || {};
+      if (cs.id === key) return;
+      try { history.replaceState(Object.assign({}, cs, { id: key }), '', dfHistUrl()); } catch (e) {}
+      return;
+    }
+    dfHistPush(dfHistCtx({ kamf: 'overlay', id: key }));
+  }
+  /* 사용자가 닫기 버튼·Escape 로 오버레이를 닫았을 때 그 항목을 되돌린다.
+     바로 뒤에 다른 모달이 열리면(dfHistPushOverlay) 예약을 취소해 기록이 꼬이지 않는다. */
+  function dfHistPopOverlay(key) {
+    if (dfHistApplying) return;
+    const st = dfHistState() || {};
+    if (st.kamf !== 'overlay' || st.id !== key) return;
+    clearTimeout(dfHistPopTimer);
+    dfHistPopTimer = setTimeout(function () {
+      const now = dfHistState() || {};
+      if (now.kamf === 'overlay' && now.id === key) { dfHistSkipPop = true; try { history.back(); } catch (e) {} }
+    }, 0);
+  }
+  function dfHistReopenOverlay(st) {
+    dfHistApplying = true;
+    try {
+      dfHistCloseOverlays();
+      const id = String((st && st.id) || '');
+      if (id.indexOf('modal:') === 0) {
+        const mid = id.slice(6);
+        const el = document.getElementById(mid);
+        if (el) { el.hidden = false; el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+      } else if (id === 'drawer:place') { openPlaceDrawer(); }
+    } finally { dfHistApplying = false; }
+  }
+
+  /* 검색 실행(Enter·전체 결과 보기·칩·조건·예시) — 결과 목록 항목을 쌓는다. */
+  function dfHistPushResults() {
+    if (dfHistApplying) return;
+    const q = String(dirQuery || '');
+    if (!(q.trim() || dirChip || dirSit)) { dfHistEnsureDirState(); return; }
+    const st = dfHistCtx({ kamf: 'results' });
+    const cur = dfHistKind();
+    if (cur === 'dir') { dfHistPush(st); return; }
+    if (cur === 'results') {
+      const cs = dfHistState() || {};
+      if (cs.q !== st.q || cs.chip !== st.chip || cs.sit !== st.sit) dfHistReplace(st);
+      return;
+    }
+    if (cur === 'suggest' || cur === 'detail' || cur === 'sheet' || cur === 'overlay') { dfHistReplace(st); return; }
+    dfHistPush(st);
+  }
+  function dfHistEnsureDirState() {
+    const cur = dfHistKind();
+    if (cur === 'dir') return;
+    if (cur === 'results' || cur === 'suggest' || cur === 'detail' || cur === 'sheet') { dfHistReplace({ kamf: 'dir', q: '', chip: '', sit: '' }); return; }
+    if (!cur) dfHistReplace({ kamf: 'dir', q: '', chip: '', sit: '' });
+  }
+
+  /* 자동완성 드롭다운이 열릴 때 한 단계 쌓기(이미 열려 있으면 그대로). */
+  function dfHistPushSuggest() {
+    if (dfHistApplying) return;
+    const k = dfHistKind();
+    if (k === 'suggest' || k === 'detail' || k === 'overlay') return;
+    if (k === 'dir' || k === 'results') {
+      dfHistPush(dfHistCtx({ kamf: 'suggest', under: { kamf: k } }));
+    }
+  }
+  /* 검색어 비움(X 버튼·전체 삭제) — 결과/후보 항목을 되돌려 첫 화면(dir)으로 간다. */
+  function dfHistClearSearch() {
+    if (dfHistApplying) return false;
+    const k = dfHistKind();
+    const st = dfHistState() || {};
+    try {
+      if (k === 'suggest') {
+        const back = (st.under && st.under.kamf === 'results') ? -2 : -1;
+        history.go(back);
+        return true;
+      }
+      if (k === 'results') { history.back(); return true; }
+    } catch (e) {}
+    return false;
+  }
+
+  /* 매장 상세(dfShowDetail)가 열릴 때 — 아래에 결과 목록 항목이 없으면 먼저 쌓고, 그 위에 detail 을 쌓는다. */
+  function dfHistOnDetailOpen(it, opts) {
+    if (dfHistApplying || (opts && opts.fromHist)) return;
+    const seq = ++dfHistDetailSeq;
+    dfHistDetailMap[seq] = it;
+    const q = (opts && opts.baseQ != null) ? String(opts.baseQ) : String(dirQuery || '');
+    const base = dfHistCtx({ d: seq, q: q });
+    const cur = dfHistKind();
+    if (cur === 'suggest') {
+      /* 후보 드롭다운 항목을 '검색 결과' 항목으로 바꿔 두고, 그 위에 상세를 쌓는다.
+         뒤로 가기 → 방금 친 검색어의 결과 목록, 한 번 더 → 첫 화면. */
+      dfHistReplace(Object.assign({ kamf: 'results' }, { q: base.q, chip: base.chip, sit: base.sit }));
+      dfHistPush(Object.assign({ kamf: 'detail' }, base));
+      return;
+    }
+    if (cur === 'detail' || cur === 'sheet' || cur === 'overlay') {
+      dfHistReplace(Object.assign({ kamf: 'detail' }, base));
+      return;
+    }
+    if (cur === 'results') {
+      dfHistPush(Object.assign({ kamf: 'detail' }, base));
+      return;
+    }
+    /* 첫 화면(dir)에서 검색어를 친 채 후보·핀 팝업으로 상세를 열었으면 결과 목록 항목을 먼저 둔다. */
+    if (String(base.q || '').trim() || base.chip || base.sit) {
+      dfHistPush({ kamf: 'results', q: base.q, chip: base.chip, sit: base.sit });
+    }
+    dfHistPush(Object.assign({ kamf: 'detail' }, base));
+  }
+
+  /* 상세 닫기(X) — 기록을 되돌려 popstate 가 이전 화면을 복원하게 한다. */
+  function dfHistCloseDetail() {
+    if (dfHistKind() === 'detail') {
+      dfExitDetailUi();
+      try { dfSheetSyncPeek(); } catch (e) {}
+      try { history.back(); } catch (e) { dfCloseDetail(); }
+      return;
+    }
+    dfCloseDetail();
+  }
+
+  /* 시트 접힘(지도 크게 보기) — 한 단계 쌓고, 펼치면 되돌린다. */
+  function dfHistPushSheet() {
+    if (dfHistApplying) return;
+    const k = dfHistKind();
+    if (k !== 'dir' && k !== 'results' && k !== 'detail') return;
+    const st = dfHistCtx({ kamf: 'sheet' });
+    if (dfDetail) st.d = dfHistCurrentDetailRef();
+    dfHistPush(st);
+  }
+  function dfHistPopSheet() {
+    if (dfHistApplying) return;
+    if (dfHistKind() !== 'sheet') return;
+    dfHistSkipPop = true;
+    try { history.back(); } catch (e) { dfHistSkipPop = false; }
+  }
+  function dfHistCurrentDetailRef() {
+    for (const k in dfHistDetailMap) {
+      const d = dfHistDetailMap[k];
+      if (dfDetail && d && d.name === dfDetail.name && d.address === dfDetail.address) return Number(k);
+    }
+    return 0;
+  }
+
+  /* popstate 를 적용해 화면을 맞춘다. */
+  function dfHistApplyView(st) {
+    dfHistApplying = true;
+    try {
+      dfHistCloseOverlays();
+      dfHistCloseSuggestUi();
+      if (dfDetail) dfExitDetailUi();
+      if (dfSheetIsCollapsed()) dfSheetSetCollapsed(false, { keepScroll: true });
+      const isRes = !!(st && st.kamf === 'results');
+      dfHistSetSearchCtx(isRes ? st.q : '', isRes ? st.chip : '', isRes ? st.sit : '');
+      const fresh = dfHistEnsureDirView();
+      dfUserSearchQ = '';
+      if (!fresh) dfRunSearch(false);
+      if (!isRes) dfScrollInstant(0);
+      else if (fresh) dfScrollResultsNow(60);
+    } finally { dfHistApplying = false; }
+  }
+  function dfHistApplyDetail(st) {
+    const item = st && st.d ? dfHistDetailMap[st.d] : null;
+    if (!item) { dfHistApplyView({ kamf: 'dir' }); return; }
+    dfHistApplying = true;
+    try {
+      dfHistCloseOverlays();
+      dfHistCloseSuggestUi();
+      dfHistSetSearchCtx(st.q, st.chip, st.sit);
+      dfHistEnsureDirView();
+      if (dfSheetIsCollapsed()) dfSheetSetCollapsed(false, { keepScroll: true });
+      if (!dfDetail || dfDetail.name !== item.name || dfDetail.address !== item.address) {
+        dfShowDetail(item, { fromHist: true });
+      } else {
+        dfSheetSyncPeek();
+      }
+    } finally { dfHistApplying = false; }
+  }
+  function dfHistApplySuggest(st) {
+    dfHistApplying = true;
+    try {
+      dfHistCloseOverlays();
+      if (dfDetail) dfExitDetailUi();
+      dfHistSetSearchCtx(st && st.q, st && st.chip, st && st.sit);
+      const fresh = dfHistEnsureDirView();
+      if (!fresh) dfRunSearch(false);
+      if (document.getElementById('dirSearch')) dfSgRun(dirQuery);
+    } finally { dfHistApplying = false; }
+  }
+  function dfHistApplySheet(st) {
+    dfHistApplying = true;
+    try {
+      dfHistCloseOverlays();
+      dfHistCloseSuggestUi();
+      dfHistSetSearchCtx(st && st.q, st && st.chip, st && st.sit);
+      const fresh = dfHistEnsureDirView();
+      if (!fresh) dfRunSearch(false);
+      if (st && st.d && dfHistDetailMap[st.d]) {
+        if (!dfDetail || dfDetail.name !== dfHistDetailMap[st.d].name) dfShowDetail(dfHistDetailMap[st.d], { fromHist: true });
+      }
+      if (!dfSheetIsCollapsed()) dfSheetSetCollapsed(true, { keepScroll: true });
+    } finally { dfHistApplying = false; }
+  }
+
+  /* popstate 진입점 — 우리(손님 지도) 상태면 적용하고 true, 아니면 false(해시 라우팅에 맡김). */
+  function dfHistOnPop(ev) {
+    if (dfHistSkipPop) { dfHistSkipPop = false; return true; }
+    const st = ev && ev.state;
+    const k = (st && st.kamf) || '';
+    if (k === 'dir' || k === 'results') { dfHistApplyView(st); dfHistHandledAt = Date.now(); return true; }
+    if (k === 'detail') { dfHistApplyDetail(st); dfHistHandledAt = Date.now(); return true; }
+    if (k === 'suggest') { dfHistApplySuggest(st); dfHistHandledAt = Date.now(); return true; }
+    if (k === 'sheet') { dfHistApplySheet(st); dfHistHandledAt = Date.now(); return true; }
+    if (k === 'overlay') { dfHistReopenOverlay(st); dfHistHandledAt = Date.now(); return true; }
+    /* 해시 라우트(#store-*·?mode=owner 등)로 가는 popstate — 열려 있던 오버레이만 정리하고 넘긴다. */
+    if (document.querySelector('.modal.open') || (document.getElementById('placeDrawer') && document.getElementById('placeDrawer').classList.contains('on')) || dfSgOpen) {
+      dfHistApplying = true;
+      try { dfHistCloseOverlays(); dfHistCloseSuggestUi(); } finally { dfHistApplying = false; }
+    }
+    return false;
+  }
+
+  /* 첫 로드 시 기준 항목(dir) 보장 + 새로고침 복원(공유 링크로 들어온 검색어). */
+  function dfHistInitBase() {
+    if (mode !== 'guest' || plView !== 'dir') return;
+    const cur = dfHistState();
+    const ours = cur && DF_HIST_KINDS[cur.kamf];
+    const active = !!(String(dirQuery || '').trim() || dirChip || dirSit);
+    if (!ours) {
+      dfHistReplace({ kamf: 'dir', q: '', chip: '', sit: '' });
+      if (active) dfHistPush({ kamf: 'results', q: dirQuery, chip: dirChip, sit: dirSit });
+    } else if (cur.kamf === 'detail' || cur.kamf === 'suggest' || cur.kamf === 'sheet' || cur.kamf === 'overlay') {
+      dfHistReplace(active ? { kamf: 'results', q: dirQuery, chip: dirChip, sit: dirSit } : { kamf: 'dir', q: '', chip: '', sit: '' });
+    } else if (cur.kamf === 'results' && !active) {
+      dfHistReplace({ kamf: 'dir', q: '', chip: '', sit: '' });
+    } else if (cur.kamf === 'results' && active) {
+      dfHistReplace({ kamf: 'results', q: dirQuery, chip: dirChip, sit: dirSit });
+    }
+  }
+  /* 사용자가 닫기 버튼·Escape 로 모달을 닫을 때 — 클릭이면 오버레이 기록도 함께 되돌린다. */
+  function dfUserCloseModal(id) {
+    try { closeModal(id); } catch (e) {}
+    try { dfHistPopOverlay('modal:' + id); } catch (e) {}
   }
 
   /* ── 하단 시트 접기/펼치기 — 구글 지도 모바일처럼 시트를 아래로 내려 지도 크게 보기 (2026-12-21) ──
@@ -6641,6 +6985,7 @@
       if (!opts.keepScroll) {
         try { dfSheetPrevScroll = window.scrollY || window.pageYOffset || 0; } catch (e) { dfSheetPrevScroll = 0; }
       }
+      if (opts.hist) { try { dfHistPushSheet(); } catch (e) {} }
       /* 접기 직전에 시트가 보이는 상태에서 한 줄 요약을 먼저 읽어 둔다(접힌 뒤엔 시트 내용이 display:none) */
       dfSheetSyncPeek();
       f.classList.add('df-sheet-collapsed');
@@ -6657,6 +7002,7 @@
       if (!opts.keepScroll) {
         dfScrollInstant(dfSheetPrevScroll || 0);
       }
+      if (opts.hist) { try { dfHistPopSheet(); } catch (e) {} }
     }
     const redraw = function () { try { if (dfMap) dfMap.invalidateSize(); } catch (e) {} };
     try { requestAnimationFrame(redraw); } catch (e) { setTimeout(redraw, 16); }
@@ -6698,9 +7044,9 @@
       dfSheetSuppressClick = Date.now() + 400;
       const fast = dt < 300 && Math.abs(dy) >= 16;
       if (!d.collapsed) {
-        if (dy >= 28 || (fast && dy >= 16)) dfSheetSetCollapsed(true);
+        if (dy >= 28 || (fast && dy >= 16)) dfSheetSetCollapsed(true, { hist: true });
       } else {
-        if (dy <= -24 || (fast && dy <= -14)) dfSheetSetCollapsed(false);
+        if (dy <= -24 || (fast && dy <= -14)) dfSheetSetCollapsed(false, { hist: true });
       }
     };
     document.addEventListener('pointerup', finish);
@@ -6717,7 +7063,7 @@
       if (!h) return;
       e.preventDefault();
       if (Date.now() < dfSheetSuppressClick) return;
-      dfSheetSetCollapsed(!dfSheetIsCollapsed());
+      dfSheetSetCollapsed(!dfSheetIsCollapsed(), { hist: true });
     });
     /* 키보드 Enter/Space 로도 토글 */
     document.addEventListener('keydown', function (e) {
@@ -6726,7 +7072,7 @@
       if (!t || !t.closest || !dfFrontEl()) return;
       if (!t.closest('.df-sheet-grab, .df-sheet-peek')) return;
       e.preventDefault();
-      dfSheetSetCollapsed(!dfSheetIsCollapsed());
+      dfSheetSetCollapsed(!dfSheetIsCollapsed(), { hist: true });
     });
     window.addEventListener('resize', function () {
       if (dfSheetIsCollapsed()) dfSheetMeasureHeader();
@@ -6829,10 +7175,10 @@
     document.body.appendChild(el);
     el.addEventListener('click', function (e) {
       const c = e.target && e.target.closest ? e.target.closest('[data-gpc-close]') : null;
-      if (c) { e.preventDefault(); gpcClose(); return; }
+      if (c) { e.preventDefault(); gpcClose(); try { dfHistPopOverlay('modal:gpConsentModal'); } catch (e2) {} return; }
       if (e.target && e.target.id === 'gpConsentSubmit') { e.preventDefault(); gpcSubmit(); }
     });
-    el.addEventListener('keydown', function (e) { if (e.key === 'Escape') gpcClose(); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Escape') { gpcClose(); try { dfHistPopOverlay('modal:gpConsentModal'); } catch (e2) {} } });
     return el;
   }
 
@@ -6889,6 +7235,7 @@
     el.hidden = false;
     el.classList.add('open');
     document.body.style.overflow = 'hidden';
+    try { dfHistPushOverlay('modal:gpConsentModal'); } catch (e) {}
     try { (sess ? sub : ownerCb).focus(); } catch (e) {}
     /* 로그인 사장님은 클릭 즉시 — 별도 확인 없이 접수한다. */
     if (sess) setTimeout(function () { if (el.classList.contains('open')) gpcSubmit(); }, 0);
@@ -7553,7 +7900,7 @@
         const t = oe && oe.target;
         if (t && t.closest && t.closest('.leaflet-marker-icon, .kamf-pin-label, .leaflet-popup, .leaflet-control, .leaflet-tooltip')) return;
         if (dfSheetIsCollapsed()) return;
-        dfSheetSetCollapsed(true);
+        dfSheetSetCollapsed(true, { hist: true });
       });
       /* 2026-12-21 — 느린 OSM 단일 서버 대신 Esri 글로벌 CDN(World Street Map) 타일로 바꾸고,
          패닝·줌 중 빈 타일 멈칫거림을 줄이는 옵션을 켠다. Esri 가 막히면 OSM 으로 조용히 폴백. */
@@ -7783,6 +8130,9 @@
      뒤로가기·앞으로가기(popstate)와 해시 이동(hashchange)이 같이 올 때는 한 번만 처리한다. */
   let lastSyncAt = 0;
   function syncFromLocation() {
+    /* 손님 지도 popstate(dfHistOnPop)가 방금 처리한 전환이면 hashchange 가 다시 부르지 않게 한다
+       — 여기서 window.scrollTo(0,0) 이 결과 목록 위치를 망가뜨리는 것을 막는다. */
+    if (Date.now() - dfHistHandledAt < 300) return;
     const now = Date.now();
     if (now - lastSyncAt < 40) return;
     lastSyncAt = now;
@@ -8221,6 +8571,7 @@
     m.hidden = false;
     m.classList.add('open');
     document.body.style.overflow = 'hidden';
+    try { dfHistPushOverlay('modal:' + id); } catch (e) {}
   }
   function closeModal(id) {
     const m = document.querySelector('#' + id);
@@ -10645,6 +10996,7 @@
     requestAnimationFrame(function () { dr.classList.add('on'); if (v) v.classList.add('on'); });
     if (b) b.setAttribute('aria-expanded', 'true');
     document.body.classList.add('dw-open');
+    try { dfHistPushOverlay('drawer:place'); } catch (e) {}
   }
   function closePlaceDrawer() {
     const dr = document.querySelector('#placeDrawer');
@@ -10755,7 +11107,7 @@
       const u = new URL(location.href);
       u.searchParams.delete('mode');
       if (u.hash) u.hash = '';
-      history.replaceState(null, '', u.pathname + (u.search || '') + (u.hash || ''));
+      history.replaceState({ kamf: 'dir', q: '', chip: '', sit: '' }, '', u.pathname + (u.search || '') + (u.hash || ''));
     } catch (e) {}
     try { if (mode === 'owner') setMode('guest', { noHistory: true, keepView: true }); else renderGuest(); } catch (e) {}
     try { renderOwnerBanner(); } catch (e) {}
@@ -10932,7 +11284,8 @@
     closePlaceDrawer();
     if (mode === 'owner') setMode('guest', { keepView: true });
     else renderGuest();
-    try { history.replaceState(null, '', location.pathname + location.search + '#directory'); } catch (e) {}
+    /* 첫 화면으로 돌아오는 버튼으로도 손님 지도 기준 항목(dir)을 유지한다. */
+    try { history.replaceState({ kamf: 'dir', q: '', chip: '', sit: '' }, '', location.pathname + location.search + '#directory'); } catch (e) {}
     setTimeout(function () {
       if (focusKey) return;  /* 지도 쪽(dfInitMap)에서 지도로 스크롤한다 */
       const t = document.getElementById('dfFind');
@@ -11363,6 +11716,7 @@
         dfRegionTried = '';
         const input = document.getElementById('dirSearch');
         if (input) input.value = q;
+        try { dfHistPushResults(); } catch (e) {}
         dfRunSearch(true);
         return;
       }
@@ -11370,6 +11724,7 @@
       if (chipBtn) {
         e.preventDefault();
         dirChip = (dirChip === chipBtn.dataset.dchip) ? '' : chipBtn.dataset.dchip;
+        try { dfHistPushResults(); } catch (e) {}
         dfRunSearch(true);
         return;
       }
@@ -11387,6 +11742,7 @@
           return;
         }
         dirSit = (dirSit === sitKey) ? '' : sitKey;
+        try { dfHistPushResults(); } catch (e) {}
         dfRunSearch(true);
         return;
       }
@@ -11432,12 +11788,13 @@
         dfSyncSearchClear();
         dfSgHide();
         if (dfDetail) dfExitDetailUi();
-        dfRunSearch(false);
+        /* 결과·후보 기록이 있으면 되돌려 첫 화면(dir)으로 — popstate 가 목록까지 초기화한다. */
+        if (!dfHistClearSearch()) dfRunSearch(false);
         return;
       }
       if (t.closest('[data-dtclose]')) {
         e.preventDefault();
-        dfCloseDetail();
+        dfHistCloseDetail();
         return;
       }
       if (t.closest('[data-dtshare]')) {
@@ -11639,10 +11996,10 @@
       if (t.closest('#placeMenuBtn')) {
         e.preventDefault();
         const dr = document.querySelector('#placeDrawer');
-        if (dr && dr.classList.contains('on')) closePlaceDrawer(); else openPlaceDrawer();
+        if (dr && dr.classList.contains('on')) { closePlaceDrawer(); try { dfHistPopOverlay('drawer:place'); } catch (e) {} } else openPlaceDrawer();
         return;
       }
-      if (t.closest('#placeDrawerClose') || t.closest('#placeVeil')) { closePlaceDrawer(); return; }
+      if (t.closest('#placeDrawerClose') || t.closest('#placeVeil')) { closePlaceDrawer(); try { dfHistPopOverlay('drawer:place'); } catch (e) {} return; }
       if (t.closest('[data-plcopyreq]')) {
         const sum = plReqSummary();
         if (sum) { copyText(sum.text); toast(T(S.toastCopied)); }
@@ -11658,8 +12015,8 @@
         renderAiRead();
         return;
       }
-      if (t.closest('[data-arclose]')) { closeModal('aiReadModal'); return; }
-      if (t.closest('[data-hclose]')) { closeModal('helpModal'); return; }
+      if (t.closest('[data-arclose]')) { dfUserCloseModal('aiReadModal'); return; }
+      if (t.closest('[data-hclose]')) { dfUserCloseModal('helpModal'); return; }
       if (t.closest('[data-help]')) {
         e.preventDefault();
         closePlaceDrawer();
@@ -11687,22 +12044,22 @@
       }
       const helpForm = t.closest('[data-help-form]');
       if (helpForm && !t.closest('button')) { e.preventDefault(); return; }
-      if (t.closest('[data-lclose]')) { closeModal('loginModal'); return; }
-      if (t.closest('[data-qclose]')) { closeModal('qrModal'); return; }
-      if (t.closest('[data-atclose]')) { closeModal('aiTalkModal'); return; }
+      if (t.closest('[data-lclose]')) { dfUserCloseModal('loginModal'); return; }
+      if (t.closest('[data-qclose]')) { dfUserCloseModal('qrModal'); return; }
+      if (t.closest('[data-atclose]')) { dfUserCloseModal('aiTalkModal'); return; }
       /* ── 내 피클·AI 비서에 캄프 알려주기 (안내문 복사) ── */
       if (t.closest('#kamfHandoffBtn') || t.closest('#hdrHandoffBtn') || t.closest('#plHandoffBtn')) { e.preventDefault(); openHandoff(); return; }
-      if (t.closest('[data-hclose]')) { closeModal('handoffModal'); return; }
+      if (t.closest('[data-hclose]')) { dfUserCloseModal('handoffModal'); return; }
       const hoCopy = t.closest('[data-handoff-copy]');
       if (hoCopy) { e.preventDefault(); handoffCopy(hoCopy); return; }
-      if (t.closest('[data-handoff-pickle]')) { e.preventDefault(); closeModal('handoffModal'); openPickle(); return; }
+      if (t.closest('[data-handoff-pickle]')) { e.preventDefault(); dfUserCloseModal('handoffModal'); openPickle(); return; }
       /* ── 피클(내 AI 비서) 연동 시트 ── */
       if (t.closest('#plPickleBtn') || t.closest('#owPickleBtn') || t.closest('[data-pickle-open]')) {
         e.preventDefault();
         openPickle();
         return;
       }
-      if (t.closest('[data-pclose]')) { closeModal('pickleModal'); return; }
+      if (t.closest('[data-pclose]')) { dfUserCloseModal('pickleModal'); return; }
       if (t.closest('[data-pickle-oneclick]')) { e.preventDefault(); pickleOneClick(); return; }
       if (t.closest('[data-pickle-issue]') || t.closest('[data-pickle-again]')) { e.preventDefault(); pickleIssue(); return; }
       if (t.closest('[data-pickle-test]')) { e.preventDefault(); pickleTest(); return; }
@@ -11730,7 +12087,7 @@
         if (!openCsChat('')) toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 godori@aidodo.kr 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or godori@aidodo.kr.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc godori@aidodo.kr.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または godori@aidodo.kr へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 godori@aidodo.kr。'));
         return;
       }
-      if (t.closest('[data-sclose]')) { closeModal('shareModal'); return; }
+      if (t.closest('[data-sclose]')) { dfUserCloseModal('shareModal'); return; }
       const rvDemoBtn = t.closest('[data-rvdemo]');
       if (rvDemoBtn) {
         const k = rvDemoBtn.dataset.rvdemo;
@@ -11811,9 +12168,10 @@
         clearTimeout(dfSgTimer);
         const v = dirQuery.trim();
         if (!v) {
-          /* 검색어를 지우면 후보·상세를 닫고 기본 지역 화면으로 돌아간다 */
+          /* 검색어를 지우면 후보·상세를 닫고 기본 지역 화면으로 돌아간다(결과·후보 기록은 되돌린다) */
           dfSgHide();
           if (dfDetail) dfExitDetailUi();
+          try { dfHistClearSearch(); } catch (e) {}
           dfRunSearch(false);
           return;
         }
@@ -11858,7 +12216,12 @@
         return;
       }
       if (e.target && e.target.id === 'dirSearch' && e.key === 'Escape') {
-        if (dfSgOpen) { e.preventDefault(); dfSgHide(); }
+        if (dfSgOpen) {
+          e.preventDefault();
+          dfSgHide();
+          /* 후보 드롭다운 항목이 있으면 되돌린다 — popstate 가 직전 화면(첫 화면·결과 목록)을 복원한다. */
+          if (dfHistKind() === 'suggest') { try { history.back(); } catch (e2) {} }
+        }
       }
     });
 
@@ -11872,7 +12235,11 @@
       clearTimeout(dirDebounce);
       clearTimeout(dfSgTimer);
       const v = dirQuery.trim();
-      if (!v) { dfSgHide(); if (dfDetail) dfExitDetailUi(); dfRunSearch(false); return; }
+      if (!v) {
+        dfSgHide(); if (dfDetail) dfExitDetailUi();
+        try { dfHistClearSearch(); } catch (e2) {}
+        dfRunSearch(false); return;
+      }
       dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 240);
     });
 
@@ -11912,13 +12279,13 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
         const dr = document.querySelector('#placeDrawer');
-        if (dr && dr.classList.contains('on')) { closePlaceDrawer(); return; }
-        if (document.querySelector('#handoffModal') && document.querySelector('#handoffModal').classList.contains('open')) { closeModal('handoffModal'); return; }
-        if (document.querySelector('#pickleModal') && document.querySelector('#pickleModal').classList.contains('open')) { closeModal('pickleModal'); return; }
-        if (document.querySelector('#loginModal') && document.querySelector('#loginModal').classList.contains('open')) { closeModal('loginModal'); return; }
-        if (document.querySelector('#shareModal') && document.querySelector('#shareModal').classList.contains('open')) { closeModal('shareModal'); return; }
-        if (document.querySelector('#aiReadModal') && document.querySelector('#aiReadModal').classList.contains('open')) { closeModal('aiReadModal'); }
-        if (document.querySelector('#appInstallModal') && document.querySelector('#appInstallModal').classList.contains('open')) { closeModal('appInstallModal'); }
+        if (dr && dr.classList.contains('on')) { closePlaceDrawer(); try { dfHistPopOverlay('drawer:place'); } catch (e2) {} return; }
+        if (document.querySelector('#handoffModal') && document.querySelector('#handoffModal').classList.contains('open')) { dfUserCloseModal('handoffModal'); return; }
+        if (document.querySelector('#pickleModal') && document.querySelector('#pickleModal').classList.contains('open')) { dfUserCloseModal('pickleModal'); return; }
+        if (document.querySelector('#loginModal') && document.querySelector('#loginModal').classList.contains('open')) { dfUserCloseModal('loginModal'); return; }
+        if (document.querySelector('#shareModal') && document.querySelector('#shareModal').classList.contains('open')) { dfUserCloseModal('shareModal'); return; }
+        if (document.querySelector('#aiReadModal') && document.querySelector('#aiReadModal').classList.contains('open')) { dfUserCloseModal('aiReadModal'); return; }
+        if (document.querySelector('#appInstallModal') && document.querySelector('#appInstallModal').classList.contains('open')) { dfUserCloseModal('appInstallModal'); }
       }
     });
 
@@ -11941,6 +12308,15 @@
     try {
       const qp = new URLSearchParams(location.search).get('q');
       if (qp) dirQuery = qp;
+    } catch (e) {}
+    /* 새로고침해도 직전 검색 화면(결과 목록)을 유지한다 — history.state 에 남겨 둔 검색 조건 복원. */
+    try {
+      const hs = history.state;
+      if (hs && (hs.kamf === 'results' || hs.kamf === 'detail' || hs.kamf === 'suggest') && !dirQuery && hs.q) {
+        dirQuery = String(hs.q || '');
+        dirChip = String(hs.chip || '');
+        dirSit = String(hs.sit || '');
+      }
     } catch (e) {}
 
     chatState = initialChat();
@@ -12003,6 +12379,8 @@
       });
     } else {
       setMode('guest', { keepTab: true, keepView: true });
+      /* 손님 첫 화면 기준 항목(dir)을 history 에 박아 둔다 — 뒤로 가기가 사이트 밖으로 나가지 않게. */
+      if (route.view === 'dir') { try { dfHistInitBase(); } catch (e) {} }
     }
     /* 위젯이 늦게 로그인 상태를 확인해도 ?mode=owner 요청을 이어서 처리한다. */
     document.addEventListener('aidodo:account', function (ev) {
@@ -12059,7 +12437,11 @@
         dfRunSearch(false);
       }, 700);
     }
-    window.addEventListener('popstate', function () { syncFromLocation(); });
+    /* 손님 지도 SPA 히스토리 스택 — popstate 를 먼저 dfHistOnPop 에 넘기고, 아니면 기존 해시 라우팅으로. */
+    window.addEventListener('popstate', function (ev) {
+      try { if (dfHistOnPop(ev)) return; } catch (e) {}
+      syncFromLocation();
+    });
     window.addEventListener('hashchange', function () { syncFromLocation(); });
 
     // scroll reveal
