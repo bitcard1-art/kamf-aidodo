@@ -1720,3 +1720,36 @@
   - 국내 확인: 서울시청 GPS(37.5665,126.9780) ① 백남관광주 ② 프레지던트호텔 ③ 뉴서울호텔 ④ 나호텔주 ⑤ 호텔롯데 / 서울 중구 `?region=11140` 좌표 없음 ① 국도관광개발 ② 나호텔주 ③ 남산센트럴호텔 ④ 남풍산업호텔마누 ⑤ 뉴서울호텔.
   - 스크린샷 `/workspace/downloads/kamf-back-default-havana-390.png` · `kamf-back-default-center-390.png` · `kamf-back-default-nocoord-390.png`.
 - **정직한 한계**: 기본 정렬은 호텔·큰 건물 비중이 큰 만큼 호텔 밀집 지역(나트랑 해변)에서는 상위 20곳이 호텔 위주가 된다 — 약국·식당 등은 거리 200m 이내라야 호텔 가중치(24~30점 ≒ 2.4~3km)를 넘는다. IP 좌표(도시 수준)도 거리 계산에 쓰므로 위치 권한을 거부해도 IP 도시 좌표가 잡히면 그 도시 기준 거리 정렬이 된다(좌표가 없을 때만 랜드마크 우선). 국내 상가정보에는 OSM `way/` 건물 정보가 없어 분류·상호 보정에 의존한다. 상세→「전체 결과 보기」는 detail 항목을 results 로 교체하므로 직전 results 항목이 하나 더 남아 뒤로 가기 한 번이 같은 목록으로 다시 돌아 온다(의도적 중복 1단계).
+
+## 2026-12-22 (70차) — 🐛 첫 화면 뒤로 가기 2회 종료(한 번 더 누르면 나가요) · 빠른 칩 병원·주유소 6개 · 추천 후보 1~5 비교 카드 · 주변 랜드마크 2묶음 · SW v179
+
+의장님 직접 지시(2026-12-22 10:12~10:17 +07) — ① 첫 화면(`dir`)까지 돌아온 뒤에도 뒤로 가기가 빠져나가지 못하는 문제 ② 추천 결과를 「번호. 이름 — 한 줄 특징 [추천] + 주의점」 비교 스타일로 ③ 상단 빠른 칩에 `병원`·`주유소` 추가(총 6칩) ④ 현위치 주변 대표 랜드마크를 「바로 옆(500m 안팎)」·「조금 더 나간 곳(500m~2km)」 2묶음으로.
+
+- **① 뒤로 가기 종료 — 정확한 원인**: 8012a7b 의 스택은 정상이었고(첫 화면에서 자체 pushState 반복·popstate 재푸시 없음 — 로컬 390 실측에서도 dir 뒤로 가기 → 이전 문서 이탈 확인), 문제는 **Android WebView 앱(네이티브 셸)의 back 버튼 처리**였다. `assets/native-bridge.js` 가 `if (window.history.length > 1) window.history.back(); else exitApp();` 인데, `history.length` 는 뒤로 가도 줄지 않아 첫 화면(index 0)에서도 3~5로 남는다 → `history.back()` 이 아무 일도 하지 않고 `exitApp()` 에 닿지 못해 **첫 화면에서 영원히 못 빠져나간다**. 아울러 웹/PWA 에서도 첫 화면에서 시스템 뒤로 가기 1회를 잡아 토스트를 띄우는 장치가 없었다.
+- **① 수정** (`assets/app.js`, `assets/native-bridge.js`):
+  - 첫 화면(`dir`) 최상단에 **exit 가드 항목을 딱 1단계만** 둔다(`dfHistArmExit`). 앞으로 가는 동작(검색 결과·후보·상세·모달·시트)은 이 가드 항목을 `replaceState` 로 바꿔 써서 **dir 항목이 쌓이지 않는다**(로컬 실측: 로드 dir(exit) len 4 → suggest 4 → results 4 → detail 5).
+  - 첫 화면에서 뒤로 가기 **1회** → exit 가드가 소비(popstate)되면 하단 토스트 **「한 번 더 누르면 나가요」(2초, `toast(msg, 2000)`)** 표시 + 가드 1단계 재설치. **2초 안에 한 번 더** → 이탈: ① 네이티브 앱이면 `AIDODO_NATIVE.exitApp()`(Capacitor `App.exitApp`) ② 이전 문서가 있으면 `history.back()` ③ 없으면 `window.close()`.
+  - 이전 문서 유무는 첫 진입 때 `history.length` 로 판정해 탭 스토리지(`kamf.hp`)에 기억한다 — 새 탭·PWA 시작처럼 이전 문서가 없으면 가드를 다시 두지 않아 **다음 뒤로 가기는 브라우저 기본 동작(탭·앱 닫기)으로 나간다**. 새로고침해도 상태(`exit`)와 판정을 유지.
+  - `native-bridge.js`: `AIDODO_NATIVE.exitApp()` 노출 + backButton 리스너가 먼저 `window.KAMF_BACK.onNativeBack()`(app.js)에 맡기고, SPA 가 맡지 않을 때만 `history.back()/exitApp()`.
+  - 첫 화면 복귀(popstate) 시 브라우저가 늦게 되돌리는 스크롤을 한 번 더 0으로 올린다.
+- **② 추천 후보 1~5 비교 카드** (`assets/app.js` `dfCompareHtml`/`dfCmpWhy`/`dfCmpCaution`, `assets/iksan.js` `candidates()`, `assets/place.css`):
+  - AI 한 줄 요약(`#dfAiNote`) 아래에 **번호 · 이름 · `[추천]`(1위) · 한 줄 특징(업종 · `KAMF 추천 ★x.x · 리뷰 N`/구글 ★ · 백년가게) · 주의점(거리 · 영업시간/영업시간 정보 없음 · 전화번호 미등록)**. **확인된 값만** 사용(3사 종합 캐시·좌표 거리·OSM 영업시간·전화 유무), 없는 값은 지어내지 않는다. 로컬 결과가 없으면 통합 검색(gp) 상위 5곳으로 채운다. 클릭 → 지도 포커스 + 상세. 3사 종합 분석 완료(`kamf:ikbatch`) 시 점수·리뷰로 다시 그린다.
+- **③ 빠른 칩 6개 — 병원·주유소** (`assets/app.js` renderDirFront, `assets/iksan.js` `HOSPITAL_TEST`/`GAS_TEST`/`CAT_CHIP`, `assets/place.css`):
+  - `[내 주변][🍽️맛집][☕카페][🛏️호텔][🏥병원][⛽주유소]` — 5개국어 라벨(병원 Hospitals/Bệnh viện/病院/医院, 주유소 Gas/Trạm xăng/ガソリン/加油站). 390px 에서 한 줄 수납(칩 줄 scrollWidth 374 = clientWidth 374, 문서 가로 넘침 0).
+  - 병원 필터: 대분류 `보건의료`(약국·동물병원 제외) + 해외 중분류 병원·의원·치과·clinic. 주유소 필터: `소매/연료 소매/주유소·가스 충전소` + 상호·소분류 fuel/petrol. 업종 선택기에도 별칭 옵션 추가.
+  - 해외(OSM) 데이터에 주유소가 거의 없어 **병원·주유소 칩은 라이브 통합 검색(`places-search`, 검색어 `병원`/`주유소`)을 함께 호출**한다(맛집·카페·호텔 칩은 기존 그대로). `dfSyncResultView`/`dfRenderAiNote` 의 gpUsable 조건을 칩 검색에도 열었다.
+  - 덤 수정: 지도 위 빠른 칩 줄의 `.df-map-top .df-nearchip{background:#F2FBF7}` 규칙이 위치 잡힘 상태(`is-on`)의 진한 배경을 덮어 「내 주변」이 **흰 글씨/흰 배경**으로 묻히던 문제(`.df-map-top .df-nearchip.is-on` 규칙 추가).
+- **④ 주변 대표 랜드마크 2묶음** (`data/landmarks.json`, `assets/app.js` `dfRenderLandmarks`, `assets/place.css`):
+  - `data/landmarks.json` — `api.aidodo.kr/v1/kamf/places-search` 2026-12-22 나트랑 실측 응답에서 랜드마크 17곳 선별(place_id·좌표·평점·리뷰·주소 포함): Vincom Plaza Lê Thánh Tôn, AB Shopping Mall, 트램흐엉 타워, 나트랑 야시장, 까오다이 사원, 4월 2일 광장, 골드코스트 몰, 나트랑 센터, 빈컴 플라자, Vincom Plaza Thái Nguyên, 칸호아 박물관, 예르생 박물관, 세일링 클럽, 나트랑 대성당, 담시장, 롱선사, 탑 뽀 나가. (지어낸 장소·거리 0 — 좌표로 계산한 거리만.)
+  - 첫 화면(검색·칩·상세 없음)에서만, 현위치(GPS·IP 좌표 없으면 나트랑 중심) 기준 **「바로 옆 · 500m 안팎」 7곳 / 「조금 더 나간 곳 · 500m~2km」 9곳**을 칩형으로 표시. 누르면 `dfShowDetail` → 지도 `setView(z17)` + 상세 시트.
+  - `sw.js` SHELL 에 `/data/landmarks.json` 추가.
+- **캐시** — `sw.js` `kamf-v179-20261222exit2` · `index.html` `place.css`·`native-bridge.js`·`app.js`·`iksan.js` `?v=20261222exit2`.
+- **커밋·배포** — `fcc56d1` → `2b5573a` → `origin/main` → GitHub Pages(live `sw.js` v179 exit2 · 새 쿼리 200 · `data/landmarks.json` 200 4,595B).
+- **라이브 검증(Playwright 390×844, https://kamf.aidodo.kr, GPS 하바나 호텔 12.2434355,109.1958304, `tools/qa_exit_compare_chips.py live`, 결과 `tools/qa_exit_compare_chips_live.json`)**:
+  - **뒤로 가기**: `호텔` 입력 → 전체 결과 보기(results) → 추천 1위(Aaron Boutique) 클릭(detail) → `go_back()` → **results 유지(input `호텔`·카드 20·상세 닫힘)** → `go_back()` → **첫 화면(dir·input 빈 값·raw `exit`)** → `go_back()` → **토스트 「한 번 더 누르면 나가요」 표시·사이트 유지** → 2초 안에 `go_back()` → **about:blank 이탈**. 콘솔 에러 0.
+  - **빠른 칩**: `[🍽️맛집 ☕카페 🛏️호텔 🏥병원 ⛽주유소]` + 내 주변 — 한 줄 수납(374/374), `docW 390 = winW 390`. `주유소` 칩 → 로컬 0 · 라이브 7곳(Petrolimex No.01, No.02, Mipecorp No.71 …) · 비교 카드 5곳. `병원` 칩 → 로컬 6 + 라이브 21 · 비교 1위 Opal Dental Clinic(★4.9 · 리뷰 1,821). `호텔` 칩(숙박) → 로컬 20(기존 동작 유지, 라이브 검색 없음).
+  - **추천 비교 카드**: `호텔` 검색 결과 ① Aaron Boutique — 호텔 · KAMF 추천 ★4.7 · 리뷰 795 · 주의 거리 840m · 영업시간 정보 없음 ② An Hoa ★4.3 · 890m · 영업시간 24/7 ③ Aaron Hotel in Nha Trang ★4.2 · 1.1km ④ Abode ★4.2 · 870m ⑤ Alana ★4.2 · 1.1km. 1위 `[추천]` 배지 · 전 항목 `주의` 줄 · 가로 넘침 0.
+  - **랜드마크**: 현위치 기준 바로 옆 7곳(Vincom Plaza Lê Thánh Tôn 260m, AB Shopping Mall 300m, 트램흐엉 타워 360m, 나트랑 야시장 420m, 까오다이 사원 460m, 4월 2일 광장 480m, 골드코스트 몰 500m) / 조금 더 나간 곳 9곳(나트랑 센터 520m, 칸호아 박물관 700m, 예르생 박물관 840m, 나트랑 대성당 920m, 세일링 클럽 1.1km, Vincom Plaza Thái Nguyên 1.1km, 빈컴 플라자 1.1km, 담시장 1.4km, 롱선사 1.9km). 첫 항목 클릭 → 상세 「Vincom Plaza Lê Thánh Tôn」·state detail · 지도 중심 12.2427,109.1936·zoom 17(포커스) → `go_back()` → 첫 화면 복귀.
+  - 스크린샷 `/workspace/downloads/kamf-compare-style-390.png` · `kamf-chips-6-390.png` · `kamf-landmarks-390.png` · `kamf-landmark-detail-390.png` · `kamf-chip-gas-390.png` · `kamf-chip-hospital-390.png` · `kamf-exit-toast-390.png`.
+  - 로컬 모의(live API 응답 캡처 `tools/_mock_gp.json`)도 동일 통과(`tools/qa_exit_compare_chips_local.json`). `tools/qa_back_default.py` 는 새 뒤로 가기 의미(토스트→이탈)에 맞춰 갱신.
+- **정직한 한계**: ① 랜드마크 데이터는 나트랑(NT)만 넣었다 — 다른 도시는 첫 화면에 랜드마크 묶음이 안 나온다(파일 `regions` 에 추가하면 그대로 동작). ② 이전 문서가 없는 새 탭/PWA 시작(탭 스토리지 `kamf.hp=0`)에서는 토스트 후 가드를 다시 두지 않으므로 두 번째 뒤로 가기는 브라우저 기본 동작으로 나간다(웹은 2초 제한 없이 이탈; 2초 규칙은 이전 문서·네이티브에서 정확히 적용). ③ 해외 OSM 데이터에는 주유소가 없어 주유소 칩은 라이브 검색 의존(호텔·맛집·카페 칩은 종전처럼 로컬만). ④ 병원 칩 라이브 결과에는 Google 분류상 `스파`·`의사` 등이 섞여 나온다(원본 API 순위 그대로, 서버 분류 필터는 하지 않음). ⑤ 랜드마크 클릭 시 쓰는 상세 항목은 `src:'gp'` 형태로 지어낸 번역 카테고리(예: '쇼핑몰 · Shopping mall')를 쓴다.
