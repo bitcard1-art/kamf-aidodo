@@ -1691,3 +1691,32 @@
   - 라이브 API `GET /v1/kamf/places-search?q=하바나&lat=12.2388&lng=109.1967` → `area.code=NT`(area_from_coords), `store_total=4`, 1순위 **Havana Nha Trang Hotel**(dist 524m · boost 54 · score 184). `area=나트랑&query=하바나`도 1순위 동일. `/v1/kamf/search` 2단 검색도 1순위. 쉐라톤·인터컨티넨탈·빈펄·안토이·콩카페 모두 최상단 음차 매칭. 서울 중구 `하바나` 검색 회귀 없음(Havana 클럽 하바나 상단, 방콕 Havana Social 제거 — 테스트 중 오염된 `kamf_place_scores` 행 `g:chijpzdk6bgf4jarin43300if4y` 삭제). 서울 마사지 228곳 등 정상.
   - 라이브 Playwright(390×844, GPS 나트랑/서울): 나트랑 `하바나` 4곳 중 1순위 **Havana Nha Trang Hotel**, 요청 URL 에 `lat=12.23880&lng=109.19670` 동봉 · 서울 `하바나` 9곳 상단 Havana 클럽 하바나 · 쉐라톤 2곳(쉐라톤 냐짱→Sheraton Nha Trang Hotel & Spa) · 콘솔 에러 0. 결과 `tools/qa_translit_live_result.json`, 스크린샷 `screenshots/qa-translit-live/`.
   - 정직한 한계: 서버 재시작 후 첫 국내 기업 검색은 382만 스냅샷 워밍업과 겹치면 수 초 걸린다(기존 특성, 워밍 후 0.8~1.9초). 서버 메모리는 부팅 워밍업 후 약 1.2GB(기존 스냅샷 상주)로 여유가 크지 않아, 국내 스냅샷 라틴 스캔 금지 조치를 유지해야 한다.
+
+## 2026-12-22 (69차) — 🐛 손님 지도 뒤로 가기(popstate) 스택 복귀 · 기본 첫 화면 랜드마크·거리 가중 정렬(1001 약국 1등 수정) · SW v178
+
+의장님 직접 제보·승인(2026-12-22 07:44~07:47 +07) — "캄프에서 사람들이 검색을 하고 매장 정보를 찾으면 하단 뒤로 가기 버튼을 눌렀을 때 이전 화면이 아니라 사이트 밖으로 빠져나간다", "나트랑 하바나 호텔에서 캄프 앱을 켜면 항상 숫자 1001 약국만 맨 먼저 뜨고 Havana Nha Trang Hotel 같은 큰 건물이 묻힌다."
+
+- **① 뒤로 가기(popstate) 원인** — 검색 실행(결과 목록)·매장 상세 바텀 시트(dfShowDetail)·자동완성 후보·접힌 시트·모달이 `history.pushState` 로 기록을 남기지 않아, Android 하단 뒤로 가기가 첫 항목 앞(이전 페이지)으로 나갔다. (`plOpenStore` 의 `#store-*` 페이지는 원래 pushState 가 있었다.)
+- **② 수정 — 손님 지도 SPA 히스토리 스택** (`assets/app.js`): `history.state.kamf` 로 단계를 쌓는다 — `dir`(첫 화면) → `results`(검색 결과, q·chip·sit) → `detail`(매장 상세, d) → `suggest`(후보 드롭다운) · `sheet`(시트 접힘) · `overlay`(모달·드로어). `popstate` 를 `dfHistOnPop` 이 먼저 받고(해시 라우트 `#store-*`·`?mode=owner` 는 기존 `syncFromLocation` 으로 넘김), `dfHistApplyView/Detail/Suggest/Sheet` 이 화면을 단계별로 복원한다.
+  - 상세 → 뒤로: 검색 결과 목록으로 복귀(검색어·결과 카드 유지, `dfRunSearch(false)` 로 지도 핀·결과 재동기화, 스크롤 유지) → 다시 뒤로: 첫 화면(dir, 입력 비움·지도 기본·scroll 0) → 한 번 더 눌러야 사이트 이탈.
+  - 후보 드롭다운에서 매장 선택(dfPickSuggest): 후보 항목을 결과 항목으로 바꾸고 그 위에 상세를 쌓는다 — 뒤로 가면 방금 친 검색어('하바나')의 결과 목록, 한 번 더 뒤로 가면 첫 화면.
+  - 상세 X(`dfHistCloseDetail`)·전체 결과 보기(dfSgAll)·검색어 X·입력 전부 삭제·Escape·시트 접기/펼치기·모달/드로어 닫기(X·Escape·배경 클릭)까지 기록을 되돌리거나 교체해 쌓인 항목이 어긋나지 않게 했다(`dfHistPushResults/PushSheet/PushOverlay/PopOverlay/ClearSearch`). 모달이 바로 다음 모달로 이어질 때(handoff→pickle)는 예약된 `history.back()` 을 취소하고 overlay 항목을 교체한다.
+  - 기존 URL 쿼리(`?region=`·`?q=`·`?qr=`·`?lang=`)는 건드리지 않는다 — `applyLang`·`dfSetSector`·`iksan.syncUrl` 의 `replaceState` 는 `history.state` 를 보존하도록 수정.
+  - 새로고침해도 직전 검색 결과를 유지한다(history.state 의 q·chip·sit 복원, `dfHistInitBase`).
+- **③ 수정 — 기본 첫 화면 정렬** (`assets/iksan.js`, `assets/app.js`): 검색어·업종·동·동행 조건이 없는 기본 화면만 이름순(숫자→알파벳) 대신 랜드마크+거리 가중 정렬. 점수 = 랜드마크 가중치 − 거리(m)/100 (좌표가 현재 지역 경계 밖이거나 없으면 거리 항 없이 랜드마크 가중치만).
+  - 랜드마크 가중치: 호텔/리조트/OSM `tourism=hotel` +30, OSM `way/` 큰 건물 +14(`relation/` +18), 백화점·쇼핑몰·대형마트·면세점·아울렛 +24, 관광·박물관·미술관·공원·터미널·공항·극장 +16, 병원 +12, 카페/음식점 +5, 상호에 hotel/resort/호텔/시장/병원/관광 등 랜드마크 단어 +10, 지역명(시·군·구 이름 3자 이상) 포함 +6. 약국 −10 · 편의점 −6 · 숫자로 시작하는 상호(1001·1975 등) −12.
+  - 좌표는 `window.KAMF_USER_COORD`(app.js `dfApplyMyLocation`, GPS·내 위치 버튼) → `window.KAMF_GEO_STATE`(index.html 인라인, GPS·IP) 순으로 읽고, 좌표가 새로 잡히면 `KAMF_IKSAN.reorder()` 로 다시 그린다(+500ms 재계산).
+  - 검색어·업종 필터가 걸리면 기존 관련도·3사 종합 점수 정렬, `places-search` 68차 현위치 정렬은 그대로 둔다. 국내 상가정보(서울 중구 24,847곳)에서도 호텔/리조트·병원 등 랜드마크가 먼저 온다.
+- **캐시** — `sw.js` `kamf-v178-20261222back1` · `index.html` `assets/app.js?v=20261222back1` · `assets/iksan.js?v=20261222back1`.
+- **커밋·배포** — `8012a7b` → `origin/main` → GitHub Pages 반영(live `sw.js` v178 · `app.js`·`iksan.js` 새 쿼리 200 · 새 코드 `dfHistInitBase`·`landmarkWeight` 존재).
+- **라이브 검증(Playwright 390×844, https://kamf.aidodo.kr, `tools/qa_back_default.py live`, 원문 `/workspace/downloads/qa_back_default_live.txt`)**:
+  - 뒤로 가기(BACK): 첫 화면(dir·20곳) → `호텔` 입력(suggest) → 전체 결과 보기(results·카드 20) → 첫 매장 상세(detail·Aaron Boutique) → `go_back()` → **results 유지(input '호텔'·카드 20·상세 닫힘·y 494 유지)** → `go_back()` → **dir 유지(input ''·카드 20·y 0)** → `go_back()` → about:blank(이탈). 콘솔 에러 0.
+  - 후보 선택(SUGGEST): `하바나` → 후보 클릭 → 상세 Havana Nha Trang Hotel → `go_back()` → results(input '하바나'·카드 1) → `go_back()` → dir. 콘솔 에러 0.
+  - 드로어(DRAWER): ☰ → overlay(drawer:place) → `go_back()` → 닫힘·dir. 콘솔 에러 0.
+  - 기본 정렬 — **하바나 호텔 GPS(12.2434355, 109.1958304)**: ① Havana Nha Trang Hotel ② Nha Trang Lodge Hotel ③ Sheraton Nha Trang Hotel & Spa ④ Luxury Nha Trang Hotel ⑤ Annova Nha Trang Hotel.
+  - **나트랑 중심 GPS(12.2388, 109.1967)**: ① Nha Trang Lodge Hotel ② Havana Nha Trang Hotel ③ Monaco Hotel ④ Galina Hotel ⑤ The Art Nest Hotel.
+  - **좌표 없음(`?region=NT`, 위치 권한 거부·IP 없음)**: ① Annova Nha Trang Hotel ② Cham Oasis Nha Trang Resort ③ Havana Nha Trang Hotel ④ Hòn Chồng Retreat Hotel Nha Trang ⑤ Luxury Nha Trang Hotel — `1001` 약국은 상위 20곳에 없음. 콘솔 에러 0(세 시나리오 모두).
+  - 회귀: 로컬에서 기본 카드 클릭→상세→뒤로(dir), 시트 접힘(sheet)→뒤로(펼침), 모달 X 닫기→state dir, 검색 후 X 지우기→dir, 입력 전부 삭제→dir, 상세 X→results, 상세 「전체 결과 보기」→results→뒤로(results), `?q=하바나` 공유 링크(초기 results, 뒤로 dir), `?qr=` URL 쿼리 유지·에러 없음(로컬은 CORS 로 api 실패, 라이브는 잘못된 토큰 400 만).
+  - 국내 확인: 서울시청 GPS(37.5665,126.9780) ① 백남관광주 ② 프레지던트호텔 ③ 뉴서울호텔 ④ 나호텔주 ⑤ 호텔롯데 / 서울 중구 `?region=11140` 좌표 없음 ① 국도관광개발 ② 나호텔주 ③ 남산센트럴호텔 ④ 남풍산업호텔마누 ⑤ 뉴서울호텔.
+  - 스크린샷 `/workspace/downloads/kamf-back-default-havana-390.png` · `kamf-back-default-center-390.png` · `kamf-back-default-nocoord-390.png`.
+- **정직한 한계**: 기본 정렬은 호텔·큰 건물 비중이 큰 만큼 호텔 밀집 지역(나트랑 해변)에서는 상위 20곳이 호텔 위주가 된다 — 약국·식당 등은 거리 200m 이내라야 호텔 가중치(24~30점 ≒ 2.4~3km)를 넘는다. IP 좌표(도시 수준)도 거리 계산에 쓰므로 위치 권한을 거부해도 IP 도시 좌표가 잡히면 그 도시 기준 거리 정렬이 된다(좌표가 없을 때만 랜드마크 우선). 국내 상가정보에는 OSM `way/` 건물 정보가 없어 분류·상호 보정에 의존한다. 상세→「전체 결과 보기」는 detail 항목을 results 로 교체하므로 직전 results 항목이 하나 더 남아 뒤로 가기 한 번이 같은 목록으로 다시 돌아 온다(의도적 중복 1단계).
