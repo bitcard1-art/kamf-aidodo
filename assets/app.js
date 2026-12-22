@@ -12288,7 +12288,8 @@
       intake: Object.assign({}, base.intake, sv.intake || {}),
       crm: Array.isArray(sv.crm) ? sv.crm : base.crm
     };
-    if (!Array.isArray(st.info.services) || !st.info.services.length) st.info.services = base.info.services;
+    /* 2026-12-22 — 항목을 모두 삭제해 [] 로 저장한 상태는 기본값으로 되돌리지 않는다(삭제 유지). */
+    if (!Array.isArray(st.info.services)) st.info.services = base.info.services;
     if (!Array.isArray(st.intake.items)) st.intake.items = base.intake.items;
     owDemoMem = st;
     return st;
@@ -12489,6 +12490,17 @@
   function renderOwnerEditDemo(host) {
     const i = owDemoLoad().info;
     const svcs = i.services || [];
+    /* 2026-12-22 — 진료 항목(메뉴) 추가·수정·삭제: 행마다 이름·가격 입력 + [삭제], 아래 [+ 메뉴/항목 추가].
+       저장(또는 삭제 즉시) 시 localStorage('kamf.owdemo.v1')에 남는다 — 공개 DB·손님 화면은 바뀌지 않는다. */
+    const svcRow = function (s, idx) {
+      const id = s.id || ('s' + (idx + 1));
+      return '<div class="ow-demo-svc" data-svc-id="' + esc(id) + '">' +
+        '<span class="ow-demo-svc-ic" aria-hidden="true">' + ['🪥', '✨', '🦷', '💎'][idx % 4] + '</span>' +
+        '<input class="ow-demo-svc-n" name="svcN' + idx + '" type="text" value="' + esc(s.name || '') + '" placeholder="' + esc(L5('항목 이름', 'Service name', 'Tên dịch vụ', '診療項目名', '診療項目名稱')) + '" aria-label="' + esc(L5('진료 항목', 'Service', 'Dịch vụ', '診療項目', '診療項目')) + ' ' + (idx + 1) + '" maxlength="30">' +
+        '<input class="ow-demo-svc-p" name="svcP' + idx + '" type="number" min="0" step="10000" value="' + esc(s.price == null ? '' : s.price) + '" placeholder="' + esc(L5('가격', 'Price', 'Giá', '価格', '價格')) + '" aria-label="' + esc(L5('가격 (동)', 'Price (VND)', 'Giá (VND)', '価格（ドン）', '價格（越南盾）')) + '">' +
+        '<button type="button" class="ow-demo-svc-del" data-svcdel="' + esc(id) + '" aria-label="' + esc(L5('항목 삭제', 'Delete service', 'Xoá dịch vụ', '項目を削除', '刪除診療項目')) + '">' + L5('삭제', 'Delete', 'Xoá', '削除', '刪除') + '</button>' +
+      '</div>';
+    };
     host.innerHTML =
       '<div class="ow-head">' +
         '<p class="eyebrow">' + L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊') + ' · ' + L5('테스트 체험용', 'Test trial', 'Bản thử nghiệm', 'テスト体験用', '測試體驗用') + '</p>' +
@@ -12517,13 +12529,9 @@
           '<label class="ow-f">' + L5('휴무', 'Closing day', 'Ngày nghỉ', '定休日', '公休') + '<select name="closed"><option value="1"' + (i.closed ? ' selected' : '') + '>' + L5('매주 일요일', 'Sundays', 'Chủ nhật', '毎週日曜日', '每週日') + '</option><option value=""' + (i.closed ? '' : ' selected') + '>' + L5('휴무 없음', 'No closing day', 'Không nghỉ', '定休日なし', '無公休') + '</option></select></label>' +
         '</div>' +
         '<p class="ow-demo-svc-h">🦷 ' + L5('진료 항목 (예시)', 'Services (sample)', 'Dịch vụ (mẫu)', '診療項目（例）', '診療項目（範例）') + ' · <span>' + L5('가격은 동 (₫) 단위', 'prices in VND (₫)', 'giá tính bằng VND (₫)', '価格はドン（₫）', '價格以越南盾（₫）計') + '</span></p>' +
-        '<div class="ow-demo-svcs">' + svcs.map(function (s, idx) {
-          return '<div class="ow-demo-svc">' +
-            '<span class="ow-demo-svc-ic" aria-hidden="true">' + ['🪥', '✨', '🦷'][idx % 3] + '</span>' +
-            '<input name="svcN' + idx + '" type="text" value="' + esc(s.name) + '" aria-label="' + esc(L5('진료 항목', 'Service', 'Dịch vụ', '診療項目', '診療項目')) + ' ' + (idx + 1) + '" maxlength="30">' +
-            '<input name="svcP' + idx + '" type="number" min="0" step="10000" value="' + esc(s.price) + '" aria-label="' + esc(L5('가격 (동)', 'Price (VND)', 'Giá (VND)', '価格（ドン）', '價格（越南盾）')) + '">' +
-          '</div>';
-        }).join('') + '</div>' +
+        '<div class="ow-demo-svcs" id="owDemoSvcs">' + svcs.map(svcRow).join('') + '</div>' +
+        '<p class="ow-demo-svc-empty" id="owDemoSvcEmpty"' + (svcs.length ? ' hidden' : '') + '>' + L5('등록된 항목이 없어요. 아래 + 메뉴/항목 추가로 새 항목을 넣어 보세요.', 'No services yet. Use + Add a service below to add one.', 'Chưa có dịch vụ. Dùng + Thêm dịch vụ bên dưới để thêm.', '項目がありません。下の + 項目を追加 から追加してください。', '尚無項目。請用下方的 + 新增診療項目 加入。') + '</p>' +
+        '<div class="ow-demo-svc-addrow"><button type="button" class="btn btn-ghost btn-sm" id="owDemoSvcAdd">+ ' + L5('메뉴/항목 추가', 'Add a service', 'Thêm dịch vụ', '項目を追加', '新增診療項目') + '</button></div>' +
         '<div class="ow-form-acts">' +
           '<button type="submit" class="btn btn-primary btn-sm">' + L5('저장 (체험 · 내 화면에만)', 'Save (trial · this screen only)', 'Lưu (thử · chỉ màn hình này)', '保存（体験・この画面だけ）', '儲存（體驗 · 僅此畫面）') + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" id="owDemoReset">' + L5('처음 값으로', 'Reset to defaults', 'Đặt lại mặc định', '初期値に戻す', '還原預設值') + '</button>' +
@@ -12535,6 +12543,43 @@
     const f = document.getElementById('owDemoForm');
     if (f) {
       const fv = function (n) { const el = f.elements.namedItem(n); return el ? String(el.value || '') : ''; };
+      const readServices = function () {
+        const rows = Array.prototype.slice.call(f.querySelectorAll('.ow-demo-svc'));
+        return rows.map(function (row, idx) {
+          const nmEl = row.querySelector('.ow-demo-svc-n');
+          const prEl = row.querySelector('.ow-demo-svc-p');
+          const nm = nmEl ? String(nmEl.value || '').trim() : '';
+          const pr = prEl ? parseInt(prEl.value, 10) : NaN;
+          return { id: row.getAttribute('data-svc-id') || ('s' + (idx + 1)), name: nm, price: isNaN(pr) ? 0 : pr };
+        }).filter(function (s) { return !!s.name; });
+      };
+      f.addEventListener('click', function (e) {
+        const delBtn = e.target.closest ? e.target.closest('[data-svcdel]') : null;
+        if (delBtn) {
+          const row = delBtn.closest('.ow-demo-svc');
+          if (row && row.parentNode) {
+            row.parentNode.removeChild(row);
+            const st = owDemoLoad();
+            st.info.services = readServices();
+            owDemoSaveState();
+            const emp = document.getElementById('owDemoSvcEmpty'); if (emp) emp.hidden = st.info.services.length > 0;
+            toast(L5('항목을 삭제했어요. 이 브라우저 화면에만 적용되고 공개 DB·손님 화면은 바뀌지 않아요.', 'Deleted. This applies only to this browser view — the public DB and guest screen stay unchanged.', 'Đã xoá. Chỉ áp dụng trên trình duyệt này — CSDL công khai và trang khách không đổi.', '項目を削除しました。このブラウザ画面にだけ適用され、公開DB・お客様画面は変わりません。', '已刪除項目。只套用於這個瀏覽器畫面，公開資料庫與顧客畫面不會改變。'));
+          }
+          return;
+        }
+        const addBtn = e.target.closest ? e.target.closest('#owDemoSvcAdd') : null;
+        if (addBtn) {
+          const box = f.querySelector('#owDemoSvcs');
+          if (!box) return;
+          const idx = box.querySelectorAll('.ow-demo-svc').length;
+          const id = 's' + Date.now().toString(36) + idx;
+          box.insertAdjacentHTML('beforeend', svcRow({ id: id, name: '', price: '' }, idx));
+          const emp = document.getElementById('owDemoSvcEmpty'); if (emp) emp.hidden = true;
+          const inp = box.querySelector('.ow-demo-svc:last-child .ow-demo-svc-n');
+          if (inp) { try { inp.focus(); } catch (err) { /* noop */ } }
+          toast(L5('새 항목을 추가했어요. 이름과 가격을 넣고 저장을 눌러 주세요.', 'Added a row. Type a name and price, then press Save.', 'Đã thêm dòng mới. Nhập tên và giá rồi nhấn Lưu.', '新しい項目を追加しました。名前と価格を入れて保存を押してください。', '已新增項目。填入名稱與價格後按儲存。'));
+        }
+      });
       f.addEventListener('submit', function (e) {
         e.preventDefault();
         const st = owDemoLoad();
@@ -12550,11 +12595,7 @@
         info.breakStart = fv('breakStart') || info.breakStart;
         info.breakEnd = fv('breakEnd') || info.breakEnd;
         info.closed = fv('closed') ? 1 : 0;
-        info.services = (info.services || []).map(function (s, idx) {
-          const nm = fv('svcN' + idx).trim();
-          const pr = parseInt(fv('svcP' + idx), 10);
-          return { id: s.id || ('s' + idx), name: nm || s.name, price: isNaN(pr) ? s.price : pr };
-        });
+        info.services = readServices();
         owDemoSaveState();
         toast(L5('테스트 체험에 저장했어요. 이 브라우저 화면에만 적용되고 공개 DB·손님 화면은 바뀌지 않아요.', 'Saved in the test trial. It applies only to this browser view — the public DB and guest screen stay unchanged.', 'Đã lưu vào bản thử nghiệm. Chỉ áp dụng trên trình duyệt này — CSDL công khai và trang khách không đổi.', 'テスト体験に保存しました。このブラウザ画面にだけ適用され、公開DB・お客様画面は変わりません。', '已儲存到測試體驗。只套用於這個瀏覽器畫面，公開資料庫與顧客畫面不會改變。'));
         renderOwnerEdit();
