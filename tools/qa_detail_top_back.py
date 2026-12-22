@@ -168,6 +168,7 @@ def main():
         assert abs(s2["scrollY"] - s_pre["scrollY"]) <= 40, (s2["scrollY"], s_pre["scrollY"])
         res["s1"]["backState"] = s2["state"]
         res["s1"]["backScroll"] = s2["scrollY"]
+        print("[CONSOLE ERRORS S1]", len(errs), errs[:3])
         assert not real_errs(errs), real_errs(errs)[:4]
         ctx.close()
 
@@ -217,6 +218,7 @@ def main():
         print("[S2 back2]", json.dumps(s3, ensure_ascii=False), "pgurl=", pg.url[:60])
         assert pg.url.startswith(BASE) and s3["state"] in ("exit", "dir") and s3["input"] == "", s3
         res["s2"]["back2State"] = s3["state"]
+        print("[CONSOLE ERRORS S2]", len(errs2), errs2[:3])
         assert not real_errs(errs2), real_errs(errs2)[:4]
         ctx.close()
 
@@ -247,6 +249,7 @@ def main():
         assert s2["state"] in ("exit", "dir") and not s2["detailOpen"] and s2["mapShown"], s2
         res["s3"] = {"detailName": s1["detailName"], "detailTop": s1["detailTop"], "backState": s2["state"],
                      "preScroll": pre3["scrollY"], "backScroll": s2["scrollY"]}
+        print("[CONSOLE ERRORS S3]", len(errs3), errs3[:3])
         assert not real_errs(errs3), real_errs(errs3)[:4]
         ctx.close()
 
@@ -270,6 +273,7 @@ def main():
         left_url = "closed" if pg.is_closed() else pg.url
         print("[S4 leave] url=", left_url)
         assert pg.is_closed() or (not left_url.startswith(BASE)) or left_url == "about:blank", left_url
+        print("[CONSOLE ERRORS S4]", len(errs4), errs4[:3])
         res["s4"] = {"toast": st["toast"], "leftUrl": left_url}
         ctx.close()
         b.close()
