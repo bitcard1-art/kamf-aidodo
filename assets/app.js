@@ -6574,6 +6574,11 @@
     if (dfDetailLayer) { try { dfDetailLayer.clearLayers(); } catch (e) {} }
     try { if (dfMap) dfMap.closePopup(); } catch (e) {}
     dfSheetSyncPeek();
+    dfHistReturnScroll = -1;
+    /* 모바일 상세 동안 숨겼던 지도가 다시 보이므로 크기를 다시 잰다 (2026-12-22) */
+    const redraw = function () { try { if (dfMap && !dfDetail) dfMap.invalidateSize(); } catch (e) {} };
+    try { requestAnimationFrame(redraw); } catch (e) { setTimeout(redraw, 16); }
+    setTimeout(redraw, 120);
   }
   /* 상세 닫기 — 검색어를 유지한 채 목록 결과로 돌아간다(검색어가 없으면 기본 지역 화면) */
   function dfCloseDetail() {
@@ -6584,6 +6589,9 @@
   /* 선택한 매장 1곳만 — 지도에는 이 핀 하나만 zoom 17, 하단 시트에는 4단 상세 카드 한 장만 */
   function dfShowDetail(it, opts) {
     if (!it || !it.name) return;
+    /* 상세를 열기 전 목록 스크롤 위치 — 뒤로 가기로 돌아오면 그 자리로 복원한다 (2026-12-22) */
+    if (!dfDetail) { try { dfHistReturnScroll = Math.round(window.scrollY || window.pageYOffset || 0); } catch (e) { dfHistReturnScroll = -1; } }
+    dfHistScrollSeq += 1;   /* 남아 있는 스크롤 복원 재시도 취소 */
     /* 히스토리 스택: 아래에 결과 목록 항목이 없으면 먼저 쌓고 이 위에 detail 항목을 쌓는다. */
     if (!opts || !opts.fromHist) { try { dfHistOnDetailOpen(it, opts); } catch (e) {} }
     /* 접힌 시트에서 매장을 고르면 상세가 보이도록 시트를 다시 펼친다 */
@@ -6633,6 +6641,10 @@
         }
       } catch (e) { dfDtApplyRate(it, token, null, true); }
     }
+    /* 상세는 화면 맨 위(헤더 바로 아래)에서 시작한다 — 목록 스크롤 위치·지도가 상세를 화면 아래로
+       밀지 않도록 즉시 맨 위로 올린다 (2026-12-22 의장 제보). */
+    dfScrollInstant(0);
+    try { if (box) box.scrollTop = 0; } catch (e2) {}
   }
 
   /* ── 손님(지도) 화면 SPA 히스토리 스택 (2026-12-22) ────────────────────────
@@ -6658,6 +6670,8 @@
   let dfHistPopTimer = 0;
   let dfHistGuardTop = false;    /* 최상단 항목이 exit 가드인지(화면은 첫 화면) */
   let dfHistExitAt = 0;          /* 첫 화면에서 뒤로 가기 1회를 누른 시각 — 2초 안에 한 번 더 누르면 나간다 */
+  let dfHistReturnScroll = -1;   /* 상세 진입 직전 스크롤 위치 — 뒤로 가기로 목록에 돌아오면 복원 (2026-12-22) */
+  let dfHistScrollSeq = 0;       /* 스크롤 복원 재시도 토큰 — 화면이 또 바뀌면 예전 재시도를 취소한다 */
   const DF_EXIT_MS = 2000;
 
   function dfHistState() { try { return history.state || null; } catch (e) { return null; } }
@@ -6674,6 +6688,7 @@
   }
   function dfHistPush(state) {
     const st = Object.assign({ kamf: 'dir', q: '', chip: '', sit: '' }, state);
+    dfHistExitAt = 0;   /* 화면이 바뀌면 첫 화면 '2회 종료' 타이머는 무효 — 상세에서 돌아온 뒤 곧바로 빠져나가는 일 방지 */
     try {
       /* 첫 화면의 exit 가드 항목 위로 이동할 때는 새로 쌓지 않고 그 항목을 바꿔 쓴다 —
          dir 항목이 두 번 쌓여 뒤로 가기가 한 번 더 필요해지는 것을 막는다. */
@@ -6908,12 +6923,12 @@
     dfHistPush(Object.assign({ kamf: 'detail' }, base));
   }
 
-  /* 상세 닫기(X) — 기록을 되돌려 popstate 가 이전 화면을 복원하게 한다. */
+  /* 상세 닫기(X) — 기록을 되돌려 popstate 가 이전 화면(과 스크롤 위치)을 복원하게 한다. */
   function dfHistCloseDetail() {
     if (dfHistKind() === 'detail') {
-      dfExitDetailUi();
-      try { dfSheetSyncPeek(); } catch (e) {}
       try { history.back(); } catch (e) { dfCloseDetail(); }
+      /* history.back() 이 아무 일도 하지 않는 환경이면 화면만이라도 닫는다 */
+      setTimeout(function () { if (dfDetail && dfHistKind() === 'detail') dfCloseDetail(); }, 260);
       return;
     }
     dfCloseDetail();
@@ -6943,7 +6958,25 @@
   }
 
   /* popstate 를 적용해 화면을 맞춘다. */
+  /* 상세에서 돌아온 목록 위치 복원 — 결과 목록이 비동기로 다시 그려지고,
+     브라우저 자체 스크롤 복원(history.scrollRestoration)이 늦게 덮어쓰는 경우까지 몇 번 더 맞춘다 */
+  function dfHistRestoreScrollLater(sc) {
+    if (!(sc > 0)) return;
+    const seq = ++dfHistScrollSeq;
+    const delays = [60, 160, 280, 450, 650, 900];
+    delays.forEach(function (d) {
+      setTimeout(function () {
+        if (seq !== dfHistScrollSeq || dfDetail) return;
+        const cur = Math.round(window.scrollY || window.pageYOffset || 0);
+        if (Math.abs(cur - sc) > 4) dfScrollInstant(sc);
+      }, d);
+    });
+  }
   function dfHistApplyView(st) {
+    /* 상세를 닫고 이전 화면으로 돌아오는 것이면 그 목록 스크롤 위치를 복원한다 */
+    const restSc = dfDetail ? dfHistReturnScroll : -1;
+    dfHistExitAt = 0;
+    dfHistScrollSeq += 1;   /* 이전 화면의 스크롤 복원 재시도는 취소 */
     dfHistApplying = true;
     try {
       dfHistCloseOverlays();
@@ -6956,9 +6989,17 @@
       dfUserSearchQ = '';
       if (!fresh) dfRunSearch(false);
       if (!isRes) {
-        dfScrollInstant(0);
-        /* 브라우저가 popstate 뒤 늦게 저장된 스크롤을 되돌리는 경우가 있어 한 번 더 올린다(첫 화면만) */
-        setTimeout(function () { if (plView === 'dir' && !dfDetail && !dirQuery && !dirChip && !dirSit) dfScrollInstant(0); }, 90);
+        dfScrollInstant(restSc >= 0 ? restSc : 0);
+        if (restSc >= 0) {
+          dfHistRestoreScrollLater(restSc);
+        } else {
+          /* 브라우저가 popstate 뒤 늦게 저장된 스크롤을 되돌리는 경우가 있어 한 번 더 올린다(첫 화면만) */
+          setTimeout(function () { if (plView === 'dir' && !dfDetail && !dirQuery && !dirChip && !dirSit) dfScrollInstant(0); }, 90);
+        }
+      }
+      else if (restSc >= 0) {
+        dfScrollInstant(restSc);
+        dfHistRestoreScrollLater(restSc);
       }
       else if (fresh) dfScrollResultsNow(60);
     } finally { dfHistApplying = false; }
@@ -6970,6 +7011,7 @@
   function dfHistApplyDetail(st) {
     const item = st && st.d ? dfHistDetailMap[st.d] : null;
     if (!item) { dfHistApplyView({ kamf: 'dir' }); return; }
+    dfHistExitAt = 0;
     dfHistApplying = true;
     try {
       dfHistCloseOverlays();
@@ -7015,6 +7057,15 @@
     if (dfHistSkipPop) { dfHistSkipPop = false; return true; }
     const st = ev && ev.state;
     const raw = (st && st.kamf) || '';
+    /* 우리 기록이 아닌 항목(상태가 지워진 항목)으로 popstate 가 온 경우 —
+       손님 화면이면 첫 화면(dir)으로 복원하고 exit 가드를 다시 둬서 다음 뒤로 가기가 사이트 밖으로
+       나가지 않게 한다. (상세가 열린 채 기록만 사라지면 다음 뒤로 가기가 곧장 이탈이 됐다) */
+    if (!raw && mode === 'guest' && plView === 'dir') {
+      try { history.replaceState({ kamf: 'dir', q: '', chip: '', sit: '' }, '', dfHistUrl()); } catch (e) {}
+      dfHistApplyView({ kamf: 'dir' });
+      dfHistHandledAt = Date.now();
+      return true;
+    }
     const wasGuard = dfHistGuardTop;
     if (raw !== 'exit') dfHistGuardTop = false;
     /* 첫 화면 최상단의 exit 가드를 뒤로 가기로 소비했다 — 화면은 이미 첫 화면(dir)이다. */
@@ -7147,6 +7198,8 @@
     const f = dfFrontEl();
     if (!f) return;
     opts = opts || {};
+    /* 매장 상세를 보는 중에는 시트를 접지 않는다 — 상세는 화면 맨 위를 채운다 (2026-12-22) */
+    if (collapsed && dfDetail) { dfSheetSyncPeek(); return; }
     if (dfSheetIsCollapsed() === !!collapsed) { dfSheetSyncPeek(); return; }
     if (collapsed) {
       dfSheetMeasureHeader();
