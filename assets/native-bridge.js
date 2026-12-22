@@ -31,7 +31,9 @@
   // ── 1. 웹 코드가 쓰는 전역 값 ────────────────────────────────
   window.AIDODO_API_BASE = window.AIDODO_API_BASE || API_BASE;
   window.AIDODO_NATIVE = isNative
-    ? { app: APP, plugin: true, version: (Cap.getPlatform && Cap.getPlatform()) || 'native' }
+    ? { app: APP, plugin: true, version: (Cap.getPlatform && Cap.getPlatform()) || 'native',
+        /* 앱 종료 — 손님 지도(KAMF) 첫 화면에서 뒤로 가기 2회(2초 안)일 때 app.js 가 부른다. */
+        exitApp: function () { try { if (P.App && P.App.exitApp) { P.App.exitApp(); return true; } } catch (e) {} return false; } }
     : null;
 
   if (!isNative) return; // 이하 네이티브 전용
@@ -100,6 +102,11 @@
   // ── 3. 뒤로가기 (안드로이드) ─────────────────────────────────
   if (P.App && P.App.addListener) {
     P.App.addListener('backButton', function () {
+      /* 손님 지도(KAMF) SPA 뒤로 가기 스택과 협조 (2026-12-22) —
+         history.length 는 뒤로 가도 줄지 않아 첫 화면(index 0)에서도 >1 로 남는다.
+         그래서 첫 화면에서 가드 소비 후에는 "한 번 더 누르면 나가요" 토스트·이탈을 SPA (app.js) 가 처리하고,
+         여기서는 SPA 가 맡지 않을 때만 history.back()/exitApp() 을 한다. */
+      try { if (window.KAMF_BACK && typeof window.KAMF_BACK.onNativeBack === 'function' && window.KAMF_BACK.onNativeBack()) return; } catch (e) {}
       if (window.history.length > 1) window.history.back();
       else if (P.App.exitApp) P.App.exitApp();
     });

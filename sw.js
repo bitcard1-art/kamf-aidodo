@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v178-20261222back1';
+const VERSION = 'kamf-v179-20261222exit1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -88,7 +88,8 @@ const SHELL = [
   '/llms.txt',
   '/kamf-owner/',
   '/my/',
-  '/data/dong-index.json'
+  '/data/dong-index.json',
+  '/data/landmarks.json'
 ];
 
 const OFFLINE = () => new Response('', { status: 504, statusText: 'Offline' });

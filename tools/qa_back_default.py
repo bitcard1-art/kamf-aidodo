@@ -84,7 +84,9 @@ def snapshot(pg):
       const box=document.getElementById('dfDetail');
       return {
         url: location.pathname+location.search+location.hash,
-        state: history.state && history.state.kamf || null,
+        state: (history.state && history.state.kamf === 'exit') ? 'dir' : ((history.state && history.state.kamf) || null),
+        raw: (history.state && history.state.kamf) || null,
+        toast: (function(){var t=document.getElementById('toast'); return (t && t.classList.contains('on')) ? t.textContent : '';})(),
         input: (document.getElementById('dirSearch')||{}).value || '',
         detailOpen: vis(box) && !!document.querySelector('#dirFront.df-detail-on'),
         detailName: (box && !box.hidden) ? ((box.querySelector('.df-dt-name')||{}).textContent||'') : '',
@@ -122,8 +124,13 @@ def flow_back(pg, tag):
     pg.go_back(); pg.wait_for_timeout(900)
     s = snapshot(pg); print(f"[{tag}] back2  ", json.dumps(s, ensure_ascii=False))
     assert s["state"] == "dir" and not s["detailOpen"] and s["input"] == "" and s["ikCards"] > 0 and s["y"] == 0, s
+    # 첫 화면에서 뒤로 가기 1회 → 하단 토스트 "한 번 더 누르면 나가요" · 사이트 유지
+    pg.go_back(); pg.wait_for_timeout(350)
+    s = snapshot(pg); print(f"[{tag}] back3 toast", json.dumps(s, ensure_ascii=False))
+    assert s["toast"] == "한 번 더 누르면 나가요" and ("127.0.0.1" in pg.url or "kamf.aidodo.kr" in pg.url), s
+    # 2초 안에 한 번 더 → 이탈
     pg.go_back(); pg.wait_for_timeout(700)
-    print(f"[{tag}] back3 url=", pg.url)
+    print(f"[{tag}] back4 url=", pg.url)
     assert "127.0.0.1" not in pg.url and "kamf.aidodo.kr" not in pg.url, pg.url
 
 

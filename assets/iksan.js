@@ -120,6 +120,30 @@
     if (/기숙사|고시원/.test(String(it.catS || ''))) return false;
     return true;
   }
+  /* 병원 칩 (2026-12-22 의장 지시) — 국내 공공데이터는 대분류 '보건의료'(병원·의원/한의원·치과의원 등),
+     해외(OSM) 데이터는 대분류 '보건의료'의 병원·의원·치과·기타 의료가 들어온다. 약국·동물병원은 뺀다. */
+  function HOSPITAL_TEST(it) {
+    var l = String(it.catL || ''), m = String(it.catM || ''), s = String(it.catS || '');
+    var cm = m + ' ' + s;
+    if (/동물|vet\b|thú y/.test(cm)) return false;
+    if (l === '보건의료') {
+      /* 해외 도시별 데이터 중에는 중분류가 '약국'·'기타 의료'로 오는 곳이 있다 — 약국은 뺀다. */
+      if (/약국|pharmacy|nhà thuốc|tiệm thuốc/i.test(cm)) return false;
+      return true;
+    }
+    if (/약국|pharmacy|nhà thuốc|tiệm thuốc/i.test(cm)) return false;
+    return /병원|의원|치과|한의원|clinic|hospital|dental|dentist/i.test(cm);
+  }
+  /* 주유소 칩 (2026-12-22 의장 지시) — 국내 공공데이터 소매/연료 소매/주유소·가스 충전소.
+     해외(OSM) 데이터에는 드물게만 들어 있어(상호·소분류에 fuel·petrol 등) 그 경우도 잡는다.
+     해외 도시 대부분은 라이브 통합 검색(places-search '주유소')이 결과를 채운다. */
+  function GAS_TEST(it) {
+    var m = String(it.catM || ''), s = String(it.catS || ''), n = String(it.name || '');
+    var ms = m + ' ' + s;
+    if (/연료 소매|주유소|가스 충전소|충전소/.test(ms)) return true;
+    if (/주유/.test(n)) return true;
+    return /fuel|petrol|gas station|gasstation|trạm xăng|xăng dầu|petrolimex|pvoil/i.test(ms + ' ' + n);
+  }
   /* 한식 — 국내 공공데이터는 중분류 '한식'이 있지만, 해외(OpenStreetMap) 데이터에는
      '한식' 중분류가 아예 없는 도시가 있다(나트랑·푸꾸옥 등). 그런 도시에서는 상호·소분류에
      남은 한국어 표기(korean·seoul·김치·삼겹…)나 한글 상호로 한식당을 잡는다.
@@ -523,6 +547,11 @@
     CAT_CHIP['음식'] = food; CAT_CHIP['맛집'] = food;
     /* 「호텔」 칩 — 대분류 '숙박'만 정확히 거른다(식당·약국 등 다른 업종이 섞이지 않는다). */
     CAT_CHIP['숙박'] = stay; CAT_CHIP['호텔'] = stay; CAT_CHIP['hotel'] = stay;
+    /* 「병원」·「주유소」 칩 (2026-12-22) — 대분류가 아니라 중분류·소분류에 기인 별칭이라 전용 규칙을 건다. */
+    var hosp = rule(HOSPITAL_TEST);
+    var gas = rule(GAS_TEST);
+    CAT_CHIP['병원'] = hosp; CAT_CHIP['hospital'] = hosp; CAT_CHIP['clinic'] = hosp;
+    CAT_CHIP['주유소'] = gas; CAT_CHIP['gas'] = gas;
     /* 「지금 영업중」 — 영업시간이 지금 시각을 포함하는 매장만 (hours 없는 매장·해석 못한 시간은 제외) */
     CAT_CHIP['open'] = rule(ohOpenNow);
   })();
@@ -552,7 +581,7 @@
   function stripChipTerms(q) {
     return terms(q).filter(function (t) {
       var rules = tokenTest(t);
-      return !rules || !rules.some(function (r) { return r.test === CAFE_TEST || r.test === FOOD_TEST || r.test === STAY_TEST; });
+      return !rules || !rules.some(function (r) { return r.test === CAFE_TEST || r.test === FOOD_TEST || r.test === STAY_TEST || r.test === HOSPITAL_TEST || r.test === GAS_TEST; });
     }).join(' ').trim();
   }
   var CAT_CHIP_LABEL = {
@@ -564,6 +593,10 @@
     '숙박': ['호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'],
     '호텔': ['호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'],
     'hotel': ['호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'],
+    '병원': ['병원', 'Hospitals', 'Bệnh viện', '病院', '医院'],
+    'hospital': ['병원', 'Hospitals', 'Bệnh viện', '病院', '医院'],
+    '주유소': ['주유소', 'Gas', 'Trạm xăng', 'ガソリン', '加油站'],
+    'gas': ['주유소', 'Gas', 'Trạm xăng', 'ガソリン', '加油站'],
     'open': ['지금 영업중', 'Open now', 'Đang mở', '営業中', '營業中']
   };
   function catLabel(key) { var a = CAT_CHIP_LABEL[key]; return a ? TT(a) : String(key || ''); }
@@ -2127,6 +2160,17 @@
     if (cats.indexOf('숙박') < 0) {
       out += '<option value="숙박"' + (cur === '숙박' ? ' selected' : '') + '>' + TT(CAT_CHIP_LABEL['숙박']) + ' (' + nfmt(stayN) + ')</option>';
     }
+    /* 병원·주유소 칩 별칭도 업종 선택기에 둔다 — 칩을 눌렀을 때 선택기가 「전체 업종」으로 보이지 않게. */
+    var hospN = 0;
+    (state.items || []).forEach(function (it) { if (HOSPITAL_TEST(it)) hospN++; });
+    if (cats.indexOf('병원') < 0 && hospN > 0) {
+      out += '<option value="병원"' + (cur === '병원' ? ' selected' : '') + '>' + TT(CAT_CHIP_LABEL['병원']) + ' (' + nfmt(hospN) + ')</option>';
+    }
+    var gasN = 0;
+    (state.items || []).forEach(function (it) { if (GAS_TEST(it)) gasN++; });
+    if (cats.indexOf('주유소') < 0 && gasN > 0) {
+      out += '<option value="주유소"' + (cur === '주유소' ? ' selected' : '') + '>' + TT(CAT_CHIP_LABEL['주유소']) + ' (' + nfmt(gasN) + ')</option>';
+    }
     cats.forEach(function (c) {
       out += '<option value="' + esc(c) + '"' + (cur === c ? ' selected' : '') + '>' + esc(c) + ' (' + nfmt(state.byCatL[c]) + ')</option>';
     });
@@ -3558,6 +3602,8 @@
       batchRun.state = 'defer';
       paintBatchNote();
     }
+    /* 앱의 AI 요약(추천 후보 비교)도 점수·리뷰가 붙은 상태로 다시 그린다. */
+    try { document.dispatchEvent(new CustomEvent('kamf:ikbatch')); } catch (e) {}
   }
 
   /* 사장님 모드·다른 곳에서 데스크톱 표까지 반영할 때 — 점수만 노출 */
@@ -3853,6 +3899,33 @@
     setFilters: function (cat, dong) { state.cat = cat || ''; state.dong = dong || ''; paint(); },
     /* 현위치 좌표가 새로 잡혔을 때(GPS 도착·내 위치 버튼) 기본 화면 정렬을 다시 계산해 그린다. */
     reorder: function () { if (state.items && state.items.length) paint(); },
+    /* AI 한 줄 요약의 「추천 후보 비교」 — 현재 결과 상위 n곳을 확인된 값만 담아 돌려준다(2026-12-22).
+       점수·리뷰는 3사 종합 분석 캐시에 있는 값만, 거리는 현위치 좌표에서 계산한 값만 넣는다. */
+    candidates: function (n) {
+      var out = [];
+      var up = userCoord();
+      var lim = Math.max(1, Math.min(10, Number(n) || 5));
+      (state.results || []).slice(0, lim).forEach(function (it) {
+        var cparts = [];
+        if (it.catM) cparts.push(it.catM);
+        if (it.catS && it.catS !== it.catM) cparts.push(it.catS);
+        var o = { id: it.id, name: it.name, cat: cparts.join(' · ') || it.catL || '', catL: it.catL || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', flag: it.flags || 0, score: null, reviews: null, dist: null, src: 'ik' };
+        var e = null;
+        try { e = rateCacheGet(rateKey({ id: it.id, name: it.name, address: it.addr || '' })); } catch (err) { e = null; }
+        if (e && e.data) {
+          var sc = kamfScore(e.data);
+          if (sc && sc.score != null) o.score = sc.score;
+          if (sc && sc.reviews != null) o.reviews = sc.reviews;
+        }
+        if (up && isFinite(Number(it.lat)) && isFinite(Number(it.lng))) {
+          o.dist = Math.round(Math.hypot((Number(it.lat) - up.lat) * 111320, (Number(it.lng) - up.lng) * 111320 * Math.cos(Number(it.lat) * Math.PI / 180)));
+        }
+        out.push(o);
+      });
+      return out;
+    },
+    /* 현위치 좌표(앱이 읽은 GPS·IP 포함) */
+    userCoord: function () { return userCoord(); },
     scan: scan,
     openDetail: openDetail,
     ratingBlock: ratingBlock,

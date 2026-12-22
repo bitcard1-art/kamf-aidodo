@@ -591,13 +591,13 @@
 
   /* ---------------- toast ---------------- */
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, ms) {
     const el = $('#toast');
     if (!el) return;
     el.textContent = msg;
     el.classList.add('on');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('on'), 3200);
+    toastTimer = setTimeout(() => el.classList.remove('on'), Number(ms) > 0 ? Number(ms) : 3200);
   }
 
   /* ---------------- demo: store chrome ---------------- */
@@ -4603,12 +4603,14 @@
     if (!host) return;
     dfSector = 'local';
     const total = DIR_ORDER.length;
-    /* 첫 화면 빠른 칩은 [내 주변] + 맛집·카페·호텔 3개만 (2026-12-21).
+    /* 첫 화면 빠른 칩은 [내 주변] + 맛집·카페·호텔·병원·주유소 5개 (2026-12-22 의장 지시로 병원·주유소 추가).
        「지금 영업중」은 해외·국내 구분 없이 뺐고, 누르면 엉망이던 지역 트렌드 줄도 뺐다. */
     const chips = [
-      ['음식', L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食')],
-      ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡')],
-      ['숙박', L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店')]
+      ['음식', L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食'), '🍽️'],
+      ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'), '☕'],
+      ['숙박', L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'), '🛏️'],
+      ['병원', L5('병원', 'Hospitals', 'Bệnh viện', '病院', '医院'), '🏥'],
+      ['주유소', L5('주유소', 'Gas', 'Trạm xăng', 'ガソリン', '加油站'), '⛽']
     ];
     host.innerHTML = '' +
       /* 구글 지도형(map-first) 첫 화면 (2026-12-21) —
@@ -4635,7 +4637,7 @@
               '<div class="df-quickchips" role="group" aria-label="' + L5('빠른 조건', 'Quick filters', 'Bộ lọc nhanh', 'クイック条件', '快速條件') + '">' +
                 '<button type="button" class="df-nearchip" data-dnear title="' + L5('위치를 허용하시면 지금 계신 곳에서 가장 가까운 시·군·구(국내 256곳·해외 95개 도시)로 지도를 옮깁니다.', 'Allow location and the map moves to the nearest district — 256 in Korea and 95 cities abroad.', 'Cho phép vị trí để bản đồ chuyển tới quận/huyện gần nhất — 256 ở Hàn Quốc và 95 thành phố nước ngoài.', '位置情報を許可すると、今いる場所に一番近い市区郡（韓国256・海外95都市）へ地図を移します。', '允許位置後，地圖會移到離您最近的市郡區（韓國 256 處、海外 95 城市）。') + '">' + PL_ICON.pin + '<span>' + L5('내 주변', 'Near me', 'Quanh đây', '近く', '附近') + '</span></button>' +
                 chips.map(function (c) {
-                  return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false">' + c[1] + '</button>';
+                  return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false"><span class="df-chip-ico" aria-hidden="true">' + c[2] + '</span>' + c[1] + '</button>';
                 }).join('') +
               '</div>' +
             '</div>' +
@@ -4662,6 +4664,8 @@
             /* 후보 1곳을 고르면 하단 시트에는 이 상세 카드 1장만 남긴다 (2026-12-21) */
             '<div class="df-detail" id="dfDetail" hidden></div>' +
             '<div class="df-ainote" id="dfAiNote" hidden></div>' +
+            /* 주변 대표 랜드마크 — 거리 구간 2묶음 (2026-12-22). 첫 화면(검색 없음)에서만 채워진다. */
+            '<section class="df-lmk" id="dfLandmarks" hidden></section>' +
             '<p class="df-searchhint df-hint-one" id="dfSearchHint" hidden></p>' +
             /* 「케이알시스」·「KRSYS」 검색에서만 결과 맨 위에 공식 카드를 띄운다 — 매장 숫자·필터에는 관여하지 않는다. */
             '<div class="df-krsys-hit" id="dfKrsysHit" hidden></div>' +
@@ -4946,6 +4950,7 @@
     /* 첫 화면 기본 목록의 거리·랜드마크 가중 정렬(iksan.js)이 이 좌표를 읽는다 — GPS 가 늦게 잡혀도 다시 계산한다. */
     try { window.KAMF_USER_COORD = { lat: lat, lng: lng }; } catch (e) {}
     try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.reorder) window.KAMF_IKSAN.reorder(); } catch (e) {}
+    try { dfRenderLandmarks(); } catch (e) {}
     setTimeout(function () { try { if (!dfDetail && !dirQuery && !dirChip && !dirSit && window.KAMF_IKSAN && window.KAMF_IKSAN.reorder) window.KAMF_IKSAN.reorder(); } catch (e) {} }, 500);
     const cur = (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? window.KAMF_IKSAN.region() : '';
     const label = dfRegionLabel(near);
@@ -6578,26 +6583,104 @@
      해결: 아래 상태를 history.pushState({kamf:...}) 로 한 단계씩 쌓고 popstate 에서 되돌린다.
        dir(첫 화면) → results(검색 결과) → detail(매장 상세) → [suggest(후보) · sheet(시트 접힘) · overlay(모달)]
      뒤로 가기: detail→results→dir→(한 번 더 눌러야 사이트 이탈). URL 쿼리(?qr= 등)는 건드리지 않는다. */
-  const DF_HIST_KINDS = { dir: 1, results: 1, detail: 1, suggest: 1, sheet: 1, overlay: 1 };
+  const DF_HIST_KINDS = { dir: 1, results: 1, detail: 1, suggest: 1, sheet: 1, overlay: 1, exit: 1 };
+  /* 첫 화면(dir)에서 뒤로 가기를 한 번 더 잡기 위한 'exit 가드' 항목(2026-12-22 의장 지시).
+     화면은 그대로 첫 화면(dir)이고 history 최상단 항목만 exit 다.
+     · 앞으로 가는 동작(검색 결과·후보·상세·모달)은 이 가드 항목을 replaceState 로 바꿔 써서(dir 항목이
+       반복해서 쌓이지 않는다).
+     · 첫 화면으로 돌아오면(dfHistArmExit) exit 가드를 딱 한 단계만 다시 둔다.
+     · 첫 화면에서 뒤로 가기 1회 → 하단 토스트 "한 번 더 누르면 나가요"(2초) · 2초 안에 한 번 더 → 이탈. */
   const dfHistDetailMap = {};
   let dfHistDetailSeq = 0;
   let dfHistSkipPop = false;     /* 오버레이 닫기 버튼·시트 펼치기로 직접 되돌릴 때 popstate 재적용을 건너뛴다 */
   let dfHistApplying = false;    /* popstate 로 상태를 적용하는 중 — 기록을 다시 쌓지 않는다 */
   let dfHistHandledAt = 0;       /* 마지막 popstate 처리 시각 — hashchange 의 syncFromLocation 중복 처리·스크롤 초기화 방지 */
   let dfHistPopTimer = 0;
+  let dfHistGuardTop = false;    /* 최상단 항목이 exit 가드인지(화면은 첫 화면) */
+  let dfHistExitAt = 0;          /* 첫 화면에서 뒤로 가기 1회를 누른 시각 — 2초 안에 한 번 더 누르면 나간다 */
+  const DF_EXIT_MS = 2000;
 
   function dfHistState() { try { return history.state || null; } catch (e) { return null; } }
-  function dfHistKind() { const s = dfHistState(); return (s && s.kamf) || ''; }
+  function dfHistRawKind() { const s = dfHistState(); return (s && s.kamf) || ''; }
+  /* 화면 단계 — exit 가드가 최상단이어도 화면은 dir(첫 화면)다. */
+  function dfHistKind() { const k = dfHistRawKind(); return k === 'exit' ? 'dir' : k; }
   function dfHistUrl() { return location.pathname + location.search + location.hash; }
   function dfHistCtx(extra) {
     return Object.assign({ q: String(dirQuery || ''), chip: String(dirChip || ''), sit: String(dirSit || '') }, extra || {});
   }
   function dfHistReplace(state) {
     try { history.replaceState(Object.assign({ kamf: 'dir' }, state), '', dfHistUrl()); } catch (e) {}
+    dfHistGuardTop = false;
   }
   function dfHistPush(state) {
+    const st = Object.assign({ kamf: 'dir', q: '', chip: '', sit: '' }, state);
     try {
-      history.pushState(Object.assign({ kamf: 'dir', q: '', chip: '', sit: '' }, state), '', dfHistUrl());
+      /* 첫 화면의 exit 가드 항목 위로 이동할 때는 새로 쌓지 않고 그 항목을 바꿔 쓴다 —
+         dir 항목이 두 번 쌓여 뒤로 가기가 한 번 더 필요해지는 것을 막는다. */
+      if (dfHistRawKind() === 'exit' && st.kamf !== 'exit') {
+        history.replaceState(st, '', dfHistUrl());
+        dfHistGuardTop = false;
+        return;
+      }
+      history.pushState(st, '', dfHistUrl());
+      dfHistGuardTop = st.kamf === 'exit';
+    } catch (e) {}
+  }
+  /* 첫 화면(dir) 최상단에 exit 가드 항목을 딱 하나 둔다. 이미 있으면 아무것도 하지 않는다. */
+  function dfHistArmExit() {
+    if (mode !== 'guest' || plView !== 'dir') return;
+    if (dfHistRawKind() !== 'dir') return;
+    try {
+      history.pushState(Object.assign({ kamf: 'exit' }, dfHistCtx()), '', dfHistUrl());
+      dfHistGuardTop = true;
+    } catch (e) {}
+  }
+  /* 이전 문서가 있는 자리인지 — 첫 진입 때 history.length 로 판단해 탭(sessionStorage)에 기억한다.
+     새 탭·PWA 시작처럼 이전 문서가 없으면 가드를 다시 두지 않고 브라우저 기본 뒤로 가기에 맡긴다. */
+  function dfHistPrevKnown() {
+    try { return sessionStorage.getItem('kamf.hp') === '1'; } catch (e) { return false; }
+  }
+  function dfHistNativeExit() {
+    try { return !!(window.AIDODO_NATIVE && typeof window.AIDODO_NATIVE.exitApp === 'function'); } catch (e) { return false; }
+  }
+  /* 첫 화면에서 뒤로 가기 1회 — 2초 안의 두 번째면 이탈, 아니면 하단 토스트. */
+  function dfHistOnDirBack() {
+    const now = Date.now();
+    if (dfHistExitAt && (now - dfHistExitAt) <= DF_EXIT_MS) {
+      dfHistExitAt = 0;
+      dfHistExitNow();
+      return;
+    }
+    dfHistExitAt = now;
+    toast(L5('한 번 더 누르면 나가요', 'Press back again to exit', 'Nhấn lần nữa để thoát', 'もう一度押すと終了します', '再按一次即可離開'), DF_EXIT_MS);
+    /* 두 번째 뒤로 가기도 잡을 수 있게 exit 가드 한 단계만 다시 둔다.
+       단, 이전 문서가 없고 네이티브 종료 수단도 없는 새 탭·PWA 시작이면 가드를 다시 두지 않는다 —
+       다음 뒤로 가기는 브라우저 기본 동작(탭·앱 닫기)으로 나가게 된다. */
+    if (dfHistPrevKnown() || dfHistNativeExit()) dfHistArmExit();
+  }
+  function dfHistExitNow() {
+    /* ① AIDODO 네이티브 앱(Android WebView) — 바로 앱 종료 */
+    try { if (dfHistNativeExit() && window.AIDODO_NATIVE.exitApp()) return; } catch (e) {}
+    /* ② 이전 문서가 있으면 그리로 (가드가 소비된 지금 첫 화면 항목에서 한 칸 뒤로) */
+    try { history.back(); } catch (e) {}
+    /* ③ 이전 문서가 없어 아무 일도 없었으면 window.close() 로 닫아 본다(설치형 PWA 등) */
+    setTimeout(function () { try { window.close(); } catch (e) {} }, 160);
+  }
+  /* Android WebView(Capacitor) 네이티브 backButton 리스너(native-bridge.js)가 부르는 훅.
+     true 를 돌려주면 네이티브가 history.back()/exitApp() 을 하지 않는다. */
+  function dfHistOnNativeBack() {
+    if (mode !== 'guest' || plView !== 'dir') return false;
+    if (dfHistRawKind() === 'exit') return false;   /* 가드가 있으면 네이티브가 history.back() → popstate(dfHistOnDirBack) */
+    if (dfHistRawKind() === 'dir') { dfHistOnDirBack(); return true; }
+    return false;   /* results·detail 등은 history.back() 으로 SPA popstate 복귀 */
+  }
+  try { window.KAMF_BACK = { onNativeBack: dfHistOnNativeBack }; } catch (e) {}
+  /* 손님 지도 밖의 항목(사장님 모드 ?mode=owner · 매장 페이지 #store-*)을 쌓을 때도
+     첫 화면의 exit 가드 위로는 새로 쌓지 않고 가드 항목을 바꿔 쓴다. */
+  function dfHistPushOther(state, url) {
+    try {
+      if (dfHistRawKind() === 'exit') { history.replaceState(state, '', url); dfHistGuardTop = false; }
+      else history.pushState(state, '', url);
     } catch (e) {}
   }
 
@@ -6812,9 +6895,17 @@
       const fresh = dfHistEnsureDirView();
       dfUserSearchQ = '';
       if (!fresh) dfRunSearch(false);
-      if (!isRes) dfScrollInstant(0);
+      if (!isRes) {
+        dfScrollInstant(0);
+        /* 브라우저가 popstate 뒤 늦게 저장된 스크롤을 되돌리는 경우가 있어 한 번 더 올린다(첫 화면만) */
+        setTimeout(function () { if (plView === 'dir' && !dfDetail && !dirQuery && !dirChip && !dirSit) dfScrollInstant(0); }, 90);
+      }
       else if (fresh) dfScrollResultsNow(60);
     } finally { dfHistApplying = false; }
+    /* 첫 화면(dir)으로 돌아오면 다음 뒤로 가기를 잡을 exit 가드를 딱 한 단계 둔다. */
+    if (!(st && st.kamf === 'results')) {
+      if (dfHistRawKind() === 'exit') dfHistGuardTop = true; else dfHistArmExit();
+    }
   }
   function dfHistApplyDetail(st) {
     const item = st && st.d ? dfHistDetailMap[st.d] : null;
@@ -6863,7 +6954,16 @@
   function dfHistOnPop(ev) {
     if (dfHistSkipPop) { dfHistSkipPop = false; return true; }
     const st = ev && ev.state;
-    const k = (st && st.kamf) || '';
+    const raw = (st && st.kamf) || '';
+    const wasGuard = dfHistGuardTop;
+    if (raw !== 'exit') dfHistGuardTop = false;
+    /* 첫 화면 최상단의 exit 가드를 뒤로 가기로 소비했다 — 화면은 이미 첫 화면(dir)이다. */
+    if (raw === 'dir' && wasGuard) {
+      dfHistHandledAt = Date.now();
+      dfHistOnDirBack();
+      return true;
+    }
+    const k = raw === 'exit' ? 'dir' : raw;
     if (k === 'dir' || k === 'results') { dfHistApplyView(st); dfHistHandledAt = Date.now(); return true; }
     if (k === 'detail') { dfHistApplyDetail(st); dfHistHandledAt = Date.now(); return true; }
     if (k === 'suggest') { dfHistApplySuggest(st); dfHistHandledAt = Date.now(); return true; }
@@ -6882,6 +6982,10 @@
     if (mode !== 'guest' || plView !== 'dir') return;
     const cur = dfHistState();
     const ours = cur && DF_HIST_KINDS[cur.kamf];
+    /* 첫 진입(우리 상태가 아닌 항목)이면 그 항목 앞에 문서가 있는지(history.length)를 이 탭에 기억한다. */
+    if (!ours) {
+      try { sessionStorage.setItem('kamf.hp', history.length > 1 ? '1' : '0'); } catch (e) {}
+    }
     const active = !!(String(dirQuery || '').trim() || dirChip || dirSit);
     if (!ours) {
       dfHistReplace({ kamf: 'dir', q: '', chip: '', sit: '' });
@@ -6892,7 +6996,11 @@
       dfHistReplace({ kamf: 'dir', q: '', chip: '', sit: '' });
     } else if (cur.kamf === 'results' && active) {
       dfHistReplace({ kamf: 'results', q: dirQuery, chip: dirChip, sit: dirSit });
+    } else if (cur.kamf === 'exit') {
+      dfHistGuardTop = true;   /* 새로고침해도 첫 화면 exit 가드를 유지한다 */
     }
+    /* 첫 화면(dir)이면 뒤로 가기 한 번을 잡을 exit 가드를 딱 하나 둔다(이미 있으면 그대로). */
+    if (dfHistRawKind() === 'dir') dfHistArmExit();
   }
   /* 사용자가 닫기 버튼·Escape 로 모달을 닫을 때 — 클릭이면 오버레이 기록도 함께 되돌린다. */
   function dfUserCloseModal(id) {
@@ -7345,7 +7453,7 @@
     const local = dfResIk || 0;
     const hasText = !!dfResText;
     const gpQ = gpQuery || '';
-    const gpUsable = !!(active && hasText && gpQ.length >= 2);
+    const gpUsable = !!(active && gpQ.length >= 2);
     const gpDone = gpUsable && gpDoneQ === gpQ;
     const gpCount = gpDone ? (gpDoneCount || 0) : 0;
     const gpPending = gpUsable && !gpDone;
@@ -7383,6 +7491,7 @@
       if (box && !gpLast.length) box.hidden = true;
     }
     dfRenderAiNote();
+    dfRenderLandmarks();
     dfSheetSyncPeek();
   }
 
@@ -7431,7 +7540,9 @@
       if (!dfPilotHere()) { try { dfMap.closePopup(); } catch (e) {} }
     }
     const eff = dfEffQuery();
-    gpQuery = String(eff || '').trim();
+    /* 검색어가 없어도 병원·주유소 칩은 라이브 통합 검색(places-search)으로 결과를 채운다 —
+       해외(OSM) 데이터에는 주유소가 거의 없고 병원도 적어 지역 DB만으로는 결과가 비거나 빈약하다. */
+    gpQuery = String(eff || '').trim() || dfChipGpQuery();
     const intent = dfIntent(eff);
     /* 검색어에서 동을 인식했고 이미 그 시·군·구에 있으면 행정동 필터로 걸어 "그 동 매장"만 남긴다. */
     const det = dfDetect();
@@ -7442,10 +7553,12 @@
     if (dirChip) {
       all.forEach(function (r) {
         const b = plDataFor(r.key);
-        let ok = true;
+        let ok = false;
         if (dirChip === '비알코올') ok = b.tags.indexOf('cafe') >= 0 || /카페|커피|베이커리|디저트/.test(String(T(b.kind)));
         else if (dirChip === '음식') ok = b.type === 'restaurant';
         else if (dirChip === '숙박') ok = b.type === 'hotel' || (b.tags || []).indexOf('hotel') >= 0 || /호텔|숙박|리조트|모텔|펜션|게스트하우스|호스텔/.test(String(T(b.kind)));
+        else if (dirChip === '병원') ok = /병원|의원|치과|한의원|clinic|hospital/i.test(String(T(b.kind)));
+        else if (dirChip === '주유소') ok = /주유소|연료/.test(String(T(b.kind)));
         if (!ok) r.m.ok = false;
       });
     }
@@ -8018,7 +8131,7 @@
     /* 실시간 통합 검색(gp) 상태 — 같은 검색어의 결과가 도착했는지. */
     const gpQ = gpQuery || '';
     const hasText = !!intent.text;
-    const gpUsable = !!(hasText && gpQ && gpQ.length >= 2);
+    const gpUsable = !!(gpQ && gpQ.length >= 2);
     const gpDone = gpUsable && gpDoneQ === gpQ;
     const gpCount = gpDone ? (gpDoneCount || 0) : 0;
     const gpPending = gpUsable && !gpDone;
@@ -8041,10 +8154,13 @@
         (region ? region + '找不到' : '目前地區找不到') + '符合「' + Lb + '」的店家。請換個地區或搜尋字詞再試。');
     }
     box.classList.toggle('is-loading', !!(gpPending && total === 0));
+    /* 추천 후보 1~5 비교 — 결과가 있을 때만, 확인된 값만. */
+    const cmpList = total > 0 ? dfCompareCandidates(5) : [];
+    const cmpHtml = cmpList.length ? dfCompareHtml(cmpList) : '';
     box.innerHTML =
       '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
       dongNote + regNote +
-      '<p class="df-ai-body">' + body + '</p>';
+      '<p class="df-ai-body">' + body + '</p>' + cmpHtml;
   }
 
   function dirChipLabel(k) {
@@ -8053,8 +8169,210 @@
       '비알코올': L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'),
       '숙박': L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'),
       '호텔': L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'),
-      'hotel': L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店')
+      'hotel': L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'),
+      '병원': L5('병원', 'Hospitals', 'Bệnh viện', '病院', '医院'),
+      '주유소': L5('주유소', 'Gas', 'Trạm xăng', 'ガソリン', '加油站')
     }[k] || k;
+  }
+  /* 병원·주유소 칩 → 라이브 통합 검색(places-search) 검색어. 해외·국내 모두 이 말로 결과가 확인되었다(2026-12-22 실측). */
+  function dfChipGpQuery() {
+    if (!dirChip) return '';
+    return ({ '병원': '병원', '주유소': '주유소' })[dirChip] || '';
+  }
+
+  /* ── 추천 후보 비교 (2026-12-22 의장 지시) ─────────────────────────────
+     참고 스타일: 후보 1~5번을 「번호. 이름 — 왜 좋은지 1줄 [추천] + 주의점」으로 나란히 비교.
+     확인된 값(업종·3사 종합 점수/리뷰·구글 평점·거리·영업시간·전화번호 유무)만 보여 준다. 없는 값은 지어내지 않는다. */
+  let dfCmpList = [];
+  function dfBasePoint() {
+    try {
+      const u = window.KAMF_USER_COORD;
+      if (u && isFinite(Number(u.lat)) && isFinite(Number(u.lng))) return { lat: Number(u.lat), lng: Number(u.lng) };
+      const g = window.KAMF_GEO_STATE;
+      if (g && g.lat != null && g.lng != null && isFinite(Number(g.lat)) && isFinite(Number(g.lng))) return { lat: Number(g.lat), lng: Number(g.lng) };
+    } catch (e) {}
+    return null;
+  }
+  function dfDistM(lat, lng) {
+    const b = dfBasePoint();
+    const a = Number(lat), o = Number(lng);
+    if (!b || !isFinite(a) || !isFinite(o) || Math.abs(a) > 90 || Math.abs(o) > 180 || (a === 0 && o === 0)) return null;
+    return Math.round(Math.hypot((a - b.lat) * 111320, (o - b.lng) * 111320 * Math.cos(a * Math.PI / 180)));
+  }
+  function dfDistText(m) {
+    if (m == null || !isFinite(m)) return '';
+    if (m < 1000) return Math.max(10, Math.round(m / 10) * 10) + 'm';
+    return (Math.round(m / 100) / 10) + 'km';
+  }
+  function dfCompareCandidates(n) {
+    const lim = n || 5;
+    const out = [];
+    try {
+      const ik = window.KAMF_IKSAN;
+      if (ik && typeof ik.candidates === 'function' && (dfResIk || 0) > 0) {
+        (ik.candidates(lim) || []).forEach(function (c) { if (c && c.name) out.push(c); });
+      }
+    } catch (e) {}
+    if (!out.length) {
+      (gpLast || []).slice(0, lim).forEach(function (s, i) {
+        if (!s || !s.name) return;
+        out.push({
+          src: 'gp', idx: i, name: String(s.name), cat: s.category || '', addr: s.address || '',
+          lat: s.lat, lng: s.lng, flag: 0, score: null,
+          rating: (typeof s.rating === 'number' && s.rating > 0) ? s.rating : null,
+          reviews: (typeof s.review_count === 'number' && s.review_count > 0) ? s.review_count : null,
+          hours: '', phone: '', dist: dfDistM(s.lat, s.lng)
+        });
+      });
+    }
+    return out;
+  }
+  function dfCmpWhy(c) {
+    const bits = [];
+    if (c.cat) bits.push(c.cat);
+    if (c.score != null) bits.push(L5('KAMF 추천 ★' + Number(c.score).toFixed(1), 'KAMF score ★' + Number(c.score).toFixed(1), 'Điểm KAMF ★' + Number(c.score).toFixed(1), 'KAMF推薦 ★' + Number(c.score).toFixed(1), 'KAMF 推薦 ★' + Number(c.score).toFixed(1)) + (c.reviews ? L5(' · 리뷰 ' + Number(c.reviews).toLocaleString(), ' · ' + Number(c.reviews).toLocaleString() + ' reviews', ' · ' + Number(c.reviews).toLocaleString() + ' đánh giá', ' · 口コミ ' + Number(c.reviews).toLocaleString(), ' · 評論 ' + Number(c.reviews).toLocaleString()) : ''));
+    else if (c.rating != null) bits.push('★ ' + Number(c.rating).toFixed(1) + (c.reviews ? ' (' + Number(c.reviews).toLocaleString() + ')' : ''));
+    if (c.flag === 1) bits.push(L5('백년가게', '100-year store', 'quán 100 năm', '百年店', '百年老店'));
+    else if (c.flag === 2) bits.push(L5('백년소공인', '100-year maker', 'cơ sở 100 năm', '百年小工人', '百年小工匠'));
+    if (!bits.length) bits.push(L5('검색 결과 상위', 'Top search result', 'Kết quả đầu bảng', '検索結果の上位', '搜尋結果前段'));
+    return bits.join(' · ');
+  }
+  function dfCmpCaution(c) {
+    const bits = [];
+    if (c.dist != null) bits.push(L5('거리 ' + dfDistText(c.dist), dfDistText(c.dist) + ' away', 'cách ' + dfDistText(c.dist), '距離 ' + dfDistText(c.dist), '距離 ' + dfDistText(c.dist)));
+    if (c.hours) bits.push(L5('영업시간 ' + c.hours, 'Hours ' + c.hours, 'Giờ ' + c.hours, '営業時間 ' + c.hours, '營業時間 ' + c.hours));
+    else bits.push(L5('영업시간 정보 없음', 'no hours listed', 'chưa có giờ mở cửa', '営業時間情報なし', '無營業時間資訊'));
+    if (c.src === 'ik' && !c.phone) bits.push(L5('전화번호 미등록', 'no phone listed', 'chưa có số điện thoại', '電話番号なし', '未登錄電話'));
+    return bits.slice(0, 2).join(' · ');
+  }
+  function dfCompareHtml(list) {
+    dfCmpList = list;
+    const rows = list.map(function (c, i) {
+      return '<li class="df-cmp-i' + (i === 0 ? ' is-rec' : '') + '">' +
+        '<button type="button" class="df-cmp-b" data-cmp-idx="' + i + '">' +
+          '<span class="df-cmp-n" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="df-cmp-tx">' +
+            '<span class="df-cmp-h"><b class="df-cmp-name">' + esc(c.name) + '</b>' + (i === 0 ? '<span class="df-cmp-tag">' + L5('추천', 'Pick', 'Đề xuất', 'おすすめ', '推薦') + '</span>' : '') + '</span>' +
+            '<span class="df-cmp-why">' + esc(dfCmpWhy(c)) + '</span>' +
+            '<span class="df-cmp-cau">' + L5('주의', 'Check', 'Lưu ý', '注意', '注意') + ' · ' + esc(dfCmpCaution(c)) + '</span>' +
+          '</span>' +
+        '</button></li>';
+    }).join('');
+    return '<div class="df-cmp" aria-label="' + L5('추천 후보 비교', 'Top picks compared', 'So sánh ứng viên hàng đầu', '候補比較', '推薦候選比較') + '">' +
+      '<p class="df-cmp-t">' + PL_ICON.ai + '<b>' + L5('추천 후보 1~' + list.length, 'Top ' + list.length + ' picks compared', 'Top ' + list.length + ' ứng viên', '上位' + list.length + '件の比較', '前 ' + list.length + ' 名候選比較') + '</b><span>' + L5('확인된 값만 표시', 'verified facts only', 'chỉ giá trị đã xác nhận', '確認済みの値のみ', '僅顯示確認值') + '</span></p>' +
+      '<ol class="df-cmp-list">' + rows + '</ol>' +
+    '</div>';
+  }
+  function dfCmpOpen(i) {
+    const c = dfCmpList[i];
+    if (!c) return;
+    if (c.src === 'gp') {
+      const s = (gpLast || [])[c.idx];
+      if (s) { try { dfShowDetail(dfSgFromGp(s)); } catch (e) {} }
+      return;
+    }
+    try { if (window.KAMF_STORE_DETAIL_BY_ID && window.KAMF_STORE_DETAIL_BY_ID(c.id)) return; } catch (e) {}
+    try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.openDetail) window.KAMF_IKSAN.openDetail(c.id); } catch (e) {}
+  }
+
+  /* ── 주변 대표 랜드마크 — 거리 구간 2묶음 (2026-12-22 의장 지시) ─────────────
+     현위치(없으면 지역 중심)에서 실제 좌표가 있는 랜드마크만 거리순으로
+       묶음 1 「바로 옆 (500m 안팎)」 · 묶음 2 「조금 더 나간 곳 (500m~2km)」
+     로 보여 준다. 데이터는 data/landmarks.json — api.aidodo.kr/v1/kamf/places-search
+     실측 응답에서 랜드마크만 선별해 만든 것이다. 누르면 지도 포커스 + 상세가 열린다. */
+  const DF_LMK_KIND = {
+    mall: ['🛍️', '쇼핑몰', 'Shopping mall', 'Trung tâm mua sắm', 'ショッピングモール', '購物中心'],
+    market: ['🏪', '시장', 'Market', 'Chợ', '市場', '市場'],
+    square: ['🌳', '광장·공원', 'Square · park', 'Quảng trường · công viên', '広場・公園', '廣場 · 公園'],
+    museum: ['🏛️', '박물관', 'Museum', 'Bảo tàng', '博物館', '博物館'],
+    temple: ['🛕', '사원·사찰', 'Temple · pagoda', 'Chùa · đền', '寺院・寺', '寺廟'],
+    church: ['⛪', '성당', 'Cathedral', 'Nhà thờ', '大聖堂', '教堂'],
+    tower: ['🗼', '랜드마크 타워', 'Landmark tower', 'Tháp biểu tượng', 'ランドマークタワー', '地標塔'],
+    club: ['🍸', '비치클럽', 'Beach club', 'Câu lạc bộ bãi biển', 'ビーチクラブ', '海灘俱樂部']
+  };
+  let dfLmkData = null, dfLmkLoading = false, dfLmkItems = [];
+  function dfLmkKindLabel(k) { const a = DF_LMK_KIND[k]; if (!a) return ''; const i = LI[lang] != null ? LI[lang] : 0; return a[1 + Math.min(i, 4)] || a[1]; }
+  function dfLmkKindIco(k) { const a = DF_LMK_KIND[k]; return a ? a[0] : '📍'; }
+  function dfLmkEnsure() {
+    if (dfLmkData || dfLmkLoading) return;
+    dfLmkLoading = true;
+    fetch('data/landmarks.json', { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      dfLmkData = (j && j.regions) ? j.regions : {};
+      dfLmkLoading = false;
+      dfRenderLandmarks();
+    }, function () { dfLmkLoading = false; });
+  }
+  function dfRenderLandmarks() {
+    const box = document.getElementById('dfLandmarks');
+    if (!box) return;
+    /* 첫 화면(검색·조건·상세 없음)에서만 보여 준다 — 검색 결과 목록을 방해하지 않는다. */
+    const active = !!(String(dirQuery || '').trim() || dirChip || dirSit || dfDetail);
+    if (active) { box.hidden = true; return; }
+    if (!dfLmkData) { dfLmkEnsure(); box.hidden = true; return; }
+    const region = (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? window.KAMF_IKSAN.region() : '';
+    const reg = dfLmkData[region];
+    if (!reg || !reg.items || !reg.items.length) { box.hidden = true; return; }
+    let base = dfBasePoint();
+    let baseTxt = '';
+    if (base) baseTxt = L5('현위치 기준', 'from your location', 'theo vị trí của bạn', '現在地基準', '以您的定位為準');
+    else if (reg.center) {
+      base = { lat: reg.center[0], lng: reg.center[1] };
+      baseTxt = L5((reg.name || region) + ' 중심 기준', 'from the ' + (reg.nameEn || region) + ' centre', 'theo trung tâm ' + (reg.name || region), (reg.name || region) + ' 中心基準', '以' + (reg.name || region) + '中心為準');
+    }
+    if (!base) { box.hidden = true; return; }
+    const near = [], far = [];
+    reg.items.forEach(function (it) {
+      const la = Number(it.lat), lo = Number(it.lng);
+      if (!isFinite(la) || !isFinite(lo) || Math.abs(la) > 90 || Math.abs(lo) > 180 || (la === 0 && lo === 0)) return;
+      const d = Math.round(Math.hypot((la - base.lat) * 111320, (lo - base.lng) * 111320 * Math.cos(la * Math.PI / 180)));
+      if (d > 2000) return;
+      (d <= 500 ? near : far).push(Object.assign({}, it, { dist: d }));
+    });
+    near.sort(function (a, b) { return a.dist - b.dist; });
+    far.sort(function (a, b) { return a.dist - b.dist; });
+    const n1 = near.slice(0, 8), n2 = far.slice(0, 12);
+    if (!n1.length && !n2.length) { box.hidden = true; return; }
+    dfLmkItems = n1.concat(n2);
+    const rowHtml = function (it) {
+      const idx = dfLmkItems.indexOf(it);
+      const nm = lang === 'ko' ? (it.ko || it.en || it.name) : (it.en || it.ko || it.name);
+      const kindLbl = dfLmkKindLabel(it.k);
+      const rt = it.r ? ' · ★ ' + Number(it.r).toFixed(1) : '';
+      return '<li><button type="button" class="df-lmk-i" data-lmk-idx="' + idx + '" title="' + esc(nm + ' · ' + kindLbl + rt) + '">' +
+        '<span class="df-lmk-ico" aria-hidden="true">' + dfLmkKindIco(it.k) + '</span>' +
+        '<b class="df-lmk-n">' + esc(nm) + '</b>' +
+        '<span class="df-lmk-d">' + esc(dfDistText(it.dist)) + '</span>' +
+      '</button></li>';
+    };
+    const groupHtml = function (title, sub, list, cls) {
+      if (!list.length) return '';
+      return '<div class="df-lmk-grp ' + cls + '">' +
+        '<p class="df-lmk-gt"><b>' + title + '</b><span>' + sub + '</span></p>' +
+        '<ul class="df-lmk-list">' + list.map(rowHtml).join('') + '</ul>' +
+      '</div>';
+    };
+    box.innerHTML =
+      '<div class="df-lmk-h"><b>' + L5('📍 주변 대표 랜드마크', '📍 Landmarks around here', '📍 Địa danh quanh đây', '📍 周辺の代表ランドマーク', '📍 周邊代表地標') + '</b><span>' + esc(baseTxt) + '</span></div>' +
+      '<div class="df-lmk-gs">' +
+        groupHtml(L5('바로 옆', 'Right nearby', 'Ngay bên cạnh', 'すぐ近く', '就在旁邊'), L5('500m 안팎', 'around 500m', 'khoảng 500m', '500m前後', '約 500m'), n1, 'is-near') +
+        groupHtml(L5('조금 더 나간 곳', 'A little further', 'Xa hơn một chút', '少し足を伸ばして', '再走遠一點'), L5('500m~2km', '500m~2km', '500m~2km', '500m〜2km', '500m~2km'), n2, 'is-far') +
+      '</div>';
+    box.hidden = false;
+  }
+  function dfLmkOpen(i) {
+    const it = dfLmkItems[i];
+    if (!it) return;
+    const nm = lang === 'ko' ? (it.ko || it.en || it.name) : (it.en || it.ko || it.name);
+    const item = {
+      src: 'gp', id: it.id, name: nm, category: [dfLmkKindLabel(it.k), it.catEn || ''].filter(Boolean).join(' · '),
+      address: it.addr || '', lat: it.lat, lng: it.lng,
+      rating: (typeof it.r === 'number' && it.r > 0) ? it.r : 0,
+      review_count: (typeof it.n === 'number' && it.n > 0) ? it.n : 0,
+      google_url: it.google_url || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([nm, it.addr || ''].filter(Boolean).join(' ')) + (it.id ? '&query_place_id=' + encodeURIComponent(it.id) : '')),
+      entity_type: 'smb'
+    };
+    try { dfSgHide(); } catch (e) {}
+    try { dfShowDetail(item); } catch (e) {}
   }
 
   /* 헤더는 언제나 한 줄 — 폭이 모자라면 브랜드 타이틀이 잘리는 대신 로그인 버튼 문구를 아이콘만으로 줄인다.
@@ -8702,7 +9020,7 @@
       /* 사용자가 직접 바꿀 때는 기록을 남겨 뒤로가기로 이전 모드(고객 화면 등)로 돌아가게 한다. */
       if (target !== cur) {
         if (opts.noHistory) history.replaceState(null, '', target);
-        else history.pushState({ kamf: 'mode', mode: m }, '', target);
+        else dfHistPushOther({ kamf: 'mode', mode: m }, target);
       }
     } catch (e) {}
     window.scrollTo(0, 0);
@@ -11269,7 +11587,7 @@
       const target = location.pathname + location.search + '#store-' + id + (plTab === 'home' ? '' : '/' + plTab);
       const cur = location.pathname + location.search + location.hash;
       /* 매장 상세는 기록을 쌓아 뒤로가기로 매장 지도(원점)에 돌아오게 한다. */
-      if (target !== cur) history.pushState({ kamf: 'store', store: id }, '', target);
+      if (target !== cur) dfHistPushOther({ kamf: 'store', store: id }, target);
       else history.replaceState({ kamf: 'store', store: id }, '', target);
     } catch (e) {}
     window.scrollTo(0, 0);
@@ -11460,6 +11778,11 @@
         toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 godori@aidodo.kr 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or godori@aidodo.kr.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc godori@aidodo.kr.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または godori@aidodo.kr へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 godori@aidodo.kr。'));
       }
     });
+    /* 3사 종합 분석이 끝나면 추천 후보 비교의 점수·리뷰도 다시 그린다. */
+    document.addEventListener('kamf:ikbatch', function () {
+      try { dfRenderAiNote(); } catch (e) {}
+      try { dfRenderLandmarks(); } catch (e2) {}
+    });
     /* 업종 선택기(#ikCat)를 바꾸면 빠른 조건 칩과 같은 상태로 맞춘다 — 다음 검색에도 유지된다.
        검색어에 남은 업종 낱말(카페·맛집)은 검색칸에서 덜어내 선택기 하나만 조건으로 남긴다. */
     document.addEventListener('kamf:ikcat', function (e) {
@@ -11480,6 +11803,7 @@
        지도가 이전 지역에 머물러 있으면 새 지역으로 옮긴다. */
     document.addEventListener('kamf:ikregion', function () {
       dfRenderMapFallback();
+      try { dfRenderLandmarks(); } catch (e0) {}
       if (!dfMap) return;
       try { dfMap.closePopup(); } catch (e) {}
       gpClearPins();
@@ -11718,6 +12042,19 @@
         if (input) input.value = q;
         try { dfHistPushResults(); } catch (e) {}
         dfRunSearch(true);
+        return;
+      }
+      /* 추천 후보 비교(1~5) · 주변 랜드마크 — 누르면 지도 포커스 + 상세 */
+      const cmpBtn = t.closest('[data-cmp-idx]');
+      if (cmpBtn) {
+        e.preventDefault();
+        dfCmpOpen(Number(cmpBtn.getAttribute('data-cmp-idx')) || 0);
+        return;
+      }
+      const lmkBtn = t.closest('[data-lmk-idx]');
+      if (lmkBtn) {
+        e.preventDefault();
+        dfLmkOpen(Number(lmkBtn.getAttribute('data-lmk-idx')) || 0);
         return;
       }
       const chipBtn = t.closest('[data-dchip]');
