@@ -165,6 +165,7 @@ def main():
         idx = next((c["i"] for c in cards if c["n"] == "Chivas"), None)
         report["chivas_card"] = next((c for c in cards if c["n"] == "Chivas"), None)
         check("chivas-card-found", idx is not None, str(cards[:6]))
+        check("chivas-card-no-rating", report["chivas_card"] is not None and not report["chivas_card"].get("s"), str(report["chivas_card"]))
         if idx is not None:
             pg.click('.ik-gp-card[data-gp-idx="%s"]' % idx)
             pg.wait_for_timeout(2800)

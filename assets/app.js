@@ -5606,8 +5606,9 @@
     });
   }
   function gpPopupHTML(it, i) {
-    const rating = (typeof it.rating === 'number' && it.rating > 0) ? it.rating.toFixed(1) : '';
-    const reviews = (typeof it.review_count === 'number' && it.review_count > 0) ? it.review_count : 0;
+    const gr = gpStoreRating(it);
+    const rating = gr > 0 ? gr.toFixed(1) : '';
+    const reviews = gpStoreReviews(it);
     const addr = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
     return '<div class="df-pop gp-pop">' +
       '<b>' + esc(it.name) + '</b>' +
@@ -5683,6 +5684,22 @@
   function gpValidPlaceId(pid) {
     return /^Ch[A-Za-z0-9_-]{10,}$/.test(String(pid || ''));
   }
+  /* 통합 검색(places-search) 결과의 평점은 진짜 Google place_id(ChIJ…) 가 있는 결과에만 쓴다 —
+     2026-12-22: 디렉토리 매장('Chivas')에 내부 id(osmnode…)·저신뢰 매칭 평점 4.3(144)이 섞여 내려오는 것을 차단. */
+  function gpStoreRating(it) {
+    if (!it) return 0;
+    const pid = it.google_place_id || it.place_id || '';
+    if (!gpValidPlaceId(pid)) return 0;
+    const r = Number(it.rating);
+    return (isFinite(r) && r > 0) ? r : 0;
+  }
+  function gpStoreReviews(it) {
+    if (!it) return 0;
+    const pid = it.google_place_id || it.place_id || '';
+    if (!gpValidPlaceId(pid)) return 0;
+    const n = Number(it.review_count);
+    return (isFinite(n) && n > 0) ? n : 0;
+  }
   function gpNameAmbiguous(name) {
     const n = String(name || '').trim();
     if (!n) return true;
@@ -5748,8 +5765,9 @@
      카드 아무 곳이나 누르면 상세 시트(dfShowDetail)가 열린다. */
   function gpCard(it, i) {
     const isCorp = it.entity_type === 'sme' || it.entity_type === 'public' || it.kind === 'company';
-    const rating = (typeof it.rating === 'number' && it.rating > 0) ? it.rating.toFixed(1) : '';
-    const reviews = (typeof it.review_count === 'number' && it.review_count > 0) ? it.review_count : 0;
+    const gr0 = gpStoreRating(it);
+    const rating = gr0 > 0 ? gr0.toFixed(1) : '';
+    const reviews = gpStoreReviews(it);
     const ratingLine = rating
       ? '<span class="ik-gp-star">★ ' + rating + (reviews ? ' · ' + L5('리뷰', 'reviews', 'đánh giá', 'レビュー', '評論') + ' ' + reviews.toLocaleString() : '') + '</span>'
       : '';
@@ -5929,7 +5947,7 @@
       icon: L.divIcon({ className: 'gp-focus-pin', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12] }),
       keyboard: false, title: it.name, zIndexOffset: 1000
     }).addTo(gpLayer)
-      .bindPopup('<b>' + esc(it.name) + '</b>' + (it.category ? '<br>' + esc(it.category) : '') + (it.rating ? '<br>★ ' + it.rating : '') + (addr ? '<br><span class="ik-pop-addr">' + esc(addr) + '</span>' : ''), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [16, 16] });
+      .bindPopup('<b>' + esc(it.name) + '</b>' + (it.category ? '<br>' + esc(it.category) : '') + (gpStoreRating(it) ? '<br>★ ' + gpStoreRating(it) : '') + (addr ? '<br><span class="ik-pop-addr">' + esc(addr) + '</span>' : ''), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [16, 16] });
     try {
       dfMap.setView([lat, lng], Math.max(dfMap.getZoom() || 12, 16), { animate: false });
       setTimeout(function () { try { m.openPopup(); } catch (e) {} }, 60);
@@ -5961,8 +5979,8 @@
   }
 
   function dfSgFromGp(it) {
-    const rating = Number(it && it.rating);
-    const reviews = Number(it && it.review_count);
+    const rating = gpStoreRating(it);
+    const reviews = gpStoreReviews(it);
     return {
       src: 'gp', name: String((it && it.name) || ''), category: (it && it.category) || '',
       address: (it && (it.address || [it.region || it.city, it.country].filter(Boolean).join(' · '))) || '',
@@ -8446,8 +8464,8 @@
         out.push({
           src: 'gp', idx: i, name: String(s.name), cat: s.category || '', addr: s.address || '',
           lat: s.lat, lng: s.lng, flag: 0, score: null,
-          rating: (typeof s.rating === 'number' && s.rating > 0) ? s.rating : null,
-          reviews: (typeof s.review_count === 'number' && s.review_count > 0) ? s.review_count : null,
+          rating: gpStoreRating(s) > 0 ? gpStoreRating(s) : null,
+          reviews: gpStoreReviews(s) > 0 ? gpStoreReviews(s) : null,
           hours: '', phone: '', dist: dfDistM(s.lat, s.lng)
         });
       });
