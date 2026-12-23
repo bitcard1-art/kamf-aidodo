@@ -9361,6 +9361,7 @@
       pendingTimeouts.push(t);
       plRenderMyBook();
       plBookPollStart();
+      plPushOnBooking(rno);
       setTimeout(function () {
         const sec = document.getElementById('plMyBook');
         if (sec) {
@@ -9376,10 +9377,14 @@
     });
   }
 
-  /* ---------------- 예약 완료 카드 · 내 예약/문의 · 상태 새로고침 · 웹 알림(1차) ---------------- */
+  /* ---------------- 예약 완료 카드 · 내 예약/문의 · 상태 새로고침 · Web Push 알림 ---------------- */
   const GUEST_NOTIF_KEY = 'aidodo.kamf.guest.notif.v1';
+  const GUEST_PUSH_KEY = 'aidodo.kamf.guest.push.v1';
   let plBookSyncBusy = false;
   let plBookPollTimer = null;
+  let plPushKeyPromise = null;
+  let plPushOn = false;
+  let plPushEndpoint = '';
 
   function plBookStatus(b) {
     if (!b || !b.receipt) return '';
@@ -9400,11 +9405,111 @@
     try { return plNotifSupported() && Notification.permission === 'granted' && localStorage.getItem(GUEST_NOTIF_KEY) !== 'off'; }
     catch (e) { return false; }
   }
+
+  /* ---------------- 무료 Web Push (VAPID + Service Worker push) ----------------
+     화면·브라우저가 닫혀 있어도 예약 확정/거절을 알림바에 띄운다. 권한·구독은 사용자가
+     [🔔 확정 알림 받기]를 눌렀을 때만 요청한다. 미지원 환경(iOS 홈 화면 미추가 등)은
+     기존 1차 알림(Notification) 폴백을 유지하고 정직하게 안내한다. */
+  function plPushSupported() {
+    return ('serviceWorker' in navigator) && ('PushManager' in window) && typeof Notification !== 'undefined';
+  }
+  function plPushIOSNeedsHome() {
+    const ua = navigator.userAgent || '';
+    const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!iOS) return false;
+    const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    return !standalone;
+  }
+  function plPushStateGet() {
+    try { const v = JSON.parse(localStorage.getItem(GUEST_PUSH_KEY) || '{}'); return v && typeof v === 'object' ? v : {}; }
+    catch (e) { return {}; }
+  }
+  function plPushStateSet(v) { try { localStorage.setItem(GUEST_PUSH_KEY, JSON.stringify(v || {})); } catch (e) {} }
+  function plPushIsOn() { return plNotifOn() && plPushOn === true; }
+  function plPushUrlB64ToUint8Array(base64String) {
+    const pad = '='.repeat((4 - (base64String.length % 4)) % 4);
+    const b64 = (base64String + pad).replace(/-/g, '+').replace(/_/g, '/');
+    const raw = atob(b64);
+    const out = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i += 1) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function plPushVapidKey() {
+    if (plPushKeyPromise) return plPushKeyPromise;
+    plPushKeyPromise = fetch(API_BASE + '/v1/kamf/push/vapid-public-key', { headers: { accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (j && j.ok && j.public_key) return String(j.public_key);
+        plPushKeyPromise = null; return '';
+      })
+      .catch(function () { plPushKeyPromise = null; return ''; });
+    return plPushKeyPromise;
+  }
+  function plPushPendingReceipts() {
+    const out = [];
+    guestBookGet().forEach(function (b) {
+      if (b && b.receipt && /^KMB-\d{8}-\d{4}$/.test(String(b.receipt)) && plBookStatus(b) === 'awaiting_approval') out.push(String(b.receipt));
+    });
+    return out;
+  }
+  function plPushEnsureSub() {
+    if (!plPushSupported()) return Promise.resolve(null);
+    return navigator.serviceWorker.ready.then(function (reg) {
+      return reg.pushManager.getSubscription().then(function (existing) {
+        if (existing) return existing;
+        return plPushVapidKey().then(function (key) {
+          if (!key) return null;
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: plPushUrlB64ToUint8Array(key) });
+        });
+      });
+    }).catch(function () { return null; });
+  }
+  function plPushRegisterCodes(sub, codes) {
+    const subJson = (sub && typeof sub.toJSON === 'function') ? sub.toJSON() : sub;
+    const list = (codes || []).filter(function (c) { return /^KMB-\d{8}-\d{4}$/.test(String(c)); });
+    if (!list.length || !subJson) return Promise.resolve(0);
+    return Promise.all(list.map(function (code) {
+      return fetch(API_BASE + '/v1/kamf/push/subscribe', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ booking_code: code, subscription: subJson })
+      }).then(function (r) { return r.ok; }).catch(function () { return false; });
+    })).then(function (res) { return res.filter(Boolean).length; });
+  }
+  /* 새 예약 요청이 접수되면 — 알림이 켜져 있을 때 그 접수번호로 서버 구독을 등록한다. */
+  function plPushOnBooking(receipt) {
+    if (!receipt || !plNotifOn() || !plPushSupported() || plPushIOSNeedsHome()) return;
+    plPushEnsureSub().then(function (sub) {
+      if (!sub) return null;
+      plPushOn = true; plPushEndpoint = sub.endpoint || '';
+      const st = plPushStateGet(); st.endpoint = plPushEndpoint; st.at = new Date().toISOString(); plPushStateSet(st);
+      return plPushRegisterCodes(sub, [receipt]);
+    }).catch(function () {});
+  }
+  /* 서비스 워커 준비 후 실제 PushManager 구독 여부를 확인해 버튼 상태를 맞춘다. */
+  function plPushRefresh() {
+    if (!plPushSupported()) { plPushOn = false; return; }
+    navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+      const was = plPushOn;
+      plPushOn = Boolean(sub) && Notification.permission === 'granted';
+      if (sub) {
+        plPushEndpoint = sub.endpoint || '';
+        const st = plPushStateGet(); st.endpoint = plPushEndpoint; plPushStateSet(st);
+      }
+      if (was !== plPushOn) { try { plRenderMyBook(); } catch (e) {} }
+    }).catch(function () { plPushOn = false; });
+  }
   function plNotifBtnHTML() {
     if (!plNotifSupported()) return '<button type="button" class="pl-btn is-off" disabled aria-disabled="true">🔔 ' + L5('이 브라우저는 알림 미지원', 'Notifications not supported', 'Trình duyệt không hỗ trợ thông báo', 'このブラウザは通知非対応', '此瀏覽器不支援通知') + '</button>';
     if (Notification.permission === 'granted' && plNotifOn()) return '<button type="button" class="pl-btn pl-notif on" data-plnotif aria-pressed="true">🔔 ' + L5('확정 알림 켜짐', 'Confirmation alerts on', 'Đã bật thông báo xác nhận', '確定通知オン', '確認通知已開啟') + '</button>';
     if (Notification.permission === 'denied') return '<button type="button" class="pl-btn pl-notif is-off" data-plnotif aria-pressed="false">🔕 ' + L5('알림이 차단됨 · 브라우저 설정에서 허용', 'Notifications blocked — allow in browser settings', 'Thông báo bị chặn — hãy cho phép trong cài đặt trình duyệt', '通知がブロック中 — ブラウザ設定で許可してください', '通知已封鎖 — 請在瀏覽器設定中允許') + '</button>';
     return '<button type="button" class="pl-btn pl-notif" data-plnotif aria-pressed="false">🔔 ' + L5('확정 알림 받기', 'Get confirmation alerts', 'Nhận thông báo xác nhận', '確定通知を受け取る', '接收確認通知') + '</button>';
+  }
+  function plNotifNoteHTML() {
+    if (plPushIsOn()) return '<p class="pl-mybook-note">🔔 ' + L5('알림 켜짐 · 화면이 닫혀 있어도 예약 확정을 알려 드립니다.', 'Alerts on · We will let you know when your booking is confirmed, even while this screen is closed.', 'Đã bật thông báo · Chúng tôi sẽ báo khi đặt bàn được xác nhận, kể cả khi đã đóng trang.', '通知オン · 画面を閉じていても予約確定をお知らせします。', '通知已開啟 · 即使畫面關閉，也會通知您預約已確認。') + '</p>';
+    if (plPushIOSNeedsHome()) return '<p class="pl-mybook-note">※ ' + L5('iOS는 홈 화면에 추가해야 푸시를 받을 수 있어요. 지금은 화면이 열려 있을 때만 알려 드려요.', 'On iOS, add this page to your Home Screen to receive push alerts. For now, alerts work only while this page stays open.', 'Trên iOS, hãy thêm trang này vào Màn hình chính để nhận thông báo đẩy. Hiện tại chỉ báo khi trang còn mở.', 'iOS はホーム画面に追加するとプッシュを受け取れます。今は画面を開いている間だけお知らせします。', 'iOS 需先加入主畫面才能接收推播。目前僅於畫面開啟時通知。') + '</p>';
+    if (plPushSupported()) return '<p class="pl-mybook-note">※ ' + L5('🔔 확정 알림 받기를 누르면 화면이 닫혀 있어도 예약 확정·거절을 알려 드립니다.', 'Press “Get confirmation alerts” and we will notify you of confirmation or decline even while this screen is closed.', 'Nhấn “Nhận thông báo xác nhận” để được báo xác nhận hoặc từ chối kể cả khi đã đóng trang.', '「確定通知を受け取る」を押すと、画面を閉じていても予約確定・不可をお知らせします。', '按下「接收確認通知」後，即使畫面關閉也會通知您預約確認或無法接受。') + '</p>';
+    return '<p class="pl-mybook-note">※ ' + L5('이 브라우저는 화면이 닫힌 푸시를 지원하지 않아 화면이 열려 있을 때만 알려 드려요.', 'This browser does not support closed-screen push, so alerts work only while this page stays open.', 'Trình duyệt này không hỗ trợ thông báo đẩy khi đã đóng trang, nên chỉ báo khi trang còn mở.', 'このブラウザは画面を閉じた状態のプッシュに対応していないため、画面を開いている間だけお知らせします。', '此瀏覽器不支援關閉畫面時的推播，因此僅於畫面開啟時通知。') + '</p>';
   }
   function plNotifAsk() {
     if (!plNotifSupported()) { toast(L5('이 브라우저는 알림을 지원하지 않아요.', 'This browser does not support notifications.', 'Trình duyệt này không hỗ trợ thông báo.', 'このブラウザは通知に対応していません。', '此瀏覽器不支援通知。')); return; }
@@ -9412,18 +9517,63 @@
       toast(L5('알림이 차단되어 있어요. 브라우저 사이트 설정에서 알림을 허용해 주세요.', 'Notifications are blocked. Allow them in your browser’s site settings.', 'Thông báo đang bị chặn. Hãy cho phép trong cài đặt trang của trình duyệt.', '通知がブロックされています。ブラウザのサイト設定で許可してください。', '通知已封鎖，請在瀏覽器網站設定中允許。'));
       return;
     }
-    if (Notification.permission === 'granted') {
-      const on = plNotifOn();
-      try { localStorage.setItem(GUEST_NOTIF_KEY, on ? 'off' : 'on'); } catch (e) {}
-      if (!on) toast(L5('확정 알림을 켰습니다. 페이지가 열려 있는 동안 상태가 바뀌면 알려 드려요.', 'Confirmation alerts on. While this page stays open, you’ll be notified when the status changes.', 'Đã bật thông báo xác nhận. Khi trang còn mở, bạn sẽ được báo khi trạng thái thay đổi.', '確定通知をオンにしました。ページが開いている間に状態が変わるとお知らせします。', '已開啟確認通知。頁面開啟期間狀態變更時會通知您。'));
+    /* 이미 켜져 있으면 끄기 — 브라우저 푸시 구독을 해제하면 서버 발송 시 410 으로 자동 정리된다. */
+    if (plNotifOn() && plPushOn) {
+      try { localStorage.setItem(GUEST_NOTIF_KEY, 'off'); } catch (e) {}
+      try {
+        navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); })
+          .then(function (sub) { if (sub) return sub.unsubscribe(); })
+          .catch(function () {});
+      } catch (e) {}
+      plPushOn = false; plPushEndpoint = ''; plPushStateSet({});
+      toast(L5('확정 알림을 껐습니다.', 'Confirmation alerts off.', 'Đã tắt thông báo xác nhận.', '確定通知をオフにしました。', '已關閉確認通知。'));
       plRenderMyBook();
       return;
     }
+    const afterGrant = function () {
+      try { localStorage.setItem(GUEST_NOTIF_KEY, 'on'); } catch (e) {}
+      /* iOS Safari(홈 화면 미추가) — Push API 대신 1차 알림 폴백 + 안내 */
+      if (plPushIOSNeedsHome()) {
+        plPushOn = false;
+        toast(L5('iOS는 홈 화면에 추가해야 푸시를 받을 수 있어요. 지금은 화면이 열려 있을 때만 알려 드려요.', 'On iOS, add this page to your Home Screen to receive push alerts. For now, alerts work only while this page stays open.', 'Trên iOS, hãy thêm trang này vào Màn hình chính để nhận thông báo đẩy. Hiện tại chỉ báo khi trang còn mở.', 'iOS はホーム画面に追加するとプッシュを受け取れます。今は画面を開いている間だけお知らせします。', 'iOS 需先加入主畫面才能接收推播。目前僅於畫面開啟時通知。'));
+        plRenderMyBook();
+        return;
+      }
+      if (!plPushSupported()) {
+        plPushOn = false;
+        toast(L5('이 브라우저는 화면이 닫힌 푸시를 지원하지 않아요. 화면이 열려 있는 동안에만 알려 드려요.', 'This browser does not support closed-screen push; alerts work only while this page stays open.', 'Trình duyệt này không hỗ trợ thông báo đẩy khi đã đóng trang; chỉ báo khi trang còn mở.', 'このブラウザは画面を閉じた状態のプッシュに対応していません。画面を開いている間だけお知らせします。', '此瀏覽器不支援關閉畫面時的推播，僅於畫面開啟時通知。'));
+        plRenderMyBook();
+        return;
+      }
+      plPushEnsureSub().then(function (sub) {
+        if (!sub) {
+          toast(L5('푸시 알림을 등록하지 못했어요. 화면이 열려 있는 동안에만 알려 드려요.', 'Could not register push alerts. Alerts work only while this page stays open.', 'Không đăng ký được thông báo đẩy. Chỉ báo khi trang còn mở.', 'プッシュ通知を登録できませんでした。画面を開いている間だけお知らせします。', '無法註冊推播通知，僅於畫面開啟時通知。'));
+          plRenderMyBook();
+          return;
+        }
+        plPushOn = true; plPushEndpoint = sub.endpoint || '';
+        const st = plPushStateGet(); st.endpoint = plPushEndpoint; st.at = new Date().toISOString(); plPushStateSet(st);
+        const codes = plPushPendingReceipts();
+        if (!codes.length) {
+          toast(L5('알림 켜짐 · 예약을 요청하면 확정·거절 때 화면이 닫혀 있어도 알려 드립니다.', 'Alerts on · Once you request a booking, we will notify you of confirmation or decline even while this screen is closed.', 'Đã bật thông báo · Khi bạn gửi yêu cầu đặt bàn, chúng tôi sẽ báo xác nhận hoặc từ chối kể cả khi đã đóng trang.', '通知オン · 予約リクエストを送ると、確定・不可を画面を閉じていてもお知らせします。', '通知已開啟 · 送出訂位申請後，即使畫面關閉也會通知您確認或無法接受。'));
+          plRenderMyBook();
+          return;
+        }
+        return plPushRegisterCodes(sub, codes).then(function (okCount) {
+          if (okCount > 0) toast(L5('알림 켜짐 · 화면이 닫혀 있어도 예약 확정을 알려 드립니다.', 'Alerts on · We will let you know when your booking is confirmed, even while this screen is closed.', 'Đã bật thông báo · Chúng tôi sẽ báo khi đặt bàn được xác nhận, kể cả khi đã đóng trang.', '通知オン · 画面を閉じていても予約確定をお知らせします。', '通知已開啟 · 即使畫面關閉，也會通知您預約已確認。'));
+          else toast(L5('푸시 등록에 실패했어요. 잠시 후 다시 시도해 주세요.', 'Could not register push alerts. Please try again shortly.', 'Không đăng ký được thông báo đẩy. Vui lòng thử lại sau.', 'プッシュ通知の登録に失敗しました。しばらくしてから再度お試しください。', '推播通知註冊失敗，請稍後再試。'));
+          plRenderMyBook();
+        });
+      }).catch(function () {
+        toast(L5('푸시 알림을 등록하지 못했어요. 화면이 열려 있는 동안에만 알려 드려요.', 'Could not register push alerts. Alerts work only while this page stays open.', 'Không đăng ký được thông báo đẩy. Chỉ báo khi trang còn mở.', 'プッシュ通知を登録できませんでした。画面を開いている間だけお知らせします。', '無法註冊推播通知，僅於畫面開啟時通知。'));
+        plRenderMyBook();
+      });
+    };
+    if (Notification.permission === 'granted') { afterGrant(); return; }
     try {
       Notification.requestPermission().then(function (perm) {
-        try { localStorage.setItem(GUEST_NOTIF_KEY, perm === 'granted' ? 'on' : 'off'); } catch (e) {}
-        if (perm === 'granted') toast(L5('확정 알림을 켰습니다.', 'Confirmation alerts on.', 'Đã bật thông báo xác nhận.', '確定通知をオンにしました。', '已開啟確認通知。'));
-        plRenderMyBook();
+        if (perm === 'granted') afterGrant();
+        else { try { localStorage.setItem(GUEST_NOTIF_KEY, 'off'); } catch (e) {} plRenderMyBook(); }
       }).catch(function () {});
     } catch (e) {}
   }
@@ -9476,7 +9626,7 @@
   function plRenderMyBook() {
     const box = document.getElementById('plMyBookBody');
     const list = guestBookGet();
-    const note = '<p class="pl-mybook-note">※ ' + L5('현재는 브라우저가 열려 있을 때 동작하는 1차 웹 알림입니다. 닫힌 상태 푸시(Web Push)·카카오 알림톡은 순차 연동 예정입니다.', 'This is a first-stage web alert that works while the browser is open. Closed-app push (Web Push) and Kakao Alimtalk are planned to follow.', 'Đây là thông báo web bước 1, chỉ hoạt động khi trình duyệt đang mở. Thông báo đẩy khi đóng ứng dụng (Web Push) và Kakao Alimtalk sẽ được tích hợp theo đợt.', '現在はブラウザが開いている間だけ動く第1段階のWeb通知です。閉じている状態のプッシュ（Web Push）・Kakaoアラームトークは順次連携予定です。', '目前是瀏覽器開啟時才會動的第一階段網頁通知。關閉狀態推播（Web Push）與 Kakao 通知泡泡將陸續串接。') + '</p>';
+    const note = plNotifNoteHTML();
     if (box) {
       box.innerHTML =
         '<div class="pl-mybook-bar">' + plNotifBtnHTML() + '<button type="button" class="pl-btn" data-plrefresh>↻ ' + L5('상태 새로고침', 'Refresh status', 'Làm mới trạng thái', '状態を更新', '重新整理狀態') + '</button></div>' +
@@ -9485,12 +9635,14 @@
           : '<p class="pl-mybook-empty">' + L5('아직 예약·문의가 없어요. 위에서 예약 요청을 보내면 여기에 바로 표시됩니다.', 'No bookings or questions yet. Send a request above and it appears here right away.', 'Chưa có đặt chỗ hay câu hỏi. Gửi yêu cầu ở trên và nó sẽ hiện ở đây ngay.', 'まだ予約・問い合わせはありません。上から予約リクエストを送ると、ここにすぐ表示されます。', '目前沒有預約或詢問。從上方送出訂位申請後會立即顯示於此。') + '</p>') +
         note;
     }
-    /* 완료 카드의 배지도 최신 상태로 맞춘다 */
+    /* 완료 카드의 배지·알림 버튼도 최신 상태로 맞춘다 */
     const done = document.getElementById('plReqDone');
     if (done && list.length) {
       const latest = list[0];
       const badge = done.querySelector('.pl-badge');
       if (badge && plBookStatus(latest)) badge.outerHTML = plBookBadge(latest);
+      const doneNotifBtn = done.querySelector('[data-plnotif]');
+      if (doneNotifBtn) doneNotifBtn.outerHTML = plNotifBtnHTML();
       const oldReply = done.querySelector('.pl-book-reply');
       if (oldReply) oldReply.remove();
       if (latest.owner_reply) {
@@ -14452,7 +14604,9 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {});
+      navigator.serviceWorker.register('/sw.js', { scope: '/' })
+        .then(function () { try { plPushRefresh(); } catch (e) {} })
+        .catch(function () {});
     });
   }
   window.addEventListener('load', function () { pwaRefreshButtons(!!pwaDeferred); });

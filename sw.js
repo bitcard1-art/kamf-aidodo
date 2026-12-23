@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v201-20261223reserve2';
+const VERSION = 'kamf-v202-20261223push1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -189,5 +189,54 @@ self.addEventListener('fetch', (event) => {
     } catch (e) {
       return (await cache.match(key)) || (await caches.match(key)) || OFFLINE();
     }
+  })());
+});
+
+/* ── 🔔 Web Push (VAPID) — 예약 확정/거절을 화면·브라우저가 닫혀 있어도 알림바에 띄운다 (2026-12-23) ──
+   서버(/v1/admin/kamf/bookings/:code/decide → web-push)가 보내는 JSON 페이로드:
+   { title, body, booking_code, status, url, icon, badge, tag } */
+self.addEventListener('push', (event) => {
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch (e) {
+    try { data = { body: event.data ? event.data.text() : '' }; } catch (e2) { data = {}; }
+  }
+  const d = data && typeof data === 'object' ? data : {};
+  const code = d.booking_code || '';
+  const title = d.title || ('KAMF 예약 알림' + (code ? ' · ' + code : ''));
+  const options = {
+    body: d.body || '',
+    icon: d.icon || '/assets/icon-192.png',
+    badge: d.badge || '/assets/icon-192.png',
+    tag: d.tag || (code ? 'kamf-' + code : 'kamf-push'),
+    renotify: true,
+    data: {
+      url: d.url || '/#store-seoul/reserve',
+      booking_code: code,
+      status: d.status || ''
+    }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const data = event.notification && event.notification.data ? event.notification.data : {};
+  const target = data.url || '/#store-seoul/reserve';
+  let url;
+  try { url = new URL(target, self.location.origin).href; } catch (e) { url = self.location.origin + '/#store-seoul/reserve'; }
+  event.waitUntil((async () => {
+    const all = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of all) {
+      if (c.url && c.url.indexOf(self.location.origin) === 0) {
+        try {
+          await c.focus();
+          if ('navigate' in c) { try { await c.navigate(url); } catch (e) {} }
+          return;
+        } catch (e) {}
+      }
+    }
+    if (clients.openWindow) await clients.openWindow(url);
   })());
 });
