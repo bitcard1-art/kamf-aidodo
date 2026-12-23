@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-23",
+  "note": "KAMF 정적 매장 페이지 slug 장부 — slug ↔ place_key ↔ 동의 접수번호 ↔ 페이지 URL. 생성기·검색·페이지가 같은 장부를 본다.",
+  "stores": [
+    {
+      "slug": "seoul-sikdang",
+      "name": "서울식당",
+      "place_key": "52140-1",
+      "consent_id": "KMC-20261218-7JG5",
+      "store_key": "seoul",
+      "entity_type": "smb",
+      "schema_type": "Restaurant",
+      "url": "https://kamf.aidodo.kr/seoul-sikdang/",
+      "reserve_url": "https://kamf.aidodo.kr/#store-seoul/reserve",
+      "facts_checked_at": "2026-12-23",
+      "published_at": "2026-12-23"
+    }
+  ]
+}

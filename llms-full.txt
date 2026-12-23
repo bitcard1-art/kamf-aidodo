@@ -7,6 +7,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 ## 서울식당 (전북 익산 · 사장님 확인 매장, 2026-12-23 공개 정보 확인)
 
 - 매장 페이지: https://kamf.aidodo.kr/#store-seoul · 메뉴 https://kamf.aidodo.kr/#store-seoul/menu · 예약 https://kamf.aidodo.kr/#store-seoul/reserve · 정보 https://kamf.aidodo.kr/#store-seoul/info
+- 정적 매장 페이지(GEO · HTML + JSON-LD): https://kamf.aidodo.kr/seoul-sikdang/ — 위 주소·전화·영업시간·메뉴·예약 요청 링크를 JavaScript 없이 읽는 정적 HTML과 구조화 데이터(Restaurant · Menu · OpeningHoursSpecification · ReserveAction · BreadcrumbList)로 담은 페이지 (2026-12-23 확인 · 메뉴·영업시간은 변동될 수 있음) · sitemap https://kamf.aidodo.kr/sitemap-stores.xml
 - 주소: 전북특별자치도 익산시 동서로33길 76 (신동 811-1, 1층) · 우편번호 54635
 - 전화: 0507-1340-2450
 - 영업시간: 월~토 10:30–22:00 (브레이크 14:00–17:00, 라스트오더 21:30) · 일요일 휴무
