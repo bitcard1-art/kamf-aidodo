@@ -20,6 +20,7 @@ import os
 import sys
 import time
 import urllib.request
+import re
 
 os.environ.setdefault("LD_LIBRARY_PATH", "/workspace/.libs/ext/usr/lib/x86_64-linux-gnu")
 from playwright.sync_api import sync_playwright
@@ -108,8 +109,10 @@ def run_scenario(pw, sc, shot_path=None):
             st = pg.evaluate(STATE_JS)
         except Exception:
             continue
-        if ("강남역" in st["ai"] and "관련 매장" in st["ai"] and "찾았" in st["ai"]
-                and not st["gpHidden"] and st["gpCards"] >= 1 and st["tilesLoaded"] > 0):
+        mm = re.search(r"관련 매장\s*([\d,]+)\s*곳", st["ai"] or "")
+        nn = int(mm.group(1).replace(",", "")) if mm else 0
+        if ("강남역" in st["ai"] and nn >= 100 and st["gpCards"] >= 18
+                and st["tilesLoaded"] > 0):
             break
     time.sleep(2.0)
     st = pg.evaluate(STATE_JS)
@@ -120,7 +123,6 @@ def run_scenario(pw, sc, shot_path=None):
 
     check(f"{sc['name']}_ai_station_detected", ("지하철역 인식" in st["ai"] and "강남역" in st["ai"] and "강남구" in st["ai"]), st["ai"][:180])
     check(f"{sc['name']}_no_split_19094", ("19,094" not in st["ai"] and "19094" not in st["ai"] and "“역” 관련" not in st["ai"] and "19,094" not in st["ikCount"]), st["ai"][:160])
-    import re
     m = re.search(r"관련 매장\s*([\d,]+)\s*곳", st["ai"])
     n_total = int(m.group(1).replace(",", "")) if m else 0
     check(f"{sc['name']}_result_count_reasonable", 100 <= n_total < 5000, n_total)
@@ -140,9 +142,11 @@ def run_scenario(pw, sc, shot_path=None):
         pg.screenshot(path=shot_path)
 
     # 지도 첫 탭 안내 툴팁 — 2줄 이하 · 짧은 문구 · 2.6초 뒤 자동 사라짐
+    pg.evaluate("() => window.scrollTo(0, 0)")
+    pg.wait_for_timeout(400)
     box = pg.evaluate("() => { const m = document.getElementById('dfMap'); const r = m.getBoundingClientRect(); return {x:r.x, y:r.y, w:r.width, h:r.height}; }")
     if box["w"] > 0 and box["h"] > 0:
-        pg.touchscreen.tap(box["x"] + box["w"] * 0.5, box["y"] + Math.max(20, box["h"] * 0.25))
+        pg.touchscreen.tap(box["x"] + box["w"] * 0.5, box["y"] + max(20, box["h"] * 0.25))
         pg.wait_for_timeout(250)
         ts = pg.evaluate(STATE_JS)["toast"] or {}
         check(f"{sc['name']}_toast_short", ts.get("on") is True and len(ts.get("text", "")) <= 40 and int(ts.get("h", 999)) <= 44, ts)
@@ -168,12 +172,16 @@ def mcp_check():
     for i, q in enumerate(["삼겹살집", "삼겹살"]):
         h, body = post({"jsonrpc": "2.0", "id": 20 + i, "method": "tools/call", "params": {"name": "kamf_search_stores", "arguments": {"area": "익산", "query": q, "limit": 5}}}, sid)
         first = ""
-        for line in body.splitlines():
-            if line.startswith("data:"):
-                m = json.loads(line[5:])
-                if "result" in m:
-                    sts = (m["result"].get("structuredContent") or {}).get("stores") or []
-                    first = sts[0].get("name", "") if sts else ""
+        msgs = [json.loads(l[5:].strip()) for l in body.splitlines() if l.startswith("data:") and l[5:].strip()]
+        if not msgs and body.strip():
+            try:
+                msgs = [json.loads(body)]
+            except Exception:
+                msgs = []
+        for m in msgs:
+            if "result" in m:
+                sts = (m["result"].get("structuredContent") or {}).get("stores") or []
+                first = sts[0].get("name", "") if sts else ""
         check(f"mcp_iksan_{q}_first_seoul", first == "서울식당", first)
 
 
