@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v198-20261222menu1';
+const VERSION = 'kamf-v199-20261223seoul1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -43,6 +43,11 @@ const SHELL = [
   '/assets/real-photos/sunrise-nha-trang.jpg',
   '/assets/real-photos/diamond-bay-hotel.jpg',
   '/assets/real-photos/vien-dong-hotel.jpg',
+  /* 서울식당(익산) 매장 사진 — 매장 공개 플레이스 업체 사진 2장 리사이즈 (2026-12-23) */
+  '/assets/seoul-exterior.jpg',
+  '/assets/seoul-exterior-thumb.jpg',
+  '/assets/seoul-table.jpg',
+  '/assets/seoul-table-thumb.jpg',
   '/assets/thumbs.js',
   '/assets/thumbs/auto.webp',
   '/assets/thumbs/bakery.webp',

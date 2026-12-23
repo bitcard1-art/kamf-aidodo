@@ -2163,9 +2163,92 @@
      고객용 플레이스 — 사람 + AI 비서 공용 (기본 첫 화면)
      사장님 관리 화면은 로그인·체험 모드 뒤(#ownerApp)
      ============================================================ */
-  /* 공개 플레이스 데이터 — 테스트 매장(서울식당·옌 스파) 시드를 모두 제거했다.
-     사장님이 연동한 매장만 이 객체에 들어간다(비어 있으면 지도·목록은 공공데이터로 동작한다). */
-  const PLACE_DATA = {};
+  /* 공개 플레이스 데이터 — 사장님이 연동(동의)한 매장만 이 객체에 들어간다.
+     · seoul(서울식당): 2026-12-23 공개 매장 정보(주소·영업시간·메뉴·사진) 확인값.
+       출처는 네이버 플레이스 업체 사진·카카오맵·구글 지도·공공데이터 공개 정보이며,
+       가격·영업시간은 변동될 수 있어 화면에도 "공개 정보 기준 · 매장 확인 필요"로 밝힌다.
+     · 사진: 매장이 공개 플레이스에 등록한 업체 사진 2장(외관·상차림)을 내려받아 리사이즈했다. */
+  const PLACE_DATA = {
+    seoul: {
+      region: '52140',
+      type: 'restaurant',
+      tz: 'Asia/Seoul',
+      lat: 35.9590134,
+      lng: 126.9641655,
+      zoom: 16,
+      country: 'kr',
+      tags: ['korean'],
+      aliases: ['서울식당', 'seoulsikdang', 'seoul sikdang', '서울식당 익산'],
+      market: ['KR · 익산', 'KR · Iksan', 'KR · Iksan', 'KR · 益山', 'KR · 益山'],
+      name: ['서울식당', 'Seoul Sikdang', 'Nhà hàng Seoul', 'ソウル食堂', '首爾食堂'],
+      initial: ['서', 'S', 'S', 'ソ', '首'],
+      kind: ['한식 · 고기 · 요리 주점', 'Korean · BBQ · pub', 'Hàn Quốc · thịt nướng · quán nhậu', '韓国・焼肉・居酒屋', '韓式 · 烤肉 · 料理酒館'],
+      area: ['전북 익산 신동', 'Sin-dong, Iksan', 'Sin-dong, Iksan', '全北 益山 新洞', '全北 益山 新洞'],
+      tag: [
+        '익산 신동 한식당 · 생삼겹살 · 생목살 · 제육볶음 · 김치찌개 · 단체석·루프탑',
+        'Korean restaurant in Iksan · samgyeopsal, pork neck, jeyuk bokkeum, kimchi jjigae · group seating and rooftop',
+        'Quán Hàn Quốc ở Iksan · ba chỉ nướng, thịt cổ heo, jeyuk bokkeum, kimchi jjigae · chỗ ngồi nhóm và sân thượng',
+        '益山・新洞の韓国食堂 · サムギョプサル・豚トロ・ジェユクポックム・キムチチゲ · 団体席・屋上',
+        '益山新洞韓式餐廳 · 五花肉 · 豬頸肉 · 辣炒豬肉 · 泡菜鍋 · 團體座位與露台'
+      ],
+      phone: '0507-1340-2450',
+      addr: [
+        '전북특별자치도 익산시 동서로33길 76 (신동 811-1, 1층)',
+        '76 Dongseo-ro 33-gil, Iksan-si, Jeollabuk-do (Sin-dong 811-1, 1F)',
+        '76 Dongseo-ro 33-gil, Iksan, Jeollabuk-do (Sin-dong 811-1, tầng 1)',
+        '全北特別自治道 益山市 東西路33ギル 76（新洞 811-1・1階）',
+        '全北特別自治道 益山市 東西路33街 76（新洞 811-1・1 樓）'
+      ],
+      addrShort: ['익산 신동', 'Sin-dong, Iksan', 'Sin-dong, Iksan', '益山 新洞', '益山 新洞'],
+      map: 'https://maps.google.com/?cid=7983640968865421234',
+      external: {
+        google: { url: 'https://maps.google.com/?cid=7983640968865421234' },
+        naver: { url: 'https://m.place.naver.com/restaurant/1610074553/home' },
+        kakao: 'https://place.map.kakao.com/1637577717'
+      },
+      hours: { open: '10:30', close: '22:00', breakStart: '14:00', breakEnd: '17:00', last: '21:30', closedDow: [0] },
+      booking: [
+        '아래 온라인 예약 요청 · 전화 0507-1340-2450',
+        'Online booking request below · phone 0507-1340-2450',
+        'Yêu cầu đặt bàn trực tuyến bên dưới · điện thoại 0507-1340-2450',
+        '下のオンライン予約リクエスト · 電話 0507-1340-2450',
+        '下方線上訂位申請 · 電話 0507-1340-2450'
+      ],
+      tzLabel: ['한국 시간(KST)', 'Korea time (KST)', 'giờ Hàn Quốc (KST)', '韓国時間（KST）', '韓國時間（KST）'],
+      floors: [
+        { t: ['1층', '1F', 'Tầng 1', '1階', '1 樓'], d: ['실내 홀', 'Indoor hall', 'Sảnh trong nhà', '店内ホール', '室內座位區'] },
+        { t: ['2층 루프탑', 'Rooftop (2F)', 'Sân thượng (tầng 2)', '2階屋上', '2 樓露台'], d: ['야외 테라스', 'Outdoor terrace', 'Sân thượng ngoài trời', '屋外テラス', '戶外露台'] }
+      ],
+      parking: ['없음 (전용 주차장 없음)', 'No parking', 'Không có bãi đỗ xe', 'なし（専用駐車場なし）', '無（無專用停車場）'],
+      group: ['단체석 있음 · 인원은 매장 확인 필요', 'Group seating available · ask the store for party size', 'Có chỗ ngồi nhóm · hỏi quán về số người', '団体席あり · 人数は店舗に確認', '有團體座位 · 人數請洽店家'],
+      menuTitle: ['메뉴와 가격', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格'],
+      menuSideTitle: ['영업시간 · 이용 안내', 'Hours and notes', 'Giờ mở cửa và lưu ý', '営業時間・ご案内', '營業時間與說明'],
+      comesLabel: ['확인 기준', 'Checked', 'Đã kiểm tra', '確認基準', '確認基準'],
+      comesWith: ['2026-12-23 공개 매장 정보 기준 · 가격·영업시간은 변동될 수 있음', 'Public store info checked 23 Dec 2026 · prices and hours may change', 'Thông tin quán công khai kiểm tra 23/12/2026 · giá và giờ có thể thay đổi', '2026-12-23 公開店舗情報基準 · 価格・営業時間は変動の可能性あり', '依 2026-12-23 公開店家資訊 · 價格與時間可能變動'],
+      features: [
+        ['루프탑·테라스', 'rooftop and terrace', 'sân thượng · hiên ngoài trời', '屋上・テラス', '露台 · 戶外座位'],
+        ['단체석', 'group seating', 'chỗ ngồi nhóm', '団体席', '團體座位'],
+        ['일요일 휴무', 'closed Sundays', 'nghỉ Chủ nhật', '日曜定休', '週日公休']
+      ],
+      photos: [
+        { src: 'assets/seoul-exterior.jpg', thumb: 'assets/seoul-exterior-thumb.jpg', alt: ['서울식당 외관', 'Seoul Sikdang storefront', 'Mặt tiền Nhà hàng Seoul', 'ソウル食堂 外観', '首爾食堂 外觀'] },
+        { src: 'assets/seoul-table.jpg', thumb: 'assets/seoul-table-thumb.jpg', alt: ['서울식당 상차림 (삼겹살·김치찌개)', 'Seoul Sikdang table set (pork belly and kimchi stew)', 'Bàn ăn Nhà hàng Seoul (ba chỉ nướng, canh kimchi)', 'ソウル食堂 食卓（サムギョプサル・キムチチゲ）', '首爾食堂 餐桌（五花肉 · 泡菜鍋）'] }
+      ],
+      gallery: [
+        ['외관', 'Storefront', 'Mặt tiền', '外観', '外觀'],
+        ['상차림', 'Table set', 'Bàn ăn', '食卓', '餐桌']
+      ],
+      /* 2026-12-23 공개 정보 대조: 네이버 플레이스(삼겹살 13,000·제육볶음 12,000·김치찌개 10,000),
+         카카오맵(김치찌개 10,000·제육볶음 12,000·생삼겹살 13,000·생목살 13,000),
+         구글 지도(월~토 10:30~22:00, 일 휴무) 세 곳이 같은 값. 그 밖의 메뉴는 단일 출처뿐이라 넣지 않았다. */
+      menu: [
+        { n: ['생삼겹살', 'Samgyeopsal (pork belly)', 'Ba chỉ heo tươi', 'サムギョプサル', '五花肉'], p: 13000, cur: 'KRW', d: ['돼지고기 구이', 'Grilled pork belly', 'Thịt ba chỉ nướng', '豚バラ焼き', '烤五花肉'] },
+        { n: ['생목살', 'Pork neck', 'Thịt cổ heo tươi', '豚トロ', '豬頸肉'], p: 13000, cur: 'KRW', d: ['돼지고기 구이', 'Grilled pork neck', 'Thịt cổ heo nướng', '豚トロ焼き', '烤豬頸肉'] },
+        { n: ['제육볶음', 'Jeyuk bokkeum (spicy stir-fried pork)', 'Jeyuk bokkeum (thịt heo xào cay)', 'ジェユクポックム（豚肉炒め）', '辣炒豬肉'], p: 12000, cur: 'KRW', d: ['매콤한 돼지고기 볶음', 'Spicy stir-fried pork', 'Thịt heo xào cay', '甘辛い豚肉炒め', '香辣炒豬肉'] },
+        { n: ['김치찌개', 'Kimchi jjigae (kimchi stew)', 'Canh kimchi', 'キムチチゲ', '泡菜鍋'], p: 10000, cur: 'KRW', d: ['김치로 끓인 찌개', 'Kimchi stew', 'Canh kimchi', 'キムチ鍋', '泡菜鍋'] }
+      ]
+    }
+  };
 
   const PL_ICON = {
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.6" r="2.4"/></svg>',
@@ -2429,7 +2512,7 @@
       return '<div class="pl-ph">' + PL_ICON.cam + '<b>' + T(t) + '</b><em>' + L5('사진 준비 중', 'photo coming', 'đang chuẩn bị ảnh', '写真準備中', '照片準備中') + '</em></div>';
     }).join('') + '</div>' +
       (photos.length
-        ? '<p class="pl-galnote">' + L5('사장님이 보내 주신 실제 매장 사진입니다.', 'Real photos sent by the owner.', 'Ảnh thật do chủ quán gửi.', 'オーナーから届いた実際の店内写真です。', '老闆提供的實際店面照片。') + '</p>'
+        ? '<p class="pl-galnote">' + L5('매장이 공개 플레이스에 등록한 실제 매장 사진입니다(2026-12-23 확인).', 'Real store photos from the store’s public listing (checked 23 Dec 2026).', 'Ảnh thật do quán đăng trên trang công khai (kiểm tra 23/12/2026).', '店舗が公開プレイスに登録した実際の写真です（2026-12-23確認）。', '店家在公開店家頁面登錄的實際照片（2026-12-23 確認）。') + '</p>'
         : '<p class="pl-galnote">' + L5('사장님이 실제 매장 사진을 등록하면 이 자리에 표시됩니다. 지금은 예시 이미지 대신 빈 자리로 둡니다.', 'Real photos appear here once the owner adds them. Until then these stay empty rather than using sample images.', 'Ảnh thật sẽ hiện ở đây khi chủ quán tải lên. Hiện tại để trống thay vì dùng ảnh mẫu.', 'オーナーが実際の写真を登録するとここに表示されます。現在はサンプル画像を使わず空欄にしています。', '老闆上傳實際照片後會顯示在這裡。目前先留白，不使用範例圖片。') + '</p>');
   }
 
@@ -3065,7 +3148,7 @@
           '<p class="pl-note">' + (d.menu.length
             ? (d.type === 'spa'
               ? L5('가격은 매장 메뉴판(2026-12-14)에 적힌 값입니다. 메뉴판의 400K는 400,000₫입니다.', 'Prices are as printed on the store’s own menu (14 Dec 2026). 400K on the board means ₫400,000.', 'Giá theo bảng giá của quán (14/12/2026). 400K trên bảng là 400.000₫.', '価格は店舗のメニュー表（2026年12月14日）の表示どおりです。400K は 400,000₫ です。', '價格為店家菜單板（2026-12-14）上的標示。板上的 400K 即 400,000₫。')
-              : L5('가격은 매장에 확인한 값입니다(2026-12 기준). 여기에 없는 항목은 매장 확인 후 추가합니다.', 'Prices are as confirmed by the store (as of Dec 2026). Other items are added once the store confirms them.', 'Giá theo xác nhận của quán (12/2026). Mục khác sẽ thêm sau khi quán xác nhận.', '価格は店舗確認済みの値です（2026年12月時点）。未掲載の項目は確認後に追加します。', '價格為店家確認值（2026 年 12 月）。其他項目待店家確認後補上。'))
+              : L5('가격은 2026-12-23 공개 매장 정보 기준입니다. 변동될 수 있어 방문 전 매장 확인을 권합니다. 여기에 없는 항목은 매장 확인 후 추가합니다.', 'Prices are from public store information checked 23 Dec 2026. They may change — please confirm with the store before visiting. Other items are added once the store confirms them.', 'Giá theo thông tin công khai của quán ngày 23/12/2026. Có thể thay đổi — nên xác nhận với quán trước khi đến. Mục khác sẽ thêm sau khi quán xác nhận.', '価格は 2026-12-23 の公開店舗情報基準です。変動の可能性があるため、ご来店前に店舗へご確認ください。未掲載の項目は確認後に追加します。', '價格依 2026-12-23 公開店家資訊。可能變動，建議來店前先向店家確認。其他項目待店家確認後補上。'))
             : L5('확인되지 않은 메뉴·가격은 지어내지 않습니다. 사장님이 등록하면 이 자리에 표시됩니다.', 'Unconfirmed menu items and prices are never invented. They appear here once the owner registers them.', 'Không tạo món hay giá chưa xác nhận. Chúng hiện ở đây khi chủ quán đăng ký.', '確認できていないメニュー・価格は作りません。オーナーが登録するとここに表示されます。', '不編造未確認的菜單與價格，老闆登録後即顯示於此。')) + '</p>' +
         '</div>' +
         '<div class="pl-card">' +
@@ -3086,17 +3169,20 @@
     const n = storeNow();
     const off = spa ? 7 : 9;
     const today = new Date(Date.now() + off * 3600 * 1000).toISOString().slice(0, 10);
+    /* 예약 시간 슬롯 — 서울식당은 공개 영업시간(10:30–22:00, 브레이크 14:00–17:00) 안으로만.
+       (스파는 기존 10:00–21:00 정각 그대로) */
     const times = spa
       ? ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00']
-      : ['11:00', '12:00', '13:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+      : ['10:30', '11:00', '11:30', '12:00', '12:30', '13:00', '13:30', '17:00', '17:30', '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'];
     const rows = [plKvRow(L5('예약 방법', 'How to book', 'Cách đặt', '予約方法', '預約方式'), d.booking ? esc(T(d.booking)) : '<a href="' + d.phoneHref + '">' + L5('전화 ', 'Phone ', 'Điện thoại ', '電話 ', '電話 ') + esc(d.phone) + '</a>')];
     rows.push(plKvRow(L5('영업시간', 'Hours', 'Giờ mở', '営業時間', '營業時間'), openDaysText() + ' ' + d.hours.open + '–' + d.hours.close));
     if (d.hours.breakStart && d.hours.breakEnd) rows.push(plKvRow(L5('브레이크', 'Break', 'Nghỉ', '休憩', '休息'), d.hours.breakStart + '–' + d.hours.breakEnd));
+    if (d.hours.last) rows.push(plKvRow(L5('라스트오더', 'Last order', 'Món cuối', 'ラストオーダー', '最後點餐'), d.hours.last));
     rows.push(plKvRow(L5('휴무', 'Closed', 'Nghỉ', '定休日', '公休'), closedDaysText()));
     if (d.group) rows.push(plKvRow(L5('단체', 'Groups', 'Nhóm', '団体', '團體'), T(d.group)));
     if (d.floors && d.floors.length) rows.push(plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), d.floors.map(function (f) { return T(f.t) + ' ' + T(f.d); }).join(' · ')));
     if (d.process) rows.push(plKvRow(L5('진행 방식', 'How it runs', 'Cách làm', '流れ', '流程'), esc(T(d.process))));
-    const note = L5('예약은 매장에서 전화로 받습니다. 아래에서 인원·날짜·시간을 정하면 문의 내용을 정리해 드립니다.', 'The store takes bookings by phone. Set party, date and time below and we will put the request together for you.', 'Quán nhận đặt bàn qua điện thoại. Chọn số người, ngày, giờ bên dưới để chúng tôi soạn nội dung hỏi.', '予約は店舗が電話で承ります。下で人数・日付・時間を選ぶと問い合わせ内容をまとめます。', '訂位由店家以電話受理。在下方選人數、日期、時間，我們會整理好詢問內容。');
+    const note = L5('예약 요청은 매장(사람) 확인 후 확정됩니다. 아래에서 인원·날짜·시간을 정해 보내면 접수되고, 확정 전에는 결제가 없습니다. 전화 예약도 가능합니다.', 'A booking request is confirmed only after the store (a person) checks it. Send party, date and time below and it is received; no payment before confirmation. Phone booking is also available.', 'Yêu cầu đặt bàn chỉ được xác nhận sau khi quán (người) kiểm tra. Gửi số người, ngày, giờ bên dưới để tiếp nhận; chưa thanh toán trước khi xác nhận. Cũng có thể đặt qua điện thoại.', '予約リクエストは店舗（人）の確認後に確定します。下で人数・日付・時間を選んで送ると受付され、確定前の支払いはありません。電話予約も可能です。', '訂位申請須經店家（人工）確認後才算成立。在下方選人數、日期、時間送出即受理，確認前不需付款。也可電話訂位。');
     const memoPh = L5('예: 2층 루프탑 자리, 아이 2명', 'e.g. rooftop table, two children', 'Ví dụ: bàn sân thượng, 2 trẻ em', '例：屋上テラス席、子ども2名', '例：露台座位、2 位小孩');
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' +
@@ -3107,9 +3193,15 @@
           '<p class="pl-note">' + note + '</p>' +
         '</div>' +
         '<div class="pl-card">' +
-          '<h3>' + PL_ICON.send + L5('예약 문의 정리 (화면 예시)', 'Put a request together (sample)', 'Soạn nội dung hỏi (mẫu)', '予約問い合わせの整理（画面例）', '整理預約詢問（畫面範例）') + '</h3>' +
-          '<p class="pl-sub">' + L5('이 브라우저의 [내 예약/문의]에만 남아요. 정리된 문구를 복사해 전화로 말씀하시면 됩니다.', 'Kept only in [My bookings & questions] on this browser. Copy the summary and use it on the phone.', 'Chỉ lưu trong [Đặt chỗ & câu hỏi của tôi] trên trình duyệt này. Sao chép nội dung rồi dùng khi gọi điện.', 'このブラウザの[私の予約・問い合わせ]にだけ残ります。まとめた文面をコピーして電話でお伝えください。', '只留在本瀏覽器的[我的預約與詢問]。複製整理好的內容，打電話時使用即可。') + '</p>' +
+          '<h3>' + PL_ICON.send + L5('예약 요청 보내기', 'Send a booking request', 'Gửi yêu cầu đặt bàn', '予約リクエストを送る', '送出訂位申請') + '</h3>' +
+          '<p class="pl-sub">' + L5('접수 내용은 서버에 기록되고 매장 확인 대기로 남습니다. 이 브라우저의 [내 예약/문의]에도 표시됩니다.', 'Your request is recorded on the server as pending store confirmation and also kept in [My bookings & questions] on this browser.', 'Nội dung được ghi trên máy chủ ở trạng thái chờ quán xác nhận, và cũng lưu trong [Đặt chỗ & câu hỏi của tôi] trên trình duyệt này.', '受付内容はサーバーに記録され店舗確認待ちになります。このブラウザの[私の予約・問い合わせ]にも残ります。', '受理內容會記錄在伺服器並等候店家確認，也會留在本瀏覽器的[我的預約與詢問]。') + '</p>' +
           '<form id="plReqForm" class="pl-reqform" autocomplete="off">' +
+            '<label class="pl-field">' + L5('예약자 이름', 'Name', 'Tên người đặt', '予約者名', '訂位人姓名') +
+              '<input type="text" name="name" maxlength="60" required placeholder="' + L5('이름', 'Name', 'Tên', 'お名前', '姓名') + '">' +
+            '</label>' +
+            '<label class="pl-field">' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') +
+              '<input type="tel" name="contact" maxlength="120" required placeholder="' + L5('전화번호 또는 이메일', 'phone or email', 'điện thoại hoặc email', '電話番号またはメール', '電話或電子郵件') + '">' +
+            '</label>' +
             '<label class="pl-field">' + L5('인원', 'Party', 'Số người', '人数', '人數') +
               '<select name="people">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (p) { return '<option value="' + p + '"' + (p === 2 ? ' selected' : '') + '>' + p + L5('명', '', ' người', '名', ' 位') + '</option>'; }).join('') + '<option value="9">9+</option></select>' +
             '</label>' +
@@ -3123,7 +3215,7 @@
               '<textarea name="memo" maxlength="200" placeholder="' + memoPh + '"></textarea>' +
             '</label>' +
             '<div class="pl-field wide" style="flex-direction:row;gap:8px">' +
-              '<button class="pl-btn p" type="submit">' + L5('문의 내용 정리', 'Put it together', 'Soạn nội dung', '内容をまとめる', '整理內容') + '</button>' +
+              '<button class="pl-btn p" type="submit">' + L5('예약 요청 보내기', 'Send booking request', 'Gửi yêu cầu đặt bàn', '予約リクエストを送る', '送出訂位申請') + '</button>' +
               '<button class="pl-btn" type="button" data-aropen>' + PL_ICON.ai + L5('AI에게 묻기', 'Ask the AI', 'Hỏi AI', 'AIに聞く', '問 AI') + '</button>' +
             '</div>' +
           '</form>' +
@@ -3258,7 +3350,7 @@
   }
 
   /* ---------------- 공개 소상공인 매장 디렉터리 (첫 화면) ---------------- */
-  const DIR_ORDER = [];   /* 사장님이 연동한 매장만 들어간다 — 테스트 매장 시드는 제거 */
+  const DIR_ORDER = ['seoul'];   /* 사장님 연동(동의) 매장만 — 현재 서울식당(익산 52140) 1곳. 다른 지역에서는 dfPilotKeyHere가 걸러 낸다. */
   /* 지금 지역의 사장님 연동(실증·직접 등록) 매장만 — 다른 도시 매장이 목록·지도·검색에 섞이지 않게 한다. */
   function dfCurRegion() {
     try { return (window.KAMF_IKSAN && window.KAMF_IKSAN.region) ? (window.KAMF_IKSAN.region() || '') : ''; }
@@ -3307,17 +3399,15 @@
       : L5('메뉴는 매장 확인 후 등록', 'Menu added once the store confirms', 'Thực đơn sẽ cập nhật sau khi quán xác nhận', 'メニューは店舗確認後に登録', '菜單待店家確認後登録');
     const st = plStateFor(key);
     const ext = b.external || null;
-    const photoMap = {
-      /* 연동 매장별 사진은 매장 데이터에 함께 넣는다 */
-    };
-    const photos = photoMap[key] || [];
-    const rateLine = (key === 'seoul')
-      ? L5('KAMF 리뷰 91건 · 별점 없음', 'KAMF reviews 91 · no star score', 'Đánh giá KAMF 91 · chưa có điểm sao', 'KAMF口コミ91件 · 星評価なし', 'KAMF 評論 91 · 無星等')
-      : L5('KAMF 추천 분석 전', 'KAMF pick pending', 'KAMF gợi ý chờ phân tích', 'KAMFおすすめ未分析', 'KAMF 推薦待分析');
+    /* 연동 매장 사진 — 매장 데이터의 photos(썸네일 우선)에서 바로 쓴다. */
+    const photos = (b.photos || []).map(function (p) { return [p.thumb || p.src, T(p.alt)]; });
+    const rateLine = (plKamf && plKamf.key === key && plKamf.count != null)
+      ? (plKamf.count ? plCountText(plKamf.count, plKamf.avg) : L5('아직 등록된 리뷰 없음', 'No reviews yet', 'Chưa có đánh giá', 'まだ口コミなし', '尚無評論'))
+      : L5('KAMF 리뷰는 매장 페이지에서', 'KAMF reviews on the store page', 'Đánh giá KAMF ở trang quán', 'KAMFの口コミは店舗ページで', 'KAMF 評論請見店家頁面');
     const badges = [
       L5('사장님 확인 완료', 'Owner-confirmed', 'Chủ quán đã xác nhận', 'オーナー確認済み', '老闆已確認'),
       L5('예약', 'Booking', 'Đặt chỗ', '予約', '訂位'),
-      key === 'seoul' ? L5('단체 8명', 'Groups 8', 'Nhóm 8', '団体8名', '團體 8 位') : L5('QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'),
+      key === 'seoul' ? L5('단체석', 'Group seating', 'Chỗ nhóm', '団体席', '團體座位') : L5('QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'),
       L5('AI 연결', 'AI linked', 'AI đã kết nối', 'AI連携', 'AI 已連結')
     ];
     const chips = [
@@ -9149,7 +9239,7 @@
     pendingTimeouts.push(t);
   }
 
-  /* ---------------- 예약 문의 정리 ---------------- */
+  /* ---------------- 예약 요청 접수 (서버 기록 · 매장 확인 대기) ---------------- */
   function plReqSummary() {
     const form = document.querySelector('#plReqForm');
     if (!form) return null;
@@ -9157,44 +9247,109 @@
     const people = form.people.value;
     const date = form.date.value;
     const time = form.time.value;
+    const name = (form.name && form.name.value ? form.name.value : '').trim();
+    const contact = (form.contact && form.contact.value ? form.contact.value : '').trim();
     const memo = (form.memo.value || '').trim();
+    const num = people === '9' ? 9 : Number(people) || 2;
     const label = people === '9' ? L5('9명 이상', '9 or more', '9 người trở lên', '9名以上', '9 位以上') : people + L5('명', '', ' người', '名', ' 位');
     const lines = [
-      L5(T(d.name) + ' 예약 문의', T(d.name) + ' — booking request', T(d.name) + ' — yêu cầu đặt bàn', T(d.name) + ' 予約のご相談', T(d.name) + ' 訂位詢問'),
+      L5(T(d.name) + ' 예약 요청', T(d.name) + ' — booking request', T(d.name) + ' — yêu cầu đặt bàn', T(d.name) + ' 予約リクエスト', T(d.name) + ' 訂位申請'),
       L5('날짜·시간: ', 'Date and time: ', 'Ngày và giờ: ', '日付・時間: ', '日期與時間：') + date + ' ' + time,
       L5('인원: ', 'Party: ', 'Số người: ', '人数: ', '人數：') + label,
+      name ? L5('예약자: ', 'Name: ', 'Tên người đặt: ', '予約者名: ', '訂位人：') + name : '',
+      contact ? L5('연락처: ', 'Contact: ', 'Liên hệ: ', '連絡先: ', '聯絡方式：') + contact : '',
       memo ? L5('요청: ', 'Request: ', 'Yêu cầu: ', 'ご希望: ', '需求：') + memo : '',
       L5('전화: ', 'Phone: ', 'Điện thoại: ', '電話: ', '電話：') + d.phone
     ].filter(Boolean);
-    return { text: lines.join('\n'), people: people, date: date, time: time, label: label, memo: memo };
+    return { text: lines.join('\n'), people: people, peopleNum: num, date: date, time: time, label: label, memo: memo, name: name, contact: contact, slotISO: date + 'T' + time + ':00+09:00' };
+  }
+
+  function plReqMsg(html) {
+    const out = document.querySelector('#plReqOut');
+    if (out) out.innerHTML = html;
+  }
+
+  function plReqErrMsg(code) {
+    if (code === 'slot_closed_day') return L5('선택한 날짜는 휴무일입니다. 다른 날짜를 골라 주세요.', 'The store is closed on that day. Please choose another date.', 'Quán nghỉ vào ngày đó. Vui lòng chọn ngày khác.', 'その日は定休日です。別の日を選んでください。', '該日公休，請選擇其他日期。');
+    if (code === 'slot_break_time') return L5('그 시간은 브레이크타임입니다. 다른 시간을 골라 주세요.', 'That time is during the break. Please choose another time.', 'Giờ đó là giờ nghỉ. Vui lòng chọn giờ khác.', 'その時間は休憩時間です。別の時間を選んでください。', '該時段為休息時間，請選擇其他時間。');
+    if (code === 'slot_outside_hours') return L5('그 시간은 영업시간 밖입니다. 영업시간 안에서 골라 주세요.', 'That time is outside opening hours. Please choose a time within opening hours.', 'Giờ đó ngoài giờ mở cửa. Vui lòng chọn trong giờ mở cửa.', 'その時間は営業時間外です。営業時間内で選んでください。', '該時間不在營業時間內，請在營業時間內選擇。');
+    if (code === 'slot_too_far') return L5('예약은 180일 이내 날짜만 요청할 수 있습니다.', 'Bookings can be requested at most 180 days ahead.', 'Chỉ có thể đặt trước tối đa 180 ngày.', '予約は180日先までです。', '最多可預訂 180 天內的日期。');
+    if (code === 'store_not_consented') return L5('이 매장은 아직 온라인 예약 접수가 열려 있지 않습니다. 전화로 문의해 주세요.', 'Online booking is not open for this store yet. Please call the store.', 'Quán chưa mở nhận đặt bàn trực tuyến. Vui lòng gọi điện cho quán.', 'この店舗はまだオンライン予約を受け付けていません。お電話ください。', '此店家尚未開放線上訂位，請致電店家。');
+    return L5('신청 내용을 확인해 주세요. 날짜·시간·인원·이름·연락처를 모두 채워 주세요.', 'Please check the form: date, time, party, name and contact are all required.', 'Vui lòng kiểm tra: ngày, giờ, số người, tên và liên hệ là bắt buộc.', '日付・時間・人数・お名前・連絡先をすべて入力してください。', '請確認日期、時間、人數、姓名與聯絡方式皆已填寫。');
   }
 
   function plSubmitReq(e) {
     e.preventDefault();
-    const sum = plReqSummary();
+    const form = document.querySelector('#plReqForm');
     const out = document.querySelector('#plReqOut');
-    if (!sum || !out) return;
-    /* 2026-12-22 — 손님 메뉴 [내 예약/문의]에 남긴다(이 브라우저에만). 실제 접수는 매장 전화. */
-    try {
-      const list = guestBookGet();
-      list.unshift({ at: new Date().toISOString(), store: T(plData().name), date: sum.date, time: sum.time, people: sum.label, memo: sum.memo });
-      localStorage.setItem(GUEST_BOOK_KEY, JSON.stringify(list.slice(0, 30)));
-    } catch (e) {}
-    out.innerHTML = '<div class="pl-summary">' + esc(sum.text) + '</div>' +
-      '<div class="pl-actions">' +
-        '<button type="button" class="pl-btn" data-plcopyreq>' + PL_ICON.copy + L5('복사', 'Copy', 'Sao chép', 'コピー', '複製') + '</button>' +
-        '<a class="pl-btn p" href="' + plData().phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a>' +
-      '</div>' +
-      '<p class="pl-note">' + L5('이 브라우저의 [내 예약/문의]에만 남아요. 실제 접수는 매장 전화로 해 주세요.', 'Kept only in [My bookings & questions] on this browser. Please confirm the booking by calling the store.', 'Chỉ lưu trong [Đặt chỗ & câu hỏi của tôi] trên trình duyệt này. Vui lòng xác nhận qua điện thoại của quán.', 'このブラウザの[私の予約・問い合わせ]にだけ保存されます。実際の受付はお店にお電話ください。', '只記錄在此瀏覽器的[我的預約與詢問]中。實際訂位請直接致電店家。') + '</p>';
-    if (!plChats.reserve) plChats.reserve = [];
-    plChats.reserve.push({ role: 'me', text: sum.text });
-    const t = setTimeout(function () {
-      plChats.reserve.push({ role: 'ai', k: 'reserve' });
-      renderPlChats();
-      const log = document.querySelector('[data-pl-log="reserve"]');
-      if (log) log.scrollTop = log.scrollHeight;
-    }, 420);
-    pendingTimeouts.push(t);
+    const sum = plReqSummary();
+    if (!sum || !out || !form) return;
+    const d = plData();
+    if (!sum.name) { plReqMsg('<p class="pl-note">' + L5('예약자 이름을 입력해 주세요.', 'Please enter the name.', 'Vui lòng nhập tên.', '予約者名を入力してください。', '請輸入訂位人姓名。') + '</p>'); try { form.name.focus(); } catch (err) {} return; }
+    if (sum.contact.replace(/\s/g, '').length < 6) { plReqMsg('<p class="pl-note">' + L5('연락처(전화번호 또는 이메일)를 입력해 주세요.', 'Please enter a phone number or email.', 'Vui lòng nhập điện thoại hoặc email.', '電話番号またはメールアドレスを入力してください。', '請輸入電話或電子郵件。') + '</p>'); try { form.contact.focus(); } catch (err) {} return; }
+    if (!sum.date || !sum.time) { plReqMsg('<p class="pl-note">' + plReqErrMsg('') + '</p>'); return; }
+    const dow = new Date(sum.date + 'T00:00:00Z').getUTCDay();
+    if ((d.hours.closedDow || []).indexOf(dow) >= 0) { plReqMsg('<p class="pl-note">' + esc(plReqErrMsg('slot_closed_day')) + ' (' + esc(closedDaysText()) + ')</p>'); return; }
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    plReqMsg('<p class="pl-note">' + L5('예약 요청을 보내는 중입니다…', 'Sending your request…', 'Đang gửi yêu cầu…', '予約リクエストを送信中…', '正在送出訂位申請…') + '</p>');
+    const idem = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('bk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
+    fetch(API_BASE + '/v1/kamf/bookings', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        store_key: plKey(),
+        store_name: T(d.name),
+        slot_at: sum.slotISO,
+        party_size: sum.peopleNum,
+        guest_name: sum.name,
+        guest_contact: sum.contact,
+        note: sum.memo || undefined,
+        lang: 'ko',
+        idempotency_key: idem
+      })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; });
+    }).then(function (res) {
+      if (btn) btn.disabled = false;
+      if (!res.ok || !res.body.ok) {
+        var code = res.body && res.body.error;
+        var msg = code ? plReqErrMsg(code) : L5('접수하지 못했습니다. 잠시 후 다시 시도하거나 전화로 예약해 주세요.', 'Could not send the request. Try again later or call the store.', 'Không gửi được. Vui lòng thử lại hoặc gọi điện cho quán.', '送信できませんでした。後でもう一度お試しいただくか、お電話ください。', '送出失敗，請稍後再試或致電店家。');
+        plReqMsg('<div class="pl-summary">' + esc(msg) + '</div>' +
+          '<div class="pl-actions"><a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a></div>' +
+          (res.body && res.body.detail ? '<p class="pl-note">' + esc(String(res.body.detail)) + '</p>' : ''));
+        return;
+      }
+      var b = res.body;
+      try {
+        const list = guestBookGet();
+        list.unshift({ at: new Date().toISOString(), store: T(d.name), date: sum.date, time: sum.time, people: sum.label, memo: sum.memo, receipt: b.receipt_no || '', status: b.status || '' });
+        localStorage.setItem(GUEST_BOOK_KEY, JSON.stringify(list.slice(0, 30)));
+      } catch (err) {}
+      plReqMsg(
+        '<div class="pl-summary">' + esc(b.message_ko || L5('예약 요청이 접수되었습니다(매장 확인 대기).', 'Booking request received (waiting for the store to confirm).', 'Đã tiếp nhận yêu cầu đặt bàn (chờ quán xác nhận).', '予約リクエストを受け付けました（店舗確認待ち）。', '已受理訂位申請（等候店家確認）。')) + '</div>' +
+        '<p class="pl-note"><b>' + L5('접수번호 ', 'Receipt ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + esc(b.receipt_no || '-') + '</b> · ' + L5('상태: 매장 확인 대기', 'status: waiting for store confirmation', 'trạng thái: chờ quán xác nhận', '状態：店舗確認待ち', '狀態：等候店家確認') + '<br>' +
+          esc(sum.date + ' ' + sum.time + ' · ' + sum.label + ' · ' + sum.name) + '</p>' +
+        '<div class="pl-actions">' +
+          '<a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 확인', 'Confirm by phone', 'Xác nhận qua điện thoại', '電話で確認', '電話確認') + '</a>' +
+          '<button type="button" class="pl-btn" data-plcopyreq>' + PL_ICON.copy + L5('내용 복사', 'Copy', 'Sao chép', 'コピー', '複製') + '</button>' +
+        '</div>' +
+        '<p class="pl-note">' + L5('확정은 매장(사람)의 확인으로만 이루어집니다. 접수 내역은 이 브라우저의 [내 예약/문의]에도 남습니다.', 'Only the store (a person) can confirm. The receipt is also kept in [My bookings & questions] on this browser.', 'Chỉ quán (người) mới xác nhận được. Mã tiếp nhận cũng lưu trong [Đặt chỗ & câu hỏi của tôi] trên trình duyệt này.', '確定は店舗（人）の確認によってのみ行われます。受付内容はこのブラウザの[私の予約・問い合わせ]にも残ります。', '只有店家（人工）確認後才算成立。受理內容也會留在本瀏覽器的[我的預約與詢問]。') + '</p>'
+      );
+      if (!plChats.reserve) plChats.reserve = [];
+      plChats.reserve.push({ role: 'me', text: sum.text + ' · ' + (b.receipt_no || '') });
+      const t = setTimeout(function () {
+        plChats.reserve.push({ role: 'ai', k: 'reserve' });
+        renderPlChats();
+        const log = document.querySelector('[data-pl-log="reserve"]');
+        if (log) log.scrollTop = log.scrollHeight;
+      }, 420);
+      pendingTimeouts.push(t);
+    }).catch(function () {
+      if (btn) btn.disabled = false;
+      plReqMsg('<div class="pl-summary">' + L5('서버에 연결하지 못해 접수하지 못했습니다. 잠시 후 다시 시도하거나 전화로 예약해 주세요.', 'Could not reach the server. Try again later or call the store.', 'Không kết nối được máy chủ. Vui lòng thử lại hoặc gọi điện cho quán.', 'サーバーに接続できず受け付けられませんでした。後でもう一度送るか、お電話ください。', '無法連線伺服器，未能受理。請稍後再試或致電店家。') + '</div>' +
+        '<div class="pl-actions"><a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a></div>');
+    });
   }
 
   /* ---------------- 공유 ---------------- */
@@ -11588,10 +11743,10 @@
       const list = guestBookGet();
       body.innerHTML = (list.length
         ? '<ul class="gmy-list">' + list.map(function (b) {
-            return '<li><b>' + esc(b.store || '') + '</b><span>' + esc((b.date || '') + ' ' + (b.time || '') + ' · ' + (b.people || '')) + '</span>' +
-              (b.memo ? '<em>' + esc(b.memo) + '</em>' : '') + '<small>' + esc(plTimeText(b.at)) + '</small></li>';
+            return '<li><b>' + esc(b.store || '') + (b.receipt ? ' · ' + esc(b.receipt) : '') + '</b><span>' + esc((b.date || '') + ' ' + (b.time || '') + ' · ' + (b.people || '')) + '</span>' +
+              (b.memo ? '<em>' + esc(b.memo) + '</em>' : '') + '<small>' + esc(plTimeText(b.at)) + (b.receipt ? ' · ' + L5('매장 확인 대기', 'awaiting store confirmation', 'chờ quán xác nhận', '店舗確認待ち', '等候店家確認') : '') + '</small></li>';
           }).join('') + '</ul>' +
-          '<p class="gmy-note">' + L5('실제 예약은 매장 전화로 확인해 주세요.', 'Please confirm the booking by calling the store.', 'Vui lòng xác nhận đặt chỗ qua điện thoại của quán.', '実際のご予約はお店にお電話でご確認ください。', '實際訂位請直接致電店家確認。') + '</p>'
+          '<p class="gmy-note">' + L5('예약 요청은 매장(사람) 확인 후 확정됩니다. 접수번호로 매장에 문의할 수 있습니다.', 'Booking requests are confirmed only after the store (a person) checks them. Use the receipt number when calling the store.', 'Yêu cầu đặt bàn chỉ được xác nhận sau khi quán (người) kiểm tra. Dùng mã tiếp nhận khi liên hệ quán.', '予約リクエストは店舗（人）の確認後に確定します。受付番号で店舗にお問い合わせください。', '訂位申請須經店家（人工）確認後成立。可憑受理編號向店家查詢。') + '</p>'
         : '<p class="gmy-empty">' + L5('아직 예약·문의가 없어요.', 'No bookings or questions yet.', 'Chưa có đặt chỗ hay câu hỏi.', 'まだ予約・問い合わせはありません。', '目前沒有預約或詢問。') + '</p>') + goBtn;
       return;
     }
