@@ -13,6 +13,9 @@ usage: python3 tools/qa_webpush_20261223.py [port]
 import json, os, sys, threading
 from functools import partial
 from http.server import HTTPServer, SimpleHTTPRequestHandler
+_LB = "/workspace/.browser-libs/usr/lib/x86_64-linux-gnu:/workspace/.browser-libs/lib/x86_64-linux-gnu"
+if os.path.isdir("/workspace/.browser-libs"):
+    os.environ["LD_LIBRARY_PATH"] = _LB + (":" + os.environ["LD_LIBRARY_PATH"] if os.environ.get("LD_LIBRARY_PATH") else "")
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
@@ -131,7 +134,7 @@ def main():
         out["checks"]["push_calls"] = pg.evaluate("window.__pushCalls")
         out["checks"]["subscribe_calls"] = calls["subscribe"]
         out["checks"]["btn_after"] = pg.locator("#plMyBookBody [data-plnotif]").first.inner_text()
-        out["checks"]["note_after"] = pg.locator("#plMyBookBody .pl-mybook-note").first.inner_text()
+        out["checks"]["note_after"] = pg.locator("#plMyBookBody .pl-notif-fb").first.inner_text()
         out["checks"]["toast_after"] = pg.locator(".toast, #toast").first.inner_text() if pg.locator(".toast, #toast").count() else ""
         out["checks"]["overflow_390"] = pg.evaluate("({sw: document.documentElement.scrollWidth, iw: window.innerWidth, bodySW: document.body.scrollWidth})")
         pg.screenshot(path=os.path.join(DL, "kamf-webpush-390-on.png"))
@@ -152,7 +155,7 @@ def main():
         ios_ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1"
         ctx, pg, calls, errs = make_ctx(b, width=390, ua=ios_ua, stub=STUB_PUSH)
         pg.wait_for_timeout(600)
-        out["checks"]["note_ios_before"] = pg.locator("#plMyBookBody .pl-mybook-note").first.inner_text()
+        out["checks"]["note_ios_before"] = pg.locator("#plMyBookBody .pl-notif-fb").first.inner_text()
         pg.locator("#plMyBookBody [data-plnotif]").first.click()
         pg.wait_for_timeout(1200)
         out["checks"]["toast_ios"] = pg.locator(".toast, #toast").first.inner_text() if pg.locator(".toast, #toast").count() else ""
@@ -163,7 +166,7 @@ def main():
         # ── 4) PushManager 미지원 폴백 ──
         ctx, pg, calls, errs = make_ctx(b, width=390, stub=STUB_PUSH, has_push=False)
         pg.wait_for_timeout(600)
-        out["checks"]["note_unsupported_before"] = pg.locator("#plMyBookBody .pl-mybook-note").first.inner_text()
+        out["checks"]["note_unsupported_before"] = pg.locator("#plMyBookBody .pl-notif-fb").first.inner_text()
         pg.locator("#plMyBookBody [data-plnotif]").first.click()
         pg.wait_for_timeout(1000)
         out["checks"]["toast_unsupported"] = pg.locator(".toast, #toast").first.inner_text() if pg.locator(".toast, #toast").count() else ""
@@ -202,15 +205,15 @@ def main():
         chk("subscription.endpoint 전송", sub[0].get("subscription", {}).get("endpoint", "").startswith("https://fcm.googleapis.com/"))
         chk("keys(p256dh/auth) 포함", bool(sub[0].get("subscription", {}).get("keys", {}).get("p256dh")) and bool(sub[0].get("subscription", {}).get("keys", {}).get("auth")))
     chk("VAPID subscribe 호출", any(isinstance(x, dict) and x.get("type") == "subscribe" for x in (c.get("push_calls") or [])))
-    chk("버튼 '확정 알림 켜짐'", "확정 알림 켜짐" in c["btn_after"])
-    chk("안내 문구 정확", "알림 켜짐 · 화면이 닫혀 있어도 예약 확정을 알려 드립니다" in c["note_after"])
-    chk("토스트 문구", "알림 켜짐 · 화면이 닫혀 있어도 예약 확정을 알려 드립니다" in c["toast_after"])
+    chk("버튼 '알림 신청 완료'", "알림 신청 완료" in c["btn_after"])
+    chk("체크 카드 문구 정확", "알림이 신청됐습니다 · 화면이 닫혀 있어도 예약 확정·거절을 알려 드립니다" in c["note_after"])
+    chk("토스트 문구", "알림이 신청됐습니다" in c["toast_after"])
     chk("390px 가로 넘침 0", c["overflow_390"]["sw"] <= c["overflow_390"]["iw"])
     chk("360px 가로 넘침 0", c["overflow_360"]["sw"] <= c["overflow_360"]["iw"])
     chk("390 콘솔/페이지 에러 0", not c["errors_390"])
     chk("360 콘솔/페이지 에러 0", not c["errors_360"])
     chk("iOS 홈화면 안내", "홈 화면에 추가" in c["toast_ios"] and c["subscribe_calls_ios"] == 0)
-    chk("미지원 폴백", "지원하지 않" in c["note_unsupported_before"] and c["subscribe_calls_unsupported"] == 0)
+    chk("미지원 안내 박스", "이 브라우저에서는 알림을 켤 수 없습니다" in c["note_unsupported_before"] and c["subscribe_calls_unsupported"] == 0)
     for lang in ["ko", "en", "vi", "ja", "zh"]:
         L = c["langs"][lang]
         chk(f"lang {lang}: 버튼·안내·구독", bool(L["btn"]) and bool(L["note"]) and L["subscribe_calls"] == 1 and bool(L["toast"]))

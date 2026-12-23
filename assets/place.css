@@ -3011,6 +3011,16 @@ html,body{overflow-x:clip;max-width:100%;}
 .pl-notif.on svg{color:#fff;}
 .pl-notif.is-off{opacity:.8;}
 
+/* 알림 신청 결과 박스 (2026-12-23) — 버튼 바로 아래 눈에 띄는 체크/경고 카드 */
+.pl-notif-fb{margin:9px 0 10px;padding:10px 12px;border-radius:12px;font-size:12.8px;line-height:1.5;font-weight:760;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box;max-width:100%;}
+.pl-notif-fb.ok{background:#D9F4E4;border:1.5px solid #0B6B4A;color:#0B3B2A;box-shadow:0 1px 0 rgba(11,107,74,.14);}
+.pl-notif-fb.ok b{display:block;font-size:13.2px;font-weight:820;color:#0B5E42;line-height:1.45;}
+.pl-notif-fb-sub{display:block;margin-top:5px;font-size:12px;font-weight:680;color:#1E4D3B;line-height:1.45;}
+.pl-notif-fb.err{background:#FFF1E4;border:1.5px solid #E08A3C;color:#8A3E0B;box-shadow:0 1px 0 rgba(224,138,60,.16);}
+.pl-notif-fb.err b{font-weight:840;}
+.pl-done .pl-notif-fb{margin:10px 0 0;}
+.pl-btn.pl-notif.is-busy{opacity:.72;cursor:progress;}
+
 @media (max-width:470px){
   .pl-done{padding:12px 11px;}
   .pl-mybook{padding:10px 10px;}
