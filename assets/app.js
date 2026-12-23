@@ -9719,7 +9719,7 @@
           '<a class="pl-btn" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 확인', 'Confirm by phone', 'Xác nhận qua điện thoại', '電話で確認', '電話確認') + '</a>' +
           plNotifBtnHTML() +
         '</div>' +
-        plNotifFeedbackHTML() +
+        '<div class="pl-done-fb">' + plNotifFeedbackHTML() + '</div>' +
       '</div>';
   }
 
@@ -9753,15 +9753,8 @@
       if (badge && plBookStatus(latest)) badge.outerHTML = plBookBadge(latest);
       const doneNotifBtn = done.querySelector('[data-plnotif]');
       if (doneNotifBtn) doneNotifBtn.outerHTML = plNotifBtnHTML();
-      const doneFbHtml = plNotifFeedbackHTML();
-      const oldFb = done.querySelector('.pl-notif-fb');
-      if (doneFbHtml) {
-        if (oldFb) oldFb.outerHTML = doneFbHtml;
-        else {
-          const acts = done.querySelector('.pl-actions');
-          if (acts) acts.insertAdjacentHTML('afterend', doneFbHtml);
-        }
-      } else if (oldFb) oldFb.remove();
+      const doneFb = done.querySelector('.pl-done-fb');
+      if (doneFb) doneFb.innerHTML = plNotifFeedbackHTML();
       const oldReply = done.querySelector('.pl-book-reply');
       if (oldReply) oldReply.remove();
       if (latest.owner_reply) {

@@ -245,6 +245,49 @@ def main():
         res["reload_on"] = read_state(pg)
         ctx.close()
 
+        # ── 3b) 예약 요청 완료 카드 안의 [🔔 확정 알림 받기] ──
+        ctx, pg, calls, errs = make_ctx(b, Cfg(width=390, seed=SEED_NOBOOK, stub=make_stub()))
+        ctx.unroute("https://api.aidodo.kr/**")
+        cors = {"access-control-allow-origin": BASE, "access-control-allow-credentials": "true"}
+
+        def _done_api(route):
+            req = route.request; u = req.url
+            if "vapid-public-key" in u:
+                return route.fulfill(status=200, content_type="application/json", headers=cors, body=json.dumps({"ok": True, "public_key": PUB}))
+            if u.endswith("/v1/kamf/push/subscribe"):
+                calls["subscribe"].append(json.loads(req.post_data or "{}"))
+                return route.fulfill(status=201, content_type="application/json", headers=cors, body=json.dumps({"ok": True, "subscribed": True}))
+            if req.method == "POST" and u.endswith("/v1/kamf/bookings"):
+                return route.fulfill(status=201, content_type="application/json", headers=cors, body=json.dumps({"ok": True, "receipt_no": CODE, "status": "awaiting_approval"}))
+            if "/v1/kamf/bookings/" in u:
+                return route.fulfill(status=200, content_type="application/json", headers=cors, body=json.dumps({"ok": True, "receipt_no": CODE, "status": "awaiting_approval", "owner_reply": None}))
+            return route.fulfill(status=200, content_type="application/json", headers=cors, body='{"ok":true}')
+
+        ctx.route("https://api.aidodo.kr/**", _done_api)
+        pg.fill('#plReqForm input[name="name"]', '홍길동')
+        pg.fill('#plReqForm input[name="contact"]', '01012345678')
+        pg.click('#plReqForm button[type="submit"]')
+        pg.wait_for_timeout(1800)
+        done_before = pg.locator("#plReqDone [data-plnotif]").first.inner_text()
+        pg.locator("#plReqDone [data-plnotif]").first.click()
+        pg.wait_for_timeout(150)
+        done_busy = pg.locator("#plReqDone [data-plnotif]").first.inner_text()
+        pg.wait_for_timeout(1400)
+        res["done_card"] = pg.evaluate("""() => {
+          const d = document.getElementById('plReqDone');
+          if (!d) return {missing:true};
+          const btn = d.querySelector('[data-plnotif]');
+          const fb = d.querySelector('.pl-done-fb .pl-notif-fb');
+          return { btnBefore: null, btn: btn ? btn.innerText.trim() : null, pressed: btn ? btn.getAttribute('aria-pressed') : null,
+                   fb: fb ? fb.innerText.trim() : null, notes: d.querySelectorAll('.pl-mybook-note').length };
+        }""")
+        res["done_card"]["btnBefore"] = done_before
+        res["done_card"]["busy"] = done_busy
+        res["done_card"]["errs"] = errs[:]
+        pg.locator("#plReqDone").scroll_into_view_if_needed(); pg.wait_for_timeout(200)
+        pg.screenshot(path=os.path.join(DL, "kamf-push-feedback-donecard-ok-390.png"))
+        ctx.close()
+
         # ── 4) denied ──
         ctx, pg, calls, errs = make_ctx(b, Cfg(width=390, stub=make_stub(perm="denied")))
         click_and_wait(pg, 700)
@@ -369,6 +412,12 @@ def main():
     # 4) reload on
     ro = res["reload_on"]
     chk("재방문(구독 유지): 버튼 완료·체크 카드", ro["btn"] == OK_BTN and OK_CARD in (ro["fb"] or ""))
+    dc = res["done_card"]
+    chk("완료 카드: 클릭 직후 진행 표시", dc["busy"] == BUSY_BTN)
+    chk("완료 카드: 버튼 '✅ 알림 신청 완료'", dc["btn"] == OK_BTN and dc["pressed"] == "true")
+    chk("완료 카드: 체크 카드 문구", dc["fb"] == OK_CARD)
+    chk("완료 카드: 중복 안내 없음", dc["notes"] == 0)
+    chk("완료 카드: 콘솔 에러 0", not dc["errs"])
     # 5) denied
     d = res["denied"]
     chk("차단: 주황 안내 박스 문구 정확", (d["fb"] or "") == DENIED)

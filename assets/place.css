@@ -3019,6 +3019,7 @@ html,body{overflow-x:clip;max-width:100%;}
 .pl-notif-fb.err{background:#FFF1E4;border:1.5px solid #E08A3C;color:#8A3E0B;box-shadow:0 1px 0 rgba(224,138,60,.16);}
 .pl-notif-fb.err b{font-weight:840;}
 .pl-done .pl-notif-fb{margin:10px 0 0;}
+.pl-done .pl-done-fb .pl-mybook-note{margin:9px 0 0;}
 .pl-btn.pl-notif.is-busy{opacity:.72;cursor:progress;}
 
 @media (max-width:470px){
