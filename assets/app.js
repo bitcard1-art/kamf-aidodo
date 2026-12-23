@@ -9534,7 +9534,7 @@
         if ((res.j.owner_reply || '') !== (e.owner_reply || '')) { e.owner_reply = res.j.owner_reply || ''; changed = true; }
         if (res.j.confirmed_at && e.confirmed_at !== res.j.confirmed_at) { e.confirmed_at = res.j.confirmed_at; changed = true; }
         if (res.j.decided_at && e.decided_at !== res.j.decided_at) { e.decided_at = res.j.decided_at; changed = true; }
-        if (prev !== next && (next === 'confirmed' || next === 'declined') && !e.notified) {
+        if (prev !== next && (next === 'confirmed' || next === 'declined') && !e.notified && plNotifOn()) {
           e.notified = true; changed = true;
           plNotifyStatus(e, next);
         }
