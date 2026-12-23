@@ -1360,11 +1360,17 @@
      그 구로 지역을 옮긴다. "김포공항역"의 "김포"처럼 이름 일부만 걸린 것은 지역 근거로 쓰지 않는다. */
   var STATION_SPLIT = /[\s,.!?~·・"'“”‘’()\[\]{}<>\/\\|-]+/;
   var STATION_PUNCT = /[,.!?~·・"'“”‘’()\[\]{}<>\/\\|-]+/g;
+  var STATION_TAIL = /^(\d+)?(번출구|출구|앞)?$/;
   function stationTokens(text) {
     var out = [];
     String(text == null ? '' : text).split(STATION_SPLIT).forEach(function (tk) {
       var c = compactStr(tk);
-      if (c.length >= 2 && c !== '역' && /역$/.test(c)) out.push({ raw: tk, c: c });
+      if (c.length < 2) return;
+      var k = c.indexOf('역');
+      if (k < 1) return;
+      /* "강남역" · "강남역2번출구" · "강남역앞" 처럼 역 이름 뒤에 출구가 붙은 것까지 역 이름으로 본다. */
+      if (!STATION_TAIL.test(c.slice(k + 1))) return;
+      out.push({ raw: tk, c: c, base: c.slice(0, k + 1) });
     });
     return out;
   }
@@ -1435,7 +1441,7 @@
           var stHit = null;
           if (!inPlain) {
             for (var si = 0; si < stations.length; si++) {
-              if (stations[si].c === form + '역') { stHit = stations[si]; break; }
+              if (stations[si].base === form + '역') { stHit = stations[si]; break; }
             }
           }
           if (!inPlain && !stHit) return;
