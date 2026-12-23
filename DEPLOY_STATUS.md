@@ -1,5 +1,30 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-23 — 🧹 하단부 심플 정리 — 접힘 「AI·개발자용 안내 보기」·「AIDODO 패밀리 사이트 보기」 · 사업자 고지 2줄 1회 · SW v206
+
+의장님 지시("캄프가 하단부분만 심플정리하면 최고야" · "중복 내용이 너무 많고 패밀리 사이트도 버튼 하나 클릭하면 늘리는 방향으로" · "사업자 부분도 되도록이면 심플하게")에 따라 `kamf.aidodo.kr` **하단부(푸터)만** 정리했다. 상단·검색·예약·`/seoul-sikdang/`·`/mcp/public`·`/mcp`·JSON-LD·robots·sitemap 무변경.
+
+- **기본 접힘 2개 (푸터 상단, 텍스트 삭제 0)**
+  - `details#aiDevInfo` 「AI·개발자용 안내 보기」: 서비스 설명(`.foot-tag`) · 운영 법인 상세(`.aidodo-official`, 이메일을 `mailto:cs@krsys.net` 한 덩어리로 수정) · `llms.txt`·`robots.txt`·`sitemap.xml`·`API·MCP ↗`·프로토타입 고지(`.foot-dev`) · 숨김 처리돼 있던 운영 담당·업종별 영업 7명(`.foot-head`).
+  - `details#familySites` 「AIDODO 패밀리 사이트 보기」: 12개 패밀리 사이트 카드 그리드(`nav.eco`). 2026-12-22 CSS 로 `display:none` 숨겼던 것을 접힘 안에서만 보이도록 되돌렸다(`place.css`).
+- **사업자 고지 단일화·2줄 압축**: 중복이던 `.biz`(5줄) + `.aidodo-official`(운영 법인 장문) 중 법정 필수 항목(상호·대표이사·사업자등록번호·통신판매업신고·주소·대표전화·`mailto:godori@aidodo.kr`·이용약관·개인정보처리방침)만 1회, 11px 2줄로 압축. 장문 운영 법인·요금 안내는 위 접힘으로 이동. `© 2026 주식회사 케이알시스 · KRSYS Inc.`는 오른쪽 작은 글씨로. `사장님 안내` 링크는 푸터 링크 행으로 이동.
+- **5개국어**: 새 키 `aiDevSummary`·`famSummary`·`bizTel` 4개 언어(EN/VI/JA/ZH) 추가, 접힘 요약·사업자 고지·패밀리 카드 모두 전환 확인.
+- **Before → After (라이브 실측)**
+
+| 항목 | Before | After |
+|---|---|---|
+| 푸터 높이 1440 / 390 | 632px / 878px | **333px / 498px** |
+| 페이지 전체 높이 1440 / 390 | 1,736px / 2,811px | **1,437px / 2,430px** |
+| 펼쳐진 안내 블록 | 설명·법인 상세·요금·개발자 링크·(숨긴)패밀리 12카드 | **접힘 2개(기본 닫힘) + 사업자 2줄** |
+| 사업자 정보 중복 | 2곳(`.biz` + `.aidodo-official`) | **1곳 2줄** |
+| 가로 넘침 (1440·390·360, 열림 포함) | 0px | **0px** |
+| 콘솔 오류 / 실패 요청 (라이브) | — | **0 / 0** |
+
+- **GEO 무손상**: `geo_audit_site` Before **94/100 A** → After **94/100 A** (19항목 동일, `jsonld_consistency` pass · email ok, 본문 15,477→15,503자, semantic good 10). `downloads/kamf-geo-before.json` / `downloads/kamf-geo-after.json`.
+- **MCP 무손상**: `/mcp/public` 9도구 `aac6046b…2364` · `/mcp` 46도구 `893c2c21…f551` — Before = After 동일.
+- **캐시**: `sw.js` `VERSION = kamf-v206-20261223bottom1` · `styles.css`·`place.css`·`i18n.js` `?v=20261223bottom1`.
+- **검증**: 로컬 Playwright 58/61(남은 3건은 localhost→api CORS뿐) · **라이브 Playwright 61/61** (390/360/1440 넘침 0, 콘솔 0, 실패 요청 0, 접힘 기본 닫힘·열기·닫기, 패밀리 12카드 표시, 5개국어 전환, mailto 2개 확인). 스크린샷 `downloads/kamf-bottom-before-390.png`·`-1440.png` → **`downloads/kamf-bottom-after-390.png`·`-1440.png`**.
+
 ## 2026-12-21 (62차) — 🖼️ 업종 대표 썸네일 세부 업종 51종 확장 — 전수 조사 기반 매칭 엔진 · SW v170
 
 의장님 지적("피자집을 여는데 삼겹살이 나와. 대충 그래도 전체 업종을 다 조사해 갖고 그걸 맞춰 줘야지.")에 따라 `kamf.aidodo.kr` 업종 대표 썸네일을 **실제 DB 전수 분포 조사 + 매장명/세부 카테고리 매칭**으로 확장했다.
