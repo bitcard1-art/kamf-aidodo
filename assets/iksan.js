@@ -1237,6 +1237,7 @@
     tokens.forEach(function (tk) {
       var c = compactStr(tk);
       if (c.length < 2) return;
+      if (c !== '역' && /역$/.test(c)) return;  /* "종로3가역" 같은 지하철역 이름은 동 이름으로 보지 않는다(2026-12-23) */
       if (tokenTest(c)) return;  /* 맛집·카페처럼 업종 낱말이면 동 이름으로 보지 않는다 */
       var hit = '', tier = 0;
       if (dict[c]) { hit = c; tier = 3; }
@@ -1353,6 +1354,20 @@
   var SHOP_ALIAS_WORDS = ['짝퉁', '짝퉁가방', '이미테이션', '미러급', '미러', '레플리카', '레플리카급', '레플', '가품', '이밋', '이밋테이션', '위조품', '복제품', '카피',
     'fake', 'fakes', 'fakegoods', 'imitation', 'imitations', 'replica', 'replicas', 'knockoff', 'knockoffs', 'copy', 'highcopy', 'supercopy', 'aaa',
     'レプリカ', 'レプリカ品', 'コピー品', '仿品', '高仿', '假货', '假貨', 'hàng nhái', 'hàng fake', 'hàng giả'];
+  /* ── 지하철역 이름 — "강남역"·"홍대입구역"·"서울역"(2026-12-23 제보) ──────────
+     "서울 강남역"을 지역 "강남" + 검색어 "역"으로 쪼개면 강남구 전체(1.9만 곳)를 긁게 됐다.
+     역 이름은 통째로 검색어로 남기고, 시·군·구 이름 뒤에 바로 '역'이 붙은 경우(강남역 → 강남구)에만
+     그 구로 지역을 옮긴다. "김포공항역"의 "김포"처럼 이름 일부만 걸린 것은 지역 근거로 쓰지 않는다. */
+  var STATION_SPLIT = /[\s,.!?~·・"'“”‘’()\[\]{}<>\/\\|-]+/;
+  var STATION_PUNCT = /[,.!?~·・"'“”‘’()\[\]{}<>\/\\|-]+/g;
+  function stationTokens(text) {
+    var out = [];
+    String(text == null ? '' : text).split(STATION_SPLIT).forEach(function (tk) {
+      var c = compactStr(tk);
+      if (c.length >= 2 && c !== '역' && /역$/.test(c)) out.push({ raw: tk, c: c });
+    });
+    return out;
+  }
   function detectRegion(q) {
     var text = String(q == null ? '' : q);
     if (/짝퉁|이미테이션|미러급|레플리카|가품|위조품|복제품|レプリカ|コピー品|高仿|假货|假貨|hàng nhái|hàng fake|hàng giả|fake|imitation|replica|knockoff/i.test(text)) {
@@ -1360,8 +1375,21 @@
         .filter(function (w) { return w && SHOP_ALIAS_WORDS.indexOf(w.toLowerCase()) < 0; }).join(' ');
       if (!text) return null;
     }
-    var ext = extPick(text);
-    var ward = ext ? extWardPick(text, ext.code) : extWardPick(text, null);
+    /* 지하철역 이름만 들어온 검색("김포공항역" 등)은 해외 도시·구 이름으로 보지 않는다 —
+       페낭 조지타운의 일반 별칭 "공항"이 "김포공항역" 안에서 걸리는 오인 방지. */
+    var stations = stationTokens(text);
+    var stationOnly = stations.length > 0;
+    if (stationOnly) {
+      var restTxt = String(text).split(/\s+/).filter(function (tk) {
+        var c = compactStr(tk).replace(STATION_PUNCT, '');
+        if (!c) return false;
+        for (var si = 0; si < stations.length; si++) { if (stations[si].c === c) return false; }
+        return true;
+      }).join(' ').trim();
+      if (restTxt) stationOnly = false;
+    }
+    var ext = stationOnly ? null : extPick(text);
+    var ward = stationOnly ? null : (ext ? extWardPick(text, ext.code) : extWardPick(text, null));
     if (ext) {
       var e = EXT[ext.code];
       /* "도쿄역 카페"처럼 구 이름이 도시 이름을 품고 있으면 구 이름을 먼저 덜어낸다. */
@@ -1388,15 +1416,30 @@
     }
     if (!text.trim() || !NAT.manifest) return null;
     var dong = dongPick(text);
-    var compact = compactStr(text);
+    var plainParts = [];
+    String(text).split(/\s+/).forEach(function (tk) {
+      if (!tk) return;
+      var c = compactStr(tk).replace(STATION_PUNCT, '');
+      var isSt = false;
+      for (var si = 0; si < stations.length; si++) { if (stations[si].c === c) { isSt = true; break; } }
+      if (!isSt) plainParts.push(c);
+    });
+    var plain = plainParts.join('');
     var hits = [];
     (NAT.manifest.sido || []).forEach(function (sd) {
       (sd.sigungu || []).forEach(function (sg) {
         sgForms(sg.name).forEach(function (f) {
           var form = compactStr(f.form);
           if (form.length < 2) return;
-          if (compact.indexOf(form) < 0) return;
-          hits.push({ code: sg.code, name: sg.name, sido: sd.name, form: f.form, w: f.w });
+          var inPlain = plain.indexOf(form) >= 0;
+          var stHit = null;
+          if (!inPlain) {
+            for (var si = 0; si < stations.length; si++) {
+              if (stations[si].c === form + '역') { stHit = stations[si]; break; }
+            }
+          }
+          if (!inPlain && !stHit) return;
+          hits.push({ code: sg.code, name: sg.name, sido: sd.name, form: f.form, w: f.w, station: stHit ? stHit.raw : '' });
         });
       });
     });
@@ -1428,10 +1471,14 @@
     });
     if (forms.indexOf(pick.form) < 0) forms.push(pick.form);
     var side = sidoForms(pick.sido).map(function (f) { return compactStr(f.form); });
+    /* 역 이름은 검색어에서 통째로 남긴다 — "서울 강남역" → 지역 강남구 · 검색어 "강남역". */
+    var protect = stations.map(function (st) { return st.c; });
     var out = {
-      code: pick.code, name: pick.name, sido: pick.sido, token: pick.form,
-      rest: stripRegionTokens(text, forms.map(compactStr), side)
+      code: pick.code, name: pick.name, sido: pick.sido,
+      token: pick.station ? pick.station : pick.form,
+      rest: stripRegionTokens(text, forms.map(compactStr), side, protect)
     };
+    if (pick.station) out.station = true;
     /* 같은 문장에 그 시·군·구에 속한 동 이름도 있으면 행정동 필터까지 함께 건다
        ("강남구 역삼동 맛집", "용인시 기흥구 보라동 맛집"). */
     if (dong && dong.codes.indexOf(pick.code) >= 0) {
@@ -1490,11 +1537,13 @@
     return out.join(' ').trim();
   }
   /* 지역명 토큰만 덜어낸다 — "서울식당"처럼 다른 낱말 안에 든 시·도 이름은 건드리지 않는다. */
-  function stripRegionTokens(text, forms, sideForms) {
+  function stripRegionTokens(text, forms, sideForms, protect) {
     var out = [];
     String(text == null ? '' : text).split(/\s+/).forEach(function (tk) {
       if (!tk) return;
       var c = compactStr(tk), changed = false;
+      /* 지하철역 이름(강남역 등)은 지역명으로 쪼개지 않고 그대로 둔다. */
+      if (protect && protect.length && protect.indexOf(c.replace(STATION_PUNCT, '')) >= 0) { out.push(tk); return; }
       forms.forEach(function (f) { if (f && c.indexOf(f) >= 0) { c = c.split(f).join(''); changed = true; } });
       sideForms.forEach(function (f) { if (f && c.indexOf(f) === 0) { c = c.slice(f.length); changed = true; } });
       if (!c) return;
@@ -1884,6 +1933,10 @@
     var buckets = {};
     scored.forEach(function (x) { var c = bucket(x); x._rrCat = c; (buckets[c] || (buckets[c] = [])).push(x); });
     var cats = Object.keys(buckets);
+    /* 버킷별 커서 — 매 라운드 버킷을 처음부터 다시 훑으면 결과가 많을 때(강남구 6.7만 곳) O(n²)이 된다.
+       2026-12-23 — "역" 한 글자로 1.9만 곳이 걸리자 재정렬에서만 33초 멈춰 섰다. 커서로 한 번만 지나게 한다. */
+    var cur = {};
+    cats.forEach(function (c) { cur[c] = 0; });
     var catCount = {}, brandCount = {}, picked = [], pickedIds = {}, koInTop = 0;
     for (var round = 0; picked.length < scored.length; round++) {
       var capNow = catCap + Math.max(0, round - catCap + 1);
@@ -1892,7 +1945,8 @@
       cats.forEach(function (c) {
         if (capOn && (catCount[c] || 0) >= capNow) return;
         var arr = buckets[c];
-        for (var i = 0; i < arr.length; i++) {
+        var i = cur[c] || 0;
+        for (; i < arr.length; i++) {
           var x = arr[i];
           if (pickedIds[x.id]) continue;
           if (capOn) {
@@ -1904,6 +1958,7 @@
           heads.push(x);
           break;
         }
+        cur[c] = i;
       });
       if (!heads.length) break;
       heads.sort(function (a, b) { return b._rr - a._rr; });

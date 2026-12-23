@@ -8323,7 +8323,8 @@
       if (touchFirst) {
         const enableDrag = function () {
           try { if (!dfMap || dfMap.dragging.enabled()) return; dfMap.dragging.enable(); } catch (e) { return; }
-          toast(L5('이제 지도를 손가락으로 움직일 수 있습니다. 목록을 내리려면 지도 밖을 밀어 주세요.', 'You can now move the map with your finger. To scroll the list, swipe outside the map.', 'Giờ bạn có thể di chuyển bản đồ bằng ngón tay. Muốn cuộn danh sách, hãy vuốt ra ngoài bản đồ.', '地図を指で動かせるようになりました。一覧をスクロールするときは地図の外をスワイプしてください。', '現在可以用手指移動地圖了。要捲動清單，請在地圖外滑動。'));
+          /* 2026-12-23 — 지도 한가운데를 크게 가리던 3줄 안내를 짧은 1~2줄로 줄이고 2.6초 뒤 사라지게 한다. */
+          toast(L5('손가락으로 지도 이동 · 목록은 지도 밖에서 넘기기', 'Drag the map · scroll the list by swiping outside it', 'Di chuyển bản đồ bằng ngón tay · cuộn danh sách ở ngoài bản đồ', '地図は指で移動 · 一覧は地図の外でスワイプ', '手指移動地圖 · 在地圖外滑動來捲動清單'), 2600);
           try { dfMap.off('click', enableDrag); } catch (e) {}
         };
         dfMap.on('click', enableDrag);
@@ -8348,16 +8349,43 @@
         updateWhenZooming: false,
         attribution: 'Tiles © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
       });
-      let okTiles = 0, badTiles = 0, tileFallback = false;
+      /* 2026-12-23 — 지도 타일이 하얗게 비던 문제 대응: 새 화면을 부를 때마다 "받은 타일"을 0으로 다시 세고,
+         5초 안에 한 장도 못 받았거나 연속 오류가 나면 Esri → OSM 으로 바꾸고, OSM 도 실패하면 실패 안내로 넘긴다. */
+      let okTiles = 0, badTiles = 0, tileFallback = false, tileWatch = null;
+      const armTileWatch = function () {
+        clearTimeout(tileWatch);
+        tileWatch = setTimeout(function () {
+          if (okTiles > 0) return;
+          if (!tileFallback) {
+            tileFallback = true; badTiles = 0;
+            try { tiles.setUrl(OSM_TILES); } catch (e) { dfMapFail(); return; }
+            armTileWatch();
+          } else {
+            try { tiles.redraw(); } catch (e) {}
+          }
+        }, 5000);
+      };
+      tiles.on('loading', function () { okTiles = 0; badTiles = 0; armTileWatch(); });
+      tiles.on('load', function () { clearTimeout(tileWatch); });
       tiles.on('tileload', function () { okTiles++; });
       tiles.on('tileerror', function () {
         badTiles++;
-        if (!okTiles && badTiles >= 3) {
-          if (!tileFallback) { tileFallback = true; badTiles = 0; try { tiles.setUrl(OSM_TILES); } catch (e) { dfMapFail(); } }
-          else dfMapFail();
+        if (!okTiles && badTiles >= 2) {
+          if (!tileFallback) {
+            tileFallback = true; badTiles = 0;
+            try { tiles.setUrl(OSM_TILES); } catch (e) { dfMapFail(); return; }
+            armTileWatch();
+          } else if (badTiles >= 4) dfMapFail();
         }
       });
       tiles.addTo(dfMap);
+      /* 앱을 다시 열었을 때(WebView 복귀) 지도 칸 크기가 0으로 잡혀 타일이 비는 경우를 막는다. */
+      try {
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState !== 'visible' || !dfMap) return;
+          setTimeout(function () { try { dfMap.invalidateSize(); } catch (e) {} }, 120);
+        });
+      } catch (e) {}
       const pts = [];
       /* 실증 매장 핀은 그 지역에 연동 매장이 있을 때만 올린다(익산시). */
       const pilotHere0 = dfPilotHere();
@@ -8446,8 +8474,12 @@
     const dongNote = (moved && hit0.dong && dongFilter === hit0.dong)
       ? '<p class="df-ai-reg">' + areaWord + ': “' + esc(hit0.dongToken) + '” → ' + esc(regionArea) + (hit0.rest ? '' : areaWhole) + '</p>'
       : '';
+    /* 지하철역 이름으로 지역을 옮긴 경우("강남역" → 강남구)는 역 이름을 그대로 검색어로 쓴다고 밝힌다. */
+    const regStation = !!(hit0 && hit0.station);
     const regNote = (moved && !hit0.byDong && !(hit0.dong && dongFilter === hit0.dong))
-      ? '<p class="df-ai-reg">' + L5('지역명 인식: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · 이 지역 전체 보기'), 'District detected: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · showing the whole district'), 'Nhận ra khu vực: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · xem toàn khu vực'), '地域名を認識: 「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · この地域全体を表示'), '辨識地區名：「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · 顯示此地區全部')) + '</p>'
+      ? '<p class="df-ai-reg">' + (regStation
+        ? L5('지하철역 인식: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name, 'Station detected: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name, 'Nhận ra ga tàu: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name, '駅名を認識: 「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name, '辨識地鐵站：「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name)
+        : L5('지역명 인식: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · 이 지역 전체 보기'), 'District detected: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · showing the whole district'), 'Nhận ra khu vực: “' + hit0.token + '” → ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · xem toàn khu vực'), '地域名を認識: 「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · この地域全体を表示'), '辨識地區名：「' + hit0.token + '」→ ' + hit0.sido + ' ' + hit0.name + (hit0.rest ? '' : ' · 顯示此地區全部'))) + '</p>'
       : '';
 
     /* 실시간 통합 검색(gp) 상태 — 같은 검색어의 결과가 도착했는지. */

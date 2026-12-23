@@ -45,8 +45,8 @@
 <link rel="stylesheet" href="assets/vendor/leaflet.css?v=20261212az">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
-<link rel="stylesheet" href="assets/styles.css?v=20261223bottom1">
-<link rel="stylesheet" href="assets/place.css?v=20261223bottom1">
+<link rel="stylesheet" href="assets/styles.css?v=20261223stnfix1">
+<link rel="stylesheet" href="assets/place.css?v=20261223stnfix1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220login1">
 <link rel="stylesheet" href="assets/pay-welfare.css?v=20261220cases1">
@@ -1650,14 +1650,37 @@
 <script>
 /* 2026-12-21 · api.aidodo.kr 장애(5xx·네트워크 끊김) 감지 → 사용자 안내 배너 표시 (정상 시 hidden)
    2026-12-22 — 검색어를 치는 동안 앞선 자동완성·검색 요청을 앱이 AbortController 로 취소하면(AbortError)
-   그 거절이 연결 장애로 오인돼 배너가 떴다. AbortError 는 서버 장애가 아니므로 배너를 띄우지 않는다. */
+   그 거절이 연결 장애로 오인돼 배너가 떴다. AbortError 는 서버 장애가 아니므로 배너를 띄우지 않는다.
+   2026-12-23 — 요청 한 건이 실패했다고 배너를 세션 내내 띄워 두지 않는다(모바일 제보: 검색 뒤 노란 배너가 계~속 남음).
+   · 15초 안에 2건 이상(5xx·네트워크 실패)이 이어질 때만 서버 장애로 보고 띄운다 — 재배포 중 순간 502/504 한 건은 걸리지 않는다.
+   · 성공(<500) 응답이 하나라도 오면 바로 숨기고, 표시 뒤 10초가 지나도 자동으로 숨긴다.
+   · 오프라인(navigator.onLine===false)과 앱이 스스로 취소한 요청(AbortError)은 서버 장애로 세지 않는다. */
 (function () {
-  var shown = false;
+  var shown = false, hideTimer = null, fails = 0, firstFailAt = 0;
+  var FAIL_WINDOW_MS = 15000, NEED_FAILS = 2, AUTO_HIDE_MS = 10000;
+  function el() { try { return document.getElementById('plNetNotice'); } catch (e) { return null; } }
+  function hide() {
+    shown = false; fails = 0; firstFailAt = 0;
+    clearTimeout(hideTimer); hideTimer = null;
+    var e = el(); if (e) e.hidden = true;
+  }
   function netNotice() {
     if (shown) return; shown = true;
-    try { var el = document.getElementById('plNetNotice'); if (el) el.hidden = false; } catch (e) {}
+    var e = el(); if (e) e.hidden = false;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(hide, AUTO_HIDE_MS);
   }
+  function fail() {
+    if (shown) return;
+    try { if (navigator && navigator.onLine === false) return; } catch (e) {}
+    var now = Date.now();
+    if (!firstFailAt || (now - firstFailAt) > FAIL_WINDOW_MS) { firstFailAt = now; fails = 0; }
+    fails += 1;
+    if (fails >= NEED_FAILS) netNotice();
+  }
+  function ok() { fails = 0; firstFailAt = 0; if (shown) hide(); }
   window.__kamfNetNotice = netNotice;
+  window.__kamfNetNoticeHide = hide;
   try {
     var of = window.fetch;
     if (of) {
@@ -1666,9 +1689,12 @@
         var p = of.apply(this, arguments);
         if (url.indexOf('api.aidodo.kr') !== -1) {
           try {
-            p.then(function (res) { if (res && res.status >= 500) netNotice(); }, function (e) {
+            p.then(function (res) {
+              if (res && res.status >= 500) fail();
+              else if (res) ok();   /* 다시 정상 응답이 오면 배너를 거둔다 */
+            }, function (e) {
               if (e && e.name === 'AbortError') return;   /* 앱이 스스로 취소한 요청 — 서버 장애 아님 */
-              netNotice();
+              fail();
             });
           } catch (e) {}
         }
@@ -1793,9 +1819,9 @@
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/real-photos.js?v=20261222rp1"></script>
 <script defer src="assets/thumbs.js?v=20261222rp1"></script>
-<script defer src="assets/app.js?v=20261223push4"></script>
+<script defer src="assets/app.js?v=20261223stnfix1"></script>
 <script defer src="assets/intl-regions.js?v=20261219trend1"></script>
-<script defer src="assets/iksan.js?v=20261222home3d"></script>
+<script defer src="assets/iksan.js?v=20261223stnfix1"></script>
 <script src="/assets/agent-finder.js?v=20261222lang1" defer></script>
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js?v=20261219fix1" data-site="kamf" data-mobile-fab="hide" defer></script>
