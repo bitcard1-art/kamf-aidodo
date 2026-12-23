@@ -2953,3 +2953,69 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 @media (max-width:360px){
   .ow-demo-facts{grid-template-columns:1fr;}
 }
+
+/* ============================================================
+   2026-12-23 — 360px 모바일 오른쪽 잘림(가로 넘침) 근본 수정
+   · 플렉스/그리드 자식의 min-width:auto 때문에 긴 토큰(전화번호·KMB 접수번호)이
+     말풍선·카드 폭을 밀어내던 문제 → min-width:0 + overflow-wrap:anywhere + border-box.
+   ============================================================ */
+html,body{overflow-x:clip;max-width:100%;}
+.pl,.pl-panel,.pl-sec,.pl-grid,.pl-card,.pl-chat,.pl-log,.pl-msg,.pl-bubble,.pl-summary,
+.pl-done,.pl-mybook,.pl-mybook-list,.pl-book-item,.pl-mybook-bar,.pl-chips,.pl-form,.pl-reqform,.pl-field{min-width:0;max-width:100%;box-sizing:border-box;}
+.pl-msg{width:100%;}
+.pl-bubble{overflow-wrap:anywhere;word-break:break-word;}
+.pl-summary,.pl-note,.pl-done,.pl-book-item,.pl-book-reply,.pl-mybook-note,.pl-sec-lead{overflow-wrap:anywhere;word-break:break-word;}
+.pl-field input,.pl-field select,.pl-field textarea,.pl-form input{max-width:100%;box-sizing:border-box;}
+.pl-chat-h{min-width:0;}
+.pl-chat-h .pl-chat-t{flex:1 1 auto;min-width:0;}
+.pl-chat-h b,.pl-chat-h em{overflow-wrap:anywhere;}
+.pl-live{max-width:46%;overflow:hidden;text-overflow:ellipsis;}
+.pl-chip,.pl-actions .pl-btn{max-width:100%;white-space:normal;overflow-wrap:anywhere;}
+.pl-hours{max-width:100%;}
+.pl-kv dd{overflow-wrap:anywhere;word-break:break-word;}
+
+/* 예약 완료 카드 */
+.pl-done{margin:11px 0 0;padding:14px 14px 13px;border:1px solid #9AD7B6;border-radius:14px;background:#EFFAF3;color:#14402F;}
+.pl-done-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14.6px;font-weight:820;color:#0B5E42;line-height:1.35;}
+.pl-done-ic{font-size:16px;flex:none;}
+.pl-done-h b{min-width:0;overflow-wrap:anywhere;}
+.pl-done-no{margin:8px 0 0;font-size:13.4px;color:#14402F;}
+.pl-done-no b{font-size:14.6px;font-weight:820;letter-spacing:.01em;color:#0B5E42;}
+.pl-done-sum{margin:5px 0 0;font-size:13px;line-height:1.55;color:#23483A;}
+.pl-done-note{margin:7px 0 0;font-size:11.8px;line-height:1.6;color:#3B6152;}
+.pl-done .pl-actions{margin-top:10px;}
+
+/* 상태 배지 */
+.pl-badge{display:inline-flex;align-items:center;gap:3px;padding:3px 9px;border-radius:999px;font-size:11.4px;font-weight:790;line-height:1.4;white-space:nowrap;flex:0 0 auto;}
+.pl-badge.ok{background:#D9F4E4;color:#0B6B4A;border:1px solid #9AD7B6;}
+.pl-badge.wait{background:#FDF3E3;color:#8A6524;border:1px solid #F0E0C6;}
+.pl-badge.no{background:#FDECEA;color:#9B2C20;border:1px solid #F3C3BD;}
+
+/* 내 예약/문의 (예약 탭 인라인) */
+.pl-mybook{border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px 13px;box-shadow:var(--shadow-sm);}
+.pl-sec.is-new .pl-mybook{box-shadow:0 0 0 3px #BFE8D2;transition:box-shadow .3s;}
+.pl-mybook-bar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px;}
+.pl-mybook-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.pl-book-item{padding:10px 11px;border:1px solid var(--line-2);border-radius:12px;background:#FBFDFC;}
+.pl-book-item.is-ok{border-color:#9AD7B6;background:#F2FBF5;}
+.pl-book-item.is-no{border-color:#F3C3BD;background:#FFF6F5;}
+.pl-book-top{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px;}
+.pl-book-top b{font-size:13.2px;font-weight:780;color:var(--ink);min-width:0;}
+.pl-book-when{display:block;margin:3px 0 0;font-size:12.4px;color:#3B4C47;}
+.pl-book-reply{margin:6px 0 0;padding:7px 9px;border-radius:9px;background:#EAF7EF;border:1px solid #BFE8D2;font-size:12.4px;line-height:1.55;color:#14402F;}
+.pl-book-reply em{font-style:normal;font-weight:790;color:#0B6B4A;margin-right:4px;}
+.pl-book-item small{display:block;margin:4px 0 0;font-size:11px;color:var(--muted-2);}
+.pl-mybook-empty{margin:0;padding:8px 2px;font-size:12.4px;color:var(--muted);}
+.pl-mybook-note{margin:9px 0 0;font-size:11px;line-height:1.55;color:var(--muted-2);}
+.pl-notif.on{background:#0B6B4A;border-color:#0B6B4A;color:#fff;}
+.pl-notif.on svg{color:#fff;}
+.pl-notif.is-off{opacity:.8;}
+
+@media (max-width:470px){
+  .pl-done{padding:12px 11px;}
+  .pl-mybook{padding:10px 10px;}
+  .pl-done .pl-actions .pl-btn,.pl-mybook-bar .pl-btn{height:36px;padding:0 11px;font-size:12.2px;}
+}
+.pl-reqbtns{flex-direction:row!important;flex-wrap:wrap;}
+.pl-reqbtns .pl-btn{white-space:normal;max-width:100%;height:auto;min-height:38px;padding-top:6px;padding-bottom:6px;line-height:1.35;text-align:center;}
+#plReqForm[hidden]{display:none!important;}

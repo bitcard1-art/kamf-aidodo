@@ -3214,7 +3214,7 @@
             '<label class="pl-field wide">' + L5('요청 (선택)', 'Request (optional)', 'Yêu cầu (tuỳ chọn)', 'ご希望（任意）', '需求（選填）') +
               '<textarea name="memo" maxlength="200" placeholder="' + memoPh + '"></textarea>' +
             '</label>' +
-            '<div class="pl-field wide" style="flex-direction:row;gap:8px">' +
+            '<div class="pl-field wide pl-reqbtns" style="flex-direction:row;gap:8px">' +
               '<button class="pl-btn p" type="submit">' + L5('예약 요청 보내기', 'Send booking request', 'Gửi yêu cầu đặt bàn', '予約リクエストを送る', '送出訂位申請') + '</button>' +
               '<button class="pl-btn" type="button" data-aropen>' + PL_ICON.ai + L5('AI에게 묻기', 'Ask the AI', 'Hỏi AI', 'AIに聞く', '問 AI') + '</button>' +
             '</div>' +
@@ -3222,6 +3222,10 @@
           '<div id="plReqOut"></div>' +
         '</div>' +
       '</div>' +
+      '<section class="pl-sec" id="plMyBook" style="margin-top:16px">' +
+        '<div class="pl-sec-h"><h2>' + L5('내 예약/문의', 'My bookings & questions', 'Đặt chỗ & câu hỏi của tôi', '私の予約・問い合わせ', '我的預約與詢問') + '</h2><p>' + L5('이 브라우저에 저장 · 서버 상태 확인', 'Saved in this browser · checked with the server', 'Lưu trên trình duyệt này · kiểm tra với máy chủ', 'このブラウザに保存 · サーバーで状態確認', '存在此瀏覽器 · 向伺服器確認狀態') + '</p></div>' +
+        '<div class="pl-mybook" id="plMyBookBody"></div>' +
+      '</section>' +
       '<section class="pl-sec" style="margin-top:16px">' +
         '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '問 AI 店家管理者') + '</h2><p>' + (n.hhmm) + ' ' + (spa ? 'ICT' : 'KST') + '</p></div>' +
         plChatHTML('reserve', plChipsReserve()) +
@@ -3346,6 +3350,8 @@
       plRateForce = false;
     }
     if (plTab === 'home' && document.getElementById('plRvwList')) { plKamfBindList(); plKamfLoad(false); }
+    plBookPollStart();
+    if (plTab === 'reserve') { plRenderMyBook(); plBookSync(); }
     if (!keepScroll) { /* 탭 전환 시에도 스크롤 유지 */ }
   }
 
@@ -9043,8 +9049,20 @@
     plChats = { home: [{ role: 'ai', k: 'greet' }], reserve: [{ role: 'ai', k: 'reserveGreet' }] };
   }
 
-  function plSay(k) {
-    let out = plSayBase(k);
+  function plReceiptSay(rno) {
+    const d = plData();
+    const code = rno ? ' (' + rno + ')' : '';
+    return L5(
+      '예약 요청이 접수되었습니다(매장 확인 대기)' + code + '. 확정 전에는 결제가 없으며, 빠른 확인이 필요하면 ' + d.phone + '으로 전화해 주세요.',
+      'Your booking request has been received (waiting for the store to confirm)' + code + '. No payment is taken before confirmation; for a quick check, call ' + d.phone + '.',
+      'Đã tiếp nhận yêu cầu đặt bàn (chờ quán xác nhận)' + code + '. Chưa thanh toán trước khi xác nhận; cần kiểm tra nhanh, hãy gọi ' + d.phone + '.',
+      '予約リクエストを受け付けました（店舗確認待ち）' + code + '。確定前はお支払い不要です。早めの確認は ' + d.phone + ' へお電話ください。',
+      '已受理訂位申請（等候店家確認）' + code + '。確認前不會收費；如需盡快確認，請致電 ' + d.phone + '。'
+    );
+  }
+
+  function plSay(k, ctx) {
+    let out = plSayBase(k, ctx);
     const tail = [];
     if (k === 'hours' && plRules.indexOf('break') >= 0) tail.push(L5('브레이크타임(14:00–17:00)에는 주방 운영이 멈춥니다.', 'During the break (14:00–17:00) the kitchen stops.', 'Trong giờ nghỉ (14:00–17:00) bếp tạm dừng.', '休憩時間（14:00–17:00）は厨房が止まります。', '休息時間（14:00–17:00）廚房暫停。'));
     if (k === 'location' && plRules.indexOf('parking') >= 0) tail.push(L5('주차는 매장 확인이 필요합니다(' + plData().phone + ').', 'Parking needs a check with the store (' + plData().phone + ').', 'Đỗ xe cần hỏi quán (' + plData().phone + ').', '駐車場は店舗確認が必要です（' + plData().phone + '）。', '停車需向店家確認（' + plData().phone + '）。'));
@@ -9053,10 +9071,13 @@
     return out;
   }
 
-  function plSayBase(k) {
+  function plSayBase(k, ctx) {
     const d = plData();
     const st = plState();
     const h = d.hours;
+    if (k === 'reserveReceipt') {
+      return plReceiptSay((ctx && ctx.receipt) || '');
+    }
     if (k === 'greet') {
       return L5(
         '안녕하세요, ' + T(d.name) + '입니다. 메뉴·영업시간·예약·위치·단체석을 바로 안내해 드립니다. 아래 버튼을 누르시거나 궁금한 것을 적어 주세요.',
@@ -9138,11 +9159,11 @@
         );
       }
       return L5(
-        '예약은 전화 ' + d.phone + '로 받습니다. ' + openDaysText() + ' ' + h.open + '–' + h.close + '(브레이크 ' + h.breakStart + '–' + h.breakEnd + '), ' + closedDaysText() + '은 휴무입니다. ' + T(d.group) + ' 가능하고 2층 야외 루프탑 자리도 있습니다. 인원·날짜·시간을 알려 주시면 문의 내용을 정리해 드릴게요.',
-        'Bookings are by phone at ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (break ' + h.breakStart + '–' + h.breakEnd + '), closed ' + closedDaysText() + '. ' + T(d.group) + ', and there is an outdoor rooftop on 2F. Tell me the party, date and time and I will put the request together.',
-        'Đặt bàn qua điện thoại ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (nghỉ ' + h.breakStart + '–' + h.breakEnd + '), nghỉ ' + closedDaysText() + '. ' + T(d.group) + ', có sân thượng tầng 2. Cho tôi biết số người, ngày, giờ để tôi soạn nội dung.',
-        '予約は電話 ' + d.phone + ' で承ります。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休憩 ' + h.breakStart + '–' + h.breakEnd + '）、' + closedDaysText() + 'は定休日です。' + T(d.group) + 'まで、2階屋上テラス席もございます。人数・日付・時間をお知らせください。',
-        '訂位請電話 ' + d.phone + '。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休息 ' + h.breakStart + '–' + h.breakEnd + '），' + closedDaysText() + '公休。' + T(d.group) + '，2 樓有戶外露台座位。告訴人數、日期與時間，我會整理好詢問內容。'
+        '예약은 전화 ' + d.phone + '로 받습니다. ' + openDaysText() + ' ' + h.open + '–' + h.close + '(브레이크 ' + h.breakStart + '–' + h.breakEnd + '), ' + closedDaysText() + '은 휴무입니다. 단체석이 있고(인원은 매장 확인 필요), 2층 야외 루프탑 자리도 있습니다. 인원·날짜·시간을 알려 주시면 문의 내용을 정리해 드릴게요.',
+        'Bookings are by phone at ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (break ' + h.breakStart + '–' + h.breakEnd + '), closed ' + closedDaysText() + '. Group seating is available (party size to be confirmed with the store), and there is an outdoor rooftop on 2F. Tell me the party, date and time and I will put the request together.',
+        'Đặt bàn qua điện thoại ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (nghỉ ' + h.breakStart + '–' + h.breakEnd + '), nghỉ ' + closedDaysText() + '. Có chỗ ngồi nhóm (số người cần hỏi quán) và sân thượng ngoài trời ở tầng 2. Cho tôi biết số người, ngày, giờ để tôi soạn nội dung.',
+        '予約は電話 ' + d.phone + ' で承ります。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休憩 ' + h.breakStart + '–' + h.breakEnd + '）、' + closedDaysText() + 'は定休日です。団体席があり（人数は店舗に確認）、2階屋上テラス席もございます。人数・日付・時間をお知らせください。',
+        '訂位請電話 ' + d.phone + '。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休息 ' + h.breakStart + '–' + h.breakEnd + '），' + closedDaysText() + '公休。有團體座位（人數請洽店家），2 樓也有戶外露台座位。告訴人數、日期與時間，我會整理好詢問內容。'
       );
     }
     if (k === 'location') {
@@ -9217,7 +9238,7 @@
         row.className = 'pl-msg' + (m.role === 'me' ? ' me' : '');
         const b = document.createElement('div');
         b.className = 'pl-bubble';
-        b.textContent = m.k ? plSay(m.k) : m.text;
+        b.textContent = m.k ? plSay(m.k, m) : m.text;
         row.appendChild(b);
         log.appendChild(row);
       });
@@ -9231,9 +9252,10 @@
     if (!plChats[kind]) plChats[kind] = [];
     plChats[kind].push({ role: 'me', text: q });
     renderPlChats();
-    const key = forcedKey || plKindOf(q);
+    const kmb = q.match(/KMB-\d{8}-\d{4}/);
+    const key = kmb ? 'reserveReceipt' : (forcedKey || plKindOf(q));
     const t = setTimeout(function () {
-      plChats[kind].push({ role: 'ai', k: key });
+      plChats[kind].push({ role: 'ai', k: key, receipt: kmb ? kmb[0] : '' });
       renderPlChats();
     }, 480);
     pendingTimeouts.push(t);
@@ -9320,36 +9342,219 @@
           (res.body && res.body.detail ? '<p class="pl-note">' + esc(String(res.body.detail)) + '</p>' : ''));
         return;
       }
-      var b = res.body;
+      var b = res.body || {};
+      var rno = b.receipt_no || '';
       try {
         const list = guestBookGet();
-        list.unshift({ at: new Date().toISOString(), store: T(d.name), date: sum.date, time: sum.time, people: sum.label, memo: sum.memo, receipt: b.receipt_no || '', status: b.status || '' });
+        list.unshift({ at: new Date().toISOString(), store: T(d.name), store_key: plKey(), date: sum.date, time: sum.time, people: sum.label, memo: sum.memo, receipt: rno, status: b.status || (rno ? 'awaiting_approval' : ''), owner_reply: '' });
         localStorage.setItem(GUEST_BOOK_KEY, JSON.stringify(list.slice(0, 30)));
       } catch (err) {}
-      plReqMsg(
-        '<div class="pl-summary">' + esc(b.message_ko || L5('예약 요청이 접수되었습니다(매장 확인 대기).', 'Booking request received (waiting for the store to confirm).', 'Đã tiếp nhận yêu cầu đặt bàn (chờ quán xác nhận).', '予約リクエストを受け付けました（店舗確認待ち）。', '已受理訂位申請（等候店家確認）。')) + '</div>' +
-        '<p class="pl-note"><b>' + L5('접수번호 ', 'Receipt ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + esc(b.receipt_no || '-') + '</b> · ' + L5('상태: 매장 확인 대기', 'status: waiting for store confirmation', 'trạng thái: chờ quán xác nhận', '状態：店舗確認待ち', '狀態：等候店家確認') + '<br>' +
-          esc(sum.date + ' ' + sum.time + ' · ' + sum.label + ' · ' + sum.name) + '</p>' +
-        '<div class="pl-actions">' +
-          '<a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 확인', 'Confirm by phone', 'Xác nhận qua điện thoại', '電話で確認', '電話確認') + '</a>' +
-          '<button type="button" class="pl-btn" data-plcopyreq>' + PL_ICON.copy + L5('내용 복사', 'Copy', 'Sao chép', 'コピー', '複製') + '</button>' +
-        '</div>' +
-        '<p class="pl-note">' + L5('확정은 매장(사람)의 확인으로만 이루어집니다. 접수 내역은 이 브라우저의 [내 예약/문의]에도 남습니다.', 'Only the store (a person) can confirm. The receipt is also kept in [My bookings & questions] on this browser.', 'Chỉ quán (người) mới xác nhận được. Mã tiếp nhận cũng lưu trong [Đặt chỗ & câu hỏi của tôi] trên trình duyệt này.', '確定は店舗（人）の確認によってのみ行われます。受付内容はこのブラウザの[私の予約・問い合わせ]にも残ります。', '只有店家（人工）確認後才算成立。受理內容也會留在本瀏覽器的[我的預約與詢問]。') + '</p>'
-      );
+      plReqDone(sum, b);
       if (!plChats.reserve) plChats.reserve = [];
-      plChats.reserve.push({ role: 'me', text: sum.text + ' · ' + (b.receipt_no || '') });
+      plChats.reserve.push({ role: 'me', text: sum.text + (rno ? ' · ' + rno : '') });
       const t = setTimeout(function () {
-        plChats.reserve.push({ role: 'ai', k: 'reserve' });
+        plChats.reserve.push({ role: 'ai', k: rno ? 'reserveReceipt' : 'reserve', receipt: rno });
         renderPlChats();
         const log = document.querySelector('[data-pl-log="reserve"]');
         if (log) log.scrollTop = log.scrollHeight;
       }, 420);
       pendingTimeouts.push(t);
+      plRenderMyBook();
+      plBookPollStart();
+      setTimeout(function () {
+        const sec = document.getElementById('plMyBook');
+        if (sec) {
+          try { sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+          sec.classList.add('is-new');
+          setTimeout(function () { sec.classList.remove('is-new'); }, 2600);
+        }
+      }, 140);
     }).catch(function () {
       if (btn) btn.disabled = false;
       plReqMsg('<div class="pl-summary">' + L5('서버에 연결하지 못해 접수하지 못했습니다. 잠시 후 다시 시도하거나 전화로 예약해 주세요.', 'Could not reach the server. Try again later or call the store.', 'Không kết nối được máy chủ. Vui lòng thử lại hoặc gọi điện cho quán.', 'サーバーに接続できず受け付けられませんでした。後でもう一度送るか、お電話ください。', '無法連線伺服器，未能受理。請稍後再試或致電店家。') + '</div>' +
         '<div class="pl-actions"><a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a></div>');
     });
+  }
+
+  /* ---------------- 예약 완료 카드 · 내 예약/문의 · 상태 새로고침 · 웹 알림(1차) ---------------- */
+  const GUEST_NOTIF_KEY = 'aidodo.kamf.guest.notif.v1';
+  let plBookSyncBusy = false;
+  let plBookPollTimer = null;
+
+  function plBookStatus(b) {
+    if (!b || !b.receipt) return '';
+    if (b.status === 'confirmed') return 'confirmed';
+    if (b.status === 'declined') return 'declined';
+    return 'awaiting_approval';
+  }
+  function plBookBadge(b) {
+    const s = plBookStatus(b);
+    if (s === 'confirmed') return '<span class="pl-badge ok">✅ ' + L5('예약 확정', 'Confirmed', 'Đã xác nhận', '予約確定', '預約已確認') + '</span>';
+    if (s === 'declined') return '<span class="pl-badge no">' + L5('예약 어려움', 'Declined', 'Không thể nhận', '予約不可', '無法接受') + '</span>';
+    if (s === 'awaiting_approval') return '<span class="pl-badge wait">' + L5('매장 확인 대기', 'Awaiting store confirmation', 'Chờ quán xác nhận', '店舗確認待ち', '等候店家確認') + '</span>';
+    return '';
+  }
+
+  function plNotifSupported() { return typeof Notification !== 'undefined'; }
+  function plNotifOn() {
+    try { return plNotifSupported() && Notification.permission === 'granted' && localStorage.getItem(GUEST_NOTIF_KEY) !== 'off'; }
+    catch (e) { return false; }
+  }
+  function plNotifBtnHTML() {
+    if (!plNotifSupported()) return '<button type="button" class="pl-btn is-off" disabled aria-disabled="true">🔔 ' + L5('이 브라우저는 알림 미지원', 'Notifications not supported', 'Trình duyệt không hỗ trợ thông báo', 'このブラウザは通知非対応', '此瀏覽器不支援通知') + '</button>';
+    if (Notification.permission === 'granted' && plNotifOn()) return '<button type="button" class="pl-btn pl-notif on" data-plnotif aria-pressed="true">🔔 ' + L5('확정 알림 켜짐', 'Confirmation alerts on', 'Đã bật thông báo xác nhận', '確定通知オン', '確認通知已開啟') + '</button>';
+    if (Notification.permission === 'denied') return '<button type="button" class="pl-btn pl-notif is-off" data-plnotif aria-pressed="false">🔕 ' + L5('알림이 차단됨 · 브라우저 설정에서 허용', 'Notifications blocked — allow in browser settings', 'Thông báo bị chặn — hãy cho phép trong cài đặt trình duyệt', '通知がブロック中 — ブラウザ設定で許可してください', '通知已封鎖 — 請在瀏覽器設定中允許') + '</button>';
+    return '<button type="button" class="pl-btn pl-notif" data-plnotif aria-pressed="false">🔔 ' + L5('확정 알림 받기', 'Get confirmation alerts', 'Nhận thông báo xác nhận', '確定通知を受け取る', '接收確認通知') + '</button>';
+  }
+  function plNotifAsk() {
+    if (!plNotifSupported()) { toast(L5('이 브라우저는 알림을 지원하지 않아요.', 'This browser does not support notifications.', 'Trình duyệt này không hỗ trợ thông báo.', 'このブラウザは通知に対応していません。', '此瀏覽器不支援通知。')); return; }
+    if (Notification.permission === 'denied') {
+      toast(L5('알림이 차단되어 있어요. 브라우저 사이트 설정에서 알림을 허용해 주세요.', 'Notifications are blocked. Allow them in your browser’s site settings.', 'Thông báo đang bị chặn. Hãy cho phép trong cài đặt trang của trình duyệt.', '通知がブロックされています。ブラウザのサイト設定で許可してください。', '通知已封鎖，請在瀏覽器網站設定中允許。'));
+      return;
+    }
+    if (Notification.permission === 'granted') {
+      const on = plNotifOn();
+      try { localStorage.setItem(GUEST_NOTIF_KEY, on ? 'off' : 'on'); } catch (e) {}
+      if (!on) toast(L5('확정 알림을 켰습니다. 페이지가 열려 있는 동안 상태가 바뀌면 알려 드려요.', 'Confirmation alerts on. While this page stays open, you’ll be notified when the status changes.', 'Đã bật thông báo xác nhận. Khi trang còn mở, bạn sẽ được báo khi trạng thái thay đổi.', '確定通知をオンにしました。ページが開いている間に状態が変わるとお知らせします。', '已開啟確認通知。頁面開啟期間狀態變更時會通知您。'));
+      plRenderMyBook();
+      return;
+    }
+    try {
+      Notification.requestPermission().then(function (perm) {
+        try { localStorage.setItem(GUEST_NOTIF_KEY, perm === 'granted' ? 'on' : 'off'); } catch (e) {}
+        if (perm === 'granted') toast(L5('확정 알림을 켰습니다.', 'Confirmation alerts on.', 'Đã bật thông báo xác nhận.', '確定通知をオンにしました。', '已開啟確認通知。'));
+        plRenderMyBook();
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function plNotifyStatus(entry, status) {
+    if (!plNotifOn()) return;
+    const store = entry.store || T(plData().name);
+    const title = status === 'confirmed'
+      ? L5(store + ' 예약이 확정되었습니다', store + ' booking confirmed', store + ' đã xác nhận đặt bàn', store + ' の予約が確定しました', store + ' 預約已確認')
+      : L5(store + ' 예약이 거절되었습니다', store + ' booking declined', store + ' từ chối đặt bàn', store + ' の予約は不可でした', store + ' 預約未獲接受');
+    const body = L5('접수번호 ', 'Receipt ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + entry.receipt + (entry.owner_reply ? ' · ' + entry.owner_reply : '');
+    try {
+      new Notification(title, { body: body, tag: 'kamf-' + entry.receipt });
+    } catch (e) {}
+  }
+
+  /* 접수 성공 직후 — 뚜렷한 초록 완료 카드(접수번호·요약·상태 배지·새 예약 요청하기) */
+  function plReqDone(sum, b) {
+    const d = plData();
+    const out = document.getElementById('plReqOut');
+    const form = document.querySelector('#plReqForm');
+    const rno = (b && b.receipt_no) || '';
+    const st = (b && b.status) || 'awaiting_approval';
+    if (form) form.hidden = true;
+    if (!out) return;
+    out.innerHTML =
+      '<div class="pl-done" id="plReqDone" role="status" aria-live="polite">' +
+        '<div class="pl-done-h"><span class="pl-done-ic" aria-hidden="true">✅</span><b>' + L5('예약 요청이 접수되었습니다', 'Booking request received', 'Đã tiếp nhận yêu cầu đặt bàn', '予約リクエストを受け付けました', '已受理訂位申請') + '</b>' + plBookBadge({ receipt: rno, status: st }) + '</div>' +
+        (rno ? '<p class="pl-done-no">' + L5('접수번호 ', 'Receipt ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + '<b>' + esc(rno) + '</b></p>' : '') +
+        '<p class="pl-done-sum">' + esc(sum.date + ' ' + sum.time + ' · ' + sum.label + ' · ' + sum.name) + (sum.memo ? ' · ' + esc(sum.memo) : '') + '</p>' +
+        '<p class="pl-done-note">' + L5('확정 전에는 결제가 없습니다. 매장(사람)이 확인하면 아래 [내 예약/문의]에 ✅ 예약 확정 배지와 사장님 답장이 표시됩니다.', 'No payment before confirmation. When the store (a person) confirms it, the ✅ confirmed badge and the owner’s reply appear in [My bookings & questions] below.', 'Chưa thanh toán trước khi xác nhận. Khi quán (người) xác nhận, nhãn ✅ Đã xác nhận và trả lời của quán sẽ hiện ở [Đặt chỗ & câu hỏi của tôi] bên dưới.', '確定前の支払いはありません。店舗（人）が確認すると、下の[私の予約・問い合わせ]に✅予約確定バッジと店舗からの返信が表示されます。', '確認前不會收費。店家（人工）確認後，下方[我的預約與詢問]會顯示 ✅ 預約已確認 標籤與店家回覆。') + '</p>' +
+        '<div class="pl-actions">' +
+          '<button type="button" class="pl-btn p" data-plnewreq>' + L5('새 예약 요청하기', 'Make another request', 'Tạo yêu cầu mới', 'もう一度予約リクエストする', '再次申請訂位') + '</button>' +
+          '<button type="button" class="pl-btn" data-plrefresh>' + L5('상태 새로고침', 'Refresh status', 'Làm mới trạng thái', '状態を更新', '重新整理狀態') + '</button>' +
+          '<a class="pl-btn" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 확인', 'Confirm by phone', 'Xác nhận qua điện thoại', '電話で確認', '電話確認') + '</a>' +
+          plNotifBtnHTML() +
+        '</div>' +
+      '</div>';
+  }
+
+  function plMyBookItemHTML(b) {
+    const st = plBookStatus(b);
+    return '<li class="pl-book-item' + (st === 'confirmed' ? ' is-ok' : st === 'declined' ? ' is-no' : '') + '">' +
+      '<div class="pl-book-top"><b>' + esc(b.store || '') + (b.receipt ? ' · ' + esc(b.receipt) : '') + '</b>' + plBookBadge(b) + '</div>' +
+      '<span class="pl-book-when">' + esc((b.date || '') + ' ' + (b.time || '') + ' · ' + (b.people || '')) + (b.memo ? ' · ' + esc(b.memo) : '') + '</span>' +
+      (b.owner_reply ? '<p class="pl-book-reply"><em>' + L5('사장님 답장', 'Owner reply', 'Trả lời của quán', '店舗からの返信', '店家回覆') + '</em> ' + esc(b.owner_reply) + '</p>' : '') +
+      '<small>' + esc(plTimeText(b.at)) + (st === 'confirmed' && (b.confirmed_at || b.decided_at) ? ' · ' + L5('확정 ', 'confirmed ', 'xác nhận ', '確定 ', '確認 ') + esc(plTimeText(b.confirmed_at || b.decided_at)) : '') + '</small>' +
+    '</li>';
+  }
+
+  function plRenderMyBook() {
+    const box = document.getElementById('plMyBookBody');
+    const list = guestBookGet();
+    const note = '<p class="pl-mybook-note">※ ' + L5('현재는 브라우저가 열려 있을 때 동작하는 1차 웹 알림입니다. 닫힌 상태 푸시(Web Push)·카카오 알림톡은 순차 연동 예정입니다.', 'This is a first-stage web alert that works while the browser is open. Closed-app push (Web Push) and Kakao Alimtalk are planned to follow.', 'Đây là thông báo web bước 1, chỉ hoạt động khi trình duyệt đang mở. Thông báo đẩy khi đóng ứng dụng (Web Push) và Kakao Alimtalk sẽ được tích hợp theo đợt.', '現在はブラウザが開いている間だけ動く第1段階のWeb通知です。閉じている状態のプッシュ（Web Push）・Kakaoアラームトークは順次連携予定です。', '目前是瀏覽器開啟時才會動的第一階段網頁通知。關閉狀態推播（Web Push）與 Kakao 通知泡泡將陸續串接。') + '</p>';
+    if (box) {
+      box.innerHTML =
+        '<div class="pl-mybook-bar">' + plNotifBtnHTML() + '<button type="button" class="pl-btn" data-plrefresh>↻ ' + L5('상태 새로고침', 'Refresh status', 'Làm mới trạng thái', '状態を更新', '重新整理狀態') + '</button></div>' +
+        (list.length
+          ? '<ul class="pl-mybook-list">' + list.map(plMyBookItemHTML).join('') + '</ul>'
+          : '<p class="pl-mybook-empty">' + L5('아직 예약·문의가 없어요. 위에서 예약 요청을 보내면 여기에 바로 표시됩니다.', 'No bookings or questions yet. Send a request above and it appears here right away.', 'Chưa có đặt chỗ hay câu hỏi. Gửi yêu cầu ở trên và nó sẽ hiện ở đây ngay.', 'まだ予約・問い合わせはありません。上から予約リクエストを送ると、ここにすぐ表示されます。', '目前沒有預約或詢問。從上方送出訂位申請後會立即顯示於此。') + '</p>') +
+        note;
+    }
+    /* 완료 카드의 배지도 최신 상태로 맞춘다 */
+    const done = document.getElementById('plReqDone');
+    if (done && list.length) {
+      const latest = list[0];
+      const badge = done.querySelector('.pl-badge');
+      if (badge && plBookStatus(latest)) badge.outerHTML = plBookBadge(latest);
+      const oldReply = done.querySelector('.pl-book-reply');
+      if (oldReply) oldReply.remove();
+      if (latest.owner_reply) {
+        const p = document.createElement('p');
+        p.className = 'pl-book-reply';
+        p.innerHTML = '<em>' + L5('사장님 답장', 'Owner reply', 'Trả lời của quán', '店舗からの返信', '店家回覆') + '</em> ' + esc(latest.owner_reply);
+        const anchor = done.querySelector('.pl-done-note');
+        if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(p, anchor);
+      }
+    }
+    /* 모달이 열려 있으면 같이 갱신 */
+    try {
+      const gm = document.getElementById('gmyModal');
+      if (gm && !gm.hidden && gmyKind === 'book') renderGuestMine();
+    } catch (e) {}
+  }
+
+  function plBookSync() {
+    const list = guestBookGet();
+    const targets = list.filter(function (b) { return b.receipt && /^KMB-/.test(String(b.receipt)); });
+    if (!targets.length || plBookSyncBusy) return Promise.resolve(list);
+    plBookSyncBusy = true;
+    const jobs = targets.map(function (b) {
+      return fetch(API_BASE + '/v1/kamf/bookings/' + encodeURIComponent(b.receipt), { headers: { accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { return { receipt: b.receipt, j: j }; })
+        .catch(function () { return null; });
+    });
+    return Promise.all(jobs).then(function (results) {
+      plBookSyncBusy = false;
+      const cur = guestBookGet();
+      let changed = false;
+      results.forEach(function (res) {
+        if (!res || !res.j || !res.j.ok) return;
+        const idx = cur.findIndex(function (x) { return x.receipt === res.receipt; });
+        if (idx < 0) return;
+        const e = cur[idx];
+        const prev = plBookStatus(e);
+        const next = res.j.status === 'confirmed' ? 'confirmed' : res.j.status === 'declined' ? 'declined' : 'awaiting_approval';
+        if (e.status !== next) { e.status = next; changed = true; }
+        if ((res.j.owner_reply || '') !== (e.owner_reply || '')) { e.owner_reply = res.j.owner_reply || ''; changed = true; }
+        if (res.j.confirmed_at && e.confirmed_at !== res.j.confirmed_at) { e.confirmed_at = res.j.confirmed_at; changed = true; }
+        if (res.j.decided_at && e.decided_at !== res.j.decided_at) { e.decided_at = res.j.decided_at; changed = true; }
+        if (prev !== next && (next === 'confirmed' || next === 'declined') && !e.notified) {
+          e.notified = true; changed = true;
+          plNotifyStatus(e, next);
+        }
+      });
+      if (changed) { try { localStorage.setItem(GUEST_BOOK_KEY, JSON.stringify(cur)); } catch (err) {} }
+      plRenderMyBook();
+      return cur;
+    }).catch(function () { plBookSyncBusy = false; return guestBookGet(); });
+  }
+
+  function plBookPollStart() {
+    if (plBookPollTimer) return;
+    plBookPollTimer = setInterval(function () {
+      try {
+        if (document.visibilityState !== 'visible') return;
+        const list = guestBookGet();
+        if (!list.some(function (b) { return b.receipt && plBookStatus(b) === 'awaiting_approval'; })) return;
+        plBookSync();
+      } catch (e) {}
+    }, 20000);
   }
 
   /* ---------------- 공유 ---------------- */
@@ -11730,6 +11935,7 @@
     closePlaceDrawer();
     renderGuestMine();
     openModal('gmyModal');
+    if (gmyKind === 'book') { plBookSync(); plBookPollStart(); }
   }
   function renderGuestMine() {
     const title = document.getElementById('gmyTitle');
@@ -11743,8 +11949,10 @@
       const list = guestBookGet();
       body.innerHTML = (list.length
         ? '<ul class="gmy-list">' + list.map(function (b) {
-            return '<li><b>' + esc(b.store || '') + (b.receipt ? ' · ' + esc(b.receipt) : '') + '</b><span>' + esc((b.date || '') + ' ' + (b.time || '') + ' · ' + (b.people || '')) + '</span>' +
-              (b.memo ? '<em>' + esc(b.memo) + '</em>' : '') + '<small>' + esc(plTimeText(b.at)) + (b.receipt ? ' · ' + L5('매장 확인 대기', 'awaiting store confirmation', 'chờ quán xác nhận', '店舗確認待ち', '等候店家確認') : '') + '</small></li>';
+            return '<li><b>' + esc(b.store || '') + (b.receipt ? ' · ' + esc(b.receipt) : '') + '</b> ' + plBookBadge(b) + '<span>' + esc((b.date || '') + ' ' + (b.time || '') + ' · ' + (b.people || '')) + '</span>' +
+              (b.memo ? '<em>' + esc(b.memo) + '</em>' : '') +
+              (b.owner_reply ? '<p class="pl-book-reply"><em>' + L5('사장님 답장', 'Owner reply', 'Trả lời của quán', '店舗からの返信', '店家回覆') + '</em> ' + esc(b.owner_reply) + '</p>' : '') +
+              '<small>' + esc(plTimeText(b.at)) + (plBookStatus(b) === 'confirmed' && (b.confirmed_at || b.decided_at) ? ' · ' + L5('확정 ', 'confirmed ', 'xác nhận ', '確定 ', '確認 ') + esc(plTimeText(b.confirmed_at || b.decided_at)) : '') + '</small></li>';
           }).join('') + '</ul>' +
           '<p class="gmy-note">' + L5('예약 요청은 매장(사람) 확인 후 확정됩니다. 접수번호로 매장에 문의할 수 있습니다.', 'Booking requests are confirmed only after the store (a person) checks them. Use the receipt number when calling the store.', 'Yêu cầu đặt bàn chỉ được xác nhận sau khi quán (người) kiểm tra. Dùng mã tiếp nhận khi liên hệ quán.', '予約リクエストは店舗（人）の確認後に確定します。受付番号で店舗にお問い合わせください。', '訂位申請須經店家（人工）確認後成立。可憑受理編號向店家查詢。') + '</p>'
         : '<p class="gmy-empty">' + L5('아직 예약·문의가 없어요.', 'No bookings or questions yet.', 'Chưa có đặt chỗ hay câu hỏi.', 'まだ予約・問い合わせはありません。', '目前沒有預約或詢問。') + '</p>') + goBtn;
@@ -13638,6 +13846,21 @@
         if (sum) { copyText(sum.text); toast(T(S.toastCopied)); }
         return;
       }
+      if (t.closest('[data-plnewreq]')) {
+        const form = document.querySelector('#plReqForm');
+        const out = document.getElementById('plReqOut');
+        if (out) out.innerHTML = '';
+        if (form) { form.hidden = false; try { form.reset(); } catch (err) {} }
+        plRenderMyBook();
+        return;
+      }
+      if (t.closest('[data-plrefresh]')) {
+        plBookSync().then(function () {
+          toast(L5('예약 상태를 새로 확인했습니다.', 'Booking status refreshed.', 'Đã làm mới trạng thái đặt bàn.', '予約状態を更新しました。', '已重新確認預約狀態。'));
+        });
+        return;
+      }
+      if (t.closest('[data-plnotif]')) { plNotifAsk(); return; }
       if (t.closest('[data-copyaddr]')) {
         copyText(T(plData().addr));
         toast(T(S.toastCopied));
