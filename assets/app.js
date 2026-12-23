@@ -9501,7 +9501,7 @@
   }
   function plNotifBtnHTML() {
     if (!plNotifSupported()) return '<button type="button" class="pl-btn is-off" disabled aria-disabled="true">🔔 ' + L5('이 브라우저는 알림 미지원', 'Notifications not supported', 'Trình duyệt không hỗ trợ thông báo', 'このブラウザは通知非対応', '此瀏覽器不支援通知') + '</button>';
-    if (Notification.permission === 'granted' && plNotifOn()) return '<button type="button" class="pl-btn pl-notif on" data-plnotif aria-pressed="true">🔔 ' + L5('확정 알림 켜짐', 'Confirmation alerts on', 'Đã bật thông báo xác nhận', '確定通知オン', '確認通知已開啟') + '</button>';
+    if (Notification.permission === 'granted' && plNotifOn() && ((plPushSupported() && !plPushIOSNeedsHome()) ? plPushOn : true)) return '<button type="button" class="pl-btn pl-notif on" data-plnotif aria-pressed="true">🔔 ' + L5('확정 알림 켜짐', 'Confirmation alerts on', 'Đã bật thông báo xác nhận', '確定通知オン', '確認通知已開啟') + '</button>';
     if (Notification.permission === 'denied') return '<button type="button" class="pl-btn pl-notif is-off" data-plnotif aria-pressed="false">🔕 ' + L5('알림이 차단됨 · 브라우저 설정에서 허용', 'Notifications blocked — allow in browser settings', 'Thông báo bị chặn — hãy cho phép trong cài đặt trình duyệt', '通知がブロック中 — ブラウザ設定で許可してください', '通知已封鎖 — 請在瀏覽器設定中允許') + '</button>';
     return '<button type="button" class="pl-btn pl-notif" data-plnotif aria-pressed="false">🔔 ' + L5('확정 알림 받기', 'Get confirmation alerts', 'Nhận thông báo xác nhận', '確定通知を受け取る', '接收確認通知') + '</button>';
   }
