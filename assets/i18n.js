@@ -23,6 +23,7 @@
     footGuide: ['How to use it', 'Hướng dẫn sử dụng', 'ご利用案内', '使用說明'],
     footCorrect: ['Info correction / deletion request', 'Yêu cầu chỉnh sửa · xóa thông tin', '情報の訂正・削除のご要望', '資訊更正 · 刪除請求'],
     footOwnerLogin: ['Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入'],
+    footOwners: ['Owner guide', 'Hướng dẫn chủ quán', 'オーナーガイド', '老闆指南'],
     ariaKMenu: ['KAMF menu', 'Menu KAMF', 'KAMFメニュー', 'KAMF 選單'],
     pickleAria: ['Pickle link · connect my AI assistant', 'Kết nối Pickle · trợ lý AI của tôi', 'Pickle連携・自分のAI秘書を接続', 'Pickle 連結 · 連接我的 AI 助理'],
 
