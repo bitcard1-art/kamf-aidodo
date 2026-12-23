@@ -907,3 +907,18 @@ window.KAMF_I18N.en.headSalesTeam = '<b>Industry sales desk</b> · <a href="http
 window.KAMF_I18N.vi.headSalesTeam = '<b>Kinh doanh theo ngành</b> · <a href="https://panc.krsys.net/c/cmxx4v6d300l8kewdoe1pcwsi" target="_blank" rel="noopener">Park Sera</a> ẩm thực · cà phê · <a href="https://panc.krsys.net/c/cmxx4v7n200lhkewddvyt3sn1" target="_blank" rel="noopener">Lee Areum</a> làm đẹp · spa · nail · <a href="https://panc.krsys.net/c/cmxx4v8un00lqkewd3m5ywq8u" target="_blank" rel="noopener">Choi Haeun</a> khách sạn · resort · <a href="https://panc.krsys.net/c/cmxx4va1x00lzkewdru5fdn0h" target="_blank" rel="noopener">Jang Wooseok</a> phòng khám · nha khoa · <a href="https://panc.krsys.net/c/cmxx4vba100m8kewdxynas7li" target="_blank" rel="noopener">Shin Jiwoo</a> trung tâm · giáo dục · <a href="https://panc.krsys.net/c/cmxx4vch100mhkewdj4w2famj" target="_blank" rel="noopener">Kwon Sora</a> nội thất · dịch vụ đời sống · <a href="https://panc.krsys.net/c/cmxx4vdpn00mqkewd2ek3mqwj" target="_blank" rel="noopener">Oh Jaemin</a> gym · sửa xe — danh thiếp AI PANC';
 window.KAMF_I18N.ja.headSalesTeam = '<b>業種別 専門営業</b> · <a href="https://panc.krsys.net/c/cmxx4v6d300l8kewdoe1pcwsi" target="_blank" rel="noopener">Park Sera</a> 飲食・カフェ · <a href="https://panc.krsys.net/c/cmxx4v7n200lhkewddvyt3sn1" target="_blank" rel="noopener">Lee Areum</a> ビューティー・スパ・ネイル · <a href="https://panc.krsys.net/c/cmxx4v8un00lqkewd3m5ywq8u" target="_blank" rel="noopener">Choi Haeun</a> 宿泊・リゾート · <a href="https://panc.krsys.net/c/cmxx4va1x00lzkewdru5fdn0h" target="_blank" rel="noopener">Jang Wooseok</a> 病院・歯科 · <a href="https://panc.krsys.net/c/cmxx4vba100m8kewdxynas7li" target="_blank" rel="noopener">Shin Jiwoo</a> 塾・教育 · <a href="https://panc.krsys.net/c/cmxx4vch100mhkewdj4w2famj" target="_blank" rel="noopener">Kwon Sora</a> インテリア・生活サービス · <a href="https://panc.krsys.net/c/cmxx4vdpn00mqkewd2ek3mqwj" target="_blank" rel="noopener">Oh Jaemin</a> フィットネス・自動車整備 — PANC AI 名刺';
 window.KAMF_I18N.zh.headSalesTeam = '<b>各行業專屬業務</b> · <a href="https://panc.krsys.net/c/cmxx4v6d300l8kewdoe1pcwsi" target="_blank" rel="noopener">Park Sera</a> 餐飲・咖啡 · <a href="https://panc.krsys.net/c/cmxx4v7n200lhkewddvyt3sn1" target="_blank" rel="noopener">Lee Areum</a> 美容・SPA・美甲 · <a href="https://panc.krsys.net/c/cmxx4v8un00lqkewd3m5ywq8u" target="_blank" rel="noopener">Choi Haeun</a> 住宿・度假村 · <a href="https://panc.krsys.net/c/cmxx4va1x00lzkewdru5fdn0h" target="_blank" rel="noopener">Jang Wooseok</a> 醫院・牙科 · <a href="https://panc.krsys.net/c/cmxx4vba100m8kewdxynas7li" target="_blank" rel="noopener">Shin Jiwoo</a> 補習班・教育 · <a href="https://panc.krsys.net/c/cmxx4vch100mhkewdj4w2famj" target="_blank" rel="noopener">Kwon Sora</a> 室內設計・生活服務 · <a href="https://panc.krsys.net/c/cmxx4vdpn00mqkewd2ek3mqwj" target="_blank" rel="noopener">Oh Jaemin</a> 健身・汽車維修 — PANC AI 名片';
+
+
+/* 2026-12-23 · 하단부 심플 정리 — 접힘 요약 2개 · 사업자 고지(대표전화) 4개 언어 */
+window.KAMF_I18N.en.aiDevSummary = 'Show notes for AI & developers';
+window.KAMF_I18N.vi.aiDevSummary = 'Xem ghi chú cho AI & nhà phát triển';
+window.KAMF_I18N.ja.aiDevSummary = 'AI・開発者向けの案内を見る';
+window.KAMF_I18N.zh.aiDevSummary = '查看 AI 與開發者說明';
+window.KAMF_I18N.en.famSummary = 'AIDODO family sites';
+window.KAMF_I18N.vi.famSummary = 'Các trang trong hệ sinh thái AIDODO';
+window.KAMF_I18N.ja.famSummary = 'AIDODO ファミリーサイトを見る';
+window.KAMF_I18N.zh.famSummary = '查看 AIDODO 家族網站';
+window.KAMF_I18N.en.bizTel = 'Tel 1544-7668';
+window.KAMF_I18N.vi.bizTel = 'Điện thoại 1544-7668';
+window.KAMF_I18N.ja.bizTel = '代表電話 1544-7668';
+window.KAMF_I18N.zh.bizTel = '代表電話 1544-7668';

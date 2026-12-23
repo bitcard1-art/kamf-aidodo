@@ -549,6 +549,39 @@ section[id]{scroll-margin-top:76px;}
 .foot-legal a{color:#A9B6C9;text-decoration:none;}
 .foot-legal a:hover{color:#fff;}
 
+/* ---------- footer · simple bottom (2026-12-23) ---------- */
+.foot{padding:34px 0 24px;}
+.foot-top{padding-bottom:16px;}
+.foot-fold + .foot-fold{border-top:1px solid rgba(255,255,255,.1);}
+.foot-fold>summary{display:flex;align-items:center;gap:8px;padding:13px 0;list-style:none;cursor:pointer;font-size:12.5px;font-weight:680;letter-spacing:.01em;color:#C7D2DE;-webkit-tap-highlight-color:transparent;user-select:none;}
+.foot-fold>summary::-webkit-details-marker{display:none;}
+.foot-fold>summary::before{content:'▸';display:inline-block;font-size:11px;line-height:1;color:#8FA0BA;transition:transform .16s ease;}
+.foot-fold[open]>summary::before{transform:rotate(90deg);}
+.foot-fold>summary:hover{color:#fff;}
+.foot-fold>summary:focus-visible{outline:2px solid #B08344;outline-offset:3px;border-radius:5px;}
+.foot-fold-body{padding:2px 0 16px;}
+.foot-fold-body .foot-tag{max-width:none;margin:0 0 10px;font-size:12px;line-height:1.75;}
+.foot-fold .aidodo-official{margin:0 0 10px !important;padding:0 !important;border-top:0 !important;font-size:11.5px !important;line-height:1.7 !important;color:#8C9AAE !important;max-width:none !important;}
+.foot-fold .aidodo-official p{margin:0 0 6px !important;}
+.foot-fold .aidodo-official a{color:#A9B6C9;}
+.foot-fold .eco-head{margin:0 0 10px;}
+.foot-fold .foot-dev{margin:0 0 8px;font-size:11.5px;line-height:1.7;color:#8296AD;word-break:keep-all;overflow-wrap:anywhere;}
+.foot-fold .foot-dev a{color:#A9B6C9;text-decoration:none;}
+.foot-fold .foot-dev a:hover{color:#fff;}
+.foot-fold .foot-head{margin:0 0 6px;font-size:11.5px;line-height:1.65;color:#8296AD;}
+.foot-fold .foot-head a{color:#A9B6C9;}
+.foot-legal{margin-top:0;padding-top:14px;gap:6px 18px;align-items:flex-start;font-size:11px;line-height:1.65;}
+.foot-legal .biz{margin:0;padding:0;border:0;font-size:11px;line-height:1.65;flex:1 1 560px;min-width:0;}
+.foot-legal .biz p{margin:0 0 2px;max-width:none;}
+.foot-legal .biz .sep{opacity:.5;}
+.foot-legal .foot-copy{margin:0;font-size:11px;color:#8296AD;white-space:nowrap;}
+@media (max-width:760px){
+  .foot{padding:30px 0 20px;}
+  .foot-fold>summary{padding:12px 0;}
+  .foot-legal .biz{flex-basis:100%;font-size:10.5px;line-height:1.65;}
+  .foot-legal .foot-copy{white-space:normal;font-size:10.5px;}
+}
+
 /* ---------- consent modal ---------- */
 .modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px;}
 .modal.open{display:flex;}

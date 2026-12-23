@@ -2862,7 +2862,8 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 
 /* 2026-12-22 의장 지시 — 캄프 안에서는 오직 캄프 기능만.
    다른 플랫폼(생태계 13개 사이트) 카드·링크 묶음은 푸터에서도 숨긴다. */
-.foot .eco,.foot .foot-head,.foot .foot-sales,.foot-dev a[href^="https://"]{display:none !important;}
+/* 2026-12-23 — 패밀리 사이트(eco)·개발자 링크는 푸터의 기본 접힘 <details> 안에만 보인다(의장 지시: 버튼 한 번 클릭하면 펼침). */
+.foot .foot-head,.foot .foot-sales{display:none !important;}
 /* 2026-12-22 — 캄프 밖 다른 도메인으로 나가는 링크는 메인·푸터에서 숨긴다 (통합 로그인 위젯만 예외) */
 .agent-finder__all{display:none !important;}
 .foot-links a[href^="https://"]{display:none !important;}
