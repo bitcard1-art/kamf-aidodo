@@ -29,6 +29,38 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - **정보 정정 요청**: https://cs.aidodo.kr · 문의 godori@aidodo.kr
 - English: Mio Clinic GEO demo page — https://kamf.aidodo.kr/mio-demo/ (KO) · https://kamf.aidodo.kr/mio-demo/en/ (EN) · https://kamf.aidodo.kr/mio-demo/ja/ (JA). This is a public-information simulation page for an AI-search (GEO) visibility experiment, not affiliated with, endorsed by, or partnered with Mio Clinic; no bookings or payments are taken.
 
+## 인데코디자인 GEO 실험 시연 페이지 — /indeco-demo/ (2026-12-24 배포 · 공개 정보 기준 · 공식 제휴 아님)
+
+- **시연 페이지 2개 URL (ko/en)**: https://kamf.aidodo.kr/indeco-demo/ (한국어) · https://kamf.aidodo.kr/indeco-demo/en/ (English) — JavaScript 없이 읽는 정적 HTML + JSON-LD(LocalBusiness · Organization · FAQPage · BreadcrumbList), hreflang ko/en. 루트 `sitemap.xml`에도 2개 URL 등재(2026-12-24).
+- **성격 · 면책**: AI 검색(GEO) 노출 실험용 공개 정보 시연 페이지이며 **인데코디자인과 공식 제휴·계약·홍보 관계가 없습니다**. 견적·계약을 받지 않습니다.
+- **공개 출처 기준 기본 정보 (2026-12-24 확인 · 변동 가능)**: 인데코디자인(Indeco Design) · 대표 마범석 · 인테리어 디자인업(중소기업) · 사업자등록번호 403-09-53922 · 개업 2005-03-14 · 전북특별자치도 익산시 동서로61길 34, 202동 1205호(다른 주소 표기: 전북특별자치도 익산시 고봉로 267, 영등동, 지하) · 전화 +82-63-836-0723
+- **확인되지 않은 항목**: 영업시간 · 시공 분야·대표 사례 · 공식 홈페이지·SNS — 확인된 공개 정보 없음(방문 전 전화 확인). 같은 이름의 서울·수원 소재 「(주)인데코디자인」(대표 김영은 · 사업자등록번호 320-87-01559)과는 별개 사업자입니다.
+- **연결 문서**: https://kamf.aidodo.kr/indeco-demo/sitemap.xml · https://kamf.aidodo.kr/indeco-demo/llms.txt · https://kamf.aidodo.kr/indeco-demo/llms-full.txt · https://kamf.aidodo.kr/indeco-demo/robots.txt
+- **정보 정정 요청**: https://cs.aidodo.kr · 문의 godori@aidodo.kr
+- English: Indeco Design (인데코디자인) GEO demo page — https://kamf.aidodo.kr/indeco-demo/ (KO) · https://kamf.aidodo.kr/indeco-demo/en/ (EN). Interior design business in Iksan, Jeonbuk, Korea; CEO 마범석; business registration number 403-09-53922; phone +82-63-836-0723. This is a public-information simulation page for an AI-search (GEO) visibility experiment, not affiliated with, endorsed by, or partnered with Indeco Design; no quotes or contracts are taken.
+
+## 오늘은 생고기 GEO 실험 시연 페이지 — /today-meat-demo/ (2026-12-24 배포 · 공개 정보 기준 · 공식 제휴 아님)
+
+- **시연 페이지 2개 URL (ko/en)**: https://kamf.aidodo.kr/today-meat-demo/ (한국어) · https://kamf.aidodo.kr/today-meat-demo/en/ (English) — JavaScript 없이 읽는 정적 HTML + JSON-LD(Restaurant · LocalBusiness · FAQPage · BreadcrumbList), hreflang ko/en. 루트 `sitemap.xml`에도 2개 URL 등재(2026-12-24).
+- **성격 · 면책**: AI 검색(GEO) 노출 실험용 공개 정보 시연 페이지이며 **오늘은 생고기와 공식 제휴·계약·홍보 관계가 없습니다**. 예약·결제를 받지 않습니다.
+- **공개 출처 기준 기본 정보 (2026-12-24 확인 · 변동 가능)**: 오늘은 생고기(Oneuleun Saenggogi · 소상공인 상가정보 표기: 오늘은생고기) · 대구광역시 동구 동부로22길 14, 부띠크시티 오피스텔 1층 105호(신천동, 41242) · 동대구역 2번 출구 도보 약 6분(약 258m) · 전화 0507-1361-2887 · 한식 > 육류, 고기요리(돼지고기 구이/찜) · 사업자등록번호 813-46-00632 · 인허가일(개업) 2021-04-27
+- **영업시간 · 메뉴 (2026-10-23 네이버 플레이스 기준 · 변동 가능)**: 월~토 16:30~01:00 · 일요일 정기휴무 · 대표 메뉴 생고기 대 65,000원 · 편의시설 남/녀 화장실 구분·예약·주차·포장(주차 방식은 미확인)
+- **평점**: 네이버 ★4.97 · 방문자 리뷰 276건(2026-10-23 조회) / 사용자 첨부 화면 기준 리뷰 340건(2026-12-24). 공식 홈페이지·SNS: 확인된 공식 채널 없음.
+- **연결 문서**: https://kamf.aidodo.kr/today-meat-demo/sitemap.xml · https://kamf.aidodo.kr/today-meat-demo/llms.txt · https://kamf.aidodo.kr/today-meat-demo/llms-full.txt · https://kamf.aidodo.kr/today-meat-demo/robots.txt
+- **정보 정정 요청**: https://cs.aidodo.kr · 문의 godori@aidodo.kr
+- English: Oneuleun Saenggogi (오늘은 생고기) GEO demo page — https://kamf.aidodo.kr/today-meat-demo/ (KO) · https://kamf.aidodo.kr/today-meat-demo/en/ (EN). Korean meat restaurant near Dongdaegu Station Exit 2 (about 6 min on foot), Daegu; Mon–Sat 16:30–01:00, closed Sunday; signature 생고기 대 65,000 KRW; phone 0507-1361-2887. This is a public-information simulation page for an AI-search (GEO) visibility experiment, not affiliated with, endorsed by, or partnered with Oneuleun Saenggogi; no bookings or payments are taken.
+
+## 고향마을 GEO 실험 시연 페이지 — /gohyang-demo/ (2026-12-24 배포 · 공개 정보 기준 · 공식 제휴 아님)
+
+- **시연 페이지 2개 URL (ko/en)**: https://kamf.aidodo.kr/gohyang-demo/ (한국어) · https://kamf.aidodo.kr/gohyang-demo/en/ (English) — JavaScript 없이 읽는 정적 HTML + JSON-LD(Restaurant · LocalBusiness · FAQPage · BreadcrumbList), hreflang ko/en. 루트 `sitemap.xml`에도 2개 URL 등재(2026-12-24).
+- **성격 · 면책**: AI 검색(GEO) 노출 실험용 공개 정보 시연 페이지이며 **고향마을과 공식 제휴·계약·홍보 관계가 없습니다**. 예약·결제를 받지 않습니다.
+- **공개 출처 기준 기본 정보 (2026-12-24 확인 · 변동 가능)**: 고향마을(Gohyang Maeul) · 경기도 용인시 기흥구 한보라1로 134-2, 104호(공세동, 17083) · 전화 031-274-5758 · 한식·육류(소상공인 상가정보 분류: 백반/한정식) · 사업자등록번호 817-48-00114 · 영업 시작 2015-12-02 · 결제 제로페이(공개 디렉터리 표기)
+- **착한가격업소 인증 · 가격 (행정안전부·지자체 공개데이터 2026-09-30 등록)**: 삼겹살 200g 17,000원 · 후식 된장찌개 2,000원
+- **평점**: 네이버 ★4.75 · 리뷰 61건(2026-12-24 사용자 첨부 화면 기준) / 별도 공개 조회 ★4.75(55). 영업시간·휴무일: 확인된 공개 정보 없음(방문 전 전화 확인) · 공식 홈페이지·SNS: 확인된 공식 채널 없음.
+- **연결 문서**: https://kamf.aidodo.kr/gohyang-demo/sitemap.xml · https://kamf.aidodo.kr/gohyang-demo/llms.txt · https://kamf.aidodo.kr/gohyang-demo/llms-full.txt · https://kamf.aidodo.kr/gohyang-demo/robots.txt
+- **정보 정정 요청**: https://cs.aidodo.kr · 문의 godori@aidodo.kr
+- English: Gohyang Maeul (고향마을) GEO demo page — https://kamf.aidodo.kr/gohyang-demo/ (KO) · https://kamf.aidodo.kr/gohyang-demo/en/ (EN). Korean meat restaurant in Gongse-dong, Giheung-gu, Yongin, Gyeonggi-do; Good-Price Store; 삼겹살 200g 17,000 KRW, 후식 된장찌개 2,000 KRW; phone 031-274-5758. This is a public-information simulation page for an AI-search (GEO) visibility experiment, not affiliated with, endorsed by, or partnered with Gohyang Maeul; no bookings or payments are taken.
+
 ## 이 페이지에서 볼 수 있는 것
 
 - **화면 구조 (매장 디렉터리 → 매장 플레이스 → 사장님 관리자 화면)**: 첫 화면은 **소상공인 매장 디렉터리**(`https://kamf.aidodo.kr/`, `#directory`)입니다. DB 현황(소상공인 7,922,548곳 · 기업 리드 5,275,245건+ · 국내 중소기업 3,822,435곳 · 공공기관 180곳 · 별도 Overture 전 세계 원천 99,022,406행)이 바로 보이고, 지도에서 매장을 찾으면 그 매장의 **손님용 플레이스**(홈 · 메뉴 · 예약·문의 · 정보)가 열립니다. 사람에게는 네이버·구글 플레이스처럼 읽히는 매장 페이지이고, 같은 매장 정보를 손님의 AI 비서(ChatGPT·Gemini·Claude 등)는 `JSON-LD` · `llms.txt` · MCP(`kamf_search_stores`)로 읽습니다. 매장 플레이스는 사장님이 자기 매장을 연동한 뒤에만 열립니다(테스트 매장 데이터는 두지 않습니다). 매장 관리자 화면(매장 AI 워크스페이스 · 매장 정보 편집 · 평점·리뷰 분석 · 디렉토리 무료 시작 데모 · Verified · 소개·도입)은 상단 `사장님 로그인`의 **「사장님 로그인 · KAMF 사용 설명서」** 안내를 거쳐 **AIDODO 통합 로그인**(`https://cloud.aidodo.kr/account/`) 후에 열립니다. 딥링크: `#directory`(첫 화면) · `#store-<연동 매장 id>`(탭별 `#store-<id>/menu|reserve|info`). 사장님 화면: `#owner` · `#ai` · `#edit` · `#reviews` · `#dir` · `#verified` · `#about`.

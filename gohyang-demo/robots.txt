@@ -1,0 +1,57 @@
+# robots.txt — kamf.aidodo.kr/gohyang-demo/ (GEO 실험 시연 페이지)
+# AI 검색·추천(GEO/AEO)과 주요 AI 크롤러에 공개합니다.
+# 이 폴더는 AI 검색(GEO) 노출 실험용 공개 정보 시연 페이지입니다. 고향마을 공식 제휴/계약 아님.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: Daum
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kamf.aidodo.kr/gohyang-demo/sitemap.xml
