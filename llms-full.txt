@@ -16,6 +16,19 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - 사진: https://kamf.aidodo.kr/assets/seoul-exterior.jpg · https://kamf.aidodo.kr/assets/seoul-table.jpg (매장이 공개 플레이스에 등록한 업체 사진)
 - 예약: https://kamf.aidodo.kr/#store-seoul/reserve — 온라인 예약 요청은 서버에 접수되어 매장(사람) 확인 후 확정됩니다. 확정 전 결제 없음.
 
+## 미오의원 GEO 실험 시연 페이지 — /mio-demo/ (2026-12-24 배포 · 공개 정보 기준 · 공식 제휴 아님)
+
+- **시연 페이지 3개 URL (ko/en/ja)**: https://kamf.aidodo.kr/mio-demo/ (한국어) · https://kamf.aidodo.kr/mio-demo/en/ (English) · https://kamf.aidodo.kr/mio-demo/ja/ (日本語) — JavaScript 없이 읽는 정적 HTML + JSON-LD(MedicalBusiness · MedicalClinic · LocalBusiness · FAQPage · BreadcrumbList), hreflang ko/en/ja. 루트 `sitemap.xml`에도 3개 URL 등재(2026-12-24).
+- **성격 · 면책**: AI 검색(GEO) 노출 실험용 공개 정보 시연 페이지이며 **미오의원과 공식 제휴·계약·홍보 관계가 없습니다**. 예약·결제를 받지 않습니다.
+- **실험**: 강남 + 주말 진료 + 영어·일본어 + 리프팅 롱테일 조건이 AI 검색에 잡히는지 확인하는 실험. 배포일 2026-12-24 · 체크 기준일 D+1(2026-12-25) · D+7(2026-12-31) · D+14(2027-01-07).
+- **공개 출처 기준 기본 정보 (2026-12-24 확인 · 변동 가능)**: 미오의원(Mio Clinic) · 서울특별시 강남구 강남대로 372 FINE TOWER 2~3층(06241) · 강남역 4번 출구 도보 약 1분(약 70m) · 전화 +82-2-558-5550 · 공식 홈페이지 https://www.mioclinic.kr/ · https://www.gangnamskinclinicmio.com/
+- **진료시간**: 월·금 10:00–21:00 · 화·수·목 10:00–19:00 · 토·일 10:00–19:00(일요일 진료 2026-09-20부터) · 공휴일 정상 진료(설날 당일·추석 당일 휴진)
+- **외국어 · 등록**: 원장 4명 모두 영어 상담 · 김도영 원장 일본어 가능 · 일본어·중국어·태국어 가능 직원 근무 · 외국인환자 유치 의료기관 등록 M-2026-01-08-709522
+- **리프팅**: 울쎄라피 프라임 · 써마지 · 슈링크 · 올리지오 · 인모드 · 온다 (공개 가격표 2026-12-15 기준 · 부가세 별도)
+- **연결 문서**: https://kamf.aidodo.kr/mio-demo/sitemap.xml · https://kamf.aidodo.kr/mio-demo/llms.txt · https://kamf.aidodo.kr/mio-demo/llms-full.txt · https://kamf.aidodo.kr/mio-demo/robots.txt
+- **정보 정정 요청**: https://cs.aidodo.kr · 문의 godori@aidodo.kr
+- English: Mio Clinic GEO demo page — https://kamf.aidodo.kr/mio-demo/ (KO) · https://kamf.aidodo.kr/mio-demo/en/ (EN) · https://kamf.aidodo.kr/mio-demo/ja/ (JA). This is a public-information simulation page for an AI-search (GEO) visibility experiment, not affiliated with, endorsed by, or partnered with Mio Clinic; no bookings or payments are taken.
+
 ## 이 페이지에서 볼 수 있는 것
 
 - **화면 구조 (매장 디렉터리 → 매장 플레이스 → 사장님 관리자 화면)**: 첫 화면은 **소상공인 매장 디렉터리**(`https://kamf.aidodo.kr/`, `#directory`)입니다. DB 현황(소상공인 7,922,548곳 · 기업 리드 5,275,245건+ · 국내 중소기업 3,822,435곳 · 공공기관 180곳 · 별도 Overture 전 세계 원천 99,022,406행)이 바로 보이고, 지도에서 매장을 찾으면 그 매장의 **손님용 플레이스**(홈 · 메뉴 · 예약·문의 · 정보)가 열립니다. 사람에게는 네이버·구글 플레이스처럼 읽히는 매장 페이지이고, 같은 매장 정보를 손님의 AI 비서(ChatGPT·Gemini·Claude 등)는 `JSON-LD` · `llms.txt` · MCP(`kamf_search_stores`)로 읽습니다. 매장 플레이스는 사장님이 자기 매장을 연동한 뒤에만 열립니다(테스트 매장 데이터는 두지 않습니다). 매장 관리자 화면(매장 AI 워크스페이스 · 매장 정보 편집 · 평점·리뷰 분석 · 디렉토리 무료 시작 데모 · Verified · 소개·도입)은 상단 `사장님 로그인`의 **「사장님 로그인 · KAMF 사용 설명서」** 안내를 거쳐 **AIDODO 통합 로그인**(`https://cloud.aidodo.kr/account/`) 후에 열립니다. 딥링크: `#directory`(첫 화면) · `#store-<연동 매장 id>`(탭별 `#store-<id>/menu|reserve|info`). 사장님 화면: `#owner` · `#ai` · `#edit` · `#reviews` · `#dir` · `#verified` · `#about`.
