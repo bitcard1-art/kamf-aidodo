@@ -1,20 +1,21 @@
 /* AIDODO 공용 "담당 찾기" — agent-finder.js (2026-12-22 · 2단계)
  * - 의존성 0 · 정적 JSON 1회 fetch (https://aidodo.kr/assets/agent-routing-276.json) · 유료 API 0원
- * - 첫 화면 결과는 최대 3장: [본부장 고정] + [국가 본부장] + [담당 1명]
+ * - 첫 화면 결과는 최대 3장: [담당 1명 최상단] → [본부장] → [국가 본부장] (2026-12-24 15:10 의장 지시로 담당 카드를 항상 맨 위로)
  * - 딥링크: ?rep={slug} 또는 ?card={card_id} → 해당 담당 카드 1장 강조
  * - JS 실패 시: HTML 안의 정적 본부장 카드 1장이 그대로 남는다(점진적 향상)
  * - 5개국어(ko·en·ja·vi·zh): 페이지 언어(URL ?lang= → html[data-lang] → html[lang] → navigator.language)
- * - 2026-12-24: 업종 옵션 5개국어 라벨(vertical_ja/vi/zh) · match_verticals(라벨 정리 별칭) · dedicated_agent_ids(전담 담당자 고정·전담 배지) · link_url/link_label(BPO 1호 안내) 지원
+ * - 2026-12-24: 업종 옵션 5개국어 라벨(vertical_ja/vi/zh) · match_verticals(라벨 정리 별칭) · dedicated_agent_ids(전담 담당자 고정·전담 배지) 지원
+ * - 2026-12-24 (derm2): 담당(전담·업종) 카드를 항상 최상단 1번 → 본부장 2번 → 국가본부장 3번 순서로 정렬 · BPO 1호 알약 버튼(link_url/link_label) 제거(의장 지시)
  * - 사용:
  *   <section class="agent-finder" data-site="b2b.aidodo.kr" data-lang="ko"> …정적 본부장 카드… </section>
- *   <script src="/assets/agent-finder.js?v=20261224derm1" defer></script>
+ *   <script src="/assets/agent-finder.js?v=20261224derm2" defer></script>
  */
 (function () {
   'use strict';
   if (window.__AIDODO_AGENT_FINDER__) return;
   window.__AIDODO_AGENT_FINDER__ = true;
 
-  var DATA_URL = 'https://aidodo.kr/assets/agent-routing-276.json?v=20261224derm1';
+  var DATA_URL = 'https://aidodo.kr/assets/agent-routing-276.json?v=20261224derm2';
   var CSS_ID = 'aidodo-agent-finder-css';
 
   var I18N = {
@@ -95,9 +96,6 @@
     '.af-card--target .af-card__badge{background:#f6ead9;color:#7a551f}',
     '.af-card--dedicated{border-color:var(--af-gold);background:#fffaf0;box-shadow:0 0 0 2px rgba(176,131,68,.26)}',
     '.af-card--dedicated .af-card__badge{background:#f6ead9;color:#7a551f;white-space:normal;overflow:visible;font-size:11.5px}',
-    '.agent-finder__bpo{display:inline-flex;align-items:center;gap:5px;max-width:100%;margin:9px 0 0;padding:8px 13px;border-radius:999px;border:1px solid #b08344;background:#fff6e6;font-size:12.5px;font-weight:800;line-height:1.35;color:#7a551f;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}',
-    '.agent-finder__bpo[hidden]{display:none}',
-    '.agent-finder__bpo:hover,.agent-finder__bpo:focus-visible{background:#ffefd2}',
     '.af-card__name{font-size:15.5px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}',
     '.af-card__role{font-size:12.5px;line-height:1.45;color:var(--af-muted);word-break:keep-all;overflow-wrap:anywhere}',
     '.af-card__go{margin-top:2px;font-size:12.5px;font-weight:800;color:var(--af-accent);overflow-wrap:anywhere}',
@@ -159,8 +157,7 @@
       country: sec.querySelector('[data-af="country"]'),
       vertical: sec.querySelector('[data-af="vertical"]'),
       result: sec.querySelector('[data-af="result"]'),
-      note: sec.querySelector('[data-af="note"]'),
-      bpo: sec.querySelector('[data-af="bpo"]')
+      note: sec.querySelector('[data-af="note"]')
     };
     if (!els.country || !els.vertical || !els.result) return;
 
@@ -378,43 +375,26 @@
         seen[c.cardUrl] = 1;
         cards.push(c);
       }
-      push(headCard());
-
-      var curOpts = (state.site && state.site.vertical_options) || [];
-      var curOpt = (!state.target && state.vIndex >= 0) ? curOpts[state.vIndex] : null;
       if (state.target) {
         // 딥링크: 요청한 담당 카드 1장을 강조
         var tgt = state.target;
+        push(headCard());
         push(countryHeadCard(tgt.country || state.country));
         var tc = agentCard(tgt, T.target, 'af-card--target');
         push(tc);
         els.note.textContent = T.note;
       } else {
-        push(countryHeadCard(state.country));
+        // 2026-12-24 의장 지시: 전담·업종 담당 카드가 있으면 항상 최상단(1번) → 본부장(2번) → 국가본부장(3번)
         var r = pickRep(state.country, state.vIndex);
         if (r.agent) {
           var optBadge = (r.dedicated && r.option) ? localized(r.option, 'badge') : '';
           push(agentCard(r.agent, optBadge || T.rep, r.dedicated ? 'af-card--dedicated' : ''));
         }
+        push(headCard());
+        push(countryHeadCard(state.country));
         if (r.total > 1 && r.agent) els.note.textContent = T.note + ' ' + T.more.replace('{n}', String(r.total));
         else if (!r.agent) els.note.textContent = T.empty;
         else els.note.textContent = T.note;
-      }
-      if (els.bpo) {
-        var bUrl = curOpt && curOpt.link_url ? curOpt.link_url : '';
-        var bLbl = curOpt ? localized(curOpt, 'link_label') : '';
-        if (bUrl && bLbl) {
-          els.bpo.textContent = '';
-          var ba = document.createElement('a');
-          ba.className = 'agent-finder__bpo';
-          ba.href = bUrl; ba.target = '_blank'; ba.rel = 'noopener';
-          ba.textContent = bLbl;
-          els.bpo.appendChild(ba);
-          els.bpo.hidden = false;
-        } else {
-          els.bpo.hidden = true;
-          els.bpo.textContent = '';
-        }
       }
       if (cards.length > 3) cards = cards.slice(0, 3);
 
