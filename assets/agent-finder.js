@@ -4,16 +4,17 @@
  * - 딥링크: ?rep={slug} 또는 ?card={card_id} → 해당 담당 카드 1장 강조
  * - JS 실패 시: HTML 안의 정적 본부장 카드 1장이 그대로 남는다(점진적 향상)
  * - 5개국어(ko·en·ja·vi·zh): 페이지 언어(URL ?lang= → html[data-lang] → html[lang] → navigator.language)
+ * - 2026-12-24: 업종 옵션 5개국어 라벨(vertical_ja/vi/zh) · match_verticals(라벨 정리 별칭) · dedicated_agent_ids(전담 담당자 고정·전담 배지) · link_url/link_label(BPO 1호 안내) 지원
  * - 사용:
  *   <section class="agent-finder" data-site="b2b.aidodo.kr" data-lang="ko"> …정적 본부장 카드… </section>
- *   <script src="/assets/agent-finder.js?v=20261222a" defer></script>
+ *   <script src="/assets/agent-finder.js?v=20261224derm1" defer></script>
  */
 (function () {
   'use strict';
   if (window.__AIDODO_AGENT_FINDER__) return;
   window.__AIDODO_AGENT_FINDER__ = true;
 
-  var DATA_URL = 'https://aidodo.kr/assets/agent-routing-276.json';
+  var DATA_URL = 'https://aidodo.kr/assets/agent-routing-276.json?v=20261224derm1';
   var CSS_ID = 'aidodo-agent-finder-css';
 
   var I18N = {
@@ -92,6 +93,11 @@
     '.af-card--country .af-card__badge{background:#e6f4f1;color:#0e5b52}',
     '.af-card--target{border-color:var(--af-gold);box-shadow:0 0 0 2px rgba(176,131,68,.28);background:#fff}',
     '.af-card--target .af-card__badge{background:#f6ead9;color:#7a551f}',
+    '.af-card--dedicated{border-color:var(--af-gold);background:#fffaf0;box-shadow:0 0 0 2px rgba(176,131,68,.26)}',
+    '.af-card--dedicated .af-card__badge{background:#f6ead9;color:#7a551f;white-space:normal;overflow:visible;font-size:11.5px}',
+    '.agent-finder__bpo{display:inline-flex;align-items:center;gap:5px;max-width:100%;margin:9px 0 0;padding:8px 13px;border-radius:999px;border:1px solid #b08344;background:#fff6e6;font-size:12.5px;font-weight:800;line-height:1.35;color:#7a551f;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}',
+    '.agent-finder__bpo[hidden]{display:none}',
+    '.agent-finder__bpo:hover,.agent-finder__bpo:focus-visible{background:#ffefd2}',
     '.af-card__name{font-size:15.5px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}',
     '.af-card__role{font-size:12.5px;line-height:1.45;color:var(--af-muted);word-break:keep-all;overflow-wrap:anywhere}',
     '.af-card__go{margin-top:2px;font-size:12.5px;font-weight:800;color:var(--af-accent);overflow-wrap:anywhere}',
@@ -153,7 +159,8 @@
       country: sec.querySelector('[data-af="country"]'),
       vertical: sec.querySelector('[data-af="vertical"]'),
       result: sec.querySelector('[data-af="result"]'),
-      note: sec.querySelector('[data-af="note"]')
+      note: sec.querySelector('[data-af="note"]'),
+      bpo: sec.querySelector('[data-af="bpo"]')
     };
     if (!els.country || !els.vertical || !els.result) return;
 
@@ -243,6 +250,15 @@
       els.country.appendChild(o);
     }
 
+    // 업종 옵션 라벨·배지·링크 문구는 5개국어(vertical / vertical_en / vertical_ja / vertical_vi / vertical_zh).
+    function localized(opt, base) {
+      if (!opt) return '';
+      if (state.lang === 'ko') return opt[base] || '';
+      var v = opt[base + '_' + state.lang];
+      return v || opt[base + '_en'] || opt[base] || '';
+    }
+    function verticalLabel(opt) { return localized(opt, 'vertical'); }
+
     function buildVerticalOptions() {
       var T = t();
       var sel = els.vertical;
@@ -254,7 +270,7 @@
       opts.forEach(function (opt, i) {
         var o = document.createElement('option');
         o.value = String(i);
-        o.textContent = (state.lang !== 'ko' && opt.vertical_en) ? opt.vertical_en : (opt.vertical || '');
+        o.textContent = verticalLabel(opt);
         sel.appendChild(o);
       });
       sel.value = state.vIndex >= 0 && opts[state.vIndex] ? String(state.vIndex) : '';
@@ -318,19 +334,38 @@
       var sales = list.filter(function (a) { return a.entity_type === 'sales'; });
       var opts = (state.site && state.site.vertical_options) || [];
       var opt = vIndex >= 0 ? opts[vIndex] : null;
+
+      // 전담 지정 업종(예: 피부과·성형외과) — 기존 직원 1명을 국가와 무관하게 전담 담당자로 고정 노출한다.
+      if (opt && opt.dedicated_agent_ids && opt.dedicated_agent_ids.length) {
+        var ded = [];
+        opt.dedicated_agent_ids.forEach(function (id) {
+          var all = allAgents();
+          for (var i = 0; i < all.length; i++) {
+            if (all[i].agent_id === id || all[i].slug === id) { ded.push(all[i]); break; }
+          }
+        });
+        if (ded.length) {
+          var local = ded.filter(function (a) { return a.country === country; });
+          var use = local.length ? local : ded;
+          return { agent: use[0], total: use.length, dedicated: true, option: opt };
+        }
+      }
+
       var cands;
       if (opt) {
-        cands = matrix.filter(function (a) { return a.platform === opt.platform && a.vertical === opt.vertical; });
-        if (!cands.length) cands = matrix.filter(function (a) { return a.vertical === opt.vertical; });
-        if (!cands.length) cands = matrix;
-        if (!cands.length) cands = sales;
+        // match_verticals: 이름을 정리한 업종 라벨이 기존 로스터의 업종 값과 이어지도록 한다.
+        var vs = (opt.match_verticals && opt.match_verticals.length) ? opt.match_verticals : [opt.vertical];
+        cands = matrix.filter(function (a) { return a.platform === opt.platform && vs.indexOf(a.vertical) >= 0; });
+        if (!cands.length) cands = matrix.filter(function (a) { return vs.indexOf(a.vertical) >= 0; });
+        if (!cands.length && !opt.strict) cands = matrix;
+        if (!cands.length && !opt.strict) cands = sales;
       } else {
         cands = matrix.length ? matrix : sales;
       }
       cands = cands.slice().sort(function (a, b) {
         return String(a.agent_id || '').localeCompare(String(b.agent_id || ''));
       });
-      return { agent: cands[0] || null, total: cands.length };
+      return { agent: cands[0] || null, total: cands.length, dedicated: false, option: opt };
     }
 
     function render() {
@@ -345,6 +380,8 @@
       }
       push(headCard());
 
+      var curOpts = (state.site && state.site.vertical_options) || [];
+      var curOpt = (!state.target && state.vIndex >= 0) ? curOpts[state.vIndex] : null;
       if (state.target) {
         // 딥링크: 요청한 담당 카드 1장을 강조
         var tgt = state.target;
@@ -355,10 +392,29 @@
       } else {
         push(countryHeadCard(state.country));
         var r = pickRep(state.country, state.vIndex);
-        if (r.agent) push(agentCard(r.agent, T.rep, ''));
+        if (r.agent) {
+          var optBadge = (r.dedicated && r.option) ? localized(r.option, 'badge') : '';
+          push(agentCard(r.agent, optBadge || T.rep, r.dedicated ? 'af-card--dedicated' : ''));
+        }
         if (r.total > 1 && r.agent) els.note.textContent = T.note + ' ' + T.more.replace('{n}', String(r.total));
-        else if (!r.agent && cards.length < 2) els.note.textContent = T.empty;
+        else if (!r.agent) els.note.textContent = T.empty;
         else els.note.textContent = T.note;
+      }
+      if (els.bpo) {
+        var bUrl = curOpt && curOpt.link_url ? curOpt.link_url : '';
+        var bLbl = curOpt ? localized(curOpt, 'link_label') : '';
+        if (bUrl && bLbl) {
+          els.bpo.textContent = '';
+          var ba = document.createElement('a');
+          ba.className = 'agent-finder__bpo';
+          ba.href = bUrl; ba.target = '_blank'; ba.rel = 'noopener';
+          ba.textContent = bLbl;
+          els.bpo.appendChild(ba);
+          els.bpo.hidden = false;
+        } else {
+          els.bpo.hidden = true;
+          els.bpo.textContent = '';
+        }
       }
       if (cards.length > 3) cards = cards.slice(0, 3);
 

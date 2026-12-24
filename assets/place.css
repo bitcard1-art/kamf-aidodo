@@ -3031,3 +3031,19 @@ html,body{overflow-x:clip;max-width:100%;}
 .pl-reqbtns{flex-direction:row!important;flex-wrap:wrap;}
 .pl-reqbtns .pl-btn{white-space:normal;max-width:100%;height:auto;min-height:38px;padding-top:6px;padding-bottom:6px;line-height:1.35;text-align:center;}
 #plReqForm[hidden]{display:none!important;}
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-24 · 모바일 390px 이하 — 로그인 계정 위젯이 떠도 상단 「KAMF」 로고가
+   KA…로 잘리지 않게(의장 캡처 390px 신고). 버튼 터치 크기는 유지하고
+   로고 그림·간격·언어칸만 아주 조금 줄여 브랜드 자리를 먼저 확보한다.
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:430px){
+  .pl-hdr .pl-hdr-in{padding:0 10px;gap:4px;}
+  .pl-hdr .pl-hdr-r{gap:3px;}
+  .pl-hdr .pl-brand{gap:4px;}
+  .pl-hdr .pl-brand img, .pl-hdr .pl-brand img.aidodo-brand-img{height:20px!important;width:auto!important;}
+  .pl-hdr .pl-brand-t b{font-size:16px;letter-spacing:-.03em;}
+  .pl-hdr .langsel{min-width:38px;padding:0 4px;gap:1px;}
+  .pl-hdr .pl-langsel{min-width:24px;font-size:12px;}
+  .pl-hdr #aidodoAccount{max-width:56px;}
+}
