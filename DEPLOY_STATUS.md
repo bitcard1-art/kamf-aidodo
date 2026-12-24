@@ -1,5 +1,21 @@
 # 배포·검증 기록 — kamf.aidodo.kr
 
+## 2026-12-24 — 🏥 KAMF 업종 드롭다운 정리 · 피부과·성형외과 전담(장우석) · BPO 1호 안내 + 모바일 390px 「KAMF」 로고 잘림 수정 · SW v208
+
+의장(이영도)이 2026-12-24 14:31~14:36(+07) `kamf.aidodo.kr` 모바일 캡처 2장과 함께 지시: "캄프에 보면 국가와 업종을 고르면 담당자가 나옵니다… 우리가 피부과하고 성형외과를 CS를 해야 하잖아… 캄프도 업종별로만 피부랑 성형, 피부하고 성형만 딱. 그리고 담당도 피부 성형 담당자를 배치를 하자" · "그리고 업종 전체에 보면 그걸 나름대로 정리해 봐." · "우리 직원 중에 이쪽에 담당하는 애 하나 붙여. 피부과하고 성형외과만."
+
+- **업종 드롭다운 6개(5개국어 `vertical_en/ja/vi/zh`)**: `업종 전체` · `음식점·카페` · `호텔·숙박·여행` · `피부과·성형외과` · `뷰티·헤어·스파` · `기타 매장·지역 총괄`(내부 말투 `로컬·관광·병원 통합` 대체). `aidodo-lino` 커밋 `682811a` `assets/agent-routing-276.json` `sites["kamf.aidodo.kr"].vertical_options`에 라벨·별칭(`match_verticals`: 호텔·여행 / 뷰티·스파 / 로컬·관광·병원 통합) 추가.
+- **피부과·성형외과 전담 = 장우석**(신규 좌석 생성 0, 기존 직원 지정) — `sales-janguseok` · 판크 카드 `cmxx4va1x00lzkewdru5fdn0h` · 기존 직책 "병원·치과·한의원·메디컬 영업 대표" → **"한국 KAMF 피부과·성형외과 전담 영업 대표"**(`role_title_en`: South Korea KAMF dedicated representative — dermatology & plastic surgery · `easy_title`·`focus` 피부과·성형외과 전담). 카드는 금색 전용 테두리 + 배지 **`피부과·성형외과 전담`**, 국가와 무관하게 이 1명 고정(`dedicated_agent_ids`).
+- **BPO 1호 연결 안내**: 전담 카드 아래 금색 알약 링크 `BPO 1호 · 피부과·성형외과 AI 고객센터 ↗` → `https://bpo.aidodo.kr/in_call/?wf=dermatology` (5개국어 라벨).
+- **매칭 정합**: `match_verticals`(라벨 정리 별칭) · `dedicated_agent_ids` · `strict`(기타 매장·지역 총괄은 통합 담당자가 있는 8개국만, 없는 KR·US·VN·JP는 "전담자 아직 지정 전" 안내 — 기존에 뷰티 담당이 대신 나오던 어긋남 제거). 빈 결과 안내 문구가 실제로 표시되도록 `cards.length < 2` 조건 제거(`assets/agent-finder.js`).
+- **뷰티·헤어·스파**: 이서현 직책의 옛 표현 "미용실·이발소" 제거 → `한국 KAMF 뷰티·헤어·스파 영업 대표`(routing JSON·내부 로스터 `data/agent-roster-276.json` 동일 반영, `b2b-aidodo-api` `3f6ca68`).
+- **모바일 헤더 로고 잘림(캡처 `15288-…jpg`)**: 로그인 계정 위젯이 떠 있을 때 390px에서 `KAMF`가 `KA…`로 잘리던 문제 → `assets/place.css` `@media (max-width:430px)`에 로고 그림 20px(`img.aidodo-brand-img` 특이도 상향)·간격 4px·언어칸 38px 축소(버튼 터치 44px는 유지). 390·360 실측 글자 잘림 0, 넘침 0.
+- **캐시**: `sw.js` `VERSION = kamf-v208-20261224derm1` · `index.html` `place.css?v=20261224derm1` · `agent-finder.js?v=20261224derm1`(중복으로 두 번 불리던 스크립트 태그 1개 정리) · 라우팅 JSON fetch에 `?v=20261224derm1`.
+- **커밋**: `67b01c3`(kamf-aidodo) · `682811a`(aidodo-lino 라우팅 JSON) · `3f6ca68`(b2b-aidodo-api 로스터) → `origin/main` → GitHub Pages 라이브 반영 확인(`sw.js` v208 · `agent-finder.js` `dedicated_agent_ids` · `place.css` 신규 블록 · 라우팅 JSON `피부과·성형외과`).
+- **라이브 검증(Playwright, `work/_kamf_derm_qa_live.py` · `_kamf_derm_lang_live.py`)** 390×844·1440×900: 드롭다운 6개 · 피부과·성형외과 선택 → 본부장 배은영 · 국가 본부장 고도희 · 전담 배지 `피부과·성형외과 전담` 장우석 · BPO 1호 링크(텍스트·href) 노출 · 가로 넘침 0 · 콘솔 오류 0 · 실패 요청 0 · 로고 잘림 0. 5개국어(ko·en·ja·vi·zh) 라벨·배지·링크 번역 모두 채움(미번역 0), 언어별 넘침 0·오류 0. 12개국 × 6개 업종 = 72조합 매칭 표 확인(KR 음식점 김서준 · 호텔 김지아 · 피부과 장우석 · 뷰티 이서현 · 기타 미지정 안내).
+- **산출물**: `downloads/kamf-derm-ps-390.png` · `downloads/kamf-header-390.png` · `downloads/kamf-industry-dropdown-390.png` · `downloads/kamf-derm-ps-1440.png` · `work/_kamf_derm_qa_live.json`.
+- **한계**: 판크 라이브 명함(`panc.krsys.net`)의 기존 문구·직책은 이번에 수정하지 않았다(별도 권한·범위 확인 필요 — 로컬 `kamf`/`roster`에 `cs.aidodo.kr · cs.aidodo.kr` 중복 문구는 0건). 외부 발신·결제 0건.
+
 ## 2026-12-23 — 🐛 KAMF 모바일 "서울 강남역" 3건 — 지하철역 이름 쪼개짐(강남+역 19,094곳) · 노란 배너 고정 · 지도 타일 흰 화면·안내 툴팁 · 재정렬 O(n²)→O(n) · SW v207
 
 의장님 제보(카톡 캡처 2장 `attachments/2026-12-23/15128-093f1cc39a9244388d985473576b25c2.jpg` · `15130-8b1d41f4101a49b5bdca7822e383354b.jpg`, 22:11): KAMF 모바일 실사용에서 ① 상단 노란 배너, ② "서울 강남역"이 "강남" + "역"으로 쪼개져 19,094곳, ③ 지도 타일 흰 화면 + 검은 안내 툴팁.
