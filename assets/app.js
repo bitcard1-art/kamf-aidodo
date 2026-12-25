@@ -6619,8 +6619,94 @@
      → GET /v1/kamf/quote-requests/:code 로 상태·사장님 회신(owner_reply) 확인. */
   const QUOTE_PROCESS_OPTIONS = ['철거', '설계', '전기', '조명', '목공', '도배', '도장', '타일', '바닥', '주방', '욕실', '창호', '도어', '필름', '기타'];
   const QUOTE_STORE_KEY = 'kamf.quotes.v1';
-  let dfQuote = { open: false, type: 'quote', storeKey: '', storeName: '', category: '', address: '', code: '', data: null, busy: false };
+  /* 2026-12-25 — 견적형 TOP 5 업종 템플릿(기획미 전략서 §2). 30초 6문항 → 기존 payload 필드만 재사용:
+     칩 → process_tags · 면적 → area_pyeong · 시기 → preferred_date · 예산 → budget_range · 요약 → details (신규 필드 0). */
+  const QUOTE_TPL = {
+    construction_interior: { label: '인테리어·시공', labelEn: 'Interior & construction' },
+    epoxy_waterproof: {
+      label: '에폭시·방수', labelEn: 'Epoxy · waterproofing',
+      topGuard: '평당 단가는 두께·바탕 상태·포함 공정에 따라 2~5배 차이납니다. 아래는 공개 가격표 기준 참고 범위이고 확정 견적이 아닙니다.',
+      footerGuard: "'평생 방수 보장'·'최저가' 문구는 쓰지 않습니다. 방수 재발 시 하자보증 기간·범위를 견적서에 적어 주세요.",
+      questions: [
+        { id: 'space', no: 1, kind: 'tags', short: '공간', q: '어느 공간인가요?', qEn: 'Which space?', options: [['공장·창고', 'Factory / warehouse'], ['상가·매장', 'Shop / store'], ['주차장', 'Parking lot'], ['옥상·지붕', 'Rooftop / roof'], ['외벽 도장', 'Exterior wall'], ['기타', 'Other']] },
+        { id: 'pyeong', no: 2, kind: 'pyeong', short: '면적', q: '면적은 몇 평인가요?', qEn: 'Area (pyeong)', ph: '예: 30 (모르면 비워 두세요)', phEn: 'e.g. 30 (leave blank if unknown)' },
+        { id: 'state', no: 3, kind: 'tags', short: '상태', q: '바닥·벽 상태는요?', qEn: 'Surface condition', guard: '바탕 보수(균열·유성오염 제거)를 빼고 낮춘 견적은 뒤에 추가비가 붙습니다 — 포함 여부를 확인하세요.', guardEn: 'A quote that omits surface repair (cracks, oil removal) gets add-ons later — check what is included.', options: [['깨끗함', 'Clean'], ['균열·파손', 'Cracks / damage'], ['유성오염·기름기', 'Oil stains'], ['물기·누수', 'Moisture / leak'], ['모름', 'Unknown']] },
+        { id: 'method', no: 4, kind: 'tags', short: '공법', q: '어떤 공법을 원하나요?', qEn: 'Method', guard: '부가세 별도·최소 면적(예: 100평~) 조건을 확인하세요.', guardEn: 'Check VAT (excluded) and minimum-area conditions (e.g. 100 pyeong+).', options: [['에폭시 코팅(얇게)', 'Epoxy coating (thin)'], ['라이닝(두껍게)', 'Lining (thick)'], ['우레탄 방수', 'Urethane waterproofing'], ['외벽 도장', 'Exterior coating'], ['모름·추천', 'Not sure / recommend']] },
+        { id: 'forklift', no: 5, kind: 'tags', short: '지게차', q: '지게차·중장비가 드나드나요?', qEn: 'Forklift / heavy equipment?', options: [['있음', 'Yes'], ['없음', 'No']] },
+        { id: 'when', no: 6, kind: 'date', short: '시기', q: '언제 시공하시나요?', qEn: 'When?', options: [['지금', 'Now'], ['2주 내', 'Within 2 weeks'], ['1개월 내', 'Within a month'], ['미정', 'Undecided']] },
+      ],
+    },
+    landscaping: {
+      label: '조경·정원', labelEn: 'Landscaping · garden',
+      topGuard: '같은 평수도 토양·경사·수목 수형·자재 등급에 따라 2~3배 차이 납니다 — 답사 전 금액은 참고 범위입니다.',
+      footerGuard: "활착 100% 보장하지 않습니다 — 하자보증 기간·범위를 확인하세요. 수목은 수종·수령·수형을 적습니다. '최저가' 문구는 쓰지 않습니다.",
+      questions: [
+        { id: 'place', no: 1, kind: 'tags', short: '유형', q: '어디에 무엇을 만드나요?', qEn: 'Where and what?', options: [['마당·정원', 'Garden / yard'], ['카페·상가 정원', 'Cafe / shop garden'], ['옥상정원', 'Rooftop garden'], ['데크·파고라', 'Deck / pergola'], ['잔디·석축·포장', 'Lawn / stone wall / paving'], ['전정·관리', 'Pruning / maintenance']] },
+        { id: 'pyeong', no: 2, kind: 'pyeong', short: '면적', q: '면적은 몇 평인가요?', qEn: 'Area (pyeong)', ph: '예: 30 (모르면 비워 두세요)', phEn: 'e.g. 30 (leave blank if unknown)' },
+        { id: 'style', no: 3, kind: 'tags', short: '자재', q: '원하는 스타일·자재는요?', qEn: 'Style / materials', guard: '면적만으로는 정해지지 않습니다 — 답사 때 확인할 항목(토양·경사·수목·조명·배수)을 함께 안내드립니다.', guardEn: 'Area alone does not decide it — a site visit checks soil, slope, trees, lighting and drainage.', options: [['자연석·석재', 'Natural stone'], ['잔디 중심', 'Lawn-focused'], ['목재 데크', 'Timber deck'], ['수목·소나무 중심', 'Trees / pine'], ['잔디만', 'Lawn only'], ['모름·상담', 'Not sure / consult']] },
+        { id: 'budget', no: 4, kind: 'budget', short: '예산', q: '예산 범위는요?', qEn: 'Budget range', options: [['500만 미만', 'Under KRW 5M'], ['500~1,000만', 'KRW 5M–10M'], ['1,000~2,000만', 'KRW 10M–20M'], ['2,000만 이상', 'KRW 20M+'], ['미정', 'Undecided']] },
+        { id: 'when', no: 5, kind: 'date', short: '시기', q: '언제 하실 예정인가요?', qEn: 'When?', guard: '이식 적기는 3~4월·9~10월입니다. 지금 심어도 되는지 먼저 확인하세요.', guardEn: 'The planting season is March–April and September–October; check before planting now.', options: [['지금 가능', 'Now'], ['봄(3~4월)', 'Spring (Mar–Apr)'], ['가을(9~10월)', 'Autumn (Sep–Oct)'], ['미정', 'Undecided']] },
+        { id: 'region', no: 6, kind: 'address', short: '지역', q: '지역 (선택)', qEn: 'Area (optional)', ph: '예: 전북 익산시 (사진은 사장님 회신 시 요청)', phEn: 'e.g. Iksan, Jeonbuk (photos on request)' },
+      ],
+    },
+    commercial_kitchen_duct: {
+      label: '주방·덕트', labelEn: 'Kitchen · duct',
+      topGuard: '화구 수·층·배기 경로·급기 여부로 금액이 달라집니다 — 아래는 공개 자료 기준 참고 범위입니다.',
+      footerGuard: "도시가스 공사는 별도 자격자(가스사업자)가 시공합니다. '냄새 완전 제거 보장' 문구는 쓰지 않습니다. 기존 후드·덕트·송풍기를 재사용할 수 있는지 현장 확인이 필요합니다.",
+      questions: [
+        { id: 'shop', no: 1, kind: 'tags', short: '매장', q: '어떤 매장인가요?', qEn: 'Store type', options: [['한식·고깃집', 'Korean / BBQ'], ['중식', 'Chinese'], ['카페·베이커리', 'Cafe / bakery'], ['일반 식당·분식', 'General restaurant'], ['기타', 'Other']] },
+        { id: 'pyeong', no: 2, kind: 'pyeong', short: '평수', q: '매장 평수는요?', qEn: 'Store size (pyeong)', ph: '예: 25 (모르면 비워 두세요)', phEn: 'e.g. 25 (leave blank if unknown)' },
+        { id: 'burners', no: 3, kind: 'tags', short: '화구', q: '화구 수(버너·그릴)는요?', qEn: 'Burners', options: [['1~2', '1–2'], ['3~4', '3–4'], ['5~6', '5–6'], ['7 이상', '7+'], ['모름', 'Unknown']] },
+        { id: 'floor', no: 4, kind: 'tags', short: '층·경로', q: '몇 층이고 배기 경로는요?', qEn: 'Floor / exhaust route', options: [['1층', '1st floor'], ['2~3층', '2–3F'], ['4층 이상', '4F+'], ['옥상까지 바로', 'Direct to roof'], ['모름', 'Unknown']] },
+        { id: 'status', no: 5, kind: 'tags', short: '상태', q: '지금 상태는요?', qEn: 'Current status', guard: '배기만 키우면 급기 부족으로 더 안 빠집니다 — 급기·배기 균형을 먼저 확인하세요.', guardEn: 'Enlarging exhaust without fresh-air supply makes it worse — check balance first.', options: [['신규 설치', 'New install'], ['후드만 있음', 'Hood only'], ['덕트·송풍기 교체', 'Replace duct / fan'], ['연기가 안 빠져 진단', 'Smoke diagnosis']] },
+        { id: 'open', no: 6, kind: 'dateinput', short: '개업일', q: '개업일은 언제인가요? (선택)', qEn: 'Opening date (optional)', ph: '예: 2026-12-29 (모르면 비움)', phEn: 'e.g. 2026-12-29 (optional)' },
+      ],
+    },
+    signage: {
+      label: '간판·사인', labelEn: 'Signage',
+      topGuard: '허가·신고 판정은 면적·높이·층수·지자체 조례에 따라 다릅니다 — 최종 확인은 관할 구청.',
+      footerGuard: "'허가 보장' 문구는 쓰지 않습니다. 허가·신고 누락 시 이행강제금(500만 원 이하) 대상입니다. 구형 전광판(화면·글자 변환)은 불법일 수 있습니다. 옥상·외벽 고정 후 누수·탈락 하자 범위를 확인하세요.",
+      questions: [
+        { id: 'shopname', no: 1, kind: 'text', short: '상호·업종', q: '상호·업종은요?', qEn: 'Business name / type', ph: '예: 한빛카페 / 카페', phEn: 'e.g. Hanbit Cafe / cafe' },
+        { id: 'loc', no: 2, kind: 'tags', short: '위치', q: '어디에 설치하나요?', qEn: 'Location', options: [['1층 벽면', '1F wall'], ['2층 이상 벽면', '2F+ wall'], ['돌출', 'Projecting'], ['옥상', 'Rooftop'], ['실내·입간판', 'Indoor / standing'], ['철거만', 'Removal only']] },
+        { id: 'size', no: 3, kind: 'size', short: '크기', q: '크기(가로×세로, mm)는요?', qEn: 'Size (W×H, mm)' },
+        { id: 'type', no: 4, kind: 'tags', short: '종류', q: '어떤 종류를 원하나요?', qEn: 'Sign type', guard: "8줄 중 빠진 줄이 없는지 확인하세요 — 조명·설치·철거·허가 대행이 빠진 '일식' 견적을 주의하세요.", guardEn: 'Check the 8 lines — beware of quotes missing lighting, install, removal or permit agency.', options: [['채널(입체)', 'Channel (3D)'], ['스카시', 'Scasi'], ['아크릴', 'Acrylic'], ['플렉스', 'Flex'], ['LED 전광판', 'LED display'], ['현판', 'Plaque'], ['모름', 'Unknown']] },
+        { id: 'light', no: 5, kind: 'tags', short: '조명', q: '조명은요?', qEn: 'Lighting', options: [['필요(앞면)', 'Front lit'], ['LED', 'LED'], ['야간 안 켬', 'Not lit'], ['모름', 'Unknown']] },
+        { id: 'open', no: 6, kind: 'dateinput', short: '개업일', q: '개업일은 언제인가요? (선택)', qEn: 'Opening date (optional)', ph: '예: 2026-12-29 — 허가 14일+ 역산', phEn: 'e.g. 2026-12-29 — permit 14 days+' },
+      ],
+    },
+    solar_install: {
+      label: '태양광', labelEn: 'Solar',
+      topGuard: "'무료 설치'·'수익 보장'·'정부 지정' 문구는 쓰지 않습니다.",
+      footerGuard: '계약 전 전기공사업 등록 업체인지, 표준 설치계약서인지 확인하세요. 계약서 서명 전 대출을 요구하면 멈추세요. 3~4곳 이상 비교하세요 — 번호 비공개 비교견적으로 조건을 같게 맞춥니다.',
+      questions: [
+        { id: 'building', no: 1, kind: 'tags', short: '건물', q: '어떤 건물인가요?', qEn: 'Building type', options: [['단독주택', 'Detached house'], ['상가·공장', 'Shop / factory'], ['공동주택·기타', 'Multi-family / other']] },
+        { id: 'bill', no: 2, kind: 'number', short: '월 전기요금', q: '월 평균 전기요금(원)은요? (선택)', qEn: 'Average monthly electricity bill (KRW)', ph: '예: 80000 (요금만 알려 주셔도 됩니다)', phEn: 'e.g. 80000' },
+        { id: 'roof', no: 3, kind: 'tags', short: '지붕', q: '지붕 유형·방향은요?', qEn: 'Roof type / direction', options: [['남향 금속지붕', 'South metal roof'], ['남향 기와·슬레이트', 'South tile / slate'], ['평지·옥상', 'Flat / rooftop'], ['모름', 'Unknown']] },
+        { id: 'capacity', no: 4, kind: 'tags', short: '용량', q: '희망 용량은요?', qEn: 'Desired capacity', options: [['2~3kW', '2–3 kW'], ['5~10kW', '5–10 kW'], ['20kW 이상', '20 kW+'], ['모름·추천', 'Not sure / recommend']] },
+        { id: 'subsidy', no: 5, kind: 'tags', short: '보조금', q: '주택지원사업 보조금을 원하시나요?', qEn: 'Subsidy wanted?', guard: '보조금은 연도·지자체·예산에 따라 다릅니다(2025 공고 기준).', guardEn: 'Subsidies vary by year, district and budget (2025 notice).', options: [['예', 'Yes'], ['아니오', 'No'], ['모름', 'Unknown']] },
+        { id: 'when', no: 6, kind: 'date', short: '시기', q: '언제 설치하시나요?', qEn: 'When?', options: [['지금', 'Now'], ['1~3개월 내', 'Within 1–3 months'], ['미정', 'Undecided']] },
+      ],
+    },
+    general: { label: '일반', labelEn: 'General' },
+  };
+  const QUOTE_TPL_KEYS = ['construction_interior', 'epoxy_waterproof', 'landscaping', 'commercial_kitchen_duct', 'signage', 'solar_install', 'general'];
+  let dfQuote = { open: false, type: 'quote', template: 'general', storeKey: '', storeName: '', category: '', address: '', code: '', data: null, busy: false, keep: null };
 
+  function dfQuoteTplFor(category, name) {
+    const blob = [category || '', name || ''].join(' ');
+    if (/에폭시|우레탄|라이닝|외벽\s*도장|바닥\s*도장|바닥\s*코팅|바닥\s*보수|주차장\s*(바닥|도장)|옥상\s*방수|지붕\s*방수|방수\s*(공사|시공|도장|공법)|(공장|창고|상가|주차장|옥상|지붕|외벽)\s*방수|습식\s*방수|도장\s*방수/.test(blob)) return 'epoxy_waterproof';
+    if (/조경|정원\s*(업|조성|공사|시공|설계|관리|디자인|전문)|(마당|카페|상가)\s*정원|옥상\s*정원|옥상정원|데크|파고라|석축|잔디|수목|전정|가드닝|landscap|garden|deck/i.test(blob)) return 'landscaping';
+    if (/덕트|닥트|후드|배기\s*(덕트|설비|경로|후드)|환기\s*(설비|시공|공사|덕트)|주방\s*(설비|덕트|환기\s*설비|후드|전문)|상업\s*주방|주방설비/.test(blob)) return 'commercial_kitchen_duct';
+    if (/간판|사인물|사인\s*(제작|시공)|옥외광고|채널\s*(간판|사인)|스카시|아크릴\s*(간판|사인)|전광판|플렉스\s*(간판|사인)|현판|돌출\s*(간판|사인)|입간판/.test(blob)) return 'signage';
+    if (/태양광|솔라|solar|주택지원사업/i.test(blob)) return 'solar_install';
+    if (/인테리어|시공|리모델링|리폼|도배|장판|타일|목공|설비|샷시|창호|페인트|필름|도장|주방|욕실|중문/.test(blob)) return 'construction_interior';
+    return 'general';
+  }
+  function dfQuoteFieldValue(f, sel) {
+    const el = f ? f.querySelector(sel) : null;
+    return el ? String(el.value || '') : '';
+  }
   function dfQuoteRecent() {
     try { const a = JSON.parse(localStorage.getItem(QUOTE_STORE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
   }
@@ -6636,14 +6722,169 @@
     const on = dfQuote.type === k;
     return '<button type="button" class="qm-type' + (on ? ' is-on' : '') + '" data-qttype="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + icon + ' ' + L5(ko, en, vi, ja, zh) + '</button>';
   }
+  function dfQuoteTplChipsHtml() {
+    return '<div class="qm-tpls" role="group" aria-label="' + esc(L5('업종별 견적 질문', 'Industry quote template', 'Mẫu báo giá theo ngành', '業種別見積テンプレート', '行業報價範本')) + '">' +
+      '<span class="qm-tpls-k">' + L5('업종별 질문', 'Industry template', 'Mẫu theo ngành', '業種別', '行業範本') + '</span>' +
+      QUOTE_TPL_KEYS.map(function (k) {
+        const t = QUOTE_TPL[k] || { label: k, labelEn: k };
+        const on = dfQuote.template === k;
+        return '<button type="button" class="qm-tpl' + (on ? ' is-on' : '') + '" data-qttpl="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(L5(t.label, t.labelEn, t.label, t.label, t.label)) + '</button>';
+      }).join('') +
+    '</div>';
+  }
+  function dfQuoteQuestionHtml(qq, keep) {
+    const ans = (keep && keep.answers && keep.answers[qq.id]) || '';
+    let inner = '';
+    if (qq.kind === 'tags' || qq.kind === 'budget' || qq.kind === 'date') {
+      inner = '<div class="qm-chips">' + qq.options.map(function (o) {
+        const v = o[0], en = o[1] || v;
+        const chk = ans === v ? ' checked' : '';
+        return '<label class="qm-chip"><input type="checkbox" name="q_' + qq.id + '" value="' + esc(v) + '"' + chk + ' data-qsingle="1"><span>' + esc(L5(v, en, v, v, v)) + '</span></label>';
+      }).join('') + '</div>';
+    } else if (qq.kind === 'pyeong') {
+      inner = '<input type="text" name="pyeong" maxlength="20" inputmode="decimal" value="' + esc((keep && keep.pyeong) || '') + '" placeholder="' + esc(L5(qq.ph, qq.phEn, qq.ph, qq.ph, qq.ph)) + '">';
+    } else if (qq.kind === 'dateinput') {
+      inner = '<input type="text" name="date" maxlength="80" value="' + esc((keep && keep.date) || '') + '" placeholder="' + esc(L5(qq.ph, qq.phEn, qq.ph, qq.ph, qq.ph)) + '">';
+    } else if (qq.kind === 'size') {
+      inner = '<div class="qm-size">' +
+        '<input type="number" name="sizeW" inputmode="numeric" min="0" max="99999" placeholder="' + esc(L5('가로 mm', 'W mm', 'Rộng mm', '横 mm', '寬 mm')) + '" value="' + esc((keep && keep.sizeW) || '') + '">' +
+        '<span>×</span>' +
+        '<input type="number" name="sizeH" inputmode="numeric" min="0" max="99999" placeholder="' + esc(L5('세로 mm', 'H mm', 'Cao mm', '縦 mm', '高 mm')) + '" value="' + esc((keep && keep.sizeH) || '') + '">' +
+        '</div><p class="qm-q-hint">' + L5('모르면 비워 두세요 — 크기 “모름”으로 상담 접수됩니다.', 'Leave blank if unknown — the request is taken as “size unknown”.', 'Để trống nếu không rõ.', '不明なら空欄で。', '不知道可留空。') + '</p>';
+    } else if (qq.kind === 'text' || qq.kind === 'number') {
+      inner = '<input type="' + (qq.kind === 'number' ? 'number' : 'text') + '" name="' + qq.id + '" maxlength="200" value="' + esc((keep && keep.qtext && keep.qtext[qq.id]) || '') + '" placeholder="' + esc(L5(qq.ph, qq.phEn, qq.ph, qq.ph, qq.ph)) + '">';
+    } else if (qq.kind === 'address') {
+      inner = '<input type="text" name="address" maxlength="200" value="' + esc((keep && keep.address) || dfQuote.address || '') + '" placeholder="' + esc(L5(qq.ph, qq.phEn, qq.ph, qq.ph, qq.ph)) + '">';
+    }
+    return '<div class="qm-q" data-qid="' + qq.id + '">' +
+      '<p class="qm-q-h"><span class="qm-q-n">' + qq.no + '</span>' + esc(L5(qq.q, qq.qEn, qq.q, qq.q, qq.q)) + '</p>' +
+      (qq.guard ? '<p class="qm-guard">' + esc(L5(qq.guard, qq.guardEn || qq.guard, qq.guard, qq.guard, qq.guard)) + '</p>' : '') +
+      inner +
+    '</div>';
+  }
+  function dfQuoteSummaryText() {
+    const t = QUOTE_TPL[dfQuote.template];
+    const form = document.getElementById('dfQuoteForm');
+    if (!t || !t.questions || dfQuote.type !== 'quote' || !form) return '';
+    const parts = [];
+    t.questions.forEach(function (qq) {
+      let v = '';
+      if (qq.kind === 'tags' || qq.kind === 'budget' || qq.kind === 'date') {
+        const c = form.querySelector('input[name="q_' + qq.id + '"]:checked');
+        if (c) v = c.value;
+      } else if (qq.kind === 'pyeong') {
+        v = dfQuoteFieldValue(form, 'input[name="pyeong"]').trim();
+        if (v) v = v.replace(/평\s*$/, '') + '평';
+      } else if (qq.kind === 'dateinput') {
+        v = dfQuoteFieldValue(form, 'input[name="date"]').trim();
+      } else if (qq.kind === 'size') {
+        const w = parseFloat(dfQuoteFieldValue(form, 'input[name="sizeW"]'));
+        const h = parseFloat(dfQuoteFieldValue(form, 'input[name="sizeH"]'));
+        if (w > 0 && h > 0) {
+          const sqm = Math.round((w / 1000) * (h / 1000) * 100) / 100;
+          v = Math.round(w) + '×' + Math.round(h) + 'mm (' + sqm + '㎡)';
+        }
+      } else if (qq.kind === 'text' || qq.kind === 'number' || qq.kind === 'address') {
+        const nm = qq.kind === 'address' ? 'address' : qq.id;
+        v = dfQuoteFieldValue(form, 'input[name="' + nm + '"]').trim();
+        if (v && qq.kind === 'number') v = v + '원';
+      }
+      if (v) parts.push(qq.short + ': ' + v);
+    });
+    const hasBudgetQ = t.questions.some(function (x) { return x.kind === 'budget'; });
+    if (!hasBudgetQ) {
+      const b = dfQuoteFieldValue(form, 'input[name="budget"]').trim();
+      if (b) parts.push('예산: ' + b);
+    }
+    return parts.length ? '[' + t.label + '] ' + parts.join(' · ') : '';
+  }
+  function dfQuoteUpdateSummary() {
+    const el = document.getElementById('dfqSummary');
+    if (!el) return;
+    const s = dfQuoteSummaryText();
+    el.textContent = s || L5('위 질문에 답하면 접수 요약이 여기에 표시됩니다.', 'Answer the questions and a summary appears here.', 'Trả lời các câu hỏi để xem tóm tắt.', '質問に答えると受付要約がここに表示されます。', '回答問題後，受理摘要會顯示在此。');
+    el.classList.toggle('is-empty', !s);
+  }
+  function dfQuoteCapture() {
+    const f = document.getElementById('dfQuoteForm');
+    if (!f) return;
+    const keep = (dfQuote.keep && typeof dfQuote.keep === 'object') ? dfQuote.keep : {};
+    const tpl = QUOTE_TPL[dfQuote.template];
+    if (tpl && tpl.questions) {
+      const answers = Object.assign({}, keep.answers || {});
+      tpl.questions.forEach(function (qq) {
+        delete answers[qq.id];
+        if (qq.kind === 'tags' || qq.kind === 'budget' || qq.kind === 'date') {
+          const c = f.querySelector('input[name="q_' + qq.id + '"]:checked');
+          if (c) answers[qq.id] = c.value;
+        }
+      });
+      keep.answers = answers;
+      keep.qtext = keep.qtext || {};
+      ['shopname', 'bill'].forEach(function (id) { const el = f.querySelector('input[name="' + id + '"]'); if (el) keep.qtext[id] = el.value; });
+    }
+    keep.name = dfQuoteFieldValue(f, 'input[name="name"]');
+    keep.contact = dfQuoteFieldValue(f, 'input[name="contact"]');
+    keep.address = dfQuoteFieldValue(f, 'input[name="address"]');
+    keep.pyeong = dfQuoteFieldValue(f, 'input[name="pyeong"]');
+    keep.date = dfQuoteFieldValue(f, 'input[name="date"]');
+    keep.budget = dfQuoteFieldValue(f, 'input[name="budget"]');
+    keep.message = dfQuoteFieldValue(f, 'textarea[name="message"]');
+    keep.sizeW = dfQuoteFieldValue(f, 'input[name="sizeW"]');
+    keep.sizeH = dfQuoteFieldValue(f, 'input[name="sizeH"]');
+    keep.process = Array.prototype.map.call(f.querySelectorAll('input[name="process"]:checked'), function (c) { return c.value; });
+    dfQuote.keep = keep;
+  }
   function dfQuoteFormHtml() {
     const q = dfQuote;
-    const addr = q.address || '';
+    const keep = q.keep || {};
+    const tpl = QUOTE_TPL[q.template] || null;
+    const top5 = (q.type === 'quote' && tpl && tpl.questions) ? tpl : null;
+    const addr = keep.address || q.address || '';
     const recent = dfQuoteRecent().filter(function (r) { return r && r.receipt; }).slice(0, 3);
     const recentHtml = recent.length
       ? '<p class="qm-recent">' + L5('최근 접수: ', 'Recent receipts: ', 'Tiếp nhận gần đây: ', '最近の受付：', '最近受理：') +
         recent.map(function (r) { return '<button type="button" class="qm-recent-b" data-qtcheck="' + esc(r.receipt) + '">' + esc(r.receipt) + '</button>'; }).join(' ') + '</p>'
       : '';
+    const legacyProcess = (keep.process || []);
+    let fields = '';
+    if (top5) {
+      fields =
+        '<p class="qm-topguard">' + esc(L5(top5.topGuard, top5.topGuard, top5.topGuard, top5.topGuard, top5.topGuard)) + '</p>' +
+        top5.questions.map(function (qq) { return dfQuoteQuestionHtml(qq, keep); }).join('') +
+        (!top5.questions.some(function (x) { return x.kind === 'budget'; })
+          ? '<label class="pl-field wide">' + L5('예산 범위 (선택)', 'Budget range (optional)', 'Ngân sách (tuỳ chọn)', '予算範囲（任意）', '預算範圍（選填）') +
+            '<input type="text" name="budget" maxlength="80" value="' + esc(keep.budget || '') + '" placeholder="' + esc(L5('예: 1,000만~2,000만 원', 'e.g. KRW 10M–20M', 'vd: 10–20 triệu KRW', '例：1,000万〜2,000万ウォン', '例：1,000萬~2,000萬韓元')) + '"></label>'
+          : '') +
+        (!top5.questions.some(function (x) { return x.kind === 'address'; })
+          ? '<label class="pl-field wide">' + L5('주소·지역 (선택)', 'Address / area (optional)', 'Địa chỉ (tuỳ chọn)', '住所・地域（任意）', '地址・地區（選填）') +
+            '<input type="text" name="address" maxlength="200" value="' + esc(addr) + '" placeholder="' + esc(L5('예: 전북 익산시 동서로61길 34', 'e.g. 34 Dongseo-ro 61-gil, Iksan', 'vd: 34 Dongseo-ro 61-gil, Iksan', '例：全北益山市東西路61ギル34', '例：全北益山市東西路61街 34')) + '"></label>'
+          : '') +
+        '<label class="pl-field wide">' + L5('추가 내용 (선택)', 'Extra details (optional)', 'Nội dung thêm (tuỳ chọn)', '追加内容（任意）', '補充內容（選填）') + ' <span class="qm-count" id="dfqCount">0 / 8,000</span>' +
+          '<textarea name="message" rows="3" maxlength="8000" placeholder="' + esc(L5('비워 두어도 위 답변 요약으로 접수됩니다. 덧붙일 내용이 있으면 적어 주세요. (최대 8,000자)', 'Leave blank to send the answer summary above. Add anything else here. (up to 8,000 chars)', 'Có thể để trống — tóm tắt câu trả lời sẽ được gửi. (tối đa 8.000 ký tự)', '空欄でも上の回答要約で受付されます。追加があればご記入ください。（最大8,000字）', '可留空 — 以上回答摘要會送出。（最多 8,000 字）')) + '">' + esc(keep.message || '') + '</textarea></label>' +
+        '<div class="qm-sumwrap"><p class="qm-sum-k">' + L5('접수 요약 (위 답변을 한 줄로)', 'Request summary (your answers, one line)', 'Tóm tắt yêu cầu', '受付要約（回答の一行）', '受理摘要（回答一行）') + '</p>' +
+          '<p class="qm-sum is-empty" id="dfqSummary"></p></div>' +
+        '<ul class="qm-footguard">' +
+          '<li>' + esc(L5(top5.footerGuard, top5.footerGuard, top5.footerGuard, top5.footerGuard, top5.footerGuard)) + '</li>' +
+          '<li>' + L5('“확정 견적 아님” — 공개 단가 기준 참고 범위이며 최종 견적은 사장님(사람) 회신입니다.', 'Not a confirmed quote — reference range from public unit rates; the store owner replies with the final quote.', 'Không phải báo giá chốt — khoảng tham chiếu; chủ quán sẽ phản hồi.', '確定見積ではありません — 公開単価の参考範囲で、最終見積はオーナーの回答です。', '非確定報價 — 為公開單價參考範圍，最終報價由老闆（人工）回覆。') + '</li>' +
+        '</ul>';
+    } else {
+      fields =
+        '<label class="pl-field wide">' + L5('주소 (선택)', 'Address (optional)', 'Địa chỉ (tuỳ chọn)', '住所（任意）', '地址（選填）') +
+          '<input type="text" name="address" maxlength="200" value="' + esc(addr) + '" placeholder="' + esc(L5('예: 전북 익산시 동서로61길 34 202동 1205호', 'e.g. 34 Dongseo-ro 61-gil, Iksan', 'vd: 34 Dongseo-ro 61-gil, Iksan', '例：全北益山市東西路61ギル34', '例：全北益山市東西路61街 34')) + '"></label>' +
+        '<label class="pl-field">' + L5('평형', 'Size (pyeong)', 'Diện tích (pyeong)', '坪数', '坪數') +
+          '<input type="text" name="pyeong" maxlength="20" inputmode="decimal" value="' + esc(keep.pyeong || '') + '" placeholder="' + esc(L5('예: 30평', 'e.g. 30 pyeong', 'vd: 30 pyeong', '例：30坪', '例：30 坪')) + '"></label>' +
+        '<label class="pl-field">' + L5('희망 일정', 'Preferred date', 'Lịch mong muốn', '希望日程', '希望日程') +
+          '<input type="text" name="date" maxlength="80" value="' + esc(keep.date || '') + '" placeholder="' + esc(L5('예: 2026-12-29 오전', 'e.g. 2026-12-29 morning', 'vd: 2026-12-29 sáng', '例：2026-12-29 午前', '例：2026-12-29 上午')) + '"></label>' +
+        '<label class="pl-field wide">' + L5('예산 범위 (선택)', 'Budget range (optional)', 'Ngân sách (tuỳ chọn)', '予算範囲（任意）', '預算範圍（選填）') +
+          '<input type="text" name="budget" maxlength="80" value="' + esc(keep.budget || '') + '" placeholder="' + esc(L5('예: 3,000만~5,000만 원', 'e.g. KRW 30M–50M', 'vd: 30–50 triệu KRW', '例：3,000万〜5,000万ウォン', '例：3,000萬~5,000萬韓元')) + '"></label>' +
+        '<div class="pl-field wide">' + L5('공정·항목 체크 (선택)', 'Work items (optional)', 'Hạng mục (tuỳ chọn)', '工事項目（任意）', '工程項目（選填）') +
+          '<div class="qm-chips">' + QUOTE_PROCESS_OPTIONS.map(function (t) {
+            return '<label class="qm-chip"><input type="checkbox" name="process" value="' + esc(t) + '"' + (legacyProcess.indexOf(t) >= 0 ? ' checked' : '') + '><span>' + esc(t) + '</span></label>';
+          }).join('') + '</div></div>' +
+        '<label class="pl-field wide">' + L5('요청 본문', 'Your request', 'Nội dung yêu cầu', 'ご依頼内容', '需求內容') + ' * <span class="qm-count" id="dfqCount">0 / 8,000</span>' +
+          '<textarea name="message" rows="5" maxlength="8000" required placeholder="' + esc(L5('예: 거실·주방 리모델링 견적 부탁드립니다. 원하는 공정과 자재 등급, 확인이 필요한 점을 적어 주세요. (최대 8,000자)', 'e.g. Living room and kitchen remodelling — list the work, finish level and questions. (up to 8,000 chars)', 'vd: Cải tạo phòng khách và bếp — ghi công việc, mức vật liệu và câu hỏi. (tối đa 8.000 ký tự)', '例：リビング・キッチンのリフォーム見積。工事内容・仕上げの等級・確認したい点をご記入ください。（最大8,000字）', '例：客廳、廚房翻新報價。請寫下工程內容、材料等級與想確認的事項。（最多 8,000 字）')) + '">' + esc(keep.message || '') + '</textarea></label>';
+    }
     return '<div class="qm-head">' +
         '<p class="qm-store"><b>' + esc(q.storeName) + '</b>' + (q.category ? '<span>' + esc(q.category) + '</span>' : '') + '</p>' +
         '<div class="qm-types" role="group" aria-label="' + esc(L5('요청 종류', 'Request type', 'Loại yêu cầu', '依頼の種類', '請求種類')) + '">' +
@@ -6652,26 +6893,15 @@
           dfQuoteTypeBtn('booking', '📅', '예약·방문 요청', 'Booking · visit', 'Đặt chỗ · thăm', '予約・訪問', '預約 · 到訪') +
         '</div>' +
         '<p class="qm-lead">' + L5('접수는 요청일 뿐 확정이 아닙니다. 접수번호를 받고, 견적 회신은 사장님(사람) 확인 후 이 화면에서 확인하실 수 있습니다.', 'A request only — not a confirmation. You receive a receipt number and the store owner (a person) replies.', 'Chỉ là yêu cầu, không phải xác nhận. Bạn nhận mã tiếp nhận và chủ quán (người) sẽ phản hồi.', '受付は依頼のみで確定ではありません。受付番号をお渡しし、見積回答はオーナー（人）の確認後に確認できます。', '僅為請求，非確認。您會收到受理編號，報價由老闆（人工）確認後回覆。') + '</p>' +
+        (q.type === 'quote' ? dfQuoteTplChipsHtml() : '') +
       '</div>' +
       '<form id="dfQuoteForm" class="pl-reqform qm-form" autocomplete="off" novalidate>' +
-        '<label class="pl-field">' + L5('고객명', 'Name', 'Tên khách', 'お名前', '客戶名') + ' *' +
-          '<input type="text" name="name" maxlength="60" required placeholder="' + esc(L5('이름', 'Name', 'Tên', 'お名前', '姓名')) + '"></label>' +
-        '<label class="pl-field">' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') + ' *' +
-          '<input type="tel" name="contact" maxlength="120" required placeholder="' + esc(L5('전화번호 또는 이메일 (마스킹본만 저장)', 'phone or email (masked only)', 'điện thoại hoặc email (chỉ lưu dạng ẩn)', '電話番号またはメール（マスクして保存）', '電話或電子郵件（僅儲存遮蔽版）')) + '"></label>' +
-        '<label class="pl-field wide">' + L5('주소 (선택)', 'Address (optional)', 'Địa chỉ (tuỳ chọn)', '住所（任意）', '地址（選填）') +
-          '<input type="text" name="address" maxlength="200" value="' + esc(addr) + '" placeholder="' + esc(L5('예: 전북 익산시 동서로61길 34 202동 1205호', 'e.g. 34 Dongseo-ro 61-gil, Iksan', 'vd: 34 Dongseo-ro 61-gil, Iksan', '例：全北益山市東西路61ギル34', '例：全北益山市東西路61街 34')) + '"></label>' +
-        '<label class="pl-field">' + L5('평형', 'Size (pyeong)', 'Diện tích (pyeong)', '坪数', '坪數') +
-          '<input type="text" name="pyeong" maxlength="20" inputmode="decimal" placeholder="' + esc(L5('예: 30평', 'e.g. 30 pyeong', 'vd: 30 pyeong', '例：30坪', '例：30 坪')) + '"></label>' +
-        '<label class="pl-field">' + L5('희망 일정', 'Preferred date', 'Lịch mong muốn', '希望日程', '希望日程') +
-          '<input type="text" name="date" maxlength="80" placeholder="' + esc(L5('예: 2026-12-29 오전', 'e.g. 2026-12-29 morning', 'vd: 2026-12-29 sáng', '例：2026-12-29 午前', '例：2026-12-29 上午')) + '"></label>' +
-        '<label class="pl-field wide">' + L5('예산 범위 (선택)', 'Budget range (optional)', 'Ngân sách (tuỳ chọn)', '予算範囲（任意）', '預算範圍（選填）') +
-          '<input type="text" name="budget" maxlength="80" placeholder="' + esc(L5('예: 3,000만~5,000만 원', 'e.g. KRW 30M–50M', 'vd: 30–50 triệu KRW', '例：3,000万〜5,000万ウォン', '例：3,000萬~5,000萬韓元')) + '"></label>' +
-        '<div class="pl-field wide">' + L5('공정·항목 체크 (선택)', 'Work items (optional)', 'Hạng mục (tuỳ chọn)', '工事項目（任意）', '工程項目（選填）') +
-          '<div class="qm-chips">' + QUOTE_PROCESS_OPTIONS.map(function (t) {
-            return '<label class="qm-chip"><input type="checkbox" name="process" value="' + esc(t) + '"><span>' + esc(t) + '</span></label>';
-          }).join('') + '</div></div>' +
-        '<label class="pl-field wide">' + L5('요청 본문', 'Your request', 'Nội dung yêu cầu', 'ご依頼内容', '需求內容') + ' * <span class="qm-count" id="dfqCount">0 / 8,000</span>' +
-          '<textarea name="message" rows="5" maxlength="8000" required placeholder="' + esc(L5('예: 거실·주방 리모델링 견적 부탁드립니다. 원하는 공정과 자재 등급, 확인이 필요한 점을 적어 주세요. (최대 8,000자)', 'e.g. Living room and kitchen remodelling — list the work, finish level and questions. (up to 8,000 chars)', 'vd: Cải tạo phòng khách và bếp — ghi công việc, mức vật liệu và câu hỏi. (tối đa 8.000 ký tự)', '例：リビング・キッチンのリフォーム見積。工事内容・仕上げの等級・確認したい点をご記入ください。（最大8,000字）', '例：客廳、廚房翻新報價。請寫下工程內容、材料等級與想確認的事項。（最多 8,000 字）')) + '"></textarea></label>' +
+        '<label class="pl-field wide">' + L5('고객명', 'Name', 'Tên khách', 'お名前', '客戶名') + ' *' +
+          '<input type="text" name="name" maxlength="60" required value="' + esc(keep.name || '') + '" placeholder="' + esc(L5('이름', 'Name', 'Tên', 'お名前', '姓名')) + '"></label>' +
+        '<label class="pl-field wide">' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') + ' *' +
+          '<input type="tel" name="contact" maxlength="120" required value="' + esc(keep.contact || '') + '" placeholder="' + esc(L5('전화번호 또는 이메일 (마스킹본만 저장)', 'phone or email (masked only)', 'điện thoại hoặc email (chỉ lưu dạng ẩn)', '電話番号またはメール（マスクして保存）', '電話或電子郵件（僅儲存遮蔽版）')) + '"></label>' +
+        fields +
+        '<p class="qm-confirm">' + L5('이 요청은 견적 요청이며 계약이 아닙니다. 위 범위는 공개 단가 기준 참고값이고 확정 견적이 아닙니다. 연락처는 사장님이 회신을 승인할 때만 이 매장 1곳에 전달됩니다.', 'This is a quote request, not a contract. Any range is a reference based on public rates, not a confirmed quote. Your contact is shared only with this one store when the owner approves the reply.', 'Đây là yêu cầu báo giá, không phải hợp đồng. Khoảng giá chỉ là tham chiếu và không phải báo giá chốt.', 'これは見積依頼で契約ではありません。範囲は公開単価の参考値で確定見積ではありません。', '這是報價請求，非合約。範圍為公開單價參考值，非確定報價。') + '</p>' +
         '<div class="qm-submit-row">' +
           '<button type="submit" class="pl-btn p" id="dfQuoteSend">' + L5('견적 요청 접수', 'Send the quote request', 'Gửi yêu cầu báo giá', '見積依頼を送信', '送出報價請求') + '</button>' +
           '<button type="button" class="pl-btn" data-qtclose>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button>' +
@@ -6687,6 +6917,18 @@
       ta.addEventListener('input', upd);
       upd();
     }
+    const form = document.getElementById('dfQuoteForm');
+    if (form) {
+      form.addEventListener('change', function (e) {
+        const t = e.target;
+        if (t && t.type === 'checkbox' && t.name && t.name.indexOf('q_') === 0 && t.checked) {
+          Array.prototype.forEach.call(form.querySelectorAll('input[name="' + t.name + '"]'), function (o) { if (o !== t) o.checked = false; });
+        }
+        dfQuoteUpdateSummary();
+      });
+      form.addEventListener('input', function () { dfQuoteUpdateSummary(); });
+    }
+    dfQuoteUpdateSummary();
     const btn = document.getElementById('dfQuoteSend');
     if (btn) {
       btn.textContent = dfQuote.type === 'booking'
@@ -6696,7 +6938,9 @@
           : L5('견적 요청 접수', 'Send the quote request', 'Gửi yêu cầu báo giá', '見積依頼を送信', '送出報價請求');
     }
   }
-  function dfQuotePaint() {
+  function dfQuotePaint(reset, noCapture) {
+    if (reset) dfQuote.keep = null;
+    else if (!noCapture) dfQuoteCapture();
     const body = document.getElementById('dfQuoteBody');
     if (!body) return;
     body.innerHTML = dfQuoteFormHtml();
@@ -6705,23 +6949,27 @@
   function dfQuoteOpen(type) {
     const it = dfDetail;
     if (!it) return;
+    const cat = it.category || '';
+    const nm = it.name || '';
     dfQuote = {
       open: true,
       type: (type === 'booking' ? 'booking' : (type === 'inquiry' ? 'inquiry' : 'quote')),
+      template: dfQuoteTplFor(cat, nm),
       storeKey: String(it.store_key || it.storeKey || dfLinkedKeyFor(it) || ''),
-      storeName: it.name || '',
-      category: it.category || '',
+      storeName: nm,
+      category: cat,
       address: it.address || '',
-      code: '', data: null, busy: false
+      code: '', data: null, busy: false, keep: null
     };
     const title = document.getElementById('dfQuoteTitle');
     if (title) title.textContent = L5('견적·문의 요청', 'Quote · enquiry request', 'Yêu cầu báo giá · hỏi đáp', '見積・問い合わせ依頼', '報價 · 詢問請求');
-    dfQuotePaint();
+    dfQuotePaint(true);
     openModal('dfQuoteModal');
     try { const f = document.querySelector('#dfQuoteForm input[name="name"]'); if (f) f.focus(); } catch (e) {}
   }
   function dfQuoteErr(code) {
     if (code === 'message_required') return L5('요청 내용을 입력해 주세요.', 'Please enter your request.', 'Vui lòng nhập nội dung yêu cầu.', 'ご依頼内容を入力してください。', '請輸入需求內容。');
+    if (code === 'answers_required') return L5('위 질문 중 하나 이상 골라 주시거나 요청 내용을 적어 주세요.', 'Pick at least one answer above or write your request.', 'Chọn ít nhất một câu trả lời hoặc nhập nội dung.', '上の質問を1つ以上選ぶか、内容をご記入ください。', '請至少選擇一項或填寫需求內容。');
     if (code === 'message_too_long') return L5('요청 본문은 최대 8,000자까지 입력할 수 있습니다.', 'The request can be at most 8,000 characters.', 'Nội dung tối đa 8.000 ký tự.', 'ご依頼内容は最大8,000字です。', '需求內容最多 8,000 字。');
     if (code === 'customer_name_required') return L5('고객명을 입력해 주세요.', 'Please enter your name.', 'Vui lòng nhập tên.', 'お名前を入力してください。', '請輸入姓名。');
     if (code === 'contact_invalid') return L5('연락처(전화번호 또는 이메일)를 확인해 주세요.', 'Please check your phone number or email.', 'Vui lòng kiểm tra điện thoại hoặc email.', '電話番号またはメールアドレスをご確認ください。', '請確認電話或電子郵件。');
@@ -6734,16 +6982,48 @@
     const form = document.getElementById('dfQuoteForm');
     const out = document.getElementById('dfQuoteOut');
     if (!form || !out || dfQuote.busy) return;
-    const name = String(form.name.value || '').trim();
-    const contact = String(form.contact.value || '').trim();
-    const message = String(form.message.value || '').trim();
+    const name = dfQuoteFieldValue(form, 'input[name="name"]').trim();
+    const contact = dfQuoteFieldValue(form, 'input[name="contact"]').trim();
     const showErr = function (code) { out.innerHTML = '<p class="pl-note qm-err">' + esc(dfQuoteErr(code)) + '</p>'; };
-    if (!name) { showErr('customer_name_required'); try { form.name.focus(); } catch (err) {} return; }
-    if (contact.replace(/\s/g, '').length < 6) { showErr('contact_invalid'); try { form.contact.focus(); } catch (err) {} return; }
-    if (!message) { showErr('message_required'); try { form.message.focus(); } catch (err) {} return; }
+    const tpl = QUOTE_TPL[dfQuote.template];
+    const top5 = (dfQuote.type === 'quote' && tpl && tpl.questions) ? tpl : null;
+    let message = '';
+    let tags = [];
+    let pyeong = '';
+    let date = '';
+    let budget = '';
+    let address = '';
+    if (top5) {
+      const ans = {};
+      top5.questions.forEach(function (qq) {
+        if (qq.kind === 'tags' || qq.kind === 'budget' || qq.kind === 'date') {
+          const c = form.querySelector('input[name="q_' + qq.id + '"]:checked');
+          if (!c) return;
+          ans[qq.id] = c.value;
+          if (qq.kind === 'tags') tags.push(c.value);
+          else if (qq.kind === 'budget') budget = c.value;
+          else if (qq.kind === 'date') date = c.value;
+        }
+      });
+      pyeong = dfQuoteFieldValue(form, 'input[name="pyeong"]').trim();
+      if (form.querySelector('input[name="date"]')) date = dfQuoteFieldValue(form, 'input[name="date"]').trim() || date;
+      if (form.querySelector('input[name="budget"]')) budget = dfQuoteFieldValue(form, 'input[name="budget"]').trim() || budget;
+      address = dfQuoteFieldValue(form, 'input[name="address"]').trim();
+      const bodyText = dfQuoteFieldValue(form, 'textarea[name="message"]').trim();
+      const summary = dfQuoteSummaryText();
+      message = [summary, bodyText].filter(Boolean).join('\n').trim();
+    } else {
+      message = dfQuoteFieldValue(form, 'textarea[name="message"]').trim();
+      Array.prototype.forEach.call(form.querySelectorAll('input[name="process"]:checked'), function (c) { tags.push(c.value); });
+      pyeong = dfQuoteFieldValue(form, 'input[name="pyeong"]').trim();
+      date = dfQuoteFieldValue(form, 'input[name="date"]').trim();
+      budget = dfQuoteFieldValue(form, 'input[name="budget"]').trim();
+      address = dfQuoteFieldValue(form, 'input[name="address"]').trim();
+    }
+    if (!name) { showErr('customer_name_required'); try { form.querySelector('input[name="name"]').focus(); } catch (err) {} return; }
+    if (contact.replace(/\s/g, '').length < 6) { showErr('contact_invalid'); try { form.querySelector('input[name="contact"]').focus(); } catch (err) {} return; }
+    if (!message) { showErr(top5 ? 'answers_required' : 'message_required'); try { (form.querySelector('textarea[name="message"]') || form.querySelector('input[name="q_place"]') || {}).focus && (form.querySelector('textarea[name="message"]') || form.querySelector('input[name="q_place"]')).focus(); } catch (err) {} return; }
     if (message.length > 8000) { showErr('message_too_long'); return; }
-    const tags = [];
-    Array.prototype.forEach.call(form.querySelectorAll('input[name="process"]:checked'), function (c) { tags.push(c.value); });
     dfQuote.busy = true;
     const sendBtn = document.getElementById('dfQuoteSend');
     if (sendBtn) sendBtn.disabled = true;
@@ -6758,10 +7038,10 @@
         request_type: dfQuote.type,
         customer_name: name,
         contact: contact,
-        address: String(form.address.value || '').trim() || undefined,
-        area_pyeong: String(form.pyeong.value || '').trim() || undefined,
-        preferred_date: String(form.date.value || '').trim() || undefined,
-        budget_range: String(form.budget.value || '').trim() || undefined,
+        address: address || undefined,
+        area_pyeong: pyeong || undefined,
+        preferred_date: date || undefined,
+        budget_range: budget || undefined,
         process_tags: tags,
         message: message,
         lang: (lang === 'en') ? 'en' : 'ko',
@@ -6811,9 +7091,10 @@
     if (d.message) html += '<div class="qm-msg"><p class="qm-msg-k">' + L5('요청 내용', 'Your request', 'Nội dung yêu cầu', 'ご依頼内容', '需求內容') + '</p><p class="qm-msg-t">' + esc(d.message) + '</p></div>';
     if (dr) {
       html += '<div class="qm-draft">' +
-        '<p class="qm-draft-k">🤖 ' + L5('AI 참고 범위', 'AI reference', 'Tham chiếu AI', 'AI参考範囲', 'AI 參考範圍') + (dr.available ? '' : ' · ' + L5('참고 범위 없음', 'no range', 'không có khoảng', '参考範囲なし', '無參考範圍')) + '</p>' +
+        '<p class="qm-draft-k">🤖 ' + L5('AI 참고 범위', 'AI reference', 'Tham chiếu AI', 'AI参考範囲', 'AI 參考範圍') + (dr.template_label_ko ? ' · ' + esc(dr.template_label_ko) : '') + (dr.available ? '' : ' · ' + L5('참고 범위 없음', 'no range', 'không có khoảng', '参考範囲なし', '無參考範圍')) + '</p>' +
         '<p class="qm-draft-t">' + esc(dr.text_ko || '') + '</p>' +
         (dr.checklist_ko && dr.checklist_ko.length ? '<p class="qm-draft-c">' + L5('확인 항목: ', 'To confirm: ', 'Cần xác nhận: ', '確認項目：', '待確認項目：') + esc(dr.checklist_ko.join(' · ')) + '</p>' : '') +
+        (dr.guard_texts_ko && dr.guard_texts_ko.length ? '<ul class="qm-draft-g">' + dr.guard_texts_ko.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' : '') +
         '<p class="qm-draft-d">' + esc(dr.disclaimer_ko || '') + '</p>' +
       '</div>';
     }
@@ -10714,8 +10995,11 @@
       '안녕하세요, ' + (r.store_name || '매장') + '입니다.',
       (r.customer_name || '고객') + '님 ' + (r.request_type_label_ko || '요청') + ' 접수 확인했습니다.'
     ];
-    if (r.request_type === 'quote' && d && d.available && d.range_text_ko) lines.push('공개 평당 범위 기준 참고 금액은 ' + d.range_text_ko + '입니다 — 확정 견적이 아니며, 현장 확인 후 정확한 견적을 안내드리겠습니다.');
-    else lines.push('요청 내용 확인 후 정확한 견적·일정을 안내드리겠습니다.');
+    if (r.request_type === 'quote' && d && d.available && d.range_text_ko) {
+      const basisWord = d.per_pyeong_krw ? '공개 평당 범위 기준' : '공개 단가·공고 기준';
+      lines.push(basisWord + ' 참고 금액은 ' + d.range_text_ko + '입니다 — 확정 견적이 아니며, 현장 확인 후 정확한 견적을 안내드리겠습니다.');
+    } else lines.push('요청 내용 확인 후 정확한 견적·일정을 안내드리겠습니다.');
+    if (d && Array.isArray(d.reply_lines_ko) && d.reply_lines_ko.length) lines.push('[포함 항목 확인] ' + d.reply_lines_ko.join(' / '));
     return lines.join(' ');
   }
   function owQuoteCardHtml(r) {
@@ -10741,6 +11025,7 @@
     if (dr) html += '<div class="owq-draft"><p class="owq-draft-k">🤖 ' + L5('AI 가견적 초안', 'AI draft estimate', 'Bản nháp báo giá AI', 'AI仮見積ドラフト', 'AI 暫定報價草稿') + (dr.available ? '' : ' · ' + L5('참고 범위 없음', 'no range', 'không có khoảng', '参考範囲なし', '無參考範圍')) + '</p>' +
       '<p class="owq-draft-t">' + esc(dr.text_ko || '') + '</p>' +
       (dr.checklist_ko && dr.checklist_ko.length ? '<p class="owq-draft-c">' + L5('확인 항목: ', 'To confirm: ', 'Cần xác nhận: ', '確認項目：', '待確認項目：') + esc(dr.checklist_ko.join(' · ')) + '</p>' : '') +
+      (dr.reply_lines_ko && dr.reply_lines_ko.length ? '<p class="owq-reqlines">' + L5('회신에 꼭 넣을 항목: ', 'Must include in the reply: ', 'Mục bắt buộc trong phản hồi: ', '回答に必ず入れる項目：', '回覆必含項目：') + esc(dr.reply_lines_ko.join(' / ')) + '</p>' : '') +
       '<p class="owq-draft-d">' + esc(dr.disclaimer_ko || '') + '</p></div>';
     if (r.owner_reply) html += '<div class="owq-reply"><b>📨 ' + L5('보낸 견적 회신', 'Sent reply', 'Phản hồi đã gửi', '送信した見積回答', '已送出報價回覆') + (r.owner_reply_at ? ' · ' + esc(new Date(r.owner_reply_at).toLocaleString()) : '') + '</b>' + esc(r.owner_reply) + '</div>';
     if (wait) {
@@ -14682,12 +14967,14 @@
       if (t.closest('[data-sclose]')) { dfUserCloseModal('shareModal'); return; }
       /* ── 견적·문의 요청 모달 (2026-12-25) ── */
       const qtType = t.closest('[data-qttype]');
-      if (qtType) { e.preventDefault(); dfQuote.type = qtType.getAttribute('data-qttype') || 'quote'; dfQuotePaint(); return; }
+      if (qtType) { e.preventDefault(); dfQuoteCapture(); dfQuote.type = qtType.getAttribute('data-qttype') || 'quote'; dfQuotePaint(false, true); return; }
+      const qtTpl = t.closest('[data-qttpl]');
+      if (qtTpl) { e.preventDefault(); dfQuoteCapture(); dfQuote.template = qtTpl.getAttribute('data-qttpl') || dfQuote.template; dfQuotePaint(false, true); return; }
       const qtRef = t.closest('[data-qtrefresh]');
       if (qtRef) { e.preventDefault(); dfQuoteCheck(qtRef.getAttribute('data-qtrefresh') || dfQuote.code); return; }
       const qtChk = t.closest('[data-qtcheck]');
       if (qtChk) { e.preventDefault(); dfQuoteCheck(qtChk.getAttribute('data-qtcheck')); return; }
-      if (t.closest('[data-qtnew]')) { e.preventDefault(); dfQuotePaint(); return; }
+      if (t.closest('[data-qtnew]')) { e.preventDefault(); dfQuotePaint(true); return; }
       if (t.closest('[data-qtclose]')) { e.preventDefault(); dfUserCloseModal('dfQuoteModal'); return; }
       const rvDemoBtn = t.closest('[data-rvdemo]');
       if (rvDemoBtn) {
