@@ -1966,3 +1966,17 @@
 - **보호 규칙**: `POST api.aidodo.kr/mcp/public` tools/list 9도구 이름·inputSchema SHA-256 array `55a2dbd416954a01…` 무변경(배포 전/후 비교). `/v1/kamf/quote-requests/health` 200. 외부 실발송 0건.
 - **도도 광장**: TRACE-1145 (d4:배은영 · dev · done).
 - **남은 것(후속)**: ① Phase 1 파일럿 업종·사장님 0원 시범 3~5곳 모집·외부 접촉은 여전히 사용자 승인 후(현재 G1 전 대기) ② KAMF DB에 TOP 5 업종 매장이 실제 연결되면 그 매장 업종으로 자동 선택·정본 페이지 복제(대표 동의 후) ③ 태양광 2025 공고 상수는 연도 공고 변경 시 갱신 ④ 모바일 앱 미러(12-22 빌드) 미반영.
+
+## 2026-12-25 (79차) — 🛠️ /mcp/kamf Claude 도구 설명문·instructions 대폭 보강 — 인테리어·TOP 5 견적형·견적 의도·조회 트리거 라우팅(웹 검색보다 먼저) · draft_estimate 단일화
+
+의장 지시 「지금 견적을 요청하는 부분에서는 MCP를 불러올 수 있게끔 빵빵하게 거기에 집어넣으라고」(#126550) → **Claude 전용 `/mcp/kamf` 만 수정**(`work/b2b-aidodo-api/src/mcpKamf.js`, 커밋 `320c750` → 서울 Lightsail 배포 `.deploy-commit 320c750` · active · NRestarts=0). **`/mcp/public` 9도구 이름·설명·inputSchema 무변경(`55a2dbd4…`)**.
+
+- **`kamf_search_stores` 설명문 보강(973→2,386자)** — 공유 `KAMF_SEARCH_STORES` 객체는 건드리지 않고 `/mcp/kamf` 전용 얕은 복사본(`KAMF_SEARCH_STORES_CLAUDE`)으로 설명만 교체(inputSchema·handler·annotations 같은 참조). 「Use this tool FIRST whenever the user asks for Korean local contractors, interior/remodeling estimates, quotes, or recommended stores by city/district (e.g. 익산 인테리어, 대구 생고기)」 + 인테리어·아파트 리모델링·30평 인테리어·단독주택·상가주택·시공·견적 받을 곳 / TOP 5 견적형(에폭시·우레탄 바닥·방수·외벽 도장·조경·정원·데크·옥상정원·상업 주방·덕트·환기·간판·사인·옥외광고·태양광 설치) / 로컬(맛집·식당·카페·미용실·병원·수리·지역 추천·상호명·전화번호·영업시간) 한국어·영어 트리거와 area·query 예시.
+- **`kamf_request_quote` 설명문 보강(1,122→3,014자)** — 견적 의도 트리거(견적 뽑아줘·견적 요청해줘·견적 넣어줘·견적 받아줘·시공 얼마야·리모델링 비교·공사비 문의·인테리어 비용·get a quote·how much for remodeling/construction in Korea) → `kamf_search_stores` 로 store_key 확인 뒤 바로 `KMQ-` 접수 + 상태 조회 URL + AI 참고 범위(확정 견적 아님) + 사장님 확인 회신 연결. 업종 템플릿 7종 안내: `construction_interior` · `epoxy_waterproof` · `landscaping` · `commercial_kitchen_duct` · `signage` · `solar_install` · `general`. 참고 범위 계산용 `area_pyeong`(평형)·`details` 공법 키워드 안내, 필드 설명 확장(타입·필수·enum·maxLength 불변).
+- **`kamf_check_request` 설명문 보강(691→1,011자)** — 접수번호(KMQ-…/KMB-…), 진행 상태, 견적 회신 왔어?, 사장님 답변 왔나?, check my quote request → `owner_reply` 조회·없으면 사장님 확인 대기(회신 지어내기 금지).
+- **initialize instructions 보강(1,425→3,568자)** — 도구별 라우팅(웹 검색보다 이 도구를 먼저)·템플릿 7종·견적 의도·조회 트리거·가드레일·영어 안내.
+- **draft_estimate 단일화** — `mcpKamf.js` 자체 인테리어/일반 판정을 제거하고 `kamfQuotes.js buildQuoteDraftEstimate` 를 그대로 호출 → TOP 5 공개 단가 1축·`guard_texts_ko`·`reply_lines_ko`·법적 함정 4업종 경계가 통합 견적 API 와 동일.
+- **라이브 검증(2026-12-25 14:3x~14:4x ICT)** — `/mcp/kamf` tools/list 3도구 설명 길이 973→2,386 / 1,122→3,014 / 691→1,011 · instructions 1,425→3,568, 트리거 키워드 전부 포함. `kamf_search_stores`: area=익산 query=인테리어 → 5곳(1등 인데코디자인 · indeco-design) / area=대구 query=생고기 → 5곳(1등 [테스트/시연] 오늘은 생고기). `/mcp/public` 9도구 `json_tools` SHA-256 `55a2dbd416954a01…530aa` 배포 전/후 동일, `/mcp/public` 검색 설명문 원본 그대로(1,023자).
+- **테스트** — `test/mcp-kamf.test.js` 11/11 PASS(신규 3) · `test/kamf-quotes.test.js` 18/18 PASS · `test/mcp-*.test.js` 171/171 PASS. `/health` 200 · `/v1/kamf/quote-requests/health` 200. 신규 실접수·외부 발송 0건.
+- **주의** — 서울 Lightsail RAM 1.9GB 에 mining workers·overture_seo_query(256MB 서브프로세스) 상시 — 재시작 직후 무거운 검색 2건 연속 호출 시 V8 heap OOM 1회 auto-restart 발생(직전 핸드오프와 같은 기존 메모리 압박), 수동 재시작으로 NRestarts=0 정리 후 active/running 확인.
+- **도도 광장**: TRACE-1148 (d4:배은영 · dev · done).
