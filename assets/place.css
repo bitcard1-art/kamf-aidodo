@@ -3047,3 +3047,83 @@ html,body{overflow-x:clip;max-width:100%;}
   .pl-hdr .pl-langsel{min-width:24px;font-size:12px;}
   .pl-hdr #aidodoAccount{max-width:56px;}
 }
+
+/* ── KAMF 견적·문의 요청 모달 (2026-12-25) ───────────────────────────── */
+.qm-card{width:min(560px,100%);}
+.qm-head{margin:-4px 0 10px;}
+.qm-store{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0 0 9px;font-size:14px;color:var(--ink);}
+.qm-store span{font-size:12px;color:var(--muted);font-weight:600;}
+.qm-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.qm-type{min-height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;font-family:inherit;font-size:12.4px;font-weight:760;color:#26433C;cursor:pointer;padding:5px 6px;line-height:1.25;}
+.qm-type.is-on{border-color:var(--teal);background:#EAF6F3;color:#0E5B52;box-shadow:inset 0 0 0 1px var(--teal);}
+.qm-lead{margin:9px 0 0;font-size:12px;line-height:1.55;color:var(--muted);}
+.qm-form{margin-top:4px;}
+.qm-count{float:right;font-weight:600;color:var(--muted);font-size:11px;}
+.qm-chips{display:flex;flex-wrap:wrap;gap:5px;}
+.qm-chip{position:relative;display:inline-flex;cursor:pointer;}
+.qm-chip input{position:absolute;opacity:0;width:1px;height:1px;margin:0;}
+.qm-chip span{display:inline-flex;align-items:center;min-height:30px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12.2px;font-weight:650;color:#33524B;}
+.qm-chip input:checked + span{border-color:var(--teal);background:var(--teal);color:#fff;}
+.qm-chip input:focus-visible + span{outline:2px solid var(--teal-2);outline-offset:2px;}
+.qm-submit-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;grid-column:1/-1;}
+.qm-submit-row .pl-btn{flex:1 1 140px;}
+.qm-err{color:#B42318;font-weight:700;}
+.qm-recent{margin:10px 0 0;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.qm-recent-b{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 9px;font-family:inherit;font-size:11.6px;font-weight:700;color:#26433C;cursor:pointer;}
+.qm-done{margin-top:6px;}
+.qm-done-k{margin:6px 0 0;font-size:12px;color:var(--muted);font-weight:700;}
+.qm-code{margin:2px 0 4px;font-size:23px;font-weight:850;letter-spacing:.02em;color:#0E5B52;font-variant-numeric:tabular-nums;}
+.qm-status{margin:0 0 6px;}
+.qm-done-lead{margin:0 0 9px;font-size:12.2px;color:var(--muted);line-height:1.55;}
+.qm-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#FAFCFB;}
+.qm-kv div{min-width:0;}
+.qm-kv dt{font-size:11px;color:var(--muted);font-weight:700;}
+.qm-kv dd{margin:2px 0 0;font-size:12.8px;color:var(--ink);font-weight:600;overflow-wrap:anywhere;}
+.qm-msg{margin:0 0 10px;}
+.qm-msg-k{margin:0 0 4px;font-size:12px;font-weight:780;color:var(--ink);}
+.qm-msg-t{margin:0;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:13px;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;}
+.qm-draft{margin:0 0 10px;padding:10px 12px;border:1px solid #E8D49B;border-radius:12px;background:#FFF8E8;}
+.qm-draft-k{margin:0 0 4px;font-size:12px;font-weight:800;color:#3F3310;}
+.qm-draft-t{margin:0;font-size:13px;font-weight:700;line-height:1.55;color:#241C04;}
+.qm-draft-c{margin:5px 0 0;font-size:11.6px;color:#5A4A17;line-height:1.5;}
+.qm-draft-d{margin:5px 0 0;font-size:11.4px;color:#5A4A17;line-height:1.5;}
+.qm-reply{margin:0 0 10px;padding:10px 12px;border:1px solid #BFE3D6;border-radius:12px;background:#F2FBF7;}
+.qm-reply-k{margin:0 0 4px;font-size:12px;font-weight:800;color:#0E5B52;}
+.qm-reply-k span{font-weight:600;color:var(--muted);font-size:11px;}
+.qm-reply-t{margin:0;font-size:13.2px;line-height:1.6;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;}
+.qm-reply-e{margin:5px 0 0;font-size:12px;font-weight:700;color:#0E5B52;}
+.qm-wait{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.55;}
+.qm-acts{margin-top:6px;}
+.owq-badge{display:inline-flex;align-items:center;min-height:24px;padding:2px 9px;border-radius:999px;font-size:11.6px;font-weight:800;border:1px solid var(--line);background:#fff;}
+.owq-badge.is-wait{border-color:#E8D49B;background:#FFF8E8;color:#6A530C;}
+.owq-badge.is-ok{border-color:#9ED9C6;background:#EAF7F2;color:#0E5B52;}
+.owq-badge.is-off{border-color:#E5C4BE;background:#FDF1EF;color:#8A2A1C;}
+
+/* 사장님 콘솔 — 견적·문의 접수 카드 (2026-12-25) */
+.owq-list{display:grid;gap:10px;margin-top:10px;}
+.owq-card{border:1px solid var(--line);border-radius:16px;background:#fff;padding:13px 14px;box-shadow:var(--shadow-sm);min-width:0;}
+.owq-top{display:flex;flex-wrap:wrap;align-items:center;gap:7px;}
+.owq-code{font-size:15px;font-weight:840;letter-spacing:.01em;color:#0E5B52;font-variant-numeric:tabular-nums;}
+.owq-type{font-size:11.6px;font-weight:700;color:var(--muted);}
+.owq-when{margin-left:auto;font-size:11.4px;color:var(--muted);}
+.owq-who{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--ink);}
+.owq-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin:7px 0 0;}
+.owq-kv div{min-width:0;}
+.owq-kv dt{font-size:11px;color:var(--muted);font-weight:700;}
+.owq-kv dd{margin:1px 0 0;font-size:12.4px;color:var(--ink);overflow-wrap:anywhere;}
+.owq-msg{margin:8px 0 0;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:#FAFCFB;font-size:12.8px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;}
+.owq-draft{margin:8px 0 0;padding:9px 11px;border:1px solid #E8D49B;border-radius:11px;background:#FFF8E8;}
+.owq-draft-k{margin:0 0 3px;font-size:12px;font-weight:800;color:#3F3310;}
+.owq-draft-t{margin:0;font-size:12.8px;font-weight:700;line-height:1.55;color:#241C04;}
+.owq-draft-c{margin:4px 0 0;font-size:11.4px;color:#5A4A17;line-height:1.5;}
+.owq-draft-d{margin:4px 0 0;font-size:11.2px;color:#5A4A17;line-height:1.5;}
+.owq-reply{margin:8px 0 0;padding:9px 11px;border:1px solid #BFE3D6;border-radius:11px;background:#F2FBF7;font-size:12.8px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;}
+.owq-reply b{display:block;font-size:11.6px;color:#0E5B52;margin-bottom:3px;}
+.owq-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.owq-acts .btn{--bh:36px;font-size:12.6px;padding:0 12px;}
+.owq-edit{margin-top:8px;}
+.owq-edit textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:11px;padding:9px 11px;font-family:inherit;font-size:13px;line-height:1.55;box-sizing:border-box;resize:vertical;}
+.owq-empty{padding:22px 14px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;}
+.owq-auth{padding:18px 14px;border:1px solid var(--line);border-radius:14px;text-align:center;}
+.owq-auth .pl-btn{margin-top:10px;}
+@media (max-width:520px){.qm-kv,.owq-kv{grid-template-columns:1fr;}.qm-types{grid-template-columns:1fr 1fr;}}

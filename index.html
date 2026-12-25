@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261223stnfix1">
-<link rel="stylesheet" href="assets/place.css?v=20261224derm1">
+<link rel="stylesheet" href="assets/place.css?v=20261225quote1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220login1">
 <link rel="stylesheet" href="assets/pay-welfare.css?v=20261220cases1">
@@ -1513,6 +1513,20 @@
   </div>
 </div>
 
+<!-- KAMF 견적·문의 요청 모달 (2026-12-25) — DB 등록·연결 매장 상세 시트의 「견적·문의 요청」 · 「예약 요청」 -->
+<div class="modal" id="dfQuoteModal" role="dialog" aria-modal="true" aria-labelledby="dfQuoteTitle" hidden>
+  <div class="modal-veil" data-qtclose></div>
+  <div class="modal-card qm-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="dfQuoteTitle">견적·문의 요청</h3>
+      </div>
+      <button type="button" class="modal-x" data-qtclose aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
+    </div>
+    <div class="modal-body" id="dfQuoteBody"></div>
+  </div>
+</div>
+
 <!-- AI가 읽는 정보 모달 (사람 + AI 비서 공용) -->
 <div class="modal" id="aiReadModal" role="dialog" aria-modal="true" aria-labelledby="aiReadTitle" hidden>
   <div class="modal-veil" data-arclose></div>
@@ -1819,7 +1833,7 @@
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/real-photos.js?v=20261222rp1"></script>
 <script defer src="assets/thumbs.js?v=20261222rp1"></script>
-<script defer src="assets/app.js?v=20261223stnfix1"></script>
+<script defer src="assets/app.js?v=20261225quote1"></script>
 <script defer src="assets/intl-regions.js?v=20261219trend1"></script>
 <script defer src="assets/iksan.js?v=20261223stnfix1"></script>
 <script src="/assets/agent-finder.js?v=20261224derm2" defer></script>

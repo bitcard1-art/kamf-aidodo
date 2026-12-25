@@ -2177,6 +2177,8 @@
       lng: 126.9641655,
       zoom: 16,
       country: 'kr',
+      /* kamf_stores(사장님 등록) 의 store_key — 견적·문의 접수(POST /v1/kamf/quote-requests)의 매장 키 (2026-12-25) */
+      storeKey: 'seoul-sikdang',
       tags: ['korean'],
       aliases: ['서울식당', 'seoulsikdang', 'seoul sikdang', '서울식당 익산'],
       market: ['KR · 익산', 'KR · Iksan', 'KR · Iksan', 'KR · 益山', 'KR · 益山'],
@@ -6094,7 +6096,11 @@
       photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || (it && (it.photo || it.image || it.thumbnail || it.thumb)) || '',
       google_url: (it && it.google_url) || '', google_place_id: (it && (it.google_place_id || it.place_id)) || '',
       consent_url: (it && it.consent_url) || '', entity_type: (it && it.entity_type) || 'smb',
-      open_now: it ? it.open_now : undefined, open_now_checked_at: (it && it.open_now_checked_at) || null, area_code: (it && it.area_code) || ''
+      open_now: it ? it.open_now : undefined, open_now_checked_at: (it && it.open_now_checked_at) || null, area_code: (it && it.area_code) || '',
+      /* 2026-12-25 — DB 등록·연결 매장(kamf_stores / kamf_consents active) 표시 — 상세 시트의 견적·문의·예약 버튼 판정(dfLinkedKeyFor)에 쓴다. */
+      store_key: (it && it.store_key) || '', registered_profile: it ? it.registered_profile === true : false,
+      profile_status: (it && it.profile_status) || '', consent_verified: it ? it.consent_verified === true : false,
+      owner_connected: it ? it.owner_connected === true : false
     };
   }
   function dfSgFromIk(it) {
@@ -6311,8 +6317,40 @@
     try { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
     catch (e) { return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
   }
+  /* 이 연결 키가 PLACE_DATA(하드코딩 매장 페이지: 서울식당 등) 의 어느 키인지 — 없으면 '' */
+  function dfPlaceKeyForLinked(linkedKey) {
+    if (!linkedKey) return '';
+    if (PLACE_DATA[linkedKey]) return linkedKey;
+    for (const k in PLACE_DATA) {
+      if (PLACE_DATA[k] && PLACE_DATA[k].storeKey && PLACE_DATA[k].storeKey === linkedKey) return k;
+    }
+    return '';
+  }
   function dfLinkedKeyFor(it) {
-    if (!DIR_ORDER.length || !it) return '';
+    if (!it) return '';
+    /* ① DB 등록·연결 매장(kamf_stores / kamf_consents active · owner_connected) — 통합 검색이 실어 주는 store_key.
+       2026-12-25 수정: 하드코딩 PLACE_DATA(서울식당)만 보던 탓에 인데코디자인·미오의원·오늘은 생고기·고향마을처럼
+       DB 에 등록·연결된 매장에 견적·문의 버튼이 실제로 안 나왔다. */
+    const sk = String(it.store_key || it.storeKey || '').trim();
+    if (sk && (it.owner_connected === true || it.registered_profile === true || it.profile_status === 'active' || it.consent_verified === true)) return sk;
+    /* ② 지역 디렉토리 카드(store_key 없음)로 상세에 들어온 경우 — 같은 검색의 통합 검색 결과(gpLast)에
+       같은 이름·가까운 좌표의 DB 등록 매장이 있으면 그 store_key 를 쓴다. */
+    const nk0 = dfLinkedNameKey(it.name);
+    if (nk0) {
+      try {
+        for (let gi = 0; gi < gpLast.length; gi++) {
+          const g = gpLast[gi];
+          if (!g || !g.store_key) continue;
+          if (dfLinkedNameKey(g.name) !== nk0) continue;
+          if (!(g.owner_connected === true || g.registered_profile === true || g.profile_status === 'active' || g.consent_verified === true)) continue;
+          const gd = dfSgDist(it, g);
+          if (gd >= 0 && gd > 400) continue;
+          return String(g.store_key);
+        }
+      } catch (e) {}
+    }
+    /* ③ 하드코딩 PLACE_DATA 매장(서울식당) — 이름 매칭 */
+    if (!DIR_ORDER.length) return '';
     const nk = dfLinkedNameKey(it.name);
     if (!nk) return '';
     for (let i = 0; i < DIR_ORDER.length; i++) {
@@ -6536,19 +6574,33 @@
      미연결 매장은 해명문·회색 가짜 버튼 없이 안내 1줄 + «사장님이신가요? 무료 등록 →» 링크만. */
   function dfDtKamfHtml(it, linkedKey, consent) {
     const head = L5('KAMF에서 바로', 'Right on KAMF', 'Ngay trên KAMF', 'KAMFでそのまま', '在 KAMF 直接使用');
-    if (linkedKey) {
-      const b = PLACE_DATA[linkedKey] || {};
+    const placeKey = dfPlaceKeyForLinked(linkedKey);
+    if (linkedKey && placeKey) {
+      const b = PLACE_DATA[placeKey] || {};
       const tok = b.qrToken || (b.qr && b.qr.token) || '';
       const couponHref = tok ? ('https://kamf.aidodo.kr/?qr=' + encodeURIComponent(tok)) : 'https://kamf.aidodo.kr/?wallet=1';
-      const intakeHref = 'https://kamf.aidodo.kr/crm/?store=' + encodeURIComponent(linkedKey) + '&lang=' + encodeURIComponent(lang || 'ko');
-      return '<section class="df-dt-kamf" aria-label="' + esc(head) + '">' +
+      const intakeHref = 'https://kamf.aidodo.kr/crm/?store=' + encodeURIComponent(placeKey) + '&lang=' + encodeURIComponent(lang || 'ko');
+      return '<section class="df-dt-kamf" aria-label="' + esc(head) + '" data-owner-connected="1">' +
         '<p class="df-dt-kamf-h">' + esc(head) + '</p>' +
         '<div class="df-dt-kamf-acts">' +
-          '<button type="button" class="df-dt-feat is-p" data-pstore="' + esc(linkedKey) + '" data-ptab="reserve">📅 ' + L5('예약·문의', 'Booking · enquiry', 'Đặt chỗ · liên hệ', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
+          '<button type="button" class="df-dt-feat is-p" data-pstore="' + esc(placeKey) + '" data-ptab="reserve">📅 ' + L5('예약·문의', 'Booking · enquiry', 'Đặt chỗ · liên hệ', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
           '<a class="df-dt-feat" href="' + esc(couponHref) + '" target="_blank" rel="noopener">🎟️ ' + L5('단골 쿠폰 받기', 'Regular coupon', 'Mã khách quen', '常連クーポン', '常客優惠券') + '</a>' +
           '<a class="df-dt-feat" href="' + esc(intakeHref) + '" target="_blank" rel="noopener">📝 ' + L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題') + '</a>' +
-          '<button type="button" class="df-dt-feat" data-pstore="' + esc(linkedKey) + '">🤖 ' + L5('AI 상담', 'Ask AI', 'Hỏi AI', 'AI相談', 'AI 諮詢') + '</button>' +
+          '<button type="button" class="df-dt-feat" data-pstore="' + esc(placeKey) + '">🤖 ' + L5('AI 상담', 'Ask AI', 'Hỏi AI', 'AI相談', 'AI 諮詢') + '</button>' +
         '</div>' +
+      '</section>';
+    }
+    /* 2026-12-25 — DB 등록·연결 매장(kamf_stores / kamf_consents active · indeco-design 등):
+       별도 매장 페이지(PLACE_DATA)가 없어도 견적·문의 요청 · 예약 요청 버튼을 실제로 연다.
+       누르면 견적 전용 입력 모달 → POST /v1/kamf/quote-requests (접수번호 KMQ-… · 회신은 사장님(사람)). */
+    if (linkedKey) {
+      return '<section class="df-dt-kamf" aria-label="' + esc(head) + '" data-owner-connected="1">' +
+        '<p class="df-dt-kamf-h">' + esc(head) + '</p>' +
+        '<div class="df-dt-kamf-acts">' +
+          '<button type="button" class="df-dt-feat is-p" data-dtquote="quote">🧾 ' + L5('견적·문의 요청', 'Quote · enquiry request', 'Yêu cầu báo giá · hỏi đáp', '見積・問い合わせ依頼', '報價 · 詢問請求') + '</button>' +
+          '<button type="button" class="df-dt-feat" data-dtbook="booking">📅 ' + L5('예약 요청', 'Booking request', 'Yêu cầu đặt chỗ', '予約リクエスト', '預約請求') + '</button>' +
+        '</div>' +
+        '<p class="df-dt-kamf-sub">' + L5('접수는 요청일 뿐 · 견적 회신은 사장님(사람) 확인 후', 'A request only · the store owner (a person) replies', 'Chỉ là yêu cầu · chủ quán (người) phản hồi', '受付は依頼のみ・見積回答はオーナー（人）の確認後', '僅為請求 · 報價回覆由老闆（人工）確認後') + '</p>' +
       '</section>';
     }
     /* 2026-12-22 — 사장님 미연결(미동의) 매장은 "예약 가능"처럼 읽히지 않게 정직하게 표시한다.
@@ -6558,6 +6610,239 @@
       '<p class="df-dt-kamf-sub">' + L5('예약·쿠폰·메뉴는 사장님 연결 후 열립니다', 'Booking, coupons and the menu open after the owner connects', 'Đặt chỗ, mã và thực đơn mở sau khi chủ quán kết nối', '予約・クーポン・メニューはオーナー連携後に開きます', '訂位、優惠券與菜單於老闆連結後開放') + '</p>' +
       '<a class="df-dt-ownerline" href="' + esc(consent) + '" target="_blank" rel="noopener noreferrer">' + L5('이 매장 사장님이신가요? 무료 등록 →', 'Do you own this store? List it free →', 'Bạn là chủ quán? Đăng ký miễn phí →', 'この店舗のオーナーですか？無料登録 →', '您是這家店老闆？免費登錄 →') + '</a>' +
     '</section>';
+  }
+
+  /* ── KAMF 견적·문의 요청 모달 (2026-12-25) ─────────────────────────────────
+     DB 등록·연결 매장(kamf_stores / kamf_consents active · indeco-design 등) 상세 시트의
+     「견적·문의 요청」 · 「예약 요청」 버튼 → 견적 전용 폼(고객명·연락처·주소/평형·희망 일정·예산 범위·공정 체크·본문 최대 8,000자).
+     POST /v1/kamf/quote-requests (공개·무토큰) → 접수번호 KMQ-YYYYMMDD-XXXX
+     → GET /v1/kamf/quote-requests/:code 로 상태·사장님 회신(owner_reply) 확인. */
+  const QUOTE_PROCESS_OPTIONS = ['철거', '설계', '전기', '조명', '목공', '도배', '도장', '타일', '바닥', '주방', '욕실', '창호', '도어', '필름', '기타'];
+  const QUOTE_STORE_KEY = 'kamf.quotes.v1';
+  let dfQuote = { open: false, type: 'quote', storeKey: '', storeName: '', category: '', address: '', code: '', data: null, busy: false };
+
+  function dfQuoteRecent() {
+    try { const a = JSON.parse(localStorage.getItem(QUOTE_STORE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function dfQuoteRemember(code) {
+    if (!code) return;
+    try {
+      const list = dfQuoteRecent().filter(function (x) { return x && x.receipt !== code; });
+      list.unshift({ receipt: code, store: dfQuote.storeName, at: new Date().toISOString() });
+      localStorage.setItem(QUOTE_STORE_KEY, JSON.stringify(list.slice(0, 10)));
+    } catch (e) {}
+  }
+  function dfQuoteTypeBtn(k, icon, ko, en, vi, ja, zh) {
+    const on = dfQuote.type === k;
+    return '<button type="button" class="qm-type' + (on ? ' is-on' : '') + '" data-qttype="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + icon + ' ' + L5(ko, en, vi, ja, zh) + '</button>';
+  }
+  function dfQuoteFormHtml() {
+    const q = dfQuote;
+    const addr = q.address || '';
+    const recent = dfQuoteRecent().filter(function (r) { return r && r.receipt; }).slice(0, 3);
+    const recentHtml = recent.length
+      ? '<p class="qm-recent">' + L5('최근 접수: ', 'Recent receipts: ', 'Tiếp nhận gần đây: ', '最近の受付：', '最近受理：') +
+        recent.map(function (r) { return '<button type="button" class="qm-recent-b" data-qtcheck="' + esc(r.receipt) + '">' + esc(r.receipt) + '</button>'; }).join(' ') + '</p>'
+      : '';
+    return '<div class="qm-head">' +
+        '<p class="qm-store"><b>' + esc(q.storeName) + '</b>' + (q.category ? '<span>' + esc(q.category) + '</span>' : '') + '</p>' +
+        '<div class="qm-types" role="group" aria-label="' + esc(L5('요청 종류', 'Request type', 'Loại yêu cầu', '依頼の種類', '請求種類')) + '">' +
+          dfQuoteTypeBtn('quote', '🧾', '견적 요청', 'Quote', 'Báo giá', '見積依頼', '報價請求') +
+          dfQuoteTypeBtn('inquiry', '💬', '문의', 'Enquiry', 'Hỏi đáp', '問い合わせ', '詢問') +
+          dfQuoteTypeBtn('booking', '📅', '예약·방문 요청', 'Booking · visit', 'Đặt chỗ · thăm', '予約・訪問', '預約 · 到訪') +
+        '</div>' +
+        '<p class="qm-lead">' + L5('접수는 요청일 뿐 확정이 아닙니다. 접수번호를 받고, 견적 회신은 사장님(사람) 확인 후 이 화면에서 확인하실 수 있습니다.', 'A request only — not a confirmation. You receive a receipt number and the store owner (a person) replies.', 'Chỉ là yêu cầu, không phải xác nhận. Bạn nhận mã tiếp nhận và chủ quán (người) sẽ phản hồi.', '受付は依頼のみで確定ではありません。受付番号をお渡しし、見積回答はオーナー（人）の確認後に確認できます。', '僅為請求，非確認。您會收到受理編號，報價由老闆（人工）確認後回覆。') + '</p>' +
+      '</div>' +
+      '<form id="dfQuoteForm" class="pl-reqform qm-form" autocomplete="off" novalidate>' +
+        '<label class="pl-field">' + L5('고객명', 'Name', 'Tên khách', 'お名前', '客戶名') + ' *' +
+          '<input type="text" name="name" maxlength="60" required placeholder="' + esc(L5('이름', 'Name', 'Tên', 'お名前', '姓名')) + '"></label>' +
+        '<label class="pl-field">' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') + ' *' +
+          '<input type="tel" name="contact" maxlength="120" required placeholder="' + esc(L5('전화번호 또는 이메일 (마스킹본만 저장)', 'phone or email (masked only)', 'điện thoại hoặc email (chỉ lưu dạng ẩn)', '電話番号またはメール（マスクして保存）', '電話或電子郵件（僅儲存遮蔽版）')) + '"></label>' +
+        '<label class="pl-field wide">' + L5('주소 (선택)', 'Address (optional)', 'Địa chỉ (tuỳ chọn)', '住所（任意）', '地址（選填）') +
+          '<input type="text" name="address" maxlength="200" value="' + esc(addr) + '" placeholder="' + esc(L5('예: 전북 익산시 동서로61길 34 202동 1205호', 'e.g. 34 Dongseo-ro 61-gil, Iksan', 'vd: 34 Dongseo-ro 61-gil, Iksan', '例：全北益山市東西路61ギル34', '例：全北益山市東西路61街 34')) + '"></label>' +
+        '<label class="pl-field">' + L5('평형', 'Size (pyeong)', 'Diện tích (pyeong)', '坪数', '坪數') +
+          '<input type="text" name="pyeong" maxlength="20" inputmode="decimal" placeholder="' + esc(L5('예: 30평', 'e.g. 30 pyeong', 'vd: 30 pyeong', '例：30坪', '例：30 坪')) + '"></label>' +
+        '<label class="pl-field">' + L5('희망 일정', 'Preferred date', 'Lịch mong muốn', '希望日程', '希望日程') +
+          '<input type="text" name="date" maxlength="80" placeholder="' + esc(L5('예: 2026-12-29 오전', 'e.g. 2026-12-29 morning', 'vd: 2026-12-29 sáng', '例：2026-12-29 午前', '例：2026-12-29 上午')) + '"></label>' +
+        '<label class="pl-field wide">' + L5('예산 범위 (선택)', 'Budget range (optional)', 'Ngân sách (tuỳ chọn)', '予算範囲（任意）', '預算範圍（選填）') +
+          '<input type="text" name="budget" maxlength="80" placeholder="' + esc(L5('예: 3,000만~5,000만 원', 'e.g. KRW 30M–50M', 'vd: 30–50 triệu KRW', '例：3,000万〜5,000万ウォン', '例：3,000萬~5,000萬韓元')) + '"></label>' +
+        '<div class="pl-field wide">' + L5('공정·항목 체크 (선택)', 'Work items (optional)', 'Hạng mục (tuỳ chọn)', '工事項目（任意）', '工程項目（選填）') +
+          '<div class="qm-chips">' + QUOTE_PROCESS_OPTIONS.map(function (t) {
+            return '<label class="qm-chip"><input type="checkbox" name="process" value="' + esc(t) + '"><span>' + esc(t) + '</span></label>';
+          }).join('') + '</div></div>' +
+        '<label class="pl-field wide">' + L5('요청 본문', 'Your request', 'Nội dung yêu cầu', 'ご依頼内容', '需求內容') + ' * <span class="qm-count" id="dfqCount">0 / 8,000</span>' +
+          '<textarea name="message" rows="5" maxlength="8000" required placeholder="' + esc(L5('예: 거실·주방 리모델링 견적 부탁드립니다. 원하는 공정과 자재 등급, 확인이 필요한 점을 적어 주세요. (최대 8,000자)', 'e.g. Living room and kitchen remodelling — list the work, finish level and questions. (up to 8,000 chars)', 'vd: Cải tạo phòng khách và bếp — ghi công việc, mức vật liệu và câu hỏi. (tối đa 8.000 ký tự)', '例：リビング・キッチンのリフォーム見積。工事内容・仕上げの等級・確認したい点をご記入ください。（最大8,000字）', '例：客廳、廚房翻新報價。請寫下工程內容、材料等級與想確認的事項。（最多 8,000 字）')) + '"></textarea></label>' +
+        '<div class="qm-submit-row">' +
+          '<button type="submit" class="pl-btn p" id="dfQuoteSend">' + L5('견적 요청 접수', 'Send the quote request', 'Gửi yêu cầu báo giá', '見積依頼を送信', '送出報價請求') + '</button>' +
+          '<button type="button" class="pl-btn" data-qtclose>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button>' +
+        '</div>' +
+      '</form>' +
+      '<div id="dfQuoteOut" role="status" aria-live="polite"></div>' + recentHtml;
+  }
+  function dfQuoteBind() {
+    const ta = document.querySelector('#dfQuoteForm textarea[name="message"]');
+    const cnt = document.getElementById('dfqCount');
+    if (ta && cnt) {
+      const upd = function () { cnt.textContent = ta.value.length.toLocaleString() + ' / 8,000'; };
+      ta.addEventListener('input', upd);
+      upd();
+    }
+    const btn = document.getElementById('dfQuoteSend');
+    if (btn) {
+      btn.textContent = dfQuote.type === 'booking'
+        ? L5('예약 요청 접수', 'Send the booking request', 'Gửi yêu cầu đặt chỗ', '予約リクエストを送信', '送出預約請求')
+        : dfQuote.type === 'inquiry'
+          ? L5('문의 접수', 'Send the enquiry', 'Gửi câu hỏi', '問い合わせを送信', '送出詢問')
+          : L5('견적 요청 접수', 'Send the quote request', 'Gửi yêu cầu báo giá', '見積依頼を送信', '送出報價請求');
+    }
+  }
+  function dfQuotePaint() {
+    const body = document.getElementById('dfQuoteBody');
+    if (!body) return;
+    body.innerHTML = dfQuoteFormHtml();
+    dfQuoteBind();
+  }
+  function dfQuoteOpen(type) {
+    const it = dfDetail;
+    if (!it) return;
+    dfQuote = {
+      open: true,
+      type: (type === 'booking' ? 'booking' : (type === 'inquiry' ? 'inquiry' : 'quote')),
+      storeKey: String(it.store_key || it.storeKey || dfLinkedKeyFor(it) || ''),
+      storeName: it.name || '',
+      category: it.category || '',
+      address: it.address || '',
+      code: '', data: null, busy: false
+    };
+    const title = document.getElementById('dfQuoteTitle');
+    if (title) title.textContent = L5('견적·문의 요청', 'Quote · enquiry request', 'Yêu cầu báo giá · hỏi đáp', '見積・問い合わせ依頼', '報價 · 詢問請求');
+    dfQuotePaint();
+    openModal('dfQuoteModal');
+    try { const f = document.querySelector('#dfQuoteForm input[name="name"]'); if (f) f.focus(); } catch (e) {}
+  }
+  function dfQuoteErr(code) {
+    if (code === 'message_required') return L5('요청 내용을 입력해 주세요.', 'Please enter your request.', 'Vui lòng nhập nội dung yêu cầu.', 'ご依頼内容を入力してください。', '請輸入需求內容。');
+    if (code === 'message_too_long') return L5('요청 본문은 최대 8,000자까지 입력할 수 있습니다.', 'The request can be at most 8,000 characters.', 'Nội dung tối đa 8.000 ký tự.', 'ご依頼内容は最大8,000字です。', '需求內容最多 8,000 字。');
+    if (code === 'customer_name_required') return L5('고객명을 입력해 주세요.', 'Please enter your name.', 'Vui lòng nhập tên.', 'お名前を入力してください。', '請輸入姓名。');
+    if (code === 'contact_invalid') return L5('연락처(전화번호 또는 이메일)를 확인해 주세요.', 'Please check your phone number or email.', 'Vui lòng kiểm tra điện thoại hoặc email.', '電話番号またはメールアドレスをご確認ください。', '請確認電話或電子郵件。');
+    if (code === 'store_not_consented') return L5('이 매장은 아직 온라인 접수가 열려 있지 않습니다. 매장에 직접 연락해 주세요.', 'Online requests are not open for this store yet. Please contact the store.', 'Quán chưa mở tiếp nhận trực tuyến. Vui lòng liên hệ quán.', 'この店舗はまだオンライン受付を開いていません。店舗へご連絡ください。', '此店家尚未開放線上受理，請直接聯絡店家。');
+    if (code === 'rate_limited') return L5('요청이 너무 많습니다. 잠시 뒤 다시 시도해 주세요.', 'Too many requests; try again later.', 'Quá nhiều yêu cầu, thử lại sau.', 'リクエストが多すぎます。しばらくしてから再度お試しください。', '請求過多，請稍後再試。');
+    return L5('접수하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not send the request. Please try again.', 'Không gửi được yêu cầu. Vui lòng thử lại.', '受け付けできませんでした。もう一度お試しください。', '無法受理，請稍後再試。');
+  }
+  function dfQuoteSubmit(e) {
+    if (e) e.preventDefault();
+    const form = document.getElementById('dfQuoteForm');
+    const out = document.getElementById('dfQuoteOut');
+    if (!form || !out || dfQuote.busy) return;
+    const name = String(form.name.value || '').trim();
+    const contact = String(form.contact.value || '').trim();
+    const message = String(form.message.value || '').trim();
+    const showErr = function (code) { out.innerHTML = '<p class="pl-note qm-err">' + esc(dfQuoteErr(code)) + '</p>'; };
+    if (!name) { showErr('customer_name_required'); try { form.name.focus(); } catch (err) {} return; }
+    if (contact.replace(/\s/g, '').length < 6) { showErr('contact_invalid'); try { form.contact.focus(); } catch (err) {} return; }
+    if (!message) { showErr('message_required'); try { form.message.focus(); } catch (err) {} return; }
+    if (message.length > 8000) { showErr('message_too_long'); return; }
+    const tags = [];
+    Array.prototype.forEach.call(form.querySelectorAll('input[name="process"]:checked'), function (c) { tags.push(c.value); });
+    dfQuote.busy = true;
+    const sendBtn = document.getElementById('dfQuoteSend');
+    if (sendBtn) sendBtn.disabled = true;
+    out.innerHTML = '<p class="pl-note">' + L5('접수 중입니다…', 'Sending…', 'Đang gửi…', '送信中…', '送出中…') + '</p>';
+    const idem = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('qt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
+    fetch(API_BASE + '/v1/kamf/quote-requests', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        store_key: dfQuote.storeKey,
+        store_name: dfQuote.storeName,
+        request_type: dfQuote.type,
+        customer_name: name,
+        contact: contact,
+        address: String(form.address.value || '').trim() || undefined,
+        area_pyeong: String(form.pyeong.value || '').trim() || undefined,
+        preferred_date: String(form.date.value || '').trim() || undefined,
+        budget_range: String(form.budget.value || '').trim() || undefined,
+        process_tags: tags,
+        message: message,
+        lang: (lang === 'en') ? 'en' : 'ko',
+        idempotency_key: idem
+      })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; });
+    }).then(function (res) {
+      dfQuote.busy = false;
+      if (sendBtn) sendBtn.disabled = false;
+      if (!res.ok || !res.body.ok) { showErr(res.body && res.body.error); return; }
+      dfQuoteRemember(res.body.receipt_no);
+      dfQuoteStatus(res.body);
+    }).catch(function () {
+      dfQuote.busy = false;
+      if (sendBtn) sendBtn.disabled = false;
+      showErr('');
+    });
+  }
+  function dfQuoteStatus(d) {
+    if (!d) return;
+    dfQuote.code = d.receipt_no || dfQuote.code;
+    dfQuote.data = d;
+    const body = document.getElementById('dfQuoteBody');
+    if (!body) return;
+    const dr = d.draft_estimate || null;
+    const est = d.estimate || null;
+    const badgeCls = d.status === 'replied' ? ' is-ok' : (d.status === 'declined' ? ' is-off' : ' is-wait');
+    const rows = [];
+    const row = function (k, v) { if (v !== undefined && v !== null && v !== '') rows.push('<div><dt>' + esc(k) + '</dt><dd>' + esc(String(v)) + '</dd></div>'); };
+    row(L5('요청 종류', 'Type', 'Loại', '種類', '種類'), d.request_type_label_ko || '');
+    row(L5('매장', 'Store', 'Quán', '店舗', '店家'), d.store_name || '');
+    row(L5('고객', 'Customer', 'Khách', 'お客様', '客戶'), d.customer_name || '');
+    row(L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式'), d.contact_masked || '');
+    row(L5('주소', 'Address', 'Địa chỉ', '住所', '地址'), d.address || '');
+    row(L5('평형', 'Size', 'Diện tích', '坪数', '坪數'), d.area_pyeong != null ? (typeof d.area_pyeong === 'number' ? d.area_pyeong + '평' : String(d.area_pyeong)) : '');
+    row(L5('희망 일정', 'Preferred date', 'Lịch', '希望日程', '希望日程'), d.preferred_date || '');
+    row(L5('예산 범위', 'Budget', 'Ngân sách', '予算', '預算'), d.budget_range || '');
+    row(L5('공정·항목', 'Work items', 'Hạng mục', '工事項目', '工程項目'), (d.process_tags || []).join(', '));
+    row(L5('접수 시각', 'Received', 'Tiếp nhận', '受付時刻', '受理時間'), d.created_at ? new Date(d.created_at).toLocaleString() : '');
+    let html = '<div class="qm-done">' +
+      '<p class="qm-done-k">' + L5('접수번호', 'Receipt', 'Mã tiếp nhận', '受付番号', '受理編號') + '</p>' +
+      '<p class="qm-code">' + esc(d.receipt_no) + '</p>' +
+      '<p class="qm-status"><span class="owq-badge' + badgeCls + '">' + esc(d.status_label_ko || '') + '</span></p>' +
+      '<p class="qm-done-lead">' + L5('이 접수번호로 상태와 사장님 회신을 다시 확인할 수 있습니다.', 'Use this receipt to check the status and the store’s reply again.', 'Dùng mã này để xem lại trạng thái và phản hồi của quán.', 'この受付番号で状態とオーナーの回答を再確認できます。', '可用此受理編號再次查看狀態與老闆回覆。') + '</p>' +
+      '<dl class="qm-kv">' + rows.join('') + '</dl>';
+    if (d.message) html += '<div class="qm-msg"><p class="qm-msg-k">' + L5('요청 내용', 'Your request', 'Nội dung yêu cầu', 'ご依頼内容', '需求內容') + '</p><p class="qm-msg-t">' + esc(d.message) + '</p></div>';
+    if (dr) {
+      html += '<div class="qm-draft">' +
+        '<p class="qm-draft-k">🤖 ' + L5('AI 참고 범위', 'AI reference', 'Tham chiếu AI', 'AI参考範囲', 'AI 參考範圍') + (dr.available ? '' : ' · ' + L5('참고 범위 없음', 'no range', 'không có khoảng', '参考範囲なし', '無參考範圍')) + '</p>' +
+        '<p class="qm-draft-t">' + esc(dr.text_ko || '') + '</p>' +
+        (dr.checklist_ko && dr.checklist_ko.length ? '<p class="qm-draft-c">' + L5('확인 항목: ', 'To confirm: ', 'Cần xác nhận: ', '確認項目：', '待確認項目：') + esc(dr.checklist_ko.join(' · ')) + '</p>' : '') +
+        '<p class="qm-draft-d">' + esc(dr.disclaimer_ko || '') + '</p>' +
+      '</div>';
+    }
+    if (d.owner_reply) {
+      html += '<div class="qm-reply">' +
+        '<p class="qm-reply-k">📨 ' + L5('사장님 견적 회신', 'The store’s reply', 'Phản hồi của chủ quán', 'オーナーの見積回答', '老闆報價回覆') + (d.owner_reply_at ? ' <span>' + esc(new Date(d.owner_reply_at).toLocaleString()) + '</span>' : '') + '</p>' +
+        '<p class="qm-reply-t">' + esc(d.owner_reply) + '</p>' +
+        (est && est.range_text_ko ? '<p class="qm-reply-e">' + L5('회신 참고 범위: ', 'Reference range: ', 'Khoảng tham chiếu: ', '回答の参考範囲：', '回覆參考範圍：') + esc(est.range_text_ko) + '</p>' : '') +
+      '</div>';
+    } else {
+      html += '<p class="qm-wait">' + L5('아직 사장님 회신이 없습니다. [상태 새로고침]을 눌러 확인할 수 있습니다.', 'No reply from the store yet. Tap [Refresh status] to check.', 'Chưa có phản hồi từ quán. Nhấn [Làm mới] để kiểm tra.', 'まだオーナーの回答はありません。[状態を更新]で確認できます。', '尚未收到老闆回覆。可按[重新整理狀態]確認。') + '</p>';
+    }
+    html += '<div class="pl-actions qm-acts">' +
+      '<button type="button" class="pl-btn p" data-qtrefresh="' + esc(d.receipt_no) + '">' + L5('상태 새로고침', 'Refresh status', 'Làm mới trạng thái', '状態を更新', '重新整理狀態') + '</button>' +
+      '<button type="button" class="pl-btn" data-qtnew>' + L5('새 요청 보내기', 'New request', 'Yêu cầu mới', '新しい依頼', '新請求') + '</button>' +
+      '<button type="button" class="pl-btn" data-qtclose>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button>' +
+    '</div></div>';
+    body.innerHTML = html;
+  }
+  function dfQuoteCheck(code) {
+    if (!code) return;
+    fetch(API_BASE + '/v1/kamf/quote-requests/' + encodeURIComponent(code), { headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (res) {
+        if (res.ok && res.body && res.body.ok) { dfQuote.code = code; dfQuoteStatus(res.body); return; }
+        const out = document.getElementById('dfQuoteOut');
+        if (out) out.insertAdjacentHTML('afterbegin', '<p class="pl-note qm-err">' + esc(dfQuoteErr(res.body && res.body.error)) + '</p>');
+      })
+      .catch(function () {});
   }
 
   /* 3단 4대 평점 비교 카드 — data: place-analyze 응답(없으면 null=확인 중, failed=true면 실패)
@@ -10413,22 +10698,142 @@
   function ownerNoStoreHTML() { return owNoStorePanel('owner'); }
 
   /* 사장님 — 예약·문의 화면 */
+  /* ── 사장님 콘솔 — 견적·문의 접수 목록 + AI 가견적 초안 + 회신 (2026-12-25) ──
+     GET  /v1/kamf/owner/quote-requests?store_key=…   (사장님 로그인 회원 또는 관리자)
+     POST /v1/kamf/owner/quote-requests/:code/reply   초안 승인(1클릭) · 직접 수정 회신
+     회신 라벨은 「견적 회신」 — 「예약 확정」이 아니다. */
+  let owQuote = { key: '', loading: false, error: '', rows: [], counts: null, edit: '', busy: '' };
+  function owQuoteStoreKey() {
+    try { const p = new URLSearchParams(location.search).get('store_key'); if (p) return p; } catch (e) {}
+    const b = PLACE_DATA[plStore];
+    return (b && b.storeKey) || plKey();
+  }
+  function owQuoteDraftReply(r) {
+    const d = r && r.draft_estimate;
+    const lines = [
+      '안녕하세요, ' + (r.store_name || '매장') + '입니다.',
+      (r.customer_name || '고객') + '님 ' + (r.request_type_label_ko || '요청') + ' 접수 확인했습니다.'
+    ];
+    if (r.request_type === 'quote' && d && d.available && d.range_text_ko) lines.push('공개 평당 범위 기준 참고 금액은 ' + d.range_text_ko + '입니다 — 확정 견적이 아니며, 현장 확인 후 정확한 견적을 안내드리겠습니다.');
+    else lines.push('요청 내용 확인 후 정확한 견적·일정을 안내드리겠습니다.');
+    return lines.join(' ');
+  }
+  function owQuoteCardHtml(r) {
+    const wait = r.status !== 'replied' && r.status !== 'declined';
+    const isEdit = owQuote.edit === r.receipt_no;
+    const dr = r.draft_estimate || null;
+    const kv = [];
+    const add = function (k, v) { if (v !== undefined && v !== null && v !== '') kv.push('<div><dt>' + esc(k) + '</dt><dd>' + esc(String(v)) + '</dd></div>'); };
+    add(L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式'), r.contact_masked || '');
+    add(L5('주소', 'Address', 'Địa chỉ', '住所', '地址'), r.address || '');
+    add(L5('평형', 'Size', 'Diện tích', '坪数', '坪數'), r.area_pyeong != null ? (typeof r.area_pyeong === 'number' ? r.area_pyeong + '평' : String(r.area_pyeong)) : '');
+    add(L5('희망 일정', 'Preferred date', 'Lịch', '希望日程', '希望日程'), r.preferred_date || '');
+    add(L5('예산 범위', 'Budget', 'Ngân sách', '予算', '預算'), r.budget_range || '');
+    add(L5('공정·항목', 'Work items', 'Hạng mục', '工事項目', '工程項目'), (r.process_tags || []).join(', '));
+    let html = '<article class="owq-card" data-qcode="' + esc(r.receipt_no) + '">' +
+      '<div class="owq-top"><span class="owq-code">' + esc(r.receipt_no) + '</span>' +
+      '<span class="owq-type">' + esc(r.request_type_label_ko || '') + '</span>' +
+      '<span class="owq-badge' + (r.status === 'replied' ? ' is-ok' : r.status === 'declined' ? ' is-off' : ' is-wait') + '">' + esc(r.status_label_ko || '') + '</span>' +
+      (r.created_at ? '<span class="owq-when">' + esc(new Date(r.created_at).toLocaleString()) + '</span>' : '') + '</div>' +
+      '<p class="owq-who">' + esc(r.customer_name || '-') + (r.contact_masked ? ' · ' + esc(r.contact_masked) : '') + '</p>' +
+      (kv.length ? '<dl class="owq-kv">' + kv.join('') + '</dl>' : '') +
+      (r.message ? '<p class="owq-msg">' + esc(r.message) + '</p>' : '');
+    if (dr) html += '<div class="owq-draft"><p class="owq-draft-k">🤖 ' + L5('AI 가견적 초안', 'AI draft estimate', 'Bản nháp báo giá AI', 'AI仮見積ドラフト', 'AI 暫定報價草稿') + (dr.available ? '' : ' · ' + L5('참고 범위 없음', 'no range', 'không có khoảng', '参考範囲なし', '無參考範圍')) + '</p>' +
+      '<p class="owq-draft-t">' + esc(dr.text_ko || '') + '</p>' +
+      (dr.checklist_ko && dr.checklist_ko.length ? '<p class="owq-draft-c">' + L5('확인 항목: ', 'To confirm: ', 'Cần xác nhận: ', '確認項目：', '待確認項目：') + esc(dr.checklist_ko.join(' · ')) + '</p>' : '') +
+      '<p class="owq-draft-d">' + esc(dr.disclaimer_ko || '') + '</p></div>';
+    if (r.owner_reply) html += '<div class="owq-reply"><b>📨 ' + L5('보낸 견적 회신', 'Sent reply', 'Phản hồi đã gửi', '送信した見積回答', '已送出報價回覆') + (r.owner_reply_at ? ' · ' + esc(new Date(r.owner_reply_at).toLocaleString()) : '') + '</b>' + esc(r.owner_reply) + '</div>';
+    if (wait) {
+      html += '<div class="owq-acts">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-owqapprove="' + esc(r.receipt_no) + '"' + (owQuote.busy ? ' disabled' : '') + '>' + L5('초안 승인·회신', 'Approve draft · reply', 'Duyệt nháp · phản hồi', '下書き承認・返信', '核准草稿 · 回覆') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-owqedit="' + esc(r.receipt_no) + '">' + L5('직접 수정 회신', 'Edit & reply', 'Sửa & phản hồi', '直接修正して返信', '直接修改回覆') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-owqdecline="' + esc(r.receipt_no) + '"' + (owQuote.busy ? ' disabled' : '') + '>' + L5('보류', 'Decline', 'Tạm giữ', '保留', '暫緩') + '</button>' +
+        '</div>';
+      if (isEdit) html += '<div class="owq-edit"><textarea id="owQuoteReply" maxlength="2000">' + esc(owQuoteDraftReply(r)) + '</textarea>' +
+        '<div class="owq-acts"><button type="button" class="btn btn-primary btn-sm" data-owqsend="' + esc(r.receipt_no) + '"' + (owQuote.busy ? ' disabled' : '') + '>' + L5('이 내용으로 견적 회신 보내기', 'Send this reply', 'Gửi phản hồi này', 'この内容で見積回答を送る', '以此內容送出報價回覆') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-owqedit="">' + L5('취소', 'Cancel', 'Huỷ', 'キャンセル', '取消') + '</button></div></div>';
+    }
+    html += '</article>';
+    return html;
+  }
+  function owQuoteRedraw() {
+    const host = document.getElementById('owQuoteBody');
+    if (!host) return;
+    if (owQuote.loading && !(owQuote.rows && owQuote.rows.length)) { host.innerHTML = '<p class="ow-note">' + L5('접수 목록을 불러오는 중입니다…', 'Loading requests…', 'Đang tải danh sách…', '受付一覧を読み込み中…', '正在載入受理清單…') + '</p>'; return; }
+    if (owQuote.error) { host.innerHTML = '<p class="ow-note">' + esc(owQuote.error) + '</p>'; return; }
+    if (!owQuote.rows || !owQuote.rows.length) { host.innerHTML = '<div class="owq-empty">' + L5('아직 접수된 견적·문의 요청이 없습니다. 손님이 매장 상세의 「견적·문의 요청」으로 남긴 요청이 여기에 모입니다.', 'No quote or enquiry requests yet. Requests left from the store detail screen collect here.', 'Chưa có yêu cầu báo giá nào. Yêu cầu từ màn hình chi tiết quán sẽ về đây.', 'まだ見積・問い合わせの受付はありません。店舗詳細の「見積・問い合わせ依頼」で届いた依頼がここに集まります。', '尚無報價或詢問請求。顧客從店家詳細頁「報價 · 詢問請求」送出的需求會集中在此。') + '</div>'; return; }
+    const c = owQuote.counts || null;
+    host.innerHTML = (c ? '<p class="ow-note">' + L5('총 ' + c.total + '건 · 회신 대기 ' + c.awaiting_reply + ' · 회신 완료 ' + c.replied, 'Total ' + c.total + ' · awaiting ' + c.awaiting_reply + ' · replied ' + c.replied, 'Tổng ' + c.total + ' · chờ ' + c.awaiting_reply + ' · đã trả lời ' + c.replied, '合計' + c.total + '件 · 回答待ち' + c.awaiting_reply + ' · 回答済み' + c.replied, '共 ' + c.total + ' 件 · 待回覆 ' + c.awaiting_reply + ' · 已回覆 ' + c.replied) + '</p>' : '') +
+      '<div class="owq-list">' + owQuote.rows.map(owQuoteCardHtml).join('') + '</div>';
+  }
+  function owQuoteLoad(key) {
+    const k = key || owQuoteStoreKey();
+    owQuote = { key: k, loading: true, error: '', rows: (owQuote.key === k ? owQuote.rows : []), counts: null, edit: (owQuote.key === k ? owQuote.edit : ''), busy: '' };
+    owQuoteRedraw();
+    return fetch(API_BASE + '/v1/kamf/owner/quote-requests?store_key=' + encodeURIComponent(k) + '&limit=30', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
+      .then(function (res) {
+        owQuote.loading = false;
+        if (res.status === 401) {
+          owQuote.rows = []; owQuote.counts = null; owQuote.error = '';
+          const host = document.getElementById('owQuoteBody');
+          if (host) host.innerHTML = '<div class="owq-auth"><p class="ow-note">' + L5('사장님 로그인 후 접수 목록을 볼 수 있습니다. 회신은 사장님(사람)만 보낼 수 있습니다.', 'Sign in as the owner to see the requests. Only the store owner (a person) can reply.', 'Đăng nhập chủ quán để xem yêu cầu. Chỉ chủ quán (người) mới phản hồi được.', 'オーナーでログインすると受付一覧が見られます。回答はオーナー（人）だけが送れます。', '請以老闆身分登入後查看受理清單。只有老闆（人工）可以回覆。') + '</p>' +
+            '<a class="pl-btn p" href="' + esc(kamfAccountUrl(location.href)) + '">' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' ↗</a></div>';
+          return;
+        }
+        if (!res.ok || !res.body.ok) {
+          owQuote.error = (res.body && res.body.message_ko) || L5('접수 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.', 'Could not load the requests. Please refresh shortly.', 'Không tải được danh sách. Vui lòng làm mới.', '受付一覧を読み込めませんでした。更新してください。', '無法載入受理清單，請稍後重新整理。');
+          owQuoteRedraw(); return;
+        }
+        owQuote.rows = Array.isArray(res.body.requests) ? res.body.requests : [];
+        owQuote.counts = res.body.counts || null;
+        owQuoteRedraw();
+      })
+      .catch(function () { owQuote.loading = false; owQuote.error = L5('접수 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.', 'Could not load the requests. Please refresh shortly.', 'Không tải được danh sách. Vui lòng làm mới.', '受付一覧を読み込めませんでした。更新してください。', '無法載入受理清單，請稍後重新整理。'); owQuoteRedraw(); });
+  }
+  function owQuoteReply(code, payload) {
+    if (!code || owQuote.busy) return;
+    owQuote.busy = code;
+    owQuoteRedraw();
+    fetch(API_BASE + '/v1/kamf/owner/quote-requests/' + encodeURIComponent(code) + '/reply', {
+      method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload || {})
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
+      .then(function (res) {
+        owQuote.busy = '';
+        if (!res.ok || !res.body.ok) {
+          toast((res.body && res.body.message_ko) || L5('견적 회신을 저장하지 못했습니다.', 'Could not save the reply.', 'Không lưu được phản hồi.', '見積回答を保存できませんでした。', '無法儲存報價回覆。'));
+          if (res.status === 401 || res.status === 403) owQuoteLoad(owQuote.key); else owQuoteRedraw();
+          return;
+        }
+        owQuote.edit = '';
+        toast(payload && payload.decision === 'decline'
+          ? L5('견적 회신을 보류 처리했습니다.', 'Reply declined.', 'Đã tạm giữ phản hồi.', '見積回答を保留にしました。', '已暫緩報價回覆。')
+          : L5('견적 회신을 보냈습니다. 손님의 접수번호 상태 화면에 바로 표시됩니다.', 'Reply sent. It shows right away on the guest receipt status screen.', 'Đã gửi phản hồi. Hiện ngay trên màn hình trạng thái mã tiếp nhận của khách.', '見積回答を送りました。お客様の受付番号ステータス画面にすぐ表示されます。', '已送出報價回覆，並立即顯示在顧客的受理編號狀態畫面。'));
+        owQuoteLoad(owQuote.key);
+      })
+      .catch(function () { owQuote.busy = ''; owQuoteRedraw(); toast(L5('견적 회신을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not save the reply. Please try again.', 'Không lưu được phản hồi. Vui lòng thử lại.', '見積回答を保存できませんでした。もう一度お試しください。', '無法儲存報價回覆，請稍後再試。')); });
+  }
+
   function renderOwnerReserve() {
     const host = document.querySelector('#owReserveBody');
     if (!host) return;
     if (owDemoIsOn()) { renderOwnerReserveDemo(host); return; }
     const d = plData();
     if (!d) { host.innerHTML = owNoStorePanel('reserve'); return; }
+    const key = owQuoteStoreKey();
     host.innerHTML = '<div class="ow-head">' +
-      '<p class="eyebrow">' + L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問') + '</p>' +
-      '<h2 class="ow-why-h">' + L5('손님 예약·문의를 한 화면에서 확인합니다', 'See guest bookings and questions in one screen', 'Xem đặt chỗ và câu hỏi của khách trên một màn hình', 'お客様の予約・問い合わせを1画面で確認します', '在一個畫面確認客人訂位與詢問') + '</h2>' +
-      '<p class="ow-lead">' + L5('연결된 매장의 온라인 예약·문의 접수는 아직 연동 전입니다. 손님 화면에 공개되면 손님이 남긴 예약·문의가 이 화면에 모입니다.', 'Online bookings and enquiries for the linked store are not connected yet. Once it is shown on the guest screen, guest bookings and questions collect on this screen.', 'Đặt chỗ và câu hỏi trực tuyến của quán đã liên kết chưa được kết nối. Khi hiện trên trang khách, đặt chỗ và câu hỏi của khách sẽ về đây.', '連携店舗のオンライン予約・問い合わせ受付はまだ接続前です。お客様画面に公開されると、お客様の予約・問い合わせがこの画面に集まります。', '已連動店家的線上訂位與詢問尚未串接。公開到顧客畫面後，客人留下的訂位與詢問會累積在這個畫面。') + '</p>' +
+      '<p class="eyebrow">' + L5('견적·문의', 'Quote requests', 'Báo giá · hỏi đáp', '見積・問い合わせ', '報價 · 詢問') + '</p>' +
+      '<h2 class="ow-why-h">' + L5('손님 견적·문의 요청을 한 화면에서 확인하고 회신합니다', 'See guest quote and enquiry requests and reply in one screen', 'Xem và phản hồi yêu cầu báo giá của khách trên một màn hình', 'お客様の見積・問い合わせ依頼を1画面で確認し回答します', '在一個畫面確認客人報價與詢問並回覆') + '</h2>' +
+      '<p class="ow-lead">' + L5('손님이 매장 상세의 「견적·문의 요청」으로 남긴 요청이 여기에 모입니다. AI 가견적 초안을 그대로 승인하거나 직접 수정해 회신하면 손님의 접수번호 상태 화면에 바로 표시됩니다. 회신은 「견적 회신」이며 예약 확정이 아닙니다.', 'Requests left from the store detail screen (Quote · enquiry request) collect here. Approve the AI draft or edit it and reply — it shows right away on the guest’s receipt status screen. The reply is a quote reply, not a booking confirmation.', 'Yêu cầu từ màn hình chi tiết quán sẽ về đây. Duyệt bản nháp AI hoặc sửa rồi phản hồi — hiện ngay trên màn trạng thái mã tiếp nhận của khách. Đây là phản hồi báo giá, không phải xác nhận đặt chỗ.', '店舗詳細の「見積・問い合わせ依頼」で届いた依頼がここに集まります。AI仮見積ドラフトをそのまま承認するか修正して返信すると、お客様の受付番号ステータス画面にすぐ表示されます。回答は「見積回答」で、予約確定ではありません。', '客人從店家詳細頁「報價 · 詢問請求」送出的需求會集中在此。核准 AI 草稿或修改後回覆，會立即顯示在顧客的受理編號狀態畫面。回覆是「報價回覆」，不是預約確認。') + '</p>' +
       '<div class="ow-acts">' +
-        '<button type="button" class="btn btn-primary btn-sm" data-ow="crm">' + L5('단골 관리 — 손님 장부 열기', 'Open regulars — guest ledger', 'Mở quản lý khách quen — sổ khách', '常連管理 — お客様台帳を開く', '開啟常客管理 — 客人帳本') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-owqrefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
-      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + '</p>' +
-      '</div>';
+      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + ' · store_key <code>' + esc(key) + '</code></p>' +
+      '</div>' +
+      '<div id="owQuoteBody" aria-live="polite"></div>';
+    owQuote.key = '';
+    owQuoteLoad(key);
   }
 
   /* 사장님 — 손님 질문지 화면 */
@@ -13626,6 +14031,13 @@
         plOpenStore(cardEl.dataset.store);
         return;
       }
+      /* 2026-12-25 — DB 등록·연결 매장 상세 시트의 「견적·문의 요청」 · 「예약 요청」 → 견적 전용 입력 모달 */
+      const dqBtn = t.closest('[data-dtquote],[data-dtbook]');
+      if (dqBtn) {
+        e.preventDefault();
+        dfQuoteOpen(dqBtn.hasAttribute('data-dtbook') ? 'booking' : (dqBtn.getAttribute('data-dtquote') === 'inquiry' ? 'inquiry' : 'quote'));
+        return;
+      }
       const storeBtn = t.closest('[data-pstore]');
       if (storeBtn) {
         e.preventDefault();
@@ -14071,6 +14483,34 @@
         renderOwnerReviews();
         return;
       }
+      /* ── 사장님 콘솔 — 견적·문의 접수 회신 (2026-12-25) ── */
+      if (t.closest('[data-owqrefresh]')) { e.preventDefault(); owQuoteLoad(owQuoteStoreKey()); return; }
+      const owqApprove = t.closest('[data-owqapprove]');
+      if (owqApprove) { e.preventDefault(); owQuoteReply(owqApprove.getAttribute('data-owqapprove'), { decision: 'approve_draft' }); return; }
+      const owqDecline = t.closest('[data-owqdecline]');
+      if (owqDecline) { e.preventDefault(); owQuoteReply(owqDecline.getAttribute('data-owqdecline'), { decision: 'decline' }); return; }
+      const owqEditBtn = t.closest('[data-owqedit]');
+      if (owqEditBtn) {
+        e.preventDefault();
+        const c = owqEditBtn.getAttribute('data-owqedit') || '';
+        owQuote.edit = (owQuote.edit === c) ? '' : c;
+        owQuoteRedraw();
+        if (owQuote.edit) { try { const ta = document.getElementById('owQuoteReply'); if (ta) ta.focus(); } catch (err) {} }
+        return;
+      }
+      const owqSend = t.closest('[data-owqsend]');
+      if (owqSend) {
+        e.preventDefault();
+        const ta = document.getElementById('owQuoteReply');
+        const v = ta ? String(ta.value || '').trim() : '';
+        if (!v) {
+          toast(L5('회신 내용을 입력해 주세요.', 'Please write the reply.', 'Vui lòng nhập nội dung phản hồi.', '返信内容を入力してください。', '請輸入回覆內容。'));
+          if (ta) { try { ta.focus(); } catch (err) {} }
+          return;
+        }
+        owQuoteReply(owqSend.getAttribute('data-owqsend'), { decision: 'edit', owner_reply: v });
+        return;
+      }
       if (t.closest('[data-owverify]')) { e.preventDefault(); openVerify(); return; }
       if (t.closest('[data-vclose]')) { e.preventDefault(); dfUserCloseModal('verifyModal'); return; }
       if (t.closest('[data-vkind]')) {
@@ -14240,6 +14680,15 @@
         return;
       }
       if (t.closest('[data-sclose]')) { dfUserCloseModal('shareModal'); return; }
+      /* ── 견적·문의 요청 모달 (2026-12-25) ── */
+      const qtType = t.closest('[data-qttype]');
+      if (qtType) { e.preventDefault(); dfQuote.type = qtType.getAttribute('data-qttype') || 'quote'; dfQuotePaint(); return; }
+      const qtRef = t.closest('[data-qtrefresh]');
+      if (qtRef) { e.preventDefault(); dfQuoteCheck(qtRef.getAttribute('data-qtrefresh') || dfQuote.code); return; }
+      const qtChk = t.closest('[data-qtcheck]');
+      if (qtChk) { e.preventDefault(); dfQuoteCheck(qtChk.getAttribute('data-qtcheck')); return; }
+      if (t.closest('[data-qtnew]')) { e.preventDefault(); dfQuotePaint(); return; }
+      if (t.closest('[data-qtclose]')) { e.preventDefault(); dfUserCloseModal('dfQuoteModal'); return; }
       const rvDemoBtn = t.closest('[data-rvdemo]');
       if (rvDemoBtn) {
         const k = rvDemoBtn.dataset.rvdemo;
@@ -14406,6 +14855,7 @@
         return;
       }
       if (f && f.id === 'plReqForm') { plSubmitReq(e); }
+      if (f && f.id === 'dfQuoteForm') { dfQuoteSubmit(e); }
       if (f && f.id === 'verifyKrForm') { owVerifyKrSubmit(e, f); }
       if (f && f.id === 'dfEntApplyForm') { dfEntApplySubmit(e); }
       if (f && f.matches && f.matches('[data-rvform]')) {
