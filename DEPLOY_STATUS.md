@@ -1915,3 +1915,16 @@
 - **캐시**: `sw.js` `kamf-v190-20261222realphotos` — SHELL 에 `real-photos.js` + 24장 추가(오프라인 캐시) · `index.html` real-photos.js·thumbs.js·app.js `?v=20261222rp1`.
 - **검증(Playwright 390×844 · GPS Havana · `tools/qa_realphotos_20261222.py local`) 10 PASS**: 홈 카드 24장(8/8/8) 전부 `assets/real-photos/*` · `naturalWidth 600×400` 깨짐 0 · 고유 URL 24 · 4xx 0 · 상세 헤더 hot(Louisiane Brewhouse)·lmk(탑 뽀 나가)·stay(Havana Nha Trang Hotel) 모두 실사진 · 콘솔 에러 0. 스크린샷 `/workspace/downloads/kamf-realphotos-top-390.png` · `kamf-realphotos-hotels-390.png`.
 - **정직한 한계**: Oc Ngon · Bogosov Cactus · Grill Garden 2 3곳은 매장 자체 사진이 아니라 업종에 맞는 무료 대체 사진(서로 다름)이다. 공식 사진이 확보되면 `credits.json`·`real-photos.js` 의 해당 slug 만 교체하면 된다.
+
+## 2026-12-25 (76차) — 🧾 KAMF 견적·문의 요청 E2E — 상세 「견적·문의 요청」·「예약 요청」 버튼 · 견적 전용 모달 · POST /v1/kamf/quote-requests · 사장님 콘솔 회신 · SW v210
+
+- **① DB 등록·연결 매장 상세 버튼 (assets/app.js)** — `dfLinkedKeyFor` 가 하드코딩 `PLACE_DATA`(서울식당)만 보던 탓에 인데코디자인·미오의원·오늘은 생고기·고향마을처럼 DB(kamf_stores/kamf_consents active)에 연결된 매장 상세에 버튼이 안 나오던 버그 수정.
+  - `dfSgFromGp` 가 통합 검색 결과의 `store_key·registered_profile·profile_status·consent_verified·owner_connected` 를 상세 항목으로 전달. 지역 디렉토리 카드(store_key 없음)로 들어온 경우엔 같은 검색의 `gpLast` 에서 같은 이름·400m 안 매장을 찾아 보완. `PLACE_DATA.seoul.storeKey = 'seoul-sikdang'`.
+  - 연결 매장 상세(DB 매장, PLACE_DATA 없음)에 **🧾 견적·문의 요청** · **📅 예약 요청** 버튼 노출(서울식당은 기존 PLACE_DATA 버튼 유지).
+- **② 견적 전용 입력 모달 (`#dfQuoteModal`)** — 고객명 · 연락처 · 주소 · 평형 · 희망 일정 · 예산 범위 · 공정 체크 15종(철거·설계·전기·조명·목공·도배·도장·타일·바닥·주방·욕실·창호·도어·필름·기타) · 요청 본문 최대 8,000자(글자수 카운터) · 요청 종류(견적 요청/문의/예약·방문 요청). 제출 → `POST /v1/kamf/quote-requests` → 접수번호 `KMQ-YYYYMMDD-XXXX` + 상태 화면(AI 참고 범위 초안·`owner_reply`·[상태 새로고침] → `GET /v1/kamf/quote-requests/:code`). 최근 접수번호는 localStorage 에 남겨 다시 확인.
+- **③ 사장님 콘솔 (`renderOwnerReserve`)** — 「연동 전」 안내문 제거 → `GET /v1/kamf/owner/quote-requests?store_key=…`(credentials include) 접수 카드(접수번호·상태 배지·마스킹 연락처·주소·평형·희망 일정·예산·공정·요청 본문·AI 가견적 초안) + **[초안 승인·회신] · [직접 수정 회신] · [보류]** → `POST /v1/kamf/owner/quote-requests/:code/reply`. 회신 라벨은 「견적 회신」이며 「예약 확정」이 아니다. 미로그인 시 로그인 안내.
+- **④ API (work/b2b-aidodo-api 커밋 `708f0a7` → 서울 Lightsail 배포)** — 새 `src/kamfQuotes.js`(`/v1/kamf/quote-requests` 공개 POST·`:code` GET · `/v1/kamf/owner/quote-requests` GET·`:code/reply` POST). `delegation_actions(kind=kamf_quote · scope=kamf:quote · KMQ)` 에 저장, 연락처는 마스킹본만. 업종 템플릿 분기 AI 참고 범위(인테리어 30평 → 2,100만~7,500만 원 참고 범위 · 확정 견적 아님, 그 외 업종은 숫자 없이 확인 항목). 사장님 메일은 내부/허용 테스트 주소일 때만 Resend. DB CHECK 제약 확장(`schema_kamf_quotes.sql`) Supabase 적용 완료.
+- **캐시**: `sw.js` `kamf-v210-20261225quote1` · `index.html` app.js·place.css `?v=20261225quote1`.
+- **커밋**: `0a26629` → `origin/main` → GitHub Pages 라이브.
+- **라이브 검증(Playwright 390×844 · 1440×900 · https://kamf.aidodo.kr/?q=인데코디자인&region=52140)**: 상세 시트 「견적·문의 요청」·「예약 요청」 버튼 표시(미연결 안내문 없음) · 30평 시연 접수 `KMQ-20261225-4155` → AI 참고 범위 `2,100만~7,500만 원 참고 범위 · 확정 견적 아님` → 사장님 초안 승인 회신 → 손님 상태 화면 `견적 회신 도착` + `owner_reply` 노출 · 「예약 확정」 0 · 가로 넘침 0 · 콘솔 에러 0. API E2E `KMQ-20261225-1980` 도 동일 PASS. 서울식당 상세는 기존 버튼 유지 회귀 PASS. 스크린샷 `/workspace/downloads/kamf-indeco-quote-btn-390.png` · `-1440.png` · `kamf-quote-form-390.png` · `kamf-quote-receipt-390.png` · `kamf-quote-replied-390.png`.
+- **남은 것**: 모바일 앱 미러(`work/mobile-apps/kamf/www`)는 12-22 빌드 그대로(다음 APK 릴리스 때 동기화) · 시연 접수 2건은 [테스트/시연] 인데코디자인 매장 기록으로 남음 · 손님에게 회신 알림은 아직 없음(접수번호 상태 조회).
