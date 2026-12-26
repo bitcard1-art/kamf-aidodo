@@ -8,6 +8,7 @@
   var KAMF_URL = 'https://kamf.aidodo.kr/?q=%EB%94%94%EC%9E%90%EC%9D%B8%EC%9B%8D%EC%8A%A4&region=52140';
   var TEL = 'tel:+821036820723';
   var MAIL = 'mabeom69@naver.com';
+  var PANC_URL = 'https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa';
   var rules = null;
   var currentId = 'apt_basic';
 
@@ -176,6 +177,7 @@
     h += '<a class="btn p" id="aqMail" href="' + esc(mailtoHref(st, r)) + '">이 조건으로 견적 요청하기</a>';
     h += '<a class="btn" href="' + TEL + '">전화 010-3682-0723</a>';
     h += '<a class="btn" href="' + KAMF_URL + '" target="_blank" rel="noopener">KAMF 견적·문의 요청 ↗</a>';
+    h += '<a class="btn panc" id="aqPanc" href="' + PANC_URL + '" target="_blank" rel="noopener">판크(PANC) AI 명함 상담 ↗</a>';
     h += '</div>';
 
     out.innerHTML = h;

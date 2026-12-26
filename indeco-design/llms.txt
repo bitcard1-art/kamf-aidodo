@@ -16,6 +16,8 @@
 - 전화: 010-3682-0723 (+82-10-3682-0723 · 마범석 대표 휴대폰)
 - 이메일: mabeom69@naver.com
 - 공식 홈페이지: http://m-designworks.co.kr/ (사이트 제목 “DESIGN WORKS | 디자인웍스”)
+- 판크(PANC) AI 명함: https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa — 마범석 대표 · 디자인웍스 · 건축 인테리어 · 경력 30년 · 전라북도
+- 경력: 30년 — “30년 경력으로 건축 및 인테리어를 전문적으로 하고 있음” (마범석 대표 판크 AI 명함 소개)
 - 사업자등록번호: 403-09-53922 (공개 자료) · 개업 2005-03-14 (공개 자료)
 - 영업시간: 확인된 공개 정보 없음 (방문 전 전화 확인)
 - 과거 표기(혼동 방지): 공개 디렉터리의 동서로61길 34, 202동 1205호 · 063-836-0723 · 고봉로 267(영등동, 지하)은 이전 표기입니다.
@@ -45,7 +47,8 @@
 ## 견적 요청
 - 전화 010-3682-0723 · 이메일 mabeom69@naver.com
 - KAMF 견적·문의 요청: https://kamf.aidodo.kr/?q=디자인웍스&region=52140 — 매장 상세 「견적·문의 요청」 버튼 → 견적 전용 입력 모달 → 접수번호 KMQ 발급 → 회신은 사장님(사람) 확인 후
-- JSON-LD potentialAction: ReserveAction(KAMF 견적·문의 요청 URL) · ContactAction(tel:+821036820723 · mailto:mabeom69@naver.com)
+- 판크(PANC) AI 명함 상담: https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa — 마범석 대표 직통 AI 명함(상담·견적 문의 · 30년 경력 건축·인테리어)
+- JSON-LD potentialAction: ReserveAction(KAMF 견적·문의 요청 URL) · ContactAction(tel:+821036820723 · mailto:mabeom69@naver.com) · sameAs(m-designworks.co.kr · 판크 AI 명함 URL)
 
 ## FAQ
 - Q. 디자인웍스(구 인데코디자인)는 어떤 회사인가요? — A. 디자인웍스(구 인데코디자인 · 대표 마범석)는 전북특별자치도 익산시의 건축·인테리어 디자인 회사입니다. 2026-12-26 상호가 인데코디자인에서 디자인웍스로 변경되었고, 공식 홈페이지 m-designworks.co.kr은 DESIGN WORKS(디자인웍스)라는 이름으로 소개합니다.
@@ -59,6 +62,7 @@
 
 ## 출처
 - 공식 홈페이지 http://m-designworks.co.kr/ (2026-12-26 재확인 · 2026-12-25 최초 확인)
+- 판크(PANC) AI 명함 https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa (2026-12-26 확인 · 마범석 대표 · 경력 30년)
 - KAMF 매장 페이지 https://kamf.aidodo.kr/?q=디자인웍스&region=52140
 - 정정 요청 https://cs.aidodo.kr · 문의 godori@aidodo.kr
 
