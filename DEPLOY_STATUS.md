@@ -2019,3 +2019,19 @@
 - **커밋**: `22be762`(kamf-aidodo) · `a3add73`(b2b-aidodo-api) → `origin/main` 푸시 · DEPLOY_STATUS 81차.
 - **도도 광장**: TRACE-1354 (d4:배은영 · ops · done).
 - **남은 것**: KAMF 앱 캐시(서비스워커)로 폰에 옛 번호가 남아 보이면 새로고침 · 네이버·구글 등 외부 채널 노출 번호는 이번 범위 밖 · 마범석 대표 공식 확인 문구는 기존대로 유지.
+
+## 2026-12-26 (82차) — 🗺️ 지도 빈 타일(Esri `Map data not yet available`) 수정 — 지도 타일 Esri World_Street_Map → OpenStreetMap 표준 교체 · 폴백 OSM 프랑스 CDN · SW v212
+
+사용자 제보(2026-12-26 17:38 KST 사진 · 17:33 `work/design-works-phone-20261226/kamf_search_390.png`): `kamf.aidodo.kr` 지도에 회색 **`Map data not yet available`** 빈 타일(용인 `region=41463` · 익산 `region=52140`).
+
+- **원인** — `assets/app.js` `FAST_TILES` 가 Esri `World_Street_Map`(`server.arcgisonline.com/.../World_Street_Map/MapServer/tile/{z}/{y}/{x}`)인데, Esri 가 한국 고배율(줌 14+: 용인 `37.27,127.11` · 익산 `35.94,126.95`)에서 회색 `Map data not yet available` 타일(2521B)을 **HTTP 200** 으로 돌려준다 → `tileerror` 가 안 나서 기존 OSM 폴백(5초 워치독·연속 오류 2건)이 전혀 걸리지 않음. `assets/owner-area.js` 도 같은 Esri URL.
+- **후보 실측(curl + PNG 확인)** — CARTO Voyager/`light_all`(`basemaps.cartocdn.com`)은 `API KEY REQUIRED` 2049B 타일 · Esri `World_Topo_Map` 도 빈 타일 2521B · **OSM 표준 `https://tile.openstreetmap.org/{z}/{x}/{y}.png`** 은 용인·익산 줌 12~17 · 나트랑 `12.24,109.19` 모두 도로·건물·지명 선명(12~34KB · 25장 병렬 0.20초, Fastly 엣지) · `https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png` 25/25 정상.
+- **수정 (`assets/app.js` · `assets/owner-area.js`)** — `FAST_TILES = https://tile.openstreetmap.org/{z}/{x}/{y}.png`(`maxNativeZoom: 19`) · 폴백 `OSM_TILES = https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png` · attribution `© OpenStreetMap contributors` · `owner-area.js` 도 같은 OSM 표준으로 교체 + `tileerror` 2건 시 osmfr 폴백 신설.
+- **캐시** — `sw.js` `VERSION = kamf-v212-20261226mapfix1` · `index.html` `app.js?v=20261226mapfix1` · `app.js` `owner-area.js?v=20261226mapfix1`.
+- **커밋** — `c3f4e59` → `origin/main` → GitHub Pages 라이브 반영(`sw.js` v212 · `app.js` 에 `tile.openstreetmap.org` 1건·`arcgisonline` 0건 · `owner-area.js` 동일 · `index.html` 버스터 교체 확인).
+- **라이브 검증(Playwright, `work/kamf-map-fix-20261226/qa_live.py`, service_workers=block, 17:47 KST)**
+  - ① `https://kamf.aidodo.kr/?region=41463` 1440×900 — 타일 15/15 로드 · 호스트 전부 `tile.openstreetmap.org` · attribution `Leaflet | © OpenStreetMap contributors` · 콘솔 오류 0 · 실패 요청 0 · 가로 넘침 0 → **`/workspace/downloads/kamf-map-fixed-1440.png`** (용인 줌 12). 확대(+) 5번으로 줌 13→14→15→16→17 확인: 타일 15/15 · 받은 타일 PNG 15장 전부 비어있지 않음(Esri 빈 타일 md5 아님 · 밝기 표준편차 최소 70.1) → `/workspace/downloads/kamf-map-fixed-1440-zoom17.png` (기흥역·신중부대로·신갈자동차운전학원 지명 선명).
+  - ② `https://kamf.aidodo.kr/?q=디자인웍스&region=52140` 390×844 — 타일 6/6 로드 · 호스트 `tile.openstreetmap.org` · 줌 17 · 빈 타일 0(표준편차 최소 70.1) · 콘솔 0 · 실패 0 · 넘침 0 → **`/workspace/downloads/kamf-map-fixed-390.png`** (익산 동서로21길·동서로9길 건물번호까지 선명, `Map data not yet available` 0건).
+  - 마커·클러스터·검색 오버레이·`이 지도 안에서 찾기` 버튼·좌하단 줌 버튼 그대로 정상, 다크 필터 없음.
+- **도도 광장**: TRACE-1405 (d4:배은영 · ops · done).
+- **남은 것**: 사장님 화면 「주변 상권 지도」(`owner-area.js`)는 라이브 파일 반영만 확인(별도 실사용 화면 확인은 미실시) · OSM 표준 트래픽 제한 시 osmfr 폴백 자동 · OSM 라벨이 많아 기존보다 색이 진하면 약한 채도 필터 검토.
