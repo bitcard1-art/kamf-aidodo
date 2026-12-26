@@ -1,4 +1,4 @@
-# robots.txt — kamf.aidodo.kr/indeco-design/ (KAMF 정본 페이지)
+# robots.txt — kamf.aidodo.kr/indeco-design/ (이전 주소 · 정본 https://kamf.aidodo.kr/design-works/)
 # AI 검색·추천(GEO/AEO)과 주요 AI 크롤러에 공개합니다.
 
 User-agent: Googlebot
@@ -53,5 +53,6 @@ Allow: /
 User-agent: *
 Allow: /
 
+Sitemap: https://kamf.aidodo.kr/design-works/sitemap.xml
 Sitemap: https://kamf.aidodo.kr/indeco-design/sitemap.xml
 Sitemap: https://kamf.aidodo.kr/sitemap.xml
