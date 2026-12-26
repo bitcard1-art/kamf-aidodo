@@ -1980,3 +1980,24 @@
 - **테스트** — `test/mcp-kamf.test.js` 11/11 PASS(신규 3) · `test/kamf-quotes.test.js` 18/18 PASS · `test/mcp-*.test.js` 171/171 PASS. `/health` 200 · `/v1/kamf/quote-requests/health` 200. 신규 실접수·외부 발송 0건.
 - **주의** — 서울 Lightsail RAM 1.9GB 에 mining workers·overture_seo_query(256MB 서브프로세스) 상시 — 재시작 직후 무거운 검색 2건 연속 호출 시 V8 heap OOM 1회 auto-restart 발생(직전 핸드오프와 같은 기존 메모리 압박), 수동 재시작으로 NRestarts=0 정리 후 active/running 확인.
 - **도도 광장**: TRACE-1148 (d4:배은영 · dev · done).
+
+## 2026-12-26 (80차) — 🏷️ 디자인웍스 (구 인데코디자인) 정본 `/design-works/` 신설·상호 승격 — JSON-LD potentialAction(assistant_ready 5/6→6/6) · KAMF 검색 DB·디렉토리 일괄 갱신
+
+사용자 지시(2026-12-26 15:47 KST): "인데코디자인 이 상호가 변경됨 홈페이지지 http://m-designworks.co.kr/ 상호:디자인웍스 주소:전북 동서로 21길 54" · "Kamf.aidodo.kr에 인데코디자인 상호,주소, 내용 업그레이드 해줘".
+
+- **① 공식 원천 재확인** — `http://m-designworks.co.kr/` 일반 curl 은 CUPID(JS 쿠키 챌린지) 200 · 766B → 브라우저(JS 실행)로 Home · Work(`?page_id=314`) · Location(`?page_id=312`) 확인: 제목 `DESIGN WORKS | 디자인웍스` · 54647 전북익산시 동서로21길 54 · 063 856 0723 · mabeom69@naver.com · 시공 사례 12건 그대로(변경 값 없음 → 12-25 정본 값 유지).
+- **② 신규 정본 `/design-works/`** (`design-works/index.html` · img 6장 복사) — title·H1 `디자인웍스 (구 인데코디자인) — 전북 익산 건축·인테리어` · 상단 상호 변경 안내 배너 · FAQ 10문답(상호 변경 문답 추가) · 본문·표·후기·출처 갱신 · `dateModified 2026-12-26`.
+  - **JSON-LD** — `name: "디자인웍스"` · `alternateName: ["디자인웍스 (구 인데코디자인)","DESIGN WORKS","인데코디자인","Indeco Design"]` · `url` 정본 페이지 · `sameAs http://m-designworks.co.kr/` · legalName 제거 · **`potentialAction` 신설**(ReserveAction → `https://kamf.aidodo.kr/?q=디자인웍스&region=52140` · ContactAction `tel:+82638560723` · ContactAction `mailto:mabeom69@naver.com`).
+- **③ `/indeco-design/` (구 URL · 색인 보존)** — 내용 동기화 + `rel="canonical"`·hreflang·og:url → `https://kamf.aidodo.kr/design-works/` + 상단 "이 주소는 이전 주소(/indeco-design/)입니다" 안내 배너.
+- **④ 색인·AI 문서** — `/design-works/` 전용 llms.txt·llms-full.txt·robots.txt·sitemap.xml 신설 · `/indeco-design/` 하위 문서 동기화 · 루트 `sitemap.xml`에 `/design-works/`(lastmod 2026-12-26, 0.9) 등재·`/indeco-design/` lastmod 갱신(0.8) · 루트 llms.txt·llms-full.txt를 「디자인웍스 (구 인데코디자인) 정본 페이지 — /design-works/」 절 + 상호 변경·이전 주소 canonical 안내로 교체.
+- **⑤ `/indeco-demo/`·`/indeco-demo/en/`** — 상단 상호 변경 안내 배너 + llms 안내 줄(2026-12-24 옛 디렉터리 값임을 명시, 최신 정본 링크).
+- **⑥ KAMF 검색 DB·디렉토리** — `kamf_stores(store_key=indeco-design)` name `[테스트/시연] 디자인웍스 (구 인데코디자인)` · address `전북특별자치도 익산시 동서로21길 54` · phone `063-856-0723` · homepage `http://m-designworks.co.kr/` · promo_text·notice 갱신 · `kamf_consents` store_name·memo 갱신 · `kamf_place_scores` `manual:indeco-design` 이름·주소·전화·website·demo_url 갱신 · `data/regions/52140.json` 디렉토리 1행(이름·`동서로21길 54`·좌표 35.958526,126.958622·동 신동(20)·전화·website·출처) 갱신 · 서울 Lightsail `b2b-aidodo-api` 재시작(디렉토리 6시간 캐시 비움 · 2026-12-26 07:14:53 UTC · MainPID 2796041).
+- **커밋**: `0422d09`(정본 신설·자산·문서) → `04487ac`(배너 CSS `.rename-banner > b:first-child`) → `f3624a3`(52140 디렉토리) → DEPLOY_STATUS 80차 → `origin/main`.
+- **라이브 실측** — `/design-works/` 200 · 45,427B · `/indeco-design/` 200 · 45,560B(canonical → /design-works/) · 자산 10종 200 · IndexNow(15 URL) HTTP 200.
+  - **GEO 감사** `POST /v1/geo/audit` → **100점 A** (A축 100 A · 19/19 만점 · jsonld_consistency 4/4 · 본문 6,176자 · 추출 94%) · B 50 D · C 0 E · D 35 E · E 0.
+  - **assistant_ready 5/6 → 6/6** (`visibility-check` · `jsonld_action` OK — evidence `ReserveAction · ContactAction`; llms_business 82,223B/23절 · llms_full 85,476B · llms_contact · llms_price · action_endpoint).
+  - **Playwright 라이브** 390×844 가로 넘침 0 · 콘솔 에러 0 · 이미지 9/9 · 8,485px → `downloads/design-works-390.png` · 1440×900 넘침 0 · 콘솔 0 · 9/9 · 4,863px → `downloads/design-works-1440.png` · `/indeco-design/` 1440 넘침 0 · 콘솔 0 → `downloads/design-works-legacy-1440.png`.
+  - **KAMF 검색** `places-search` area=전북특별자치도 익산시: `디자인웍스`·`인데코디자인` 둘 다 1순위 `디자인웍스 (구 인데코디자인)` · 동서로21길 54 · 063-856-0723 · http://m-designworks.co.kr/ (출처 KAMF 디렉토리+KAMF 매장 등록+KAMF 사장님 확인 · directory_verified · 중복 0) · MCP `kamf_search_stores`(area=익산시) 도 두 질의 모두 1순위 · 브라우저 `?q=디자인웍스&region=52140`·`?q=인데코디자인&region=52140` 목록 1순위 + 상세 시트 새 주소·전화·견적 버튼.
+  - **보호** `/mcp/public` 9도구 schema SHA-256 `55a2dbd4…530aa` 무변경 · 회귀 `/`·`/indeco-demo/`·`/indeco-demo/en/`·`/seoul-sikdang/`·`/mio-demo/`·`/for-owners/` 200.
+- **도도 광장**: TRACE-1345 (d4:배은영 · ops · done).
+- **남은 것** GSC 수동 색인 요청 · D+7(1-1)·D+14(1-8) 스케줄은 그대로 유효(구 URL도 canonical → /design-works/) · 마범석 대표 공식 확인 · [테스트/시연] 표기는 사장님 동의(연결) 시 제거.
