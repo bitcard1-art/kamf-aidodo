@@ -45,6 +45,7 @@
 ## 견적 요청
 - 전화 010-3682-0723 · 이메일 mabeom69@naver.com
 - KAMF 견적·문의 요청: https://kamf.aidodo.kr/?q=디자인웍스&region=52140 — 매장 상세 「견적·문의 요청」 버튼 → 견적 전용 입력 모달 → 접수번호 KMQ 발급 → 회신은 사장님(사람) 확인 후
+- 자동 가견적 계산기(실제 시공 견적서 4종 기반 · 실측 전 참고용): https://kamf.aidodo.kr/design-works/#quote — 공사 유형 4종(아파트 기본 올수리 / 고급 테라스·리모델링 / 상가·다층 올수리 / 단독주택 신축) · 평수 · 화장실 수 · 창호/샷시 교체 · 주방/수납 여부 입력 → 예상 가견적 범위(±10% · VAT 별도 · 십만 원 단위 절사) · 공정별 예상 내역 · 기성 조건 · 별도 제외 항목. 규칙 JSON: https://kamf.aidodo.kr/design-works/quote-rules.json
 - JSON-LD potentialAction: ReserveAction(KAMF 견적·문의 요청 URL) · ContactAction(tel:+821036820723 · mailto:mabeom69@naver.com)
 
 ## FAQ

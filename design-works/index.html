@@ -202,7 +202,7 @@
           "name": "평수나 공사 비용도 알 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "공식 홈페이지에는 사례별 평수·면적·공정·기간·비용이 공개되어 있지 않습니다. 확인되지 않은 수치는 적지 않았으니 현장 실측 후 문의하는 것이 정확합니다."
+            "text": "공식 홈페이지에는 사례별 평수·면적·공정·기간·비용이 공개되어 있지 않습니다. 대신 이 페이지의 자동 가견적 계산기에서 실제 시공 견적서 4종을 기반으로 예상 가견적 범위(실측 전 참고용 · VAT 별도)를 확인할 수 있습니다. 최종 금액은 현장 실측 후 확정됩니다."
           }
         },
         {
@@ -350,6 +350,58 @@
   .foot{max-width:1120px;margin:0 auto;padding:16px 20px 22px;font-size:11.6px;line-height:1.75;color:var(--muted-2)}
   .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
   .foot p{margin:0 0 4px;font-size:11.6px;line-height:1.75;color:var(--muted-2);word-break:keep-all}
+  /* ── 디자인웍스 자동 가견적 계산기 (2026-12-26) ── */
+  .aq{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 14px 12px;min-width:0}
+  .aq-kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--teal);background:var(--mint);border:1px solid var(--mint-2);border-radius:999px;padding:2px 9px}
+  .aq h3{margin:8px 0 4px;font-size:17.5px;line-height:1.35}
+  .aq-lead{margin:0;font-size:13.4px;line-height:1.65;color:var(--muted);word-break:keep-all}
+  .aq-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0 0}
+  .aq-f{display:block;font-size:12.5px;font-weight:800;color:var(--teal-ink);min-width:0}
+  .aq-f[hidden]{display:none}
+  .aq-f > span:first-child{display:block;margin:0 0 5px}
+  .aq-f small{font-weight:600;color:var(--muted-2);font-size:11px}
+  .aq select,.aq input[type=number]{width:100%;min-height:46px;border:1px solid var(--line);border-radius:11px;padding:0 12px;font-family:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff}
+  .aq select{appearance:auto}
+  .aq-inwrap{position:relative;display:block}
+  .aq-inwrap input{padding-right:40px}
+  .aq-inwrap em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);pointer-events:none}
+  .aq-checks{display:flex;flex-wrap:wrap;gap:8px;padding-top:22px}
+  .aq-chk{display:inline-flex;align-items:center;gap:7px;min-height:46px;border:1px solid var(--line);border-radius:11px;padding:0 12px;font-size:13.5px;font-weight:750;color:var(--ink);background:#FBFDFC;cursor:pointer}
+  .aq-chk input{width:18px;height:18px;accent-color:var(--teal);margin:0;padding:0}
+  .aq-hint{margin:8px 0 0;font-size:12px;color:var(--muted-2);line-height:1.55;word-break:keep-all}
+  .aq-out{margin:14px 0 0}
+  .aq-result{border:1px solid var(--mint-2);background:var(--mint);border-radius:14px;padding:13px 14px}
+  .aq-range-label{font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--teal)}
+  .aq-range{margin:3px 0 0;font-size:clamp(22px,6vw,30px);font-weight:850;letter-spacing:-.02em;line-height:1.25;color:var(--teal-ink);word-break:keep-all}
+  .aq-sub{margin:4px 0 0;font-size:12.8px;font-weight:700;color:var(--teal-ink);word-break:keep-all}
+  .aq-tags{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;padding:0;list-style:none}
+  .aq-tags li{font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;background:#fff;border:1px solid var(--line);color:var(--teal-ink)}
+  .aq-tags li.warn{background:#FFF4E8;border-color:#F2CB9B;color:var(--warn)}
+  .aq-warn{margin:9px 0 0;border:1px solid #F2CB9B;background:#FFF8EF;color:var(--warn);border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:750;line-height:1.55;word-break:keep-all}
+  .aq-h4{margin:16px 0 6px;font-size:14.5px;font-weight:850;letter-spacing:-.01em}
+  .aq-tbl{width:100%;min-width:0;table-layout:fixed;font-size:13px}
+  .aq-tbl th,.aq-tbl td{padding:7px 8px}
+  .aq-tbl th:nth-child(2),.aq-tbl th:nth-child(3){width:64px;text-align:right}
+  .aq-tbl th:nth-child(3){width:96px}
+  .aq-tbl td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .aq-tbl th.r{text-align:right}
+  .aq-tbl td.sh{text-align:right;color:var(--muted);font-size:12px;white-space:nowrap}
+  .aq-tbl tr.tot td{font-weight:850;background:#F3F8F5;border-top:2px solid var(--mint-2)}
+  .aq-pay{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .aq-pay li{font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px}
+  .aq-pay li b{color:var(--teal);font-weight:850;margin-right:4px}
+  .aq-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .aq-chips li{font-size:12.5px;font-weight:700;border:1px solid #EBDCC6;background:#FBF9F4;border-radius:999px;padding:4px 10px;color:#5A4A32}
+  .aq-notes{margin:10px 0 0;padding:0 0 0 17px;font-size:12px;line-height:1.65;color:var(--muted-2);word-break:keep-all}
+  .aq-cta{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:14px 0 0}
+  .aq-cta .btn{width:100%}
+  .aq-foot{margin:9px 0 0;font-size:11.5px;line-height:1.6;color:var(--muted-2);word-break:keep-all}
+  @media (min-width:640px){
+    .aq{padding:18px 18px 16px}
+    .aq-form{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .aq-cta{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .aq-cta .btn.p{grid-column:1 / -1}
+  }
   @media (min-width:640px){
     main{padding:34px 20px 64px}
     .quick{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -510,6 +562,31 @@
   <section id="quote" aria-labelledby="quote-h">
     <h2 id="quote-h">견적은 어떻게 요청하나요?</h2>
     <p>전화 <b><a href="tel:+821036820723">010-3682-0723</a></b> 또는 이메일 <b><a href="mailto:mabeom69@naver.com">mabeom69@naver.com</a></b>으로 문의할 수 있습니다. KAMF 매장 페이지의 <b>「견적·문의 요청」</b>으로도 접수할 수 있습니다 — <b>디자인웍스(구 인데코디자인)</b> 상세에서 버튼을 누르면 견적 전용 입력 모달이 열리고, 접수하면 <b>KMQ 접수번호</b>가 발급됩니다. 회신은 사장님(사람) 확인 후 이뤄집니다.</p>
+    <div class="aq" id="autoQuote" aria-labelledby="aq-h">
+      <span class="aq-kicker">실제 견적서 4종(2023~2026) 기반 자동 계산</span>
+      <h3 id="aq-h">디자인웍스 자동 가견적 계산기</h3>
+      <p class="aq-lead">공사 유형·평수·화장실 수·창호/샷시 교체·주방/수납 여부를 고르면 실제 시공 견적서 4종의 공정별 비중과 단가로 <b>예상 가견적 범위</b>를 바로 계산합니다. <b>실측 전 참고용 가견적 · VAT 별도 · 십만 원 단위 절사</b>입니다.</p>
+      <form class="aq-form" id="aqForm" novalidate>
+        <label class="aq-f">
+          <span>공사 유형</span>
+          <select id="aqType" name="type" aria-label="공사 유형"></select>
+        </label>
+        <label class="aq-f">
+          <span>평수</span>
+          <span class="aq-inwrap"><input id="aqPyeong" name="pyeong" type="number" inputmode="numeric" min="10" max="500" step="1" value="30" aria-describedby="aqHint"><em>평</em></span>
+        </label>
+        <label class="aq-f" id="aqBathWrap">
+          <span>화장실 수 <small>(리모델링 시)</small></span>
+          <span class="aq-inwrap"><input id="aqBath" name="bath" type="number" inputmode="numeric" min="0" max="20" step="1" value="1"><em>개소</em></span>
+        </label>
+        <div class="aq-f aq-checks" role="group" aria-label="포함 항목">
+          <label class="aq-chk"><input type="checkbox" id="aqWindow"> <span>창호/샷시 교체</span></label>
+          <label class="aq-chk"><input type="checkbox" id="aqKitchen" checked> <span>주방/수납 포함</span></label>
+        </div>
+      </form>
+      <p class="aq-hint" id="aqHint">실제 견적서 기준 단가로 계산합니다.</p>
+      <div class="aq-out" id="aqOut" aria-live="polite"><noscript><p class="aq-warn">자동 가견적 계산기는 JavaScript가 필요합니다. 전화 010-3682-0723으로 문의해 주세요.</p></noscript></div>
+    </div>
     <div class="cta-box">
       <p>① <b>KAMF에서 견적·문의 요청</b> — 매장 상세 → 「견적·문의 요청」 버튼 → 접수번호 확인<br>② <b>전화</b> 010-3682-0723 &nbsp;·&nbsp; ③ <b>이메일</b> mabeom69@naver.com</p>
       <div class="links">
@@ -528,7 +605,7 @@
     <details class="faq"><summary>디자인웍스는 어디에 있나요?</summary><div class="a"><p>공식 홈페이지 기준 주소는 54647 전북특별자치도 익산시 동서로21길 54입니다. 과거 공개 디렉터리에는 동서로61길 34, 202동 1205호 또는 고봉로 267(영등동, 지하)로도 표기되어 있습니다.</p></div></details>
     <details class="faq"><summary>전화번호와 이메일은?</summary><div class="a"><p>전화 010-3682-0723(마범석 대표 휴대폰), 이메일 mabeom69@naver.com입니다. 2026-12-26 마범석 대표 확인 기준입니다.</p></div></details>
     <details class="faq"><summary>시공 사례는 몇 건인가요?</summary><div class="a"><p>공식 홈페이지 Work 페이지에 12건이 공개되어 있습니다. 삼기간촌리 주택, 김제형내과, 구례주택, 앤블랑의원, 전북 완주 주택, 오투그란데 더테라스, 군산아이파크, 아산시 신창면 단독주택, 익산시 덕기동 상가주택 신축현장, 군산시 미장동 단독주택, 용인시 기흥구 단독주택, 익산시 삼기면 주택 신축공사입니다.</p></div></details>
-    <details class="faq"><summary>평수나 공사 비용도 알 수 있나요?</summary><div class="a"><p>공식 홈페이지에는 사례별 평수·면적·공정·기간·비용이 공개되어 있지 않습니다. 확인되지 않은 수치는 적지 않았으니 현장 실측 후 문의하는 것이 정확합니다.</p></div></details>
+    <details class="faq"><summary>평수나 공사 비용도 알 수 있나요?</summary><div class="a"><p>공식 홈페이지에는 사례별 평수·면적·공정·기간·비용이 공개되어 있지 않습니다. 대신 이 페이지의 <a href="#autoQuote">자동 가견적 계산기</a>에서 실제 시공 견적서 4종을 기반으로 예상 가견적 범위(실측 전 참고용 · VAT 별도)를 확인할 수 있습니다. 최종 금액은 현장 실측 후 확정됩니다.</p></div></details>
     <details class="faq"><summary>어떤 시공을 하나요?</summary><div class="a"><p>공식 홈페이지에는 단독주택·주택, 상가주택, 의원(김제형내과·앤블랑의원), 오투그란데 더테라스·군산아이파크 등 12건의 시공 사례가 공개되어 있습니다.</p></div></details>
     <details class="faq"><summary>견적은 어떻게 요청하나요?</summary><div class="a"><p>전화 010-3682-0723 또는 이메일 mabeom69@naver.com으로 문의할 수 있습니다. KAMF 매장 페이지(kamf.aidodo.kr/?q=디자인웍스)의 「견적·문의 요청」으로도 접수할 수 있으며, 접수하면 KMQ 접수번호가 발급됩니다.</p></div></details>
     <details class="faq"><summary>실제 건축주 후기가 있나요?</summary><div class="a"><p>네. 실제 단독주택 건축주 닉네임 '단테' 님이 남긴 후기가 있습니다. "돈을 떠나서 스스로 만족하지 못하면 다시 뜯어고칠 정도로 마감을 챙깁니다." 등의 후기와 실제 시공 사진 6장을 이 페이지에 실었습니다.</p></div></details>
@@ -556,5 +633,6 @@
   </div>
 </footer>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
+<script src="/design-works/quote-calc.js?v=20261226a" defer></script>
 </body>
 </html>

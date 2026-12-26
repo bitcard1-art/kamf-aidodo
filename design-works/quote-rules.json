@@ -1,0 +1,1498 @@
+{
+  "schema": "design-works-quote-rules/v1",
+  "updated_at": "2026-12-26",
+  "source": "디자인웍스(구 인데코디자인) 실제 시공 견적서 4종(갑지·집계표·내역서) 정밀 파싱 — 고객 식별정보(지역·단지·동호수·지번) 100% 제거",
+  "company": {
+    "name": "디자인웍스 (구 인데코디자인)",
+    "name_en": "DESIGN WORKS",
+    "ceo": "마범석",
+    "address": "전북특별자치도 익산시 동서로21길 54",
+    "phone": "010-3682-0723",
+    "email": "mabeom69@naver.com",
+    "website": "http://m-designworks.co.kr/"
+  },
+  "calc": {
+    "range_pct": 10,
+    "round_unit": 100000,
+    "vat": "별도",
+    "min_py": 10,
+    "max_py": 500,
+    "disclaimer": "실측 전 참고용 가견적입니다. 실제 견적은 현장 실측·구조·층수·자재 선택에 따라 달라지며, 최종 견적은 마범석 대표 확인 후 확정됩니다. 모든 금액은 VAT 별도·십만 원 단위 절사 기준입니다."
+  },
+  "exceptions": {
+    "threshold_krw": 50000000,
+    "types": [
+      "house_newbuild",
+      "commercial_multistory"
+    ],
+    "badge": "마범석 대표 직접 확인 필요",
+    "reason": "5,000만 원 이상 · 단독주택 신축 · 다층 상가는 마범석 대표 직접 확인이 필요합니다."
+  },
+  "types": [
+    {
+      "id": "apt_basic",
+      "label": "아파트 기본 올수리",
+      "short": "아파트 · 30평 기본",
+      "summary": "30평 아파트 올수리 · 화장실 1개소 포함 · 창호 교체 미포함 · 주방/수납 포함",
+      "quote_date": "2026-04-02",
+      "base_py": 30,
+      "base_py_source": "견적서 명기(30평)",
+      "base_bathrooms": 1,
+      "reported_total": 36900000,
+      "computed_total": 36911800.0,
+      "reported_per_py": 1230000,
+      "direct_sum": 33390000,
+      "overhead": {
+        "label": "공과잡비·철물·운반운임",
+        "rule": "원 견적서에 금액 직접 입력(순공사비 대비 약 2.38%)",
+        "amount": 794400.0,
+        "effective_rate_pct": 2.38,
+        "rate_pct": 2.379155,
+        "share_pct": 2.15,
+        "amount_total": 794000.0
+      },
+      "profit": {
+        "label": "기업이윤",
+        "rule": "원 견적서에 금액 직접 입력(약 7.98%)",
+        "amount": 2727400.0,
+        "effective_rate_pct": 7.98,
+        "rate_pct": 7.978493,
+        "share_pct": 7.39,
+        "amount_total": 2727000.0
+      },
+      "processes": [
+        {
+          "key": "demolition",
+          "label": "철거공사·폐기물",
+          "amount": 1000000,
+          "share_pct": 2.71,
+          "amount_total": 1000000.0
+        },
+        {
+          "key": "carpentry",
+          "label": "목공사",
+          "amount": 3200000,
+          "share_pct": 8.67,
+          "amount_total": 3199000.0
+        },
+        {
+          "key": "electric",
+          "label": "전기·조명 공사",
+          "amount": 2420000,
+          "share_pct": 6.56,
+          "amount_total": 2419000.0
+        },
+        {
+          "key": "bathroom",
+          "label": "화장실공사",
+          "amount": 6110000,
+          "share_pct": 16.55,
+          "amount_total": 6108000.0
+        },
+        {
+          "key": "wallpaper",
+          "label": "도배공사",
+          "amount": 2450000,
+          "share_pct": 6.64,
+          "amount_total": 2449000.0
+        },
+        {
+          "key": "flooring",
+          "label": "마루공사",
+          "amount": 5400000,
+          "share_pct": 14.63,
+          "amount_total": 5398000.0
+        },
+        {
+          "key": "paint",
+          "label": "페인트공사(배란다)",
+          "amount": 600000,
+          "share_pct": 1.63,
+          "amount_total": 600000.0
+        },
+        {
+          "key": "film",
+          "label": "인테리어 필름 공사",
+          "amount": 2800000,
+          "share_pct": 7.59,
+          "amount_total": 2799000.0
+        },
+        {
+          "key": "kitchen",
+          "label": "주방·침실 시스템 장",
+          "amount": 8100000,
+          "share_pct": 21.94,
+          "amount_total": 8097000.0
+        },
+        {
+          "key": "misc",
+          "label": "기타공사",
+          "amount": 1310000,
+          "share_pct": 3.55,
+          "amount_total": 1310000.0
+        }
+      ],
+      "options": {
+        "bathroom": {
+          "base": 1,
+          "unit_amount": 6108000,
+          "note": "원 견적서 '화장실공사(배란다 제외)' 6,110,000원(1개소) 기준"
+        },
+        "kitchen": {
+          "process_key": "kitchen",
+          "label": "주방/수납 포함",
+          "process_label": "주방·침실 시스템 장"
+        },
+        "window": {
+          "included": false,
+          "per_py": 154000,
+          "basis": "상가·다층 리모델링 실적(샷시 20,000,000원 ÷ 130평 = 약 154,000원/평)",
+          "label": "창호/샷시 교체"
+        }
+      },
+      "payment": {
+        "label": "10 / 40 / 40 / 10%",
+        "steps": [
+          {
+            "pct": 10,
+            "when": "계약과 동시"
+          },
+          {
+            "pct": 40,
+            "when": "착공과 동시"
+          },
+          {
+            "pct": 40,
+            "when": "목공 완료 후"
+          },
+          {
+            "pct": 10,
+            "when": "완료 후 10일 이내"
+          }
+        ]
+      },
+      "exclusions": [
+        "에어컨",
+        "보일러",
+        "커튼",
+        "브라인드",
+        "부가세",
+        "견적 외 별도"
+      ],
+      "key_unit_prices": [
+        {
+          "item": "철거 노무",
+          "spec": "인부",
+          "unit": "인",
+          "unit_price": 200000
+        },
+        {
+          "item": "폐기물 처리",
+          "spec": "차",
+          "unit": "차",
+          "unit_price": 200000
+        },
+        {
+          "item": "목공 노무",
+          "spec": "일",
+          "unit": "일",
+          "unit_price": 800000
+        },
+        {
+          "item": "전기공사비",
+          "spec": "조명시공·스위치·콘센트",
+          "unit": "식",
+          "unit_price": 1700000
+        },
+        {
+          "item": "거실등·다운라이트",
+          "spec": "3인치 매입",
+          "unit": "식",
+          "unit_price": 300000
+        },
+        {
+          "item": "침실등",
+          "spec": "-",
+          "unit": "ea",
+          "unit_price": 80000
+        },
+        {
+          "item": "화장실 타일자재",
+          "spec": "600×1200",
+          "unit": "개소",
+          "unit_price": 2000000
+        },
+        {
+          "item": "화장실 타일시공비",
+          "spec": "-",
+          "unit": "개소",
+          "unit_price": 2000000
+        },
+        {
+          "item": "변기",
+          "spec": "-",
+          "unit": "ea",
+          "unit_price": 200000
+        },
+        {
+          "item": "세면대(수전 포함)",
+          "spec": "-",
+          "unit": "set",
+          "unit_price": 300000
+        },
+        {
+          "item": "샤워수전",
+          "spec": "-",
+          "unit": "ea",
+          "unit_price": 180000
+        },
+        {
+          "item": "욕실장",
+          "spec": "주문재작",
+          "unit": "ea",
+          "unit_price": 450000
+        },
+        {
+          "item": "욕실 천장재",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 300000
+        },
+        {
+          "item": "위생기구 시공",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 600000
+        },
+        {
+          "item": "도배 시공 노임",
+          "spec": "인",
+          "unit": "인",
+          "unit_price": 290000
+        },
+        {
+          "item": "국내 일반실크 도배",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 800000
+        },
+        {
+          "item": "기존 마루 철거",
+          "spec": "-",
+          "unit": "평",
+          "unit_price": 40000
+        },
+        {
+          "item": "강마루 시공",
+          "spec": "이건",
+          "unit": "평",
+          "unit_price": 140000
+        },
+        {
+          "item": "인테리어 필름 노무",
+          "spec": "인",
+          "unit": "인",
+          "unit_price": 300000
+        },
+        {
+          "item": "본주방",
+          "spec": "인조대리석·후드 포함·쿡탑 별도",
+          "unit": "식",
+          "unit_price": 4600000
+        },
+        {
+          "item": "키큰장",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 1000000
+        },
+        {
+          "item": "작은방 시스템장",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 2500000
+        },
+        {
+          "item": "현장보양·상용인부",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 800000
+        },
+        {
+          "item": "기본청소",
+          "spec": "-",
+          "unit": "평",
+          "unit_price": 17000
+        }
+      ],
+      "notes": [
+        "2026-04-02 견적 · 30평 아파트 · 화장실 1개소 포함",
+        "창호·샷시 교체는 원 견적에 미포함 — 선택 시 상가·다층 리모델링 실적(154,000원/평)으로 가산",
+        "공과잡비·기업이윤은 원 견적서에 금액이 직접 입력되어 실효율(약 2.38%·7.98%)로 표기",
+        "원 견적서 갑지 표기 금액 36,900,000원(집계 계산 36,911,800원) · VAT 별도"
+      ],
+      "defaults": {
+        "bathrooms": 1,
+        "window": false,
+        "kitchen": true
+      }
+    },
+    {
+      "id": "terrace_premium",
+      "label": "고급 테라스·리모델링",
+      "short": "고급 테라스 · 리모델링",
+      "summary": "고급 테라스 리모델링 · 화장실 2개소 · 도배 100평·타일 40평 물량 · 창호 교체 미포함 · 주방/수납 포함",
+      "quote_date": "2025-06-24",
+      "base_py": 40,
+      "base_py_source": "견적서에 면적 미기재 — 도배 100평(다락 포함)·타일 40평 물량에서 환산한 참고 기준(약 40평형, 추정)",
+      "base_bathrooms": 2,
+      "reported_total": 89000000,
+      "computed_total": 89565236.2,
+      "reported_per_py": 2225000,
+      "direct_sum": 79051400,
+      "overhead": {
+        "label": "공과잡비·철물·운반운임",
+        "rule": "순공사비의 3%",
+        "amount": 2371542.0,
+        "effective_rate_pct": 3.0,
+        "rate_pct": 3.0,
+        "share_pct": 2.65,
+        "amount_total": 2357000.0
+      },
+      "profit": {
+        "label": "기업이윤",
+        "rule": "순공사비의 10%",
+        "amount": 8142294.2,
+        "effective_rate_pct": 10.0,
+        "rate_pct": 10.0,
+        "share_pct": 9.09,
+        "amount_total": 8091000.0
+      },
+      "processes": [
+        {
+          "key": "demolition",
+          "label": "철거공사",
+          "amount": 3740000,
+          "share_pct": 4.18,
+          "amount_total": 3716000.0
+        },
+        {
+          "key": "carpentry",
+          "label": "출입문·목공사",
+          "amount": 22118400,
+          "share_pct": 24.7,
+          "amount_total": 21979000.0
+        },
+        {
+          "key": "electric",
+          "label": "전기·조명 공사",
+          "amount": 5674000,
+          "share_pct": 6.34,
+          "amount_total": 5638000.0
+        },
+        {
+          "key": "bathroom_tile",
+          "label": "타일·욕실자재",
+          "amount": 17050000,
+          "share_pct": 19.04,
+          "amount_total": 16942000.0
+        },
+        {
+          "key": "wallpaper",
+          "label": "도배공사",
+          "amount": 2750000,
+          "share_pct": 3.07,
+          "amount_total": 2733000.0
+        },
+        {
+          "key": "paint",
+          "label": "도장공사",
+          "amount": 6185000,
+          "share_pct": 6.91,
+          "amount_total": 6146000.0
+        },
+        {
+          "key": "film",
+          "label": "인테리어 필름 공사",
+          "amount": 3520000,
+          "share_pct": 3.93,
+          "amount_total": 3498000.0
+        },
+        {
+          "key": "plumbing",
+          "label": "설비·위생시공",
+          "amount": 2580000,
+          "share_pct": 2.88,
+          "amount_total": 2564000.0
+        },
+        {
+          "key": "kitchen",
+          "label": "주방·수납공사",
+          "amount": 12374000,
+          "share_pct": 13.82,
+          "amount_total": 12296000.0
+        },
+        {
+          "key": "misc",
+          "label": "기타공사",
+          "amount": 3060000,
+          "share_pct": 3.42,
+          "amount_total": 3041000.0
+        }
+      ],
+      "options": {
+        "bathroom": {
+          "base": 2,
+          "unit_amount": 6896000,
+          "note": "화장실 관련 항목(철거·타일시공·욕실자재·세면대·변기·욕조·수전·욕실장·파티션·천장재·방수·배관) 합계 13,880,000원 ÷ 2개소 = 6,940,000원/개소"
+        },
+        "kitchen": {
+          "process_key": "kitchen",
+          "label": "주방/수납 포함",
+          "process_label": "주방·수납공사"
+        },
+        "window": {
+          "included": false,
+          "per_py": 154000,
+          "basis": "상가·다층 리모델링 실적(샷시 20,000,000원 ÷ 130평 = 약 154,000원/평)",
+          "label": "창호/샷시 교체"
+        }
+      },
+      "payment": {
+        "label": "10 / 40 / 40 / 10%",
+        "steps": [
+          {
+            "pct": 10,
+            "when": "공사계약금(계약과 동시)"
+          },
+          {
+            "pct": 40,
+            "when": "착수금(착공과 동시)"
+          },
+          {
+            "pct": 40,
+            "when": "중도금(목공사 완료 후·페인트 전)"
+          },
+          {
+            "pct": 10,
+            "when": "잔금(완료 후 10일 이내)"
+          }
+        ]
+      },
+      "exclusions": [
+        "에어컨",
+        "보일러",
+        "도시가스배관",
+        "커튼",
+        "브라인드",
+        "견적 외 별도"
+      ],
+      "key_unit_prices": [
+        {
+          "item": "화장실 타일·위생기구 철거",
+          "spec": "품",
+          "unit": "품",
+          "unit_price": 280000
+        },
+        {
+          "item": "화장실 타일 시공",
+          "spec": "개소",
+          "unit": "개소",
+          "unit_price": 1700000
+        },
+        {
+          "item": "중문",
+          "spec": "스윙도어",
+          "unit": "ea",
+          "unit_price": 800000
+        },
+        {
+          "item": "방문·슬라이딩도어",
+          "spec": "도어 재사용·문틀 리폼",
+          "unit": "개소",
+          "unit_price": 200000
+        },
+        {
+          "item": "도목수",
+          "spec": "식사비 포함",
+          "unit": "품",
+          "unit_price": 430000
+        },
+        {
+          "item": "평목수",
+          "spec": "식사비 포함",
+          "unit": "품",
+          "unit_price": 290000
+        },
+        {
+          "item": "타일 자재",
+          "spec": "600×600·300×300",
+          "unit": "평",
+          "unit_price": 140000
+        },
+        {
+          "item": "국내 일반실크 도배",
+          "spec": "다락 포함",
+          "unit": "평",
+          "unit_price": 9000
+        },
+        {
+          "item": "도배 시공 노임",
+          "spec": "-",
+          "unit": "품",
+          "unit_price": 250000
+        },
+        {
+          "item": "도장 시공 노무비",
+          "spec": "-",
+          "unit": "품",
+          "unit_price": 280000
+        },
+        {
+          "item": "인테리어 필름 자재",
+          "spec": "roll",
+          "unit": "roll",
+          "unit_price": 800000
+        },
+        {
+          "item": "인테리어 필름 노무",
+          "spec": "-",
+          "unit": "품",
+          "unit_price": 320000
+        },
+        {
+          "item": "화장실 방수·미장",
+          "spec": "-",
+          "unit": "개소",
+          "unit_price": 250000
+        },
+        {
+          "item": "화장실 배관수정·위생시공",
+          "spec": "-",
+          "unit": "품",
+          "unit_price": 260000
+        },
+        {
+          "item": "주방 상부장",
+          "spec": "예림·펫트·후드 포함",
+          "unit": "m",
+          "unit_price": 350000
+        },
+        {
+          "item": "주방 하부장",
+          "spec": "예림·펫트",
+          "unit": "m",
+          "unit_price": 500000
+        },
+        {
+          "item": "인조대리석",
+          "spec": "LG 하이막스",
+          "unit": "m",
+          "unit_price": 180000
+        },
+        {
+          "item": "아일랜드장 전면장",
+          "spec": "W600",
+          "unit": "m",
+          "unit_price": 500000
+        },
+        {
+          "item": "아일랜드장 후면장",
+          "spec": "W300",
+          "unit": "m",
+          "unit_price": 300000
+        },
+        {
+          "item": "현관장",
+          "spec": "예림·펫트",
+          "unit": "m",
+          "unit_price": 420000
+        },
+        {
+          "item": "키큰장 문작갈이",
+          "spec": "-",
+          "unit": "ea",
+          "unit_price": 150000
+        },
+        {
+          "item": "현장보양·상용인부",
+          "spec": "-",
+          "unit": "품",
+          "unit_price": 180000
+        },
+        {
+          "item": "기본청소",
+          "spec": "-",
+          "unit": "품",
+          "unit_price": 150000
+        },
+        {
+          "item": "변기",
+          "spec": "보보 TCB-7000",
+          "unit": "ea",
+          "unit_price": 500000
+        },
+        {
+          "item": "세면대",
+          "spec": "주문 재작",
+          "unit": "ea",
+          "unit_price": 500000
+        },
+        {
+          "item": "욕조",
+          "spec": "주문",
+          "unit": "ea",
+          "unit_price": 300000
+        },
+        {
+          "item": "욕실장",
+          "spec": "주문 재작",
+          "unit": "개소",
+          "unit_price": 500000
+        },
+        {
+          "item": "세면대수전·샤워수전",
+          "spec": "제이바스",
+          "unit": "개소",
+          "unit_price": 300000
+        }
+      ],
+      "notes": [
+        "2025-06-24 견적 · 고급 테라스 리모델링 · 면적 미기재(도배 100평·타일 40평 물량 기준 약 40평형 환산 — 참고 추정)",
+        "공과잡비 3% + 기업이윤 10%",
+        "샷시·창호는 원 견적에 미포함(중문·방문·슬라이딩도어만 포함)",
+        "원 견적서 집계 계산 89,565,236원 → 갑지 표기 89,000,000원 — 갑지 금액을 기준으로 함",
+        "다락 도배 포함 · VAT 별도"
+      ],
+      "defaults": {
+        "bathrooms": 2,
+        "window": false,
+        "kitchen": true
+      }
+    },
+    {
+      "id": "commercial_multistory",
+      "label": "상가·다층 올수리",
+      "short": "상가·다층 · 130평",
+      "summary": "130평 다층(3·4층) 리모델링 · 화장실 5개소 · 샷시(KCC 완성창) 포함 · 주방/수납 포함",
+      "quote_date": "2025-12-10",
+      "base_py": 130,
+      "base_py_source": "견적서 명기(130평·3층·4층)",
+      "base_bathrooms": 5,
+      "reported_total": 327000000,
+      "computed_total": 327129504.0,
+      "reported_per_py": 2515385,
+      "direct_sum": 308380000,
+      "overhead": {
+        "label": "공과잡비",
+        "rule": "순공사비의 2%",
+        "amount": 6167600.0,
+        "effective_rate_pct": 2.0,
+        "rate_pct": 2.0,
+        "share_pct": 1.89,
+        "amount_total": 6165000.0
+      },
+      "profit": {
+        "label": "기업이윤",
+        "rule": "순공사비의 4%",
+        "amount": 12581904.0,
+        "effective_rate_pct": 4.0,
+        "rate_pct": 4.0,
+        "share_pct": 3.85,
+        "amount_total": 12577000.0
+      },
+      "processes": [
+        {
+          "key": "demolition",
+          "label": "철거공사",
+          "amount": 10300000,
+          "share_pct": 3.15,
+          "amount_total": 10296000.0
+        },
+        {
+          "key": "hrv",
+          "label": "전열교환기",
+          "amount": 8600000,
+          "share_pct": 2.63,
+          "amount_total": 8597000.0
+        },
+        {
+          "key": "insulation",
+          "label": "단열공사",
+          "amount": 17740000,
+          "share_pct": 5.42,
+          "amount_total": 17733000.0
+        },
+        {
+          "key": "masonry",
+          "label": "조적공사",
+          "amount": 6250000,
+          "share_pct": 1.91,
+          "amount_total": 6248000.0
+        },
+        {
+          "key": "tile",
+          "label": "타일공사",
+          "amount": 24800000,
+          "share_pct": 7.58,
+          "amount_total": 24790000.0
+        },
+        {
+          "key": "electric",
+          "label": "전기·조명·원격제어",
+          "amount": 27100000,
+          "share_pct": 8.28,
+          "amount_total": 27089000.0
+        },
+        {
+          "key": "plumbing",
+          "label": "위생설비·온수난방·욕실자재",
+          "amount": 41750000,
+          "share_pct": 12.76,
+          "amount_total": 41733000.0
+        },
+        {
+          "key": "waterproof",
+          "label": "방수·미장·기포",
+          "amount": 14880000,
+          "share_pct": 4.55,
+          "amount_total": 14874000.0
+        },
+        {
+          "key": "carpentry",
+          "label": "실내 목공사",
+          "amount": 46000000,
+          "share_pct": 14.06,
+          "amount_total": 45982000.0
+        },
+        {
+          "key": "kitchen",
+          "label": "씽크·수납공사",
+          "amount": 49420000,
+          "share_pct": 15.11,
+          "amount_total": 49400000.0
+        },
+        {
+          "key": "flooring",
+          "label": "마루공사",
+          "amount": 21600000,
+          "share_pct": 6.6,
+          "amount_total": 21591000.0
+        },
+        {
+          "key": "window",
+          "label": "창호공사",
+          "amount": 31740000,
+          "share_pct": 9.7,
+          "amount_total": 31727000.0
+        },
+        {
+          "key": "misc",
+          "label": "기타공사",
+          "amount": 8200000,
+          "share_pct": 2.51,
+          "amount_total": 8197000.0
+        }
+      ],
+      "options": {
+        "bathroom": {
+          "base": 5,
+          "unit_amount": 9936000,
+          "note": "화장실 5개소 관련 항목(조적 6,250,000 + 타일 24,800,000 + 욕실자재 16,250,000 + 방수 2,400,000) ÷ 5개소 = 9,940,000원/개소"
+        },
+        "kitchen": {
+          "process_key": "kitchen",
+          "label": "주방/수납 포함",
+          "process_label": "씽크·수납공사"
+        },
+        "window": {
+          "included": true,
+          "per_py": 154000,
+          "basis": "원 견적서 샷시(KCC 완성창) 20,000,000원 ÷ 130평 = 약 153,846원/평",
+          "label": "창호/샷시 교체"
+        }
+      },
+      "payment": {
+        "label": "10 / 40 / 40 / 10%",
+        "steps": [
+          {
+            "pct": 10,
+            "when": "계약과 동시"
+          },
+          {
+            "pct": 40,
+            "when": "착공과 동시"
+          },
+          {
+            "pct": 40,
+            "when": "목공사 종료 후"
+          },
+          {
+            "pct": 10,
+            "when": "완공 후"
+          }
+        ]
+      },
+      "exclusions": [
+        "에어컨",
+        "도시가스인입",
+        "경비업체",
+        "커튼·브라인드",
+        "견적 외 별도"
+      ],
+      "key_unit_prices": [
+        {
+          "item": "철거 노무",
+          "spec": "인",
+          "unit": "인",
+          "unit_price": 200000
+        },
+        {
+          "item": "폐기물 처리",
+          "spec": "5t 차",
+          "unit": "차",
+          "unit_price": 400000
+        },
+        {
+          "item": "전열교환기",
+          "spec": "에어패스",
+          "unit": "식",
+          "unit_price": 600000
+        },
+        {
+          "item": "전열교환기 설치비",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 4000000
+        },
+        {
+          "item": "단열재",
+          "spec": "비드법 가등급 THK200",
+          "unit": "㎡",
+          "unit_price": 18000
+        },
+        {
+          "item": "조적 노무",
+          "spec": "인",
+          "unit": "인",
+          "unit_price": 250000
+        },
+        {
+          "item": "화장실 타일 노무",
+          "spec": "-",
+          "unit": "개소",
+          "unit_price": 1800000
+        },
+        {
+          "item": "화장실 타일 자재",
+          "spec": "600×1200",
+          "unit": "개소",
+          "unit_price": 1700000
+        },
+        {
+          "item": "배관·입선",
+          "spec": "-",
+          "unit": "평",
+          "unit_price": 170000
+        },
+        {
+          "item": "조명공사",
+          "spec": "실내·외",
+          "unit": "식",
+          "unit_price": 3500000
+        },
+        {
+          "item": "분전함 신설",
+          "spec": "-",
+          "unit": "개소",
+          "unit_price": 250000
+        },
+        {
+          "item": "설비공사",
+          "spec": "급수·배수·위생기구·엑셀배관",
+          "unit": "평",
+          "unit_price": 150000
+        },
+        {
+          "item": "보일러",
+          "spec": "원격·각방제어·콘덴싱 상향식",
+          "unit": "개소",
+          "unit_price": 3000000
+        },
+        {
+          "item": "변기",
+          "spec": "대림·아메리칸스탠다드",
+          "unit": "ea",
+          "unit_price": 180000
+        },
+        {
+          "item": "콘솔형 세면기",
+          "spec": "수전 포함·인조대리석",
+          "unit": "set",
+          "unit_price": 1200000
+        },
+        {
+          "item": "샤워부스",
+          "spec": "-",
+          "unit": "개소",
+          "unit_price": 600000
+        },
+        {
+          "item": "욕조",
+          "spec": "1인용",
+          "unit": "개소",
+          "unit_price": 400000
+        },
+        {
+          "item": "욕실장·거울",
+          "spec": "슬라이딩형",
+          "unit": "개소",
+          "unit_price": 500000
+        },
+        {
+          "item": "방수공사",
+          "spec": "-",
+          "unit": "개소",
+          "unit_price": 400000
+        },
+        {
+          "item": "레미콘(몰탈)",
+          "spec": "21루베",
+          "unit": "루베",
+          "unit_price": 180000
+        },
+        {
+          "item": "미장공",
+          "spec": "인",
+          "unit": "인",
+          "unit_price": 300000
+        },
+        {
+          "item": "목공 노무비",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 32000000
+        },
+        {
+          "item": "매탈스터드",
+          "spec": "기본 벽체 90mm",
+          "unit": "식",
+          "unit_price": 6000000
+        },
+        {
+          "item": "붙박이장",
+          "spec": "-",
+          "unit": "자",
+          "unit_price": 160000
+        },
+        {
+          "item": "한샘 씽크",
+          "spec": "유로300",
+          "unit": "식",
+          "unit_price": 20000000
+        },
+        {
+          "item": "마루 자재비",
+          "spec": "재나 포레스타 10.5t",
+          "unit": "평",
+          "unit_price": 150000
+        },
+        {
+          "item": "마루 시공비",
+          "spec": "-",
+          "unit": "평",
+          "unit_price": 30000
+        },
+        {
+          "item": "샷시",
+          "spec": "KCC 완성창",
+          "unit": "식",
+          "unit_price": 20000000
+        },
+        {
+          "item": "방문",
+          "spec": "여닫이·미닫이, 하드웨어 포함",
+          "unit": "ea",
+          "unit_price": 320000
+        },
+        {
+          "item": "단열도어",
+          "spec": "-",
+          "unit": "ea",
+          "unit_price": 700000
+        },
+        {
+          "item": "슬림도어",
+          "spec": "2000×2400",
+          "unit": "ea",
+          "unit_price": 1200000
+        },
+        {
+          "item": "현장관리비",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 2500000
+        },
+        {
+          "item": "준공청소",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 1200000
+        },
+        {
+          "item": "운반·운임",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 1500000
+        },
+        {
+          "item": "건축폐기물",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 3000000
+        }
+      ],
+      "notes": [
+        "2025-12-10 최종 견적 · 130평 다층(3·4층) · 화장실 5개소 포함 · 샷시 KCC 완성창 포함",
+        "공과잡비 2% + 기업이윤 4%",
+        "원문 내역서에는 도배공사(6,100,000원)·인테리어 필름 공사(5,750,000원)가 있으나 최종 집계표·갑지 합계(327,000,000원)에는 미반영 — 견적서 집계 그대로 반영함",
+        "원 견적서 갑지 표기 금액 327,000,000원(집계 계산 327,129,504원) · VAT 별도",
+        "5,000만 원 이상 · 다층 상가 → 마범석 대표 직접 확인 필요"
+      ],
+      "defaults": {
+        "bathrooms": 5,
+        "window": true,
+        "kitchen": true
+      }
+    },
+    {
+      "id": "house_newbuild",
+      "label": "단독주택 신축",
+      "short": "단독주택 신축 · 50평",
+      "summary": "50평 단독주택 신축 · 화장실 2개소 · 시스템창호 포함 · 주방/수납 포함",
+      "quote_date": "2023-05-31",
+      "base_py": 50,
+      "base_py_source": "견적서 명기(연면적 50평)",
+      "base_bathrooms": 2,
+      "reported_total": 429000000,
+      "computed_total": 429212910.0,
+      "reported_per_py": 8580000,
+      "direct_sum": 396212910,
+      "overhead": {
+        "label": "공과잡비",
+        "rule": "금액 고정 3,000,000원(순공사비 대비 약 0.76%)",
+        "amount": 3000000.0,
+        "effective_rate_pct": 0.76,
+        "rate_pct": 0.757169,
+        "share_pct": 0.7,
+        "amount_total": 2999000.0
+      },
+      "profit": {
+        "label": "기업이윤",
+        "rule": "금액 고정 30,000,000원(약 7.52%)",
+        "amount": 30000000.0,
+        "effective_rate_pct": 7.51,
+        "rate_pct": 7.514787,
+        "share_pct": 6.99,
+        "amount_total": 29985000.0
+      },
+      "processes": [
+        {
+          "key": "excavation",
+          "label": "터파기·되메우기",
+          "amount": 5420840,
+          "share_pct": 1.26,
+          "amount_total": 5418000.0
+        },
+        {
+          "key": "rc",
+          "label": "철근·콘크리트",
+          "amount": 140527070,
+          "share_pct": 32.74,
+          "amount_total": 140457000.0
+        },
+        {
+          "key": "insulation",
+          "label": "단열공사",
+          "amount": 14250000,
+          "share_pct": 3.32,
+          "amount_total": 14243000.0
+        },
+        {
+          "key": "exterior",
+          "label": "외부마감",
+          "amount": 25810000,
+          "share_pct": 6.01,
+          "amount_total": 25797000.0
+        },
+        {
+          "key": "roof",
+          "label": "지붕·후레싱",
+          "amount": 39300000,
+          "share_pct": 9.16,
+          "amount_total": 39281000.0
+        },
+        {
+          "key": "electric",
+          "label": "전기·조명 공사",
+          "amount": 13500000,
+          "share_pct": 3.15,
+          "amount_total": 13493000.0
+        },
+        {
+          "key": "plumbing",
+          "label": "위생설비·온수난방·욕실자재",
+          "amount": 16250000,
+          "share_pct": 3.79,
+          "amount_total": 16242000.0
+        },
+        {
+          "key": "waterproof",
+          "label": "방수·미장·기포·방통",
+          "amount": 7500000,
+          "share_pct": 1.75,
+          "amount_total": 7496000.0
+        },
+        {
+          "key": "carpentry",
+          "label": "실내 목공사",
+          "amount": 28500000,
+          "share_pct": 6.64,
+          "amount_total": 28486000.0
+        },
+        {
+          "key": "kitchen",
+          "label": "씽크·수납공사",
+          "amount": 16000000,
+          "share_pct": 3.73,
+          "amount_total": 15992000.0
+        },
+        {
+          "key": "finish",
+          "label": "수장공사",
+          "amount": 25875000,
+          "share_pct": 6.03,
+          "amount_total": 25862000.0
+        },
+        {
+          "key": "window",
+          "label": "창호공사",
+          "amount": 40380000,
+          "share_pct": 9.41,
+          "amount_total": 40360000.0
+        },
+        {
+          "key": "misc",
+          "label": "기타공사",
+          "amount": 11900000,
+          "share_pct": 2.77,
+          "amount_total": 11894000.0
+        },
+        {
+          "key": "site",
+          "label": "부대공사",
+          "amount": 11000000,
+          "share_pct": 2.56,
+          "amount_total": 10995000.0
+        }
+      ],
+      "options": {
+        "bathroom": {
+          "base": 2,
+          "unit_amount": 3623000,
+          "note": "욕실자재(4,750,000) + 방수(2,500,000) ÷ 2개소 = 3,625,000원/개소"
+        },
+        "kitchen": {
+          "process_key": "kitchen",
+          "label": "주방/수납 포함",
+          "process_label": "씽크·수납공사"
+        },
+        "window": {
+          "included": true,
+          "per_py": 707600,
+          "basis": "원 견적서 시스템창호 35,380,000원 ÷ 50평 = 707,600원/평",
+          "label": "창호/샷시 교체"
+        }
+      },
+      "payment": {
+        "label": "10 / 30 / 30 / 20 / 10%",
+        "steps": [
+          {
+            "pct": 10,
+            "when": "계약과 동시"
+          },
+          {
+            "pct": 30,
+            "when": "터파기 공사 시"
+          },
+          {
+            "pct": 30,
+            "when": "골조공사 완료 후"
+          },
+          {
+            "pct": 20,
+            "when": "샷시틀 시공 시"
+          },
+          {
+            "pct": 10,
+            "when": "사용승인 후"
+          }
+        ]
+      },
+      "exclusions": [
+        "설계비·감리비",
+        "현장관리인",
+        "현황·경계측량",
+        "고용산재",
+        "기술지도계약",
+        "수도인입공사",
+        "에어컨",
+        "조경공사",
+        "지내력검사",
+        "견적 외 별도"
+      ],
+      "key_unit_prices": [
+        {
+          "item": "포크레인(0.2W)",
+          "spec": "터파기·되메우기·잡석깔기",
+          "unit": "일",
+          "unit_price": 700000
+        },
+        {
+          "item": "철근",
+          "spec": "HD16·13·10",
+          "unit": "ton",
+          "unit_price": 1122000
+        },
+        {
+          "item": "레미콘",
+          "spec": "15·25·270",
+          "unit": "㎥",
+          "unit_price": 108130
+        },
+        {
+          "item": "형틀",
+          "spec": "펌프카·형틀공·철근배근공·유로폼·비계",
+          "unit": "식",
+          "unit_price": 78000000
+        },
+        {
+          "item": "외부 구조물",
+          "spec": "철근콘크리트",
+          "unit": "식",
+          "unit_price": 12000000
+        },
+        {
+          "item": "지붕 단열재",
+          "spec": "비드법 가등급 THK220",
+          "unit": "㎡",
+          "unit_price": 33000
+        },
+        {
+          "item": "외부 벽 단열재",
+          "spec": "비드법 가등급 T135",
+          "unit": "㎡",
+          "unit_price": 15000
+        },
+        {
+          "item": "타일 시공비",
+          "spec": "줄눈 포함",
+          "unit": "㎡",
+          "unit_price": 35000
+        },
+        {
+          "item": "모노타일",
+          "spec": "W390",
+          "unit": "㎡",
+          "unit_price": 15000
+        },
+        {
+          "item": "아연도금강판(칼라강판)",
+          "spec": "각관·방수시트·내수합판 위",
+          "unit": "㎡",
+          "unit_price": 140000
+        },
+        {
+          "item": "배관·입선",
+          "spec": "-",
+          "unit": "평",
+          "unit_price": 170000
+        },
+        {
+          "item": "설비공사",
+          "spec": "급수·배수·위생기구·엑셀배관",
+          "unit": "평",
+          "unit_price": 190000
+        },
+        {
+          "item": "보일러",
+          "spec": "원격·각방제어·경동 콘덴싱",
+          "unit": "식",
+          "unit_price": 2000000
+        },
+        {
+          "item": "변기",
+          "spec": "대림·아메리칸스탠다드",
+          "unit": "ea",
+          "unit_price": 600000
+        },
+        {
+          "item": "콘솔형 세면기",
+          "spec": "수전 포함·인조대리석",
+          "unit": "식",
+          "unit_price": 1500000
+        },
+        {
+          "item": "욕조",
+          "spec": "아크릴",
+          "unit": "개소",
+          "unit_price": 400000
+        },
+        {
+          "item": "욕실장·거울",
+          "spec": "-",
+          "unit": "개소",
+          "unit_price": 400000
+        },
+        {
+          "item": "방수공사",
+          "spec": "배란다·화장실·조인트",
+          "unit": "식",
+          "unit_price": 2500000
+        },
+        {
+          "item": "기포·방통",
+          "spec": "몰탈·시멘트·장비·미장공",
+          "unit": "식",
+          "unit_price": 3500000
+        },
+        {
+          "item": "목공 노무비",
+          "spec": "천장·벽체 마감",
+          "unit": "식",
+          "unit_price": 18000000
+        },
+        {
+          "item": "목공 자재비",
+          "spec": "석고보드·합판·각재·계단재",
+          "unit": "식",
+          "unit_price": 9000000
+        },
+        {
+          "item": "키큰장",
+          "spec": "패트",
+          "unit": "식",
+          "unit_price": 4000000
+        },
+        {
+          "item": "아일랜드장",
+          "spec": "인조대리석",
+          "unit": "식",
+          "unit_price": 5000000
+        },
+        {
+          "item": "현관 신발장",
+          "spec": "패트",
+          "unit": "자",
+          "unit_price": 150000
+        },
+        {
+          "item": "도배 시공 노무",
+          "spec": "인",
+          "unit": "인",
+          "unit_price": 210000
+        },
+        {
+          "item": "강마루",
+          "spec": "이건",
+          "unit": "평",
+          "unit_price": 120000
+        },
+        {
+          "item": "실내 타일 노무",
+          "spec": "-",
+          "unit": "평",
+          "unit_price": 85000
+        },
+        {
+          "item": "실내 페인트 노무",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 6500000
+        },
+        {
+          "item": "시스템창호",
+          "spec": "공간창호(별첨)",
+          "unit": "ea",
+          "unit_price": 35380000
+        },
+        {
+          "item": "방문·포켓도어·행거도어",
+          "spec": "모티스 도어록 외",
+          "unit": "set",
+          "unit_price": 400000
+        },
+        {
+          "item": "중문",
+          "spec": "슬림도어·슬라이딩",
+          "unit": "식",
+          "unit_price": 1800000
+        },
+        {
+          "item": "현장관리비",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 2500000
+        },
+        {
+          "item": "운반·운임",
+          "spec": "화물비·지게차·크레인",
+          "unit": "식",
+          "unit_price": 1200000
+        },
+        {
+          "item": "준공청소",
+          "spec": "6인 작업",
+          "unit": "식",
+          "unit_price": 1200000
+        },
+        {
+          "item": "건축폐기물",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 3000000
+        },
+        {
+          "item": "건재·잡자재",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 4000000
+        },
+        {
+          "item": "중정 콘크리트 타설·폴리싱",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 5000000
+        },
+        {
+          "item": "토목배관·부지 평활",
+          "spec": "-",
+          "unit": "식",
+          "unit_price": 6000000
+        }
+      ],
+      "notes": [
+        "2023-05-31 견적 · 50평 단독주택 신축 · 시스템창호 포함",
+        "공과잡비 3,000,000원 + 기업이윤 30,000,000원 (금액 고정)",
+        "터파기·철근콘크리트·골조·지붕·외부마감 포함(신축 전체 공정)",
+        "원 견적서 갑지 표기 금액 429,000,000원(집계 계산 429,212,910원) · VAT 별도",
+        "5,000만 원 이상 · 신축 → 마범석 대표 직접 확인 필요"
+      ],
+      "defaults": {
+        "bathrooms": 2,
+        "window": true,
+        "kitchen": true
+      }
+    }
+  ]
+}
