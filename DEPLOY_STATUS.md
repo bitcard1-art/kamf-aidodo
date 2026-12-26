@@ -2001,3 +2001,21 @@
   - **보호** `/mcp/public` 9도구 schema SHA-256 `55a2dbd4…530aa` 무변경 · 회귀 `/`·`/indeco-demo/`·`/indeco-demo/en/`·`/seoul-sikdang/`·`/mio-demo/`·`/for-owners/` 200.
 - **도도 광장**: TRACE-1345 (d4:배은영 · ops · done).
 - **남은 것** GSC 수동 색인 요청 · D+7(1-1)·D+14(1-8) 스케줄은 그대로 유효(구 URL도 canonical → /design-works/) · 마범석 대표 공식 확인 · [테스트/시연] 표기는 사장님 동의(연결) 시 제거.
+
+## 2026-12-26 (81차) — 📞 디자인웍스 대표 전화 `010-3682-0723`(마범석 대표 휴대폰) 전면 교체 — 정본·JSON-LD·llms·52140 디렉토리·KAMF DB·검색 API(대표 지정 공개 휴대폰 명단) 배포
+
+사용자 지시(2026-12-26 17:07 KST · 마범석 대표와 4분 26초 통화 직후 + 휴대폰 사진): "전화번호가 그 마법석, 그 휴대폰 번호로만 전화번호를 변경해 주고 그 일반 전화는 안, 안, 안 받는데 그냥 휴대폰 번호로 될 수 있게끔 해 주고" → 기존 일반전화 `063-856-0723` → 마범석 대표 휴대폰 **`010-3682-0723`**(`+82-10-3682-0723` · `tel:+821036820723`).
+
+- **① 정본·이전 주소 페이지** (`design-works/index.html` · `indeco-design/index.html`) — meta description·og·twitter, JSON-LD `telephone: "+82-10-3682-0723"` · `ContactAction.urlTemplate: tel:+821036820723` · FAQ 본문, 화면 전화 링크 4곳(`tel:+821036820723`), 위치표 전화 행에 각주 `마범석 대표 휴대폰 · 2026-12-26 대표 확인(기존 일반전화는 받지 않음)` 추가. 옛 번호 `063-856-0723` 화면·링크·JSON-LD 0건.
+- **② llms 문서** — `/design-works/`·`/indeco-design/` llms.txt·llms-full.txt, 루트 llms.txt·llms-full.txt, `/indeco-demo/`·`/indeco-demo/en/` 배너·llms 의 정본 전화 안내까지 010-3682-0723(+82-10-3682-0723 · 마범석 대표 휴대폰)으로 통일. 옛 번호 0건.
+- **③ 52140 디렉토리 JSON** — `data/regions/52140.json` `extra.KAMF4030953922.phone` 010-3682-0723 · src 에 전화 변경 이력 추가.
+- **④ Supabase KAMF DB** — `kamf_stores(store_key=indeco-design)` phone 010-3682-0723 · notice `전화 010-3682-0723(마범석 대표 휴대폰).` · updated_by `kamf_designworks_phone_20261226` · `kamf_consents` memo · `kamf_place_scores(place_key=manual:indeco-design)` raw_sources.phone·source_note. 백업 `work/design-works-phone-20261226/db_before.json`.
+- **⑤ 검색 API(b2b-aidodo-api 커밋 `a3add73`)** — KAMF 공개 전화 로직(`isBusinessPhone`)은 01x 휴대폰을 공개 사업장 번호에서 제외(2026-12-25 정책)라 DB만 바꾸면 검색 응답의 phone 이 사라짐(실측 null) → **매장 대표가 공개 연락처로 직접 지정한 번호 명단 `data/kamf-owner-public-phones.json` 신설**(`indeco-design: 010-3682-0723` · 마범석 대표 2026-12-26 통화 확인) → `src/kamfPublicInfo.js ownerDesignatedPublicPhone()` · `src/kamfPlacesSearch.js profileRowToStore/placeScoresRowToStore` 가 명단에 오른 번호만 `phonePublic=true` 로 원문 공개(명단 밖 휴대폰은 기존 정책 유지) · `test/kamf-owner-public-phone.test.js` 신규. 서울 Lightsail `/opt/b2b-aidodo-api` 배포(`.deploy-commit a3add73` · `node --check` OK · 2026-12-26 08:26:06 UTC 재시작 · MainPID 2825691 · active · NRestarts 0 · `/health` 200 · `/v1/kamf/health` 200).
+- **⑥ 라이브 실측** — `GET /design-works/` 200 · 010-3682-0723 **17회** · 063-856-0723 **0건** · JSON-LD `telephone +82-10-3682-0723` · ContactAction `tel:+821036820723` / `/indeco-design/` 200 · 17회 · 0건(canonical → /design-works/) · llms 6문서 old 0건 · `/data/regions/52140.json` extra phone 010-3682-0723.
+  - **Playwright 라이브** 1440×900 넘침 0 · 콘솔 0 · 이미지 9/9 · 4,886px → `/workspace/downloads/design-works-phone-1440.png` · 390×844 넘침 0 · 콘솔 0 · 9/9 · 8,527px → `/workspace/downloads/design-works-phone-390.png`.
+  - **KAMF 검색 API** `places-search` area=전북특별자치도 익산시: `디자인웍스`·`인데코디자인` 둘 다 1순위 `디자인웍스 (구 인데코디자인)` · **phone 010-3682-0723** · public_phone 010-3682-0723 · phone_public true · store_key `indeco-design` · directory_verified. MCP `/mcp/public` `kamf_search_stores` 두 질의 모두 1순위 · text `전화 010-3682-0723 (공개 사업장 번호)`. 브라우저 `?q=디자인웍스&region=52140` 목록 1위 카드·상세에 010-3682-0723 표시 · 옛 번호 0건.
+  - **보호** `/mcp/public` 9도구 schema SHA-256 `55a2dbd4…530aa` 무변경 · 회귀 `/`·`/indeco-demo/`·`/indeco-demo/en/`·`/seoul-sikdang/`·`/mio-demo/`·`/for-owners/` 200 · IndexNow(12 URL) HTTP 200.
+  - **테스트** `node --test test/kamf-*.test.js` 398건 중 397 PASS · 1 FAIL 은 기존 `kamf-consent.test.js` 전체 매장 수 기대값(658 vs 7,595,258 · 이번 변경 무관).
+- **커밋**: `22be762`(kamf-aidodo) · `a3add73`(b2b-aidodo-api) → `origin/main` 푸시 · DEPLOY_STATUS 81차.
+- **도도 광장**: TRACE-1354 (d4:배은영 · ops · done).
+- **남은 것**: KAMF 앱 캐시(서비스워커)로 폰에 옛 번호가 남아 보이면 새로고침 · 네이버·구글 등 외부 채널 노출 번호는 이번 범위 밖 · 마범석 대표 공식 확인 문구는 기존대로 유지.
