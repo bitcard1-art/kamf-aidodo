@@ -687,10 +687,19 @@
       try {
         map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true });
       } catch (e) { return; }
-      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 19, keepBuffer: 4, updateWhenIdle: false, updateWhenZooming: false,
-        attribution: 'Tiles © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+      /* 2026-12-26 — Esri World Street Map 은 한국 고배율에서 "Map data not yet available" 회색 빈 타일(HTTP 200)을
+         돌려주므로 표준 OSM 타일로 교체, 실패하면 OSM 프랑스 CDN 으로 폴백. */
+      var tl = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19, maxNativeZoom: 19, keepBuffer: 4, updateWhenIdle: false, updateWhenZooming: false,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
       }).addTo(map);
+      var oaTileBad = 0, oaTileFb = false;
+      tl.on('tileerror', function () {
+        oaTileBad++;
+        if (oaTileFb || oaTileBad < 2) return;
+        oaTileFb = true;
+        try { tl.setUrl('https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png'); } catch (e) {}
+      });
       L.circle([c.ref.lat, c.ref.lng], {
         radius: 1000, color: '#0E5B52', weight: 1, opacity: .75, dashArray: '4 5', fill: false
       }).addTo(map);

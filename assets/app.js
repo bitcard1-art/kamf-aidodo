@@ -24,7 +24,7 @@
     jsqr: { src: 'assets/jsqr.min.js?v=20261221perf1', ok: function () { return typeof window.jsQR === 'function'; } },
     'pay-welfare': { src: 'assets/pay-welfare.js?v=20261222terms1', ok: function () { return !!window.KAMF_PAY_WELFARE; } },
     flywheel: { src: 'assets/flywheel.js?v=20261222qrfix1', deps: ['qrcode'], ok: function () { return !!window.KAMF_FLYWHEEL; } },
-    'owner-area': { src: 'assets/owner-area.js?v=20261221perf1', ok: function () { return !!window.KAMF_OWNER_AREA; } },
+    'owner-area': { src: 'assets/owner-area.js?v=20261226mapfix1', ok: function () { return !!window.KAMF_OWNER_AREA; } },
     'owner-crm': { src: 'assets/owner-crm.js?v=20261221perf1', deps: ['qrcode', 'flywheel'], ok: function () { return !!window.KAMF_OWNER_CRM; } }
   };
   const kamfLazyPending = {};
@@ -8904,19 +8904,22 @@
         if (dfSheetIsCollapsed()) return;
         dfSheetSetCollapsed(true, { hist: true });
       });
-      /* 2026-12-21 — 느린 OSM 단일 서버 대신 Esri 글로벌 CDN(World Street Map) 타일로 바꾸고,
-         패닝·줌 중 빈 타일 멈칫거림을 줄이는 옵션을 켠다. Esri 가 막히면 OSM 으로 조용히 폴백. */
-      const FAST_TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
-      const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+      /* 2026-12-26 — Esri World Street Map 이 한국 고배율(줌 14+)에서 회색 "Map data not yet available"
+         빈 타일을 HTTP 200 으로 돌려줘(tileerror 폴백도 안 걸림) 표준 OpenStreetMap 타일로 교체.
+         실제 확인: 용인·익산 줌 12~17 과 나트랑 모두 도로·건물·지명이 정상, 타일 응답도 가장 빠름(Fastly 엣지).
+         OSM 표준이 막히면 OSM 프랑스(별도 CDN)로 조용히 폴백. */
+      const FAST_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+      const OSM_TILES = 'https://a.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png';
       const tiles = L.tileLayer(FAST_TILES, {
         maxZoom: 19,
+        maxNativeZoom: 19,
         keepBuffer: 4,
         updateWhenIdle: false,
         updateWhenZooming: false,
-        attribution: 'Tiles © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — Esri, HERE, Garmin, © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+        attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
       });
       /* 2026-12-23 — 지도 타일이 하얗게 비던 문제 대응: 새 화면을 부를 때마다 "받은 타일"을 0으로 다시 세고,
-         5초 안에 한 장도 못 받았거나 연속 오류가 나면 Esri → OSM 으로 바꾸고, OSM 도 실패하면 실패 안내로 넘긴다. */
+         5초 안에 한 장도 못 받았거나 연속 오류가 나면 OSM → OSM 프랑스로 바꾸고, 그마저 실패하면 실패 안내로 넘긴다. */
       let okTiles = 0, badTiles = 0, tileFallback = false, tileWatch = null;
       const armTileWatch = function () {
         clearTimeout(tileWatch);
