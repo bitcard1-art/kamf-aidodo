@@ -5897,7 +5897,7 @@
         '</div>' +
       '</div>' +
       '<div class="ik-card-foot">' +
-        '<button type="button" class="ik-btn p ik-card-more" data-gp-detail="' + i + '">' + L5('매장 정보', 'Store info', 'Thông tin quán', '店舗情報', '店家資訊') + '</button>' +
+        '<button type="button" class="ik-btn p ik-card-more" data-gp-detail="' + i + '">' + dfEntityWord(it) + '</button>' +
       '</div></article>';
   }
 
@@ -6000,6 +6000,7 @@
       return;
     }
     gpLast = list;
+    dfStoreCacheRemember(list);
     gpLastData = d;
     gpLastQ = q || '';
     /* 총 건수·현재 노출 건수 — 서버가 준 전체(found_total)와 지금 그린 수(list.length)를 함께 보여 준다. */
@@ -6398,6 +6399,10 @@
       try { nm = dfLinkedNameKey(T(b.name)); } catch (e) { nm = dfLinkedNameKey(b.name); }
       if (nm && nm === nk) return k;
     }
+    /* ④ 정적 폴백 — 정본 페이지가 확인된 매장(디자인웍스·서울식당)은 API 가 store_key 를 못 줘도(타임아웃)
+       연결 매장으로 본다 — '사장님 연결 전'으로 떨어지지 않게 (2026-12-27). */
+    const spk = (typeof dfStorePageKeyFor === 'function') ? dfStorePageKeyFor(it) : '';
+    if (spk) return spk;
     return '';
   }
   let dfDetailToken = 0;
@@ -7241,8 +7246,78 @@
     'indeco-design': {
       page: 'https://kamf.aidodo.kr/design-works/',
       panc: 'https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa'
+    },
+    'seoul-sikdang': {
+      page: 'https://kamf.aidodo.kr/seoul-sikdang/'
     }
   };
+  /* 2026-12-27 의장 지시 — API 가 타임아웃으로 store_key 를 못 줘도, 정본 페이지가 확인된 매장은
+     이름·주소 정적 폴백으로 잇는다(디자인웍스·서울식당). '사장님 연결 전'으로 떨어지거나 정본 링크가 사라지지 않게. */
+  function dfStorePageKeyFor(it) {
+    const sk = String((it && (it.store_key || it.storeKey)) || '').trim();
+    if (sk && KAMF_STORE_PAGES[sk]) return sk;
+    const nm = String((it && it.name) || '').replace(/\s+/g, '');
+    if (!nm) return '';
+    if (/디자인웍스|인데코디자인/.test(nm)) return 'indeco-design';
+    if (nm === '서울식당' && /익산/.test(String((it && it.address) || ''))) return 'seoul-sikdang';
+    return '';
+  }
+  function dfStorePageFor(it) {
+    const k = dfStorePageKeyFor(it);
+    return k ? KAMF_STORE_PAGES[k] : null;
+  }
+  /* 매장 프로필 최근 성공값 캐시(localStorage) — 검색 응답이 프로필 없이(타임아웃) 와도
+     소개글·영업시간·홈페이지·연결 상태를 지난 성공값으로 메운다(2026-12-27). */
+  const KAMF_STORE_CACHE_KEY = 'kamf.storeprofile.v1';
+  function dfStoreCacheRead() { try { return JSON.parse(localStorage.getItem(KAMF_STORE_CACHE_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function dfStoreCacheRemember(list) {
+    try {
+      const c = dfStoreCacheRead();
+      let dirty = false;
+      (list || []).forEach(function (it) {
+        if (!it) return;
+        const k = dfStorePageKeyFor(it);
+        if (!k) return;
+        const rec = {
+          store_key: it.store_key || '', promo_text: it.promo_text || '', notice: it.notice || '',
+          hours: it.hours || '', homepage: it.homepage || '', website: it.website || '', phone: it.phone || '',
+          owner_connected: it.owner_connected === true, registered_profile: it.registered_profile === true,
+          consent_verified: it.consent_verified === true
+        };
+        if (!rec.promo_text && !rec.store_key && !rec.homepage) return;
+        c[k] = rec; dirty = true;
+      });
+      if (dirty) localStorage.setItem(KAMF_STORE_CACHE_KEY, JSON.stringify(c));
+    } catch (e) {}
+  }
+  function dfStoreCacheMerge(it) {
+    if (!it) return it;
+    try {
+      const k = dfStorePageKeyFor(it);
+      if (!k) return it;
+      const rec = dfStoreCacheRead()[k];
+      if (!rec) return it;
+      if (!it.store_key && rec.store_key) it.store_key = rec.store_key;
+      if (!it.promo_text && rec.promo_text) it.promo_text = rec.promo_text;
+      if (!it.notice && rec.notice) it.notice = rec.notice;
+      if (!it.hours && rec.hours) it.hours = rec.hours;
+      if (!it.homepage && rec.homepage) it.homepage = rec.homepage;
+      if (!it.website && rec.website) it.website = rec.website;
+      if (!it.phone && rec.phone) it.phone = rec.phone;
+      if (rec.owner_connected || rec.registered_profile) { it.owner_connected = true; it.registered_profile = true; it.consent_verified = true; }
+      return it;
+    } catch (e) { return it; }
+  }
+  /* 업종에 맞는 정보 표기 — 인테리어·건축·기업형 업체는 '매장 정보' 대신 '사업장 정보' (2026-12-27 의장 지시). */
+  function dfEntityWord(it) {
+    try {
+      const et = String((it && (it.entity_type || it.badge_key)) || '').toLowerCase();
+      const cat = String((it && (it.category || [it.catL, it.catM, it.catS].filter(Boolean).join(' '))) || '');
+      if (et === 'sme' || et === 'public' || et === 'b2b' || et === 'corp') return L5('사업장 정보', 'Business info', 'Thông tin doanh nghiệp', '事業所情報', '事業資訊');
+      if (/인테리어|건축|시공|디자인|설비|공사|제조|도매|유통|법인|부동산|컨설팅|회계|법무|세무|광고|마케팅|소프트웨어|엔지니어링|인쇄|물류|공장|연구소|학원/.test(cat)) return L5('사업장 정보', 'Business info', 'Thông tin doanh nghiệp', '事業所情報', '事業資訊');
+    } catch (e) {}
+    return L5('매장 정보', 'Store info', 'Thông tin quán', '店舗情報', '店家資訊');
+  }
   function dfWebUrl(u) {
     const s = String(u || '').trim();
     if (!s) return '';
@@ -7260,11 +7335,11 @@
     const notice = String(it.notice || '').trim();
     const hours = String(it.hours || it.opening_hours || '').trim();
     const site = dfWebUrl(it.website || it.homepage || '');
-    const links = KAMF_STORE_PAGES[String(linkedKey || it.store_key || it.storeKey || '').trim()] || null;
+    const links = KAMF_STORE_PAGES[String(linkedKey || it.store_key || it.storeKey || '').trim()] || dfStorePageFor(it);
     const page = dfWebUrl((links && links.page) || it.detail_url || '');
     const panc = dfWebUrl((links && links.panc) || it.panc_url || '');
     if (!promo && !notice && !site && !page) return '';
-    const head = L5('매장 정보', 'Store info', 'Thông tin quán', '店舗情報', '店家資訊');
+    const head = dfEntityWord(it);
     const host = dfUrlHost(site);
     return '<section class="df-dt-about" aria-label="' + esc(head) + '">' +
       '<h3 class="df-dt-about-h">' + esc(head) + '</h3>' +
@@ -7429,6 +7504,13 @@
   /* 선택한 매장 1곳만 — 지도에는 이 핀 하나만 zoom 17, 하단 시트에는 4단 상세 카드 한 장만 */
   function dfShowDetail(it, opts) {
     if (!it || !it.name) return;
+    /* 2026-12-27 의장 지시 — 정본 페이지가 있는 매장(디자인웍스·서울식당)을 검색 결과에서 탭하면
+       상세 시트를 한 번 더 거치지 않고 한 번에 정본 페이지(/design-works/ · /seoul-sikdang/)로 연다. */
+    if (!(opts && (opts.fromHist || opts.noCanonical))) {
+      const sp = dfStorePageFor(it);
+      if (sp && sp.page) { try { window.location.href = sp.page; return; } catch (e) {} }
+    }
+    it = dfStoreCacheMerge(it);
     /* 상세를 열기 전 목록 스크롤 위치 — 뒤로 가기로 돌아오면 그 자리로 복원한다 (2026-12-22) */
     if (!dfDetail) { try { dfHistReturnScroll = Math.round(window.scrollY || window.pageYOffset || 0); } catch (e) { dfHistReturnScroll = -1; } }
     dfHistScrollSeq += 1;   /* 남아 있는 스크롤 복원 재시도 취소 */

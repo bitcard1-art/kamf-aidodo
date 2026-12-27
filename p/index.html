@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KAMF 매장 페이지 (공통 동적 템플릿)</title>
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0E5B52">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{--teal:#0E5B52;--teal-2:#0A473F;--teal-ink:#123D36;--ink:#16241F;--muted:#5B6B66;--muted-2:#7E8C87;--line:#DDE6E2;--mint:#EFF7F3;--mint-2:#BFE0D2;--gold:#B08344;--warn:#8A4B12;}
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#F7FBF9,#FFFFFF 42%);font-family:Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.62;letter-spacing:-.01em;overflow-x:clip;max-width:100%}
+  .hdr{border-bottom:1px solid var(--line);background:#fff}
+  .hdr-in{max-width:860px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
+  .brand img{height:26px;width:auto;display:block}
+  .brand b{font-size:15px}
+  .brand em{font-style:normal;font-size:11.5px;color:var(--muted-2);font-weight:650}
+  .hdr nav a{font-size:12.5px;font-weight:760;color:var(--teal-ink);text-decoration:none;border:1px solid var(--line);border-radius:10px;padding:7px 11px;white-space:nowrap}
+  main{flex:1;max-width:860px;width:100%;margin:0 auto;padding:20px 16px 44px;min-width:0}
+  .crumb{font-size:12.5px;color:var(--muted);margin:0 0 12px}
+  .crumb a{color:var(--teal-ink);text-decoration:none;font-weight:700}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;padding:0;list-style:none}
+  .badges li{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;border:1px solid var(--mint-2);background:var(--mint);color:var(--teal)}
+  .badges li.warn{background:#FBF7F1;border-color:#EBDCC6;color:var(--warn)}
+  h1{margin:6px 0 0;font-size:clamp(24px,6.4vw,34px);line-height:1.24;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+  .sub{margin:5px 0 0;font-size:14px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
+  .card{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px 13px;min-width:0}
+  dl.info{margin:0;display:grid;gap:8px}
+  dl.info div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;min-width:0}
+  dl.info dt{font-size:12px;font-weight:800;color:var(--teal);margin:0;padding-top:2px}
+  dl.info dd{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere;word-break:break-word;min-width:0}
+  a{color:var(--teal-ink)}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;min-width:0}
+  .btn{flex:1 1 auto;min-width:0;max-width:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:800;color:var(--ink);text-decoration:none;text-align:center;overflow-wrap:anywhere}
+  .btn:hover{border-color:var(--mint-2);background:var(--mint)}
+  .btn.p{background:var(--teal);border-color:var(--teal);color:#fff;flex:1 1 100%}
+  .btn.p:hover{background:var(--teal-2)}
+  .claim{margin:22px 0 0;border:1px solid var(--mint-2);background:var(--mint);border-radius:16px;padding:14px 14px 13px}
+  .claim p{margin:0 0 10px;font-size:13.5px;color:#2C4A44;word-break:keep-all}
+  .claim strong{color:var(--teal-ink)}
+  .note{margin:14px 0 0;font-size:11.8px;line-height:1.6;color:var(--muted-2);word-break:keep-all}
+  .msg{margin:26px 0;text-align:center;color:var(--muted)}
+  .msg b{display:block;font-size:17px;color:var(--ink);margin-bottom:6px}
+  footer{border-top:1px solid var(--line);background:#fff}
+  .foot{max-width:860px;margin:0 auto;padding:14px 16px 20px;font-size:11.5px;line-height:1.75;color:var(--muted-2)}
+  .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media (min-width:640px){main{padding:30px 20px 52px}.btn{flex:0 1 auto}.btn.p{flex:0 1 auto}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/" aria-label="KAMF 홈">
+      <img src="/assets/aidodo-logo-mark.png" alt="AIDODO">
+      <span><b>KAMF</b> <em>매장 안내</em></span>
+    </a>
+    <nav aria-label="바로가기"><a href="/">매장 찾기 →</a></nav>
+  </div>
+</header>
+<main id="pMain">
+  <nav class="crumb" aria-label="위치 경로"><a href="/">KAMF 매장 찾기</a> › <span id="pCrumb">매장 정보</span></nav>
+  <div id="pBody"><p class="msg">매장 정보를 불러오는 중…</p></div>
+</main>
+<footer>
+  <div class="foot"><p>KAMF 공개 정보 안내 · <a href="/">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · kamf.aidodo.kr</p></div>
+</footer>
+<script>
+(function () {
+  'use strict';
+  var qs = new URLSearchParams(location.search);
+  var code = String(qs.get('code') || '').trim();
+  var id = String(qs.get('id') || '').trim();
+  var body = document.getElementById('pBody');
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function fail(title, desc) {
+    body.innerHTML = '<p class="msg"><b>' + esc(title) + '</b>' + esc(desc || '') + '</p>' +
+      '<div class="links"><a class="btn p" href="/">KAMF 매장 찾기로 가기 →</a></div>';
+  }
+  if (!/^\d{5}$/.test(code) || !id) { fail('매장 주소가 올바르지 않습니다.', 'KAMF 검색에서 매장을 찾아 다시 들어와 주세요.'); return; }
+
+  Promise.all([
+    fetch('data/regions/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
+    fetch('data/regions/' + code + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('region ' + r.status); return r.json(); })
+  ]).then(function (res) {
+    var man = res[0], region = res[1];
+    var sido = region.sido || '', sigungu = region.sigungu || '';
+    (man.sido || []).forEach(function (sd) {
+      (sd.sigungu || []).forEach(function (sg) {
+        if (String(sg.code) === code) { sido = sd.name || sido; sigungu = sg.name || sigungu; }
+      });
+    });
+    var L = region.L || [], M = region.M || [], S = region.S || [], D = region.D || [], P = region.P || [];
+    var items = region.items || [];
+    var row = null;
+    for (var i = 0; i < items.length; i++) {
+      var r = items[i];
+      var rid = (P[r[0]] || '') + r[1];
+      if (String(rid) === id) { row = r; break; }
+    }
+    if (!row) { fail('매장을 찾을 수 없습니다.', '이 지역 데이터에 없는 매장입니다. KAMF 검색에서 다시 찾아 주세요.'); return; }
+    var name = [row[2], row[3]].filter(Boolean).join(' ').trim();
+    var catL = L[row[4]] || '', catM = M[row[5]] || '', catS = S[row[6]] || '';
+    var cat = [catL, catM, catS].filter(Boolean).join(' / ');
+    var dong = D[row[7]] || '';
+    var addrPart = String(row[8] || '').trim();
+    var address = [sido, sigungu, addrPart].filter(Boolean).join(' ').replace(/\s+/g, ' ').trim();
+    var lat = isFinite(Number(row[9])) ? Number(row[9]) : null;
+    var lng = isFinite(Number(row[10])) ? Number(row[10]) : null;
+    var floor = row[11] || '', ho = row[12] || '';
+    var ex = (region.extra && region.extra[id]) || {};
+    var phone = ex.phone || '';
+    var website = ex.website || '';
+    var hours = ex.hours || '';
+    var gmaps = ex.gmaps || '';
+    var gr = (ex.gr != null && isFinite(Number(ex.gr)) && Number(ex.gr) > 0) ? Number(ex.gr) : null;
+    var gc = (ex.gc != null && isFinite(Number(ex.gc)) && Number(ex.gc) > 0) ? Number(ex.gc) : null;
+
+    document.title = name + ' — ' + [sigungu, catS || catM].filter(Boolean).join(' ') + ' | KAMF';
+    document.getElementById('pCrumb').textContent = name;
+
+    var rowsHtml = '';
+    function rowHtml(k, v, raw) {
+      if (!v) return '';
+      rowsHtml += '<div><dt>' + esc(k) + '</dt><dd>' + (raw ? v : esc(v)) + '</dd></div>';
+    }
+    rowHtml('주소', address);
+    rowHtml('업종', cat);
+    if (dong) rowHtml('동', dong);
+    if (phone) rowHtml('전화', '<a href="tel:' + esc(String(phone).replace(/[^0-9+]/g, '')) + '">' + esc(phone) + '</a>', true);
+    if (hours) rowHtml('영업시간', hours);
+    if (website) rowHtml('웹사이트', '<a href="' + esc(website) + '" target="_blank" rel="noopener noreferrer">' + esc(website.replace(/^https?:\/\//, '').replace(/\/$/, '')) + ' ↗</a>', true);
+    if (gr != null) rowHtml('평점', '★ ' + gr + (gc ? ' (' + gc.toLocaleString() + ')' : ''));
+    if (floor || ho) rowHtml('층·호', [floor, ho].filter(Boolean).join(' '));
+    if (lat != null && lng != null) rowHtml('좌표', lat.toFixed(6) + ', ' + lng.toFixed(6));
+
+    var q = encodeURIComponent(name + ' ' + address);
+    var naver = 'https://map.naver.com/p/search/' + q;
+    var kakao = (lat != null && lng != null)
+      ? ('https://map.kakao.com/link/map/' + encodeURIComponent(name) + ',' + lat + ',' + lng)
+      : ('https://map.kakao.com/?q=' + q);
+    var google = gmaps || ((lat != null && lng != null)
+      ? ('https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng)
+      : ('https://www.google.com/maps/search/?api=1&query=' + q));
+
+    var hasContact = !!phone || !!website || !!hours || gr != null;
+    var claim = '/consent/?name=' + encodeURIComponent(name) +
+      (cat ? '&cat=' + encodeURIComponent(catS || catM || cat) : '') +
+      '&addr=' + encodeURIComponent(address) +
+      (sigungu ? '&city=' + encodeURIComponent(sigungu) : '') +
+      '&id=' + encodeURIComponent(id);
+
+    body.innerHTML =
+      '<ul class="badges"><li>' + (hasContact ? '공개 정보 확인됨' : '공개 디렉토리 정보') + '</li>' +
+      (hasContact ? '' : '<li class="warn">상세 정보는 사장님 연결 후</li>') + '</ul>' +
+      '<h1>' + esc(name) + '</h1>' +
+      '<p class="sub">' + esc([sido, sigungu, catS || catM].filter(Boolean).join(' · ')) + '</p>' +
+      '<div class="card"><dl class="info">' + rowsHtml + '</dl>' +
+      '<div class="links">' +
+        '<a class="btn p" href="' + esc(naver) + '" target="_blank" rel="noopener noreferrer">지도에서 보기 (네이버) ↗</a>' +
+        '<a class="btn" href="' + esc(kakao) + '" target="_blank" rel="noopener noreferrer">카카오맵 ↗</a>' +
+        '<a class="btn" href="' + esc(google) + '" target="_blank" rel="noopener noreferrer">구글 지도 ↗</a>' +
+      '</div></div>' +
+      '<div class="claim"><p><strong>' + esc(name) + '</strong> 사장님이신가요? 로그인하면 이 매장을 연결하고 소개·영업시간·메뉴·예약을 직접 채울 수 있습니다.</p>' +
+      '<div class="links"><a class="btn p" href="' + esc(claim) + '">사장님 클레임 · 내 가게 연결 →</a></div></div>' +
+      '<p class="note">공개 상가 정보(' + esc((man.src || '소상공인시장진흥공단 상가(상권)정보')) + ')에서 가져온 기본 정보입니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 표시하지 않으며, 없는 값은 지어내지 않습니다. KAMF는 검색 순위를 보장하지 않습니다.</p>';
+  }).catch(function () {
+    fail('매장 정보를 불러오지 못했습니다.', '잠시 뒤 다시 시도하거나 KAMF 검색에서 찾아 주세요.');
+  });
+})();
+</script>
+</body>
+</html>

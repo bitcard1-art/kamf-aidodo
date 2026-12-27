@@ -2575,11 +2575,16 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-dt-about-fact{margin:7px 0 0;font-size:11.6px;line-height:1.45;color:#5A6F6A;word-break:keep-all;}
 .df-dt-about-fact b{font-weight:800;color:#33443F;margin-right:2px;}
 .df-dt-about-links{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0;}
-.df-dt-about-link{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:6px 10px;border-radius:11px;border:1px solid #CFE3DD;background:#fff;font-family:inherit;font-size:12.2px;font-weight:790;color:#123B33;text-decoration:none;line-height:1.3;box-sizing:border-box;text-align:center;white-space:nowrap;}
+.df-dt-about-link{flex:1 1 auto;min-width:0;max-width:100%;display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:6px 10px;border-radius:11px;border:1px solid #CFE3DD;background:#fff;font-family:inherit;font-size:12.2px;font-weight:790;color:#123B33;text-decoration:none;line-height:1.3;box-sizing:border-box;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:break-word;}
 .df-dt-about-link.is-p{flex:1 1 100%;background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 8px 18px -12px rgba(14,91,82,.7);}
 .df-dt-about-link:hover{border-color:var(--mint-2);background:#F8FCFA;}
 .df-dt-about-link.is-p:hover{background:var(--teal-2);border-color:var(--teal);}
 .df-dt-about-n{margin:8px 0 0;font-size:10.8px;line-height:1.5;color:#7A8C87;word-break:keep-all;}
+/* 2026-12-27 모바일(360·390) 좌측 잘림·가로 넘침 방지 — 상세 시트 안 어떤 긴 링크·글자도 폭 밖으로 밀지 않는다 */
+#dfDetail{max-width:100%;overflow-x:hidden;}
+.df-dt,.df-dt-about,.df-dt-about-links{max-width:100%;min-width:0;}
+.df-dt-about,.df-dt-about-d,.df-dt-about-fact{overflow-wrap:anywhere;}
+.df-results{max-width:100%;overflow-x:hidden;}
 .df-dt-foot{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin:5px 0 0;}
 .df-dt-all{border:0;background:transparent;padding:4px 0;font-family:inherit;font-size:12px;font-weight:760;color:var(--teal-ink);cursor:pointer;}
 .df-dt-all:hover{text-decoration:underline;}
