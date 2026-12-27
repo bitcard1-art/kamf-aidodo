@@ -4,7 +4,10 @@
    · 고객 개인정보·동호수·지번 없음 */
 (function () {
   'use strict';
-  var RULES_URL = 'quote-rules.json';
+  var RULES_URL = '/design-works/quote-rules.json';
+  /* 대표님이 KAMF 사장님 모드에서 저장한 단가표(선택) — 있으면 위 기본 규칙에 덮어쓴다 (2026-12-27) */
+  var OWNER_CONFIG_URL = 'https://api.aidodo.kr/v1/kamf/design-works/indeco-design/config';
+  var ownerCfg = null;
   var KAMF_URL = 'https://kamf.aidodo.kr/?q=%EB%94%94%EC%9E%90%EC%9D%B8%EC%9B%8D%EC%8A%A4&region=52140';
   var TEL = 'tel:+821036820723';
   var MAIL = 'mabeom69@naver.com';
@@ -134,7 +137,7 @@
     if (isNaN(st.bath) || st.bath < 0) { st.bath = 0; $('aqBath').value = 0; }
     if (st.bath > 20) { st.bath = 20; $('aqBath').value = 20; }
 
-    hint.textContent = type.base_py_source + ' · 기준 ' + fmtAmt(type.reported_per_py) + '원/평 (VAT 별도)';
+    hint.textContent = type.base_py_source + ' · 기준 ' + fmtAmt(type.reported_per_py) + '원/평 (VAT 별도)' + (type.ownerOverride ? ' · 대표님 설정 단가 반영' : '');
     var r = compute(type, st.pyeong, st.bath, st.win, st.kitchen);
     var h = '';
 
@@ -216,10 +219,48 @@
     applyType(currentId, false);
   }
 
+  /* 대표님 설정 단가(사장님 모드 저장값)를 기본 규칙에 반영 — 평당 기준 단가를 바꾸면 공정·옵션 금액도 같은 비율로 다시 계산한다. */
+  function applyOwnerPricing(cfg) {
+    if (!cfg || !cfg.pricing) return;
+    var p = cfg.pricing;
+    if (p.range_pct && isFinite(p.range_pct) && p.range_pct > 0 && p.range_pct <= 30) rules.calc.range_pct = p.range_pct;
+    rules.types.forEach(function (t) {
+      var o = p.types && p.types[t.id];
+      if (!o) return;
+      var per = Number(o.per_py);
+      if (!(isFinite(per) && per > 0) || !t.reported_total) return;
+      var factor = (per * t.base_py) / t.reported_total;
+      t.reported_per_py = Math.round(per);
+      t.reported_total = Math.round(per * t.base_py);
+      t.computed_total = Math.round(t.computed_total * factor);
+      (t.processes || []).forEach(function (pr) { pr.amount = Math.round(pr.amount * factor); });
+      if (t.overhead && t.overhead.amount) t.overhead.amount = Math.round(t.overhead.amount * factor);
+      if (t.profit && t.profit.amount) t.profit.amount = Math.round(t.profit.amount * factor);
+      if (t.options && t.options.bathroom) {
+        var bu = Number(o.bathroom_unit);
+        if (isFinite(bu) && bu > 0) t.options.bathroom.unit_amount = Math.round(bu);
+        else if (t.options.bathroom.unit_amount) t.options.bathroom.unit_amount = Math.round(t.options.bathroom.unit_amount * factor);
+      }
+      if (t.options && t.options.window) {
+        var wp = Number(o.window_per_py);
+        if (isFinite(wp) && wp > 0) t.options.window.per_py = Math.round(wp);
+        else if (t.options.window.per_py) t.options.window.per_py = Math.round(t.options.window.per_py * factor);
+      }
+      t.ownerOverride = true;
+    });
+  }
+
   function boot() {
     fetch(RULES_URL, { cache: 'no-store' })
       .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-      .then(function (json) { rules = json; init(); })
+      .then(function (json) {
+        rules = json;
+        return fetch(OWNER_CONFIG_URL, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { ownerCfg = j && j.config ? j.config : null; })
+          .catch(function () { ownerCfg = null; });
+      })
+      .then(function () { if (ownerCfg) applyOwnerPricing(ownerCfg); init(); })
       .catch(function () {
         var out = $('aqOut');
         if (out) out.innerHTML = '<p class="aq-warn">가견적 규칙 데이터를 불러오지 못했습니다. 전화 010-3682-0723 또는 이메일 mabeom69@naver.com으로 문의해 주세요.</p>';

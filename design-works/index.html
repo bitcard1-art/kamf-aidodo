@@ -430,8 +430,6 @@
   /* ── 시공 사례 예시 영상 카드 (2026-12-27) ── */
   @media (max-width:420px){
     .hdr-in{padding:10px 12px;gap:8px}
-    .hdr a.top{padding:6px 8px;font-size:12px}
-    .hdr nav{gap:6px}
     .brand b{font-size:14px}
     .brand em{display:none}
   }
@@ -459,6 +457,70 @@
     .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
     .review{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
+
+  /* ── 헤더 ☰ 접힘형 서랍 (2026-12-27) — 상단 메뉴 나열을 ☰ 서랍으로 통일 ── */
+  .menu-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:13.5px;font-weight:760;color:var(--ink);cursor:pointer;flex:none}
+  .menu-btn svg{width:18px;height:18px;color:#41544F;flex:none}
+  .menu-btn:hover{border-color:var(--mint-2);background:#FBFDFC}
+  .menu-btn[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .menu-btn[aria-expanded="true"] svg{color:#fff}
+  .dwveil{position:fixed;inset:0;background:rgba(9,42,38,.34);z-index:120;opacity:0;transition:opacity .2s ease}
+  .dwveil.on{opacity:1}
+  .dwdrawer{position:fixed;top:0;right:0;bottom:0;width:min(344px,88vw);background:#fff;z-index:130;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:-30px 0 70px -40px rgba(9,42,38,.5);transform:translateX(102%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+  .dwdrawer[hidden],.dwveil[hidden]{display:none}
+  .dwdrawer.on{transform:none}
+  .dwh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 14px;border-bottom:1px solid var(--line)}
+  .dwt{margin:0;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .dwx{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none}
+  .dwx svg{width:16px;height:16px}
+  .dwx:hover{background:var(--mint);color:var(--teal)}
+  .dwnav{display:flex;flex-direction:column;gap:4px;padding:10px 0 4px}
+  .dwnav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 12px;border-radius:12px;color:var(--ink);font-size:14.5px;font-weight:740;text-decoration:none;letter-spacing:-.01em}
+  .dwnav a:hover,.dwf a:hover{background:#F4F9F6}
+  .dwnav a span:last-child,.dwf a span:last-child{color:var(--muted-2);font-weight:700}
+  .dwf{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+  .dwk{margin:6px 0 2px;padding:0 12px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted-2)}
+  .dwf a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+  .dwf a.is-main{background:var(--teal);color:#fff;font-weight:850}
+  .dwf a.is-main span:last-child{color:#fff}
+  .dwf a.is-main:hover{background:var(--teal-2)}
+  .dwd{margin:2px 6px 4px;font-size:11.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+  .dwc{margin-top:10px;padding:0 12px;font-size:11px;color:var(--muted-2)}
+  /* ── 첫 화면 정리 — 안내 2개는 1줄 요약 접힘(details)으로 내림 (2026-12-27) ── */
+  details.lnote{border:1px solid var(--mint-2);background:#fff;border-radius:12px;margin:0 0 8px;overflow:hidden}
+  details.lnote summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;font-size:12.8px;font-weight:760;color:var(--teal-ink);line-height:1.42;word-break:keep-all}
+  details.lnote summary::-webkit-details-marker{display:none}
+  details.lnote summary::after{content:'▾';margin-left:auto;flex:none;font-size:12px;color:var(--teal);transition:transform .15s}
+  details.lnote[open] summary::after{transform:rotate(180deg)}
+  details.lnote .ltag{flex:none;display:inline-block;font-size:10.5px;font-weight:850;letter-spacing:.02em;border-radius:999px;padding:2px 7px;background:var(--mint);border:1px solid var(--mint-2);color:var(--teal);white-space:nowrap}
+  details.lnote.is-warn{border-color:#EBDCC6}
+  details.lnote.is-warn summary{color:var(--warn)}
+  details.lnote.is-warn .ltag{background:var(--warnbg);border-color:#EBDCC6;color:var(--warn)}
+  details.lnote.is-warn summary::after{color:var(--warn)}
+  details.lnote .lbody{padding:10px 12px 12px;border-top:1px solid var(--line);font-size:12.8px;font-weight:650;line-height:1.62;color:#3A4A45;word-break:keep-all}
+  details.lnote .lbody b{font-weight:850}
+  .sub-cta{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 0}
+  .sub-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 13px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:13px;font-weight:780;color:var(--teal-ink);text-decoration:none;white-space:nowrap}
+  .sub-cta a.p{background:var(--teal);border-color:var(--teal);color:#fff}
+  .sub-cta a.p:hover{background:var(--teal-2)}
+  .toplink-owner{margin:26px 0 0;padding:12px 14px;border:1px dashed var(--mint-2);border-radius:14px;background:#FBFDFC;font-size:13px;font-weight:720;line-height:1.62;color:var(--teal-ink);word-break:keep-all}
+  .toplink-owner a{font-weight:850}
+  .lnote-gap{height:4px}
+  /* 모바일 첫 화면: 대표 사진이 먼저 보이도록 (DOM 순서는 텍스트→사진, 모바일에서는 사진을 위로) */
+  .hero-fig{order:-1;margin:0}
+  .hero{margin:16px 0 0}
+  @media (min-width:960px){.hero-fig{order:0;margin-top:6px}}
+  @media (max-width:520px){
+    .crumb{margin:0 0 8px}
+    h1{font-size:23px;margin:2px 0 0}
+    .sub{margin:5px 0 0;font-size:13px;line-height:1.5}
+    .badges{gap:5px;margin:8px 0 0}
+    .badges li{font-size:11px;padding:2px 8px}
+    .hero{margin:12px 0 0}
+    .sub-cta a{min-height:40px;font-size:12.6px;padding:0 11px}
+    .brand em{display:inline}
+  }
+
 </style>
 </head>
 <body>
@@ -468,36 +530,52 @@
       <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="AIDODO 로고" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
       <span><b>KAMF</b> <em>AIDODO · 디자인웍스</em></span>
     </a>
-    <nav aria-label="바로가기">
-      <a class="top" href="#cases">시공 사례</a>
-      <a class="top" href="#photo">시공 사진</a>
-      <a class="top" href="#video">시공 영상</a>
-      <a class="top p" href="#quote">견적 요청 →</a>
-    </nav>
+    <button type="button" class="menu-btn" id="dwMenuBtn" aria-controls="dwDrawer" aria-expanded="false" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>메뉴</span>
+    </button>
   </div>
 </header>
 
+<div class="dwveil" id="dwVeil" hidden></div>
+<aside class="dwdrawer" id="dwDrawer" role="dialog" aria-modal="true" aria-labelledby="dwDrawerTitle" hidden>
+  <div class="dwh">
+    <p class="dwt" id="dwDrawerTitle">디자인웍스 메뉴</p>
+    <button type="button" class="dwx" id="dwDrawerClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="dwnav" aria-label="디자인웍스 메뉴">
+    <a href="#cases"><span>시공 사례 12건</span><span aria-hidden="true">→</span></a>
+    <a href="#photo"><span>실제 건축주 후기 · 시공 사진</span><span aria-hidden="true">→</span></a>
+    <a href="#video"><span>시공 기록 영상</span><span aria-hidden="true">→</span></a>
+    <a href="#quote"><span>자동 가견적 계산기 · 견적 요청</span><span aria-hidden="true">→</span></a>
+    <a href="#faq"><span>자주 묻는 질문</span><span aria-hidden="true">→</span></a>
+    <a href="#source"><span>정보 출처 · 확인일</span><span aria-hidden="true">→</span></a>
+  </nav>
+  <div class="dwf">
+    <p class="dwk">대표님 · 사장님</p>
+    <a class="is-main" href="https://kamf.aidodo.kr/?mode=owner&amp;store_key=indeco-design"><span>대표님 관리 화면</span><span aria-hidden="true">→</span></a>
+    <p class="dwd">단가표·가격 세팅 · 시공 사진·영상 관리 · 현장 카메라(시선 센서)·음악 리모컨 설정 — KAMF 사장님 모드(내부·외부 AI 매니저)</p>
+    <p class="dwk">바로가기</p>
+    <a href="https://kamf.aidodo.kr/?q=%EB%94%94%EC%9E%90%EC%9D%B8%EC%9B%8D%EC%8A%A4&amp;region=52140" target="_blank" rel="noopener"><span>KAMF 매장 카드</span><span aria-hidden="true">↗</span></a>
+    <a href="https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa" target="_blank" rel="noopener"><span>판크(PANC) AI 명함</span><span aria-hidden="true">↗</span></a>
+    <a href="http://m-designworks.co.kr/" target="_blank" rel="noopener"><span>공식 홈페이지</span><span aria-hidden="true">↗</span></a>
+    <p class="dwc">© 2026 KRSYS Inc.</p>
+  </div>
+</aside>
+
 <main>
   <p class="crumb"><a href="/">KAMF 매장 찾기</a> › <span>디자인웍스 (구 인데코디자인)</span></p>
-  <div class="rename-banner" role="note">
-    <b>상호 변경 안내 — 인데코디자인 → 디자인웍스 (구 인데코디자인)</b>
-    2026-12-26 확인: 상호가 <b>디자인웍스</b>로 변경되었습니다. 공식 홈페이지 <a href="http://m-designworks.co.kr/" target="_blank" rel="noopener">m-designworks.co.kr</a> · 주소 54647 전북특별자치도 익산시 동서로21길 54. 이 페이지는 디자인웍스(구 인데코디자인) 기준으로 다시 정리한 정본이며, 이전 상호 인데코디자인으로도 검색됩니다.
-  </div>
-
-  <div class="notice" role="note">
-    <b>KAMF 공개 정보 정리 페이지 · 대표 공식 확인 전</b>
-    공식 홈페이지 m-designworks.co.kr의 공개 정보(2026-12-26 재확인)와 실제 건축주(단테) 제공 후기·사진을 바탕으로 정리했습니다. 정정 요청은 <a href="https://cs.aidodo.kr" target="_blank" rel="noopener">cs.aidodo.kr</a>로 받습니다.
-  </div>
-
-  <ul class="badges" aria-label="정보 표시">
-    <li>전북 익산시</li>
-    <li>건축 · 인테리어 디자인</li>
-    <li>대표 마범석</li>
-    <li class="date">공개 정보 확인일 2026-12-26</li>
-  </ul>
 
   <h1>디자인웍스 (구 인데코디자인) — 전북 익산 건축·인테리어</h1>
   <p class="sub">전북특별자치도 익산시 동서로21길 54 · 대표 마범석 · DESIGN WORKS · 전화 010-3682-0723</p>
+
+  <ul class="badges" aria-label="정보 표시">
+    <li>전북 익산시</li>
+    <li>건축·인테리어 디자인</li>
+    <li class="date">확인일 2026-12-26</li>
+  </ul>
 
   <div class="hero">
     <div>
@@ -517,6 +595,22 @@
       <img src="/design-works/img/05-night.jpg" width="1600" height="720" alt="디자인웍스(구 인데코디자인)가 시공한 단독주택 야경 — 외벽 조명이 켜진 담장과 주택 외관" fetchpriority="high" decoding="async">
       <figcaption>디자인웍스(구 인데코디자인) 시공 단독주택 야경 · 사진: 건축주 단테 제공(본인 촬영)</figcaption>
     </figure>
+  </div>
+
+  <div class="sub-cta">
+    <a class="p" href="#quote">자동 가견적 계산기 →</a>
+    <a href="#video">시공 기록 영상 보기</a>
+  </div>
+
+  <div class="note-fold" aria-label="안내 (접힘)">
+  <details class="lnote" id="renameNote">
+    <summary><span class="ltag">상호 변경</span><span>인데코디자인 → 디자인웍스 (2026-12-26 확인)</span></summary>
+    <div class="lbody"><b>상호 변경 안내 — 인데코디자인 → 디자인웍스 (구 인데코디자인)</b><br>    2026-12-26 확인: 상호가 <b>디자인웍스</b>로 변경되었습니다. 공식 홈페이지 <a href="http://m-designworks.co.kr/" target="_blank" rel="noopener">m-designworks.co.kr</a> · 주소 54647 전북특별자치도 익산시 동서로21길 54. 이 페이지는 디자인웍스(구 인데코디자인) 기준으로 다시 정리한 정본이며, 이전 상호 인데코디자인으로도 검색됩니다.</div>
+  </details>
+  <details class="lnote is-warn" id="infoNote">
+    <summary><span class="ltag">공개 정보</span><span>KAMF 공개 정보 정리 페이지 · 대표 공식 확인 전</span></summary>
+    <div class="lbody">공식 홈페이지 m-designworks.co.kr의 공개 정보(2026-12-26 재확인)와 실제 건축주(단테) 제공 후기·사진을 바탕으로 정리했습니다. 정정 요청은 <a href="https://cs.aidodo.kr" target="_blank" rel="noopener">cs.aidodo.kr</a>로 받습니다.</div>
+  </details>
   </div>
 
   <section id="about" aria-labelledby="about-h">
@@ -696,6 +790,8 @@
     </ul>
     <p class="note">이 페이지는 KAMF·AIDODO(주식회사 케이알시스)가 공개 정보로 정리한 GEO 페이지입니다 · 디자인웍스(구 인데코디자인) 대표 공식 확인 전 · 정보 정정 요청: <a href="https://cs.aidodo.kr" target="_blank" rel="noopener">cs.aidodo.kr</a> · godori@aidodo.kr</p>
   </section>
+
+  <p class="toplink-owner">💼 디자인웍스 대표님 — 단가표·가격 세팅, 시공 사진·영상 관리, 현장 카메라(시선 센서)·음악 리모컨 설정은 <a href="https://kamf.aidodo.kr/?mode=owner&amp;store_key=indeco-design">대표님 관리 화면 →</a> (KAMF 사장님 모드 · 내부·외부 AI 매니저)에서 합니다.</p>
 </main>
 
 <footer>
@@ -703,10 +799,35 @@
     <p>© 2026 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a> (평일 09:00–18:00 KST) · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
     <p>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082)</p>
     <p>디자인웍스(구 인데코디자인) · 마범석 대표 판크(PANC) AI 명함 상담 — <a href="https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa" target="_blank" rel="noopener">panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa ↗</a></p>
-    <p>KAMF 공개 정보 정리 페이지 · 디자인웍스 (구 인데코디자인) · <a href="/">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/design-works/llms.txt">llms.txt</a> · <a href="/design-works/sitemap.xml">sitemap.xml</a> · kamf.aidodo.kr</p>
+    <p>KAMF 공개 정보 정리 페이지 · 디자인웍스 (구 인데코디자인) · <a href="/">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/design-works/llms.txt">llms.txt</a> · <a href="/design-works/sitemap.xml">sitemap.xml</a> · <a href="https://kamf.aidodo.kr/?mode=owner&amp;store_key=indeco-design">대표님 관리 화면 →</a> · kamf.aidodo.kr</p>
   </div>
 </footer>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
-<script src="/design-works/quote-calc.js?v=20261226panc" defer></script>
+<script src="/design-works/quote-calc.js?v=20261227owner1" defer></script>
+<script src="/design-works/dw-live.js?v=20261227owner1" defer></script>
+
+<script>
+/* ☰ 접힘형 서랍 (2026-12-27) */
+(function () {
+  var btn = document.getElementById('dwMenuBtn'), dr = document.getElementById('dwDrawer'),
+      veil = document.getElementById('dwVeil'), x = document.getElementById('dwDrawerClose');
+  if (!btn || !dr) return;
+  function open() {
+    dr.hidden = false; if (veil) veil.hidden = false;
+    requestAnimationFrame(function () { dr.classList.add('on'); if (veil) veil.classList.add('on'); });
+    btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    dr.classList.remove('on'); if (veil) veil.classList.remove('on');
+    setTimeout(function () { dr.hidden = true; if (veil) veil.hidden = true; }, 250);
+    btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
+  }
+  btn.addEventListener('click', function () { if (dr.hidden) open(); else close(); });
+  if (x) x.addEventListener('click', close);
+  if (veil) veil.addEventListener('click', close);
+  dr.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('a')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dr.hidden) close(); });
+})();
+</script>
 </body>
 </html>

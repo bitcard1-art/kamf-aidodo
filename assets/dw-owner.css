@@ -1,0 +1,88 @@
+/* 디자인웍스 사장님 모드(내부·외부 AI 매니저) 전용 — KAMF 사장님 화면 안에서만 쓴다 (2026-12-27) */
+.dw-ow-card{margin:14px 0 0;border:1px solid var(--line,#DDE6E2);border-radius:18px;background:#fff;padding:16px 16px 14px;box-shadow:var(--shadow-sm,0 1px 4px rgba(16,30,56,.05));min-width:0}
+.dw-ow-card h3{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 8px;font-size:15.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink,#16241F);line-height:1.38;word-break:keep-all}
+.dw-ow-mini{font-size:11px;font-weight:800;letter-spacing:.02em;color:var(--muted,#5B6B66);background:#F1F6F4;border:1px solid var(--line,#DDE6E2);border-radius:999px;padding:2px 8px}
+.dw-ow-meta{margin:8px 0 0;font-size:12.5px;line-height:1.55;color:var(--muted,#5B6B66);word-break:keep-all}
+.dw-ow-ext{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0}
+.dw-ow-ext a{display:inline-flex;align-items:center;min-height:40px;padding:0 13px;border-radius:11px;border:1px solid var(--line,#DDE6E2);background:#fff;font-size:12.8px;font-weight:780;color:var(--teal-ink,#123D36);text-decoration:none}
+.dw-ow-ext a:hover{background:var(--mint,#EFF7F3)}
+.dw-ow-preview-badge{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:7px 12px;border-radius:999px;font-size:12.8px;font-weight:820;line-height:1.35;color:#7A4A00;background:#FFF4DF;border:1.5px solid #F0D49A;word-break:keep-all}
+.dw-ow-rules{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.dw-ow-rules li{position:relative;padding-left:18px;font-size:13.4px;line-height:1.62;color:#33443F;word-break:keep-all}
+.dw-ow-rules li::before{content:'✓';position:absolute;left:0;top:0;color:var(--teal,#0E5B52);font-weight:900}
+.dw-ow-rules b{color:var(--ink,#16241F)}
+.dw-ow-type{margin:12px 0 0;padding:12px 12px 10px;border:1px solid var(--line,#DDE6E2);border-radius:14px;background:#FBFDFC}
+.dw-ow-type-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin:0 0 8px}
+.dw-ow-type-h b{font-size:14.5px;font-weight:830;color:var(--ink,#16241F)}
+.dw-ow-type-h span{font-size:11.8px;color:var(--muted-2,#7E8C87);font-weight:650}
+.dw-ow-grid{gap:8px!important;margin:0!important}
+.dw-ow-grid2{gap:8px!important;margin:8px 0 0!important}
+.dw-ow-grid .ow-f,.dw-ow-grid2 .ow-f{font-size:11.6px}
+.dw-ow-grid input,.dw-ow-grid2 input,.dw-ow-grid2 select,.dw-ow-signal select,.dw-ow-signal input{font-family:inherit;font-size:14px;font-weight:700;color:var(--ink,#16241F);border:1px solid var(--line,#DDE6E2);border-radius:10px;padding:9px 10px;background:#fff;min-width:0;width:100%;min-height:44px}
+.dw-ow-eg{margin:8px 0 0;font-size:12.5px;font-weight:750;color:var(--teal-ink,#123D36)}
+.dw-ow-range{flex-direction:row!important;align-items:center;flex-wrap:wrap;gap:8px!important;font-size:13px!important;color:var(--ink,#16241F)!important}
+.dw-ow-range input{width:96px!important;min-height:44px}
+.dw-ow-range span{font-size:11.8px;color:var(--muted-2,#7E8C87);font-weight:650}
+.dw-ow-acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.dw-ow-acts .btn{min-height:48px;padding:0 16px}
+.dw-ow-status{display:block;margin:10px 0 0;font-size:12.5px;font-weight:750;line-height:1.55;color:var(--muted,#5B6B66);word-break:keep-all}
+.dw-ow-status.is-ok{color:#0B6B4F}
+.dw-ow-status.is-err{color:#A3372B}
+/* 사진·영상 관리 */
+.dw-ow-mlist{display:grid;gap:10px;margin:10px 0 0}
+.dw-ow-mi{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:10px;border:1px solid var(--line,#DDE6E2);border-radius:14px;background:#fff}
+.dw-ow-mi.is-hidden{opacity:.55;background:#F7F9F8}
+.dw-ow-mi-th{width:76px;height:64px;border-radius:10px;overflow:hidden;background:#E9F1EE;display:grid;place-items:center;font-size:22px;color:var(--muted,#5B6B66)}
+.dw-ow-mi-th img{width:100%;height:100%;object-fit:cover;display:block}
+.dw-ow-mi-b{min-width:0;display:flex;flex-direction:column;gap:6px}
+.dw-ow-mi-b input{font-family:inherit;font-size:13.2px;font-weight:700;color:var(--ink,#16241F);border:1px solid var(--line,#DDE6E2);border-radius:9px;padding:8px 9px;min-height:40px;width:100%;min-width:0}
+.dw-ow-mi-src{font-size:10.8px;color:var(--muted-2,#7E8C87);word-break:break-all;line-height:1.4}
+.dw-ow-mi-ctl{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dw-ow-mini-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 10px;border:1px solid var(--line,#DDE6E2);border-radius:9px;background:#fff;font-family:inherit;font-size:12.2px;font-weight:760;color:var(--ink,#16241F);cursor:pointer;white-space:nowrap}
+.dw-ow-mini-btn:hover{background:var(--mint,#EFF7F3)}
+.dw-ow-mini-btn.is-danger{color:#A3372B;border-color:#EBC9C3}
+.dw-ow-mini-btn.is-on{background:var(--teal,#0E5B52);border-color:var(--teal,#0E5B52);color:#fff}
+.dw-ow-mini-btn[disabled]{opacity:.45;cursor:default}
+.dw-ow-addrow{display:grid;gap:7px;margin:12px 0 0}
+.dw-ow-addrow input[type=text],.dw-ow-addrow input[type=url]{font-family:inherit;font-size:14px;font-weight:650;color:var(--ink,#16241F);border:1px solid var(--line,#DDE6E2);border-radius:10px;padding:9px 10px;min-height:44px;width:100%;min-width:0}
+.dw-ow-addrow input[type=file]{font-family:inherit;font-size:13px;width:100%;min-width:0}
+.dw-ow-sec-title{display:flex;align-items:center;gap:7px;margin:18px 0 0;font-size:16px;font-weight:830;letter-spacing:-.02em;color:var(--ink,#16241F)}
+/* 현장 카메라 */
+.dw-ow-site{margin:12px 0 0;padding:12px;border:1px solid var(--line,#DDE6E2);border-radius:14px;background:#FBFDFC}
+.dw-ow-site-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 4px;font-size:13px;font-weight:820;color:var(--teal-ink,#123D36)}
+.dw-ow-sig{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 0 0;font-size:12.5px;font-weight:700;color:#33443F}
+.dw-ow-sig label{display:inline-flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}
+.dw-ow-sig input{width:18px;height:18px;accent-color:var(--teal,#0E5B52);margin:0}
+.dw-ow-switch{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:13.5px;font-weight:770;color:var(--ink,#16241F);cursor:pointer}
+.dw-ow-switch input{width:20px;height:20px;accent-color:var(--teal,#0E5B52);margin:0}
+.dw-ow-sample{margin:14px 0 0;border-style:dashed;background:#FBFDFC}
+.dw-ow-sample ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.dw-ow-sample li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:9px 10px;border-radius:10px;background:#fff;border:1px solid var(--line,#DDE6E2);font-size:13px;line-height:1.5;color:#33443F}
+.dw-ow-sample li b{font-weight:820;color:var(--ink,#16241F)}
+.dw-ow-sample li time{font-size:11.5px;color:var(--muted-2,#7E8C87);font-weight:650}
+/* 음악 리모컨 */
+.dw-ow-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:2px 0 0}
+.dw-ow-seg button{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;min-height:84px;padding:12px 12px;border:1.5px solid var(--line,#DDE6E2);border-radius:14px;background:#fff;font-family:inherit;cursor:pointer}
+.dw-ow-seg button b{font-size:14.5px;font-weight:830;color:var(--ink,#16241F)}
+.dw-ow-seg button em{font-style:normal;font-size:12px;line-height:1.5;color:var(--muted,#5B6B66);word-break:keep-all}
+.dw-ow-seg button[aria-pressed="true"]{border-color:var(--teal,#0E5B52);background:#F0FAF6}
+.dw-ow-seg button[aria-pressed="true"] b{color:var(--teal-ink,#123D36)}
+.dw-ow-signal{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:11px 11px 10px;margin:10px 0 0;border:1px solid var(--line,#DDE6E2);border-radius:14px;background:#FBFDFC}
+.dw-ow-signal-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.dw-ow-signal-h b{font-size:14.5px;font-weight:830;color:var(--ink,#16241F)}
+.dw-ow-signal-h em{font-style:normal;font-size:12px;color:var(--muted,#5B6B66);line-height:1.5}
+.dw-ow-signal-h .dw-ow-sensor{font-size:10.8px;font-weight:800;padding:2px 8px;border-radius:999px;background:#FFF4DF;border:1px solid #F0D49A;color:#7A4A00;white-space:nowrap}
+.dw-ow-signal-f{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:7px}
+.dw-ow-signal-f label{display:flex;flex-direction:column;gap:4px;font-size:11.3px;font-weight:750;color:var(--muted,#5B6B66);min-width:0}
+.dw-ow-phone{margin:12px 0 0;padding:11px 12px;border-radius:13px;background:#0E5B52;color:#fff;font-size:13px;line-height:1.6;font-weight:650;word-break:keep-all}
+.dw-ow-phone b{font-weight:850}
+.dw-ow-phone-btn{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:8px;background:#fff;color:#0E5B52;font-size:12px;font-weight:820;margin-left:4px}
+.dw-ow-phone-btn.ghost{background:transparent;color:#D6EEE6;border:1px solid rgba(255,255,255,.4)}
+@media (max-width:520px){
+  .dw-ow-card{padding:14px 13px 12px;border-radius:16px}
+  .dw-ow-mi{grid-template-columns:64px minmax(0,1fr);gap:8px;padding:9px}
+  .dw-ow-mi-th{width:64px;height:56px}
+  .dw-ow-seg{grid-template-columns:minmax(0,1fr)}
+  .dw-ow-signal-f{grid-template-columns:minmax(0,1fr)}
+  .dw-ow-acts .btn{flex:1 1 auto}
+}

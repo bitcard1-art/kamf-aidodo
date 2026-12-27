@@ -25,7 +25,8 @@
     'pay-welfare': { src: 'assets/pay-welfare.js?v=20261222terms1', ok: function () { return !!window.KAMF_PAY_WELFARE; } },
     flywheel: { src: 'assets/flywheel.js?v=20261222qrfix1', deps: ['qrcode'], ok: function () { return !!window.KAMF_FLYWHEEL; } },
     'owner-area': { src: 'assets/owner-area.js?v=20261226mapfix1', ok: function () { return !!window.KAMF_OWNER_AREA; } },
-    'owner-crm': { src: 'assets/owner-crm.js?v=20261221perf1', deps: ['qrcode', 'flywheel'], ok: function () { return !!window.KAMF_OWNER_CRM; } }
+    'owner-crm': { src: 'assets/owner-crm.js?v=20261221perf1', deps: ['qrcode', 'flywheel'], ok: function () { return !!window.KAMF_OWNER_CRM; } },
+    'dw-owner': { src: 'assets/dw-owner.js?v=20261227dwowner1', ok: function () { return !!window.KAMF_DW_OWNER; } }
   };
   const kamfLazyPending = {};
   function kamfEnsureScript(name) {
@@ -349,8 +350,8 @@
   const KRSYS_PANC_LS = 'https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
-  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'intake', 'pay', 'area', 'dir', 'verified', 'about'];
-  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about' };
+  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'intake', 'pay', 'area', 'dir', 'verified', 'about', 'dwprice', 'dwmedia', 'dwcam', 'dwmusic'];
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about', dwprice: '#dwprice', dwmedia: '#dwmedia', dwcam: '#dwcam', dwmusic: '#dwmusic' };
   const HASH_VIEW = {
     '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
@@ -363,7 +364,8 @@
     '#area': 'area', '#market': 'area',
     '#directory': 'dir', '#dir': 'dir',
     '#verified': 'verified',
-    '#about': 'about', '#concept': 'about', '#apply': 'about', '#data': 'about', '#aifirst': 'about'
+    '#about': 'about', '#concept': 'about', '#apply': 'about', '#data': 'about', '#aifirst': 'about',
+    '#dwprice': 'dwprice', '#dwmedia': 'dwmedia', '#dwcam': 'dwcam', '#dwmusic': 'dwmusic'
   };
   let activeView = 'owner';
 
@@ -422,6 +424,11 @@
     if (name === 'pay') renderOwnerPay();
     if (name === 'crm') dfRenderCrm();
     if (name === 'area') dfRenderArea();
+    /* 디자인웍스 사장님 모드(store_key=indeco-design) 전용 화면 — dw-owner.js 가 그린다 (2026-12-27) */
+    if (name.indexOf('dw') === 0) {
+      var paintDw = function () { if (window.KAMF_DW_OWNER) window.KAMF_DW_OWNER.renderView(name); };
+      if (window.KAMF_DW_OWNER) paintDw(); else kamfEnsureScript('dw-owner').then(paintDw);
+    }
     if (opts.scrollTo) {
       const t = document.querySelector(opts.scrollTo.charAt(0) === '#' ? opts.scrollTo : '#' + opts.scrollTo);
       if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -7263,7 +7270,7 @@
       '<h3 class="df-dt-about-h">' + esc(head) + '</h3>' +
       (promo ? '<p class="df-dt-about-d">' + esc(promo).replace(/\n/g, '<br>') + '</p>' : '') +
       (!hours ? '<p class="df-dt-about-fact"><b>🕒 ' + esc(L5('영업시간', 'Hours', 'Giờ mở cửa', '営業時間', '營業時間')) + '</b> ' + esc(L5('확인된 공개 정보 없음 · 방문 전 전화 확인', 'No public hours found · call before visiting', 'Chưa có giờ mở cửa công khai · gọi trước khi đến', '公開されている営業時間はありません・ご来店前に電話でご確認ください', '查無公開營業時間 · 到訪前請先來電確認')) + '</p>' : '') +
-      (page || site || panc ? '<div class="df-dt-about-links' + ((page && !site && !panc) ? ' is-one' : '') + '">' +
+      (page || site || panc ? '<div class="df-dt-about-links">' +
         (page ? '<a class="df-dt-about-link is-p" href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">' + esc(L5('상세 소개·시공사례 보기 →', 'Details & project gallery →', 'Xem bài giới thiệu · công trình →', '詳細紹介・施工事例を見る →', '查看詳細介紹 · 施工案例 →')) + '</a>' : '') +
         (site ? '<a class="df-dt-about-link" href="' + esc(site) + '" target="_blank" rel="noopener noreferrer">🌐 ' + esc(host || L5('웹사이트', 'Website', 'Trang web', 'ウェブサイト', '網站')) + ' ↗</a>' : '') +
         (panc ? '<a class="df-dt-about-link" href="' + esc(panc) + '" target="_blank" rel="noopener noreferrer">🪪 ' + esc(L5('판크(PANC) 명함', 'PANC AI card', 'Danh thiếp PANC', 'PANC名刺', 'PANC 名片')) + ' ↗</a>' : '') +
@@ -10725,6 +10732,13 @@
       renderOwnerDrawer();
       switchView('owner');
       renderOwnerHome();
+      /* 디자인웍스 매장(store_key=indeco-design) — 전용 모듈(dw-owner.js)을 받아 그 화면으로 다시 그린다 (2026-12-27) */
+      try {
+        const sk = String(new URLSearchParams(location.search).get('store_key') || '').toLowerCase();
+        if (sk === 'indeco-design' || sk === 'design-works') {
+          kamfEnsureScript('dw-owner').then(function () { if (window.KAMF_DW_OWNER) window.KAMF_DW_OWNER.refresh(); });
+        }
+      } catch (e) {}
     } else {
       o.hidden = true;
       g.hidden = false;
@@ -10756,6 +10770,7 @@
   }
 
   function renderOwnerBanner() {
+    if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { window.KAMF_DW_OWNER.renderBanner(); return; }
     const p = document.querySelector('#owBannerText');
     if (!p) return;
     const verified = kamfIsVerified();
@@ -11194,7 +11209,7 @@
         '<button type="button" class="btn btn-ghost btn-sm" data-owqrefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
-      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + ' · store_key <code>' + esc(key) + '</code></p>' +
+      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc((window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) ? window.KAMF_DW_OWNER.storeName() : T(d.name)) + ' · store_key <code>' + esc(key) + '</code></p>' +
       '</div>' +
       '<div id="owQuoteBody" aria-live="polite"></div>';
     owQuote.key = '';
@@ -11626,6 +11641,7 @@
   function renderOwnerHome() {
     const host = document.querySelector('#ownerHome');
     if (!host) return;
+    if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { window.KAMF_DW_OWNER.renderHome(host); return; }
     const verified = kamfIsVerified();
     const vreq = owVerifyReqGet();
     host.innerHTML = '' +
@@ -13134,6 +13150,7 @@
 
   /* 사장님 모드 서랍 — 딱 2축(내부·외부 AI 매니저)과 손님 화면 복귀만. 다른 사이트 링크는 두지 않는다. */
   function renderOwnerDrawer() {
+    if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { window.KAMF_DW_OWNER.renderDrawer(); return; }
     const nav = document.querySelector('#owDrawerNav');
     const title = document.querySelector('#drawerTitle');
     const sub = document.querySelector('#drawerSub');
@@ -13404,7 +13421,8 @@
     /* 비로그인 — 설명서 모달 없이 통합 로그인으로 바로 이동 */
     if (!ownerGate.redirected) {
       ownerGate.redirected = true;
-      goConsentLogin(kamfAccountUrl(KAMF_OWNER_URL));
+      /* 로그인 뒤 같은 주소(?mode=owner&store_key=…)로 돌아오게 한다 — 디자인웍스 사장님 모드 연결 (2026-12-27) */
+      goConsentLogin(kamfAccountUrl(location.origin + location.pathname + location.search));
     }
     return false;
   }
