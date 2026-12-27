@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v218-20261227canonical2';
+const VERSION = 'kamf-v219-20261227enrich1';
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -101,6 +101,7 @@ const SHELL = [
   '/assets/thumbs/vietnamese.webp',
   '/assets/thumbs/western.webp',
   '/assets/app.js',
+  '/assets/enrich.js',
   '/assets/dw-owner.js',
   '/assets/dw-owner.css',
   '/assets/intl-regions.js',

@@ -887,8 +887,9 @@
   function build(j, key) {
     if (j && j.v === 2) return buildNation(j, key);
     var linked = LINKED[key] || [];
-    var it = j.items.map(function (r) {
+    var it = j.items.map(function (r, i) {
       return {
+        ei: i, rc: key,
         id: r[0], name: r[1], catL: r[2], catM: r[3], catS: r[4], dong: r[5], addr: r[6],
         lat: r[7], lng: r[8], flags: r[9], floor: r[10] || '',
         ai: linked.some(function (l) { return x_name(r[1]) === l.name && String(r[6]).indexOf(l.road) >= 0; }),
@@ -920,7 +921,7 @@
     var pre = j.noaddrpre ? '' : (j.sido + ' ' + j.sigungu + ' ');
     var EX = j.extra || {};
     var DK = j.dongKo || {};
-    var it = j.items.map(function (r) {
+    var it = j.items.map(function (r, i) {
       var a = r[8] || '';
       var addr = j.noaddrpre ? a : (a.indexOf(j.sido) === 0 ? a : pre + a);
       var name0 = r[2];
@@ -929,6 +930,7 @@
       var name = namePick(name0, ex);
       var catL = L[r[4]] || '', catM = M[r[5]] || '', catS = S[r[6]] || '', dong = D[r[7]] || '';
       return {
+        ei: i, rc: key,
         id: id, name: name, nameLocal: name0, branch: r[3] || '',
         catL: catL, catM: catM, catS: catS, dong: dong, dongKo: DK[dong] || '', addr: addr,
         lat: r[9], lng: r[10], flags: r[13] || 0, floor: r[11] || '', ho: r[12] || '',
@@ -4314,14 +4316,43 @@
       state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit; state.showNameOnly = saved.show;
       state.lastNameOnly = saved.lastNo; state.lastCatIntent = saved.lastCat;
       return (res.list || []).slice(0, limit || 5).map(function (it) {
-        return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '', g_rating: it.g_rating != null ? it.g_rating : null, g_count: it.g_count != null ? it.g_count : null };
+        return { id: it.id, ei: it.ei, rc: it.rc, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '', g_rating: it.g_rating != null ? it.g_rating : null, g_count: it.g_count != null ? it.g_count : null };
       });
     },
     /* 앱의 1곳 상세 바텀 시트가 현재 지역 매장을 id로 찾을 때 쓴다 (2026-12-21) */
     getItem: function (id) {
       var it = findItem(id);
       if (!it) return null;
-      return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', dong: it.dong || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '', g_rating: it.g_rating != null ? it.g_rating : null, g_count: it.g_count != null ? it.g_count : null };
+      return { id: it.id, ei: it.ei, rc: it.rc, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', dong: it.dong || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '', g_rating: it.g_rating != null ? it.g_rating : null, g_count: it.g_count != null ? it.g_count : null };
+    },
+    /* 2026-12-27 — 공공데이터 보강 오버레이(data/enrich/{code}.json, v2) 행 참조.
+       items 의 ei(원본 region items 순서)·rc(시군구코드)를 그대로 돌려준다. */
+    enrichRef: function (id) {
+      var it = findItem(id);
+      return (it && it.ei != null) ? { code: it.rc || state.active, ei: it.ei } : null;
+    },
+    /* 통합검색(GP) 결과처럼 id 가 없는 매장 — 현재 지역 items 에서 이름·좌표로 같은 매장을 찾아 보강 행 참조. */
+    matchEnrich: function (name, lat, lng, areaCode) {
+      var code = state.active;
+      if (areaCode && areaCode !== code) return null;
+      var items = state.items || [];
+      if (!items.length) return null;
+      var nm = String(name || '').toLowerCase().replace(/\(주\)|㈜|주식회사/g, '').replace(/[\s'’"“”`&.,·\-_/\\()]+/g, '');
+      if (!nm) return null;
+      var la = Number(lat), ln = Number(lng);
+      var hasC = isFinite(la) && isFinite(ln) && Math.abs(la) <= 90 && Math.abs(ln) <= 180;
+      var best = null, bd = 120;
+      for (var i = 0; i < items.length; i++) {
+        var x = items[i];
+        if (x.ei == null) continue;
+        var xn = String(x.name || '').toLowerCase().replace(/\(주\)|㈜|주식회사/g, '').replace(/[\s'’"“”`&.,·\-_/\\()]+/g, '');
+        if (xn !== nm && compactQ(x.name || '') !== nm && String(x.ns || '').indexOf(nm) < 0) continue;
+        if (hasC) {
+          var d = Math.hypot((x.lat - la) * 111320, (x.lng - ln) * 111320 * Math.cos(la * Math.PI / 180));
+          if (d < bd) { bd = d; best = x; }
+        } else if (!best) best = x;
+      }
+      return best ? { code: code, ei: best.ei } : null;
     },
     termHit: function (t) {
       if (!state.items) return false;

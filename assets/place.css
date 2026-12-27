@@ -2580,6 +2580,12 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-dt-about-link:hover{border-color:var(--mint-2);background:#F8FCFA;}
 .df-dt-about-link.is-p:hover{background:var(--teal-2);border-color:var(--teal);}
 .df-dt-about-n{margin:8px 0 0;font-size:10.8px;line-height:1.5;color:#7A8C87;word-break:keep-all;}
+/* 2026-12-27 — 공개 상가정보(우편번호·지번주소·행정동·표준산업분류·건물명) — data/enrich v2 지연 로드 */
+.df-dt-pub-l{margin:0;display:grid;gap:4px;}
+.df-dt-pub-l>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:8px;align-items:baseline;}
+.df-dt-pub-l dt{margin:0;font-size:11.2px;font-weight:800;color:#5A6F6A;line-height:1.4;}
+.df-dt-pub-l dd{margin:0;font-size:12.2px;line-height:1.45;color:#22453D;overflow-wrap:anywhere;word-break:break-word;}
+.df-dt-pub-code{font-size:10.6px;color:#7A8C87;font-weight:700;white-space:nowrap;}
 /* 2026-12-27 모바일(360·390) 좌측 잘림·가로 넘침 방지 — 상세 시트 안 어떤 긴 링크·글자도 폭 밖으로 밀지 않는다 */
 #dfDetail{max-width:100%;overflow-x:hidden;}
 .df-dt,.df-dt-about,.df-dt-about-links{max-width:100%;min-width:0;}

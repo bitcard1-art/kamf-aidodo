@@ -6142,7 +6142,7 @@
   }
   function dfSgFromIk(it) {
     return {
-      src: 'ik', id: it.id, name: String((it && it.name) || ''),
+      src: 'ik', id: it.id, ei: (it.ei != null ? it.ei : null), rc: it.rc || '', name: String((it && it.name) || ''),
       category: [it.catM, it.catS].filter(Boolean).join(' · ') || it.catL || '',
       catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', address: it.addr || '', lat: it.lat, lng: it.lng,
       /* 2026-12-22 — 핀셋 검증 배치로 병합된 검증 구글 평점(g_rating·g_count)을 상세 헤더·타일에 바로 쓴다. */
@@ -7355,6 +7355,46 @@
     '</section>';
   }
 
+  /* ── 공공데이터 보강 오버레이(data/enrich/{code}.json, v2) — 상세 시트 「공개 상가정보」 (2026-12-27) ──
+     우편번호·지번주소·행정동·표준산업분류·건물명. 상세를 연 뒤에만 지연 로드하고, 파일·값이 없으면
+     조용히 생략한다(첫 화면 속도·검색 타임아웃에 영향 없음). */
+  function dfEnrichRefFor(it) {
+    if (!it) return null;
+    if (it.ei != null && it.rc) return { code: it.rc, ei: it.ei };
+    try {
+      var ik = window.KAMF_IKSAN;
+      if (ik && ik.matchEnrich) {
+        var ac = String(it.area_code || '');
+        if (!ac || ac === ik.region()) {
+          var m = ik.matchEnrich(it.name, it.lat, it.lng, ac);
+          if (m && m.ei != null) return m;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
+  function dfEnrichFill(it, token) {
+    var E = window.KAMF_ENRICH;
+    var ref = dfEnrichRefFor(it);
+    if (!E || !ref) return;
+    E.load(ref.code).then(function (data) {
+      if (dfDetail !== it || token !== dfDetailToken) return;
+      var x = E.row(data, ref.ei);
+      var box = document.getElementById('dfDtPublic');
+      if (!x || !box) return;
+      var rows = [];
+      if (x.zip) rows.push([L5('우편번호', 'Postal code', 'Mã bưu chính', '郵便番号', '郵遞區號'), esc(x.zip)]);
+      if (x.jibun) rows.push([L5('지번주소', 'Lot address', 'Địa chỉ lô đất', '地番住所', '地號地址'), esc(x.jibun)]);
+      if (x.dong) rows.push([L5('행정동', 'Admin. dong', 'Dong hành chính', '行政洞', '行政洞'), esc(x.dong)]);
+      if (x.ksicName) rows.push([L5('표준산업분류', 'Industry (KSIC)', 'Phân loại ngành', '標準産業分類', '標準產業分類'), esc(x.ksicName) + (x.ksicCode ? ' <span class="df-dt-pub-code">' + esc(x.ksicCode) + '</span>' : '')]);
+      if (x.bname) rows.push([L5('건물명', 'Building', 'Tòa nhà', '建物名', '建築物名稱'), esc(x.bname)]);
+      if (!rows.length) return;
+      box.innerHTML = '<h3 class="df-dt-about-h">' + esc(L5('공개 상가정보', 'Public registry data', 'Dữ liệu đăng ký công khai', '公開店舗情報', '公開店家資料')) + '</h3>' +
+        '<dl class="df-dt-pub-l">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+      box.hidden = false;
+    }).catch(function () {});
+  }
+
   function dfDetailHtml(it, data, failed) {
     const name = esc(it.name);
     const cat = it.category || '';
@@ -7414,6 +7454,8 @@
       (!dfGoogleVerified(it) ? '<p class="df-dt-gnamesub"><a href="' + esc(dfGoogleNameHref(it)) + '" target="_blank" rel="noopener noreferrer">🔍 ' + L5('구글에서 이름으로 찾아보기', 'Search on Google by name', 'Tìm trên Google theo tên', 'Googleで名前で探す', '在 Google 依名稱搜尋') + ' ↗</a><span>' + L5(' · 같은 이름의 다른 가게·광고가 섞일 수 있어요', ' · other places or ads with the same name may appear', ' · có thể lẫn quán khác hoặc quảng cáo cùng tên', ' · 同名の別店舗・広告が混じることがあります', ' · 可能混入同名店家或廣告') + '</span></p>' : '') +
       /* 5단 매장 정보 — 소개·영업시간·웹사이트·정본 페이지 (2026-12-27) */
       dfDtStoreInfoHtml(it, linkedKey) +
+      /* 5단-2 공개 상가정보 — 우편번호·지번주소·행정동·표준산업분류·건물명 (지연 로드 후 채움, 2026-12-27) */
+      '<section class="df-dt-about df-dt-pub" id="dfDtPublic" aria-label="' + esc(L5('공개 상가정보', 'Public registry data', 'Dữ liệu đăng ký công khai', '公開店舗情報', '公開店家資料')) + '" hidden></section>' +
       /* 3단 KAMF 추천 점수 → 4대 평점 비교(2×2) → KAMF 리뷰 분석 */
       '<div class="df-dt-live" id="dfDtLive">' + dfDtLiveHtml(it, data, failed) + '</div>' +
       /* 4단 하단 — 캄프 고유 기능 (연결 매장 활성 버튼 / 미연결 매장 안내 + 무료 등록) */
@@ -7529,6 +7571,7 @@
     try { entry = (window.KAMF_IKSAN && window.KAMF_IKSAN.rateCache) ? window.KAMF_IKSAN.rateCache(ro) : null; } catch (e) { entry = null; }
     const box = document.getElementById('dfDetail');
     if (box) { box.innerHTML = dfDetailHtml(it, entry ? entry.data : null, false); box.hidden = false; }
+    dfEnrichFill(it, token);
     dfSheetSyncPeek();
     const topEl = document.getElementById('dfMapTop');
     if (topEl) { topEl.classList.remove('is-suggesting'); topEl.classList.add('is-detail'); }

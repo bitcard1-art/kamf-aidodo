@@ -30,7 +30,7 @@
   .sub{margin:5px 0 0;font-size:14px;color:var(--muted);font-weight:600;overflow-wrap:anywhere}
   .card{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;background:#fff;padding:12px 13px;min-width:0}
   dl.info{margin:0;display:grid;gap:8px}
-  dl.info div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;min-width:0}
+  dl.info div{display:grid;grid-template-columns:minmax(62px,auto) minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;min-width:0}
   dl.info dt{font-size:12px;font-weight:800;color:var(--teal);margin:0;padding-top:2px}
   dl.info dd{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere;word-break:break-word;min-width:0}
   a{color:var(--teal-ink)}
@@ -68,6 +68,7 @@
 <footer>
   <div class="foot"><p>KAMF 공개 정보 안내 · <a href="/">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · kamf.aidodo.kr</p></div>
 </footer>
+<script src="/assets/enrich.js?v=20261227enrich1"></script>
 <script>
 (function () {
   'use strict';
@@ -99,11 +100,11 @@
     });
     var L = region.L || [], M = region.M || [], S = region.S || [], D = region.D || [], P = region.P || [];
     var items = region.items || [];
-    var row = null;
+    var row = null, rowIdx = -1;
     for (var i = 0; i < items.length; i++) {
       var r = items[i];
       var rid = (P[r[0]] || '') + r[1];
-      if (String(rid) === id) { row = r; break; }
+      if (String(rid) === id) { row = r; rowIdx = i; break; }
     }
     if (!row) { fail('매장을 찾을 수 없습니다.', '이 지역 데이터에 없는 매장입니다. KAMF 검색에서 다시 찾아 주세요.'); return; }
     var name = [row[2], row[3]].filter(Boolean).join(' ').trim();
@@ -171,6 +172,29 @@
       '<div class="claim"><p><strong>' + esc(name) + '</strong> 사장님이신가요? 로그인하면 이 매장을 연결하고 소개·영업시간·메뉴·예약을 직접 채울 수 있습니다.</p>' +
       '<div class="links"><a class="btn p" href="' + esc(claim) + '">사장님 클레임 · 내 가게 연결 →</a></div></div>' +
       '<p class="note">공개 상가 정보(' + esc((man.src || '소상공인시장진흥공단 상가(상권)정보')) + ')에서 가져온 기본 정보입니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 표시하지 않으며, 없는 값은 지어내지 않습니다. KAMF는 검색 순위를 보장하지 않습니다.</p>';
+
+    /* 공공데이터 보강 오버레이(data/enrich/{시군구}.json, v2) — 화면을 먼저 그리고 나서 지연 로드해
+       우편번호·지번주소·행정동·표준산업분류·건물명을 덧붙인다. 파일·값이 없으면 조용히 생략한다. (2026-12-27) */
+    (function (ri) {
+      var EN = window.KAMF_ENRICH;
+      if (!EN || ri < 0) return;
+      EN.load(code).then(function (e) {
+        var x = EN.row(e, ri);
+        var dl = body.querySelector('dl.info');
+        if (!x || !dl) return;
+        var extraHtml = '';
+        function addRow(k, v) {
+          if (!v) return;
+          extraHtml += '<div><dt>' + esc(k) + '</dt><dd>' + esc(v) + '</dd></div>';
+        }
+        addRow('우편번호', x.zip);
+        addRow('지번주소', x.jibun);
+        addRow('행정동', x.dong);
+        addRow('표준산업분류', x.ksicName ? (x.ksicName + (x.ksicCode ? ' (' + x.ksicCode + ')' : '')) : '');
+        addRow('건물명', x.bname);
+        if (extraHtml) dl.insertAdjacentHTML('beforeend', extraHtml);
+      }).catch(function () {});
+    })(rowIdx);
   }).catch(function () {
     fail('매장 정보를 불러오지 못했습니다.', '잠시 뒤 다시 시도하거나 KAMF 검색에서 찾아 주세요.');
   });
