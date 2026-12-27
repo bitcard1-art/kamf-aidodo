@@ -11829,15 +11829,32 @@
   let owNtsBizHealth = null;    /* GET /v1/kamf/biz/health 캐시 { live, at } — 국세청 자동 확인 스위치 */
   const NTS_BIZ_API = API_BASE + '/v1/kamf/biz';
 
+  let owNtsRetry = 0;
   function owNtsHealth() {
     if (owNtsBizHealth && Date.now() - owNtsBizHealth.at < 60000) return Promise.resolve(owNtsBizHealth);
     return fetch(NTS_BIZ_API + '/health', { cache: 'no-store', headers: { accept: 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (j) {
+        owNtsRetry = 0;
         owNtsBizHealth = { live: !!(j && j.enabled && j.key_present && j.mode === 'live'), at: Date.now() };
         return owNtsBizHealth;
       })
-      .catch(function () { return { live: false, at: Date.now() }; });  /* 2026-12-27: 실패는 캐시하지 않는다 — 다음 열기에서 LIVE 표기를 다시 확인 */
+      .catch(function () {
+        /* 2026-12-27: 실패는 캐시하지 않고 최대 2번 더 확인한다 — 성공하면 열려 있는 로그인 모달 상태줄을 다시 그린다 */
+        if (owNtsRetry < 2) {
+          owNtsRetry += 1;
+          setTimeout(function () {
+            owNtsHealth().then(function (h) {
+              try {
+                const box = document.querySelector('#loginBody .lg-ctry');
+                const m = document.querySelector('#loginModal');
+                if (h && h.live && box && m && m.classList.contains('open')) box.outerHTML = kamfLoginCtryHtml();
+              } catch (e) {}
+            });
+          }, 1500);
+        }
+        return { live: false, at: Date.now() };
+      });
   }
 
   function kamfVerifyState() {
@@ -15828,6 +15845,8 @@
     wire();
     wirePlace();
     applyLang(start);
+    /* 2026-12-27 — 「KR 국세청 LIVE · 해외 준비 중」 상태줄이 로그인 모달을 열자마자 보이도록 앱 시작 시 미리 health 를 확인한다 */
+    try { owNtsHealth(); } catch (e) {}
 
     /* ?qr=<qr_token> 단골 등록 랜딩 · ?wallet=1 쿠폰 지갑 — flywheel.js 는 첫 화면 경량화로 지연 로딩한다.
        이 주소로 들어오면 첫 화면 로딩 직후 즉시 받아서 연다 (2026-12-22 회귀 수정: 9fede64 에서 URL 진입 분기가 빠졌다).
