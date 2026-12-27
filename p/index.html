@@ -87,8 +87,8 @@
   if (!/^\d{5}$/.test(code) || !id) { fail('매장 주소가 올바르지 않습니다.', 'KAMF 검색에서 매장을 찾아 다시 들어와 주세요.'); return; }
 
   Promise.all([
-    fetch('data/regions/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
-    fetch('data/regions/' + code + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('region ' + r.status); return r.json(); })
+    fetch('/data/regions/manifest.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }),
+    fetch('/data/regions/' + code + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('region ' + r.status); return r.json(); })
   ]).then(function (res) {
     var man = res[0], region = res[1];
     var sido = region.sido || '', sigungu = region.sigungu || '';
