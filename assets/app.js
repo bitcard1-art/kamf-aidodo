@@ -4753,6 +4753,8 @@
                   return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false"><span class="df-chip-ico" aria-hidden="true">' + c[2] + '</span>' + c[1] + '</button>';
                 }).join('') +
               '</div>' +
+              /* 2026-12-27 — 빠른 칩 아래 작은 1줄 소개 영상 링크(누르면 모달로 재생, 메인에 임베드하지 않는다) */
+              '<div class="df-videoline"><button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('캄프 7분 소개 영상 보기', 'Watch the 7-min KAMF intro', 'Xem video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画を見る', '觀看 KAMF 7 分鐘介紹影片') + '</button></div>' +
             '</div>' +
             '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('매장 지도', 'Store map', 'Bản đồ quán', '店舗地図', '店家地圖') + '"></div>' +
             '<div class="df-map-fabs">' +
@@ -7443,7 +7445,12 @@
     const name = esc(it.name);
     const cat = it.category || '';
     const addr = it.address || '';
-    const thumb = gpThumbHTML(it, 'df-dt-thumb');
+    /* 3단계 업종별 기본 대표 썸네일(640×400) — 실제 매장 사진이 없는 매장에만 「임시 대표 이미지」로 표시.
+       실제 사진(photo_url 등)·첫 화면 캐러셀 카드는 건드리지 않는다 (2026-12-27). */
+    const hasRealPhoto = !!(window.KAMF_THUMB && window.KAMF_THUMB.photo && window.KAMF_THUMB.photo(it));
+    const catHero = (!hasRealPhoto && window.KAMF_THUMB && window.KAMF_THUMB.catHtml)
+      ? window.KAMF_THUMB.catHtml(it, 'df-dt-hero') : '';
+    const thumb = hasRealPhoto ? gpThumbHTML(it, 'df-dt-thumb') : '';
     /* 영업 여부는 구글이 방금 확인한 값(open_now_checked_at 이 15분 안)만 보여 준다 —
        오래된 캐시·DB 값으로 "구글은 영업종료, 캄프는 영업 중"처럼 단정하지 않는다(2026-12-22). */
     const openFresh = (function () {
@@ -7496,6 +7503,8 @@
       '</div>' +
       /* place_id 가 없는 매장 — 구글 지도 버튼은 좌표 핀(정확한 위치)으로 열고, 이름 찾기는 보조 텍스트 링크로만 둔다 (2026-12-22). */
       (!dfGoogleVerified(it) ? '<p class="df-dt-gnamesub"><a href="' + esc(dfGoogleNameHref(it)) + '" target="_blank" rel="noopener noreferrer">🔍 ' + L5('구글에서 이름으로 찾아보기', 'Search on Google by name', 'Tìm trên Google theo tên', 'Googleで名前で探す', '在 Google 依名稱搜尋') + ' ↗</a><span>' + L5(' · 같은 이름의 다른 가게·광고가 섞일 수 있어요', ' · other places or ads with the same name may appear', ' · có thể lẫn quán khác hoặc quảng cáo cùng tên', ' · 同名の別店舗・広告が混じることがあります', ' · 可能混入同名店家或廣告') + '</span></p>' : '') +
+      /* 3단계 업종별 기본 대표 이미지 — 실제 매장 사진이 없을 때만 (2026-12-27) */
+      catHero +
       /* 5단 매장 정보 — 소개·영업시간·웹사이트·정본 페이지 (2026-12-27) */
       dfDtStoreInfoHtml(it, linkedKey) +
       /* 5단-2 공개 상가정보 — 우편번호·지번주소·행정동·표준산업분류·건물명 (지연 로드 후 채움, 2026-12-27) */
@@ -10805,9 +10814,25 @@
   function closeModal(id) {
     const m = document.querySelector('#' + id);
     if (!m) return;
+    if (id === 'kamfVideoModal') { const v = m.querySelector('video'); if (v) { try { v.pause(); } catch (e) {} } }
     m.classList.remove('open');
     m.hidden = true;
     document.body.style.overflow = '';
+  }
+
+  /* 캄프 소개 영상 모달 (2026-12-27) — 첫 화면의 1줄 링크로만 열린다.
+     영상은 api.aidodo.kr/media 정적 스트리밍(HTTP Range) · 40.5MiB 720p v2 · 열 때만 받는다(preload=none). */
+  const KAMF_VIDEO_URL = 'https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4';
+  function openKamfVideo() {
+    const m = document.getElementById('kamfVideoModal');
+    if (!m) return;
+    const v = m.querySelector('video');
+    if (v && !v.getAttribute('src')) v.setAttribute('src', KAMF_VIDEO_URL);
+    openModal('kamfVideoModal');
+    if (v) { try { v.muted = false; } catch (e) {} const pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
+  function closeKamfVideo() {
+    dfUserCloseModal('kamfVideoModal');
   }
 
   /* 사장님 로그인 = 「사장님을 위한 KAMF 사용 설명서」 — 영도 님이 승인한 5대 혜택(5개국어).
@@ -13175,6 +13200,8 @@
       let html = '';
       html += '<p class="dw-kicker is-main">' + L5('손님', 'Guest', 'Khách', 'お客様', '顧客') + '</p>';
       html += dwRow('📍', L5('매장 찾기', 'Find stores', 'Tìm quán', 'お店を探す', '找店家'), L5('지도에서 가게 찾기', 'Find shops on the map', 'Tìm quán trên bản đồ', '地図でお店を探す', '在地圖找店家'), 'data-pdirback');
+      /* 2026-12-27 — 메뉴 서랍「소개 영상」 1줄 링크 → /video/ 전용 페이지 */
+      html += '<a class="dw-item" href="/video/"><span class="dw-emo" aria-hidden="true">🎬</span><span class="dw-txt"><b>' + L5('소개 영상', 'Intro video', 'Video giới thiệu', '紹介動画', '介紹影片') + '</b><em>' + L5('캄프 7분 소개 영상', '7-minute KAMF introduction', 'Video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画', 'KAMF 7 分鐘介紹影片') + '</em></span></a>';
       html += dwRow('📅', L5('내 예약/문의', 'My bookings & questions', 'Đặt chỗ & câu hỏi của tôi', '私の予約・問い合わせ', '我的預約與詢問'), L5('내가 정리한 예약·문의', 'My booking notes', 'Ghi chú đặt chỗ của tôi', '整理した予約・問い合わせ', '我整理的預約與詢問'), 'data-gmy="book"');
       html += dwRow('⭐', L5('내 리뷰/찜', 'My reviews & favorites', 'Đánh giá & yêu thích', '私の口コミ・お気に入り', '我的評論與收藏'), L5('내가 쓴 리뷰·찜한 가게', 'My reviews and saved shops', 'Đánh giá và quán đã thích', '書いた口コミ・お気に入り', '我寫的評論與收藏的店'), 'data-gmy="fav"');
       html += '<p class="dw-kicker is-main">' + L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆') + '</p>';
@@ -15297,6 +15324,9 @@
         return;
       }
       if (t.closest('[data-pclose]')) { dfUserCloseModal('pickleModal'); return; }
+      /* ── 캄프 7분 소개 영상 모달 (2026-12-27) ── */
+      if (t.closest('[data-kamf-video-open]')) { e.preventDefault(); closePlaceDrawer(); openKamfVideo(); return; }
+      if (t.closest('[data-kvclose]')) { e.preventDefault(); closeKamfVideo(); return; }
       if (t.closest('[data-pickle-oneclick]')) { e.preventDefault(); pickleOneClick(); return; }
       if (t.closest('[data-pickle-issue]') || t.closest('[data-pickle-again]')) { e.preventDefault(); pickleIssue(); return; }
       if (t.closest('[data-pickle-test]')) { e.preventDefault(); pickleTest(); return; }
@@ -15559,6 +15589,7 @@
       if (e.key === 'Escape') {
         const dr = document.querySelector('#placeDrawer');
         if (dr && dr.classList.contains('on')) { closePlaceDrawer(); try { dfHistPopOverlay('drawer:place'); } catch (e2) {} return; }
+        if (document.querySelector('#kamfVideoModal') && document.querySelector('#kamfVideoModal').classList.contains('open')) { dfUserCloseModal('kamfVideoModal'); return; }
         if (document.querySelector('#handoffModal') && document.querySelector('#handoffModal').classList.contains('open')) { dfUserCloseModal('handoffModal'); return; }
         if (document.querySelector('#pickleModal') && document.querySelector('#pickleModal').classList.contains('open')) { dfUserCloseModal('pickleModal'); return; }
         if (document.querySelector('#loginModal') && document.querySelector('#loginModal').classList.contains('open')) { dfUserCloseModal('loginModal'); return; }

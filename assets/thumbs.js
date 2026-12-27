@@ -295,6 +295,35 @@
 
   function path(k) { return BASE + (KEYS[k] ? k : 'default') + '.webp'; }
 
+  /* ── 3단계 업종별 기본 대표 썸네일 10종 (640×400 WebP · 2026-12-27) ─────────────
+     실제 매장 사진이 없는 매장(/p/ 동적 페이지 · 메인 상세 시트)의 「임시 대표 이미지」.
+     세부 51종 키를 10종(음식·카페·숙박·뷰티·병원·인테리어·소매·교육·스포츠·서비스)으로 묶는다. */
+  var CAT_BASE = '/assets/cat-thumbs/';
+  var CAT_OF = {
+    korean_baekban: 'food', korean_bbq: 'food', korean_soup: 'food', jokbal: 'food', bunsik: 'food',
+    chicken: 'food', pizza: 'food', burger: 'food', japanese: 'food', chinese: 'food', vietnamese: 'food',
+    noodles: 'food', seafood: 'food', bar: 'food', western: 'food', bakery: 'food', food: 'food',
+    cafe: 'cafe', dessert: 'cafe',
+    hotel: 'stay', resort: 'stay',
+    hair: 'beauty', nail: 'beauty', skincare: 'beauty', spa: 'beauty',
+    clinic: 'health', dental: 'health', pharmacy: 'health',
+    interior: 'interior',
+    shop: 'retail', grocery: 'retail', convenience: 'retail', fashion: 'retail', butcher: 'retail', florist: 'retail', cosmetics: 'retail',
+    edu: 'edu',
+    fitness: 'sport', leisure: 'sport', karaoke: 'sport', travel: 'sport',
+    finance: 'service', corporate: 'service', service: 'service', auto: 'service', laundry: 'service',
+    photo: 'service', print: 'service', realestate: 'service', cleaning: 'service', default: 'service'
+  };
+  function catKey(it) { return CAT_OF[key(it)] || 'service'; }
+  function catPath(it) { return CAT_BASE + catKey(it) + '.webp'; }
+  /* 「임시 대표 이미지」 배지가 붙은 16:10 대표 이미지 박스 */
+  function catHtml(it, wrapClass) {
+    var ck = catKey(it);
+    return '<figure class="' + (wrapClass || 'df-dt-hero') + ' cat-thumb">' +
+      '<img src="' + CAT_BASE + ck + '.webp" alt="" loading="lazy" decoding="async" data-cat-thumb="' + ck + '" width="640" height="400">' +
+      '<figcaption class="cat-thumb-tag">임시 대표 이미지</figcaption></figure>';
+  }
+
   function escAttr(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
@@ -324,5 +353,5 @@
     return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + fb + '" alt="" loading="lazy" decoding="async" data-cat="' + k + '"></div>';
   }
 
-  window.KAMF_THUMB = { key: key, photo: photo, path: path, html: html, fallback: fallback, BASE: BASE, KEYS: KEYS };
+  window.KAMF_THUMB = { key: key, photo: photo, path: path, html: html, fallback: fallback, BASE: BASE, KEYS: KEYS, catKey: catKey, catPath: catPath, catHtml: catHtml, CAT_BASE: CAT_BASE };
 })();

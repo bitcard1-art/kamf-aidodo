@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261223stnfix1">
-<link rel="stylesheet" href="assets/place.css?v=20261227spinner1">
+<link rel="stylesheet" href="assets/place.css?v=20261227catvid1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220login1">
@@ -1626,6 +1626,24 @@
   </div>
 </div>
 
+<!-- 캄프 7분 소개 영상 모달 (2026-12-27) — 첫 화면 1줄 링크로만 열린다 · 영상은 열 때 받는다(preload=none) -->
+<div class="modal" id="kamfVideoModal" role="dialog" aria-modal="true" aria-labelledby="kamfVideoTitle" hidden>
+  <div class="modal-veil" data-kvclose></div>
+  <div class="modal-card kv-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="kamfVideoTitle">캄프 7분 소개 영상</h3>
+        <p>Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담 흐름 포함</p>
+      </div>
+      <button type="button" class="modal-x" data-kvclose aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
+    </div>
+    <div class="modal-body kv-body">
+      <video class="kv-video" controls playsinline preload="none" width="1280" height="720"></video>
+      <p class="kv-foot"><a href="/video/">전체 화면으로 보기 · 챕터 안내 →</a></p>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="pickleModal" role="dialog" aria-modal="true" aria-labelledby="pickleTitle" hidden>
   <div class="modal-veil" data-pclose></div>
   <div class="modal-card pickle-card" role="document">
@@ -1841,7 +1859,7 @@
 <script defer src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/real-photos.js?v=20261222rp1"></script>
-<script defer src="assets/thumbs.js?v=20261222rp1"></script>
+<script defer src="assets/thumbs.js?v=20261227catthumb1"></script>
 <script>
 /* 디자인웍스 사장님 모드(store_key=indeco-design)로 들어오면 그 화면 전용 모듈을 받는다 (2026-12-27) */
 (function () {
@@ -1857,7 +1875,7 @@
 })();
 </script>
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
-<script defer src="assets/app.js?v=20261227spinner1"></script>
+<script defer src="assets/app.js?v=20261227catvid1"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);
