@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ko" data-demo="hair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>그루모의원(가상) — 모발·탈모 24시간 AI CS · 비대면 사진 문진 · 1년 사후관리 | KAMF 병의원 템플릿 시연 데모</title>
+<meta name="description" content="모발(탈모·모발이식) 병의원 템플릿 시연 데모 — 가상 의원 샘플, 실제 병원 아님. 프라이버시 비대면 사진 문진(사진은 실제 전송하지 않음), D+1·3·7 → 1·3·6·9·12개월 1년 추적 사후관리 캘린더, AI 두피·모발 측정기 연동 안내(하드웨어 판매 아님), 모수별 가격 범위, 24시간 AI CS.">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="KAMF · AIDODO 병의원 템플릿 데모">
+<meta name="theme-color" content="#152c27">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KAMF · AIDODO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="그루모의원(가상) — 모발 24시간 AI CS · 사진 문진 · 1년 사후관리 (시연 데모)">
+<meta property="og:description" content="가상 의원 시연 데모 · 실제 병원 아님. 비대면 사진 문진(시연 안전 고지) · 1년 사후관리 캘린더 · AI 두피 측정 연동 · 모수별 가격 범위.">
+<meta property="og:url" content="https://kamf.aidodo.kr/clinic/hair-demo/">
+<meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="그루모의원(가상) — KAMF 병의원 템플릿 시연 데모 (모발)">
+<meta name="twitter:description" content="가상 의원 시연 데모 · 실제 병원 아님 · 실제 예약·전송 없음.">
+<meta name="twitter:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
+<link rel="icon" type="image/png" href="/assets/aidodo-favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/aidodo-apple-touch-180.png">
+<link rel="stylesheet" href="/clinic/pretendard.css?v=20261227a">
+<link rel="stylesheet" href="/clinic/demo.css?v=20261227a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://kamf.aidodo.kr/clinic/hair-demo/#clinic",
+      "name": "그루모의원 (가상) — KAMF 병의원 템플릿 모발 데모",
+      "alternateName": ["그루모의원 (가상 의원 샘플)"],
+      "url": "https://kamf.aidodo.kr/clinic/hair-demo/",
+      "description": "가상 의원 시연 데모입니다. 실제 병원·의료진·환자·수치가 아니며 실제 예약·전송·결제가 없습니다. 모발(탈모·모발이식) 병의원 템플릿의 비대면 사진 문진·1년 사후관리 캘린더·AI 두피 측정 연동 안내를 보여 드리는 샘플 페이지입니다.",
+      "disambiguatingDescription": "가상 의원 시연 데모 · 실제 병원 아님",
+      "availableLanguage": [
+        {"@type": "Language", "name": "Korean", "alternateName": "한국어"},
+        {"@type": "Language", "name": "English", "alternateName": "English"}
+      ],
+      "parentOrganization": {"@type": "Organization", "name": "AIDODO · KAMF", "url": "https://kamf.aidodo.kr/"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kamf.aidodo.kr/clinic/hair-demo/#webpage",
+      "url": "https://kamf.aidodo.kr/clinic/hair-demo/",
+      "name": "그루모의원(가상) — 모발 24시간 AI CS · 비대면 사진 문진 · 1년 사후관리 | KAMF 병의원 템플릿 시연 데모",
+      "inLanguage": "ko",
+      "isPartOf": {"@type": "WebSite", "name": "KAMF · AIDODO", "url": "https://kamf.aidodo.kr/"},
+      "disclaimer": "가상 의원 시연 데모 · 실제 병원 아님 · 실제 예약·전송·결제 없음"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/" aria-label="KAMF 홈">
+      <img src="/assets/aidodo-logo-mark.png" alt="AIDODO 로고" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
+      <span><b>KAMF</b> <em>병의원 템플릿 · 시연 데모</em></span>
+    </a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>메뉴</span>
+    </button>
+  </div>
+</header>
+
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drh">
+    <p class="drt" id="drawerTitle">모발 데모 (가상 의원) 메뉴</p>
+    <button type="button" class="drx" id="drawerClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="drnav" aria-label="이 페이지 메뉴">
+    <a href="#top" data-view="patient"><span>병원 안내 · 첫 화면</span><span aria-hidden="true">→</span></a>
+    <a href="#doctors" data-view="patient"><span>의료진 · 병원 정보</span><span aria-hidden="true">→</span></a>
+    <a href="#hours" data-view="patient"><span>운영시간 · 접수마감</span><span aria-hidden="true">→</span></a>
+    <a href="#location" data-view="patient"><span>위치 · 오시는 길</span><span aria-hidden="true">→</span></a>
+    <a href="#journey" data-view="patient"><span>5단계 진료 여정</span><span aria-hidden="true">→</span></a>
+    <a href="#treatments" data-view="patient"><span>진료 · 수술 안내</span><span aria-hidden="true">→</span></a>
+    <a href="#measure" data-view="patient"><span>AI 두피·모발 측정 연동</span><span aria-hidden="true">→</span></a>
+    <a href="#aftercare" data-view="patient"><span>1년 사후관리 캘린더</span><span aria-hidden="true">→</span></a>
+    <a href="#price" data-view="patient"><span>가격 범위 (공개 통계)</span><span aria-hidden="true">→</span></a>
+    <a href="#precheck" data-view="patient"><span>비대면 사진 문진</span><span aria-hidden="true">→</span></a>
+    <a href="#booking" data-view="patient"><span>예약 요청</span><span aria-hidden="true">→</span></a>
+    <a href="#cs" data-view="patient"><span>24시간 AI CS 상담</span><span aria-hidden="true">→</span></a>
+    <a href="#faq" data-view="patient"><span>자주 묻는 질문</span><span aria-hidden="true">→</span></a>
+    <a href="#sales" data-view="patient"><span>도입 6칸 안내 (원장용)</span><span aria-hidden="true">→</span></a>
+    <button type="button" data-view="console" data-jump="consoleTop"><span>원장 · 실장 콘솔 미리보기</span><span aria-hidden="true">→</span></button>
+  </nav>
+  <div class="drf">
+    <p class="drk">다른 데모 · KAMF</p>
+    <a class="is-main" href="/clinic/mio/"><span>피부과 데모 — 미오의원 (시연)</span><span aria-hidden="true">↗</span></a>
+    <a href="/clinic/"><span>병의원 데모 2종 허브</span><span aria-hidden="true">→</span></a>
+    <a href="/"><span>KAMF 홈</span><span aria-hidden="true">→</span></a>
+    <p class="drc">가상 의원 · 실제 병원 아님 · 2026-12-27</p>
+  </div>
+</aside>
+
+<main>
+  <p class="crumb"><a href="/">KAMF</a> › 병의원 템플릿 › <span>모발 데모 · 가상 의원 (시연)</span></p>
+
+  <!-- 정직 배지 (최상단) -->
+  <div class="demobanner" role="note">
+    <b>가상 의원 시연 데모 · 실제 병원 아님</b>
+    <span>KAMF·AIDODO 병의원 템플릿(모발·탈모·모발이식) 샘플입니다. 병원·의료진·환자·수치는 모두 가상이며 실제 예약·전송·결제는 없습니다.</span>
+  </div>
+
+  <!-- 환자 화면 ↔ 콘솔 미리보기 전환 -->
+  <div class="viewtabs" id="viewSwitch" role="tablist" aria-label="화면 전환">
+    <button type="button" class="viewtab" role="tab" id="tab-patient" aria-selected="true" aria-controls="panel-patient" data-view="patient">🩺 환자 화면</button>
+    <button type="button" class="viewtab" role="tab" id="tab-console" aria-selected="false" aria-controls="panel-console" data-view="console">🧑‍💼 원장 · 실장 콘솔 미리보기</button>
+  </div>
+
+  <!-- ═══════════ 환자 화면 ═══════════ -->
+  <div id="panel-patient" role="tabpanel" aria-labelledby="tab-patient">
+
+    <section class="hero" id="top" aria-labelledby="hero-h1" style="border-top:0;margin-top:0">
+      <span class="kick"><i aria-hidden="true"></i>KAMF 병의원 템플릿 · 데모 2 — 모발(탈모·모발이식) · 가상 의원</span>
+      <ul class="hb" aria-label="핵심 배지">
+        <li>가상 의원 · 실제 병원 아님</li>
+        <li>1년 추적 사후관리</li>
+        <li>비대면 사진 문진</li>
+        <li>AI 두피 측정 연동</li>
+      </ul>
+      <h1 id="hero-h1">그루모의원 <small style="font-size:.5em;font-weight:700;color:#a9c6bc">(가상)</small></h1>
+      <p class="hero-sub">Grumo Hair Clinic · 모발(탈모·모발이식) 클리닉 · 서울 강남구 (가상 주소)</p>
+      <div class="hcta">
+        <button type="button" class="hbtn p" data-cs-open>🤖 24시간 AI 상담</button>
+        <a class="hbtn g" href="#precheck" data-view="patient">비대면 사진 문진 →</a>
+        <a class="hbtn g" href="#booking" data-view="patient">예약 요청 →</a>
+      </div>
+      <p class="hnote">AI가 안내하며, 필요 시 직원이 연결됩니다. AI 답변은 진단·처방이 아닙니다.</p>
+      <p class="hero-lead">모발이식은 <b>수술이 아니라 1년</b>입니다. 비대면 사진 문진으로 시작해 대면 상담·수술·두피 관리 후 <b>D+1·3·7 → 1·3·6·9·12개월</b>까지 같은 기록으로 추적합니다. 병원이 보유한 AI 두피·모발 측정기 결과도 상담·예약·추적에 연결합니다.</p>
+      <div class="hstats" role="list" aria-label="모발 데모 주요 정보">
+        <div class="hstat" role="listitem"><b>1년</b><span>D+1·3·7 → 1·3·6·9·12개월 추적</span></div>
+        <div class="hstat" role="listitem"><b>4장</b><span>비대면 사진 문진 · 비공개 1회 토큰</span></div>
+        <div class="hstat" role="listitem"><b>한·영</b><span>응대 언어 (한국어 · English)</span></div>
+        <div class="hstat" role="listitem"><b>참고 수치</b><span>AI 두피·모발 측정 연동 (의료진 해석 필요)</span></div>
+      </div>
+      <p class="htrust"><b>가상 의원</b> · 대표 김하람 (가상) · 서울특별시 강남구 테헤란로 000 (가상 주소) · 가상 대표번호 02-0000-0000 (연결 없음) · 병원·의료진·환자·수치는 모두 시연용 가상 데이터</p>
+    </section>
+
+    <!-- 병원 신원 · 의료진 -->
+    <section id="doctors" aria-labelledby="doctors-h">
+      <span class="sk">병원 신원 · 의료진 (가상)</span>
+      <h2 id="doctors-h">그루모의원 의료진과 병원 정보</h2>
+      <p class="lead">아래 의료진·병원 정보는 모두 <b>시연용 가상 데이터</b>입니다. 진료과목은 <b>모발이식(FUE·FUSS) · 탈모·두피 진료</b>입니다.</p>
+      <ul class="chips" aria-label="진료과목">
+        <li>모발이식 (FUE)</li><li>모발이식 (FUSS)</li><li>헤어라인</li><li>탈모·두피 진료</li>
+      </ul>
+      <div class="grid g2" style="margin-top:10px">
+        <article class="doc">
+          <div class="doc-top"><b>김하람</b><em>대표원장 · 가상</em></div>
+          <dl>
+            <div><dt>담당</dt><dd>모발이식 담당 원장 — 비절개(FUE) · 헤어라인 · 모발이식</dd></div>
+            <div><dt>가능 언어</dt><dd>한국어 · English</dd></div>
+          </dl>
+        </article>
+        <article class="doc">
+          <div class="doc-top"><b>윤지오</b><em>원장 · 가상</em></div>
+          <dl>
+            <div><dt>담당</dt><dd>탈모·두피 진료 — 탈모 상담 · 두피 관리 · 약물 상담</dd></div>
+            <div><dt>가능 언어</dt><dd>한국어 · English</dd></div>
+          </dl>
+        </article>
+      </div>
+      <dl class="ftable" style="margin-top:10px">
+        <div><dt>상호</dt><dd><b>그루모의원 (가상)</b> — 실제 병원 아님</dd></div>
+        <div><dt>대표</dt><dd>김하람 (가상)</dd></div>
+        <div><dt>개원</dt><dd>2025년 (가상)</dd></div>
+        <div><dt>주소</dt><dd>서울특별시 강남구 테헤란로 000 (가상 주소 · 실제 주소 아님)</dd></div>
+        <div><dt>대표전화</dt><dd>02-0000-0000 (가상 · 연결 없음)</dd></div>
+        <div><dt>유치기관</dt><dd>가상 샘플이라 등록번호가 없습니다. 실제 병원은 외국인환자 유치 의료기관 등록 여부를 확인 후 안내합니다.</dd></div>
+        <div><dt>응대 언어</dt><dd>한국어 · English (그 외 언어는 실측·승인 후 확대)</dd></div>
+      </dl>
+      <p class="note">※ 모발이식은 별도 자격 제도가 없어 자격 표방 표현을 쓰지 않습니다. 자격·경력은 병원이 확인한 사실만 기재하며, 이 페이지는 시연용 가상 데이터입니다. 환자 후기·평점·치료경험담·시술 전·후 비교 사진은 의료광고 규정에 따라 게시하지 않습니다.</p>
+    </section>
+
+    <!-- 운영시간 (단일값) -->
+    <section id="hours" aria-labelledby="hours-h">
+      <span class="sk">운영시간 · 단일값 (가상)</span>
+      <h2 id="hours-h">진료시간과 접수마감</h2>
+      <dl class="hours">
+        <div><dt>월요일</dt><dd>09:30 – 18:30</dd><dd class="la">접수마감 17:00</dd></div>
+        <div><dt>화요일</dt><dd>09:30 – 18:30</dd><dd class="la">접수마감 17:00</dd></div>
+        <div><dt>수요일</dt><dd>09:30 – 18:30</dd><dd class="la">접수마감 17:00</dd></div>
+        <div><dt>목요일</dt><dd>09:30 – 18:30</dd><dd class="la">접수마감 17:00</dd></div>
+        <div><dt>금요일</dt><dd>09:30 – 18:30</dd><dd class="la">접수마감 17:00</dd></div>
+        <div><dt>토요일</dt><dd>09:30 – 14:00</dd><dd class="la">접수마감 12:30</dd></div>
+        <div><dt>일요일</dt><dd>휴진</dd><dd class="la">—</dd></div>
+        <div><dt>공휴일</dt><dd>휴진</dd><dd class="la">—</dd></div>
+      </dl>
+      <p class="note">※ 가상 운영시간(샘플)입니다. 이 표 하나가 홈 · AI 상담 · 예약 요청 폼 · 검색 구조화 데이터(JSON-LD)에 <b>같은 값</b>으로 쓰입니다(단일 진실 원천). 실제 병원에서는 접수마감·휴진 변경이 이 값 하나에서 홈·AI·폼까지 함께 바뀝니다.</p>
+    </section>
+
+    <!-- 위치 · 공간 -->
+    <section id="location" aria-labelledby="location-h">
+      <span class="sk">위치 · 교통 · 공간 (가상)</span>
+      <h2 id="location-h">오시는 길</h2>
+      <dl class="ftable">
+        <div><dt>주소</dt><dd><b>서울특별시 강남구 테헤란로 000</b> (가상 주소 · 실제 주소 아님)</dd></div>
+        <div><dt>지하철</dt><dd>2호선 강남역 도보 약 5분 (가상)</dd></div>
+        <div><dt>주차</dt><dd>건물 주차 가능 (가상)</dd></div>
+      </dl>
+      <h3 class="sub-h">공간 안내</h3>
+      <div class="grid g3">
+        <div class="card"><span class="tagk">01</span><h3>1:1 프라이빗 상담실</h3><p style="margin-top:4px;font-size:13px">다른 사람과 마주치지 않는 개별 상담실에서 상담합니다.</p></div>
+        <div class="card"><span class="tagk">02</span><h3>측정실</h3><p style="margin-top:4px;font-size:13px">두피·모발 측정기를 갖춘 측정실에서 참고 수치를 확인합니다.</p></div>
+        <div class="card"><span class="tagk">03</span><h3>시술 · 회복실</h3><p style="margin-top:4px;font-size:13px">수술 후 회복을 위한 별도 공간이 있습니다.</p></div>
+      </div>
+      <p class="note">※ 공간 사진은 병원이 제공한 경우에만 게재하며, 환자 사진은 게재하지 않습니다.</p>
+    </section>
+
+    <!-- 5단계 진료 여정 -->
+    <section id="journey" aria-labelledby="journey-h">
+      <span class="sk">5단계 진료 여정</span>
+      <h2 id="journey-h">비대면 사진 문진부터 1년 사후관리까지</h2>
+      <ol class="journey">
+        <li><b>비대면 사진 문진</b><span>사진 4장 이내 · 비공개 1회 토큰으로 사전 문진을 접수합니다.</span></li>
+        <li><b>예약 요청 · 확정</b><span>요청을 접수하면 병원 확인 후 확정 안내를 드립니다.</span><small>확정은 병원 확인 후</small></li>
+        <li><b>대면 상담</b><span>모발이식 담당 원장이 두피·모발 상태를 직접 확인합니다.</span></li>
+        <li><b>수술 · 두피 관리</b><span>수술 여부와 모수는 대면 상담 후 의료진이 결정합니다.</span></li>
+        <li><b>1년 추적 사후관리</b><span>D+1·3·7 → 1·3·6·9·12개월, 같은 기록으로 챙깁니다.</span></li>
+      </ol>
+    </section>
+
+    <!-- 진료 · 수술 안내 -->
+    <section id="treatments" aria-labelledby="treatments-h">
+      <span class="sk">진료 · 수술 안내</span>
+      <h2 id="treatments-h">진료 분야 안내</h2>
+      <p class="lead">수술 여부와 이식 모수는 대면 상담과 두피 상태 확인 후 의료진이 결정합니다. 아래는 공개된 진료 분야의 요약입니다.</p>
+      <div class="grid g2">
+        <article class="card treat">
+          <span class="tagk">비절개 (FUE)</span>
+          <h3>비절개 모발이식 (FUE)</h3>
+          <ul class="kv">
+            <li><span>방식</span><b>후두부를 길게 절개하지 않고 모낭 단위로 채취·이식</b></li>
+            <li><span>회복</span><b>개인·이식 범위에 따라 다름 (의료진 안내)</b></li>
+            <li><span>주의사항</span><b>이식 부위 보호·샴푸 방법은 수술 후 의료진 안내를 따릅니다.</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">절개 (FUSS)</span>
+          <h3>절개 모발이식 (FUSS)</h3>
+          <ul class="kv">
+            <li><span>방식</span><b>후두부 피부를 절개해 모낭을 채취·이식</b></li>
+            <li><span>회복</span><b>개인·이식 범위에 따라 다름 (의료진 안내)</b></li>
+            <li><span>주의사항</span><b>실밥(절개)·각질·모낭염 여부는 수술 후 확인합니다.</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">헤어라인</span>
+          <h3>헤어라인 교정</h3>
+          <ul class="kv">
+            <li><span>방식</span><b>헤어라인 디자인과 모수 계획은 대면 상담 후 결정</b></li>
+            <li><span>회복</span><b>개인·이식 범위에 따라 다름 (의료진 안내)</b></li>
+            <li><span>주의사항</span><b>방향·밀도는 개인 상태와 후두부 자원에 따라 달라집니다.</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">탈모 · 두피 관리</span>
+          <h3>두피 · 탈모 관리</h3>
+          <ul class="kv">
+            <li><span>방식</span><b>두피 상태 확인 후 관리·약물 상담 여부를 결정</b></li>
+            <li><span>회복</span><b>비수술 안내는 의료진 상담에서 안내</b></li>
+            <li><span>주의사항</span><b>수술 후에도 기존 모발의 탈모는 계속 진행될 수 있습니다.</b></li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">※ 수술 후 2~8주 사이 이식모가 일시적으로 빠질 수 있고(암흑기), 3~4개월부터 자라 6~12개월에 결과를 판정합니다. 개인차가 있으므로 정확한 경과는 의료진 상담에서 안내받으세요. 효과와 회복은 개인 상태에 따라 다릅니다.</p>
+    </section>
+
+    <!-- AI 두피·모발 측정기 연동 -->
+    <section id="measure" aria-labelledby="measure-h">
+      <span class="sk">AI 두피·모발 측정기 연동</span>
+      <h2 id="measure-h">측정 이후를 연결합니다 — 기기를 팔지 않습니다</h2>
+      <div class="measure">
+        <h3>측정 결과는 참고 수치이며 의료진 해석과 다를 수 있습니다.</h3>
+        <p>병원이 이미 보유한 AI 두피·모발 측정기(360° 촬영 · 모낭 밀도 · 모발 굵기 등)의 결과를 받아, 환자에게 <b>측정 결과 안내 페이지</b>를 보내 드립니다. 안내 페이지는 상담 예약과 <b>1년 사후관리 캘린더</b>로 이어집니다. <b>측정기 하드웨어는 판매하지 않습니다.</b></p>
+        <div class="grid g3" style="margin-top:10px">
+          <div class="card"><span class="tagk">01 측정</span><h3>참고 수치 확인</h3><p style="margin-top:4px;font-size:12.8px">병원 보유 측정기로 두피·모발을 촬영합니다. 결과는 참고 수치입니다.</p></div>
+          <div class="card"><span class="tagk">02 안내</span><h3>안내 페이지 링크</h3><p style="margin-top:4px;font-size:12.8px">“참고 수치 · 의료진 해석 필요” 고지와 함께 상담 예약으로 연결합니다.</p></div>
+          <div class="card"><span class="tagk">03 추적</span><h3>1년 캘린더</h3><p style="margin-top:4px;font-size:12.8px">상담·수술 후 D+1·3·7 → 1·3·6·9·12개월 추적으로 이어집니다.</p></div>
+        </div>
+        <div class="csbox-acts">
+          <button type="button" class="btn sm" id="measureBtn" data-label="측정 안내 페이지 데모 보기" aria-expanded="false" aria-controls="measureDemo">측정 안내 페이지 데모 보기</button>
+          <a class="btn sm" href="#booking" data-view="patient">상담 예약 요청 →</a>
+        </div>
+        <div class="measure-demo" id="measureDemo" hidden>
+          <p class="tagk">시연용 측정 안내 페이지 (가상 샘플)</p>
+          <div class="mrow"><span>모낭 밀도 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:58%"></i></div><b>58</b></div>
+          <div class="mrow"><span>모발 굵기 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:46%"></i></div><b>46</b></div>
+          <div class="mrow"><span>모낭 단위 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:62%"></i></div><b>62</b></div>
+          <div class="mrow"><span>두피 피지 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:41%"></i></div><b>41</b></div>
+          <div class="mrow"><span>두피 홍조 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:33%"></i></div><b>33</b></div>
+          <p class="note">이 수치는 시연용 가상 값입니다. 측정 결과는 참고 수치이며 <b>의료진 해석과 다를 수 있습니다.</b> AI가 진단하는 것이 아니며, 수술 여부·정확한 모수는 대면 상담 후 의료진이 결정합니다. 재촬영은 6~12개월 간격을 권장합니다.</p>
+          <a class="btn sm p" href="#booking" data-view="patient">상담 예약 요청 →</a>
+        </div>
+      </div>
+      <p class="note">※ 1차 연동은 수기 입력·QR 안내 링크이며, 측정기 API 연동은 협의 단계입니다. 측정기 상표는 병원이 사용 권한을 확인한 경우에만 표기합니다. AI 진단 표현을 쓰지 않습니다.</p>
+    </section>
+
+    <!-- 1년 사후관리 캘린더 -->
+    <section id="aftercare" aria-labelledby="aftercare-h">
+      <span class="sk">1년 추적 사후관리</span>
+      <h2 id="aftercare-h">수술·관리 후 1년 사후관리 캘린더</h2>
+      <p class="lead">D+1·D+3·D+7 → 1·3·6·9·12개월. 같은 기록으로 이어서 챙깁니다. <span class="demo-chip">병원 승인 시나리오만 발송</span></p>
+      <ul class="tl">
+        <li><b>D+1 · 수술 다음날</b><span>세척·부기·출혈 체크 <em>추적</em></span></li>
+        <li><b>D+3 · 3일차</b><span>샴푸·딱지·약 복용 확인 <em>추적</em></span></li>
+        <li><b>D+7 · 7일차</b><span>실밥(절개)·각질·모낭염 확인 <em>추적</em></span></li>
+        <li><b>1개월</b><span>빠짐(쇼크로스) 안내 · 불안 케어 <em>추적</em></span></li>
+        <li><b>3개월</b><span>새 모발 시작 점검 · 탈모약 지속 확인 <em>추적</em></span></li>
+        <li><b>6개월</b><span>밀도 중간 점검 · 재촬영 예약 <em>추적</em></span></li>
+        <li><b>9개월</b><span>경과 점검 <em>추적</em></span></li>
+        <li><b>12개월</b><span>최종 결과 · 보강 상담 · 2차 검진 예약 <em>추적</em></span></li>
+      </ul>
+      <p class="note">※ <b>암흑기 안내</b> — 수술 후 2~8주에 이식모가 일시적으로 빠질 수 있습니다(쇼크로스). 3~4개월부터 새 모발이 자라 6~12개월에 결과를 확인합니다. 온라인 안내는 진단이 아니며, 심한 통증·출혈·고열·부기 악화·호흡곤란이 보이면 즉시 담당자에게 이관하고 병원 대표번호·119 안내를 드립니다. 병원이 승인한 시나리오만 동의·수신거부·보관기간을 지켜 발송합니다.</p>
+    </section>
+
+    <!-- 가격 범위 -->
+    <section id="price" aria-labelledby="price-h">
+      <span class="sk">가격 범위 · 공개 통계 기준</span>
+      <h2 id="price-h">모수 구간별 공개 통계 범위</h2>
+      <table class="ptable">
+        <caption style="caption-side:top;text-align:left;font-size:12.4px;color:var(--muted);padding:0 0 8px">가상 의원 샘플 · 실제 병원 가격이 아닙니다 · 부가세 별도</caption>
+        <thead><tr><th scope="col">모수 구간</th><th scope="col">공개 통계 기준 금액</th></tr></thead>
+        <tbody>
+          <tr><td>500모 미만</td><td>약 200만 원</td></tr>
+          <tr><td>1,000 ~ 2,000모</td><td>중간 392.5만 원</td></tr>
+          <tr><td>2,000모 이상</td><td>중간 490만 원 (범위 200만 ~ 2,200만 원)</td></tr>
+        </tbody>
+      </table>
+      <p class="note">※ 출처: 미리닥(심평원 비급여 공개 2026-08 기준, 2026-12 확인) — 전국 공개 자료의 범위이며 가상 의원의 가격이 아닙니다. 공개 가격표 기준 예상 범위로 안내하며, 부가세 별도 · 확정 금액은 대면 상담 후 안내됩니다. 수술 여부·모수는 의료진이 결정합니다.</p>
+    </section>
+
+    <!-- 비대면 사진 문진 -->
+    <section id="precheck" aria-labelledby="precheck-h">
+      <span class="sk">프라이버시 비대면 사진 문진</span>
+      <h2 id="precheck-h">비대면 사진 문진 (1분)</h2>
+      <p class="lead">사진은 <b>비공개 1회 토큰 링크</b>로만 전달됩니다. 제3자 공유 없음 · 공개 페이지·게시물로 전환하지 않습니다. <b>사진만으로 수술 가능 여부·정확한 모수를 확정하지 않습니다.</b> <span class="demo-chip">시연 모드 · 실제 전송 없음</span></p>
+      <div class="photo-box" style="margin-bottom:10px">
+        <b>📷 사진 촬영 안내</b>
+        <ul>
+          <li>정면 · 양 측면 · 정수리 · 후두부 — <b>4장 이내</b>, 장당 10MB 이내</li>
+          <li>밝은 곳에서, 이마·정수리가 보이게 촬영해 주세요.</li>
+          <li><b>시연 안전 고지:</b> 이 시연 데모에서는 사진을 <b>실제로 전송하지 않습니다.</b> 파일을 선택해도 서버로 올라가지 않으며, 이 화면에서만 파일 이름을 확인합니다.</li>
+        </ul>
+      </div>
+      <form class="form" id="pcForm" novalidate>
+        <div class="frow">
+          <label class="f" for="pcPurpose"><span>Q1. 상담 목적 <small>(필수)</small></span>
+            <select id="pcPurpose" name="purpose">
+              <option value="모발이식 상담">모발이식 상담</option>
+              <option value="탈모·두피 관리">탈모 · 두피 관리</option>
+              <option value="헤어라인">헤어라인</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+          <label class="f" for="pcDate"><span>Q2. 희망 날짜 <small>(선택)</small></span>
+            <input type="date" id="pcDate" name="hope_date">
+          </label>
+        </div>
+        <div class="frow">
+          <label class="f" for="pcSlot"><span>Q2. 희망 시간대</span>
+            <select id="pcSlot" name="slot">
+              <option value="오전 (9:30–12시)">오전 (9:30–12시)</option>
+              <option value="오후 (12–17시)">오후 (12–17시)</option>
+              <option value="무관">무관</option>
+            </select>
+          </label>
+          <label class="f" for="pcLang"><span>Q3. 국적·응대 언어 <small>(필수)</small></span>
+            <select id="pcLang" name="locale">
+              <option value="한국어">한국어</option>
+              <option value="English">English</option>
+              <option value="기타">기타 (메모에 적어 주세요)</option>
+            </select>
+          </label>
+        </div>
+        <label class="f" for="pcInterest"><span>Q4. 고민 부위 <small>(선택)</small></span>
+          <input type="text" id="pcInterest" name="interest" maxlength="120" placeholder="예: 앞머리(M자), 정수리, 헤어라인">
+        </label>
+        <label class="f" for="pcCond"><span>Q5. 기저질환·복용약 <small>(선택)</small></span>
+          <textarea id="pcCond" name="conditions" maxlength="500" placeholder="해당하는 내용만 적어 주세요. 예: 탈모약 복용 중"></textarea>
+        </label>
+        <label class="f" for="pcPhoto"><span>Q6. 모발 사진 <small>(선택 · 비공개 · 4장 이내)</small></span>
+          <input type="file" id="pcPhoto" accept="image/*" multiple style="width:100%;min-height:48px;border:1px dashed var(--mint-2);border-radius:11px;padding:10px;background:#FBFDFC;font-size:13px">
+        </label>
+        <ul class="plist" id="pcPhotoList" aria-live="polite"></ul>
+        <p class="note" id="pcPhotoNote" style="margin-top:0">시연 데모에서는 어떤 사진도 서버로 전송되지 않습니다.</p>
+        <label class="f" for="pcMemo"><span>Q7. 미리 여쭐 내용 <small>(선택)</small></span>
+          <textarea id="pcMemo" name="memo" maxlength="500" placeholder="궁금한 점을 적어 주세요."></textarea>
+        </label>
+        <label class="agree"><input type="checkbox" id="pcAgree1" required> <span><b>[필수] 개인정보 수집·이용 동의</b> — 목적: 상담 접수·회신 / 항목: 문진 내용·연락처 / 보유: 상담 완료 후 파기(보관 기간은 계약으로 정함) · 제3자 제공 없음</span></label>
+        <label class="agree"><input type="checkbox" id="pcAgree2" required> <span><b>[필수] 건강정보(민감정보) 및 사진 처리 동의</b> — 두피·모발 사진과 건강정보는 별도 동의 후 암호화해 비공개로 보관하며, <b>국외 이전 없음 · 모델 학습 미사용</b> · 보관 기간 후 파기</span></label>
+        <button type="submit" class="btn p form-submit">사진 문진 제출 (시연) →</button>
+        <p class="note">시연 데모입니다. 실제로 전송·저장되지 않으며, 실제 상담·예약은 가상 병원이므로 진행되지 않습니다.</p>
+      </form>
+      <div class="out" id="pcOut" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 예약 요청 -->
+    <section id="booking" aria-labelledby="booking-h">
+      <span class="sk">예약 요청</span>
+      <h2 id="booking-h">예약 요청 — 접수까지 · 확정은 병원 확인 후</h2>
+      <form class="form" id="bkForm" novalidate>
+        <div class="frow">
+          <label class="f" for="bkDate"><span>희망 날짜 <small>(필수)</small></span>
+            <input type="date" id="bkDate" required>
+          </label>
+          <label class="f" for="bkSlot"><span>희망 시간대 <small>(필수)</small></span>
+            <select id="bkSlot">
+              <option value="오전 (9:30–12시)">오전 (9:30–12시)</option>
+              <option value="오후 (12–17시)">오후 (12–17시)</option>
+              <option value="무관">무관</option>
+            </select>
+          </label>
+        </div>
+        <div class="frow">
+          <label class="f" for="bkName"><span>성함 <small>(필수)</small></span>
+            <input type="text" id="bkName" autocomplete="name" maxlength="60" required placeholder="성함">
+          </label>
+          <label class="f" for="bkContact"><span>연락처 <small>(필수 · 국가번호 포함 가능)</small></span>
+            <input type="tel" id="bkContact" autocomplete="tel" maxlength="40" required placeholder="예: +82 2-0000-0000">
+          </label>
+        </div>
+        <label class="f" for="bkLang"><span>응대 언어</span>
+          <select id="bkLang">
+            <option value="한국어">한국어</option>
+            <option value="English">English</option>
+          </select>
+        </label>
+        <label class="agree"><input type="checkbox" id="bkAgree" required> <span>예약 요청 접수와 회신을 위한 개인정보 수집·이용에 동의합니다. <b>예약 확정은 병원 확인 후</b> 별도로 안내됩니다.</span></label>
+        <button type="submit" class="btn p form-submit">예약 요청 접수하기 (시연) →</button>
+        <p class="note">접수번호(<b>KMA-YYYYMMDD-####</b>)가 발급됩니다. "예약 요청이 접수되었습니다. 병원 확인 후 확정 안내를 드립니다." 결제·자동 발송 없음 · 시연 데모라 실제 전송 없음.</p>
+      </form>
+      <div class="out" id="bkOut" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 24시간 AI CS -->
+    <section id="cs" aria-labelledby="cs-h">
+      <span class="sk">24시간 AI CS</span>
+      <h2 id="cs-h">24시간 다국어 AI 상담</h2>
+      <div class="csbox">
+        <div>
+          <h3>밤에도 주말에도 — AI가 먼저 안내합니다</h3>
+          <p><b>이 상담은 AI가 진행하며, 필요 시 직원이 연결됩니다. AI 답변은 일반 안내이며 의료진의 진단·처방이 아닙니다.</b> 운영시간·가격 범위·암흑기·사후관리 일정 등 병원이 승인한 안내문 안에서 답하고, 위험 증상·민원·의료 판단 요청은 즉시 담당자에게 이관합니다.</p>
+          <div class="csbox-acts">
+            <button type="button" class="btn p" data-cs-open>🤖 24시간 AI 상담 열기</button>
+            <a class="btn" href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener">cs.aidodo.kr ↗</a>
+          </div>
+          <p class="note">웹 채팅·메시지 링크·이메일 접수까지이며, 전화 회선으로 걸려오는 응대는 제공하지 않습니다. 이 페이지의 상담 창은 시연용이며 사진 파일은 전송되지 않습니다.</p>
+        </div>
+        <div>
+          <ul class="csq" aria-label="AI 상담에 바로 물어보기">
+            <li><button type="button" data-cs-ask="운영시간이 어떻게 되나요?">운영시간이 궁금해요</button></li>
+            <li><button type="button" data-cs-ask="비대면 사진 문진은 어떻게 하나요?">사진 문진 안내</button></li>
+            <li><button type="button" data-cs-ask="가격 범위를 알고 싶어요">가격 범위</button></li>
+            <li><button type="button" data-cs-ask="수술 후 암흑기와 회복기간이 궁금해요">암흑기·회복</button></li>
+            <li><button type="button" data-cs-ask="사람에게 연결해 주세요">사람에게 연결 요청</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-h">
+      <span class="sk">FAQ</span>
+      <h2 id="faq-h">자주 묻는 질문</h2>
+      <details class="faq" open><summary>비대면 사진 문진은 어떻게 진행되나요?</summary><div class="a"><p>정면·양 측면·정수리·후두부 사진 4장 이내(장당 10MB)를 비공개 1회 토큰 링크로 보내 주시면, 담당자가 확인해 상담 방향을 안내드립니다. 사진만으로 수술 가능 여부·정확한 모수를 확정하지 않습니다. 이 데모에서는 사진이 실제로 전송되지 않습니다.</p></div></details>
+      <details class="faq"><summary>진료시간과 접수마감은 어떻게 되나요?</summary><div class="a"><p>월~금 09:30–18:30(접수마감 17:00), 토 09:30–14:00(접수마감 12:30), 일·공휴일 휴진입니다. (가상 운영시간 샘플)</p></div></details>
+      <details class="faq"><summary>수술 후 1년 사후관리는 어떻게 되나요?</summary><div class="a"><p>D+1·D+3·D+7, 이후 1·3·6·9·12개월 시점에 같은 기록으로 안내드립니다. 병원이 승인한 시나리오만 발송하며, 수신거부·보관기간을 지킵니다. 이상 신호가 보이면 즉시 담당자에게 이관합니다.</p></div></details>
+      <details class="faq"><summary>암흑기가 뭔가요?</summary><div class="a"><p>수술 후 2~8주에 이식모가 일시적으로 빠질 수 있는 시기를 말합니다(쇼크로스). 3~4개월부터 새 모발이 자라 6~12개월에 결과를 확인합니다. 온라인 안내는 진단이 아니며, 개인 상태에 따라 다릅니다.</p></div></details>
+      <details class="faq"><summary>가격은 어떻게 확인하나요?</summary><div class="a"><p>공개 통계 기준 모수별 범위(500모 미만 약 200만 원 / 1,000~2,000모 중간 392.5만 원 / 2,000모 이상 중간 490만 원)로 안내드립니다. 부가세 별도이며 확정 금액은 대면 상담 후 안내됩니다.</p></div></details>
+      <details class="faq"><summary>AI 두피·모발 측정기는 구매해야 하나요?</summary><div class="a"><p>아니요. 측정기 하드웨어는 판매하지 않습니다. 병원이 보유한 측정기의 결과를 받아 상담·예약·사후관리 캘린더로 연결합니다. 측정 결과는 참고 수치이며 의료진 해석과 다를 수 있습니다.</p></div></details>
+      <details class="faq"><summary>어떤 언어로 상담할 수 있나요?</summary><div class="a"><p>응대 언어는 한국어·English입니다. 그 외 언어는 실측·승인 후 확대합니다.</p></div></details>
+      <details class="faq"><summary>AI 상담이 진단을 해 주나요?</summary><div class="a"><p>아니요. AI 상담은 안내·접수·이관까지만 하며 진단·처방·수술 여부·효과·가격 확정을 하지 않습니다. 판단이 필요한 문의는 담당자에게 넘깁니다.</p></div></details>
+      <details class="faq"><summary>사진이 외부로 새지 않나요?</summary><div class="a"><p>건강·사진 정보는 별도 동의 후 암호화해 비공개로 보관하며, 국외 이전 없음·모델 학습 미사용·보관 기간 후 파기 원칙을 지킵니다. 공개 페이지·게시물로 전환하지 않습니다.</p></div></details>
+      <details class="faq"><summary>이 페이지는 실제 병원인가요?</summary><div class="a"><p>아니요. 이 페이지는 KAMF·AIDODO가 만든 병의원 템플릿(모발) 시연 데모이며, 병원·의료진·환자·수치는 모두 가상입니다. 실제 병원이 아닙니다.</p></div></details>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 원장·실장 콘솔 미리보기 ═══════════ -->
+  <div id="panel-console" role="tabpanel" aria-labelledby="tab-console" hidden>
+
+    <span id="consoleTop"></span>
+    <span class="sk">원장 · 실장 콘솔 미리보기</span>
+    <h2>오늘의 운영을 한 화면에</h2>
+    <p class="lead">병원이 승인한 안내문으로만 답하고, 판단이 필요하면 사람에게 넘깁니다. 아래는 <b>시연용 데모 데이터</b>이며 실제 접수·로그가 아닙니다.</p>
+
+    <div class="con-pos">
+      <b>🧾 챗봇이 아니라 ‘실장이 나가도 기록과 기준이 병원에 남는 담당자(판크 병원 명함)’</b>
+      <p>GEO(찾기) → MCP(맡기기) → <b>판크 병원 명함(PPR 기준·권한·기록)</b> → 사전 조율(내원 전 환자 AI와 협의) → 24시간 다국어 AI CS &amp; 사후관리. 상담실장이 바뀌어도 기준·권한·기록은 병원에 남고, 해지 시 기록은 병원 소유·내보내기 가능합니다. (시연 데이터)</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b id="c1Count" data-n="9">9</b><span>오늘 접수 (사진 문진 · 예약 요청)</span></div>
+      <div class="kpi"><b id="c1Wait" data-n="2">2</b><span>실장 확인 대기</span></div>
+      <div class="kpi"><b>81%</b><span>AI 자동 해결률 (사람 이관 없이 종결)</span></div>
+      <div class="kpi"><b>7초</b><span>첫 응답 평균 (24시간)</span></div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C1</span> 오늘의 접수</h3>
+      <ul class="rowlist" id="c1List">
+        <li><span><span class="who">박○호 · 한국어</span><span class="meta">사진 문진 · 모발이식 상담 · 희망 12-29 오전 · 07:48 · 사진 3장(비공개)</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">T○ · English</span><span class="meta">사진 문진 · 헤어라인 · 희망 12-30 오후 · 23:15 · 채널: 메시지 링크</span></span><span class="pill wait">실장 확인 대기</span></li>
+        <li><span><span class="who">이○주 · 한국어</span><span class="meta">예약 요청 · 탈모·두피 관리 · 희망 12-28 오전 · 09:02</span></span><span class="pill ok">확인 완료</span></li>
+        <li><span><span class="who">최○ · 한국어</span><span class="meta">사진 문진 · 모발이식 상담 · 희망 12-31 오전 · 02:31 · 사진 4장(비공개)</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">M○ · English</span><span class="meta">예약 요청 · 모발이식 상담 · 희망 12-29 오후 · 18:40</span></span><span class="pill wait">실장 확인 대기</span></li>
+      </ul>
+      <div class="csbox-acts">
+        <button type="button" class="btn sm" data-demo-toast="확인 완료로 표시했습니다 (시연 데모)">확인 완료 처리</button>
+        <button type="button" class="btn sm" data-demo-toast="예약 확정은 병원 확인 후 — 시연 데모입니다">예약 확정 체크</button>
+        <button type="button" class="btn sm" data-demo-toast="담당자에게 이관했습니다 (시연 데모)">이관</button>
+      </div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C2</span> 언어별 문의 · 대화함</h3>
+      <div class="bars" role="img" aria-label="언어별 문의 비중: 한국어 6건 67%, English 3건 33%">
+        <div class="bar"><span>한국어</span><div class="track"><i style="width:67%"></i></div><em>6건 · 67%</em></div>
+        <div class="bar"><span>English</span><div class="track"><i style="width:33%"></i></div><em>3건 · 33%</em></div>
+      </div>
+      <p class="note">야간(20:00–09:00) 문의 비중 41% · 첫 응답 평균 7초 · 모든 답변에 근거 문서 버전과 이관 기록이 남습니다.</p>
+      <ul class="rowlist">
+        <li><span><span class="who">02:31 · 한국어 · 사진 문의 접수 확인(사진 4장 비공개)</span><span class="meta">AI 처리 · 근거: 비대면 사진 문진 안내 v3 (2026-12-27)</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">23:15 · English · 암흑기·회복기간 문의</span><span class="meta">AI 처리 · 근거: 1년 사후관리 안내 v3</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">18:40 · English · 가격 범위 문의</span><span class="meta">공개 통계 범위 안내 → 사람 이관 · 근거: 가격 범위 v3</span></span><span class="pill wait">이관 대기</span></li>
+      </ul>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C3</span> 긴급 에스컬레이션함 <span class="pill red"><span id="escCount" data-n="2">2</span>건 대기</span></h3>
+      <p class="note">위험 증상 · 민원 · 의료 판단 요청 · 가격 확정 요청 · 환불 · 법적 요구 · 미성년자는 즉시 사람에게 이관합니다. 이관 기준은 병원이 정하며, 응급 시 119를 안내합니다.</p>
+      <div id="escList">
+        <div class="esc">
+          <div class="t"><span>🔴 위험 증상 신호</span><span class="pill red">한국어</span><span class="pill red">경과 01:06</span></div>
+          <p>수술 부위 심한 출혈·부기 악화 호소 — "지금 바로 병원 대표번호" 안내 + 실장 긴급 콜백 필요 · 응급 시 119</p>
+          <div class="act"><button type="button" class="btn sm" data-demo-toast="긴급 콜백 요청을 기록했습니다 (시연 데모)">실장 긴급 콜백</button><button type="button" class="btn sm" data-demo-toast="119 안내 문구를 확인했습니다 (시연 데모)">응급 시 119 안내</button></div>
+        </div>
+        <div class="esc">
+          <div class="t"><span>🟠 의료 판단 요청 (진단·수술 여부)</span><span class="pill red">한국어</span><span class="pill red">경과 00:21</span></div>
+          <p>"사진 보면 몇 모 심어야 하나요?" — AI는 진단·수술 여부·모수를 확정하지 않고 고정 대체 문구 + 사람 이관</p>
+          <div class="act"><button type="button" class="btn sm" data-demo-toast="담당자 회신 대기로 옮겼습니다 (시연 데모)">회신 연결</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C4</span> 사후관리 캘린더 — D+1·3·7 → 1·3·6·9·12개월</h3>
+      <p class="note">예시 환자: 모발이식 D+0 = 2026-12-27 (데모) · 병원이 승인한 시나리오만 발송 · 수신거부·보관기간 준수 · 이상 신호는 C3로 이관</p>
+      <ul class="tl">
+        <li><b>D+1 · 12-28</b><span>세척·부기·출혈 체크 <em>예정</em></span></li>
+        <li><b>D+3 · 12-30</b><span>샴푸·딱지·약 복용 확인 <em>예정</em></span></li>
+        <li><b>D+7 · 01-03</b><span>실밥(절개)·각질·모낭염 확인 <em>예정</em></span></li>
+        <li><b>1개월 · 01-27</b><span>빠짐(쇼크로스) 안내 · 불안 케어 <em>예정</em></span></li>
+        <li><b>3개월 · 03-27</b><span>새 모발 시작 점검 · 탈모약 지속 확인 <em>예정</em></span></li>
+        <li><b>6개월 · 06-27</b><span>밀도 중간 점검 · 재촬영 예약 <em>예정</em></span></li>
+        <li><b>9개월 · 09-27</b><span>경과 점검 <em>예정</em></span></li>
+        <li><b>12개월 · 12-27</b><span>최종 결과 · 보강 상담 · 2차 검진 예약 <em>예정</em></span></li>
+      </ul>
+      <p class="note">상태: 예정 · 발송 · 응답 · 이상 신호 · 온라인 안내는 진단이 아닙니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C5</span> 광고비 대신 GEO AI 유입 · 전환 추적</h3>
+      <p class="note">조회마다 빠지는 광고비와 달리, ChatGPT·Claude·Perplexity 등 AI 검색이 찾는 <b>GEO 정본</b> + 24시간 다국어 AI CS + <b>문의 → 예약 전환 기록</b>을 한 줄기로 남깁니다. AI 검색 상위 노출을 약속하지 않습니다. (시연 데이터)</p>
+      <ol class="journey" style="margin-top:8px;grid-template-columns:minmax(0,1fr)">
+        <li><b>AI 검색 유입</b><span>ChatGPT · Claude · Perplexity 등이 병원 공개 정본을 인용해 방문</span></li>
+        <li><b>GEO 정본 열람</b><span>운영시간·언어·가격 범위·1년 사후관리가 단일값으로 정리된 공개 정본</span></li>
+        <li><b>24시간 AI CS</b><span>한·영 1차 응대 · 사람 이관 · 답변 근거 로그</span></li>
+        <li><b>사진 문진 → 예약 요청</b><span>접수번호(KMA-…)로 문의와 예약을 같은 기록으로 연결</span></li>
+      </ol>
+      <ul class="rowlist">
+        <li><span><span class="who">ChatGPT 유입 · English</span><span class="meta">“hair transplant aftercare 12 months” → GEO 정본 → AI CS → 사진 문진 접수 · KMA-20261227-1042</span></span><span class="pill ok">문진 접수</span></li>
+        <li><span><span class="who">Perplexity 유입 · 한국어</span><span class="meta">“모발이식 1년 사후관리” → GEO 정본 → AI CS → 예약 요청 · KMA-20261227-1055</span></span><span class="pill ok">예약 요청</span></li>
+        <li><span><span class="who">Claude 유입 · English</span><span class="meta">“FUE recovery timeline” → GEO 정본 → 문진 미완료 (리마인더 대상)</span></span><span class="pill wait">미완료</span></li>
+      </ul>
+      <p class="note">※ 클릭당 광고비 없음 · 공개 정본(GEO)은 병원이 소유 · 전환은 접수번호 기준으로 기록됩니다. 위 수치는 시연용 데모 데이터입니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C6</span> 환급 기준 고지 · 상담 기록 보관</h3>
+      <p class="note">선납 패키지·취소/환급 기준을 <b>사전 안내한 기록</b>이 병원에 남아, <b>상담실장이 바뀌어도</b> 상담 이력과 기준이 유지되는 구조입니다. (시연 데이터 · 실제 개인정보 저장 0건)</p>
+      <ul class="locks">
+        <li><span><b>환급·취소 기준 사전 고지 저장</b><span class="sub">선납 패키지 대상·금액·기간·환급 기준 안내문을 버전으로 보관 · 상담 시 고지 기록</span></span><span class="lockp">보관</span></li>
+        <li><span><b>상담 이력 · 동의 · 안내 기록 유지</b><span class="sub">사진 문진·예약 요청·AI CS 답변 근거·이관 기록을 담당자 개인 계정이 아닌 병원 기록으로 보관</span></span><span class="lockp">보관</span></li>
+        <li><span><b>실장 변경 · 이탈 시에도 조회</b><span class="sub">권한은 병원이 부여(원장 전체 · 실장 운영 · 직원 읽기) · 담당자 변경과 무관하게 기록 유지</span></span><span class="lockp">보관</span></li>
+        <li><span><b>환불 · 법적 요구 → 즉시 사람 이관</b><span class="sub">AI는 환급 여부를 판단하지 않고 C3 에스컬레이션함으로 넘김</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>해지 시 기록 병원 소유 · 내보내기 가능</b><span class="sub">자동갱신·위약금 0 · 기준·권한·기록(PPR)은 병원 명의로 보관</span></span><span class="lockp">보관</span></li>
+      </ul>
+      <p class="note">※ 보관 기간·파기 기준은 계약으로 정하며, 이 데모 화면에는 시연 데이터만 표시하고 실제 개인정보는 저장하지 않습니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">안전선</span> 기본 잠금 상태 <span class="pill wait">기본 잠금 · 끄는 옵션 없음</span></h3>
+      <ul class="locks">
+        <li><span><b>의료 판단 제외</b><span class="sub">진단·처방·수술 여부·효과·가격 확정·모수 확정 답변 차단 — 병원이 승인한 안내문 밖으로 나가지 않음</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>후기·평점 컴포넌트 미제공</b><span class="sub">환자 후기·평점·치료경험담 게시 컴포넌트 없음 · 후기 대가 할인 차단</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>할인·이벤트·임의 견적 자동 차단</b><span class="sub">확정 금액·임의 견적 답변 금지 · 공개 통계 범위만 안내</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>시술 전·후 비교 사진 컴포넌트 미제공</b><span class="sub">공개 페이지·게시물 게재 없음 · 사진은 비공개 문진 전용</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>사진 업로드 비공개 토큰 전용</b><span class="sub">공개 페이지·게시물로 전환하는 API 없음 · 이 데모는 전송 자체 없음</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>AI 기본법 §31 사전 고지 자동 삽입</b><span class="sub">첫 메시지·매 답변 푸터 고지 — 끄기 불가</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>민감정보 별도 동의</b><span class="sub">개인정보·건강(사진)정보 동의 2종 분리 — 미체크 제출 불가</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>국내 서버 · 학습 금지</b><span class="sub">AWS 서울 · 해외 AI로 사진 원문 미전송 · 모델 학습 미사용 · 국외이전 없음</span></span><span class="lockp">🔒 잠금</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ 도입 6칸 배너 (제안서 1페이지 순서) ═══════════ -->
+  <section id="sales" aria-labelledby="sales-h" style="border-top:0;padding-top:22px">
+    <div class="sales">
+      <span class="sales-k">원장님을 위한 1페이지 · 도입 검토 6가지</span>
+      <h2 id="sales-h">먼저 이 6가지를 봅니다</h2>
+      <p class="sales-lead">언어 수·속도보다 <b>법·책임</b>이 먼저입니다. 병원이 승인한 안내문 안에서만 답하고, 판단은 사람이 합니다.</p>
+      <p class="sales-pos">챗봇 기능이 아니라 — ‘<b>실장이 나가도 기록과 기준이 병원에 남는 담당자(판크 명함)</b>’</p>
+      <p class="sales-flow"><span>GEO (찾기)</span><i>→</i><span>MCP (맡기기)</span><i>→</i><span>판크 병원 명함 (PPR 기준·권한·기록)</span><i>→</i><span>사전 조율 (내원 전 환자 AI와 협의)</span><i>→</i><span>24시간 다국어 AI CS &amp; 사후관리</span></p>
+      <ol class="six">
+        <li><span class="no" aria-hidden="true">1</span><div><h3>의료 판단 제외 범위</h3><p>진단·처방·수술 여부·효과·가격 확정·모수 확정은 하지 않습니다. <b>병원이 승인한 안내문 안에서만</b> 답합니다.</p></div></li>
+        <li><span class="no" aria-hidden="true">2</span><div><h3>사람 즉시 이관</h3><p>위험 증상·민원·화난 환자·민감 문의는 <b>즉시 실장·간호에게 넘깁니다.</b> 이관 기준은 병원이 정합니다. 응급 시 119 안내.</p></div></li>
+        <li><span class="no" aria-hidden="true">3</span><div><h3>답변 로그 · 책임 경계</h3><p>모든 대화·답변 근거·이관 기록을 남겨 ‘누가 무엇을 말했는지’ 병원이 확인합니다. <b>책임선은 계약서에 명시</b>합니다.</p></div></li>
+        <li><span class="no" aria-hidden="true">4</span><div><h3>국내 서버 · 학습 금지</h3><p>국내 서버(AWS 서울). 해외 AI로 사진 원문을 보내지 않습니다. <b>모델 학습 미사용</b>. 보관 기간 후 파기. 국외이전 없음.</p></div></li>
+        <li><span class="no" aria-hidden="true">5</span><div><h3>수수료 0% 정액 SaaS</h3><p>환자 소개·알선·건별 커미션 0%. <b>세팅비 0원 · 자동갱신/위약금 0 · 해지 시 기록 병원 소유·내보내기 가능</b>. 베이직 49 / 스탠다드 99 / 글로벌 프로 199~249만 원/월 (VAT 별도)</p></div></li>
+        <li><span class="no" aria-hidden="true">6</span><div><h3>EMR/CRM 연동 범위</h3><p>예약은 <b>접수까지</b>(확정은 병원). EMR은 읽기 전용부터 단계적으로. 2주 파일럿 후 숫자로 보여드립니다.</p></div></li>
+      </ol>
+      <p class="sales-after">그다음에 — <b>24시간 다국어</b>(한·영 중심, 실측·승인 언어부터) · <b>노쇼 감소</b>(D-1 리마인더·변경·취소 안내) · <b>사후관리</b>(모발 D+1·3·7 → 1·3·6·9·12개월) · <b>측정 연동</b>(측정기는 이미 있습니다. 측정 결과 다음 칸을 맡습니다)</p>
+      <div class="sales-extra">
+        <div>
+          <h3>📈 광고비 대신 GEO AI 유입 &amp; 전환 추적</h3>
+          <p>조회마다 빠지는 광고비와 달리, ChatGPT·Claude·Perplexity 등 AI 검색이 찾는 <b>GEO 정본</b> + 24시간 다국어 AI CS + <b>문의→예약 전환 기록</b>을 한 줄기로 남깁니다. (AI 검색 상위 노출 약속 없음)</p>
+        </div>
+        <div>
+          <h3>🗂️ 환급 기준 고지 · 상담 기록 영구 보관</h3>
+          <p>선납 패키지·취소/환급 기준을 <b>사전 안내한 기록</b>이 병원에 남아, <b>상담실장이 바뀌어도</b> 상담 이력과 기준이 유지되는 구조입니다. (시연 데이터만 표시 · 실제 개인정보 저장 0건)</p>
+        </div>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <span class="tk">베이직 · 49만 원/월</span>
+          <h3>“실장이 나가도 기록이 남는 담당자”</h3>
+          <ul>
+            <li>병원 판크 명함 1장 (기준·기록 보관)</li>
+            <li>한·영 24시간 AI CS</li>
+            <li>예약 접수 · 전환 로그</li>
+            <li>환급 기준 고지</li>
+            <li>사후관리 D+1·3·7</li>
+            <li>GEO 월 1회 점검</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <span class="tk">스탠다드 · 99만 원/월</span>
+          <h3>“내원 전에 조율이 끝나 있는 환자”</h3>
+          <ul>
+            <li>사전 조율 (환자 AI와 미리 협의)</li>
+            <li>중·일·베트남어 확장</li>
+            <li>사전 문진</li>
+            <li>사후관리 고도화 (모발 1년 프로그램)</li>
+            <li>분석 리포트</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <span class="tk">글로벌 프로 · 199~249만 원/월</span>
+          <h3>“야간·주말·다국어 공백을 메우는 전 여정 운영”</h3>
+          <ul>
+            <li>외국인 환자 전 여정 조율</li>
+            <li>전담 매니저</li>
+            <li>GEO 지속 운영</li>
+            <li>월 성과 회의</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sales-after"><b>30일 관리형 파일럿</b> — 첫 30일 49만 원 결제 → 정식 전환 시 첫 달 전액 차감 (효과·성과 수치를 약속하지 않습니다)</p>
+      <p class="sales-note">※ 커미션 0% · 세팅비 0원 · 자동갱신/위약금 0 · 해지 시 기록 병원 소유·내보내기 가능 · VAT 별도 · 자동 결제 없음 · 유치사업자 등록 대상 아님(정액 도구) · 효과·성과 수치를 약속하지 않습니다 · 최종 문구는 병원 확인·법률 검토 후 확정합니다.<br>반론 대비 정직 안내: “환자 1명 추가면 회수”는 모발이식·수술 등 <b>고단가 시술 전용</b> 표기이며, 쁘띠·약물 시술은 <b>기록·분쟁 예방·재방문 누적</b> 가치로 봅니다. 코디의 현장 통역을 대체하지는 않습니다 — 야간·주말·다국어 공백을 메웁니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>이 페이지는 KAMF·AIDODO가 만든 <b>병의원 템플릿(모발) 시연 데모</b>입니다. 병원·의료진·환자·수치는 모두 가상이며 실제 병원이 아닙니다. 실제 예약·전송·결제가 없습니다.</p>
+    <p>가상 의원 그루모의원 · 대표 김하람 (가상) · 서울특별시 강남구 테헤란로 000 (가상 주소) · 가상 대표번호 02-0000-0000 (연결 없음) · 유치기관 등록 없음(가상 샘플)</p>
+    <p>안내: 진단·처방·수술 여부·효과·가격 확정은 의료진이 직접 합니다. 이 페이지의 어떤 내용도 의료 진단·치료 권유가 아닙니다.</p>
+    <p>병의원 데모 2종 · <a href="/clinic/mio/">피부과(미오의원 시연)</a> · <a href="/clinic/hair-demo/">모발(가상 의원)</a> · <a href="/clinic/">데모 허브</a> · <a href="/">KAMF 홈</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a> · <a href="/clinic/hair-demo/llms.txt">llms.txt</a> · <a href="/clinic/hair-demo/sitemap.xml">sitemap.xml</a></p>
+  </div>
+</footer>
+
+<button type="button" class="fab" data-cs-open>🤖 24시간 AI 상담</button>
+
+<div class="csp" id="csPanel" role="dialog" aria-modal="false" aria-label="24시간 AI 상담 시연 창" hidden>
+  <div class="csh">
+    <div><b>24시간 AI CS · 그루모의원(가상) <span class="demo-chip">시연</span></b><span>AI 상담 · 24시간 · 실제 전송 없음</span></div>
+    <button type="button" class="csx" id="csClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="cslog" id="csLog" aria-live="polite"></div>
+  <div class="csquick">
+    <button type="button" data-cs-ask="운영시간이 어떻게 되나요?">운영시간</button>
+    <button type="button" data-cs-ask="비대면 사진 문진은 어떻게 하나요?">사진 문진</button>
+    <button type="button" data-cs-ask="가격 범위를 알고 싶어요">가격 범위</button>
+    <button type="button" data-cs-ask="수술 후 암흑기와 회복기간이 궁금해요">암흑기·회복</button>
+    <button type="button" data-cs-ask="사람에게 연결해 주세요">사람에게 연결</button>
+  </div>
+  <form class="csin" id="csForm">
+    <input type="text" id="csInput" maxlength="300" placeholder="궁금한 점을 입력해 주세요" aria-label="AI 상담 메시지 입력">
+    <button type="submit">보내기</button>
+  </form>
+</div>
+
+<script>
+window.CLINIC_CFG = {
+  key: 'hair',
+  kind: 'hair',
+  name: '그루모의원(가상)',
+  phone: '02-0000-0000',
+  phoneHref: 'tel:0200000000',
+  hoursShort: '월–금 09:30–18:30(접수마감 17:00) · 토 09:30–14:00(접수마감 12:30) · 일·공휴일 휴진 (가상)',
+  a: {
+    hours: '진료시간은 월–금 09:30–18:30(접수마감 17:00), 토 09:30–14:00(접수마감 12:30)이며 일·공휴일은 휴진입니다. (가상 운영시간 샘플)',
+    location: '서울 강남구 테헤란로 000 (가상 주소 · 실제 주소 아님), 강남역 도보 약 5분(가상), 건물 주차 가능(가상)입니다.',
+    price: '공개 통계 기준 모수별 범위는 500모 미만 약 200만 원 / 1,000~2,000모 중간 392.5만 원 / 2,000모 이상 중간 490만 원(범위 200만~2,200만 원)입니다. 부가세 별도이며 확정 금액은 대면 상담 후 안내됩니다.',
+    language: '응대 언어는 한국어·English입니다. 그 외 언어는 실측·승인 후 확대합니다.',
+    aftercare: '수술 후 D+1·D+3·D+7, 이후 1·3·6·9·12개월 시점에 같은 기록으로 안내드립니다. 2~8주에는 이식모가 일시적으로 빠질 수 있고(암흑기), 3~4개월부터 자라 6~12개월에 결과를 확인합니다. 온라인 안내는 진단이 아닙니다.',
+    measure: '측정 결과는 참고 수치이며 의료진 해석과 다를 수 있습니다. 병원이 보유한 AI 두피·모발 측정기의 결과를 받아 안내 페이지로 연결하고 상담·예약·1년 사후관리 캘린더로 이어집니다. 측정기 하드웨어는 판매하지 않습니다.',
+    booking: '예약 요청은 접수까지이며, 병원 확인 후 확정 안내를 드립니다. 이 페이지의 「예약 요청」 폼으로 날짜·시간대를 남겨 주시면 접수번호(KMA-…)가 발급됩니다. (시연 데모 — 실제 전송 없음)',
+    photo: '비대면 사진 문진은 정면·양 측면·정수리·후두부 사진 4장 이내(장당 10MB)를 비공개 1회 토큰 링크로 보내 주시면 담당자가 확인해 상담 방향을 안내드립니다. 사진만으로 수술 가능 여부·정확한 모수를 확정하지 않습니다. 이 시연 데모에서는 사진이 실제로 전송되지 않습니다.'
+  }
+};
+</script>
+<script src="/clinic/demo.js?v=20261227a" defer></script>
+</body>
+</html>

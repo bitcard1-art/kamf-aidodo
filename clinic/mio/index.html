@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ko" data-demo="mio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>미오의원 — 피부과 24시간 AI CS · 사전 문진 · 예약 요청 | KAMF 병의원 템플릿 시연 데모</title>
+<meta name="description" content="미오의원 공개 정보 기반 KAMF 병의원 템플릿(피부과) 시연 데모. 원장 4명(정구현·신승용·김도영·이승욱), 응대 언어 한·영·일, 월·금 10:00–21:00 / 화·수·목·토·일 10:00–19:00, 서울 강남구 강남대로 372 FINE TOWER 2~3층, 대표전화 02-558-5550. 공식 제휴 아님 · 실제 예약·전송 없음.">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="KAMF · AIDODO 병의원 템플릿 데모">
+<meta name="theme-color" content="#0E5B52">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KAMF · AIDODO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="미오의원 — 피부과 24시간 다국어 AI CS · 사전 문진 · 예약 요청 (시연 데모)">
+<meta property="og:description" content="공개 정보 기반 시연 데모 · 미오의원 공식 제휴 아님. 5단계 진료 여정 · 사전 문진 · 예약 요청 · 24시간 AI CS · 원장·실장 콘솔 미리보기.">
+<meta property="og:url" content="https://kamf.aidodo.kr/clinic/mio/">
+<meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="미오의원 — KAMF 병의원 템플릿 시연 데모 (피부과)">
+<meta name="twitter:description" content="공개 정보 기반 시연 데모 · 공식 제휴 아님 · 실제 예약·전송 없음.">
+<meta name="twitter:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
+<link rel="icon" type="image/png" href="/assets/aidodo-favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/aidodo-apple-touch-180.png">
+<link rel="stylesheet" href="/clinic/pretendard.css?v=20261227a">
+<link rel="stylesheet" href="/clinic/demo.css?v=20261227a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MedicalClinic",
+      "@id": "https://kamf.aidodo.kr/clinic/mio/#clinic",
+      "name": "미오의원 (Mio Clinic) — KAMF 병의원 템플릿 시연 데모",
+      "alternateName": ["미오의원", "Mio Clinic"],
+      "url": "https://kamf.aidodo.kr/clinic/mio/",
+      "description": "미오의원 공개 정보 기반 KAMF 병의원 템플릿(피부과) 시연 데모입니다. 미오의원과 공식 제휴·계약 관계가 없으며 실제 예약·전송·결제가 없습니다. 진료시간·접수마감은 공개 정보(2026-12-27 확인) 기준입니다.",
+      "disambiguatingDescription": "공개 정보 기반 시연 데모 · 공식 제휴 아님",
+      "telephone": "+82-2-558-5550",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "강남대로 372 FINE TOWER 2~3층",
+        "addressLocality": "강남구",
+        "addressRegion": "서울특별시",
+        "postalCode": "06241",
+        "addressCountry": "KR"
+      },
+      "medicalSpecialty": "Dermatology",
+      "availableLanguage": [
+        {"@type": "Language", "name": "Korean", "alternateName": "한국어"},
+        {"@type": "Language", "name": "English", "alternateName": "English"},
+        {"@type": "Language", "name": "Japanese", "alternateName": "日本語"}
+      ],
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Friday"], "opens": "10:00", "closes": "21:00"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Saturday", "Sunday"], "opens": "10:00", "closes": "19:00"}
+      ],
+      "parentOrganization": {"@type": "Organization", "name": "AIDODO · KAMF", "url": "https://kamf.aidodo.kr/"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kamf.aidodo.kr/clinic/mio/#webpage",
+      "url": "https://kamf.aidodo.kr/clinic/mio/",
+      "name": "미오의원 — 피부과 24시간 AI CS · 사전 문진 · 예약 요청 | KAMF 병의원 템플릿 시연 데모",
+      "inLanguage": "ko",
+      "isPartOf": {"@type": "WebSite", "name": "KAMF · AIDODO", "url": "https://kamf.aidodo.kr/"},
+      "disclaimer": "공개 정보 기반 시연 데모 · 미오의원 공식 제휴/계약 아님 · 실제 예약·전송·결제 없음"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/" aria-label="KAMF 홈">
+      <img src="/assets/aidodo-logo-mark.png" alt="AIDODO 로고" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
+      <span><b>KAMF</b> <em>병의원 템플릿 · 시연 데모</em></span>
+    </a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>메뉴</span>
+    </button>
+  </div>
+</header>
+
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drh">
+    <p class="drt" id="drawerTitle">미오의원 시연 데모 메뉴</p>
+    <button type="button" class="drx" id="drawerClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="drnav" aria-label="이 페이지 메뉴">
+    <a href="#top" data-view="patient"><span>병원 안내 · 첫 화면</span><span aria-hidden="true">→</span></a>
+    <a href="#doctors" data-view="patient"><span>의료진 · 병원 정보</span><span aria-hidden="true">→</span></a>
+    <a href="#hours" data-view="patient"><span>운영시간 · 접수마감</span><span aria-hidden="true">→</span></a>
+    <a href="#location" data-view="patient"><span>위치 · 오시는 길</span><span aria-hidden="true">→</span></a>
+    <a href="#journey" data-view="patient"><span>5단계 진료 여정</span><span aria-hidden="true">→</span></a>
+    <a href="#treatments" data-view="patient"><span>시술 · 진료 안내</span><span aria-hidden="true">→</span></a>
+    <a href="#measure" data-view="patient"><span>AI 측정 결과 연동</span><span aria-hidden="true">→</span></a>
+    <a href="#precheck" data-view="patient"><span>사전 문진</span><span aria-hidden="true">→</span></a>
+    <a href="#booking" data-view="patient"><span>예약 요청</span><span aria-hidden="true">→</span></a>
+    <a href="#cs" data-view="patient"><span>24시간 AI CS 상담</span><span aria-hidden="true">→</span></a>
+    <a href="#faq" data-view="patient"><span>자주 묻는 질문</span><span aria-hidden="true">→</span></a>
+    <a href="#sales" data-view="patient"><span>도입 6칸 안내 (원장용)</span><span aria-hidden="true">→</span></a>
+    <button type="button" data-view="console" data-jump="consoleTop"><span>원장 · 실장 콘솔 미리보기</span><span aria-hidden="true">→</span></button>
+  </nav>
+  <div class="drf">
+    <p class="drk">다른 데모 · KAMF</p>
+    <a class="is-main" href="/clinic/hair-demo/"><span>모발 데모 — 가상 의원</span><span aria-hidden="true">↗</span></a>
+    <a href="/clinic/"><span>병의원 데모 2종 허브</span><span aria-hidden="true">→</span></a>
+    <a href="/"><span>KAMF 홈</span><span aria-hidden="true">→</span></a>
+    <a href="https://www.mioclinic.kr" target="_blank" rel="noopener"><span>미오의원 공식 홈페이지</span><span aria-hidden="true">↗</span></a>
+    <p class="drc">시연 데모 · 실제 전송·결제 없음 · 2026-12-27</p>
+  </div>
+</aside>
+
+<main>
+  <p class="crumb"><a href="/">KAMF</a> › 병의원 템플릿 › <span>피부과 데모 · 미오의원 (시연)</span></p>
+
+  <!-- 정직 배지 (최상단) -->
+  <div class="demobanner" role="note">
+    <b>공개 정보 기반 시연 데모 · 공식 제휴 아님</b>
+    <span>KAMF·AIDODO 병의원 템플릿(피부과) 데모입니다. 미오의원 공식 홈페이지 공개 정보를 2026-12-27 확인해 구성했으며, 실제 예약·전송·결제는 없습니다.</span>
+  </div>
+
+  <!-- 환자 화면 ↔ 콘솔 미리보기 전환 -->
+  <div class="viewtabs" id="viewSwitch" role="tablist" aria-label="화면 전환">
+    <button type="button" class="viewtab" role="tab" id="tab-patient" aria-selected="true" aria-controls="panel-patient" data-view="patient">🩺 환자 화면</button>
+    <button type="button" class="viewtab" role="tab" id="tab-console" aria-selected="false" aria-controls="panel-console" data-view="console">🧑‍💼 원장 · 실장 콘솔 미리보기</button>
+  </div>
+
+  <!-- ═══════════ 환자 화면 ═══════════ -->
+  <div id="panel-patient" role="tabpanel" aria-labelledby="tab-patient">
+
+    <section class="hero" id="top" aria-labelledby="hero-h1" style="border-top:0;margin-top:0">
+      <span class="kick"><i aria-hidden="true"></i>KAMF 병의원 템플릿 · 데모 1 — 피부과</span>
+      <ul class="hb" aria-label="핵심 배지">
+        <li>유치기관 등록 M-2026-01-08-709522</li>
+        <li>토·일 진료</li>
+        <li>원장 4명</li>
+        <li>응대 언어 한·영·일</li>
+      </ul>
+      <h1 id="hero-h1">미오의원</h1>
+      <p class="hero-sub">Mio Clinic · 서울 강남구 강남대로 372 FINE TOWER 2~3층 · 강남역 4번 출구 도보 1분</p>
+      <div class="hcta">
+        <button type="button" class="hbtn p" data-cs-open>🤖 24시간 AI 상담</button>
+        <a class="hbtn g" href="#booking" data-view="patient">예약 요청 →</a>
+        <a class="hbtn g" href="tel:025585550">☎ 02-558-5550</a>
+      </div>
+      <p class="hnote">AI가 안내하며, 필요 시 직원이 연결됩니다. AI 답변은 진단·처방이 아닙니다.</p>
+      <p class="hero-lead">2026년 6월 개원한 피부·미용 의원입니다. <b>원장 4명 모두 영어로 상담</b>하고 일본어 응대가 가능합니다. <b>52개 시술 가격을 공개</b>(부가세 별도·내외국인 동일가)하고, 토·일요일 포함 매일 진료합니다.</p>
+      <div class="hstats" role="list" aria-label="미오의원 주요 정보">
+        <div class="hstat" role="listitem"><b>원장 4명</b><span>전원 영어 상담 · 김도영 원장 일본어</span></div>
+        <div class="hstat" role="listitem"><b>한·영·일</b><span>응대 언어 (한국어 · English · 日本語)</span></div>
+        <div class="hstat" role="listitem"><b>10–21 / 10–19</b><span>월·금 21시까지 · 그 외 19시까지 (토·일 포함)</span></div>
+        <div class="hstat" role="listitem"><b>도보 1분</b><span>강남역 4번 출구 · 약 70m</span></div>
+      </div>
+      <p class="htrust"><b>대표 정구현</b> · 사업자등록번호 517-78-00486 · 서울특별시 강남구 강남대로 372 FINE TOWER 2~3층 (06241) · 대표전화 02-558-5550 · 외국인환자 유치 의료기관 등록 M-2026-01-08-709522</p>
+    </section>
+
+    <!-- 병원 신원 · 의료진 -->
+    <section id="doctors" aria-labelledby="doctors-h">
+      <span class="sk">병원 신원 · 의료진</span>
+      <h2 id="doctors-h">미오의원 의료진과 병원 정보</h2>
+      <p class="lead">공식 홈페이지 공개 정보 기준입니다. 진료과목은 <b>피부·미용</b>(리프팅·스킨부스터·레이저·색소·여드름·흉터·모공)입니다.</p>
+      <ul class="chips" aria-label="진료과목">
+        <li>피부·미용</li><li>리프팅</li><li>스킨부스터</li><li>레이저</li><li>색소·여드름</li><li>흉터·모공</li>
+      </ul>
+      <div class="grid g2" style="margin-top:10px">
+        <article class="doc">
+          <div class="doc-top"><b>정구현</b><em>대표원장</em></div>
+          <dl>
+            <div><dt>진료분야</dt><dd>보톡스 · 필러 · 리프팅 · 스킨부스터 · 레이저</dd></div>
+            <div><dt>가능 언어</dt><dd>한국어 · English</dd></div>
+          </dl>
+        </article>
+        <article class="doc">
+          <div class="doc-top"><b>신승용</b><em>원장</em></div>
+          <dl>
+            <div><dt>진료분야</dt><dd>리프팅 · 보톡스 · 필러 · 윤곽 · 안티에이징</dd></div>
+            <div><dt>가능 언어</dt><dd>한국어 · English</dd></div>
+          </dl>
+        </article>
+        <article class="doc">
+          <div class="doc-top"><b>김도영</b><em>원장</em></div>
+          <dl>
+            <div><dt>진료분야</dt><dd>스킨부스터 · 레이저 · 색소 · 여드름</dd></div>
+            <div><dt>가능 언어</dt><dd>한국어 · English · 日本語</dd></div>
+          </dl>
+        </article>
+        <article class="doc">
+          <div class="doc-top"><b>이승욱</b><em>원장</em></div>
+          <dl>
+            <div><dt>진료분야</dt><dd>여드름 · 흉터 · 모공 · 레이저 · 스킨부스터</dd></div>
+            <div><dt>가능 언어</dt><dd>한국어 · English</dd></div>
+          </dl>
+        </article>
+      </div>
+      <dl class="ftable" style="margin-top:10px">
+        <div><dt>상호</dt><dd><b>미오의원</b> (Mio Clinic)</dd></div>
+        <div><dt>대표</dt><dd>정구현</dd></div>
+        <div><dt>사업자번호</dt><dd>517-78-00486</dd></div>
+        <div><dt>개원</dt><dd>2026년 6월</dd></div>
+        <div><dt>주소</dt><dd>서울특별시 강남구 강남대로 372 FINE TOWER 2~3층 (06241)</dd></div>
+        <div><dt>대표전화</dt><dd><a href="tel:025585550">02-558-5550</a></dd></div>
+        <div><dt>유치기관</dt><dd>외국인환자 유치 의료기관 등록 <b>M-2026-01-08-709522</b> (서울특별시장 · 공개 기준 유효 2026-10-08 ~ 2029-10-07)</dd></div>
+        <div><dt>가격 공개</dt><dd>52개 시술 공개 가격표 · 부가세 10% 별도 · 내외국인 동일가</dd></div>
+        <div><dt>정품 확인</dt><dd>써마지 팁 QR · 울쎄라피 프라임 NFC · 리쥬란 눈앞 개봉 · 시술 후 정품 인증서</dd></div>
+        <div><dt>공식 홈페이지</dt><dd><a href="https://www.mioclinic.kr" target="_blank" rel="noopener">mioclinic.kr ↗</a></dd></div>
+      </dl>
+      <p class="note">※ 공개 정보 확인일 2026-12-27 · 변동 가능 · 이 페이지는 시연 데모이며 미오의원 공식 제휴·계약 관계가 없습니다. 환자 후기·평점·치료경험담·시술 전·후 비교 사진은 의료광고 규정에 따라 게시하지 않습니다.</p>
+    </section>
+
+    <!-- 운영시간 (단일값) -->
+    <section id="hours" aria-labelledby="hours-h">
+      <span class="sk">운영시간 · 단일값</span>
+      <h2 id="hours-h">진료시간과 접수마감</h2>
+      <dl class="hours">
+        <div><dt>월요일</dt><dd>10:00 – 21:00</dd><dd class="la">접수마감 19:30</dd></div>
+        <div><dt>화요일</dt><dd>10:00 – 19:00</dd><dd class="la">접수마감 17:30</dd></div>
+        <div><dt>수요일</dt><dd>10:00 – 19:00</dd><dd class="la">접수마감 17:30</dd></div>
+        <div><dt>목요일</dt><dd>10:00 – 19:00</dd><dd class="la">접수마감 17:30</dd></div>
+        <div><dt>금요일</dt><dd>10:00 – 21:00</dd><dd class="la">접수마감 19:30</dd></div>
+        <div><dt>토요일</dt><dd>10:00 – 19:00</dd><dd class="la">접수마감 17:30</dd></div>
+        <div><dt>일요일</dt><dd>10:00 – 19:00</dd><dd class="la">접수마감 17:30</dd></div>
+        <div><dt>공휴일</dt><dd>정상 진료 (설날 당일 · 추석 당일 휴진)</dd><dd class="la">—</dd></div>
+      </dl>
+      <p class="note">※ 이 표 하나가 홈 · AI 상담 · 예약 요청 폼 · 검색 구조화 데이터(JSON-LD)에 <b>같은 값</b>으로 쓰입니다(단일 진실 원천). 접수마감은 공개 지도·예약 정보(2026-12-27 확인) 기준이며, 일요일 진료는 2026-09-20부터입니다. 임시 휴진·변동은 병원 공식 채널에서 확인해 주세요.</p>
+    </section>
+
+    <!-- 위치 · 공간 -->
+    <section id="location" aria-labelledby="location-h">
+      <span class="sk">위치 · 교통 · 공간</span>
+      <h2 id="location-h">오시는 길</h2>
+      <dl class="ftable">
+        <div><dt>주소</dt><dd><b>서울특별시 강남구 강남대로 372 FINE TOWER 2~3층</b> (우편번호 06241)</dd></div>
+        <div><dt>지하철</dt><dd>2호선·신분당선 <b>강남역 4번 출구 도보 약 1분(약 70m)</b> · 9호선 신논현역 5번 출구 도보 약 7분</dd></div>
+        <div><dt>건물 · 층</dt><dd>FINE TOWER 2층 · 3층</dd></div>
+        <div><dt>주차</dt><dd>주차 안내는 병원 대표전화 <a href="tel:025585550">02-558-5550</a>으로 확인해 주세요.</dd></div>
+        <div><dt>지도</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Mio+Clinic+Gangnam+372" target="_blank" rel="noopener">구글 지도에서 위치 보기 ↗</a></dd></div>
+      </dl>
+      <h3 class="sub-h">공간 안내</h3>
+      <div class="grid g3">
+        <div class="card"><span class="tagk">01</span><h3>1:1 상담실</h3><p style="margin-top:4px;font-size:13px">프라이빗한 1:1 상담 공간에서 의료진과 상담합니다.</p></div>
+        <div class="card"><span class="tagk">02</span><h3>시술실</h3><p style="margin-top:4px;font-size:13px">장비와 위생 관리를 갖춘 시술실에서 진행합니다.</p></div>
+        <div class="card"><span class="tagk">03</span><h3>라운지 · 대기실</h3><p style="margin-top:4px;font-size:13px">호텔 라운지 같은 분위기의 대기 공간입니다.</p></div>
+      </div>
+      <p class="note">※ 공간 사진은 병원이 제공한 경우에만 게재하며, 환자 사진은 게재하지 않습니다.</p>
+    </section>
+
+    <!-- 5단계 진료 여정 -->
+    <section id="journey" aria-labelledby="journey-h">
+      <span class="sk">5단계 진료 여정</span>
+      <h2 id="journey-h">사전 상담부터 사후관리까지</h2>
+      <ol class="journey">
+        <li><b>사전 상담</b><span>온라인·AI 상담으로 궁금한 점을 먼저 확인합니다.</span></li>
+        <li><b>예약 요청 · 확정</b><span>요청을 접수하면 병원 확인 후 확정 안내를 드립니다.</span><small>확정은 병원 확인 후</small></li>
+        <li><b>대면 상담</b><span>의료진이 얼굴·피부 상태를 직접 확인합니다.</span></li>
+        <li><b>시술 · 관리</b><span>의료진이 직접 시행하고 주의사항·회복 안내를 드립니다.</span></li>
+        <li><b>사후관리</b><span>D+1·3·7 → 1·3·6·12개월, 같은 기록으로 챙깁니다.</span></li>
+      </ol>
+    </section>
+
+    <!-- 시술 · 진료 안내 -->
+    <section id="treatments" aria-labelledby="treatments-h">
+      <span class="sk">시술 · 진료 안내</span>
+      <h2 id="treatments-h">진료 분야 안내</h2>
+      <p class="lead">어떤 시술이 맞는지는 피부 상태·목적에 따라 달라지며 의료진 상담으로 결정됩니다. 아래는 공개된 진료 분야의 요약입니다.</p>
+      <div class="grid g2">
+        <article class="card treat">
+          <span class="tagk">리프팅</span>
+          <h3>울쎄라피 프라임 · 써마지 · 슈링크 · 올리지오 · 인모드 · 온다</h3>
+          <ul class="kv">
+            <li><span>회복</span><b>개인·시술에 따라 다름 (의료진 안내)</b></li>
+            <li><span>주의사항</span><b>시술 전후 금기·주의사항·부작용은 상담 시 의료진이 직접 설명합니다.</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">스킨부스터 · 레이저</span>
+          <h3>스킨부스터 · 레이저</h3>
+          <ul class="kv">
+            <li><span>회복</span><b>개인·시술에 따라 다름 (의료진 안내)</b></li>
+            <li><span>주의사항</span><b>붉음·가려움·멍 등 반응과 주의사항은 상담 시 의료진이 설명합니다.</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">색소 · 여드름</span>
+          <h3>색소 · 여드름</h3>
+          <ul class="kv">
+            <li><span>회복</span><b>개인·시술에 따라 다름 (의료진 안내)</b></li>
+            <li><span>주의사항</span><b>자외선 차단·약 복용 등 주의사항은 상담 시 의료진이 설명합니다.</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">흉터 · 모공</span>
+          <h3>흉터 · 모공</h3>
+          <ul class="kv">
+            <li><span>회복</span><b>개인·시술에 따라 다름 (의료진 안내)</b></li>
+            <li><span>주의사항</span><b>시술 횟수·간격과 주의사항은 상담 시 의료진이 설명합니다.</b></li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">※ 비급여 공개 가격표(52개 시술 · 부가세 10% 별도 · 내외국인 동일가)는 <a href="https://www.mioclinic.kr" target="_blank" rel="noopener">병원 공식 홈페이지 ↗</a>에서 확인하실 수 있습니다. 확정 금액은 상담 후 안내됩니다. 효과와 회복은 개인 상태에 따라 다릅니다.</p>
+    </section>
+
+    <!-- AI 측정 결과 연동 -->
+    <section id="measure" aria-labelledby="measure-h">
+      <span class="sk">AI 측정 결과 연동</span>
+      <h2 id="measure-h">측정 결과를 받은 다음 칸 — 안내 · 상담 · 추적</h2>
+      <div class="measure">
+        <h3>측정 결과는 참고 수치이며 의료진 해석과 다를 수 있습니다.</h3>
+        <p>병원이 보유한 피부 측정기의 결과를 수기 입력하거나 QR 링크로 연결해, 환자에게 <b>측정 결과 안내 페이지</b>를 보내 드립니다. 안내 페이지는 상담 예약과 사후관리 캘린더로 이어집니다. <b>측정기 하드웨어는 판매하지 않고, 측정 이후(안내·CS·예약·추적)를 연결합니다.</b></p>
+        <div class="csbox-acts">
+          <button type="button" class="btn sm" id="measureBtn" data-label="측정 안내 페이지 데모 보기" aria-expanded="false" aria-controls="measureDemo">측정 안내 페이지 데모 보기</button>
+          <a class="btn sm" href="#booking" data-view="patient">상담 예약 요청 →</a>
+        </div>
+        <div class="measure-demo" id="measureDemo" hidden>
+          <p class="tagk">시연용 측정 안내 페이지 (가상 샘플)</p>
+          <div class="mrow"><span>모공 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:64%"></i></div><b>64</b></div>
+          <div class="mrow"><span>색소 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:52%"></i></div><b>52</b></div>
+          <div class="mrow"><span>주름 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:38%"></i></div><b>38</b></div>
+          <div class="mrow"><span>붉은기 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:47%"></i></div><b>47</b></div>
+          <div class="mrow"><span>피부결 <em class="mref">참고 수치</em></span><div class="mbar"><i style="width:71%"></i></div><b>71</b></div>
+          <p class="note">이 수치는 시연용 가상 값입니다. 측정 결과는 참고 수치이며 <b>의료진 해석과 다를 수 있습니다.</b> AI가 진단하는 것이 아니며, 정확한 판단은 의료진 진료 후 안내드립니다.</p>
+          <a class="btn sm p" href="#booking" data-view="patient">상담 예약 요청 →</a>
+        </div>
+      </div>
+      <p class="note">※ 1차 연동은 수기 입력·QR 안내 링크이며, 측정기 API 연동은 협의 단계입니다. 측정기 상표는 병원이 사용 권한을 확인한 경우에만 표기합니다. AI 진단 표현을 쓰지 않습니다.</p>
+    </section>
+
+    <!-- 사전 문진 -->
+    <section id="precheck" aria-labelledby="precheck-h">
+      <span class="sk">사전 문진</span>
+      <h2 id="precheck-h">사전 문진 (1분)</h2>
+      <p class="lead">방문 전에 미리 여쭤보는 6문항입니다. 제출하면 <b>접수번호(KMA-…)</b>가 발급되고 담당자 확인 후 회신드립니다. <span class="demo-chip">시연 모드 · 실제 전송 없음</span></p>
+      <form class="form" id="pcForm" novalidate>
+        <div class="frow">
+          <label class="f" for="pcPurpose"><span>Q1. 상담 목적 <small>(필수)</small></span>
+            <select id="pcPurpose" name="purpose">
+              <option value="리프팅">리프팅</option>
+              <option value="스킨부스터·레이저">스킨부스터 · 레이저</option>
+              <option value="색소·여드름">색소 · 여드름</option>
+              <option value="흉터·모공">흉터 · 모공</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+          <label class="f" for="pcDate"><span>Q2. 희망 날짜 <small>(선택)</small></span>
+            <input type="date" id="pcDate" name="hope_date">
+          </label>
+        </div>
+        <div class="frow">
+          <label class="f" for="pcSlot"><span>Q2. 희망 시간대</span>
+            <select id="pcSlot" name="slot">
+              <option value="오전 (10–13시)">오전 (10–13시)</option>
+              <option value="오후 (13–17시)">오후 (13–17시)</option>
+              <option value="저녁 (17시 이후)">저녁 (17시 이후)</option>
+              <option value="무관">무관</option>
+            </select>
+          </label>
+          <label class="f" for="pcLang"><span>Q3. 국적·응대 언어 <small>(필수)</small></span>
+            <select id="pcLang" name="locale">
+              <option value="한국어">한국어</option>
+              <option value="English">English</option>
+              <option value="日本語">日本語</option>
+              <option value="기타">기타 (메모에 적어 주세요)</option>
+            </select>
+          </label>
+        </div>
+        <label class="f" for="pcInterest"><span>Q4. 관심 부위·시술 <small>(선택)</small></span>
+          <input type="text" id="pcInterest" name="interest" maxlength="120" placeholder="예: 리프팅, 얼굴 전체">
+        </label>
+        <label class="f" for="pcCond"><span>Q5. 기저질환·복용약 <small>(선택)</small></span>
+          <textarea id="pcCond" name="conditions" maxlength="500" placeholder="해당하는 내용만 적어 주세요. 예: 혈압약 복용 중"></textarea>
+        </label>
+        <label class="f" for="pcMemo"><span>Q6. 미리 여쭐 내용 <small>(선택)</small></span>
+          <textarea id="pcMemo" name="memo" maxlength="500" placeholder="궁금한 점을 적어 주세요."></textarea>
+        </label>
+        <label class="agree"><input type="checkbox" id="pcAgree1" required> <span><b>[필수] 개인정보 수집·이용 동의</b> — 목적: 상담 접수·회신 / 항목: 문진 내용·연락처 / 보유: 상담 완료 후 파기(보관 기간은 계약으로 정함) · 제3자 제공 없음</span></label>
+        <label class="agree"><input type="checkbox" id="pcAgree2" required> <span><b>[필수] 건강정보(민감정보) 처리 동의</b> — 건강·관심 부위 정보는 별도 동의 후 암호화해 보관하며, <b>국외 이전 없음 · 모델 학습 미사용</b> · 보관 기간 후 파기</span></label>
+        <button type="submit" class="btn p form-submit">사전 문진 제출 (시연) →</button>
+        <p class="note">시연 데모입니다. 실제로 전송·저장되지 않으며, 실제 상담·예약은 병원 공식 채널(<a href="tel:025585550">02-558-5550</a> · <a href="https://www.mioclinic.kr" target="_blank" rel="noopener">mioclinic.kr</a>)로 확인해 주세요.</p>
+      </form>
+      <div class="out" id="pcOut" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 예약 요청 -->
+    <section id="booking" aria-labelledby="booking-h">
+      <span class="sk">예약 요청</span>
+      <h2 id="booking-h">예약 요청 — 접수까지 · 확정은 병원 확인 후</h2>
+      <form class="form" id="bkForm" novalidate>
+        <div class="frow">
+          <label class="f" for="bkDate"><span>희망 날짜 <small>(필수)</small></span>
+            <input type="date" id="bkDate" required>
+          </label>
+          <label class="f" for="bkSlot"><span>희망 시간대 <small>(필수)</small></span>
+            <select id="bkSlot">
+              <option value="오전 (10–13시)">오전 (10–13시)</option>
+              <option value="오후 (13–17시)">오후 (13–17시)</option>
+              <option value="저녁 (17시 이후)">저녁 (17시 이후)</option>
+              <option value="무관">무관</option>
+            </select>
+          </label>
+        </div>
+        <div class="frow">
+          <label class="f" for="bkName"><span>성함 <small>(필수)</small></span>
+            <input type="text" id="bkName" autocomplete="name" maxlength="60" required placeholder="성함">
+          </label>
+          <label class="f" for="bkContact"><span>연락처 <small>(필수 · 국가번호 포함 가능)</small></span>
+            <input type="tel" id="bkContact" autocomplete="tel" maxlength="40" required placeholder="예: +82 2-558-5550">
+          </label>
+        </div>
+        <label class="f" for="bkLang"><span>응대 언어</span>
+          <select id="bkLang">
+            <option value="한국어">한국어</option>
+            <option value="English">English</option>
+            <option value="日本語">日本語</option>
+          </select>
+        </label>
+        <label class="agree"><input type="checkbox" id="bkAgree" required> <span>예약 요청 접수와 회신을 위한 개인정보 수집·이용에 동의합니다. <b>예약 확정은 병원 확인 후</b> 별도로 안내됩니다.</span></label>
+        <button type="submit" class="btn p form-submit">예약 요청 접수하기 (시연) →</button>
+        <p class="note">접수번호(<b>KMA-YYYYMMDD-####</b>)가 발급됩니다. "예약 요청이 접수되었습니다. 병원 확인 후 확정 안내를 드립니다." 결제·자동 발송 없음 · 시연 데모라 실제 전송 없음.</p>
+      </form>
+      <div class="out" id="bkOut" role="status" aria-live="polite"></div>
+      <p class="note">📞 <a href="tel:025585550">02-558-5550</a> · <a href="https://www.mioclinic.kr" target="_blank" rel="noopener">mioclinic.kr ↗</a> · 이 데모의 예약 요청은 실제 병원에 전달되지 않습니다.</p>
+    </section>
+
+    <!-- 24시간 AI CS -->
+    <section id="cs" aria-labelledby="cs-h">
+      <span class="sk">24시간 AI CS</span>
+      <h2 id="cs-h">24시간 다국어 AI 상담</h2>
+      <div class="csbox">
+        <div>
+          <h3>밤에도 주말에도 — AI가 먼저 안내합니다</h3>
+          <p><b>이 상담은 AI가 진행하며, 필요 시 직원이 연결됩니다. AI 답변은 일반 안내이며 의료진의 진단·처방이 아닙니다.</b> 운영시간·위치·가격 범위·회복 기간 등 병원이 승인한 안내문 안에서 답하고, 위험 증상·민원·의료 판단 요청은 즉시 담당자에게 이관합니다.</p>
+          <div class="csbox-acts">
+            <button type="button" class="btn p" data-cs-open>🤖 24시간 AI 상담 열기</button>
+            <a class="btn" href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener">cs.aidodo.kr ↗</a>
+          </div>
+          <p class="note">웹 채팅·메시지 링크·이메일 접수까지이며, 전화 회선으로 걸려오는 응대는 제공하지 않습니다. 이 페이지의 상담 창은 시연용입니다.</p>
+        </div>
+        <div>
+          <ul class="csq" aria-label="AI 상담에 바로 물어보기">
+            <li><button type="button" data-cs-ask="운영시간이 어떻게 되나요?">운영시간이 궁금해요</button></li>
+            <li><button type="button" data-cs-ask="위치와 오시는 길을 알려 주세요">위치·오시는 길</button></li>
+            <li><button type="button" data-cs-ask="가격 범위를 알고 싶어요">가격 범위</button></li>
+            <li><button type="button" data-cs-ask="시술 후 회복기간이 궁금해요">회복기간</button></li>
+            <li><button type="button" data-cs-ask="사람에게 연결해 주세요">사람에게 연결 요청</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-h">
+      <span class="sk">FAQ</span>
+      <h2 id="faq-h">자주 묻는 질문</h2>
+      <details class="faq" open><summary>진료시간과 접수마감은 어떻게 되나요?</summary><div class="a"><p>월·금요일 10:00–21:00(접수마감 19:30), 화·수·목·토·일요일 10:00–19:00(접수마감 17:30)입니다. 공휴일은 정상 진료이며 설날 당일·추석 당일은 휴진입니다. 일요일 진료는 2026-09-20부터 시작했습니다. (공개 정보 기준 · 2026-12-27 확인)</p></div></details>
+      <details class="faq"><summary>강남역에서 어떻게 오나요?</summary><div class="a"><p>서울 강남구 강남대로 372 FINE TOWER 2~3층입니다. 2호선·신분당선 강남역 4번 출구에서 도보 약 1분(약 70m), 9호선 신논현역 5번 출구에서 도보 약 7분 거리입니다.</p></div></details>
+      <details class="faq"><summary>영어·일본어로 상담할 수 있나요?</summary><div class="a"><p>응대 언어는 한국어·English·日本語입니다. 원장 4명 모두 영어로 상담하고, 김도영 원장은 일본어 응대가 가능합니다. 그 외 언어는 실측·승인 후 확대합니다.</p></div></details>
+      <details class="faq"><summary>예약 없이 방문해도 되나요?</summary><div class="a"><p>방문 전 예약 요청을 남겨 주시는 것을 권합니다. 예약 요청은 접수까지이며, 확정은 병원 확인 후 안내드립니다. 당일 내원 가능 여부는 병원 대표전화 02-558-5550으로 확인해 주세요.</p></div></details>
+      <details class="faq"><summary>가격은 어떻게 확인하나요?</summary><div class="a"><p>52개 시술의 공개 가격표가 병원 공식 홈페이지에 있습니다(부가세 10% 별도 · 내외국인 동일가). 공개 가격표 기준 예상 범위로 안내드리며, 확정 금액은 상담 후 안내됩니다.</p></div></details>
+      <details class="faq"><summary>시술 후 회복 기간과 주의사항은요?</summary><div class="a"><p>회복 기간과 주의사항은 시술 종류와 개인 상태에 따라 다릅니다. 부작용·주의사항은 상담 시 의료진이 직접 설명합니다. 효과와 회복은 개인 상태에 따라 다릅니다.</p></div></details>
+      <details class="faq"><summary>외국인환자 유치 의료기관으로 등록되어 있나요?</summary><div class="a"><p>공개 정보 기준으로 서울특별시장 외국인환자 유치 의료기관 등록번호 M-2026-01-08-709522(유효기간 2026-10-08~2029-10-07)로 등록되어 있습니다.</p></div></details>
+      <details class="faq"><summary>AI 상담이 진단을 해 주나요?</summary><div class="a"><p>아니요. AI 상담은 안내·접수·이관까지만 하며 진단·처방·수술 여부·효과·가격 확정을 하지 않습니다. 판단이 필요한 문의는 담당자에게 넘깁니다.</p></div></details>
+      <details class="faq"><summary>사후관리는 어떻게 되나요?</summary><div class="a"><p>시술 후 D+1·D+3·D+7, 이후 1·3·6·12개월 시점에 같은 기록으로 안내드립니다. 병원이 승인한 시나리오만 발송하며, 수신거부·보관기간을 지킵니다. 이상 신호가 보이면 즉시 담당자에게 이관합니다.</p></div></details>
+      <details class="faq"><summary>이 페이지는 공식 페이지인가요?</summary><div class="a"><p>아니요. 이 페이지는 KAMF·AIDODO가 미오의원 공개 정보를 2026-12-27 확인해 만든 병의원 템플릿 시연 데모이며, 미오의원 공식 제휴·계약 관계가 없습니다. 실제 진료·예약은 <a href="https://www.mioclinic.kr" target="_blank" rel="noopener">mioclinic.kr</a> 또는 02-558-5550으로 확인해 주세요.</p></div></details>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 원장·실장 콘솔 미리보기 ═══════════ -->
+  <div id="panel-console" role="tabpanel" aria-labelledby="tab-console" hidden>
+
+    <span id="consoleTop"></span>
+    <span class="sk">원장 · 실장 콘솔 미리보기</span>
+    <h2>오늘의 운영을 한 화면에</h2>
+    <p class="lead">병원이 승인한 안내문으로만 답하고, 판단이 필요하면 사람에게 넘깁니다. 아래는 <b>시연용 데모 데이터</b>이며 실제 접수·로그가 아닙니다.</p>
+
+    <div class="con-pos">
+      <b>🧾 챗봇이 아니라 ‘실장이 나가도 기록과 기준이 병원에 남는 담당자(판크 병원 명함)’</b>
+      <p>GEO(찾기) → MCP(맡기기) → <b>판크 병원 명함(PPR 기준·권한·기록)</b> → 사전 조율(내원 전 환자 AI와 협의) → 24시간 다국어 AI CS &amp; 사후관리. 상담실장이 바뀌어도 기준·권한·기록은 병원에 남고, 해지 시 기록은 병원 소유·내보내기 가능합니다. (시연 데이터)</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b id="c1Count" data-n="12">12</b><span>오늘 접수 (사전 문진 · 예약 요청)</span></div>
+      <div class="kpi"><b id="c1Wait" data-n="3">3</b><span>실장 확인 대기</span></div>
+      <div class="kpi"><b>78%</b><span>AI 자동 해결률 (사람 이관 없이 종결)</span></div>
+      <div class="kpi"><b>8초</b><span>첫 응답 평균 (24시간)</span></div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C1</span> 오늘의 접수</h3>
+      <ul class="rowlist" id="c1List">
+        <li><span><span class="who">金○ · 日本語</span><span class="meta">리프팅 상담 · 희망 12-28 오전 · 08:12 · 채널: 웹 위젯</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">J○ · English</span><span class="meta">스킨부스터 · 희망 12-29 오후 · 23:40 · 채널: 이메일</span></span><span class="pill wait">실장 확인 대기</span></li>
+        <li><span><span class="who">김○연 · 한국어</span><span class="meta">여드름·흉터 · 희망 12-28 오후 · 09:05 · 채널: 웹 위젯</span></span><span class="pill ok">확인 완료</span></li>
+        <li><span><span class="who">L○ · English</span><span class="meta">색소 레이저 · 희망 12-30 오전 · 02:18 · 채널: 웹 위젯</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">佐○ · 日本語</span><span class="meta">리프팅 · 희망 12-27 저녁 · 19:22 · 채널: 메시지 링크</span></span><span class="pill wait">실장 확인 대기</span></li>
+      </ul>
+      <div class="csbox-acts">
+        <button type="button" class="btn sm" data-demo-toast="확인 완료로 표시했습니다 (시연 데모)">확인 완료 처리</button>
+        <button type="button" class="btn sm" data-demo-toast="예약 확정은 병원 확인 후 — 시연 데모입니다">예약 확정 체크</button>
+        <button type="button" class="btn sm" data-demo-toast="담당자에게 이관했습니다 (시연 데모)">이관</button>
+      </div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C2</span> 언어별 문의 · 대화함</h3>
+      <div class="bars" role="img" aria-label="언어별 문의 비중: 한국어 7건 58%, English 3건 25%, 日本語 2건 17%">
+        <div class="bar"><span>한국어</span><div class="track"><i style="width:58%"></i></div><em>7건 · 58%</em></div>
+        <div class="bar"><span>English</span><div class="track"><i style="width:25%"></i></div><em>3건 · 25%</em></div>
+        <div class="bar"><span>日本語</span><div class="track"><i style="width:17%"></i></div><em>2건 · 17%</em></div>
+      </div>
+      <p class="note">야간(20:00–09:00) 문의 비중 34% · 첫 응답 평균 8초 · 모든 답변에 근거 문서 버전과 이관 기록이 남습니다.</p>
+      <ul class="rowlist">
+        <li><span><span class="who">02:14 · 日本語 · 리프팅 회복기간 문의</span><span class="meta">AI 처리 · 근거: 병원 공개 안내 v3 (2026-12-27)</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">23:40 · English · 스킨부스터 가격 범위 문의</span><span class="meta">가격 범위 안내 후 사람 이관 · 근거: 공개 가격표 v3</span></span><span class="pill wait">이관 대기</span></li>
+        <li><span><span class="who">19:22 · 日本語 · 예약 가능 일정 문의</span><span class="meta">예약 요청 접수까지 안내 · 근거: 운영시간 v3</span></span><span class="pill ok">AI 처리</span></li>
+      </ul>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C3</span> 긴급 에스컬레이션함 <span class="pill red"><span id="escCount" data-n="2">2</span>건 대기</span></h3>
+      <p class="note">위험 증상 · 민원 · 의료 판단 요청 · 가격 확정 요청 · 환불 · 법적 요구 · 미성년자는 즉시 사람에게 이관합니다. 이관 기준은 병원이 정하며, 응급 시 119를 안내합니다.</p>
+      <div id="escList">
+        <div class="esc">
+          <div class="t"><span>🔴 위험 증상 신호</span><span class="pill red">日本語</span><span class="pill red">경과 02:14</span></div>
+          <p>시술 부위 심한 통증·부기 악화 호소 — "지금 바로 병원 대표번호 02-558-5550" 안내 + 실장 긴급 콜백 필요 · 응급 시 119</p>
+          <div class="act"><button type="button" class="btn sm" data-demo-toast="긴급 콜백 요청을 기록했습니다 (시연 데모)">실장 긴급 콜백</button><button type="button" class="btn sm" data-demo-toast="119 안내 문구를 확인했습니다 (시연 데모)">응급 시 119 안내</button></div>
+        </div>
+        <div class="esc">
+          <div class="t"><span>🟠 가격 확정 요청</span><span class="pill red">한국어</span><span class="pill red">경과 00:37</span></div>
+          <p>"총 얼마인지 확정해 주세요" — AI는 공개 가격표 범위만 안내하고 확정 답변은 하지 않음 · 실장 확인 후 회신</p>
+          <div class="act"><button type="button" class="btn sm" data-demo-toast="담당자 회신 대기로 옮겼습니다 (시연 데모)">회신 연결</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C4</span> 사후관리 캘린더 — D+1·3·7 → 1·3·6·12개월</h3>
+      <p class="note">예시 환자: 리프팅 시술 D+0 = 2026-12-27 (데모) · 병원이 승인한 시나리오만 발송 · 수신거부·보관기간 준수 · 이상 신호는 C3로 이관</p>
+      <ul class="tl">
+        <li><b>D+1 · 12-28</b><span>측정 후 미예약자에게 “궁금한 점” 1문항 + 상담 예약 안내 <em>예정</em></span></li>
+        <li><b>D+3 · 12-30</b><span>붉음·가려움·화장 가능 시점 Q&amp;A <em>예정</em></span></li>
+        <li><b>D+7 · 01-03</b><span>1주 차 경과 사진 요청 · 재방문 예약 <em>예정</em></span></li>
+        <li><b>1개월 · 01-27</b><span>1차 경과 체크 · 추가 시술 안내(의료진 승인) <em>예정</em></span></li>
+        <li><b>3개월 · 03-27</b><span>3회차 경과 기록(같은 조명) <em>예정</em></span></li>
+        <li><b>6개월 · 06-27</b><span>반기 리프팅 주기 안내 <em>예정</em></span></li>
+        <li><b>12개월 · 12-27</b><span>1년 변화 리포트 · 재시술 상담 <em>예정</em></span></li>
+      </ul>
+      <p class="note">상태: 예정 · 발송 · 응답 · 이상 신호 · 온라인 안내는 진단이 아닙니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C5</span> 광고비 대신 GEO AI 유입 · 전환 추적</h3>
+      <p class="note">조회마다 빠지는 광고비와 달리, ChatGPT·Claude·Perplexity 등 AI 검색이 찾는 <b>GEO 정본</b> + 24시간 다국어 AI CS + <b>문의 → 예약 전환 기록</b>을 한 줄기로 남깁니다. AI 검색 상위 노출을 약속하지 않습니다. (시연 데이터)</p>
+      <ol class="journey" style="margin-top:8px;grid-template-columns:minmax(0,1fr)">
+        <li><b>AI 검색 유입</b><span>ChatGPT · Claude · Perplexity 등이 병원 공개 정본을 인용해 방문</span></li>
+        <li><b>GEO 정본 열람</b><span>운영시간·언어·가격 범위가 단일값으로 정리된 공개 정본</span></li>
+        <li><b>24시간 AI CS</b><span>한·영·일 1차 응대 · 사람 이관 · 답변 근거 로그</span></li>
+        <li><b>사전 문진 → 예약 요청</b><span>접수번호(KMA-…)로 문의와 예약을 같은 기록으로 연결</span></li>
+      </ol>
+      <ul class="rowlist">
+        <li><span><span class="who">ChatGPT 유입 · 日本語</span><span class="meta">“강남 피부과 일본어” → GEO 정본 → AI CS → 사전 문진 접수 · KMA-20261227-1042</span></span><span class="pill ok">문진 접수</span></li>
+        <li><span><span class="who">Perplexity 유입 · English</span><span class="meta">“lifting recovery time Gangnam” → GEO 정본 → AI CS → 예약 요청 · KMA-20261227-1055</span></span><span class="pill ok">예약 요청</span></li>
+        <li><span><span class="who">Claude 유입 · 한국어</span><span class="meta">“강남역 리프팅 가격 범위” → GEO 정본 → 문진 미완료 (리마인더 대상)</span></span><span class="pill wait">미완료</span></li>
+      </ul>
+      <p class="note">※ 클릭당 광고비 없음 · 공개 정본(GEO)은 병원이 소유 · 전환은 접수번호 기준으로 기록됩니다. 위 수치는 시연용 데모 데이터입니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C6</span> 환급 기준 고지 · 상담 기록 보관</h3>
+      <p class="note">선납 패키지·취소/환급 기준을 <b>사전 안내한 기록</b>이 병원에 남아, <b>상담실장이 바뀌어도</b> 상담 이력과 기준이 유지되는 구조입니다. (시연 데이터 · 실제 개인정보 저장 0건)</p>
+      <ul class="locks">
+        <li><span><b>환급·취소 기준 사전 고지 저장</b><span class="sub">선납 패키지 대상·금액·기간·환급 기준 안내문을 버전으로 보관 · 상담 시 고지 기록</span></span><span class="lockp">보관</span></li>
+        <li><span><b>상담 이력 · 동의 · 안내 기록 유지</b><span class="sub">문진·예약 요청·AI CS 답변 근거·이관 기록을 담당자 개인 계정이 아닌 병원 기록으로 보관</span></span><span class="lockp">보관</span></li>
+        <li><span><b>실장 변경 · 이탈 시에도 조회</b><span class="sub">권한은 병원이 부여(원장 전체 · 실장 운영 · 직원 읽기) · 담당자 변경과 무관하게 기록 유지</span></span><span class="lockp">보관</span></li>
+        <li><span><b>환불 · 법적 요구 → 즉시 사람 이관</b><span class="sub">AI는 환급 여부를 판단하지 않고 C3 에스컬레이션함으로 넘김</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>해지 시 기록 병원 소유 · 내보내기 가능</b><span class="sub">자동갱신·위약금 0 · 기준·권한·기록(PPR)은 병원 명의로 보관</span></span><span class="lockp">보관</span></li>
+      </ul>
+      <p class="note">※ 보관 기간·파기 기준은 계약으로 정하며, 이 데모 화면에는 시연 데이터만 표시하고 실제 개인정보는 저장하지 않습니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">안전선</span> 기본 잠금 상태 <span class="pill wait">기본 잠금 · 끄는 옵션 없음</span></h3>
+      <ul class="locks">
+        <li><span><b>의료 판단 제외</b><span class="sub">진단·처방·수술 여부·효과·가격 확정 답변 차단 — 병원이 승인한 안내문 밖으로 나가지 않음</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>후기·평점 컴포넌트 미제공</b><span class="sub">환자 후기·평점·치료경험담 게시 컴포넌트 없음 · 후기 대가 할인 차단</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>할인·이벤트·임의 견적 자동 차단</b><span class="sub">확정 금액·임의 견적 답변 금지 · 공개 가격표 범위만 안내</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>시술 전·후 비교 사진 컴포넌트 미제공</b><span class="sub">공개 페이지·게시물 게재 없음 (의료법 §56②6)</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>AI 기본법 §31 사전 고지 자동 삽입</b><span class="sub">첫 메시지·매 답변 푸터 고지 — 끄기 불가</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>민감정보 별도 동의</b><span class="sub">개인정보·건강정보 동의 2종 분리 — 미체크 제출 불가</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>국내 서버 · 학습 금지</b><span class="sub">AWS 서울 · 해외 AI로 사진 원문 미전송 · 모델 학습 미사용 · 국외이전 없음</span></span><span class="lockp">🔒 잠금</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ 도입 6칸 배너 (제안서 1페이지 순서) ═══════════ -->
+  <section id="sales" aria-labelledby="sales-h" style="border-top:0;padding-top:22px">
+    <div class="sales">
+      <span class="sales-k">원장님을 위한 1페이지 · 도입 검토 6가지</span>
+      <h2 id="sales-h">먼저 이 6가지를 봅니다</h2>
+      <p class="sales-lead">언어 수·속도보다 <b>법·책임</b>이 먼저입니다. 병원이 승인한 안내문 안에서만 답하고, 판단은 사람이 합니다.</p>
+      <p class="sales-pos">챗봇 기능이 아니라 — ‘<b>실장이 나가도 기록과 기준이 병원에 남는 담당자(판크 명함)</b>’</p>
+      <p class="sales-flow"><span>GEO (찾기)</span><i>→</i><span>MCP (맡기기)</span><i>→</i><span>판크 병원 명함 (PPR 기준·권한·기록)</span><i>→</i><span>사전 조율 (내원 전 환자 AI와 협의)</span><i>→</i><span>24시간 다국어 AI CS &amp; 사후관리</span></p>
+      <ol class="six">
+        <li><span class="no" aria-hidden="true">1</span><div><h3>의료 판단 제외 범위</h3><p>진단·처방·수술 여부·효과·가격 확정은 하지 않습니다. <b>병원이 승인한 안내문 안에서만</b> 답합니다.</p></div></li>
+        <li><span class="no" aria-hidden="true">2</span><div><h3>사람 즉시 이관</h3><p>위험 증상·민원·화난 환자·민감 문의는 <b>즉시 실장·간호에게 넘깁니다.</b> 이관 기준은 병원이 정합니다. 응급 시 119 안내.</p></div></li>
+        <li><span class="no" aria-hidden="true">3</span><div><h3>답변 로그 · 책임 경계</h3><p>모든 대화·답변 근거·이관 기록을 남겨 ‘누가 무엇을 말했는지’ 병원이 확인합니다. <b>책임선은 계약서에 명시</b>합니다.</p></div></li>
+        <li><span class="no" aria-hidden="true">4</span><div><h3>국내 서버 · 학습 금지</h3><p>국내 서버(AWS 서울). 해외 AI로 사진 원문을 보내지 않습니다. <b>모델 학습 미사용</b>. 보관 기간 후 파기. 국외이전 없음.</p></div></li>
+        <li><span class="no" aria-hidden="true">5</span><div><h3>수수료 0% 정액 SaaS</h3><p>환자 소개·알선·건별 커미션 0%. <b>세팅비 0원 · 자동갱신/위약금 0 · 해지 시 기록 병원 소유·내보내기 가능</b>. 베이직 49 / 스탠다드 99 / 글로벌 프로 199~249만 원/월 (VAT 별도)</p></div></li>
+        <li><span class="no" aria-hidden="true">6</span><div><h3>EMR/CRM 연동 범위</h3><p>예약은 <b>접수까지</b>(확정은 병원). EMR은 읽기 전용부터 단계적으로. 2주 파일럿 후 숫자로 보여드립니다.</p></div></li>
+      </ol>
+      <p class="sales-after">그다음에 — <b>24시간 다국어</b>(실측·승인 언어부터) · <b>노쇼 감소</b>(D-1 리마인더·변경·취소 안내) · <b>사후관리</b>(D+1·3·7 → 모발 1·3·6·9·12개월) · <b>측정 연동</b>(측정기는 이미 있습니다. 측정 결과 다음 칸을 맡습니다)</p>
+      <div class="sales-extra">
+        <div>
+          <h3>📈 광고비 대신 GEO AI 유입 &amp; 전환 추적</h3>
+          <p>조회마다 빠지는 광고비와 달리, ChatGPT·Claude·Perplexity 등 AI 검색이 찾는 <b>GEO 정본</b> + 24시간 다국어 AI CS + <b>문의→예약 전환 기록</b>을 한 줄기로 남깁니다. (AI 검색 상위 노출 약속 없음)</p>
+        </div>
+        <div>
+          <h3>🗂️ 환급 기준 고지 · 상담 기록 영구 보관</h3>
+          <p>선납 패키지·취소/환급 기준을 <b>사전 안내한 기록</b>이 병원에 남아, <b>상담실장이 바뀌어도</b> 상담 이력과 기준이 유지되는 구조입니다. (시연 데이터만 표시 · 실제 개인정보 저장 0건)</p>
+        </div>
+      </div>
+      <div class="tiers">
+        <div class="tier">
+          <span class="tk">베이직 · 49만 원/월</span>
+          <h3>“실장이 나가도 기록이 남는 담당자”</h3>
+          <ul>
+            <li>병원 판크 명함 1장 (기준·기록 보관)</li>
+            <li>한·영 24시간 AI CS</li>
+            <li>예약 접수 · 전환 로그</li>
+            <li>환급 기준 고지</li>
+            <li>사후관리 D+1·3·7</li>
+            <li>GEO 월 1회 점검</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <span class="tk">스탠다드 · 99만 원/월</span>
+          <h3>“내원 전에 조율이 끝나 있는 환자”</h3>
+          <ul>
+            <li>사전 조율 (환자 AI와 미리 협의)</li>
+            <li>중·일·베트남어 확장</li>
+            <li>사전 문진</li>
+            <li>사후관리 고도화 (모발 1년 프로그램)</li>
+            <li>분석 리포트</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <span class="tk">글로벌 프로 · 199~249만 원/월</span>
+          <h3>“야간·주말·다국어 공백을 메우는 전 여정 운영”</h3>
+          <ul>
+            <li>외국인 환자 전 여정 조율</li>
+            <li>전담 매니저</li>
+            <li>GEO 지속 운영</li>
+            <li>월 성과 회의</li>
+          </ul>
+        </div>
+      </div>
+      <p class="sales-after"><b>30일 관리형 파일럿</b> — 첫 30일 49만 원 결제 → 정식 전환 시 첫 달 전액 차감 (효과·성과 수치를 약속하지 않습니다)</p>
+      <p class="sales-note">※ 커미션 0% · 세팅비 0원 · 자동갱신/위약금 0 · 해지 시 기록 병원 소유·내보내기 가능 · VAT 별도 · 자동 결제 없음 · 유치사업자 등록 대상 아님(정액 도구) · 효과·성과 수치를 약속하지 않습니다 · 최종 문구는 병원 확인·법률 검토 후 확정합니다.<br>반론 대비 정직 안내: “환자 1명 추가면 회수”는 모발이식·수술 등 <b>고단가 시술 전용</b> 표기이며, 쁘띠·약물 시술은 <b>기록·분쟁 예방·재방문 누적</b> 가치로 봅니다. 코디의 현장 통역을 대체하지는 않습니다 — 야간·주말·다국어 공백을 메웁니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>이 페이지는 KAMF·AIDODO가 미오의원 공식 홈페이지 공개 정보를 2026-12-27 확인해 만든 <b>병의원 템플릿 시연 데모</b>입니다. 미오의원과 공식 제휴·계약 관계가 없으며 실제 예약·전송·결제가 없습니다.</p>
+    <p>상호 미오의원 · 대표 정구현 · 사업자등록번호 517-78-00486 · 서울특별시 강남구 강남대로 372 FINE TOWER 2~3층 (06241) · 대표전화 <a href="tel:025585550">02-558-5550</a> · 외국인환자 유치 의료기관 등록 M-2026-01-08-709522</p>
+    <p>안내: 진단·처방·수술 여부·효과·가격 확정은 의료진이 직접 합니다. 이 페이지의 어떤 내용도 의료 진단·치료 권유가 아닙니다.</p>
+    <p>병의원 데모 2종 · <a href="/clinic/mio/">피부과(미오의원 시연)</a> · <a href="/clinic/hair-demo/">모발(가상 의원)</a> · <a href="/clinic/">데모 허브</a> · <a href="/">KAMF 홈</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a> · <a href="/clinic/mio/llms.txt">llms.txt</a> · <a href="/clinic/mio/sitemap.xml">sitemap.xml</a></p>
+  </div>
+</footer>
+
+<button type="button" class="fab" data-cs-open>🤖 24시간 AI 상담</button>
+
+<div class="csp" id="csPanel" role="dialog" aria-modal="false" aria-label="24시간 AI 상담 시연 창" hidden>
+  <div class="csh">
+    <div><b>24시간 AI CS · 미오의원 <span class="demo-chip">시연</span></b><span>AI 상담 · 24시간 · 실제 전송 없음</span></div>
+    <button type="button" class="csx" id="csClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="cslog" id="csLog" aria-live="polite"></div>
+  <div class="csquick">
+    <button type="button" data-cs-ask="운영시간이 어떻게 되나요?">운영시간</button>
+    <button type="button" data-cs-ask="위치와 오시는 길을 알려 주세요">위치</button>
+    <button type="button" data-cs-ask="가격 범위를 알고 싶어요">가격 범위</button>
+    <button type="button" data-cs-ask="시술 후 회복기간이 궁금해요">회복기간</button>
+    <button type="button" data-cs-ask="사람에게 연결해 주세요">사람에게 연결</button>
+  </div>
+  <form class="csin" id="csForm">
+    <input type="text" id="csInput" maxlength="300" placeholder="궁금한 점을 입력해 주세요" aria-label="AI 상담 메시지 입력">
+    <button type="submit">보내기</button>
+  </form>
+</div>
+
+<script>
+window.CLINIC_CFG = {
+  key: 'mio',
+  kind: 'clinic',
+  name: '미오의원',
+  phone: '02-558-5550',
+  phoneHref: 'tel:025585550',
+  hoursShort: '월·금 10:00–21:00(접수마감 19:30) · 화·수·목·토·일 10:00–19:00(접수마감 17:30)',
+  a: {
+    hours: '진료시간은 월·금 10:00–21:00(접수마감 19:30), 화·수·목·토·일 10:00–19:00(접수마감 17:30)입니다. 공휴일은 정상 진료이며 설날 당일·추석 당일은 휴진입니다. (공개 정보 기준 · 2026-12-27 확인)',
+    location: '서울 강남구 강남대로 372 FINE TOWER 2~3층입니다. 2호선·신분당선 강남역 4번 출구에서 도보 약 1분(약 70m), 9호선 신논현역 5번 출구에서 도보 약 7분 거리입니다. 주차 안내는 병원 대표전화 02-558-5550으로 확인해 주세요.',
+    price: '공개 가격표 기준 예상 범위는 미오의원 공식 홈페이지의 비급여 가격표(52개 시술 · 부가세 10% 별도 · 내외국인 동일가)에서 확인하실 수 있어요. 확정 금액은 상담 후 안내됩니다.',
+    language: '응대 언어는 한국어·English·日本語입니다. 원장 4명 모두 영어로 상담하고, 김도영 원장은 일본어 응대가 가능합니다. 그 외 언어는 실측·승인 후 확대합니다.',
+    aftercare: '시술 후 D+1·D+3·D+7, 이후 1·3·6·12개월 시점에 같은 기록으로 안내드립니다. 병원이 승인한 시나리오만 발송하며, 이상 신호가 보이면 즉시 담당자에게 이관합니다. 온라인 안내는 진단이 아닙니다.',
+    measure: '측정 결과는 참고 수치이며 의료진 해석과 다를 수 있습니다. 병원이 보유한 측정기 결과를 수기 입력·QR 링크로 연결해 안내 페이지를 보내드리고, 상담 예약·사후관리 캘린더로 이어집니다. 측정기 하드웨어는 판매하지 않습니다.',
+    booking: '예약 요청은 접수까지이며, 병원 확인 후 확정 안내를 드립니다. 이 페이지의 「예약 요청」 폼으로 날짜·시간대를 남겨 주시면 접수번호(KMA-…)가 발급됩니다. (시연 데모 — 실제 전송 없음)'
+  }
+};
+</script>
+<script src="/clinic/demo.js?v=20261227a" defer></script>
+</body>
+</html>

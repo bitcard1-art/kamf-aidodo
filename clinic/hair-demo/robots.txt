@@ -1,0 +1,8 @@
+# robots.txt — kamf.aidodo.kr/clinic/hair-demo/ (KAMF 병의원 템플릿 시연 데모 · 모발)
+# 가상 의원 시연 데모 · 실제 병원 아님.
+# 이 페이지는 noindex(시연 데모)이며 크롤링 자체는 허용합니다.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kamf.aidodo.kr/clinic/hair-demo/sitemap.xml
