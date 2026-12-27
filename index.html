@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261223stnfix1">
-<link rel="stylesheet" href="assets/place.css?v=20261227musefix1">
+<link rel="stylesheet" href="assets/place.css?v=20261227ownerfix1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220login1">
@@ -292,6 +292,12 @@
 </head>
 <body>
 <a class="skip" href="#guestMain" id="skipLink" data-i18n="skipMain">본문으로 바로 가기</a>
+<!-- 2026-12-27 — 첫 화면이 끝내 그려지지 않을 때(스크립트 오류·네트워크) 헤더만 남은 백지 화면 대신 안내+다시 불러오기를 보여 준다 -->
+<div id="kamfBootFallback" hidden role="alert" style="margin:14px;padding:14px 16px;border-radius:14px;background:#FFF7E6;border:1px solid #EED9A8;color:#5A3E0A;font:700 14px/1.6 system-ui,-apple-system,sans-serif;">
+  <p style="margin:0 0 4px">화면을 불러오는 중 문제가 생겼어요.</p>
+  <p style="margin:0 0 10px;font-weight:600;font-size:12.5px">인터넷 연결을 확인하고 다시 불러와 주세요.</p>
+  <button type="button" id="kamfBootRetry" style="border:0;border-radius:10px;padding:10px 14px;background:#0E5B52;color:#fff;font:inherit;font-weight:800;cursor:pointer;">다시 불러오기</button>
+</div>
 
 <!-- ══════════════════════════════════════════════════════════
      고객용 플레이스 (기본 첫 화면) — 사람 & AI 비서 공용
@@ -1875,10 +1881,25 @@
 })();
 </script>
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
-<script defer src="assets/app.js?v=20261227musefix2"></script>
+<script defer src="assets/app.js?v=20261227ownerfix1"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);
+/* 2026-12-27 — 백지 화면 방지 감시: 첫 본문(kamf-ready)이 8초 안에 그려지지 않거나 시작 중 오류가 나면 안내+다시 불러오기 */
+(function () {
+  var shown = false;
+  function show() {
+    if (shown || document.documentElement.classList.contains('kamf-ready')) return;
+    var b = document.getElementById('kamfBootFallback');
+    if (!b) return;
+    shown = true; b.hidden = false;
+  }
+  var btn = document.getElementById('kamfBootRetry');
+  if (btn) btn.addEventListener('click', function () { location.reload(); });
+  setTimeout(show, 8000);
+  window.addEventListener('error', function () { setTimeout(show, 2500); }, true);
+  window.addEventListener('unhandledrejection', function () { setTimeout(show, 2500); });
+})();
 </script>
 <script defer src="assets/intl-regions.js?v=20261219trend1"></script>
 <script defer src="assets/iksan.js?v=20261227musefix1"></script>

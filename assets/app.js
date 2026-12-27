@@ -4756,15 +4756,6 @@
                   return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false"><span class="df-chip-ico" aria-hidden="true">' + c[2] + '</span>' + c[1] + '</button>';
                 }).join('') +
               '</div>' +
-              /* 2026-12-27 — 빠른 칩 아래 작은 1줄 소개 영상 링크(누르면 모달로 재생, 메인에 임베드하지 않는다)
-                 + 2026-12-27 — 그 옆 「🤖 AI 상담」 알약 버튼(모바일 플로팅 버튼을 숨긴 대신 cs.aidodo.kr AI 상담 창을 여는 입구) */
-              '<div class="df-videoline">' +
-                '<button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('캄프 7분 소개 영상 보기', 'Watch the 7-min KAMF intro', 'Xem video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画を見る', '觀看 KAMF 7 分鐘介紹影片') + '</button>' +
-                '<button type="button" class="df-videoai" data-csopen-hero aria-haspopup="dialog">🤖 ' + L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
-              '</div>' +
-              /* 2026-12-27 (뮤즈 검수 P0-1) — 첫 화면 5초 판정: 사장님 혜택으로 바로 가는 깜끔한 1줄 링크.
-                 첫 화면은 헤집지 않으면서 /for-owners/(사장님 무료 등록 안내)로 바로 닿게 한다. */
-              '<div class="df-ownerline"><a class="df-forowners" href="/for-owners/">🏪 ' + L5('사장님 무료 등록 안내', 'Free owner sign-up guide', 'Hướng dẫn đăng ký chủ quán miễn phí', 'オーナー無料登録ガイド', '老闆免費登錄說明') + ' <span>' + L5('등록비 0원 · 수수료 0%', '₩0 setup · 0% commission', '0 đồng · 0% hoa hồng', '登録料0・手数料0%', '登錄費 0 · 手續費 0%') + '</span> →</a></div>' +
             '</div>' +
             '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('매장 지도', 'Store map', 'Bản đồ quán', '店舗地図', '店家地圖') + '"></div>' +
             '<div class="df-map-fabs">' +
@@ -4786,6 +4777,13 @@
               '<span class="df-sheet-peek-t" id="dfSheetPeekT"></span>' +
               '<span class="df-sheet-peek-c" aria-hidden="true">' + L5('펼치기', 'Expand', 'Mở rộng', '開く', '展開') + ' <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span>' +
             '</button>' +
+            /* 2026-12-27 — 첫 화면 링크(소개 영상 · AI 상담 · 사장님 무료 등록 안내)를 지도 위 오버레이에서 내려
+               하단 시트 맨 위로 옮긴다. 지도 핀·클러스터 숫자를 가리지 않고, 오른쪽 정렬 배너가 잘리지 않게 좌측 정렬·줄바꿈. */
+            '<div class="df-quicklinks" id="dfQuickLinks">' +
+              '<button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('캄프 7분 소개 영상 보기', 'Watch the 7-min KAMF intro', 'Xem video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画を見る', '觀看 KAMF 7 分鐘介紹影片') + '</button>' +
+              '<button type="button" class="df-videoai" data-csopen-hero aria-haspopup="dialog">🤖 ' + L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
+              '<a class="df-forowners" href="/for-owners/">🏪 ' + L5('사장님 무료 등록 안내', 'Free owner sign-up guide', 'Hướng dẫn đăng ký chủ quán miễn phí', 'オーナー無料登録ガイド', '老闆免費登錄說明') + '<span>' + L5('등록비 0원 · 수수료 0%', '₩0 setup · 0% commission', '0 đồng · 0% hoa hồng', '登録料0・手数料0%', '登錄費 0 · 手續費 0%') + '</span> →</a>' +
+            '</div>' +
             /* 후보 1곳을 고르면 하단 시트에는 이 상세 카드 1장만 남긴다 (2026-12-21) */
             '<div class="df-detail" id="dfDetail" hidden></div>' +
             '<div class="df-ainote" id="dfAiNote" hidden></div>' +
@@ -6480,7 +6478,17 @@
   }
   function dfConsentUrlFor(it) {
     const cat = it.category || '';
-    return it.consent_url || ('https://kamf.aidodo.kr/consent/?name=' + encodeURIComponent(it.name) + '&cat=' + encodeURIComponent(cat) + '&city=' + encodeURIComponent(gpAreaName()));
+    const cu = String(it.consent_url || '');
+    /* 2026-12-27 — 「이 매장 사장님이신가요? 무료 등록 →」은 사장님 무료 시작(동의) 화면으로만 보낸다.
+       공식 소개 페이지(/krsys/ 등)나 다른 사업 안내 링크가 consent_url 로 와도 등록 동선으로 쓰지 않는다. */
+    if (/^https:\/\/kamf\.aidodo\.kr\/consent\//.test(cu)) return cu;
+    return 'https://kamf.aidodo.kr/consent/?name=' + encodeURIComponent(it.name) + '&cat=' + encodeURIComponent(cat) + '&city=' + encodeURIComponent(gpAreaName());
+  }
+  /* 2026-12-27 — 무료 등록 링크 목적지: 로그인한 사장님이면 사장님 화면의 국세청 사업자 인증 시트(verify=1)로 바로,
+     로그인 전이면 사장님 무료 시작(동의) 화면으로. */
+  function dfOwnerRegHref(consent) {
+    if (aidodoSessionNow()) return 'https://kamf.aidodo.kr/?mode=owner&verify=1#owner';
+    return consent;
   }
 
   /* KAMF 추천 점수 — 4대 평점 비교 바로 위 대표 점수.
@@ -6696,7 +6704,7 @@
     return '<section class="df-dt-kamf is-soon" data-owner-connected="0">' +
       '<p class="df-dt-kamf-soon">' + L5('사장님 연결 전 · 공식 지도/정보만 안내', 'Owner not connected · official map/info only', 'Chủ quán chưa kết nối · chỉ thông tin/bản đồ chính thức', 'オーナー未連携・公式マップ／情報のみ案内', '老闆尚未連結 · 只提供官方地圖／資訊') + '</p>' +
       '<p class="df-dt-kamf-sub">' + L5('예약·쿠폰·메뉴는 사장님 연결 후 열립니다', 'Booking, coupons and the menu open after the owner connects', 'Đặt chỗ, mã và thực đơn mở sau khi chủ quán kết nối', '予約・クーポン・メニューはオーナー連携後に開きます', '訂位、優惠券與菜單於老闆連結後開放') + '</p>' +
-      '<a class="df-dt-ownerline" href="' + esc(consent) + '" target="_blank" rel="noopener noreferrer">' + L5('이 매장 사장님이신가요? 무료 등록 →', 'Do you own this store? List it free →', 'Bạn là chủ quán? Đăng ký miễn phí →', 'この店舗のオーナーですか？無料登録 →', '您是這家店老闆？免費登錄 →') + '</a>' +
+      '<a class="df-dt-ownerline" href="' + esc(dfOwnerRegHref(consent)) + '">' + L5('이 매장 사장님이신가요? 무료 등록 →', 'Do you own this store? List it free →', 'Bạn là chủ quán? Đăng ký miễn phí →', 'この店舗のオーナーですか？無料登録 →', '您是這家店老闆？免費登錄 →') + '</a>' +
     '</section>';
   }
 
@@ -9825,6 +9833,7 @@
     renderPlaceDrawer();
     /* 첫 본문이 그려졌다 — 로딩 중 숨겨 둔 하단(본부장 카드·푸터)을 드러내 화면 출렁임을 막는다 (2026-12-27) */
     try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {}
+    try { document.documentElement.classList.add('kamf-ready'); } catch (e) {}
   }
 
   function plRoute() {
@@ -11084,12 +11093,12 @@
     const chip = document.getElementById('owChip');
     if (chip) chip.textContent = verified
       ? L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
-      : L5('테스트 체험 중', 'Test trial', 'Đang thử nghiệm', 'テスト体験中', '測試體驗中');
+      : L5('로그인 완료 · 인증 전', 'Signed in · not verified', 'Đã đăng nhập · chưa xác minh', 'ログイン済み · 認証前', '已登入 · 認證前');
     p.innerHTML = verified
       ? '<b>' + L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證') + '</b> · ' +
         L5('내 매장이 손님 화면에 공개되고 있어요.', 'Your store is shown on the guest screen.', 'Quán của bạn đang hiển thị cho khách.', 'お店はお客様画面に公開中です。', '您的店家正在顧客畫面公開中。')
-      : '<b>' + L5('테스트 체험 중 · 공개 화면 미반영', 'Test trial · not shown to guests', 'Đang thử nghiệm · chưa đăng cho khách', 'テスト体験中 · 公開画面は未反映', '測試體驗中 · 公開畫面未反映') + '</b>' +
-        '<span class="ow-banner-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면·공개 DB는 바뀌지 않아요.', 'Changes here show only on your screen. The guest screen and public DB stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Trang khách và CSDL công khai không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面・公開DBは変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面與公開資料庫不會改變。') + '</span>';
+      : '<b>' + L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證') + '</b>' +
+        '<span class="ow-banner-d">' + L5('국세청 사업자 인증을 마치면 손님 화면에 공개돼요. 인증 전에는 내 화면에만 보여요.', 'Once you verify your business with the tax authority, your store goes live on the guest screen. Until then it shows only on your screen.', 'Sau khi xác minh doanh nghiệp với cơ quan thuế, quán sẽ hiện trên trang khách. Trước đó chỉ hiện trên màn hình của bạn.', '国税庁で事業者認証を済ませるとお客様画面に公開されます。認証前は自分の画面にだけ表示されます。', '完成國稅廳營業登記認證後，就會公開在顧客畫面。認證前只顯示在您的畫面。') + '</span>';
     /* 원점 복귀 — 사장님 모드 어디서든 손님 화면(매장 지도)으로 한 번에 */
     const acts = document.querySelector('.ow-banner-acts');
     if (acts) {
@@ -11371,7 +11380,9 @@
       owNoStoreTiles(K) +
       '<div class="ow-steps3">' +
         '<p class="ow-steps3-h">' + L5('지금은 체험 중이에요 · 손님 화면에 올리려면 [공개하기] 버튼을 눌러 주세요', 'You are in trial mode · press [Show on the guest screen] to publish', 'Bạn đang ở chế độ thử · nhấn [Đăng lên trang khách] để công khai', '今は体験中です · お客様画面に公開するには［公開する］ボタンを押してください', '現在是體驗中 · 公開到顧客畫面請按「公開」按鈕') + '</p>' +
-        '<div class="pl-actions"><button type="button" class="pl-btn p" data-owverify>' + L5('손님 화면에 공개하기 →', 'Show on the guest screen →', 'Đăng lên trang khách →', 'お客様画面に公開する →', '公開到顧客畫面 →') + '</button>' +
+        '<div class="pl-actions"><button type="button" class="pl-btn p" data-owverify>' + (kamfCountryNow() === 'kr'
+          ? L5('국세청 사업자 인증하고 공개하기 →', 'Verify with the tax office and go live →', 'Xác minh thuế nhà nước rồi công khai →', '国税庁で事業者認証して公開する →', '完成國稅廳營業登記認證後公開 →')
+          : L5('사업자 인증하고 공개하기 →', 'Verify your business and go live →', 'Xác minh doanh nghiệp rồi công khai →', '事業者認証して公開する →', '完成營業登記認證後公開 →')) + '</button>' +
         '<button type="button" class="pl-btn" data-qrreg>' + L5('매장 정보 입력 · 등록', 'Enter store details · register', 'Nhập thông tin quán · đăng ký', '店舗情報の入力・登録', '輸入店家資訊 · 登錄') + '</button>' +
         '<button type="button" class="pl-btn" data-help="use">' + L5('도입 문의', 'Ask about joining', 'Hỏi về việc tham gia', '導入の相談', '詢問導入') + '</button></div>' +
       '</div>' +
@@ -11989,11 +12000,13 @@
           '<h2 class="s2-title">' + L5('무엇을 도와드릴까요?', 'What can I help you with?', 'Tôi giúp gì được cho bạn?', '何をお手伝いしましょうか？', '我可以幫您什麼？') + '</h2>' +
           '<div class="s2-state ' + (verified ? 'is-ok' : 'is-trial') + '" id="owStatusBadge">' + (verified
             ? L5('✓ 인증 완료 · 손님 화면에 공개 중', '✓ Verified · shown to guests', '✓ Đã xác minh · đang hiển thị cho khách', '✓ 認証済み・お客様画面に公開中', '✓ 已驗證 · 正顯示在顧客畫面')
-            : L5('테스트 체험 중 · 공개 화면 미반영', 'Test trial · not shown to guests', 'Đang thử nghiệm · chưa đăng cho khách', 'テスト体験中 · 公開画面は未反映', '測試體驗中 · 公開畫面未反映')) + '</div>' +
+            : L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證')) + '</div>' +
           owDemoStoreCardHTML() +
           (verified ? '' :
             '<p class="s2-state-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면의 주소·별점·지도·영업정보는 바뀌지 않아요.', 'Changes here show only on your screen. The address, rating, map and hours on the guest screen stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Địa chỉ, điểm, bản đồ và giờ trên trang khách không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面の住所・評価・地図・営業情報は変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面的地址、評分、地圖與營業資訊不會改變。') + '</p>') +
-          (verified ? '' : '<button type="button" class="s2-pub" data-owverify>' + L5('손님 화면에 공개하기', 'Show on the guest screen', 'Đăng lên trang khách', 'お客様画面に公開する', '公開到顧客畫面') + ' →</button>' +
+          (verified ? '' : '<button type="button" class="s2-pub" data-owverify>' + (kamfCountryNow() === 'kr'
+            ? L5('국세청 사업자 인증하고 공개하기', 'Verify with the tax office and go live', 'Xác minh thuế nhà nước rồi công khai', '国税庁で事業者認証して公開する', '完成國稅廳營業登記認證後公開')
+            : L5('사업자 인증하고 공개하기', 'Verify your business and go live', 'Xác minh doanh nghiệp rồi công khai', '事業者認証して公開する', '完成營業登記認證後公開')) + ' →</button>' +
             '<p class="s2-pub-hint">' + L5('로그인 직후 사장님 인증: ', 'Owner check right after sign-in: ', 'Xác minh chủ quán ngay sau đăng nhập: ', 'ログイン直後のオーナー認証：', '登入後立即驗證老闆身分：') + esc(kamfCountryVerifyHint()) + '</p>') +
           (!verified && vreq ? '<p class="s2-req">' + ((vreq.nts && vreq.nts.verified && vreq.nts.state === 'active')
             ? L5('국세청 사업자 정보 확인 완료(계속사업자) · 매장 전화 인증 확인 후 공개로 바뀌어요. 지금은 체험 모드예요.', 'National tax record check done (active business) · your store goes public after phone verification. You are in trial mode for now.', 'Đã kiểm tra hồ sơ thuế (đang hoạt động) · quán sẽ công khai sau khi xác minh số điện thoại. Hiện vẫn là chế độ thử.', '国税庁の事業者情報の確認が完了しました（継続事業者）· 店舗の電話認証後に公開に変わります。今は体験モードです。', '國稅廳營業登記資料確認完成（持續營業者）· 店家電話驗證後轉為公開。目前仍為體驗模式。')
@@ -13446,7 +13459,9 @@
     const body = document.getElementById('verifyBody');
     if (!body) return;
     const verified = kamfIsVerified();
-    if (t) t.textContent = L5('손님 화면에 공개하기', 'Show on the guest screen', 'Đăng lên trang khách', 'お客様画面に公開する', '公開到顧客畫面');
+    if (t) t.textContent = (kamfCountryNow() === 'kr'
+      ? L5('국세청 사업자 인증하고 공개하기', 'Verify with the tax office and go live', 'Xác minh thuế nhà nước rồi công khai', '国税庁で事業者認証して公開する', '完成國稅廳營業登記認證後公開')
+      : L5('사업자 인증하고 공개하기', 'Verify your business and go live', 'Xác minh doanh nghiệp rồi công khai', '事業者認証して公開する', '完成營業登記認證後公開'));
     if (lead) lead.textContent = L5('10~20초면 돼요. 내 가게가 맞는지만 확인해요.', 'Takes 10–20 seconds. We only check that this is your store.', 'Chỉ 10–20 giây. Chúng tôi chỉ kiểm tra đây có phải quán của bạn.', '10〜20秒です。ご自身のお店かどうかだけ確認します。', '只需 10~20 秒，只確認這是不是您的店。');
     if (verified) {
       body.innerHTML = '<p class="vf-ok">' + L5('✓ 이미 인증이 끝났어요. 손님 화면에 공개되고 있어요.', '✓ Already verified. Your store is shown to guests.', '✓ Đã xác minh. Quán đang hiển thị cho khách.', '✓ 認証済みです。お客様画面に公開中です。', '✓ 已完成驗證，正公開在顧客畫面。') + '</p>';
@@ -15844,7 +15859,12 @@
     if (route.view === 'store') { plStore = route.store; plTab = route.tab; }
     wire();
     wirePlace();
-    applyLang(start);
+    /* 2026-12-27 — applyLang 이 중간에 멈춰도(언어 사전·위젯 등 한 곳의 오류) 첫 화면 본문은 반드시 그린다.
+       예전에는 여기서 예외가 나면 헤더만 남은 백지 화면이 됐다. */
+    try { applyLang(start); } catch (e) {
+      try { console.error('[kamf] applyLang error', e); } catch (e0) {}
+      try { renderGuest(); } catch (e2) {}
+    }
     /* 2026-12-27 — 「KR 국세청 LIVE · 해외 준비 중」 상태줄이 로그인 모달을 열자마자 보이도록 앱 시작 시 미리 health 를 확인한다 */
     try { owNtsHealth(); } catch (e) {}
 
@@ -15887,11 +15907,17 @@
     if (route.view === 'store') wantMode = 'guest';
 
     if (wantMode === 'owner') {
+      /* 2026-12-27 — 게이트가 세션을 확인하는 동안(DOMContentLoaded 직후 ~ 수 초) 아래가 통째로 비어
+         '헤더만 남은 백지 화면'으로 보이던 문제. 먼저 손님 첫 화면을 즉시 그려 두고, 확인되면 사장님 화면으로 바꾼다. */
+      try { renderGuest(); } catch (e) { try { renderGuest(); } catch (e2) {} }
       /* 비로그인 ?mode=owner 우회 차단 — 세션 확인 후 사장님이면 열고, 아니면 설명서+로그인. */
       const startView = HASH_VIEW[(location.hash || '').toLowerCase()] || 'owner';
+      const wantVerify = (new URLSearchParams(location.search).get('verify') || '') === '1';
       openOwnerGate().then(function (ok) {
         if (!ok) return;
         if (startView !== 'owner') switchView(startView, { noHash: true });
+        /* 「이 매장 사장님이신가요? 무료 등록 →」/「국세청 사업자 인증하고 공개하기 →」 — 인증 시트를 바로 연다 */
+        if (wantVerify) setTimeout(function () { try { openVerify(); } catch (e) {} }, 80);
       });
     } else {
       setMode('guest', { keepTab: true, keepView: true });

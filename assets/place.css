@@ -2367,21 +2367,21 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-map-top .df-quickchips::-webkit-scrollbar{display:none;}
 .df-map-top .df-quickchips > *{flex:none;}
 .df-map-top .df-chip,.df-map-top .df-nearchip{background:#fff;border-color:#DFE7E4;box-shadow:0 2px 8px rgba(12,31,28,.14);}
-/* 2026-12-27 — 빠른 칩 아래 1줄 소개 영상 링크(누르면 모달 재생) · 입력 중·상세 중에는 칩과 함께 접는다 */
-.df-videoline{display:flex;justify-content:flex-end;align-items:center;gap:6px;flex-wrap:nowrap;margin-top:-2px;}
-.df-videolink{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--teal-ink);font-family:inherit;font-size:11.8px;font-weight:760;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(12,31,28,.14);}
-.df-videolink:hover{background:#fff;}
-/* 2026-12-27 (뮤즈 P0-1) — 첫 화면 1줄 사장님 무료 등록 안내(/for-owners/) 링크. 첫 화면은 헤집지 않고 한 줄만 */
-.df-ownerline{display:flex;justify-content:flex-end;margin-top:5px;}
-.df-forowners{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:5px 11px;border-radius:999px;border:1px solid #EED9A8;background:#FFF7E6;color:#6A4A08;font-family:inherit;font-size:11.8px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;text-decoration:none;box-shadow:0 2px 8px rgba(12,31,28,.12);}
+/* 2026-12-27 — 첫 화면 링크(소개 영상 · AI 상담 · 사장님 무료 등록 안내)는 지도 위 오버레이가 아니라
+   하단 시트(#dfQuickLinks) 맨 위에 좌측 정렬·줄바꿈으로 둔다.
+   → 지도 핀·클러스터 숫자(3098 등)를 가리지 않고, 오른쪽 정렬 배너가 화면 밖으로 잘리지 않는다. */
+.df-quicklinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:0;min-width:0;max-width:100%;}
+.df-quicklinks .df-videolink,.df-quicklinks .df-videoai,.df-quicklinks .df-forowners{flex:0 1 auto;max-width:100%;min-width:0;white-space:normal;text-align:left;line-height:1.25;overflow-wrap:anywhere;}
+.df-videolink{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;background:#FBFDFC;color:var(--teal-ink);font-family:inherit;font-size:11.8px;font-weight:760;letter-spacing:-.01em;cursor:pointer;}
+.df-videolink:hover{background:#EFF8F5;}
+.df-forowners{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;border:1px solid #EED9A8;background:#FFF7E6;color:#6A4A08;font-family:inherit;font-size:11.8px;font-weight:800;letter-spacing:-.01em;text-decoration:none;}
 .df-forowners span{font-weight:650;color:#8A6A22;}
 .df-forowners:hover,.df-forowners:focus-visible{background:#FFF1D2;}
-@media (max-width:380px){.df-forowners{font-size:11.1px;padding:5px 9px;}.df-forowners span{display:none;}}
-/* 2026-12-27 — 영상 링크 옆 「🤖 AI 상담」 알약 버튼(모바일 플로팅 버튼 숨김 대신 cs.aidodo.kr AI 상담 창을 여는 첫 화면 입구) */
-.df-videoai{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-family:inherit;font-size:11.8px;font-weight:800;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(12,31,28,.2);}
+.df-videoai{display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-family:inherit;font-size:11.8px;font-weight:800;letter-spacing:-.01em;cursor:pointer;}
 .df-videoai:hover,.df-videoai:focus-visible{background:var(--teal-2);}
-@media (max-width:380px){.df-videoline{gap:5px;}.df-videolink,.df-videoai{padding:5px 9px;font-size:11.3px;}}
-.df-map-top.is-suggesting .df-videoline,.df-map-top.is-detail .df-videoline,.df-map-top.is-suggesting .df-ownerline,.df-map-top.is-detail .df-ownerline{display:none !important;}
+@media (max-width:380px){.df-forowners{font-size:11.1px;padding:5px 9px;}.df-forowners span{display:none;}.df-videolink,.df-videoai{padding:5px 9px;font-size:11.3px;}}
+/* 상세(1곳 카드)가 열리면 이 링크 줄은 접는다 — 상세 카드가 시트 맨 위에 오도록 */
+#dirFront.df-detail-on .df-quicklinks{display:none !important;}
 .df-map-top .df-nearchip{background:#F2FBF7;}
 .df-map-canvas{height:clamp(520px,68vh,660px);}
 .df-map-fabs{position:absolute;right:10px;bottom:32px;z-index:440;display:flex;flex-direction:column;align-items:flex-end;gap:8px;}
@@ -3299,4 +3299,35 @@ html.kamf-boot .agent-finder, html.kamf-boot footer.foot{display:none !important
   .lg-ctry{padding:11px 11px;}
   .lg-ctry-main{font-size:13px;}
   .lg-ctry-v{font-size:12px;}
+}
+
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-27 — 모바일 가로 넘침 0 (360·390·412 · 큰 글자 설정 포함)
+   · 헤더(손님·사장님)의 버튼 간격·최소폭을 줄여 한 줄이 화면 밖으로 나가지 않게.
+   · 지도 위 플로팅 버튼(「이 지도 안에서 찾기」)은 남는 폭 안에서만.
+   ══════════════════════════════════════════════════════════════ */
+@media (max-width:430px){
+  .pl-hdr-in{gap:4px;padding-left:8px;padding-right:8px;}
+  .pl-hdr-r{gap:3px;min-width:0;}
+  .pl-brand{gap:5px;min-width:0;}
+  .pl-brand-t b{font-size:15px;}
+  .pl-hdr .langsel{min-width:34px;height:42px;padding:0 4px;gap:1px;}
+  .pl-hdr .pl-langsel{font-size:11.5px;min-width:20px;height:40px;}
+  .pl-hdr .pl-pickle{min-width:40px;height:44px;padding:2px 3px 1px;}
+  .pl-hdr .pl-menu{min-width:40px;height:44px;padding:2px 2px 1px;}
+  .pl-hdr .pl-login{min-width:40px;height:44px;padding:2px 3px 1px;}
+  .pl-hdr .pl-pickle-s,.pl-hdr .pl-menu-t,.pl-hdr .pl-login .pl-login-s{font-size:9px;}
+  body.is-owner .hdr-in{padding-left:8px;padding-right:8px;gap:4px;}
+  body.is-owner .hdr-right{gap:3px;min-width:0;}
+  body.is-owner .brand-name{font-size:15px;}
+  body.is-owner .hdr-right .langsel{min-width:34px;height:40px;padding:0 4px;}
+  body.is-owner .hdr-right .pl-langsel{font-size:11.5px;min-width:20px;height:38px;}
+  body.is-owner .ow-exit{padding:0 7px;height:34px;}
+  body.is-owner .menu-btn{padding:0 7px;gap:3px;height:34px;font-size:11px;}
+  .ow-banner-in{padding:8px 12px;}
+  .ow-banner-t{flex:1 1 100%;font-size:12px;}
+  .ow-banner-acts{gap:6px;flex-wrap:wrap;}
+  .df-map-fabs{right:8px;max-width:calc(100% - 16px);}
+  .df-fab{max-width:100%;overflow:hidden;text-overflow:ellipsis;}
 }
