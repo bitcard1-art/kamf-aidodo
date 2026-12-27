@@ -850,10 +850,11 @@
   }
   function showErr(code) { out.innerHTML = '<p class="kq-err">' + esc(errText(code)) + '</p>'; }
   function badgeLabel(status, label) {
-    if (label) return label;
     if (status === 'replied') return '담당자 회신 완료';
-    if (status === 'declined') return '회신 불가';
-    return '접수 완료 · 담당자 확인 대기';
+    if (status === 'declined') return '회신 보류';
+    if (status === 'expired') return '접수 만료';
+    if (status === 'awaiting_reply' || status === 'waiting_consent' || status === 'awaiting_approval') return '접수 완료 · 담당자 확인 대기';
+    return label || '접수 완료';
   }
   function render(d, isRefresh) {
     if (!d || !d.receipt_no) return;
