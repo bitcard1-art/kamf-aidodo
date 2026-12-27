@@ -10828,6 +10828,10 @@
     m.hidden = false;
     m.classList.add('open');
     document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('modal-open');
+    document.body.classList.add('modal-open');
+    if (id === 'verifyModal') { try { syncVerifyModalBox(); } catch (e) {} }
+    try { kamfClampLayoutWidth(); } catch (e) {}
     try { dfHistPushOverlay('modal:' + id); } catch (e) {}
   }
   function closeModal(id) {
@@ -10836,7 +10840,67 @@
     if (id === 'kamfVideoModal') { const v = m.querySelector('video'); if (v) { try { v.pause(); } catch (e) {} } }
     m.classList.remove('open');
     m.hidden = true;
-    document.body.style.overflow = '';
+    setTimeout(function () {
+      try {
+        if (document.querySelector('.modal.open')) return;
+        document.body.style.overflow = '';
+        document.documentElement.classList.remove('modal-open');
+        document.body.classList.remove('modal-open');
+        kamfClampLayoutWidth();
+        if (window.scrollX) window.scrollTo(0, window.scrollY);
+      } catch (e) {}
+    }, 0);
+  }
+
+  /* 2026-12-28 — 모달·사장님 화면 가로 잘림 방지.
+     · 휴대폰에서 내용이 화면보다 넓어 레이아웃 뷰포트가 넓어지면(innerWidth > screen.width)
+       body 폭을 기기 폭으로 되돌려 화면이 왼쪽으로 밀리거나 모달 카드가 520px 로 커지는 것을 막는다.
+     · 국세청 인증 모달은 visualViewport(보이는 화면)에 딱 맞춰 고정한다(핀치 줌·키보드에도 흔들림 0). */
+  function kamfClampLayoutWidth() {
+    try {
+      const sw = Math.round((window.screen && window.screen.width) || 0);
+      if (!sw || !window.innerWidth) return;
+      if (window.innerWidth > sw + 2) {
+        document.documentElement.style.width = sw + 'px';
+        document.documentElement.style.maxWidth = sw + 'px';
+        document.documentElement.style.setProperty('overflow-x', 'hidden', 'important');
+        document.body.style.width = sw + 'px';
+        document.body.style.maxWidth = sw + 'px';
+        document.body.style.setProperty('overflow-x', 'hidden', 'important');
+      }
+    } catch (e) {}
+  }
+  function syncVerifyModalBox() {
+    const m = document.getElementById('verifyModal');
+    if (!m) return;
+    const vv = window.visualViewport;
+    const w = Math.round((vv && vv.width) || window.innerWidth || 0);
+    const h = Math.round((vv && vv.height) || window.innerHeight || 0);
+    const l = Math.max(0, Math.round((vv && vv.offsetLeft) || 0));
+    const t = Math.max(0, Math.round((vv && vv.offsetTop) || 0));
+    if (w > 0) m.style.setProperty('--kamf-vv-w', w + 'px');
+    if (h > 0) m.style.setProperty('--kamf-vv-h', h + 'px');
+    m.style.setProperty('--kamf-vv-l', l + 'px');
+    m.style.setProperty('--kamf-vv-t', t + 'px');
+  }
+  function kamfBindViewportGuards() {
+    const sync = function () { kamfClampLayoutWidth(); if (document.getElementById('verifyModal') && document.getElementById('verifyModal').classList.contains('open')) syncVerifyModalBox(); };
+    window.addEventListener('resize', sync);
+    window.addEventListener('orientationchange', function () {
+      try {
+        document.documentElement.style.width = ''; document.documentElement.style.maxWidth = '';
+        document.documentElement.style.removeProperty('overflow-x');
+        document.body.style.width = ''; document.body.style.maxWidth = '';
+        document.body.style.removeProperty('overflow-x');
+      } catch (e) {}
+      setTimeout(sync, 350);
+    });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', sync);
+      window.visualViewport.addEventListener('scroll', function () { if (document.getElementById('verifyModal') && document.getElementById('verifyModal').classList.contains('open')) syncVerifyModalBox(); });
+    }
+    setTimeout(sync, 500);
+    setTimeout(sync, 1800);
   }
 
   /* 캄프 소개 영상 모달 (2026-12-27) — 첫 화면의 1줄 링크로만 열린다.
@@ -11090,15 +11154,26 @@
     const p = document.querySelector('#owBannerText');
     if (!p) return;
     const verified = kamfIsVerified();
+    const ntsOk = !verified && !!kamfNtsActive();
     const chip = document.getElementById('owChip');
-    if (chip) chip.textContent = verified
-      ? L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
-      : L5('로그인 완료 · 인증 전', 'Signed in · not verified', 'Đã đăng nhập · chưa xác minh', 'ログイン済み · 認証前', '已登入 · 認證前');
+    if (chip) {
+      chip.textContent = verified
+        ? L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
+        : (ntsOk
+          ? L5('국세청 인증 완료 · 전화 인증 준비 중', 'Tax check done · phone verification soon', 'Đã xác minh thuế · chuẩn bị xác minh điện thoại', '国税庁認証済み · 電話認証準備中', '國稅廳驗證完成 · 電話驗證準備中')
+          : L5('로그인 완료 · 인증 전', 'Signed in · not verified', 'Đã đăng nhập · chưa xác minh', 'ログイン済み · 認証前', '已登入 · 認證前'));
+      chip.classList.toggle('is-ok', !!(verified || ntsOk));
+    }
+    const bn = document.getElementById('owBanner');
+    if (bn) bn.classList.toggle('is-ok', !!(verified || ntsOk));
     p.innerHTML = verified
       ? '<b>' + L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證') + '</b> · ' +
         L5('내 매장이 손님 화면에 공개되고 있어요.', 'Your store is shown on the guest screen.', 'Quán của bạn đang hiển thị cho khách.', 'お店はお客様画面に公開中です。', '您的店家正在顧客畫面公開中。')
-      : '<b>' + L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證') + '</b>' +
-        '<span class="ow-banner-d">' + L5('국세청 사업자 인증을 마치면 손님 화면에 공개돼요. 인증 전에는 내 화면에만 보여요.', 'Once you verify your business with the tax authority, your store goes live on the guest screen. Until then it shows only on your screen.', 'Sau khi xác minh doanh nghiệp với cơ quan thuế, quán sẽ hiện trên trang khách. Trước đó chỉ hiện trên màn hình của bạn.', '国税庁で事業者認証を済ませるとお客様画面に公開されます。認証前は自分の画面にだけ表示されます。', '完成國稅廳營業登記認證後，就會公開在顧客畫面。認證前只顯示在您的畫面。') + '</span>';
+      : (ntsOk
+        ? '<b>' + L5('국세청 인증 완료 · 계속사업자', 'National tax check done · active business', 'Đã xác minh thuế · đang hoạt động', '国税庁認証済み · 継続事業者', '國稅廳驗證完成 · 持續營業者') + '</b>' +
+          '<span class="ow-banner-d">' + L5('국세청 사업자 진위확인을 마쳤어요 · 전화 인증 준비 중 — 최종 공개(손님 화면)는 매장 전화 인증 단계가 준비되는 대로 열립니다.', 'National tax business check complete · phone verification coming soon — the final public listing (guest screen) opens once the store phone-verification step is ready.', 'Đã xác minh doanh nghiệp thuế · xác minh điện thoại đang chuẩn bị — việc công khai cuối cùng (màn hình khách) sẽ mở khi bước xác minh điện thoại của quán sẵn sàng.', '国税庁の事業者確認が完了 · 電話認証は準備中 — 最終公開（お客様画面）は店舗の電話認証の準備ができ次第開きます。', '國稅廳營業登記驗證完成 · 電話驗證準備中 — 最終公開（顧客畫面）會在店家電話驗證步驟準備好之後開啟。') + '</span>'
+        : '<b>' + L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證') + '</b>' +
+          '<span class="ow-banner-d">' + L5('국세청 사업자 인증을 마치면 업종 선택과 메뉴가 열려요. 인증 전에는 내 화면에만 보여요.', 'After the national tax check, business types and menus open. Until then it shows only on your screen.', 'Sau khi xác minh thuế, phần chọn ngành nghề và menu sẽ mở. Trước đó chỉ hiện trên màn hình của bạn.', '国税庁の事業者確認が終わると業種選択とメニューが開きます。認証前は自分の画面にだけ表示されます。', '完成國稅廳營業登記驗證後，就會開啟業種選擇與選單。認證前只顯示在您的畫面。') + '</span>');
     /* 원점 복귀 — 사장님 모드 어디서든 손님 화면(매장 지도)으로 한 번에 */
     const acts = document.querySelector('.ow-banner-acts');
     if (acts) {
@@ -11882,6 +11957,73 @@
   function owVerifyReqSet(req) {
     try { localStorage.setItem(OW_VERIFY_REQ_KEY, JSON.stringify(req)); } catch (e) {}
   }
+  /* 국세청 LIVE 진위확인 「계속사업자 일치」 통과 상태 — 최종 공개(손님 화면)는 매장 전화 인증 전까지 열지 않는다.
+     (거짓 「전화 인증 완료」·「공개 중」 표기를 만들지 않는다. 사장님 본인 화면에만 「국세청 인증 완료 · 전화 인증 준비 중」으로 보여 준다.) */
+  function kamfNtsActive() {
+    const r = owVerifyReqGet();
+    const n = r && r.nts;
+    if (!n || n.available !== true || n.verified !== true) return null;
+    const st = String(n.state || '').toLowerCase();
+    const label = String(n.state_label || '');
+    if (n.active === true || st === 'active' || label.indexOf('계속사업자') >= 0) return n;
+    return null;
+  }
+  /* 2026-12-28 — 국세청 인증 후 업종 5종 선택과 업종별 메뉴.
+     음식·카페는 기존 내부/외부 AI 매니저 카드, 나머지 4개 업종은 전용 메뉴 3칸으로 바뀐다. */
+  const KAMF_SECTOR_KEY = 'aidodo.kamf.sector.v1';
+  const KAMF_SECTORS = [
+    { id: 'food', emoji: '🍽️',
+      name: ['음식·카페', 'Food & café', 'Ẩm thực · cà phê', '飲食・カフェ', '餐飲・咖啡'],
+      sub: ['예약·응대 · 메뉴/가격 · 영업시간/리뷰', 'Bookings & replies · menu/prices · hours/reviews', 'Đặt chỗ & trả lời · thực đơn/giá · giờ/đánh giá', '予約・応対 · メニュー/価格 · 営業時間/口コミ', '預約與回應 · 菜單/價格 · 營業時間/評論'],
+      items: [] },
+    { id: 'build', emoji: '🏗️',
+      name: ['건설·인테리어', 'Construction & interior', 'Xây dựng · nội thất', '建設・インテリア', '建設・室內裝修'],
+      sub: ['30공정 가견적·도면 · 시공 사례 · 분쟁 예방 7줄', '30-step estimate & drawings · project cases · 7-line dispute guard', 'Báo giá 30 công đoạn & bản vẽ · công trình mẫu · 7 dòng phòng tranh chấp', '30工程の概算・図面 · 施工事例 · 紛争予防7行', '30工序估價・圖面 · 施工案例 · 預防糾紛7行'],
+      items: [
+        { ico: '📐', ow: 'edit', t: ['30공정 가견적·도면', '30-step estimate & drawings', 'Báo giá 30 công đoạn & bản vẽ', '30工程の概算・図面', '30工序估價與圖面'], d: ['30공정 기준 가견적과 도면 정리', 'Rough estimate and drawings by 30 steps', 'Báo giá sơ bộ và bản vẽ theo 30 công đoạn', '30工程基準の概算と図面整理', '依30工序整理的估價與圖面'] },
+        { ico: '🏠', ow: 'reviews', t: ['시공 사례', 'Project cases', 'Công trình mẫu', '施工事例', '施工案例'], d: ['시공 사례를 손님 화면에 보여 주기', 'Show your project cases to guests', 'Hiển thị công trình mẫu cho khách', '施工事例をお客様画面に表示', '在顧客畫面展示施工案例'] },
+        { ico: '🛡️', ow: 'intake', t: ['분쟁 예방 7줄', '7-line dispute guard', '7 dòng phòng tranh chấp', '紛争予防7行', '預防糾紛7行'], d: ['계약 전 꼭 확인할 7줄 안내', 'Seven lines to check before signing', 'Bảy dòng cần kiểm tra trước khi ký', '契約前に確認する7行', '簽約前必看的7行'] }
+      ] },
+    { id: 'corp', emoji: '🏢',
+      name: ['일반 기업', 'Company', 'Doanh nghiệp', '一般企業', '一般企業'],
+      sub: ['제품·도입 문의(B2B) · 기업 쇼케이스 · 24시간 AI CS', 'Product & adoption inquiries (B2B) · company showcase · 24/7 AI CS', 'Yêu cầu sản phẩm & triển khai (B2B) · hồ sơ doanh nghiệp · CS AI 24/7', '製品・導入の問い合わせ（B2B） · 企業ショーケース · 24時間AI顧客対応', '產品與導入詢問（B2B） · 企業展示頁 · 24小時 AI 客服'],
+      items: [
+        { ico: '📨', ow: 'reserve', t: ['제품·도입 문의(B2B)', 'Product & adoption inquiries (B2B)', 'Yêu cầu sản phẩm & triển khai (B2B)', '製品・導入の問い合わせ（B2B）', '產品與導入詢問（B2B）'], d: ['기업 도입 문의 접수와 회신', 'Receive and answer B2B inquiries', 'Nhận và trả lời yêu cầu triển khai B2B', '企業導入の問い合わせ受付・返信', '接收並回覆企業導入詢問'] },
+        { ico: '🏢', ow: 'edit', t: ['기업 쇼케이스', 'Company showcase', 'Hồ sơ doanh nghiệp', '企業ショーケース', '企業展示頁'], d: ['기업 소개·사업·실적 페이지', 'Company intro, services and track record', 'Trang giới thiệu, dịch vụ, thành tích công ty', '企業紹介・事業・実績ページ', '公司介紹、業務與實績頁面'] },
+        { ico: '🤖', ow: 'ai', t: ['24시간 AI CS', '24/7 AI customer service', 'CS AI 24/7', '24時間AI顧客対応', '24小時 AI 客服'], d: ['24시간 AI 고객 응대', '24/7 AI customer replies', 'AI trả lời khách 24/7', '24時間のAI顧客応答', '24小時 AI 回應顧客'] }
+      ] },
+    { id: 'clinic', emoji: '🏥',
+      name: ['병의원', 'Clinic & hospital', 'Bệnh viện · phòng khám', '病院・クリニック', '醫院診所'],
+      sub: ['진료·상담 예약(의료법 준수) · 다국어 코디 · 환급 기준·기록', 'Appointments & consults (medical-ad law compliant) · multilingual coordination · refund policy & records', 'Đặt lịch khám & tư vấn (tuân thủ luật y tế) · điều phối đa ngôn ngữ · chính sách hoàn tiền & hồ sơ', '診療・相談予約（医療法遵守） · 多言語コーディネート · 還付基準・記録', '門診與諮詢預約（遵守醫療法） · 多語言協調 · 退稅標準與紀錄'],
+      items: [
+        { ico: '🩺', ow: 'reserve', t: ['진료·상담 예약(의료법 준수)', 'Appointments & consults (medical-ad law compliant)', 'Đặt lịch khám & tư vấn (tuân thủ luật y tế)', '診療・相談予約（医療法遵守）', '門診與諮詢預約（遵守醫療法）'], d: ['진료·상담 예약 — 의료법 기준을 지켜 안내', 'Appointments — shown within medical-advertising rules', 'Đặt lịch khám — tuân thủ quy định quảng cáo y tế', '診療・相談予約 — 医療広告の基準を守って案内', '門診與諮詢預約 — 遵守醫療廣告規範'] },
+        { ico: '🌐', ow: 'edit', t: ['다국어 코디', 'Multilingual coordination', 'Điều phối đa ngôn ngữ', '多言語コーディネート', '多語言協調'], d: ['외국인 환자용 다국어 안내 관리', 'Manage multilingual info for foreign patients', 'Quản lý thông tin đa ngôn ngữ cho bệnh nhân nước ngoài', '外国人患者向け多言語案内の管理', '管理外籍患者多語言資訊'] },
+        { ico: '🧾', ow: 'pay', t: ['환급 기준·기록', 'Refund policy & records', 'Chính sách hoàn tiền & hồ sơ', '還付基準・記録', '退稅標準與紀錄'], d: ['비급여·환급 기준과 기록 정리', 'Organise non-covered fees, refund rules and records', 'Tổ chức phí dịch vụ, quy tắc hoàn tiền và hồ sơ', '自由診療・還付基準と記録の整理', '整理自費、退稅標準與紀錄'] }
+      ] },
+    { id: 'vet', emoji: '🐾',
+      name: ['동물병원', 'Animal hospital', 'Bệnh viện thú y', '動物病院', '動物醫院'],
+      sub: ['진료 예약 · 예방접종/심장사상충 리콜 · 야간/응급 안내', 'Appointments · vaccine & heartworm recall · night/emergency info', 'Đặt lịch khám · nhắc tiêm phòng/giun tim · thông tin cấp cứu/ban đêm', '診療予約 · 予防接種/フィラリアのリコール · 夜間/救急の案内', '門診預約 · 疫苗與心絲蟲回診提醒 · 夜間/急診資訊'],
+      items: [
+        { ico: '📅', ow: 'reserve', t: ['진료 예약', 'Appointment booking', 'Đặt lịch khám', '診療予約', '門診預約'], d: ['반려동물 진료 예약 접수', 'Take pet appointment requests', 'Nhận lịch khám thú cưng', 'ペットの診療予約受付', '接收寵物門診預約'] },
+        { ico: '💉', ow: 'crm', t: ['예방접종/심장사상충 리콜', 'Vaccine & heartworm recall', 'Nhắc lịch tiêm phòng & giun tim', '予防接種・フィラリアのリコール', '疫苗與心絲蟲回診提醒'], d: ['접종·심장사상충 D-day 리콜 관리', 'Manage vaccination and heartworm D-day recalls', 'Quản lý nhắc lịch tiêm và giun tim D-day', '接種・フィラリアのD-dayリコール管理', '管理疫苗與心絲蟲 D-day 回診提醒'] },
+        { ico: '🌙', ow: 'intake', t: ['야간/응급 안내', 'Night & emergency info', 'Thông tin cấp cứu & ban đêm', '夜間・救急の案内', '夜間與急診資訊'], d: ['야간·응급 진료 안내 정리', 'Organise night and emergency care info', 'Tổ chức thông tin khám đêm và cấp cứu', '夜間・救急診療の案内整理', '整理夜間與急診資訊'] }
+      ] }
+  ];
+  function kamfSectorGet() {
+    try { const v = String(localStorage.getItem(KAMF_SECTOR_KEY) || ''); return KAMF_SECTORS.some(function (s) { return s.id === v; }) ? v : ''; } catch (e) { return ''; }
+  }
+  function kamfSectorSet(id) { try { localStorage.setItem(KAMF_SECTOR_KEY, id); } catch (e) {} }
+  function kamfSectorById(id) { for (let i = 0; i < KAMF_SECTORS.length; i++) if (KAMF_SECTORS[i].id === id) return KAMF_SECTORS[i]; return null; }
+  function owSectorPickHtml(selId) {
+    return '<div class="s2-sector-list" id="owSectorPick" role="group" aria-label="' + L5('업종 고르기', 'Choose your business type', 'Chọn ngành nghề', '業種を選ぶ', '選擇業種') + '">' +
+      KAMF_SECTORS.map(function (s) {
+        const on = s.id === selId;
+        return '<button type="button" class="s2-sector-btn' + (on ? ' is-on' : '') + '" data-sector="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="s2-sector-emo" aria-hidden="true">' + s.emoji + '</span>' +
+          '<span class="s2-sector-t"><b>' + esc(L5.apply(null, s.name)) + '</b><em>' + esc(L5.apply(null, s.sub)) + '</em></span>' +
+          '<span class="s2-sector-chk" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
+      }).join('') + '</div>';
+  }
   function owExtraState() {
     try { return Object.assign({ promo: false, tax: false, pay: false }, JSON.parse(localStorage.getItem(OW_EXTRA_KEY) || '{}') || {}); }
     catch (e) { return { promo: false, tax: false, pay: false }; }
@@ -11992,36 +12134,96 @@
     if (!host) return;
     if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { window.KAMF_DW_OWNER.renderHome(host); return; }
     const verified = kamfIsVerified();
+    const ntsOk = !!kamfNtsActive();
     const vreq = owVerifyReqGet();
+    const selId = kamfSectorGet();
+    const sel = kamfSectorById(selId);
+    const krCountry = kamfCountryNow() === 'kr';
+    const title = (ntsOk && !verified)
+      ? (sel ? sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + L5(' 메뉴예요', ' menu', ' — thực đơn', 'のメニューです', ' 選單') : L5('어떤 업종인가요?', 'What type of business?', 'Bạn thuộc ngành nghề nào?', 'どの業種ですか？', '是哪一種業種？'))
+      : L5('무엇을 도와드릴까요?', 'What can I help you with?', 'Tôi giúp gì được cho bạn?', '何をお手伝いしましょうか？', '我可以幫您什麼？');
+    const badge = verified
+      ? L5('✓ 인증 완료 · 손님 화면에 공개 중', '✓ Verified · shown to guests', '✓ Đã xác minh · đang hiển thị cho khách', '✓ 認証済み・お客様画面に公開中', '✓ 已驗證 · 正顯示在顧客畫面')
+      : (ntsOk
+        ? L5('✓ 국세청 인증 완료 · 계속사업자', '✓ National tax check done · active business', '✓ Đã xác minh thuế · đang hoạt động', '✓ 国税庁認証済み・継続事業者', '✓ 國稅廳驗證完成 · 持續營業者')
+        : L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證'));
+    let stateDesc = '';
+    if (!verified) {
+      if (ntsOk) {
+        stateDesc = '<p class="s2-state-d s2-state-ok">' + L5('국세청 사업자 진위확인 완료 · 전화 인증 준비 중', 'National tax business check complete · phone verification coming soon', 'Đã xác minh doanh nghiệp thuế · xác minh điện thoại đang chuẩn bị', '国税庁の事業者確認済み · 電話認証は準備中', '國稅廳營業登記驗證完成 · 電話驗證準備中') + '</p>';
+      } else {
+        stateDesc = '<p class="s2-state-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면의 주소·별점·지도·영업정보는 바뀌지 않아요.', 'Changes here show only on your screen. The address, rating, map and hours on the guest screen stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Địa chỉ, điểm, bản đồ và giờ trên trang khách không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面の住所・評価・地図・営業情報は変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面的地址、評分、地圖與營業資訊不會改變。') + '</p>';
+      }
+    }
+    let cta = '';
+    if (!verified) {
+      if (ntsOk) {
+        /* 업종을 아직 안 골랐을 때만 초록 버튼 — 고른 뒤에는 업종 메뉴가 바로 아래에 보인다 */
+        if (!sel) cta = '<button type="button" class="s2-pub" data-vgoto="#owSectorPick">' + L5('업종 선택하고 시작하기', 'Choose a type and start', 'Chọn ngành nghề và bắt đầu', '業種を選んで始める', '選擇業種並開始') + ' →</button>';
+      } else {
+        cta = '<button type="button" class="s2-pub" data-owverify>' + (krCountry
+          ? L5('국세청 사업자 인증하고 공개하기', 'Verify with the tax office and go live', 'Xác minh thuế nhà nước rồi công khai', '国税庁で事業者認証して公開する', '完成國稅廳營業登記認證後公開')
+          : L5('사업자 인증하고 공개하기', 'Verify your business and go live', 'Xác minh doanh nghiệp rồi công khai', '事業者認証して公開する', '完成營業登記認證後公開')) + ' →</button>' +
+          '<p class="s2-pub-hint">' + L5('로그인 직후 사장님 인증: ', 'Owner check right after sign-in: ', 'Xác minh chủ quán ngay sau đăng nhập: ', 'ログイン直後のオーナー認証：', '登入後立即驗證老闆身分：') + esc(kamfCountryVerifyHint()) + '</p>';
+      }
+    }
+    const reqHtml = (!verified && !ntsOk && vreq)
+      ? '<p class="s2-req">' + L5('검토 요청을 받아 두었어요. 담당자가 확인한 뒤 공개로 바꿔 드려요. 아직 손님 화면에는 공개되지 않아요.', 'We received your review request. Our staff will check it, then switch it to public. It is not shown on the guest screen yet.', 'Đã nhận yêu cầu kiểm tra. Nhân viên sẽ xem xét rồi chuyển sang công khai. Chưa hiển thị trên trang khách.', '確認依頼を受け付けました。担当者が確認してから公開に切り替えます。まだお客様画面には公開されていません。', '已收到審核請求。負責人確認後會轉為公開。尚未公開在顧客畫面。') + '</p>'
+      : '';
+    const axesHtml = '<div class="s2-axes" role="group" aria-label="' + L5('AI 매니저 고르기', 'Choose an AI manager', 'Chọn trợ lý AI', 'AIマネージャーを選ぶ', '選擇 AI 經理') + '">' +
+      owAxisBtn('in', '🏠', L5('내부 AI 매니저', 'Inside AI manager', 'Trợ lý AI bên trong', '内側のAIマネージャー', '內部 AI 經理'), L5('예약·응대·메뉴·직원·매장 운영', 'Bookings, replies, menu, staff, store', 'Đặt chỗ, trả lời, thực đơn, nhân viên, quán', '予約・応対・メニュー・スタッフ・店舗', '預約、回應、菜單、員工、店面')) +
+      owAxisBtn('out', '🌐', L5('외부 AI 매니저', 'Outside AI manager', 'Trợ lý AI bên ngoài', '外側のAIマネージャー', '外部 AI 經理'), L5('AI 검색·지도·리뷰·홍보', 'AI search, maps, reviews, promo', 'Tìm kiếm AI, bản đồ, đánh giá, quảng bá', 'AI検索・地図・口コミ・宣伝', 'AI 搜尋、地圖、評論、宣傳')) +
+      '</div><section class="s2-pane" id="s2Pane" hidden></section>';
+    let bodyHtml = '';
+    if (verified) {
+      bodyHtml = axesHtml + owExtraSectionHTML();
+    } else if (ntsOk) {
+      if (!sel) {
+        /* 국세청 통과 직후 — 업종 5종 선택 카드만 먼저 보여 준다. 내부/외부 AI 매니저 카드는 내보내지 않는다. */
+        bodyHtml = '<section class="s2-sector" id="owSectorBlock">' +
+          '<p class="s2-sector-lead">' + L5('고른 업종에 맞는 메뉴만 보여 드려요. 나중에 언제든 바꿀 수 있어요.', 'We show only the menus that fit the type you choose. You can change it any time.', 'Chúng tôi chỉ hiển thị menu phù hợp với ngành bạn chọn. Có thể đổi bất cứ lúc nào.', '選んだ業種に合うメニューだけを表示します。あとでいつでも変更できます。', '只會顯示符合所選業種的選單，之後隨時可以更改。') + '</p>' +
+          owSectorPickHtml('') + '</section>';
+      } else if (sel.id === 'food') {
+        /* 음식·카페 — 기존 내부/외부 AI 매니저 카드를 그대로 보여 준다 */
+        bodyHtml = '<details class="s2-sector-fold"><summary><span class="s2-sector-cur">' + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + '</span><em>' + L5('업종 바꾸기', 'Change type', 'Đổi ngành nghề', '業種を変える', '更改業種') + '</em></summary>' + owSectorPickHtml(sel.id) + '</details>' +
+          axesHtml + owExtraSectionHTML();
+      } else {
+        /* 나머지 4개 업종 — 내부/외부 AI 매니저 카드 숨김, 업종 전용 메뉴 3칸으로 완전 교체 */
+        bodyHtml = '<details class="s2-sector-fold"><summary><span class="s2-sector-cur">' + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + '</span><em>' + L5('업종 바꾸기', 'Change type', 'Đổi ngành nghề', '業種を変える', '更改業種') + '</em></summary>' + owSectorPickHtml(sel.id) + '</details>' +
+          '<section class="s2-sector-menu" id="owSectorMenu">' +
+            '<h3 class="s2-sector-h">' + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + ' ' + L5('메뉴', 'menu', '— menu', 'メニュー', '選單') + '</h3>' +
+            '<div class="s2-items">' + sel.items.map(function (it) {
+              return '<button type="button" class="s2-item" data-ow="' + it.ow + '">' +
+                '<span class="s2-item-ico" aria-hidden="true">' + it.ico + '</span>' +
+                '<span class="s2-item-t"><b>' + esc(L5.apply(null, it.t)) + '</b><em>' + esc(L5.apply(null, it.d)) + '</em></span>' +
+                '<span class="s2-item-go" aria-hidden="true">→</span></button>';
+            }).join('') + '</div>' +
+          '</section>';
+      }
+    } else {
+      /* 아직 국세청 인증 전 — 내부/외부 AI 매니저 대신 인증 후 열리는 순서를 안내 */
+      bodyHtml = '<section class="s2-how">' +
+        '<h3 class="s2-sector-h">' + L5('국세청 사업자 인증 후 이렇게 열려요', 'This opens after the national tax check', 'Sau khi xác minh thuế nhà nước sẽ mở như sau', '国税庁の事業者確認後にこのように開きます', '完成國稅廳營業登記驗證後會這樣開啟') + '</h3>' +
+        '<ol class="s2-howlist">' +
+          '<li><b>1</b><span>' + L5('국세청 사업자 진위확인', 'National tax business check', 'Xác minh doanh nghiệp thuế', '国税庁の事業者確認', '國稅廳營業登記驗證') + '<em>' + L5('사업자등록증의 3가지로 국세청 정보와 대조', 'Checked against the national tax records with 3 details from your registration', 'Đối chiếu với hồ sơ thuế bằng 3 thông tin trên giấy đăng ký', '事業者登録証の3項目で国税庁の情報と照合', '以營業登記證的3項資料與國稅廳資料比對') + '</em></span></li>' +
+          '<li><b>2</b><span>' + L5('업종 선택', 'Choose your business type', 'Chọn ngành nghề', '業種を選ぶ', '選擇業種') + '<em>' + L5('음식·카페 · 건설·인테리어 · 일반 기업 · 병의원 · 동물병원', 'Food & café · Construction & interior · Company · Clinic & hospital · Animal hospital', 'Ẩm thực · Xây dựng · Doanh nghiệp · Bệnh viện · Thú y', '飲食・カフェ · 建設・インテリア · 一般企業 · 病院・クリニック · 動物病院', '餐飲咖啡 · 建設裝修 · 一般企業 · 醫院診所 · 動物醫院') + '</em></span></li>' +
+          '<li><b>3</b><span>' + L5('업종에 맞는 메뉴 3칸', '3 menus for your business type', '3 ô menu phù hợp ngành nghề', '業種に合ったメニュー3枠', '符合業種的3個選單') + '<em>' + L5('내 매장에 필요한 관리 메뉴만 바로 보여 드려요', 'Only the management menus your store needs', 'Chỉ hiển thị các menu quản lý quán bạn cần', '自店に必要な管理メニューだけをすぐに表示', '只顯示您店家需要的管理選單') + '</em></span></li>' +
+        '</ol></section>';
+    }
     host.innerHTML = '' +
       '<div class="s2">' +
         '<div class="s2-head">' +
           '<p class="eyebrow">' + L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') + '</p>' +
-          '<h2 class="s2-title">' + L5('무엇을 도와드릴까요?', 'What can I help you with?', 'Tôi giúp gì được cho bạn?', '何をお手伝いしましょうか？', '我可以幫您什麼？') + '</h2>' +
-          '<div class="s2-state ' + (verified ? 'is-ok' : 'is-trial') + '" id="owStatusBadge">' + (verified
-            ? L5('✓ 인증 완료 · 손님 화면에 공개 중', '✓ Verified · shown to guests', '✓ Đã xác minh · đang hiển thị cho khách', '✓ 認証済み・お客様画面に公開中', '✓ 已驗證 · 正顯示在顧客畫面')
-            : L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證')) + '</div>' +
+          '<h2 class="s2-title">' + title + '</h2>' +
+          '<div class="s2-state ' + ((verified || ntsOk) ? 'is-ok' : 'is-trial') + '" id="owStatusBadge">' + badge + '</div>' +
           owDemoStoreCardHTML() +
-          (verified ? '' :
-            '<p class="s2-state-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면의 주소·별점·지도·영업정보는 바뀌지 않아요.', 'Changes here show only on your screen. The address, rating, map and hours on the guest screen stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Địa chỉ, điểm, bản đồ và giờ trên trang khách không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面の住所・評価・地図・営業情報は変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面的地址、評分、地圖與營業資訊不會改變。') + '</p>') +
-          (verified ? '' : '<button type="button" class="s2-pub" data-owverify>' + (kamfCountryNow() === 'kr'
-            ? L5('국세청 사업자 인증하고 공개하기', 'Verify with the tax office and go live', 'Xác minh thuế nhà nước rồi công khai', '国税庁で事業者認証して公開する', '完成國稅廳營業登記認證後公開')
-            : L5('사업자 인증하고 공개하기', 'Verify your business and go live', 'Xác minh doanh nghiệp rồi công khai', '事業者認証して公開する', '完成營業登記認證後公開')) + ' →</button>' +
-            '<p class="s2-pub-hint">' + L5('로그인 직후 사장님 인증: ', 'Owner check right after sign-in: ', 'Xác minh chủ quán ngay sau đăng nhập: ', 'ログイン直後のオーナー認証：', '登入後立即驗證老闆身分：') + esc(kamfCountryVerifyHint()) + '</p>') +
-          (!verified && vreq ? '<p class="s2-req">' + ((vreq.nts && vreq.nts.verified && vreq.nts.state === 'active')
-            ? L5('국세청 사업자 정보 확인 완료(계속사업자) · 매장 전화 인증 확인 후 공개로 바뀌어요. 지금은 체험 모드예요.', 'National tax record check done (active business) · your store goes public after phone verification. You are in trial mode for now.', 'Đã kiểm tra hồ sơ thuế (đang hoạt động) · quán sẽ công khai sau khi xác minh số điện thoại. Hiện vẫn là chế độ thử.', '国税庁の事業者情報の確認が完了しました（継続事業者）· 店舗の電話認証後に公開に変わります。今は体験モードです。', '國稅廳營業登記資料確認完成（持續營業者）· 店家電話驗證後轉為公開。目前仍為體驗模式。')
-            : L5('검토 요청을 받아 두었어요. 담당자가 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'We received your review request. Our staff will check it, then switch it to public. You are still in trial mode for now.', 'Đã nhận yêu cầu kiểm tra. Nhân viên sẽ xem xét rồi chuyển sang công khai. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。担当者が確認してから公開に切り替えます。今は体験モードです。', '已收到審核請求。負責人確認後會轉為公開。目前仍是體驗模式。')) + '</p>' : '') +
+          stateDesc + cta + reqHtml +
         '</div>' +
-        '<div class="s2-axes" role="group" aria-label="' + L5('AI 매니저 고르기', 'Choose an AI manager', 'Chọn trợ lý AI', 'AIマネージャーを選ぶ', '選擇 AI 經理') + '">' +
-          owAxisBtn('in', '🏠', L5('내부 AI 매니저', 'Inside AI manager', 'Trợ lý AI bên trong', '内側のAIマネージャー', '內部 AI 經理'), L5('예약·응대·메뉴·직원·매장 운영', 'Bookings, replies, menu, staff, store', 'Đặt chỗ, trả lời, thực đơn, nhân viên, quán', '予約・応対・メニュー・スタッフ・店舗', '預約、回應、菜單、員工、店面')) +
-          owAxisBtn('out', '🌐', L5('외부 AI 매니저', 'Outside AI manager', 'Trợ lý AI bên ngoài', '外側のAIマネージャー', '外部 AI 經理'), L5('AI 검색·지도·리뷰·홍보', 'AI search, maps, reviews, promo', 'Tìm kiếm AI, bản đồ, đánh giá, quảng bá', 'AI検索・地図・口コミ・宣伝', 'AI 搜尋、地圖、評論、宣傳')) +
-        '</div>' +
-        '<section class="s2-pane" id="s2Pane" hidden></section>' +
-        owExtraSectionHTML() +
+        bodyHtml +
       '</div>';
     renderS2Pane();
     /* 로그인 직후 한국 매장 안내 — 국세청 진위확인 API 상태(health)가 확인되면 LIVE 표기를 맞춘다 */
-    if (!verified && kamfCountryNow() === 'kr' && !owNtsBizHealth) {
+    if (!verified && !ntsOk && krCountry && !owNtsBizHealth) {
       owNtsHealth().then(function () {
         try {
           const hint = host.querySelector('.s2-pub-hint');
@@ -12029,8 +12231,8 @@
         } catch (e) {}
       });
     }
+    try { kamfClampLayoutWidth(); } catch (e) {}
   }
-
   function renderOwnerEdit() {
     const host = document.querySelector('#ownerEdit');
     if (!host) return;
@@ -13441,17 +13643,32 @@
      · 베트남(vn)·글로벌(global): 공식 SNS(FB·IG) 링크 또는 간판·사업자 사진 1장 — 확인 요청 접수.
      · 어떤 나라도 「가짜 즉시 자동 검증」으로 통과시키지 않는다. ── */
   function openVerify() {
-    owVerifyKind = kamfCountryNow();
+    owVerifyKind = kamfNtsActive() ? 'kr' : kamfCountryNow();
     owVerifyDone = '';
     renderVerify();
     openModal('verifyModal');
+    syncVerifyModalBox();
     /* 국세청 자동 확인 스위치(GET /v1/kamf/biz/health) — 켜져 있으면 LIVE 배지를 붙여 다시 그린다 */
     owNtsHealth().then(function () {
-      if (owVerifyDone) return;
+      if (owVerifyDone || kamfNtsActive()) return;
       var vf = document.getElementById('verifyKrForm');
       if (vf && ((vf.bizno && vf.bizno.value) || (vf.ceo && vf.ceo.value))) return; /* 입력 중이면 다시 그리지 않는다 */
       renderVerify();
     });
+  }
+  /* 국세청 진위확인 통과 후 「내 매장 관리로 들어가기 →」 — 모달을 닫고 사장님 관리 화면(내 매장)으로 바로 들어간다. */
+  function closeVerifyToOwner() {
+    try { dfUserCloseModal('verifyModal'); } catch (e) {}
+    try { renderOwnerBanner(); renderOwnerHome(); renderOwnerDrawer(); } catch (e) {}
+    if (mode === 'owner') { try { switchView('owner'); } catch (e) {} return; }
+    let s = null;
+    try { s = aidodoSessionNow(); } catch (e) {}
+    if (s && s.authenticated) {
+      try { ownerGate.allowed = true; setMode('owner'); switchView('owner'); }
+      catch (e) { location.href = '/?mode=owner#owner'; }
+    } else {
+      location.href = '/?mode=owner#owner';
+    }
   }
   function renderVerify() {
     const t = document.getElementById('verifyTitle');
@@ -13459,17 +13676,31 @@
     const body = document.getElementById('verifyBody');
     if (!body) return;
     const verified = kamfIsVerified();
-    if (t) t.textContent = (kamfCountryNow() === 'kr'
-      ? L5('국세청 사업자 인증하고 공개하기', 'Verify with the tax office and go live', 'Xác minh thuế nhà nước rồi công khai', '国税庁で事業者認証して公開する', '完成國稅廳營業登記認證後公開')
-      : L5('사업자 인증하고 공개하기', 'Verify your business and go live', 'Xác minh doanh nghiệp rồi công khai', '事業者認証して公開する', '完成營業登記認證後公開'));
-    if (lead) lead.textContent = L5('10~20초면 돼요. 내 가게가 맞는지만 확인해요.', 'Takes 10–20 seconds. We only check that this is your store.', 'Chỉ 10–20 giây. Chúng tôi chỉ kiểm tra đây có phải quán của bạn.', '10〜20秒です。ご自身のお店かどうかだけ確認します。', '只需 10~20 秒，只確認這是不是您的店。');
+    const ntsOk = kamfNtsActive();
+    if (t) t.textContent = ntsOk
+      ? L5('국세청 사업자 진위확인 완료', 'National tax business check complete', 'Xác minh doanh nghiệp thuế hoàn tất', '国税庁の事業者確認が完了しました', '國稅廳營業登記驗證完成')
+      : (kamfCountryNow() === 'kr'
+        ? L5('국세청 사업자 인증하고 공개하기', 'Verify with the tax office and go live', 'Xác minh thuế nhà nước rồi công khai', '国税庁で事業者認証して公開する', '完成國稅廳營業登記認證後公開')
+        : L5('사업자 인증하고 공개하기', 'Verify your business and go live', 'Xác minh doanh nghiệp rồi công khai', '事業者認証して公開する', '完成營業登記認證後公開'));
+    if (lead) lead.textContent = ntsOk
+      ? L5('국세청 사업자등록정보와 일치해요(계속사업자).', 'It matches the national tax business records (an active business).', 'Khớp với hồ sơ doanh nghiệp của cơ quan thuế (đang hoạt động).', '国税庁の事業者情報と一致しました（継続事業者）。', '與國稅廳營業登記資料一致（持續營業者）。')
+      : L5('10~20초면 돼요. 내 가게가 맞는지만 확인해요.', 'Takes 10–20 seconds. We only check that this is your store.', 'Chỉ 10–20 giây. Chúng tôi chỉ kiểm tra đây có phải quán của bạn.', '10〜20秒です。ご自身のお店かどうかだけ確認します。', '只需 10~20 秒，只確認這是不是您的店。');
     if (verified) {
       body.innerHTML = '<p class="vf-ok">' + L5('✓ 이미 인증이 끝났어요. 손님 화면에 공개되고 있어요.', '✓ Already verified. Your store is shown to guests.', '✓ Đã xác minh. Quán đang hiển thị cho khách.', '✓ 認証済みです。お客様画面に公開中です。', '✓ 已完成驗證，正公開在顧客畫面。') + '</p>';
       return;
     }
+    if (ntsOk) {
+      body.innerHTML = '<p class="vf-ok">' + L5('✓ 국세청 사업자 진위확인 완료 (계속사업자)', '✓ National tax business check complete (active business)', '✓ Xác minh doanh nghiệp thuế hoàn tất (đang hoạt động)', '✓ 国税庁の事業者確認が完了しました（継続事業者）', '✓ 國稅廳營業登記驗證完成（持續營業者）') + '</p>' +
+        '<p class="vf-note">' + L5('국세청 사업자등록정보와 일치해요. 최종 공개(손님 화면)는 매장 전화 인증 단계가 준비되는 대로 열립니다. 지금은 내 매장 화면에서 업종을 고르고 관리를 시작할 수 있어요.', 'Matches the national tax business records. The final public listing (guest screen) opens once the store phone-verification step is ready. For now you can choose your business type on the My store screen and start managing.', 'Khớp với hồ sơ doanh nghiệp thuế. Việc công khai cuối cùng (màn hình khách) sẽ mở khi bước xác minh điện thoại của quán sẵn sàng. Hiện tại bạn có thể chọn ngành nghề trên màn hình Quán của tôi để bắt đầu quản lý.', '国税庁の事業者情報と一致しました。最終公開（お客様画面）は店舗の電話認証の準備ができ次第開きます。今は自店画面で業種を選んで管理を始められます。', '與國稅廳營業登記資料一致。最終公開（顧客畫面）會在店家電話驗證步驟準備好之後開啟。現在可在「我的店家」畫面選擇業種並開始管理。') + '</p>' +
+        '<div class="vf-acts col">' +
+          '<button type="button" class="vf-btn primary" data-vowner>' + L5('내 매장 관리로 들어가기 →', 'Open my store management →', 'Vào quản lý quán của tôi →', '自店の管理画面へ →', '進入我的店家管理 →') + '</button>' +
+          '<button type="button" class="vf-btn" data-vretry>' + L5('← 다시 하기', '← Try again', '← Làm lại', '← やり直す', '← 重試') + '</button>' +
+        '</div>';
+      return;
+    }
     if (owVerifyDone) {
       body.innerHTML = '<p class="vf-ok wait">' + esc(owVerifyDone) + '</p>' +
-        '<p class="vf-note">' + L5('인증이 끝나기 전까지는 체험 모드예요. 손님 화면의 공개 정보(주소·별점·지도·영업정보)는 바뀌지 않아요.', 'Until verification is done you stay in trial mode. The public info on the guest screen (address, rating, map, hours) does not change.', 'Chưa xác minh xong bạn vẫn ở chế độ thử. Thông tin công khai trên trang khách (địa chỉ, điểm, bản đồ, giờ) không đổi.', '認証が終わるまでは体験モードです。お客様画面の公開情報（住所・評価・地図・営業情報）は変わりません。', '認證完成前都是體驗模式。顧客畫面的公開資訊（地址、評分、地圖、營業時間）不會改變。') + '</p>' +
+        '<p class="vf-note">' + L5('아직 손님 화면에는 공개되지 않아요. 손님 화면의 공개 정보(주소·별점·지도·영업정보)는 바뀌지 않아요.', 'Not shown on the guest screen yet. The public info on the guest screen (address, rating, map, hours) does not change.', 'Chưa hiển thị trên trang khách. Thông tin công khai trên trang khách (địa chỉ, điểm, bản đồ, giờ) không đổi.', 'まだお客様画面には公開されていません。お客様画面の公開情報（住所・評価・地図・営業情報）は変わりません。', '尚未公開在顧客畫面。顧客畫面的公開資訊（地址、評分、地圖、營業時間）不會改變。') + '</p>' +
         '<div class="vf-acts"><button type="button" class="vf-btn" data-vback>' + L5('← 다시 하기', '← Try again', '← Làm lại', '← やり直す', '← 重試') + '</button>' +
         '<button type="button" class="vf-btn primary" data-vclose>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button></div>';
       return;
@@ -13562,7 +13793,7 @@
       renderVerify();
       try { renderOwnerBanner(); renderOwnerHome(); } catch (e2) {}
     };
-    const fallbackDone = L5('확인 요청을 접수했어요. 담당자가 국세청 정보와 대조해 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'Your check request is received. Our staff will compare it with the national-tax records and switch it to public. You are still in trial mode for now.', 'Đã nhận yêu cầu. Nhân viên sẽ đối chiếu với thông tin thuế rồi chuyển sang công khai. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。担当者が国税庁の情報と照合してから公開に切り替えます。今は体験モードです。', '已收到確認請求。專人會與國稅廳資料核對後轉為公開。目前仍是體驗模式。');
+    const fallbackDone = L5('확인 요청을 접수했어요. 담당자가 국세청 정보와 대조해 확인한 뒤 공개로 바꿔 드려요. 아직 손님 화면에는 공개되지 않아요.', 'Your check request is received. Our staff will compare it with the national-tax records and switch it to public. It is not shown on the guest screen yet.', 'Đã nhận yêu cầu. Nhân viên sẽ đối chiếu với thông tin thuế rồi chuyển sang công khai. Chưa hiển thị trên trang khách.', '確認依頼を受け付けました。担当者が国税庁の情報と照合してから公開に切り替えます。まだお客様画面には公開されていません。', '已收到確認請求。專人會與國稅廳資料核對後轉為公開。尚未公開在顧客畫面。');
     owVerifyKrBusy = true;
     if (btn) { btn.disabled = true; btn.textContent = L5('국세청에 확인하는 중…', 'Checking with the national tax service…', 'Đang kiểm tra với cơ quan thuế…', '国税庁に確認中…', '正在向國稅廳確認…'); }
     fetch(NTS_BIZ_API + '/verify', {
@@ -13585,14 +13816,16 @@
         const st = String((j.business && j.business.state) || '');
         const nts = { available: true, verified: true, state: st, state_label: (j.business && j.business.state_label) || '', checked_at: j.time || '' };
         if (j.business_active) {
-          finish(L5('국세청 사업자등록정보와 일치해요(계속사업자). 다만 번호만으로 다른 사람의 가게를 연결할 수 없어서, 최종 공개는 매장 전화 인증 확인 후에 열려요. 지금은 체험 모드예요.', 'It matches the national tax business records (an active business). Still, a number alone cannot claim someone else’s store — the final public listing opens after phone verification of the store. You are in trial mode for now.', 'Khớp với hồ sơ doanh nghiệp của cơ quan thuế (đang hoạt động). Tuy nhiên một mình mã số không thể liên kết quán của người khác — việc công khai cuối cùng mở sau khi xác minh số điện thoại của quán. Hiện bạn vẫn ở chế độ thử.', '国税庁の事業者情報と一致しました（継続事業者）。ただし番号だけで他人の店舗は連携できないため、最終的な公開は店舗の電話認証後に開きます。今は体験モードです。', '與國稅廳營業登記資料一致（持續營業者）。不過單憑號碼無法連結別人的店家 —— 最終公開會在店家電話驗證後開啟。目前仍為體驗模式。'), Object.assign({}, baseReq, { nts: nts }));
+          /* 국세청 LIVE 진위확인 「계속사업자 일치」 통과 — 최종 공개(손님 화면)는 매장 전화 인증 전까지 열지 않지만,
+             사장님 화면(내 매장)에는 정상 진입해 업종 선택·관리를 시작할 수 있다. */
+          finish('', Object.assign({}, baseReq, { nts: Object.assign({}, nts, { active: true }), status: 'nts_verified' }));
           return;
         }
         const w = st === 'suspended' ? { ko: '휴업자', en: 'suspended', vi: 'tạm nghỉ', ja: '休業者', zh: '停業者' }
           : st === 'closed' ? { ko: '폐업자', en: 'closed', vi: 'đã đóng cửa', ja: '廃業者', zh: '歇業者' }
           : { ko: '휴업·폐업', en: 'suspended or closed', vi: 'tạm nghỉ hoặc đóng cửa', ja: '休業・廃業', zh: '停業或歇業' };
         finish(
-          L5('국세청 확인 결과 ' + w.ko + ' 상태로 확인돼요. 자동으로 공개를 바꿀 수 없어 담당자가 직접 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'The national tax records show this business as ' + w.en + '. It cannot be switched to public automatically — our staff will check it and switch it. You are in trial mode for now.', 'Hồ sơ thuế quốc gia ghi doanh nghiệp này ở trạng thái ' + w.vi + '. Không thể tự chuyển sang công khai — nhân viên sẽ kiểm tra rồi chuyển. Hiện vẫn là chế độ thử.', '国税庁の情報では「' + w.ja + '」の状態です。自動で公開に切り替えられないため、担当者が確認してから公開に切り替えます。今は体験モードです。', '國稅廳資料顯示為「' + w.zh + '」狀態。無法自動轉為公開，專人確認後會轉為公開。目前仍為體驗模式。'),
+          L5('국세청 확인 결과 ' + w.ko + ' 상태로 확인돼요. 자동으로 공개를 바꿀 수 없어 담당자가 직접 확인한 뒤 공개로 바꿔 드려요. 아직 손님 화면에는 공개되지 않아요.', 'The national tax records show this business as ' + w.en + '. It cannot be switched to public automatically — our staff will check it and switch it. It is not shown on the guest screen yet.', 'Hồ sơ thuế quốc gia ghi doanh nghiệp này ở trạng thái ' + w.vi + '. Không thể tự chuyển sang công khai — nhân viên sẽ kiểm tra rồi chuyển. Chưa hiển thị trên trang khách.', '国税庁の情報では「' + w.ja + '」の状態です。自動で公開に切り替えられないため、担当者が確認してから公開に切り替えます。まだお客様画面には公開されていません。', '國稅廳資料顯示為「' + w.zh + '」狀態。無法自動轉為公開，專人確認後會轉為公開。尚未公開在顧客畫面。'),
           Object.assign({}, baseReq, { nts: nts, status: 'manual_review' })
         );
         return;
@@ -13673,12 +13906,14 @@
       '<button type="button" class="dw-item" data-ow="owner" style="margin-bottom:6px">' +
         '<span class="dw-emo" aria-hidden="true">🏠</span>' +
         '<span class="dw-txt"><b>' + L5('사장님 홈', 'Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁') + '</b></span></button>' +
-      '<div class="dw-verify ' + (verified ? 'is-ok' : 'is-trial') + '">' + (verified
+      '<div class="dw-verify ' + ((verified || kamfNtsActive()) ? 'is-ok' : 'is-trial') + '">' + (verified
         ? '✓ ' + L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
-        : L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證')) + '</div>' +
-      '<p class="dw-kicker is-main">🏠 ' + L5('내부 AI 매니저', 'Inside AI manager', 'Trợ lý AI bên trong', '内側のAIマネージャー', '內部 AI 經理') + '</p>' +
+        : (kamfNtsActive()
+          ? L5('✓ 국세청 인증 완료 · 전화 인증 준비 중', '✓ Tax check done · phone verification soon', '✓ Đã xác minh thuế · chuẩn bị xác minh điện thoại', '✓ 国税庁認証済み · 電話認証準備中', '✓ 國稅廳驗證完成 · 電話驗證準備中')
+          : L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證'))) + '</div>' +
+      '<p class="dw-kicker is-main">📋 ' + L5('매장 운영 메뉴', 'Store operations', 'Menu vận hành quán', '店舗運営メニュー', '店家營運選單') + '</p>' +
       inner.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
-      '<p class="dw-kicker is-main">🌐 ' + L5('외부 AI 매니저', 'Outside AI manager', 'Trợ lý AI bên ngoài', '外側のAIマネージャー', '外部 AI 經理') + '</p>' +
+      '<p class="dw-kicker is-main">🌐 ' + L5('손님 화면 · 홍보 메뉴', 'Guest screen & promotion', 'Màn hình khách & quảng bá', 'お客様画面・宣伝メニュー', '顧客畫面與宣傳選單') + '</p>' +
       outer.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
       '<div class="dw-sep" role="separator"></div>' +
       '<button type="button" class="dw-item" data-setguest>' +
@@ -15388,6 +15623,33 @@
         owQuoteReply(owqSend.getAttribute('data-owqsend'), { decision: 'edit', owner_reply: v });
         return;
       }
+      if (t.closest('[data-vowner]')) { e.preventDefault(); closeVerifyToOwner(); return; }
+      if (t.closest('[data-vretry]')) {
+        e.preventDefault();
+        try { localStorage.removeItem(OW_VERIFY_REQ_KEY); } catch (e3) {}
+        owVerifyDone = ''; owVerifyKind = 'kr';
+        renderVerify();
+        try { renderOwnerBanner(); renderOwnerHome(); } catch (e3) {}
+        return;
+      }
+      const secBtn = t.closest('[data-sector]');
+      if (secBtn) {
+        e.preventDefault();
+        kamfSectorSet(secBtn.getAttribute('data-sector') || '');
+        renderOwnerHome();
+        try { renderOwnerDrawer(); } catch (e3) {}
+        return;
+      }
+      const vgoto = t.closest('[data-vgoto]');
+      if (vgoto) {
+        e.preventDefault();
+        const target = document.querySelector(vgoto.getAttribute('data-vgoto') || '');
+        if (target) {
+          if (target.tagName === 'DETAILS') target.open = true;
+          try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e3) { target.scrollIntoView(); }
+        }
+        return;
+      }
       if (t.closest('[data-owverify]')) { e.preventDefault(); openVerify(); return; }
       if (t.closest('[data-vclose]')) { e.preventDefault(); dfUserCloseModal('verifyModal'); return; }
       if (t.closest('[data-vkind]')) {
@@ -16107,6 +16369,9 @@
       '<p class="inst-note">' + L5('홈 화면에 추가해도 알림 권한은 요청하지 않고, 앱 안에서 결제나 회원가입을 하지 않습니다. 지도·매장 정보는 지금과 같은 kamf.aidodo.kr을 그대로 읽습니다.', 'Installing asks for no notification permission and the app takes no payment or sign-up. The map and store data are the same kamf.aidodo.kr you see now.', 'Cài đặt không xin quyền thông báo và không thanh toán hay đăng ký. Bản đồ và dữ liệu quán vẫn là kamf.aidodo.kr.', 'インストールしても通知権限は求めず、アプリ内で決済や登録はしません。地図・店舗情報は今と同じ kamf.aidodo.kr を読みます。', '安裝不會要求通知權限，App 內也沒有付款或註冊。地圖與店家資料仍是同一個 kamf.aidodo.kr。') + '</p>';
   }
 
+  /* 2026-12-28 — 모바일 가로 잘림 방지(레이아웃 뷰포트 감시) · 국세청 인증 모달 visualViewport 고정 */
+  kamfBindViewportGuards();
+  kamfClampLayoutWidth();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js', { scope: '/' })
