@@ -2568,6 +2568,19 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-dt-kamf.is-soon .df-dt-ownerline{display:block;margin-top:5px;}
 .df-dt-ownerline{display:inline-block;font-size:11.8px;font-weight:680;color:#6A7C77;text-decoration:none;}
 .df-dt-ownerline:hover{color:var(--teal-ink);text-decoration:underline;}
+/* 2026-12-27 — 매장 정보 블록 (소개·영업시간·웹사이트·정본 페이지·판크 명함) */
+.df-dt-about{margin:11px 0 0;padding:11px 13px 12px;border-radius:14px;border:1px solid var(--line-2);background:#FBFDFC;}
+.df-dt-about-h{margin:0 0 6px;font-size:11.6px;font-weight:830;letter-spacing:.01em;color:#0E5B52;}
+.df-dt-about-d{margin:0;font-size:12.4px;line-height:1.58;color:#22453D;word-break:keep-all;}
+.df-dt-about-fact{margin:7px 0 0;font-size:11.6px;line-height:1.45;color:#5A6F6A;word-break:keep-all;}
+.df-dt-about-fact b{font-weight:800;color:#33443F;margin-right:2px;}
+.df-dt-about-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 0;}
+.df-dt-about-links.is-one{grid-template-columns:1fr;}
+.df-dt-about-link{display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;padding:6px 8px;border-radius:11px;border:1px solid #CFE3DD;background:#fff;font-family:inherit;font-size:12.2px;font-weight:790;color:#123B33;text-decoration:none;line-height:1.3;box-sizing:border-box;text-align:center;word-break:break-all;overflow-wrap:anywhere;}
+.df-dt-about-link.is-p{grid-column:1/-1;background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 8px 18px -12px rgba(14,91,82,.7);}
+.df-dt-about-link:hover{border-color:var(--mint-2);background:#F8FCFA;}
+.df-dt-about-link.is-p:hover{background:var(--teal-2);border-color:var(--teal);}
+.df-dt-about-n{margin:8px 0 0;font-size:10.8px;line-height:1.5;color:#7A8C87;word-break:keep-all;}
 .df-dt-foot{display:flex;align-items:center;justify-content:flex-start;gap:14px;flex-wrap:wrap;margin:5px 0 0;}
 .df-dt-all{border:0;background:transparent;padding:4px 0;font-family:inherit;font-size:12px;font-weight:760;color:var(--teal-ink);cursor:pointer;}
 .df-dt-all:hover{text-decoration:underline;}

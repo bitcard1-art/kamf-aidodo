@@ -4314,7 +4314,7 @@
       state.key = saved.key; state.cat = saved.cat; state.dong = saved.dong; state.sit = saved.sit; state.showNameOnly = saved.show;
       state.lastNameOnly = saved.lastNo; state.lastCatIntent = saved.lastCat;
       return (res.list || []).slice(0, limit || 5).map(function (it) {
-        return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '', g_rating: it.g_rating != null ? it.g_rating : null, g_count: it.g_count != null ? it.g_count : null };
+        return { id: it.id, name: it.name, catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', google_place_id: it.google_place_id || '', google_maps_url: it.google_maps_url || '', g_rating: it.g_rating != null ? it.g_rating : null, g_count: it.g_count != null ? it.g_count : null };
       });
     },
     /* 앱의 1곳 상세 바텀 시트가 현재 지역 매장을 id로 찾을 때 쓴다 (2026-12-21) */

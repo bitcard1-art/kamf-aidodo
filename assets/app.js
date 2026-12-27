@@ -5894,10 +5894,30 @@
       '</div></article>';
   }
 
-  /* 같은 매장이 두 번 들어간 카드(이름이 같고 80m 안이거나 주소가 같음)를 한 장만 보여 준다. */
+  /* 같은 매장이 두 번 들어간 카드(이름이 같고 80m 안이거나 주소가 같음)를 한 장만 보여 준다.
+     (2026-12-27) 한글 상호는 NFKD 가 자모로 풀어 가-힣 범위를 벗어난다 — 다시 NFC 로 묶는다(dfLinkedNameKey 와 같은 규칙).
+     예전에는 한글 이름의 키가 빈 문자열이라 같은 매장(디자인웍스: 지역 디렉토리 + 통합 검색)이 두 줄로 보였다. */
   function gpNameKey(s) {
-    try { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
+    try { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
     catch (e) { return String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, ''); }
+  }
+  /* 같은 매장의 두 레코드(지역 디렉토리 + 통합 검색)를 한 장으로 합친다 — 비어 있는 필드만 다른 쪽 값으로 채운다.
+     이미 있는 값(이름·주소·평점 등)은 그대로 두고, 통합 검색에만 있는 소개·안내·웹사이트·등록 여부를 이어받는다. */
+  function gpMergeStore(dst, src) {
+    if (!dst || !src) return dst;
+    ['phone', 'hours', 'opening_hours', 'website', 'homepage', 'promo_text', 'notice',
+      'store_key', 'consent_url', 'google_place_id', 'google_url', 'google_maps_url', 'photo'].forEach(function (k) {
+      if ((dst[k] == null || dst[k] === '') && src[k] != null && src[k] !== '') dst[k] = src[k];
+    });
+    ['registered_profile', 'consent_verified', 'owner_connected'].forEach(function (k) {
+      if (dst[k] !== true && src[k] === true) dst[k] = true;
+    });
+    if (!dst.profile_status && src.profile_status) dst.profile_status = src.profile_status;
+    if (!(Number(dst.rating) > 0) && Number(src.rating) > 0) {
+      dst.rating = src.rating;
+      if (!(Number(dst.review_count) > 0) && Number(src.review_count) > 0) dst.review_count = src.review_count;
+    }
+    return dst;
   }
   function gpDedupe(list) {
     const byName = {};
@@ -5908,7 +5928,7 @@
       const seen = byName[nk] || (byName[nk] = []);
       const ak = gpNameKey(it.address || it.addr || '');
       const lat = Number(it.lat), lng = Number(it.lng);
-      const dup = seen.some(function (p) {
+      const hit = seen.find(function (p) {
         if (ak && ak === gpNameKey(p.address || p.addr || '')) return true;
         if (isFinite(lat) && isFinite(lng) && isFinite(Number(p.lat)) && isFinite(Number(p.lng))) {
           const d = Math.hypot((lat - Number(p.lat)) * 111320, (lng - Number(p.lng)) * 111320 * Math.cos(lat * Math.PI / 180));
@@ -5916,7 +5936,7 @@
         }
         return false;
       });
-      if (dup) return;
+      if (hit) { gpMergeStore(hit, it); return; }
       seen.push(it); out.push(it);
     });
     return out;
@@ -6100,7 +6120,16 @@
       /* 2026-12-25 — DB 등록·연결 매장(kamf_stores / kamf_consents active) 표시 — 상세 시트의 견적·문의·예약 버튼 판정(dfLinkedKeyFor)에 쓴다. */
       store_key: (it && it.store_key) || '', registered_profile: it ? it.registered_profile === true : false,
       profile_status: (it && it.profile_status) || '', consent_verified: it ? it.consent_verified === true : false,
-      owner_connected: it ? it.owner_connected === true : false
+      owner_connected: it ? it.owner_connected === true : false,
+      /* 2026-12-27 — 상세 시트 「매장 정보」 블록(소개·안내·영업시간·웹사이트)에 쓰는 공개 필드.
+         예전에는 여기서 버려져서, 검색 결과 카드에서 상세를 열면 전화·소개·홈페이지가 안 보였다. */
+      phone: (it && it.phone) || '',
+      hours: (it && (it.hours || it.opening_hours)) || '',
+      website: (it && (it.website || it.homepage)) || '',
+      homepage: (it && it.homepage) || '',
+      promo_text: (it && it.promo_text) || '',
+      notice: (it && it.notice) || '',
+      has_website: it ? (it.has_website === true || !!it.website || !!it.homepage) : false
     };
   }
   function dfSgFromIk(it) {
@@ -6111,7 +6140,7 @@
       /* 2026-12-22 — 핀셋 검증 배치로 병합된 검증 구글 평점(g_rating·g_count)을 상세 헤더·타일에 바로 쓴다. */
       rating: (it && Number(it.g_rating) > 0) ? Number(it.g_rating) : 0,
       review_count: (it && Number(it.g_count) > 0) ? Number(it.g_count) : 0,
-      photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || it.photo || '', phone: it.phone || '', hours: it.hours || '',
+      photo: (window.KAMF_THUMB && window.KAMF_THUMB.photo ? window.KAMF_THUMB.photo(it) : '') || it.photo || '', phone: it.phone || '', hours: it.hours || '', website: it.website || '',
       google_place_id: (it && (it.google_place_id || it.place_id)) || '', google_maps_url: (it && (it.google_maps_url || it.google_url)) || '',
       entity_type: 'smb'
     };
@@ -6125,14 +6154,15 @@
     const out = [];
     (list || []).forEach(function (it) {
       const nk = gpNameKey(it && it.name);
-      const dup = out.some(function (p) {
-        if (!nk || nk !== gpNameKey(p.name)) return false;
+      const hit = nk ? out.find(function (p) {
+        if (nk !== gpNameKey(p.name)) return false;
         const ak = gpNameKey(it.address || ''), bk = gpNameKey(p.address || '');
         if (ak && ak === bk) return true;
         const d = dfSgDist(it, p);
         return d >= 0 && d <= 80;
-      });
-      if (!dup) out.push(it);
+      }) : null;
+      if (hit) { gpMergeStore(hit, it); return; }
+      out.push(it);
     });
     return out;
   }
@@ -7197,6 +7227,51 @@
     try { return !!(it && it.id && window.KAMF_IKSAN && window.KAMF_IKSAN.hasItem && window.KAMF_IKSAN.hasItem(it.id)); } catch (e) { return false; }
   }
 
+  /* ── 매장 정보 블록 (2026-12-27) — DB(kamf_stores)에 실제로 있는 공개 정보만 보여 준다.
+     소개(promo_text) · 안내(notice) · 영업시간(hours) · 웹사이트(website/homepage) + store_key 로 이은 KAMF 정본 페이지·판크 명함.
+     값이 하나도 없으면 블록 자체를 그리지 않고, 없는 값은 지어내지 않는다. */
+  const KAMF_STORE_PAGES = {
+    'indeco-design': {
+      page: 'https://kamf.aidodo.kr/design-works/',
+      panc: 'https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa'
+    }
+  };
+  function dfWebUrl(u) {
+    const s = String(u || '').trim();
+    if (!s) return '';
+    try {
+      const p = new URL(s, location.href);
+      return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : '';
+    } catch (e) { return ''; }
+  }
+  function dfUrlHost(u) {
+    try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+  function dfDtStoreInfoHtml(it, linkedKey) {
+    if (!it) return '';
+    const promo = String(it.promo_text || '').trim();
+    const notice = String(it.notice || '').trim();
+    const hours = String(it.hours || it.opening_hours || '').trim();
+    const site = dfWebUrl(it.website || it.homepage || '');
+    const links = KAMF_STORE_PAGES[String(linkedKey || it.store_key || it.storeKey || '').trim()] || null;
+    const page = dfWebUrl((links && links.page) || it.detail_url || '');
+    const panc = dfWebUrl((links && links.panc) || it.panc_url || '');
+    if (!promo && !notice && !site && !page) return '';
+    const head = L5('매장 정보', 'Store info', 'Thông tin quán', '店舗情報', '店家資訊');
+    const host = dfUrlHost(site);
+    return '<section class="df-dt-about" aria-label="' + esc(head) + '">' +
+      '<h3 class="df-dt-about-h">' + esc(head) + '</h3>' +
+      (promo ? '<p class="df-dt-about-d">' + esc(promo).replace(/\n/g, '<br>') + '</p>' : '') +
+      (!hours ? '<p class="df-dt-about-fact"><b>🕒 ' + esc(L5('영업시간', 'Hours', 'Giờ mở cửa', '営業時間', '營業時間')) + '</b> ' + esc(L5('확인된 공개 정보 없음 · 방문 전 전화 확인', 'No public hours found · call before visiting', 'Chưa có giờ mở cửa công khai · gọi trước khi đến', '公開されている営業時間はありません・ご来店前に電話でご確認ください', '查無公開營業時間 · 到訪前請先來電確認')) + '</p>' : '') +
+      (page || site || panc ? '<div class="df-dt-about-links' + ((page && !site && !panc) ? ' is-one' : '') + '">' +
+        (page ? '<a class="df-dt-about-link is-p" href="' + esc(page) + '" target="_blank" rel="noopener noreferrer">' + esc(L5('상세 소개·시공사례 보기 →', 'Details & project gallery →', 'Xem bài giới thiệu · công trình →', '詳細紹介・施工事例を見る →', '查看詳細介紹 · 施工案例 →')) + '</a>' : '') +
+        (site ? '<a class="df-dt-about-link" href="' + esc(site) + '" target="_blank" rel="noopener noreferrer">🌐 ' + esc(host || L5('웹사이트', 'Website', 'Trang web', 'ウェブサイト', '網站')) + ' ↗</a>' : '') +
+        (panc ? '<a class="df-dt-about-link" href="' + esc(panc) + '" target="_blank" rel="noopener noreferrer">🪪 ' + esc(L5('판크(PANC) 명함', 'PANC AI card', 'Danh thiếp PANC', 'PANC名刺', 'PANC 名片')) + ' ↗</a>' : '') +
+      '</div>' : '') +
+      (notice ? '<p class="df-dt-about-n">' + esc(notice) + '</p>' : '') +
+    '</section>';
+  }
+
   function dfDetailHtml(it, data, failed) {
     const name = esc(it.name);
     const cat = it.category || '';
@@ -7254,6 +7329,8 @@
       '</div>' +
       /* place_id 가 없는 매장 — 구글 지도 버튼은 좌표 핀(정확한 위치)으로 열고, 이름 찾기는 보조 텍스트 링크로만 둔다 (2026-12-22). */
       (!dfGoogleVerified(it) ? '<p class="df-dt-gnamesub"><a href="' + esc(dfGoogleNameHref(it)) + '" target="_blank" rel="noopener noreferrer">🔍 ' + L5('구글에서 이름으로 찾아보기', 'Search on Google by name', 'Tìm trên Google theo tên', 'Googleで名前で探す', '在 Google 依名稱搜尋') + ' ↗</a><span>' + L5(' · 같은 이름의 다른 가게·광고가 섞일 수 있어요', ' · other places or ads with the same name may appear', ' · có thể lẫn quán khác hoặc quảng cáo cùng tên', ' · 同名の別店舗・広告が混じることがあります', ' · 可能混入同名店家或廣告') + '</span></p>' : '') +
+      /* 5단 매장 정보 — 소개·영업시간·웹사이트·정본 페이지 (2026-12-27) */
+      dfDtStoreInfoHtml(it, linkedKey) +
       /* 3단 KAMF 추천 점수 → 4대 평점 비교(2×2) → KAMF 리뷰 분석 */
       '<div class="df-dt-live" id="dfDtLive">' + dfDtLiveHtml(it, data, failed) + '</div>' +
       /* 4단 하단 — 캄프 고유 기능 (연결 매장 활성 버튼 / 미연결 매장 안내 + 무료 등록) */
