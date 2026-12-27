@@ -106,6 +106,9 @@
   /* 업종 조건 한 벌 — 검색어(SYN)·칩(CAT_CHIP)·업종 선택기가 **같은 함수**를 써야
      요약·목록·지도 핀·업종 표시가 100% 같아진다. (예전에는 카페 조건이 세 곳에서 미세하게 달랐다) */
   function CAFE_TEST(it) {
+    /* 2026-12-27 (뮤즈 P0-3) — 소분류가 '독서실/스터디 카페' 인 독서실이 '카페' 글자 때문에 카페 목록에 섞였다.
+       독서실·스터디카페는 음식점이 아니므로 카페 조건에서 먼저 뺀다. */
+    if (/독서실|스터디\s*카페/.test(String(it.catS || ''))) return false;
     if (it.catM === '비알코올' || it.catM === '카페') return true;
     if (/카페|커피|제과|제과제빵|베이커리|디저트|아이스크림|버블티|찻집|주스/.test(String(it.catS || ''))) return true;
     /* 해외 데이터는 중분류가 '기타음식'이거나 비어 있어 상호·소분류로 카페를 알아본다(국내 결과 불변). */
@@ -4447,7 +4450,10 @@
         };
       }
       function isFood(it) {
-        return it.catL === '음식' || /카페|커피|비알코올|제과|베이커리/.test(String(it.catM || '') + ' ' + String(it.catS || ''));
+        /* 2026-12-27 (뮤즈 P0-3) — '독서실/스터디 카페' 소분류가 '카페' 정규식에 걸려 맛집 캐러셀에 섞였다. 뺀다. */
+        var cs = String(it.catS || '');
+        if (/독서실|스터디\s*카페/.test(cs)) return false;
+        return it.catL === '음식' || /카페|커피|비알코올|제과|베이커리/.test(String(it.catM || '') + ' ' + cs);
       }
       function isBar(it) {
         return it.catM === '주점' || /주점|나이트클럽|호프|pub\b|bar\b/i.test(String(it.catS || ''));

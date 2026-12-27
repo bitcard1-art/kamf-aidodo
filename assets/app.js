@@ -579,9 +579,12 @@
     if (window.KAMF_IKSAN && window.KAMF_IKSAN.refreshLang) {
       try { window.KAMF_IKSAN.refreshLang(); } catch (e) {}
     }
+    /* 2026-12-27: 로그인 모달이 열려 있는 채로 언어를 바꾸면 모달 본문도 새 언어로 다시 그린다 — 고른 나라는 그대로 유지된다 */
+    const lmNow = document.getElementById('loginModal');
+    if (lmNow && lmNow.classList.contains('open')) { try { renderLogin(); } catch (e) {} }
   }
 
-  /* keep the state text of already-consented directory cards after a language switch */
+  /* keep the state of already-consented directory cards after a language switch */
   function syncConsentedStates() {
     $$('.store').forEach(card => {
       if (card.dataset.consented !== '1') return;
@@ -3969,11 +3972,11 @@
      법인 설립 후 파트너 제휴 예정·비수탁(자금 미보관·미송금, 인가 파트너가 송금)이라는 사실 경계를 그대로 적는다. */
   function railNoteHtml() {
     return '<div class="rail-note" role="note">' + L5(
-      '🏭 <b>근로자 송금, 급여일에 자동으로</b> — 외국인 근로자를 고용한 기업·매장이라면 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a>의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. 급여일·비율 등록 → 급여 명세·공제액 자동 산출 → 사장님 원클릭 일괄 승인 → 본국 계좌 송금 흐름으로 이어지며, AIDODO는 자금을 보관·송금하지 않고 인가받은 파트너가 송금합니다(법인 설립 후 정식 제휴).',
-      '🏭 <b>Worker remittances, automatic on payday</b> — employing foreign workers? We can also walk you through <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — non-custodial payroll and home-country remittance orchestrated through licensed partner rails (SentBe, Hanpass and GME Remit partnerships planned) as a welfare and settlement option. Register the payday and ratio → payslip and deduction calculated automatically → the owner approves the batch with one click → the money is sent to the home account. AIDODO does not hold or transfer funds; licensed partners handle the remittance, with partnerships planned after incorporation.',
-      '🏭 <b>Chuyển tiền của người lao động, tự động vào ngày trả lương</b> — Quán · doanh nghiệp có thuê lao động nước ngoài? Chúng tôi cũng giới thiệu <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — giải pháp phi lưu ký điều phối lương và chuyển tiền về quê qua đối tác được cấp phép (SentBe, Hanpass, GME Remit — dự kiến hợp tác sau khi thành lập pháp nhân) như một lựa chọn phúc lợi · quyết toán. Đăng ký ngày trả lương · tỷ lệ → tự tính phiếu lương · khoản khấu trừ → chủ quán duyệt hàng loạt một chạm → chuyển về tài khoản ở quê. AIDODO không giữ hay chuyển tiền; đối tác được cấp phép thực hiện.',
-      '🏭 <b>従業員の送金は、給料日に自動で</b> — 外国人労働者を雇用する企業・店舗なら <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> の非預託型 給与・本国送金パートナーレール（SentBe・Hanpass・GME Remit、法人設立後に提携予定）も福利・精算オプションとしてご案内します。給料日・割合を登録 → 給与明細・控除額を自動計算 → オーナーのワンクリック一括承認 → 本国口座へ送金、の流れです。AIDODO は資金を保管・送金せず、免許を持つパートナーが送金します。',
-      '🏭 <b>員工匯款，發薪日自動完成</b> — 雇用外籍勞工的企業、店家，可一併了解 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> 的非託管薪資・本國匯款夥伴通道（SentBe、Hanpass、GME Remit，預計法人設立後合作），作為福利·結算選項。登記發薪日與比例 → 自動計算薪資明細與扣款 → 老闆一鍵批次核准 → 匯入本國帳戶。AIDODO 不保管、不匯款，由取得許可的合作夥伴執行。'
+      '🏭 <b>준비 중 · 제휴 예정</b> — 근로자 송금·급여(pay.aidodo.kr) 서비스는 아직 이용할 수 없습니다. 외국인 근로자를 고용한 기업·매장이라면 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a>의 비수탁 급여·본국 송금 파트너 레일(센트비·한패스·GME Remit 제휴 예정)을 복지·정산 옵션으로 함께 안내해 드립니다. 급여일·비율 등록 → 급여 명세·공제액 자동 산출 → 사장님 원클릭 일괄 승인 → 본국 계좌 송금 흐름으로 이어지며, AIDODO는 자금을 보관·송금하지 않고 인가받은 파트너가 송금합니다(법인 설립 후 정식 제휴).',
+      '🏭 <b>In preparation · partnership planned</b> — payroll remittance (pay.aidodo.kr) is not available yet. employing foreign workers? We can also walk you through <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — non-custodial payroll and home-country remittance orchestrated through licensed partner rails (SentBe, Hanpass and GME Remit partnerships planned) as a welfare and settlement option. Register the payday and ratio → payslip and deduction calculated automatically → the owner approves the batch with one click → the money is sent to the home account. AIDODO does not hold or transfer funds; licensed partners handle the remittance, with partnerships planned after incorporation.',
+      '🏭 <b>Đang chuẩn bị · dự kiến hợp tác</b> — dịch vụ chuyển tiền lương (pay.aidodo.kr) chưa sử dụng được. Quán · doanh nghiệp có thuê lao động nước ngoài? Chúng tôi cũng giới thiệu <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> — giải pháp phi lưu ký điều phối lương và chuyển tiền về quê qua đối tác được cấp phép (SentBe, Hanpass, GME Remit — dự kiến hợp tác sau khi thành lập pháp nhân) như một lựa chọn phúc lợi · quyết toán. Đăng ký ngày trả lương · tỷ lệ → tự tính phiếu lương · khoản khấu trừ → chủ quán duyệt hàng loạt một chạm → chuyển về tài khoản ở quê. AIDODO không giữ hay chuyển tiền; đối tác được cấp phép thực hiện.',
+      '🏭 <b>準備中・提携予定</b> — 給与・本国送金（pay.aidodo.kr）サービスはまだ利用できません。 外国人労働者を雇用する企業・店舗なら <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> の非預託型 給与・本国送金パートナーレール（SentBe・Hanpass・GME Remit、法人設立後に提携予定）も福利・精算オプションとしてご案内します。給料日・割合を登録 → 給与明細・控除額を自動計算 → オーナーのワンクリック一括承認 → 本国口座へ送金、の流れです。AIDODO は資金を保管・送金せず、免許を持つパートナーが送金します。',
+      '🏭 <b>準備中 · 預計合作</b> — 薪資匯款（pay.aidodo.kr）服務目前尚無法使用。 雇用外籍勞工的企業、店家，可一併了解 <a href="https://pay.aidodo.kr/#remittance" target="_blank" rel="noopener">pay.aidodo.kr</a> 的非託管薪資・本國匯款夥伴通道（SentBe、Hanpass、GME Remit，預計法人設立後合作），作為福利·結算選項。登記發薪日與比例 → 自動計算薪資明細與扣款 → 老闆一鍵批次核准 → 匯入本國帳戶。AIDODO 不保管、不匯款，由取得許可的合作夥伴執行。'
     ) + '</div>';
   }
 
@@ -4170,7 +4173,7 @@
       '<p class="sec-apply-contact">' +
         L5('담당', 'Contact', 'Phụ trách', '担当', '承辦') + ' · ' +
         L5('AIDODO 기업 도입 본부 · 총괄 고도희 · 본부장 차수빈', 'AIDODO enterprise onboarding desk · head Go Dohee · Cha Subin', 'Bộ phận tiếp nhận doanh nghiệp AIDODO · Go Dohee · Cha Subin', 'AIDODO企業導入本部 · 統括コ・ドヒ · 本部長チャ・スビン', 'AIDODO 企業導入本部 · 高度熙 · 車秀彬') + ' · ' +
-        '<a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:+82215447668">02-1544-7668</a>' +
+        '<a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:15447668">1544-7668</a>' +
       '</p>' +
     '</section>';
   }
@@ -4271,7 +4274,7 @@
       } else if (res.status === 400) {
         dfEntApplyStatus('err', '<b>' + L5('확인해 주세요', 'Please check', 'Vui lòng kiểm tra', 'ご確認ください', '請確認') + '</b>' + L5('회사명과 이메일을 다시 확인해 주세요.', 'Please check the company name and email.', 'Hãy kiểm tra lại tên công ty và email.', '会社名とメールをもう一度ご確認ください。', '請再確認公司名稱與信箱。'));
       } else {
-        dfEntApplyStatus('err', '<b>' + L5('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận', '受け付けられませんでした', '未能受理') + '</b>' + L5('잠시 뒤 다시 보내시거나 godori@aidodo.kr · 02-1544-7668로 연락해 주세요.', 'Please try again shortly, or reach godori@aidodo.kr · 02-1544-7668.', 'Hãy gửi lại sau hoặc liên hệ godori@aidodo.kr · 02-1544-7668.', '少し後で再送するか、godori@aidodo.kr · 02-1544-7668 へご連絡ください。', '請稍後重送，或聯繫 godori@aidodo.kr · 02-1544-7668。'));
+        dfEntApplyStatus('err', '<b>' + L5('접수하지 못했습니다', 'Not received', 'Chưa tiếp nhận', '受け付けられませんでした', '未能受理') + '</b>' + L5('잠시 뒤 다시 보내시거나 godori@aidodo.kr · 1544-7668로 연락해 주세요.', 'Please try again shortly, or reach godori@aidodo.kr · 1544-7668.', 'Hãy gửi lại sau hoặc liên hệ godori@aidodo.kr · 1544-7668.', '少し後で再送するか、godori@aidodo.kr · 1544-7668 へご連絡ください。', '請稍後重送，或聯繫 godori@aidodo.kr · 1544-7668。'));
       }
     } catch (err) {
       const timedOut = err && err.name === 'AbortError';
@@ -4279,7 +4282,7 @@
       dfEntApplyStatus('err', '<b>' + L5('접수 확인이 안 됩니다', 'Could not confirm', 'Chưa xác nhận được', '受付を確認できません', '無法確認受理') + '</b>' +
         (timedOut
           ? L5('응답이 늦어 접수 여부를 확인하지 못했습니다. 중복을 피해 다시 보내지 않았으니 godori@aidodo.kr로 확인해 주세요.', 'The reply was late, so it is unclear whether it arrived. It was not sent again to avoid a duplicate — please check with godori@aidodo.kr.', 'Phản hồi chậm nên chưa rõ đã nhận hay chưa. Không gửi lại để tránh trùng — hãy kiểm tra với godori@aidodo.kr.', '応答が遅く受付を確認できませんでした。重複を避けて再送していません。godori@aidodo.kr へご確認ください。', '回應逾時，無法確認是否受理。為避免重複未再送出，請向 godori@aidodo.kr 確認。')
-          : L5('네트워크 때문에 접수하지 못했습니다. godori@aidodo.kr · 02-1544-7668로 연락해 주세요.', 'The network blocked it. Please reach godori@aidodo.kr · 02-1544-7668.', 'Mạng không gửi được. Hãy liên hệ godori@aidodo.kr · 02-1544-7668.', 'ネットワークのため送れませんでした。godori@aidodo.kr · 02-1544-7668 へご連絡ください。', '網路阻擋未能送出，請聯繫 godori@aidodo.kr · 02-1544-7668。')));
+          : L5('네트워크 때문에 접수하지 못했습니다. godori@aidodo.kr · 1544-7668로 연락해 주세요.', 'The network blocked it. Please reach godori@aidodo.kr · 1544-7668.', 'Mạng không gửi được. Hãy liên hệ godori@aidodo.kr · 1544-7668.', 'ネットワークのため送れませんでした。godori@aidodo.kr · 1544-7668 へご連絡ください。', '網路阻擋未能送出，請聯繫 godori@aidodo.kr · 1544-7668。')));
     } finally {
       if (btn) {
         btn.disabled = false;
@@ -4759,6 +4762,9 @@
                 '<button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('캄프 7분 소개 영상 보기', 'Watch the 7-min KAMF intro', 'Xem video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画を見る', '觀看 KAMF 7 分鐘介紹影片') + '</button>' +
                 '<button type="button" class="df-videoai" data-csopen-hero aria-haspopup="dialog">🤖 ' + L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
               '</div>' +
+              /* 2026-12-27 (뮤즈 검수 P0-1) — 첫 화면 5초 판정: 사장님 혜택으로 바로 가는 깜끔한 1줄 링크.
+                 첫 화면은 헤집지 않으면서 /for-owners/(사장님 무료 등록 안내)로 바로 닿게 한다. */
+              '<div class="df-ownerline"><a class="df-forowners" href="/for-owners/">🏪 ' + L5('사장님 무료 등록 안내', 'Free owner sign-up guide', 'Hướng dẫn đăng ký chủ quán miễn phí', 'オーナー無料登録ガイド', '老闆免費登錄說明') + ' <span>' + L5('등록비 0원 · 수수료 0%', '₩0 setup · 0% commission', '0 đồng · 0% hoa hồng', '登録料0・手数料0%', '登錄費 0 · 手續費 0%') + '</span> →</a></div>' +
             '</div>' +
             '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('매장 지도', 'Store map', 'Bản đồ quán', '店舗地図', '店家地圖') + '"></div>' +
             '<div class="df-map-fabs">' +
@@ -8368,7 +8374,7 @@
     if (kind === 'sme') {
       return {
         title: L5('우리 기업 AI 무료 시작', 'Start AI for our company — free start', 'Bắt đầu AI cho doanh nghiệp — miễn phí', '企業のAI開始 — 無料開始', '我們企業開始 AI — 免費開始'),
-        lead: L5('로그인하면 cs.aidodo.kr · 도도 오피스(KR-OFFICE)가 기업 CS부터 영업·협업을 이어서 맡습니다. 첫 3개월 무료 시범입니다.', 'Once you sign in, cs.aidodo.kr · Dodo Office (KR-OFFICE) takes over corporate customer service, sales and collaboration. The first 3 months are a free trial.', 'Khi đăng nhập, cs.aidodo.kr · Dodo Office (KR-OFFICE) tiếp nhận CS doanh nghiệp, bán hàng và cộng tác. 3 tháng đầu dùng thử miễn phí.', 'ログインすると、cs.aidodo.kr・ドドオフィス（KR-OFFICE）が企業CSから営業・協業まで引き受けます。最初の3か月は無料パイロットです。', '登入後，由 cs.aidodo.kr · 도도 오피스（KR-OFFICE）承接企業客服、業務與協作。前 3 個月免費試辦。'),
+        lead: L5('로그인하면 cs.aidodo.kr · 도도 오피스(KR-OFFICE)가 기업 CS부터 영업·협업을 이어서 맡습니다.', 'Once you sign in, cs.aidodo.kr · Dodo Office (KR-OFFICE) takes over corporate customer service, sales and collaboration.', 'Khi đăng nhập, cs.aidodo.kr · Dodo Office (KR-OFFICE) tiếp nhận CS doanh nghiệp, bán hàng và cộng tác.', 'ログインすると、cs.aidodo.kr・ドドオフィス（KR-OFFICE）が企業CSから営業・協業まで引き受けます。', '登入後，由 cs.aidodo.kr · 도도 오피스（KR-OFFICE）承接企業客服、業務與協作。'),
         route: L5('연결: cs.aidodo.kr · 도도 오피스(KR-OFFICE) — 기업 CS·영업·협업', 'Route: cs.aidodo.kr · Dodo Office (KR-OFFICE) — corporate CS, sales and collaboration', 'Kết nối: cs.aidodo.kr · Dodo Office (KR-OFFICE) — CS, bán hàng, cộng tác', '連携先：cs.aidodo.kr・ドドオフィス（KR-OFFICE）— 企業CS・営業・協業', '連結：cs.aidodo.kr · 도도 오피스（KR-OFFICE）— 企業客服 · 業務 · 協作'),
       };
     }
@@ -9709,7 +9715,7 @@
     const stayCards = dfH3Stay.map(function (_, i) { return dfH3CardIk('stay', i); });
     const html =
       row(L5('주변 핫플 둘러보기', 'Popular around here', 'Quán hot quanh đây', '周辺の人気スポット', '周邊熱門店家'),
-        L5('검증된 맛집·카페 인기순', 'verified food & cafés, by popularity', 'món ăn · cà phê đã xác nhận, theo độ phổ biến', '確認済みグルメ・カフェ 人気順', '已驗證美食・咖啡 依人氣'),
+        L5('주변 맛집 · 카페 인기순', 'local food & cafés, by popularity', 'món ăn · cà phê quanh đây, theo độ phổ biến', '周辺のグルメ・カフェ 人気順', '周邊美食・咖啡 依人氣'),
         hotCards, hotCards.length ? '<button type="button" class="df-h3-more" data-h3-more="hot">' + MORE + '</button>' : '') +
       row(L5('대표 명소', 'Top landmarks', 'Địa danh nổi bật', '代表的な名所', '代表景點'),
         L5('주요 랜드마크', 'key landmarks', 'địa danh tiêu biểu', '主なランドマーク', '主要地標'),
@@ -10839,16 +10845,40 @@
     dfUserCloseModal('kamfVideoModal');
   }
 
-  /* ── 국가별 간편 로그인·사장님 인증 안내 (2026-12-27) ────────────────────────
-     화면 언어(lang)를 그 나라 기준으로 쓴다: ko→kr, ja→jp, zh→tw, vi→vn, en→global.
+  /* ── 국가별 간편 로그인·사장님 인증 안내 (2026-12-27 · 같은 날 보강) ──────────
+     · 국가 선택은 표시 언어(lang)와 분리한다 — 언어를 바꿔도 사용자가 고른 나라의 인증 안내가 남도록
+       localStorage('kamf.ctry') 에 저장하고, 고른 적이 없을 때만 언어 기준(ko→kr, ja→jp, zh→tw, vi→vn, en→global)을 쓴다.
      · 지금 바로 되는 로그인은 전 세계 공통 Google · 이메일(기존 통합 로그인 SSO 그대로)뿐이다.
-     · 실제 자동 확인은 한국 국세청 사업자등록정보 진위확인 API(LIVE)만이고,
-       일본·대만·베트남·글로벌은 「준비 중」으로 정직하게 표시한다 — 가짜 자동 통과 없음. */
-  function kamfCountryNow() {
+     · 실제 자동 확인은 한국 국세청 사업자등록정보 진위확인 API(LIVE)만이고, 일본·대만·베트남·글로벌은 「준비 중」.
+     · 맨 위 상태줄에 「KR 국세청 LIVE · 해외 준비 중」을 항상 보이게 둔다. */
+  let kamfCtryPick = '';
+  try { kamfCtryPick = String(localStorage.getItem('kamf.ctry') || '').toLowerCase(); } catch (e) {}
+  function kamfCountryFromLang() {
     return lang === 'ja' ? 'jp' : lang === 'zh' ? 'tw' : lang === 'vi' ? 'vn' : lang === 'en' ? 'global' : 'kr';
+  }
+  function kamfCountryNow() {
+    return kamfCountryList().indexOf(kamfCtryPick) >= 0 ? kamfCtryPick : kamfCountryFromLang();
+  }
+  function kamfCountrySet(k) {
+    if (kamfCountryList().indexOf(k) < 0) return;
+    kamfCtryPick = k;
+    try { localStorage.setItem('kamf.ctry', k); } catch (e) {}
+    const box = document.querySelector('#loginBody .lg-ctry');
+    if (box) box.outerHTML = kamfLoginCtryHtml();
   }
   function kamfCountryList() { return ['kr', 'jp', 'tw', 'vn', 'global']; }
   function kamfCountryFlag(k) { return ({ kr: '🇰🇷', jp: '🇯🇵', tw: '🇹🇼', vn: '🇻🇳', global: '🌍' })[k] || '🌍'; }
+  function kamfCountryShortName(k) {
+    return k === 'kr' ? L5('한국', 'Korea', 'Hàn Quốc', '韓国', '韓國')
+      : k === 'jp' ? L5('일본', 'Japan', 'Nhật Bản', '日本', '日本')
+      : k === 'tw' ? L5('대만', 'Taiwan', 'Đài Loan', '台湾', '台灣')
+      : k === 'vn' ? L5('베트남', 'Vietnam', 'Việt Nam', 'ベトナム', '越南')
+      : L5('기타', 'Other', 'Khác', 'その他', '其他');
+  }
+  function kamfCountryBadge(k) {
+    if (k === 'kr') return kamfNtsLiveNow() ? 'LIVE' : L5('확인 중', 'checking', 'đang kiểm tra', '確認中', '確認中');
+    return L5('준비 중', 'soon', 'sắp có', '準備中', '準備中');
+  }
   function kamfCountryName(k) {
     return k === 'kr' ? L5('한국 매장', 'Store in Korea', 'Quán tại Hàn Quốc', '韓国のお店', '韓國店家')
       : k === 'jp' ? L5('일본 매장', 'Store in Japan', 'Quán tại Nhật Bản', '日本のお店', '日本店家')
@@ -10874,8 +10904,17 @@
   }
   function kamfLoginCtryHtml() {
     const c = kamfCountryNow();
+    const live = kamfNtsLiveNow();
+    const chips = kamfCountryList().map(function (k) {
+      return '<button type="button" class="lg-ctry-chip' + (k === c ? ' is-on' : '') + '" data-lg-ctry="' + k + '" aria-pressed="' + (k === c ? 'true' : 'false') + '">' +
+        kamfCountryFlag(k) + ' ' + esc(kamfCountryShortName(k)) + ' <em>' + esc(kamfCountryBadge(k)) + '</em></button>';
+    }).join('');
     return '<div class="lg-ctry">' +
       '<p class="lg-ctry-t">🌍 ' + L5('국가별 간편 로그인 · 인증', 'Quick sign-in & verification by country', 'Đăng nhập nhanh & xác minh theo quốc gia', '国別のかんたんログイン・認証', '各國簡易登入與驗證') + '</p>' +
+      '<p class="lg-ctry-live' + (live ? ' is-live' : ' is-wait') + '">' + (live
+        ? L5('● KR 국세청 LIVE · 해외(JP·TW·VN·기타) 준비 중', '● KR National Tax Service LIVE · overseas (JP·TW·VN·other) coming soon', '● KR Thuế nhà nước LIVE · nước ngoài (JP·TW·VN·khác) sắp có', '● KR 国税庁 LIVE · 海外（JP・TW・VN・その他）は準備中', '● KR 國稅廳 LIVE · 海外（JP·TW·VN·其他）準備中')
+        : L5('○ KR 국세청 확인 중 · 해외(JP·TW·VN·기타) 준비 중', '○ KR National Tax Service checking · overseas (JP·TW·VN·other) coming soon', '○ KR Thuế nhà nước đang kiểm tra · nước ngoài (JP·TW·VN·khác) sắp có', '○ KR 国税庁 確認中 · 海外（JP・TW・VN・その他）は準備中', '○ KR 國稅廳 確認中 · 海外（JP·TW·VN·其他）準備中')) + '</p>' +
+      '<div class="lg-ctry-chips" role="group" aria-label="' + L5('국가 선택', 'Choose country', 'Chọn quốc gia', '国を選ぶ', '選擇國家') + '">' + chips + '</div>' +
       '<p class="lg-ctry-main">' + kamfCountryFlag(c) + ' <b>' + esc(kamfCountryName(c)) + '</b> — ' + L5('Google · 이메일로 1분 시작', 'Google · email, one minute', 'Google · email, 1 phút', 'Google・メールで1分', 'Google、電子郵件 1 分鐘') + '</p>' +
       '<p class="lg-ctry-v"><span>' + L5('로그인 직후 사장님 인증', 'Owner check after sign-in', 'Xác minh chủ quán sau đăng nhập', 'ログイン直後のオーナー認証', '登入後立即驗證老闆身分') + '</span> ' + esc(kamfCountrySub(c)) + '</p>' +
       '<p class="lg-ctry-s">' + kamfLoginSoonText() + '</p>' +
@@ -10924,10 +10963,13 @@
         '</p>' +
       '</div>' +
       '</details>' +
-      railNoteHtml() +
-      '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 godori@aidodo.kr · 02-1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at godori@aidodo.kr · +82-2-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ godori@aidodo.kr · +82-2-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
-    /* 한국 매장은 국세청 진위확인 API 상태(health)를 확인해 LIVE 표기를 실제 상태로 맞춘다 */
-    if (kamfCountryNow() === 'kr' && !owNtsBizHealth) {
+      '<p class="modal-note lg-ownerlink"><a href="/for-owners/">🏪 ' + L5('사장님 무료 등록 조건 · 안내 전체 보기', 'Free plan conditions · full owner guide', 'Điều kiện miễn phí · xem đầy đủ hướng dẫn chủ quán', '無料登録の条件・オーナーガイドをすべて見る', '免費登錄條件 · 查看完整老闆說明') + ' →</a></p>' +
+      /* 2026-12-27 — 로그인 모달에서 긴 근로자 송금 안내(railNote)를 1줄 «준비 중·제휴 예정» 고지로 줄인다.
+         (EN/JA/VI 모달 하단이 390×844에서 잘리던 원인 + 제휴 예정 결제사를 현재 기능처럼 적은 문구 교정) */
+      '<p class="modal-note lg-paynote">' + L5('🏭 근로자 급여·본국 송금(pay.aidodo.kr) 파트너 레일은 준비 중 · 제휴 예정입니다 — 지금은 이용할 수 없습니다.', '🏭 Payroll and home-country remittance partner rails (pay.aidodo.kr) are in preparation · partnerships planned — not available yet.', '🏭 Điều phối lương · chuyển tiền về quê (pay.aidodo.kr) đang chuẩn bị · dự kiến hợp tác — chưa sử dụng được.', '🏭 給与・本国送金（pay.aidodo.kr）のパートナー連携は準備中・提携予定です — 現在は利用できません。', '🏭 薪資・本國匯款（pay.aidodo.kr）合作夥伴通道準備中 · 預計合作 — 目前尚無法使用。') + '</p>' +
+      '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 godori@aidodo.kr · 1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at godori@aidodo.kr · 1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ godori@aidodo.kr · 1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は godori@aidodo.kr · 1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 godori@aidodo.kr · 1544-7668（平日 09:00–18:00 KST）。') + '</p>';
+    /* 한국 국세청 진위확인 API 상태(health)를 확인해 LIVE 표기를 실제 상태로 맞춘다 — 상태줄·국가 칩에도 LIVE 가 붙는다 */
+    if (!owNtsBizHealth) {
       owNtsHealth().then(function () {
         try {
           const box = document.querySelector('#loginBody .lg-ctry');
@@ -11795,7 +11837,7 @@
         owNtsBizHealth = { live: !!(j && j.enabled && j.key_present && j.mode === 'live'), at: Date.now() };
         return owNtsBizHealth;
       })
-      .catch(function () { owNtsBizHealth = { live: false, at: Date.now() }; return owNtsBizHealth; });
+      .catch(function () { return { live: false, at: Date.now() }; });  /* 2026-12-27: 실패는 캐시하지 않는다 — 다음 열기에서 LIVE 표기를 다시 확인 */
   }
 
   function kamfVerifyState() {
@@ -15451,6 +15493,8 @@
       }
       const helpForm = t.closest('[data-help-form]');
       if (helpForm && !t.closest('button')) { e.preventDefault(); return; }
+      const lgCtry = t.closest('[data-lg-ctry]');
+      if (lgCtry) { e.preventDefault(); kamfCountrySet(lgCtry.getAttribute('data-lg-ctry')); return; }
       if (t.closest('[data-lclose]')) { dfUserCloseModal('loginModal'); return; }
       if (t.closest('[data-qclose]')) { dfUserCloseModal('qrModal'); return; }
       if (t.closest('[data-atclose]')) { dfUserCloseModal('aiTalkModal'); return; }
