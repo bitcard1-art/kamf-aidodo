@@ -13675,7 +13675,7 @@
         '<span class="dw-txt"><b>' + L5('사장님 홈', 'Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁') + '</b></span></button>' +
       '<div class="dw-verify ' + (verified ? 'is-ok' : 'is-trial') + '">' + (verified
         ? '✓ ' + L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
-        : L5('테스트 체험 중 · 공개 화면 미반영', 'Test trial · not shown to guests', 'Đang thử nghiệm · chưa đăng cho khách', 'テスト体験中 · 公開画面は未反映', '測試體驗中 · 公開畫面未反映')) + '</div>' +
+        : L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證')) + '</div>' +
       '<p class="dw-kicker is-main">🏠 ' + L5('내부 AI 매니저', 'Inside AI manager', 'Trợ lý AI bên trong', '内側のAIマネージャー', '內部 AI 經理') + '</p>' +
       inner.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
       '<p class="dw-kicker is-main">🌐 ' + L5('외부 AI 매니저', 'Outside AI manager', 'Trợ lý AI bên ngoài', '外側のAIマネージャー', '外部 AI 經理') + '</p>' +
