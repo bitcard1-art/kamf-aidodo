@@ -10839,9 +10839,51 @@
     dfUserCloseModal('kamfVideoModal');
   }
 
-  /* 사장님 로그인 = 「사장님을 위한 KAMF 사용 설명서」 — 영도 님이 승인한 5대 혜택(5개국어).
-     등록비 0원·1분 연동으로 AI 검색부터 홍보·세금까지 이어진다는 점을 로그인 전에 먼저 보여 준다.
-     SSO 위젯이 붙기 전까지는 비로그인 방문자에게 사장님 화면을 바로 열어 주지 않는다. */
+  /* ── 국가별 간편 로그인·사장님 인증 안내 (2026-12-27) ────────────────────────
+     화면 언어(lang)를 그 나라 기준으로 쓴다: ko→kr, ja→jp, zh→tw, vi→vn, en→global.
+     · 지금 바로 되는 로그인은 전 세계 공통 Google · 이메일(기존 통합 로그인 SSO 그대로)뿐이다.
+     · 실제 자동 확인은 한국 국세청 사업자등록정보 진위확인 API(LIVE)만이고,
+       일본·대만·베트남·글로벌은 「준비 중」으로 정직하게 표시한다 — 가짜 자동 통과 없음. */
+  function kamfCountryNow() {
+    return lang === 'ja' ? 'jp' : lang === 'zh' ? 'tw' : lang === 'vi' ? 'vn' : lang === 'en' ? 'global' : 'kr';
+  }
+  function kamfCountryList() { return ['kr', 'jp', 'tw', 'vn', 'global']; }
+  function kamfCountryFlag(k) { return ({ kr: '🇰🇷', jp: '🇯🇵', tw: '🇹🇼', vn: '🇻🇳', global: '🌍' })[k] || '🌍'; }
+  function kamfCountryName(k) {
+    return k === 'kr' ? L5('한국 매장', 'Store in Korea', 'Quán tại Hàn Quốc', '韓国のお店', '韓國店家')
+      : k === 'jp' ? L5('일본 매장', 'Store in Japan', 'Quán tại Nhật Bản', '日本のお店', '日本店家')
+      : k === 'tw' ? L5('대만 매장', 'Store in Taiwan', 'Quán tại Đài Loan', '台湾のお店', '台灣店家')
+      : k === 'vn' ? L5('베트남 매장', 'Store in Vietnam', 'Quán tại Việt Nam', 'ベトナムのお店', '越南店家')
+      : L5('그 밖의 나라 매장', 'Store elsewhere', 'Quán ở nước khác', 'その他の国のお店', '其他國家店家');
+  }
+  function kamfNtsLiveNow() { return !!(owNtsBizHealth && owNtsBizHealth.live); }
+  function kamfCountrySub(k) {
+    /* 한국만 실제로 국세청 API 에 연결돼 있다 — health 가 live 일 때만 (LIVE) 를 붙인다 */
+    return k === 'kr' ? (L5('국세청 사업자등록정보 진위확인', 'National Tax Service business check', 'Xác minh hồ sơ thuế nhà nước', '国税庁 事業者登録情報の真偽確認', '國稅廳營業登記資料真偽確認') + (kamfNtsLiveNow() ? ' (LIVE)' : ''))
+      : k === 'jp' ? L5('법인번호 13자리 확인 (예정) · 간판/사업자 사진', 'Corporate number (13 digits) check (planned) · signboard or licence photo', 'Xác minh mã pháp nhân 13 số (sắp có) · ảnh biển hiệu/giấy phép', '法人番号13桁の確認（予定）・看板／事業者登録証の写真', '法人編號 13 碼確認（準備中）· 招牌／營業登記證照片')
+      : k === 'tw' ? L5('統編 8자리 확인 (예정) · 간판/사업자 사진', 'Unified Business No. (8 digits) check (planned) · signboard or licence photo', 'Xác minh mã doanh nghiệp 8 số (sắp có) · ảnh biển hiệu/giấy phép', '統一編號（8桁）の確認（予定）・看板／事業者登録証の写真', '統一編號 8 碼確認（準備中）· 招牌／營業登記證照片')
+      : k === 'vn' ? L5('공식 SNS(FB·IG) 또는 간판·사업자 사진 1장', 'Official social media (FB·IG) or one signboard/licence photo', 'SNS chính thức (FB·IG) hoặc 1 ảnh biển hiệu/giấy phép', '公式SNS（FB・IG）または看板・事業者登録証の写真1枚', '官方社群（FB·IG）或 1 張招牌／營業登記證照片')
+      : L5('공식 SNS 또는 사업자 증빙 사진 1장', 'Official social media or one business proof photo', 'SNS chính thức hoặc 1 ảnh chứng minh kinh doanh', '公式SNSまたは事業者証明の写真1枚', '官方社群或 1 張營業證明照片');
+  }
+  function kamfLoginSoonText() {
+    return L5('LINE · Zalo · Facebook 로그인 버튼은 준비 중이에요. 지금은 Google · 이메일로 바로 시작합니다.', 'LINE, Zalo and Facebook sign-in are coming soon. For now, start right away with Google or email.', 'Đăng nhập LINE · Zalo · Facebook đang được chuẩn bị. Hiện tại hãy bắt đầu ngay bằng Google hoặc email.', 'LINE・Zalo・Facebookログインは準備中です。今はGoogle・メールですぐ始められます。', 'LINE、Zalo、Facebook 登入正在準備中。現在請直接使用 Google 或電子郵件開始。');
+  }
+  function kamfCountryVerifyHint() {
+    const c = kamfCountryNow();
+    return kamfCountryFlag(c) + ' ' + kamfCountrySub(c);
+  }
+  function kamfLoginCtryHtml() {
+    const c = kamfCountryNow();
+    return '<div class="lg-ctry">' +
+      '<p class="lg-ctry-t">🌍 ' + L5('국가별 간편 로그인 · 인증', 'Quick sign-in & verification by country', 'Đăng nhập nhanh & xác minh theo quốc gia', '国別のかんたんログイン・認証', '各國簡易登入與驗證') + '</p>' +
+      '<p class="lg-ctry-main">' + kamfCountryFlag(c) + ' <b>' + esc(kamfCountryName(c)) + '</b> — ' + L5('Google · 이메일로 1분 시작', 'Google · email, one minute', 'Google · email, 1 phút', 'Google・メールで1分', 'Google、電子郵件 1 分鐘') + '</p>' +
+      '<p class="lg-ctry-v"><span>' + L5('로그인 직후 사장님 인증', 'Owner check after sign-in', 'Xác minh chủ quán sau đăng nhập', 'ログイン直後のオーナー認証', '登入後立即驗證老闆身分') + '</span> ' + esc(kamfCountrySub(c)) + '</p>' +
+      '<p class="lg-ctry-s">' + kamfLoginSoonText() + '</p>' +
+      '</div>';
+  }
+
+  /* 사장님 로그인 = 국가별 간편 로그인 안내(1분 시작 CTA 맨 위 · 5대 혜택은 접힘).
+     로그인은 기존 통합 로그인(SSO) 그대로 — Google·이메일로 1분이면 시작한다. */
   function renderLogin() {
     const t = document.querySelector('#loginTitle');
     const lead = document.querySelector('#loginLead');
@@ -10852,13 +10894,16 @@
     const sess = aidodoSessionNow();
     if (sess && !sessionAllowsOwner(sess)) { renderLoginMember(sess); return; }
     if (t) t.textContent = L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入');
-    if (lead) lead.textContent = L5('등록비 0원 · 1분 연동으로 AI 검색부터 홍보·세금까지', 'No setup fee · one-minute link from AI search to promotion and tax', 'Miễn phí đăng ký · liên kết 1 phút từ tìm kiếm AI đến quảng bá và thuế', '登録料0円・1分連携でAI検索から宣伝・税務まで', '登録費 0 元 · 1 分鐘串接，從 AI 搜尋到宣傳、稅務');
+    if (lead) lead.textContent = L5('복잡한 회원가입 없이 Google · 이메일로 1분이면 시작해요.', 'No complicated sign-up — start in a minute with Google or email.', 'Không cần đăng ký rắc rối — bắt đầu trong 1 phút bằng Google hoặc email.', '面倒な登録なし — Google・メールで1分で始められます。', '不用複雜註冊 — 用 Google 或電子郵件 1 分鐘就能開始。');
     body.innerHTML = '' +
       /* 실제 로그인 CTA 는 모달 맨 위 — 모바일에서 하단 「AI 상담」 플로팅 버튼에 가리지 않게 (2026-12-19) */
       '<div class="lg-cta-top">' +
-        '<a class="btn btn-primary btn-block" href="' + kamfAccountUrl(KAMF_OWNER_URL) + '" data-aidodo-owner-login>' + L5('통합 로그인 · 무료 도입 신청', 'Sign in · apply for free', 'Đăng nhập · đăng ký miễn phí', '統合ログイン・無料導入申し込み', '整合登入 · 免費導入申請') + ' ↗</a>' +
-        '<p class="modal-note">' + L5('로그인하면 이 화면으로 바로 돌아와 사장님 관리 화면이 열립니다. 한 번 로그인하면 aidodo.kr의 11개 사이트에 그대로 적용됩니다.', 'After signing in you come straight back here and the owner console opens. One sign-in covers all eleven aidodo.kr sites.', 'Đăng nhập xong bạn quay lại ngay và màn hình quản lý chủ quán sẽ mở. Một lần đăng nhập áp dụng cho cả 11 trang aidodo.kr.', 'ログインするとこの画面に戻り、オーナー管理画面が開きます。1回のログインでaidodo.krの11サイトに適用されます。', '登入後會立即回到本頁並開啟老闆管理畫面。一次登入即套用於 aidodo.kr 的 11 個網站。') + '</p>' +
+        '<a class="btn btn-primary btn-block" href="' + kamfAccountUrl(KAMF_OWNER_URL) + '" data-aidodo-owner-login>' + L5('Google · 이메일로 1분 시작', 'Start in a minute with Google · email', 'Bắt đầu trong 1 phút với Google · email', 'Google・メールで1分で開始', '用 Google、電子郵件 1 分鐘開始') + ' →</a>' +
+        '<p class="modal-note">' + L5('복잡한 회원가입 없이 1분이면 시작해요. 로그인하면 이 화면으로 바로 돌아와 내 매장 정보를 수정하고 AI 매니저를 켤 수 있어요.', 'No complicated sign-up — one minute to start. After signing in you come straight back here to edit your store info and turn on the AI manager.', 'Không cần đăng ký rắc rối — bắt đầu trong 1 phút. Đăng nhập xong bạn quay lại ngay để sửa thông tin quán và bật trợ lý AI.', '面倒な登録なしで1分。ログインするとこの画面にすぐ戻り、店舗情報の編集やAIマネージャーを開始できます。', '不用複雜註冊，1 分鐘就能開始。登入後會立即回到本頁，可修改店家資訊並啟用 AI 經理。') + '</p>' +
       '</div>' +
+      kamfLoginCtryHtml() +
+      '<details class="lg-more">' +
+        '<summary>' + PL_ICON.doc + L5('사장님을 위한 5대 혜택 · 무료 안내 보기', 'See the five owner benefits · free plan', 'Xem 5 lợi ích cho chủ quán · gói miễn phí', 'オーナー向け5つの特典・無料案内を見る', '查看老闆五大優勢與免費說明') + '</summary>' +
       '<div class="lg-step">' +
         '<p class="lg-t">' + PL_ICON.doc + L5('사장님을 위한 5대 혜택', 'Five benefits for owners', 'Năm lợi ích cho chủ quán', 'オーナー向け5つの特典', '給老闆的五大優勢') + '</p>' +
         '<ol class="lg-guide">' +
@@ -10878,8 +10923,19 @@
           '<span class="lg-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('원가가 드는 추가 기능만 쓸 때 가격 표시 · 자동 결제 없음', 'Cost-bearing add-ons only — price shown when used · no auto-charge', 'Chỉ tính năng thêm có chi phí — hiện giá khi dùng · không tự động trừ tiền', '原価のかかる追加機能のみ使うとき価格表示・自動請求なし', '只有耗費成本的加值功能在使用時顯示價格 · 不會自動扣款') + '</span>' +
         '</p>' +
       '</div>' +
+      '</details>' +
       railNoteHtml() +
       '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 godori@aidodo.kr · 02-1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at godori@aidodo.kr · +82-2-1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ godori@aidodo.kr · +82-2-1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 godori@aidodo.kr · +82-2-1544-7668（平日 09:00–18:00 KST）。') + '</p>';
+    /* 한국 매장은 국세청 진위확인 API 상태(health)를 확인해 LIVE 표기를 실제 상태로 맞춘다 */
+    if (kamfCountryNow() === 'kr' && !owNtsBizHealth) {
+      owNtsHealth().then(function () {
+        try {
+          const box = document.querySelector('#loginBody .lg-ctry');
+          const m = document.querySelector('#loginModal');
+          if (box && m && m.classList.contains('open')) box.outerHTML = kamfLoginCtryHtml();
+        } catch (e) {}
+      });
+    }
   }
 
   /* 이미 통합 로그인된 일반 회원(사장님 권한 없음) — 설명서 대신 지금 로그인 상태와 권한 구분 안내 (2026-12-19). */
@@ -11725,7 +11781,7 @@
   const OW_VERIFY_REQ_KEY = 'aidodo.kamf.verifyReq.v1';
   const OW_EXTRA_KEY = 'aidodo.kamf.owExtra.v1';
   let owAxis = '';         /* '' | 'in' | 'out' */
-  let owVerifyKind = '';   /* ''(나라 고르기) | 'kr' | 'intl' */
+  let owVerifyKind = '';   /* ''(나라 고르기) | 'kr' | 'jp' | 'tw' | 'vn' | 'global' */
   let owVerifyDone = '';   /* 마지막 요청 결과 안내 */
   let owVerifyKrBusy = false;   /* 국세청 확인 요청 진행 중 */
   let owNtsBizHealth = null;    /* GET /v1/kamf/biz/health 캐시 { live, at } — 국세청 자동 확인 스위치 */
@@ -11878,7 +11934,8 @@
           owDemoStoreCardHTML() +
           (verified ? '' :
             '<p class="s2-state-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면의 주소·별점·지도·영업정보는 바뀌지 않아요.', 'Changes here show only on your screen. The address, rating, map and hours on the guest screen stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Địa chỉ, điểm, bản đồ và giờ trên trang khách không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面の住所・評価・地図・営業情報は変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面的地址、評分、地圖與營業資訊不會改變。') + '</p>') +
-          (verified ? '' : '<button type="button" class="s2-pub" data-owverify>' + L5('손님 화면에 공개하기', 'Show on the guest screen', 'Đăng lên trang khách', 'お客様画面に公開する', '公開到顧客畫面') + ' →</button>') +
+          (verified ? '' : '<button type="button" class="s2-pub" data-owverify>' + L5('손님 화면에 공개하기', 'Show on the guest screen', 'Đăng lên trang khách', 'お客様画面に公開する', '公開到顧客畫面') + ' →</button>' +
+            '<p class="s2-pub-hint">' + L5('로그인 직후 사장님 인증: ', 'Owner check right after sign-in: ', 'Xác minh chủ quán ngay sau đăng nhập: ', 'ログイン直後のオーナー認証：', '登入後立即驗證老闆身分：') + esc(kamfCountryVerifyHint()) + '</p>') +
           (!verified && vreq ? '<p class="s2-req">' + ((vreq.nts && vreq.nts.verified && vreq.nts.state === 'active')
             ? L5('국세청 사업자 정보 확인 완료(계속사업자) · 매장 전화 인증 확인 후 공개로 바뀌어요. 지금은 체험 모드예요.', 'National tax record check done (active business) · your store goes public after phone verification. You are in trial mode for now.', 'Đã kiểm tra hồ sơ thuế (đang hoạt động) · quán sẽ công khai sau khi xác minh số điện thoại. Hiện vẫn là chế độ thử.', '国税庁の事業者情報の確認が完了しました（継続事業者）· 店舗の電話認証後に公開に変わります。今は体験モードです。', '國稅廳營業登記資料確認完成（持續營業者）· 店家電話驗證後轉為公開。目前仍為體驗模式。')
             : L5('검토 요청을 받아 두었어요. 담당자가 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'We received your review request. Our staff will check it, then switch it to public. You are still in trial mode for now.', 'Đã nhận yêu cầu kiểm tra. Nhân viên sẽ xem xét rồi chuyển sang công khai. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。担当者が確認してから公開に切り替えます。今は体験モードです。', '已收到審核請求。負責人確認後會轉為公開。目前仍是體驗模式。')) + '</p>' : '') +
@@ -11891,6 +11948,15 @@
         owExtraSectionHTML() +
       '</div>';
     renderS2Pane();
+    /* 로그인 직후 한국 매장 안내 — 국세청 진위확인 API 상태(health)가 확인되면 LIVE 표기를 맞춘다 */
+    if (!verified && kamfCountryNow() === 'kr' && !owNtsBizHealth) {
+      owNtsHealth().then(function () {
+        try {
+          const hint = host.querySelector('.s2-pub-hint');
+          if (hint) hint.textContent = L5('로그인 직후 사장님 인증: ', 'Owner check right after sign-in: ', 'Xác minh chủ quán ngay sau đăng nhập: ', 'ログイン直後のオーナー認証：', '登入後立即驗證老闆身分：') + kamfCountryVerifyHint();
+        } catch (e) {}
+      });
+    }
   }
 
   function renderOwnerEdit() {
@@ -13294,17 +13360,26 @@
 
   /* 사장님 모드 서랍 — 상권·평점·홍보물·세금·AI 학습자료와 손님 화면 복귀만.
      (손님용 메뉴는 #placeDrawer 가 따로 갖는다 — 두 모드의 메뉴를 섞지 않는다.) */
-  /* ── 「손님 화면에 공개하기」 — 초간단 10~20초 인증 시트 ──────────────────────
-     · 국내(KR): 국세청 무료 진위확인 3칸(사업자등록번호·대표자명·개업일자).
-       실제 확인 API 가 아직 없으므로 「검토 요청 접수」로만 남기고 절대 가짜 통과 처리하지 않는다.
-     · 해외: ① Google 비즈니스 프로필 연동 버튼 1개 또는 ② 기존 공개된 매장 전화번호로 6자리 코드.
-       임의 번호 입력·임의 사업자번호·사진 1장 자동 통과 없음.
-     · 인증이 끝나기 전에는 체험 모드(공개 정보 미반영)로 남는다. ── */
+  /* ── 「손님 화면에 공개하기」 — 국가별 사장님 인증 시트 (2026-12-27) ─────────
+     · 화면 언어(lang)의 나라를 먼저 연다: ko→kr(국세청 LIVE), ja→jp, zh→tw, vi→vn, en→global.
+     · 한국(kr): 국세청 사업자등록정보 진위확인 API 를 실제로 호출한다(health 로 LIVE 확인).
+       일치해도 번호만으로 남의 가게를 연결하지 않는다 — 최종 공개는 매장 전화 인증 후.
+     · 일본(jp): 법인번호 13자리 확인은 「예정」 — 지금은 확인 요청 접수 + 간판/사업자 사진 안내만.
+     · 대만(tw): 統編 8자리 확인은 「예정」 — 지금은 확인 요청 접수 + 간판/사업자 사진 안내만.
+     · 베트남(vn)·글로벌(global): 공식 SNS(FB·IG) 링크 또는 간판·사업자 사진 1장 — 확인 요청 접수.
+     · 어떤 나라도 「가짜 즉시 자동 검증」으로 통과시키지 않는다. ── */
   function openVerify() {
-    owVerifyKind = '';
+    owVerifyKind = kamfCountryNow();
     owVerifyDone = '';
     renderVerify();
     openModal('verifyModal');
+    /* 국세청 자동 확인 스위치(GET /v1/kamf/biz/health) — 켜져 있으면 LIVE 배지를 붙여 다시 그린다 */
+    owNtsHealth().then(function () {
+      if (owVerifyDone) return;
+      var vf = document.getElementById('verifyKrForm');
+      if (vf && ((vf.bizno && vf.bizno.value) || (vf.ceo && vf.ceo.value))) return; /* 입력 중이면 다시 그리지 않는다 */
+      renderVerify();
+    });
   }
   function renderVerify() {
     const t = document.getElementById('verifyTitle');
@@ -13325,45 +13400,73 @@
         '<button type="button" class="vf-btn primary" data-vclose>' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '</button></div>';
       return;
     }
+    const live = !!(owNtsBizHealth && owNtsBizHealth.live);
+    const backBtn = '<button type="button" class="vf-back" data-vback>← ' + L5('다른 나라 가게', 'Another country', 'Nước khác', '別の国', '其他國家') + '</button>';
+    const soonChip = '<p class="vf-chip is-wait">○ ' + L5('자동 확인 준비 중', 'Auto check coming soon', 'Xác minh tự động đang chuẩn bị', '自動確認は準備中', '自動確認準備中') + '</p>';
+    const soonNote = L5('자동 확인은 아직 준비 중이에요. 확인 요청을 남기면 담당자가 확인해 드려요. 확인 전까지는 체험 모드예요.', 'Automatic check is still being prepared. Leave a request and our staff will check it. Until then you stay in trial mode.', 'Xác minh tự động đang được chuẩn bị. Gửi yêu cầu để nhân viên kiểm tra. Trước đó bạn vẫn ở chế độ thử.', '自動確認はまだ準備中です。確認依頼を残すと担当者が確認します。確認までは体験モードです。', '自動確認仍在準備中。留下確認請求後，專人會為您確認。確認前仍為體驗模式。');
     if (!owVerifyKind) {
       body.innerHTML = '<p class="vf-q">' + L5('어느 나라 가게예요?', 'Which country is your store in?', 'Quán của bạn ở nước nào?', 'お店はどちらの国ですか？', '您的店在哪個國家？') + '</p>' +
-        '<div class="vf-big">' +
-          '<button type="button" class="vf-bigbtn" data-vkind="kr">🇰🇷 <b>' + L5('한국 매장', 'Store in Korea', 'Quán tại Hàn Quốc', '韓国のお店', '韓國店家') + '</b><em>' + L5('사업자등록번호 3칸', '3 fields: business number', '3 ô: mã số doanh nghiệp', '3項目：事業者番号', '3 欄：營業登記號') + '</em></button>' +
-          '<button type="button" class="vf-bigbtn" data-vkind="intl">🌍 <b>' + L5('해외 매장', 'Store outside Korea', 'Quán ngoài Hàn Quốc', '海外のお店', '海外店家') + '</b><em>' + L5('Google 또는 매장 전화번호', 'Google or the store phone', 'Google hoặc điện thoại quán', 'Google または店舗の電話番号', 'Google 或店家電話') + '</em></button>' +
-        '</div>';
+        '<div class="vf-big">' + kamfCountryList().map(function (k) {
+          return '<button type="button" class="vf-bigbtn" data-vkind="' + k + '">' + kamfCountryFlag(k) + ' <b>' + esc(kamfCountryName(k)) + '</b><em>' + esc(kamfCountrySub(k)) + '</em></button>';
+        }).join('') + '</div>' +
+        '<p class="vf-note">' + L5('화면 언어에 맞는 나라를 먼저 보여 드려요. 다른 나라면 위에서 고르세요.', 'We open the country that matches your screen language. Pick another above if needed.', 'Chúng tôi mở quốc gia theo ngôn ngữ màn hình. Chọn quốc gia khác ở trên nếu cần.', '画面の言語に合う国を先に表示します。別の国は上から選んでください。', '會先顯示符合畫面語言的國家。其他國家請從上方選擇。') + '</p>';
       return;
     }
     if (owVerifyKind === 'kr') {
-      body.innerHTML =
-        '<button type="button" class="vf-back" data-vback>← ' + L5('다른 나라 가게', 'Another country', 'Nước khác', '別の国', '其他國家') + '</button>' +
+      body.innerHTML = backBtn +
         '<p class="vf-q">' + L5('사업자등록증에 적힌 3가지만 적어 주세요.', 'Just 3 things from your business registration.', 'Chỉ 3 điều trên giấy đăng ký kinh doanh.', '事業者登録証の3項目だけ入力してください。', '只要填營業登記證上的 3 個欄位。') + '</p>' +
+        '<p class="vf-chip ' + (live ? 'is-live' : 'is-wait') + '">' + (live ? '● ' + L5('국세청 사업자등록정보 진위확인 API — LIVE', 'National Tax Service business check API — LIVE', 'API xác minh hồ sơ thuế nhà nước — LIVE', '国税庁 事業者登録情報の真偽確認 API — LIVE', '國稅廳營業登記資料真偽確認 API — LIVE') : '○ ' + L5('국세청 자동 확인 — 연결 준비 중 · 담당자 확인', 'National tax check — not connected yet · staff review', 'Xác minh thuế nhà nước — chưa nối · nhân viên kiểm tra', '国税庁の自動確認 — 未接続・担当者が確認', '國稅廳自動確認 — 尚未串接 · 專人確認')) + '</p>' +
         '<form id="verifyKrForm" class="vf-form" autocomplete="off">' +
           '<label class="vf-f">' + L5('사업자등록번호', 'Business registration number', 'Mã số doanh nghiệp', '事業者登録番号', '營業登記號') + '<input name="bizno" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="123-45-67890" required></label>' +
           '<label class="vf-f">' + L5('대표자명', 'Representative name', 'Tên người đại diện', '代表者名', '代表人姓名') + '<input name="ceo" autocomplete="off" maxlength="40" required></label>' +
           '<label class="vf-f">' + L5('개업일자', 'Opening date', 'Ngày mở cửa', '開業日', '開業日期') + '<input name="opendate" type="date" required></label>' +
           '<button type="submit" class="vf-btn primary">' + L5('확인 요청하기', 'Send for check', 'Gửi yêu cầu', '確認を依頼する', '送出確認請求') + '</button>' +
         '</form>' +
-        '<p class="vf-note">' + ((owNtsBizHealth && owNtsBizHealth.live)
+        '<p class="vf-note">' + (live
           ? L5('사업자등록증의 3가지를 국세청 사업자등록정보와 자동으로 대조해요. 일치해도 번호만으로 다른 사람의 가게를 연결할 수 없어서, 최종 공개는 매장 전화 인증 확인 후에 열려요.', 'We automatically check these 3 details against the national tax business records. Even if they match, a number alone cannot claim someone else’s store — the final public listing opens after phone verification of the store.', 'Chúng tôi tự động đối chiếu 3 thông tin này với hồ sơ doanh nghiệp của cơ quan thuế. Dù khớp, một mình mã số không thể chiếm quán của người khác — việc công khai cuối cùng mở sau khi xác minh số điện thoại của quán.', '事業者登録証の3項目を国税庁の事業者情報と自動で照合します。一致しても番号だけで他人の店舗は連携できないため、最終的な公開は店舗の電話認証後に開きます。', '系統會自動把營業登記證上的 3 項與國稅廳營業登記資料比對。即使一致，單憑號碼也不能連結別人的店家 —— 最終公開會在店家電話驗證後開啟。')
           : L5('지금은 국세청 자동 확인 연결 전이라, 담당자가 직접 확인해 드려요. 확인 전까지는 체험 모드로 남아요.', 'The automatic national-tax check is not connected yet, so our staff checks it by hand. Until then you stay in trial mode.', 'Hiện chưa nối tự động với cơ quan thuế, nhân viên sẽ kiểm tra thủ công. Trước khi xong vẫn là chế độ thử.', '今は国税庁の自動確認に未接続のため、担当者が手で確認します。確認までは体験モードのままです。', '目前尚未串接國稅廳自動確認，由專人人工確認。確認完成前仍為體驗模式。')) + '</p>';
       return;
     }
-    /* 해외 매장 — ① Google 비즈니스 프로필 버튼 1개 또는 ② 공개된 매장 전화번호로 6자리 코드 */
-    const d = plData();
-    const phone = (d && d.phone) ? d.phone : '';
-    body.innerHTML =
-      '<button type="button" class="vf-back" data-vback>← ' + L5('다른 나라 가게', 'Another country', 'Nước khác', '別の国', '其他國家') + '</button>' +
-      '<p class="vf-q">' + L5('둘 중 하나만 하면 돼요.', 'Just pick one of these two.', 'Chỉ cần chọn một trong hai.', 'どちらかひとつでいいです。', '兩者選一個即可。') + '</p>' +
-      '<button type="button" class="vf-bigbtn" data-vgoogle>🔵 <b>' + L5('Google 비즈니스 프로필로 확인', 'Check with Google Business Profile', 'Xác minh bằng Google Business Profile', 'Googleビジネスプロフィールで確認', '用 Google 商家檔案確認') + '</b><em>' + L5('버튼 한 번이면 돼요', 'One tap is all it takes', 'Chỉ cần một lần bấm', 'ワンタップだけ', '只要點一下') + '</em></button>' +
-      '<div class="vf-or"><span>' + L5('또는', 'or', 'hoặc', 'または', '或') + '</span></div>' +
-      '<div class="vf-phone">' +
-        '<p class="vf-phone-k">' + L5('매장에 공개된 전화번호로 6자리 코드 받기', 'Get a 6-digit code on the phone number shown for the store', 'Nhận mã 6 số qua số điện thoại công khai của quán', '店舗に公開されている電話番号で6桁コードを受け取る', '用店家公開的電話號碼接收 6 位數驗證碼') + '</p>' +
-        '<p class="vf-phone-n">' + (phone ? esc(phone) : L5('아직 연결된 매장이 없어 공개된 번호가 없어요', 'No linked store yet, so there is no public number', 'Chưa liên kết quán nên chưa có số công khai', 'まだ連携店舗がないため公開番号がありません', '尚未連結店家，所以沒有公開電話號碼')) + '</p>' +
-        '<div class="vf-code-row"><input id="vfCode" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="______" aria-label="' + L5('6자리 코드', '6-digit code', 'Mã 6 số', '6桁コード', '6 位數驗證碼') + '"><button type="button" class="vf-btn" data-vsend>' + L5('코드 받기', 'Send code', 'Gửi mã', 'コードを送る', '傳送驗證碼') + '</button></div>' +
-        '<button type="button" class="vf-btn primary" data-vcode>' + L5('코드 확인', 'Check code', 'Kiểm tra mã', 'コードを確認', '確認驗證碼') + '</button>' +
-      '</div>' +
-      '<p class="vf-note">' + L5('문자 발송과 Google 연동은 아직 준비 중이에요. 누르면 담당자에게 확인 요청만 남아요.', 'Text messages and the Google link are still being set up. Tapping only leaves a check request for our staff.', 'Gửi tin nhắn và liên kết Google đang được chuẩn bị. Bấm chỉ để lại yêu cầu cho nhân viên.', 'SMS送信とGoogle連携は準備中です。押すと担当者への確認依頼だけが残ります。', '簡訊發送與 Google 串接還在準備中。按下只會留下給專人的確認請求。') + '</p>';
+    /* 해외 — 나라별 안내(일본 法人番号13桁 / 대만 統編8碼 / 베트남·글로벌 공식 SNS 또는 간판·사업자 사진 1장).
+       모두 지금은 「확인 요청 접수」만 한다 — 자동 통과·가짜 즉시 검증 없음. */
+    const spec = {
+      jp: {
+        q: L5('일본 매장이에요. 법인번호(13자리)로 확인해요.', 'A store in Japan. We check with the corporate number (13 digits).', 'Quán tại Nhật Bản. Xác minh bằng mã pháp nhân (13 số).', '日本のお店ですね。法人番号（13桁）で確認します。', '日本店家。用法人編號（13 碼）確認。'),
+        label: L5('법인번호 (13자리)', 'Corporate number (13 digits)', 'Mã pháp nhân (13 số)', '法人番号（13桁）', '法人編號（13 碼）'),
+        ph: '1234567890123', mode: 'numeric', max: '13',
+        photo: L5('또는 간판·사업자등록증 사진 1장으로 확인할 수 있어요.', 'Or verify with one photo of your signboard or business licence.', 'Hoặc xác minh bằng 1 ảnh biển hiệu / giấy phép kinh doanh.', 'または看板・事業者登録証の写真1枚でも確認できます。', '或用 1 張招牌／營業登記證照片確認。')
+      },
+      tw: {
+        q: L5('대만 매장이에요. 統編(8자리)으로 확인해요.', 'A store in Taiwan. We check with the Unified Business Number (8 digits).', 'Quán tại Đài Loan. Xác minh bằng mã doanh nghiệp 8 số.', '台湾のお店ですね。統一番号（8桁）で確認します。', '台灣店家。用統一編號（8 碼）確認。'),
+        label: L5('統編 (8자리)', 'Unified Business No. (8 digits)', 'Mã doanh nghiệp (8 số)', '統一編號（8桁）', '統一編號（8 碼）'),
+        ph: '12345678', mode: 'numeric', max: '8',
+        photo: L5('또는 간판·사업자등록증 사진 1장으로 확인할 수 있어요.', 'Or verify with one photo of your signboard or business licence.', 'Hoặc xác minh bằng 1 ảnh biển hiệu / giấy phép kinh doanh.', 'または看板・事業者登録証の写真1枚でも確認できます。', '或用 1 張招牌／營業登記證照片確認。')
+      },
+      vn: {
+        q: L5('베트남 매장이에요. 공식 SNS(FB·IG) 또는 간판·사업자 사진 1장으로 확인해요.', 'A store in Vietnam. Verify with your official social media (FB·IG) or one signboard/licence photo.', 'Quán tại Việt Nam. Xác minh bằng SNS chính thức (FB·IG) hoặc 1 ảnh biển hiệu/giấy phép.', 'ベトナムのお店ですね。公式SNS（FB・IG）または看板・事業者登録証の写真1枚で確認します。', '越南店家。用官方社群（FB·IG）或 1 張招牌／營業登記證照片確認。'),
+        label: L5('공식 SNS 링크 (선택)', 'Official social media link (optional)', 'Link SNS chính thức (tùy chọn)', '公式SNSのリンク（任意）', '官方社群連結（選填）'),
+        ph: 'https://facebook.com/…', mode: 'url', max: '200',
+        photo: L5('사진 1장으로도 확인할 수 있어요 — cs.aidodo.kr 상담 창으로 보내 주세요.', 'One photo works too — send it via the cs.aidodo.kr chat.', '1 ảnh cũng được — gửi qua cửa sổ tư vấn cs.aidodo.kr.', '写真1枚でも確認できます — cs.aidodo.kr の相談窓口へ送ってください。', '1 張照片也可以 — 請經 cs.aidodo.kr 諮詢視窗傳送。')
+      },
+      global: {
+        q: L5('그 밖의 나라 매장이에요. 공식 SNS 또는 사업자 증빙 사진 1장으로 확인해요.', 'A store in another country. Verify with your official social media or one business proof photo.', 'Quán ở nước khác. Xác minh bằng SNS chính thức hoặc 1 ảnh chứng minh kinh doanh.', 'その他の国のお店ですね。公式SNSまたは事業者証明の写真1枚で確認します。', '其他國家店家。用官方社群或 1 張營業證明照片確認。'),
+        label: L5('공식 SNS 링크 (선택)', 'Official social media link (optional)', 'Link SNS chính thức (tùy chọn)', '公式SNSのリンク（任意）', '官方社群連結（選填）'),
+        ph: 'https://instagram.com/…', mode: 'url', max: '200',
+        photo: L5('사진 1장으로도 확인할 수 있어요 — cs.aidodo.kr 상담 창으로 보내 주세요.', 'One photo works too — send it via the cs.aidodo.kr chat.', '1 ảnh cũng được — gửi qua cửa sổ tư vấn cs.aidodo.kr.', '写真1枚でも確認できます — cs.aidodo.kr の相談窓口へ送ってください。', '1 張照片也可以 — 請經 cs.aidodo.kr 諮詢視窗傳送。')
+      }
+    }[owVerifyKind] || null;
+    if (!spec) { owVerifyKind = ''; renderVerify(); return; }
+    body.innerHTML = backBtn +
+      '<p class="vf-q">' + spec.q + '</p>' +
+      soonChip +
+      '<form id="verifyCtryForm" class="vf-form" data-vctry="' + owVerifyKind + '" autocomplete="off">' +
+        '<label class="vf-f">' + spec.label + '<input name="value" inputmode="' + (spec.mode === 'numeric' ? 'numeric' : 'text') + '" autocomplete="off" maxlength="' + spec.max + '" placeholder="' + esc(spec.ph) + '"></label>' +
+        '<button type="submit" class="vf-btn primary">' + L5('확인 요청하기', 'Send for check', 'Gửi yêu cầu', '確認を依頼する', '送出確認請求') + '</button>' +
+      '</form>' +
+      '<p class="vf-g">' + spec.photo + ' <a href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener">' + L5('상담 창 열기', 'Open the chat', 'Mở cửa sổ tư vấn', '相談窓口を開く', '開啟諮詢視窗') + ' ↗</a></p>' +
+      '<p class="vf-note">' + soonNote + '</p>';
   }
+
   function owVerifyKrSubmit(e, f) {
     e.preventDefault();
     if (owVerifyKrBusy) return;
@@ -13432,6 +13535,36 @@
       if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
       finish(fallbackDone, baseReq);
     });
+  }
+
+  /* 해외 나라별 인증 요청 접수 — 일본(법인번호13자리)·대만(統編8자리)·베트남·글로벌(SNS/사진).
+     지금은 자동 확인이 없으므로 요청만 저장하고, 담당자 확인 전까지는 체험 모드로 남는다. */
+  function owVerifyCtrySubmit(e, f) {
+    e.preventDefault();
+    const kind = f.getAttribute('data-vctry') || '';
+    const input = f.querySelector('input[name="value"]');
+    const raw = String((input && input.value) || '').trim();
+    const digits = raw.replace(/\D/g, '');
+    let req = null, done = '';
+    if (kind === 'jp') {
+      if (digits.length !== 13) { toast(L5('법인번호 13자리를 확인해 주세요.', 'Please enter the 13-digit corporate number.', 'Vui lòng nhập mã pháp nhân 13 số.', '法人番号13桁を確認してください。', '請確認 13 碼法人編號。')); return; }
+      req = { at: new Date().toISOString(), kind: 'jp', method: 'corp_no', corp_no: digits, status: 'requested' };
+      done = L5('확인 요청을 접수했어요. 법인번호 자동 확인은 아직 준비 중이라 담당자가 확인한 뒤 공개로 바꿔 드려요. 간판·사업자 사진은 cs.aidodo.kr 상담 창으로 보내 주세요. 지금은 체험 모드예요.', 'Your check request is received. Automatic corporate-number check is still being prepared — our staff will check and switch it to public. Send a signboard or licence photo via the cs.aidodo.kr chat. You are in trial mode for now.', 'Đã nhận yêu cầu. Xác minh tự động mã pháp nhân đang được chuẩn bị — nhân viên sẽ kiểm tra rồi chuyển sang công khai. Gửi ảnh biển hiệu/giấy phép qua cửa sổ tư vấn cs.aidodo.kr. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。法人番号の自動確認はまだ準備中で、担当者が確認してから公開に切り替えます。看板・事業者登録証の写真は cs.aidodo.kr の相談窓口へ送ってください。今は体験モードです。', '已收到確認請求。法人編號自動確認仍在準備中，專人確認後會轉為公開。請經 cs.aidodo.kr 諮詢視窗傳送招牌／營業登記證照片。目前仍為體驗模式。');
+    } else if (kind === 'tw') {
+      if (digits.length !== 8) { toast(L5('統編 8자리를 확인해 주세요.', 'Please enter the 8-digit Unified Business Number.', 'Vui lòng nhập mã doanh nghiệp 8 số.', '統一編號8桁を確認してください。', '請確認 8 碼統一編號。')); return; }
+      req = { at: new Date().toISOString(), kind: 'tw', method: 'ubn', ubn: digits, status: 'requested' };
+      done = L5('확인 요청을 접수했어요. 統編 자동 확인은 아직 준비 중이라 담당자가 확인한 뒤 공개로 바꿔 드려요. 간판·사업자 사진은 cs.aidodo.kr 상담 창으로 보내 주세요. 지금은 체험 모드예요.', 'Your check request is received. Automatic Unified Business Number check is still being prepared — our staff will check and switch it to public. Send a signboard or licence photo via the cs.aidodo.kr chat. You are in trial mode for now.', 'Đã nhận yêu cầu. Xác minh tự động mã doanh nghiệp đang được chuẩn bị — nhân viên sẽ kiểm tra rồi chuyển sang công khai. Gửi ảnh biển hiệu/giấy phép qua cửa sổ tư vấn cs.aidodo.kr. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。統一番号の自動確認はまだ準備中で、担当者が確認してから公開に切り替えます。看板・事業者登録証の写真は cs.aidodo.kr の相談窓口へ送ってください。今は体験モードです。', '已收到確認請求。統一編號自動確認仍在準備中，專人確認後會轉為公開。請經 cs.aidodo.kr 諮詢視窗傳送招牌／營業登記證照片。目前仍為體驗模式。');
+    } else {
+      if (raw && !/^https?:\/\/[^\s]+$/i.test(raw)) { toast(L5('SNS 링크는 https:// 로 시작하는 주소를 적어 주세요. 사진만 보내도 돼요.', 'Please enter a link starting with https://. Sending a photo alone is fine too.', 'Vui lòng nhập link bắt đầu bằng https://. Chỉ gửi ảnh cũng được.', 'SNSのリンクは https:// で始まるアドレスを入力してください。写真だけでも大丈夫です。', '請輸入以 https:// 開頭的連結。只傳照片也可以。')); return; }
+      req = { at: new Date().toISOString(), kind: kind === 'vn' ? 'vn' : 'global', method: 'sns_or_photo', sns: raw, status: 'requested' };
+      done = kind === 'vn'
+        ? L5('확인 요청을 접수했어요. 공식 SNS·사진 자동 확인은 아직 준비 중이라 담당자가 확인한 뒤 공개로 바꿔 드려요. 사진 1장은 cs.aidodo.kr 상담 창으로 보내 주세요. 지금은 체험 모드예요.', 'Your check request is received. Automatic social-media/photo check is still being prepared — our staff will check and switch it to public. Send one photo via the cs.aidodo.kr chat. You are in trial mode for now.', 'Đã nhận yêu cầu. Xác minh tự động qua SNS/ảnh đang được chuẩn bị — nhân viên sẽ kiểm tra rồi chuyển sang công khai. Gửi 1 ảnh qua cửa sổ tư vấn cs.aidodo.kr. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。公式SNS・写真の自動確認はまだ準備中で、担当者が確認してから公開に切り替えます。写真1枚は cs.aidodo.kr の相談窓口へ送ってください。今は体験モードです。', '已收到確認請求。官方社群／照片自動確認仍在準備中，專人確認後會轉為公開。請經 cs.aidodo.kr 諮詢視窗傳送 1 張照片。目前仍為體驗模式。')
+        : L5('확인 요청을 접수했어요. 공식 SNS·사업자 증빙 사진 자동 확인은 아직 준비 중이라 담당자가 확인한 뒤 공개로 바꿔 드려요. 사진 1장은 cs.aidodo.kr 상담 창으로 보내 주세요. 지금은 체험 모드예요.', 'Your check request is received. Automatic social-media/business-proof check is still being prepared — our staff will check and switch it to public. Send one photo via the cs.aidodo.kr chat. You are in trial mode for now.', 'Đã nhận yêu cầu. Xác minh tự động qua SNS/ảnh chứng minh kinh doanh đang được chuẩn bị — nhân viên sẽ kiểm tra rồi chuyển sang công khai. Gửi 1 ảnh qua cửa sổ tư vấn cs.aidodo.kr. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。公式SNS・事業者証明写真の自動確認はまだ準備中で、担当者が確認してから公開に切り替えます。写真1枚は cs.aidodo.kr の相談窓口へ送ってください。今は体験モードです。', '已收到確認請求。官方社群／營業證明照片自動確認仍在準備中，專人確認後會轉為公開。請經 cs.aidodo.kr 諮詢視窗傳送 1 張照片。目前仍為體驗模式。');
+    }
+    owVerifyReqSet(req);
+    owVerifyDone = done;
+    renderVerify();
+    try { renderOwnerBanner(); renderOwnerHome(); } catch (e2) {}
   }
 
   /* 사장님 모드 서랍 — 딱 2축(내부·외부 AI 매니저)과 손님 화면 복귀만. 다른 사이트 링크는 두지 않는다. */
@@ -13724,8 +13857,9 @@
       } catch (e) { /* 로그인 확인 실패 → 로그인으로 */ }
     }
     if (s && s.authenticated) { ownerGate.allowed = true; setMode('owner'); return; }   /* 로그인만 하면 내 매장 체험으로 */
-    /* 비로그인 — 로그인 버튼을 누르면 설명서 모달 없이 통합 로그인 화면으로 바로 이동 */
-    goConsentLogin(kamfAccountUrl(KAMF_OWNER_URL));
+    /* 비로그인 — 국가별 간편 로그인 안내 모달을 연다. 맨 위 CTA(Google · 이메일로 1분 시작)가 기존 통합 로그인(SSO)으로 보낸다. (2026-12-27) */
+    renderLogin();
+    openModal('loginModal');
   }
   /* 권한 없음 모달에서 바로 사장님 역할을 추가한다 — 추가되면 세션을 새로 받아 사장님 화면을 연다. */
   function addOwnerRoleFromModal(btn) {
@@ -15184,11 +15318,12 @@
       if (t.closest('[data-vclose]')) { e.preventDefault(); dfUserCloseModal('verifyModal'); return; }
       if (t.closest('[data-vkind]')) {
         e.preventDefault();
-        owVerifyKind = t.closest('[data-vkind]').getAttribute('data-vkind') === 'intl' ? 'intl' : 'kr';
+        const vk = t.closest('[data-vkind]').getAttribute('data-vkind');
+        owVerifyKind = ['kr', 'jp', 'tw', 'vn', 'global'].indexOf(vk) >= 0 ? vk : 'kr';
         owVerifyDone = '';
         renderVerify();
         if (owVerifyKind === 'kr') {
-          /* 국세청 자동 확인 스위치(GET /v1/kamf/biz/health) — 켜져 있으면 안내 문구를 바꿔 다시 그린다 */
+          /* 국세청 자동 확인 스위치(GET /v1/kamf/biz/health) — 켜져 있으면 LIVE 배지·안내 문구를 바꿔 다시 그린다 */
           owNtsHealth().then(function () {
             if (owVerifyKind !== 'kr' || owVerifyDone) return;
             var vf = document.getElementById('verifyKrForm');
@@ -15542,6 +15677,7 @@
       if (f && f.id === 'plReqForm') { plSubmitReq(e); }
       if (f && f.id === 'dfQuoteForm') { dfQuoteSubmit(e); }
       if (f && f.id === 'verifyKrForm') { owVerifyKrSubmit(e, f); }
+      if (f && f.id === 'verifyCtryForm') { owVerifyCtrySubmit(e, f); }
       if (f && f.id === 'dfEntApplyForm') { dfEntApplySubmit(e); }
       if (f && f.matches && f.matches('[data-rvform]')) {
         e.preventDefault();
