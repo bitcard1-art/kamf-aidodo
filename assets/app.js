@@ -11518,6 +11518,20 @@
   let owAxis = '';         /* '' | 'in' | 'out' */
   let owVerifyKind = '';   /* ''(나라 고르기) | 'kr' | 'intl' */
   let owVerifyDone = '';   /* 마지막 요청 결과 안내 */
+  let owVerifyKrBusy = false;   /* 국세청 확인 요청 진행 중 */
+  let owNtsBizHealth = null;    /* GET /v1/kamf/biz/health 캐시 { live, at } — 국세청 자동 확인 스위치 */
+  const NTS_BIZ_API = API_BASE + '/v1/kamf/biz';
+
+  function owNtsHealth() {
+    if (owNtsBizHealth && Date.now() - owNtsBizHealth.at < 60000) return Promise.resolve(owNtsBizHealth);
+    return fetch(NTS_BIZ_API + '/health', { cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        owNtsBizHealth = { live: !!(j && j.enabled && j.key_present && j.mode === 'live'), at: Date.now() };
+        return owNtsBizHealth;
+      })
+      .catch(function () { owNtsBizHealth = { live: false, at: Date.now() }; return owNtsBizHealth; });
+  }
 
   function kamfVerifyState() {
     try {
@@ -11656,7 +11670,9 @@
           (verified ? '' :
             '<p class="s2-state-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면의 주소·별점·지도·영업정보는 바뀌지 않아요.', 'Changes here show only on your screen. The address, rating, map and hours on the guest screen stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Địa chỉ, điểm, bản đồ và giờ trên trang khách không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面の住所・評価・地図・営業情報は変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面的地址、評分、地圖與營業資訊不會改變。') + '</p>') +
           (verified ? '' : '<button type="button" class="s2-pub" data-owverify>' + L5('손님 화면에 공개하기', 'Show on the guest screen', 'Đăng lên trang khách', 'お客様画面に公開する', '公開到顧客畫面') + ' →</button>') +
-          (!verified && vreq ? '<p class="s2-req">' + L5('검토 요청을 받아 두었어요. 담당자가 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'We received your review request. Our staff will check it, then switch it to public. You are still in trial mode for now.', 'Đã nhận yêu cầu kiểm tra. Nhân viên sẽ xem xét rồi chuyển sang công khai. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。担当者が確認してから公開に切り替えます。今は体験モードです。', '已收到審核請求。負責人確認後會轉為公開。目前仍是體驗模式。') + '</p>' : '') +
+          (!verified && vreq ? '<p class="s2-req">' + ((vreq.nts && vreq.nts.verified && vreq.nts.state === 'active')
+            ? L5('국세청 사업자 정보 확인 완료(계속사업자) · 매장 전화 인증 확인 후 공개로 바뀌어요. 지금은 체험 모드예요.', 'National tax record check done (active business) · your store goes public after phone verification. You are in trial mode for now.', 'Đã kiểm tra hồ sơ thuế (đang hoạt động) · quán sẽ công khai sau khi xác minh số điện thoại. Hiện vẫn là chế độ thử.', '国税庁の事業者情報の確認が完了しました（継続事業者）· 店舗の電話認証後に公開に変わります。今は体験モードです。', '國稅廳營業登記資料確認完成（持續營業者）· 店家電話驗證後轉為公開。目前仍為體驗模式。')
+            : L5('검토 요청을 받아 두었어요. 담당자가 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'We received your review request. Our staff will check it, then switch it to public. You are still in trial mode for now.', 'Đã nhận yêu cầu kiểm tra. Nhân viên sẽ xem xét rồi chuyển sang công khai. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。担当者が確認してから公開に切り替えます。今は体験モードです。', '已收到審核請求。負責人確認後會轉為公開。目前仍是體驗模式。')) + '</p>' : '') +
         '</div>' +
         '<div class="s2-axes" role="group" aria-label="' + L5('AI 매니저 고르기', 'Choose an AI manager', 'Chọn trợ lý AI', 'AIマネージャーを選ぶ', '選擇 AI 經理') + '">' +
           owAxisBtn('in', '🏠', L5('내부 AI 매니저', 'Inside AI manager', 'Trợ lý AI bên trong', '内側のAIマネージャー', '內部 AI 經理'), L5('예약·응대·메뉴·직원·매장 운영', 'Bookings, replies, menu, staff, store', 'Đặt chỗ, trả lời, thực đơn, nhân viên, quán', '予約・応対・メニュー・スタッフ・店舗', '預約、回應、菜單、員工、店面')) +
@@ -13114,7 +13130,9 @@
           '<label class="vf-f">' + L5('개업일자', 'Opening date', 'Ngày mở cửa', '開業日', '開業日期') + '<input name="opendate" type="date" required></label>' +
           '<button type="submit" class="vf-btn primary">' + L5('확인 요청하기', 'Send for check', 'Gửi yêu cầu', '確認を依頼する', '送出確認請求') + '</button>' +
         '</form>' +
-        '<p class="vf-note">' + L5('지금은 국세청 자동 확인 연결 전이라, 담당자가 직접 확인해 드려요. 확인 전까지는 체험 모드로 남아요.', 'The automatic national-tax check is not connected yet, so our staff checks it by hand. Until then you stay in trial mode.', 'Hiện chưa nối tự động với cơ quan thuế, nhân viên sẽ kiểm tra thủ công. Trước khi xong vẫn là chế độ thử.', '今は国税庁の自動確認に未接続のため、担当者が手で確認します。確認までは体験モードのままです。', '目前尚未串接國稅廳自動確認，由專人人工確認。確認完成前仍為體驗模式。') + '</p>';
+        '<p class="vf-note">' + ((owNtsBizHealth && owNtsBizHealth.live)
+          ? L5('사업자등록증의 3가지를 국세청 사업자등록정보와 자동으로 대조해요. 일치해도 번호만으로 다른 사람의 가게를 연결할 수 없어서, 최종 공개는 매장 전화 인증 확인 후에 열려요.', 'We automatically check these 3 details against the national tax business records. Even if they match, a number alone cannot claim someone else’s store — the final public listing opens after phone verification of the store.', 'Chúng tôi tự động đối chiếu 3 thông tin này với hồ sơ doanh nghiệp của cơ quan thuế. Dù khớp, một mình mã số không thể chiếm quán của người khác — việc công khai cuối cùng mở sau khi xác minh số điện thoại của quán.', '事業者登録証の3項目を国税庁の事業者情報と自動で照合します。一致しても番号だけで他人の店舗は連携できないため、最終的な公開は店舗の電話認証後に開きます。', '系統會自動把營業登記證上的 3 項與國稅廳營業登記資料比對。即使一致，單憑號碼也不能連結別人的店家 —— 最終公開會在店家電話驗證後開啟。')
+          : L5('지금은 국세청 자동 확인 연결 전이라, 담당자가 직접 확인해 드려요. 확인 전까지는 체험 모드로 남아요.', 'The automatic national-tax check is not connected yet, so our staff checks it by hand. Until then you stay in trial mode.', 'Hiện chưa nối tự động với cơ quan thuế, nhân viên sẽ kiểm tra thủ công. Trước khi xong vẫn là chế độ thử.', '今は国税庁の自動確認に未接続のため、担当者が手で確認します。確認までは体験モードのままです。', '目前尚未串接國稅廳自動確認，由專人人工確認。確認完成前仍為體驗模式。')) + '</p>';
       return;
     }
     /* 해외 매장 — ① Google 비즈니스 프로필 버튼 1개 또는 ② 공개된 매장 전화번호로 6자리 코드 */
@@ -13135,17 +13153,72 @@
   }
   function owVerifyKrSubmit(e, f) {
     e.preventDefault();
+    if (owVerifyKrBusy) return;
     const bizno = String((f.bizno && f.bizno.value) || '').replace(/\D/g, '');
     const ceo = String((f.ceo && f.ceo.value) || '').trim();
     const opendate = String((f.opendate && f.opendate.value) || '').trim();
     if (bizno.length !== 10) { toast(L5('사업자등록번호 10자리를 확인해 주세요.', 'Please enter the 10-digit business number.', 'Vui lòng nhập mã số doanh nghiệp 10 số.', '事業者登録番号10桁を確認してください。', '請確認 10 位數營業登記號。')); return; }
     if (!ceo) { toast(L5('대표자명을 적어 주세요.', 'Please enter the representative name.', 'Vui lòng nhập tên người đại diện.', '代表者名を入力してください。', '請填代表人姓名。')); return; }
     if (!opendate) { toast(L5('개업일자를 골라 주세요.', 'Please choose the opening date.', 'Vui lòng chọn ngày mở cửa.', '開業日を選んでください。', '請選擇開業日期。')); return; }
-    /* 국세청 진위확인 API 연동 전 — 가짜로 통과시키지 않는다. 검토 요청만 남기고 상태는 체험 그대로. */
-    owVerifyReqSet({ at: new Date().toISOString(), kind: 'kr', method: 'nts_biz', bizno: bizno, ceo: ceo, opendate: opendate, status: 'requested' });
-    owVerifyDone = L5('확인 요청을 접수했어요. 담당자가 국세청 정보와 대조해 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'Your check request is received. Our staff will compare it with the national-tax records and switch it to public. You are still in trial mode for now.', 'Đã nhận yêu cầu. Nhân viên sẽ đối chiếu với thông tin thuế rồi chuyển sang công khai. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。担当者が国税庁の情報と照合してから公開に切り替えます。今は体験モードです。', '已收到確認請求。專人會與國稅廳資料核對後轉為公開。目前仍是體驗模式。');
-    renderVerify();
-    try { renderOwnerBanner(); renderOwnerHome(); } catch (e2) {}
+    /* 국세청 사업자등록정보 진위확인·상태조회(POST /v1/kamf/biz/verify) —
+       일치해도 자동으로 공개(verified)로 바꾸지 않는다. 번호만으로 남의 가게를 가로채지 못하게
+       최종 공개는 매장 전화 인증 확인 후. API 가 꺼져 있으면(활용승인 전) 지금처럼 검토 요청만 접수. */
+    const btn = f.querySelector('button[type="submit"]');
+    const btnLabel = btn ? btn.textContent : '';
+    const baseReq = { at: new Date().toISOString(), kind: 'kr', method: 'nts_biz', bizno: bizno, ceo: ceo, opendate: opendate, status: 'requested' };
+    const finish = function (done, req) {
+      owVerifyReqSet(req);
+      owVerifyDone = done;
+      renderVerify();
+      try { renderOwnerBanner(); renderOwnerHome(); } catch (e2) {}
+    };
+    const fallbackDone = L5('확인 요청을 접수했어요. 담당자가 국세청 정보와 대조해 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'Your check request is received. Our staff will compare it with the national-tax records and switch it to public. You are still in trial mode for now.', 'Đã nhận yêu cầu. Nhân viên sẽ đối chiếu với thông tin thuế rồi chuyển sang công khai. Hiện vẫn là chế độ thử.', '確認依頼を受け付けました。担当者が国税庁の情報と照合してから公開に切り替えます。今は体験モードです。', '已收到確認請求。專人會與國稅廳資料核對後轉為公開。目前仍是體驗模式。');
+    owVerifyKrBusy = true;
+    if (btn) { btn.disabled = true; btn.textContent = L5('국세청에 확인하는 중…', 'Checking with the national tax service…', 'Đang kiểm tra với cơ quan thuế…', '国税庁に確認中…', '正在向國稅廳確認…'); }
+    fetch(NTS_BIZ_API + '/verify', {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ biz_no: bizno, ceo_name: ceo, open_date: opendate, store_key: plKey() || undefined })
+    }).then(function (r) {
+      return r.json().then(function (j) { return { status: r.status, j: j || {} }; });
+    }).then(function (res) {
+      owVerifyKrBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
+      const j = res.j || {};
+      if (res.status === 409 || j.error === 'store_owned_by_another_member') {
+        owVerifyDone = L5('이미 다른 계정에 연결된 매장이에요. 번호만으로는 연결할 수 없고, 기존 소유자 확인이 필요해요.', 'This store is already linked to another account. A number alone cannot claim it — the existing owner must confirm.', 'Quán này đã được liên kết với tài khoản khác. Chỉ mã số thì không thể liên kết — cần chủ quán hiện tại xác nhận.', 'この店舗はすでに別のアカウントに連携されています。番号だけでは連携できず、現在の所有者の確認が必要です。', '這家店已連結到其他帳號。只憑號碼無法連結，需要現有店主確認。');
+        renderVerify();
+        return;
+      }
+      if (j.available && j.verified === true) {
+        const st = String((j.business && j.business.state) || '');
+        const nts = { available: true, verified: true, state: st, state_label: (j.business && j.business.state_label) || '', checked_at: j.time || '' };
+        if (j.business_active) {
+          finish(L5('국세청 사업자등록정보와 일치해요(계속사업자). 다만 번호만으로 다른 사람의 가게를 연결할 수 없어서, 최종 공개는 매장 전화 인증 확인 후에 열려요. 지금은 체험 모드예요.', 'It matches the national tax business records (an active business). Still, a number alone cannot claim someone else’s store — the final public listing opens after phone verification of the store. You are in trial mode for now.', 'Khớp với hồ sơ doanh nghiệp của cơ quan thuế (đang hoạt động). Tuy nhiên một mình mã số không thể liên kết quán của người khác — việc công khai cuối cùng mở sau khi xác minh số điện thoại của quán. Hiện bạn vẫn ở chế độ thử.', '国税庁の事業者情報と一致しました（継続事業者）。ただし番号だけで他人の店舗は連携できないため、最終的な公開は店舗の電話認証後に開きます。今は体験モードです。', '與國稅廳營業登記資料一致（持續營業者）。不過單憑號碼無法連結別人的店家 —— 最終公開會在店家電話驗證後開啟。目前仍為體驗模式。'), Object.assign({}, baseReq, { nts: nts }));
+          return;
+        }
+        const w = st === 'suspended' ? { ko: '휴업자', en: 'suspended', vi: 'tạm nghỉ', ja: '休業者', zh: '停業者' }
+          : st === 'closed' ? { ko: '폐업자', en: 'closed', vi: 'đã đóng cửa', ja: '廃業者', zh: '歇業者' }
+          : { ko: '휴업·폐업', en: 'suspended or closed', vi: 'tạm nghỉ hoặc đóng cửa', ja: '休業・廃業', zh: '停業或歇業' };
+        finish(
+          L5('국세청 확인 결과 ' + w.ko + ' 상태로 확인돼요. 자동으로 공개를 바꿀 수 없어 담당자가 직접 확인한 뒤 공개로 바꿔 드려요. 지금은 체험 모드예요.', 'The national tax records show this business as ' + w.en + '. It cannot be switched to public automatically — our staff will check it and switch it. You are in trial mode for now.', 'Hồ sơ thuế quốc gia ghi doanh nghiệp này ở trạng thái ' + w.vi + '. Không thể tự chuyển sang công khai — nhân viên sẽ kiểm tra rồi chuyển. Hiện vẫn là chế độ thử.', '国税庁の情報では「' + w.ja + '」の状態です。自動で公開に切り替えられないため、担当者が確認してから公開に切り替えます。今は体験モードです。', '國稅廳資料顯示為「' + w.zh + '」狀態。無法自動轉為公開，專人確認後會轉為公開。目前仍為體驗模式。'),
+          Object.assign({}, baseReq, { nts: nts, status: 'manual_review' })
+        );
+        return;
+      }
+      if (j.available && j.verified === false) {
+        owVerifyDone = L5('입력한 사업자등록번호·대표자명·개업일자가 국세청 사업자등록정보와 일치하지 않아요. 사업자등록증의 값을 다시 확인해 주세요.', 'The business number, representative name and opening date do not match the national tax records. Please check the values on your business registration.', 'Mã số doanh nghiệp, tên người đại diện và ngày mở cửa không khớp với hồ sơ thuế quốc gia. Vui lòng kiểm tra lại giấy đăng ký kinh doanh.', '事業者登録番号・代表者名・開業日が国税庁の事業者情報と一致しません。事業者登録証の値を確認してください。', '營業登記號、代表人姓名、開業日與國稅廳營業登記資料不一致。請再確認營業登記證上的內容。');
+        renderVerify();
+        return;
+      }
+      /* 국세청 자동 확인이 꺼져 있거나(활용승인 전) 응답 오류 — 지금처럼 검토 요청으로 접수 */
+      finish(fallbackDone, baseReq);
+    }).catch(function () {
+      owVerifyKrBusy = false;
+      if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
+      finish(fallbackDone, baseReq);
+    });
   }
 
   /* 사장님 모드 서랍 — 딱 2축(내부·외부 AI 매니저)과 손님 화면 복귀만. 다른 사이트 링크는 두지 않는다. */
@@ -14901,6 +14974,15 @@
         owVerifyKind = t.closest('[data-vkind]').getAttribute('data-vkind') === 'intl' ? 'intl' : 'kr';
         owVerifyDone = '';
         renderVerify();
+        if (owVerifyKind === 'kr') {
+          /* 국세청 자동 확인 스위치(GET /v1/kamf/biz/health) — 켜져 있으면 안내 문구를 바꿔 다시 그린다 */
+          owNtsHealth().then(function () {
+            if (owVerifyKind !== 'kr' || owVerifyDone) return;
+            var vf = document.getElementById('verifyKrForm');
+            if (vf && ((vf.bizno && vf.bizno.value) || (vf.ceo && vf.ceo.value))) return; /* 입력 중이면 다시 그리지 않는다 */
+            renderVerify();
+          });
+        }
         return;
       }
       if (t.closest('[data-vback]')) {
