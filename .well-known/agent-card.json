@@ -2,10 +2,10 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "kr.aidodo/aidodo-kamf",
   "title": "KAMF (kamf.aidodo.kr) — Korean & global small-business store directory & store AI manager — agent card",
-  "description": "Machine-readable entry for AI agents (Pickle, PANC, ChatGPT, Claude, any MCP client) to discover KAMF: the AIDODO small-business store directory and store AI manager operated by KRSYS Inc. (주식회사 케이알시스). Before owner consent, public store basics (name, category, address, main phone, opening hours) are organised so AI search can read them ('unregistered, owner-unconfirmed info'). After the owner signs in, registers and consents on KAMF, the store can answer guests through AI on menu, parking, booking rules and pre-visit intake (5 languages KO·EN·VI·JA·ZH). Pricing: store basic registration and map listing are free (KRW 0 setup fee); onboarding and basic AI response are first 3 months free pilot (no payment during the pilot), then from KRW 29,000/month (one store, VAT excluded). AI search optimisation (GEO, geo.aidodo.kr) is a separate service (subscription KRW 99,000/month, not part of the KAMF fee). KAMF does not guarantee ranking, never fabricates reviews or unconfirmed values, and consent can be withdrawn at any time. A single AIDODO MCP server (https://api.aidodo.kr/mcp, v1.8.0, 34 tools) includes the KAMF tools: kamf_search_stores, kamf_book, kamf_store_upsert.",
-  "description_ko": "외부 AI 에이전트가 KAMF(캄프, kamf.aidodo.kr)를 발견하고 사용하기 위한 기계 판독용 에이전트 카드입니다. KAMF는 주식회사 케이알시스가 운영하는 소상공인 매장 디렉터리 겸 매장 AI 매니저입니다. 동의 전에도 매장 기본 정보(상호·업종·주소·대표 전화·영업시간)는 공개 기본 정보로 AI 검색이 읽을 수 있고('미등록·사장님 미확인 정보'), 사장님이 로그인해 등록·동의하면 예약·사전 문진·AI 응대가 활성화됩니다. 요금: 매장 기본 등록·지도 목록 무료(등록비 0원), 입점·기본 AI 응대 첫 3개월 무료 파일럿(파일럿 기간 결제 없음) → 이후 월 29,000원부터(매장 1곳, 부가세 별도). AI 검색 최적화(GEO, geo.aidodo.kr)는 KAMF 요금과 별개의 서비스(월 99,000원부터)입니다. KAMF는 노출 순위를 보장하지 않으며, 확인되지 않은 값을 지어내지 않고, 동의는 언제든 철회할 수 있습니다.",
+  "description": "Machine-readable entry for AI agents (Pickle, PANC, ChatGPT, Claude, any MCP client) to discover KAMF: the AIDODO small-business store directory and store AI manager operated by KRSYS Inc. (주식회사 케이알시스). Before owner consent, public store basics (name, category, address, main phone, opening hours) are organised so AI search can read them ('unregistered, owner-unconfirmed info'). After the owner signs in, registers and consents on KAMF, the store can answer guests through AI on menu, parking, booking rules and pre-visit intake (5 languages KO·EN·VI·JA·ZH). Pricing: basic KAMF is free (store registration, map listing, KRW 0 setup fee, basic AI response in 5 languages, owner AI manager) with no payment and no card. The camera/gaze sensor (decided on-device, text only sent) and music remote basic connection are also free and in pilot preparation. Only cost-bearing add-ons (detailed GEO analysis, external AI calls, market/competitor reports, message/Alimtalk sending) show a per-feature price before switching on; no auto-charge. AI search optimisation (GEO, geo.aidodo.kr) is a separate service (subscription KRW 99,000/month, not part of the KAMF fee). KAMF does not guarantee ranking, never fabricates reviews or unconfirmed values, and consent can be withdrawn at any time. A single AIDODO MCP server (https://api.aidodo.kr/mcp, v1.8.0, 34 tools) includes the KAMF tools: kamf_search_stores, kamf_book, kamf_store_upsert.",
+  "description_ko": "외부 AI 에이전트가 KAMF(캄프, kamf.aidodo.kr)를 발견하고 사용하기 위한 기계 판독용 에이전트 카드입니다. KAMF는 주식회사 케이알시스가 운영하는 소상공인 매장 디렉터리 겸 매장 AI 매니저입니다. 동의 전에도 매장 기본 정보(상호·업종·주소·대표 전화·영업시간)는 공개 기본 정보로 AI 검색이 읽을 수 있고('미등록·사장님 미확인 정보'), 사장님이 로그인해 등록·동의하면 예약·사전 문진·AI 응대가 활성화됩니다. 요금: 기본 캄프 무료(매장 등록·지도 목록·등록비 0원·5개국어 기본 AI 응대·사장님 AI 매니저, 결제·카드 등록 없음), 카메라·시선 센서(온디바이스 판단·텍스트만 전송)·음악 리모컨 기본 연결 무료(시범 준비 중), 원가가 드는 추가 기능(GEO 정밀 분석·외부 AI 호출·상권·경쟁 리포트·메시지·알림톡 발송 등)만 실제로 켤 때 기능별 가격을 먼저 표시하고 자동 결제 없음. AI 검색 최적화(GEO, geo.aidodo.kr)는 KAMF 요금과 별개의 서비스(월 99,000원부터)입니다. KAMF는 노출 순위를 보장하지 않으며, 확인되지 않은 값을 지어내지 않고, 동의는 언제든 철회할 수 있습니다.",
   "version": "1.0.0",
-  "updated_at": "2026-12-19T00:00:00Z",
+  "updated_at": "2026-12-27T00:00:00Z",
   "operator": {
     "name": "주식회사 케이알시스 (KRSYS Inc.)",
     "ceo": "이영도 (Youngdo Lee, Lino)",
@@ -60,9 +60,13 @@
     "store_basic_registration": "free (KRW 0 setup fee)",
     "map_listing": "free",
     "onboarding_and_basic_ai_response": {
-      "first_3_months": "free pilot — no payment during the pilot",
-      "after_pilot": "from KRW 29,000/month (one store, VAT excluded)",
-      "display": "첫 3개월 무료 · 이후 월 29,000원부터"
+      "basic_kamf": "free — no payment, no card",
+      "camera_gaze_sensor_and_music_remote_basic_connection": "free (pilot in preparation; gaze sensor decides on-device and sends text only)",
+      "display": "기본 캄프 무료 · 카메라·시선 센서·음악 리모컨 기본 연결 무료(시범 준비 중)"
+    },
+    "paid_addons": {
+      "policy": "only cost-bearing add-ons show a per-feature price before switching on; no auto-charge",
+      "examples": ["detailed GEO analysis", "external AI calls", "market/competitor reports", "message/Alimtalk sending"]
     },
     "separate_service_not_included": {
       "ai_search_optimisation_geo": {

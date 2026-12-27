@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-i18n-title="docTitle">KAMF 사장님 관리 콘솔 (KAMF MY) · kamf.aidodo.kr</title>
-<meta name="description" content="KAMF 사장님 관리 콘솔 — 사장님 로그인 후 내 매장 관리·예약·AI 응대·동의 관리를 여는 입구입니다. 첫 3개월 무료 · 이후 월 29,000원부터." data-i18n-desc="docDesc">
+<meta name="description" content="KAMF 사장님 관리 콘솔 — 사장님 로그인 후 내 매장 관리·예약·AI 응대·동의 관리를 여는 입구입니다. 기본 캄프 무료 · 원가가 드는 추가 기능만 쓸 때 가격 표시." data-i18n-desc="docDesc">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#0E5B52">
@@ -81,7 +81,7 @@
   <span class="badge" data-i18n="badge">KAMF MY · 사장님 관리 콘솔</span>
   <h1 data-i18n="h1">사장님 관리 콘솔</h1>
   <p class="lead" data-i18n-html="lead">사장님 계정으로 로그인하면 <b>내 매장 정보 · 예약/문의 · 사전 문진 · 자동 CRM · AI 응대 · 동의 관리</b>를 이 화면에서 바로 엽니다. 로그인한 사장님이면 이 주소로 들어오는 즉시 사장님 관리 화면으로 이동합니다.</p>
-  <p class="price"><span data-i18n="priceMain">첫 3개월 무료 · 이후 월 29,000원부터</span><small data-i18n="priceSub">매장 1곳 기준 · 부가세 별도 · 첫 3개월 파일럿 기간에는 결제가 없습니다</small></p>
+  <p class="price"><span data-i18n="priceMain">기본 캄프 무료 · 추가 기능은 쓸 때만</span><small data-i18n="priceSub">매장 등록·지도 목록·5개국어 기본 AI 응대 무료 · 카메라·시선 센서·음악 리모컨 기본 연결 무료(시범 준비 중) · 자동 결제 없음</small></p>
 
   <section class="card" id="checkCard" aria-live="polite">
     <div class="state" id="stateChecking">
@@ -110,7 +110,7 @@
         <ol class="steps">
           <li><span class="n">1</span><span><b data-i18n="mS1b">사장님 역할 추가</b> <span data-i18n="mS1t">— 버튼을 누르면 이 계정에 사장님 역할이 바로 붙습니다.</span><br><button type="button" class="btn p" id="addOwnerRoleBtn" style="margin-top:6px" data-i18n="mAddBtn">사장님 역할 추가하기</button></span></li>
           <li><span class="n">2</span><span><b data-i18n="mS2b">매장 등록·연결</b> <span data-i18n="mS2t">—</span> <a href="https://kamf.aidodo.kr/" target="_blank" rel="noopener" data-i18n="mS2a">캄프 홈에서 매장 등록·연결</a><span data-i18n="mS2e">로 내 매장을 연결합니다.</span></span></li>
-          <li><span class="n">3</span><span><b data-i18n="mS3b">로그인 = 무료 시작</b> <span data-i18n="mS3t">—</span> <span data-i18n="mS3e">사장님 권한으로 로그인하면 로그인이 곧 동의입니다. 별도 동의 없이 바로 첫 3개월 무료로 시작하고 매장 QR·AI 응대·예약·자동 CRM이 열립니다. 결제 동의는 유료 결제 때 한 번에 받습니다.</span></span></li>
+          <li><span class="n">3</span><span><b data-i18n="mS3b">로그인 = 무료 시작</b> <span data-i18n="mS3t">—</span> <span data-i18n="mS3e">사장님 권한으로 로그인하면 로그인이 곧 동의입니다. 별도 동의 없이 바로 기본 캄프를 무료로 시작하고 매장 QR·AI 응대·예약·자동 CRM이 열립니다. 결제 동의는 원가가 드는 추가 기능을 실제로 켤 때 한 번에 받습니다.</span></span></li>
         </ol>
         <p class="note" id="memberMsg" role="status" aria-live="polite"></p>
         <div class="acts">
@@ -165,11 +165,11 @@
   var I18N = {
     en: {
       docTitle: 'KAMF Owner console (KAMF MY) · kamf.aidodo.kr',
-      docDesc: 'KAMF owner console — the door to your store management, bookings, AI responses and consent after owner sign-in. First 3 months free · then from KRW 29,000/month.',
+      docDesc: 'KAMF owner console — the door to your store management, bookings, AI responses and consent after owner sign-in. Basic KAMF is free · add-on prices shown only when used.',
       brandAria: 'KAMF home', brandEm: 'AIDODO · Owner console', topHome: 'Home →',
       badge: 'KAMF MY · Owner console', h1: 'Owner console',
       lead: 'Sign in with an owner account to open <b>my store details · bookings &amp; enquiries · pre-visit intake · automatic CRM · AI responses · consent management</b> right from this screen. A signed-in owner is taken straight to the owner console.',
-      priceMain: 'First 3 months free · then from KRW 29,000/month', priceSub: 'One store · VAT excluded · no payment during the first 3-month pilot',
+      priceMain: 'Basic KAMF free · add-ons only when used', priceSub: 'Store registration, map listing and basic AI response free · camera/gaze sensor and music remote basic connection free (pilot in preparation) · no auto-charge',
       chkH: 'Checking your owner sign-in…', chkP: 'Just a moment.',
       gH: 'Sign in as the owner to open the console',
       gP: 'You are signed out. Sign in with your owner account through AIDODO sign-in and you will return here with the owner console open. One sign-in applies across the aidodo.kr sites.',
@@ -181,7 +181,7 @@
       mAskSum: 'Are you the store owner? Add the owner role', mAskP: 'You can get the owner role right away from any of the three steps below.',
       mS1b: 'Add the owner role', mS1t: '— the button adds the owner role to this account immediately.', mAddBtn: 'Add the owner role',
       mS2b: 'Register or link your store', mS2t: '—', mS2a: 'Register or link on the KAMF home', mS2e: 'to connect your store.',
-      mS3b: 'Sign-in = free start', mS3t: '—', mS3a: 'Sign-in · free start', mS3e: 'Once you are signed in with the owner role, your sign-in is the consent — you start the first 3 months free right away with no separate consent, and your counter QR, AI replies, bookings and automatic CRM open. Payment consent is collected together only when you pay.',
+      mS3b: 'Sign-in = free start', mS3t: '—', mS3a: 'Sign-in · free start', mS3e: 'Once you are signed in with the owner role, your sign-in is the consent — you start basic KAMF free right away with no separate consent, and your counter QR, AI replies, bookings and automatic CRM open. Payment consent is collected together only when you actually turn on a cost-bearing add-on.',
       mRoleBtn: 'Change role · get the owner role', roleAdmin: 'Administrator', roleMember: 'Member · employee/guest',
       oH: 'Confirmed as the owner — moving to the console', oP: 'If it does not move, press <a href="https://kamf.aidodo.kr/?mode=owner">Open the owner console</a>.',
       fH: 'What you can do in the owner console', f1: 'Neighbourhood market and 10 nearby shops comparison, market analysis', f2: 'Google · Naver · Kakao ratings and reviews in one analysis', f3: 'Instagram and promo materials, VAT and sales bookkeeping', f4: 'Bookings · pre-visit intake · guest ledger (automatic CRM) · birthday coupons', f5: 'Owner consent items — turn any item on, off or withdraw it anytime',
@@ -194,11 +194,11 @@
     },
     vi: {
       docTitle: 'Bảng quản lý chủ quán KAMF (KAMF MY) · kamf.aidodo.kr',
-      docDesc: 'Bảng quản lý chủ quán KAMF — cổng vào quản lý quán, đặt chỗ, AI trả lời và quản lý đồng ý sau khi chủ quán đăng nhập. 3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng.',
+      docDesc: 'Bảng quản lý chủ quán KAMF — cổng vào quản lý quán, đặt chỗ, AI trả lời và quản lý đồng ý sau khi chủ quán đăng nhập. KAMF cơ bản miễn phí · chỉ hiển thị giá tính năng thêm khi dùng.',
       brandAria: 'Trang chủ KAMF', brandEm: 'AIDODO · Bảng chủ quán', topHome: 'Trang chủ →',
       badge: 'KAMF MY · Bảng chủ quán', h1: 'Bảng chủ quán',
       lead: 'Đăng nhập bằng tài khoản chủ quán để mở ngay <b>thông tin quán · đặt chỗ &amp; hỏi đáp · phiếu trước khi đến · CRM tự động · AI trả lời · quản lý đồng ý</b> tại màn hình này. Chủ quán đã đăng nhập sẽ được chuyển ngay đến màn hình quản lý.',
-      priceMain: '3 tháng đầu miễn phí · sau đó từ 29.000 KRW/tháng', priceSub: '1 cửa hàng · chưa gồm VAT · không thanh toán trong 3 tháng thử miễn phí đầu tiên',
+      priceMain: 'KAMF cơ bản miễn phí · tính năng thêm chỉ khi dùng', priceSub: 'Đăng ký quán, niêm yết bản đồ và AI trả lời cơ bản miễn phí · camera/cảm biến ánh nhìn và kết nối cơ bản điều khiển nhạc miễn phí (đang chuẩn bị thí điểm) · không tự động trừ tiền',
       chkH: 'Đang kiểm tra trạng thái đăng nhập chủ quán…', chkP: 'Vui lòng chờ một chút.',
       gH: 'Đăng nhập chủ quán để mở màn hình quản lý',
       gP: 'Bạn chưa đăng nhập. Đăng nhập tài khoản chủ quán bằng đăng nhập hợp nhất, bạn sẽ quay lại đây và màn hình quản lý mở ngay. Một lần đăng nhập dùng cho nhiều site của aidodo.kr.',
@@ -210,7 +210,7 @@
       mAskSum: 'Bạn là chủ quán? Thêm vai trò chủ quán', mAskP: 'Bạn có thể nhận vai trò chủ quán ngay từ bất kỳ bước nào trong 3 bước dưới đây.',
       mS1b: 'Thêm vai trò chủ quán', mS1t: '— nhấn nút là vai trò chủ quán gắn ngay vào tài khoản này.', mAddBtn: 'Thêm vai trò chủ quán',
       mS2b: 'Đăng ký · liên kết quán', mS2t: '—', mS2a: 'Đăng ký · liên kết quán ở trang chủ KAMF', mS2e: 'để kết nối quán của bạn.',
-      mS3b: 'Đăng nhập = bắt đầu miễn phí', mS3t: '—', mS3a: 'Đăng nhập · bắt đầu miễn phí', mS3e: 'Khi đăng nhập bằng quyền chủ quán, đăng nhập là đồng ý — bắt đầu ngay 3 tháng đầu miễn phí không cần đồng ý riêng, và QR quầy, AI trả lời, đặt chỗ, CRM tự động mở ra. Đồng ý thanh toán chỉ thu cùng lúc khi bạn trả phí.',
+      mS3b: 'Đăng nhập = bắt đầu miễn phí', mS3t: '—', mS3a: 'Đăng nhập · bắt đầu miễn phí', mS3e: 'Khi đăng nhập bằng quyền chủ quán, đăng nhập là đồng ý — bắt đầu ngay KAMF cơ bản miễn phí không cần đồng ý riêng, và QR quầy, AI trả lời, đặt chỗ, CRM tự động mở ra. Đồng ý thanh toán chỉ thu cùng lúc khi bạn thực sự bật tính năng thêm có chi phí.',
       mRoleBtn: 'Đổi vai trò · nhận quyền chủ quán', roleAdmin: 'Quản trị viên', roleMember: 'Thành viên · nhân viên/khách',
       oH: 'Đã xác nhận là chủ quán — đang chuyển đến màn hình quản lý', oP: 'Nếu không tự chuyển, hãy nhấn <a href="https://kamf.aidodo.kr/?mode=owner">Mở màn hình quản lý chủ quán</a>.',
       fH: 'Bạn có thể làm gì ở màn hình quản lý chủ quán', f1: 'So sánh khu vực quanh quán · 10 quán hàng xóm, phân tích thị trường', f2: 'Phân tích tổng hợp đánh giá/review Google · Naver · Kakao', f3: 'Làm Instagram · ấn phẩm quảng bá, sổ thuế (VAT) · doanh thu', f4: 'Đặt chỗ · phiếu trước khi đến · sổ khách (CRM tự động) · mã sinh nhật', f5: 'Quản lý mục đồng ý của chủ quán — bật, tắt hoặc rút lại bất cứ lúc nào',
@@ -223,11 +223,11 @@
     },
     ja: {
       docTitle: 'KAMF オーナー管理コンソール（KAMF MY）・kamf.aidodo.kr',
-      docDesc: 'KAMF オーナー管理コンソール — オーナーログイン後に自店管理・予約・AI応答・同意管理を開く入口です。最初の3か月無料・以降 月29,000ウォンから。',
+      docDesc: 'KAMF オーナー管理コンソール — オーナーログイン後に自店管理・予約・AI応答・同意管理を開く入口です。基本KAMF無料・追加機能のみ使うときに価格表示。',
       brandAria: 'KAMF ホーム', brandEm: 'AIDODO・オーナー管理コンソール', topHome: 'ホームへ →',
       badge: 'KAMF MY・オーナー管理コンソール', h1: 'オーナー管理コンソール',
       lead: 'オーナーアカウントでログインすると、<b>自店情報・予約／問い合わせ・事前問診・自動CRM・AI応答・同意管理</b>をこの画面からすぐ開きます。ログイン済みのオーナーはこの住所に来るとすぐオーナー管理画面へ移動します。',
-      priceMain: '最初の3か月無料・以降 月29,000ウォンから', priceSub: '1店舗基準・VAT別・最初の3か月のパイロット期間は決済なし',
+      priceMain: '基本KAMF無料・追加機能のみ使うときに価格表示', priceSub: '店舗登録・地図掲載・基本AI応答は無料 · カメラ・視線センサー・音楽リモコンの基本接続も無料（試験準備中）· 自動請求なし',
       chkH: 'オーナーのログイン状態を確認しています…', chkP: 'しばらくお待ちください。',
       gH: 'オーナーログイン後に管理画面が開きます',
       gP: 'まだログイン前です。統合ログインでオーナーアカウントにログインするとこの画面に戻り、オーナー管理画面がすぐ開きます。一度ログインすると aidodo.kr の複数サイトにそのまま適用されます。',
@@ -239,7 +239,7 @@
       mAskSum: 'オーナーですか？オーナー権限を追加する', mAskP: '下の3ステップのどこからでも続けてオーナー権限を受け取れます。',
       mS1b: 'オーナー権限を追加', mS1t: '— ボタンを押すとこのアカウントにオーナー権限がすぐ付きます。', mAddBtn: 'オーナー権限を追加する',
       mS2b: '店舗登録・連携', mS2t: '—', mS2a: 'KAMF ホームで店舗登録・連携', mS2e: 'して自店を連携します。',
-      mS3b: 'ログイン＝無料開始', mS3t: '—', mS3a: 'ログイン・無料開始', mS3e: 'オーナー権限でログインするとログインがそのまま同意です。別同意なしですぐ最初の3か月無料で開始し、レジQR・AI応答・予約・自動CRMが開きます。決済の同意は有料決済のときにまとめて伺います。',
+      mS3b: 'ログイン＝無料開始', mS3t: '—', mS3a: 'ログイン・無料開始', mS3e: 'オーナー権限でログインするとログインがそのまま同意です。別同意なしですぐ基本KAMFを無料で開始し、レジQR・AI応答・予約・自動CRMが開きます。決済の同意は原価のかかる追加機能を実際に有効にするときにまとめて伺います。',
       mRoleBtn: '権限変更・オーナー権限を受け取る', roleAdmin: '管理者', roleMember: '一般会員・従業員／お客様',
       oH: 'オーナーとして確認されました — 管理画面へ移動します', oP: '移動しない場合は <a href="https://kamf.aidodo.kr/?mode=owner">オーナー管理画面を開く</a> を押してください。',
       fH: 'オーナー管理画面でできること', f1: '周辺商圏・隣の10店との比較、市場分析', f2: 'Google・Naver・Kakao の評価／レビュー統合分析', f3: 'Instagram・宣伝物制作、税（付加価値税）・売上整理', f4: '予約・事前問診・お客様台帳（自動CRM）・誕生日クーポン', f5: 'オーナー同意項目の管理 — いつでもオン・オフ・撤回',
@@ -252,11 +252,11 @@
     },
     zh: {
       docTitle: 'KAMF 老闆管理主控台（KAMF MY）· kamf.aidodo.kr',
-      docDesc: 'KAMF 老闆管理主控台 — 老闆登入後開啟我的店家管理、預約、AI 應對與同意管理的入口。前 3 個月免費 · 之後每月 29,000 韓元起。',
+      docDesc: 'KAMF 老闆管理主控台 — 老闆登入後開啟我的店家管理、預約、AI 應對與同意管理的入口。基本 KAMF 免費 · 加值功能只在使用時顯示價格。',
       brandAria: 'KAMF 首頁', brandEm: 'AIDODO · 老闆管理主控台', topHome: '回首頁 →',
       badge: 'KAMF MY · 老闆管理主控台', h1: '老闆管理主控台',
       lead: '以老闆帳號登入後，即可在此畫面直接開啟 <b>我的店家資訊 · 預約／詢問 · 事先問卷 · 自動 CRM · AI 應對 · 同意管理</b>。已登入的老闆造訪此網址會立即前往老闆管理畫面。',
-      priceMain: '前 3 個月免費 · 之後每月 29,000 韓元起', priceSub: '以 1 家店為準 · 增值稅另計 · 前 3 個月試辦期間不收款',
+      priceMain: '基本 KAMF 免費 · 加值功能只在使用時顯示價格', priceSub: '店家登錄、地圖列示、基本 AI 應對免費 · 相機・視線感測器・音樂遙控基本連接也免費（試辦準備中）· 不會自動扣款',
       chkH: '正在確認老闆登入狀態…', chkP: '請稍候。',
       gH: '老闆登入後即可開啟管理畫面',
       gP: '尚未登入。透過整合登入以老闆帳號登入後，會回到此畫面並立即開啟老闆管理畫面。登入一次即可套用於 aidodo.kr 的多個網站。',
@@ -268,7 +268,7 @@
       mAskSum: '您是老闆嗎？新增老闆角色', mAskP: '以下三個步驟中任一步都能直接取得老闆權限。',
       mS1b: '新增老闆角色', mS1t: '— 按下按鈕即可立即將老闆角色加到這個帳號。', mAddBtn: '新增老闆角色',
       mS2b: '店家註冊 · 連動', mS2t: '—', mS2a: '在 KAMF 首頁註冊 · 連動店家', mS2e: '來連結您的店家。',
-      mS3b: '登入＝免費開始', mS3t: '—', mS3a: '登入 · 免費開始', mS3e: '以老闆權限登入，登入即為同意 —— 不用另外同意就立即開始前 3 個月免費，並開啟櫃台 QR、AI 應對、預約與自動 CRM。付款同意只在實際付費時一次收集。',
+      mS3b: '登入＝免費開始', mS3t: '—', mS3a: '登入 · 免費開始', mS3e: '以老闆權限登入，登入即為同意 —— 不用另外同意就立即免費開始基本 KAMF，並開啟櫃台 QR、AI 應對、預約與自動 CRM。付款同意只在實際開啟耗費成本的加值功能時一次收集。',
       mRoleBtn: '變更角色 · 取得老闆權限', roleAdmin: '管理員', roleMember: '一般會員 · 員工／訪客',
       oH: '已確認為老闆 — 正在前往管理畫面', oP: '若沒有自動前往，請按 <a href="https://kamf.aidodo.kr/?mode=owner">開啟老闆管理畫面</a>。',
       fH: '老闆管理畫面可以做的事', f1: '周邊商圈 · 鄰近 10 家店比較、市場分析', f2: 'Google · Naver · Kakao 評分／評論整合分析', f3: 'Instagram · 宣傳品製作、稅務（增值稅）· 營收整理', f4: '預約 · 事先問卷 · 顧客帳本（自動 CRM）· 生日優惠券', f5: '老闆同意項目管理 — 可隨時開關或撤回',

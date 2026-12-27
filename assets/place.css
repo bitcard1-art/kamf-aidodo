@@ -2246,7 +2246,7 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
 .dw-kicker.is-main{margin-top:8px;padding-top:12px;border-top:1px solid var(--line-2);font-size:11.5px;letter-spacing:.04em;color:var(--teal-ink);}
 .dw-nav > .dw-kicker.is-main:first-child{margin-top:0;padding-top:2px;border-top:0;}
 
-/* 서랍 요금 안내 — 무료(2주 무료 체험·기본 등록)와 유료(월 29,000원부터)를 함께 표기 */
+/* 서랍 요금 안내 — 기본 캄프 무료(기본 등록)와 원가가 드는 추가 기능(쓸 때만 가격 표시)을 표기 */
 .dw-price{margin:6px 12px 4px;padding:10px 12px 11px;border:1px solid var(--line-2);border-radius:11px;background:#F7FAF9;}
 .dw-price-h{margin:0 0 5px;font-size:10.5px;font-weight:790;letter-spacing:.08em;color:var(--muted-2);}
 .dw-price-r{margin:3px 0 0;font-size:12px;line-height:1.5;color:#3C4C47;}

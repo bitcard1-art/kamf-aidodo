@@ -1664,9 +1664,9 @@
      2026-12-21 — 로그인 = 무료 이용 동의 (의장님 지시)
      · 로그인한 사장님이 「내 가게 무료로 시작」을 누르면 별도 동의 체크 없이 바로 접수한다
        (POST /v1/kamf/consents · credentials include → 로그인 세션 = 동의 · status active).
-     · 접수되면 즉시 첫 3개월 무료 시작 · 매장 QR · AI 예약·문의 응대 · 단골 관리·쿠폰이 열린다.
+     · 접수되면 즉시 기본 캄프 무료 시작 · 매장 QR · AI 예약·문의 응대 · 단골 관리·쿠폰이 열린다.
      · 비로그인·일반 회원에게는 로그인 안내만 보인다. 로그인하면 그 매장으로 돌아와 바로 시작된다.
-     · 유료 결제 동의(월 29,000원·이용약관·개인정보)는 돈이 나가는 결제 단계에서 한 번에 받는다. */
+     · 유료 추가 기능 결제 동의(이용약관·개인정보)는 원가가 드는 기능을 실제로 켜는 결제 단계에서 한 번에 받는다. */
   let modalStore = null;
   let lastFocus = null;
   const CONSENT_API = 'https://api.aidodo.kr/v1/kamf/consents';
@@ -1698,7 +1698,7 @@
     return '<h4>' + L5('로그인만 하면 별도 동의 없이 무료로 시작됩니다', 'Just sign in — no separate consent, start free', 'Chỉ cần đăng nhập — không cần đồng ý riêng, bắt đầu miễn phí', 'ログインだけで別同意なしに無料開始', '只要登入，不必另外同意，立即免費開始') + '</h4>' +
       '<p>' + L5('동의 체크박스도, 연락처 입력도 없습니다. 사장님 계정으로 로그인하면 이 매장의 무료 시작으로 바로 돌아옵니다.', 'No consent checkboxes, no contact form. Sign in with your owner account and you come straight back to start this store free.', 'Không có ô đồng ý hay nhập liên hệ. Đăng nhập chủ quán xong sẽ quay lại ngay để bắt đầu miễn phí cho quán này.', '同意チェックも連絡先入力もありません。オーナーアカウントでログインすると、この店舗の無料開始にすぐ戻ります。', '沒有同意勾選，也不用填聯絡方式。以老闆帳號登入後，會立即回到這家店的免費開始畫面。') + '</p>' +
       '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '" data-consent-login>' + L5('통합 로그인하고 무료로 시작하기', 'Sign in and start free', 'Đăng nhập và bắt đầu miễn phí', '統合ログインして無料開始', '整合登入並免費開始') + ' ↗</a>' +
-      '<p class="modal-note" style="margin:0">' + L5('아직 계정이 없으면 로그인 화면에서 이메일·비밀번호로 가입하면 됩니다. 지금은 무료로 시작하며 결제·카드 등록은 없습니다. 결제는 무료 기간이 끝난 뒤 사장님이 직접 할 때만 동의를 받습니다.', 'No account yet? Create one with your email and password on the sign-in screen. You start free now — no payment or card. Payment consent is asked only when you choose to pay after the free period.', 'Chưa có tài khoản? Hãy tạo bằng email và mật khẩu ở màn hình đăng nhập. Bạn bắt đầu miễn phí ngay — không cần thanh toán hay thẻ. Đồng ý thanh toán chỉ được hỏi khi bạn tự chuyển sang trả phí sau thời gian miễn phí.', 'アカウントがない場合はログイン画面でメール・パスワードで登録できます。今すぐ無料で始められ、決済・カード登録はありません。決済の同意は無料期間後にご自身で支払うときだけ伺います。', '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。立即免費開始，不需付款或綁卡。付款同意只會在免費期間結束後您自行付款時才詢問。') + '</p>';
+      '<p class="modal-note" style="margin:0">' + L5('아직 계정이 없으면 로그인 화면에서 이메일·비밀번호로 가입하면 됩니다. 기본 캄프는 무료로 시작하며 결제·카드 등록은 없습니다. 결제 동의는 원가가 드는 추가 기능을 실제로 켤 때만 받습니다.', 'No account yet? Create one with your email and password on the sign-in screen. Basic KAMF starts free — no payment or card. Payment consent is asked only when you actually turn on a cost-bearing add-on.', 'Chưa có tài khoản? Hãy tạo bằng email và mật khẩu ở màn hình đăng nhập. KAMF cơ bản bắt đầu miễn phí — không thanh toán, không cần thẻ. Đồng ý thanh toán chỉ được hỏi khi bạn thực sự bật tính năng thêm có chi phí.', 'アカウントがない場合はログイン画面でメール・パスワードで登録できます。基本KAMFは無料で始められ、決済・カード登録はありません。決済の同意は原価のかかる追加機能を実際に有効にするときだけ伺います。', '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。基本 KAMF 免費開始，不需付款或綁卡。付款同意只在實際開啟耗費成本的加值功能時才詢問。') + '</p>';
   }
   function consentApplySession() {
     const gate = $('#consentGate'), form = $('#consentForm');
@@ -1778,13 +1778,13 @@
       done.hidden = false;
       done.innerHTML = '' +
         '<h4>' + L5('로그인으로 바로 무료 시작되었습니다', 'Started free with your sign-in', 'Bắt đầu miễn phí ngay bằng đăng nhập', 'ログインでそのまま無料開始しました', '已透過登入立即免費開始') + '</h4>' +
-        '<p class="cd-lead">' + L5('‘' + shopName + '’ — 로그인이 곧 동의로 접수되어 별도 동의 체크 없이 바로 시작합니다. 첫 3개월 무료 · 결제·카드 등록 없음.', '“' + shopName + '” — your sign-in is the consent, so it started right away with no extra check. First 3 months free · no payment or card.', '“' + shopName + '” — đăng nhập là đồng ý nên bắt đầu ngay, không cần tích thêm. 3 tháng đầu miễn phí · không cần thanh toán hay thẻ.', '「' + shopName + '」 — ログインがそのまま同意として記録され、追加チェックなしですぐ開始しました。最初の3か月無料・決済・カード登録なし。', '「' + shopName + '」—— 登入即為同意，不用再勾選就立即開始。前 3 個月免費 · 不需付款或綁卡。') + '</p>' +
+        '<p class="cd-lead">' + L5('‘' + shopName + '’ — 로그인이 곧 동의로 접수되어 별도 동의 체크 없이 바로 시작합니다. 기본 캄프 무료 · 결제·카드 등록 없음.', '“' + shopName + '” — your sign-in is the consent, so it started right away with no extra check. Basic KAMF free · no payment or card.', '“' + shopName + '” — đăng nhập là đồng ý nên bắt đầu ngay, không cần tích thêm. KAMF cơ bản miễn phí · không cần thanh toán hay thẻ.', '「' + shopName + '」 — ログインがそのまま同意として記録され、追加チェックなしですぐ開始しました。基本KAMF無料・決済・カード登録なし。', '「' + shopName + '」—— 登入即為同意，不用再勾選就立即開始。基本 KAMF 免費 · 不需付款或綁卡。') + '</p>' +
         '<span class="cd-code">' + L5('접수번호 ', 'Reference ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + esc(code) + '</span>' +
         (body.duplicate ? '<p class="cd-note">' + L5('24시간 안에 같은 매장에서 접수된 신청이 있어 같은 접수번호를 보여드립니다.', 'A request for this store was received within 24 hours, so the same reference is shown.', 'Trong 24 giờ đã có yêu cầu từ cùng quán nên hiển thị cùng mã tiếp nhận.', '24時間以内に同じ店舗で申請を受け付けているため、同じ受付番号を表示しています。', '這家店 24 小時內已有受理的申請，因此顯示相同受理編號。') + '</p>' : '') +
         '<ol>' +
           '<li>' + L5('매장 QR 발급 · AI 예약·문의 응대 · 단골 관리·쿠폰이 열렸습니다. 접수 기록은 로그인한 사장님 계정에 남습니다.', 'Your counter QR, AI replies for bookings and enquiries, and regulars and coupons are on. The record is kept on your signed-in owner account.', 'QR tại quầy, AI trả lời đặt chỗ · hỏi đáp, quản lý khách quen và mã giảm giá đã mở. Bản ghi nằm trên tài khoản chủ quán đang đăng nhập.', 'レジQR・AIの予約／問い合わせ応答・常連管理・クーポンが開きました。記録はログイン中のオーナーアカウントに保存されます。', '櫃台 QR、AI 預約與詢問應對、常客管理 與優惠券已開啟。紀錄保存在登入的老闆帳號上。') + '</li>' +
-          '<li>' + L5('무료 기간은 기본 3개월 · 단골 QR 모집 시 최대 12개월이며, 무료 기간에는 결제·카드 등록이 없습니다.', 'The free period is 3 months base · up to 12 months with regulars QR — no payment or card during it.', 'Thời gian miễn phí cơ bản 3 tháng · tối đa 12 tháng khi mời khách quen bằng QR — không thanh toán hay thẻ trong thời gian này.', '無料期間は基本3か月・常連QR募集で最大12か月。無料期間中は決済・カード登録はありません。', '免費期間基本 3 個月 · 常客 QR 招募最多 12 個月；免費期間內不需付款或綁卡。') + '</li>' +
-          '<li>' + L5('유료 전환(월 29,000원)처럼 돈이 나가는 결제 때에만 결제 동의·이용약관·개인정보처리방침을 한 번에 받습니다. 지금은 별도 동의가 없습니다.', 'Only when you pay — the paid plan at KRW 29,000/month — do we collect in one place the payment consent, Terms and Privacy Policy. Nothing else to agree to now.', 'Chỉ khi thanh toán — gói trả phí 29.000 KRW/tháng — chúng tôi thu một lần đồng ý thanh toán, Điều khoản và Chính sách riêng tư. Bây giờ không cần đồng ý gì thêm.', '有料プラン（月29,000ウォン）など実際に支払う決済のときだけ、決済の同意・利用規約・プライバシーポリシーをまとめて伺います。今は追加の同意はありません。', '只有在付款時（付費方案每月 29,000 韓元）才會一次收集付款同意、服務條款與隱私權政策。現在不需另外同意。') + '</li>' +
+          '<li>' + L5('기본 캄프는 무료이며 결제·카드 등록이 없습니다.', 'Basic KAMF is free — no payment and no card.', 'KAMF cơ bản miễn phí — không thanh toán, không cần thẻ.', '基本KAMFは無料で、決済・カード登録はありません。', '基本 KAMF 免費，不需付款或綁卡。') + '</li>' +
+          '<li>' + L5('원가가 드는 추가 기능을 실제로 켤 때 기능별 가격을 먼저 표시하고, 결제 동의·이용약관·개인정보처리방침을 그때 한 번에 받습니다. 지금은 별도 동의가 없습니다.', 'When you actually turn on a cost-bearing add-on, its price is shown first and we collect payment consent, Terms and Privacy Policy in one place at that time. Nothing else to agree to now.', 'Khi thực sự bật tính năng thêm có chi phí, giá được hiện trước và đồng ý thanh toán, Điều khoản, Chính sách riêng tư được thu cùng lúc khi đó. Bây giờ không cần đồng ý gì thêm.', '原価のかかる追加機能を実際に有効にするとき、機能別の価格を先に表示し、決済の同意・利用規約・プライバシーポリシーをそのときまとめて伺います。今は追加の同意はありません。', '實際開啟耗費成本的加值功能時，先顯示該功能價格，並同時收集付款同意、服務條款與隱私權政策。現在不需另外同意。') + '</li>' +
         '</ol>' +
         '<div class="cd-acts">' +
           '<a class="btn btn-primary btn-block" href="/?mode=owner#crm">' + L5('내 매장 QR · 단골 관리 열기', 'Open my counter QR & regulars', 'Mở QR quầy · quản lý khách quen', 'レジQR・常連管理を開く', '開啟我的櫃台 QR 與常客管理') + ' →</a>' +
@@ -8191,8 +8191,8 @@
     }
     return {
       title: L5('내 가게 AI 무료 시작', 'Start AI free for my store', 'Bắt đầu miễn phí AI cho quán của tôi', '自店のAIを無料開始', '免費開始我的店家 AI'),
-      lead: L5('로그인하면 캄프(kamf.aidodo.kr) 사장님 AI 매니저가 예약·문의·응대를 이어서 맡습니다. 등록·목록 무료 + 첫 3개월 무료.', 'Once you sign in, the KAMF (kamf.aidodo.kr) owner AI manager handles bookings, enquiries and replies. Listing free + first 3 months free.', 'Khi đăng nhập, trợ lý AI chủ quán KAMF (kamf.aidodo.kr) nhận đặt chỗ, câu hỏi và trả lời. Đăng ký, danh bạ miễn phí + 3 tháng đầu miễn phí.', 'ログインすると、KAMF（kamf.aidodo.kr）のオーナーAIマネージャーが予約・問い合わせ・応対を引き受けます。登録・掲載無料＋最初の3か月無料。', '登入後，由 KAMF（kamf.aidodo.kr）老闆 AI 經理承接訂位、詢問與應對。上架、名錄免費 + 前 3 個月免費。'),
-      route: L5('연결: 캄프(kamf.aidodo.kr) 사장님 AI 매니저 — 등록·목록 무료 + 첫 3개월 무료', 'Route: KAMF (kamf.aidodo.kr) owner AI manager — listing free + first 3 months free', 'Kết nối: trợ lý AI chủ quán KAMF (kamf.aidodo.kr) — đăng ký, danh bạ miễn phí + 3 tháng đầu miễn phí', '連携先：KAMF（kamf.aidodo.kr）オーナーAIマネージャー — 登録・掲載無料＋最初の3か月無料', '連結：KAMF（kamf.aidodo.kr）老闆 AI 經理 — 上架、名錄免費 + 前 3 個月免費'),
+      lead: L5('로그인하면 캄프(kamf.aidodo.kr) 사장님 AI 매니저가 예약·문의·응대를 이어서 맡습니다. 기본 캄프 무료 · 추가 기능만 쓸 때 가격 표시.', 'Once you sign in, the KAMF (kamf.aidodo.kr) owner AI manager handles bookings, enquiries and replies. Basic KAMF free · add-on prices shown only when used.', 'Khi đăng nhập, trợ lý AI chủ quán KAMF (kamf.aidodo.kr) nhận đặt chỗ, câu hỏi và trả lời. KAMF cơ bản miễn phí · chỉ hiện giá tính năng thêm khi dùng.', 'ログインすると、KAMF（kamf.aidodo.kr）のオーナーAIマネージャーが予約・問い合わせ・応対を引き受けます。基本KAMF無料・追加機能のみ使うときに価格表示。', '登入後，由 KAMF（kamf.aidodo.kr）老闆 AI 經理承接訂位、詢問與應對。基本 KAMF 免費 · 加值功能只在使用時顯示價格。'),
+      route: L5('연결: 캄프(kamf.aidodo.kr) 사장님 AI 매니저 — 기본 캄프 무료', 'Route: KAMF (kamf.aidodo.kr) owner AI manager — basic KAMF free', 'Kết nối: trợ lý AI chủ quán KAMF (kamf.aidodo.kr) — KAMF cơ bản miễn phí', '連携先：KAMF（kamf.aidodo.kr）オーナーAIマネージャー — 基本KAMF無料', '連結：KAMF（kamf.aidodo.kr）老闆 AI 經理 — 基本 KAMF 免費'),
     };
   }
 
@@ -10658,8 +10658,8 @@
             '<span>' + L5('예약 접수부터 월간 예상 매출·부가세·공과금 관리까지 한곳에서 연결됩니다. 세금 숫자는 제휴 세무사 검증 전 예상치로 표시합니다.', 'From taking bookings to monthly estimated sales, VAT and utility bills — connected in one place. Tax figures are shown as estimates before partner-accountant review.', 'Từ nhận đặt chỗ đến doanh thu ước tính tháng, VAT và hoá đơn tiện ích — nối tại một nơi. Số thuế là ước tính trước khi kế toán đối tác xác nhận.', '予約受付から月間の見込み売上・消費税・公共料金の管理まで1か所でつながります。税額は提携会計士の確認前の見込み値として表示します。', '從受理訂位到月預估營收、營業稅與公用事業費管理，都在一處串接。稅額為合作會計師驗證前的預估值。') + '</span></li>' +
         '</ol>' +
         '<p class="lg-price" role="note">' +
-          '<span class="lg-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('첫 3개월 무료 파일럿(체험) · 기본 등록(등록비 0원)', 'First 3 months free pilot (trial) · basic listing (₩0 setup fee)', '3 tháng đầu dùng thử miễn phí (pilot) · đăng ký cơ bản (0 KRW)', '最初の3か月無料パイロット（体験）・基本登録（登録料0ウォン）', '前 3 個月免費試辦（體驗）· 基本登錄（登錄費 0 韓元）') + '</span>' +
-          '<span class="lg-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('입점·기본 AI 응대 월 29,000원부터 (VAT 별도)', 'Listing and basic AI response from ₩29,000/month (VAT excluded)', 'Đăng ký và AI trả lời cơ bản từ 29.000 KRW/tháng (chưa VAT)', '掲載・基本AI応答 月29,000ウォンから（VAT別）', '上架與基本 AI 應對月 29,000 韓元起（VAT 另計）') + '</span>' +
+          '<span class="lg-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('기본 캄프 무료(매장 등록·지도 목록·등록비 0원)', 'Basic KAMF free (store registration · map listing · ₩0 setup fee)', 'KAMF cơ bản miễn phí (đăng ký quán · niêm yết bản đồ · phí đăng ký 0 KRW)', '基本KAMF無料（店舗登録・地図掲載・登録料0ウォン）', '基本 KAMF 免費（店家登錄 · 地圖列示 · 登錄費 0 韓元）') + '</span>' +
+          '<span class="lg-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('원가가 드는 추가 기능만 쓸 때 가격 표시 · 자동 결제 없음', 'Cost-bearing add-ons only — price shown when used · no auto-charge', 'Chỉ tính năng thêm có chi phí — hiện giá khi dùng · không tự động trừ tiền', '原価のかかる追加機能のみ使うとき価格表示・自動請求なし', '只有耗費成本的加值功能在使用時顯示價格 · 不會自動扣款') + '</span>' +
         '</p>' +
       '</div>' +
       railNoteHtml() +
@@ -11344,11 +11344,11 @@
      기본 store_key('seoul') 없이 내 매장을 찾는다: 저장된 키 → /console/my-stores → /console/flywheel */
   let owFly = { key: '', summary: null, busy: false };
   function owFlyRuleLine() {
-    return L5('기본 3개월 무료 + 보상 최대 9개월 = <b>총 12개월 상한</b> · <b>단골 50명 +1개월 · 100명 +3개월 · 200명 +6개월</b> (300명·500명 추가 구간은 상한 내 제안 기준)',
-      'Base 3 free months + up to 9 bonus months = <b>12 months total cap</b> · <b>50 regulars +1 month · 100 +3 months · 200 +6 months</b> (300/500 tiers are proposals within the cap)',
-      '3 tháng miễn phí + tối đa 9 tháng thưởng = <b>tối đa 12 tháng</b> · <b>50 khách +1 tháng · 100 +3 tháng · 200 +6 tháng</b>',
-      '基本3か月無料＋報酬最大9か月＝<b>合計12か月上限</b> · <b>常連50人 +1か月・100人 +3か月・200人 +6か月</b>（300人・500人は上限内の提案基準）',
-      '基本 3 個月免費 + 獎勵最多 9 個月 = <b>總計 12 個月上限</b> · <b>常客 50 位 +1 個月 · 100 位 +3 個月 · 200 位 +6 個月</b>（300、500 位為上限內提案基準）');
+    return L5('기본 캄프는 <b>계속 무료</b> · 단골 QR로 모은 검증 단골은 쿠폰·혜택으로 보상합니다(지급 기준은 매장별 설정)',
+      'Basic KAMF stays <b>free</b> · verified regulars from the counter QR earn coupon rewards (criteria set per store)',
+      'KAMF cơ bản <b>miễn phí luôn</b> · khách quen đã xác minh qua QR nhận mã giảm giá (tiêu chí do từng quán đặt)',
+      '基本KAMFは<b>無料のまま</b> · レジQRで集めた検証済み常連にはクーポン特典（条件は店舗ごとに設定）',
+      '基本 KAMF <b>持續免費</b> · 透過櫃台 QR 招募的已驗證常客可獲優惠券獎勵（條件由各店設定）');
   }
   function ownerFlyHomeHTML() {
     return '' +
@@ -11367,9 +11367,9 @@
         '</div>' +
         '<div class="ow-fly-cols">' +
           '<div class="ow-fly-box" id="owFlyFree">' +
-            '<h4>🎁 ' + L5('무료 기간 연장 현황', 'Free-period extension', 'Gia hạn miễn phí', '無料期間の延長状況', '免費期間延長現況') + '</h4>' +
+            '<h4>🎁 ' + L5('단골 혜택 현황', 'Regular rewards', 'Ưu đãi khách quen', '常連特典の状況', '常客優惠現況') + '</h4>' +
             '<p class="ow-fly-rule">' + owFlyRuleLine() + '</p>' +
-            '<p id="owFlyFreeNow">' + esc(L5('내 매장을 등록하면 무료 기간과 연장 현황이 여기에 표시됩니다.', 'Register your store and your free period and extension appear here.', 'Đăng ký quán để xem thời gian miễn phí và gia hạn tại đây.', '店舗を登録すると無料期間と延長状況がここに表示されます。', '註冊店家後，免費期間與延長現況會顯示在這裡。')) + '</p>' +
+            '<p id="owFlyFreeNow">' + esc(L5('내 매장을 등록하면 단골 혜택 현황이 여기에 표시됩니다.', 'Register your store and your regular rewards appear here.', 'Đăng ký quán để xem ưu đãi khách quen tại đây.', '店舗を登録すると常連特典の状況がここに表示されます。', '註冊店家後，常客優惠現況會顯示在這裡。')) + '</p>' +
             '<div class="ow-fly-bar" aria-hidden="true"><i id="owFlyFreeBar" style="width:0%"></i></div>' +
             '<p id="owFlyFreeNext"></p>' +
           '</div>' +
@@ -11417,7 +11417,7 @@
     const cnt = Number(rec.count || 0);
     if (freeNow) {
       freeNow.innerHTML = L5('검증 단골 ', 'Verified regulars ', 'Khách quen đã xác minh ', '検証済み常連 ', '已驗證常客 ') + '<b>' + nf(cnt) + '</b>' + L5('명', '', ' khách', '人', ' 位') +
-        (free.free_until ? ' · ' + L5('무료 기간 ~ ', 'free until ', 'miễn phí đến ', '無料期間〜 ', '免費至 ') + '<b>' + esc(String(free.free_until).slice(0, 10).replace(/-/g, '.')) + '</b>' : '');
+        (free.free_until ? ' · ' + L5('단골 보상 ~ ', 'reward until ', 'ưu đãi đến ', '特典〜 ', '獎勵至 ') + '<b>' + esc(String(free.free_until).slice(0, 10).replace(/-/g, '.')) + '</b>' : '');
     }
     if (freeBar && next) freeBar.style.width = Math.max(0, Math.min(100, Number(next.percent || 0))) + '%';
     if (freeNext) freeNext.textContent = next
@@ -12445,11 +12445,11 @@
       chip: ['사장님 등록·요금', 'Owner sign-up · pricing', 'Đăng ký chủ quán · giá', 'オーナー登録・料金', '老闆登錄 · 費用'],
       kw: ['사장', '등록', '무료', '가입', '오너', 'owner', 'register', 'free', 'sign', 'chủ quán', 'đăng ký', 'miễn phí', 'オーナー', '登録', '無料', '老闆', '登錄', '免費'],
       a: [
-        '로그인 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·손님 질문지·AI 응대가 활성화됩니다. 요금은 매장 기본 등록·지도 목록 무료(등록비 0원), 입점·기본 AI 응대 첫 3개월 무료 · 이후 월 29,000원부터(VAT 별도)입니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
-        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic registration and map listing are free (KRW 0 setup fee); onboarding and basic AI response are free for the first 3 months, then from KRW 29,000/month (VAT excluded). Ranking is decided by each AI; KAMF does not guarantee it.',
-        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. Đăng ký cơ bản và hiển thị trên bản đồ miễn phí (0 KRW); đăng ký và AI trả lời cơ bản miễn phí 3 tháng đầu, sau đó từ 29.000 KRW/tháng (chưa VAT). Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
-        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本登録・地図掲載は無料（登録料0円）、掲載・基本AI応答は最初の3か月無料・以降月29,000ウォンから（VAT別）です。表示順位は各AIが決め、KAMFは保証しません。',
-        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本登錄與地圖上架免費（登錄費 0 元）；上架與基本 AI 應對前 3 個月免費，之後月 29,000 韓元起（VAT 另計）。曝光順序由各 AI 決定，KAMF 不保證。'
+        '로그인 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·손님 질문지·AI 응대가 활성화됩니다. 요금은 기본 캄프 무료(매장 등록·지도 목록·등록비 0원, 5개국어 기본 AI 응대, 사장님 AI 매니저)이고 결제·카드 등록이 없습니다. 카메라·시선 센서와 음악 리모컨 기본 연결도 무료(시범 준비 중)이며, 원가가 드는 추가 기능만 실제로 켤 때 기능별 가격을 먼저 표시합니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
+        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic KAMF is free (store registration and map listing, ₩0 setup fee, basic AI response in 5 languages, owner AI manager) with no payment or card. The camera/gaze sensor and music remote basic connection are also free (pilot in preparation); only cost-bearing add-ons show a per-feature price before you turn them on. Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. KAMF cơ bản miễn phí (đăng ký quán và niêm yết bản đồ, phí đăng ký 0 KRW, AI trả lời cơ bản 5 ngôn ngữ, trợ lý AI chủ quán), không thanh toán, không cần thẻ. Camera/cảm biến ánh nhìn và kết nối cơ bản điều khiển nhạc cũng miễn phí (đang chuẩn bị thí điểm); chỉ tính năng thêm có chi phí mới hiện giá từng tính năng trước khi bật. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本KAMFは無料（店舗登録・地図掲載・登録料0円、5言語の基本AI応答、オーナーAIマネージャー）で、決済・カード登録はありません。カメラ・視線センサーと音楽リモコンの基本接続も無料（試験準備中）で、原価のかかる追加機能だけ実際に有効にするとき機能別の価格を先に表示します。表示順位は各AIが決め、KAMFは保証しません。',
+        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本 KAMF 免費（店家登錄與地圖列示、登錄費 0 元、五種語言基本 AI 應對、老闆 AI 管理者），不需付款或綁卡。相機・視線感測器與音樂遙控基本連接也免費（試辦準備中），只有耗費成本的加值功能會在開啟前先顯示各功能價格。曝光順序由各 AI 決定，KAMF 不保證。'
       ],
       act: 'login'
     },
