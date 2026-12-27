@@ -4753,8 +4753,12 @@
                   return '<button type="button" class="df-chip" data-dchip="' + c[0] + '" aria-pressed="false"><span class="df-chip-ico" aria-hidden="true">' + c[2] + '</span>' + c[1] + '</button>';
                 }).join('') +
               '</div>' +
-              /* 2026-12-27 — 빠른 칩 아래 작은 1줄 소개 영상 링크(누르면 모달로 재생, 메인에 임베드하지 않는다) */
-              '<div class="df-videoline"><button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('캄프 7분 소개 영상 보기', 'Watch the 7-min KAMF intro', 'Xem video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画を見る', '觀看 KAMF 7 分鐘介紹影片') + '</button></div>' +
+              /* 2026-12-27 — 빠른 칩 아래 작은 1줄 소개 영상 링크(누르면 모달로 재생, 메인에 임베드하지 않는다)
+                 + 2026-12-27 — 그 옆 「🤖 AI 상담」 알약 버튼(모바일 플로팅 버튼을 숨긴 대신 cs.aidodo.kr AI 상담 창을 여는 입구) */
+              '<div class="df-videoline">' +
+                '<button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('캄프 7분 소개 영상 보기', 'Watch the 7-min KAMF intro', 'Xem video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画を見る', '觀看 KAMF 7 分鐘介紹影片') + '</button>' +
+                '<button type="button" class="df-videoai" data-csopen-hero aria-haspopup="dialog">🤖 ' + L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
+              '</div>' +
             '</div>' +
             '<div class="df-map-canvas" id="dfMap" role="application" aria-label="' + L5('매장 지도', 'Store map', 'Bản đồ quán', '店舗地図', '店家地圖') + '"></div>' +
             '<div class="df-map-fabs">' +
@@ -13200,6 +13204,8 @@
       let html = '';
       html += '<p class="dw-kicker is-main">' + L5('손님', 'Guest', 'Khách', 'お客様', '顧客') + '</p>';
       html += dwRow('📍', L5('매장 찾기', 'Find stores', 'Tìm quán', 'お店を探す', '找店家'), L5('지도에서 가게 찾기', 'Find shops on the map', 'Tìm quán trên bản đồ', '地図でお店を探す', '在地圖找店家'), 'data-pdirback');
+      /* 2026-12-27 — 손님 섹션 「🤖 AI 상담」 1줄 — 누르면 서랍을 닫고 cs.aidodo.kr AI 상담 창을 연다 (모바일 플로팅 버튼 숨김의 본문 입구) */
+      html += dwRow('🤖', L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢'), L5('이용 안내·AI 상담원에게 바로 묻기', 'How to use it · ask the AI support agent', 'Hướng dẫn sử dụng · hỏi tư vấn AI', '使い方・AI相談員にすぐ聞く', '使用說明・立即詢問 AI 諮詢員'), 'data-csopen-hero');
       /* 2026-12-27 — 메뉴 서랍「소개 영상」 1줄 링크 → /video/ 전용 페이지 */
       html += '<a class="dw-item" href="/video/"><span class="dw-emo" aria-hidden="true">🎬</span><span class="dw-txt"><b>' + L5('소개 영상', 'Intro video', 'Video giới thiệu', '紹介動画', '介紹影片') + '</b><em>' + L5('캄프 7분 소개 영상', '7-minute KAMF introduction', 'Video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画', 'KAMF 7 分鐘介紹影片') + '</em></span></a>';
       html += dwRow('📅', L5('내 예약/문의', 'My bookings & questions', 'Đặt chỗ & câu hỏi của tôi', '私の予約・問い合わせ', '我的預約與詢問'), L5('내가 정리한 예약·문의', 'My booking notes', 'Ghi chú đặt chỗ của tôi', '整理した予約・問い合わせ', '我整理的預約與詢問'), 'data-gmy="book"');
@@ -15296,6 +15302,8 @@
       }
       if (t.closest('[data-csopen-hero]')) {
         e.preventDefault();
+        closePlaceDrawer();
+        try { dfHistPopOverlay('drawer:place'); } catch (e2) {}
         if (!openCsChat('')) toast(L5('AI 상담 창을 열 수 없습니다. cs.aidodo.kr 또는 godori@aidodo.kr 으로 문의해 주세요.', 'The AI chat could not open. Please use cs.aidodo.kr or godori@aidodo.kr.', 'Không mở được cửa sổ tư vấn AI. Vui lòng dùng cs.aidodo.kr hoặc godori@aidodo.kr.', 'AI相談ウィンドウを開けませんでした。cs.aidodo.kr または godori@aidodo.kr へご連絡ください。', '無法開啟 AI 諮詢視窗，請使用 cs.aidodo.kr 或 godori@aidodo.kr。'));
         return;
       }
