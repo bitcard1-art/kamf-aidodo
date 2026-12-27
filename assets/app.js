@@ -7256,9 +7256,10 @@
   function dfStorePageKeyFor(it) {
     const sk = String((it && (it.store_key || it.storeKey)) || '').trim();
     if (sk && KAMF_STORE_PAGES[sk]) return sk;
-    const nm = String((it && it.name) || '').replace(/\s+/g, '');
+    const nm = String((it && it.name) || '').replace(/\s+/g, '').replace(/^\[[^\]]{1,20}\]/, '');
     if (!nm) return '';
-    if (/디자인웍스|인데코디자인/.test(nm)) return 'indeco-design';
+    // 이름이 정확히 정본 매장일 때만 — '디자인웍스코리아' 같은 다른 업체를 잘못 잇지 않는다.
+    if (nm === '디자인웍스' || nm === '디자인웍스(구인데코디자인)' || nm === '인데코디자인' || nm === '(주)인데코디자인') return 'indeco-design';
     if (nm === '서울식당' && /익산/.test(String((it && it.address) || ''))) return 'seoul-sikdang';
     return '';
   }
