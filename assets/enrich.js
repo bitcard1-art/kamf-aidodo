@@ -35,7 +35,9 @@
     var n = Math.floor(Number(i));
     if (!(n >= 0) || n >= e.n) return null;
     var f = e.f, c = e.c;
-    var par = e.p[c.par[n]] || [0, 0, 0, 0, 0];
+    var pi = c.par[n];
+    if (!(pi >= 0)) return null;   /* 원천 상가정보에 없는 행(예: 익산 디자인웍스) — 표시할 공개 상가정보 없음 */
+    var par = e.p[pi] || [0, 0, 0, 0, 0];
     var pl = f.place[par[0]] || '';
     var bjd = f.bjd[par[1]] || '';
     var gubun = par[2] | 0, bon = par[3] | 0, bu = par[4] | 0;
