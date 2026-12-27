@@ -12196,7 +12196,7 @@
         ? '● ' + L5('국세청 사업자등록정보 진위확인 API — LIVE', 'National Tax Service business check API — LIVE', 'API xác minh hồ sơ doanh nghiệp — LIVE', '国税庁 事業者登録情報の真偽確認 API — LIVE', '國稅廳營業登記資料真偽確認 API — LIVE')
         : '○ ' + L5('국세청 자동 확인 준비 중 · 담당자 확인', 'National tax check coming soon · staff review', 'Xác minh thuế đang chuẩn bị · nhân viên kiểm tra', '国税庁の自動確認は準備中・担当者が確認', '國稅廳自動確認準備中 · 專人確認')) + '</p>' +
       '<p class="ow-nts-q">' + L5('사업자등록증에 적힌 3가지만 적어 주세요. 국세청 사업자등록정보와 그 자리에서 대조합니다.', 'Just 3 things from your business registration — we compare them with the national tax records right away.', 'Chỉ 3 thông tin trên giấy đăng ký kinh doanh — đối chiếu ngay với hồ sơ thuế.', '事業者登録証の3項目だけ入力してください。国税庁の事業者情報とその場で照合します。', '只要填營業登記證上的 3 項，馬上與國稅廳營業登記資料比對。') + '</p>' +
-      '<form id="verifyKrForm" class="vf-form" autocomplete="off">' +
+      '<form id="owNtsForm" class="vf-form" autocomplete="off">' +
         '<label class="vf-f">' + L5('사업자등록번호', 'Business registration number', 'Mã số doanh nghiệp', '事業者登録番号', '營業登記號') + '<input name="bizno" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="123-45-67890" required value="' + esc(req.bizno || '') + '"></label>' +
         '<label class="vf-f">' + L5('대표자명', 'Representative name', 'Tên người đại diện', '代表者名', '代表人姓名') + '<input name="ceo" autocomplete="off" maxlength="40" required value="' + esc(req.ceo || '') + '"></label>' +
         '<label class="vf-f">' + L5('개업일자', 'Opening date', 'Ngày mở cửa', '開業日', '開業日期') + '<input name="opendate" type="date" required value="' + esc(req.opendate || '') + '"></label>' +
@@ -12324,7 +12324,7 @@
     if (!verified && !ntsOk && krCountry && !owNtsBizHealth) {
       owNtsHealth().then(function () {
         try {
-          const f = document.getElementById('verifyKrForm');
+          const f = document.getElementById('owNtsForm');
           if (!f) return;
           if ((f.bizno && f.bizno.value) || (f.ceo && f.ceo.value) || (f.opendate && f.opendate.value)) return;
           renderOwnerHome();
@@ -16273,7 +16273,7 @@
       }
       if (f && f.id === 'plReqForm') { plSubmitReq(e); }
       if (f && f.id === 'dfQuoteForm') { dfQuoteSubmit(e); }
-      if (f && f.id === 'verifyKrForm') { owVerifyKrSubmit(e, f); }
+      if (f && (f.id === 'verifyKrForm' || f.id === 'owNtsForm')) { e.preventDefault(); owVerifyKrSubmit(e, f); }
       if (f && f.id === 'verifyCtryForm') { owVerifyCtrySubmit(e, f); }
       if (f && f.id === 'dfEntApplyForm') { dfEntApplySubmit(e); }
       if (f && f.matches && f.matches('[data-rvform]')) {
