@@ -12155,7 +12155,11 @@
     { id: 'food', re: /식당|카페|커피|베이커리|치킨|국밥|고기|분식|주점/ },
     { id: 'corp', re: /\(주\)|주식회사|㈜|\(유\)|유한회사|테크|시스템|솔루션|컴퍼니/i }
   ];
-  function owStoreNameGet() { try { return String(localStorage.getItem(OW_STORE_NAME_KEY) || ''); } catch (e) { return ''; } }
+  function owStoreNameGet() {
+    try { const v = String(localStorage.getItem(OW_STORE_NAME_KEY) || ''); if (v) return v; } catch (e) {}
+    /* 새로고침·재방문에서도 상호명 추천이 유지되도록 국세청 확인 기록의 상호를 쓴다 */
+    try { const r = owVerifyReqGet() || {}; return String(r.store_name || ''); } catch (e) { return ''; }
+  }
   function owStoreNameSet(v) { try { localStorage.setItem(OW_STORE_NAME_KEY, String(v || '').trim().slice(0, 60)); } catch (e) {} }
   function owBizMapGet() {
     const r = owVerifyReqGet() || {};
