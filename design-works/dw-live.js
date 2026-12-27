@@ -61,7 +61,9 @@
   function boot() {
     fetch(CONFIG_URL, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (j) { if (j && j.config) apply(j.config); })
+      .then(function (j) {
+        if (j && j.config) apply(Object.assign({}, j.config, { updated_at: j.updated_at || (j.config && j.config.updated_at) || null }));
+      })
       .catch(function () { /* 설정 없음 — 정적 기본 내용 유지 */ });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
