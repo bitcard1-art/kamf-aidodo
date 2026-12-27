@@ -2745,7 +2745,7 @@
      IntersectionObserver 가 다음 20곳을 자동으로 이어 붙인다.
      불러오는 동안에만 센티널에 「불러오는 중…」을 보여 준다. */
   var IK_PAGE = 20;
-  var moreIO = null, moreIOEl = null, moreBusy = false, moreTimer = null, moreScrollBound = false;
+  var moreIO = null, moreIOEl = null, moreBusy = false, moreTimer = null, moreWatch = null, moreScrollBound = false;
 
   function moreLoadingText() {
     return TT(['불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…']);
@@ -2766,10 +2766,20 @@
   function moreCanLoad() {
     return !!(state.items && state.items.length && (state.results || []).length > state.shown);
   }
+  /* 결과 그리드가 실제로 보일 때만 무한 스크롤을 돌린다 (2026-12-27).
+     첫 화면(dfHomeMode)에서는 결과 그리드(#ikGrid)가 숨겨져 있는데도 #ikMore 가 화면에 남아,
+     보이지 않는 그리드에 140ms 마다 20곳씩 계속 붙이며 「불러오는 중…」이 수분간 이어졌다
+     (실측: 서울 24,453건 — 1초에 140건씩 로딩). 그리드가 숨겨져 있으면 센티널도 숨기고 관찰·로딩하지 않는다. */
+  function moreVisible() {
+    var grid = document.getElementById('ikGrid');
+    if (!grid || grid.hidden) return false;
+    try { if (!grid.getClientRects().length) return false; } catch (e) { if (grid.offsetParent === null) return false; }
+    return true;
+  }
   function moreSync() {
     var el = document.getElementById('ikMore');
     if (!el) return;
-    if (moreCanLoad()) {
+    if (moreCanLoad() && moreVisible()) {
       if (!moreBusy) moreShowLoad(el, false);
       el.hidden = false;
       ensureMoreObserver(el);
@@ -2803,6 +2813,7 @@
   function moreInRange() {
     var el = document.getElementById('ikMore');
     if (!el || el.hidden) return false;
+    if (!moreVisible()) return false;
     var r = el.getBoundingClientRect();
     if (!r.height && !r.width) return false;
     var vh = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -2814,12 +2825,17 @@
   }
   /* 다음 20곳 — paint() 전체를 다시 그리지 않고 뒤에만 붙인다. */
   function ikMoreLoad() {
-    if (moreBusy || !moreCanLoad() || !moreInRange()) return;
+    if (moreBusy || !moreCanLoad() || !moreVisible() || !moreInRange()) { moreSync(); return; }
     moreBusy = true;
     moreShowLoad(document.getElementById('ikMore'), true);
     if (moreTimer) clearTimeout(moreTimer);
+    /* 안전장치 — 어떤 이유로든 로딩 상태가 3초 넘게 남으면 풀어 준다(스피너 무한 고정 방지) */
+    moreWatch = setTimeout(function () {
+      if (moreBusy) { moreBusy = false; moreShowLoad(document.getElementById('ikMore'), false); moreSync(); }
+    }, 3000);
     moreTimer = setTimeout(function () {
       moreTimer = null;
+      if (moreWatch) { clearTimeout(moreWatch); moreWatch = null; }
       var list = state.results || [];
       var host = document.getElementById('ikGrid');
       var cnt = document.getElementById('ikCount');
@@ -2847,11 +2863,13 @@
     if (!state.items || !state.items.length) {
       state.results = []; state.rendered = 0; moreBusy = false;
       if (moreTimer) { clearTimeout(moreTimer); moreTimer = null; }
+      if (moreWatch) { clearTimeout(moreWatch); moreWatch = null; }
       moreSync();
       paintBatchNote();
       return;
     }
     if (moreTimer) { clearTimeout(moreTimer); moreTimer = null; }
+    if (moreWatch) { clearTimeout(moreWatch); moreWatch = null; }
     moreBusy = false;
     var res = compute();
     /* 묶음 3사 분석이 끝난 매장의 리뷰 수는 compute() 의 재정렬 점수(rrScore)가 이미 반영한다 —
@@ -4518,6 +4536,8 @@
       };
     },
     ready: function () { return !!(state.items && state.items.length); },
+    /* app.js dfSyncResultView 가 목록 표시 상태를 바꾼 뒤 센티널을 다시 판단하게 한다 (2026-12-27) */
+    syncMore: moreSync,
     nation: function () { return NAT.manifest; },
     ensureNation: ensureManifest,
     setSido: function (name) { NAT.sido = name || ''; mountTools(); }

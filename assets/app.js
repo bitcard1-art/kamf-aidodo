@@ -4802,7 +4802,9 @@
               '</div>' +
             '</details>' +
             /* 지역·업종 선택기는 첫 화면에서 접어 둔다 — 필요할 때 「지역·업종 직접 고르기」로 펼친다. */
-            '<details class="df-regionfold" id="dfRegionFold">' +
+            /* 2026-12-27 의장 지시 — 첫 화면에서 「지역·업종 직접 고르기」 접힘 버튼 제거(검색창 + 빠른 칩 + 3섹션 캐러셀만으로 탐색).
+               도구 DOM(#ikTools)은 스크립트 참조 때문에 남겨 두되 숨긴다. */
+            '<details class="df-regionfold" id="dfRegionFold" hidden>' +
               '<summary><span class="df-situ-k">' + L5('지역·업종 직접 고르기', 'Choose area · category', 'Chọn khu vực · ngành', '地域・業種を選ぶ', '選擇地區 · 業別') + '</span><span class="df-situ-c">' + L5('전국 · 해외', 'Korea & abroad', 'Hàn Quốc & nước ngoài', '全国・海外', '全國 · 海外') + '</span></summary>' +
               '<div class="df-region-bar" id="dfRegionBar"><div class="ik-tools" id="ikTools"></div></div>' +
             '</details>' +
@@ -5475,6 +5477,7 @@
   let gpNextOffset = null;
   let gpTotal = 0;
   let gpMoreBusy = false;
+  let gpMoreFailed = false; /* 다음 20곳 요청이 실패·타임아웃하면 자동 재시도를 멈추고 「다시 시도」를 기다린다(2026-12-27) */
   let gpIO = null, gpIOEl = null, gpScrollBound = false;
 
   function gpLoadingText() {
@@ -5494,10 +5497,16 @@
     return out;
   }
   function gpMoreReset() {
+    gpMoreFailed = false;
     const more = document.getElementById('ikGpMore');
     if (!more) return;
     more.classList.remove('is-load');
+    more.classList.remove('is-retry');
     more.removeAttribute('aria-busy');
+    more.removeAttribute('role');
+    more.removeAttribute('tabindex');
+    more.onclick = null;
+    more.onkeydown = null;
     more.textContent = '';
     more.hidden = true;
   }
@@ -5526,13 +5535,15 @@
   function gpInRange() {
     const el = document.getElementById('ikGpMore');
     if (!el || el.hidden) return false;
+    const box = document.getElementById('ikGp');
+    if (!box || box.hidden) return false;
     const r = el.getBoundingClientRect();
     if (!r.height && !r.width) return false;
     const vh = window.innerHeight || document.documentElement.clientHeight || 0;
     return r.bottom > 0 && r.top < vh + 720;
   }
   function gpMaybeFill() {
-    if (gpMoreBusy || gpNextOffset == null || !gpInRange()) return;
+    if (gpMoreBusy || gpMoreFailed || gpNextOffset == null || !gpInRange()) return;
     gpMore();
   }
 
@@ -5615,9 +5626,11 @@
       });
   }
 
-  /* 다음 offset(20곳)을 이어 받아 뒤에 붙인다 — 무한 스크롤이 화면 근처에서 부른다. */
+  /* 다음 offset(20곳)을 이어 받아 뒤에 붙인다 — 무한 스크롤이 화면 근처에서 부른다.
+     ⚡ 2026-12-27: 응답이 12초 넘게 오지 않거나 실패하면 스피너를 계속 돌리지 않고 곧바로 멈춘 뒤
+     「다시 시도」 버튼으로 바꾼다. 자동 재시도(2.5초 무한 반복)는 없앴다 — API 가 느릴 때 요청만 쌓였다. */
   function gpMore() {
-    if (gpMoreBusy || gpNextOffset == null) return;
+    if (gpMoreBusy || gpMoreFailed || gpNextOffset == null) return;
     if (!gpInRange()) return;
     const q = gpLastQ || gpQuery;
     const area = gpAreaName();
@@ -5633,26 +5646,41 @@
     const offset = gpNextOffset;
     const url = GP_API + '?query=' + encodeURIComponent(q) + gpAreaParam(area) +
       '&limit=' + GP_PAGE + '&offset=' + offset + '&lang=' + encodeURIComponent(lang || 'ko') + gpGeoQs();
-    fetch(url, { method: 'GET', credentials: 'omit' })
-      .then(function (r) { return r.ok ? r.json() : null; })
+    const ctrl = ('AbortController' in window) ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000) : null;
+    fetch(url, { method: 'GET', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (timer) clearTimeout(timer); return r.ok ? r.json() : null; })
       .then(function (d) {
+        if (!d || !d.ok) { gpMoreFail(more); return; }
+        gpMoreFailed = false;
         gpMoreBusy = false;
         if (more) { more.classList.remove('is-load'); more.removeAttribute('aria-busy'); more.textContent = ''; }
-        if (!d || !d.ok) { gpMoreRetry(); return; }
         gpRender(d, q, true);
       }, function () {
-        gpMoreBusy = false;
-        if (more) { more.classList.remove('is-load'); more.removeAttribute('aria-busy'); more.textContent = ''; }
-        gpMoreRetry();
+        if (timer) clearTimeout(timer);
+        gpMoreFail(more);
       });
   }
-  /* 실패하면 조용히 — 하단이 화면 근처에 남아 있을 때만 2.5초 뒤 한 번 더 시도한다 */
-  function gpMoreRetry() {
-    if (gpNextOffset == null) return;
-    setTimeout(function () {
-      if (gpMoreBusy || gpNextOffset == null || !gpInRange()) return;
+  /* 실패·타임아웃 — 스피너를 끄고 깔끔하게 「다시 시도」 안내만 남긴다(누를 때만 다시 요청). */
+  function gpMoreFail(more) {
+    gpMoreBusy = false;
+    if (gpNextOffset == null) { gpMoreReset(); return; }
+    gpMoreFailed = true;
+    if (!more) return;
+    more.hidden = false;
+    more.classList.remove('is-load');
+    more.removeAttribute('aria-busy');
+    more.classList.add('is-retry');
+    more.setAttribute('role', 'button');
+    more.setAttribute('tabindex', '0');
+    more.textContent = L5('불러오지 못했습니다 · 다시 시도', 'Could not load · Try again', 'Không tải được · Thử lại', '読み込めませんでした · 再試行', '無法載入 · 重試');
+    const retry = function () {
+      if (gpMoreBusy) return;
+      gpMoreReset();
       gpMore();
-    }, 2500);
+    };
+    more.onclick = retry;
+    more.onkeydown = function (e) { if (e && (e.key === 'Enter' || e.key === ' ')) { try { e.preventDefault(); } catch (x) {} retry(); } };
   }
 
   function gpHide() {
@@ -5982,6 +6010,7 @@
     const note = document.getElementById('ikGpNote');
     const more = document.getElementById('ikGpMore');
     if (!box || !grid) return;
+    gpMoreFailed = false;
     let raw = (d && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
     /* 해외 맛집 칩·검색(현지어 대표 낱말로 보낸 검색)이면 음식 업종만 남긴다. */
     const foodQ = dfOverseasFoodQuery();
@@ -6018,7 +6047,12 @@
     gpDoneCount = gpTotal;
     if (more) {
       more.classList.remove('is-load');
+      more.classList.remove('is-retry');
       more.removeAttribute('aria-busy');
+      more.removeAttribute('role');
+      more.removeAttribute('tabindex');
+      more.onclick = null;
+      more.onkeydown = null;
       more.textContent = '';
       more.hidden = gpNextOffset == null;
       if (gpNextOffset != null) gpEnsureObserver(more);
@@ -8562,6 +8596,8 @@
     const hideLocalEmpty = localEmpty && gpUsable && (gpPending || gpCount > 0);
     /* 2026-12-22 — 기본 첫 화면은 3섹션 가로 캐러셀만. 전체 목록은 더보기·검색·칩을 눌렀을 때 그대로 나온다. */
     const home = dfRenderHome3();
+    /* 첫 화면 여부를 #dirFront 에 표시 — 홈이면 결과 목록이 없으므로 큰 하단 여백을 없앤다(2026-12-27) */
+    { const dfFrontEl = document.getElementById('dirFront'); if (dfFrontEl) dfFrontEl.classList.toggle('df-home', !!home); }
 
     const head = document.querySelector('#dirFront .ik-results-head');
     const ikNote = document.getElementById('ikNote');
@@ -8575,7 +8611,13 @@
     if (head) head.hidden = hideLocalEmpty || home;
     if (ikGrid) ikGrid.hidden = hideLocalEmpty || home;
     if (ikNote) ikNote.hidden = (hideLocalEmpty || home) ? true : dfIkNoteWasHidden;
-    if (home) { const moreEl = document.getElementById('ikMore'); if (moreEl) moreEl.hidden = true; }
+    /* 첫 화면(3섹션 캐러셀)에서는 결과 센티널(#ikMore·#ikGpMore)을 숨긴다 — 보이지 않는 목록에
+       「불러오는 중…」이 계속 도는 것을 막는다(2026-12-27). 목록 표시 상태가 바뀔 때 지역 목록 센티널도 다시 판단. */
+    if (home) {
+      const moreEl = document.getElementById('ikMore'); if (moreEl) moreEl.hidden = true;
+      const gpMoreEl = document.getElementById('ikGpMore'); if (gpMoreEl) gpMoreEl.hidden = true;
+    }
+    try { if (window.KAMF_IKSAN && typeof window.KAMF_IKSAN.syncMore === 'function') window.KAMF_IKSAN.syncMore(); } catch (e) {}
     if (empty) empty.hidden = true;   /* 빈 상태 문구는 AI 한 줄 요약 하나로 통일 */
 
     if (gpUsable && gpPending) {
@@ -9762,6 +9804,8 @@
     }
     renderGuestChrome();
     renderPlaceDrawer();
+    /* 첫 본문이 그려졌다 — 로딩 중 숨겨 둔 하단(본부장 카드·푸터)을 드러내 화면 출렁임을 막는다 (2026-12-27) */
+    try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {}
   }
 
   function plRoute() {

@@ -875,6 +875,28 @@
 .ik-more-s[hidden]{display:none;}
 .ik-more-s.is-load::before{content:"";width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:ik-more-spin .8s linear infinite;}
 @keyframes ik-more-spin{to{transform:rotate(360deg)}}
+/* 2026-12-27: 다음 20곳 요청이 늦거나 실패하면 스피너 대신 「다시 시도」 버튼으로 전환한다 */
+.ik-more-s.is-retry{cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:6px 0;}
+/* 2026-12-27 의장 지시: 손님 화면 하단 담당 찾기는 KAMF 본부장 1명 카드만 — agent-finder.js 미사용으로 이 스타일을 여기로 옮겼다 */
+.agent-finder{--af-ink:#0f1729;--af-muted:#5c6a7e;--af-line:#dbe2ef;--af-accent:#1d4ed8;box-sizing:border-box;width:100%;max-width:var(--af-max,1120px);margin:20px auto 0;padding:0 16px;font-family:inherit;line-height:1.45;text-align:left;color:var(--af-ink)}
+.agent-finder *,.agent-finder *::before,.agent-finder *::after{box-sizing:border-box}
+.agent-finder__inner{background:#fff;border:1px solid var(--af-line);border-radius:18px;padding:18px 18px 14px;box-shadow:0 8px 24px rgba(15,23,42,.06);overflow:hidden}
+.agent-finder__kicker{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--af-accent)}
+.agent-finder__title{margin:0 0 12px;font-size:clamp(17px,4.2vw,22px);line-height:1.3;font-weight:800;color:var(--af-ink);word-break:keep-all;overflow-wrap:anywhere}
+.agent-finder__result{display:flex;flex-wrap:wrap;gap:10px;min-width:0}
+.af-card{flex:1 1 240px;min-width:0;max-width:100%;display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:1px solid var(--af-line);border-radius:14px;background:#f8fafc;text-decoration:none;color:var(--af-ink);transition:border-color .15s,background .15s}
+.af-card:hover,.af-card:focus-visible{border-color:var(--af-accent);background:#fff}
+.af-card__badge{align-self:flex-start;font-size:11px;font-weight:800;line-height:1.4;padding:2px 8px;border-radius:999px;background:#e8efff;color:#1d4ed8;white-space:nowrap}
+.af-card--head{border-color:#0f1729;background:#0f1729;color:#fff}
+.af-card--head .af-card__badge{background:rgba(255,255,255,.16);color:#fff}
+.af-card--head .af-card__role{color:rgba(255,255,255,.82)}
+.af-card--head .af-card__go{color:#fff}
+.af-card__name{font-size:15.5px;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+.af-card__role{font-size:12.5px;line-height:1.45;color:var(--af-muted);word-break:keep-all;overflow-wrap:anywhere}
+.af-card__go{margin-top:2px;font-size:12.5px;font-weight:800;color:var(--af-accent);overflow-wrap:anywhere}
+.agent-finder__note{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--af-muted);word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:480px){.agent-finder{padding:0 12px}.agent-finder__inner{padding:14px 12px 12px;border-radius:14px}.af-card{flex:1 1 100%}}
+
 .ik-scan{margin:9px 0 0;padding:10px 12px;border:1px solid var(--mint-2);border-radius:12px;background:#F6FBF8;font-size:12px;line-height:1.55;color:#22453D;}
 .ik-scan-h{font-weight:790;font-size:12.6px;}
 .ik-scan-l{margin:5px 0 0;font-weight:700;}
@@ -3175,3 +3197,18 @@ html,body{overflow-x:clip;max-width:100%;}
 .owq-auth{padding:18px 14px;border:1px solid var(--line);border-radius:14px;text-align:center;}
 .owq-auth .pl-btn{margin-top:10px;}
 @media (max-width:520px){.qm-kv,.owq-kv{grid-template-columns:1fr;}.qm-types{grid-template-columns:1fr 1fr;}}
+
+/* ── 2026-12-27 의장 지시: 첫 화면 단순화 · 고정 화면 흔들림 방지 ───────────────────── */
+/* (1) 「지역·업종 직접 고르기」 접힘 버튼 제거 — 검색창 + 빠른 칩 + 3섹션 캐러셀만으로 탐색 */
+#dfRegionFold{display:none !important;}
+/* (2) 첫 화면(3섹션 캐러셀)에서는 결과 목록이 없으므로 #dirFront 의 큰 하단 여백(96px)을 없애
+       「KAMF 본부장」 카드가 빈 공간 없이 바로 붙는다 */
+#dirFront.df-home{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px));}
+#dirFront.df-home ~ .agent-finder{margin-top:10px;}
+/* (3) 고정 헤더가 화면 폭을 넘겨 흔들리지 않게 */
+.pl-hdr{max-width:100%;}
+.pl-hdr > *{min-width:0;}
+/* (4) 로딩 중(첫 본문 그리기 전)에는 하단 본부장 카드·푸터를 숨겨 둔다 — 빈 #dirFront 가 채워질 때 화면이 통째로 출렁이던 CLS 0.71 제거 */
+html.kamf-boot .agent-finder, html.kamf-boot footer.foot{display:none !important;}
+/* (5) 첫 화면(df-home)에서는 '누구랑, 어떤 분위기?' 필터 접힘도 내린다 — 검색창 + 빠른 칩 + 3섹션 캐러셀만으로 탐색 */
+#dirFront.df-home .df-filterrow{display:none !important;}
