@@ -7388,6 +7388,16 @@
       if (x.dong) rows.push([L5('행정동', 'Admin. dong', 'Dong hành chính', '行政洞', '行政洞'), esc(x.dong)]);
       if (x.ksicName) rows.push([L5('표준산업분류', 'Industry (KSIC)', 'Phân loại ngành', '標準産業分類', '標準產業分類'), esc(x.ksicName) + (x.ksicCode ? ' <span class="df-dt-pub-code">' + esc(x.ksicCode) + '</span>' : '')]);
       if (x.bname) rows.push([L5('건물명', 'Building', 'Tòa nhà', '建物名', '建築物名稱'), esc(x.bname)]);
+      /* 지방행정 인허가(localdata) 매칭 — 영업상태·인허가일·업태·소재지면적 (2026-12-27 2단계 전국 보강) */
+      if (x.ld) {
+        var ld = x.ld;
+        var ldStatus = String(ld.status || '').trim(), ldDetail = String(ld.dstatus || '').trim();
+        if (ldStatus) rows.push([L5('영업상태', 'License status', 'Tình trạng hoạt động', '営業状況', '營業狀態'), esc(ldStatus + (ldDetail && ldDetail !== ldStatus ? ' · ' + ldDetail : ''))]);
+        if (ld.lic) rows.push([L5('인허가일', 'Licensed on', 'Ngày cấp phép', '許可日', '許可日期'), esc(ld.lic)]);
+        if (ld.uptae) rows.push([L5('업태', 'Business type', 'Ngành nghề', '業態', '業態'), esc(ld.uptae)]);
+        if (ld.area && parseFloat(String(ld.area).replace(/,/g, '')) > 0) rows.push([L5('소재지면적', 'Floor area', 'Diện tích', '床面積', '面積'), esc(ld.area) + '㎡']);
+        if (ld.phone && !it.phone) rows.push([L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), esc(ld.phone)]);
+      }
       if (!rows.length) return;
       box.innerHTML = '<h3 class="df-dt-about-h">' + esc(L5('공개 상가정보', 'Public registry data', 'Dữ liệu đăng ký công khai', '公開店舗情報', '公開店家資料')) + '</h3>' +
         '<dl class="df-dt-pub-l">' + rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';

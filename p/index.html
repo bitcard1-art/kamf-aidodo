@@ -68,7 +68,7 @@
 <footer>
   <div class="foot"><p>KAMF 공개 정보 안내 · <a href="/">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · kamf.aidodo.kr</p></div>
 </footer>
-<script src="/assets/enrich.js?v=20261227enrich1"></script>
+<script src="/assets/enrich.js?v=20261227ld2"></script>
 <script>
 (function () {
   'use strict';
@@ -171,7 +171,7 @@
       '</div></div>' +
       '<div class="claim"><p><strong>' + esc(name) + '</strong> 사장님이신가요? 로그인하면 이 매장을 연결하고 소개·영업시간·메뉴·예약을 직접 채울 수 있습니다.</p>' +
       '<div class="links"><a class="btn p" href="' + esc(claim) + '">사장님 클레임 · 내 가게 연결 →</a></div></div>' +
-      '<p class="note">공개 상가 정보(' + esc((man.src || '소상공인시장진흥공단 상가(상권)정보')) + ')에서 가져온 기본 정보입니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 표시하지 않으며, 없는 값은 지어내지 않습니다. KAMF는 검색 순위를 보장하지 않습니다.</p>';
+      '<p class="note">공개 상가 정보(' + esc((man.src || '소상공인시장진흥공단 상가(상권)정보')) + ')에서 가져온 기본 정보입니다. 전화·영업상태·인허가일은 행정안전부 지방행정 인허가 데이터(2026-12-27 기준)입니다. 메뉴·영업시간·예약은 사장님이 연결하기 전까지 표시하지 않으며, 없는 값은 지어내지 않습니다. KAMF는 검색 순위를 보장하지 않습니다.</p>';
 
     /* 공공데이터 보강 오버레이(data/enrich/{시군구}.json, v2) — 화면을 먼저 그리고 나서 지연 로드해
        우편번호·지번주소·행정동·표준산업분류·건물명을 덧붙인다. 파일·값이 없으면 조용히 생략한다. (2026-12-27) */
@@ -192,6 +192,15 @@
         addRow('행정동', x.dong);
         addRow('표준산업분류', x.ksicName ? (x.ksicName + (x.ksicCode ? ' (' + x.ksicCode + ')' : '')) : '');
         addRow('건물명', x.bname);
+        /* 지방행정 인허가(localdata) 매칭 — 영업상태·인허가일·업태·소재지면적 (2026-12-27 2단계 전국 보강) */
+        if (x.ld) {
+          var ld = x.ld;
+          var ldS = String(ld.status || '').trim(), ldD = String(ld.dstatus || '').trim();
+          addRow('영업상태', ldS ? (ldS + (ldD && ldD !== ldS ? ' · ' + ldD : '')) : '');
+          addRow('인허가일', ld.lic);
+          addRow('업태', ld.uptae);
+          addRow('소재지면적', (ld.area && parseFloat(String(ld.area).replace(/,/g, '')) > 0) ? (ld.area + '㎡') : '');
+        }
         if (extraHtml) dl.insertAdjacentHTML('beforeend', extraHtml);
       }).catch(function () {});
     })(rowIdx);
