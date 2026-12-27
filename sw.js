@@ -1,6 +1,8 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v231-20261228clampfix';
+const VERSION = 'kamf-v232-20261228krsysdirect';
+/* 2026-12-28 — 뒤로 가기·재방문에서 옛 화면(v230 등)이 다시 뜨지 않게: 이전 셸·런타임 캐시는
+   activate 에서 전부 지운다. */
 const SHELL_CACHE = VERSION + '-shell';
 const RUNTIME_CACHE = VERSION + '-runtime';
 
@@ -145,6 +147,12 @@ self.addEventListener('activate', (event) => {
         keys.filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
+      .then(() => {
+        /* 열려 있는 탭의 옛 셸(index.html)도 즉시 새로 받게 한다 — 재방문·뒤로 가기에서 옛 화면이 뜨지 않게 */
+        return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+          list.forEach((c) => { try { c.postMessage({ type: 'kamf-sw-updated', version: VERSION }); } catch (e) {} });
+        });
+      })
   );
 });
 

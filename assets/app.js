@@ -434,15 +434,31 @@
       if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
     }
     if (!opts.noHash) {
+      const vUrl = location.pathname + location.search + (name === 'ai' ? '' : VIEW_HASH[name]);
       try {
-        history.replaceState(null, '', location.pathname + location.search + (name === 'ai' ? '' : VIEW_HASH[name]));
+        if (mode === 'owner' && !dfHistApplying && !owHistApplying) {
+          /* 사장님 화면도 뒤로 가기 스택을 지킨다 — 서랍에서 고른 화면은 서랍 항목을 바꿔 쓰고,
+             그 밖의 화면 이동은 한 단계씩 쌓는다(내 매장으로 돌아오면 그 항목을 갱신). (2026-12-28)
+             손님 화면 항목(exit·dir 등)은 건드리지 않는다 — 사장님 화면 첫 항목은 setMode 가 따로 쌓는다. */
+          const cs = dfHistState() || {};
+          if (cs.kamf === 'ow') {
+            const fromDrawer = cs.drawer === 1;
+            const st = owNowState({ view: name, drawer: 0, modal: '' });
+            if (name !== 'owner' && !fromDrawer) history.pushState(st, '', vUrl);
+            else history.replaceState(st, '', vUrl);
+          } else if (!cs.kamf) {
+            history.replaceState(owNowState({ view: name, drawer: 0, modal: '' }), '', vUrl);
+          }
+        } else {
+          history.replaceState(null, '', vUrl);
+        }
       } catch (e) {}
     }
     if (name === 'dir') applyDirFilter();
   }
 
   /* ---- site drawer (전체 메뉴) ---- */
-  function openDrawer() {
+  function openDrawer(opts) {
     const d = $('#siteDrawer'), v = $('#drawerVeil'), b = $('#menuBtn');
     if (!d || !d.hidden) return;
     d.hidden = false; if (v) v.hidden = false;
@@ -451,14 +467,18 @@
     document.body.classList.add('dw-open');
     const first = d.querySelector('.dw-item');
     if (first) setTimeout(function () { first.focus(); }, 60);
+    /* 사장님 화면에서는 서랍 열기를 한 단계로 쌓는다 — 뒤로 가기로 서랍만 닫힌다 (2026-12-28) */
+    if (mode === 'owner' && !(opts && opts.noHist)) { try { owHistPush({ drawer: 1, modal: '' }); } catch (e) {} }
   }
-  function closeDrawer() {
+  function closeDrawer(opts) {
     const d = $('#siteDrawer'), v = $('#drawerVeil'), b = $('#menuBtn');
     if (!d || d.hidden) return;
     d.classList.remove('on'); if (v) v.classList.remove('on');
     setTimeout(function () { d.hidden = true; if (v) v.hidden = true; }, 250);
     if (b) b.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('dw-open');
+    /* 사용자가 X·바깥·Escape 로 닫았으면 쌓아 둔 서랍 항목을 되돌린다 */
+    if (mode === 'owner' && opts && opts.user) { try { owHistPopDrawer(); } catch (e) {} }
   }
 
   /* ---- workspace drawer (모바일 업무 메뉴) ---- */
@@ -2052,12 +2072,12 @@
     // site drawer
     const menuBtn = $('#menuBtn');
     if (menuBtn) menuBtn.addEventListener('click', () => {
-      if ($('#siteDrawer').classList.contains('on')) closeDrawer(); else openDrawer();
+      if ($('#siteDrawer').classList.contains('on')) closeDrawer({ user: true }); else openDrawer();
     });
     const dwClose = $('#drawerClose');
-    if (dwClose) dwClose.addEventListener('click', closeDrawer);
+    if (dwClose) dwClose.addEventListener('click', () => closeDrawer({ user: true }));
     const dwVeil = $('#drawerVeil');
-    if (dwVeil) dwVeil.addEventListener('click', closeDrawer);
+    if (dwVeil) dwVeil.addEventListener('click', () => closeDrawer({ user: true }));
 
     // workspace drawer (mobile)
     const wsBtn = $('#wsMenuBtn');
@@ -2123,7 +2143,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if ($('#consentModal').classList.contains('open')) closeConsent();
-        else if ($('#siteDrawer') && $('#siteDrawer').classList.contains('on')) closeDrawer();
+        else if ($('#siteDrawer') && $('#siteDrawer').classList.contains('on')) closeDrawer({ user: true });
         else if ($('#wsNav') && $('#wsNav').classList.contains('is-open')) closeWs();
         else closePreview();
       }
@@ -7794,6 +7814,8 @@
     return false;   /* results·detail 등은 history.back() 으로 SPA popstate 복귀 */
   }
   try { window.KAMF_BACK = { onNativeBack: dfHistOnNativeBack }; } catch (e) {}
+  /* 화면 상태 확인용 (앱 동작에는 쓰지 않는다) */
+  try { window.KAMF_DEBUG = function () { return { mode: mode, activeView: activeView, owStep: owStep, hist: (history.state || null) }; }; } catch (e) {}
   /* 손님 지도 밖의 항목(사장님 모드 ?mode=owner · 매장 페이지 #store-*)을 쌓을 때도
      첫 화면의 exit 가드 위로는 새로 쌓지 않고 가드 항목을 바꿔 쓴다. */
   function dfHistPushOther(state, url) {
@@ -11117,8 +11139,11 @@
       /* 사용자가 직접 바꿀 때는 기록을 남겨 뒤로가기로 이전 모드(고객 화면 등)로 돌아가게 한다. */
       if (target !== cur) {
         if (opts.noHistory) history.replaceState(null, '', target);
+        else if (m === 'owner') history.pushState({ kamf: 'mode', mode: 'owner' }, '', target);
         else dfHistPushOther({ kamf: 'mode', mode: m }, target);
       }
+      /* 사장님 화면 기준 항목 — 이 위에 서랍·모달·단계가 한 단계씩 쌓인다 (2026-12-28 · #143168) */
+      if (m === 'owner') history.replaceState(owNowState({ drawer: 0, modal: '', view: activeView || 'owner' }), '', location.pathname + location.search + location.hash);
     } catch (e) {}
     window.scrollTo(0, 0);
     try { if (typeof fitAccountWidgetShadow === 'function') fitAccountWidgetShadow(); } catch (e) {}
@@ -11887,6 +11912,13 @@
   let owVerifyKind = '';   /* ''(나라 고르기) | 'kr' | 'jp' | 'tw' | 'vn' | 'global' */
   let owVerifyDone = '';   /* 마지막 요청 결과 안내 */
   let owVerifyKrBusy = false;   /* 국세청 확인 요청 진행 중 */
+  /* 2026-12-28 의장 지시(#143141·#143156·#143168) — 내 매장 단계·사업자번호 매핑·뒤로 가기 스택 */
+  let owLastStep = '';         /* 마지막으로 그린 단계 — 단계가 바뀌면 화면 밍으로 */
+  let owStep = '';             /* '' 자동 | 'verify'(국세청 카드) | 'sector'(업종 확인) | 'menu'(업종 메뉴) */
+  let owHintSector = '';       /* 입력한 상호명 키워드로 자동 추천한 업종 */
+  let owHistApplying = false;  /* popstate 로 사장님 화면 상태를 적용하는 중 */
+  let owHistSkipPop = false;   /* 닫기 버튼으로 직접 되돌릴 때 popstate 재적용을 건너뛴다 */
+  const OW_STORE_NAME_KEY = 'aidodo.kamf.storeName.v1';
   let owNtsBizHealth = null;    /* GET /v1/kamf/biz/health 캐시 { live, at } — 국세청 자동 확인 스위치 */
   const NTS_BIZ_API = API_BASE + '/v1/kamf/biz';
 
@@ -12104,108 +12136,320 @@
       '</section>';
   }
 
+  /* ══════════════════════════════════════════════════════════════
+     2026-12-28 영도 님 지시(#143141 · #143156) — 내 매장은 이 순서 하나로만 흐른다.
+       ① 손님 화면 → 로그인 → 내 매장(미인증): 국세청 사업자 진위확인 카드 하나만
+       ② 국세청 통과 + 이미 매핑된 사업자(케이알시스 2148782859 · 디자인웍스 4030953922):
+          업종을 다시 묻지 않고 확정 + 우리가 만든 전용 페이지 카드 + 업종 메뉴 3칸
+       ③ 매핑되지 않은 신규 사업자: 입력한 상호명 키워드로 업종을 먼저 추천 → [맞아요, 시작하기 →] 1클릭
+     국세청 진위확인 API(15081808)는 업종 코드를 주지 않으므로 상호명으로 추천한다.
+     ══════════════════════════════════════════════════════════════ */
+  const OW_BIZ_MAP = {
+    '2148782859': { sector: 'corp', page: 'https://kamf.aidodo.kr/krsys/', name: '케이알시스' },
+    '4030953922': { sector: 'build', page: 'https://kamf.aidodo.kr/design-works/', name: '디자인웍스' }
+  };
+  const OW_SECTOR_HINTS = [
+    { id: 'vet', re: /동물병원|동물의료|반려동물/ },
+    { id: 'clinic', re: /병원|의원|피부과|성형외과|치과|한의원|클리닉|의료재단/ },
+    { id: 'build', re: /인테리어|건설|건축|시공|리모델링|디자인웍스/ },
+    { id: 'food', re: /식당|카페|커피|베이커리|치킨|국밥|고기|분식|주점/ },
+    { id: 'corp', re: /\(주\)|주식회사|㈜|\(유\)|유한회사|테크|시스템|솔루션|컴퍼니/i }
+  ];
+  function owStoreNameGet() { try { return String(localStorage.getItem(OW_STORE_NAME_KEY) || ''); } catch (e) { return ''; } }
+  function owStoreNameSet(v) { try { localStorage.setItem(OW_STORE_NAME_KEY, String(v || '').trim().slice(0, 60)); } catch (e) {} }
+  function owBizMapGet() {
+    const r = owVerifyReqGet() || {};
+    const n = String(r.bizno || '').replace(/\D/g, '');
+    return (n && OW_BIZ_MAP[n]) || null;
+  }
+  function owGuessSector(name) {
+    const s = String(name || '');
+    if (!s.trim()) return '';
+    for (let i = 0; i < OW_SECTOR_HINTS.length; i++) if (OW_SECTOR_HINTS[i].re.test(s)) return OW_SECTOR_HINTS[i].id;
+    return '';
+  }
+  function owDefaultStep() {
+    if (kamfIsVerified()) return 'menu';
+    if (kamfNtsActive()) return kamfSectorById(kamfSectorGet()) ? 'menu' : 'sector';
+    return 'verify';
+  }
+  /* 내부·외부 AI 매니저 카드 (인증 완료 매장용) */
+  function owAxesHtml() {
+    return '<div class="s2-axes" role="group" aria-label="' + L5('AI 매니저 고르기', 'Choose an AI manager', 'Chọn trợ lý AI', 'AIマネージャーを選ぶ', '選擇 AI 經理') + '">' +
+      owAxisBtn('in', '🏠', L5('내부 AI 매니저', 'Inside AI manager', 'Trợ lý AI bên trong', '内側のAIマネージャー', '內部 AI 經理'), L5('예약·응대·메뉴·직원·매장 운영', 'Bookings, replies, menu, staff, store', 'Đặt chỗ, trả lời, thực đơn, nhân viên, quán', '予約・応対・メニュー・スタッフ・店舗', '預約、回應、菜單、員工、店面')) +
+      owAxisBtn('out', '🌐', L5('외부 AI 매니저', 'Outside AI manager', 'Trợ lý AI bên ngoài', '外側のAIマネージャー', '外部 AI 經理'), L5('AI 검색·지도·리뷰·홍보', 'AI search, maps, reviews, promo', 'Tìm kiếm AI, bản đồ, đánh giá, quảng bá', 'AI検索・地図・口コミ・宣伝', 'AI 搜尋、地圖、評論、宣傳')) +
+      '</div><section class="s2-pane" id="s2Pane" hidden></section>';
+  }
+  /* ① 미인증 — 국세청 사업자 진위확인 카드 하나만 (다른 메뉴·업종 선택·3단계 안내 없음) */
+  function owNtsCardHtml(krCountry) {
+    const req = owVerifyReqGet() || {};
+    const live = !!(owNtsBizHealth && owNtsBizHealth.live);
+    if (!krCountry) {
+      return '<section class="ow-nts" id="owNtsCard">' +
+        '<p class="ow-nts-q">' + L5('사업자 인증을 마치면 내 가게 메뉴가 열립니다.', 'Finish the business check and your store menus open.', 'Hoàn tất xác minh doanh nghiệp để mở menu quán.', '事業者認証が終わるとお店のメニューが開きます。', '完成營業登記驗證後，店家選單就會開啟。') + '</p>' +
+        '<button type="button" class="vf-btn primary" data-owverify>' + L5('사업자 인증하기 →', 'Verify my business →', 'Xác minh doanh nghiệp →', '事業者認証する →', '驗證營業登記 →') + '</button>' +
+        '<p class="vf-note">' + L5('나라에 맞는 확인 방법으로 10~20초 안에 확인합니다. 인증 전에는 내 화면에만 보입니다.', 'It checks with the method for your country in 10–20 seconds. Until then it shows only on your screen.', 'Kiểm tra theo cách của quốc gia bạn trong 10–20 giây. Trước đó chỉ hiện trên màn hình của bạn.', '国の確認方法で10〜20秒で確認します。認証前は自分の画面にだけ表示されます。', '依所在國方式於 10~20 秒內確認。驗證前只顯示在您的畫面。') + '</p>' +
+        '</section>';
+    }
+    return '<section class="ow-nts" id="owNtsCard">' +
+      '<p class="vf-chip ' + (live ? 'is-live' : 'is-wait') + '">' + (live
+        ? '● ' + L5('국세청 사업자등록정보 진위확인 API — LIVE', 'National Tax Service business check API — LIVE', 'API xác minh hồ sơ doanh nghiệp — LIVE', '国税庁 事業者登録情報の真偽確認 API — LIVE', '國稅廳營業登記資料真偽確認 API — LIVE')
+        : '○ ' + L5('국세청 자동 확인 준비 중 · 담당자 확인', 'National tax check coming soon · staff review', 'Xác minh thuế đang chuẩn bị · nhân viên kiểm tra', '国税庁の自動確認は準備中・担当者が確認', '國稅廳自動確認準備中 · 專人確認')) + '</p>' +
+      '<p class="ow-nts-q">' + L5('사업자등록증에 적힌 3가지만 적어 주세요. 국세청 사업자등록정보와 그 자리에서 대조합니다.', 'Just 3 things from your business registration — we compare them with the national tax records right away.', 'Chỉ 3 thông tin trên giấy đăng ký kinh doanh — đối chiếu ngay với hồ sơ thuế.', '事業者登録証の3項目だけ入力してください。国税庁の事業者情報とその場で照合します。', '只要填營業登記證上的 3 項，馬上與國稅廳營業登記資料比對。') + '</p>' +
+      '<form id="verifyKrForm" class="vf-form" autocomplete="off">' +
+        '<label class="vf-f">' + L5('사업자등록번호', 'Business registration number', 'Mã số doanh nghiệp', '事業者登録番号', '營業登記號') + '<input name="bizno" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="123-45-67890" required value="' + esc(req.bizno || '') + '"></label>' +
+        '<label class="vf-f">' + L5('대표자명', 'Representative name', 'Tên người đại diện', '代表者名', '代表人姓名') + '<input name="ceo" autocomplete="off" maxlength="40" required value="' + esc(req.ceo || '') + '"></label>' +
+        '<label class="vf-f">' + L5('개업일자', 'Opening date', 'Ngày mở cửa', '開業日', '開業日期') + '<input name="opendate" type="date" required value="' + esc(req.opendate || '') + '"></label>' +
+        '<label class="vf-f">' + L5('상호명 (선택)', 'Business name (optional)', 'Tên quán (tùy chọn)', '屋号（任意）', '店名（選填）') + '<input name="store" autocomplete="off" maxlength="60" placeholder="' + L5('예: 하늘피부과의원 · 디자인웍스', 'e.g. Haneul Skin Clinic · Design Works', 'Ví dụ: Haneul Skin Clinic · Design Works', '例：ハヌル皮膚科・デザイン工房', '例：하늘피부과의원 · 디자인웍스') + '" value="' + esc(owStoreNameGet() || '') + '"></label>' +
+        '<button type="submit" class="vf-btn primary">' + L5('국세청 사업자 확인하기 →', 'Check with the tax office →', 'Kiểm tra với cơ quan thuế →', '国税庁で確認する →', '向國稅廳確認 →') + '</button>' +
+      '</form>' +
+      '<p class="vf-note">' + (live
+        ? L5('국세청 사업자등록정보와 자동 대조합니다. 일치해도 번호만으로 다른 사람의 가게를 연결할 수 없어 최종 공개는 매장 전화 인증 후에 열립니다.', 'Checked automatically against the national tax records. Even if it matches, a number alone cannot claim someone else’s store — the final public listing opens after store phone verification.', 'Tự động đối chiếu với hồ sơ thuế. Dù khớp, một mình mã số không thể chiếm quán người khác — công khai cuối cùng mở sau xác minh điện thoại của quán.', '国税庁の事業者情報と自動で照合します。一致しても番号だけで他人の店舗は連携できないため、最終公開は店舗の電話認証後に開きます。', '與國稅廳營業登記資料自動比對。即使一致，單憑號碼也不能連結別人的店家，最終公開會在店家電話驗證後開啟。')
+        : L5('국세청 자동 확인이 연결되기 전에는 담당자가 직접 확인합니다.', 'Until the automatic check is connected, our staff checks it by hand.', 'Trước khi nối tự động, nhân viên kiểm tra thủ công.', '自動確認の接続前は担当者が手で確認します。', '自動確認尚未串接前，由專人人工確認。')) + '</p>' +
+      '</section>';
+  }
+  /* ③ 미매핑 사업자 — 상호명 키워드로 업종을 먼저 추천하고 1클릭으로 시작 */
+  function owSectorStepHtml() {
+    const curId = kamfSectorGet();
+    const cur = kamfSectorById(curId);
+    const hint = cur || kamfSectorById(owHintSector || owGuessSector(owStoreNameGet()));
+    const name = owStoreNameGet();
+    if (hint) {
+      return '<section class="s2-sector" id="owSectorBlock">' +
+        '<section class="ow-rec" id="owRecCard">' +
+          '<p class="ow-rec-k">' + (cur
+            ? L5('지금 고른 업종이에요', 'This is the type you chose', 'Đây là ngành bạn đã chọn', '今選んでいる業種です', '這是您選的業種')
+            : (name
+              ? L5('상호명 「' + name + '」로 보아', 'From your business name “' + name + '”', 'Theo tên quán “' + name + '”', '屋号「' + name + '」から見て', '依店名「' + name + '」判斷')
+              : L5('사업자 정보로 보아', 'From your business details', 'Theo thông tin doanh nghiệp', '事業者情報から見て', '依營業登記資料判斷'))) + '</p>' +
+          '<p class="ow-rec-t">' + hint.emoji + ' <b>' + esc(L5.apply(null, hint.name)) + '</b></p>' +
+          '<p class="ow-rec-d">' + esc(L5.apply(null, hint.sub)) + '</p>' +
+          '<button type="button" class="vf-btn primary" data-sectorok="' + hint.id + '">' + (cur
+            ? L5('이 업종으로 시작하기 →', 'Start with this type →', 'Bắt đầu với ngành này →', 'この業種で始める →', '以這個業種開始 →')
+            : L5('맞아요, 시작하기 →', 'Yes, start →', 'Đúng rồi, bắt đầu →', 'はい、始める →', '對了，開始 →')) + '</button>' +
+        '</section>' +
+        '<details class="s2-sector-fold ow-recfold"><summary><span class="s2-sector-cur">' + L5('다른 업종이에요', 'It is another type', 'Ngành nghề khác', '別の業種です', '是其他業種') + '</span><em>' + L5('고르기', 'choose', 'chọn', '選ぶ', '選擇') + '</em></summary>' + owSectorPickHtml(curId) + '</details>' +
+        '</section>';
+    }
+    return '<section class="s2-sector" id="owSectorBlock">' +
+      '<p class="s2-sector-lead">' + L5('국세청 확인이 끝났어요. 업종만 고르면 맞는 메뉴 3칸이 바로 열립니다. 나중에 언제든 바꿀 수 있어요.', 'The tax check is done. Choose your type and the right 3 menus open right away — you can change it any time.', 'Đã xác minh thuế. Chọn ngành nghề là 3 menu phù hợp mở ngay — đổi lúc nào cũng được.', '国税庁の確認が終わりました。業種を選ぶと合ったメニュー3枠がすぐ開きます。あとでいつでも変更できます。', '國稅廳確認完成。選好業種，符合需求的 3 個選單立刻開啟，之後隨時可以更改。') + '</p>' +
+      owSectorPickHtml(curId) + '</section>';
+  }
+  function owMenuItemsHtml(sel) {
+    return '<div class="s2-items">' + sel.items.map(function (it) {
+      return '<button type="button" class="s2-item" data-ow="' + it.ow + '">' +
+        '<span class="s2-item-ico" aria-hidden="true">' + it.ico + '</span>' +
+        '<span class="s2-item-t"><b>' + esc(L5.apply(null, it.t)) + '</b><em>' + esc(L5.apply(null, it.d)) + '</em></span>' +
+        '<span class="s2-item-go" aria-hidden="true">→</span></button>';
+    }).join('') + '</div>';
+  }
+  function owSectorFoldHtml(sel) {
+    return '<details class="s2-sector-fold"><summary><span class="s2-sector-cur">' + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + '</span><em>' + L5('업종 바꾸기', 'Change type', 'Đổi ngành nghề', '業種を変える', '更改業種') + '</em></summary>' + owSectorPickHtml(sel.id) + '</details>';
+  }
+  /* ② 매핑된 사업자 — 우리가 이미 만들어 둔 전용 페이지를 바로 연다 */
+  function owMappedCardHtml(mapped, sel) {
+    return '<section class="ow-mapped" id="owMappedCard">' +
+      '<p class="ow-mapped-k">' + L5('국세청 확인 완료 · 이미 만들어 둔 페이지가 있어요', 'Tax check done · the page we built for you is ready', 'Đã xác minh thuế · trang chúng tôi đã làm sẵn sàng', '国税庁の確認完了 · すでに用意したページがあります', '國稅廳確認完成 · 我們已為您做好頁面') + '</p>' +
+      '<p class="ow-mapped-t"><b>' + esc(mapped.name) + '</b>' + (sel ? '<span>' + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + '</span>' : '') + '</p>' +
+      '<a class="ow-mapped-go" href="' + esc(mapped.page) + '" target="_blank" rel="noopener">' + L5('내 기업 페이지 열기', 'Open my company page', 'Mở trang doanh nghiệp', '企業ページを開く', '開啟我的企業頁面') + ' ↗</a>' +
+      '<p class="ow-mapped-u">' + esc(mapped.page) + '</p>' +
+      '</section>';
+  }
   function renderOwnerHome() {
     const host = document.querySelector('#ownerHome');
     if (!host) return;
     if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { window.KAMF_DW_OWNER.renderHome(host); return; }
     const verified = kamfIsVerified();
     const ntsOk = !!kamfNtsActive();
-    const vreq = owVerifyReqGet();
-    const selId = kamfSectorGet();
-    const sel = kamfSectorById(selId);
     const krCountry = kamfCountryNow() === 'kr';
-    const title = (ntsOk && !verified)
-      ? (sel ? sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + L5(' 메뉴예요', ' menu', ' — thực đơn', 'のメニューです', ' 選單') : L5('어떤 업종인가요?', 'What type of business?', 'Bạn thuộc ngành nghề nào?', 'どの業種ですか？', '是哪一種業種？'))
-      : L5('무엇을 도와드릴까요?', 'What can I help you with?', 'Tôi giúp gì được cho bạn?', '何をお手伝いしましょうか？', '我可以幫您什麼？');
-    const badge = verified
-      ? L5('✓ 인증 완료 · 손님 화면에 공개 중', '✓ Verified · shown to guests', '✓ Đã xác minh · đang hiển thị cho khách', '✓ 認証済み・お客様画面に公開中', '✓ 已驗證 · 正顯示在顧客畫面')
-      : (ntsOk
-        ? L5('✓ 국세청 인증 완료 · 계속사업자', '✓ National tax check done · active business', '✓ Đã xác minh thuế · đang hoạt động', '✓ 国税庁認証済み・継続事業者', '✓ 國稅廳驗證完成 · 持續營業者')
-        : L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證'));
-    let stateDesc = '';
-    if (!verified) {
-      if (ntsOk) {
-        stateDesc = '<p class="s2-state-d s2-state-ok">' + L5('국세청 사업자 진위확인 완료 · 전화 인증 준비 중', 'National tax business check complete · phone verification coming soon', 'Đã xác minh doanh nghiệp thuế · xác minh điện thoại đang chuẩn bị', '国税庁の事業者確認済み · 電話認証は準備中', '國稅廳營業登記驗證完成 · 電話驗證準備中') + '</p>';
-      } else {
-        stateDesc = '<p class="s2-state-d">' + L5('여기서 바꾼 내용은 내 화면에만 보여요. 손님 화면의 주소·별점·지도·영업정보는 바뀌지 않아요.', 'Changes here show only on your screen. The address, rating, map and hours on the guest screen stay the same.', 'Thay đổi ở đây chỉ hiện trên màn hình của bạn. Địa chỉ, điểm, bản đồ và giờ trên trang khách không đổi.', 'ここでの変更は自分の画面にだけ表示されます。お客様画面の住所・評価・地図・営業情報は変わりません。', '這裡的修改只會顯示在您的畫面。顧客畫面的地址、評分、地圖與營業資訊不會改變。') + '</p>';
-      }
-    }
-    let cta = '';
-    if (!verified) {
-      if (ntsOk) {
-        /* 업종을 아직 안 골랐을 때만 초록 버튼 — 고른 뒤에는 업종 메뉴가 바로 아래에 보인다 */
-        if (!sel) cta = '<button type="button" class="s2-pub" data-vgoto="#owSectorPick">' + L5('업종 선택하고 시작하기', 'Choose a type and start', 'Chọn ngành nghề và bắt đầu', '業種を選んで始める', '選擇業種並開始') + ' →</button>';
-      } else {
-        cta = '<button type="button" class="s2-pub" data-owverify>' + (krCountry
-          ? L5('국세청 사업자 인증하고 공개하기', 'Verify with the tax office and go live', 'Xác minh thuế nhà nước rồi công khai', '国税庁で事業者認証して公開する', '完成國稅廳營業登記認證後公開')
-          : L5('사업자 인증하고 공개하기', 'Verify your business and go live', 'Xác minh doanh nghiệp rồi công khai', '事業者認証して公開する', '完成營業登記認證後公開')) + ' →</button>' +
-          '<p class="s2-pub-hint">' + L5('로그인 직후 사장님 인증: ', 'Owner check right after sign-in: ', 'Xác minh chủ quán ngay sau đăng nhập: ', 'ログイン直後のオーナー認証：', '登入後立即驗證老闆身分：') + esc(kamfCountryVerifyHint()) + '</p>';
-      }
-    }
-    const reqHtml = (!verified && !ntsOk && vreq)
-      ? '<p class="s2-req">' + L5('검토 요청을 받아 두었어요. 담당자가 확인한 뒤 공개로 바꿔 드려요. 아직 손님 화면에는 공개되지 않아요.', 'We received your review request. Our staff will check it, then switch it to public. It is not shown on the guest screen yet.', 'Đã nhận yêu cầu kiểm tra. Nhân viên sẽ xem xét rồi chuyển sang công khai. Chưa hiển thị trên trang khách.', '確認依頼を受け付けました。担当者が確認してから公開に切り替えます。まだお客様画面には公開されていません。', '已收到審核請求。負責人確認後會轉為公開。尚未公開在顧客畫面。') + '</p>'
-      : '';
-    const axesHtml = '<div class="s2-axes" role="group" aria-label="' + L5('AI 매니저 고르기', 'Choose an AI manager', 'Chọn trợ lý AI', 'AIマネージャーを選ぶ', '選擇 AI 經理') + '">' +
-      owAxisBtn('in', '🏠', L5('내부 AI 매니저', 'Inside AI manager', 'Trợ lý AI bên trong', '内側のAIマネージャー', '內部 AI 經理'), L5('예약·응대·메뉴·직원·매장 운영', 'Bookings, replies, menu, staff, store', 'Đặt chỗ, trả lời, thực đơn, nhân viên, quán', '予約・応対・メニュー・スタッフ・店舗', '預約、回應、菜單、員工、店面')) +
-      owAxisBtn('out', '🌐', L5('외부 AI 매니저', 'Outside AI manager', 'Trợ lý AI bên ngoài', '外側のAIマネージャー', '外部 AI 經理'), L5('AI 검색·지도·리뷰·홍보', 'AI search, maps, reviews, promo', 'Tìm kiếm AI, bản đồ, đánh giá, quảng bá', 'AI検索・地図・口コミ・宣伝', 'AI 搜尋、地圖、評論、宣傳')) +
-      '</div><section class="s2-pane" id="s2Pane" hidden></section>';
-    let bodyHtml = '';
+    const sel = kamfSectorById(kamfSectorGet());
+    const mapped = owBizMapGet();
+    const step = verified ? 'menu' : (owStep || owDefaultStep());
+    const eyebrow = '<p class="eyebrow">' + L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') + '</p>';
+    let inner = '';
     if (verified) {
-      bodyHtml = axesHtml + owExtraSectionHTML();
-    } else if (ntsOk) {
-      if (!sel) {
-        /* 국세청 통과 직후 — 업종 5종 선택 카드만 먼저 보여 준다. 내부/외부 AI 매니저 카드는 내보내지 않는다. */
-        bodyHtml = '<section class="s2-sector" id="owSectorBlock">' +
-          '<p class="s2-sector-lead">' + L5('고른 업종에 맞는 메뉴만 보여 드려요. 나중에 언제든 바꿀 수 있어요.', 'We show only the menus that fit the type you choose. You can change it any time.', 'Chúng tôi chỉ hiển thị menu phù hợp với ngành bạn chọn. Có thể đổi bất cứ lúc nào.', '選んだ業種に合うメニューだけを表示します。あとでいつでも変更できます。', '只會顯示符合所選業種的選單，之後隨時可以更改。') + '</p>' +
-          owSectorPickHtml('') + '</section>';
-      } else if (sel.id === 'food') {
-        /* 음식·카페 — 기존 내부/외부 AI 매니저 카드를 그대로 보여 준다 */
-        bodyHtml = '<details class="s2-sector-fold"><summary><span class="s2-sector-cur">' + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + '</span><em>' + L5('업종 바꾸기', 'Change type', 'Đổi ngành nghề', '業種を変える', '更改業種') + '</em></summary>' + owSectorPickHtml(sel.id) + '</details>' +
-          axesHtml + owExtraSectionHTML();
-      } else {
-        /* 나머지 4개 업종 — 내부/외부 AI 매니저 카드 숨김, 업종 전용 메뉴 3칸으로 완전 교체 */
-        bodyHtml = '<details class="s2-sector-fold"><summary><span class="s2-sector-cur">' + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + '</span><em>' + L5('업종 바꾸기', 'Change type', 'Đổi ngành nghề', '業種を変える', '更改業種') + '</em></summary>' + owSectorPickHtml(sel.id) + '</details>' +
-          '<section class="s2-sector-menu" id="owSectorMenu">' +
-            '<h3 class="s2-sector-h">' + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) + ' ' + L5('메뉴', 'menu', '— menu', 'メニュー', '選單') + '</h3>' +
-            '<div class="s2-items">' + sel.items.map(function (it) {
-              return '<button type="button" class="s2-item" data-ow="' + it.ow + '">' +
-                '<span class="s2-item-ico" aria-hidden="true">' + it.ico + '</span>' +
-                '<span class="s2-item-t"><b>' + esc(L5.apply(null, it.t)) + '</b><em>' + esc(L5.apply(null, it.d)) + '</em></span>' +
-                '<span class="s2-item-go" aria-hidden="true">→</span></button>';
-            }).join('') + '</div>' +
-          '</section>';
-      }
-    } else {
-      /* 아직 국세청 인증 전 — 내부/외부 AI 매니저 대신 인증 후 열리는 순서를 안내 */
-      bodyHtml = '<section class="s2-how">' +
-        '<h3 class="s2-sector-h">' + L5('국세청 사업자 인증 후 이렇게 열려요', 'This opens after the national tax check', 'Sau khi xác minh thuế nhà nước sẽ mở như sau', '国税庁の事業者確認後にこのように開きます', '完成國稅廳營業登記驗證後會這樣開啟') + '</h3>' +
-        '<ol class="s2-howlist">' +
-          '<li><b>1</b><span>' + L5('국세청 사업자 진위확인', 'National tax business check', 'Xác minh doanh nghiệp thuế', '国税庁の事業者確認', '國稅廳營業登記驗證') + '<em>' + L5('사업자등록증의 3가지로 국세청 정보와 대조', 'Checked against the national tax records with 3 details from your registration', 'Đối chiếu với hồ sơ thuế bằng 3 thông tin trên giấy đăng ký', '事業者登録証の3項目で国税庁の情報と照合', '以營業登記證的3項資料與國稅廳資料比對') + '</em></span></li>' +
-          '<li><b>2</b><span>' + L5('업종 선택', 'Choose your business type', 'Chọn ngành nghề', '業種を選ぶ', '選擇業種') + '<em>' + L5('음식·카페 · 건설·인테리어 · 일반 기업 · 병의원 · 동물병원', 'Food & café · Construction & interior · Company · Clinic & hospital · Animal hospital', 'Ẩm thực · Xây dựng · Doanh nghiệp · Bệnh viện · Thú y', '飲食・カフェ · 建設・インテリア · 一般企業 · 病院・クリニック · 動物病院', '餐飲咖啡 · 建設裝修 · 一般企業 · 醫院診所 · 動物醫院') + '</em></span></li>' +
-          '<li><b>3</b><span>' + L5('업종에 맞는 메뉴 3칸', '3 menus for your business type', '3 ô menu phù hợp ngành nghề', '業種に合ったメニュー3枠', '符合業種的3個選單') + '<em>' + L5('내 매장에 필요한 관리 메뉴만 바로 보여 드려요', 'Only the management menus your store needs', 'Chỉ hiển thị các menu quản lý quán bạn cần', '自店に必要な管理メニューだけをすぐに表示', '只顯示您店家需要的管理選單') + '</em></span></li>' +
-        '</ol></section>';
-    }
-    host.innerHTML = '' +
-      '<div class="s2">' +
-        '<div class="s2-head">' +
-          '<p class="eyebrow">' + L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') + '</p>' +
-          '<h2 class="s2-title">' + title + '</h2>' +
-          '<div class="s2-state ' + ((verified || ntsOk) ? 'is-ok' : 'is-trial') + '" id="owStatusBadge">' + badge + '</div>' +
-          owDemoStoreCardHTML() +
-          stateDesc + cta + reqHtml +
+      inner = '<div class="s2-head">' + eyebrow +
+        '<h2 class="s2-title">' + L5('무엇을 도와드릴까요?', 'What can I help you with?', 'Tôi giúp gì được cho bạn?', '何をお手伝いしましょうか？', '我可以幫您什麼？') + '</h2>' +
+        '<div class="s2-state is-ok" id="owStatusBadge">' + L5('✓ 인증 완료 · 손님 화면에 공개 중', '✓ Verified · shown to guests', '✓ Đã xác minh · đang hiển thị cho khách', '✓ 認証済み・お客様画面に公開中', '✓ 已驗證 · 正顯示在顧客畫面') + '</div>' +
+        owDemoStoreCardHTML() +
+        '</div>' + owAxesHtml() + owExtraSectionHTML();
+    } else if (!ntsOk) {
+      inner = '<div class="s2-head">' + eyebrow +
+        '<h2 class="s2-title">' + L5('국세청 사업자 진위확인', 'National tax business check', 'Xác minh doanh nghiệp thuế', '国税庁 事業者確認', '國稅廳營業登記驗證') + '</h2>' +
+        '<div class="s2-state is-trial" id="owStatusBadge">' + L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證') + '</div>' +
+        '</div>' + owNtsCardHtml(krCountry);
+    } else if (step === 'verify') {
+      /* 뒤로 가기로 국세청 카드 단계에 돌아온 경우 — 이미 통과한 확인 결과를 한 장으로 보여 준다 */
+      const req = owVerifyReqGet() || {};
+      const fmtNo = String(req.bizno || '').replace(/(\d{3})(\d{2})(\d{5})/, '$1-$2-$3');
+      inner = '<div class="s2-head">' + eyebrow +
+        '<h2 class="s2-title">' + L5('국세청 사업자 확인 완료', 'National tax business check complete', 'Đã xác minh doanh nghiệp thuế', '国税庁 事業者確認 完了', '國稅廳營業登記驗證完成') + '</h2>' +
+        '<div class="s2-state is-ok" id="owStatusBadge">' + L5('✓ 국세청 인증 완료 · 계속사업자', '✓ National tax check done · active business', '✓ Đã xác minh thuế · đang hoạt động', '✓ 国税庁認証済み・継続事業者', '✓ 國稅廳驗證完成 · 持續營業者') + '</div>' +
         '</div>' +
-        bodyHtml +
-      '</div>';
+        '<section class="ow-nts" id="owNtsCard">' +
+          '<p class="vf-ok">' + L5('✓ 국세청 사업자등록정보와 일치합니다(계속사업자).', '✓ It matches the national tax business records (an active business).', '✓ Khớp với hồ sơ doanh nghiệp thuế (đang hoạt động).', '✓ 国税庁の事業者情報と一致しました（継続事業者）。', '✓ 與國稅廳營業登記資料一致（持續營業者）。') + '</p>' +
+          '<p class="vf-note">' + (req.store_name ? esc(String(req.store_name)) + ' · ' : '') + (fmtNo ? L5('사업자등록번호 ', 'Business no. ', 'Mã số doanh nghiệp ', '事業者登録番号 ', '營業登記號 ') + esc(fmtNo) : '') +
+            (sel ? ' · ' + L5('업종 ', 'type ', 'ngành ', '業種 ', '業種 ') + sel.emoji + ' ' + esc(L5.apply(null, sel.name)) : '') + '</p>' +
+          '<div class="ow-nts-acts">' +
+            '<button type="button" class="vf-btn primary" data-stepmenu>' + L5('내 매장 메뉴로 →', 'Go to my store menus →', 'Đến menu quán tôi →', '自店メニューへ →', '前往我的店家選單 →') + '</button>' +
+            '<button type="button" class="vf-btn" data-stepretry>' + L5('다른 사업자로 다시 확인', 'Check again with another business', 'Xác minh lại với mã khác', '別の事業者でやり直す', '用其他營業登記重新驗證') + '</button>' +
+          '</div>' +
+        '</section>';
+    } else if (step === 'sector') {
+      inner = '<div class="s2-head">' + eyebrow +
+        '<h2 class="s2-title">' + L5('어떤 업종인가요?', 'What type of business?', 'Bạn thuộc ngành nghề nào?', 'どの業種ですか？', '是哪一種業種？') + '</h2>' +
+        '<div class="s2-state is-ok" id="owStatusBadge">' + L5('✓ 국세청 인증 완료 · 계속사업자', '✓ National tax check done · active business', '✓ Đã xác minh thuế · đang hoạt động', '✓ 国税庁認証済み・継続事業者', '✓ 國稅廳驗證完成 · 持續營業者') + '</div>' +
+        '</div>' + owSectorStepHtml();
+    } else {
+      const cur = sel || kamfSectorById('corp');
+      inner = '<div class="s2-head">' + eyebrow +
+        '<h2 class="s2-title">' + cur.emoji + ' ' + esc(L5.apply(null, cur.name)) + L5(' 메뉴예요', ' menu', ' — menu', 'のメニューです', ' 選單') + '</h2>' +
+        '<div class="s2-state is-ok" id="owStatusBadge">' + L5('✓ 국세청 인증 완료 · 계속사업자', '✓ National tax check done · active business', '✓ Đã xác minh thuế · đang hoạt động', '✓ 国税庁認証済み・継続事業者', '✓ 國稅廳驗證完成 · 持續營業者') + '</div>' +
+        '</div>' +
+        (mapped ? owMappedCardHtml(mapped, cur) : '') +
+        '<section class="s2-sector-menu" id="owSectorMenu">' +
+          '<h3 class="s2-sector-h">' + cur.emoji + ' ' + esc(L5.apply(null, cur.name)) + ' ' + L5('메뉴', 'menu', 'menu', 'メニュー', '選單') + '</h3>' +
+          owMenuItemsHtml(cur) +
+        '</section>' +
+        owSectorFoldHtml(cur);
+    }
+    host.innerHTML = '<div class="s2">' + inner + '</div>';
     renderS2Pane();
-    /* 로그인 직후 한국 매장 안내 — 국세청 진위확인 API 상태(health)가 확인되면 LIVE 표기를 맞춘다 */
+    /* 단계가 바뀌면 화면 밍으로 — 국세청 카드 → 메뉴 등에서 스크롤이 남아 있지 않게 */
+    if (owLastStep !== step && activeView === 'owner') {
+      setTimeout(function () { try { window.scrollTo(0, 0); } catch (e) {} }, 0);
+    }
+    owLastStep = step;
+    /* 국세청 LIVE 배지 — 한 번만 확인하고, 입력 중이면 다시 그리지 않는다 */
     if (!verified && !ntsOk && krCountry && !owNtsBizHealth) {
       owNtsHealth().then(function () {
         try {
-          const hint = host.querySelector('.s2-pub-hint');
-          if (hint) hint.textContent = L5('로그인 직후 사장님 인증: ', 'Owner check right after sign-in: ', 'Xác minh chủ quán ngay sau đăng nhập: ', 'ログイン直後のオーナー認証：', '登入後立即驗證老闆身分：') + kamfCountryVerifyHint();
+          const f = document.getElementById('verifyKrForm');
+          if (!f) return;
+          if ((f.bizno && f.bizno.value) || (f.ceo && f.ceo.value) || (f.opendate && f.opendate.value)) return;
+          renderOwnerHome();
         } catch (e) {}
       });
     }
+  }
+  /* 국세청 통과 직후 — 매핑된 사업자면 업종을 묻지 않고 확정하고 전용 페이지 카드를 붙인다 */
+  function owAfterNtsPass(bizno, storeName) {
+    owStoreNameSet(storeName || '');
+    const mapped = OW_BIZ_MAP[String(bizno || '').replace(/\D/g, '')] || null;
+    if (mapped) {
+      kamfSectorSet(mapped.sector);
+      owHintSector = '';
+      owStep = 'menu';
+    } else {
+      owHintSector = owGuessSector(storeName || '');
+      if (owHintSector) kamfSectorSet('');
+      owStep = 'sector';
+    }
+    try { if (mode === 'owner' && dfHistRawKind() === 'ow') owHistPush({ step: owStep, modal: '', drawer: 0, view: 'owner' }); } catch (e) {}
+  }
+  /* ── 사장님 화면 히스토리 (2026-12-28 · #143168) ─────────────────────────
+     안드로이드 하단 뒤로 가기가 앱을 빠져나가지 않고 한 단계씩 되돌아간다.
+       ☰ 서랍 열림 → 뒤로 → 서랍 닫힘
+       국세청 인증 모달 열림 → 뒤로 → 모달 닫힘
+       업종 메뉴(대시보드) → 뒤로 → 업종 확인 → 뒤로 → 국세청 카드 → 뒤로 → 손님 화면
+     손님 화면 스택(dfHist*)과 같은 프레임에 {kamf:'ow'} 항목을 쌓는다. */
+  function owNowState(extra) {
+    const d = document.getElementById('siteDrawer');
+    const m = document.querySelector('.modal.open');
+    return Object.assign({
+      kamf: 'ow',
+      view: activeView || 'owner',
+      step: owStep || owDefaultStep(),
+      drawer: (d && d.classList.contains('on')) ? 1 : 0,
+      modal: m ? m.id : ''
+    }, extra || {});
+  }
+  function owHistReplace(extra) {
+    try { history.replaceState(owNowState(extra), '', dfHistUrl()); } catch (e) {}
+  }
+  function owHistPush(extra) {
+    if (dfHistApplying || owHistApplying) return;
+    const st = owNowState(extra);
+    const cur = dfHistState() || {};
+    if (cur.kamf !== 'ow') { try { history.replaceState(st, '', dfHistUrl()); } catch (e) {} return; }
+    if (cur.view === st.view && cur.step === st.step && cur.drawer === st.drawer && cur.modal === st.modal) return;
+    try { history.pushState(st, '', dfHistUrl()); } catch (e) {}
+  }
+  function owHistPopDrawer() {
+    if (dfHistApplying || owHistApplying) return;
+    const cs = dfHistState() || {};
+    if (cs.kamf !== 'ow' || cs.drawer !== 1) return;
+    setTimeout(function () {
+      const n = dfHistState() || {};
+      if (n.kamf === 'ow' && n.drawer === 1) { owHistSkipPop = true; try { history.back(); } catch (e) { owHistSkipPop = false; } }
+    }, 0);
+  }
+  function owHistApply(st) {
+    st = st || {};
+    owHistApplying = true;
+    try {
+      const mid = String(st.modal || '');
+      document.querySelectorAll('.modal.open').forEach(function (m) {
+        if (m.id === mid) return;
+        try { closeModal(m.id); } catch (e) { m.classList.remove('open'); m.hidden = true; }
+      });
+      if (mid) {
+        const el = document.getElementById(mid);
+        if (el && !el.classList.contains('open')) {
+          el.hidden = false; el.classList.add('open'); document.body.style.overflow = 'hidden';
+          if (mid === 'verifyModal') { try { renderVerify(); syncVerifyModalBox(); } catch (e) {} }
+        }
+      } else if (!document.querySelector('.modal.open')) {
+        try { document.body.style.overflow = ''; } catch (e) {}
+      }
+      const dr = document.getElementById('siteDrawer');
+      if (st.drawer) { if (dr && !dr.classList.contains('on')) { try { openDrawer({ noHist: true }); } catch (e) {} } }
+      else if (dr && dr.classList.contains('on')) { try { closeDrawer(); } catch (e) {} }
+      owStep = String(st.step || '');
+      const v = String(st.view || 'owner');
+      if (v !== activeView) { try { switchView(v, { noHash: true, keepScroll: true }); } catch (e) {} }
+      if (v === 'owner') { try { renderOwnerHome(); } catch (e) {} }
+      try { renderOwnerBanner(); renderOwnerDrawer(); } catch (e) {}
+    } finally { owHistApplying = false; }
+  }
+  function owExitToGuest() {
+    try { setMode('guest', { keepTab: true, noHistory: true }); } catch (e) {}
+    try {
+      const u = new URL(location.href);
+      if (u.searchParams.get('mode')) {
+        u.searchParams.delete('mode');
+        history.replaceState(history.state, '', u.pathname + (u.search || '') + (u.hash || ''));
+      }
+    } catch (e) {}
+  }
+  function kamfOwOnPop(ev) {
+    const st = (ev && ev.state) || {};
+    const k = st.kamf || '';
+    if (k === 'ow') {
+      if (mode !== 'owner') {
+        let allowed = false;
+        try { allowed = !!ownerGate.allowed || !!aidodoSessionNow(); } catch (e) {}
+        if (!allowed) return false;
+        try { setMode('owner', { noHistory: true }); } catch (e) {}
+        try { history.replaceState(st, '', dfHistUrl()); } catch (e) {}
+      }
+      owHistApply(st);
+      return true;
+    }
+    if (mode !== 'owner') return false;
+    if (owHistSkipPop) { owHistSkipPop = false; return true; }
+    owExitToGuest();
+    if (k === 'results' || k === 'detail' || k === 'suggest' || k === 'sheet') { try { dfHistOnPop(ev); } catch (e) {} }
+    else {
+      try {
+        if (!k) history.replaceState({ kamf: 'dir', q: '', chip: '', sit: '' }, '', dfHistUrl());
+      } catch (e) {}
+      try {
+        if (dfHistRawKind() === 'dir') dfHistArmExit();
+        else if (dfHistRawKind() === 'exit') dfHistGuardTop = true;   /* 다음 뒤로 가기는 「한 번 더 누르면 나가요」 */
+      } catch (e) {}
+    }
+    return true;
   }
   function renderOwnerEdit() {
     const host = document.querySelector('#ownerEdit');
@@ -13632,13 +13876,24 @@
   }
   /* 국세청 진위확인 통과 후 「내 매장 관리로 들어가기 →」 — 모달을 닫고 사장님 관리 화면(내 매장)으로 바로 들어간다. */
   function closeVerifyToOwner() {
-    try { dfUserCloseModal('verifyModal'); } catch (e) {}
+    /* 모달을 닫는 것으로 기록을 되돌리지 않는다 — 모달 기록을 「인증 완료 후 내 매장」 항목으로 바꿔 써서
+       뒤로 가기가 국세청 카드 단계로 정확히 돌아가게 한다 (2026-12-28 · #143168). */
+    try { closeModal('verifyModal'); } catch (e) {}
     try { renderOwnerBanner(); renderOwnerHome(); renderOwnerDrawer(); } catch (e) {}
-    if (mode === 'owner') { try { switchView('owner'); } catch (e) {} return; }
+    if (mode === 'owner') {
+      try { switchView('owner', { noHash: true }); } catch (e) {}
+      try { history.replaceState(owNowState({ drawer: 0, modal: '', view: 'owner', step: owStep || owDefaultStep() }), '', location.pathname + location.search + location.hash); } catch (e) {}
+      return;
+    }
     let s = null;
     try { s = aidodoSessionNow(); } catch (e) {}
     if (s && s.authenticated) {
-      try { ownerGate.allowed = true; setMode('owner'); switchView('owner'); }
+      try {
+        ownerGate.allowed = true;
+        setMode('owner', { noHistory: true });
+        switchView('owner', { noHash: true });
+        history.replaceState(owNowState({ drawer: 0, modal: '', view: 'owner', step: owStep || owDefaultStep() }), '', location.pathname + location.search + location.hash);
+      }
       catch (e) { location.href = '/?mode=owner#owner'; }
     } else {
       location.href = '/?mode=owner#owner';
@@ -13752,6 +14007,7 @@
     const bizno = String((f.bizno && f.bizno.value) || '').replace(/\D/g, '');
     const ceo = String((f.ceo && f.ceo.value) || '').trim();
     const opendate = String((f.opendate && f.opendate.value) || '').trim();
+    const storeName = String((f.store && f.store.value) || '').trim().slice(0, 60);   /* 업종 자동 추천에만 쓴다 */
     if (bizno.length !== 10) { toast(L5('사업자등록번호 10자리를 확인해 주세요.', 'Please enter the 10-digit business number.', 'Vui lòng nhập mã số doanh nghiệp 10 số.', '事業者登録番号10桁を確認してください。', '請確認 10 位數營業登記號。')); return; }
     if (!ceo) { toast(L5('대표자명을 적어 주세요.', 'Please enter the representative name.', 'Vui lòng nhập tên người đại diện.', '代表者名を入力してください。', '請填代表人姓名。')); return; }
     if (!opendate) { toast(L5('개업일자를 골라 주세요.', 'Please choose the opening date.', 'Vui lòng chọn ngày mở cửa.', '開業日を選んでください。', '請選擇開業日期。')); return; }
@@ -13760,7 +14016,7 @@
        최종 공개는 매장 전화 인증 확인 후. API 가 꺼져 있으면(활용승인 전) 지금처럼 검토 요청만 접수. */
     const btn = f.querySelector('button[type="submit"]');
     const btnLabel = btn ? btn.textContent : '';
-    const baseReq = { at: new Date().toISOString(), kind: 'kr', method: 'nts_biz', bizno: bizno, ceo: ceo, opendate: opendate, status: 'requested' };
+    const baseReq = { at: new Date().toISOString(), kind: 'kr', method: 'nts_biz', bizno: bizno, ceo: ceo, opendate: opendate, store_name: storeName, status: 'requested' };
     const finish = function (done, req) {
       owVerifyReqSet(req);
       owVerifyDone = done;
@@ -13774,6 +14030,8 @@
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json', accept: 'application/json' },
+      /* store_name(상호)은 국세청으로 보내지 않는다 — 진위확인 API 는 상호(b_nm)까지 대조해서
+         등록 상호와 다르면(예: 디자인웍스 ≠ 등록상호 인데코디자인) 불일치가 된다. 상호는 업종 추천에만 쓴다. (2026-12-28) */
       body: JSON.stringify({ biz_no: bizno, ceo_name: ceo, open_date: opendate, store_key: plKey() || undefined })
     }).then(function (r) {
       return r.json().then(function (j) { return { status: r.status, j: j || {} }; });
@@ -13791,7 +14049,9 @@
         const nts = { available: true, verified: true, state: st, state_label: (j.business && j.business.state_label) || '', checked_at: j.time || '' };
         if (j.business_active) {
           /* 국세청 LIVE 진위확인 「계속사업자 일치」 통과 — 최종 공개(손님 화면)는 매장 전화 인증 전까지 열지 않지만,
-             사장님 화면(내 매장)에는 정상 진입해 업종 선택·관리를 시작할 수 있다. */
+             사장님 화면(내 매장)에는 정상 진입해 업종 선택·관리를 시작할 수 있다.
+             2026-12-28 의장 지시: 매핑된 사업자는 업종을 묻지 않고 확정하고 전용 페이지(/krsys/ 등)로 바로 잇는다. */
+          owAfterNtsPass(bizno, storeName);
           finish('', Object.assign({}, baseReq, { nts: Object.assign({}, nts, { active: true }), status: 'nts_verified' }));
           return;
         }
@@ -15606,12 +15866,18 @@
         try { renderOwnerBanner(); renderOwnerHome(); } catch (e3) {}
         return;
       }
-      const secBtn = t.closest('[data-sector]');
+      const secBtn = t.closest('[data-sector]') || t.closest('[data-sectorok]');
       if (secBtn) {
         e.preventDefault();
-        kamfSectorSet(secBtn.getAttribute('data-sector') || '');
+        const sid = secBtn.getAttribute('data-sector') || secBtn.getAttribute('data-sectorok') || '';
+        if (!kamfSectorById(sid)) return;
+        kamfSectorSet(sid);
+        owHintSector = '';
+        owStep = 'menu';
         renderOwnerHome();
-        try { renderOwnerDrawer(); } catch (e3) {}
+        try { renderOwnerDrawer(); renderOwnerBanner(); } catch (e3) {}
+        /* 뒤로 가기 → 방금 전 업종 확인 단계로 정확히 돌아온다 */
+        try { if (mode === 'owner') owHistPush({ step: 'menu', modal: '', drawer: 0, view: 'owner' }); } catch (e3) {}
         return;
       }
       const vgoto = t.closest('[data-vgoto]');
@@ -15622,6 +15888,25 @@
           if (target.tagName === 'DETAILS') target.open = true;
           try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e3) { target.scrollIntoView(); }
         }
+        return;
+      }
+      if (t.closest('[data-stepmenu]')) {
+        e.preventDefault();
+        owStep = '';
+        renderOwnerHome();
+        try { if (mode === 'owner') owHistPush({ step: owDefaultStep(), modal: '', drawer: 0, view: 'owner' }); } catch (e3) {}
+        return;
+      }
+      if (t.closest('[data-stepretry]')) {
+        e.preventDefault();
+        try { localStorage.removeItem(OW_VERIFY_REQ_KEY); } catch (e3) {}
+        owStep = '';
+        owHintSector = '';
+        owVerifyDone = '';
+        owVerifyKind = 'kr';
+        renderOwnerHome();
+        try { renderOwnerBanner(); renderOwnerDrawer(); } catch (e3) {}
+        try { if (mode === 'owner') history.replaceState(owNowState({ drawer: 0, modal: '', step: 'verify' }), '', dfHistUrl()); } catch (e3) {}
         return;
       }
       if (t.closest('[data-owverify]')) { e.preventDefault(); openVerify(); return; }
@@ -16218,6 +16503,7 @@
     }
     /* 손님 지도 SPA 히스토리 스택 — popstate 를 먼저 dfHistOnPop 에 넘기고, 아니면 기존 해시 라우팅으로. */
     window.addEventListener('popstate', function (ev) {
+      try { if (kamfOwOnPop(ev)) return; } catch (e) {}
       try { if (dfHistOnPop(ev)) return; } catch (e) {}
       syncFromLocation();
     });
@@ -16347,9 +16633,29 @@
   kamfBindViewportGuards();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js', { scope: '/' })
-        .then(function () { try { plPushRefresh(); } catch (e) {} })
+      /* updateViaCache:'none' — sw.js 자체를 브라우저 HTTP 캐시에서 읽지 않는다(옛 SW 고정 방지, 2026-12-28) */
+      navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' })
+        .then(function (reg) { try { plPushRefresh(); } catch (e) {} try { reg.update(); } catch (e) {} })
         .catch(function () {});
+      /* 새 SW 가 옛 셸 캐시를 지우고 활성화되면, 옛 화면이 남아 있는 탭만 한 번 새로고침한다 */
+      try {
+        navigator.serviceWorker.addEventListener('message', function (ev) {
+          const d = ev && ev.data;
+          if (!d || d.type !== 'kamf-sw-updated') return;
+          try {
+            if (sessionStorage.getItem('kamf.sw.reloaded') === String(d.version)) return;
+            sessionStorage.setItem('kamf.sw.reloaded', String(d.version));
+          } catch (e) { return; }
+          if (document.visibilityState !== 'visible') return;
+          /* 입력 중(국세청 폼 등)이거나 첫 로드 15초가 지났으면 새로고침하지 않는다 — 화면만 새 셸로 바뀐다 */
+          try {
+            const ae = document.activeElement;
+            if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)) return;
+            if (performance.now() > 15000) return;
+          } catch (e) { return; }
+          location.reload();
+        });
+      } catch (e) {}
     });
   }
   window.addEventListener('load', function () { pwaRefreshButtons(!!pwaDeferred); });

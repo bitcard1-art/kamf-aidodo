@@ -3406,3 +3406,27 @@ body.modal-open{overflow:hidden!important;overscroll-behavior:none;}
 .s2-howlist li>b{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--teal,#0B6B5B);color:#fff;font-size:12px;font-weight:820;display:grid;place-items:center;line-height:1;}
 .s2-howlist li>span{flex:1 1 auto;min-width:0;font-size:14px;font-weight:780;color:var(--ink,#16211E);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere;}
 .s2-howlist li em{display:block;margin-top:1px;font-style:normal;font-size:12px;font-weight:560;color:var(--muted,#5D6C68);word-break:keep-all;overflow-wrap:anywhere;}
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-28 영도 님 지시(#143141·#143156) — 내 매장 한 장 흐름
+   · 미인증: 국세청 사업자 진위확인 카드 하나만 (아래 .ow-nts)
+   · 미매핑 신규 사업자: 상호명 키워드 업종 추천 1클릭 (.ow-rec)
+   · 매핑된 사업자(케이알시스·디자인웍스): 전용 페이지 카드 (.ow-mapped)
+   · 좁은 폰에서도 우측 ☰ 메뉴가 잘리지 않게 (사장님 헤더)
+   ══════════════════════════════════════════════════════════════ */
+.ow-nts{margin:14px 0 0;padding:15px 15px 16px;border:1.5px solid var(--line,#DDE3DF);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm,0 1px 4px rgba(0,0,0,.05));min-width:0;box-sizing:border-box;max-width:100%;}
+.ow-nts-q{margin:2px 0 12px;font-size:14px;line-height:1.6;color:#3E4F4A;word-break:keep-all;overflow-wrap:anywhere;}
+.ow-nts .vf-form{margin-top:2px;}
+.ow-rec{margin:0 0 12px;padding:15px;border:1.5px solid #BFE0D6;border-radius:18px;background:#F0FAF6;min-width:0;box-sizing:border-box;max-width:100%;}
+.ow-rec-k{margin:0;font-size:12.5px;font-weight:700;color:#3F6357;word-break:keep-all;overflow-wrap:anywhere;}
+.ow-rec-t{margin:6px 0 0;font-size:20px;line-height:1.3;font-weight:830;letter-spacing:-.03em;color:#0B3B36;}
+.ow-rec-d{margin:4px 0 12px;font-size:12.8px;line-height:1.55;color:#4A5A55;word-break:keep-all;overflow-wrap:anywhere;}
+.ow-recfold{margin:0 0 12px;}
+.ow-mapped{margin:14px 0 0;padding:15px;border:1.5px solid #BFE0D6;border-radius:18px;background:#F0FAF6;min-width:0;box-sizing:border-box;max-width:100%;}
+.ow-mapped-k{margin:0;font-size:12.5px;font-weight:760;color:#3F6357;word-break:keep-all;}
+.ow-mapped-t{margin:7px 0 12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;font-size:19px;font-weight:830;letter-spacing:-.03em;color:#0B3B36;}
+.ow-mapped-t span{font-size:12.5px;font-weight:700;color:#3F6357;}
+.ow-mapped-go{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:#0B6B5B;color:#fff;font-size:16.5px;font-weight:820;text-decoration:none;box-sizing:border-box;}
+.ow-mapped-u{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:#5D6C68;text-align:center;overflow-wrap:anywhere;}
+.ow-nts-acts{display:grid;gap:8px;margin:12px 0 0;}
+.ow-nts-acts .vf-btn{width:100%;}

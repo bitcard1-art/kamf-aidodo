@@ -992,3 +992,28 @@ body.dw-open{overflow:hidden;}
 body:has(.side-drawer.is-open) [data-aidodo-cs],
 body:has(.drawer.is-open) [data-aidodo-cs],
 body:has(.site-drawer.on) [data-aidodo-cs]{display:none!important}
+
+/* ══════════════════════════════════════════════════════════════
+   2026-12-28 — 사장님(#owner) 헤더: 좁은 폰에서도 우측 끝 ☰ 메뉴가 잘리지 않게
+   · 헤더 오른쪽 묶음은 넘치지 않게 줄어들고, ☰ 는 절대 줄지 않는다(flex:0 0 auto).
+   · 520px 이하: 계정 위젯·상태 칩·버튼 글자는 숨기고 아이콘만 남겨 ☰ 자리를 비운다.
+   ══════════════════════════════════════════════════════════════ */
+body.is-owner .hdr-in{min-width:0;}
+body.is-owner .hdr-right{min-width:0;justify-content:flex-end;flex-wrap:nowrap;}
+body.is-owner .brand{flex:0 0 auto;max-width:44%;}
+body.is-owner .brand img{max-width:100%;}
+body.is-owner .menu-btn{flex:0 0 auto;}
+@media (max-width:760px){
+  body.is-owner .hdr-in{padding:0 12px;gap:6px;}
+  body.is-owner .hdr-right{gap:6px;}
+  body.is-owner .hdr-right #aidodoAccount{display:none;}
+  body.is-owner .pl-pickle .pl-pickle-l{display:none;}
+  body.is-owner .pl-pickle{padding:0 8px;}
+  body.is-owner .ow-chip{display:none;}
+  body.is-owner .ow-exit span{display:none;}
+  body.is-owner .ow-exit{padding:0 9px;}
+  body.is-owner .menu-btn{min-height:36px;padding:0 10px;}
+}
+@media (max-width:400px){
+  body.is-owner .brand .brand-name{display:none;}
+}
