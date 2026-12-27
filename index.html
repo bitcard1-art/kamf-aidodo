@@ -338,19 +338,19 @@
 
 <!-- 2026-12-27 의장 지시 — 손님 화면 하단 담당 찾기는 KAMF 본부장 1명만 표시(국가·업종 선택 드롭다운·276명 개별 담당 목록 제거).
      정본: aidodo.kr/assets/agent-routing-276.json divisions.d4 (KAMF 매장·소상공인 본부 · 본부장 배은영 · 판크 명함 cmxof91sm00bkds6z0x65ytl7) -->
-<section class="agent-finder" data-site="kamf.aidodo.kr" data-lang="ko" style="--af-max:1180px" aria-label="KAMF 본부장">
+<section class="agent-finder" data-site="kamf.aidodo.kr" data-lang="ko" style="--af-max:1180px" aria-label="KAMF 본부장" data-i18n-aria="afCardAria">
   <div class="agent-finder__inner">
-    <p class="agent-finder__kicker">KAMF 본부</p>
-    <h2 class="agent-finder__title">KAMF 매장·소상공인 본부장</h2>
+    <p class="agent-finder__kicker" data-i18n="afCardKicker">KAMF 본부</p>
+    <h2 class="agent-finder__title" data-i18n="afCardTitle">KAMF 매장·소상공인 본부장</h2>
     <div class="agent-finder__result" aria-live="polite">
       <a class="af-card af-card--head" href="https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7" target="_blank" rel="noopener">
-        <span class="af-card__badge">본부장</span>
-        <span class="af-card__name">배은영</span>
-        <span class="af-card__role">KAMF 매장·소상공인 본부장 (22년 차)</span>
-        <span class="af-card__go">판크 명함 열기 ↗</span>
+        <span class="af-card__badge" data-i18n="afCardBadge">본부장</span>
+        <span class="af-card__name" data-i18n="afCardName">배은영</span>
+        <span class="af-card__role" data-i18n="afCardRole">KAMF 매장·소상공인 본부장 (22년 차)</span>
+        <span class="af-card__go" data-i18n="afCardGo">판크 명함 열기 ↗</span>
       </a>
     </div>
-    <p class="agent-finder__note">카드를 누르면 판크(PANC) AI 명함이 열립니다.</p>
+    <p class="agent-finder__note" data-i18n="afCardNote">카드를 누르면 판크(PANC) AI 명함이 열립니다.</p>
   </div>
 </section>
 
@@ -1855,7 +1855,7 @@
 <!-- 핵심 스크립트는 defer 로 병렬 다운로드(순서 유지) · 사장님·QR·복지 전용(pay-welfare·qrcode·jsqr·owner-area·owner-crm·flywheel)은
      app.js 의 kamfEnsureScript() 가 해당 화면·버튼을 열 때 그때 받는다 (2026-12-21 첫 화면 경량화). -->
 <script defer src="assets/native-bridge.js?v=20261222auth1"></script>
-<script defer src="assets/i18n.js?v=20261223bottom1"></script>
+<script defer src="assets/i18n.js?v=20261227afcard1"></script>
 <script defer src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/real-photos.js?v=20261222rp1"></script>
