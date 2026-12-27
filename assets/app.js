@@ -10831,7 +10831,6 @@
     document.documentElement.classList.add('modal-open');
     document.body.classList.add('modal-open');
     if (id === 'verifyModal') { try { syncVerifyModalBox(); } catch (e) {} }
-    try { kamfClampLayoutWidth(); } catch (e) {}
     try { dfHistPushOverlay('modal:' + id); } catch (e) {}
   }
   function closeModal(id) {
@@ -10846,30 +10845,14 @@
         document.body.style.overflow = '';
         document.documentElement.classList.remove('modal-open');
         document.body.classList.remove('modal-open');
-        kamfClampLayoutWidth();
         if (window.scrollX) window.scrollTo(0, window.scrollY);
       } catch (e) {}
     }, 0);
   }
 
-  /* 2026-12-28 — 모달·사장님 화면 가로 잘림 방지.
-     · 휴대폰에서 내용이 화면보다 넓어 레이아웃 뷰포트가 넓어지면(innerWidth > screen.width)
-       body 폭을 기기 폭으로 되돌려 화면이 왼쪽으로 밀리거나 모달 카드가 520px 로 커지는 것을 막는다.
-     · 국세청 인증 모달은 visualViewport(보이는 화면)에 딱 맞춰 고정한다(핀치 줌·키보드에도 흔들림 0). */
-  function kamfClampLayoutWidth() {
-    try {
-      const sw = Math.round((window.screen && window.screen.width) || 0);
-      if (!sw || !window.innerWidth) return;
-      if (window.innerWidth > sw + 2) {
-        document.documentElement.style.width = sw + 'px';
-        document.documentElement.style.maxWidth = sw + 'px';
-        document.documentElement.style.setProperty('overflow-x', 'hidden', 'important');
-        document.body.style.width = sw + 'px';
-        document.body.style.maxWidth = sw + 'px';
-        document.body.style.setProperty('overflow-x', 'hidden', 'important');
-      }
-    } catch (e) {}
-  }
+  /* 2026-12-28 — 국세청 인증 모달을 visualViewport(보이는 화면)에 딱 맞춰 고정한다(핀치 줌·키보드에도 흔들림 0).
+     · html/body 폭은 건드리지 않는다 — 표준 반응형 CSS(width:100%; max-width:100%; overflow-x:clip)에 맡긴다.
+       (폰의 DPR·글꼴 배율로 screen.width 와 CSS 뷰포트 폭이 달라, 폭을 강제하면 오른쪽이 통째로 검게 잘린다.) */
   function syncVerifyModalBox() {
     const m = document.getElementById('verifyModal');
     if (!m) return;
@@ -10884,20 +10867,12 @@
     m.style.setProperty('--kamf-vv-t', t + 'px');
   }
   function kamfBindViewportGuards() {
-    const sync = function () { kamfClampLayoutWidth(); if (document.getElementById('verifyModal') && document.getElementById('verifyModal').classList.contains('open')) syncVerifyModalBox(); };
+    const sync = function () { if (document.getElementById('verifyModal') && document.getElementById('verifyModal').classList.contains('open')) syncVerifyModalBox(); };
     window.addEventListener('resize', sync);
-    window.addEventListener('orientationchange', function () {
-      try {
-        document.documentElement.style.width = ''; document.documentElement.style.maxWidth = '';
-        document.documentElement.style.removeProperty('overflow-x');
-        document.body.style.width = ''; document.body.style.maxWidth = '';
-        document.body.style.removeProperty('overflow-x');
-      } catch (e) {}
-      setTimeout(sync, 350);
-    });
+    window.addEventListener('orientationchange', function () { setTimeout(sync, 350); });
     if (window.visualViewport) {
       window.visualViewport.addEventListener('resize', sync);
-      window.visualViewport.addEventListener('scroll', function () { if (document.getElementById('verifyModal') && document.getElementById('verifyModal').classList.contains('open')) syncVerifyModalBox(); });
+      window.visualViewport.addEventListener('scroll', sync);
     }
     setTimeout(sync, 500);
     setTimeout(sync, 1800);
@@ -12231,7 +12206,6 @@
         } catch (e) {}
       });
     }
-    try { kamfClampLayoutWidth(); } catch (e) {}
   }
   function renderOwnerEdit() {
     const host = document.querySelector('#ownerEdit');
@@ -16369,9 +16343,8 @@
       '<p class="inst-note">' + L5('홈 화면에 추가해도 알림 권한은 요청하지 않고, 앱 안에서 결제나 회원가입을 하지 않습니다. 지도·매장 정보는 지금과 같은 kamf.aidodo.kr을 그대로 읽습니다.', 'Installing asks for no notification permission and the app takes no payment or sign-up. The map and store data are the same kamf.aidodo.kr you see now.', 'Cài đặt không xin quyền thông báo và không thanh toán hay đăng ký. Bản đồ và dữ liệu quán vẫn là kamf.aidodo.kr.', 'インストールしても通知権限は求めず、アプリ内で決済や登録はしません。地図・店舗情報は今と同じ kamf.aidodo.kr を読みます。', '安裝不會要求通知權限，App 內也沒有付款或註冊。地圖與店家資料仍是同一個 kamf.aidodo.kr。') + '</p>';
   }
 
-  /* 2026-12-28 — 모바일 가로 잘림 방지(레이아웃 뷰포트 감시) · 국세청 인증 모달 visualViewport 고정 */
+  /* 2026-12-28 — 국세청 인증 모달 visualViewport 고정 */
   kamfBindViewportGuards();
-  kamfClampLayoutWidth();
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('/sw.js', { scope: '/' })
