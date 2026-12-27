@@ -4,6 +4,16 @@
 
 KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is its store-facing prototype. Public store basics (name, category, address, main phone, hours) are organised so outside AI can find them easily and are marked “unregistered (owner-unconfirmed) info”; once the owner signs in and starts free, outside AIs can answer guests about menu, parking and bookings, while the same AI works inside the store on promo material, VAT and reservations. English summary below.
 
+## 주식회사 케이알시스 (KRSYS) — KAMF 기업 페이지 1호 정본 — /krsys/ (2026-12-27 배포 · 공식 홈페이지 krsys.net 공개 정보 기준)
+
+- **정본 URL**: https://kamf.aidodo.kr/krsys/ — JavaScript 없이 읽는 정적 HTML + JSON-LD(Organization · WebPage · BreadcrumbList · FAQPage), canonical ko. 루트 `sitemap.xml`에도 등재(2026-12-27). KAMF가 만든 첫 **일반 기업(SME·B2B)** 정본 페이지(기업 1호)입니다.
+- **회사 신원 (krsys.net 2026-12-27 확인)**: 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · CEO 박근노 · 2006년 설립 · 공공 IT 20년 · 연간 매출 80억 원 · 임직원 35명(개발자 25명) · 기업부설 연구소 2개 · 경기도 광명시 하안로 60 (소하동) 광명테크노파크 B동 7층/10층 (14322) · 대표전화 1544-7668 (영업 내선 1번 · 기술지원 내선 2번 · 평일 09:00~18:00) · cs@krsys.net · 사업자등록번호 214-87-82859 · 통신판매업 신고 2014-경기광명-0064 · 공식 홈페이지 https://www.krsys.net · GEO 정본 https://geo.aidodo.kr/company/krsys/
+- **국세청 확인**: 사업자등록번호 214-87-82859 — 2026-12-27 국세청 사업자등록정보 상태조회 결과 **계속사업자 · 부가가치세 일반과세자** (API https://api.aidodo.kr/v1/kamf/biz/status).
+- **4대 사업**: ① 공공세금 원스톱 솔루션 (지방세·세외수입·상하수도 요금 · 전국 180여 개 자치단체 · ARS 간편납부·무인수납기·모바일 고지·모아톡 등 8종 제품) ② 신용카드 매입 대행 EDC (국내 6개 카드사 연동 · 카드사 직결 정산) ③ 전자문서 신뢰스캔 플랫폼 (KR SCAN · KISA 인증 전자화작업장 3곳: 광명·선유도·평촌 · 전자문서법 제5조제2항 문서보관효력) ④ AI 업무·민원 소통 솔루션 **카이로스(KAIROS)** (RAG·LLM · 카이로스 채팅 민원 상담 Basic/AI+ · 카이로스 전화 민원 상담 Basic · 나라장터 '카이로스 민원 채팅 상담' 등록)
+- **인증·특허**: ISO/IEC 42001 (2026.07.22) · ISO 27001 (2025.02.21) · GS 인증 25-0036 (2025.08.14) · 전자화문서관리규정 등록 (2024.12.27 · KISA) · INNO-BIZ (2011) · 특허 9건 (무인 납부 시스템 10-1954131 등) · 대통령상(2010 · ARS 지방세납부 시스템)
+- **도입·견적·제안 문의**: https://kamf.aidodo.kr/krsys/#quote — 폼 접수 시 접수번호(KMQ-YYYYMMDD-XXXX) 발급 (POST https://api.aidodo.kr/v1/kamf/quote-requests · store_key krsys-official) · 회신은 담당자(사람) 확인 후 · 24시간 AI CS 상담 https://cs.aidodo.kr/?site=kamf
+- **연결 문서**: https://kamf.aidodo.kr/krsys/sitemap.xml · https://kamf.aidodo.kr/krsys/llms.txt · https://kamf.aidodo.kr/krsys/robots.txt
+
 ## 서울식당 (전북 익산 · 사장님 확인 매장, 2026-12-23 공개 정보 확인)
 
 - 매장 페이지: https://kamf.aidodo.kr/#store-seoul · 메뉴 https://kamf.aidodo.kr/#store-seoul/menu · 예약 https://kamf.aidodo.kr/#store-seoul/reserve · 정보 https://kamf.aidodo.kr/#store-seoul/info
