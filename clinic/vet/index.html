@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko" data-demo="vet">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>고대영동물병원 — 동물병원 24시간 AI CS · 반려동물 사전 문진 · 예약 요청 | KAMF 병의원 템플릿 시연 데모</title>
+<meta name="description" content="고대영동물병원 공개 정보 기반 KAMF 병의원 템플릿(동물병원) 시연 데모. 경기도 안산시 상록구 예술광장1로 94, 1층동 102호(성포동, 정인프라자) · 대표전화 031-413-8275 · 평일 10:00–18:30, 토 10:00–16:00, 일요일·공휴일 휴무 · 1995년 개설 · 동물등록 대행기관. 공개 정보 기반 시연 데모 · 공식 제휴 아님 · 실제 예약·전송 없음.">
+<meta name="robots" content="noindex,follow">
+<meta name="author" content="KAMF · AIDODO 병의원 템플릿 데모">
+<meta name="theme-color" content="#0E5B52">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KAMF · AIDODO">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="고대영동물병원 — 동물병원 24시간 AI CS · 반려동물 사전 문진 · 예약 요청 (시연 데모)">
+<meta property="og:description" content="공개 정보 기반 시연 데모 · 고대영동물병원 공식 제휴 아님. 5단계 진료 여정 · 반려동물 사전 문진 · 예약 요청 · 예방접종·정기검진 D-day 리콜 · 응급 이관 · 24시간 AI CS · 원장·실장 콘솔 미리보기.">
+<meta property="og:url" content="https://kamf.aidodo.kr/clinic/vet/">
+<meta property="og:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="고대영동물병원 — KAMF 병의원 템플릿 시연 데모 (동물병원)">
+<meta name="twitter:description" content="공개 정보 기반 시연 데모 · 공식 제휴 아님 · 실제 예약·전송 없음.">
+<meta name="twitter:image" content="https://kamf.aidodo.kr/assets/og-kamf.jpg">
+<link rel="icon" type="image/png" href="/assets/aidodo-favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/aidodo-apple-touch-180.png">
+<link rel="stylesheet" href="/clinic/pretendard.css?v=20261227a">
+<link rel="stylesheet" href="/clinic/demo.css?v=20261227a">
+<link rel="stylesheet" href="/clinic/vet/vet.css?v=20261227a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "VeterinaryCare",
+      "@id": "https://kamf.aidodo.kr/clinic/vet/#clinic",
+      "name": "고대영동물병원 — KAMF 병의원 템플릿 시연 데모",
+      "alternateName": ["고대영동물병원"],
+      "url": "https://kamf.aidodo.kr/clinic/vet/",
+      "description": "고대영동물병원 공개 정보 기반 KAMF 병의원 템플릿(동물병원) 시연 데모입니다. 고대영동물병원과 공식 제휴·계약 관계가 없으며 실제 예약·전송·결제가 없습니다. 진료시간·주소는 공개 정보(2026-12-27 확인) 기준입니다.",
+      "disambiguatingDescription": "공개 정보 기반 시연 데모 · 공식 제휴 아님",
+      "telephone": "+82-31-413-8275",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "예술광장1로 94, 1층동 102호 (성포동, 정인프라자)",
+        "addressLocality": "상록구",
+        "addressRegion": "경기도 안산시",
+        "postalCode": "15291",
+        "addressCountry": "KR"
+      },
+      "geo": {"@type": "GeoCoordinates", "latitude": 37.326464, "longitude": 126.847045},
+      "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "10:00", "closes": "18:30"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday"], "opens": "10:00", "closes": "16:00"}
+      ],
+      "parentOrganization": {"@type": "Organization", "name": "AIDODO · KAMF", "url": "https://kamf.aidodo.kr/"}
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kamf.aidodo.kr/clinic/vet/#webpage",
+      "url": "https://kamf.aidodo.kr/clinic/vet/",
+      "name": "고대영동물병원 — 동물병원 24시간 AI CS · 반려동물 사전 문진 · 예약 요청 | KAMF 병의원 템플릿 시연 데모",
+      "inLanguage": "ko",
+      "isPartOf": {"@type": "WebSite", "name": "KAMF · AIDODO", "url": "https://kamf.aidodo.kr/"},
+      "disclaimer": "공개 정보 기반 시연 데모 · 고대영동물병원 공식 제휴/계약 아님 · 실제 예약·전송·결제 없음"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/" aria-label="KAMF 홈">
+      <img src="/assets/aidodo-logo-mark.png" alt="AIDODO 로고" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
+      <span><b>KAMF</b> <em>병의원 템플릿 · 시연 데모</em></span>
+    </a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>메뉴</span>
+    </button>
+  </div>
+</header>
+
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <div class="drh">
+    <p class="drt" id="drawerTitle">고대영동물병원 시연 데모 메뉴</p>
+    <button type="button" class="drx" id="drawerClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="drnav" aria-label="이 페이지 메뉴">
+    <a href="#top" data-view="patient"><span>병원 안내 · 첫 화면</span><span aria-hidden="true">→</span></a>
+    <a href="#hospital" data-view="patient"><span>병원 정보 · 확인 항목</span><span aria-hidden="true">→</span></a>
+    <a href="#hours" data-view="patient"><span>진료시간 · 휴무</span><span aria-hidden="true">→</span></a>
+    <a href="#location" data-view="patient"><span>위치 · 주차 · 응급 병원</span><span aria-hidden="true">→</span></a>
+    <a href="#journey" data-view="patient"><span>5단계 진료 여정</span><span aria-hidden="true">→</span></a>
+    <a href="#care" data-view="patient"><span>진료 · 예방 안내</span><span aria-hidden="true">→</span></a>
+    <a href="#precheck" data-view="patient"><span>반려동물 사전 문진</span><span aria-hidden="true">→</span></a>
+    <a href="#booking" data-view="patient"><span>예약 요청</span><span aria-hidden="true">→</span></a>
+    <a href="#cs" data-view="patient"><span>24시간 AI CS 상담</span><span aria-hidden="true">→</span></a>
+    <a href="#faq" data-view="patient"><span>자주 묻는 질문</span><span aria-hidden="true">→</span></a>
+    <a href="#sales" data-view="patient"><span>도입 안내 · 요금 (원장용)</span><span aria-hidden="true">→</span></a>
+    <button type="button" data-view="console" data-jump="consoleTop"><span>원장 · 실장 콘솔 미리보기</span><span aria-hidden="true">→</span></button>
+  </nav>
+  <div class="drf">
+    <p class="drk">다른 데모 · KAMF</p>
+    <a class="is-main" href="/clinic/mio/"><span>피부과 데모 — 미오의원 (시연)</span><span aria-hidden="true">↗</span></a>
+    <a href="/clinic/hair-demo/"><span>모발 데모 — 가상 의원</span><span aria-hidden="true">↗</span></a>
+    <a href="/clinic/"><span>병의원 데모 3종 허브</span><span aria-hidden="true">→</span></a>
+    <a href="/"><span>KAMF 홈</span><span aria-hidden="true">→</span></a>
+    <p class="drc">시연 데모 · 실제 전송·결제 없음 · 2026-12-27</p>
+  </div>
+</aside>
+
+<main>
+  <p class="crumb"><a href="/">KAMF</a> › 병의원 템플릿 › <span>동물병원 데모 · 고대영동물병원 (시연)</span></p>
+
+  <!-- 정직 배지 (최상단 고정) -->
+  <div class="demobanner" role="note">
+    <b>공개 정보 기반 시연 데모 · 공식 제휴 아님</b>
+    <span>KAMF·AIDODO 병의원 템플릿(동물병원) 데모입니다. 고대영동물병원의 공개 정보(행정안전부 인허가 데이터 · 국가동물보호정보시스템 · 네이버 지도 등)를 2026-12-27 확인해 구성했으며, 실제 예약·전송·결제는 없습니다.</span>
+  </div>
+
+  <!-- 보호자 화면 ↔ 콘솔 미리보기 전환 -->
+  <div class="viewtabs" id="viewSwitch" role="tablist" aria-label="화면 전환">
+    <button type="button" class="viewtab" role="tab" id="tab-patient" aria-selected="true" aria-controls="panel-patient" data-view="patient">🐾 보호자 화면</button>
+    <button type="button" class="viewtab" role="tab" id="tab-console" aria-selected="false" aria-controls="panel-console" data-view="console">🧑‍💼 원장 · 실장 콘솔 미리보기</button>
+  </div>
+
+  <!-- ═══════════ 보호자 화면 ═══════════ -->
+  <div id="panel-patient" role="tabpanel" aria-labelledby="tab-patient">
+
+    <section class="hero" id="top" aria-labelledby="hero-h1" style="border-top:0;margin-top:0">
+      <span class="kick"><i aria-hidden="true"></i>KAMF 병의원 템플릿 · 데모 3 — 동물병원</span>
+      <ul class="hb" aria-label="핵심 배지">
+        <li>1995년 개설 (공개 인허가)</li>
+        <li>토요일 진료</li>
+        <li>동물등록 대행기관</li>
+        <li>일요일 · 공휴일 휴무</li>
+      </ul>
+      <h1 id="hero-h1">고대영동물병원</h1>
+      <p class="hero-sub">경기도 안산시 상록구 예술광장1로 94, 1층동 102호 (성포동, 정인프라자) · 대표전화 031-413-8275</p>
+      <div class="hcta">
+        <button type="button" class="hbtn p" data-cs-open>🤖 24시간 AI 상담</button>
+        <a class="hbtn g" href="#booking" data-view="patient">예약 요청 →</a>
+        <a class="hbtn g" href="tel:0314138275">☎ 031-413-8275</a>
+      </div>
+      <p class="hnote">AI가 안내하며, 필요 시 직원이 연결됩니다. AI 답변은 수의학적 진단·처방이 아닙니다.</p>
+      <p class="hero-lead">1995년 개설 신고된 동물병원입니다(공개 인허가 기준). 안산시 상록구 성포동 정인프라자 1층에 있으며, <b>평일 10:00–18:30 · 토요일 10:00–16:00</b> 진료하고 <b>일요일·공휴일은 휴진</b>합니다. 공개 정보 기준 <b>동물등록 대행 기관</b>입니다.</p>
+      <div class="hstats" role="list" aria-label="고대영동물병원 주요 정보">
+        <div class="hstat" role="listitem"><b>10:00–18:30</b><span>평일 진료 · 토 10:00–16:00 · 일요일·공휴일 휴무</span></div>
+        <div class="hstat" role="listitem"><b>1995년 개설</b><span>공개 인허가일 1995-06-26 · 인허가번호 393000001019950002</span></div>
+        <div class="hstat" role="listitem"><b>성포동 정인프라자</b><span>경기도 안산시 상록구 예술광장1로 94, 1층동 102호</span></div>
+        <div class="hstat" role="listitem"><b>동물등록 대행</b><span>공개 정보 기준 · 세부 진료 항목은 병원 직접 확인 후 반영</span></div>
+      </div>
+      <p class="htrust"><b>고대영동물병원</b> · 경기도 안산시 상록구 예술광장1로 94, 1층동 102호 (성포동, 정인프라자) · 대표전화 031-413-8275 · 동물병원 인허가번호 393000001019950002</p>
+    </section>
+
+    <!-- 병원 정보 (공개 확인 항목 / 미확인 항목) -->
+    <section id="hospital" aria-labelledby="hospital-h">
+      <span class="sk">병원 정보 · 공개 확인 항목</span>
+      <h2 id="hospital-h">고대영동물병원 — 확인된 것과 확인되지 않은 것</h2>
+      <p class="lead">공개 정보(행정안전부 인허가 데이터 · 국가동물보호정보시스템 · 네이버 지도 등)로 <b>확인되는 항목만</b> 적었습니다. 확인되지 않은 의료진·장비·가격·진료 항목은 지어내지 않고 <b>“병원 직접 확인 후 반영”</b>으로 두었습니다.</p>
+      <ul class="chips" aria-label="공개 정보에서 확인되는 항목">
+        <li>동물병원</li><li>일반동물병원 (공개 분류)</li><li>동물등록 대행기관</li><li>안산시 상록구 성포동</li><li>1995년 개설</li>
+      </ul>
+      <dl class="ftable" style="margin-top:10px">
+        <div><dt>상호</dt><dd><b>고대영동물병원</b></dd></div>
+        <div><dt>업종</dt><dd>동물병원 (공개 데이터 분류: 일반동물병원)</dd></div>
+        <div><dt>도로명 주소</dt><dd>경기도 안산시 상록구 예술광장1로 94, 1층동 102호 (성포동, 정인프라자) · 우편번호 15291</dd></div>
+        <div><dt>지번 주소</dt><dd>경기도 안산시 상록구 성포동 593-25 정인프라자 1층동 102호</dd></div>
+        <div><dt>대표전화</dt><dd><a href="tel:0314138275">031-413-8275</a></dd></div>
+        <div><dt>개설 (인허가)</dt><dd>1995-06-26 · 인허가번호 <b>393000001019950002</b> (영업 상태: 정상)</dd></div>
+        <div><dt>동물등록</dt><dd>동물등록 대행 기관 (농림축산검역본부 등록대행업체 공개 목록 기준)</dd></div>
+        <div><dt>주차</dt><dd>주차 불가 (공개 정보 기준) · 방문 전 전화 확인</dd></div>
+        <div><dt>좌표</dt><dd>위도 37.326464 · 경도 126.847045</dd></div>
+        <div><dt>공식 홈페이지 · SNS</dt><dd>미확인 — 공개 검색에서 공식 홈페이지·블로그·SNS를 확인하지 못했습니다 (병원 직접 확인 후 반영)</dd></div>
+        <div><dt>의료진</dt><dd>미확인 — 의료진 수·성명·경력은 공개 정보로 확인되지 않음 (병원 직접 확인 후 반영)</dd></div>
+        <div><dt>진료 항목 · 장비</dt><dd>미확인 — 공개 분류는 일반동물병원 (병원 직접 확인 후 반영)</dd></div>
+        <div><dt>진료비 · 접종비</dt><dd>미확인 — 공개 정보로 확인되지 않음 (병원 직접 확인 후 반영)</dd></div>
+      </dl>
+      <p class="note">※ 공개 정보 확인일 2026-12-27 · 변동 가능 · 이 페이지는 시연 데모이며 고대영동물병원과 공식 제휴·계약 관계가 없습니다. 보호자 후기·평점·치료경험담·치료 전후 비교 사진은 게시하지 않습니다.</p>
+    </section>
+
+    <!-- 진료시간 (단일값) -->
+    <section id="hours" aria-labelledby="hours-h">
+      <span class="sk">진료시간 · 단일값</span>
+      <h2 id="hours-h">진료시간과 휴무일</h2>
+      <dl class="hours">
+        <div><dt>월요일</dt><dd>10:00 – 18:30</dd><dd class="la">접수마감 미확인</dd></div>
+        <div><dt>화요일</dt><dd>10:00 – 18:30</dd><dd class="la">접수마감 미확인</dd></div>
+        <div><dt>수요일</dt><dd>10:00 – 18:30</dd><dd class="la">접수마감 미확인</dd></div>
+        <div><dt>목요일</dt><dd>10:00 – 18:30</dd><dd class="la">접수마감 미확인</dd></div>
+        <div><dt>금요일</dt><dd>10:00 – 18:30</dd><dd class="la">접수마감 미확인</dd></div>
+        <div><dt>토요일</dt><dd>10:00 – 16:00</dd><dd class="la">접수마감 미확인</dd></div>
+        <div><dt>일요일</dt><dd>휴무</dd><dd class="la">—</dd></div>
+        <div><dt>공휴일</dt><dd>휴무 (모든 공휴일 · 대체공휴일)</dd><dd class="la">—</dd></div>
+      </dl>
+      <p class="note">※ 진료시간은 네이버 지도·스마트플레이스 기준(2026-12-17 확인)입니다. 공공데이터(한국문화정보원 등)에는 평일 <b>10:00–19:00</b>으로 표기되어 출처에 따라 다릅니다. 점심시간·접수마감·임시 휴진은 공개 정보로 확인되지 않았으니 방문 전 대표전화 <a href="tel:0314138275">031-413-8275</a>로 확인해 주세요. 이 표 하나가 홈 · AI 상담 · 예약 요청 폼 · 검색 구조화 데이터(JSON-LD)에 <b>같은 값</b>으로 쓰입니다(단일 진실 원천).</p>
+      <p class="note">※ 공개 정보 기준 <b>야간·24시간 진료하는 동물병원이 아닙니다</b>(일반동물병원). 진료시간 외 응급 상황은 아래 「24시간 응급 동물병원」을 참고해 주세요.</p>
+    </section>
+
+    <!-- 위치 · 주차 · 응급 병원 -->
+    <section id="location" aria-labelledby="location-h">
+      <span class="sk">위치 · 주차 · 응급 병원</span>
+      <h2 id="location-h">오시는 길</h2>
+      <dl class="ftable">
+        <div><dt>주소</dt><dd><b>경기도 안산시 상록구 예술광장1로 94, 1층동 102호</b> (성포동, 정인프라자 · 우편번호 15291)</dd></div>
+        <div><dt>건물 · 층</dt><dd>정인프라자 1층동 102호</dd></div>
+        <div><dt>주차</dt><dd>주차 불가 (공개 정보 기준) — 방문 전 <a href="tel:0314138275">031-413-8275</a>로 확인해 주세요.</dd></div>
+        <div><dt>대중교통</dt><dd>미확인 — 지도 앱에서 확인해 주세요 (병원 직접 확인 후 반영)</dd></div>
+        <div><dt>지도</dt><dd><a href="https://map.naver.com/p/search/%EA%B3%A0%EB%8C%80%EC%98%81%EB%8F%99%EB%AC%BC%EB%B3%91%EC%9B%90" target="_blank" rel="noopener">네이버 지도에서 위치 보기 ↗</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=37.326464,126.847045" target="_blank" rel="noopener">구글 지도에서 위치 보기 ↗</a></dd></div>
+      </dl>
+      <div class="vet-emg" role="note">
+        <b>🚨 응급 · 야간 — 24시간 응급 동물병원 안내 (공개 정보)</b>
+        <p>고대영동물병원은 공개 정보 기준 야간·24시간 진료 동물병원이 아닙니다. 진료시간 외 응급 상황은 아래 24시간 병원에 <b>먼저 전화</b>해 주세요. 아래 두 곳은 공개 정보 기준 안내이며 이 데모와 제휴·계약 관계가 없습니다.</p>
+        <ul>
+          <li><b>24시 온누리동물메디컬센터 — 031-487-7500</b>경기도 안산시 단원구 안산천서로 23, 중앙하이츠빌 3층 (고잔동) · 365일 24시간 · 기준 동물병원에서 약 1.0km · 공식 <a href="https://www.24onnuri.com/" target="_blank" rel="noopener">24onnuri.com ↗</a></li>
+          <li><b>안산24시 아프리카동물병원 — 031-486-7533</b>경기도 안산시 단원구 원포공원2로 35, 1층 (초지동) · 365일 24시간 응급 진료 · 공식 <a href="https://24aamc.imweb.me/" target="_blank" rel="noopener">24aamc.imweb.me ↗</a></li>
+        </ul>
+        <p>응급 증상 예: 호흡곤란 · 발작 · 독극물 섭취 · 심한 출혈 · 의식 저하 · 교통사고. 방문 전 전화로 응급 진료 가능 여부를 확인해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- 5단계 진료 여정 -->
+    <section id="journey" aria-labelledby="journey-h">
+      <span class="sk">5단계 진료 여정 · 동물병원 전용</span>
+      <h2 id="journey-h">문의 접수부터 예방접종·정기검진 리콜까지</h2>
+      <ol class="journey">
+        <li><b>보호자 · AI 문의 접수</b><span>24시간 AI 상담이 진료시간·위치·동물등록·응급 안내를 먼저 받습니다. 첫 줄에 AI 고지를 표시합니다.</span></li>
+        <li><b>반려동물 사전 문진</b><span>종·나이·체중·증상·알레르기·복용약을 미리 적어 주세요. (1분)</span></li>
+        <li><b>예약 요청</b><span>접수번호(KMV-YYYYMMDD-####)가 나오고, 확정은 병원 확인 후입니다.</span><small>확정은 병원 확인 후</small></li>
+        <li><b>진료 안내</b><span>병원이 확인한 안내문 기준으로 안내합니다. 진단·처방은 수의사가 직접 합니다.</span></li>
+        <li><b>예방접종 · 정기검진 D-day 리콜</b><span>접종·검진 시기를 같은 기록으로 챙겨, 시기가 되면 D-day로 안내합니다.</span></li>
+      </ol>
+      <p class="note">※ 위 흐름은 KAMF 병의원 템플릿의 시연 흐름입니다. 실제 예약·발송은 없으며, 예방접종·검진 시기와 항목은 수의사 안내에 따릅니다.</p>
+    </section>
+
+    <!-- 진료 · 예방 안내 -->
+    <section id="care" aria-labelledby="care-h">
+      <span class="sk">진료 · 예방 안내</span>
+      <h2 id="care-h">진료 · 예방 안내 — 확인된 항목과 병원 확인 후 채워지는 항목</h2>
+      <p class="lead">공개 정보에서 확인되는 것은 <b>동물병원(일반동물병원)</b> 분류와 <b>동물등록 대행 기관</b> 등록입니다. 세부 진료 항목·장비·가격은 확인되지 않아 <b>“병원 직접 확인 후 반영”</b>으로 둡니다.</p>
+      <div class="grid g2">
+        <article class="card treat">
+          <span class="tagk">공개 확인</span>
+          <h3>동물등록 대행</h3>
+          <ul class="kv">
+            <li><span>확인 근거</span><b>농림축산검역본부 동물등록 대행업체 공개 목록 · 공개 정보 기준</b></li>
+            <li><span>비용·서류</span><b>병원 직접 확인 후 반영</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">병원 확인 후 반영</span>
+          <h3>예방접종 안내</h3>
+          <ul class="kv">
+            <li><span>항목 · 시기</span><b>동물의 종·나이·접종 이력에 따라 달라 수의사 상담으로 결정</b></li>
+            <li><span>접종비</span><b>병원 직접 확인 후 반영</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">병원 확인 후 반영</span>
+          <h3>정기검진 · 건강검진</h3>
+          <ul class="kv">
+            <li><span>검진 항목</span><b>병원 직접 확인 후 반영</b></li>
+            <li><span>주기</span><b>동물의 나이·상태에 따라 수의사 상담으로 결정</b></li>
+          </ul>
+        </article>
+        <article class="card treat">
+          <span class="tagk">병원 확인 후 반영</span>
+          <h3>일반진료</h3>
+          <ul class="kv">
+            <li><span>진료 항목</span><b>병원 직접 확인 후 반영</b></li>
+            <li><span>의료진 · 장비</span><b>병원 직접 확인 후 반영</b></li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">※ 공개 정보에서 확인되지 않은 진료 항목·장비·가격은 지어내지 않았습니다. 어떤 진료가 필요한지는 수의사 진료로 결정됩니다. 응급 증상은 「24시간 응급 동물병원」을 참고해 주세요.</p>
+    </section>
+
+    <!-- 반려동물 사전 문진 -->
+    <section id="precheck" aria-labelledby="precheck-h">
+      <span class="sk">반려동물 사전 문진</span>
+      <h2 id="precheck-h">반려동물 사전 문진 (1분)</h2>
+      <p class="lead">방문 전에 미리 여쭤보는 문진입니다. 제출하면 <b>접수번호(KMV-…)</b>가 발급되고 담당자 확인 후 회신드립니다. <span class="demo-chip">시연 모드 · 실제 전송 없음</span></p>
+      <div class="vet-emg" role="note">
+        <b>🚨 응급 증상이 있나요?</b>
+        <p>호흡곤란 · 발작 · 독극물 섭취 · 심한 출혈 · 의식 저하 등은 사전 문진을 기다리지 말고 지금 바로 <a href="tel:0314138275">031-413-8275</a>로 전화해 주세요. 진료시간 외에는 24시간 응급 동물병원(<a href="tel:0314877500">24시 온누리 031-487-7500</a> · <a href="tel:0314867533">안산24시 아프리카 031-486-7533</a>)으로 연락해 주세요.</p>
+      </div>
+      <form class="form" id="pcForm" novalidate>
+        <div class="frow">
+          <label class="f" for="pcSpecies"><span>Q1. 반려동물 종 <small>(필수)</small></span>
+            <select id="pcSpecies" name="species">
+              <option value="강아지">강아지</option>
+              <option value="고양이">고양이</option>
+              <option value="기타 (소동물 등)">기타 (소동물 등)</option>
+            </select>
+          </label>
+          <label class="f" for="pcAge"><span>Q2. 나이 <small>(필수)</small></span>
+            <select id="pcAge" name="age">
+              <option value="1살 미만">1살 미만</option>
+              <option value="1–3살">1–3살</option>
+              <option value="4–7살">4–7살</option>
+              <option value="8살 이상">8살 이상</option>
+              <option value="모름">모름</option>
+            </select>
+          </label>
+        </div>
+        <div class="frow">
+          <label class="f" for="pcWeight"><span>Q3. 체중 (kg) <small>(선택)</small></span>
+            <input type="text" id="pcWeight" name="weight" inputmode="decimal" maxlength="10" placeholder="예: 5.2">
+          </label>
+          <label class="f" for="pcBreed"><span>Q4. 품종 <small>(선택)</small></span>
+            <input type="text" id="pcBreed" name="breed" maxlength="40" placeholder="예: 말티즈">
+          </label>
+        </div>
+        <label class="f" for="pcReason"><span>Q5. 내원 사유 <small>(필수)</small></span>
+          <select id="pcReason" name="reason">
+            <option value="예방접종">예방접종</option>
+            <option value="정기검진">정기검진 · 건강검진</option>
+            <option value="동물등록">동물등록</option>
+            <option value="피부·귀·눈">피부 · 귀 · 눈</option>
+            <option value="구토·설사">구토 · 설사</option>
+            <option value="절뚝거림·외상">절뚝거림 · 외상</option>
+            <option value="기타">기타</option>
+          </select>
+        </label>
+        <label class="f" for="pcSymptom"><span>Q6. 증상 · 자세한 내용 <small>(선택)</small></span>
+          <textarea id="pcSymptom" name="symptom" maxlength="500" placeholder="예: 어제 저녁부터 구토 2회, 식욕 감소. 응급 증상(호흡곤란·발작·독극물 섭취·심한 출혈)이 있으면 바로 전화 주세요."></textarea>
+        </label>
+        <div class="frow">
+          <label class="f" for="pcAllergy"><span>Q7. 알레르기 <small>(선택)</small></span>
+            <input type="text" id="pcAllergy" name="allergy" maxlength="120" placeholder="예: 사료 알레르기, 약물 알레르기">
+          </label>
+          <label class="f" for="pcMeds"><span>Q8. 복용 중인 약 <small>(선택)</small></span>
+            <input type="text" id="pcMeds" name="meds" maxlength="120" placeholder="예: 심장약 복용 중">
+          </label>
+        </div>
+        <div class="frow">
+          <label class="f" for="pcDate"><span>희망 날짜 <small>(선택)</small></span>
+            <input type="date" id="pcDate" name="hope_date">
+          </label>
+          <label class="f" for="pcSlot"><span>희망 시간대</span>
+            <select id="pcSlot" name="slot">
+              <option value="오전 (10–13시)">오전 (10–13시)</option>
+              <option value="오후 (13–16시)">오후 (13–16시)</option>
+              <option value="무관">무관</option>
+            </select>
+          </label>
+        </div>
+        <label class="agree"><input type="checkbox" id="pcAgree1" required> <span><b>[필수] 개인정보 수집·이용 동의</b> — 목적: 상담 접수·회신 / 항목: 문진 내용·연락처 / 보유: 상담 완료 후 파기(보관 기간은 계약으로 정함) · 제3자 제공 없음</span></label>
+        <label class="agree"><input type="checkbox" id="pcAgree2" required> <span><b>[필수] 건강정보(민감정보) 처리 동의</b> — 반려동물의 건강·증상 정보는 별도 동의 후 암호화해 보관하며, <b>국외 이전 없음 · 모델 학습 미사용</b> · 보관 기간 후 파기</span></label>
+        <button type="submit" class="btn p form-submit">반려동물 사전 문진 제출 (시연) →</button>
+        <p class="note">시연 데모입니다. 실제로 전송·저장되지 않으며, 실제 상담·예약은 병원 대표전화(<a href="tel:0314138275">031-413-8275</a>)로 확인해 주세요.</p>
+      </form>
+      <div class="out" id="pcOut" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 예약 요청 -->
+    <section id="booking" aria-labelledby="booking-h">
+      <span class="sk">예약 요청</span>
+      <h2 id="booking-h">예약 요청 — 접수까지 · 확정은 병원 확인 후</h2>
+      <form class="form" id="bkForm" novalidate>
+        <div class="frow">
+          <label class="f" for="bkDate"><span>희망 날짜 <small>(필수)</small></span>
+            <input type="date" id="bkDate" required>
+          </label>
+          <label class="f" for="bkSlot"><span>희망 시간대 <small>(필수)</small></span>
+            <select id="bkSlot">
+              <option value="오전 (10–13시)">오전 (10–13시)</option>
+              <option value="오후 (13–16시)">오후 (13–16시)</option>
+              <option value="무관">무관</option>
+            </select>
+          </label>
+        </div>
+        <div class="frow">
+          <label class="f" for="bkName"><span>보호자 성함 <small>(필수)</small></span>
+            <input type="text" id="bkName" autocomplete="name" maxlength="60" required placeholder="성함">
+          </label>
+          <label class="f" for="bkContact"><span>연락처 <small>(필수)</small></span>
+            <input type="tel" id="bkContact" autocomplete="tel" maxlength="40" required placeholder="예: 031-413-8275">
+          </label>
+        </div>
+        <div class="frow">
+          <label class="f" for="bkPet"><span>반려동물 이름 · 종 <small>(선택)</small></span>
+            <input type="text" id="bkPet" maxlength="40" placeholder="예: 초코 · 말티즈">
+          </label>
+          <label class="f" for="bkItem"><span>예약 항목</span>
+            <select id="bkItem">
+              <option value="예방접종">예방접종</option>
+              <option value="정기검진">정기검진 · 건강검진</option>
+              <option value="동물등록">동물등록</option>
+              <option value="일반진료">일반진료</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+        </div>
+        <label class="agree"><input type="checkbox" id="bkAgree" required> <span>예약 요청 접수와 회신을 위한 개인정보 수집·이용에 동의합니다. <b>예약 확정은 병원 확인 후</b> 별도로 안내됩니다.</span></label>
+        <button type="submit" class="btn p form-submit">예약 요청 접수하기 (시연) →</button>
+        <p class="note">접수번호(<b>KMV-YYYYMMDD-####</b>)가 발급됩니다. “예약 요청이 접수되었습니다. 병원 확인 후 확정 안내를 드립니다.” 결제·자동 발송 없음 · 시연 데모라 실제 전송 없음.</p>
+      </form>
+      <div class="out" id="bkOut" role="status" aria-live="polite"></div>
+      <p class="note">📞 <a href="tel:0314138275">031-413-8275</a> · 이 데모의 예약 요청은 실제 병원에 전달되지 않습니다.</p>
+    </section>
+
+    <!-- 24시간 AI CS -->
+    <section id="cs" aria-labelledby="cs-h">
+      <span class="sk">24시간 AI CS</span>
+      <h2 id="cs-h">24시간 AI 상담 (시연 창)</h2>
+      <div class="csbox">
+        <div>
+          <h3>밤에도 주말에도 — AI가 먼저 안내합니다</h3>
+          <p><b>이 상담은 AI가 진행하며, 필요 시 직원이 연결됩니다. AI 답변은 일반 안내이며 수의사의 진단·처방이 아닙니다.</b> 진료시간·위치·주차·동물등록·예방접종 안내는 공개 정보 기반 시연 안내문 안에서만 답하고, 응급 증상(호흡곤란·발작·독극물 섭취·심한 출혈 등)은 <b>대표번호 + 24시간 응급 동물병원 안내 + 원장 긴급 콜백 기록</b>으로 처리합니다. 의학적 진단·처방 요청은 수의사법 준수 고정 문구로 답합니다. (로컬 시뮬레이션 · 실제 전송 0)</p>
+          <div class="csbox-acts">
+            <button type="button" class="btn p" data-cs-open>🤖 24시간 AI 상담 열기</button>
+            <a class="btn" href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener">cs.aidodo.kr ↗</a>
+          </div>
+          <p class="note">웹 채팅·메시지 링크·이메일 접수까지이며, 전화 회선으로 걸려오는 응대는 제공하지 않습니다. 이 페이지의 상담 창은 시연용입니다.</p>
+        </div>
+        <div>
+          <ul class="csq" aria-label="AI 상담에 바로 물어보기">
+            <li><button type="button" data-cs-ask="운영시간이 어떻게 되나요?">진료시간이 궁금해요</button></li>
+            <li><button type="button" data-cs-ask="위치와 주차를 알려 주세요">위치 · 주차</button></li>
+            <li><button type="button" data-cs-ask="예방접종 일정이 궁금해요">예방접종 · 검진</button></li>
+            <li><button type="button" data-cs-ask="응급일 때 어디로 가야 하나요?">응급일 때</button></li>
+            <li><button type="button" data-cs-ask="사람에게 연결해 주세요">사람에게 연결 요청</button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="faq-h">
+      <span class="sk">FAQ</span>
+      <h2 id="faq-h">자주 묻는 질문</h2>
+      <details class="faq" open><summary>진료시간과 휴무일은 어떻게 되나요?</summary><div class="a"><p>월~금요일 10:00–18:30, 토요일 10:00–16:00이며 일요일과 공휴일(모든 공휴일·대체공휴일)은 휴무입니다. 네이버 지도·스마트플레이스 기준(2026-12-17 확인)이며, 공공데이터에는 평일 10:00–19:00으로 표기되어 출처에 따라 다릅니다. 방문 전 031-413-8275로 확인해 주세요.</p></div></details>
+      <details class="faq"><summary>주차할 수 있나요?</summary><div class="a"><p>공개 정보 기준 주차 불가로 표기되어 있습니다. 방문 전 병원 대표전화 031-413-8275로 확인해 주세요.</p></div></details>
+      <details class="faq"><summary>어느 위치에 있나요?</summary><div class="a"><p>경기도 안산시 상록구 예술광장1로 94, 1층동 102호(성포동, 정인프라자)입니다. 지번 주소는 성포동 593-25 정인프라자 1층동 102호입니다.</p></div></details>
+      <details class="faq"><summary>동물등록 대행이 가능한가요?</summary><div class="a"><p>공개 정보 기준 동물등록 대행 기관으로 등록되어 있습니다(농림축산검역본부 등록대행업체 공개 목록). 등록 비용·필요 서류는 공개 정보로 확인되지 않아 병원 직접 확인 후 반영합니다.</p></div></details>
+      <details class="faq"><summary>예방접종 시기와 비용은 어떻게 확인하나요?</summary><div class="a"><p>접종 항목·시기는 동물의 종·나이·접종 이력에 따라 달라 수의사 상담으로 결정됩니다. 접종비는 공개 정보에서 확인되지 않아 병원 대표전화 031-413-8275로 확인해 주세요.</p></div></details>
+      <details class="faq"><summary>야간이나 응급 상황에는 어디로 가야 하나요?</summary><div class="a"><p>고대영동물병원은 공개 정보 기준 야간·24시간 진료 동물병원이 아닙니다. 응급 증상(호흡곤란·발작·독극물 섭취·심한 출혈 등)은 지금 바로 031-413-8275로 전화해 주세요. 진료시간 외에는 24시 온누리동물메디컬센터(031-487-7500 · 안산시 단원구 안산천서로 23) 또는 안산24시 아프리카동물병원(031-486-7533 · 안산시 단원구 원포공원2로 35)으로 연락해 주세요. (공개 정보 기준 · 방문 전 전화 확인)</p></div></details>
+      <details class="faq"><summary>예약 없이 방문해도 되나요?</summary><div class="a"><p>예약 방식은 공개 정보로 확인되지 않았습니다. 이 페이지의 「예약 요청」으로 날짜·시간대를 남겨 주시면 병원 확인 후 안내 기준으로 회신드리며, 당일 내원 가능 여부는 병원 대표전화 031-413-8275로 확인해 주세요.</p></div></details>
+      <details class="faq"><summary>진료비는 얼마인가요?</summary><div class="a"><p>진료비·접종비는 공개 정보에서 확인되지 않아 이 페이지에 적지 않았습니다(병원 직접 확인 후 반영). 병원 대표전화 031-413-8275로 확인해 주세요.</p></div></details>
+      <details class="faq"><summary>AI 상담이 진단을 해 주나요?</summary><div class="a"><p>아니요. AI 상담은 안내·접수·이관까지만 하며 진단·처방·약 용량·접종 가능 여부·효과·가격 확정을 하지 않습니다. 수의사법에 따라 진료·처방은 수의사가 직접 하며, 판단이 필요한 문의는 담당자에게 넘깁니다.</p></div></details>
+      <details class="faq"><summary>사후관리(예방접종·정기검진 리콜)는 어떻게 되나요?</summary><div class="a"><p>접수된 반려동물의 예방접종·심장사상충·정기검진 시기를 같은 기록으로 챙겨 D-day에 안내하는 리콜 캘린더를 콘솔 미리보기에서 확인하실 수 있습니다. 간격·항목은 수의사 안내에 따르며, 온라인 안내는 진단이 아닙니다.</p></div></details>
+      <details class="faq"><summary>이 페이지는 공식 페이지인가요?</summary><div class="a"><p>아니요. 이 페이지는 KAMF·AIDODO가 고대영동물병원의 공개 정보를 2026-12-27 확인해 만든 병의원 템플릿 시연 데모이며, 고대영동물병원과 공식 제휴·계약 관계가 없습니다. 실제 진료·예약은 031-413-8275로 확인해 주세요.</p></div></details>
+    </section>
+
+  </div>
+
+  <!-- ═══════════ 원장·실장 콘솔 미리보기 ═══════════ -->
+  <div id="panel-console" role="tabpanel" aria-labelledby="tab-console" hidden>
+
+    <span id="consoleTop"></span>
+    <span class="sk">원장 · 실장 콘솔 미리보기</span>
+    <h2>오늘의 운영을 한 화면에</h2>
+    <p class="lead">병원이 승인한 안내문으로만 답하고, 판단이 필요하면 사람에게 넘깁니다. 아래는 <b>시연용 데모 데이터</b>이며 실제 접수·로그가 아닙니다.</p>
+
+    <div class="con-pos">
+      <b>🧾 챗봇이 아니라 ‘실장이 나가도 기록과 기준이 병원에 남는 담당자(판크 병원 명함)’</b>
+      <p>GEO(찾기) → MCP(맡기기) → <b>판크 병원 명함(PPR 기준·권한·기록)</b> → 사전 조율(내원 전 보호자 AI와 협의) → 24시간 AI CS &amp; 예방접종·정기검진 리콜. 담당자가 바뀌어도 기준·권한·기록은 병원에 남고, 해지 시 기록은 병원 소유·내보내기 가능합니다. (시연 데이터)</p>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><b id="c1Count" data-n="12">12</b><span>오늘 접수 (사전 문진 · 예약 요청)</span></div>
+      <div class="kpi"><b id="c1Wait" data-n="3">3</b><span>원장 확인 대기</span></div>
+      <div class="kpi"><b>78%</b><span>AI 자동 해결률 (사람 이관 없이 종결)</span></div>
+      <div class="kpi"><b>8초</b><span>첫 응답 평균 (24시간)</span></div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C1</span> 오늘의 접수</h3>
+      <ul class="rowlist" id="c1List">
+        <li><span><span class="who">보○ · 강아지(말티즈) · 예방접종</span><span class="meta">사전 문진 · 5.2kg · 희망 12-28 오전 · 08:12 · 채널: 웹 위젯</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">김○ · 고양이 · 구토 2일</span><span class="meta">사전 문진 · 희망 12-28 오후 · 23:40 · 채널: 웹 위젯</span></span><span class="pill wait">원장 확인 대기</span></li>
+        <li><span><span class="who">J○ · English · 건강검진</span><span class="meta">예약 요청 · 희망 12-29 오전 · 02:18 · 채널: 이메일</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">박○ · 강아지 · 동물등록</span><span class="meta">예약 요청 · 희망 12-30 오전 · 09:05 · 채널: 웹 위젯</span></span><span class="pill ok">확인 완료</span></li>
+        <li><span><span class="who">이○ · 강아지 · 피부 가려움</span><span class="meta">사전 문진 · 희망 12-28 오전 · 19:22 · 채널: 메시지 링크</span></span><span class="pill wait">원장 확인 대기</span></li>
+      </ul>
+      <div class="csbox-acts">
+        <button type="button" class="btn sm" data-demo-toast="확인 완료로 표시했습니다 (시연 데모)">확인 완료 처리</button>
+        <button type="button" class="btn sm" data-demo-toast="예약 확정은 병원 확인 후 — 시연 데모입니다">예약 확정 체크</button>
+        <button type="button" class="btn sm" data-demo-toast="담당자에게 이관했습니다 (시연 데모)">이관</button>
+      </div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C2</span> 야간 · 주말 문의 비중 · 대화함</h3>
+      <div class="bars" role="img" aria-label="문의 비중: 진료시간 외(18:30–10:00) 41%, 일요일·공휴일 22%, 주간(진료시간 내) 37%">
+        <div class="bar"><span>진료시간 외 (18:30–10:00)</span><div class="track"><i style="width:41%"></i></div><em>5건 · 41%</em></div>
+        <div class="bar"><span>일요일 · 공휴일</span><div class="track"><i style="width:22%"></i></div><em>3건 · 22%</em></div>
+        <div class="bar"><span>주간 (진료시간 내)</span><div class="track"><i style="width:37%"></i></div><em>4건 · 37%</em></div>
+      </div>
+      <p class="note">야간·주말 문의 비중 63% · 첫 응답 평균 8초 · 모든 답변에 근거 문서 버전과 이관 기록이 남습니다. (시연 데이터)</p>
+      <ul class="rowlist">
+        <li><span><span class="who">02:14 · 강아지 호흡곤란 문의</span><span class="meta">응급 이관 → C3 · 대표번호 + 24시 응급 동물병원 안내 · 근거: 시연 안내문 v1</span></span><span class="pill wait">이관 대기</span></li>
+        <li><span><span class="who">23:40 · 고양이 구토 2일 문의</span><span class="meta">사전 문진 안내 후 접수 · 근거: 시연 안내문 v1</span></span><span class="pill ok">AI 처리</span></li>
+        <li><span><span class="who">19:22 · 일요일 진료 여부 문의</span><span class="meta">일요일·공휴일 휴무 + 24시 응급 동물병원 안내 · 근거: 진료시간 v1</span></span><span class="pill ok">AI 처리</span></li>
+      </ul>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C3</span> 응급 이관함 <span class="pill red"><span id="escCount" data-n="2">2</span>건 대기</span></h3>
+      <p class="note">응급 증상(호흡곤란·발작·독극물 섭취·심한 출혈 등) · 민원 · 의료 판단 요청 · 가격 확정 요청 · 환불 · 법적 요구는 즉시 사람에게 이관합니다. AI는 <b>대표번호 031-413-8275 + 24시간 응급 동물병원</b>을 안내하고 <b>원장 긴급 콜백</b>을 기록합니다.</p>
+      <div id="escList">
+        <div class="esc">
+          <div class="t"><span>🔴 호흡곤란</span><span class="pill red">한국어</span><span class="pill red">경과 02:14</span></div>
+          <p>“강아지가 헐떡이며 숨을 못 쉬어요” — “지금 바로 병원 대표번호 031-413-8275” 안내 + 24시 온누리동물메디컬센터 031-487-7500 안내 · 원장 긴급 콜백 요청 기록</p>
+          <div class="act"><button type="button" class="btn sm" data-demo-toast="원장 긴급 콜백 요청을 기록했습니다 (시연 데모)">원장 긴급 콜백</button><button type="button" class="btn sm" data-demo-toast="24시간 응급 동물병원 안내 문구를 확인했습니다 (시연 데모)">24시 응급 병원 안내</button></div>
+        </div>
+        <div class="esc">
+          <div class="t"><span>🔴 독극물 섭취 의심</span><span class="pill red">한국어</span><span class="pill red">경과 00:37</span></div>
+          <p>“초콜릿을 먹었어요” — 대표번호 031-413-8275 · 24시 응급 동물병원(온누리 031-487-7500 · 아프리카 031-486-7533) 안내 · 원장 긴급 콜백 요청 기록</p>
+          <div class="act"><button type="button" class="btn sm" data-demo-toast="원장 긴급 콜백 요청을 기록했습니다 (시연 데모)">원장 긴급 콜백</button><button type="button" class="btn sm" data-demo-toast="24시간 응급 동물병원 안내 문구를 확인했습니다 (시연 데모)">24시 응급 병원 안내</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C4</span> 예방접종 · 심장사상충 · 정기검진 리콜 캘린더 (D-day)</h3>
+      <p class="note">예시 반려동물: 초코(강아지 · 말티즈 · 5.2kg) · 기준일 2026-12-27 (시연 데이터) · 병원이 승인한 시나리오만 발송 · 간격·항목은 수의사 안내에 따릅니다 · 수신거부·보관기간 준수 · 이상 신호는 C3로 이관</p>
+      <ul class="tl">
+        <li><b>D-9 · 2027-01-05</b><span>심장사상충 예방 (월 1회) — 예방약 복용 D-day 알림 <em class="dday">D-9</em> <em>예정</em></span></li>
+        <li><b>D-16 · 2027-01-12</b><span>종합백신 추가접종 (예시) — 수의사 안내 일정 <em class="dday">D-16</em> <em>예정</em></span></li>
+        <li><b>D-30 · 2027-01-26</b><span>광견병 예방접종 (예시) — 수의사 안내 일정 <em class="dday">D-30</em> <em>예정</em></span></li>
+        <li><b>D-75 · 2027-03-12</b><span>정기검진 (6개월) — 체중·구강·피부 체크 항목 안내 <em class="dday">D-75</em> <em>예정</em></span></li>
+        <li><b>D-196 · 2027-07-11</b><span>종합백신 연간 부스터 (예시) — 수의사 안내 일정 <em class="dday">D-196</em> <em>예정</em></span></li>
+        <li><b>D-370 · 2028-01-01</b><span>1년 정기검진 · 동물등록 정보 확인 안내 <em class="dday">D-370</em> <em>예정</em></span></li>
+      </ul>
+      <p class="note">상태: 예정 · 발송 · 응답 · 이상 신호 · 온라인 안내는 진단이 아닙니다. 접종 간격·항목·비용은 수의사·병원 확인 후 반영합니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C5</span> 광고비 대신 GEO AI 유입 · 전환 추적</h3>
+      <p class="note">조회마다 빠지는 광고비와 달리, ChatGPT·Claude·Perplexity 등 AI 검색이 찾는 <b>GEO 정본</b> + 24시간 AI CS + <b>문의 → 예약 전환 기록</b>을 한 줄기로 남깁니다. AI 검색 상위 노출을 약속하지 않습니다. (시연 데이터)</p>
+      <ol class="journey" style="margin-top:8px;grid-template-columns:minmax(0,1fr)">
+        <li><b>AI 검색 유입</b><span>ChatGPT · Claude · Perplexity 등이 병원 공개 정본을 인용해 방문</span></li>
+        <li><b>GEO 정본 열람</b><span>진료시간·위치·주차·동물등록이 단일값으로 정리된 공개 정본</span></li>
+        <li><b>24시간 AI CS</b><span>1차 응대 · 응급 이관 · 사람 연결 · 답변 근거 로그</span></li>
+        <li><b>사전 문진 → 예약 요청</b><span>접수번호(KMV-…)로 문의와 예약을 같은 기록으로 연결</span></li>
+      </ol>
+      <ul class="rowlist">
+        <li><span><span class="who">ChatGPT 유입 · “안산 동물병원 예방접종”</span><span class="meta">GEO 정본 → AI CS → 사전 문진 접수 · KMV-20261227-1042</span></span><span class="pill ok">문진 접수</span></li>
+        <li><span><span class="who">Perplexity 유입 · “안산 성포동 동물병원 진료시간”</span><span class="meta">GEO 정본 → AI CS → 예약 요청 · KMV-20261227-1055</span></span><span class="pill ok">예약 요청</span></li>
+        <li><span><span class="who">Claude 유입 · “고대영동물병원 주차”</span><span class="meta">GEO 정본 → 문진 미완료 (리마인더 대상)</span></span><span class="pill wait">미완료</span></li>
+      </ul>
+      <p class="note">※ 클릭당 광고비 없음 · 공개 정본(GEO)은 병원이 소유 · 전환은 접수번호 기준으로 기록됩니다. 위 수치는 시연용 데모 데이터입니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">C6</span> 상담 기록 보관 · 예방접종·검진 안내 기준</h3>
+      <p class="note">예방접종·검진·응급 안내 기준을 <b>사전 고지한 기록</b>이 병원에 남아, <b>담당자가 바뀌어도</b> 상담 이력과 기준이 유지되는 구조입니다. (시연 데이터 · 실제 개인정보 저장 0건)</p>
+      <ul class="locks">
+        <li><span><b>예방접종·검진·응급 안내 기준 사전 고지 저장</b><span class="sub">안내문·응급 이관 기준을 버전으로 보관 · 상담 시 고지 기록</span></span><span class="lockp">보관</span></li>
+        <li><span><b>상담 이력 · 동의 · 안내 기록 유지</b><span class="sub">사전 문진·예약 요청·AI CS 답변 근거·이관 기록을 담당자 개인 계정이 아닌 병원 기록으로 보관</span></span><span class="lockp">보관</span></li>
+        <li><span><b>원장 · 담당자 변경·이탈 시에도 조회</b><span class="sub">권한은 병원이 부여(원장 전체 · 실장 운영 · 직원 읽기) · 담당자 변경과 무관하게 기록 유지</span></span><span class="lockp">보관</span></li>
+        <li><span><b>응급 이관 · 환불 · 법적 요구 → 즉시 사람 이관</b><span class="sub">AI는 응급 판단·환급 여부를 확정하지 않고 C3 응급 이관함으로 넘김</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>해지 시 기록 병원 소유 · 내보내기 가능</b><span class="sub">자동갱신·위약금 0 · 기준·권한·기록(PPR)은 병원 명의로 보관</span></span><span class="lockp">보관</span></li>
+      </ul>
+      <p class="note">※ 보관 기간·파기 기준은 계약으로 정하며, 이 데모 화면에는 시연 데이터만 표시하고 실제 개인정보는 저장하지 않습니다.</p>
+    </div>
+
+    <div class="cbox">
+      <h3><span class="cno">안전선</span> 기본 잠금 상태 <span class="pill wait">기본 잠금 · 끄는 옵션 없음</span></h3>
+      <ul class="locks">
+        <li><span><b>수의학적 판단 제외 (수의사법 준수)</b><span class="sub">진단·처방·약 용량·접종 가능 여부·효과·가격 확정 답변 차단 — 병원이 승인한 안내문 밖으로 나가지 않음</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>응급 증상 즉시 이관</b><span class="sub">호흡곤란·발작·독극물 섭취·심한 출혈 → 대표번호 031-413-8275 + 24시간 응급 동물병원 안내 + 원장 긴급 콜백 기록</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>후기·평점 컴포넌트 미제공</b><span class="sub">보호자 후기·평점·치료경험담 게시 컴포넌트 없음 · 후기 대가 할인 차단</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>할인·이벤트·임의 견적 자동 차단</b><span class="sub">확정 금액·임의 견적 답변 금지 · 확인된 가격이 없으면 병원 확인 안내만</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>치료 전·후 비교 사진 컴포넌트 미제공</b><span class="sub">공개 페이지·게시물 게재 없음 (수의사법 광고 규정 준수)</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>AI 기본법 §31 사전 고지 자동 삽입</b><span class="sub">첫 메시지·매 답변 푸터 고지 — 끄기 불가</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>민감정보 별도 동의</b><span class="sub">개인정보·건강정보 동의 2종 분리 — 미체크 제출 불가</span></span><span class="lockp">🔒 잠금</span></li>
+        <li><span><b>국내 서버 · 학습 금지 · 로컬 시뮬레이션</b><span class="sub">AWS 서울 · 해외 AI로 사진 원문 미전송 · 모델 학습 미사용 · 국외이전 없음 · 이 데모는 로컬 시뮬레이션(실제 전송 0)</span></span><span class="lockp">🔒 잠금</span></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ 도입 안내 · 요금 (원장용 1페이지) ═══════════ -->
+  <section id="sales" aria-labelledby="sales-h" style="border-top:0;padding-top:22px">
+    <div class="sales">
+      <span class="sales-k">원장님을 위한 1페이지 · 도입 검토 6가지</span>
+      <h2 id="sales-h">먼저 이 6가지를 봅니다</h2>
+      <p class="sales-lead">표현 수·속도보다 <b>법·책임</b>이 먼저입니다. 병원이 승인한 안내문 안에서만 답하고, 판단은 수의사가 합니다.</p>
+      <p class="sales-pos">챗봇 기능이 아니라 — ‘<b>실장이 나가도 기록과 기준이 병원에 남는 담당자(판크 병원 명함)</b>’</p>
+      <p class="sales-flow"><span>GEO (찾기)</span><i>→</i><span>MCP (맡기기)</span><i>→</i><span>판크 병원 명함 (PPR 기준·권한·기록)</span><i>→</i><span>사전 조율 (내원 전 보호자 AI와 협의)</span><i>→</i><span>24시간 AI CS &amp; 예방접종·정기검진 리콜</span></p>
+      <ol class="six">
+        <li><span class="no" aria-hidden="true">1</span><div><h3>수의학적 판단 제외 범위</h3><p>진단·처방·약 용량·접종 가능 여부·효과·가격 확정은 하지 않습니다. <b>병원이 승인한 안내문 안에서만</b> 답합니다. (수의사법 준수)</p></div></li>
+        <li><span class="no" aria-hidden="true">2</span><div><h3>응급 · 사람 즉시 이관</h3><p>응급 증상(호흡곤란·발작·독극물 섭취·심한 출혈 등)·민원·민감 문의는 <b>즉시 원장·담당자에게 넘깁니다.</b> AI는 대표번호 + 24시간 응급 동물병원을 안내하고 원장 긴급 콜백을 기록합니다.</p></div></li>
+        <li><span class="no" aria-hidden="true">3</span><div><h3>답변 로그 · 책임 경계</h3><p>모든 대화·답변 근거·이관 기록을 남겨 ‘누가 무엇을 말했는지’ 병원이 확인합니다. <b>책임선은 계약서에 명시</b>합니다.</p></div></li>
+        <li><span class="no" aria-hidden="true">4</span><div><h3>국내 서버 · 학습 금지</h3><p>국내 서버(AWS 서울). 해외 AI로 사진 원문을 보내지 않습니다. <b>모델 학습 미사용</b>. 보관 기간 후 파기. 국외이전 없음.</p></div></li>
+        <li><span class="no" aria-hidden="true">5</span><div><h3>수수료 0% · 세팅비 0원</h3><p>소개·알선·건별 커미션 0%. <b>세팅비 0원 · 자동갱신/위약금 0 · 해지 시 기록 병원 소유·내보내기 가능</b>. 요금은 아래 표와 같이 동물병원 맞춤 도입 상담으로 안내합니다.</p></div></li>
+        <li><span class="no" aria-hidden="true">6</span><div><h3>EMR/CRM 연동 범위</h3><p>예약은 <b>접수까지</b>(확정은 병원). EMR은 읽기 전용부터 단계적으로. 2주 파일럿 후 숫자로 보여드립니다.</p></div></li>
+      </ol>
+      <p class="sales-after">그다음에 — <b>예방접종 · 심장사상충 · 정기검진 D-day 리콜</b> · <b>노쇼 감소</b>(D-1 리마인더·변경·취소 안내) · <b>반려동물 사전 문진</b>(종·나이·체중·증상·알레르기·복용약) · <b>응급 이관함</b>(원장 긴급 콜백)</p>
+      <div class="sales-extra">
+        <div>
+          <h3>📈 광고비 대신 GEO AI 유입 &amp; 전환 추적</h3>
+          <p>조회마다 빠지는 광고비와 달리, ChatGPT·Claude·Perplexity 등 AI 검색이 찾는 <b>GEO 정본</b> + 24시간 AI CS + <b>문의→예약 전환 기록</b>을 한 줄기로 남깁니다. (AI 검색 상위 노출 약속 없음)</p>
+        </div>
+        <div>
+          <h3>🗂️ 예방접종·검진 안내 기준 · 상담 기록 보관</h3>
+          <p>예방접종·검진·응급 안내 기준을 <b>사전 안내한 기록</b>이 병원에 남아, <b>담당자가 바뀌어도</b> 상담 이력과 리콜 기준이 유지되는 구조입니다. (시연 데이터만 표시 · 실제 개인정보 저장 0건)</p>
+        </div>
+      </div>
+
+      <!-- 가격표 — 동물병원 맞춤 도입 -->
+      <div class="vet-price" id="price">
+        <span class="tk">요금표 · 동물병원 맞춤 도입 (1인 · 중소형 기준 안내)</span>
+        <h3>동물병원 요금은 확정 전 무청구 — 사장님 연결 후 개별 협의</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">도입 방식</th><td><b>동물병원 맞춤 도입 상담</b> (1인·중소형 동물병원 기준 안내)</td></tr>
+            <tr><th scope="row">요금</th><td><b>사장님 연결 후 개별 협의</b> — 상담 후 견적 안내 · 가격 미확정 기능은 확정 전까지 <b>무청구</b></td></tr>
+            <tr><th scope="row">포함</th><td>판크 병원 명함(기준·기록 병원 소유) · 24시간 AI CS · 반려동물 사전 문진 · 예약 접수 · 예방접종·정기검진 D-day 리콜 캘린더 · GEO AI 유입 로그</td></tr>
+            <tr><th scope="row">조건</th><td><b>세팅비 0원 · 자동갱신/위약금 0</b> · 수수료 0% · 해지 시 기록 병원 소유·내보내기 가능 · VAT 별도</td></tr>
+            <tr><th scope="row">소형 동물병원 파일럿</th><td><b>파일럿 문의</b> — 규모에 맞는 범위를 상담에서 안내합니다 (자동 결제 없음)</td></tr>
+          </tbody>
+        </table>
+        <p class="ref">※ 참고 범위: 피부과·모발 데모의 3티어(베이직 49 / 스탠다드 99 / 글로벌 프로 199~249만 원/월 · VAT 별도)는 의원 규모 기준 참고 범위이며, 동물병원에 그대로 적용하지 않습니다. 동물병원 요금은 위와 같이 개별 안내합니다.</p>
+      </div>
+
+      <!-- 가격표 바로 아래 — 신청·시작하기 -->
+      <div class="vet-cta">
+        <a class="vet-start" href="https://kamf.aidodo.kr/for-owners/">도입 상담 신청·시작하기 →</a>
+        <a class="vet-start-sub" href="https://kamf.aidodo.kr/">KAMF 사장님 로그인 →</a>
+      </div>
+      <p class="vet-cta-note">버튼을 누르면 KAMF 사장님 안내(무료 시작 · 추가 기능 요금)로 이동합니다. 사장님 연결(로그인·동의) 전에는 매장 정보만 안내하며 예약을 받지 않습니다. (이 시연 데모 페이지에서는 결제·신청이 이루어지지 않습니다)</p>
+
+      <p class="sales-note">※ 커미션 0% · 세팅비 0원 · 자동갱신/위약금 0 · 해지 시 기록 병원 소유·내보내기 가능 · VAT 별도 · 자동 결제 없음 · 효과·성과 수치를 약속하지 않습니다 · 최종 문구는 병원 확인·법률 검토 후 확정합니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <p>이 페이지는 KAMF·AIDODO가 고대영동물병원의 공개 정보를 2026-12-27 확인해 만든 <b>병의원 템플릿 시연 데모</b>입니다. 고대영동물병원과 공식 제휴·계약 관계가 없으며 실제 예약·전송·결제가 없습니다.</p>
+    <p>상호 고대영동물병원 · 경기도 안산시 상록구 예술광장1로 94, 1층동 102호 (성포동, 정인프라자) · 대표전화 <a href="tel:0314138275">031-413-8275</a> · 동물병원 인허가번호 393000001019950002</p>
+    <p>안내: 진단·처방·접종 여부·효과·가격 확정은 수의사가 직접 합니다. 이 페이지의 어떤 내용도 수의학적 진단·치료 권유가 아닙니다.</p>
+    <p>병의원 데모 3종 · <a href="/clinic/mio/">피부과(미오의원 시연)</a> · <a href="/clinic/hair-demo/">모발(가상 의원)</a> · <a href="/clinic/">데모 허브</a> · <a href="/">KAMF 홈</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/terms.html">이용약관</a> · <a href="/clinic/vet/llms.txt">llms.txt</a> · <a href="/clinic/vet/sitemap.xml">sitemap.xml</a></p>
+  </div>
+</footer>
+
+<button type="button" class="fab" data-cs-open>🤖 24시간 AI 상담</button>
+
+<div class="csp" id="csPanel" role="dialog" aria-modal="false" aria-label="24시간 AI 상담 시연 창" hidden>
+  <div class="csh">
+    <div><b>24시간 AI CS · 고대영동물병원 <span class="demo-chip">시연</span></b><span>AI 상담 · 24시간 · 실제 전송 없음</span></div>
+    <button type="button" class="csx" id="csClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="cslog" id="csLog" aria-live="polite"></div>
+  <div class="csquick">
+    <button type="button" data-cs-ask="운영시간이 어떻게 되나요?">진료시간</button>
+    <button type="button" data-cs-ask="위치와 주차를 알려 주세요">위치·주차</button>
+    <button type="button" data-cs-ask="예방접종 일정이 궁금해요">예방접종</button>
+    <button type="button" data-cs-ask="응급일 때 어디로 가야 하나요?">응급</button>
+    <button type="button" data-cs-ask="사람에게 연결해 주세요">사람에게 연결</button>
+  </div>
+  <form class="csin" id="csForm">
+    <input type="text" id="csInput" maxlength="300" placeholder="궁금한 점을 입력해 주세요" aria-label="AI 상담 메시지 입력">
+    <button type="submit">보내기</button>
+  </form>
+</div>
+
+<script>
+window.CLINIC_CFG = {
+  key: 'vet',
+  kind: 'vet',
+  name: '고대영동물병원',
+  phone: '031-413-8275',
+  phoneHref: 'tel:0314138275',
+  hoursShort: '월~금 10:00–18:30 · 토 10:00–16:00 · 일요일·공휴일 휴무',
+  a: {
+    hours: '진료시간은 월~금 10:00–18:30, 토 10:00–16:00이며 일요일과 공휴일은 휴무입니다. 공공데이터에는 평일 10:00–19:00으로 표기된 곳도 있어 방문 전 대표번호 031-413-8275로 확인해 주세요. (공개 정보 기준 · 2026-12-27 확인)',
+    location: '경기도 안산시 상록구 예술광장1로 94, 1층동 102호(성포동, 정인프라자)입니다. 주차는 공개 정보 기준 불가로 표기되어 있어 방문 전 031-413-8275로 확인해 주세요.',
+    price: '진료비·접종비는 공개 정보에서 확인되지 않아 이 상담에서 금액을 안내하지 않습니다. 병원 대표번호 031-413-8275로 확인해 주세요. (병원 직접 확인 후 반영)',
+    register: '공개 정보 기준 동물등록 대행 기관으로 등록되어 있습니다. 등록 비용·필요 서류는 공개 정보로 확인되지 않아 병원 대표번호 031-413-8275로 확인해 주세요.',
+    vaccine: '예방접종·심장사상충·정기검진의 시기와 항목은 동물의 종·나이·접종 이력에 따라 달라 수의사 상담으로 정해집니다. 이 시연 페이지에서는 사전 문진·예약 요청 기록으로 예방접종·정기검진 D-day 리콜 캘린더를 만들어 시기가 되면 안내하는 흐름을 보여드립니다. 접종비·검진비는 병원 직접 확인 후 반영합니다.',
+    emergency: '응급 증상(호흡곤란·발작·독극물 섭취·심한 출혈 등)은 지금 바로 병원 대표번호 031-413-8275로 전화해 주세요. 진료시간 외에는 24시간 응급 동물병원으로 연락해 주세요 — 24시 온누리동물메디컬센터 031-487-7500 (안산시 단원구 안산천서로 23) · 안산24시 아프리카동물병원 031-486-7533 (안산시 단원구 원포공원2로 35). (공개 정보 기준 · 방문 전 전화 확인)',
+    precheck: '사전 문진은 이 페이지의 「반려동물 사전 문진」 폼에서 종·나이·체중·증상·알레르기·복용약을 적어 제출하시면 됩니다. 사진 접수는 이 시연에서 받지 않습니다.',
+    aftercare: '접수된 반려동물의 예방접종·심장사상충·정기검진 시기를 같은 기록으로 챙겨 D-day에 안내하는 리콜 캘린더를 운영합니다. 간격·항목은 수의사 안내에 따르며, 온라인 안내는 진단이 아닙니다. (콘솔 미리보기 C4에서 확인)',
+    booking: '예약 요청은 접수까지이며, 병원 확인 후 확정 안내를 드립니다. 이 페이지의 「예약 요청」 폼으로 날짜·시간대를 남겨 주시면 접수번호(KMV-…)가 발급됩니다. (시연 데모 — 실제 전송 없음)'
+  }
+};
+</script>
+<script src="/clinic/vet/vet.js?v=20261227a" defer></script>
+</body>
+</html>

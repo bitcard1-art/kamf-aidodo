@@ -1,0 +1,8 @@
+# robots.txt — kamf.aidodo.kr/clinic/vet/ (KAMF 병의원 템플릿 시연 데모 · 동물병원)
+# 공개 정보 기반 시연 데모 · 고대영동물병원 공식 제휴/계약 아님.
+# 이 페이지는 noindex(시연 데모)이며 크롤링 자체는 허용합니다.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://kamf.aidodo.kr/clinic/vet/sitemap.xml
