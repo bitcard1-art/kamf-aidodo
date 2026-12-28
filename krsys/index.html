@@ -822,9 +822,9 @@
       <!-- 케이알시스 사장님(로그인) 전용 — /v1/platform/sales 파이프라인·견적 현황 -->
       <div class="s5own" data-kmf-owner-only hidden id="s5Owner">
         <h3>📊 사장님 — 케이알시스 영업 5축 현황 <small>(실시간)</small></h3>
-        <p class="s5note">케이알시스 영업 5축(/v1/platform/sales · tenant=krsys)의 현재 파이프라인·견적 현황입니다. 관리자(의장) 로그인 세션으로만 열립니다.</p>
+        <p class="s5note">케이알시스 영업기회·견적 현황(/v1/platform/sales/owner/overview)입니다. 위 「📊 현황 한눈에」와 같은 정본에서 셉니다. 관리자(의장) 로그인 세션으로만 열립니다.</p>
         <div class="s5own-kpis" id="s5Kpis"></div>
-        <ul class="s5list" id="s5Opps" aria-label="최근 영업기회"></ul>
+        <ul class="s5list" id="s5Opps" aria-label="최근 견적"></ul>
         <p class="s5own-err" id="s5OwnMsg" hidden></p>
       </div>
     </div>
@@ -1280,7 +1280,7 @@
   });
 })();
 
-/* ── 사장님(관리자 로그인) 전용 — 케이알시스 영업 5축 현황 (/v1/platform/sales · tenant=krsys) ── */
+/* ── 사장님(관리자 로그인) 전용 — 케이알시스 영업 5축 현황 (/v1/platform/sales/owner/overview · 위 사장님 패널과 같은 정본) ── */
 (function () {
   var API = 'https://api.aidodo.kr';
   var box = document.getElementById('s5Owner');
@@ -1293,29 +1293,34 @@
     });
   }
   function kpi(n, l) { return '<div class="s5own-kpi"><b>' + esc(n) + '</b><span>' + esc(l) + '</span></div>'; }
+  function qLabel(s) {
+    if (s === 'DRAFT') return '초안';
+    if (s === 'PENDING_APPROVAL') return '승인 대기';
+    if (s === 'APPROVED') return '승인';
+    if (s === 'REJECTED') return '반려';
+    return s || '';
+  }
   function load() {
     if (loaded) return;
     loaded = true;
     if (msgEl) msgEl.hidden = true;
-    fetch(API + '/v1/platform/sales/pipeline?tenant=krsys&refresh=1', { credentials: 'include', headers: { accept: 'application/json' }, cache: 'no-store' })
+    fetch(API + '/v1/platform/sales/owner/overview', { credentials: 'include', headers: { accept: 'application/json' }, cache: 'no-store' })
       .then(function (r) {
         if (r.status === 401 || r.status === 403) { var e = new Error('auth'); throw e; }
         if (!r.ok) throw new Error('http');
         return r.json();
       })
       .then(function (p) {
-        var a = (p && p.axes) || {}; var o = a.opportunity || {}; var q = a.quote || {}; var st = (p && p.stages) || {};
-        if (kpis) kpis.innerHTML = kpi(o.open || 0, '진행 중 영업기회') + kpi(st['접수'] || 0, '접수 단계') + kpi(q.draft || 0, '견적 초안') + kpi(q.approved || 0, '승인 견적');
-        return fetch(API + '/v1/platform/sales/opportunities?tenant=krsys&limit=6', { credentials: 'include', headers: { accept: 'application/json' }, cache: 'no-store' })
-          .then(function (r) { return r.ok ? r.json() : { opportunities: [] }; })
-          .then(function (j) {
-            var items = (j && j.opportunities) || [];
-            if (!list) return;
-            if (!items.length) { list.innerHTML = '<li>영업기회가 아직 없습니다.</li>'; return; }
-            list.innerHTML = items.slice(0, 6).map(function (x) {
-              return '<li><b>' + esc(x.opp_code || '') + '</b> · ' + esc(x.company_name || '') + '<span class="s5st">' + esc(x.stage || '') + '</span><br>' + esc(x.title || '') + '</li>';
-            }).join('');
-          });
+        var o = (p && p.opportunities) || {}; var q = (p && p.quotes) || {};
+        if (kpis) kpis.innerHTML = kpi(o.total || 0, '영업기회') + kpi(q.total || 0, '견적 (초안·승인대기·승인)') + kpi(q.draft || 0, '견적 초안') + kpi(q.pending_approval || 0, '승인 대기');
+        var items = (p && p.recent_quotes) || [];
+        if (!list) return;
+        if (!items.length) { list.innerHTML = '<li>최근 견적이 아직 없습니다.</li>'; return; }
+        list.innerHTML = items.slice(0, 6).map(function (x) {
+          var amt = Number(x.amount_krw || 0).toLocaleString('ko-KR') + '원';
+          var dt = x.created_at ? String(x.created_at).slice(0, 10) : '';
+          return '<li><b>' + esc(x.quote_no || '') + '</b><span class="s5st">' + esc(qLabel(x.status)) + '</span><br>' + esc(amt) + (dt ? ' · ' + esc(dt) : '') + '</li>';
+        }).join('');
       })
       .catch(function (e) {
         loaded = false;
