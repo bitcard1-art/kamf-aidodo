@@ -2106,3 +2106,23 @@
 - **캐시**: `sw.js` `VERSION = kamf-v236-20261228hira1` (+SHELL `/assets/kamf-hira-aliases.js`) · `index.html` `kamf-hira-aliases.js?v=20261228hira1` · `app.js`/`place.css`/`styles.css` `?v=20261228hira1`.
 - **라이브 검증 (Playwright 390×844 · 비회원 · GPS 서울시청)**: 「하늘피부과의원」 → **하늘성형외과의원**(1위, 별칭 안내 · 진료과목 · 「부산광역시 부산진구 서면로 62-1, 3~10층 (부전동)」) · 「강남하늘피부과의원」 · 「한을남 하늘피부과의원」 (시연 레코드 0) · 상세 시트 전화 `tel:0518060090` · 소개 「건강보험심사평가원(HIRA) 2026.9 등재 의원 … 진료과목: 성형외과(전문의 7) · 이비인후과 · 피부과(전문의 1) …」 · 캡처 `downloads/kamf-hira-haneul-alias-390.png` · `downloads/kamf-hira-haneul-detail-390.png`. 「하늘성형외과의원」 → 보강된 주소·별칭 안내. 회귀: 「미오의원」·「케이알시스」 정상 · 넘침 0 · 콘솔 오류 0 · 부산 GPS 동일.
 - **같은 RUN 로컬 산출(라이브 미배포)**: HIRA 상세 보강 병합 — `work/kr-hira-db/enrichment/kr_hira_enrichment_2026Q3.{jsonl.gz,db}` · `kr_companies_hira_match_map.tsv.gz` · `work/docs/kr-hira-enrichment-alias-20261228.md` (매칭 88,203건 1:1 · 도로 75,530 · 전화 11,576 · 시도/시군구 유일 1,097 · 미연결 17,546은 동명 다수로 kr_companies 1행에 접힌 기관 — 오병합 방지). `kr_companies` 5.31M 스냅샷 라이브 배포는 의장 승인 전이라 **무변경**.
+
+## 2026-12-28 — 📊 케이알시스 /krsys/ 「영업 5축」 — CS 접수 → 영업 5축 견적 초안 → 승인 후 발송 (SW v237 sales5 · registry reg4)
+
+의장 지시(handoff `🔗-케이알시스-영업-5축-캄프-claude-mcp-연결`): 기존 케이알시스 영업 5축을 캄프 `/krsys/` 와 Claude 용 `/mcp/kamf` 에 연결하고 라이브 실측.
+
+- **흐름(고정)**: `[CS 접수 (CS-YYYYMMDD-NNNN) → 영업 5축 견적 생성 → 승인 후 발송]`
+  - 캄프 `/krsys/` 견적 폼·영업 5축 모달 → `POST /v1/kamf/quote-requests`(krsys-official) → KMQ 접수 + `krsysIntake` → cs_suite `cs_tickets`(CS-…) → Supabase `sales_opportunities`(OPP-…) → sales-suite 오케스트레이션(ORCH-…) → 견적 초안(DRAFT) → Gate E(개발팀 협의) → PPR 2단계 승인 대기 → 승인 후 담당자 발송
+  - Claude `/mcp/kamf` 4번째 도구 `kamf_krsys_sales_inquire` (설명문에 `케이알시스(krsys) · 무인수납기 · 키오스크 · 지자체 ARS · 전자문서(EDC) · 영업 5축 견적 요청`) → 같은 `createKrsysSalesIntake` 사용
+  - 백엔드 `b2b-aidodo-api` 커밋 `74286ac`·`c4abfc0` → 서울 Lightsail `.deploy-commit c4abfc0` · healthz 200 · `/mcp/public` 9도구 SHA-256 무변경
+- **`krsys/index.html`** — ☰ 목차 `영업 5축 견적 요청` · **`#sales5` 섹션**(3단계 흐름 카드 + 「📊 영업 5축 견적 요청 열기」) · **모달 `#s5Modal`**(요청 분야·기관·담당자·연락처·내용 → CS 접수번호·영업기회·4단계 상태 결과 카드) · 기존 `#quote` 폼 결과에 CS 접수번호(대표)·KAMF 번호·영업기회·4단계 상태 병기 · 리드/약관/FAQ(JSON-LD 포함) 흐름 문구 정정 · **사장님(로그인) 전용 `#s5Owner`** — `/v1/platform/sales/pipeline?tenant=krsys` + `/opportunities?tenant=krsys` 로 진행 중 영업기회·접수 단계·견적 초안·승인 견적 + 최근 영업기회 표시(관리자 SSO 세션만, 금액·원가 비표시)
+- **`assets/kamf-page-registry.js`** — `version 20261228reg4` · `owner_menu.general_corp` 에 `📊 영업 5축 파이프라인 (CS→견적→승인)` → `#sales5` (로그인 사장님 ☰ 에서만)
+- **캐시**: `sw.js` `VERSION = kamf-v237-20261228sales5` · 레지스트리 쿼리 4개 페이지 `?v=20261228reg4`
+- **라이브 실측**
+  - `/mcp/kamf` tools/list **4도구**(`kamf_krsys_sales_inquire` 추가) · `/mcp/public` 9도구 해시 동일
+  - 테스트 1건 `"용인시청 세무과 무인수납기 4대 견적 요청"` → **CS-20261228-0001**(is_test=1·SALES_SIM·kiosk) → **OPP-2026-018**([테스트] 접두 · 지자체 ARS 및 기타 · 접수) → **ORCH-20261228-0001**(org 용인시청 · 세무과 · 4대 · HOLD/Gate E) → **Q-20261228-0001 DRAFT**(원가표 정본: 세목 11,875,000 + DB암호화 8,100,000 + H/W 7,000,000×4 = 47,975,000 + VAT 4,797,500 = 52,772,500 · 하한 미달 표시) · 메일 발송 0 · 응답에 금액·원가 없음
+  - `/v1/platform/sales/pipeline?tenant=krsys`: total 14→15 · business 12→12 · test 2→3 (테스트 분리 확인)
+  - Playwright 390×844 라이브 19/19 PASS — 가로 밀림 0px · 콘솔 0 · 모달·사장님 ☰(영업 5축 파이프라인 항목)·현황 렌더
+  - 캡처 `downloads/kamf-krsys-sales5-guest-390.png` · `kamf-krsys-sales5-menu-390.png` · `kamf-krsys-sales5-modal-390.png`
+- **커밋**: `5a41f79`·`f2cbaa3` → origin/main → Pages 반영(sw v237 sales5 · registry reg4 확인) · 정본 `work/docs/kamf-krsys-sales5-mcp-20261228.md`
+- **남은 것**: Gate E(개발팀 협의) HOLD → 개발팀 응답 후 PPR 2단계 승인 대기 생성(자동 상신 안 함) · 웹 폼 라이브 POST는 사장님 알림 메일 발송 경계로 단위 테스트만 · 사장님 현황은 관리자 SSO 세션 필요.
