@@ -3459,3 +3459,5 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .ik-name,.ik-cat-inline,.ik-addr,.ik-gp-src,.ik-gp-note,.df-ai-body,.df-dt-about,.df-sg-row,.ik-gp-h p,.ik-results-head p{overflow-wrap:anywhere;}
 .ik-name{min-width:0;}
 .ik-card,.ik-lead,.ik-lead-body,.ik-gp-card{min-width:0;max-width:100%;box-sizing:border-box;}
+
+.dw-foot[hidden]{display:none !important;}

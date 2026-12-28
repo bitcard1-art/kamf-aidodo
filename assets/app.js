@@ -14350,6 +14350,7 @@
     if (sub) sub.textContent = '';
     if (!nav) return;
     const verified = kamfIsVerified();
+    const owFootEl = nav.parentElement ? nav.parentElement.querySelector('.dw-foot') : null;
     function row(ico, label, attrs) {
       return '<button type="button" class="dw-item" ' + attrs + '>' +
         '<span class="dw-emo" aria-hidden="true">' + ico + '</span>' +
@@ -14395,6 +14396,8 @@
       h += '<button type="button" class="dw-item" data-setguest><span class="dw-emo" aria-hidden="true">↩</span><span class="dw-txt"><b>' + L5('손님 화면으로 돌아가기', 'Back to the guest screen', 'Về màn hình khách', 'お客様画面に戻る', '回到顧客畫面') + '</b></span></button>';
       h += '<button type="button" class="dw-item" data-kamflogout><span class="dw-emo" aria-hidden="true">🚪</span><span class="dw-txt"><b>' + L5('로그아웃', 'Sign out', 'Đăng xuất', 'ログアウト', '登出') + '</b></span></button>';
       nav.innerHTML = h;
+      /* 업종 전용 서랍에서는 공용 「바로가기」 푸터(소상공인 AI 문구·도입 신청 등)를 감춘다 — 업종 메뉴만 */
+      if (owFootEl) owFootEl.hidden = true;
       return;
     }
     const inner = [
@@ -14410,6 +14413,7 @@
       ['📄', L5('AI 검색이 읽는 내 가게 정보', 'What AI search reads', 'Thông tin AI đọc', 'AI検索が読む情報', 'AI 搜尋讀取的資訊'), 'data-aropen'],
       ['🗺️', L5('지도 정보 고치기', 'Fix map info', 'Sửa thông tin bản đồ', '地図情報を直す', '修改地圖資訊'), 'data-ow="edit"']
     ];
+    if (owFootEl) owFootEl.hidden = false;
     nav.innerHTML =
       '<button type="button" class="dw-item" data-ow="owner" style="margin-bottom:6px">' +
         '<span class="dw-emo" aria-hidden="true">🏠</span>' +
