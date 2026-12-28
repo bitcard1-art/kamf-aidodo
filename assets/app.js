@@ -5623,7 +5623,12 @@
     const hits = [];
     let exact = 0;
     raw.forEach(function (s) { const h = gpNameHit(s, qk); if (h) { hits.push({ s: s, h: h }); if (h === 3) exact += 1; } });
-    if (!hits.length) return { list: raw, strict: false };
+    if (!hits.length) {
+      /* 이름 일치는 없지만 「KRSYS」처럼 레지스트리 정본 별칭이 맞으면 정본 카드만 남긴다(뒤에 gpInstantFor 정본이 붙는다) */
+      let regHit = false;
+      try { regHit = !!(gpInstantFor(q) || []).length; } catch (e) {}
+      return regHit ? { list: [], strict: true, exact: 0 } : { list: raw, strict: false };
+    }
     if (!ascii && qk.length < 4 && hits.length < 3) return { list: raw, strict: false };
     hits.sort(function (a, b) { return b.h - a.h; });
     return { list: hits.map(function (x) { return x.s; }), strict: true, exact: exact };
@@ -6243,9 +6248,10 @@
   const gpSupCache = {};
   function gpMaybeSupplementCorporate(q, tick) {
     const qk = gpNameKey(q);
-    if (!qk || gpIsGenericQuery(q)) return;
-    if (!/[가-힣]/.test(qk) || qk.length < 4) return;   /* 한글 상호 4자 이상만 — 영문 2자(KR)는 해외 동명이 섞인다 */
+    if (!qk || gpIsGenericQuery(q) || qk.length < 4) return;   /* 4자 이상만 — 영문 2자(KR)는 해외 동명이 섞인다 */
     if (!gpDoneQ || gpLastQ !== q || gpLast.length !== 1) return;
+    const ascii = /^[a-z0-9]+$/.test(qk);
+    if (ascii) { let reg = []; try { reg = gpInstantFor(q) || []; } catch (e) {} if (!reg.length) return; }
     const apply = function (extra) {
       if (tick !== gpTick || gpLastQ !== q) return;
       const merged = gpDedupe(gpLast.concat(extra));
@@ -6266,15 +6272,21 @@
     const cached = gpSupCache[qk];
     if (cached && (Date.now() - cached.at) < GP_CACHE_MS) { apply(cached.list); return; }
     const supTick = ++gpSupTick;
-    const url = GP_API + '?query=' + encodeURIComponent(q) + '&limit=' + GP_PAGE + '&offset=0&lang=' + encodeURIComponent(lang || 'ko');
+    /* limit 30 — 서버가 limit 20 에서는 정확 일치 정본만(official 모드) 돌려주고, 21 이상이면
+       같은 이름의 전국 기업(corporate 모드: 케이알시스템(주)·케이알시스템·케이알시스템에어컨…)까지 준다 (2026-12-28 실측). */
+    const url = GP_API + '?query=' + encodeURIComponent(q) + '&limit=30&offset=0&lang=' + encodeURIComponent(lang || 'ko');
     fetch(url, { method: 'GET', credentials: 'omit' })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d2) {
         if (supTick !== gpSupTick) return;
         if (!d2 || !d2.ok) return;
-        const rel2 = gpRelevanceFilter(d2.stores || [], q);
-        if (!rel2.strict || !rel2.list.length) return;
-        const extra = rel2.list.filter(function (s) { return gpNameHit(s, qk) > 0; }).slice(0, 6);
+        const raw2 = (Array.isArray(d2.stores) ? d2.stores : []).filter(function (s) { return s && s.name; });
+        const hits2 = [];
+        raw2.forEach(function (s) { const h = gpNameHit(s, qk); if (h) hits2.push({ s: s, h: h }); });
+        hits2.sort(function (a, b) { return b.h - a.h; });
+        let extra = hits2.map(function (x) { return x.s; });
+        if (!extra.length) extra = raw2;   /* 영문 질의(KRSYS)는 한글 상호에 hit 가 안 걸린다 — corporate 응답을 그대로 쓰고, 한글 질의도 hit 가 빗나가면 corporate 응답을 쓴다 */
+        extra = extra.slice(0, 6);
         if (!extra.length) return;
         gpSupCache[qk] = { at: Date.now(), list: extra };
         apply(extra);
