@@ -479,6 +479,42 @@
   .ochips li{font-size:11.2px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#fff;color:#33443F;white-space:nowrap}
   .ochips li b{color:var(--teal-ink);font-weight:850}
   .odash-msg{margin:8px 0 0;font-size:12px;font-weight:750;color:var(--warn)}
+  .odaily{margin:10px 0 0;border-top:1px dashed var(--line);padding-top:10px;min-width:0}
+  .odaily h4{margin:0 0 2px;font-size:13.5px;font-weight:850;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .odaily h4 small{font-size:11px;font-weight:750;color:var(--muted-2)}
+  .oday{border:1px solid var(--line);border-radius:12px;background:#fff;margin:6px 0 0;overflow:hidden}
+  .oday > summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 11px;font-weight:800}
+  .oday > summary::-webkit-details-marker{display:none}
+  .oday-d{font-size:13.5px;color:var(--ink);min-width:0}
+  .oday-d small{font-size:11px;color:var(--muted);font-weight:750;margin-left:2px}
+  .oday-c{font-size:11.5px;font-weight:750;color:#33443F;white-space:nowrap}
+  .oday-c b{color:var(--teal-ink);font-weight:850}
+  .oday-x{color:var(--muted-2);transition:transform .2s;flex:none}
+  .oday[open] .oday-x{transform:rotate(180deg)}
+  .oday-body{padding:0 10px 10px;border-top:1px solid var(--line)}
+  .oday-sub{margin:8px 0 4px;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .oday-sub b{color:var(--teal-ink)}
+  .oit{border:1px solid var(--line);border-radius:10px;background:#FBFDFC;margin:4px 0 0}
+  .oit > summary{list-style:none;cursor:pointer;display:block;padding:8px 10px}
+  .oit > summary::-webkit-details-marker{display:none}
+  .oit-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .oit-h b{font-size:12.5px;font-weight:850;color:var(--ink);font-variant-numeric:tabular-nums}
+  .oit-b{font-size:10.5px;font-weight:850;border-radius:999px;padding:1px 7px;border:1px solid var(--line);background:#fff;color:#33443F;white-space:nowrap}
+  .oit-b.wait{color:#8A4B12;border-color:#E7C9A0;background:#FBF7F1}
+  .oit-b.done{color:#0b5a47;border-color:#A9E3C8;background:#DDF6EA}
+  .oit-b.test{color:#5B6B66;border-color:#C9D5D1;background:#F2F6F4}
+  .oit-s{display:block;margin-top:3px;font-size:12px;font-weight:700;color:#33443F;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+  .oit-d{padding:8px 10px 10px;border-top:1px dashed var(--line);background:#fff}
+  .oit-kv{margin:0;display:grid;gap:4px}
+  .oit-kv > div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px}
+  .oit-kv dt{margin:0;font-size:11px;font-weight:800;color:var(--muted)}
+  .oit-kv dd{margin:0;font-size:12.2px;font-weight:650;color:var(--ink);line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+  .oit-kv dd b{font-weight:820}
+  .oit-m{margin:8px 0 3px;font-size:11px;font-weight:800;color:var(--muted)}
+  .oit-msgs{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .oit-msgs li{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.5;color:#33443F;word-break:keep-all;overflow-wrap:anywhere}
+  .oit-msgs li b{display:block;font-size:10.5px;color:var(--muted);font-weight:800}
+  .oit-amt{font-size:12.5px;font-weight:850;color:var(--teal-ink);font-variant-numeric:tabular-nums}
   .ocost-note{margin:0 0 8px;font-size:11.8px;color:var(--muted);line-height:1.5}
   .ocg-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;-webkit-overflow-scrolling:touch}
   .ocg-tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-family:inherit;font-size:12.3px;font-weight:800;color:#33443F;cursor:pointer;white-space:nowrap}
@@ -1379,6 +1415,10 @@
         '<div class="ocards" id="ocards"><div class="ocard"><span class="ol">CS 접수</span><b>…</b></div><div class="ocard"><span class="ol">견적 요청</span><b>…</b></div></div>' +
         '<ul class="ochips" id="ochips" aria-label="세부 집계"></ul>' +
         '<p class="odash-msg" id="odashMsg">불러오는 중…</p>' +
+        '<div class="odaily" id="ownerDaily">' +
+          '<h4>📅 일자별 CS·견적 접수 <small>날짜를 눌러 펼치고, 항목을 누르면 상세가 열립니다</small></h4>' +
+          '<div id="odayList"><p class="odash-msg">불러오는 중…</p></div>' +
+        '</div>' +
       '</div>' +
       '<div class="ocost" id="ownerCost">' +
         '<h3>💰 품목·단가 관리 <small>sales_cost_items 정본</small></h3>' +
@@ -1444,6 +1484,106 @@
       renderOverview(r.body);
     }).catch(function () {
       var dm = $id('odashMsg'); if (dm) { dm.hidden = false; dm.textContent = '현황을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
+    });
+  }
+
+  /* ── 일자별 CS·견적 접수 목록 (#148479) — 누르면 상세(고객·요청 내용·상태)가 펼쳐진다 ── */
+  function csStatus(st) {
+    if (st === 'in_progress') return ['처리중', 'wait'];
+    if (st === 'needs_owner_approval') return ['사장님 확인 필요', 'wait'];
+    if (st === 'done') return ['완료', 'done'];
+    if (st === 'auto_resolved') return ['자동 해결', 'done'];
+    if (st === 'closed') return ['종료', 'done'];
+    if (st === 'open') return ['접수 대기', 'wait'];
+    return [st || '-', ''];
+  }
+  function qStatus(st) {
+    if (st === 'DRAFT') return ['초안', 'wait'];
+    if (st === 'PENDING_APPROVAL') return ['승인 대기', 'wait'];
+    if (st === 'APPROVED') return ['승인', 'done'];
+    if (st === 'ACCEPTED') return ['수락', 'done'];
+    if (st === 'REJECTED') return ['반려', '']; 
+    if (st === 'SUPERSEDED') return ['대체됨', ''];
+    return [st || '-', ''];
+  }
+  function fmtKst(iso) {
+    try { return new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }); } catch (e) { return String(iso || ''); }
+  }
+  function fmtDay(date) {
+    try {
+      var d = new Date(date + 'T12:00:00+09:00');
+      return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'short' }).format(d);
+    } catch (e) { return date; }
+  }
+  function kv(k, v) { if (v === null || v === undefined || v === '') return ''; return '<div><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>'; }
+  function csItemHtml(x) {
+    var sb = csStatus(x.status);
+    var msgs = (x.messages || []).map(function (m) {
+      var who = m.role === 'CUSTOMER' ? '고객' : (m.role === 'AGENT' || m.role === 'AI' ? 'AI·상담' : (m.role || '메시지'));
+      return '<li><b>' + esc(who) + ' · ' + esc(fmtKst(m.created_at)) + '</b>' + esc(m.text || '') + '</li>';
+    }).join('');
+    return '<details class="oit" data-kind="cs" data-id="' + esc(x.id) + '">' +
+      '<summary class="oit-h"><b>' + esc(x.receipt_no || '') + '</b>' +
+        '<span class="oit-b ' + sb[1] + '">' + esc(sb[0]) + '</span>' +
+        (x.is_test ? '<span class="oit-b test">테스트</span>' : '') +
+        (x.needs_owner_approval ? '<span class="oit-b wait">승인 필요</span>' : '') +
+      '</summary>' +
+      '<p class="oit-s">' + esc(x.customer || '고객 정보 없음') + ' · ' + esc(x.subject || x.summary || '-') + '</p>' +
+      '<div class="oit-d"><dl class="oit-kv">' +
+        kv('접수번호', esc(x.receipt_no || '-')) +
+        kv('상태', esc(sb[0])) +
+        kv('고객', esc(x.customer || '-')) +
+        kv('연락처', esc(x.contact || '-')) +
+        kv('분류', esc([x.category, x.product_code ? '제품 ' + x.product_code : ''].filter(Boolean).join(' · ') || '-')) +
+        kv('창구', esc((x.source || '-') + (x.is_test ? ' · 테스트' : ''))) +
+        kv('접수 시각', esc(fmtKst(x.created_at))) +
+        kv('요청 내용', esc(x.summary || x.subject || '-')) +
+      '</dl>' + (msgs ? '<p class="oit-m">대화·메시지</p><ul class="oit-msgs">' + msgs + '</ul>' : '') + '</div></details>';
+  }
+  function quoteItemHtml(x) {
+    var sb = qStatus(x.status);
+    return '<details class="oit" data-kind="quote" data-id="' + esc(x.id) + '">' +
+      '<summary class="oit-h"><b>' + esc(x.quote_no || '') + '</b>' +
+        '<span class="oit-b ' + sb[1] + '">' + esc(sb[0]) + '</span>' +
+        '<span class="oit-amt">' + esc(won(x.amount_krw)) + '</span>' +
+      '</summary>' +
+      '<p class="oit-s">' + esc(x.client_name || x.opp_title || '-') + ' · ' + esc(x.scope_summary || '-') + '</p>' +
+      '<div class="oit-d"><dl class="oit-kv">' +
+        kv('견적번호', esc(x.quote_no || '-')) +
+        kv('상태', esc(sb[0])) +
+        kv('금액', esc(won(x.amount_krw))) +
+        kv('고객', esc(x.client_name || '-')) +
+        kv('영업기회', esc([x.opp_title, x.opp_stage].filter(Boolean).join(' · ') || '-')) +
+        kv('접수 시각', esc(fmtKst(x.created_at))) +
+        kv('요청 내용', esc(x.scope_summary || '-')) +
+      '</dl></div></details>';
+  }
+  function renderDaily(d) {
+    var days = (d && d.days) || [];
+    var box = $id('odayList'); if (!box) return;
+    if (!days.length) { box.innerHTML = '<p class="odash-msg">아직 접수된 CS·견적이 없습니다.</p>'; return; }
+    box.innerHTML = days.map(function (day, idx) {
+      var csHtml = (day.cs || []).map(csItemHtml).join('');
+      var qHtml = (day.quotes || []).map(quoteItemHtml).join('');
+      return '<details class="oday" data-date="' + esc(day.date) + '"' + (idx === 0 ? ' open' : '') + '>' +
+        '<summary><span class="oday-d">' + esc(fmtDay(day.date)) + '<small>' + esc(day.date) + '</small></span>' +
+          '<span class="oday-c">CS <b>' + esc(num(day.cs_count)) + '</b> · 견적 <b>' + esc(num(day.quote_count)) + '</b></span>' +
+          '<span class="oday-x" aria-hidden="true">▾</span></summary>' +
+        '<div class="oday-body">' +
+          (csHtml ? '<p class="oday-sub">📨 CS 접수 <b>' + esc(num(day.cs_count)) + '건</b></p>' + csHtml : '') +
+          (qHtml ? '<p class="oday-sub">💰 견적 요청 <b>' + esc(num(day.quote_count)) + '건</b></p>' + qHtml : '') +
+        '</div></details>';
+    }).join('');
+  }
+  function loadDaily() {
+    api('/v1/platform/sales/owner/daily').then(function (r) {
+      if (!r.ok || !r.body || !r.body.ok) {
+        $id('odayList').innerHTML = '<p class="odash-msg">' + esc(authMsg(r.status)) + '</p>';
+        return;
+      }
+      renderDaily(r.body);
+    }).catch(function () {
+      $id('odayList').innerHTML = '<p class="odash-msg">일자별 접수 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>';
     });
   }
 
@@ -1564,6 +1704,7 @@
     loading = true;
     build();
     loadOverview();
+    loadDaily();
     loadCost();
     if (location.hash === '#ownerDash' || location.hash === '#ownerCost') {
       setTimeout(function () { try { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ block: 'start' }); } catch (e) {} }, 260);
