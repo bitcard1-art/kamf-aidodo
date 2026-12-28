@@ -2087,7 +2087,7 @@
   - **② 케이알시스 검색 카드 「✓ 등록·인증」 — 오인(현재 라이브 정상).** 390px 비회원 라이브에서 검색 카드에 `✓ 등록·인증` + 「🏢 기업 페이지 보기 →」 정상 표시(타자 직후·Enter 후 모두). 이 배지는 오늘 10:26 커밋 `27a0a75`(SW v233)에서 반영됐다 — 뮤즈 브라우저의 구버전 캐시(v232)·캡처 시점 차이로 판단.
   - **③ 디자인웍스 전용 페이지(`/design-works/`) 인증 배지 — 사실.** `.badges` 에 「✓ 등록·인증」·국세청 배지 없음 → 카드의 `✓ 등록·인증` 과 같은 배지 + **국세청 사업자등록정보 상태조회(LIVE)** 배지 추가(`POST /v1/kamf/biz/status` 4030953922 → 계속사업자 · 부가가치세 일반과세자 실측).
   - **④ 서울식당 전용 페이지(`/seoul-sikdang/`) ☰ 서랍 — 사실.** 헤더에 링크 2개만 있고 서랍 자체가 없었음 → 다른 업종 페이지와 같은 우측 ☰ 서랍(`skMenuBtn`/`skDrawer`, 페이지 안 목차 7개 · KAMF 홈 · 사장님 안내) 추가. `kamf-page-registry.js` 에 `owner_menu.smb`(음식·카페: 메뉴판·가격 세팅 · 손님 예약·테이블 보기 · 영업시간·휴무 관리 · 리뷰·쿠폰 관리 · 24시간 AI 응대 · 공개 페이지 보기) 신설 — 로그인 사장님에게만 노출, 다른 업종 메뉴 0.
-- **커밋**: `5c69423` (assets/app.js · assets/kamf-page-registry.js · design-works/index.html · index.html · krsys/index.html · seoul-sikdang/index.html · sw.js) → `origin/main` → 라이브 `sw.js` `kamf-v235-20261228muse4` · 레지스트리 `20261228reg3` · app.js `?v=20261228muse4`.
+- **커밋**: `5c69423` (assets/app.js · assets/kamf-page-registry.js · design-works/index.html · index.html · krsys/index.html · seoul-sikdang/index.html · sw.js) → `origin/main` → 라이브 `sw.js` `kamf-v235-20261228muse4` · 레지스트리 `20261228reg3` · app.js `?v=20261228muse4`. 도도 광장 `TRACE-1602`.
 - **라이브 검증 (Playwright 390×844 · 비회원 · GPS 서울시청 · `qa_live_after.py` 24/24 PASS)**
   - 「미오의원」 → `미오의원`(정확 1위) · `[테스트/시연] 미오의원` · `네오미오의원` 3곳(무관 0) · AI 요약 「현재 지역(서울특별시 중구)에는 … 이름 일치 … 전국에서 3곳」 · 건수 「전국 이름 일치 3곳」 · 캡처 `downloads/kamf-muse4-mio-390.png`
   - 「하늘피부과의원」 → `하늘피부과의원`(1위) · `강남하늘피부과의원` · `한을남 하늘피부과의원` 3곳 · 캡처 `downloads/kamf-muse4-haneul-390.png`
