@@ -2046,3 +2046,31 @@
   - 마커·클러스터·검색 오버레이·`이 지도 안에서 찾기` 버튼·좌하단 줌 버튼 그대로 정상, 다크 필터 없음.
 - **도도 광장**: TRACE-1405 (d4:배은영 · ops · done).
 - **남은 것**: 사장님 화면 「주변 상권 지도」(`owner-area.js`)는 라이브 파일 반영만 확인(별도 실사용 화면 확인은 미실시) · OSM 표준 트래픽 제한 시 osmfr 폴백 자동 · OSM 라벨이 많아 기존보다 색이 진하면 약한 채도 필터 검토.
+
+## 2026-12-28 — 🗺️ 캄프 「케이알시스」 검색 → 지도 광명 좌표 핀·이동 · 관련 상호(케이알시스템 등) 노출 — SW v234 krsysmap3
+
+사용자 긴급 제보(2026-12-28 12:05 KST, #145608): "캄프(kamf.aidodo.kr)에서 검색창에 케이알시스(KR 관련) 치면 관련된 내용들이 쭉 나와야 하잖아. 그리고 지도가 그쪽에 관련돼서 보여 줘야 하는데 그 기능이 안 돼."
+
+- **라이브 재현 (v233 · 서울특별시 중구 기본 · 390×844)**
+  - 「케이알시스」: 결과 카드 **1곳뿐**(정본) · 핀 **0** · 지도는 iksan `flyRegion` 으로 서울 중구 경계(37.5584,126.99418 · zoom 12)로 되돌아감 — 정본 canonical 에 `lat`/`lng` 가 없어 `gpValidCoord` false → `gpFitSearchPoints` pts 0.
+  - 「케이알」: 26곳 중 KG타워·Ansys Korea·KPR·케이씨로직스 등 무관(query_key) 섞임 · 케이알시스 핀 없음.
+  - 「KR」: 49곳 중 대한상공회의소·Renine Clinic·을지로 적당 등 무관(region 일치) 26곳 — 이름 필터가 4자 미만(한글)·2자(영문)에는 안 걸렸다.
+- **케이알시스 좌표 검증 (추측 아님 — 같은 건물 3원 일치)**
+  - Google Maps 「(주)케이알시스」 `ChIJGW0-vHZhezURAfGK5xhWw-Y` · website krsys.net · 경기도 광명시 소하동 → **37.4448972, 126.8945278**
+  - Kakao Map 「케이알시스」 place `12871145` · 1544-7668 · 경기 광명시 하안로 60 → 37.4449722, 126.8945986 (구글 좌표와 약 8m 차이)
+  - 도로명주소 「경기도 광명시 하안로 60」 지오코딩 → 37.4447448, 126.8940262
+- **수정** (`assets/kamf-page-registry.js` · `assets/app.js` · `assets/iksan.js` · `sw.js` · `index.html` · `krsys/index.html` · `design-works/index.html`)
+  - ① 레지스트리 정본 krsys `canonical` 에 `lat: 37.4448972 · lng: 126.8945278 · google_place_id: ChIJGW0-vHZhezURAfGK5xhWw-Y` 추가 — 서버 official 레코드에 좌표가 없어도 `gpDedupe` 가 정본 좌표 유지.
+  - ② `gpRelevanceFilter` 확장 — 한글 4자+ / 영문·숫자 2자+(KR·KRSYS) 이름 일치만(정확 일치 우선) · 한글 3자(케이알)는 이름 일치 3곳+일 때만 · 이름 일치가 없어도 레지스트리 별칭(KRSYS)만 맞으면 정본만.
+  - ③ `gpShowInstant`(서버 응답 전 정본 카드)에서도 바로 핀·지도 이동.
+  - ④ `gpFitSearchPoints` 가 `dfMap.stop()` + `KAMF_IKSAN.holdFly(2600)` 으로 지역 자동 비행(flyActive·flyRegion)을 멈추고 잠금 — 검색 결과 좌표 이동을 서울 중구 경계로 덮어쓰지 않게 (`iksan.js` 에 `holdFly` 신설·API 노출).
+  - ⑤ 전국 기업 상호 보강 `gpMaybeSupplementCorporate` — 이름 일치 결과가 1곳뿐일 때(케이알시스) 지역·좌표 없이 `limit=30` 으로 한 번 더 질의(최대 6곳 · 5분 캐시 · 늘지 않으면 0.6초 간격 최대 3회 재시도 — 서버가 인스턴스에 따라 official 1곳만 줄 때 대비) → 케이알시스템(주)·케이알시스템·케이알시스템에어컨.
+  - ⑥ `sw.js VERSION kamf-v234-20261228krsysmap3` · `app.js`/`iksan.js` `?v=20261228krsysmap1` · `kamf-page-registry.js` `?v=20261228reg2`(version 20261228reg2) · 검색 상단 중복 배너(`#dfKrsysHit`) 0 유지 · 비로그인 전용 페이지 직행 없음 유지.
+- **커밋**: `e9568fa`(좌표·필터·비행 잠금) → `1afa27b`(보강 limit 30·KRSYS 별칭) → `9b67241`(보강 재시도) → `origin/main` → 라이브 `sw.js` v234 `krsysmap3` · `index.html` app.js `?v=20261228krsysmap3` 확인.
+- **라이브 실측 (Playwright · 390×844 · 1440×900 · GPS 서울 · service_workers block)**
+  - 「케이알시스」: **총 4곳 중 4곳** — 케이알시스(✓ 등록·인증) · 케이알시스템(주) · 케이알시스템 · 케이알시스템에어컨 · 지도 중심 **37.4449, 126.89453 · zoom 17** · 지도 안 핀 1개 라벨 `케이알시스` · `scrollX 0`(390=390 · 1440=1440) · 콘솔 에러 **0** · Enter 후에도 동일 · `?q=케이알시스` 직행도 동일.
+  - 「케이알」: **10곳 전부 이름 일치**(케이알시스 + 비케이알팀홀튼·케이케이알·케이알앤씨 등) · 핀 10개(케이알시스 포함) · 중심 37.52112,126.95557 zoom 11 · 무관 항목 0.
+  - 「KR」: **2곳**(케이알시스 + 위크리애트아이피WEKREATEIP) · 핀 2개 · 37.52062,126.95457 zoom 11 · 무관 region 항목 0.
+  - 기존 안정화: `#dfKrsysHit` 0 · 비로그인 `/` 유지(직행 없음) · 우측 ☰ 손님 메뉴 7항목 열림 · 가로 밀림 0 · 콘솔 에러 0.
+  - 캡처: `downloads/kamf-krsys-search-map-390.png`(지도 핀 + 결과 목록) · `downloads/kamf-krsys-search-map-1440.png`.
+- **남은 것/주의**: 서버 `places-search` 의 응답 모드(official 1곳 ↔ corporate 4곳)가 인스턴스에 따라 달라 보강은 최대 3회 재시도(그래도 official 만 오면 정본 1곳만 보이고 지도 핀·이동은 정상) · 영문 「KRSYS」는 보강이 corporate 를 받으면 2곳(케이알시스·케이알시스템(주)), official 이면 정본 1곳.
