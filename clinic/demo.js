@@ -1,10 +1,12 @@
 /* KAMF · AIDODO — 병의원 템플릿 시연 데모 공통 스크립트
    /clinic/mio/ · /clinic/hair-demo/ 공용. 페이지에서 window.CLINIC_CFG 를 먼저 정의합니다.
-   모든 동작은 시연용이며 실제 전송·발신·저장이 없습니다. */
+   시연용이며 실제 병원 전송·발신·결제는 없습니다.
+   ※ /clinic/mio/ 에서는 assets/kamf-clinic-owner.js 가 예약 요청·사전 문진·24시간 AI CS 질문을
+     POST /v1/clinic/requests 로 실제 저장(시연 데모 원장·실장 화면)으로 보냅니다. */
 (function () {
   'use strict';
   var CFG = window.CLINIC_CFG || {};
-  var DEMO_TOAST = '시연 데모에서는 실제로 전송·발신하지 않습니다.';
+  var DEMO_TOAST = '시연 데모입니다. 실제 병원 전송·확정은 없습니다.';
   var toastEl = null, toastTimer = null;
   function toast(msg) {
     if (!toastEl) {
@@ -179,7 +181,7 @@
   function initChat() {
     if (csOpened || !csLog) return;
     csOpened = true;
-    csLog.appendChild(msgEl('ai', NOTICE, '24시간 AI 상담 · 시연 데모(실제 전송·저장 없음) · 상담 내용은 응대 기록용으로 저장되며 보관 기간 후 파기됩니다.'));
+    csLog.appendChild(msgEl('ai', NOTICE, '24시간 AI 상담 · 시연 데모(질문은 원장·실장 확인 화면에 기록) · 상담 내용은 응대 기록용으로 저장되며 보관 기간 후 파기됩니다.'));
   }
   function pushMsg(role, text, small) {
     if (!csLog) return null;
@@ -219,7 +221,7 @@
     /* 2) 사람 연결 요청 */
     if (/(사람|직원|실장|상담원|연결|콜백|전화해|전화 주|사람에게)/.test(t) && !/(전화번호|대표번호)/.test(t)) {
       addEscalation({ tag: '🟠 담당자 연결 요청', lang: 'ko', summary: '채팅에서 "사람에게 연결" 요청 — 운영시간에 담당자 확인·회신 대기' });
-      return { text: '담당자 연결 요청을 접수했습니다. 운영시간에 담당자가 확인해 회신드립니다. (시연 데모 — 실제 전송 없음)', human: true };
+      return { text: '담당자 연결 요청을 접수했습니다. 운영시간에 담당자가 확인해 회신드립니다. (원장·실장 화면에 이관 대기로 기록 · 시연 데모 — 실제 병원 전송 없음)', human: true };
     }
     /* 3) 의료 판단(진단·수술 권유·효과) → 고정 대체 문구 */
     var rxMed = new RegExp('진단|무슨 병|무슨병|병인가|여드름인가|탈모인가|탈모 (몇|단계)|수술해야|수술 (가능|필요)|어떤 시술|뭐가 좋|추천|효과|완' + '치|낫나요|치료법|약 (먹|바)');
@@ -280,7 +282,7 @@
     setTimeout(function () {
       var r = answerFor(text);
       pushMsg('ai', r.text, AI_FOOT);
-      if (r.human) toast('시연 데모 — 실제 이관·전송은 없습니다');
+      if (r.human) toast('질문은 원장·실장 화면에 기록되었습니다 (시연 데모 — 실제 병원 전송 없음)');
     }, 380);
   }
   if (csForm) {
