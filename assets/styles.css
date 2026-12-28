@@ -1017,3 +1017,9 @@ body.is-owner .menu-btn{flex:0 0 auto;}
 @media (max-width:400px){
   body.is-owner .brand .brand-name{display:none;}
 }
+
+/* 2026-12-28 · 푸터 1줄 연결 — 대량 구매·납품까지 맡길 땐 BUYDESK로 (trade.aidodo.kr/buydesk/) */
+.foot-buydesk{margin:0;padding:12px 0 10px;font-size:12.5px;line-height:1.6;color:#94A3B8;word-break:keep-all;overflow-wrap:anywhere;border-bottom:1px solid rgba(255,255,255,.1);}
+.foot-buydesk a{color:#E7C68A;font-weight:800;text-decoration:none;}
+.foot-buydesk a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:640px){.foot-buydesk{padding:10px 0 8px;font-size:12px;}}

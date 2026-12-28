@@ -956,3 +956,9 @@ window.KAMF_I18N.zh.afCardRole = 'KAMF 店家 · 小商家本部長（22 年）'
 window.KAMF_I18N.zh.afCardGo = '開啟 PANC AI 名片 ↗';
 window.KAMF_I18N.zh.afCardNote = '點擊卡片即可開啟 PANC AI 助理名片。';
 window.KAMF_I18N.zh.afCardAria = 'KAMF 本部長';
+
+/* 2026-12-28 — 푸터 1줄 연결: 대량 구매·납품까지 맡길 땐 BUYDESK로 */
+window.KAMF_I18N.en.footBuydesk = 'For bulk purchasing and delivery, hand it to <a href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener">BUYDESK →</a>';
+window.KAMF_I18N.vi.footBuydesk = 'Khi cần mua sắm và giao nhận số lượng lớn, hãy giao cho <a href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener">BUYDESK →</a>';
+window.KAMF_I18N.ja.footBuydesk = '大量購入・納品まで任せたいときは <a href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener">BUYDESK へ →</a>';
+window.KAMF_I18N.zh.footBuydesk = '大量採購與交貨都交給 <a href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener">BUYDESK →</a>';
