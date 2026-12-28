@@ -12004,7 +12004,7 @@
      GET  /v1/kamf/owner/quote-requests?store_key=…   (사장님 로그인 회원 또는 관리자)
      POST /v1/kamf/owner/quote-requests/:code/reply   초안 승인(1클릭) · 직접 수정 회신
      회신 라벨은 「견적 회신」 — 「예약 확정」이 아니다. */
-  let owQuote = { key: '', loading: false, error: '', rows: [], counts: null, edit: '', busy: '' };
+  let owQuote = { key: '', loading: false, error: '', rows: [], counts: null, edit: '', busy: '', filter: 'all', open: {} };
   function owQuoteStoreKey() {
     try { const p = new URLSearchParams(location.search).get('store_key'); if (p) return p; } catch (e) {}
     const b = PLACE_DATA[plStore];
@@ -12023,9 +12023,86 @@
     if (d && Array.isArray(d.reply_lines_ko) && d.reply_lines_ko.length) lines.push('[포함 항목 확인] ' + d.reply_lines_ko.join(' / '));
     return lines.join(' ');
   }
+  /* 2026-12-28 의장 지시(#148479·#148505) — 견적·문의 목록을 일자별 묶음 + 한 줄 요약(누르면 상세 펼침)으로 개편 */
+  function owQuoteStatusKey(r) {
+    const s = String((r && r.status) || '');
+    return s === 'replied' ? 'replied' : (s === 'declined' ? 'declined' : 'awaiting');
+  }
+  function owQuoteStatusCls(r) {
+    const k = owQuoteStatusKey(r);
+    return k === 'replied' ? ' is-ok' : (k === 'declined' ? ' is-off' : ' is-wait');
+  }
+  function owQuoteStatusLabel(r) {
+    const k = owQuoteStatusKey(r);
+    if (k === 'replied') return L5('회신 완료', 'Replied', 'Đã trả lời', '回答済み', '已回覆');
+    if (k === 'declined') return L5('보류', 'On hold', 'Tạm giữ', '保留', '暫緩');
+    if (r && r.status === 'expired') return L5('만료', 'Expired', 'Hết hạn', '期限切れ', '已過期');
+    return L5('회신 대기', 'Awaiting reply', 'Chờ phản hồi', '回答待ち', '待回覆');
+  }
+  function owQuoteTypeLabel(r) {
+    const t = String((r && r.request_type) || 'quote');
+    if (t === 'inquiry') return L5('문의', 'Enquiry', 'Hỏi đáp', '問い合わせ', '詢問');
+    if (t === 'booking') return L5('예약·방문 요청', 'Booking request', 'Yêu cầu đặt chỗ', '予約・訪問依頼', '預約 · 到訪請求');
+    return L5('견적 요청', 'Quote request', 'Yêu cầu báo giá', '見積依頼', '報價請求');
+  }
+  function owQuoteDateObj(iso) {
+    const d = iso ? new Date(iso) : null;
+    return (d && !isNaN(d.getTime())) ? d : null;
+  }
+  function owQuotePad2(n) { return (n < 10 ? '0' : '') + n; }
+  function owQuoteDayKey(iso) {
+    const d = owQuoteDateObj(iso);
+    return d ? (d.getFullYear() + '-' + owQuotePad2(d.getMonth() + 1) + '-' + owQuotePad2(d.getDate())) : '';
+  }
+  function owQuoteHM(iso) {
+    const d = owQuoteDateObj(iso);
+    return d ? (owQuotePad2(d.getHours()) + ':' + owQuotePad2(d.getMinutes())) : '--:--';
+  }
+  function owQuoteWeekday(iso) {
+    const d = owQuoteDateObj(iso);
+    if (!d) return '';
+    const i = d.getDay();
+    return L5(['일', '월', '화', '수', '목', '금', '토'][i], ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][i], ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][i], ['日', '月', '火', '水', '木', '金', '土'][i], ['週日', '週一', '週二', '週三', '週四', '週五', '週六'][i]);
+  }
+  function owQuoteCountsOf(rows) {
+    const out = { total: 0, awaiting: 0, replied: 0, declined: 0 };
+    (rows || []).forEach(function (r) {
+      out.total += 1;
+      const k = owQuoteStatusKey(r);
+      if (k === 'replied') out.replied += 1; else if (k === 'declined') out.declined += 1; else out.awaiting += 1;
+    });
+    return out;
+  }
+  function owQuoteFilterCounts() {
+    const calc = owQuoteCountsOf(owQuote.rows || []);
+    const c = owQuote.counts;
+    if (c && Number(c.total) >= calc.total) {
+      return {
+        total: c.total != null ? Number(c.total) : calc.total,
+        awaiting: c.awaiting_reply != null ? Number(c.awaiting_reply) : calc.awaiting,
+        replied: c.replied != null ? Number(c.replied) : calc.replied,
+        declined: c.declined != null ? Number(c.declined) : calc.declined
+      };
+    }
+    return calc;
+  }
+  function owQuoteGroupSummary(rows) {
+    const n = owQuoteCountsOf(rows);
+    const d = n.declined;
+    return L5(
+      '총 ' + n.total + '건 (대기 ' + n.awaiting + ' · 회신 ' + n.replied + (d ? ' · 보류 ' + d : '') + ')',
+      n.total + (n.total === 1 ? ' request' : ' requests') + ' (awaiting ' + n.awaiting + ' · replied ' + n.replied + (d ? ' · on hold ' + d : '') + ')',
+      'Tổng ' + n.total + ' yêu cầu (chờ ' + n.awaiting + ' · đã trả lời ' + n.replied + (d ? ' · tạm giữ ' + d : '') + ')',
+      '合計' + n.total + '件（回答待ち' + n.awaiting + '・回答済み' + n.replied + (d ? '・保留' + d : '') + '）',
+      '共 ' + n.total + ' 件（待回覆 ' + n.awaiting + ' · 已回覆 ' + n.replied + (d ? ' · 暫緩 ' + d : '') + '）'
+    );
+  }
   function owQuoteCardHtml(r) {
     const wait = r.status !== 'replied' && r.status !== 'declined';
     const isEdit = owQuote.edit === r.receipt_no;
+    const isOpen = isEdit || !!(owQuote.open && owQuote.open[r.receipt_no]);
+    const code = String(r.receipt_no || '');
+    const tail = code ? (code.split('-').pop() || code) : '';
     const dr = r.draft_estimate || null;
     const kv = [];
     const add = function (k, v) { if (v !== undefined && v !== null && v !== '') kv.push('<div><dt>' + esc(k) + '</dt><dd>' + esc(String(v)) + '</dd></div>'); };
@@ -12035,14 +12112,21 @@
     add(L5('희망 일정', 'Preferred date', 'Lịch', '希望日程', '希望日程'), r.preferred_date || '');
     add(L5('예산 범위', 'Budget', 'Ngân sách', '予算', '預算'), r.budget_range || '');
     add(L5('공정·항목', 'Work items', 'Hạng mục', '工事項目', '工程項目'), (r.process_tags || []).join(', '));
-    let html = '<article class="owq-card" data-qcode="' + esc(r.receipt_no) + '">' +
-      '<div class="owq-top"><span class="owq-code">' + esc(r.receipt_no) + '</span>' +
-      '<span class="owq-type">' + esc(r.request_type_label_ko || '') + '</span>' +
-      '<span class="owq-badge' + (r.status === 'replied' ? ' is-ok' : r.status === 'declined' ? ' is-off' : ' is-wait') + '">' + esc(r.status_label_ko || '') + '</span>' +
-      (r.created_at ? '<span class="owq-when">' + esc(new Date(r.created_at).toLocaleString()) + '</span>' : '') + '</div>' +
-      '<p class="owq-who">' + esc(r.customer_name || '-') + (r.contact_masked ? ' · ' + esc(r.contact_masked) : '') + '</p>' +
-      (kv.length ? '<dl class="owq-kv">' + kv.join('') + '</dl>' : '') +
-      (r.message ? '<p class="owq-msg">' + esc(r.message) + '</p>' : '');
+    let html = '<article class="owq-card owq-item' + (isOpen ? ' is-open' : '') + '" data-qcode="' + esc(code) + '">' +
+      '<button type="button" class="owq-sum" data-owqtoggle="' + esc(code) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+        '<span class="owq-time">' + esc(owQuoteHM(r.created_at)) + '</span>' +
+        '<span class="owq-main"><b>' + esc(r.customer_name || '-') + '</b> · ' + esc(owQuoteTypeLabel(r)) + ' <span class="owq-tail">#' + esc(tail) + '</span></span>' +
+        '<span class="owq-badge' + owQuoteStatusCls(r) + '">' + esc(owQuoteStatusLabel(r)) + '</span>' +
+        '<span class="owq-caret" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="owq-detail"' + (isOpen ? '' : ' hidden') + '>' +
+        '<div class="owq-dtop"><span class="owq-code">' + esc(code) + '</span>' +
+        '<span class="owq-type">' + esc(owQuoteTypeLabel(r)) + '</span>' +
+        '<span class="owq-badge' + owQuoteStatusCls(r) + '">' + esc(owQuoteStatusLabel(r)) + '</span>' +
+        (r.created_at ? '<span class="owq-when">' + esc(new Date(r.created_at).toLocaleString()) + '</span>' : '') + '</div>' +
+        '<p class="owq-who">' + esc(r.customer_name || '-') + (r.contact_masked ? ' · ' + esc(r.contact_masked) : '') + '</p>' +
+        (kv.length ? '<dl class="owq-kv">' + kv.join('') + '</dl>' : '') +
+        (r.message ? '<p class="owq-msg">' + esc(r.message) + '</p>' : '');
     if (dr) html += '<div class="owq-draft"><p class="owq-draft-k">🤖 ' + L5('AI 가견적 초안', 'AI draft estimate', 'Bản nháp báo giá AI', 'AI仮見積ドラフト', 'AI 暫定報價草稿') + (dr.available ? '' : ' · ' + L5('참고 범위 없음', 'no range', 'không có khoảng', '参考範囲なし', '無參考範圍')) + '</p>' +
       '<p class="owq-draft-t">' + esc(dr.text_ko || '') + '</p>' +
       (dr.checklist_ko && dr.checklist_ko.length ? '<p class="owq-draft-c">' + L5('확인 항목: ', 'To confirm: ', 'Cần xác nhận: ', '確認項目：', '待確認項目：') + esc(dr.checklist_ko.join(' · ')) + '</p>' : '') +
@@ -12059,7 +12143,7 @@
         '<div class="owq-acts"><button type="button" class="btn btn-primary btn-sm" data-owqsend="' + esc(r.receipt_no) + '"' + (owQuote.busy ? ' disabled' : '') + '>' + L5('이 내용으로 견적 회신 보내기', 'Send this reply', 'Gửi phản hồi này', 'この内容で見積回答を送る', '以此內容送出報價回覆') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-owqedit="">' + L5('취소', 'Cancel', 'Huỷ', 'キャンセル', '取消') + '</button></div></div>';
     }
-    html += '</article>';
+    html += '</div></article>';
     return html;
   }
   function owQuoteRedraw() {
@@ -12068,15 +12152,52 @@
     if (owQuote.loading && !(owQuote.rows && owQuote.rows.length)) { host.innerHTML = '<p class="ow-note">' + L5('접수 목록을 불러오는 중입니다…', 'Loading requests…', 'Đang tải danh sách…', '受付一覧を読み込み中…', '正在載入受理清單…') + '</p>'; return; }
     if (owQuote.error) { host.innerHTML = '<p class="ow-note">' + esc(owQuote.error) + '</p>'; return; }
     if (!owQuote.rows || !owQuote.rows.length) { host.innerHTML = '<div class="owq-empty">' + L5('아직 접수된 견적·문의 요청이 없습니다. 손님이 매장 상세의 「견적·문의 요청」으로 남긴 요청이 여기에 모입니다.', 'No quote or enquiry requests yet. Requests left from the store detail screen collect here.', 'Chưa có yêu cầu báo giá nào. Yêu cầu từ màn hình chi tiết quán sẽ về đây.', 'まだ見積・問い合わせの受付はありません。店舗詳細の「見積・問い合わせ依頼」で届いた依頼がここに集まります。', '尚無報價或詢問請求。顧客從店家詳細頁「報價 · 詢問請求」送出的需求會集中在此。') + '</div>'; return; }
-    const c = owQuote.counts || null;
-    host.innerHTML = (c ? '<p class="ow-note">' + L5('총 ' + c.total + '건 · 회신 대기 ' + c.awaiting_reply + ' · 회신 완료 ' + c.replied, 'Total ' + c.total + ' · awaiting ' + c.awaiting_reply + ' · replied ' + c.replied, 'Tổng ' + c.total + ' · chờ ' + c.awaiting_reply + ' · đã trả lời ' + c.replied, '合計' + c.total + '件 · 回答待ち' + c.awaiting_reply + ' · 回答済み' + c.replied, '共 ' + c.total + ' 件 · 待回覆 ' + c.awaiting_reply + ' · 已回覆 ' + c.replied) + '</p>' : '') +
-      '<div class="owq-list">' + owQuote.rows.map(owQuoteCardHtml).join('') + '</div>';
+    const fc = owQuoteFilterCounts();
+    const curF = owQuote.filter || 'all';
+    const chips = [
+      ['all', L5('전체', 'All', 'Tất cả', 'すべて', '全部'), fc.total],
+      ['awaiting', L5('회신 대기', 'Awaiting', 'Chờ phản hồi', '回答待ち', '待回覆'), fc.awaiting],
+      ['replied', L5('회신 완료', 'Replied', 'Đã trả lời', '回答済み', '已回覆'), fc.replied],
+      ['declined', L5('보류', 'On hold', 'Tạm giữ', '保留', '暫緩'), fc.declined]
+    ];
+    let html = '<div class="owq-filters" role="group" aria-label="' + esc(L5('상태 필터', 'Status filter', 'Bộ lọc trạng thái', '状態フィルター', '狀態篩選')) + '">' +
+      chips.map(function (x) {
+        return '<button type="button" class="owq-fchip' + (curF === x[0] ? ' is-on' : '') + '" data-owqfilter="' + x[0] + '" aria-pressed="' + (curF === x[0] ? 'true' : 'false') + '">' +
+          esc(x[1]) + ' <b>' + esc(String(x[2])) + '</b></button>';
+      }).join('') + '</div>';
+    const rows = owQuote.rows.filter(function (r) {
+      if (curF === 'all') return true;
+      return owQuoteStatusKey(r) === curF;
+    }).slice().sort(function (a, b) {
+      const da = owQuoteDateObj(a && a.created_at);
+      const db = owQuoteDateObj(b && b.created_at);
+      return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
+    });
+    if (!rows.length) {
+      host.innerHTML = html + '<div class="owq-empty">' + L5('선택한 상태의 접수가 없습니다.', 'No requests in this status.', 'Không có yêu cầu ở trạng thái này.', 'この状態の受付はありません。', '此狀態下沒有受理項目。') + '</div>';
+      return;
+    }
+    const groups = [];
+    const gmap = {};
+    rows.forEach(function (r) {
+      const k = owQuoteDayKey(r.created_at) || '-';
+      if (!gmap[k]) { gmap[k] = { key: k, iso: (r.created_at || ''), rows: [] }; groups.push(gmap[k]); }
+      gmap[k].rows.push(r);
+    });
+    html += '<div class="owq-groups">' + groups.map(function (g) {
+      const gd = g.key === '-' ? L5('날짜 미상', 'Date unknown', 'Không rõ ngày', '日付不明', '日期不明') : (g.key + ' (' + owQuoteWeekday(g.iso) + ')');
+      return '<section class="owq-group" data-owqdate="' + esc(g.key) + '">' +
+        '<h3 class="owq-ghead"><span class="owq-gdate">' + esc(gd) + '</span><span class="owq-gsum">' + esc(owQuoteGroupSummary(g.rows)) + '</span></h3>' +
+        '<div class="owq-list">' + g.rows.map(owQuoteCardHtml).join('') + '</div>' +
+        '</section>';
+    }).join('') + '</div>';
+    host.innerHTML = html;
   }
   function owQuoteLoad(key) {
     const k = key || owQuoteStoreKey();
-    owQuote = { key: k, loading: true, error: '', rows: (owQuote.key === k ? owQuote.rows : []), counts: null, edit: (owQuote.key === k ? owQuote.edit : ''), busy: '' };
+    owQuote = { key: k, loading: true, error: '', rows: (owQuote.key === k ? owQuote.rows : []), counts: null, edit: (owQuote.key === k ? owQuote.edit : ''), busy: '', filter: (owQuote.key === k ? owQuote.filter : 'all'), open: (owQuote.key === k ? owQuote.open : {}) };
     owQuoteRedraw();
-    return fetch(API_BASE + '/v1/kamf/owner/quote-requests?store_key=' + encodeURIComponent(k) + '&limit=30', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
+    return fetch(API_BASE + '/v1/kamf/owner/quote-requests?store_key=' + encodeURIComponent(k) + '&limit=50', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
       .then(function (res) {
         owQuote.loading = false;
@@ -16475,7 +16596,29 @@
         renderOwnerReviews();
         return;
       }
-      /* ── 사장님 콘솔 — 견적·문의 접수 회신 (2026-12-25) ── */
+      /* ── 사장님 콘솔 — 견적·문의 접수 회신 (2026-12-25) · 일자별 묶음·접힘 토글·상태 필터 (2026-12-28) ── */
+      const owqFilterBtn = t.closest('[data-owqfilter]');
+      if (owqFilterBtn) {
+        e.preventDefault();
+        owQuote.filter = owqFilterBtn.getAttribute('data-owqfilter') || 'all';
+        owQuoteRedraw();
+        return;
+      }
+      const owqToggleBtn = t.closest('[data-owqtoggle]');
+      if (owqToggleBtn) {
+        e.preventDefault();
+        const tc = owqToggleBtn.getAttribute('data-owqtoggle') || '';
+        const card = owqToggleBtn.closest('.owq-card');
+        const det = card ? card.querySelector('.owq-detail') : null;
+        const editing = owQuote.edit === tc;
+        const wasOpen = editing || !!(owQuote.open && owQuote.open[tc]);
+        if (editing) return;
+        if (wasOpen) { if (owQuote.open) delete owQuote.open[tc]; } else { if (!owQuote.open) owQuote.open = {}; owQuote.open[tc] = true; }
+        if (card) card.classList.toggle('is-open', !wasOpen);
+        if (det) det.hidden = wasOpen;
+        owqToggleBtn.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
+        return;
+      }
       if (t.closest('[data-owqrefresh]')) { e.preventDefault(); owQuoteLoad(owQuoteStoreKey()); return; }
       const owqApprove = t.closest('[data-owqapprove]');
       if (owqApprove) { e.preventDefault(); owQuoteReply(owqApprove.getAttribute('data-owqapprove'), { decision: 'approve_draft' }); return; }
@@ -16486,6 +16629,7 @@
         e.preventDefault();
         const c = owqEditBtn.getAttribute('data-owqedit') || '';
         owQuote.edit = (owQuote.edit === c) ? '' : c;
+        if (owQuote.edit) { if (!owQuote.open) owQuote.open = {}; owQuote.open[owQuote.edit] = true; }
         owQuoteRedraw();
         if (owQuote.edit) { try { const ta = document.getElementById('owQuoteReply'); if (ta) ta.focus(); } catch (err) {} }
         return;
