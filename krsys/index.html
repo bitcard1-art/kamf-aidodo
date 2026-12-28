@@ -460,6 +460,58 @@
     .s5modal{align-items:center;padding:18px}
     .s5modal-card{border-radius:18px;padding:18px 18px 16px}
   }
+  /* ── 사장님(관리자 로그인) 전용 패널 (#148277 · 비로그인에게는 JS 가 아무것도 그리지 않는다) ── */
+  .ohome{margin:14px 0 0;border:1px solid #9FD3C4;border-radius:20px;background:linear-gradient(180deg,#F1FAF6,#FFFFFF 60%);padding:14px 13px 14px;min-width:0;box-shadow:0 20px 44px -36px rgba(14,91,82,.6)}
+  .ohome[hidden]{display:none}
+  .ohome-k{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:850;letter-spacing:.04em;color:#fff;background:var(--teal);border-radius:999px;padding:3px 10px}
+  .ohome h2{margin:8px 0 6px;border-left:4px solid var(--teal);font-size:clamp(19px,4.6vw,24px)}
+  .ohome-lead{margin:0 0 8px;font-size:13px;color:#3B4D48}
+  .odash,.ocost{margin:12px 0 0;border-top:1px solid var(--line);padding-top:12px;min-width:0}
+  .odash h3,.ocost h3{margin:0 0 8px;font-size:15.5px;font-weight:850;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .odash h3 small,.ocost h3 small{font-size:11px;font-weight:750;color:var(--muted-2)}
+  .ocards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .ocard{border:1px solid var(--line);border-radius:14px;background:#fff;padding:11px 12px;min-width:0}
+  .ocard .ol{display:block;font-size:11.5px;font-weight:800;color:var(--muted)}
+  .ocard b{display:block;font-size:26px;font-weight:850;color:var(--teal-ink);line-height:1.15;font-variant-numeric:tabular-nums}
+  .ocard b small{font-size:12px;font-weight:750;color:var(--muted-2);margin-left:2px}
+  .ocard .os{display:block;margin-top:3px;font-size:11.3px;font-weight:700;color:#3B4D48;line-height:1.45;word-break:keep-all}
+  .ochips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0;padding:0;list-style:none}
+  .ochips li{font-size:11.2px;font-weight:800;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#fff;color:#33443F;white-space:nowrap}
+  .ochips li b{color:var(--teal-ink);font-weight:850}
+  .odash-msg{margin:8px 0 0;font-size:12px;font-weight:750;color:var(--warn)}
+  .ocost-note{margin:0 0 8px;font-size:11.8px;color:var(--muted);line-height:1.5}
+  .ocg-tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;-webkit-overflow-scrolling:touch}
+  .ocg-tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-family:inherit;font-size:12.3px;font-weight:800;color:#33443F;cursor:pointer;white-space:nowrap}
+  .ocg-tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .ocg-tab span{font-weight:800;opacity:.8;margin-left:3px}
+  .oclist{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
+  .oci{border:1px solid var(--line);border-radius:13px;background:#fff;padding:10px 11px;min-width:0}
+  .oci-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .oci-h b{font-size:13.6px;font-weight:820;color:var(--ink);line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .oci-h span{flex:none;font-size:11px;font-weight:750;color:var(--muted-2)}
+  .oci-cur{margin:2px 0 6px;font-size:12px;font-weight:750;color:var(--teal-ink);font-variant-numeric:tabular-nums}
+  .oci-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:6px}
+  .oci-f{display:block;min-width:0}
+  .oci-f span,.oadd-f span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin:0 0 2px}
+  .oci-f input,.oci-note input,.oadd input,.oadd select{width:100%;min-width:0;height:40px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink);background:#fff}
+  .oci-bot{display:flex;gap:6px;margin-top:6px;align-items:flex-end}
+  .oci-note{flex:1;min-width:0}
+  .oci-note span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin:0 0 2px}
+  .oci-save{flex:none;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-family:inherit;font-size:13px;font-weight:820;cursor:pointer}
+  .oci-save:disabled{opacity:.55}
+  .oci-st{margin:5px 0 0;font-size:11.5px;font-weight:750;color:var(--muted)}
+  .oci-st.ok{color:var(--teal)}
+  .oci-st.err{color:var(--warn)}
+  .oadd{margin:12px 0 0;border:1px dashed var(--mint-2);border-radius:14px;background:#FBFDFC;padding:11px;display:grid;gap:7px}
+  .oadd h4{margin:0;font-size:13.5px;font-weight:850;color:var(--ink)}
+  .oadd-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+  .oadd-f{display:block;min-width:0}
+  .oadd-submit{height:44px;border-radius:11px;border:1px solid var(--teal);background:var(--teal);color:#fff;font-family:inherit;font-size:13.5px;font-weight:850;cursor:pointer}
+  .oadd-submit:disabled{opacity:.55}
+  .oadd-st{margin:0;font-size:12px;font-weight:750;color:var(--muted)}
+  .oadd-st.ok{color:var(--teal)}
+  .oadd-st.err{color:var(--warn)}
+  @media (min-width:640px){ .ocards{grid-template-columns:repeat(4,minmax(0,1fr))} .oclist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))} }
 </style>
 </head>
 <body>
@@ -512,6 +564,9 @@
 
 <main>
   <p class="crumb"><a href="/?view=home">KAMF</a> › 기업 페이지 › <span>주식회사 케이알시스</span></p>
+
+  <!-- 2026-12-28 (#148277) — 사장님(관리자 로그인) 전용: CS·견적 현황 · 품목·단가 관리. 비로그인에게는 JS 가 아무것도 그리지 않는다 -->
+  <section class="ohome" id="ownerHome" data-kmf-owner-only hidden aria-label="사장님 전용"></section>
 
   <!-- ── 히어로 ─────────────────────────────────────────────── -->
   <section class="hero" aria-labelledby="kr-h1" style="border-top:0;margin-top:0;padding-top:24px">
@@ -897,8 +952,8 @@
   </div>
 </div>
 
-<script src="/assets/kamf-page-registry.js?v=20261228reg4"></script>
-<script src="/assets/kamf-sector-drawer.js?v=20261228reg1" data-slug="krsys" defer></script>
+<script src="/assets/kamf-page-registry.js?v=20261228reg5"></script>
+<script src="/assets/kamf-sector-drawer.js?v=20261228own1" data-slug="krsys" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 <script src="https://cs.aidodo.kr/widget.js?v=20261219fix1" data-site="kamf" data-mobile-fab="hide" defer></script>
 <script>
@@ -1271,6 +1326,256 @@
       });
   }
   document.addEventListener('kmf:owner', function (e) { if (e && e.detail && e.detail.authenticated) load(); });
+})();
+
+/* ── 사장님(관리자 로그인) 전용 — CS·견적 현황 + 품목·단가 관리 (#148277 · #148280) ──
+   · 로그인(SSO 관리자 쿠키)일 때만 이 스크립트가 화면을 그리고 API 를 부릅니다.
+   · 비로그인/손님에게는 빈 <section hidden> 만 남고, 단가·원가율·수정 폼은 DOM 에 생기지 않습니다. */
+(function () {
+  var API = 'https://api.aidodo.kr';
+  var root = document.getElementById('ownerHome');
+  if (!root) return;
+  var built = false, loading = false;
+  var state = { overview: null, cost: null, group: null };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function num(n) { var v = Number(n); return isFinite(v) ? v : 0; }
+  function won(n) { return num(n).toLocaleString('ko-KR') + '원'; }
+  function $id(id) { return document.getElementById(id); }
+  function authMsg(status) {
+    return status === 401 || status === 403
+      ? '사장님(관리자) 로그인 세션에서만 열립니다 — 관리자 계정으로 다시 로그인해 주세요.'
+      : '불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
+  }
+  function api(path, opts) {
+    var o = opts || {};
+    var init = { method: o.method || 'GET', credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } };
+    if (o.body !== undefined) { init.headers['content-type'] = 'application/json'; init.body = JSON.stringify(o.body); }
+    return fetch(API + path, init).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
+        return { ok: r.ok, status: r.status, body: j || {} };
+      });
+    });
+  }
+
+  function build() {
+    if (built) return;
+    built = true;
+    root.innerHTML =
+      '<span class="ohome-k">🏢 사장님 모드 · 관리자 전용</span>' +
+      '<h2>사장님 전용 — CS·견적 현황과 품목·단가 관리</h2>' +
+      '<p class="ohome-lead">로그인한 사장님(관리자)에게만 보입니다. 이 화면의 단가·원가율·내부 현황은 손님 화면과 공개 API에 나오지 않습니다.</p>' +
+      '<div class="odash" id="ownerDash">' +
+        '<h3>📊 현황 한눈에 <small>실시간 집계</small></h3>' +
+        '<div class="ocards" id="ocards"><div class="ocard"><span class="ol">CS 접수</span><b>…</b></div><div class="ocard"><span class="ol">견적 요청</span><b>…</b></div></div>' +
+        '<ul class="ochips" id="ochips" aria-label="세부 집계"></ul>' +
+        '<p class="odash-msg" id="odashMsg">불러오는 중…</p>' +
+      '</div>' +
+      '<div class="ocost" id="ownerCost">' +
+        '<h3>💰 품목·단가 관리 <small>sales_cost_items 정본</small></h3>' +
+        '<p class="ocost-note">단가를 고치고 [저장]을 누르면 견적 계산·견적 초안에 바로 반영됩니다. 새 품목은 맨 아래에서 추가합니다.</p>' +
+        '<div class="ocg-tabs" id="ocTabs" role="tablist" aria-label="품목 구분"></div>' +
+        '<div class="oclist" id="ocList"><p class="odash-msg">불러오는 중…</p></div>' +
+        '<form class="oadd" id="ocAdd" novalidate>' +
+          '<h4>➕ 신규 품목 추가</h4>' +
+          '<div class="oadd-row">' +
+            '<label class="oadd-f"><span>구분</span><select id="ocAddGroup" name="groupKey"></select></label>' +
+            '<label class="oadd-f"><span>단위</span><input id="ocAddUnit" name="unit" type="text" value="1식" maxlength="20"></label>' +
+          '</div>' +
+          '<label class="oadd-f"><span>품목명 (필수)</span><input id="ocAddName" name="name" type="text" maxlength="120" placeholder="예: 무인수납기 설치·운영"></label>' +
+          '<div class="oadd-row">' +
+            '<label class="oadd-f"><span>단가(원) (필수)</span><input id="ocAddPrice" name="priceKrw" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></label>' +
+            '<label class="oadd-f"><span>원가율(%) (선택)</span><input id="ocAddCost" name="costRatePct" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="예: 35"></label>' +
+          '</div>' +
+          '<label class="oadd-f"><span>비고 (선택)</span><input id="ocAddNote" name="note" type="text" maxlength="200" placeholder="예: 2026년 표준 단가"></label>' +
+          '<button type="submit" class="oadd-submit" id="ocAddBtn">신규 품목 추가 저장</button>' +
+          '<p class="oadd-st" id="ocAddMsg" role="status" aria-live="polite"></p>' +
+        '</form>' +
+      '</div>';
+    $id('ocTabs').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-g]') : null;
+      if (!b) return;
+      state.group = b.getAttribute('data-g');
+      renderCost();
+    });
+    $id('ocList').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-save]') : null;
+      if (!b) return;
+      saveItem(b);
+    });
+    $id('ocAdd').addEventListener('submit', function (e) { e.preventDefault(); addItem(); });
+  }
+
+  function renderOverview(o) {
+    state.overview = o;
+    var cs = o.cs || {}, q = o.quotes || {}, opp = o.opportunities || {}, ci = o.cost_items || {};
+    var done = (cs.by_status && (cs.by_status.done || 0)) + (cs.by_status && (cs.by_status.auto_resolved || 0)) || 0;
+    var apprWait = (cs.by_status && cs.by_status.needs_owner_approval) || 0;
+    var inprog = (cs.by_status && (cs.by_status.in_progress || cs.by_status.open)) || 0;
+    $id('ocards').innerHTML =
+      '<div class="ocard"><span class="ol">📨 CS 접수</span><b>' + esc(num(cs.total)) + '<small>건</small></b>' +
+        '<span class="os">실접수 ' + esc(num(cs.business)) + ' · 테스트 ' + esc(num(cs.test)) + '</span></div>' +
+      '<div class="ocard"><span class="ol">💰 견적 요청</span><b>' + esc(num(q.total)) + '<small>건</small></b>' +
+        '<span class="os">초안 ' + esc(num(q.draft)) + ' · 승인대기 ' + esc(num(q.pending_approval)) + ' · 승인 ' + esc(num(q.approved)) + '</span></div>';
+    $id('ochips').innerHTML =
+      '<li>CS 처리중 <b>' + esc(num(inprog)) + '</b></li>' +
+      '<li>CS 승인대기 <b>' + esc(num(apprWait)) + '</b></li>' +
+      '<li>CS 완료 <b>' + esc(num(done)) + '</b></li>' +
+      '<li>영업기회 <b>' + esc(num(opp.total)) + '</b></li>' +
+      '<li>단가 품목 <b>' + esc(num(ci.active)) + '</b>건</li>';
+    var dm = $id('odashMsg'); if (dm) dm.hidden = true;
+  }
+
+  function loadOverview() {
+    api('/v1/platform/sales/owner/overview').then(function (r) {
+      if (!r.ok || !r.body || !r.body.ok) {
+        var dm = $id('odashMsg'); if (dm) { dm.hidden = false; dm.textContent = authMsg(r.status); }
+        return;
+      }
+      renderOverview(r.body);
+    }).catch(function () {
+      var dm = $id('odashMsg'); if (dm) { dm.hidden = false; dm.textContent = '현황을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
+    });
+  }
+
+  function renderCost() {
+    var c = state.cost; if (!c) return;
+    var items = c.items || [], groups = c.groups || [];
+    var counts = {};
+    for (var i = 0; i < items.length; i++) counts[items[i].groupKey] = (counts[items[i].groupKey] || 0) + 1;
+    if (!state.group || !groups.some(function (g) { return g.key === state.group; })) {
+      state.group = (groups.filter(function (g) { return counts[g.key]; })[0] || groups[0] || {}).key || null;
+    }
+    $id('ocTabs').innerHTML = groups.map(function (g) {
+      return '<button type="button" role="tab" class="ocg-tab' + (g.key === state.group ? ' on' : '') + '" data-g="' + esc(g.key) + '" aria-selected="' + (g.key === state.group ? 'true' : 'false') + '">' + esc(g.label) + '<span>' + esc(counts[g.key] || 0) + '</span></button>';
+    }).join('');
+    var sel = $id('ocAddGroup');
+    if (sel && sel.options.length !== groups.length) {
+      sel.innerHTML = groups.map(function (g) { return '<option value="' + esc(g.key) + '">' + esc(g.step + ' · ' + g.label) + '</option>'; }).join('');
+    }
+    if (sel && state.group) sel.value = state.group;
+    var list = items.filter(function (it) { return it.groupKey === state.group; });
+    if (!list.length) { $id('ocList').innerHTML = '<p class="odash-msg">이 구분에 품목이 없습니다.</p>'; return; }
+    $id('ocList').innerHTML = list.map(function (it) {
+      var cost = it.costRatePct === null || it.costRatePct === undefined ? '' : String(it.costRatePct);
+      return '<div class="oci" data-id="' + esc(it.id) + '">' +
+        '<div class="oci-h"><b>' + esc(it.name) + '</b><span>단위 ' + esc(it.unit || '1식') + '</span></div>' +
+        '<p class="oci-cur" data-cur>현재 단가 <b>' + esc(won(it.priceKrw)) + '</b>' + (cost !== '' ? ' · 원가율 ' + esc(cost) + '%' : '') + '</p>' +
+        '<div class="oci-row">' +
+          '<label class="oci-f"><span>단가(원)</span><input type="number" inputmode="numeric" min="0" step="1000" data-f="price" value="' + esc(num(it.priceKrw)) + '" aria-label="' + esc(it.name) + ' 단가(원)"></label>' +
+          '<label class="oci-f"><span>원가율(%)</span><input type="number" inputmode="decimal" min="0" max="100" step="0.1" data-f="cost" value="' + esc(cost) + '" placeholder="-" aria-label="' + esc(it.name) + ' 원가율(%)"></label>' +
+        '</div>' +
+        '<div class="oci-bot">' +
+          '<label class="oci-note"><span>비고</span><input type="text" maxlength="200" data-f="note" value="' + esc(it.note || '') + '" placeholder="비고"></label>' +
+          '<button type="button" class="oci-save" data-save>저장</button>' +
+        '</div>' +
+        '<p class="oci-st" data-st role="status" aria-live="polite"></p>' +
+      '</div>';
+    }).join('');
+  }
+
+  function loadCost() {
+    api('/v1/platform/sales/owner/cost-items').then(function (r) {
+      if (!r.ok || !r.body || !r.body.ok) {
+        $id('ocList').innerHTML = '<p class="odash-msg">' + esc(authMsg(r.status)) + '</p>';
+        return;
+      }
+      state.cost = r.body;
+      renderCost();
+    }).catch(function () {
+      $id('ocList').innerHTML = '<p class="odash-msg">품목·단가를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>';
+    });
+  }
+
+  function saveItem(btn) {
+    var row = btn.closest('.oci'); if (!row) return;
+    var id = row.getAttribute('data-id');
+    var priceEl = row.querySelector('[data-f="price"]'), costEl = row.querySelector('[data-f="cost"]'), noteEl = row.querySelector('[data-f="note"]');
+    var st = row.querySelector('[data-st]');
+    var priceRaw = priceEl ? String(priceEl.value).replace(/,/g, '').trim() : '';
+    var price = Number(priceRaw);
+    if (priceRaw === '' || !isFinite(price) || price < 0) { if (st) { st.textContent = '단가(원)를 0 이상 숫자로 입력해 주세요.'; st.className = 'oci-st err'; } return; }
+    var costRaw = costEl ? String(costEl.value).trim() : '';
+    var cost = costRaw === '' ? null : Number(costRaw);
+    if (cost !== null && (!isFinite(cost) || cost < 0 || cost > 100)) { if (st) { st.textContent = '원가율은 0~100% 사이로 입력해 주세요.'; st.className = 'oci-st err'; } return; }
+    var note = noteEl ? String(noteEl.value).trim() : '';
+    btn.disabled = true; if (st) { st.textContent = '저장 중…'; st.className = 'oci-st'; }
+    api('/v1/platform/sales/owner/cost-items/' + encodeURIComponent(id), { method: 'PATCH', body: { priceKrw: Math.round(price), costRatePct: cost, note: note } })
+      .then(function (r) {
+        btn.disabled = false;
+        if (!r.ok || !r.body || !r.body.ok) {
+          if (st) { st.textContent = (r.body && r.body.message) || authMsg(r.status); st.className = 'oci-st err'; }
+          return;
+        }
+        var it = r.body.item || {};
+        var list = (state.cost && state.cost.items) || [];
+        for (var i = 0; i < list.length; i++) if (list[i].id === id) { list[i] = it; break; }
+        var cur = row.querySelector('[data-cur]');
+        if (cur) cur.innerHTML = '현재 단가 <b>' + esc(won(it.priceKrw)) + '</b>' + (it.costRatePct !== null && it.costRatePct !== undefined ? ' · 원가율 ' + esc(it.costRatePct) + '%' : '');
+        if (st) { st.textContent = '저장됨 ✓ 견적 계산·견적 초안에 반영됩니다.'; st.className = 'oci-st ok'; }
+        var ov = state.overview; if (ov) { /* 건수 변동 없음 */ }
+      })
+      .catch(function () { btn.disabled = false; if (st) { st.textContent = '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.'; st.className = 'oci-st err'; } });
+  }
+
+  function addItem() {
+    var name = ($id('ocAddName') && $id('ocAddName').value || '').trim();
+    var groupKey = $id('ocAddGroup') ? $id('ocAddGroup').value : '';
+    var priceRaw = String($id('ocAddPrice') && $id('ocAddPrice').value || '').replace(/,/g, '').trim();
+    var costRaw = String($id('ocAddCost') && $id('ocAddCost').value || '').trim();
+    var unit = ($id('ocAddUnit') && $id('ocAddUnit').value || '').trim() || '1식';
+    var note = ($id('ocAddNote') && $id('ocAddNote').value || '').trim();
+    var msg = $id('ocAddMsg'), btn = $id('ocAddBtn');
+    function fail(t) { if (msg) { msg.textContent = t; msg.className = 'oadd-st err'; } }
+    if (!name) { fail('품목명을 입력해 주세요.'); return; }
+    if (priceRaw === '' || !isFinite(Number(priceRaw)) || Number(priceRaw) < 0) { fail('단가(원)를 0 이상 숫자로 입력해 주세요.'); return; }
+    var cost = costRaw === '' ? undefined : Number(costRaw);
+    if (cost !== undefined && (!isFinite(cost) || cost < 0 || cost > 100)) { fail('원가율은 0~100% 사이로 입력해 주세요.'); return; }
+    var body = { groupKey: groupKey, name: name, priceKrw: Math.round(Number(priceRaw)), unit: unit };
+    if (cost !== undefined) body.costRatePct = cost;
+    if (note) body.note = note;
+    btn.disabled = true; if (msg) { msg.textContent = '추가 저장 중…'; msg.className = 'oadd-st'; }
+    api('/v1/platform/sales/owner/cost-items', { method: 'POST', body: body })
+      .then(function (r) {
+        btn.disabled = false;
+        if (!r.ok || !r.body || !r.body.ok) { fail((r.body && r.body.message) || authMsg(r.status)); return; }
+        if (msg) { msg.textContent = '추가됨 ✓ 「' + name + '」 ' + won(body.priceKrw) + ' — 견적 계산에 바로 반영됩니다.'; msg.className = 'oadd-st ok'; }
+        $id('ocAddName').value = ''; $id('ocAddPrice').value = ''; $id('ocAddCost').value = ''; $id('ocAddNote').value = '';
+        state.group = groupKey;
+        api('/v1/platform/sales/owner/cost-items').then(function (rr) {
+          if (rr.ok && rr.body && rr.body.ok) { state.cost = rr.body; renderCost(); }
+        });
+        if (state.overview && state.overview.cost_items) { state.overview.cost_items.active = num(state.overview.cost_items.active) + 1; state.overview.cost_items.total = num(state.overview.cost_items.total) + 1; renderOverview(state.overview); var dm = $id('odashMsg'); if (dm) dm.hidden = true; }
+      })
+      .catch(function () { btn.disabled = false; fail('추가하지 못했습니다. 잠시 후 다시 시도해 주세요.'); });
+  }
+
+  function start() {
+    if (loading) return;
+    loading = true;
+    build();
+    loadOverview();
+    loadCost();
+    if (location.hash === '#ownerDash' || location.hash === '#ownerCost') {
+      setTimeout(function () { try { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView({ block: 'start' }); } catch (e) {} }, 260);
+    }
+  }
+  function stop() {
+    loading = false; built = false; state = { overview: null, cost: null, group: null };
+    root.innerHTML = '';
+  }
+  document.addEventListener('kmf:owner', function (e) {
+    var ok = !!(e && e.detail && e.detail.authenticated);
+    if (ok) start(); else stop();
+  });
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('.kmf-own-nav a[href^="#owner"]') : null;
+    if (a && built) setTimeout(function () { try { var t = document.getElementById(a.getAttribute('href').slice(1)); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (x) {} }, 120);
+  });
 })();
 </script>
 </body>

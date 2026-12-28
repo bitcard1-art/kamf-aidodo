@@ -22,7 +22,9 @@
      2) 전용 페이지 폴더(예: /newco/index.html)에 프로필 registry 와 sector-drawer 스크립트 한 줄
    ※ krsys 외에 하드코딩된 매핑은 없다. app.js · dw-owner.js · 전용 페이지가 모두 이 레지스트리를 읽는다. */
 window.KAMF_PAGE_REGISTRY = {
-  version: '20261228reg4',
+  version: '20261228reg5',
+  /* 전용 페이지 ☰ 서랍 — 로그인한 사장님에게만 보이는 최상단 제목 (#148266 · #148277) */
+  owner_menu_title: ['🏢 사장님 전용 메뉴', '🏢 Owner-only menu', '🏢 Menu riêng chủ quán', '🏢 オーナー専用メニュー', '🏢 老闆專用選單'],
   industries: {
     general_corp: { sector: 'corp', emoji: '🏢', label: ['일반 기업', 'Company', 'Doanh nghiệp', '一般企業', '一般企業'] },
     interior: { sector: 'build', emoji: '🏗️', label: ['건설·인테리어', 'Construction & interior', 'Xây dựng · nội thất', '建設・インテリア', '建設・室內裝修'] },
@@ -143,14 +145,16 @@ window.KAMF_PAGE_REGISTRY = {
      href 템플릿: {page_url} · {llms_url} · {store_key} · {slug} */
   owner_menu: {
     general_corp: [
+      { ico: '📊', label: ['CS·견적 현황', 'CS & quote status', 'Tình hình CS · báo giá', 'CS・見積の状況', 'CS・報價現況'], href: '#ownerDash' },
+      { ico: '💰', label: ['품목·단가 관리', 'Items & price list', 'Quản lý hạng mục · đơn giá', '品目・単価の管理', '品項・單價管理'], href: '#ownerCost' },
+      { ico: '📈', label: ['영업 5축 파이프라인 (CS→견적→승인)', 'Sales 5-axis pipeline (CS→quote→approval)', 'Pipeline bán hàng 5 trục (CS→báo giá→duyệt)', '営業5軸パイプライン（CS→見積→承認）', '銷售5軸管線（CS→報價→核准）'], href: '#sales5' },
       { ico: '📨', label: ['제품·도입 문의(B2B)', 'Product & adoption inquiries (B2B)', 'Yêu cầu sản phẩm & triển khai (B2B)', '製品・導入の問い合わせ（B2B）', '產品與導入詢問（B2B）'], href: '/?mode=owner&stay=1#reserve' },
-      { ico: '📊', label: ['영업 5축 파이프라인 (CS→견적→승인)', 'Sales 5-axis pipeline (CS→quote→approval)', 'Pipeline bán hàng 5 trục (CS→báo giá→duyệt)', '営業5軸パイプライン（CS→見積→承認）', '銷售5軸管線（CS→報價→核准）'], href: '#sales5' },
-      { ico: '🏢', label: ['기업 쇼케이스', 'Company showcase', 'Hồ sơ doanh nghiệp', '企業ショーケース', '企業展示頁'], href: '/?mode=owner&stay=1#edit' },
       { ico: '🤖', label: ['24시간 AI CS', '24/7 AI customer service', 'CS AI 24/7', '24時間AI顧客対応', '24小時 AI 客服'], href: '/?mode=owner&stay=1#ai' },
-      { ico: '💬', label: ['AI 고객센터 열기', 'Open AI help desk', 'Mở tổng đài AI', 'AI窓口を開く', '開啟 AI 客服'], href: 'https://cs.aidodo.kr/?site=kamf', ext: true },
+      { ico: '🏢', label: ['기업 쇼케이스', 'Company showcase', 'Hồ sơ doanh nghiệp', '企業ショーケース', '企業展示頁'], href: '/?mode=owner&stay=1#edit' },
       { ico: '🪪', label: ['판크 AI 명함', 'PANC AI card', 'Danh thiếp PANC', 'PANC AI名刺', 'PANC AI 名片'], href: 'https://panc.krsys.net/c/cmxof91sm00bkds6z0x65ytl7', ext: true },
+      { ico: '📄', label: ['AI 검색이 읽는 내 기업 정보', 'What AI search reads', 'Thông tin AI đọc', 'AI検索が読む情報', 'AI 搜尋讀取的資訊'], href: '{llms_url}', ext: true },
       { ico: '🏠', label: ['내 기업 페이지 보기', 'Open my company page', 'Mở trang doanh nghiệp', '企業ページを開く', '開啟我的企業頁面'], href: '{page_url}' },
-      { ico: '📄', label: ['AI 검색이 읽는 내 기업 정보', 'What AI search reads', 'Thông tin AI đọc', 'AI検索が読む情報', 'AI 搜尋讀取的資訊'], href: '{llms_url}', ext: true }
+      { ico: '💬', label: ['AI 고객센터 열기', 'Open AI help desk', 'Mở tổng đài AI', 'AI窓口を開く', '開啟 AI 客服'], href: 'https://cs.aidodo.kr/?site=kamf', ext: true }
     ],
     interior: [
       { ico: '💰', label: ['단가표·가격 세팅', 'Price settings', 'Cài đặt đơn giá', '単価表・価格設定', '單價表・價格設定'], href: '/?mode=owner&stay=1&store_key={store_key}#dwprice' },
