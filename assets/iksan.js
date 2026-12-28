@@ -3015,6 +3015,11 @@
      구글 어스처럼 지금 보이는 위치에서 새 지역·동으로 날아가며 확대한다(약 1.2초).
      지도 인스턴스는 그대로 두고 클러스터 레이어만 갈아 끼운 뒤 이 이동만 시킨다. */
   var FLY_MS = 1200;
+  /* 통합 검색(gp)이 결과 좌표로 지도를 옮긴 직후에는 지역 자동 비행(flyActive·flyRegion)을 잠시 멈춘다 —
+     서울에서 「케이알시스」를 찾으면 지역 결과 0곳이라 서울 중구 경계로 되돌아가
+     광명 정본 핀을 가려 버리던 문제 (2026-12-28 #145608). */
+  var flyHoldUntil = 0;
+  function holdFly(ms) { flyHoldUntil = Date.now() + (ms || 2600); }
   function flyToBounds(b, opts) {
     if (!state.map || !b) return false;
     var o = opts || {};
@@ -3037,6 +3042,7 @@
      한눈에 꽉 차게 fitBounds(상·하·좌·우 여백 56, 최대 17). 상단 검색 오버레이가 있는
      화면에서는 오버레이 높이만큼 위쪽 여백을 더 줘서 핀·라벨이 가리지 않게 한다. */
   function flyActive() {
+    if (Date.now() < flyHoldUntil) return false;
     var list = state.results || [];
     if (list.length) {
       var pts = [];
@@ -3064,6 +3070,7 @@
     return flyRegion();
   }
   function flyRegion() {
+    if (Date.now() < flyHoldUntil) return false;
     if (!state.bounds) return false;
     return flyToBounds(L.latLngBounds(state.bounds).pad(0.05), { maxZoom: 14 });
   }
@@ -4500,6 +4507,8 @@
     isExt: function () { return isExt(state.active); },
     /* 검증용 — 지도 중심·줌(화면에는 영향 없음) */
     mapCenter: function () { return state.map ? [state.map.getCenter().lat, state.map.getCenter().lng] : null; },
+    /* 통합 검색(gp)의 결과 좌표 이동이 이긴 뒤 잠시 지역 자동 비행을 멈춘다 (2026-12-28 #145608) */
+    holdFly: holdFly,
     mapZoom: function () { return state.map ? state.map.getZoom() : null; },
     /* 검증·내 주변 복귀용 — 현재 지역의 경계 */
     regionBounds: function () { return state.bounds || null; },

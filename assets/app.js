@@ -5610,14 +5610,21 @@
     if (qk.indexOf(nk) >= 0 && nk.length >= 3) return 1;
     return 0;
   }
+  /* 2026-12-28 12:05 의장 제보(#145608) 후속 — 「케이알」(한글 3자)·「KR」(영문 2자)에도 같은 이름 일치 필터를 건다:
+     · 한글 4자 이상 / 영문·숫자 2자 이상(KR·KRSYS…) → 이름 일치 항목만(정확 일치 → 이름 포함 순)
+     · 한글 3자(케이알…)는 이름 일치가 3곳 이상일 때만 — 「국밥」·「김밥」 같은 2자 업종어는 건드리지 않는다
+     · 이름 일치가 하나도 없으면 업종·지역 검색으로 보고 원본 그대로 */
   function gpRelevanceFilter(stores, q) {
     const raw = (stores || []).filter(function (s) { return s && s.name; });
     const qk = gpNameKey(q);
-    if (!qk || qk.length < 4 || gpIsGenericQuery(q)) return { list: raw, strict: false };
+    if (!qk || gpIsGenericQuery(q)) return { list: raw, strict: false };
+    const ascii = /^[a-z0-9]+$/.test(qk);
+    if (ascii ? qk.length < 2 : qk.length < 3) return { list: raw, strict: false };
     const hits = [];
     let exact = 0;
     raw.forEach(function (s) { const h = gpNameHit(s, qk); if (h) { hits.push({ s: s, h: h }); if (h === 3) exact += 1; } });
     if (!hits.length) return { list: raw, strict: false };
+    if (!ascii && qk.length < 4 && hits.length < 3) return { list: raw, strict: false };
     hits.sort(function (a, b) { return b.h - a.h; });
     return { list: hits.map(function (x) { return x.s; }), strict: true, exact: exact };
   }
@@ -5658,6 +5665,14 @@
     if (box) { box.hidden = false; box.setAttribute('aria-busy', 'true'); }
     gpSkelQ = q;   /* dfSyncResultView 가 스켈레톤으로 덮지 않게 */
     dfSyncResultView();
+    /* 서버 응답을 기다리는 동안에도 정본 좌표로 핀을 찍고 지도를 옮긴다 (2026-12-28 #145608).
+       정본 좌표가 없으면(디자인웍스처럼 서버 응답에만 있을 때) 응답이 온 뒤 gpRender 가 처리한다. */
+    try { gpPaintSearchPins(gpLast); } catch (e) {}
+    try {
+      const ip = [];
+      gpLast.forEach(function (it) { if (gpValidCoord(it)) ip.push([Number(it.lat), Number(it.lng)]); });
+      if (ip.length) gpFitSearchPoints(ip);
+    } catch (e) {}
     return true;
   }
 
@@ -5687,12 +5702,12 @@
     if (q.length < 2 || (!area && !gpUserCoord())) { gpClear(); return; }
     const key = [lang || 'ko', area, q, gpGeoKey()].join('|');
     const hit = gpCache[key];
-    if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q, false); return; }
+    const tick = ++gpTick;
+    if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q, false); gpMaybeSupplementCorporate(q, tick); return; }
     gpLoading(q);
     /* 서버가 느릴 때(구글 예산 대기로 10초 안팎) 빈 스켈레톤만 보이지 않게, 레지스트리 정본(케이알시스·디자인웍스)은
        응답 전에 즉시 띄운다. 서버 결과가 오면 gpRender 가 중복을 합쳐 교체한다. */
     try { gpShowInstant(q); } catch (e) {}
-    const tick = ++gpTick;
     if (gpAbort) { try { gpAbort.abort(); } catch (e) {} }
     const ctrl = ('AbortController' in window) ? new AbortController() : null;
     gpAbort = ctrl;
@@ -5708,6 +5723,7 @@
         if (!d || !d.ok) { gpHide(); return; }
         gpCache[key] = { at: Date.now(), data: d };
         gpRender(d, q, false);
+        gpMaybeSupplementCorporate(q, tick);
       }, function (e) {
         if (tick !== gpTick) return;
         gpAbort = null;
@@ -5899,6 +5915,10 @@
     if (!dfMap || !pts || !pts.length) return;
     let vis = false;
     try { const c = dfMap.getContainer(); vis = !!(c && c.offsetWidth && c.offsetHeight); } catch (e) {}
+    /* 지역 자동 비행(flyRegion — 결과 0곳이면 서울 중구 경계로 되돌아감)이 검색 결과 이동을 덮어쓰지 않게
+       진행 중 비행을 멈추고 잠시 잠근다 (2026-12-28 #145608). */
+    try { if (dfMap.stop) dfMap.stop(); } catch (e) {}
+    try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.holdFly) window.KAMF_IKSAN.holdFly(2600); } catch (e) {}
     dfProgramMove = true;
     try {
       if (pts.length === 1) {
@@ -6212,6 +6232,53 @@
       const rt = host ? host.getBoundingClientRect().top : 0;
       if (rt > -260 && rt < 420) dfScrollResultsNow(40);
     }
+  }
+
+  /* ── 전국 기업 상호 보강 (2026-12-28 #145608) ───────────────────────────
+     지역(area) 검색은 현재 지역 매장만 돌려줘서 「케이알시스」는 정본 1곳 말고는 관련 상호
+     (케이알시스템(주)·케이알시스템·케이알시스템에어컨…)가 한 장도 안 나왔다.
+     이름 일치 필터 뒤 목록이 1곳뿐일 때만, 지역·좌표 없이 한 번 더 물어
+     같은 이름이 들어간 전국 기업을 목록 아래에 잇는다(최대 6곳). 결과는 5분 캐시. */
+  let gpSupTick = 0;
+  const gpSupCache = {};
+  function gpMaybeSupplementCorporate(q, tick) {
+    const qk = gpNameKey(q);
+    if (!qk || gpIsGenericQuery(q)) return;
+    if (!/[가-힣]/.test(qk) || qk.length < 4) return;   /* 한글 상호 4자 이상만 — 영문 2자(KR)는 해외 동명이 섞인다 */
+    if (!gpDoneQ || gpLastQ !== q || gpLast.length !== 1) return;
+    const apply = function (extra) {
+      if (tick !== gpTick || gpLastQ !== q) return;
+      const merged = gpDedupe(gpLast.concat(extra));
+      if (merged.length === gpLast.length) return;
+      gpLast = merged;
+      const grid = document.getElementById('ikGpGrid');
+      if (grid) grid.innerHTML = gpLast.map(gpCard).join('');
+      const cnt = document.getElementById('ikGpCount');
+      if (cnt) cnt.textContent = gpCountText(q, gpLast.length, gpLast.length);
+      gpDoneCount = gpLast.length;
+      if (dfDetail) { dfSyncResultView(); return; }
+      gpPaintSearchPins(gpLast);
+      const pts = [];
+      gpLast.forEach(function (it) { if (gpValidCoord(it)) pts.push([Number(it.lat), Number(it.lng)]); });
+      if (pts.length) gpFitSearchPoints(pts);
+      dfSyncResultView();
+    };
+    const cached = gpSupCache[qk];
+    if (cached && (Date.now() - cached.at) < GP_CACHE_MS) { apply(cached.list); return; }
+    const supTick = ++gpSupTick;
+    const url = GP_API + '?query=' + encodeURIComponent(q) + '&limit=' + GP_PAGE + '&offset=0&lang=' + encodeURIComponent(lang || 'ko');
+    fetch(url, { method: 'GET', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d2) {
+        if (supTick !== gpSupTick) return;
+        if (!d2 || !d2.ok) return;
+        const rel2 = gpRelevanceFilter(d2.stores || [], q);
+        if (!rel2.strict || !rel2.list.length) return;
+        const extra = rel2.list.filter(function (s) { return gpNameHit(s, qk) > 0; }).slice(0, 6);
+        if (!extra.length) return;
+        gpSupCache[qk] = { at: Date.now(), list: extra };
+        apply(extra);
+      }, function () {});
   }
 
   function gpFocus(i) {

@@ -22,7 +22,7 @@
      2) 전용 페이지 폴더(예: /newco/index.html)에 프로필 registry 와 sector-drawer 스크립트 한 줄
    ※ krsys 외에 하드코딩된 매핑은 없다. app.js · dw-owner.js · 전용 페이지가 모두 이 레지스트리를 읽는다. */
 window.KAMF_PAGE_REGISTRY = {
-  version: '20261228reg1',
+  version: '20261228reg2',
   industries: {
     general_corp: { sector: 'corp', emoji: '🏢', label: ['일반 기업', 'Company', 'Doanh nghiệp', '一般企業', '一般企業'] },
     interior: { sector: 'build', emoji: '🏗️', label: ['건설·인테리어', 'Construction & interior', 'Xây dựng · nội thất', '建設・インテリア', '建設・室內裝修'] },
@@ -45,6 +45,14 @@ window.KAMF_PAGE_REGISTRY = {
         name: '케이알시스',
         category: 'IT 솔루션 · AI 전환(AX) 기업',
         address: '경기도 광명시 하안로 60 (소하동) 광명테크노파크 B동 7층/10층 (우편번호 14322)',
+        /* 좌표 검증 (2026-12-28 #145608 — 추측 아님):
+           · Google Maps 「(주)케이알시스」 (ChIJGW0-vHZhezURAfGK5xhWw-Y · website krsys.net · 경기도 광명시 소하동) 37.4448972, 126.8945278
+           · Kakao Map 「케이알시스」 (place 12871145 · 1544-7668 · 경기 광명시 하안로 60) 37.4449722, 126.8945986 — 구글 좌표와 약 8m 차이(같은 건물)
+           · 도로명주소 「경기도 광명시 하안로 60」 지오코딩 37.4447448, 126.8940262 (같은 부지)
+           서버 official 레코드에는 좌표가 비어 있어(gpDedupe 가 정본 값을 유지) 여기 정본 좌표를 지도 핀·이동에 쓴다. */
+        lat: 37.4448972,
+        lng: 126.8945278,
+        google_place_id: 'ChIJGW0-vHZhezURAfGK5xhWw-Y',
         phone: '1544-7668',
         website: 'https://www.krsys.net',
         official_url: 'https://kamf.aidodo.kr/krsys/',
