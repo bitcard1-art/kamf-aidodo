@@ -6272,25 +6272,36 @@
     const cached = gpSupCache[qk];
     if (cached && (Date.now() - cached.at) < GP_CACHE_MS) { apply(cached.list); return; }
     const supTick = ++gpSupTick;
-    /* limit 30 — 서버가 limit 20 에서는 정확 일치 정본만(official 모드) 돌려주고, 21 이상이면
-       같은 이름의 전국 기업(corporate 모드: 케이알시스템(주)·케이알시스템·케이알시스템에어컨…)까지 준다 (2026-12-28 실측). */
+    /* limit 30 · 지역·좌표 없이 — 서버 corporate 모드가 같은 이름의 전국 기업
+       (케이알시스템(주)·케이알시스템·케이알시스템에어컨…)을 돌려준다 (2026-12-28 실측).
+       서버 응답이 인스턴스에 따라 official 정본 1곳만 올 때가 있어, 늘지 않으면 0.6초 간격으로 최대 3번까지 다시 묻는다. */
     const url = GP_API + '?query=' + encodeURIComponent(q) + '&limit=30&offset=0&lang=' + encodeURIComponent(lang || 'ko');
-    fetch(url, { method: 'GET', credentials: 'omit' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d2) {
-        if (supTick !== gpSupTick) return;
-        if (!d2 || !d2.ok) return;
-        const raw2 = (Array.isArray(d2.stores) ? d2.stores : []).filter(function (s) { return s && s.name; });
-        const hits2 = [];
-        raw2.forEach(function (s) { const h = gpNameHit(s, qk); if (h) hits2.push({ s: s, h: h }); });
-        hits2.sort(function (a, b) { return b.h - a.h; });
-        let extra = hits2.map(function (x) { return x.s; });
-        if (!extra.length) extra = raw2;   /* 영문 질의(KRSYS)는 한글 상호에 hit 가 안 걸린다 — corporate 응답을 그대로 쓰고, 한글 질의도 hit 가 빗나가면 corporate 응답을 쓴다 */
-        extra = extra.slice(0, 6);
-        if (!extra.length) return;
-        gpSupCache[qk] = { at: Date.now(), list: extra };
-        apply(extra);
-      }, function () {});
+    let tries = 0;
+    const run = function () {
+      tries += 1;
+      const retry = function () { if (supTick === gpSupTick && tries < 3) setTimeout(run, 600); };
+      fetch(url, { method: 'GET', credentials: 'omit' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d2) {
+          if (supTick !== gpSupTick) return;
+          if (d2 && d2.ok) {
+            const raw2 = (Array.isArray(d2.stores) ? d2.stores : []).filter(function (s) { return s && s.name; });
+            const hits2 = [];
+            raw2.forEach(function (s) { const h = gpNameHit(s, qk); if (h) hits2.push({ s: s, h: h }); });
+            hits2.sort(function (a, b) { return b.h - a.h; });
+            let extra = hits2.map(function (x) { return x.s; });
+            if (!extra.length) extra = raw2;   /* 영문 질의(KRSYS)는 한글 상호에 hit 가 안 걸린다 — corporate 응답을 그대로 쓰고, 한글 질의도 hit 가 빗나가면 corporate 응답을 쓴다 */
+            extra = extra.slice(0, 6);
+            if (extra.length && gpDedupe(gpLast.concat(extra)).length > gpLast.length) {
+              gpSupCache[qk] = { at: Date.now(), list: extra };
+              apply(extra);
+              return;
+            }
+          }
+          retry();
+        }, retry);
+    };
+    run();
   }
 
   function gpFocus(i) {
