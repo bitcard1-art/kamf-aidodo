@@ -5629,11 +5629,19 @@
     if (ascii ? qk.length < 2 : qk.length < 3) return { list: raw, strict: false };
     const hits = [];
     let exact = 0;
-    raw.forEach(function (s) { const h = gpNameHit(s, qk); if (h) { hits.push({ s: s, h: h }); if (h === 3) exact += 1; } });
+    /* 검색어가 HIRA 별칭이면 그 기관의 공식 등재명 레코드도 이름 일치로 친다 — 지도·평점·전화가 붙은 레코드가
+       gpDedupe 로 별칭 카드에 합쳐진다(예: 「하늘피부과의원」 → 하늘성형외과의원). */
+    const offKeys = {};
+    try { hiraAliasByAlias(q).forEach(function (a) { offKeys[gpNameKey(a.official_name)] = 1; }); } catch (e) {}
+    raw.forEach(function (s) {
+      let h = gpNameHit(s, qk);
+      if (!h && offKeys[gpNameKey(s.name)]) h = 3;
+      if (h) { hits.push({ s: s, h: h }); if (h === 3) exact += 1; }
+    });
     if (!hits.length) {
-      /* 이름 일치는 없지만 「KRSYS」처럼 레지스트리 정본 별칭이 맞으면 정본 카드만 남긴다(뒤에 gpInstantFor 정본이 붙는다) */
+      /* 이름 일치는 없지만 「KRSYS」처럼 레지스트리 정본이 맞으면 정본 카드만 남긴다(뒤에 gpInstantFor 정본이 붙는다) */
       let regHit = false;
-      try { regHit = !!(gpInstantFor(q) || []).length; } catch (e) {}
+      try { regHit = !!(gpRegistryInstantFor(q) || []).length; } catch (e) {}
       return regHit ? { list: [], strict: true, exact: 0 } : { list: raw, strict: false, noNameHit: true };
     }
     if (!ascii && qk.length < 4 && hits.length < 3) return { list: raw, strict: false };
@@ -5659,9 +5667,11 @@
         const raw2 = (d2 && d2.ok && Array.isArray(d2.stores)) ? d2.stores.filter(function (s) { return s && s.name; }) : [];
         const hits2 = [];
         raw2.forEach(function (s) { const h = gpNameHit(s, qk); if (h > 0) hits2.push({ s: s, h: h }); });
-        if (!hits2.length) { gpNameFallbackEmpty(q); return; }
+        let aliasPre = [];
+        try { aliasPre = hiraAliasByAlias(q).map(function (a) { return hiraAliasStore(a, true); }).filter(Boolean); } catch (e) {}
+        if (!hits2.length && !aliasPre.length) { gpNameFallbackEmpty(q); return; }
         hits2.sort(function (a, b) { return b.h - a.h; });
-        gpRenderNationwide(hits2.map(function (x) { return x.s; }), q);
+        gpRenderNationwide(aliasPre.concat(hits2.map(function (x) { return x.s; })), q);
       }, function () {
         if (tick !== gpTick) { gpFbBusy = false; return; }
         gpFbBusy = false;
@@ -5681,7 +5691,8 @@
     const note = document.getElementById('ikGpNote');
     const more = document.getElementById('ikGpMore');
     if (!box || !grid) return;
-    const list = gpDedupe(items);
+    let list = gpDedupe(items);
+    list = hiraEnrichOfficial(hiraFilterDemoForAlias(list, q), q);
     gpFbOn = true; gpFbQ = q;
     gpLast = list;
     gpLastQ = q; gpDoneQ = q; gpDoneCount = list.length; gpTotal = list.length; gpNextOffset = null; gpSkelQ = '';
@@ -5709,9 +5720,153 @@
     gpClearPins();
     dfSyncResultView();
   }
+  /* ── HIRA 검색 별칭 (2026-12-28 · assets/kamf-hira-aliases.js · window.KAMF_HIRA_ALIASES) ─────────
+     심평원(HIRA) 등재명과 간판·검색어가 다른 기관을 잇는다 — 예) 「하늘피부과의원」 → 「하늘성형외과의원」.
+     · 카드 이름은 항상 공식 등재명(official_name) 그대로다(허위 상호 교체 금지).
+     · 별칭은 검색 매칭에만 쓰고, 진료과목·전문의 수·주소·전화·좌표는 HIRA 2026.9 원천 값 그대로다.
+     · 같은 이름의 시연 레코드([테스트/시연] · 가상 주소)는 실제 기관이 확인된 검색어에서만 결과에서 뺀다(DB 무수정). */
+  function hiraAliasList() {
+    try { const r = window.KAMF_HIRA_ALIASES; return (r && Array.isArray(r.aliases)) ? r.aliases : []; } catch (e) { return []; }
+  }
+  function hiraAliasNameHit(name, qk) {
+    const ak = gpNameKey(name);
+    if (!ak || !qk) return 0;
+    if (ak === qk) return 3;
+    if (qk.length >= 4 && ak.indexOf(qk) === 0) return 2;
+    if (qk.length >= 4 && qk.indexOf(ak) >= 0) return 1;
+    return 0;
+  }
+  /* 검색어가 별칭(간판·검색어)에 맞는 기관 */
+  function hiraAliasByAlias(q) {
+    const qk = gpNameKey(q);
+    if (!qk || qk.length < 3) return [];
+    const out = [];
+    hiraAliasList().forEach(function (a) {
+      if (!a || !a.official_name) return;
+      const forms = [a.alias].concat(Array.isArray(a.alias_variants) ? a.alias_variants : []);
+      let h = 0;
+      for (let i = 0; i < forms.length; i++) { const x = hiraAliasNameHit(forms[i], qk); if (x > h) h = x; }
+      if (h) out.push({ a: a, h: h });
+    });
+    out.sort(function (x, y) { return y.h - x.h; });
+    return out.map(function (x) { return x.a; });
+  }
+  /* 검색어가 공식 등재명에 맞는 기관 */
+  function hiraAliasByOfficial(q) {
+    const qk = gpNameKey(q);
+    if (!qk || qk.length < 3) return [];
+    return hiraAliasList().filter(function (a) { return a && a.official_name && hiraAliasNameHit(a.official_name, qk) > 0; });
+  }
+  function hiraSubjLabel(s) {
+    if (!s) return '';
+    if (lang && lang !== 'ko' && s.labels && s.labels[lang]) return s.labels[lang];
+    return s.name || '';
+  }
+  function hiraSubjectText(a) {
+    const subs = (a && Array.isArray(a.subjects)) ? a.subjects : [];
+    return subs.map(function (s) {
+      const n = Number(s.specialists) || 0;
+      if (!n) return hiraSubjLabel(s);
+      return hiraSubjLabel(s) + (lang === 'ko' ? '(전문의 ' + n + ')' : ' (' + n + ')');
+    }).join(' · ');
+  }
+  function hiraAliasNote(a, byAlias) {
+    const subs = (a && Array.isArray(a.subjects)) ? a.subjects : [];
+    const sp = subs.filter(function (s) { return Number(s.specialists) > 0; });
+    const dermN = Number(a.derma_specialists) || 0;
+    const spEn = sp.map(function (s) { return hiraSubjLabel(s) + ' ' + s.specialists; }).join(', ');
+    const spKo = sp.map(function (s) { return s.name + ' 전문의 ' + s.specialists + '명'; }).join(' · ');
+    if (lang === 'en') return (byAlias ? 'Search alias “' + a.alias + '” → HIRA name “' + a.official_name + '”' : 'Also searched as “' + a.alias + '” · HIRA name “' + a.official_name + '”') + (dermN ? ' · ' + dermN + ' dermatology specialist' : '') + (spEn ? ' (' + spEn + ')' : '');
+    if (lang === 'vi') return (byAlias ? 'Bí danh tìm kiếm “' + a.alias + '” → tên đăng ký HIRA “' + a.official_name + '”' : 'Cũng tìm bằng “' + a.alias + '” · tên đăng ký HIRA “' + a.official_name + '”') + (dermN ? ' · ' + dermN + ' bác sĩ Da liễu' : '');
+    if (lang === 'ja') return (byAlias ? '「' + a.alias + '」検索別名 → 審査評価院登録名「' + a.official_name + '」' : '「' + a.alias + '」でも検索可能・審査評価院登録名「' + a.official_name + '」') + (dermN ? '・皮膚科専門医' + dermN + '名' : '');
+    if (lang === 'zh') return (byAlias ? '「' + a.alias + '」搜尋別名 → 健保審查評價院登記名「' + a.official_name + '」' : '亦可以「' + a.alias + '」搜尋 · 健保審查評價院登記名「' + a.official_name + '」') + (dermN ? ' · 皮膚科專科醫師 ' + dermN + ' 名' : '');
+    return (byAlias ? '「' + a.alias + '」 검색 별칭 → 심평원 등재명 「' + a.official_name + '」' : '「' + a.alias + '」으로도 검색되는 기관 · 심평원 등재명 「' + a.official_name + '」')
+      + (dermN ? ' · 피부과 전문의 ' + dermN + '명' : '')
+      + (spKo ? ' (' + spKo + ')' : '');
+  }
+  function hiraPromoText(a) {
+    const subj = hiraSubjectText(a);
+    const eq = (a.equipment || []).map(function (e) { return e.name + (e.count > 1 ? ' ' + e.count + '대' : ''); }).join(' · ');
+    if (lang === 'en') return 'Clinic registered with HIRA (Korea Health Insurance Review & Assessment Service, 2026.9) as “' + a.official_name + '” — search alias “' + a.alias + '”. Departments: ' + subj + '.' + (a.doctors_total ? ' Doctors: ' + a.doctors_total + ' (medical specialists ' + (a.mdept_sdr || 0) + ').' : '') + (eq ? ' Equipment: ' + eq + '.' : '') + (a.estb_dd ? ' Opened ' + a.estb_dd + '.' : '');
+    return '건강보험심사평가원(HIRA) 2026.9 등재 의원 「' + a.official_name + '」 — 「' + a.alias + '」 검색 별칭입니다. 진료과목: ' + subj + '.'
+      + (a.doctors_total ? ' 의사 ' + a.doctors_total + '명(의과전문의 ' + (a.mdept_sdr || 0) + '명).' : '')
+      + (eq ? ' 대표 장비: ' + eq + '.' : '')
+      + (a.estb_dd ? ' 개설일 ' + a.estb_dd + '.' : '');
+  }
+  function hiraAliasStore(a, byAlias) {
+    if (!a || !a.official_name) return null;
+    const subjText = hiraSubjectText(a);
+    const catBase = L5('의료기관 / 의원', 'Medical clinic', 'Phòng khám', '医療機関・診療所', '醫療機構・診所');
+    return {
+      name: a.official_name,
+      category: catBase + (subjText ? ' · ' + subjText : ''),
+      alias: a.alias,
+      alias_note: hiraAliasNote(a, byAlias !== false),
+      alias_kind: 'hira',
+      address: a.address || '',
+      region: a.region || [a.sido, a.sggu].filter(Boolean).join(' '),
+      city: a.region || '',
+      country: 'KR', country_name: L5('대한민국', 'South Korea', 'Hàn Quốc', '韓国', '韓國'),
+      lat: a.lat, lng: a.lng,
+      phone: a.tel || '',
+      entity_type: 'sme', business_type: 'sme', badge_key: 'sme', badge: L5('중소기업', 'SME', 'Doanh nghiệp nhỏ và vừa', '中小企業', '中小企業'),
+      kind: 'company', route: 'dodo_office',
+      db_source: 'hira_2026Q3', provenance: 'hira_2026Q3', provenance_all: ['hira_2026Q3'], storage: 'hira_2026Q3',
+      has_contact: true, has_website: false, has_email: false, has_phone: true,
+      promo_text: hiraPromoText(a),
+      hira_ykiho: a.ykiho,
+      _instant: true
+    };
+  }
+  /* 시연 레코드(가상 주소 · [테스트/시연]) 판별 — 검색 별칭으로 실제 HIRA 기관이 확인된 검색어에서만,
+     그 별칭과 이름이 같은 시연 레코드를 결과에서 뺀다(DB 원본은 그대로 — 화면 필터만). */
+  function hiraDemoRecord(it) {
+    const t = String((it && it.promo_text) || '') + ' ' + String((it && (it.address || it.addr)) || '');
+    return /\[테스트\/시연\]|가상 주소|가상 위치|시연 예시/.test(t);
+  }
+  function hiraFilterDemoForAlias(list, q) {
+    const al = hiraAliasByAlias(q);
+    if (!al.length || !Array.isArray(list) || !list.length) return list;
+    const keys = {};
+    al.forEach(function (a) { keys[gpNameKey(a.alias)] = 1; });
+    return list.filter(function (it) { return !(it && keys[gpNameKey(it.name)] && hiraDemoRecord(it)); });
+  }
+  /* 공식 등재명으로 찾은 결과(예: 「하늘성형외과의원」)에 HIRA 보강 필드(주소·전화·좌표·진료과목·별칭 안내)를 채운다.
+     이미 있는 값은 덮어쓰지 않는다 — 비었거나 지역명만 있는 거친 값일 때만 채운다. */
+  function hiraEnrichOfficial(list, q) {
+    if (!Array.isArray(list) || !list.length) return list;
+    const al = hiraAliasByOfficial(q);
+    if (!al.length) return list;
+    const catBase = L5('의료기관 / 의원', 'Medical clinic', 'Phòng khám', '医療機関・診療所', '醫療機構・診所');
+    list.forEach(function (it) {
+      if (!it || !it.name) return;
+      const nk = gpNameKey(it.name);
+      for (let i = 0; i < al.length; i++) {
+        const a = al[i];
+        if (nk !== gpNameKey(a.official_name)) continue;
+        try {
+          const subjText = hiraSubjectText(a);
+          const regionOnly = !it.address || (it.region && gpNameKey(it.address) === gpNameKey(it.region));
+          if (regionOnly && a.address) it.address = a.address;
+          if (!it.phone && a.tel) it.phone = a.tel;
+          const noCoord = !isFinite(Number(it.lat)) || !isFinite(Number(it.lng)) || (Number(it.lat) === 0 && Number(it.lng) === 0);
+          if (noCoord && isFinite(Number(a.lat)) && isFinite(Number(a.lng))) { it.lat = a.lat; it.lng = a.lng; }
+          if (subjText && (!it.category || /^(의료기관\s*\/\s*의원|의원|의사)$/.test(String(it.category).trim()))) {
+            it.category = catBase + ' · ' + subjText;
+          }
+          if (!it.alias_note) it.alias_note = hiraAliasNote(a, false);
+          if (!it.promo_text) it.promo_text = hiraPromoText(a);
+          it.hira_ykiho = a.ykiho;
+        } catch (e) {}
+        break;
+      }
+    });
+    return list;
+  }
+
   /* 서버 응답을 기다리지 않고 먼저 보여 줄 정본 카드 — assets/kamf-page-registry.js canonical.
      「케이알시스」·「디자인웍스」처럼 전용 페이지가 있는 기업/매장을 검색어에 맞서 맨 위에 바로 띄운다. */
-  function gpInstantFor(q) {
+  function gpRegistryInstantFor(q) {
     const qk = gpNameKey(q);
     if (!qk || qk.length < 2) return [];
     const out = [];
@@ -5730,6 +5885,14 @@
         store_key: p.store_key || p.canonical.store_key || '',
         _instant: true
       }));
+    });
+    return out;
+  }
+  /* 대기 중 정본 카드 + HIRA 검색 별칭 카드(예: 「하늘피부과의원」 → 하늘성형외과의원) */
+  function gpInstantFor(q) {
+    const out = gpRegistryInstantFor(q);
+    hiraAliasByAlias(q).forEach(function (a) {
+      try { const st = hiraAliasStore(a, true); if (st) out.push(st); } catch (e) {}
     });
     return out;
   }
@@ -6138,6 +6301,7 @@
         '<div class="ik-lead-body">' +
           '<div class="ik-name-row"><h3 class="ik-name"><b>' + esc(it.name) + '</b></h3>' + okBadge + '</div>' +
           (it.category ? '<p class="ik-cat-inline">' + esc(it.category) + '</p>' : '') +
+          (it.alias_note ? '<p class="ik-alias-note">🔎 ' + esc(it.alias_note) + '</p>' : '') +
           (ratingLine ? '<p class="ik-gp-src">' + ratingLine + '</p>' : '') +
           (placeLine ? '<p class="ik-addr">' + esc(placeLine) + '</p>' : '') +
         '</div>' +
@@ -6254,7 +6418,8 @@
       const pre = gpInstantFor(q);
       if (pre.length) raw = pre.concat(raw);
     }
-    const list = gpDedupe(append ? gpLast.concat(raw) : raw);
+    let list = gpDedupe(append ? gpLast.concat(raw) : raw);
+    list = hiraEnrichOfficial(hiraFilterDemoForAlias(list, q), q);
     if (!list.length) {
       box.hidden = true; gpLast = []; gpNextOffset = null; gpMoreReset();
       gpClearPins();
@@ -6339,7 +6504,8 @@
     if (ascii) { let reg = []; try { reg = gpInstantFor(q) || []; } catch (e) {} if (!reg.length) return; }
     const apply = function (extra) {
       if (tick !== gpTick || gpLastQ !== q) return;
-      const merged = gpDedupe(gpLast.concat(extra));
+      let merged = gpDedupe(gpLast.concat(extra));
+      merged = hiraEnrichOfficial(hiraFilterDemoForAlias(merged, q), q);
       if (merged.length === gpLast.length) return;
       gpLast = merged;
       const grid = document.getElementById('ikGpGrid');
@@ -6376,7 +6542,7 @@
             hits2.sort(function (a, b) { return b.h - a.h; });
             let extra = hits2.map(function (x) { return x.s; });
             if (!extra.length) extra = raw2;   /* 영문 질의(KRSYS)는 한글 상호에 hit 가 안 걸린다 — corporate 응답을 그대로 쓰고, 한글 질의도 hit 가 빗나가면 corporate 응답을 쓴다 */
-            extra = extra.slice(0, 6);
+            extra = hiraFilterDemoForAlias(extra.slice(0, 6), q);
             if (extra.length && gpDedupe(gpLast.concat(extra)).length > gpLast.length) {
               gpSupCache[qk] = { at: Date.now(), list: extra };
               apply(extra);
