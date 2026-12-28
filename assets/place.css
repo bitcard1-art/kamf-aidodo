@@ -2243,6 +2243,10 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
 .ik-gp-shut{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:#F6FAF8;border:1px solid var(--line-2);color:var(--muted-2);font-size:10px;font-weight:780;}
 .ik-gp-star{font-weight:800;color:#8A6524;}
 .ik-gp-card .ik-card-acts{margin-top:9px;}
+/* 2026-12-28 — 손님 검색 카드: 「✓ 등록·인증」 배지 + 전용 페이지 바로 가기 버튼 */
+.ik-ok-badge{display:inline-flex;align-items:center;flex:none;padding:2px 8px;border-radius:999px;background:#EAF7EF;border:1px solid #BFE3CD;color:#12503A;font-size:10.4px;font-weight:820;letter-spacing:-.01em;line-height:1.35;white-space:nowrap;}
+.ik-card-foot .ik-card-page{flex:1 1 auto;justify-content:center;height:36px;font-size:12.6px;min-width:0;text-align:center;}
+.ik-card-foot .ik-card-page + .ik-card-more{flex:0 1 auto;min-width:92px;}
 @media (max-width:640px){
   .ik-gp-h{flex-wrap:wrap;}
   .ik-gp-h p{text-align:left;}
@@ -3430,3 +3434,28 @@ body.modal-open{overflow:hidden!important;overscroll-behavior:none;}
 .ow-mapped-u{margin:8px 0 0;font-size:11.5px;line-height:1.4;color:#5D6C68;text-align:center;overflow-wrap:anywhere;}
 .ow-nts-acts{display:grid;gap:8px;margin:12px 0 0;}
 .ow-nts-acts .vf-btn{width:100%;}
+
+/* ============================================================
+   2026-12-28 — 모바일 가로 밀림(화면 흔들림) 근본 차단 (의장 지시)
+   · 루트·래퍼는 폭을 화면 안에 가두고(overflow-x:clip) 세로 스크롤만 허용(touch-action:pan-y).
+   · 가로 스크롤러(캐러셀·칩·탭)는 스크롤을 자기 안에서 끝낸다(overscroll-behavior-x:contain) —
+     끝에 닿아도 페이지로 넘어가지 않아 화면이 밀리지 않는다.
+   · 긴 토큰(URL·전화번호·접수번호)은 카드 안에서 줄바꿈, 표는 자기 래퍼 안에서만 가로 스크롤.
+   ============================================================ */
+html{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;}
+body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y;}
+#guestApp,#ownerApp,#app,main{max-width:100%;min-width:0;overflow-x:clip;}
+.pl,.df-main,.df-results,#dfLocalBody,.pl-panel,.pl-sec{max-width:100%;min-width:0;box-sizing:border-box;}
+#dfLocalBody,#dirFront{overflow-x:clip;}
+.df-home3,.df-h3{max-width:100%;overflow-x:clip;}
+.df-h3-row{margin-left:0;margin-right:0;}
+.df-h3-row,.df-quickchips,.pl-tabs,.ik-chips,.ik-strip,.ik-situ-above-map,.ik-filters,.ik-nation,.df-filters,.df-map-tools .ik-tools,.chips,.tblwrap,.rv-table-wrap{
+  overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;
+}
+@media (max-width:760px){
+  /* 전체 폭 지도 띠 — 패딩이 16px 이 아니어도 화면 폭에 딱 맞춘다(음수 마진 16px 고정 제거) */
+  .df-split{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);}
+}
+.ik-name,.ik-cat-inline,.ik-addr,.ik-gp-src,.ik-gp-note,.df-ai-body,.df-dt-about,.df-sg-row,.ik-gp-h p,.ik-results-head p{overflow-wrap:anywhere;}
+.ik-name{min-width:0;}
+.ik-card,.ik-lead,.ik-lead-body,.ik-gp-card{min-width:0;max-width:100%;box-sizing:border-box;}

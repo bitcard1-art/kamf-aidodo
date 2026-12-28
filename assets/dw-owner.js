@@ -266,7 +266,9 @@
       link('🗺️', 'KAMF 매장 카드', '/?q=' + encodeURIComponent('디자인웍스') + '&amp;region=52140') +
       link('📄', 'AI 검색이 읽는 안내 (llms.txt)', '/design-works/llms.txt') +
       '<div class="dw-sep" role="separator"></div>' +
-      '<button type="button" class="dw-item" data-setguest><span class="dw-emo" aria-hidden="true">↩</span><span class="dw-txt"><b>손님 화면으로 돌아가기</b></span></button>';
+      '<a class="dw-item" href="/?view=home"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>KAMF 홈 · 검색</b></span></a>' +
+      '<button type="button" class="dw-item" data-setguest><span class="dw-emo" aria-hidden="true">↩</span><span class="dw-txt"><b>손님 화면으로 돌아가기</b></span></button>' +
+      '<button type="button" class="dw-item" data-kamflogout><span class="dw-emo" aria-hidden="true">🚪</span><span class="dw-txt"><b>로그아웃</b></span></button>';
   }
 
   // ── 사장님 홈 ─────────────────────────────────────────────────────

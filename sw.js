@@ -1,6 +1,6 @@
 /* KAMF · AIDODO — service worker (offline shell + runtime cache)
    Bump VERSION whenever the shell files change so old caches are dropped. */
-const VERSION = 'kamf-v232-20261228krsysdirect3';
+const VERSION = 'kamf-v233-20261228sectorreg1';
 /* 2026-12-28 — 뒤로 가기·재방문에서 옛 화면(v230 등)이 다시 뜨지 않게: 이전 셸·런타임 캐시는
    activate 에서 전부 지운다. */
 const SHELL_CACHE = VERSION + '-shell';
@@ -103,6 +103,8 @@ const SHELL = [
   '/assets/thumbs/vietnamese.webp',
   '/assets/thumbs/western.webp',
   '/assets/app.js',
+  '/assets/kamf-page-registry.js',
+  '/assets/kamf-sector-drawer.js',
   '/assets/enrich.js',
   '/assets/dw-owner.js',
   '/assets/dw-owner.css',

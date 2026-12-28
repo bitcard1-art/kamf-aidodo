@@ -294,8 +294,8 @@
 <style>
   :root{--teal:#0E5B52;--teal-2:#0A473F;--teal-ink:#123D36;--ink:#16241F;--muted:#5B6B66;--muted-2:#7E8C87;--line:#DDE6E2;--mint:#EFF7F3;--mint-2:#BFE0D2;--gold:#B08344;--warn:#8A4B12;--warnbg:#FBF7F1}
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#F7FBF9,#FFFFFF 42%);font-family:Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.62;letter-spacing:-.01em;overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip;overscroll-behavior-x:none}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#F7FBF9,#FFFFFF 42%);font-family:Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.62;letter-spacing:-.01em;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
   .hdr{border-bottom:1px solid var(--line);background:#fff}
   .hdr-in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:10px;justify-content:space-between}
   .brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);min-width:0}
@@ -335,7 +335,7 @@
   h3{margin:18px 0 6px;font-size:15.5px;line-height:1.4;letter-spacing:-.01em}
   p{margin:0 0 10px;font-size:14.5px;line-height:1.74;color:#33443F;word-break:keep-all}
   .note{margin:10px 0 0;font-size:12.5px;line-height:1.62;color:var(--muted-2);word-break:keep-all}
-  .tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff;max-width:100%}
+  .tblwrap{overflow-x:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:#fff;max-width:100%}
   table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:620px}
   table.info{min-width:0;table-layout:fixed}
   th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;line-height:1.55}
@@ -526,7 +526,7 @@
 <body>
 <header class="hdr">
   <div class="hdr-in">
-    <a class="brand" href="/" aria-label="KAMF 홈">
+    <a class="brand" href="/?view=home" aria-label="KAMF 홈">
       <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="AIDODO 로고" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
       <span><b>KAMF</b> <em>AIDODO · 디자인웍스</em></span>
     </a>
@@ -554,9 +554,8 @@
     <a href="#source"><span>정보 출처 · 확인일</span><span aria-hidden="true">→</span></a>
   </nav>
   <div class="dwf">
-    <p class="dwk">대표님 · 사장님</p>
-    <a class="is-main" href="https://kamf.aidodo.kr/?mode=owner&amp;store_key=indeco-design"><span>대표님 관리 화면</span><span aria-hidden="true">→</span></a>
-    <p class="dwd">단가표·가격 세팅 · 시공 사진·영상 관리 · 현장 카메라(시선 센서)·음악 리모컨 설정 — KAMF 사장님 모드(내부·외부 AI 매니저)</p>
+    <!-- 2026-12-28 — 사장님 관리 메뉴(업종 전용)는 로그인 상태에서만: assets/kamf-sector-drawer.js 가 레지스트리(interior)로 그린다 -->
+    <div data-kmf-owner-menu hidden></div>
     <p class="dwk">바로가기</p>
     <a href="https://kamf.aidodo.kr/?q=%EB%94%94%EC%9E%90%EC%9D%B8%EC%9B%8D%EC%8A%A4&amp;region=52140" target="_blank" rel="noopener"><span>KAMF 매장 카드</span><span aria-hidden="true">↗</span></a>
     <a href="https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa" target="_blank" rel="noopener"><span>판크(PANC) AI 명함</span><span aria-hidden="true">↗</span></a>
@@ -566,7 +565,7 @@
 </aside>
 
 <main>
-  <p class="crumb"><a href="/">KAMF 매장 찾기</a> › <span>디자인웍스 (구 인데코디자인)</span></p>
+  <p class="crumb"><a href="/?view=home">KAMF 매장 찾기</a> › <span>디자인웍스 (구 인데코디자인)</span></p>
 
   <h1>디자인웍스 (구 인데코디자인) — 전북 익산 건축·인테리어</h1>
   <p class="sub">전북특별자치도 익산시 동서로21길 54 · 대표 마범석 · DESIGN WORKS · 전화 010-3682-0723</p>
@@ -791,7 +790,7 @@
     <p class="note">이 페이지는 KAMF·AIDODO(주식회사 케이알시스)가 공개 정보로 정리한 GEO 페이지입니다 · 디자인웍스(구 인데코디자인) 대표 공식 확인 전 · 정보 정정 요청: <a href="https://cs.aidodo.kr" target="_blank" rel="noopener">cs.aidodo.kr</a> · godori@aidodo.kr</p>
   </section>
 
-  <p class="toplink-owner">💼 디자인웍스 대표님 — 단가표·가격 세팅, 시공 사진·영상 관리, 현장 카메라(시선 센서)·음악 리모컨 설정은 <a href="https://kamf.aidodo.kr/?mode=owner&amp;store_key=indeco-design">대표님 관리 화면 →</a> (KAMF 사장님 모드 · 내부·외부 AI 매니저)에서 합니다.</p>
+  <p class="toplink-owner" data-kmf-owner-only hidden>💼 디자인웍스 대표님 — 단가표·가격 세팅, 시공 사진·영상 관리, 현장 카메라(시선 센서)·음악 리모컨 설정은 <a href="https://kamf.aidodo.kr/?mode=owner&amp;stay=1&amp;store_key=indeco-design">대표님 관리 화면 →</a> (KAMF 사장님 모드 · 내부·외부 AI 매니저)에서 합니다.</p>
 </main>
 
 <footer>
@@ -799,9 +798,11 @@
     <p>© 2026 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · <a href="mailto:godori@aidodo.kr">godori@aidodo.kr</a> · <a href="tel:15447668">1544-7668</a> (평일 09:00–18:00 KST) · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
     <p>사업자등록번호 214-87-82859 · 통신판매업신고 제2014-경기광명-0064호 · 경기도 용인특례시 기흥구 한보라2로 47-70 (우편번호 17082)</p>
     <p>디자인웍스(구 인데코디자인) · 마범석 대표 판크(PANC) AI 명함 상담 — <a href="https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa" target="_blank" rel="noopener">panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa ↗</a></p>
-    <p>KAMF 공개 정보 정리 페이지 · 디자인웍스 (구 인데코디자인) · <a href="/">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/design-works/llms.txt">llms.txt</a> · <a href="/design-works/sitemap.xml">sitemap.xml</a> · <a href="https://kamf.aidodo.kr/?mode=owner&amp;store_key=indeco-design">대표님 관리 화면 →</a> · kamf.aidodo.kr</p>
+    <p>KAMF 공개 정보 정리 페이지 · 디자인웍스 (구 인데코디자인) · <a href="/?view=home">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/design-works/llms.txt">llms.txt</a> · <a href="/design-works/sitemap.xml">sitemap.xml</a><span data-kmf-owner-only hidden> · <a href="https://kamf.aidodo.kr/?mode=owner&amp;stay=1&amp;store_key=indeco-design">대표님 관리 화면 →</a></span> · kamf.aidodo.kr</p>
   </div>
 </footer>
+<script src="/assets/kamf-page-registry.js?v=20261228reg1"></script>
+<script src="/assets/kamf-sector-drawer.js?v=20261228reg1" data-slug="design-works" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 <script src="/design-works/quote-calc.js?v=20261227owner2" defer></script>
 <script src="/design-works/dw-live.js?v=20261227owner2" defer></script>

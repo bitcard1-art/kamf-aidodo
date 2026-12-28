@@ -4813,8 +4813,8 @@
                검색어·칩·필터 없음(기본 첫 화면)일 때만 보이고, 더보기/검색/칩을 누르면 기존 목록으로 간다. */
             '<section class="df-home3" id="dfHome3" hidden></section>' +
             '<p class="df-searchhint df-hint-one" id="dfSearchHint" hidden></p>' +
-            /* 「케이알시스」·「KRSYS」 검색에서만 결과 맨 위에 공식 카드를 띄운다 — 매장 숫자·필터에는 관여하지 않는다. */
-            '<div class="df-krsys-hit" id="dfKrsysHit" hidden></div>' +
+            /* 2026-12-28 의장 지시 — 검색 결과 맨 위 「1호 실전 모델 · 주식회사 케이알시스」 중복 배너 제거.
+               케이알시스도 다른 기업처럼 통합 검색 결과 카드(전용 페이지 버튼 포함)로만 보여 준다. */
             '<div class="df-filterrow">' +
             '<details class="df-situ-wrap">' +
               '<summary><span class="df-situ-k">' + L5('누구랑, 어떤 분위기?', 'Who with, what mood?', 'Đi cùng ai, không khí nào?', '誰と、どんな雰囲気？', '和誰、什麼氣氛？') + '</span><span class="df-situ-c">' + L5('조건 더 넣기', 'Add a condition', 'Thêm điều kiện', '条件を追加', '增加條件') + '</span></summary>' +
@@ -5418,28 +5418,14 @@
     return false;
   }
 
-  /* ── 검색에서 「케이알시스」·「KRSYS」 — 맨 위 공식 카드 ─────────
-     매장 검색 결과·숫자에는 손대지 않고, 이 검색어일 때만 결과 목록 맨 위에
-     케이알시스 공식 창구(AI CS · 영업·견적 · 판크 명함)를 함께 보여 준다. */
+  /* ── 「케이알시스」·「KRSYS」 검색 표시 ─────────
+     검색 결과 맨 위의 별도 공식 배너(1호 실전 모델)는 2026-12-28 의장 지시로 제거했다 —
+     케이알시스는 통합 검색 결과 카드(전용 페이지 /krsys/ 버튼 포함)로만 보인다.
+     이 함수는 그 검색에서 「매장 0건」 요약이 모순되지 않게 숨기는 데만 쓴다. */
   function dfKrsysQuery(q) {
     const s = String(q || '').toLowerCase().replace(/\s+/g, '');
     if (!s) return false;
     return /케이알시스|krsys|알시스/.test(s);
-  }
-
-  function dfKrsysHitHtml() {
-    return '<div class="df-kh">' +
-      '<p class="df-kh-k"><span class="df-kh-b">' + L5('1호 실전 모델', 'First live model', 'Mô hình thực tế đầu tiên', '実運用1号モデル', '首個實戰模型') + '</span>' +
-        '<span class="df-kh-co">' + L5('주식회사 케이알시스', 'KRSYS Inc.', 'KRSYS Inc.', '株式会社KRSYS', 'KRSYS 股份有限公司') + '</span></p>' +
-      '<h3 class="df-kh-t">🏢 ' + L5('케이알시스 (KRSYS)', 'KRSYS', 'KRSYS', 'KRSYS', 'KRSYS') + '</h3>' +
-      '<p class="df-kh-d">' + L5('AI 고객센터 · 영업·자동견적 · AI 비서 명함 — 실제로 돌아가는 화면으로 바로 갑니다.', 'AI help desk, sales and auto-quote, AI assistant cards — straight to the screens that actually run.', 'Tổng đài AI, bán hàng · báo giá tự động, danh thiếp PANC — đi thẳng tới màn hình đang chạy thật.', 'AI窓口・営業・自動見積・PANC名刺 — 実際に動いている画面へ直接。', 'AI 客服、業務 · 自動報價、PANC 名片 — 直接前往實際運作的畫面。') + '</p>' +
-      '<div class="df-kh-a">' +
-        '<a class="df-kh-link p" href="' + KRSYS_CS_URL + '" target="_blank" rel="noopener">' + L5('💬 AI CS 바로 열기', '💬 Open the AI help desk', '💬 Mở tổng đài AI', '💬 AI窓口を開く', '💬 開啟 AI 客服') + ' ↗</a>' +
-        '<a class="df-kh-link" href="' + KRSYS_BPO_URL + '" target="_blank" rel="noopener">' + L5('⚡ 영업·견적', '⚡ Sales · quote', '⚡ Bán hàng · báo giá', '⚡ 営業・見積', '⚡ 業務 · 報價') + ' ↗</a>' +
-        '<a class="df-kh-link" href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener">' + L5('🪪 의장 AI 비서 명함', '🪪 Chairman’s AI assistant card', '🪪 Danh thiếp trợ lý AI Chủ tịch', '🪪 会長のAI秘書名刺', '🪪 董事長 AI 助理名片') + ' ↗</a>' +
-        '<a class="df-kh-link" href="' + KRSYS_PANC_LS + '" target="_blank" rel="noopener">' + L5('🪪 이동수 이사 명함', '🪪 Director Lee Dongsu’s AI assistant card', '🪪 Danh thiếp PANC GĐ Lee Dongsu', '🪪 李東洙取締役のAI秘書名刺', '🪪 李東洙理事 AI 助理名片') + ' ↗</a>' +
-      '</div>' +
-    '</div>';
   }
 
   /* ── 구글 Places 실시간 합산 — api.aidodo.kr/v1/kamf/places-search (2026-12-16) ──
@@ -5596,12 +5582,83 @@
     if (note) note.textContent = '';
   }
 
-  function gpSchedule() {
+  function gpSchedule(delay) {
     if (gpTimer) clearTimeout(gpTimer);
     const q = gpQuery;
     if (q.length < 2) { gpClear(); return; }
     if (q !== gpPrevQuery) { gpPrevQuery = q; gpNextOffset = null; gpTotal = 0; }
-    gpTimer = setTimeout(gpRun, 520);
+    /* 2026-12-28 의장 지시(#144668) — 520ms → 120ms. 입력 디바운스(160ms) 뒤 가능한 빨리 결과를 보여 준다. */
+    gpTimer = setTimeout(gpRun, delay == null ? 120 : delay);
+  }
+
+  /* ── 검색 관련도 필터 (2026-12-28 의장 지시 #144651·#144668) ─────────
+     API 는 「케이알시스」를 「Coolsis」·「Ansys Korea」 같은 비슷한 이름(query_key)까지 넓혀 돌려준다.
+     검색어가 4자 이상이고 업종·지역 일반 낱말이 아니면, 이름에 검색어가 들어간 결과가 하나라도
+     있을 때(또는 정확 일치가 있을 때) 그 결과만 남긴다 — 정확 일치 → 이름 포함 순.
+     업종 검색(카페·맛집·병원…), 칩·상황 검색은 그대로 둔다. */
+  const GP_GENERIC_RE = /^(맛집|음식|음식점|식당|한식|일식|중식|양식|분식|주점|호프|바|고기|국밥|치킨|피자|파스타|초밥|스시|회|해산물|카페|커피|디저트|베이커리|빵|호텔|숙박|모텔|펜션|리조트|병원|의원|치과|한의원|약국|주유소|편의점|마트|슈퍼|미용실|미용|네일|스파|마사지|뷰티|웰니스|세탁|수선|부동산|학원|은행|찜질방|사우나|렌터카|세차|정비|꽃집|의류|패션|화장품|안경|인테리어|이사|청소|restaurant|food|cafe|coffee|hotel|hospital|pharmacy|beauty|spa|massage|store|shop|nearby|nearme)$/i;
+  function gpIsGenericQuery(q) {
+    const s = String(q || '').replace(/\s+/g, '');
+    if (!s || s.length < 2) return true;
+    return GP_GENERIC_RE.test(s);
+  }
+  function gpNameHit(it, qk) {
+    const nk = gpNameKey(it && it.name);
+    if (!nk || !qk) return 0;
+    if (nk === qk) return 3;
+    if (nk.indexOf(qk) >= 0) return 2;
+    if (qk.indexOf(nk) >= 0 && nk.length >= 3) return 1;
+    return 0;
+  }
+  function gpRelevanceFilter(stores, q) {
+    const raw = (stores || []).filter(function (s) { return s && s.name; });
+    const qk = gpNameKey(q);
+    if (!qk || qk.length < 4 || gpIsGenericQuery(q)) return { list: raw, strict: false };
+    const hits = [];
+    let exact = 0;
+    raw.forEach(function (s) { const h = gpNameHit(s, qk); if (h) { hits.push({ s: s, h: h }); if (h === 3) exact += 1; } });
+    if (!hits.length) return { list: raw, strict: false };
+    hits.sort(function (a, b) { return b.h - a.h; });
+    return { list: hits.map(function (x) { return x.s; }), strict: true, exact: exact };
+  }
+  /* 서버 응답을 기다리지 않고 먼저 보여 줄 정본 카드 — assets/kamf-page-registry.js canonical.
+     「케이알시스」·「디자인웍스」처럼 전용 페이지가 있는 기업/매장을 검색어에 맞서 맨 위에 바로 띄운다. */
+  function gpInstantFor(q) {
+    const qk = gpNameKey(q);
+    if (!qk || qk.length < 2) return [];
+    const out = [];
+    kmfRegistryPages().forEach(function (p) {
+      if (!p || p.search_link === false || !p.canonical) return;
+      const names = [p.canonical.name].concat(p.names || []);
+      let hit = false;
+      for (let i = 0; i < names.length; i++) {
+        const nk = gpNameKey(names[i]);
+        if (!nk) continue;
+        if (nk === qk || nk.indexOf(qk) === 0 || (qk.length >= 3 && nk.indexOf(qk) >= 0) || (qk.indexOf(nk) >= 0 && nk.length >= 4)) { hit = true; break; }
+      }
+      if (!hit) return;
+      out.push(Object.assign({}, p.canonical, {
+        official_url: p.page_url || p.canonical.official_url || '',
+        store_key: p.store_key || p.canonical.store_key || '',
+        _instant: true
+      }));
+    });
+    return out;
+  }
+  /* 대기 중 바로 띄우는 정본 카드 — 있으면 스켈레톤 대신 이 카드를 보여 주고, 서버 결과가 오면 합쳐진다. */
+  function gpShowInstant(q) {
+    const pre = gpInstantFor(q);
+    if (!pre.length) return false;
+    gpLast = pre;
+    const grid = document.getElementById('ikGpGrid');
+    const cnt = document.getElementById('ikGpCount');
+    const box = document.getElementById('ikGp');
+    if (grid) grid.innerHTML = gpLast.map(gpCard).join('');
+    if (cnt) cnt.textContent = gpCountText(q, gpLast.length, gpLast.length);
+    if (box) { box.hidden = false; box.setAttribute('aria-busy', 'true'); }
+    gpSkelQ = q;   /* dfSyncResultView 가 스켈레톤으로 덮지 않게 */
+    dfSyncResultView();
+    return true;
   }
 
   /* 첫 호출은 구글 응답을 기다리느라 몇 초 걸린다 — 빈 화면 대신 «찾는 중» 한 줄을 보여 준다. */
@@ -5632,6 +5689,9 @@
     const hit = gpCache[key];
     if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q, false); return; }
     gpLoading(q);
+    /* 서버가 느릴 때(구글 예산 대기로 10초 안팎) 빈 스켈레톤만 보이지 않게, 레지스트리 정본(케이알시스·디자인웍스)은
+       응답 전에 즉시 띄운다. 서버 결과가 오면 gpRender 가 중복을 합쳐 교체한다. */
+    try { gpShowInstant(q); } catch (e) {}
     const tick = ++gpTick;
     if (gpAbort) { try { gpAbort.abort(); } catch (e) {} }
     const ctrl = ('AbortController' in window) ? new AbortController() : null;
@@ -5714,6 +5774,18 @@
   }
 
   function gpHide() {
+    /* 서버가 실패·타임아웃해도 레지스트리 정본 카드(gpShowInstant)가 이미 떠 있으면 그대로 둔다 */
+    if (gpLast.length) {
+      gpDoneQ = gpQuery || '';
+      gpDoneCount = gpLast.length;
+      gpSkelQ = '';
+      const box0 = document.getElementById('ikGp');
+      if (box0) { box0.hidden = false; box0.removeAttribute('aria-busy'); }
+      const note0 = document.getElementById('ikGpNote');
+      if (note0) note0.textContent = '';
+      dfSyncResultView();
+      return;
+    }
     gpLast = []; gpNextOffset = null;
     gpClearPins();
     const box = document.getElementById('ikGp');
@@ -5934,6 +6006,16 @@
 
   /* 손님 통합 검색 카드 — 앞단은 버튼 1개(「매장 정보」)만. 구글 링크·지도에서 보기는 상세 시트 안에 있다 (2026-12-22 의장 지시).
      카드 아무 곳이나 누르면 상세 시트(dfShowDetail)가 열린다. */
+  /* 전용 페이지(레지스트리 매핑)가 있는 결과인지 — 있으면 카드에 「✓ 등록·인증」 배지와
+     전용 페이지 버튼을 앞단에 바로 둔다(2026-12-28 의장 지시 #144701 — 상세 모달 안에만 숨기지 않는다). */
+  function gpPageOf(it) {
+    try {
+      const pg = dfStorePageFor(it);
+      if (!pg || !pg.page) return null;
+      const verified = !!(pg.verified || (it && (it.registered_profile === true || it.consent_verified === true || it.owner_connected === true || it.badge_key === 'official' || it.route === 'official' || it.official === true)));
+      return { page: pg.page, verified: verified, llms: pg.llms || '', industry_type: pg.industry_type || '' };
+    } catch (e) { return null; }
+  }
   function gpCard(it, i) {
     const isCorp = it.entity_type === 'sme' || it.entity_type === 'public' || it.kind === 'company';
     const gr0 = gpStoreRating(it);
@@ -5944,18 +6026,24 @@
       : '';
     const placeLine = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
     const thumb = gpThumbHTML(it, 'ik-thumb ik-thumb-sm');
+    const pg = gpPageOf(it);
+    const okBadge = (pg && pg.verified) ? '<span class="ik-ok-badge">✓ ' + L5('등록·인증', 'Registered · verified', 'Đã đăng ký · xác minh', '登録・認証済み', '已註冊・認證') + '</span>' : '';
+    const pageWord = isCorp
+      ? L5('기업 페이지 보기', 'Open company page', 'Mở trang doanh nghiệp', '企業ページを見る', '開啟企業頁面')
+      : L5('전용 페이지 보기', 'Open page', 'Mở trang riêng', '専用ページを見る', '開啟專屬頁面');
     return '<article class="ik-card ik-gp-card ik-card-one" data-gp-kind="' + (isCorp ? 'corp' : 'smb') + '" data-gp-idx="' + i + '" data-gp-detail="' + i + '">' +
       '<div class="ik-lead">' +
         thumb +
         '<div class="ik-lead-body">' +
-          '<h3 class="ik-name"><b>' + esc(it.name) + '</b></h3>' +
+          '<div class="ik-name-row"><h3 class="ik-name"><b>' + esc(it.name) + '</b></h3>' + okBadge + '</div>' +
           (it.category ? '<p class="ik-cat-inline">' + esc(it.category) + '</p>' : '') +
           (ratingLine ? '<p class="ik-gp-src">' + ratingLine + '</p>' : '') +
           (placeLine ? '<p class="ik-addr">' + esc(placeLine) + '</p>' : '') +
         '</div>' +
       '</div>' +
       '<div class="ik-card-foot">' +
-        '<button type="button" class="ik-btn p ik-card-more" data-gp-detail="' + i + '">' + dfEntityWord(it) + '</button>' +
+        (pg ? '<a class="ik-btn p ik-card-page" href="' + esc(pg.page) + '">🏢 ' + pageWord + ' →</a>' : '') +
+        '<button type="button" class="ik-btn' + (pg ? '' : ' p') + ' ik-card-more" data-gp-detail="' + i + '">' + dfEntityWord(it) + '</button>' +
       '</div></article>';
   }
 
@@ -6048,6 +6136,14 @@
       const foodOnly = raw.filter(gpFoodCategoryOk);
       if (foodOnly.length) raw = foodOnly;
     }
+    /* 관련도 필터 — 「케이알시스」에 Coolsis·Ansys Korea 가 섞여 오지 않게(2026-12-28) */
+    const rel = gpRelevanceFilter(raw, q);
+    if (rel.strict) raw = rel.list;
+    /* 레지스트리 정본 카드(케이알시스·디자인웍스)를 맨 위에 합친다 — 중복은 gpDedupe 가 합쳐 한 장만 남긴다 */
+    if (!append) {
+      const pre = gpInstantFor(q);
+      if (pre.length) raw = pre.concat(raw);
+    }
     const list = gpDedupe(append ? gpLast.concat(raw) : raw);
     if (!list.length) {
       box.hidden = true; gpLast = []; gpNextOffset = null; gpMoreReset();
@@ -6062,10 +6158,11 @@
     dfStoreCacheRemember(list);
     gpLastData = d;
     gpLastQ = q || '';
-    /* 총 건수·현재 노출 건수 — 서버가 준 전체(found_total)와 지금 그린 수(list.length)를 함께 보여 준다. */
+    /* 총 건수·현재 노출 건수 — 서버가 준 전체(found_total)와 지금 그린 수(list.length)를 함께 보여 준다.
+       관련도 필터로 추린 결과(strict)는 그 목록 자체가 전체다(더 불러오지 않는다). */
     const got = Number(d && d.store_count) || raw.length;
-    const hasMore = !!(d && (d.has_more === true || d.next_offset != null));
-    gpTotal = Math.max(Number(d && d.found_total) || 0, Number(d && d.store_total) || 0, gpTotal || 0, list.length);
+    const hasMore = !!(d && (d.has_more === true || d.next_offset != null)) && !rel.strict;
+    gpTotal = rel.strict ? list.length : Math.max(Number(d && d.found_total) || 0, Number(d && d.store_total) || 0, gpTotal || 0, list.length);
     gpNextOffset = hasMore ? (d.next_offset != null ? Number(d.next_offset) : ((Number(d.offset) || 0) + got)) : null;
     grid.innerHTML = list.map(gpCard).join('');
     if (cnt) cnt.textContent = gpCountText(q, list.length, gpTotal);
@@ -6296,8 +6393,13 @@
   function dfSgApplyGp(seq, q, d) {
     if (seq !== dfSgSeq) return dfSgItems;
     dfSgBusy = false;
-    const raw = (d && d.ok && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
-    dfSgTotal = Math.max(Number(d && d.found_total) || 0, Number(d && d.store_total) || 0, raw.length);
+    let raw = (d && d.ok && Array.isArray(d.stores)) ? d.stores.filter(function (s) { return s && s.name; }) : [];
+    /* 후보 목록에도 같은 관련도 필터 — 「케이알시스」에 무관한 결과가 섞이지 않게 (2026-12-28) */
+    const rel = gpRelevanceFilter(raw, q);
+    if (rel.strict) raw = rel.list;
+    const pre = gpInstantFor(q);
+    if (pre.length) raw = pre.concat(raw);
+    dfSgTotal = rel.strict ? raw.length : Math.max(Number(d && d.found_total) || 0, Number(d && d.store_total) || 0, raw.length);
     const local = dfSgItems.filter(function (x) { return x.src === 'ik'; });
     dfSgItems = dfSgDedupe(local.concat(raw.map(dfSgFromGp))).slice(0, 10);
     dfSgRender();
@@ -6314,7 +6416,10 @@
     let local = [];
     try { if (window.KAMF_IKSAN && window.KAMF_IKSAN.suggest) local = (window.KAMF_IKSAN.suggest(q, 5) || []).map(dfSgFromIk); } catch (e) { local = []; }
     dfSgQ = q;
-    dfSgItems = dfSgDedupe(local).slice(0, 8);
+    /* 전용 페이지 정본(케이알시스·디자인웍스)은 응답 전에 바로 후보로 먼저 보여 준다 */
+    let preI = [];
+    try { preI = gpInstantFor(q).map(dfSgFromGp); } catch (e) { preI = []; }
+    dfSgItems = dfSgDedupe(preI.concat(local)).slice(0, 8);
     dfSgTotal = 0;
     dfSgActive = -1;
     dfSgBusy = true;
@@ -6381,6 +6486,8 @@
   function dfEnterAction() {
     const q = String(dirQuery || '').trim();
     if (!q) { dfSgHide(); dfRunSearch(true); return; }
+    /* 실시간 검색 결과가 이미 떠 있으면 Enter 는 결과 목록으로 이동만 한다 (2026-12-28) */
+    if (!dfSgOpen && gpQuery === q && gpLast.length) { dfSgHide(); try { dfHistPushResults(); } catch (e) {} dfRunSearch(true); return; }
     if (!dfSgOpen || dfSgQ !== q || (!dfSgItems.length && dfSgBusy)) {
       dfSgRun(q).then(function (items) { if (dfSgQ === q) dfEnterResolve(items); });
       return;
@@ -7316,6 +7423,9 @@
   /* ── 매장 정보 블록 (2026-12-27) — DB(kamf_stores)에 실제로 있는 공개 정보만 보여 준다.
      소개(promo_text) · 안내(notice) · 영업시간(hours) · 웹사이트(website/homepage) + store_key 로 이은 KAMF 정본 페이지·판크 명함.
      값이 하나도 없으면 블록 자체를 그리지 않고, 없는 값은 지어내지 않는다. */
+  /* 전용 페이지 매핑의 정본은 assets/kamf-page-registry.js (window.KAMF_PAGE_REGISTRY) 한 곳이다.
+     2026-12-28 의장 지시(#144721) — 업종·기업이 늘어도 코드가 아니라 레지스트리에만 추가한다.
+     아래 KAMF_STORE_PAGES 는 registry 도우미가 없을 때(옛 캐시)만 쓰는 폴백이다. */
   const KAMF_STORE_PAGES = {
     'indeco-design': {
       page: 'https://kamf.aidodo.kr/design-works/',
@@ -7325,21 +7435,68 @@
       page: 'https://kamf.aidodo.kr/seoul-sikdang/'
     }
   };
+  function kmfPageRegistry() { try { return window.KAMF_PAGE_REGISTRY || null; } catch (e) { return null; } }
+  function kmfRegistryPages() { const r = kmfPageRegistry(); return (r && Array.isArray(r.pages)) ? r.pages : []; }
+  function kmfPageFind(key) {
+    const k = String(key || '').trim();
+    if (!k) return null;
+    const ps = kmfRegistryPages();
+    for (let i = 0; i < ps.length; i++) {
+      const p = ps[i];
+      if (p && (p.store_key === k || p.slug === k)) return p;
+    }
+    return null;
+  }
+  function dfPageRecord(p) {
+    if (!p) return null;
+    return { page: p.page_url || '', llms: p.llms_url || '', panc: p.panc || '', verified: p.verified === true, search_link: p.search_link !== false, slug: p.slug || '', industry_type: p.industry_type || '' };
+  }
+  function dfPageNormName(s) {
+    try { return String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFC').toLowerCase().replace(/^\[[^\]]{1,20}\]/, '').replace(/\s+/g, '').replace(/[^a-z0-9가-힣]/g, ''); }
+    catch (e) { return String(s || '').toLowerCase().replace(/^\[[^\]]{1,20}\]/, '').replace(/\s+/g, '').replace(/[^a-z0-9가-힣]/g, ''); }
+  }
   /* 2026-12-27 의장 지시 — API 가 타임아웃으로 store_key 를 못 줘도, 정본 페이지가 확인된 매장은
-     이름·주소 정적 폴백으로 잇는다(디자인웍스·서울식당). '사장님 연결 전'으로 떨어지거나 정본 링크가 사라지지 않게. */
+     이름·주소 정적 폴백으로 잇는다(디자인웍스·서울식당). '사장님 연결 전'으로 떨어지거나 정본 링크가 사라지지 않게.
+     2026-12-28 — 레지스트리(pages[].store_key · names[] · official_url)를 먼저 본다. */
   function dfStorePageKeyFor(it) {
-    const sk = String((it && (it.store_key || it.storeKey)) || '').trim();
-    if (sk && KAMF_STORE_PAGES[sk]) return sk;
-    const nm = String((it && it.name) || '').replace(/\s+/g, '').replace(/^\[[^\]]{1,20}\]/, '');
+    if (!it) return '';
+    const sk = String(it.store_key || it.storeKey || '').trim();
+    if (sk) {
+      const rp = kmfPageFind(sk);
+      if (rp && rp.search_link !== false) return sk;
+      if (KAMF_STORE_PAGES[sk]) return sk;
+    }
+    /* 공식·전용 페이지 주소가 붙어 오는 결과(official_url · detail_url) */
+    const ou = String(it.official_url || it.detail_url || '').trim();
+    if (ou) {
+      const ps = kmfRegistryPages();
+      for (let i = 0; i < ps.length; i++) {
+        const p = ps[i];
+        if (p && p.page_url && p.search_link !== false && ou.indexOf(p.page_url) === 0) return p.store_key || p.slug || '';
+      }
+    }
+    const nm = dfPageNormName(it.name);
     if (!nm) return '';
-    // 이름이 정확히 정본 매장일 때만 — '디자인웍스코리아' 같은 다른 업체를 잘못 잇지 않는다.
-    if (nm === '디자인웍스' || nm === '디자인웍스(구인데코디자인)' || nm === '인데코디자인' || nm === '(주)인데코디자인') return 'indeco-design';
-    if (nm === '서울식당' && /익산/.test(String((it && it.address) || ''))) return 'seoul-sikdang';
+    /* 레지스트리 names[] — 이름이 정확히 같을 때만 잇는다('디자인웍스코리아' 같은 다른 업체를 잘못 잇지 않는다) */
+    const ps2 = kmfRegistryPages();
+    for (let j = 0; j < ps2.length; j++) {
+      const p2 = ps2[j];
+      if (!p2 || p2.search_link === false || !Array.isArray(p2.names)) continue;
+      for (let n = 0; n < p2.names.length; n++) {
+        if (dfPageNormName(p2.names[n]) === nm) {
+          if (p2.slug === 'seoul-sikdang' && !/익산/.test(String(it.address || ''))) break;  /* 동명 다른 업체 방지 */
+          return p2.store_key || p2.slug || '';
+        }
+      }
+    }
     return '';
   }
   function dfStorePageFor(it) {
     const k = dfStorePageKeyFor(it);
-    return k ? KAMF_STORE_PAGES[k] : null;
+    if (!k) return null;
+    const rp = kmfPageFind(k);
+    if (rp) return rp.search_link === false ? null : dfPageRecord(rp);
+    return KAMF_STORE_PAGES[k] || null;
   }
   /* 매장 프로필 최근 성공값 캐시(localStorage) — 검색 응답이 프로필 없이(타임아웃) 와도
      소개글·영업시간·홈페이지·연결 상태를 지난 성공값으로 메운다(2026-12-27). */
@@ -8671,9 +8828,12 @@
 
     if (gpUsable && gpPending) {
       if (box) box.hidden = false;
-      if (cnt) cnt.textContent = '';
-      if (note) note.textContent = L5('“' + (dfResText || gpQ) + '” 관련 매장을 찾고 있습니다…', 'Looking for “' + (dfResText || gpQ) + '”…', 'Đang tìm “' + (dfResText || gpQ) + '”…', '「' + (dfResText || gpQ) + '」に合う店舗を探しています…', '正在尋找「' + (dfResText || gpQ) + '」相關店家…');
-      if (grid && gpSkelQ !== gpQ) { grid.innerHTML = gpSkeletonHtml(); gpSkelQ = gpQ; }
+      /* 정본 카드가 먼저 떠 있으면(gpShowInstant) 건수·안내는 「먼저 보여 드려요 · 더 찾는 중」으로 */
+      if (cnt) cnt.textContent = gpLast.length ? gpCountText(gpQ, gpLast.length, gpLast.length) : '';
+      if (note) note.textContent = gpLast.length
+        ? L5('“' + (dfResText || gpQ) + '” 결과를 먼저 보여 드려요 · 더 찾는 중…', 'Showing “' + (dfResText || gpQ) + '” first · still searching…', 'Hiển thị “' + (dfResText || gpQ) + '” trước · vẫn đang tìm…', '「' + (dfResText || gpQ) + '」の結果を先に表示中 · さらに検索中…', '先顯示「' + (dfResText || gpQ) + '」的結果 · 仍在尋找…')
+        : L5('“' + (dfResText || gpQ) + '” 관련 매장을 찾고 있습니다…', 'Looking for “' + (dfResText || gpQ) + '”…', 'Đang tìm “' + (dfResText || gpQ) + '”…', '「' + (dfResText || gpQ) + '」に合う店舗を探しています…', '正在尋找「' + (dfResText || gpQ) + '」相關店家…');
+      if (grid && !gpLast.length && gpSkelQ !== gpQ) { grid.innerHTML = gpSkeletonHtml(); gpSkelQ = gpQ; }
       if (box) box.setAttribute('aria-busy', 'true');
     } else if (gpUsable && gpDone && gpCount > 0) {
       if (box) box.removeAttribute('aria-busy');
@@ -8711,6 +8871,23 @@
     dfUserSearchAt = Date.now();
     dfUserSearchQ = String(dirQuery || '').trim();
     dfScrollResultsNow(60);
+  }
+
+  /* 입력 중 실시간 검색 (2026-12-28 의장 지시 #144651·#144668) —
+     Enter 를 누르지 않아도 160ms 디바운스로 검색 결과 목록을 바로 다시 그린다.
+     이전 타이머·이전 요청은 지우고/취소한다(gpRun 의 AbortController). */
+  let dfLiveTimer = 0;
+  function dfLiveSearchSoon(delay) {
+    clearTimeout(dfLiveTimer);
+    const q = String(dirQuery || '').trim();
+    if (!q) return;
+    dfLiveTimer = setTimeout(function () {
+      const inp = document.querySelector('#dirFront #dirSearch');
+      const cur = inp ? String(inp.value || '') : String(dirQuery || '');
+      if (cur !== dirQuery) { dirQuery = cur; dfRegionTried = ''; }
+      if (!String(dirQuery || '').trim()) return;
+      dfRunSearch(false);
+    }, delay == null ? 160 : delay);
   }
 
   function dfRunSearch(animate) {
@@ -8771,14 +8948,8 @@
     const matched = all.filter(function (r) { return r.m.ok; }).sort(function (a, b) { return b.m.score - a.m.score; });
     const matchedKeys = matched.map(function (r) { return r.key; });
     const active = !!(intent.text || dirChip || dirSit);
-    /* 「케이알시스」·「KRSYS」 검색 — 결과 맨 위 공식 카드. 매장 수·정렬·필터는 그대로 둔다. */
+    /* 「케이알시스」·「KRSYS」 검색에서 「매장 0건」 요약이 모순되지 않게 하는 표시(별도 배너는 없앴다). */
     const krsysOn = dfKrsysQuery(dirQuery);
-    const khit = document.getElementById('dfKrsysHit');
-    if (khit) {
-      if (krsysOn) { khit.innerHTML = dfKrsysHitHtml(); }
-      khit.hidden = !krsysOn;
-      if (!krsysOn) khit.innerHTML = '';
-    }
     document.querySelectorAll('[data-dchip]').forEach(function (b) {
       const on = dirChip && b.dataset.dchip === dirChip;
       b.classList.toggle('is-on', !!on);
@@ -8849,7 +9020,7 @@
         const gg = document.getElementById('ikGpGrid'); if (gg) gg.innerHTML = '';
         gpMoreReset();
       }
-      gpSchedule();
+      gpSchedule(0);
     } else {
       gpDoneQ = ''; gpDoneCount = 0;
       gpClear();
@@ -11092,6 +11263,8 @@
   function setMode(m, opts) {
     opts = opts || {};
     mode = m;
+    /* 2026-12-28 의장 지시(캡처 15886) — 국세청 인증 완료 사장님은 중간 화면 없이 전용 페이지로 직행 */
+    if (m === 'owner') { try { if (owTryDirectToPage()) return; } catch (e) {} }
     const g = document.querySelector('#guestApp');
     const o = document.querySelector('#ownerApp');
     if (!g || !o) return;
@@ -12144,10 +12317,29 @@
        ③ 매핑되지 않은 신규 사업자: 입력한 상호명 키워드로 업종을 먼저 추천 → [맞아요, 시작하기 →] 1클릭
      국세청 진위확인 API(15081808)는 업종 코드를 주지 않으므로 상호명으로 추천한다.
      ══════════════════════════════════════════════════════════════ */
+  /* 국세청 사업자번호 → 전용 페이지 매핑의 정본은 assets/kamf-page-registry.js 의 pages[].biz_no 다.
+     2026-12-28 의장 지시(#144721) — krsys·design-works 하드코딩은 폴백으로만 남긴다. */
   const OW_BIZ_MAP = {
     '2148782859': { sector: 'corp', page: 'https://kamf.aidodo.kr/krsys/', name: '케이알시스' },
     '4030953922': { sector: 'build', page: 'https://kamf.aidodo.kr/design-works/', name: '디자인웍스' }
   };
+  function owRegistryBizMap(n) {
+    const ps = kmfRegistryPages();
+    const reg = kmfPageRegistry();
+    for (let i = 0; i < ps.length; i++) {
+      const p = ps[i];
+      if (!p || !p.biz_no) continue;
+      if (String(p.biz_no).replace(/\D/g, '') !== n) continue;
+      const ind = (reg && reg.industries && reg.industries[p.industry_type]) || {};
+      return {
+        sector: ind.sector || '', page: p.page_url || '',
+        name: (p.canonical && p.canonical.name) || (p.names && p.names[0]) || '',
+        slug: p.slug || '', industry_type: p.industry_type || '', store_key: p.store_key || '',
+        llms_url: p.llms_url || '', verified: p.verified === true
+      };
+    }
+    return null;
+  }
   const OW_SECTOR_HINTS = [
     { id: 'vet', re: /동물병원|동물의료|반려동물/ },
     { id: 'clinic', re: /병원|의원|피부과|성형외과|치과|한의원|클리닉|의료재단/ },
@@ -12164,7 +12356,41 @@
   function owBizMapGet() {
     const r = owVerifyReqGet() || {};
     const n = String(r.bizno || '').replace(/\D/g, '');
-    return (n && OW_BIZ_MAP[n]) || null;
+    if (!n) return null;
+    const rm = owRegistryBizMap(n);
+    if (rm && rm.page) return rm;
+    return OW_BIZ_MAP[n] || null;
+  }
+  /* ── 국세청 인증 완료 사장님 → 전용 페이지 직행 (2026-12-28 의장 지시 · 캡처 15886) ──
+     중간 안내 카드 없이, 인증된 사업자번호가 레지스트리 pages[].biz_no 와 맞으면 그 page_url 로 바로 간다.
+     무한 루프 방지: 전용 페이지의 「검색/홈」 링크는 /?view=home, 관리 링크는 &stay=1(또는 owner 보기 해시)을 붙인다.
+       · ?view=home · ?home=1 · ?stay=1 · ?noredirect=1 → 직행하지 않는다
+       · #reserve·#edit 같은 사장님 보기 해시 · store_key(디자인웍스 매장 관리 화면) → 직행하지 않는다 */
+  function owDirectAllowedNow() {
+    try {
+      const sp = new URLSearchParams(location.search);
+      if (sp.get('view') === 'home' || sp.get('home') === '1' || sp.get('stay') === '1' || sp.get('noredirect') === '1') return false;
+      if (sp.get('store_key')) return false;
+      const h = (location.hash || '').toLowerCase();
+      if (h && h !== '#' && HASH_VIEW[h] && HASH_VIEW[h] !== 'owner') return false;
+      return true;
+    } catch (e) { return true; }
+  }
+  let owDirectDone = false;
+  function owTryDirectToPage() {
+    if (owDirectDone) return false;
+    if (!owDirectAllowedNow()) return false;
+    if (!kamfNtsActive()) return false;
+    let logged = false;
+    try { logged = !!aidodoSessionNow() || ownerGate.allowed; } catch (e) {}
+    if (!logged) return false;
+    const m = owBizMapGet();
+    if (!m || !m.page) return false;
+    if (m.sector && !kamfSectorGet()) { try { kamfSectorSet(m.sector); } catch (e) {} }
+    owDirectDone = true;
+    /* replace — 뒤로 가기가 중간(내 매장) 화면으로 되돌아와 다시 직행하는 핑퐁을 막는다 */
+    try { location.replace(m.page); } catch (e) { location.href = m.page; }
+    return true;
   }
   function owGuessSector(name) {
     const s = String(name || '');
@@ -14057,6 +14283,8 @@
              2026-12-28 의장 지시: 매핑된 사업자는 업종을 묻지 않고 확정하고 전용 페이지(/krsys/ 등)로 바로 잇는다. */
           owAfterNtsPass(bizno, storeName);
           finish('', Object.assign({}, baseReq, { nts: Object.assign({}, nts, { active: true }), status: 'nts_verified' }));
+          /* 레지스트리에 전용 페이지가 있는 사업자면 인증 직후 그 페이지로 직행(중간 카드 없이) */
+          try { if (owBizMapGet()) setTimeout(function () { try { owTryDirectToPage(); } catch (e0) {} }, 40); } catch (e0) {}
           return;
         }
         const w = st === 'suspended' ? { ko: '휴업자', en: 'suspended', vi: 'tạm nghỉ', ja: '休業者', zh: '停業者' }
@@ -14126,6 +14354,48 @@
       return '<button type="button" class="dw-item" ' + attrs + '>' +
         '<span class="dw-emo" aria-hidden="true">' + ico + '</span>' +
         '<span class="dw-txt"><b>' + label + '</b></span></button>';
+    }
+    /* ── 업종 전용 사장님 서랍 (2026-12-28 의장 지시 #144721) ─────────────────
+       일반 기업·건설·인테리어·병의원·동물병원(corp/build/clinic/vet)은 그 업종 메뉴만 보여 준다.
+       소상공인 메뉴(손님 예약·문의 보기, 가게 정보·메뉴 고치기, 손님 질문지, 단골 관리,
+       주변 가게와 비교하기, 가게 안내 AI 써보기, 평점·리뷰 보기, 지도 정보 고치기)는 0개.
+       업종 메뉴 정의는 KAMF_SECTORS, 전용 페이지는 assets/kamf-page-registry.js(owBizMapGet) 를 따른다. */
+    const selSector = kamfSectorById(kamfSectorGet());
+    if (selSector && selSector.id !== 'food') {
+      const mapped = (typeof owBizMapGet === 'function') ? owBizMapGet() : null;
+      const pageUrl = (mapped && mapped.page) || '';
+      const chipTxt = verified
+        ? '✓ ' + L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
+        : (kamfNtsActive()
+          ? L5('✓ 국세청 인증 완료 · 전화 인증 준비 중', '✓ Tax check done · phone verification soon', '✓ Đã xác minh thuế · chuẩn bị xác minh điện thoại', '✓ 国税庁認証済み · 電話認証準備中', '✓ 國稅廳驗證完成 · 電話驗證準備中')
+          : L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證'));
+      let h = '';
+      h += '<button type="button" class="dw-item" data-ow="owner" style="margin-bottom:6px">' +
+        '<span class="dw-emo" aria-hidden="true">🏠</span>' +
+        '<span class="dw-txt"><b>' + L5('사장님 홈', 'Owner home', 'Trang chủ chủ quán', 'オーナーホーム', '老闆首頁') + '</b></span></button>';
+      h += '<div class="dw-verify ' + ((verified || kamfNtsActive()) ? 'is-ok' : 'is-trial') + '">' + chipTxt + '</div>';
+      h += '<p class="dw-kicker is-main">' + selSector.emoji + ' ' + esc(L5.apply(null, selSector.name)) + ' ' + L5('메뉴', 'menu', 'menu', 'メニュー', '選單') + '</p>';
+      (selSector.items || []).forEach(function (it) {
+        h += '<button type="button" class="dw-item" data-ow="' + it.ow + '">' +
+          '<span class="dw-emo" aria-hidden="true">' + it.ico + '</span>' +
+          '<span class="dw-txt"><b>' + esc(L5.apply(null, it.t)) + '</b><em>' + esc(L5.apply(null, it.d)) + '</em></span></button>';
+      });
+      if (selSector.id === 'corp') {
+        h += '<a class="dw-item" href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener"><span class="dw-emo" aria-hidden="true">💬</span><span class="dw-txt"><b>' + L5('AI 고객센터 열기', 'Open AI help desk', 'Mở tổng đài AI', 'AI窓口を開く', '開啟 AI 客服') + ' ↗</b></span></a>';
+        h += '<a class="dw-item" href="' + KRSYS_PANC_CHAIR + '" target="_blank" rel="noopener"><span class="dw-emo" aria-hidden="true">🪪</span><span class="dw-txt"><b>' + L5('판크 AI 명함', 'PANC AI card', 'Danh thiếp PANC', 'PANC AI名刺', 'PANC AI 名片') + ' ↗</b></span></a>';
+      }
+      if (pageUrl) {
+        h += '<a class="dw-item" href="' + esc(pageUrl) + '" target="_blank" rel="noopener"><span class="dw-emo" aria-hidden="true">🏢</span><span class="dw-txt"><b>' + esc(selSector.id === 'corp'
+          ? L5('내 기업 페이지 보기', 'Open my company page', 'Mở trang doanh nghiệp', '企業ページを開く', '開啟我的企業頁面')
+          : L5('공개 페이지 보기', 'Open public page', 'Mở trang công khai', '公開ページを開く', '開啟公開頁面')) + ' ↗</b></span></a>';
+      }
+      h += '<button type="button" class="dw-item" data-aropen><span class="dw-emo" aria-hidden="true">📄</span><span class="dw-txt"><b>' + L5('AI 검색이 읽는 내 기업 정보', 'What AI search reads', 'Thông tin doanh nghiệp AI đọc', 'AI検索が読む企業情報', 'AI 搜尋讀取的企業資訊') + '</b></span></button>';
+      h += '<div class="dw-sep" role="separator"></div>';
+      h += '<a class="dw-item" href="/?view=home"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('KAMF 홈 · 검색', 'KAMF home · search', 'Trang chủ KAMF · tìm kiếm', 'KAMFホーム・検索', 'KAMF 首頁 · 搜尋') + '</b></span></a>';
+      h += '<button type="button" class="dw-item" data-setguest><span class="dw-emo" aria-hidden="true">↩</span><span class="dw-txt"><b>' + L5('손님 화면으로 돌아가기', 'Back to the guest screen', 'Về màn hình khách', 'お客様画面に戻る', '回到顧客畫面') + '</b></span></button>';
+      h += '<button type="button" class="dw-item" data-kamflogout><span class="dw-emo" aria-hidden="true">🚪</span><span class="dw-txt"><b>' + L5('로그아웃', 'Sign out', 'Đăng xuất', 'ログアウト', '登出') + '</b></span></button>';
+      nav.innerHTML = h;
+      return;
     }
     const inner = [
       ['📅', L5('손님 예약·문의 보기', 'Guest bookings & questions', 'Đặt chỗ & câu hỏi', '予約・問い合わせ', '客人預約與詢問'), 'data-ow="reserve"'],
@@ -15243,9 +15513,11 @@
         dfRunEntSample(null);
         return;
       }
-      /* 통합 검색 카드 → 캄프 상세 시트 (2026-12-22) — 앞단 카드는 「매장 정보」 버튼 하나만 */
+      /* 통합 검색 카드 → 캄프 상세 시트 (2026-12-22) — 앞단 카드는 「매장 정보」 버튼 하나만.
+         2026-12-28 — 카드 안의 전용 페이지 링크(a.ik-card-page)는 브라우저가 그대로 연다. */
       const gpDetailBtn = t.closest('[data-gp-detail]');
       if (gpDetailBtn) {
+        if (t.closest('a.ik-card-page')) return;
         e.preventDefault();
         const gi = Number(gpDetailBtn.getAttribute('data-gp-detail')) || 0;
         const git = gpLast[gi];
@@ -15576,6 +15848,12 @@
         e.preventDefault();
         copyText(talkCopy.getAttribute('data-aitalk-copy') || '');
         toast(L5('문장을 복사했습니다. 내 AI 비서에게 붙여넣으세요.', 'Copied. Paste it into your AI assistant.', 'Đã sao chép. Dán vào trợ lý AI của bạn.', '文をコピーしました。AI秘書に貼り付けてください。', '已複製句子，請貼到您的 AI 助理。'));
+        return;
+      }
+      if (t.closest('[data-kamflogout]')) {
+        e.preventDefault();
+        closeDrawer();
+        try { kamfLogout(); } catch (err) {}
         return;
       }
       if (t.closest('[data-setguest]')) {
@@ -16197,8 +16475,9 @@
           dfRunSearch(false);
           return;
         }
-        /* 입력 중에는 하단 시트·지도를 건드리지 않고, 200ms 뒤 후보 드롭다운만 띄운다 */
-        dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 240);
+        /* 2026-12-28 의장 지시 — 입력하는 동안 Enter 없이도 바로 아래에 결과가 나오게(160ms 디바운스).
+           후보 드롭다운 대신 결과 목록을 실시간으로 다시 그린다. Enter 는 기존처럼 상세/전체 보기. */
+        dfLiveSearchSoon(160);
         return;
       }
       if (e.target && e.target.matches && e.target.matches('[data-rvwnote]')) {
@@ -16262,7 +16541,7 @@
         try { dfHistClearSearch(); } catch (e2) {}
         dfRunSearch(false); return;
       }
-      dfSgTimer = setTimeout(function () { dfSgRun(dirQuery); }, 240);
+      dfLiveSearchSoon(120);
     });
 
     document.addEventListener('submit', function (e) {
@@ -16384,6 +16663,23 @@
     if (route.view === 'store') { plStore = route.store; plTab = route.tab; }
     wire();
     wirePlace();
+    /* 2026-12-28 의장 지시 — 모바일 가로 밀림(화면 흔들림) 차단: 가로 스크롤 오프셋이 생기면 즉시 0으로 되돌린다(세로 위치 유지).
+       CSS(html,body overflow-x:clip · touch-action:pan-y · overscroll-behavior-x:none)와 함께 이중 방어. */
+    try {
+      const dfLockX = function () {
+        if (window.scrollX) {
+          try {
+            const htmlEl = document.documentElement;
+            const prevSB = htmlEl.style.scrollBehavior;
+            htmlEl.style.scrollBehavior = 'auto';
+            window.scrollTo(0, window.scrollY);
+            htmlEl.style.scrollBehavior = prevSB;
+          } catch (e) { try { window.scrollTo(0, window.scrollY); } catch (e2) {} }
+        }
+      };
+      window.addEventListener('scroll', dfLockX, { passive: true });
+      window.addEventListener('orientationchange', function () { setTimeout(dfLockX, 300); });
+    } catch (e) {}
     /* 2026-12-27 — applyLang 이 중간에 멈춰도(언어 사전·위젯 등 한 곳의 오류) 첫 화면 본문은 반드시 그린다.
        예전에는 여기서 예외가 나면 헤더만 남은 백지 화면이 됐다. */
     try { applyLang(start); } catch (e) {
@@ -16459,6 +16755,11 @@
         kamfSignedOutCleanup();
         return;
       }
+      /* 2026-12-28 — 국세청 인증 완료 사장님이 로그인된 상태면(어느 주소로 들어오든) 전용 페이지로 직행.
+         ?view=home · &stay=1 · 보기 해시가 있으면 직행하지 않는다(owDirectAllowedNow). */
+      if (d.status === 'member' && mode !== 'owner' && !ownerGate.pending) {
+        try { if (owTryDirectToPage()) return; } catch (e0) {}
+      }
       let qm = '';
       try { qm = (new URLSearchParams(location.search).get('mode') || '').toLowerCase(); } catch (e) {}
       if (qm !== 'owner' || mode === 'owner' || ownerGate.pending) return;
@@ -16475,6 +16776,7 @@
         const acc = window.aidodoAccount;
         const s2 = acc && acc.getSession ? acc.getSession() : null;
         tidyAccountWidget(!!(s2 && s2.authenticated));
+        if (s2 && s2.authenticated && mode !== 'owner') { try { if (owTryDirectToPage()) return; } catch (e0) {} }
       } catch (e) {}
     }, 1600);
     /* 위젯이 아예 없거나 실패해도 2.5초 뒤 한 번 더 확인한다. */

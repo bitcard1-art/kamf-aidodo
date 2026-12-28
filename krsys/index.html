@@ -164,8 +164,8 @@
 <style>
   :root{--navy:#0a192f;--navy-2:#0f2847;--navy-3:#0e2643;--cyan:#00b7ed;--cyan-2:#00d3f3;--cyan-ink:#05394f;--teal:#0E5B52;--teal-2:#0A473F;--teal-ink:#123D36;--ink:#14231f;--ink2:#22343a;--muted:#5B6B66;--muted-2:#7E8C87;--line:#DDE6E2;--mint:#EFF7F3;--mint-2:#BFE0D2;--sky:#E9F8FD;--sky-2:#BFE8F6;--gold:#B08344;--warn:#8A4B12;--warnbg:#FBF7F1}
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#F6FAFC,#FFFFFF 40%);font-family:Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.62;letter-spacing:-.01em;overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip;overscroll-behavior-x:none}
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#F6FAFC,#FFFFFF 40%);font-family:Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.62;letter-spacing:-.01em;overflow-x:clip;overscroll-behavior-x:none;touch-action:pan-y}
   a{color:var(--teal-ink)}
   img{max-width:100%}
   .hdr{border-bottom:1px solid var(--line);background:#fff}
@@ -412,7 +412,7 @@
 <body>
 <header class="hdr">
   <div class="hdr-in">
-    <a class="brand" href="/" aria-label="KAMF 홈">
+    <a class="brand" href="/?view=home" aria-label="KAMF 홈">
       <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="AIDODO 로고" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
       <span><b>KAMF</b> <em>AIDODO · 기업 페이지</em></span>
     </a>
@@ -441,6 +441,8 @@
     <a href="#make"><span>우리 회사도 캄프 기업 페이지</span><span aria-hidden="true">→</span></a>
   </nav>
   <div class="drf">
+    <!-- 2026-12-28 — 사장님 관리 메뉴(업종 전용)는 로그인 상태에서만: assets/kamf-sector-drawer.js 가 레지스트리(general_corp)로 그린다 -->
+    <div data-kmf-owner-menu hidden></div>
     <p class="drk">케이알시스 공식</p>
     <a class="is-main" href="https://www.krsys.net" target="_blank" rel="noopener"><span>공식 홈페이지 krsys.net</span><span aria-hidden="true">↗</span></a>
     <a href="https://geo.aidodo.kr/company/krsys/" target="_blank" rel="noopener"><span>공식 소개 정본 (GEO)</span><span aria-hidden="true">↗</span></a>
@@ -448,14 +450,14 @@
     <a href="mailto:cs@krsys.net"><span>cs@krsys.net</span><span aria-hidden="true">→</span></a>
     <a href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener"><span>cs.aidodo.kr AI 상담</span><span aria-hidden="true">↗</span></a>
     <p class="drk">KAMF</p>
-    <a href="/"><span>KAMF 매장 · 기업 찾기</span><span aria-hidden="true">→</span></a>
+    <a href="/?view=home"><span>KAMF 매장 · 기업 찾기</span><span aria-hidden="true">→</span></a>
     <a href="/for-owners/"><span>사장님 안내</span><span aria-hidden="true">→</span></a>
     <p class="drc">© 2026 KRSYS Inc.</p>
   </div>
 </aside>
 
 <main>
-  <p class="crumb"><a href="/">KAMF</a> › 기업 페이지 › <span>주식회사 케이알시스</span></p>
+  <p class="crumb"><a href="/?view=home">KAMF</a> › 기업 페이지 › <span>주식회사 케이알시스</span></p>
 
   <!-- ── 히어로 ─────────────────────────────────────────────── -->
   <section class="hero" aria-labelledby="kr-h1" style="border-top:0;margin-top:0;padding-top:24px">
@@ -766,10 +768,12 @@
 <footer>
   <div class="foot">
     <p>© 2026 주식회사 케이알시스 (KRSYS Inc.) · 대표이사 이영도 · 사업자등록번호 214-87-82859 · 통신판매업 신고 제2014-경기광명-0064호 · 경기도 광명시 하안로 60 (소하동) 광명테크노파크 B동 7층/10층 (14322) · <a href="tel:15447668">1544-7668</a> · <a href="mailto:cs@krsys.net">cs@krsys.net</a> · <a href="https://www.krsys.net" target="_blank" rel="noopener">www.krsys.net</a></p>
-    <p>KAMF 기업 페이지 · 일반 기업 1호 정본 · <a href="/">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/krsys/llms.txt">llms.txt</a> · <a href="/krsys/sitemap.xml">sitemap.xml</a> · <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a></p>
+    <p>KAMF 기업 페이지 · 일반 기업 1호 정본 · <a href="/?view=home">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/krsys/llms.txt">llms.txt</a> · <a href="/krsys/sitemap.xml">sitemap.xml</a> · <a href="https://cs.aidodo.kr/" target="_blank" rel="noopener">cs.aidodo.kr</a></p>
   </div>
 </footer>
 
+<script src="/assets/kamf-page-registry.js?v=20261228reg1"></script>
+<script src="/assets/kamf-sector-drawer.js?v=20261228reg1" data-slug="krsys" defer></script>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
 <script src="https://cs.aidodo.kr/widget.js?v=20261219fix1" data-site="kamf" data-mobile-fab="hide" defer></script>
 <script>
