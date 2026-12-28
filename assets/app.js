@@ -5495,6 +5495,12 @@
   let gpMoreBusy = false;
   let gpMoreFailed = false; /* 다음 20곳 요청이 실패·타임아웃하면 자동 재시도를 멈추고 「다시 시도」를 기다린다(2026-12-27) */
   let gpIO = null, gpIOEl = null, gpScrollBound = false;
+  /* 전국 이름 일치 폴백 (2026-12-28 뮤즈 검수 #147725) — 현재 지역 안에 검색어와 이름이 맞는 매장이
+     하나도 없을 때(예: 서울특별시 중구에서 ‘미오의원’·‘하늘피부과의원’) 업종 동의어(‘의원’·‘피부과’)로
+     걸린 무관 매장 200곳 대신, 지역 제한 없이 한 번 더 찾아 이름이 일치하는 결과만 보여 준다. */
+  let gpFbBusy = false;
+  let gpFbOn = false;   /* 지금 그린 목록이 전국 이름 일치 폴백 결과인지 */
+  let gpFbQ = '';
 
   function gpLoadingText() {
     return L5('불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…');
@@ -5568,6 +5574,7 @@
   }
 
   function gpClear() {
+    gpFbOn = false; gpFbQ = ''; gpFbBusy = false;
     if (gpAbort) { try { gpAbort.abort(); } catch (e) {} gpAbort = null; }
     if (gpTimer) { clearTimeout(gpTimer); gpTimer = null; }
     gpLast = []; gpNextOffset = null; gpTotal = 0; gpMoreBusy = false;
@@ -5627,11 +5634,80 @@
       /* 이름 일치는 없지만 「KRSYS」처럼 레지스트리 정본 별칭이 맞으면 정본 카드만 남긴다(뒤에 gpInstantFor 정본이 붙는다) */
       let regHit = false;
       try { regHit = !!(gpInstantFor(q) || []).length; } catch (e) {}
-      return regHit ? { list: [], strict: true, exact: 0 } : { list: raw, strict: false };
+      return regHit ? { list: [], strict: true, exact: 0 } : { list: raw, strict: false, noNameHit: true };
     }
     if (!ascii && qk.length < 4 && hits.length < 3) return { list: raw, strict: false };
     hits.sort(function (a, b) { return b.h - a.h; });
     return { list: hits.map(function (x) { return x.s; }), strict: true, exact: exact };
+  }
+  /* ── 전국 이름 일치 폴백 (2026-12-28 뮤즈 검수 #147725) ─────────────────────
+     현재 지역(예: 서울특별시 중구) 안에 검색어와 이름이 맞는 매장이 하나도 없으면
+     ‘의원’·‘피부과’ 같은 업종 동의어로 걸린 무관 매장(198~219곳)이 화면을 채웠다.
+     이때는 지역·좌표 없이 한 번 더 물어(검증 매장 + 기업 DB) 이름이 일치하는 결과만 보여 준다. */
+  function gpNameFallbackRun(q, tick) {
+    if (gpFbBusy) return;
+    gpFbBusy = true;
+    const note = document.getElementById('ikGpNote');
+    if (note) note.textContent = L5('현재 지역에서 이름이 일치하는 매장이 없어 전국에서 “' + q + '”를 찾고 있습니다…', 'No name match in this area — searching the whole country for “' + q + '”…', 'Không có tên trùng trong khu vực này — đang tìm “' + q + '” trên toàn quốc…', 'この地域では名前が一致せず — 全国で「' + q + '」を検索中…', '此地區查無名稱相符 — 正在全國尋找「' + q + '」…');
+    const url = GP_API + '?query=' + encodeURIComponent(q) + '&limit=20&offset=0&lang=' + encodeURIComponent(lang || 'ko');
+    fetch(url, { method: 'GET', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d2) {
+        if (tick !== gpTick) { gpFbBusy = false; return; }
+        gpFbBusy = false;
+        const qk = gpNameKey(q);
+        const raw2 = (d2 && d2.ok && Array.isArray(d2.stores)) ? d2.stores.filter(function (s) { return s && s.name; }) : [];
+        const hits2 = [];
+        raw2.forEach(function (s) { const h = gpNameHit(s, qk); if (h > 0) hits2.push({ s: s, h: h }); });
+        if (!hits2.length) { gpNameFallbackEmpty(q); return; }
+        hits2.sort(function (a, b) { return b.h - a.h; });
+        gpRenderNationwide(hits2.map(function (x) { return x.s; }), q);
+      }, function () {
+        if (tick !== gpTick) { gpFbBusy = false; return; }
+        gpFbBusy = false;
+        gpNameFallbackEmpty(q);
+      });
+  }
+  function gpFallbackCountText(q, n) {
+    return L5('전국 이름 일치 ' + n + '곳 · “' + q + '”', n + ' name match(es) nationwide · “' + q + '”', 'Toàn quốc khớp tên ' + n + ' quán · “' + q + '”', '全国で名前一致 ' + n + '店 · 「' + q + '」', '全國名稱相符 ' + n + ' 家 · 「' + q + '」');
+  }
+  function gpFallbackNote() {
+    return L5('현재 지역(' + gpAreaName() + ')에는 이름이 일치하는 매장이 없어 전국에서 이름이 일치하는 매장만 보여 드립니다.', 'No name match in ' + gpAreaName() + ' — showing name matches from across the country only.', 'Không có tên trùng ở ' + gpAreaName() + ' — chỉ hiển thị các quán khớp tên trên toàn quốc.', gpAreaName() + 'では名前が一致せず — 全国で名前が一致する店舗のみ表示しています。', gpAreaName() + '查無名稱相符 — 僅顯示全國名稱相符的店家。');
+  }
+  function gpRenderNationwide(items, q) {
+    const box = document.getElementById('ikGp');
+    const grid = document.getElementById('ikGpGrid');
+    const cnt = document.getElementById('ikGpCount');
+    const note = document.getElementById('ikGpNote');
+    const more = document.getElementById('ikGpMore');
+    if (!box || !grid) return;
+    const list = gpDedupe(items);
+    gpFbOn = true; gpFbQ = q;
+    gpLast = list;
+    gpLastQ = q; gpDoneQ = q; gpDoneCount = list.length; gpTotal = list.length; gpNextOffset = null; gpSkelQ = '';
+    gpMoreReset(); if (more) more.hidden = true;
+    grid.innerHTML = list.map(gpCard).join('');
+    if (cnt) cnt.textContent = gpFallbackCountText(q, list.length);
+    if (note) note.textContent = gpFallbackNote();
+    box.hidden = false; box.removeAttribute('aria-busy');
+    gpPaintSearchPins(list);
+    try {
+      const pts = [];
+      list.forEach(function (it) { if (gpValidCoord(it)) pts.push([Number(it.lat), Number(it.lng)]); });
+      if (pts.length) gpFitSearchPoints(pts);
+    } catch (e) {}
+    dfSyncResultView();
+  }
+  function gpNameFallbackEmpty(q) {
+    const box = document.getElementById('ikGp');
+    const grid = document.getElementById('ikGpGrid');
+    if (grid) grid.innerHTML = '';
+    gpFbOn = true; gpFbQ = q;
+    gpLast = []; gpNextOffset = null; gpMoreReset();
+    gpSkelQ = ''; if (box) { box.hidden = true; box.removeAttribute('aria-busy'); }
+    gpDoneQ = q; gpDoneCount = 0; gpTotal = 0;
+    gpClearPins();
+    dfSyncResultView();
   }
   /* 서버 응답을 기다리지 않고 먼저 보여 줄 정본 카드 — assets/kamf-page-registry.js canonical.
      「케이알시스」·「디자인웍스」처럼 전용 페이지가 있는 기업/매장을 검색어에 맞서 맨 위에 바로 띄운다. */
@@ -6164,6 +6240,15 @@
     /* 관련도 필터 — 「케이알시스」에 Coolsis·Ansys Korea 가 섞여 오지 않게(2026-12-28) */
     const rel = gpRelevanceFilter(raw, q);
     if (rel.strict) raw = rel.list;
+    /* 이름이 하나도 안 맞으면 업종 동의어로 걸린 무관 매장 200곳을 그리지 않고,
+       지역 제한 없이 이름 일치만 다시 찾는다 (2026-12-28 뮤즈 검수 #147725).
+       이미 같은 검색어의 전국 이름 일치 결과를 그렸으면 지역 응답(캐시 포함)으로 덮지 않는다. */
+    if (!append && rel.noNameHit) {
+      if (gpFbOn && gpFbQ === q) return;
+      gpNameFallbackRun(q, gpTick);
+      return;
+    }
+    if (!append && !rel.noNameHit) { gpFbOn = false; gpFbQ = ''; }
     /* 레지스트리 정본 카드(케이알시스·디자인웍스)를 맨 위에 합친다 — 중복은 gpDedupe 가 합쳐 한 장만 남긴다 */
     if (!append) {
       const pre = gpInstantFor(q);
@@ -6576,8 +6661,9 @@
   function dfEnterAction() {
     const q = String(dirQuery || '').trim();
     if (!q) { dfSgHide(); dfRunSearch(true); return; }
-    /* 실시간 검색 결과가 이미 떠 있으면 Enter 는 결과 목록으로 이동만 한다 (2026-12-28) */
-    if (!dfSgOpen && gpQuery === q && gpLast.length) { dfSgHide(); try { dfHistPushResults(); } catch (e) {} dfRunSearch(true); return; }
+    /* 실시간 검색 결과가 이미 떠 있으면(로딩 중 포함) Enter 는 결과 목록으로 이동만 한다 (2026-12-28)
+       — 로딩 중에 Enter 를 눌러도 후보 드롭다운(dfSgRun)으로 빠져 무관 결과가 뜨지 않게 gpLast 조건을 뺀다(2026-12-28 뮤즈 검수 #147725). */
+    if (!dfSgOpen && gpQuery === q) { dfSgHide(); try { dfHistPushResults(); } catch (e) {} dfRunSearch(true); return; }
     if (!dfSgOpen || dfSgQ !== q || (!dfSgItems.length && dfSgBusy)) {
       dfSgRun(q).then(function (items) { if (dfSgQ === q) dfEnterResolve(items); });
       return;
@@ -8928,7 +9014,7 @@
     } else if (gpUsable && gpDone && gpCount > 0) {
       if (box) box.removeAttribute('aria-busy');
       if (box) box.hidden = false;
-      if (note) note.textContent = '';
+      if (note) note.textContent = (gpFbOn && gpFbQ === gpQ) ? gpFallbackNote() : '';
     } else if (gpUsable && gpDone && gpCount === 0) {
       if (box) { box.hidden = true; box.removeAttribute('aria-busy'); }
       if (note) note.textContent = '';
@@ -9102,7 +9188,7 @@
     dfIkNoteWasHidden = !ikNoteNow || ikNoteNow.hidden;
     /* 실시간 통합 검색 — 520ms 디바운스(타이핑마다 호출 금지). 새 검색어면 이전 결과·완료 표시를 비운다. */
     if (gpQuery.length >= 2) {
-      if (gpQuery !== gpPrevQuery || gpQuery !== gpLastQ) { gpDoneQ = ''; gpDoneCount = 0; }
+      if (gpQuery !== gpPrevQuery || gpQuery !== gpLastQ) { gpDoneQ = ''; gpDoneCount = 0; gpFbOn = false; gpFbQ = ''; gpFbBusy = false; }
       if (gpQuery !== gpLastQ) {
         gpLast = []; gpNextOffset = null; gpTotal = 0;
         gpSkelQ = '';
@@ -9634,6 +9720,24 @@
     const total = gpDone ? Math.max(gpCount, localN) : localN;
     const Lb = esc(label);
     let body;
+    /* 전국 이름 일치 폴백 결과(2026-12-28 뮤즈 검수 #147725) — 지역에 이름 일치가 없어 전국에서 찾은 결과임을 밝힌다. */
+    if (gpFbOn && gpFbQ === gpQ && gpDone && total > 0) {
+      box.classList.toggle('is-loading', false);
+      const cmpListFb = dfCompareCandidates(5);
+      box.innerHTML =
+        '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
+        '<p class="df-ai-body">' + L5('현재 지역' + (region ? '(' + region + ')' : '') + '에는 “' + Lb + '”와(과) 이름이 일치하는 매장이 없어, 전국에서 이름이 일치하는 매장 ' + total + '곳을 찾았습니다.', 'No store in ' + (region ? region + ' ' : 'this area ') + 'has a name matching “' + Lb + '” — found ' + total + ' name match(es) nationwide.', 'Không có quán' + (region ? ' ở ' + region : '') + ' trùng tên “' + Lb + '” — tìm thấy ' + total + ' quán trùng tên trên toàn quốc.', (region ? region + 'で' : 'この地域で') + '「' + Lb + '」と名前が一致する店舗がなく、全国で名前一致 ' + total + ' 店を見つけました。', (region ? region + '找不到' : '目前地區找不到') + '名稱與「' + Lb + '」相符的店家 — 在全國找到 ' + total + ' 家名稱相符的店家。') + '</p>' +
+        (cmpListFb.length ? dfCompareHtml(cmpListFb) : '');
+      return;
+    }
+    if (gpFbOn && gpFbQ === gpQ && gpDone && total === 0) {
+      box.classList.toggle('is-loading', false);
+      box.hidden = false;
+      box.innerHTML =
+        '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
+        '<p class="df-ai-body">' + L5('현재 지역' + (region ? '(' + region + ')' : '') + '에서도, 전국에서도 “' + Lb + '”와(과) 이름이 일치하는 매장을 찾지 못했습니다. 상호를 다시 확인해 보세요.', 'No name match for “' + Lb + '” in this area or nationwide. Please check the spelling.', 'Không tìm thấy tên trùng “' + Lb + '”' + (region ? ' ở ' + region : '') + ' hay trên toàn quốc. Hãy kiểm tra lại tên.', (region ? region + 'でも' : 'この地域でも') + '全国でも「' + Lb + '」と名前が一致する店舗が見つかりませんでした。店名をご確認ください。', (region ? region + '與' : '目前在') + '全國都找不到名稱與「' + Lb + '」相符的店家。請確認店名。') + '</p>';
+      return;
+    }
     if (gpPending && total === 0) {
       body = L5('“' + Lb + '” 관련 매장을 찾고 있습니다…', 'Looking for “' + Lb + '”…', 'Đang tìm “' + Lb + '”…', '「' + Lb + '」に合う店舗を探しています…', '正在尋找「' + Lb + '」相關店家…');
     } else if (total > 0) {

@@ -22,7 +22,7 @@
      2) 전용 페이지 폴더(예: /newco/index.html)에 프로필 registry 와 sector-drawer 스크립트 한 줄
    ※ krsys 외에 하드코딩된 매핑은 없다. app.js · dw-owner.js · 전용 페이지가 모두 이 레지스트리를 읽는다. */
 window.KAMF_PAGE_REGISTRY = {
-  version: '20261228reg2',
+  version: '20261228reg3',
   industries: {
     general_corp: { sector: 'corp', emoji: '🏢', label: ['일반 기업', 'Company', 'Doanh nghiệp', '一般企業', '一般企業'] },
     interior: { sector: 'build', emoji: '🏗️', label: ['건설·인테리어', 'Construction & interior', 'Xây dựng · nội thất', '建設・インテリア', '建設・室內裝修'] },
@@ -162,6 +162,14 @@ window.KAMF_PAGE_REGISTRY = {
       { ico: '📅', label: ['진료·상담 예약', 'Appointments & consults', 'Đặt lịch khám · tư vấn', '診療・相談予約', '門診與諮詢預約'], href: '/?mode=owner&stay=1#reserve' },
       { ico: '🌐', label: ['다국어 코디', 'Multilingual coordination', 'Điều phối đa ngôn ngữ', '多言語コーディネート', '多語言協調'], href: '/?mode=owner&stay=1#edit' },
       { ico: '🧾', label: ['환급 기준·기록', 'Refund policy & records', 'Chính sách hoàn tiền & hồ sơ', '還付基準・記録', '退稅標準與紀錄'], href: '/?mode=owner&stay=1#pay' },
+      { ico: '🏠', label: ['공개 페이지 보기', 'Open public page', 'Mở trang công khai', '公開ページを開く', '開啟公開頁面'], href: '{page_url}' }
+    ],
+    smb: [
+      { ico: '🍽️', label: ['메뉴판·가격 세팅', 'Menu & prices', 'Thực đơn · giá', 'メニュー表・価格設定', '菜單・價格設定'], href: '/?mode=owner&stay=1&store_key={store_key}#edit' },
+      { ico: '📅', label: ['손님 예약·테이블 보기', 'Guest bookings & tables', 'Xem đặt chỗ · bàn', 'お客様の予約・テーブルを見る', '查看客人預約與桌位'], href: '/?mode=owner&stay=1&store_key={store_key}#reserve' },
+      { ico: '🕒', label: ['영업시간·휴무 관리', 'Hours & closed days', 'Giờ mở cửa · ngày nghỉ', '営業時間・定休日の管理', '營業時間與公休管理'], href: '/?mode=owner&stay=1&store_key={store_key}#edit' },
+      { ico: '⭐', label: ['리뷰·쿠폰 관리', 'Reviews & coupons', 'Đánh giá · mã giảm giá', 'レビュー・クーポン管理', '評論與優惠券管理'], href: '/?mode=owner&stay=1&store_key={store_key}#reviews' },
+      { ico: '🤖', label: ['24시간 AI 응대', '24/7 AI customer replies', 'AI trả lời khách 24/7', '24時間AI応答', '24小時 AI 回應'], href: '/?mode=owner&stay=1&store_key={store_key}#ai' },
       { ico: '🏠', label: ['공개 페이지 보기', 'Open public page', 'Mở trang công khai', '公開ページを開く', '開啟公開頁面'], href: '{page_url}' }
     ],
     vet: [

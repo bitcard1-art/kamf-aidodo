@@ -120,6 +120,30 @@
     dl.info div{grid-template-columns:54px minmax(0,1fr);gap:8px;padding:10px 11px}
     table.menu th,table.menu td{padding:11px 10px;font-size:13.8px}
   }
+  /* ── 헤더 ☰ 접힘형 서랍 (2026-12-28 뮤즈 검수 #147725) — 다른 업종 전용 페이지와 같은 우측 ☰ 서랍 ── */
+  .menu-btn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:13.5px;font-weight:760;color:var(--ink);cursor:pointer;flex:none}
+  .menu-btn svg{width:18px;height:18px;color:#41544F;flex:none}
+  .menu-btn:hover{border-color:var(--mint-2);background:#FBFDFC}
+  .menu-btn[aria-expanded="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .menu-btn[aria-expanded="true"] svg{color:#fff}
+  .skveil{position:fixed;inset:0;background:rgba(9,42,38,.34);z-index:120;opacity:0;transition:opacity .2s ease}
+  .skveil.on{opacity:1}
+  .skdrawer{position:fixed;top:0;right:0;bottom:0;width:min(344px,88vw);background:#fff;z-index:130;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:-30px 0 70px -40px rgba(9,42,38,.5);transform:translateX(102%);transition:transform .26s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+  .skdrawer[hidden],.skveil[hidden]{display:none}
+  .skdrawer.on{transform:none}
+  .skh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 4px 14px;border-bottom:1px solid var(--line)}
+  .skt{margin:0;font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+  .skx{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none}
+  .skx svg{width:16px;height:16px}
+  .skx:hover{background:var(--mint);color:var(--teal)}
+  .sknav{display:flex;flex-direction:column;gap:4px;padding:10px 0 4px}
+  .sknav a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:10px 12px;border-radius:12px;color:var(--ink);font-size:14.5px;font-weight:740;text-decoration:none;letter-spacing:-.01em}
+  .sknav a:hover,.skf a:hover{background:#F4F9F6}
+  .sknav a span:last-child,.skf a span:last-child{color:var(--muted-2);font-weight:700}
+  .skf{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+  .skk,.drk{margin:6px 0 2px;padding:0 12px;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--muted-2)}
+  .skf a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;padding:9px 12px;border-radius:10px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none}
+  .skc{margin-top:10px;padding:0 12px;font-size:11px;color:var(--muted-2)}
 </style>
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/aidodo-favicon-192.png">
@@ -283,12 +307,39 @@
       <img class="aidodo-brand-img" src="/assets/aidodo-logo-mark.png" alt="AIDODO 로고" width="512" height="269" style="height:26px;width:auto;max-width:none;display:inline-block;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;flex:0 0 auto;" loading="eager" decoding="sync" fetchpriority="high">
       <span><b>KAMF</b> <em>AIDODO · 매장 안내</em></span>
     </a>
-    <nav aria-label="바로가기">
-      <a class="top" href="/">매장 찾기 →</a>
-      <a class="top p" href="/for-owners/">사장님 안내 →</a>
-    </nav>
+    <button type="button" class="menu-btn" id="skMenuBtn" aria-controls="skDrawer" aria-expanded="false" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span>메뉴</span>
+    </button>
   </div>
 </header>
+
+<div class="skveil" id="skVeil" hidden></div>
+<aside class="skdrawer" id="skDrawer" role="dialog" aria-modal="true" aria-labelledby="skDrawerTitle" hidden>
+  <div class="skh">
+    <p class="skt" id="skDrawerTitle">서울식당 메뉴</p>
+    <button type="button" class="skx" id="skDrawerClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <nav class="sknav" aria-label="서울식당 페이지 메뉴">
+    <a href="#menu"><span>메뉴</span><span aria-hidden="true">→</span></a>
+    <a href="#hours"><span>영업시간</span><span aria-hidden="true">→</span></a>
+    <a href="#location"><span>위치·연락처</span><span aria-hidden="true">→</span></a>
+    <a href="#features"><span>특징</span><span aria-hidden="true">→</span></a>
+    <a href="#reserve"><span>예약 요청</span><span aria-hidden="true">→</span></a>
+    <a href="#source"><span>정보 출처·확인일</span><span aria-hidden="true">→</span></a>
+    <a href="#language"><span>다른 언어로 보기</span><span aria-hidden="true">→</span></a>
+  </nav>
+  <div class="skf">
+    <!-- 2026-12-28 — 사장님 관리 메뉴(업종 전용)는 로그인 상태에서만: assets/kamf-sector-drawer.js 가 레지스트리(smb)로 그린다 -->
+    <div data-kmf-owner-menu hidden></div>
+    <p class="skk">KAMF</p>
+    <a href="/?view=home"><span>KAMF 매장 찾기</span><span aria-hidden="true">→</span></a>
+    <a href="/for-owners/"><span>사장님 안내</span><span aria-hidden="true">→</span></a>
+    <p class="skc">© 2026 KRSYS Inc.</p>
+  </div>
+</aside>
 
 <main>
   <nav class="crumb" aria-label="위치 경로"><a href="/">KAMF 매장 찾기</a> › <span>서울식당</span></nav>
@@ -430,5 +481,30 @@
   </div>
 </footer>
 <script src="/assets/aidodo-brand.js?v=20261221b" defer></script>
+<script src="/assets/kamf-page-registry.js?v=20261228reg3"></script>
+<script src="/assets/kamf-sector-drawer.js?v=20261228reg1" data-slug="seoul-sikdang" defer></script>
+<script>
+/* ☰ 접힘형 서랍 (2026-12-28 뮤즈 검수 #147725) */
+(function () {
+  var btn = document.getElementById('skMenuBtn'), dr = document.getElementById('skDrawer'),
+      veil = document.getElementById('skVeil'), x = document.getElementById('skDrawerClose');
+  if (!btn || !dr) return;
+  function open() {
+    dr.hidden = false; if (veil) veil.hidden = false;
+    requestAnimationFrame(function () { dr.classList.add('on'); if (veil) veil.classList.add('on'); });
+    btn.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    dr.classList.remove('on'); if (veil) veil.classList.remove('on');
+    setTimeout(function () { dr.hidden = true; if (veil) veil.hidden = true; }, 250);
+    btn.setAttribute('aria-expanded', 'false'); document.body.style.overflow = '';
+  }
+  btn.addEventListener('click', function () { if (dr.hidden) open(); else close(); });
+  if (x) x.addEventListener('click', close);
+  if (veil) veil.addEventListener('click', close);
+  dr.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('a')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dr.hidden) close(); });
+})();
+</script>
 </body>
 </html>
