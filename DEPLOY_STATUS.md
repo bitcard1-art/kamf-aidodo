@@ -2065,7 +2065,7 @@
   - ③ `gpShowInstant`(서버 응답 전 정본 카드)에서도 바로 핀·지도 이동.
   - ④ `gpFitSearchPoints` 가 `dfMap.stop()` + `KAMF_IKSAN.holdFly(2600)` 으로 지역 자동 비행(flyActive·flyRegion)을 멈추고 잠금 — 검색 결과 좌표 이동을 서울 중구 경계로 덮어쓰지 않게 (`iksan.js` 에 `holdFly` 신설·API 노출).
   - ⑤ 전국 기업 상호 보강 `gpMaybeSupplementCorporate` — 이름 일치 결과가 1곳뿐일 때(케이알시스) 지역·좌표 없이 `limit=30` 으로 한 번 더 질의(최대 6곳 · 5분 캐시 · 늘지 않으면 0.6초 간격 최대 3회 재시도 — 서버가 인스턴스에 따라 official 1곳만 줄 때 대비) → 케이알시스템(주)·케이알시스템·케이알시스템에어컨.
-  - ⑥ `sw.js VERSION kamf-v234-20261228krsysmap3` · `app.js`/`iksan.js` `?v=20261228krsysmap1` · `kamf-page-registry.js` `?v=20261228reg2`(version 20261228reg2) · 검색 상단 중복 배너(`#dfKrsysHit`) 0 유지 · 비로그인 전용 페이지 직행 없음 유지.
+  - ⑥ `sw.js` 캐시 버전 `kamf-v234-20261228krsysmap3` · `app.js`/`iksan.js` `?v=20261228krsysmap1` · `kamf-page-registry.js` `?v=20261228reg2`(version 20261228reg2) · 검색 상단 중복 배너(`#dfKrsysHit`) 0 유지 · 비로그인 전용 페이지 직행 없음 유지.
 - **커밋**: `e9568fa`(좌표·필터·비행 잠금) → `1afa27b`(보강 limit 30·KRSYS 별칭) → `9b67241`(보강 재시도) → `origin/main` → 라이브 `sw.js` v234 `krsysmap3` · `index.html` app.js `?v=20261228krsysmap3` 확인.
 - **라이브 실측 (Playwright · 390×844 · 1440×900 · GPS 서울 · service_workers block)**
   - 「케이알시스」: **총 4곳 중 4곳** — 케이알시스(✓ 등록·인증) · 케이알시스템(주) · 케이알시스템 · 케이알시스템에어컨 · 지도 중심 **37.4449, 126.89453 · zoom 17** · 지도 안 핀 1개 라벨 `케이알시스` · `scrollX 0`(390=390 · 1440=1440) · 콘솔 에러 **0** · Enter 후에도 동일 · `?q=케이알시스` 직행도 동일.
