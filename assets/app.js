@@ -4765,6 +4765,15 @@
 
       '<div id="dfLocalBody" role="tabpanel">' +
       '<section class="df-main" id="dfFind">' +
+        /* 2026-12-29 — 캄프 진단 TOP 2: 첫 화면 한 줄 정체성 + 큰 버튼 1개(내 가게 무료로 시작 → /consent/).
+           지도·검색·칩·결과 목록은 그대로 두고 지도 위에 한 줄 안내와 버튼 하나만 얹는다. */
+        '<div class="df-hero" id="dfHero" aria-label="' + L5('캄프 한눈에 보기', 'KAMF at a glance', 'KAMF trong một cái nhìn', 'KAMFの概要', 'KAMF 一目了然') + '">' +
+          '<p class="df-hero-t">' + L5('AI가 찾아 예약·견적까지 받는 내 가게 지도', 'The shop map AI finds — bookings and quotes included', 'Bản đồ quán mà AI tìm thấy — nhận đặt chỗ và báo giá', 'AIが見つけて予約・見積もりまで受け取るお店の地図', 'AI 找得到、還能接預約與報價的店家地圖') + '</p>' +
+          '<a class="df-hero-cta" href="/consent/">' +
+            '<span class="df-hero-cta-t">' + L5('내 가게 무료로 시작 →', 'Start my shop free →', 'Bắt đầu quán của tôi miễn phí →', 'お店を無料で始める →', '免費開始我的店家 →') + '</span>' +
+            '<span class="df-hero-cta-s">' + L5('0원 · 카드 없음 · 1분', '₩0 · no card · 1 min', '0 đồng · không cần thẻ · 1 phút', '0円・カード不要・1分', '0 元 · 免綁卡 · 1 分鐘') + '</span>' +
+          '</a>' +
+        '</div>' +
         '<div class="df-split">' +
           '<div class="df-map-wrap" id="dfMapWrap">' +
             '<div class="df-map-top" id="dfMapTop">' +
@@ -15880,6 +15889,8 @@
       html += dwRow('⭐', L5('내 리뷰/찜', 'My reviews & favorites', 'Đánh giá & yêu thích', '私の口コミ・お気に入り', '我的評論與收藏'), L5('내가 쓴 리뷰·찜한 가게', 'My reviews and saved shops', 'Đánh giá và quán đã thích', '書いた口コミ・お気に入り', '我寫的評論與收藏的店'), 'data-gmy="fav"');
       html += '<p class="dw-kicker is-main">' + L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆') + '</p>';
       html += dwRow('🏪', signed ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록(인증)', 'Owner sign-up', 'Đăng ký chủ quán', 'オーナー登録（認証）', '老闆註冊（認證）'), L5('내 가게를 등록하고 AI 매니저 받기', 'Register my store and get an AI manager', 'Đăng ký quán và nhận trợ lý AI', 'お店を登録してAIマネージャーを受け取る', '註冊店家並領取 AI 經理'), 'id="drawerOwnerBtn"');
+      /* 2026-12-29 — 캄프 진단 TOP 1: 모바일 ☰ 메뉴에 사장님 무료 등록(/consent/) 링크 1개. */
+      html += '<a class="dw-item" href="/consent/" id="drawerFreeStart"><span class="dw-emo" aria-hidden="true">✨</span><span class="dw-txt"><b>' + L5('사장님 무료로 시작', 'Start free as an owner', 'Bắt đầu miễn phí cho chủ quán', 'オーナーは無料で始める', '老闆免費開始') + '</b><em>' + L5('0원 · 카드 없음 · 1분 · 내 가게 등록', '₩0 · no card · 1 min · register my shop', '0 đồng · không cần thẻ · 1 phút · đăng ký quán', '0円・カード不要・1分・お店の登録', '0 元 · 免綁卡 · 1 分鐘 · 登記店家') + '</em></span></a>';
       nav.innerHTML = html;
       const ob = document.querySelector('#drawerOwnerBtn');
       if (ob) ob.addEventListener('click', function () { closePlaceDrawer(); openLogin(); });

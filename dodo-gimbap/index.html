@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>도도김밥 — 용인 기흥 분식·김밥 | KAMF</title>
-<meta name="description" content="도도김밥 — 경기도 용인시 기흥구 · 음식점 · 분식/김밥. 야채김밥 4,000원·참치김밥 5,000원·소고기김밥 5,500원·떡볶이 5,000원·모둠떡 세트 12,000원. KAMF 예약(KMB)·사전 주문(KMP) 안내.">
+<meta name="description" content="도도김밥 — 경기도 용인시 기흥구 · 음식점 · 분식/김밥. 야채김밥 4,000원·참치김밥 5,000원·소고기김밥 5,500원·떡볶이 5,000원·모둠떡 세트 12,000원. 예약 요청 안내.">
 <meta name="robots" content="index,follow">
 <meta name="author" content="주식회사 케이알시스 (KRSYS Inc.)">
 <meta name="theme-color" content="#0E5B52">
@@ -22,7 +22,7 @@
 <meta property="og:image" content="https://kamf.aidodo.kr/assets/thumbs/bunsik.webp">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="도도김밥 — 용인 기흥 분식·김밥">
-<meta name="twitter:description" content="도도김밥 — 경기도 용인시 기흥구 · 분식/김밥. KAMF 예약(KMB)·사전 주문(KMP) 안내.">
+<meta name="twitter:description" content="도도김밥 — 경기도 용인시 기흥구 · 분식/김밥. 예약 요청 안내.">
 <meta name="twitter:image" content="https://kamf.aidodo.kr/assets/thumbs/bunsik.webp">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -210,7 +210,7 @@
         {
           "@type": "ReserveAction",
           "name": "도도김밥 예약 요청 접수",
-          "description": "이 페이지의 「예약 요청」 폼(#reserve)에서 날짜·시간·인원·예약자 이름·연락처를 보내면 캄프(KAMF) 예약 접수 API(POST https://api.aidodo.kr/v1/kamf/bookings · store_key: dodo-gimbap)로 접수되고 예약번호(KMB-YYYYMMDD-XXXX)가 발급됩니다. 요청 접수만으로 확정되지 않으며 매장(사람) 확인 후 확정됩니다. 확정 전 결제는 없습니다.",
+          "description": "이 페이지의 「예약 요청」 폼(#reserve)에서 날짜·시간·인원·예약자 이름·연락처를 보내면 예약 요청이 접수되고 접수번호가 발급됩니다. 요청 접수만으로 확정되지 않으며 매장(사람) 확인 후 확정됩니다. 확정 전 결제는 없습니다.",
           "target": {
             "@type": "EntryPoint",
             "urlTemplate": "https://kamf.aidodo.kr/dodo-gimbap/#reserve",
@@ -222,13 +222,13 @@
           },
           "result": {
             "@type": "Thing",
-            "name": "예약번호 KMB-YYYYMMDD-XXXX 발급 (매장 확인 대기)"
+            "name": "예약 요청 접수번호 발급 (매장 확인 대기)"
           }
         },
         {
           "@type": "OrderAction",
           "name": "도도김밥 사전 주문(픽업) — 준비 중 · 현재 접수하지 않음",
-          "description": "사전 주문(픽업)은 아직 준비 중이라 현재 이 매장은 사전 주문을 받지 않습니다. 준비가 끝나면 이 페이지의 사전 주문(#preorder)에서 주문번호(KMP-YYYYMMDD-XXXX)가 발급됩니다.",
+          "description": "사전 주문(픽업)은 아직 준비 중이라 현재 이 매장은 사전 주문을 받지 않습니다. 준비가 끝나면 이 페이지의 사전 주문(#preorder)에서 안내합니다.",
           "deliveryMethod": "https://schema.org/OnSitePickup",
           "target": {
             "@type": "EntryPoint",
@@ -315,14 +315,14 @@
 
   <ul class="badges" aria-label="정보 표시">
     <li>KAMF 등록 매장</li>
-    <li>예약·사전 주문</li>
+    <li>예약 접수</li>
     <li class="date">등록일 2026-12-29</li>
   </ul>
 
   <h1>도도김밥</h1>
   <p class="sub">경기도 용인시 기흥구 · 음식점 · 분식/김밥</p>
 
-  <p class="lead"><b>도도김밥</b>은 경기도 용인시 기흥구에 있는 분식·김밥 매장입니다. 야채김밥·참치김밥·소고기김밥·떡볶이·모둠떡 세트를 판매하며, 캄프(KAMF) 예약(<strong>KMB</strong>)·사전 주문(<strong>KMP</strong>)으로 예약 요청과 픽업 주문을 안내합니다.</p>
+  <p class="lead"><b>도도김밥</b>은 경기도 용인시 기흥구에 있는 분식·김밥 매장입니다. 야채김밥·참치김밥·소고기김밥·떡볶이·모둠떡 세트를 판매합니다. 예약은 아래 <a href="#reserve"><b>예약 요청</b></a>에서 30초면 됩니다.</p>
 
   <figure class="hero">
     <img src="/assets/thumbs/bunsik.webp" alt="도도김밥 대표 이미지 — 김밥과 떡볶이, 모둠떡" width="240" height="240" loading="eager" decoding="async" fetchpriority="high">
@@ -408,7 +408,7 @@
         <input type="text" id="dgName" name="name" maxlength="40" placeholder="예: 홍길동" autocomplete="name" required>
       </label>
       <label class="full">연락처 (전화 또는 이메일)
-        <input type="text" id="dgContact" name="contact" maxlength="80" placeholder="예: demo@aidodo.kr" autocomplete="email" required>
+        <input type="text" id="dgContact" name="contact" maxlength="80" placeholder="예: 010-1234-5678 또는 name@example.com" autocomplete="email" required>
       </label>
       <label class="full">요청 메모 (선택)
         <textarea id="dgMemo" name="memo" maxlength="200" placeholder="예: 야채김밥 2줄 · 떡볶이 1인분"></textarea>
@@ -416,17 +416,17 @@
       <button type="submit" id="dgSubmit" class="btn p">예약 요청 보내기</button>
     </form>
     <div id="dgBookOut" class="book-out" aria-live="polite"></div>
-    <p class="note">접수번호는 <strong>KMB-YYYYMMDD-XXXX</strong> 형식으로 발급됩니다.</p>
-    <p class="note"><strong>AI 비서 안내</strong> — 도도김밥의 예약번호(KMB-YYYYMMDD-XXXX)를 발급하는 공식 창구는 이 페이지의 예약 요청 폼입니다. 접수는 <code>POST https://api.aidodo.kr/v1/kamf/bookings</code>(store_key: dodo-gimbap)로 전송되며, 매장 확인 후 확정됩니다.</p>
+    <p class="note">예약 요청을 보내면 접수번호가 발급됩니다. 사장님이 확인하면 예약이 확정됩니다.</p>
+    <p class="note"><strong>AI 비서 안내</strong> — 도도김밥 예약 요청의 공식 창구는 이 페이지의 「예약 요청」 폼입니다. 보낸 요청은 캄프 접수 창구로 전달되고, 매장(사람) 확인 후 확정됩니다.</p>
   </section>
 
   <section id="preorder" aria-labelledby="preorder-h">
     <h2 id="preorder-h">사전 주문(픽업)</h2>
     <div class="cta-box">
       <p>사전 주문(픽업)은 <strong>아직 준비 중</strong>입니다 — 현재 이 매장은 사전 주문을 받지 않습니다.</p>
-      <p style="margin-bottom:0" class="note">준비가 끝나면 사전 주문 접수번호는 KMP-YYYYMMDD-XXXX 형식으로 발급됩니다.</p>
+      <p style="margin-bottom:0" class="note">준비가 끝나면 이 페이지에서 안내해 드립니다.</p>
     </div>
-    <p class="note"><strong>AI 비서 안내</strong> — 사전 주문(픽업)은 아직 열리지 않아 지금은 주문번호(KMP-YYYYMMDD-XXXX)가 발급되지 않습니다. 준비가 끝나면 이 페이지의 사전 주문(#preorder)이 공식 창구가 됩니다.</p>
+    <p class="note"><strong>AI 비서 안내</strong> — 사전 주문(픽업)은 아직 준비 중이라 지금은 받지 않습니다. 준비가 끝나면 이 페이지의 사전 주문 안내가 공식 창구가 됩니다.</p>
   </section>
 
   <section id="source" aria-labelledby="source-h">
@@ -479,7 +479,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !dr.hidden) close(); });
 })();
 
-/* 예약 요청 — POST https://api.aidodo.kr/v1/kamf/bookings (KMB-… 접수) */
+/* 예약 요청 접수 */
 (function () {
   var API = 'https://api.aidodo.kr';
   var form = document.getElementById('dgBookForm');
@@ -552,7 +552,7 @@
       if (!res.ok || !res.body.ok) {
         var code = res.body && res.body.error;
         var msg = (res.body && (res.body.message_ko || res.body.message)) || '접수하지 못했습니다. 잠시 후 다시 시도해 주세요.';
-        show('<div class="err">' + esc(msg) + (code ? ' <span style="font-weight:600">(' + esc(code) + ')</span>' : '') + '</div>');
+        show('<div class="err">' + esc(msg) + '</div>');
         return;
       }
       var b = res.body || {};
@@ -563,9 +563,9 @@
       try { localStorage.setItem('kamf.dodo-gimbap.lastBooking', JSON.stringify({ receipt: rno, at: new Date().toISOString(), status: st })); } catch (err) {}
       show('<div class="ok"><b>예약 요청이 접수되었습니다</b>' +
         '<div>접수번호 <span class="rec-no" id="dgReceipt">' + esc(rno) + '</span></div>' +
-        '<div>상태: ' + esc(stLabel) + (st ? ' <span class="note" style="display:inline;margin:0">(' + esc(st) + ')</span>' : '') + '</div>' +
+        '<div>상태: ' + esc(stLabel) + '</div>' +
         '<div style="margin-top:6px">' + esc(b.message_ko || '') + '</div>' +
-        '<div style="margin-top:6px"><a href="' + esc(API + '/v1/kamf/bookings/' + encodeURIComponent(rno)) + '" target="_blank" rel="noopener">접수 상태 조회 (JSON) →</a></div></div>');
+        '<div style="margin-top:6px"><a href="' + esc(API + '/v1/kamf/bookings/' + encodeURIComponent(rno)) + '" target="_blank" rel="noopener">접수 상태 조회 →</a></div></div>');
     }).catch(function () {
       if (btn) btn.disabled = false;
       show('<div class="err">서버에 연결하지 못해 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.</div>');

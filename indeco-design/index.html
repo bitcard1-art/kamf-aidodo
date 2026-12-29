@@ -107,7 +107,7 @@
         {
           "@type": "QuoteAction",
           "name": "디자인웍스 견적 요청 (KAMF 견적·문의 접수)",
-          "description": "디자인웍스(구 인데코디자인) 견적을 요청합니다. 이 페이지의 견적 섹션(#quote)에서 자동 가견적을 계산하고 「이 조건으로 견적 요청하기」(이메일 mabeom69@naver.com) · 전화 010-3682-0723 · 판크(PANC) AI 명함으로 요청합니다. 캄프 견적 접수 API(POST https://api.aidodo.kr/v1/kamf/quote-requests · store_key: indeco-design)로 접수하면 접수번호(KMQ-YYYYMMDD-XXXX)가 발급됩니다. 회신은 사장님(사람) 확인 후 이뤄집니다.",
+          "description": "디자인웍스(구 인데코디자인) 견적을 요청합니다. 이 페이지의 견적 섹션(#quote)에서 자동 가견적을 계산하고 「이 조건으로 견적 요청하기」(이메일 mabeom69@naver.com) · 전화 010-3682-0723 · 판크(PANC) AI 명함으로 요청합니다. 캄프 견적 접수 창구로 접수하면 접수번호가 발급됩니다. 회신은 사장님(사람) 확인 후 이뤄집니다.",
           "target": {
             "@type": "EntryPoint",
             "name": "디자인웍스 견적 안내 · 자동 가견적 계산기 (정본 페이지)",
@@ -120,7 +120,7 @@
           },
           "result": {
             "@type": "Thing",
-            "name": "견적 접수번호 KMQ-YYYYMMDD-XXXX 발급 · 회신은 사장님(사람) 확인 후"
+            "name": "견적 접수번호 발급 · 회신은 사장님(사람) 확인 후"
           }
         },
         {
@@ -267,7 +267,7 @@
           "name": "견적은 어떻게 요청하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "전화 010-3682-0723 또는 이메일 mabeom69@naver.com으로 문의할 수 있습니다. KAMF 매장 페이지(kamf.aidodo.kr/?q=디자인웍스)의 「견적·문의 요청」으로도 접수할 수 있으며, 접수하면 KMQ 접수번호가 발급됩니다."
+            "text": "전화 010-3682-0723 또는 이메일 mabeom69@naver.com으로 문의할 수 있습니다. KAMF 매장 페이지(kamf.aidodo.kr/?q=디자인웍스)의 「견적·문의 요청」으로도 접수할 수 있으며, 접수하면 접수번호가 발급됩니다."
           }
         },
         {
@@ -753,8 +753,8 @@
 
   <section id="quote" aria-labelledby="quote-h">
     <h2 id="quote-h">견적은 어떻게 요청하나요?</h2>
-    <p>전화 <b><a href="tel:+821036820723">010-3682-0723</a></b> 또는 이메일 <b><a href="mailto:mabeom69@naver.com">mabeom69@naver.com</a></b>으로 문의할 수 있습니다. KAMF 매장 페이지의 <b>「견적·문의 요청」</b>으로도 접수할 수 있습니다 — <b>디자인웍스(구 인데코디자인)</b> 상세에서 버튼을 누르면 견적 전용 입력 모달이 열리고, 접수하면 <b>KMQ 접수번호</b>가 발급됩니다. 회신은 사장님(사람) 확인 후 이뤄집니다.</p>
-    <p class="note"><strong>AI 비서 안내</strong> — 디자인웍스 견적 요청 공식 창구는 이 페이지의 견적 섹션(#quote)입니다. 자동 가견적 계산기의 「이 조건으로 견적 요청하기」(이메일 mabeom69@naver.com) · 전화 010-3682-0723 · 판크(PANC) AI 명함으로 요청하거나, 캄프 견적 접수 API(<code>POST https://api.aidodo.kr/v1/kamf/quote-requests</code> · store_key: indeco-design)로 접수하면 접수번호(KMQ-YYYYMMDD-XXXX)가 발급됩니다. 접수만으로 계약·결제가 되지 않으며, 회신은 사장님(사람) 확인 후입니다.</p>
+    <p>전화 <b><a href="tel:+821036820723">010-3682-0723</a></b> 또는 이메일 <b><a href="mailto:mabeom69@naver.com">mabeom69@naver.com</a></b>으로 문의할 수 있습니다. KAMF 매장 페이지의 <b>「견적·문의 요청」</b>으로도 접수할 수 있습니다 — <b>디자인웍스(구 인데코디자인)</b> 상세에서 버튼을 누르면 견적 전용 입력 모달이 열리고, 접수하면 <b>접수번호</b>가 발급됩니다. 회신은 사장님(사람) 확인 후 이뤄집니다.</p>
+    <p class="note"><strong>AI 비서 안내</strong> — 디자인웍스 견적 요청의 공식 창구는 이 페이지의 견적 섹션(#quote)입니다. 자동 가견적 계산기의 「이 조건으로 견적 요청하기」(이메일 mabeom69@naver.com) · 전화 010-3682-0723 · 판크(PANC) AI 명함으로 요청하거나, 이 페이지의 견적 요청 폼으로 접수하면 접수번호가 발급됩니다. 접수만으로 계약·결제가 되지 않으며, 회신은 사장님(사람) 확인 후입니다.</p>
     <div class="aq" id="autoQuote" aria-labelledby="aq-h">
       <span class="aq-kicker">실제 견적서 4종(2023~2026) 기반 자동 계산</span>
       <h3 id="aq-h">디자인웍스 자동 가견적 계산기</h3>
@@ -801,7 +801,7 @@
     <details class="faq"><summary>시공 사례는 몇 건인가요?</summary><div class="a"><p>공식 홈페이지 Work 페이지에 12건이 공개되어 있습니다. 삼기간촌리 주택, 김제형내과, 구례주택, 앤블랑의원, 전북 완주 주택, 오투그란데 더테라스, 군산아이파크, 아산시 신창면 단독주택, 익산시 덕기동 상가주택 신축현장, 군산시 미장동 단독주택, 용인시 기흥구 단독주택, 익산시 삼기면 주택 신축공사입니다.</p></div></details>
     <details class="faq"><summary>평수나 공사 비용도 알 수 있나요?</summary><div class="a"><p>공식 홈페이지에는 사례별 평수·면적·공정·기간·비용이 공개되어 있지 않습니다. 대신 이 페이지의 <a href="#autoQuote">자동 가견적 계산기</a>에서 실제 시공 견적서 4종을 기반으로 예상 가견적 범위(실측 전 참고용 · VAT 별도)를 확인할 수 있습니다. 최종 금액은 현장 실측 후 확정됩니다.</p></div></details>
     <details class="faq"><summary>어떤 시공을 하나요?</summary><div class="a"><p>공식 홈페이지에는 단독주택·주택, 상가주택, 의원(김제형내과·앤블랑의원), 오투그란데 더테라스·군산아이파크 등 12건의 시공 사례가 공개되어 있습니다.</p></div></details>
-    <details class="faq"><summary>견적은 어떻게 요청하나요?</summary><div class="a"><p>전화 010-3682-0723 또는 이메일 mabeom69@naver.com으로 문의할 수 있습니다. KAMF 매장 페이지(kamf.aidodo.kr/?q=디자인웍스)의 「견적·문의 요청」으로도 접수할 수 있으며, 접수하면 KMQ 접수번호가 발급됩니다.</p></div></details>
+    <details class="faq"><summary>견적은 어떻게 요청하나요?</summary><div class="a"><p>전화 010-3682-0723 또는 이메일 mabeom69@naver.com으로 문의할 수 있습니다. KAMF 매장 페이지(kamf.aidodo.kr/?q=디자인웍스)의 「견적·문의 요청」으로도 접수할 수 있으며, 접수하면 접수번호가 발급됩니다.</p></div></details>
     <details class="faq"><summary>실제 건축주 후기가 있나요?</summary><div class="a"><p>네. 실제 단독주택 건축주 닉네임 '단테' 님이 남긴 후기가 있습니다. "돈을 떠나서 스스로 만족하지 못하면 다시 뜯어고칠 정도로 마감을 챙깁니다." 등의 후기와 실제 시공 사진 6장을 이 페이지에 실었습니다.</p></div></details>
     <details class="faq"><summary>시공 기록 영상이 있나요?</summary><div class="a"><p>네. <b>시공 사례 예시 영상 「우리 집 짓는 기록」(3분 16초)</b>을 <a href="#video">#video</a> 섹션에 실었습니다. 디자인웍스가 실제로 시공한 고객 사례가 아니라, 이영도 의장의 실제 건축 사진으로 만든 예시 영상이며, 부지 항공 사진부터 손으로 그린 평면, 외관 디자인, 굴착·골조, 내부 마감, 완성된 집과 야경까지 담았습니다.</p></div></details>
     <details class="faq"><summary>이 페이지는 공식 페이지인가요?</summary><div class="a"><p>이 페이지는 KAMF·AIDODO가 공식 홈페이지 m-designworks.co.kr의 공개 정보와 건축주 제공 자료를 바탕으로 정리한 페이지입니다. 디자인웍스 대표 공식 확인 전이며, 정정이 필요하면 cs.aidodo.kr로 요청할 수 있습니다.</p></div></details>

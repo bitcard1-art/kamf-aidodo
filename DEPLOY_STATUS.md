@@ -2126,3 +2126,19 @@
   - 캡처 `downloads/kamf-krsys-sales5-guest-390.png` · `kamf-krsys-sales5-menu-390.png` · `kamf-krsys-sales5-modal-390.png`
 - **커밋**: `5a41f79`·`f2cbaa3` → origin/main → Pages 반영(sw v237 sales5 · registry reg4 확인) · 정본 `work/docs/kamf-krsys-sales5-mcp-20261228.md`
 - **남은 것**: Gate E(개발팀 협의) HOLD → 개발팀 응답 후 PPR 2단계 승인 대기 생성(자동 상신 안 함) · 웹 폼 라이브 POST는 사장님 알림 메일 발송 경계로 단위 테스트만 · 사장님 현황은 관리자 SSO 세션 필요.
+
+## 2026-12-29 — 🔧 캄프 진단 TOP 5 ①~③ — 깨진 CTA `/consent/` 통일 · 홈 첫 화면 한 줄+큰 버튼 · 매장·동의 화면 개발자 코드·옛 문구 정리 (SW v261 audit123)
+
+`work/docs/kamf-full-audit-pmm-makemi-20261229.md` 실행 TOP 5 중 ①~③만 반영(④ 큰글씨 전면 적용·⑤ 유료 상품/비콘은 미착수).
+
+- **① 깨진 CTA·메뉴 링크**: 가이드 8편 헤더·본문의 `https://kamf.aidodo.kr/#apply` → `https://kamf.aidodo.kr/consent/` (도입 신청 (#apply) 링크카드 → 「내 가게 무료로 시작」) · `404.html` `/#apply` → `/consent/` · `index.html` JSON-LD 도입 신청 URL 정정 · 홈 모바일 ☰ 서랍 사장님 섹션에 「사장님 무료로 시작」(→ `/consent/`, 0원 · 카드 없음 · 1분) 1개 추가.
+- **② 홈 첫 화면 정체성 + 큰 버튼**: `renderDirFront()` 지도 위에 `.df-hero` 추가 — 한 줄 「AI가 찾아 예약·견적까지 받는 내 가게 지도」 + 큰 버튼(56px) 「내 가게 무료로 시작 →」(→ `/consent/`) · 「0원 · 카드 없음 · 1분」. 5개국어, 데스크톱 1줄·모바일 세로 배치, 상세 시트(`.df-detail-on`)에서는 숨김. 기존 지도·검색·칩·버튼·결과 목록은 100% 보존. `assets/place.css` `.df-hero*` 추가.
+- **③ 매장·동의 화면 정리**
+  - `dodo-gimbap/`: 리드문 `KMB·KMP` → 평문("예약은 아래 예약 요청에서 30초면 됩니다") · 배지 「예약·사전 주문」 → 「예약 접수」 · 접수번호 `KMB-YYYYMMDD-XXXX`/`POST …/bookings · store_key`/`KMP-…` 문구 제거(평문 접수번호 안내) · 사전 주문은 "아직 준비 중" 정직 표기 유지 · 연락처 placeholder `demo@aidodo.kr` → `010-1234-5678 또는 name@example.com` · 예약 성공 화면의 raw 상태코드/오류코드/(JSON) 표기 제거.
+  - `indeco-design/`·`design-works/`(같은 가게 정본): `POST …/quote-requests · store_key · KMQ-YYYYMMDD-XXXX` 문구 3곳+JSON-LD 평문 교체.
+  - `krsys/`: 공개 화면 「영업 5축」 → 「도입·견적 절차」 · `CS-YYYYMMDD-NNNN`/`OPP-…`/`PPR 승인`/`KMQ-…` 제거 → 접수번호·담당자 확인 후 안내 · 결과 단계 라벨 프런트 매핑(접수→담당자 확인→견적서 준비→담당자 확인 후 안내) · 사장님 전용 패널 문구(`sales_cost_items 정본`·`테스트`·`영업기회`) 정리.
+  - `consent/`: 5개국어 `rfNote` "2026-12-22 기준 0곳" → "2026-12-29 현재 20곳"(stats 실측 consented_stores 20) · 매장 정보 없이 열면 "귀하의 매장 —/등록됨" 대신 "내 가게를 무료로 시작하세요" + 안내 + 「캄프 지도에서 내 가게 찾기 →」 링크, 등록 상태 「로그인 후 매장 연결」.
+  - `for-owners/`: 0곳 → 20곳(3개 언어+JSON-LD), "오픈 테스트" → "시범 운영".
+  - `guide/owner-register/`: "손님 화면 공개 1월 18일 이후" ↔ "로그인 즉시 공개" 충돌 정리 — 로그인 즉시 내 매장·손님 화면 공개, 사업자등록증·개업일·국세청 확인 같은 정식 확인 절차는 2027-01-18 정식 오픈 이후(불변 원칙 4번).
+- **캐시**: `sw.js` `VERSION = kamf-v261-20261229audit123` · `index.html` `place.css?v=20261229audit123` · `app.js?v=20261229audit123`.
+- **검증**: `python3 scripts/check_mobile_390.py` 라이브 12/12 OK(overflow 0 · 헤더 잘림 0 · 1.3배 zoom overflow 0) · 캡처 `downloads/kamf-audit-fixed-home-390.png` · `downloads/kamf-audit-fixed-dodo-390.png` · `bitcard1`/`RSI`/`테스트` 공개 문구 0건.
