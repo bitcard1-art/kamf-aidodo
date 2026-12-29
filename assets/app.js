@@ -26,7 +26,8 @@
     flywheel: { src: 'assets/flywheel.js?v=20261222qrfix1', deps: ['qrcode'], ok: function () { return !!window.KAMF_FLYWHEEL; } },
     'owner-area': { src: 'assets/owner-area.js?v=20261226mapfix1', ok: function () { return !!window.KAMF_OWNER_AREA; } },
     'owner-crm': { src: 'assets/owner-crm.js?v=20261221perf1', deps: ['qrcode', 'flywheel'], ok: function () { return !!window.KAMF_OWNER_CRM; } },
-    'dw-owner': { src: 'assets/dw-owner.js?v=20261227dwowner1', ok: function () { return !!window.KAMF_DW_OWNER; } }
+    'dw-owner': { src: 'assets/dw-owner.js?v=20261227dwowner1', ok: function () { return !!window.KAMF_DW_OWNER; } },
+    'smb-admin': { src: 'assets/smb-admin.js?v=20261229smbadmin1', ok: function () { return !!window.KAMF_SMB_ADMIN; } }
   };
   const kamfLazyPending = {};
   function kamfEnsureScript(name) {
@@ -350,8 +351,8 @@
   const KRSYS_PANC_LS = 'https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
-  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'preorder', 'intake', 'pay', 'area', 'dir', 'verified', 'about', 'dwprice', 'dwmedia', 'dwcam', 'dwmusic'];
-  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', preorder: '#preorder', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about', dwprice: '#dwprice', dwmedia: '#dwmedia', dwcam: '#dwcam', dwmusic: '#dwmusic' };
+  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'preorder', 'smbadmin', 'intake', 'pay', 'area', 'dir', 'verified', 'about', 'dwprice', 'dwmedia', 'dwcam', 'dwmusic'];
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', preorder: '#preorder', smbadmin: '#smbadmin', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about', dwprice: '#dwprice', dwmedia: '#dwmedia', dwcam: '#dwcam', dwmusic: '#dwmusic' };
   const HASH_VIEW = {
     '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
@@ -360,6 +361,7 @@
     '#crm': 'crm', '#ledger': 'crm',
     '#reserve': 'reserve', '#booking': 'reserve',
     '#preorder': 'preorder', '#preorders': 'preorder',
+    '#smbadmin': 'smbadmin', '#owneradmin': 'smbadmin',
     '#intake': 'intake', '#intake-form': 'intake',
     '#pay': 'pay', '#pay-welfare': 'pay', '#paywelfare': 'pay', '#welfare': 'pay', '#remittance': 'pay',
     '#area': 'area', '#market': 'area',
@@ -422,6 +424,7 @@
     if (name === 'reviews') renderOwnerReviews();
     if (name === 'reserve') renderOwnerReserve();
     if (name === 'preorder') renderOwnerPreorder();
+    if (name === 'smbadmin') renderSmbAdmin();
     if (name === 'intake') renderOwnerIntake();
     if (name === 'pay') renderOwnerPay();
     if (name === 'crm') dfRenderCrm();
@@ -12877,6 +12880,35 @@
     owPre.key = key; owPre.data = null; owPre.error = ''; owPre.edit = ''; owPre.open = {};
     owPreorderLoad(key);
   }
+  /* 📋 사업장 행정 (소상공인 전용 · 2026-12-29)
+     내부 AI 매니저가 기한·마감을 먼저 보고하고 사장님은 버튼 한 번만 누르는 화면.
+     업종 게이트(2겹): 소상공인(food/smb)이 아니면 사장님 홈으로 돌려보낸다.
+     실제 데이터·저장은 assets/smb-admin.js → /v1/kamf/smb-admin/* (사장님 로그인 세션). */
+  function renderSmbAdmin() {
+    const host = document.getElementById('smbAdminBody');
+    if (!host) return;
+    const selSector = kamfSectorById(kamfSectorGet());
+    if (selSector && selSector.id !== 'food') { switchView('owner', { noHash: true }); return; }
+    const key = owQuoteStoreKey();
+    try {
+      const reg = kmfPageRegistry();
+      const page = (reg && Array.isArray(reg.pages)) ? reg.pages.find(function (p) { return p && (p.store_key === key || p.slug === key); }) : null;
+      if (page && page.industry_type && page.industry_type !== 'smb') { switchView('owner', { noHash: true }); return; }
+    } catch (e) {}
+    const d = plData();
+    if (!d || !key) {
+      host.innerHTML = '<div class="smba"><div class="smba-state"><b>아직 매장이 연결되지 않았어요</b><p>사장님 인증·매장 연결 후 사업장 행정을 받아 볼 수 있어요.</p></div></div>';
+      return;
+    }
+    const opts = { host: host, storeKey: key, storeName: T(d.name), lang: lang, apiBase: API_BASE };
+    if (window.KAMF_SMB_ADMIN) { window.KAMF_SMB_ADMIN.render(opts); return; }
+    if (!host.innerHTML.trim()) host.innerHTML = '<p class="ow-sub" role="status">' + KAMF_LOADING_TEXT() + '</p>';
+    kamfEnsureScript('smb-admin').then(function () {
+      if (activeView !== 'smbadmin') return;
+      if (window.KAMF_SMB_ADMIN) window.KAMF_SMB_ADMIN.render(opts);
+      else host.innerHTML = '<p class="ow-sub">' + L5('사업장 행정 화면을 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the business admin screen. Please refresh.', 'Không tải được màn hình hành chính cơ sở. Vui lòng làm mới.', '事業場行政の画面を読み込めませんでした。更新してください。', '無法載入營業場行政畫面，請重新整理。') + '</p>';
+    });
+  }
   function owPreAction(code, action, extra) {
     if (!code || owPre.busy) return;
     owPre.busy = code;
@@ -15609,6 +15641,7 @@
     const inner = [
       ['📅', L5('손님 예약·문의 보기', 'Guest bookings & questions', 'Đặt chỗ & câu hỏi', '予約・問い合わせ', '客人預約與詢問'), 'data-ow="reserve"'],
       ['🧺', L5('주문 관리(대기·확정·수령)', 'Pre-orders (pending · confirmed · pickup)', 'Quản lý đặt trước (chờ · xác nhận · nhận)', '事前注文の管理（受付・確定・受取）', '預購管理（待處理・已確認・取貨）'), 'data-ow="preorder"'],
+      ['📋', L5('사업장 행정', 'Business admin', 'Hành chính cơ sở', '事業場の行政', '營業場行政'), 'data-ow="smbadmin"'],
       ['📝', L5('가게 정보·메뉴 고치기', 'Edit store info & menu', 'Sửa thông tin & thực đơn', '店舗情報・メニュー', '店家資訊與菜單'), 'data-ow="edit"'],
       ['🧾', L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題'), 'data-ow="intake"'],
       ['🗂️', L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理'), 'data-ow="crm"'],

@@ -22,7 +22,7 @@
      2) 전용 페이지 폴더(예: /newco/index.html)에 프로필 registry 와 sector-drawer 스크립트 한 줄
    ※ krsys 외에 하드코딩된 매핑은 없다. app.js · dw-owner.js · 전용 페이지가 모두 이 레지스트리를 읽는다. */
 window.KAMF_PAGE_REGISTRY = {
-  version: '20261229reg7',
+  version: '20261229reg8',
   /* 전용 페이지 ☰ 서랍 — 로그인한 사장님에게만 보이는 최상단 제목 (#148266 · #148277) */
   owner_menu_title: ['🏢 사장님 전용 메뉴', '🏢 Owner-only menu', '🏢 Menu riêng chủ quán', '🏢 オーナー専用メニュー', '🏢 老闆專用選單'],
   /* 업종별 사장님 메뉴 제목 — 병의원은 「🏥 원장·실장 전용 메뉴」 (#148452 · /clinic/mio/ kamf-clinic-owner.js) */
@@ -181,6 +181,7 @@ window.KAMF_PAGE_REGISTRY = {
       { ico: '🍽️', label: ['메뉴판·가격 세팅', 'Menu & prices', 'Thực đơn · giá', 'メニュー表・価格設定', '菜單・價格設定'], href: '/?mode=owner&stay=1&store_key={store_key}#edit' },
       { ico: '📅', label: ['손님 예약·테이블 보기', 'Guest bookings & tables', 'Xem đặt chỗ · bàn', 'お客様の予約・テーブルを見る', '查看客人預約與桌位'], href: '/?mode=owner&stay=1&store_key={store_key}#reserve' },
       { ico: '🧺', label: ['사전 주문(픽업) · 주문 관리', 'Pre-orders (pickup)', 'Đặt trước (nhận tại quán)', '事前注文（受取）・注文管理', '預購（取貨）・訂單管理'], href: '/?mode=owner&stay=1&store_key={store_key}#preorder' },
+      { ico: '📋', label: ['사업장 행정', 'Business admin', 'Hành chính cơ sở', '事業場の行政', '營業場行政'], href: '/?mode=owner&stay=1&store_key={store_key}#smbadmin' },
       { ico: '🕒', label: ['영업시간·휴무 관리', 'Hours & closed days', 'Giờ mở cửa · ngày nghỉ', '営業時間・定休日の管理', '營業時間與公休管理'], href: '/?mode=owner&stay=1&store_key={store_key}#edit' },
       { ico: '⭐', label: ['리뷰·쿠폰 관리', 'Reviews & coupons', 'Đánh giá · mã giảm giá', 'レビュー・クーポン管理', '評論與優惠券管理'], href: '/?mode=owner&stay=1&store_key={store_key}#reviews' },
       { ico: '🤖', label: ['24시간 AI 응대', '24/7 AI customer replies', 'AI trả lời khách 24/7', '24時間AI応答', '24小時 AI 回應'], href: '/?mode=owner&stay=1&store_key={store_key}#ai' },

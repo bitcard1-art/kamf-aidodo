@@ -47,6 +47,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261228buydesk1">
 <link rel="stylesheet" href="assets/place.css?v=20261229preorder1">
+<link rel="stylesheet" href="assets/smb-admin.css?v=20261229smbadmin1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
 <link rel="stylesheet" href="assets/flywheel.css?v=20261220login1">
@@ -1283,6 +1284,13 @@
   </div>
 </section>
 
+<!-- ═══════════ 뷰 0-3c3. 📋 사업장 행정 (사장님 · 소상공인 전용 · 2026-12-29) ═══════════ -->
+<section class="view view-smbadmin" id="view-smbadmin" data-view="smbadmin" hidden>
+  <div class="container ow">
+    <div id="smbAdminBody"></div>
+  </div>
+</section>
+
 <!-- ═══════════ 뷰 0-3d. 손님 질문지 (사장님) ═══════════ -->
 <section class="view view-intake" id="view-intake" data-view="intake" hidden>
   <div class="container ow">
@@ -1891,9 +1899,9 @@
 })();
 </script>
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
-<script defer src="assets/kamf-page-registry.js?v=20261229reg7"></script>
+<script defer src="assets/kamf-page-registry.js?v=20261229reg8"></script>
 <script defer src="assets/kamf-hira-aliases.js?v=20261228hira1"></script>
-<script defer src="assets/app.js?v=20261229preorder1"></script>
+<script defer src="assets/app.js?v=20261229smbadmin1"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);
