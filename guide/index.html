@@ -280,6 +280,32 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 .hub-band a.btn{background:var(--brand);color:#fff;padding:12px 18px;font-size:14px}
 .hub-band a.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
 
+/* ── 캄프 영상 2편 ── */
+.vband{padding:34px 0 6px;scroll-margin-top:84px}
+.vband-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:14px}
+.vband-head h2{font-size:clamp(21px,2.4vw,27px);font-weight:800;letter-spacing:-.02em}
+.vband-head p{flex:1 1 100%;margin-top:4px;font-size:14.5px;color:var(--muted);line-height:1.65}
+.vband-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.vcard2{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.vcard2 .vmedia{background:#0B1F1C;width:100%;min-width:0}
+.vcard2 .vmedia video{display:block;width:100%;height:auto;background:#0B1F1C}
+.vcard2 .vmedia.v16 video{aspect-ratio:16/9}
+.vcard2 .vmedia.v916{display:flex;justify-content:center}
+.vcard2 .vmedia.v916 video{aspect-ratio:9/16;width:auto;max-width:100%;max-height:520px}
+.vcard2 .vbody{padding:14px 16px 16px}
+.vcard2 .vtag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--brand);background:var(--soft2);border-radius:999px;padding:3px 9px}
+.vcard2 h3{margin:7px 0 0;font-size:17.5px;font-weight:800;line-height:1.4}
+.vcard2 p{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.vcard2 .vlinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;font-weight:700}
+.vcard2 .vlinks a{color:var(--brand);text-decoration:none}
+.vcard2 .vlinks a:hover{text-decoration:underline}
+.vband-note{margin-top:9px;font-size:12.5px;color:var(--muted)}
+.vband-note a{color:var(--brand);font-weight:700;text-decoration:none}
+@media(max-width:760px){
+  .vband-grid{grid-template-columns:minmax(0,1fr)}
+  .vcard2 .vmedia.v916 video{max-height:440px}
+}
+
 /* ── 반응형 ── */
 @media(min-width:1080px){.toc{display:block}}
 @media(max-width:980px){
@@ -335,6 +361,33 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <label class="hub-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="guideFilter" type="search" placeholder="찾는 항목을 검색하세요 (예: 사전 주문, 사업장 행정, 예약, 클로드 테스트)" aria-label="가이드 검색"></label>
 </div></section>
 <div class="wrap">
+<section class="vband" id="video" aria-labelledby="vbandTitle">
+<div class="vband-head">
+<h2 id="vbandTitle">영상으로 먼저 보기 — 캄프 영상 2편</h2>
+<p>7분 소개 영상으로 캄프 전체 흐름을, 30초 MZ 쇼츠로 핵심만 빠르게 볼 수 있습니다.</p>
+</div>
+<div class="vband-grid">
+<article class="vcard2">
+<div class="vmedia v16"><video controls playsinline preload="none" width="1280" height="720" poster="/video/kamf-promo-poster.jpg" src="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4" aria-label="캄프 7분 소개 영상"></video></div>
+<div class="vbody">
+<span class="vtag">① 7분 소개 영상 · 16:9</span>
+<h3>캄프 7분 소개 영상</h3>
+<p>손님이 AI에게 묻는 시대, 매장이 AI에게 읽히는 방법 — 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 메일 → 판크 상담까지 (v2 · 2026-12-27).</p>
+<div class="vlinks"><a href="/video/#promo">영상 페이지에서 크게 보기 →</a><a href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4" target="_blank" rel="noopener">MP4 직접 열기</a></div>
+</div>
+</article>
+<article class="vcard2">
+<div class="vmedia v916"><video controls playsinline preload="none" width="1080" height="1920" poster="/video/kamf-shorts-30s-mz-poster.png" src="/video/kamf-shorts-30s-mz.mp4" aria-label="캄프 30초 쇼츠 MZ 버전"></video></div>
+<div class="vbody">
+<span class="vtag">② 30초 쇼츠 · 9:16 · MZ</span>
+<h3>캄프 30초 쇼츠 — MZ 버전</h3>
+<p>「아직도 앱 5개씩 깔고 예약하세요?」 클로드에 말 한마디로 견적·예약·사전 주문까지 — 30초로 보는 캄프.</p>
+<div class="vlinks"><a href="/video/#shorts">영상 페이지에서 크게 보기 →</a><a href="/video/kamf-shorts-30s-mz.mp4" download="kamf-shorts-30s-mz.mp4">MP4 다운로드</a></div>
+</div>
+</article>
+</div>
+<p class="vband-note">※ 사전 주문 등 일부 기능은 순차 오픈 중이며, 영상 속 주문·예약 번호는 예시입니다. 기술 지원은 <a href="https://cs.aidodo.kr" target="_blank" rel="noopener">cs.aidodo.kr</a>입니다.</p>
+</section>
 <nav class="hub-grid" aria-label="이용 가이드 목록">
 <a class="gcard" href="/guide/owner-register/">
 <div class="top"><span class="tag">소상공인 · 캄프</span><span class="cnt">5단계 · FAQ 5</span></div>

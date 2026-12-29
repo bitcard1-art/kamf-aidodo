@@ -377,6 +377,28 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 .hub-band a.btn{background:var(--brand);color:#fff;padding:12px 18px;font-size:14px}
 .hub-band a.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
 
+/* ── 캄프 영상 2편 ── */
+.vband-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:18px}
+.vcard2{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.vcard2 .vmedia{background:#0B1F1C;width:100%;min-width:0}
+.vcard2 .vmedia video{display:block;width:100%;height:auto;background:#0B1F1C}
+.vcard2 .vmedia.v16 video{aspect-ratio:16/9}
+.vcard2 .vmedia.v916{display:flex;justify-content:center}
+.vcard2 .vmedia.v916 video{aspect-ratio:9/16;width:auto;max-width:100%;max-height:520px}
+.vcard2 .vbody{padding:14px 16px 16px}
+.vcard2 .vtag{display:inline-flex;align-items:center;font-size:11.5px;font-weight:800;color:var(--brand);background:var(--soft2);border-radius:999px;padding:3px 9px}
+.vcard2 h3{margin:7px 0 0;font-size:17.5px;font-weight:800;line-height:1.4}
+.vcard2 p{margin-top:6px;font-size:13.5px;color:var(--muted);line-height:1.65}
+.vcard2 .vlinks{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;font-weight:700}
+.vcard2 .vlinks a{color:var(--brand);text-decoration:none}
+.vcard2 .vlinks a:hover{text-decoration:underline}
+.vband-note{margin-top:9px;font-size:12.5px;color:var(--muted)}
+.vband-note a{color:var(--brand);font-weight:700;text-decoration:none}
+@media(max-width:760px){
+  .vband-grid{grid-template-columns:minmax(0,1fr)}
+  .vcard2 .vmedia.v916 video{max-height:440px}
+}
+
 /* ── 반응형 ── */
 @media(min-width:1080px){.toc{display:block}}
 @media(max-width:980px){
@@ -442,8 +464,34 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 </div>
 </section>
 <div class="wrap layout">
-<aside class="toc" aria-label="목차"><p class="toc-t">목차</p><ol><li><a href="#steps">단계별 따라하기</a></li><li><a href="#gallery">화면 모아 보기</a></li><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#ai">AI에게 물어보기</a></li><li><a href="#limits">알아 두실 점</a></li><li><a href="#links">공식 링크</a></li></ol><div class="toc-help"><b>도움이 더 필요하세요?</b><a href="https://cs.aidodo.kr" target="_blank" rel="noopener">고객센터 · 기술 지원 cs.aidodo.kr →</a></div></aside>
+<aside class="toc" aria-label="목차"><p class="toc-t">목차</p><ol><li><a href="#video">영상으로 보기</a></li><li><a href="#steps">단계별 따라하기</a></li><li><a href="#gallery">화면 모아 보기</a></li><li><a href="#faq">자주 묻는 질문</a></li><li><a href="#ai">AI에게 물어보기</a></li><li><a href="#limits">알아 두실 점</a></li><li><a href="#links">공식 링크</a></li></ol><div class="toc-help"><b>도움이 더 필요하세요?</b><a href="https://cs.aidodo.kr" target="_blank" rel="noopener">고객센터 · 기술 지원 cs.aidodo.kr →</a></div></aside>
 <div class="content">
+<section class="sec" id="video">
+<p class="eyebrow">VIDEO</p>
+<h2>영상으로 먼저 보기 — 캄프 영상 2편</h2>
+<p class="sec-sub">7분 소개 영상으로 캄프 전체 흐름을, 30초 MZ 쇼츠로 핵심만 빠르게 확인한 뒤 아래 1→2→3 순서를 따라 하세요.</p>
+<div class="vband-grid">
+<article class="vcard2">
+<div class="vmedia v16"><video controls playsinline preload="none" width="1280" height="720" poster="/video/kamf-promo-poster.jpg" src="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4" aria-label="캄프 7분 소개 영상"></video></div>
+<div class="vbody">
+<span class="vtag">① 7분 소개 영상 · 16:9</span>
+<h3>캄프 7분 소개 영상</h3>
+<p>손님이 AI에게 묻는 시대, 매장이 AI에게 읽히는 방법 — 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 메일 → 판크 상담까지 (v2 · 2026-12-27).</p>
+<div class="vlinks"><a href="/video/#promo">영상 페이지에서 크게 보기 →</a><a href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4" target="_blank" rel="noopener">MP4 직접 열기</a></div>
+</div>
+</article>
+<article class="vcard2">
+<div class="vmedia v916"><video controls playsinline preload="none" width="1080" height="1920" poster="/video/kamf-shorts-30s-mz-poster.png" src="/video/kamf-shorts-30s-mz.mp4" aria-label="캄프 30초 쇼츠 MZ 버전"></video></div>
+<div class="vbody">
+<span class="vtag">② 30초 쇼츠 · 9:16 · MZ</span>
+<h3>캄프 30초 쇼츠 — MZ 버전</h3>
+<p>「아직도 앱 5개씩 깔고 예약하세요?」 클로드에 말 한마디로 견적·예약·사전 주문까지 — 30초로 보는 캄프.</p>
+<div class="vlinks"><a href="/video/#shorts">영상 페이지에서 크게 보기 →</a><a href="/video/kamf-shorts-30s-mz.mp4" download="kamf-shorts-30s-mz.mp4">MP4 다운로드</a></div>
+</div>
+</article>
+</div>
+<p class="vband-note">※ 사전 주문 등 일부 기능은 순차 오픈 중이며, 영상 속 주문·예약 번호는 예시입니다.</p>
+</section>
 <section class="sec" id="steps">
 <p class="eyebrow">HOW TO</p>
 <h2>단계별 따라하기</h2>

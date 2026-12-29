@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>캄프(KAMF) 7분 소개 영상 — kamf.aidodo.kr</title>
-<meta name="description" content="캄프(KAMF) 7분 소개 영상 (v2 · 2026-12-27). 손님이 AI에게 묻는 시대, 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담까지의 실전 흐름을 담았습니다.">
+<title>캄프(KAMF) 소개 영상 2편 — 7분 소개 · 30초 MZ 쇼츠 | kamf.aidodo.kr</title>
+<meta name="description" content="캄프(KAMF) 소개 영상 2편 — 7분 소개 영상(v2 · 2026-12-27)과 30초 MZ 쇼츠(2026-12-29). 손님이 AI에게 묻는 시대, 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담까지의 실전 흐름을 담았습니다.">
 <meta name="theme-color" content="#0E5B52">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="canonical" href="https://kamf.aidodo.kr/video/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KAMF · AIDODO">
+<meta property="og:title" content="캄프(KAMF) 소개 영상 2편 — 7분 소개 · 30초 MZ 쇼츠">
+<meta property="og:description" content="7분 소개 영상과 30초 MZ 쇼츠로 보는 캄프 — 손님이 AI에게 묻는 시대, 매장이 AI에게 읽히는 방법.">
+<meta property="og:url" content="https://kamf.aidodo.kr/video/">
+<meta property="og:image" content="https://kamf.aidodo.kr/video/kamf-shorts-30s-mz-poster.png">
+<meta property="og:locale" content="ko_KR">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
   :root{--teal:#0E5B52;--teal-2:#0A473F;--teal-ink:#123D36;--ink:#16241F;--muted:#5B6B66;--muted-2:#7E8C87;--line:#DDE6E2;--mint:#EFF7F3;--mint-2:#BFE0D2;--gold:#B08344;}
@@ -27,11 +34,25 @@
   .crumb a{color:var(--teal-ink);text-decoration:none;font-weight:700}
   h1{margin:4px 0 0;font-size:clamp(22px,5.8vw,32px);line-height:1.25;letter-spacing:-.02em;word-break:keep-all}
   .sub{margin:6px 0 0;font-size:13.5px;color:var(--muted);font-weight:600}
-  .player{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0B1F1C;box-shadow:0 12px 32px -18px rgba(12,31,28,.45)}
+  /* ── 영상 2편 세트 ── */
+  .vset{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:18px;margin:16px 0 0;align-items:start}
+  .vcol{min-width:0;scroll-margin-top:12px}
+  .player{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0B1F1C;box-shadow:0 12px 32px -18px rgba(12,31,28,.45)}
   .player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0B1F1C}
+  .short-wrap{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0B1F1C;box-shadow:0 12px 32px -18px rgba(12,31,28,.45)}
+  .short-wrap video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0B1F1C}
+  .vcap{margin:10px 0 0}
+  .vtag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.01em;color:var(--teal);background:var(--mint);border:1px solid var(--mint-2);border-radius:999px;padding:3px 9px}
+  .vcap h2{margin:7px 0 0;font-size:clamp(17px,2.3vw,20px);font-weight:820;line-height:1.35;letter-spacing:-.02em;word-break:keep-all}
+  .vcap p.desc{margin:6px 0 0;font-size:13px;line-height:1.62;color:var(--muted);word-break:keep-all}
   .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:10px 0 0;font-size:12px;color:var(--muted)}
   .meta b{color:var(--teal-ink);font-weight:800}
-  .e2e{margin:14px 0 0;border:1px solid var(--mint-2);background:var(--mint);border-radius:16px;padding:13px 14px}
+  .vacts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .vbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--teal-ink);text-decoration:none;cursor:pointer;text-align:center}
+  .vbtn:hover{border-color:var(--mint-2);background:var(--mint)}
+  .vbtn.is-copied{border-color:var(--teal);background:var(--mint);color:var(--teal-2)}
+  .vnote{margin:8px 0 0;font-size:11.5px;color:var(--muted-2);line-height:1.6;word-break:keep-all}
+  .e2e{margin:18px 0 0;border:1px solid var(--mint-2);background:var(--mint);border-radius:16px;padding:13px 14px}
   .e2e h2{margin:0 0 6px;font-size:14.5px;font-weight:820;color:var(--teal-ink);letter-spacing:-.02em}
   .e2e ol{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:13px;color:#2C4A44}
   .e2e li{display:flex;gap:8px;align-items:flex-start;min-width:0}
@@ -57,6 +78,10 @@
   footer{border-top:1px solid var(--line);background:#fff}
   .foot{max-width:900px;margin:0 auto;padding:14px 16px 20px;font-size:11.5px;line-height:1.75;color:var(--muted-2)}
   .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  @media (max-width:760px){
+    .vset{grid-template-columns:minmax(0,1fr);gap:22px}
+    .vcol-short{max-width:320px;margin:0 auto;width:100%}
+  }
   @media (max-width:480px){.hdr nav a{padding:7px 9px;font-size:12px}.chap button{padding:10px 8px}}
 </style>
 </head>
@@ -72,16 +97,51 @@
 </header>
 <main>
   <nav class="crumb" aria-label="위치 경로"><a href="https://kamf.aidodo.kr/">캄프(KAMF) 매장 찾기</a> › <span>소개 영상</span></nav>
-  <h1>캄프 7분 소개 영상</h1>
-  <p class="sub">손님이 AI에게 묻는 시대, 매장이 AI에게 읽히는 방법 — v2 (2026-12-27)</p>
+  <h1>캄프(KAMF) 소개 영상 2편</h1>
+  <p class="sub">7분 소개 영상과 30초 MZ 쇼츠 — 손님이 AI에게 묻는 시대, 매장이 AI에게 읽히는 방법</p>
 
-  <div class="player">
-    <video id="kamfVideo" controls playsinline preload="metadata" width="1280" height="720"
-      src="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4">
-      브라우저가 영상을 재생하지 못하면 <a href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4">영상 파일(MP4)을 직접 열어</a> 볼 수 있습니다.
-    </video>
+  <div class="vset" id="video-2">
+    <article class="vcol" id="promo" aria-labelledby="promoTitle">
+      <div class="player">
+        <video id="kamfVideo" controls playsinline preload="metadata" width="1280" height="720"
+          poster="/video/kamf-promo-poster.jpg"
+          src="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4">
+          브라우저가 영상을 재생하지 못하면 <a href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4">영상 파일(MP4)을 직접 열어</a> 볼 수 있습니다.
+        </video>
+      </div>
+      <div class="vcap">
+        <span class="vtag">① 7분 소개 영상 · 16:9</span>
+        <h2 id="promoTitle">캄프 7분 소개 영상</h2>
+        <p class="desc">손님이 AI에게 묻는 시대, 매장이 AI에게 읽히는 방법 — 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담까지 (v2 · 2026-12-27).</p>
+        <div class="vacts">
+          <a class="vbtn" href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4" download>⬇ MP4 다운로드</a>
+          <button type="button" class="vbtn" data-copy="https://kamf.aidodo.kr/video/#promo">🔗 공유 링크 복사</button>
+        </div>
+        <p class="meta"><span><b>7분 22초</b></span><span>·</span><span>1280×720</span><span>·</span><span>한국어 자막 포함</span><span>·</span><span>2026-12-27 v2</span></p>
+      </div>
+    </article>
+
+    <article class="vcol vcol-short" id="shorts" aria-labelledby="shortsTitle">
+      <div class="short-wrap">
+        <video id="kamfShorts" controls playsinline preload="none" width="1080" height="1920"
+          poster="/video/kamf-shorts-30s-mz-poster.png"
+          src="/video/kamf-shorts-30s-mz.mp4">
+          브라우저가 영상을 재생하지 못하면 <a href="/video/kamf-shorts-30s-mz.mp4">영상 파일(MP4)을 직접 열어</a> 볼 수 있습니다.
+        </video>
+      </div>
+      <div class="vcap">
+        <span class="vtag">② 30초 쇼츠 · 9:16 · MZ</span>
+        <h2 id="shortsTitle">캄프 30초 쇼츠 — MZ 버전</h2>
+        <p class="desc">「아직도 앱 5개씩 깔고 예약하세요?」 클로드에 말 한마디로 견적·예약·사전 주문까지 — 30초로 보는 캄프.</p>
+        <div class="vacts">
+          <a class="vbtn" href="/video/kamf-shorts-30s-mz.mp4" download="kamf-shorts-30s-mz.mp4">⬇ MP4 다운로드</a>
+          <button type="button" class="vbtn" data-copy="https://kamf.aidodo.kr/video/#shorts">🔗 공유 링크 복사</button>
+        </div>
+        <p class="meta"><span><b>30초</b></span><span>·</span><span>1080×1920 (9:16)</span><span>·</span><span>MZ 버전</span><span>·</span><span>한국어 자막 포함</span><span>·</span><span>2026-12-29</span></p>
+        <p class="vnote">※ 사전 주문 등 일부 기능은 순차 오픈 중이며, 영상 속 주문·예약 번호는 예시입니다.</p>
+      </div>
+    </article>
   </div>
-  <p class="meta"><span><b>7분 22초</b></span><span>·</span><span>1280×720</span><span>·</span><span>한국어 자막 포함</span><span>·</span><span>2026-12-27 v2</span></p>
 
   <section class="e2e" aria-label="실전 E2E 4단계">
     <h2>CH 07 실전 E2E — Claude 요청부터 판크 상담까지 한 줄로</h2>
@@ -95,7 +155,7 @@
   </section>
 
   <section class="chap" aria-label="챕터 안내">
-    <h2>챕터 안내 — 누르면 그 장면부터 재생</h2>
+    <h2>7분 소개 영상 챕터 안내 — 누르면 그 장면부터 재생</h2>
     <ul id="chapList">
       <li><button type="button" data-t="0"><span class="t">0:00</span><span class="c">손님은 이제 AI에게 묻습니다</span><span class="k">CH 01</span></button></li>
       <li><button type="button" data-t="45.53"><span class="t">0:45</span><span class="c">실제로 일어난 일 · Claude·ChatGPT가 찾아온 날</span><span class="k">CH 02</span></button></li>
@@ -109,11 +169,12 @@
     </ul>
   </section>
 
-  <p class="note">이 영상은 2026-12-27 기준 캄프(KAMF) v2 소개 영상입니다. 화면 속 이메일·개인 휴대폰 번호는 가림 처리했습니다. 카메라·음악 옵션은 설계 완료·시범 준비 중이며, 기본 캄프는 무료입니다.</p>
+  <p class="note">이 페이지의 7분 소개 영상은 2026-12-27 기준 캄프(KAMF) v2 소개 영상, 30초 쇼츠는 2026-12-29 제작한 MZ 버전입니다. 화면 속 이메일·개인 휴대폰 번호는 가림 처리했습니다. 카메라·음악 옵션은 설계 완료·시범 준비 중이며, 기본 캄프는 무료입니다. 기술 지원은 <a href="https://cs.aidodo.kr" target="_blank" rel="noopener" style="color:var(--teal-ink);font-weight:700">cs.aidodo.kr</a>로 받습니다.</p>
 
   <div class="back">
     <a class="btn p" href="https://kamf.aidodo.kr/">← 캄프(kamf.aidodo.kr) 홈으로</a>
     <a class="btn" href="https://kamf.aidodo.kr/for-owners/">사장님 안내 보기 →</a>
+    <a class="btn" href="https://kamf.aidodo.kr/guide/">이용 가이드 보기 →</a>
   </div>
 </main>
 <footer>
@@ -124,26 +185,51 @@
   'use strict';
   var v = document.getElementById('kamfVideo');
   var list = document.getElementById('chapList');
-  if (!v || !list) return;
-  var btns = Array.prototype.slice.call(list.querySelectorAll('button[data-t]'));
-  function seek(t) {
-    var to = Math.max(0, Number(t) || 0);
-    try { v.currentTime = to; } catch (e) {}
-    var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
-    try { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { v.scrollIntoView(); }
-  }
-  btns.forEach(function (b) {
-    b.addEventListener('click', function () { seek(b.getAttribute('data-t')); });
-  });
-  function mark() {
-    var t = Number(v.currentTime) || 0, idx = -1;
-    for (var i = 0; i < btns.length; i++) {
-      if (t + 0.25 >= Number(btns[i].getAttribute('data-t'))) idx = i; else break;
+  if (v && list) {
+    var btns = Array.prototype.slice.call(list.querySelectorAll('button[data-t]'));
+    function seek(t) {
+      var to = Math.max(0, Number(t) || 0);
+      try { v.currentTime = to; } catch (e) {}
+      var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      try { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { v.scrollIntoView(); }
     }
-    btns.forEach(function (b, i) { b.classList.toggle('is-on', i === idx); });
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { seek(b.getAttribute('data-t')); });
+    });
+    function mark() {
+      var t = Number(v.currentTime) || 0, idx = -1;
+      for (var i = 0; i < btns.length; i++) {
+        if (t + 0.25 >= Number(btns[i].getAttribute('data-t'))) idx = i; else break;
+      }
+      btns.forEach(function (b, i) { b.classList.toggle('is-on', i === idx); });
+    }
+    v.addEventListener('timeupdate', mark);
+    v.addEventListener('loadedmetadata', mark);
   }
-  v.addEventListener('timeupdate', mark);
-  v.addEventListener('loadedmetadata', mark);
+
+  /* 공유 링크 복사 버튼 */
+  function fallbackCopy(text) {
+    var a = document.createElement('textarea');
+    a.value = text; a.setAttribute('readonly', ''); a.style.position = 'fixed'; a.style.top = '-9999px';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(a);
+  }
+  var cbs = Array.prototype.slice.call(document.querySelectorAll('[data-copy]'));
+  cbs.forEach(function (b) {
+    var orig = b.textContent;
+    b.addEventListener('click', function () {
+      var text = b.getAttribute('data-copy');
+      function done() {
+        b.textContent = '✓ 복사됨';
+        b.classList.add('is-copied');
+        setTimeout(function () { b.textContent = orig; b.classList.remove('is-copied'); }, 1600);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text); done(); });
+      } else { fallbackCopy(text); done(); }
+    });
+  });
 })();
 </script>
 </body>
