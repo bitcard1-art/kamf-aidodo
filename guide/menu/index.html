@@ -162,8 +162,8 @@
 :root{--brand:#0F5C4D;--brand2:#147A66;--brand-ink:#0A4337;--accent:#E86A2C;--ink:#10201B;--muted:#5A6B64;--line:#E2EAE7;--soft:#F3F8F6;--soft2:#E7F2ED;--hero1:#F1F8F5;--hero2:#FFFFFF;--ring:rgba(15,92,77,.16);}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#fff;color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;
+html{scroll-behavior:smooth;scroll-padding-top:84px;max-width:100%;overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;max-width:100%;overflow-x:clip;
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   -webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
@@ -176,12 +176,12 @@ p{margin:0}
 
 /* ── 헤더 ── */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
-.hdr{display:flex;align-items:center;gap:18px;height:64px}
+.hdr{display:flex;align-items:center;gap:18px;height:64px;min-width:0;max-width:100%}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto;min-width:0}
 .brand img{height:22px;width:auto}
-.brand .bname{font-weight:800;font-size:16.5px;letter-spacing:-.01em}
+.brand .bname{font-weight:800;font-size:16.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand .bsub{font-size:12px;font-weight:700;color:var(--brand);background:var(--soft2);padding:3px 9px;border-radius:999px;white-space:nowrap}
-.hdr-nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.hdr-nav{margin-left:auto;display:flex;align-items:center;gap:4px;min-width:0}
 .hdr-nav a.navlink{padding:8px 12px;border-radius:8px;font-size:14.5px;font-weight:600;color:var(--muted);text-decoration:none;white-space:nowrap}
 .hdr-nav a.navlink:hover{color:var(--ink);background:var(--soft)}
 .hdr-nav a.navlink[aria-current="page"]{color:var(--brand);background:var(--soft2)}
