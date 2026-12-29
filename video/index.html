@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>캄프(KAMF) 소개 영상 2편 — 7분 소개 · 30초 쇼츠 v4(MZ 여성) | kamf.aidodo.kr</title>
-<meta name="description" content="캄프(KAMF) 소개 영상 2편 — 7분 소개 영상(v2 · 2026-12-27)과 30초 쇼츠 v4(MZ 여성 · 2026-12-29). 예약 전화 놓친 사장님을 위한 클로드 예약 — 예약번호·견적번호가 나와야 진짜 접수, 0원 · 카드 없음 · 1분. 7분 영상에는 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담까지의 실전 흐름을 담았습니다.">
+<title>캄프(KAMF) 소개 영상 2편 — 30초 쇼츠 v4 · 7분 소개 | kamf.aidodo.kr</title>
+<meta name="description" content="캄프(KAMF) 소개 영상 2편 — 30초 쇼츠 v4(MZ 여성 · 2026-12-29)와 7분 소개 영상(v2 · 2026-12-27). 예약 전화 놓친 사장님을 위한 클로드 예약 — 예약번호·견적번호가 나와야 진짜 접수, 0원 · 카드 없음 · 1분. 7분 영상에는 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담까지의 실전 흐름을 담았습니다.">
 <meta name="theme-color" content="#0E5B52">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/aidodo-favicon-64.png">
 <link rel="canonical" href="https://kamf.aidodo.kr/video/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KAMF · AIDODO">
-<meta property="og:title" content="캄프(KAMF) 소개 영상 2편 — 7분 소개 · 30초 쇼츠 v4(MZ 여성)">
-<meta property="og:description" content="7분 소개 영상과 30초 쇼츠 v4(MZ 여성)로 보는 캄프 — 예약번호·견적번호가 나와야 진짜 접수, 0원 · 카드 없음 · 1분.">
+<meta property="og:title" content="캄프(KAMF) 소개 영상 2편 — 30초 쇼츠 v4 · 7분 소개">
+<meta property="og:description" content="30초 쇼츠 v4(MZ 여성)와 7분 소개 영상으로 보는 캄프 — 예약번호·견적번호가 나와야 진짜 접수, 0원 · 카드 없음 · 1분.">
 <meta property="og:url" content="https://kamf.aidodo.kr/video/">
 <meta property="og:image" content="https://kamf.aidodo.kr/video/kamf-shorts-30s-v4-poster.png">
 <meta property="og:locale" content="ko_KR">
@@ -34,9 +34,10 @@
   .crumb a{color:var(--teal-ink);text-decoration:none;font-weight:700}
   h1{margin:4px 0 0;font-size:clamp(22px,5.8vw,32px);line-height:1.25;letter-spacing:-.02em;word-break:keep-all}
   .sub{margin:6px 0 0;font-size:13.5px;color:var(--muted);font-weight:600}
-  /* ── 영상 2편 세트 ── */
-  .vset{display:grid;grid-template-columns:minmax(0,1fr) 268px;gap:18px;margin:16px 0 0;align-items:start}
+  /* ── 영상 2편 세트 — 2026-12-29: 30초 쇼츠 v4(9:16)를 맨 위, 7분 전체 소개(16:9)를 아래 ── */
+  .vset{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin:16px 0 0;align-items:start}
   .vcol{min-width:0;scroll-margin-top:12px}
+  .vcol-short{max-width:340px;margin:0 auto;width:100%}
   .player{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0B1F1C;box-shadow:0 12px 32px -18px rgba(12,31,28,.45)}
   .player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0B1F1C}
   .short-wrap{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0B1F1C;box-shadow:0 12px 32px -18px rgba(12,31,28,.45)}
@@ -50,6 +51,8 @@
   .vacts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
   .vbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--teal-ink);text-decoration:none;cursor:pointer;text-align:center}
   .vbtn:hover{border-color:var(--mint-2);background:var(--mint)}
+  .vbtn.vbtn-cta{background:var(--teal);border-color:var(--teal);color:#fff;padding:9px 14px}
+  .vbtn.vbtn-cta:hover{background:var(--teal-2);border-color:var(--teal-2)}
   .vbtn.is-copied{border-color:var(--teal);background:var(--mint);color:var(--teal-2)}
   .vnote{margin:8px 0 0;font-size:11.5px;color:var(--muted-2);line-height:1.6;word-break:keep-all}
   .vnote a{color:var(--teal-ink);font-weight:700;text-decoration:none}
@@ -80,8 +83,7 @@
   .foot{max-width:900px;margin:0 auto;padding:14px 16px 20px;font-size:11.5px;line-height:1.75;color:var(--muted-2)}
   .foot a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
   @media (max-width:760px){
-    .vset{grid-template-columns:minmax(0,1fr);gap:22px}
-    .vcol-short{max-width:320px;margin:0 auto;width:100%}
+    .vset{gap:24px}
   }
   @media (max-width:480px){.hdr nav a{padding:7px 9px;font-size:12px}.chap button{padding:10px 8px}}
 </style>
@@ -99,29 +101,9 @@
 <main>
   <nav class="crumb" aria-label="위치 경로"><a href="https://kamf.aidodo.kr/">캄프(KAMF) 매장 찾기</a> › <span>소개 영상</span></nav>
   <h1>캄프(KAMF) 소개 영상 2편</h1>
-  <p class="sub">7분 소개 영상과 30초 쇼츠 v4(MZ 여성) — 예약번호·견적번호가 나와야 진짜 접수, 0원 · 카드 없음 · 1분</p>
+  <p class="sub">30초 쇼츠 v4(MZ 여성)와 7분 소개 영상 — 예약번호·견적번호가 나와야 진짜 접수, 0원 · 카드 없음 · 1분</p>
 
   <div class="vset" id="video-2">
-    <article class="vcol" id="promo" aria-labelledby="promoTitle">
-      <div class="player">
-        <video id="kamfVideo" controls playsinline preload="metadata" width="1280" height="720"
-          poster="/video/kamf-promo-poster.jpg"
-          src="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4">
-          브라우저가 영상을 재생하지 못하면 <a href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4">영상 파일(MP4)을 직접 열어</a> 볼 수 있습니다.
-        </video>
-      </div>
-      <div class="vcap">
-        <span class="vtag">① 7분 소개 영상 · 16:9</span>
-        <h2 id="promoTitle">캄프 7분 소개 영상</h2>
-        <p class="desc">손님이 AI에게 묻는 시대, 매장이 AI에게 읽히는 방법 — 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담까지 (v2 · 2026-12-27).</p>
-        <div class="vacts">
-          <a class="vbtn" href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4" download>⬇ MP4 다운로드</a>
-          <button type="button" class="vbtn" data-copy="https://kamf.aidodo.kr/video/#promo">🔗 공유 링크 복사</button>
-        </div>
-        <p class="meta"><span><b>7분 22초</b></span><span>·</span><span>1280×720</span><span>·</span><span>한국어 자막 포함</span><span>·</span><span>2026-12-27 v2</span></p>
-      </div>
-    </article>
-
     <article class="vcol vcol-short" id="shorts" aria-labelledby="shortsTitle">
       <div class="short-wrap">
         <video id="kamfShorts" controls playsinline preload="none" width="1080" height="1920"
@@ -131,15 +113,36 @@
         </video>
       </div>
       <div class="vcap">
-        <span class="vtag">② 30초 쇼츠 v4 · 9:16 · MZ 여성</span>
+        <span class="vtag">① 30초 쇼츠 v4 · 9:16 · MZ 여성</span>
         <h2 id="shortsTitle">다른 가게는 AI로 예약 받는데, 사장님 가게는?</h2>
         <p class="desc">예약 전화 놓치셨나요? 클로드에 한 줄이면 예약번호·견적번호까지 나옵니다. 말만 하고 끝나면 가짜 — 번호가 나와야 진짜 접수. 사장님 화면엔 한 줄로, 0원 · 카드 없음 · 1분.</p>
         <div class="vacts">
+          <a class="vbtn vbtn-cta" href="https://kamf.aidodo.kr/guide/claude-test/">내 가게 무료로 시험하기 →</a>
           <a class="vbtn" href="/video/kamf-shorts-30s-v4.mp4" download="kamf-shorts-30s-v4.mp4">⬇ MP4 다운로드</a>
           <button type="button" class="vbtn" data-copy="https://kamf.aidodo.kr/video/#shorts">🔗 공유 링크 복사</button>
         </div>
         <p class="meta"><span><b>30초</b></span><span>·</span><span>1080×1920 (9:16)</span><span>·</span><span>MZ 여성 목소리 v4</span><span>·</span><span>한국어 자막 포함</span><span>·</span><span>2026-12-29</span></p>
-        <p class="vnote">※ 예약·견적은 접수(요청)이고, 확정은 사장님 확인 뒤입니다. 영상 속 접수번호·예약번호는 실제 접수 화면이며 이름·연락처·요청 메모는 가림 처리했습니다. <a href="https://kamf.aidodo.kr/guide/claude-test/">내 가게 무료로 시험하기 →</a></p>
+        <p class="vnote">※ 예약·견적은 접수(요청)이고, 확정은 사장님 확인 뒤입니다. 영상 속 접수번호·예약번호는 실제 접수 화면이며 이름·연락처·요청 메모는 가림 처리했습니다.</p>
+      </div>
+    </article>
+
+    <article class="vcol" id="promo" aria-labelledby="promoTitle">
+      <div class="player">
+        <video id="kamfVideo" controls playsinline preload="metadata" width="1280" height="720"
+          poster="/video/kamf-promo-poster.jpg"
+          src="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4">
+          브라우저가 영상을 재생하지 못하면 <a href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4">영상 파일(MP4)을 직접 열어</a> 볼 수 있습니다.
+        </video>
+      </div>
+      <div class="vcap">
+        <span class="vtag">② 7분 전체 소개 영상 · 16:9</span>
+        <h2 id="promoTitle">캄프 7분 소개 영상</h2>
+        <p class="desc"><strong>자세히 보고 싶다면 · 미팅·영업 설명용 7분 소개</strong> — 손님이 AI에게 묻는 시대, 매장이 AI에게 읽히는 방법: 매장 카메라·AI 검색, 익산 서울식당·디자인웍스 사례, Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담까지 (v2 · 2026-12-27).</p>
+        <div class="vacts">
+          <a class="vbtn" href="https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4" download>⬇ MP4 다운로드</a>
+          <button type="button" class="vbtn" data-copy="https://kamf.aidodo.kr/video/#promo">🔗 공유 링크 복사</button>
+        </div>
+        <p class="meta"><span><b>7분 22초</b></span><span>·</span><span>1280×720</span><span>·</span><span>한국어 자막 포함</span><span>·</span><span>2026-12-27 v2</span></p>
       </div>
     </article>
   </div>

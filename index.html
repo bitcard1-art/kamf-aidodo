@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261228buydesk1">
-<link rel="stylesheet" href="assets/place.css?v=20261229audit123">
+<link rel="stylesheet" href="assets/place.css?v=20261230shortstop">
 <link rel="stylesheet" href="assets/smb-admin.css?v=20261229smbadmin1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
@@ -1653,20 +1653,21 @@
   </div>
 </div>
 
-<!-- 캄프 7분 소개 영상 모달 (2026-12-27) — 첫 화면 1줄 링크로만 열린다 · 영상은 열 때 받는다(preload=none) -->
+<!-- 30초로 보는 캄프 모달 (2026-12-29 — 30초 쇼츠 v4가 전면, 7분 전체 소개는 /video/ 아래 카드) — 첫 화면 1줄 링크로만 열린다 · 영상은 열 때 받는다(preload=none) -->
 <div class="modal" id="kamfVideoModal" role="dialog" aria-modal="true" aria-labelledby="kamfVideoTitle" hidden>
   <div class="modal-veil" data-kvclose></div>
-  <div class="modal-card kv-card" role="document">
+  <div class="modal-card kv-card kv-card-short" role="document">
     <div class="modal-head">
       <div>
-        <h3 id="kamfVideoTitle">캄프 7분 소개 영상</h3>
-        <p>Claude 요청 → 가견적 접수·메일 → 판크(PANC) AI 명함 상담 흐름 포함</p>
+        <h3 id="kamfVideoTitle">30초로 보는 캄프</h3>
+        <p>다른 가게는 AI로 예약 받는데, 사장님 가게는? · 0원 · 카드 없음 · 1분</p>
       </div>
       <button type="button" class="modal-x" data-kvclose aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
     </div>
     <div class="modal-body kv-body">
-      <video class="kv-video" controls playsinline preload="none" width="1280" height="720"></video>
-      <p class="kv-foot"><a class="kv-full" href="/video/">⛶ 전체 화면으로 보기 · 챕터 안내 →</a><span class="kv-hint">자막이 작으면 전체 화면으로 보세요</span></p>
+      <video class="kv-video kv-video-short" controls playsinline preload="none" width="1080" height="1920" poster="/video/kamf-shorts-30s-v4-poster.png"></video>
+      <p class="kv-foot"><a class="kv-cta" href="/guide/claude-test/">내 가게 무료로 시험하기 →</a><a class="kv-full" href="/video/">⛶ 전체 화면 · 7분 소개 보기 →</a></p>
+      <p class="kv-hint kv-hint-short">7분 전체 소개 영상은 <a href="/video/#promo">/video/</a> 아래 카드에 있습니다 · 자막이 작으면 전체 화면으로 보세요</p>
     </div>
   </div>
 </div>
@@ -1904,7 +1905,7 @@
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
 <script defer src="assets/kamf-page-registry.js?v=20261229reg10"></script>
 <script defer src="assets/kamf-hira-aliases.js?v=20261228hira1"></script>
-<script defer src="assets/app.js?v=20261229audit123"></script>
+<script defer src="assets/app.js?v=20261230shortstop"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);

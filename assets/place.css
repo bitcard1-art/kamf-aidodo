@@ -2546,22 +2546,30 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
 .df-dt-hero{position:relative;margin:11px 0 0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#EEF2EF;aspect-ratio:16/10;}
 .df-dt-hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
 .cat-thumb-tag{position:absolute;right:8px;bottom:8px;margin:0;font-size:10.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;color:#fff;background:rgba(12,31,28,.62);border-radius:999px;padding:4px 8px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
-/* 2026-12-27 — 캄프 7분 소개 영상 모달 */
+/* 2026-12-27 — 캄프 소개 영상 모달 */
 /* 2026-12-27 (뮤즈 P1) — 모바일에서 영상 모달을 거의 풀폭으로(자막 판독) + 전체화면 링크를 버튼으로 */
+/* 2026-12-29 — 30초 쇼츠 v4(9:16) 전면 · 7분 소개는 /video/ 아래 카드 */
 .kv-card{width:min(920px,100%);}
+.kv-card-short{width:min(520px,100%);}
 .kv-body{padding-top:10px;}
 .kv-video{width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:#0B1F1C;display:block;}
-.kv-foot{margin:10px 0 0;font-size:12.5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;}
+.kv-video-short{width:min(100%,300px);margin:0 auto;aspect-ratio:9/16;}
+.kv-foot{margin:10px 0 0;font-size:12.5px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;}
 .kv-foot a{color:var(--teal-ink);font-weight:700;text-decoration:none;}
-.kv-foot a.kv-full{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--teal);color:#fff;font-weight:800;font-size:12.8px;line-height:1.2;white-space:nowrap;}
-.kv-foot a.kv-full:hover{background:var(--teal-2);}
+.kv-foot a.kv-full{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--teal-ink);font-weight:800;font-size:12.8px;line-height:1.2;white-space:nowrap;}
+.kv-foot a.kv-full:hover{background:var(--mint);border-color:var(--mint-2);}
+.kv-foot a.kv-cta{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--teal);color:#fff;font-weight:800;font-size:13px;line-height:1.2;white-space:nowrap;}
+.kv-foot a.kv-cta:hover{background:var(--teal-2);}
 .kv-hint{font-size:11.5px;color:var(--muted);}
+.kv-hint-short{margin:8px 0 0;text-align:center;word-break:keep-all;}
+.kv-hint-short a{color:var(--teal-ink);font-weight:700;text-decoration:none;}
 @media (max-width:600px){
   #kamfVideoModal{padding:8px;}
   #kamfVideoModal .modal-head{padding:14px 14px 0;}
   #kamfVideoModal .modal-head h3{font-size:16.5px;}
   #kamfVideoModal .modal-body{padding:10px 8px 12px;}
   #kamfVideoModal .kv-video{border-radius:10px;}
+  #kamfVideoModal .kv-video-short{width:min(100%,264px);}
   .kv-foot{justify-content:center;}
   .kv-hint{width:100%;text-align:center;order:2;}
 }

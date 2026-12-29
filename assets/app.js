@@ -4818,7 +4818,7 @@
             /* 2026-12-27 — 첫 화면 링크(소개 영상 · AI 상담 · 사장님 무료 등록 안내)를 지도 위 오버레이에서 내려
                하단 시트 맨 위로 옮긴다. 지도 핀·클러스터 숫자를 가리지 않고, 오른쪽 정렬 배너가 잘리지 않게 좌측 정렬·줄바꿈. */
             '<div class="df-quicklinks" id="dfQuickLinks">' +
-              '<button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('캄프 7분 소개 영상 보기', 'Watch the 7-min KAMF intro', 'Xem video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画を見る', '觀看 KAMF 7 分鐘介紹影片') + '</button>' +
+              '<button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('30초로 보는 캄프', 'See KAMF in 30 seconds', 'Xem KAMF trong 30 giây', '30秒で見るKAMF', '30 秒認識 KAMF') + '</button>' +
               '<button type="button" class="df-videoai" data-csopen-hero aria-haspopup="dialog">🤖 ' + L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
               '<a class="df-forowners" href="/for-owners/">🏪 ' + L5('사장님 무료 등록 안내', 'Free owner sign-up guide', 'Hướng dẫn đăng ký chủ quán miễn phí', 'オーナー無料登録ガイド', '老闆免費登錄說明') + '<span>' + L5('등록비 0원 · 수수료 0%', '₩0 setup · 0% commission', '0 đồng · 0% hoa hồng', '登録料0・手数料0%', '登錄費 0 · 手續費 0%') + '</span> →</a>' +
             '</div>' +
@@ -11789,9 +11789,9 @@
     setTimeout(sync, 1800);
   }
 
-  /* 캄프 소개 영상 모달 (2026-12-27) — 첫 화면의 1줄 링크로만 열린다.
-     영상은 api.aidodo.kr/media 정적 스트리밍(HTTP Range) · 40.5MiB 720p v2 · 열 때만 받는다(preload=none). */
-  const KAMF_VIDEO_URL = 'https://api.aidodo.kr/media/kamf-promo-20261227-v2.mp4';
+  /* 30초로 보는 캄프 모달 (2026-12-29 — 30초 쇼츠 v4를 전면으로, 7분 소개는 /video/ 아래 카드) — 첫 화면의 1줄 링크로만 열린다.
+     영상은 /video/kamf-shorts-30s-v4.mp4(9:16 · 1080×1920) · 열 때만 받는다(preload=none). */
+  const KAMF_VIDEO_URL = '/video/kamf-shorts-30s-v4.mp4';
   function openKamfVideo() {
     const m = document.getElementById('kamfVideoModal');
     if (!m) return;
@@ -15884,7 +15884,7 @@
       /* 2026-12-27 — 손님 섹션 「🤖 AI 상담」 1줄 — 누르면 서랍을 닫고 cs.aidodo.kr AI 상담 창을 연다 (모바일 플로팅 버튼 숨김의 본문 입구) */
       html += dwRow('🤖', L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢'), L5('이용 안내·AI 상담원에게 바로 묻기', 'How to use it · ask the AI support agent', 'Hướng dẫn sử dụng · hỏi tư vấn AI', '使い方・AI相談員にすぐ聞く', '使用說明・立即詢問 AI 諮詢員'), 'data-csopen-hero');
       /* 2026-12-27 — 메뉴 서랍「소개 영상」 1줄 링크 → /video/ 전용 페이지 */
-      html += '<a class="dw-item" href="/video/"><span class="dw-emo" aria-hidden="true">🎬</span><span class="dw-txt"><b>' + L5('소개 영상', 'Intro video', 'Video giới thiệu', '紹介動画', '介紹影片') + '</b><em>' + L5('캄프 7분 소개 영상', '7-minute KAMF introduction', 'Video giới thiệu KAMF 7 phút', 'KAMF 7分紹介動画', 'KAMF 7 分鐘介紹影片') + '</em></span></a>';
+      html += '<a class="dw-item" href="/video/"><span class="dw-emo" aria-hidden="true">🎬</span><span class="dw-txt"><b>' + L5('소개 영상', 'Intro video', 'Video giới thiệu', '紹介動画', '介紹影片') + '</b><em>' + L5('30초 쇼츠 · 7분 전체 소개', '30-sec shorts · 7-min full intro', 'Shorts 30 giây · giới thiệu đầy đủ 7 phút', '30秒ショート・7分の全体紹介', '30 秒短片 · 7 分鐘完整介紹') + '</em></span></a>';
       html += dwRow('📅', L5('내 예약/문의', 'My bookings & questions', 'Đặt chỗ & câu hỏi của tôi', '私の予約・問い合わせ', '我的預約與詢問'), L5('내가 정리한 예약·문의', 'My booking notes', 'Ghi chú đặt chỗ của tôi', '整理した予約・問い合わせ', '我整理的預約與詢問'), 'data-gmy="book"');
       html += dwRow('⭐', L5('내 리뷰/찜', 'My reviews & favorites', 'Đánh giá & yêu thích', '私の口コミ・お気に入り', '我的評論與收藏'), L5('내가 쓴 리뷰·찜한 가게', 'My reviews and saved shops', 'Đánh giá và quán đã thích', '書いた口コミ・お気に入り', '我寫的評論與收藏的店'), 'data-gmy="fav"');
       html += '<p class="dw-kicker is-main">' + L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆') + '</p>';
@@ -18311,7 +18311,7 @@
         return;
       }
       if (t.closest('[data-pclose]')) { dfUserCloseModal('pickleModal'); return; }
-      /* ── 캄프 7분 소개 영상 모달 (2026-12-27) ── */
+      /* ── 30초로 보는 캄프 모달 (2026-12-29 · 30초 쇼츠 v4) ── */
       if (t.closest('[data-kamf-video-open]')) { e.preventDefault(); closePlaceDrawer(); openKamfVideo(); return; }
       if (t.closest('[data-kvclose]')) { e.preventDefault(); closeKamfVideo(); return; }
       if (t.closest('[data-pickle-oneclick]')) { e.preventDefault(); pickleOneClick(); return; }
