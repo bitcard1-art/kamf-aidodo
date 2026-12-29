@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>클로드(Claude)에서 우리 가게 예약·사전 주문 직접 테스트하기 | KAMF · AIDODO</title>
-<meta name="description" content="캄프에 가게를 등록한 사장님이 클로드(Claude)에 질문을 복사해 붙여 넣어 가게 발견·예약 접수·사전 주문(픽업)·공공 행정 안내를 직접 시험하는 실전 가이드. 복사 버튼 질문 4종, 정상 결과 확인법, 안 나올 때 확인할 3가지를 정리했습니다.">
+<meta name="description" content="다른 가게는 이미 AI로 받고 있는데, 사장님 가게는 하셨나요? 캄프에 가게를 등록한 사장님이 클로드(Claude)에 질문을 복사해 붙여 넣어 가게 발견·견적 요청·예약 접수·사전 주문(픽업)·공공 행정 안내를 직접 시험하는 실전 가이드. 복사 버튼 질문 5종, 정상 결과 확인법, 안 나올 때 확인할 3가지를 정리했습니다.">
 <link rel="canonical" href="https://kamf.aidodo.kr/guide/claude-test/">
 <meta name="robots" content="index,follow">
-<meta name="keywords" content="클로드 예약 테스트, 캄프 MCP 테스트, 클로드 사전 주문">
+<meta name="keywords" content="클로드 예약 테스트, 클로드 견적 요청, 캄프 MCP 테스트, 클로드 사전 주문">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="KAMF · AIDODO">
 <meta property="og:title" content="클로드(Claude)에서 우리 가게 예약·사전 주문 직접 테스트하기">
-<meta property="og:description" content="캄프에 가게를 등록한 사장님이 클로드(Claude)에 질문을 복사해 붙여 넣어 가게 발견·예약 접수·사전 주문(픽업)·공공 행정 안내를 직접 시험하는 실전 가이드. 복사 버튼 질문 4종, 정상 결과 확인법, 안 나올 때 확인할 3가지를 정리했습니다.">
+<meta property="og:description" content="다른 가게는 이미 AI로 받고 있는데, 사장님 가게는 하셨나요? 캄프에 가게를 등록한 사장님이 클로드(Claude)에 질문을 복사해 붙여 넣어 가게 발견·견적 요청·예약 접수·사전 주문(픽업)·공공 행정 안내를 직접 시험하는 실전 가이드. 복사 버튼 질문 5종, 정상 결과 확인법, 안 나올 때 확인할 3가지를 정리했습니다.">
 <meta property="og:url" content="https://kamf.aidodo.kr/guide/claude-test/">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary">
@@ -23,7 +23,7 @@
       "@type": "HowTo",
       "@id": "https://kamf.aidodo.kr/guide/claude-test/#howto",
       "name": "클로드(Claude)에서 우리 가게 예약·사전 주문 직접 테스트하기",
-      "description": "캄프에 가게를 등록한 사장님이 클로드(Claude)에 질문을 복사해 붙여 넣어 가게 발견·예약 접수·사전 주문(픽업)·공공 행정 안내를 직접 시험하는 실전 가이드. 복사 버튼 질문 4종, 정상 결과 확인법, 안 나올 때 확인할 3가지를 정리했습니다.",
+      "description": "다른 가게는 이미 AI로 받고 있는데, 사장님 가게는 하셨나요? 캄프에 가게를 등록한 사장님이 클로드(Claude)에 질문을 복사해 붙여 넣어 가게 발견·견적 요청·예약 접수·사전 주문(픽업)·공공 행정 안내를 직접 시험하는 실전 가이드. 복사 버튼 질문 5종, 정상 결과 확인법, 안 나올 때 확인할 3가지를 정리했습니다.",
       "inLanguage": "ko",
       "dateModified": "2026-12-29",
       "mainEntityOfPage": {
@@ -34,7 +34,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "준비 — 클로드(Claude)에서 「AIDODO 캄프」 커넥터 연결 상태 확인",
-          "text": "클로드(claude.ai)에 들어가 오른쪽 위 프로필 → 설정(Settings) → 커넥터(Connectors)를 엽니다. 「AIDODO 캄프」 옆이 연결됨(Connected)으로 보이면 준비 완료입니다. 끊겨 있으면 [연결]을 눌러 다시 연결하고, 대화에서 커넥터(도구)가 켜져 있는지 확인합니다. 캄프가 클로드에서 쓰도록 열어 둔 MCP 주소는 두 개입니다 — 가게 검색·예약·견적 요청 https://api.aidodo.kr/mcp/kamf (도구 kamf_search_stores · kamf_request_quote · kamf_check_request), 사전 주문(픽업) https://api.aidodo.kr/mcp/kamf-preorder (도구 kamf_preorder_create · kamf_preorder_check · kamf_preorder_history · kamf_preorder_respond). 둘 다 별도 로그인 키 없이 열리는 게스트용 주소입니다. 'AIDODO 캄프 커넥터에 어떤 도구가 연결돼 있어?'라고 물어 kamf_ 도구 이름이 보이면 정상입니다. 질문 ④ 공공 행정 안내만은 캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public (kamf_public_search · kamf_public_card)이 함께 연결돼 있을 때 카드가 나옵니다.",
+          "text": "클로드(claude.ai)에 들어가 오른쪽 위 프로필 → 설정(Settings) → 커넥터(Connectors)를 엽니다. 「AIDODO 캄프」 옆이 연결됨(Connected)으로 보이면 준비 완료입니다. 끊겨 있으면 [연결]을 눌러 다시 연결하고, 대화에서 커넥터(도구)가 켜져 있는지 확인합니다. 캄프가 클로드에서 쓰도록 열어 둔 MCP 주소는 두 개입니다 — 가게 검색·견적·예약 요청 https://api.aidodo.kr/mcp/kamf (도구 kamf_search_stores · kamf_request_quote · kamf_check_request), 사전 주문(픽업) https://api.aidodo.kr/mcp/kamf-preorder (도구 kamf_preorder_create · kamf_preorder_check · kamf_preorder_history · kamf_preorder_respond). 둘 다 별도 로그인 키 없이 열리는 게스트용 주소입니다. 'AIDODO 캄프 커넥터에 어떤 도구가 연결돼 있어?'라고 물어 kamf_ 도구 이름이 보이면 정상입니다. 질문 ⑤ 공공 행정 안내만은 캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public (kamf_public_search · kamf_public_card)이 함께 연결돼 있을 때 카드가 나옵니다.",
           "url": "https://kamf.aidodo.kr/guide/claude-test/#step-1"
         },
         {
@@ -47,58 +47,65 @@
         {
           "@type": "HowToStep",
           "position": 3,
-          "name": "질문 ② — 예약 접수 테스트",
-          "text": "우리 가게에 예약 요청이 들어오는지 봅니다. 질문을 보내면 클로드가 kamf_search_stores로 가게를 찾고 kamf_request_quote(request_type=booking)로 예약 '요청'을 접수합니다. 예약자 이름과 연락처를 먼저 물으면 답한 뒤 보내면 됩니다. 예약 접수는 사장님이 무료로 시작(동의)한 매장에서만 열립니다.",
+          "name": "질문 ② — 견적서 요청 테스트",
+          "text": "견적서 요청은 예약과 달리 '얼마에 해 줄 수 있나'를 묻는 창구입니다. 질문을 보내면 클로드가 kamf_search_stores로 가게를 찾고 kamf_request_quote(request_type=quote)로 견적 '요청'을 접수합니다. 접수번호는 KMQ-YYYYMMDD-XXXX로 예약(KMB-…)과 구분됩니다. 접수는 요청일 뿐 확정 견적이 아니고, 금액·일정은 사장님(사람) 회신으로 정해집니다. 이름·연락처를 먼저 물으면 답한 뒤 보냅니다.",
           "url": "https://kamf.aidodo.kr/guide/claude-test/#step-3"
         },
         {
           "@type": "HowToStep",
           "position": 4,
-          "name": "질문 ③ — 사전 주문(픽업) 테스트",
-          "text": "다음 날 아침 찾아갈 물건을 미리 주문하는 사전 주문(픽업) 테스트입니다. 질문을 보내면 클로드가 kamf_preorder_create 도구를 부릅니다. 다만 지금은 사전 주문 저장소(DB) 활성화 전이라, 접수번호 대신 '이 매장은 아직 사전 주문을 받고 있지 않습니다'라는 안내가 돌아옵니다. 연결과 질문이 도구까지 닿았는지 확인하는 테스트로 봐 주세요. 저장소가 열리고 사장님 화면 [⚙️ 사전 주문 설정]에서 사전 주문을 켜면 접수번호 KMP-YYYYMMDD-NNNN이 발급되고, 확정은 사장님 확인(입금 확인) 후입니다.",
+          "name": "질문 ③ — 예약 접수 테스트",
+          "text": "우리 가게에 예약 요청이 들어오는지 봅니다. 질문을 보내면 클로드가 kamf_search_stores로 가게를 찾고 kamf_request_quote(request_type=booking)로 예약 '요청'을 접수합니다. 예약자 이름과 연락처를 먼저 물으면 답한 뒤 보내면 됩니다. 예약 접수는 사장님이 무료로 시작(동의)한 매장에서만 열립니다.",
           "url": "https://kamf.aidodo.kr/guide/claude-test/#step-4"
         },
         {
           "@type": "HowToStep",
           "position": 5,
-          "name": "질문 ④ — 공공 행정 안내 테스트",
-          "text": "가게 운영에 필요한 공공 행정 안내를 물어보는 테스트입니다. 캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public 의 kamf_public_search가 국민비서 알림 카드에서 관련 항목(예: pub-091 건강진단결과서(구 보건증) 만료일 안내, pub-124 식품위생교육 알림)과 다음 단계 3줄, 공식 창구를 찾아 줍니다. 이 커넥터가 연결돼 있지 않으면 클로드가 일반 웹 검색으로 답하거나 도구를 찾지 못할 수 있습니다. 카드는 공식 안내문이 아닌 참고용 정리이고, 캄프는 대신 신청·납부하지 않습니다.",
+          "name": "질문 ④ — 사전 주문(픽업) 테스트",
+          "text": "다음 날 아침 찾아갈 물건을 미리 주문하는 사전 주문(픽업) 테스트입니다. 김밥·떡·빵·반찬·도시락·꽃집·정육점 등 미리 주문해 놓고 찾아가는 가게라면 어디든 같은 질문으로 테스트할 수 있습니다. 질문을 보내면 클로드가 kamf_preorder_create 도구를 부릅니다. 다만 지금은 사전 주문 저장소(DB) 활성화 전(순차 오픈)이라, 접수번호 대신 '이 매장은 아직 사전 주문을 받고 있지 않습니다'라는 안내가 돌아옵니다. 연결과 질문이 도구까지 닿았는지 확인하는 테스트로 봐 주세요. 저장소가 열리고 사장님 화면 [⚙️ 사전 주문 설정]에서 사전 주문을 켜면 접수번호 KMP-YYYYMMDD-NNNN이 발급되고, 확정은 사장님 확인(입금 확인) 후입니다.",
           "url": "https://kamf.aidodo.kr/guide/claude-test/#step-5"
         },
         {
           "@type": "HowToStep",
           "position": 6,
-          "name": "정상 결과 확인법 — 질문별로 무엇이 보이면 정상인가",
-          "text": "① 가게 발견: 상호·업종·주소·영업시간·전화가 담긴 매장 카드가 나오고, 사장님 연결 매장이면 예약 링크(https://kamf.aidodo.kr/#store-seoul/reserve 같은 주소)와 메뉴·영업시간이 함께 나옵니다. '사장님 미연결 — 메뉴·리뷰·사진은 아직 등록되지 않았습니다'로 나오면 아직 사장님 연결 전입니다. ② 예약 접수: 접수번호 KMB-YYYYMMDD-XXXX와 '매장 확인 대기'가 보이면 정상입니다. 이어서 '내 예약 접수번호 상태 확인해 줘'라고 물으면 kamf_check_request가 상태와 사장님 회신(있을 때)을 돌려줍니다. ③ 사전 주문: 도구 kamf_preorder_create가 불리고, 지금은 '아직 사전 주문을 받고 있지 않습니다(preorder_disabled)' 안내가 돌아오면 정상입니다. ④ 공공 행정: pub-091·pub-124 같은 카드 번호와 다음 단계 3줄, 공식 창구 링크가 보이면 정상입니다.",
+          "name": "질문 ⑤ — 공공 행정 안내 테스트",
+          "text": "가게 운영에 필요한 공공 행정 안내를 물어보는 테스트입니다. 캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public 의 kamf_public_search가 국민비서 알림 카드에서 관련 항목(예: pub-091 건강진단결과서(구 보건증) 만료일 안내, pub-124 식품위생교육 알림)과 다음 단계 3줄, 공식 창구를 찾아 줍니다. 이 커넥터가 연결돼 있지 않으면 클로드가 일반 웹 검색으로 답하거나 도구를 찾지 못할 수 있습니다. 카드는 공식 안내문이 아닌 참고용 정리이고, 캄프는 대신 신청·납부하지 않습니다.",
           "url": "https://kamf.aidodo.kr/guide/claude-test/#step-6"
         },
         {
           "@type": "HowToStep",
           "position": 7,
-          "name": "안 나올 때 ① — 가게 등록(사장님 무료 시작) 확인",
-          "text": "가게가 검색에 안 나오거나 예약 접수에서 '아직 KAMF 사장님 연결(동의)이 없어 견적·문의 접수가 열려 있지 않습니다'가 나오면, 먼저 kamf.aidodo.kr에서 [사장님 등록] → AIDODO 통합 로그인으로 무료 시작(동의)을 마쳤는지 확인합니다. 로그인이 곧 무료 동의이고 카드 등록은 없습니다. 사장님 연결 전 매장은 공개 정보만 보이고 메뉴·리뷰·사진은 '미등록'으로 표시되며 예약·사전 주문 접수가 열리지 않습니다.",
+          "name": "정상 결과 확인법 — 질문별로 무엇이 보이면 정상인가",
+          "text": "① 가게 발견: 상호·업종·주소·영업시간·전화가 담긴 매장 카드가 나오고, 사장님 연결 매장이면 예약 링크(https://kamf.aidodo.kr/#store-seoul/reserve 같은 주소)와 메뉴·영업시간이 함께 나옵니다. '사장님 미연결 — 메뉴·리뷰·사진은 아직 등록되지 않았습니다'로 나오면 아직 사장님 연결 전입니다. ② 견적 요청: 접수번호 KMQ-YYYYMMDD-XXXX와 '접수(확정 아님)'가 보이면 정상입니다. 인테리어·시공처럼 공개 단가 범위가 있는 업종이면 'AI 참고 범위'가 함께 나오고, 아니면 안내 문구만 나옵니다 — 어느 쪽이든 확정 견적이 아닙니다. ③ 예약 접수: 접수번호 KMB-YYYYMMDD-XXXX와 '매장 확인 대기'가 보이면 정상입니다. 이어서 '내 예약 접수번호 상태 확인해 줘'라고 물으면 kamf_check_request가 상태와 사장님 회신(있을 때)을 돌려줍니다. ④ 사전 주문: 도구 kamf_preorder_create가 불리고, 지금은 '아직 사전 주문을 받고 있지 않습니다(preorder_disabled)' 안내가 돌아오면 정상입니다(저장소 순차 오픈). ⑤ 공공 행정: pub-091·pub-124 같은 카드 번호와 다음 단계 3줄, 공식 창구 링크가 보이면 정상입니다.",
           "url": "https://kamf.aidodo.kr/guide/claude-test/#step-7"
         },
         {
           "@type": "HowToStep",
           "position": 8,
-          "name": "안 나올 때 ② — 메뉴·가격 입력 확인",
-          "text": "매장 카드에 메뉴나 가격이 비어 있으면 사장님 화면 ☰ → 「📝 가게 정보·메뉴 고치기」에서 영업시간·메뉴·가격을 정리합니다. 지금 메뉴 편집 저장은 체험(내 화면에만)이고, 서버에 저장되는 정본은 「⚙️ 사전 주문 설정 → 🧾 품목·단가」입니다. 사전 주문 품목·단가를 넣어 두면 AI가 읽을 품목과 가격이 생기고, 사전 주문이 켜졌을 때 단가가 자동으로 채워집니다. 확인되지 않은 메뉴·가격은 AI가 지어내지 않고 '아직 등록되지 않았습니다'라고 안내합니다.",
+          "name": "안 나올 때 ① — 가게 등록(사장님 무료 시작) 확인",
+          "text": "가게가 검색에 안 나오거나 견적·예약 접수에서 '아직 KAMF 사장님 연결(동의)이 없어 견적·문의 접수가 열려 있지 않습니다'가 나오면, 먼저 kamf.aidodo.kr에서 [사장님 등록] → AIDODO 통합 로그인으로 무료 시작(동의)을 마쳤는지 확인합니다. 로그인이 곧 무료 동의이고 카드 등록은 없습니다. 판크(PANC)를 따로 깔거나 만들지 않아도, 캄프(kamf.aidodo.kr)에 무료로 가게만 등록하면 바로 쓸 수 있습니다. 사장님 연결 전 매장은 공개 정보만 보이고 메뉴·리뷰·사진은 '미등록'으로 표시되며 견적·예약·사전 주문 접수가 열리지 않습니다.",
           "url": "https://kamf.aidodo.kr/guide/claude-test/#step-8"
         },
         {
           "@type": "HowToStep",
           "position": 9,
-          "name": "안 나올 때 ③ — 대표 이미지·주소 확인",
-          "text": "가게가 검색에 잘 안 잡히면 대표 이미지와 주소를 확인합니다. 주소는 도로명·동까지 실제 가게 위치와 맞아야 하고, 지역을 물을 때는 '용인시 수지구'처럼 시·군·구를 붙여 적어야 합니다. 대표 이미지가 있으면 매장 카드가 더 잘 보이고, 사장님 화면 「📝 가게 정보·메뉴 고치기」에서 전화·주소·영업시간·대표 사진을 최신으로 맞춰 둡니다.",
+          "name": "안 나올 때 ② — 메뉴·가격 입력 확인",
+          "text": "매장 카드에 메뉴나 가격이 비어 있으면 사장님 화면 ☰ → 「📝 가게 정보·메뉴 고치기」에서 영업시간·메뉴·가격을 정리합니다. 지금 메뉴 편집 저장은 체험(내 화면에만)이고, 서버에 저장되는 정본은 「⚙️ 사전 주문 설정 → 🧾 품목·단가」입니다. 사전 주문 품목·단가를 넣어 두면 AI가 읽을 품목과 가격이 생기고, 사전 주문이 켜졌을 때 단가가 자동으로 채워집니다. 확인되지 않은 메뉴·가격은 AI가 지어내지 않고 '아직 등록되지 않았습니다'라고 안내합니다.",
           "url": "https://kamf.aidodo.kr/guide/claude-test/#step-9"
         },
         {
           "@type": "HowToStep",
           "position": 10,
+          "name": "안 나올 때 ③ — 대표 이미지·주소 확인",
+          "text": "가게가 검색에 잘 안 잡히면 대표 이미지와 주소를 확인합니다. 주소는 도로명·동까지 실제 가게 위치와 맞아야 하고, 지역을 물을 때는 '용인시 수지구'처럼 시·군·구를 붙여 적어야 합니다. 대표 이미지가 있으면 매장 카드가 더 잘 보이고, 사장님 화면 「📝 가게 정보·메뉴 고치기」에서 전화·주소·영업시간·대표 사진을 최신으로 맞춰 둡니다.",
+          "url": "https://kamf.aidodo.kr/guide/claude-test/#step-10"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 11,
           "name": "그래도 안 되면 — 고객센터 · 기술 지원 cs.aidodo.kr",
           "text": "세 가지를 확인했는데도 답이 이상하거나 도구가 안 불리면, 가게 이름·물어본 질문·클로드 화면에 나온 답을 적어 https://cs.aidodo.kr 로 문의합니다. 커넥터 화면의 이름과 메뉴 위치는 클로드 업데이트에 따라 달라질 수 있으니, 연결 주소 두 개(https://api.aidodo.kr/mcp/kamf · https://api.aidodo.kr/mcp/kamf-preorder)와 도구 이름을 함께 적어 주면 빠르게 확인할 수 있습니다.",
-          "url": "https://kamf.aidodo.kr/guide/claude-test/#step-10"
+          "url": "https://kamf.aidodo.kr/guide/claude-test/#step-11"
         }
       ]
     },
@@ -109,10 +116,26 @@
       "mainEntity": [
         {
           "@type": "Question",
+          "name": "판크(PANC)를 꼭 만들어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 판크(PANC)를 따로 깔거나 만들지 않아도, 캄프(kamf.aidodo.kr)에 무료로 가게만 등록(사장님 무료 시작)하면 클로드(Claude) 커넥터로 바로 테스트할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "클로드(Claude)에서 테스트하려면 무엇부터 해야 하나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "클로드 설정 → 커넥터에서 「AIDODO 캄프」가 연결됨(Connected)인지 확인합니다. 주소는 https://api.aidodo.kr/mcp/kamf (가게 검색·예약·견적 요청)와 https://api.aidodo.kr/mcp/kamf-preorder (사전 주문) 두 개입니다. 그리고 캄프에 가게를 등록(사장님 무료 시작)해 둬야 내 가게가 검색되고 예약 접수가 열립니다."
+            "text": "클로드 설정 → 커넥터에서 「AIDODO 캄프」가 연결됨(Connected)인지 확인합니다. 주소는 https://api.aidodo.kr/mcp/kamf (가게 검색·견적·예약 요청)와 https://api.aidodo.kr/mcp/kamf-preorder (사전 주문) 두 개입니다. 그리고 캄프에 가게를 등록(사장님 무료 시작)해 둬야 내 가게가 검색되고 견적·예약 접수가 열립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "견적서 요청은 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "질문 ②처럼 견적서를 요청하면 kamf_request_quote(request_type=quote)로 접수되고 접수번호 KMQ-YYYYMMDD-XXXX가 발급됩니다. 접수는 요청일 뿐 확정 견적이 아니고, 금액·일정은 사장님(사람) 회신으로 정해집니다."
           }
         },
         {
@@ -128,7 +151,7 @@
           "name": "사전 주문 테스트가 '아직 사전 주문을 받고 있지 않습니다'로 나옵니다.",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "지금은 사전 주문 저장소(DB) 활성화 전이라 정상입니다. 질문이 kamf_preorder_create 도구까지 닿았는지 확인하는 테스트로 봐 주세요. 저장소가 열리고 사장님 화면 [⚙️ 사전 주문 설정]에서 사전 주문을 켜면 접수번호 KMP-YYYYMMDD-NNNN이 발급됩니다."
+            "text": "지금은 사전 주문 저장소(DB) 활성화 전(순차 오픈)이라 정상입니다. 질문이 kamf_preorder_create 도구까지 닿았는지 확인하는 테스트로 봐 주세요. 저장소가 열리고 사장님 화면 [⚙️ 사전 주문 설정]에서 사전 주문을 켜면 접수번호 KMP-YYYYMMDD-NNNN이 발급됩니다."
           }
         },
         {
@@ -407,13 +430,15 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <nav class="crumbs" aria-label="위치"><a href="/guide/">가이드 홈</a><i>/</i><span>소상공인 · 캄프</span></nav>
 <span class="pill">소상공인 · 캄프</span>
 <h1>클로드(Claude)에서 우리 가게 예약·사전 주문 직접 테스트하기</h1>
-<p class="lead">캄프에 가게를 등록한 사장님이 클로드(Claude)에 질문을 복사해 붙여 넣어 가게 발견·예약 접수·사전 주문(픽업)·공공 행정 안내를 직접 시험하는 실전 가이드. 복사 버튼 질문 4종, 정상 결과 확인법, 안 나올 때 확인할 3가지를 정리했습니다.</p>
-<div class="meta"><span>기준일 <b>2026-12-29</b></span><span class="dot">·</span><span><b>10</b>단계</span><span class="dot">·</span><span>FAQ <b>5</b>문항</span><span class="dot">·</span><span>원본 <b>kamf.aidodo.kr</b></span></div>
+<p class="lead">다른 가게는 이미 AI로 받고 있는데, 사장님 가게는 하셨나요? 캄프에 가게를 등록한 사장님이 클로드(Claude)에 질문을 복사해 붙여 넣어 가게 발견·견적 요청·예약 접수·사전 주문(픽업)·공공 행정 안내를 직접 시험하는 실전 가이드. 복사 버튼 질문 5종, 정상 결과 확인법, 안 나올 때 확인할 3가지를 정리했습니다.</p>
+<div class="meta"><span>기준일 <b>2026-12-29</b></span><span class="dot">·</span><span><b>11</b>단계</span><span class="dot">·</span><span>FAQ <b>7</b>문항</span><span class="dot">·</span><span>원본 <b>kamf.aidodo.kr</b></span></div>
 <div class="sumcard"><h2>한눈에 보기</h2><ol>
-<li><span class="n">1</span><span><b>준비</b> · 클로드(Claude) 설정 → 커넥터에서 「AIDODO 캄프」 연결 상태 확인 — 주소 2개 · 가게 검색·예약·견적 https://api.aidodo.kr/mcp/kamf · 사전 주문 https://api.aidodo.kr/mcp/kamf-preorder</span></li>
-<li><span class="n">2</span><span><b>질문 4종</b> · ① 가게 발견 → ② 예약 접수 → ③ 사전 주문(픽업) → ④ 공공 행정 안내 — 복사 버튼으로 그대로 전송</span></li>
-<li><span class="n">3</span><span><b>확인</b> · 정상 결과에서 무엇을 봐야 하는지, 안 나올 때는 가게 등록·메뉴/가격 입력·대표 이미지/주소 3가지를 점검</span></li>
-<li><span class="n">4</span><span><b>솔직히</b> · 사전 주문은 지금 저장소(DB) 활성화 전이라 접수 대신 '아직 사전 주문을 받고 있지 않습니다' 안내가 돌아옵니다</span></li>
+<li><span class="n">1</span><span><b>핵심</b> · 단순 가게 검색과 달리, 클로드(AI)에서 ① 견적서 요청 · ② 예약 · ③ 사전 주문(픽업)까지 한 번에 이어지는 실전 경험</span></li>
+<li><span class="n">2</span><span><b>준비</b> · 클로드(Claude) 설정 → 커넥터에서 「AIDODO 캄프」 연결 상태 확인 — 주소 2개 · 견적·예약 https://api.aidodo.kr/mcp/kamf · 사전 주문 https://api.aidodo.kr/mcp/kamf-preorder</span></li>
+<li><span class="n">3</span><span><b>진입장벽 없음</b> · 판크(PANC)를 따로 깔거나 만들지 않아도, 캄프(kamf.aidodo.kr)에 무료로 가게만 등록하면 바로 쓸 수 있습니다</span></li>
+<li><span class="n">4</span><span><b>질문 5종</b> · ① 가게 발견 → ② 견적 요청 → ③ 예약 접수 → ④ 사전 주문(픽업) → ⑤ 공공 행정 안내 — 복사 버튼으로 그대로 전송</span></li>
+<li><span class="n">5</span><span><b>확인</b> · 정상 결과에서 무엇을 봐야 하는지, 안 나올 때는 가게 등록·메뉴/가격 입력·대표 이미지/주소 3가지를 점검</span></li>
+<li><span class="n">6</span><span><b>솔직히</b> · 사전 주문은 지금 저장소(DB) 활성화 전(순차 오픈)이라 접수 대신 '아직 사전 주문을 받고 있지 않습니다' 안내가 돌아옵니다</span></li>
 </ol></div>
 </div>
 </section>
@@ -423,39 +448,42 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <section class="sec" id="steps">
 <p class="eyebrow">HOW TO</p>
 <h2>단계별 따라하기</h2>
-<p class="sec-sub">캄프에 가게를 등록한 사장님이 클로드(Claude)에서 「AIDODO 캄프」 MCP 커넥터를 연결해, 손님이 AI에게 묻는 것처럼 우리 가게를 찾게 하고 예약·사전 주문을 요청해 보는 실전 테스트입니다. 질문 4종은 복사 버튼을 눌러 그대로 붙여 넣으면 됩니다.</p>
+<p class="sec-sub">단순 가게 검색과 달리, 클로드(AI)에서 ① 견적서 요청 · ② 예약 · ③ 사전 주문(픽업)까지 한 번에 이어지는 실전 경험입니다. 다른 가게는 이미 AI로 받고 있는데, 사장님 가게는 하셨나요? 캄프에 가게를 등록한 사장님이 클로드(Claude)에서 「AIDODO 캄프」 MCP 커넥터를 연결해, 손님이 AI에게 묻는 것처럼 우리 가게를 찾게 하고 견적·예약·사전 주문을 요청해 보는 실전 테스트입니다. 질문 5종은 복사 버튼을 눌러 그대로 붙여 넣으면 됩니다.</p>
 <div class="steps">
 <article class="step no-shot" id="step-1">
-<div class="step-body"><div class="step-num">1</div><div class="step-txt"><h3>준비 — 클로드(Claude)에서 「AIDODO 캄프」 커넥터 연결 상태 확인</h3><p>클로드(claude.ai)에 들어가 오른쪽 위 프로필 → 설정(Settings) → 커넥터(Connectors)를 엽니다. 「AIDODO 캄프」 옆이 연결됨(Connected)으로 보이면 준비 완료입니다. 끊겨 있으면 [연결]을 눌러 다시 연결하고, 대화에서 커넥터(도구)가 켜져 있는지 확인합니다. 캄프가 클로드에서 쓰도록 열어 둔 MCP 주소는 두 개입니다 — 가게 검색·예약·견적 요청 https://api.aidodo.kr/mcp/kamf (도구 kamf_search_stores · kamf_request_quote · kamf_check_request), 사전 주문(픽업) https://api.aidodo.kr/mcp/kamf-preorder (도구 kamf_preorder_create · kamf_preorder_check · kamf_preorder_history · kamf_preorder_respond). 둘 다 별도 로그인 키 없이 열리는 게스트용 주소입니다. 'AIDODO 캄프 커넥터에 어떤 도구가 연결돼 있어?'라고 물어 kamf_ 도구 이름이 보이면 정상입니다. 질문 ④ 공공 행정 안내만은 캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public (kamf_public_search · kamf_public_card)이 함께 연결돼 있을 때 카드가 나옵니다.</p></div></div>
+<div class="step-body"><div class="step-num">1</div><div class="step-txt"><h3>준비 — 클로드(Claude)에서 「AIDODO 캄프」 커넥터 연결 상태 확인</h3><p>클로드(claude.ai)에 들어가 오른쪽 위 프로필 → 설정(Settings) → 커넥터(Connectors)를 엽니다. 「AIDODO 캄프」 옆이 연결됨(Connected)으로 보이면 준비 완료입니다. 끊겨 있으면 [연결]을 눌러 다시 연결하고, 대화에서 커넥터(도구)가 켜져 있는지 확인합니다. 캄프가 클로드에서 쓰도록 열어 둔 MCP 주소는 두 개입니다 — 가게 검색·견적·예약 요청 https://api.aidodo.kr/mcp/kamf (도구 kamf_search_stores · kamf_request_quote · kamf_check_request), 사전 주문(픽업) https://api.aidodo.kr/mcp/kamf-preorder (도구 kamf_preorder_create · kamf_preorder_check · kamf_preorder_history · kamf_preorder_respond). 둘 다 별도 로그인 키 없이 열리는 게스트용 주소입니다. 'AIDODO 캄프 커넥터에 어떤 도구가 연결돼 있어?'라고 물어 kamf_ 도구 이름이 보이면 정상입니다. 질문 ⑤ 공공 행정 안내만은 캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public (kamf_public_search · kamf_public_card)이 함께 연결돼 있을 때 카드가 나옵니다.</p></div></div>
 </article>
 <article class="step no-shot" id="step-2">
 <div class="step-body"><div class="step-num">2</div><div class="step-txt"><h3>질문 ① — 가게 발견 테스트</h3><p>내 가게가 AI 검색에 잡히는지 봅니다. 아래 질문을 [복사]로 복사해 클로드에 그대로 붙여 넣습니다. ○○에는 내 가게 이름을, 앞에는 가게가 있는 시·군·구를 넣습니다. '용인시 수지구'처럼 시·군·구를 붙여 적어야 지역을 찾습니다 — '용인 수지구'처럼 '시'를 빼면 KAMF 검색이 지역을 찾지 못합니다.</p><div class="qcopy"><span class="qcopy-t">용인시 수지구 ○○식당 알려줘</span><button type="button" class="copybtn" aria-label="질문 복사">복사</button></div><p class="qcopy-hint">○○에는 내 가게 이름을 넣습니다. 지역은 '용인시 수지구'처럼 시·군·구를 붙여 적습니다.</p></div></div>
 </article>
 <article class="step" id="step-3">
-<div class="step-body"><div class="step-num">3</div><div class="step-txt"><h3>질문 ② — 예약 접수 테스트</h3><p>우리 가게에 예약 요청이 들어오는지 봅니다. 질문을 보내면 클로드가 kamf_search_stores로 가게를 찾고 kamf_request_quote(request_type=booking)로 예약 '요청'을 접수합니다. 예약자 이름과 연락처를 먼저 물으면 답한 뒤 보내면 됩니다. 예약 접수는 사장님이 무료로 시작(동의)한 매장에서만 열립니다.</p><div class="qcopy"><span class="qcopy-t">○○식당 내일 저녁 7시 2명 예약 가능해?</span><button type="button" class="copybtn" aria-label="질문 복사">복사</button></div><p class="qcopy-hint">○○에는 캄프에 등록한 내 가게 이름을 넣습니다. 클로드가 이름·연락처를 물으면 답한 뒤 보냅니다.</p></div></div>
+<div class="step-body"><div class="step-num">3</div><div class="step-txt"><h3>질문 ② — 견적서 요청 테스트</h3><p>견적서 요청은 예약과 달리 '얼마에 해 줄 수 있나'를 묻는 창구입니다. 질문을 보내면 클로드가 kamf_search_stores로 가게를 찾고 kamf_request_quote(request_type=quote)로 견적 '요청'을 접수합니다. 접수번호는 KMQ-YYYYMMDD-XXXX로 예약(KMB-…)과 구분됩니다. 접수는 요청일 뿐 확정 견적이 아니고, 금액·일정은 사장님(사람) 회신으로 정해집니다. 이름·연락처를 먼저 물으면 답한 뒤 보냅니다.</p><div class="qcopy"><span class="qcopy-t">○○식당 단체 모임 20명 견적서 요청하고 싶어</span><button type="button" class="copybtn" aria-label="질문 복사">복사</button></div><p class="qcopy-hint">○○에는 캄프에 등록한 내 가게 이름을 넣습니다. 업종에 맞게 '인테리어 30평 견적서', '단체 도시락 30개 견적서'처럼 바꿔 보세요.</p></div></div>
 <figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-store-reserve-390.png" alt="손님 화면 「예약·문의」 탭 — 예약 안내(영업시간·좌석)와 「예약 요청 보내기」 폼(이름·연락처·인원·날짜·시간)" loading="lazy" width="390" height="844"></div></div><figcaption>손님 화면 「예약·문의」 탭 — 예약 안내(영업시간·좌석)와 「예약 요청 보내기」 폼(이름·연락처·인원·날짜·시간)</figcaption></figure>
 </article>
 <article class="step" id="step-4">
-<div class="step-body"><div class="step-num">4</div><div class="step-txt"><h3>질문 ③ — 사전 주문(픽업) 테스트</h3><p>다음 날 아침 찾아갈 물건을 미리 주문하는 사전 주문(픽업) 테스트입니다. 질문을 보내면 클로드가 kamf_preorder_create 도구를 부릅니다. 다만 지금은 사전 주문 저장소(DB) 활성화 전이라, 접수번호 대신 '이 매장은 아직 사전 주문을 받고 있지 않습니다'라는 안내가 돌아옵니다. 연결과 질문이 도구까지 닿았는지 확인하는 테스트로 봐 주세요. 저장소가 열리고 사장님 화면 [⚙️ 사전 주문 설정]에서 사전 주문을 켜면 접수번호 KMP-YYYYMMDD-NNNN이 발급되고, 확정은 사장님 확인(입금 확인) 후입니다.</p><div class="qcopy"><span class="qcopy-t">○○김밥집 내일 오전 11시 김밥 10줄 픽업 주문하고 싶어</span><button type="button" class="copybtn" aria-label="질문 복사">복사</button></div><p class="qcopy-hint">○○에는 내 가게 이름을 넣습니다. 지금은 '아직 사전 주문을 받고 있지 않습니다' 안내가 정상입니다.</p></div></div>
+<div class="step-body"><div class="step-num">4</div><div class="step-txt"><h3>질문 ③ — 예약 접수 테스트</h3><p>우리 가게에 예약 요청이 들어오는지 봅니다. 질문을 보내면 클로드가 kamf_search_stores로 가게를 찾고 kamf_request_quote(request_type=booking)로 예약 '요청'을 접수합니다. 예약자 이름과 연락처를 먼저 물으면 답한 뒤 보내면 됩니다. 예약 접수는 사장님이 무료로 시작(동의)한 매장에서만 열립니다.</p><div class="qcopy"><span class="qcopy-t">○○식당 내일 저녁 7시 2명 예약 가능해?</span><button type="button" class="copybtn" aria-label="질문 복사">복사</button></div><p class="qcopy-hint">○○에는 캄프에 등록한 내 가게 이름을 넣습니다. 클로드가 이름·연락처를 물으면 답한 뒤 보냅니다.</p></div></div>
 <figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-store-preorder-390.png" alt="손님 화면 「사전주문」 탭 — 서울식당은 지금 사전 주문이 꺼져 있어 「아직 사전 주문을 받고 있지 않습니다」 안내 (설정에서 켜면 열립니다)" loading="lazy" width="390" height="844"></div></div><figcaption>손님 화면 「사전주문」 탭 — 서울식당은 지금 사전 주문이 꺼져 있어 「아직 사전 주문을 받고 있지 않습니다」 안내 (설정에서 켜면 열립니다)</figcaption></figure>
 </article>
 <article class="step no-shot" id="step-5">
-<div class="step-body"><div class="step-num">5</div><div class="step-txt"><h3>질문 ④ — 공공 행정 안내 테스트</h3><p>가게 운영에 필요한 공공 행정 안내를 물어보는 테스트입니다. 캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public 의 kamf_public_search가 국민비서 알림 카드에서 관련 항목(예: pub-091 건강진단결과서(구 보건증) 만료일 안내, pub-124 식품위생교육 알림)과 다음 단계 3줄, 공식 창구를 찾아 줍니다. 이 커넥터가 연결돼 있지 않으면 클로드가 일반 웹 검색으로 답하거나 도구를 찾지 못할 수 있습니다. 카드는 공식 안내문이 아닌 참고용 정리이고, 캄프는 대신 신청·납부하지 않습니다.</p><div class="qcopy"><span class="qcopy-t">식품위생교육이나 보건증 연장 어디서 해?</span><button type="button" class="copybtn" aria-label="질문 복사">복사</button></div><p class="qcopy-hint">그대로 보내면 됩니다. 공공 알림 커넥터(https://api.aidodo.kr/mcp/kamf-public)가 함께 연결돼 있어야 카드가 나옵니다.</p></div></div>
+<div class="step-body"><div class="step-num">5</div><div class="step-txt"><h3>질문 ④ — 사전 주문(픽업) 테스트</h3><p>다음 날 아침 찾아갈 물건을 미리 주문하는 사전 주문(픽업) 테스트입니다. 김밥·떡·빵·반찬·도시락·꽃집·정육점 등 미리 주문해 놓고 찾아가는 가게라면 어디든 같은 질문으로 테스트할 수 있습니다. 질문을 보내면 클로드가 kamf_preorder_create 도구를 부릅니다. 다만 지금은 사전 주문 저장소(DB) 활성화 전(순차 오픈)이라, 접수번호 대신 '이 매장은 아직 사전 주문을 받고 있지 않습니다'라는 안내가 돌아옵니다. 연결과 질문이 도구까지 닿았는지 확인하는 테스트로 봐 주세요. 저장소가 열리고 사장님 화면 [⚙️ 사전 주문 설정]에서 사전 주문을 켜면 접수번호 KMP-YYYYMMDD-NNNN이 발급되고, 확정은 사장님 확인(입금 확인) 후입니다.</p><div class="qcopy"><span class="qcopy-t">○○김밥집 내일 오전 11시 김밥 10줄 픽업 주문하고 싶어</span><button type="button" class="copybtn" aria-label="질문 복사">복사</button></div><p class="qcopy-hint">○○에는 내 가게 이름을 넣습니다. '○○떡집 내일 오전 10시 백설기 2kg 픽업 주문하고 싶어'처럼 떡·김밥·빵·반찬·도시락·꽃집·정육점 등 내 가게 품목으로 바꿔 보세요. 지금은 '아직 사전 주문을 받고 있지 않습니다' 안내가 정상입니다.</p></div></div>
 </article>
 <article class="step no-shot" id="step-6">
-<div class="step-body"><div class="step-num">6</div><div class="step-txt"><h3>정상 결과 확인법 — 질문별로 무엇이 보이면 정상인가</h3><p>① 가게 발견: 상호·업종·주소·영업시간·전화가 담긴 매장 카드가 나오고, 사장님 연결 매장이면 예약 링크(https://kamf.aidodo.kr/#store-seoul/reserve 같은 주소)와 메뉴·영업시간이 함께 나옵니다. '사장님 미연결 — 메뉴·리뷰·사진은 아직 등록되지 않았습니다'로 나오면 아직 사장님 연결 전입니다. ② 예약 접수: 접수번호 KMB-YYYYMMDD-XXXX와 '매장 확인 대기'가 보이면 정상입니다. 이어서 '내 예약 접수번호 상태 확인해 줘'라고 물으면 kamf_check_request가 상태와 사장님 회신(있을 때)을 돌려줍니다. ③ 사전 주문: 도구 kamf_preorder_create가 불리고, 지금은 '아직 사전 주문을 받고 있지 않습니다(preorder_disabled)' 안내가 돌아오면 정상입니다. ④ 공공 행정: pub-091·pub-124 같은 카드 번호와 다음 단계 3줄, 공식 창구 링크가 보이면 정상입니다.</p></div></div>
+<div class="step-body"><div class="step-num">6</div><div class="step-txt"><h3>질문 ⑤ — 공공 행정 안내 테스트</h3><p>가게 운영에 필요한 공공 행정 안내를 물어보는 테스트입니다. 캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public 의 kamf_public_search가 국민비서 알림 카드에서 관련 항목(예: pub-091 건강진단결과서(구 보건증) 만료일 안내, pub-124 식품위생교육 알림)과 다음 단계 3줄, 공식 창구를 찾아 줍니다. 이 커넥터가 연결돼 있지 않으면 클로드가 일반 웹 검색으로 답하거나 도구를 찾지 못할 수 있습니다. 카드는 공식 안내문이 아닌 참고용 정리이고, 캄프는 대신 신청·납부하지 않습니다.</p><div class="qcopy"><span class="qcopy-t">식품위생교육이나 보건증 연장 어디서 해?</span><button type="button" class="copybtn" aria-label="질문 복사">복사</button></div><p class="qcopy-hint">그대로 보내면 됩니다. 공공 알림 커넥터(https://api.aidodo.kr/mcp/kamf-public)가 함께 연결돼 있어야 카드가 나옵니다.</p></div></div>
 </article>
 <article class="step no-shot" id="step-7">
-<div class="step-body"><div class="step-num">7</div><div class="step-txt"><h3>안 나올 때 ① — 가게 등록(사장님 무료 시작) 확인</h3><p>가게가 검색에 안 나오거나 예약 접수에서 '아직 KAMF 사장님 연결(동의)이 없어 견적·문의 접수가 열려 있지 않습니다'가 나오면, 먼저 kamf.aidodo.kr에서 [사장님 등록] → AIDODO 통합 로그인으로 무료 시작(동의)을 마쳤는지 확인합니다. 로그인이 곧 무료 동의이고 카드 등록은 없습니다. 사장님 연결 전 매장은 공개 정보만 보이고 메뉴·리뷰·사진은 '미등록'으로 표시되며 예약·사전 주문 접수가 열리지 않습니다.</p></div></div>
+<div class="step-body"><div class="step-num">7</div><div class="step-txt"><h3>정상 결과 확인법 — 질문별로 무엇이 보이면 정상인가</h3><p>① 가게 발견: 상호·업종·주소·영업시간·전화가 담긴 매장 카드가 나오고, 사장님 연결 매장이면 예약 링크(https://kamf.aidodo.kr/#store-seoul/reserve 같은 주소)와 메뉴·영업시간이 함께 나옵니다. '사장님 미연결 — 메뉴·리뷰·사진은 아직 등록되지 않았습니다'로 나오면 아직 사장님 연결 전입니다. ② 견적 요청: 접수번호 KMQ-YYYYMMDD-XXXX와 '접수(확정 아님)'가 보이면 정상입니다. 인테리어·시공처럼 공개 단가 범위가 있는 업종이면 'AI 참고 범위'가 함께 나오고, 아니면 안내 문구만 나옵니다 — 어느 쪽이든 확정 견적이 아닙니다. ③ 예약 접수: 접수번호 KMB-YYYYMMDD-XXXX와 '매장 확인 대기'가 보이면 정상입니다. 이어서 '내 예약 접수번호 상태 확인해 줘'라고 물으면 kamf_check_request가 상태와 사장님 회신(있을 때)을 돌려줍니다. ④ 사전 주문: 도구 kamf_preorder_create가 불리고, 지금은 '아직 사전 주문을 받고 있지 않습니다(preorder_disabled)' 안내가 돌아오면 정상입니다(저장소 순차 오픈). ⑤ 공공 행정: pub-091·pub-124 같은 카드 번호와 다음 단계 3줄, 공식 창구 링크가 보이면 정상입니다.</p></div></div>
 </article>
 <article class="step no-shot" id="step-8">
-<div class="step-body"><div class="step-num">8</div><div class="step-txt"><h3>안 나올 때 ② — 메뉴·가격 입력 확인</h3><p>매장 카드에 메뉴나 가격이 비어 있으면 사장님 화면 ☰ → 「📝 가게 정보·메뉴 고치기」에서 영업시간·메뉴·가격을 정리합니다. 지금 메뉴 편집 저장은 체험(내 화면에만)이고, 서버에 저장되는 정본은 「⚙️ 사전 주문 설정 → 🧾 품목·단가」입니다. 사전 주문 품목·단가를 넣어 두면 AI가 읽을 품목과 가격이 생기고, 사전 주문이 켜졌을 때 단가가 자동으로 채워집니다. 확인되지 않은 메뉴·가격은 AI가 지어내지 않고 '아직 등록되지 않았습니다'라고 안내합니다.</p></div></div>
+<div class="step-body"><div class="step-num">8</div><div class="step-txt"><h3>안 나올 때 ① — 가게 등록(사장님 무료 시작) 확인</h3><p>가게가 검색에 안 나오거나 견적·예약 접수에서 '아직 KAMF 사장님 연결(동의)이 없어 견적·문의 접수가 열려 있지 않습니다'가 나오면, 먼저 kamf.aidodo.kr에서 [사장님 등록] → AIDODO 통합 로그인으로 무료 시작(동의)을 마쳤는지 확인합니다. 로그인이 곧 무료 동의이고 카드 등록은 없습니다. 판크(PANC)를 따로 깔거나 만들지 않아도, 캄프(kamf.aidodo.kr)에 무료로 가게만 등록하면 바로 쓸 수 있습니다. 사장님 연결 전 매장은 공개 정보만 보이고 메뉴·리뷰·사진은 '미등록'으로 표시되며 견적·예약·사전 주문 접수가 열리지 않습니다.</p></div></div>
 </article>
 <article class="step no-shot" id="step-9">
-<div class="step-body"><div class="step-num">9</div><div class="step-txt"><h3>안 나올 때 ③ — 대표 이미지·주소 확인</h3><p>가게가 검색에 잘 안 잡히면 대표 이미지와 주소를 확인합니다. 주소는 도로명·동까지 실제 가게 위치와 맞아야 하고, 지역을 물을 때는 '용인시 수지구'처럼 시·군·구를 붙여 적어야 합니다. 대표 이미지가 있으면 매장 카드가 더 잘 보이고, 사장님 화면 「📝 가게 정보·메뉴 고치기」에서 전화·주소·영업시간·대표 사진을 최신으로 맞춰 둡니다.</p></div></div>
+<div class="step-body"><div class="step-num">9</div><div class="step-txt"><h3>안 나올 때 ② — 메뉴·가격 입력 확인</h3><p>매장 카드에 메뉴나 가격이 비어 있으면 사장님 화면 ☰ → 「📝 가게 정보·메뉴 고치기」에서 영업시간·메뉴·가격을 정리합니다. 지금 메뉴 편집 저장은 체험(내 화면에만)이고, 서버에 저장되는 정본은 「⚙️ 사전 주문 설정 → 🧾 품목·단가」입니다. 사전 주문 품목·단가를 넣어 두면 AI가 읽을 품목과 가격이 생기고, 사전 주문이 켜졌을 때 단가가 자동으로 채워집니다. 확인되지 않은 메뉴·가격은 AI가 지어내지 않고 '아직 등록되지 않았습니다'라고 안내합니다.</p></div></div>
 </article>
 <article class="step no-shot" id="step-10">
-<div class="step-body"><div class="step-num">10</div><div class="step-txt"><h3>그래도 안 되면 — 고객센터 · 기술 지원 cs.aidodo.kr</h3><p>세 가지를 확인했는데도 답이 이상하거나 도구가 안 불리면, 가게 이름·물어본 질문·클로드 화면에 나온 답을 적어 https://cs.aidodo.kr 로 문의합니다. 커넥터 화면의 이름과 메뉴 위치는 클로드 업데이트에 따라 달라질 수 있으니, 연결 주소 두 개(https://api.aidodo.kr/mcp/kamf · https://api.aidodo.kr/mcp/kamf-preorder)와 도구 이름을 함께 적어 주면 빠르게 확인할 수 있습니다.</p></div></div>
+<div class="step-body"><div class="step-num">10</div><div class="step-txt"><h3>안 나올 때 ③ — 대표 이미지·주소 확인</h3><p>가게가 검색에 잘 안 잡히면 대표 이미지와 주소를 확인합니다. 주소는 도로명·동까지 실제 가게 위치와 맞아야 하고, 지역을 물을 때는 '용인시 수지구'처럼 시·군·구를 붙여 적어야 합니다. 대표 이미지가 있으면 매장 카드가 더 잘 보이고, 사장님 화면 「📝 가게 정보·메뉴 고치기」에서 전화·주소·영업시간·대표 사진을 최신으로 맞춰 둡니다.</p></div></div>
+</article>
+<article class="step no-shot" id="step-11">
+<div class="step-body"><div class="step-num">11</div><div class="step-txt"><h3>그래도 안 되면 — 고객센터 · 기술 지원 cs.aidodo.kr</h3><p>세 가지를 확인했는데도 답이 이상하거나 도구가 안 불리면, 가게 이름·물어본 질문·클로드 화면에 나온 답을 적어 https://cs.aidodo.kr 로 문의합니다. 커넥터 화면의 이름과 메뉴 위치는 클로드 업데이트에 따라 달라질 수 있으니, 연결 주소 두 개(https://api.aidodo.kr/mcp/kamf · https://api.aidodo.kr/mcp/kamf-preorder)와 도구 이름을 함께 적어 주면 빠르게 확인할 수 있습니다.</p></div></div>
 </article>
 </div>
 </section>
@@ -472,9 +500,11 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <p class="eyebrow">FAQ</p>
 <h2>자주 묻는 질문</h2>
 <div class="faq">
-<details open><summary><span class="q">Q</span><span>클로드(Claude)에서 테스트하려면 무엇부터 해야 하나요?</span><span class="pm">+</span></summary><div class="a"><p>클로드 설정 → 커넥터에서 「AIDODO 캄프」가 연결됨(Connected)인지 확인합니다. 주소는 https://api.aidodo.kr/mcp/kamf (가게 검색·예약·견적 요청)와 https://api.aidodo.kr/mcp/kamf-preorder (사전 주문) 두 개입니다. 그리고 캄프에 가게를 등록(사장님 무료 시작)해 둬야 내 가게가 검색되고 예약 접수가 열립니다.</p></div></details>
+<details open><summary><span class="q">Q</span><span>판크(PANC)를 꼭 만들어야 하나요?</span><span class="pm">+</span></summary><div class="a"><p>아니요. 판크(PANC)를 따로 깔거나 만들지 않아도, 캄프(kamf.aidodo.kr)에 무료로 가게만 등록(사장님 무료 시작)하면 클로드(Claude) 커넥터로 바로 테스트할 수 있습니다.</p></div></details>
+<details><summary><span class="q">Q</span><span>클로드(Claude)에서 테스트하려면 무엇부터 해야 하나요?</span><span class="pm">+</span></summary><div class="a"><p>클로드 설정 → 커넥터에서 「AIDODO 캄프」가 연결됨(Connected)인지 확인합니다. 주소는 https://api.aidodo.kr/mcp/kamf (가게 검색·견적·예약 요청)와 https://api.aidodo.kr/mcp/kamf-preorder (사전 주문) 두 개입니다. 그리고 캄프에 가게를 등록(사장님 무료 시작)해 둬야 내 가게가 검색되고 견적·예약 접수가 열립니다.</p></div></details>
+<details><summary><span class="q">Q</span><span>견적서 요청은 어떻게 되나요?</span><span class="pm">+</span></summary><div class="a"><p>질문 ②처럼 견적서를 요청하면 kamf_request_quote(request_type=quote)로 접수되고 접수번호 KMQ-YYYYMMDD-XXXX가 발급됩니다. 접수는 요청일 뿐 확정 견적이 아니고, 금액·일정은 사장님(사람) 회신으로 정해집니다.</p></div></details>
 <details><summary><span class="q">Q</span><span>예약 질문을 보냈는데 예약이 확정된 건가요?</span><span class="pm">+</span></summary><div class="a"><p>아닙니다. 접수번호 KMB-YYYYMMDD-XXXX가 발급되고 '매장 확인 대기'로 남는 요청입니다. 확정은 사장님(사람)이 확인한 뒤이고, 확정 전 결제는 없습니다.</p></div></details>
-<details><summary><span class="q">Q</span><span>사전 주문 테스트가 '아직 사전 주문을 받고 있지 않습니다'로 나옵니다.</span><span class="pm">+</span></summary><div class="a"><p>지금은 사전 주문 저장소(DB) 활성화 전이라 정상입니다. 질문이 kamf_preorder_create 도구까지 닿았는지 확인하는 테스트로 봐 주세요. 저장소가 열리고 사장님 화면 [⚙️ 사전 주문 설정]에서 사전 주문을 켜면 접수번호 KMP-YYYYMMDD-NNNN이 발급됩니다.</p></div></details>
+<details><summary><span class="q">Q</span><span>사전 주문 테스트가 '아직 사전 주문을 받고 있지 않습니다'로 나옵니다.</span><span class="pm">+</span></summary><div class="a"><p>지금은 사전 주문 저장소(DB) 활성화 전(순차 오픈)이라 정상입니다. 질문이 kamf_preorder_create 도구까지 닿았는지 확인하는 테스트로 봐 주세요. 저장소가 열리고 사장님 화면 [⚙️ 사전 주문 설정]에서 사전 주문을 켜면 접수번호 KMP-YYYYMMDD-NNNN이 발급됩니다.</p></div></details>
 <details><summary><span class="q">Q</span><span>공공 행정 질문은 어떤 도구가 답하나요?</span><span class="pm">+</span></summary><div class="a"><p>캄프 공공 알림 커넥터 https://api.aidodo.kr/mcp/kamf-public 의 kamf_public_search가 국민비서 알림 카드(예: pub-091 건강진단결과서(구 보건증) 만료일 안내, pub-124 식품위생교육 알림)에서 다음 단계와 공식 창구를 찾습니다. 공식 안내문이 아닌 참고용 정리이고, 캄프는 대신 신청·납부하지 않습니다.</p></div></details>
 <details><summary><span class="q">Q</span><span>내 가게가 검색에 안 나오면 무엇을 확인하나요?</span><span class="pm">+</span></summary><div class="a"><p>① 가게 등록(사장님 무료 시작) ② 메뉴·가격 입력 ③ 대표 이미지·주소 세 가지를 확인합니다. 지역 이름은 '용인시 수지구'처럼 시·군·구를 붙여 물어보세요.</p></div></details>
 </div>
@@ -484,22 +514,23 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <h2>AI에게 이렇게 물어보세요</h2>
 <div class="ai-card">
 <div class="row"><span class="k">MCP 엔드포인트</span><code>https://api.aidodo.kr/mcp/kamf · https://api.aidodo.kr/mcp/kamf-preorder · 공공 알림 https://api.aidodo.kr/mcp/kamf-public</code></div>
-<div class="row"><span class="k">도구</span><span>kamf_search_stores · kamf_request_quote(booking) · kamf_check_request · kamf_preorder_create · kamf_preorder_check · kamf_preorder_history · kamf_preorder_respond · kamf_public_search · kamf_public_card (무토큰 게스트)</span></div>
+<div class="row"><span class="k">도구</span><span>kamf_search_stores · kamf_request_quote(quote·booking) · kamf_check_request · kamf_preorder_create · kamf_preorder_check · kamf_preorder_history · kamf_preorder_respond · kamf_public_search · kamf_public_card (무토큰 게스트)</span></div>
 <ul>
 <li>“용인시 수지구 ○○식당 알려줘”</li>
+<li>“○○식당 단체 모임 20명 견적서 요청하고 싶어”</li>
 <li>“○○식당 내일 저녁 7시 2명 예약 가능해?”</li>
 <li>“○○김밥집 내일 오전 11시 김밥 10줄 픽업 주문하고 싶어”</li>
 <li>“식품위생교육이나 보건증 연장 어디서 해?”</li>
 </ul>
-<p class="note">클로드(Claude)에서 「AIDODO 캄프」 커넥터가 연결돼 있으면 위 질문을 그대로 보내 테스트할 수 있습니다. 예약·사전 주문 접수는 '요청'일 뿐 확정이 아니고, 확정·결제는 사장님(사람) 확인 뒤입니다.</p>
+<p class="note">클로드(Claude)에서 「AIDODO 캄프」 커넥터가 연결돼 있으면 위 질문을 그대로 보내 테스트할 수 있습니다. 견적·예약·사전 주문 접수는 '요청'일 뿐 확정이 아니고, 금액·일정·확정·결제는 사장님(사람) 회신 뒤입니다.</p>
 </div>
 </section>
 <section class="sec" id="limits">
 <p class="eyebrow">NOTICE</p>
 <h2>알아 두실 점 · 주의</h2>
 <ul class="warn">
-<li>예약 질문은 '요청'입니다 — 접수번호 KMB-…가 나와도 확정이 아니고, 사장님(사람) 확인 후 확정입니다. 확정 전 결제는 없습니다.</li>
-<li>사전 주문은 지금 저장소(DB) 활성화 전이라 접수가 열려 있지 않습니다 — '아직 사전 주문을 받고 있지 않습니다' 안내가 정상입니다.</li>
+<li>견적서 요청·예약 질문은 '요청'입니다 — 접수번호 KMQ-…(견적)·KMB-…(예약)가 나와도 확정이 아니고, 금액·일정·확정은 사장님(사람) 회신 뒤입니다. 확정 전 결제는 없습니다.</li>
+<li>사전 주문은 지금 저장소(DB) 활성화 전(순차 오픈)이라 접수가 열려 있지 않습니다 — '아직 사전 주문을 받고 있지 않습니다' 안내가 정상입니다.</li>
 <li>공공 행정 안내는 참고용 정리이며 공식 안내문이 아닙니다. 캄프는 대신 신청·납부하지 않습니다.</li>
 <li>가게 검색 결과의 순위는 보장하지 않고, 사장님 연결 전 매장은 메뉴·리뷰·사진이 '미등록'으로 표시됩니다.</li>
 <li>클로드의 커넥터 화면 이름·메뉴 위치는 클로드 업데이트에 따라 달라질 수 있습니다. 커넥터 목록에서 「AIDODO 캄프」와 주소 두 개를 확인하면 됩니다.</li>
@@ -521,8 +552,8 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 </div>
 </div>
 <section class="cta-band"><div class="wrap"><div class="in">
-<h2>지금 바로 시작해 보세요</h2>
-<p>캄프 가게 등록·지도 목록은 무료입니다. 테스트 질문은 가게 등록(사장님 무료 시작)을 마친 뒤 클로드(Claude)에서 보내 보세요.</p>
+<h2>다른 가게는 이미 AI로 받고 있는데, 사장님 가게는 하셨나요?</h2>
+<p>캄프 가게 등록·지도 목록은 무료 · 카드 등록 없음. 등록(사장님 무료 시작)을 마친 뒤 클로드(Claude)에서 테스트 질문을 보내 보세요.</p>
 <a class="go" href="https://kamf.aidodo.kr/#apply">내 가게 무료로 시작 →</a>
 </div></div></section>
 </main>
