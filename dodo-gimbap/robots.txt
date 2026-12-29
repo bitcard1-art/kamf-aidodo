@@ -1,5 +1,3 @@
-# robots.txt — kamf.aidodo.kr/dodo-gimbap/ (테스트용 데모 매장)
-# 테스트용 데모 매장 — 실제 영업 매장 아님. 검색 색인에서 제외합니다.
+# robots.txt — kamf.aidodo.kr/dodo-gimbap/
 User-agent: *
-Noindex: /
-Disallow: /
+Allow: /

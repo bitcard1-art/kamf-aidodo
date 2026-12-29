@@ -7835,6 +7835,7 @@
       for (let n = 0; n < p2.names.length; n++) {
         if (dfPageNormName(p2.names[n]) === nm) {
           if (p2.slug === 'seoul-sikdang' && !/익산/.test(String(it.address || ''))) break;  /* 동명 다른 업체 방지 */
+          if (p2.slug === 'dodo-gimbap' && !/용인/.test(String(it.address || ''))) break;  /* 동명 다른 업체 방지 (분당 수내동 도도김밥) */
           return p2.store_key || p2.slug || '';
         }
       }
