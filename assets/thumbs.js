@@ -1,4 +1,4 @@
-/* KAMF · AIDODO — 매장 카드·상세 썸네일 헬퍼 (2026-12-21 v2 · 업종 51종)
+/* KAMF · AIDODO — 매장 카드·상세 썸네일 헬퍼 (2026-12-29 v3 · 업종 52종 — gas 주유소 추가)
    규칙:
      1) 매장 데이터에 실사진(photo_url · image_url · photos[0] · raw_sources 이미지 · 사장님 등록 사진)이
         있으면 그것을 먼저 쓴다. 로딩 실패(onerror)하면 업종 대표 이미지로 자연스럽게 바꾼다.
@@ -15,7 +15,7 @@
 (function () {
   var BASE = 'assets/thumbs/';
 
-  /* 실제 파일이 있는 업종 키 51종 (기존 13 + 세부 38) */
+  /* 실제 파일이 있는 업종 키 52종 (기존 13 + 세부 38 + gas) */
   var KEYS = {
     /* 기존 13 */
     food: 1, cafe: 1, dessert: 1, spa: 1, hotel: 1, shop: 1, clinic: 1, edu: 1, finance: 1,
@@ -26,7 +26,7 @@
     noodles: 1, seafood: 1, bar: 1, western: 1, bakery: 1,
     hair: 1, nail: 1, skincare: 1, dental: 1, pharmacy: 1, fitness: 1,
     realestate: 1, grocery: 1, convenience: 1, fashion: 1, cosmetics: 1, florist: 1,
-    auto: 1, laundry: 1, interior: 1, karaoke: 1, resort: 1, cleaning: 1,
+    auto: 1, gas: 1, laundry: 1, interior: 1, karaoke: 1, resort: 1, cleaning: 1,
     butcher: 1, photo: 1, print: 1, travel: 1
   };
 
@@ -157,7 +157,11 @@
     ['fashion',        /의류|의복|패션|신발|가방|잡화|한복|가발|유아용\s?의류|섬유\s?·\s?의복|boutique|clothing|fashion|apparel/i],
 
     /* 서비스·여가·숙박 */
-    ['auto',           /자동차|모터사이클|타이어|주유|충전소|오토바이|카센터|정비\s?소|auto\s?repair|car\s?wash|car\s?repair|auto\s?shop/i],
+    /* 주유소 — 2026-12-29 「임시 대표 이미지」 교체: 주유소·주유소 부설 매장이 auto(정비소) → service(사무실) 사진으로
+       뜨던 것을 주유소 전용 대표 이미지(gas)로. 편의점 규칙보다 앞에 두지 않는다(편의점은 편의점 사진, 이름에 주유소가 든
+       매장만 key() 맨 위 GAS_NAME 에서 gas 로 보낸다). */
+    ['gas',            /주유소|주유\s?점|셀프\s?주유|주유\s?충전|LPG|충전소|연료\s?소매/i],
+    ['auto',           /자동차|모터사이클|타이어|오토바이|카센터|정비\s?소|auto\s?repair|car\s?wash|car\s?repair|auto\s?shop/i],
     ['laundry',        /세탁|빨래방|드라이\s?크리닝|크리닝|dry\s?clean|laundry|의류\s?\/\s?이불\s?수선/i],
     ['cleaning',       /청소(?!년)|방제|소독|구충|cleaning|pest\s?control/i],
     ['interior',       /인테리어|건축\s?설계|실내\s?장식|리모델링|interior\s?design|remodel/i],
@@ -206,6 +210,9 @@
   /* 한식 뭉뚱그림 버킷 키 — 공공데이터 소분류가 '백반/한정식' 하나로 뭉쳐 있어도
      상호에 구체 요리(찌개·국밥·족발·숯불갈비·칼국수·쌀국수…)가 있으면 그쪽 이미지가 더 정확하다. */
   var GENERIC_FOOD_KEYS = { korean_baekban: 1, food: 1 };
+  /* 상호에 주유소가 든 매장(예: 씨유풍덕천주유소점 — 주유소 자리의 CU 편의점, 종합 소매 · 편의점)을 gas 로 보내는 이름 규칙 (2026-12-29).
+     '가스충전' 은 에어컨 가스충전(중고가전) 매장을 잘못 잡으므로 LPG충전만 본다. */
+  var GAS_NAME = /주유소|주유\s?점|셀프\s?주유|LPG\s?충전/;
 
   /* 매장명 키워드는 업종 결이 맞는 대분류에서만 쓴다(오탐 방지). L 이 없으면(해외·수집 DB 일부) 허용. */
   function nameAllowed(key, L) {
@@ -220,6 +227,7 @@
       return /소매|부동산|사업|과학|기술/.test(L);
     }
     if (key === 'auto') return /수리|개인|소매|운수|과학|기술/.test(L);
+    if (key === 'gas') return /수리|개인|소매|운수|과학|기술|음식|숙박/.test(L);
     if (key === 'hotel' || key === 'resort') return /숙박|음식|소매|기타/.test(L);
     if (key === 'edu') return /교육|소매|음식|기타|예술|스포츠/.test(L);
     if (key === 'clinic') return /보건|의료|기타|수리|개인|소매/.test(L);
@@ -269,6 +277,10 @@
     var nm = nameStr(it);
     var k;
 
+    /* 0. 주유소 부설 매장 — 상호에 「주유소」가 든 매장은 업종이 편의점이어도 주유소 대표 이미지(gas).
+       씨유풍덕천주유소점(종합 소매 · 편의점, 포은대로 402)처럼 주유소 자리의 편의점은 주유소+편의점 건물이 보이는 사진이 맞다 (2026-12-29). */
+    if (GAS_NAME.test(nm) && nameAllowed('gas', L)) return 'gas';
+
     /* A. 소분류·명시 카테고리 */
     k = matchRules(t.specific);
     if (k && !GENERIC_FOOD_KEYS[k]) return k;
@@ -295,9 +307,11 @@
 
   function path(k) { return BASE + (KEYS[k] ? k : 'default') + '.webp'; }
 
-  /* ── 3단계 업종별 기본 대표 썸네일 10종 (640×400 WebP · 2026-12-27) ─────────────
+  /* ── 3단계 업종별 기본 대표 썸네일 12종 (640×400 WebP · 2026-12-27 → 2026-12-29 convenience·gas 추가) ─────────────
      실제 매장 사진이 없는 매장(/p/ 동적 페이지 · 메인 상세 시트)의 「임시 대표 이미지」.
-     세부 51종 키를 10종(음식·카페·숙박·뷰티·병원·인테리어·소매·교육·스포츠·서비스)으로 묶는다. */
+     세부 52종 키를 12종(음식·카페·숙박·뷰티·병원·인테리어·소매·편의점·주유소·교육·스포츠·서비스)으로 묶는다.
+     · 2026-12-29 — 편의점이 retail(도자기·소품샵) · 주유소가 service(사무실)로 잘못 붙던 것을 각각
+       편의점 내부(convenience) · 주유소 전경(gas) 전용 사진으로 분리. */
   var CAT_BASE = '/assets/cat-thumbs/';
   var CAT_OF = {
     korean_baekban: 'food', korean_bbq: 'food', korean_soup: 'food', jokbal: 'food', bunsik: 'food',
@@ -308,7 +322,8 @@
     hair: 'beauty', nail: 'beauty', skincare: 'beauty', spa: 'beauty',
     clinic: 'health', dental: 'health', pharmacy: 'health',
     interior: 'interior',
-    shop: 'retail', grocery: 'retail', convenience: 'retail', fashion: 'retail', butcher: 'retail', florist: 'retail', cosmetics: 'retail',
+    shop: 'retail', grocery: 'retail', fashion: 'retail', butcher: 'retail', florist: 'retail', cosmetics: 'retail',
+    convenience: 'convenience', gas: 'gas',
     edu: 'edu',
     fitness: 'sport', leisure: 'sport', karaoke: 'sport', travel: 'sport',
     finance: 'service', corporate: 'service', service: 'service', auto: 'service', laundry: 'service',
