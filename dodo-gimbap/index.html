@@ -551,10 +551,13 @@
       }
       var b = res.body || {};
       var rno = b.receipt_no || '';
-      try { localStorage.setItem('kamf.dodo-gimbap.lastBooking', JSON.stringify({ receipt: rno, at: new Date().toISOString(), status: b.status || '' })); } catch (err) {}
+      var st = b.status_public || b.status || '';
+      var stMap = { awaiting_approval: '매장 확인 대기', pending: '매장 확인 대기', confirmed: '예약 확정', approved: '예약 확정', declined: '예약 거절', rejected: '예약 거절' };
+      var stLabel = stMap[st] || st || '매장 확인 대기';
+      try { localStorage.setItem('kamf.dodo-gimbap.lastBooking', JSON.stringify({ receipt: rno, at: new Date().toISOString(), status: st })); } catch (err) {}
       show('<div class="ok"><b>예약 요청이 접수되었습니다 (데모)</b>' +
         '<div>접수번호 <span class="rec-no" id="dgReceipt">' + esc(rno) + '</span></div>' +
-        '<div>상태: ' + esc(b.status_label_ko || b.status || '매장 확인 대기') + '</div>' +
+        '<div>상태: ' + esc(stLabel) + (st ? ' <span class="note" style="display:inline;margin:0">(' + esc(st) + ')</span>' : '') + '</div>' +
         '<div style="margin-top:6px">' + esc(b.message_ko || '') + '</div>' +
         '<div style="margin-top:6px"><a href="' + esc(API + '/v1/kamf/bookings/' + encodeURIComponent(rno)) + '" target="_blank" rel="noopener">접수 상태 조회 (JSON) →</a></div>' +
         '<div class="note" style="margin-top:6px">테스트용 데모 매장 — 실제 예약·방문은 없습니다.</div></div>');
