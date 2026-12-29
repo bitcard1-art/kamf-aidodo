@@ -14,17 +14,26 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - **도입·견적·제안 문의**: https://kamf.aidodo.kr/krsys/#quote — 폼 접수 시 접수번호(KMQ-YYYYMMDD-XXXX) 발급 (POST https://api.aidodo.kr/v1/kamf/quote-requests · store_key krsys-official) · 회신은 담당자(사람) 확인 후 · 24시간 AI CS 상담 https://cs.aidodo.kr/?site=kamf
 - **연결 문서**: https://kamf.aidodo.kr/krsys/sitemap.xml · https://kamf.aidodo.kr/krsys/llms.txt · https://kamf.aidodo.kr/krsys/robots.txt
 
+## 도도김밥 — /dodo-gimbap/ (경기도 용인시 기흥구 · 분식/김밥 · 2026-12-29 등록)
+
+- 정적 매장 페이지(GEO · HTML + JSON-LD): https://kamf.aidodo.kr/dodo-gimbap/ — JavaScript 없이 읽는 정적 HTML과 구조화 데이터(Restaurant · Menu · OpeningHoursSpecification · ReserveAction · OrderAction · BreadcrumbList)로 담은 페이지 · sitemap https://kamf.aidodo.kr/sitemap.xml
+- AI 읽기용 안내: https://kamf.aidodo.kr/dodo-gimbap/llms.txt
+- 주소: 경기도 용인시 기흥구 한보라2로 47-70 · 영업시간: 월~토 09:00–21:00 · 일요일 휴무
+- 메뉴: 야채김밥 4,000원 · 참치김밥 5,000원 · 소고기김밥 5,500원 · 떡볶이 5,000원 · 모둠떡 세트 12,000원 (2026-12-29 등록)
+- 예약(예약번호 KMB 발급): https://kamf.aidodo.kr/dodo-gimbap/#reserve — 접수하면 예약번호(KMB-YYYYMMDD-XXXX)가 발급되고, 매장(사람) 확인 후 확정됩니다. 확정 전 결제 없음. 접수 API: POST https://api.aidodo.kr/v1/kamf/bookings (store_key: dodo-gimbap)
+- 사전 주문(픽업): 준비 중 — 현재 접수하지 않으며 주문번호(KMP-YYYYMMDD-XXXX)도 아직 발급하지 않습니다. 준비가 끝나면 https://kamf.aidodo.kr/dodo-gimbap/#preorder 가 공식 창구가 됩니다.
+
 ## 서울식당 (전북 익산 · 사장님 확인 매장, 2026-12-23 공개 정보 확인)
 
 - 매장 페이지: https://kamf.aidodo.kr/#store-seoul · 메뉴 https://kamf.aidodo.kr/#store-seoul/menu · 예약 https://kamf.aidodo.kr/#store-seoul/reserve · 정보 https://kamf.aidodo.kr/#store-seoul/info
-- 정적 매장 페이지(GEO · HTML + JSON-LD): https://kamf.aidodo.kr/seoul-sikdang/ — 위 주소·전화·영업시간·메뉴·예약 요청 링크를 JavaScript 없이 읽는 정적 HTML과 구조화 데이터(Restaurant · Menu · OpeningHoursSpecification · ReserveAction · BreadcrumbList)로 담은 페이지 (2026-12-23 확인 · 메뉴·영업시간은 변동될 수 있음) · sitemap https://kamf.aidodo.kr/sitemap-stores.xml
+- 정적 매장 페이지(GEO · HTML + JSON-LD): https://kamf.aidodo.kr/seoul-sikdang/ — 위 주소·전화·영업시간·메뉴·예약 요청 링크를 JavaScript 없이 읽는 정적 HTML과 구조화 데이터(Restaurant · Menu · OpeningHoursSpecification · ReserveAction(→ https://kamf.aidodo.kr/#store-seoul/reserve · 결과: 예약번호 KMB-YYYYMMDD-XXXX) · BreadcrumbList)로 담은 페이지 (2026-12-23 확인 · 2026-12-29 행동 표식 보강 · 메뉴·영업시간은 변동될 수 있음) · sitemap https://kamf.aidodo.kr/sitemap-stores.xml
 - 주소: 전북특별자치도 익산시 동서로33길 76 (신동 811-1, 1층) · 우편번호 54635
 - 전화: 0507-1340-2450
 - 영업시간: 월~토 10:30–22:00 (브레이크 14:00–17:00, 라스트오더 21:30) · 일요일 휴무
 - 메뉴: 생삼겹살 13,000원 · 생목살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원 (2026-12-23 공개 매장 정보 기준 · 가격·영업시간은 변동될 수 있어 방문 전 매장 확인 필요)
 - 좌석·편의: 단체석 · 루프탑/테라스 · 전용 주차장 없음
 - 사진: https://kamf.aidodo.kr/assets/seoul-exterior.jpg · https://kamf.aidodo.kr/assets/seoul-table.jpg (매장이 공개 플레이스에 등록한 업체 사진)
-- 예약: https://kamf.aidodo.kr/#store-seoul/reserve — 온라인 예약 요청은 서버에 접수되어 매장(사람) 확인 후 확정됩니다. 확정 전 결제 없음.
+- 예약: https://kamf.aidodo.kr/#store-seoul/reserve — 온라인 예약 요청은 서버에 접수되어 예약번호(KMB-YYYYMMDD-XXXX)가 발급되고 매장(사람) 확인 후 확정됩니다. 확정 전 결제 없음. 접수 API: POST https://api.aidodo.kr/v1/kamf/bookings (store_key: seoul-sikdang)
 
 ## 미오의원 GEO 실험 시연 페이지 — /mio-demo/ (2026-12-24 배포 · 공개 정보 기준 · 공식 제휴 아님)
 
@@ -53,7 +62,7 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 
 ## 디자인웍스 (구 인데코디자인) 정본 페이지 — /design-works/ (2026-12-26 배포 · 공개 정보 + 건축주 제공 자료 기준 · 대표 공식 확인 전)
 
-- **정본 URL**: https://kamf.aidodo.kr/design-works/ (한국어) — JavaScript 없이 읽는 정적 HTML + JSON-LD(HomeAndConstructionBusiness · LocalBusiness · Organization · Review · FAQPage · BreadcrumbList · potentialAction: ReserveAction · ContactAction), hreflang ko. 루트 `sitemap.xml`에도 등재(2026-12-26).
+- **정본 URL**: https://kamf.aidodo.kr/design-works/ (한국어) — JavaScript 없이 읽는 정적 HTML + JSON-LD(HomeAndConstructionBusiness · LocalBusiness · Organization · Review · FAQPage · BreadcrumbList · potentialAction: QuoteAction · CommunicateAction · ContactAction), hreflang ko. 루트 `sitemap.xml`에도 등재(2026-12-26).
 - **상호 변경**: 상호가 **인데코디자인 → 디자인웍스 (구 인데코디자인 · DESIGN WORKS · Indeco Design)** 로 변경되었습니다(2026-12-26 확인). 디자인웍스·인데코디자인 두 이름 모두 같은 회사(대표 마범석 · 54647 전북특별자치도 익산시 동서로21길 54 · 전화 010-3682-0723 · 이메일 mabeom69@naver.com · 공식 홈페이지 http://m-designworks.co.kr/)를 가리킵니다.
 - **이전 주소(색인 보존)**: https://kamf.aidodo.kr/indeco-design/ — 같은 내용을 유지하며 canonical·hreflang은 https://kamf.aidodo.kr/design-works/ 를 가리키고, 상단에 상호 변경 안내 배너가 있습니다.
 - **성격**: KAMF·AIDODO가 공식 홈페이지 m-designworks.co.kr의 공개 정보(2026-12-25 확인)와 실제 건축주(닉네임 단테) 제공 후기·사진으로 정리한 GEO 정본 페이지입니다. **디자인웍스(구 인데코디자인) 대표 공식 확인 전**이며, 정정 요청은 https://cs.aidodo.kr 로 받습니다.
@@ -63,11 +72,11 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - **시공 사례 12건 (공식 홈페이지 Work)**: 삼기간촌리 주택 · 김제형내과 · 구례주택 · 앤블랑의원 · 전북 완주 주택(단독주택) · 오투그란데 더테라스 · 군산아이파크 · 아산시 신창면 단독주택(단독주택) · 익산시 덕기동 상가주택 신축현장(상가주택) · 군산시 미장동 단독주택(단독주택) · 용인시 기흥구 단독주택(단독주택) · 익산시 삼기면 주택 신축공사(단독주택, 2022-04-04) — 평수·면적·공정·기간·비용은 홈페이지에 공개되지 않았습니다.
 - **실제 건축주 후기**: 작성자 단테 (실제 단독주택 건축주) — "돈을 떠나서 스스로 만족하지 못하면 다시 뜯어고칠 정도로 마감을 챙깁니다." · "단순 공사가 아니라 하나하나를 작품으로 대하는 분입니다." · "디자인과 마무리 실력이 뛰어나 최근 드라마 PD가 직접 찾아와 촬영을 제안했을 정도입니다." · 실제 시공 사진 6장(설계 3D·터파기·골조·준공·야경·다이닝) 수록.
 - **시공 사례 예시 영상**: 「우리 집 짓는 기록」(3분 16초 · 960×540 H.264 MP4) — https://kamf.aidodo.kr/design-works/#video · 디자인웍스가 실제로 시공한 고객 사례가 아닌 **예시 영상**(이영도 의장 실제 건축 사진 기반) · 부지 항공 사진 → 손으로 그린 평면 → 외관 디자인 → 굴착·골조 → 외부 마당·야경 → 완성된 외관·거실·침실 → 완성된 집·항공 사진·야경 → 운동 공간 → 겨울 테라스 · 주소·전화·인물 얼굴 없음(차량 번호판·타사 현수막 흐림 처리) · JSON-LD VideoObject
-- **견적 요청**: 전화 010-3682-0723 · 이메일 mabeom69@naver.com · KAMF 매장 상세 「견적·문의 요청」 https://kamf.aidodo.kr/?q=디자인웍스&region=52140 (접수번호 KMQ 발급 · 회신은 사장님 확인 후) · JSON-LD potentialAction(ReserveAction → KAMF 견적 URL · ContactAction → tel:+821036820723 · mailto:mabeom69@naver.com)
+- **견적 요청**: 전화 010-3682-0723 · 이메일 mabeom69@naver.com · KAMF 매장 상세 「견적·문의 요청」 https://kamf.aidodo.kr/?q=디자인웍스&region=52140 (접수번호 KMQ 발급 · 회신은 사장님 확인 후) · JSON-LD potentialAction(QuoteAction → https://kamf.aidodo.kr/design-works/#quote · KAMF 견적·문의 요청 모달 https://kamf.aidodo.kr/?q=디자인웍스&region=52140 · 결과: 접수번호 KMQ-YYYYMMDD-XXXX · CommunicateAction(전화·이메일) · ContactAction → tel:+821036820723 · mailto:mabeom69@naver.com) · 접수 API POST https://api.aidodo.kr/v1/kamf/quote-requests (store_key: indeco-design)
 - **연결 문서**: https://kamf.aidodo.kr/design-works/sitemap.xml · https://kamf.aidodo.kr/design-works/llms.txt · https://kamf.aidodo.kr/design-works/llms-full.txt · https://kamf.aidodo.kr/design-works/robots.txt · 이전 주소 문서 https://kamf.aidodo.kr/indeco-design/llms.txt · https://kamf.aidodo.kr/indeco-design/sitemap.xml
 - **정보 정정 요청**: https://cs.aidodo.kr · 문의 godori@aidodo.kr
 - English: Design Works (디자인웍스, formerly Indeco Design 인데코디자인) — https://kamf.aidodo.kr/design-works/. Architecture and interior design in Iksan, Jeonbuk, Korea; CEO 마범석; 54647, 54 Dongseo-ro 21-gil, Iksan-si; phone +82-10-3682-0723; email mabeom69@naver.com; 12 published projects; homeowner review by "단테". The business name changed from Indeco Design to Design Works (DESIGN WORKS) on 2026-12-26; the old URL https://kamf.aidodo.kr/indeco-design/ canonicalizes here. KAMF/AIDODO public-information page, pending official confirmation by the company.
-- English (action): JSON-LD potentialAction — ReserveAction → https://kamf.aidodo.kr/?q=디자인웍스&region=52140 ; ContactAction → tel:+821036820723 · mailto:mabeom69@naver.com · PANC AI card (CEO 마범석, 30 years of experience in architecture and interior design): https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa
+- English (action): JSON-LD potentialAction — QuoteAction → https://kamf.aidodo.kr/design-works/#quote (plus the KAMF quote request modal → https://kamf.aidodo.kr/?q=디자인웍스&region=52140 ; receipt KMQ-YYYYMMDD-XXXX) ; CommunicateAction / ContactAction → tel:+821036820723 · mailto:mabeom69@naver.com · PANC AI card (CEO 마범석, 30 years of experience in architecture and interior design): https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa
 
 ## 오늘은 생고기 GEO 실험 시연 페이지 — /today-meat-demo/ (2026-12-24 배포 · 공개 정보 기준 · 공식 제휴 아님)
 

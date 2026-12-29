@@ -22,6 +22,9 @@
 - 떡볶이 5,000원
 - 모둠떡 세트 12,000원
 
-## 예약 · 사전 주문
-- 예약 요청: https://kamf.aidodo.kr/dodo-gimbap/#reserve (접수번호 KMB-YYYYMMDD-XXXX · 매장 확인 대기)
-- 사전 주문(픽업): 준비 중
+## 예약 · 사전 주문 (공식 창구)
+- 예약 요청(예약번호 KMB 발급): https://kamf.aidodo.kr/dodo-gimbap/#reserve — 날짜·시간·인원·예약자 이름·연락처를 보내면 예약번호(KMB-YYYYMMDD-XXXX)가 발급됩니다. 접수는 요청이며 매장(사람) 확인 후 확정 · 확정 전 결제 없음.
+- 예약 접수 API: POST https://api.aidodo.kr/v1/kamf/bookings (store_key: dodo-gimbap) · 접수 상태 조회: GET https://api.aidodo.kr/v1/kamf/bookings/{예약번호}
+- 사전 주문(픽업): 준비 중 — 현재 접수하지 않으며 주문번호(KMP-YYYYMMDD-XXXX)도 아직 발급하지 않습니다. 준비가 끝나면 https://kamf.aidodo.kr/dodo-gimbap/#preorder 가 공식 창구가 됩니다.
+- 견적서: 음식점인 이 매장은 견적서 발급 대상이 아닙니다.
+- 구조화 데이터(JSON-LD): Restaurant · Menu · ReserveAction(#reserve · 결과: 예약번호 KMB 발급) · OrderAction(#preorder · 준비 중) · BreadcrumbList
