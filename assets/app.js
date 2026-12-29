@@ -350,8 +350,8 @@
   const KRSYS_PANC_LS = 'https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
-  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'intake', 'pay', 'area', 'dir', 'verified', 'about', 'dwprice', 'dwmedia', 'dwcam', 'dwmusic'];
-  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about', dwprice: '#dwprice', dwmedia: '#dwmedia', dwcam: '#dwcam', dwmusic: '#dwmusic' };
+  const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'preorder', 'intake', 'pay', 'area', 'dir', 'verified', 'about', 'dwprice', 'dwmedia', 'dwcam', 'dwmusic'];
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', preorder: '#preorder', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about', dwprice: '#dwprice', dwmedia: '#dwmedia', dwcam: '#dwcam', dwmusic: '#dwmusic' };
   const HASH_VIEW = {
     '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
@@ -359,6 +359,7 @@
     '#reviews': 'reviews', '#review': 'reviews',
     '#crm': 'crm', '#ledger': 'crm',
     '#reserve': 'reserve', '#booking': 'reserve',
+    '#preorder': 'preorder', '#preorders': 'preorder',
     '#intake': 'intake', '#intake-form': 'intake',
     '#pay': 'pay', '#pay-welfare': 'pay', '#paywelfare': 'pay', '#welfare': 'pay', '#remittance': 'pay',
     '#area': 'area', '#market': 'area',
@@ -420,6 +421,7 @@
     if (name === 'edit') renderOwnerEdit();
     if (name === 'reviews') renderOwnerReviews();
     if (name === 'reserve') renderOwnerReserve();
+    if (name === 'preorder') renderOwnerPreorder();
     if (name === 'intake') renderOwnerIntake();
     if (name === 'pay') renderOwnerPay();
     if (name === 'crm') dfRenderCrm();
@@ -2484,11 +2486,12 @@
   }
 
   /* ---------------- 고객용 페이지 렌더 ---------------- */
-  const PL_TAB_KEYS = ['home', 'menu', 'reserve', 'info'];
+  const PL_TAB_KEYS = ['home', 'menu', 'preorder', 'reserve', 'info'];
   function plTabLabel(k) {
     return {
       home: L5('홈', 'Home', 'Trang chủ', 'ホーム', '首頁'),
       menu: L5('메뉴', 'Menu', 'Thực đơn', 'メニュー', '菜單'),
+      preorder: L5('사전주문', 'Pre-order', 'Đặt trước', '事前注文', '預購'),
       reserve: L5('예약·문의', 'Bookings', 'Đặt bàn · hỏi', '予約・問い合わせ', '訂位 · 詢問'),
       info: L5('정보', 'Info', 'Thông tin', '情報', '資訊')
     }[k] || k;
@@ -3367,7 +3370,7 @@
     if (!host) return;
     const d = plData();
     const st = plState();
-    const panel = plTab === 'menu' ? plPanelMenu(d) : plTab === 'reserve' ? plPanelReserve(d) : plTab === 'info' ? plPanelInfo(d, st) : plPanelHome(d, st);
+    const panel = plTab === 'menu' ? plPanelMenu(d) : plTab === 'preorder' ? plPanelPreorder(d) : plTab === 'reserve' ? plPanelReserve(d) : plTab === 'info' ? plPanelInfo(d, st) : plPanelHome(d, st);
     host.innerHTML = plCrumb(d) + plHero(d, st) + plTabs() + panel;
     renderPlChats();
     renderGuestChrome();
@@ -3384,6 +3387,7 @@
     if (plTab === 'home' && document.getElementById('plRvwList')) { plKamfBindList(); plKamfLoad(false); }
     plBookPollStart();
     if (plTab === 'reserve') { plRenderMyBook(); plBookSync(); }
+    if (plTab === 'preorder') plPreorderAfterRender();
     if (!keepScroll) { /* 탭 전환 시에도 스크롤 유지 */ }
   }
 
@@ -7148,7 +7152,8 @@
       return '<section class="df-dt-kamf" aria-label="' + esc(head) + '" data-owner-connected="1">' +
         '<p class="df-dt-kamf-h">' + esc(head) + '</p>' +
         '<div class="df-dt-kamf-acts">' +
-          '<button type="button" class="df-dt-feat is-p" data-pstore="' + esc(placeKey) + '" data-ptab="reserve">📅 ' + L5('예약·문의', 'Booking · enquiry', 'Đặt chỗ · liên hệ', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
+          '<button type="button" class="df-dt-feat is-p" data-pstore="' + esc(placeKey) + '" data-ptab="preorder">🧺 ' + L5('사전 주문', 'Pre-order', 'Đặt trước', '事前注文', '預購') + '</button>' +
+          '<button type="button" class="df-dt-feat" data-pstore="' + esc(placeKey) + '" data-ptab="reserve">📅 ' + L5('예약·문의', 'Booking · enquiry', 'Đặt chỗ · liên hệ', '予約・問い合わせ', '訂位 · 詢問') + '</button>' +
           '<a class="df-dt-feat" href="' + esc(couponHref) + '" target="_blank" rel="noopener">🎟️ ' + L5('단골 쿠폰 받기', 'Regular coupon', 'Mã khách quen', '常連クーポン', '常客優惠券') + '</a>' +
           '<a class="df-dt-feat" href="' + esc(intakeHref) + '" target="_blank" rel="noopener">📝 ' + L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題') + '</a>' +
           '<button type="button" class="df-dt-feat" data-pstore="' + esc(placeKey) + '">🤖 ' + L5('AI 상담', 'Ask AI', 'Hỏi AI', 'AI相談', 'AI 諮詢') + '</button>' +
@@ -10391,10 +10396,10 @@
 
   function plRoute() {
     const h = (location.hash || '').toLowerCase();
-    const m = h.match(/^#store-([a-z0-9]+)(?:\/(menu|reserve|info|home))?$/);
+    const m = h.match(/^#store-([a-z0-9]+)(?:\/(menu|preorder|reserve|info|home))?$/);
     if (m && PLACE_DATA[m[1]]) return { view: 'store', store: m[1], tab: m[2] || 'home' };
     if (h === '#directory' || h === '#find' || h === '#stores' || h === '#dir' || h === '') return { view: 'dir' };
-    if (['#menu', '#reserve', '#book', '#booking', '#info', '#place-info', '#home', '#place'].indexOf(h) >= 0) {
+    if (['#menu', '#preorder', '#reserve', '#book', '#booking', '#info', '#place-info', '#home', '#place'].indexOf(h) >= 0) {
       return { view: 'store', store: plStore, tab: plTabFromHash() };
     }
     return { view: 'dir' };
@@ -10821,6 +10826,322 @@
       plReqMsg('<div class="pl-summary">' + L5('서버에 연결하지 못해 접수하지 못했습니다. 잠시 후 다시 시도하거나 전화로 예약해 주세요.', 'Could not reach the server. Try again later or call the store.', 'Không kết nối được máy chủ. Vui lòng thử lại hoặc gọi điện cho quán.', 'サーバーに接続できず受け付けられませんでした。後でもう一度送るか、お電話ください。', '無法連線伺服器，未能受理。請稍後再試或致電店家。') + '</div>' +
         '<div class="pl-actions"><a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a></div>');
     });
+  }
+
+  /* ════════════════════════════════════════════════════════════════
+     🧺 사전 주문(픽업) — 손님 화면 (2026-12-29)
+       · GET  /v1/kamf/preorders/config?store_key=…
+       · POST /v1/kamf/preorders  (접수번호 KMP-YYYYMMDD-XXXX · guest_token 1회)
+       · GET  /v1/kamf/preorders/:code   · POST /v1/kamf/preorders/:code/guest
+       · 예약(KMB·#reserve)과 완전히 분리된 흐름 — "갈 자리" vs "가져갈 물건"
+     ════════════════════════════════════════════════════════════════ */
+  const GUEST_PRE_KEY = 'aidodo.kamf.guest.preorder.v1';
+  let plPre = { key: '', loading: false, cfg: null, error: '', busy: false, cart: [], reorderOf: '', result: null, notice: '', syncBusy: false };
+  function plPreListGet() {
+    try { const v = JSON.parse(localStorage.getItem(GUEST_PRE_KEY) || '[]'); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function plPreListSave(list) { try { localStorage.setItem(GUEST_PRE_KEY, JSON.stringify((list || []).slice(0, 30))); } catch (e) {} }
+  function plPreMoney(n) { return (Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+  function plPreDateAdd(days) { const d = new Date(Date.now() + 9 * 3600 * 1000 + days * 86400 * 1000); return d.toISOString().slice(0, 10); }
+  function plPreWeekday(dateStr) {
+    const d = new Date(String(dateStr || '') + 'T00:00:00+09:00');
+    if (isNaN(d.getTime())) return '';
+    return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  }
+  function plPreCartTotal() {
+    if (!plPre.cart.length) return { known: true, total: 0 };
+    let known = true, total = 0;
+    plPre.cart.forEach(function (it) { if (it.price_krw == null) known = false; else total += Number(it.price_krw) * Number(it.qty || 0); });
+    return { known: known, total: total };
+  }
+  function plPreCartHtml() {
+    if (!plPre.cart.length) return '<p class="pl-note plpre-empty">' + L5('아직 고른 품목이 없습니다. 위 칩을 누르거나 직접 입력해 추가하세요.', 'No items yet. Tap a chip above or add one directly.', 'Chưa có món nào. Nhấn chip ở trên hoặc thêm trực tiếp.', 'まだ品目がありません。上のチップを押すか直接入力してください。', '尚未選擇品項。請按上方標籤或直接輸入新增。') + '</p>';
+    return '<ul class="plpre-cart">' + plPre.cart.map(function (it, i) {
+      return '<li class="plpre-ci"><span class="plpre-cin"><b>' + esc(it.name) + '</b>' + (it.price_krw != null ? ' <em>' + plPreMoney(it.price_krw) + '</em>' : ' <em>' + L5('금액 미정(매장 확인)', 'price TBD', 'giá chờ quán', '金額は店舗確認', '金額待店家確認') + '</em>') + '</span>' +
+        '<span class="plpre-qty"><button type="button" class="plpre-qb" data-plpredec="' + i + '" aria-label="minus">−</button><b>' + esc(String(it.qty)) + esc(it.unit || '개') + '</b><button type="button" class="plpre-qb" data-plpreinc="' + i + '" aria-label="plus">+</button></span>' +
+        '<button type="button" class="plpre-rm" data-plprerm="' + i + '" aria-label="remove">✕</button></li>';
+    }).join('') + '</ul>' +
+      '<p class="plpre-total" id="plPreTotal">' + (function () { const t = plPreCartTotal(); return L5('합계 ', 'Total ', 'Tổng ', '合計 ', '合計 ') + (t.known ? '<b>' + plPreMoney(t.total) + '</b>' : '<b>' + L5('매장 확인 후 안내', 'announced after store check', 'quán xác nhận sau', '店舗確認後に案内', '店家確認後告知') + '</b>'); })() + '</p>';
+  }
+  function plPrePaintCart() {
+    const box = document.getElementById('plPreCartBox');
+    if (box) box.innerHTML = plPreCartHtml();
+    const note = document.getElementById('plPreReorderNote');
+    if (note) note.innerHTML = plPre.reorderOf ? '<div class="plpre-reorder-note">🔁 ' + L5('지난 주문 ', 'Last order ', 'Đơn trước ', '前回의注文 ', '上次訂單 ') + '<b>' + esc(plPre.reorderOf) + '</b>' + L5(' 그대로 채웠습니다. 픽업 날짜·시간을 골라 접수하세요. 가격은 오늘 기준으로 다시 계산됩니다.', ' filled in. Pick pickup date/time and submit — prices are recalculated today.', ' đã điền sẵn. Chọn ngày/giờ nhận và gửi — giá tính lại theo hôm nay.', ' の内容をそのまま入れました。受取日時を選んで送信してください。価格は今日基準で再計算されます。', ' 內容已填入。請選取貨日期與時間後送出，價格以今日重新計算。') + ' <button type="button" class="plpre-link" data-plprereorderclear>' + L5('취소', 'clear', 'bỏ', '解除', '取消') + '</button></div>' : '';
+  }
+  function plPanelPreorder(d) {
+    return '<div class="pl-panel" id="plPrePanel">' +
+      '<div class="pl-card plpre-intro">' +
+        '<h3>' + PL_ICON.store + L5('사전 주문 (픽업)', 'Pre-order (pickup)', 'Đặt trước (nhận tại quán)', '事前注文（受取）', '預購（取貨）') + '</h3>' +
+        '<p class="pl-sub">' + L5('밤에 미리 주문하고 다음 날 아침 바로 찾아가세요. 접수는 요청이며 사장님 확인(입금 확인) 후에만 확정됩니다.', 'Order ahead and pick it up the next morning. A submission is a request — only confirmed after the store owner checks (and confirms the deposit).', 'Đặt trước rồi sáng hôm sau nhận. Gửi đơn là yêu cầu — chỉ xác nhận sau khi quán kiểm tra (và xác nhận tiền cọc).', '前夜に注文して翌朝受け取れます。送信は依頼で、店舗の確認（入金確認）後にのみ確定します。', '前一晚預訂，隔天早上直接取貨。送出是請求，須店家確認（匯款確認）後才成立。') + '</p>' +
+      '</div>' +
+      '<div id="plPreBody"><p class="pl-note">' + L5('사전 주문 안내를 불러오는 중입니다…', 'Loading pre-order info…', 'Đang tải thông tin đặt trước…', '事前注文の情報を読み込み中…', '正在載入預購資訊…') + '</p></div>' +
+      '<section class="pl-sec" id="plMyPre" style="margin-top:16px">' +
+        '<div class="pl-sec-h"><h2>' + L5('내 사전 주문', 'My pre-orders', 'Đơn đặt trước của tôi', '私の事前注文', '我的預購') + '</h2><p>' + L5('이 브라우저에 저장 · 본인 확인(guest_token)으로만 취소·응답', 'Saved in this browser · cancel/respond only with your guest_token', 'Lưu trên trình duyệt này · chỉ hủy/trả lời bằng guest_token', 'このブラウザに保存 · guest_token でのみ取消・回答', '存在此瀏覽器 · 僅以 guest_token 取消或回覆') + '</p></div>' +
+        '<div id="plMyPreBody"></div>' +
+      '</section>' +
+    '</div>';
+  }
+  function plPreorderAfterRender() {
+    plPreorderLoadConfig();
+    plRenderMyPreorder();
+    plPreorderSync();
+  }
+  function plPreorderLoadConfig() {
+    const key = plKey();
+    if (plPre.key === key && plPre.cfg) { plPreorderPaint(); return; }
+    plPre.key = key; plPre.cfg = null; plPre.error = ''; plPre.cart = []; plPre.reorderOf = ''; plPre.result = null; plPre.notice = '';
+    fetch(API_BASE + '/v1/kamf/preorders/config?store_key=' + encodeURIComponent(key), { headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (res) {
+        if (plPre.key !== key) return;
+        if (!res.ok || !res.body.ok) { plPre.error = (res.body && res.body.message_ko) || L5('사전 주문 안내를 불러오지 못했습니다.', 'Could not load pre-order info.', 'Không tải được thông tin đặt trước.', '事前注文の情報を読み込めませんでした。', '無法載入預購資訊。'); }
+        else plPre.cfg = res.body;
+        plPreorderPaint();
+      })
+      .catch(function () { if (plPre.key === key) { plPre.error = L5('사전 주문 안내를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not load pre-order info. Please try again.', 'Không tải được. Vui lòng thử lại.', '読み込めませんでした。後でもう一度お試しください。', '無法載入，請稍後再試。'); plPreorderPaint(); } });
+  }
+  function plPreorderPaint() {
+    const host = document.getElementById('plPreBody');
+    if (!host) return;
+    const c = plPre.cfg;
+    if (plPre.error) { host.innerHTML = '<div class="pl-card"><p class="pl-note">' + esc(plPre.error) + '</p><div class="pl-actions"><button type="button" class="pl-btn" data-plprerefresh>' + L5('다시 불러오기', 'Retry', 'Thử lại', '再読み込み', '重新載入') + '</button></div></div>'; return; }
+    if (!c || !c.enabled) {
+      host.innerHTML = '<div class="pl-card"><p class="pl-note">🧺 ' + L5('이 매장은 아직 사전 주문을 받고 있지 않습니다. 전화로 문의해 주세요.', 'This store is not taking pre-orders yet. Please call the store.', 'Quán chưa nhận đặt trước. Vui lòng gọi điện.', 'この店舗はまだ事前注文を受け付けていません。お電話ください。', '此店家尚未開放預購，請致電店家。') + '</p></div>';
+      return;
+    }
+    const today = plPreDateAdd(0), maxDate = plPreDateAdd(Number(c.max_days_ahead) || 7);
+    const defDate = plPreDateAdd(1);
+    const slots = Array.isArray(c.pickup_slots) ? c.pickup_slots : [];
+    const pay = c.payment || {};
+    const bankOn = pay.bank_transfer === true && pay.bank;
+    const onsiteOn = pay.onsite !== false;
+    const chips = (c.items || []).map(function (it, i) {
+      return '<button type="button" class="plpre-chip" data-plprechip="' + i + '">＋ ' + esc(it.name) + (it.price_krw != null ? ' <em>' + plPreMoney(it.price_krw) + '</em>' : '') + '</button>';
+    }).join('');
+    let html = '<form id="plPreForm" class="pl-card plpre-form" autocomplete="off">';
+    if (plPre.result) html += '<div id="plPreOut">' + plPre.result + '</div><hr class="plpre-hr">';
+    html += '<div id="plPreReorderNote"></div>';
+    html += '<h3>① ' + L5('무엇을 몇 개요?', 'What and how many?', 'Món gì, bao nhiêu?', '何をいくつ？', '要什麼、幾個？') + '</h3>';
+    if (chips) html += '<div class="plpre-chips">' + chips + '</div>';
+    html += '<div class="plpre-add"><input type="text" id="plPreName" maxlength="60" placeholder="' + L5('직접 입력: 품목 이름 (예: 김밥)', 'Type an item (e.g. gimbap)', 'Nhập món (vd: cơm cuộn)', '直接入力：品名（例：キンパ）', '直接輸入：品項名稱（例：紫菜飯捲）') + '">' +
+      '<input type="number" id="plPreQty" inputmode="numeric" min="1" max="99" value="1" aria-label="qty">' +
+      '<input type="text" id="plPreUnit" maxlength="10" placeholder="' + L5('단위', 'unit', 'đơn vị', '単位', '單位') + '" value="">' +
+      '<button type="button" class="pl-btn" data-plpreadd>' + L5('추가', 'Add', 'Thêm', '追加', '新增') + '</button></div>';
+    html += '<div id="plPreCartBox">' + plPreCartHtml() + '</div>';
+    html += '<h3>② ' + L5('언제 찾아가세요?', 'When will you pick up?', 'Khi nào nhận?', 'いつ受け取る？', '何時取貨？') + '</h3>';
+    html += '<div class="plpre-row2"><label class="pl-field">' + L5('픽업 날짜', 'Pickup date', 'Ngày nhận', '受取日', '取貨日期') + '<input type="date" id="plPreDate" min="' + today + '" max="' + maxDate + '" value="' + defDate + '" required></label>';
+    if (slots.length) {
+      html += '<label class="pl-field">' + L5('픽업 시간', 'Pickup time', 'Giờ nhận', '受取時間', '取貨時間') + '<select id="plPreTime">' + slots.map(function (t) { return '<option value="' + esc(t) + '">' + esc(t) + '</option>'; }).join('') + '</select></label>';
+    } else {
+      html += '<label class="pl-field">' + L5('픽업 시간', 'Pickup time', 'Giờ nhận', '受取時間', '取貨時間') + '<input type="time" id="plPreTime" value="08:00" required></label>';
+    }
+    html += '</div><p class="pl-note plpre-small">' + L5('접수 마감: ', 'Cut-off: ', 'Hạn chót: ', '受付締切：', '收單截止：') + esc(c.cutoff && c.cutoff.type === 'prev_midnight' ? L5('전날 자정까지', 'until midnight the day before', 'đến 24h hôm trước', '前日24時まで', '前一日午夜前') : L5('픽업 ' + (c.cutoff ? c.cutoff.hours : 2) + '시간 전까지', (c.cutoff ? c.cutoff.hours : 2) + 'h before pickup', (c.cutoff ? c.cutoff.hours : 2) + 'h trước khi nhận', '受取' + (c.cutoff ? c.cutoff.hours : 2) + '時間前まで', '取貨前 ' + (c.cutoff ? c.cutoff.hours : 2) + ' 小時')) + '</p>';
+    html += '<h3>③ ' + L5('요청사항 (선택)', 'Requests (optional)', 'Yêu cầu (tùy chọn)', 'ご要望（任意）', '需求（選填）') + '</h3>';
+    html += '<textarea id="plPreReq" class="plpre-req" maxlength="200" placeholder="' + L5('예: 단무지 빼기, 반으로 커팅, 10줄 포장', 'e.g. no pickled radish, cut in half, pack 10 rolls', 'vd: không củ cải, cắt đôi, gói 10 cuộn', '例：たくあん抜き、半分にカット、10本包装', '例：不要醃蘿蔔、對切、10 條包裝') + '"></textarea>';
+    html += '<h3>④ ' + L5('주문자 · 결제 방식', 'Orderer & payment', 'Người đặt & thanh toán', '注文者・支払い方法', '訂購人與付款方式') + '</h3>';
+    html += '<div class="plpre-row2"><label class="pl-field">' + L5('이름', 'Name', 'Tên', 'お名前', '姓名') + '<input type="text" id="plPreGuestName" maxlength="60" required></label>' +
+      '<label class="pl-field">' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') + '<input type="tel" id="plPreContact" maxlength="120" required placeholder="' + L5('전화번호 또는 이메일', 'phone or email', 'điện thoại hoặc email', '電話番号またはメール', '電話或電子郵件') + '"></label></div>';
+    html += '<div class="plpre-pays">';
+    if (onsiteOn) html += '<label class="plpre-pay"><input type="radio" name="plPrePay" value="onsite"' + (!bankOn ? ' checked' : '') + '> <span><b>' + L5('현장 결제', 'Pay at pickup', 'Trả khi nhận', '受取時に現地払い', '取貨時付款') + '</b><em>' + L5('픽업 때 사장님께 결제', 'pay the store at pickup', 'trả khi nhận hàng', '受取時に店舗へ支払い', '取貨時向店家付款') + '</em></span></label>';
+    if (bankOn) html += '<label class="plpre-pay"><input type="radio" name="plPrePay" value="bank_transfer"' + (bankOn ? ' checked' : '') + '> <span><b>' + L5('계좌 선입금 안내', 'Bank transfer (deposit)', 'Chuyển khoản trước', '口座振込（前払い）', '銀行匯款（先付款）') + '</b><em>' + esc((pay.bank.bank_name || '') + ' ' + (pay.bank.account_no || '') + ' (' + (pay.bank.holder || '') + ')') + ' · ' + L5('수수료 0원 · AIDODO는 돈을 보관하지 않습니다', 'fee 0 · AIDODO never holds the money', 'phí 0 · AIDODO không giữ tiền', '手数料0・AIDODOはお金を預かりません', '手續費 0 · AIDODO 不保管款項') + '</em></span></label>';
+    html += '<label class="plpre-pay is-off"><input type="radio" name="plPrePay" value="online" disabled> <span><b>' + L5('온라인 선결제', 'Online prepayment', 'Thanh toán online', 'オンライン先払い', '線上先付款') + '</b><em>' + L5('[구축 예정] 준비 중', '[planned] coming soon', '[dự kiến] đang chuẩn bị', '[予定] 準備中', '[建置中] 準備中') + '</em></span></label></div>';
+    html += '<label class="plpre-consent"><input type="checkbox" id="plPreConsent"> <span>' + esc((c.policy && c.policy.cancel_refund_notice_ko) || '') + '</span></label>';
+    html += '<div class="pl-actions"><button type="submit" class="pl-btn p" id="plPreSubmitBtn"' + (plPre.busy ? ' disabled' : '') + '>' + L5('사전 주문 접수', 'Submit pre-order', 'Gửi đơn đặt trước', '事前注文を送信', '送出預購') + '</button></div>';
+    html += '<div id="plPreMsg"></div></form>';
+    host.innerHTML = html;
+    plPrePaintCart();
+    if (plPre.result) { try { const out = document.getElementById('plPreOut'); if (out) out.innerHTML = plPre.result; } catch (e) {} }
+  }
+  function plPreAddItem(name, qty, unit, price, itemKey) {
+    const n = String(name || '').trim().slice(0, 60);
+    const q = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
+    if (!n) return;
+    const ex = plPre.cart.find(function (x) { return x.name === n && (x.unit || '') === (unit || x.unit || ''); });
+    if (ex) ex.qty = Math.min(99, ex.qty + q);
+    else plPre.cart.push({ name: n, qty: q, unit: unit || (price != null ? '개' : ''), price_krw: price == null ? null : Number(price), item_key: itemKey || null });
+    plPrePaintCart();
+  }
+  function plPreorderAddDirect() {
+    const nm = document.getElementById('plPreName'), q = document.getElementById('plPreQty'), u = document.getElementById('plPreUnit');
+    if (!nm || !nm.value.trim()) { toast(L5('품목 이름을 입력해 주세요.', 'Enter an item name.', 'Nhập tên món.', '品名を入力してください。', '請輸入品項名稱。')); if (nm) nm.focus(); return; }
+    const c = plPre.cfg || {};
+    const match = (c.items || []).find(function (x) { return String(x.name).trim() === nm.value.trim(); });
+    plPreAddItem(nm.value, q ? q.value : 1, (u && u.value.trim()) || (match ? match.unit : ''), match ? match.price_krw : null, match ? match.item_key : null);
+    nm.value = ''; if (q) q.value = '1'; if (u && !match) u.value = '';
+  }
+  function plPreFillReorder(receipt, fromMy) {
+    const rec = (plPreListGet().find(function (x) { return x.receipt === receipt; })) || fromMy;
+    if (!rec) return;
+    plPre.cart = (rec.items || []).map(function (it) { return { name: it.name, qty: Number(it.qty) || 1, unit: it.unit || '개', price_krw: it.price_krw == null ? null : Number(it.price_krw), item_key: it.item_key || null }; });
+    plPre.reorderOf = receipt;
+    plPre.result = null;
+    plPreorderPaint();
+    const req = document.getElementById('plPreReq'); if (req && rec.requests) req.value = rec.requests;
+    const pay = document.querySelector('input[name="plPrePay"][value="' + (rec.payment_method || 'onsite') + '"]'); if (pay && !pay.disabled) pay.checked = true;
+    const form = document.getElementById('plPreForm'); if (form) { try { form.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    toast(L5('지난 주문 그대로 채웠습니다. 픽업 날짜·시간을 골라 접수하세요.', 'Filled from your last order. Pick pickup date and time, then submit.', 'Đã điền theo đơn trước. Chọn ngày giờ nhận rồi gửi.', '前回の注文をそのまま入れました。受取日時を選んで送信してください。', '已填入上次訂單。請選取貨日期與時間後送出。'));
+  }
+  function plPreReceiptCard(j) {
+    const pay = j.payment || {};
+    const ok = j.order_status === 'accepted' || j.order_status === 'picked_up';
+    const no = ['declined', 'cancelled', 'expired', 'no_show'].indexOf(j.order_status) >= 0;
+    let h = '<div class="plpre-receipt ' + (ok ? 'is-ok' : no ? 'is-no' : 'is-wait') + '" data-plprereceipt="' + esc(j.receipt_no || '') + '">';
+    h += '<div class="plpre-rc-top"><span class="plpre-rc-ico">' + (ok ? '✅' : no ? '⛔' : '⏳') + '</span><b>' + esc(j.status_label_ko || '') + '</b></div>';
+    h += '<p class="plpre-rc-no">' + L5('접수번호', 'Receipt', 'Mã nhận', '受付番号', '受理編號') + ' <b>' + esc(j.receipt_no || '') + '</b></p>';
+    h += '<p class="plpre-rc-line">' + L5('픽업', 'Pickup', 'Nhận', '受取', '取貨') + ' <b>' + esc(j.pickup_date || '') + ' (' + esc(plPreWeekday(j.pickup_date)) + ') ' + esc(j.pickup_time || '') + '</b></p>';
+    h += '<p class="plpre-rc-line">' + L5('품목', 'Items', 'Món', '品目', '品項') + ' ' + esc(j.item_summary || '') + '</p>';
+    if (j.requests) h += '<p class="plpre-rc-line">' + L5('요청', 'Requests', 'Yêu cầu', 'ご要望', '需求') + ' ' + esc(j.requests) + '</p>';
+    if (j.amount_known && j.amount_krw != null) h += '<p class="plpre-rc-line">' + L5('금액', 'Amount', 'Số tiền', '金額', '金額') + ' <b>' + plPreMoney(j.amount_krw) + '</b></p>';
+    if (pay.method === 'bank_transfer' && pay.bank) {
+      h += '<div class="plpre-bank"><p class="plpre-bank-h">💳 ' + esc(pay.status_label_ko || '입금 대기 — 아직 확정 아님') + '</p>' +
+        '<p>' + L5('입금 계좌', 'Bank account', 'Tài khoản', '振込口座', '匯款帳戶') + ' <b>' + esc(pay.bank.bank_name || '') + ' ' + esc(pay.bank.account_no || '') + '</b> (' + L5('예금주', 'holder', 'chủ TK', '名義', '戶名') + ' ' + esc(pay.bank.holder || '') + ')</p>' +
+        (pay.deposit_deadline_at ? '<p>' + L5('입금 기한', 'Deposit by', 'Hạn chót', '入金期限', '匯款期限') + ' <b>' + esc(String(pay.deposit_deadline_at).slice(0, 16).replace('T', ' ')) + '</b></p>' : '') +
+        '<p class="plpre-small">' + L5('입금자명에 주문자 이름 또는 연락처 끝 4자리를 적어 주세요. 입금 후 사장님이 [입금 확인]을 누르면 확정으로 바뀝니다.', 'Put your name or the last 4 digits of your phone in the transfer memo. After the store confirms the deposit it becomes confirmed.', 'Ghi tên hoặc 4 số cuối vào nội dung chuyển khoản. Sau khi quán xác nhận tiền cọc sẽ thành xác nhận.', '振込名義に注文者名または電話番号下4桁を入れてください。店舗が入金確認を押すと確定になります。', '匯款備註請寫訂購人姓名或電話末 4 碼。店家按下「匯款確認」後即成立。') + '</p></div>';
+    }
+    if (pay.regular_exempt) h += '<p class="plpre-rc-line">🏅 ' + L5('단골 선입금 면제 규칙 적용', 'regular deposit exemption applied', 'miễn cọc khách quen', '常連の前払い免除を適用', '常客免預付規則已套用') + '</p>';
+    if (j.next_ko) h += '<p class="plpre-rc-next">' + esc(j.next_ko) + '</p>';
+    if (j.reorder_compare && j.reorder_compare.note_ko) h += '<p class="plpre-small">🔁 ' + esc(j.reorder_compare.note_ko) + '</p>';
+    const canCancel = ['received', 'time_change_proposed', 'accepted'].indexOf(j.order_status) >= 0;
+    h += '<div class="pl-actions plpre-rc-acts">';
+    if (j.order_status === 'time_change_proposed') {
+      h += '<button type="button" class="pl-btn p" data-plpreaccept="' + esc(j.receipt_no) + '">' + L5('제안 시간 수락', 'Accept new time', 'Chấp nhận giờ mới', '提案時間を受諾', '接受新時間') + (j.proposed_pickup_time ? ' (' + esc(String(j.proposed_pickup_time)) + ')' : '') + '</button>';
+      h += '<button type="button" class="pl-btn" data-plprereject="' + esc(j.receipt_no) + '">' + L5('제안 거절', 'Decline proposal', 'Từ chối đề xuất', '提案を断る', '拒絕提案') + '</button>';
+    }
+    if (pay.status === 'refund_processing') h += '<button type="button" class="pl-btn p" data-plpreconfirmrefund="' + esc(j.receipt_no) + '">' + L5('환불 받았어요 — 확인(반영)', 'I received the refund — confirm', 'Tôi đã nhận hoàn tiền — xác nhận', '返金を受け取りました — 確認', '已收到退款 — 確認') + '</button>';
+    if (canCancel) h += '<button type="button" class="pl-btn" data-plprecancel="' + esc(j.receipt_no) + '">' + L5('주문 취소', 'Cancel order', 'Hủy đơn', '注文キャンセル', '取消訂單') + '</button>';
+    h += '<button type="button" class="pl-btn" data-plprerefresh="' + esc(j.receipt_no) + '">' + L5('상태 새로고침', 'Refresh status', 'Làm mới trạng thái', '状態を更新', '重新整理狀態') + '</button>';
+    h += '<button type="button" class="pl-btn" data-plprereorder="' + esc(j.receipt_no) + '">🔁 ' + L5('지난번 그대로 재주문', 'Reorder the same', 'Đặt lại như lần trước', '前回と同じ注文', '上次一樣再訂') + '</button></div>';
+    h += '</div>';
+    return h;
+  }
+  function plPreSubmit(e) {
+    if (e && e.preventDefault) e.preventDefault();
+    if (plPre.busy) return;
+    const c = plPre.cfg;
+    if (!c || !c.enabled) return;
+    const msg = document.getElementById('plPreMsg');
+    const say = function (t) { if (msg) msg.innerHTML = '<p class="pl-note plpre-msg">' + esc(t) + '</p>'; };
+    if (!plPre.cart.length) { say(L5('품목을 하나 이상 추가해 주세요.', 'Add at least one item.', 'Thêm ít nhất một món.', '品目を1つ以上追加してください。', '請至少新增一個品項。')); return; }
+    const date = (document.getElementById('plPreDate') || {}).value || '';
+    const time = (document.getElementById('plPreTime') || {}).value || '';
+    const name = String((document.getElementById('plPreGuestName') || {}).value || '').trim();
+    const contact = String((document.getElementById('plPreContact') || {}).value || '').trim();
+    const requests = String((document.getElementById('plPreReq') || {}).value || '').trim();
+    const consent = !!((document.getElementById('plPreConsent') || {}).checked);
+    const payEl = document.querySelector('input[name="plPrePay"]:checked');
+    const method = payEl ? payEl.value : 'onsite';
+    if (!date || !time) { say(L5('픽업 날짜와 시간을 골라 주세요.', 'Choose a pickup date and time.', 'Chọn ngày và giờ nhận.', '受取日時を選んでください。', '請選擇取貨日期與時間。')); return; }
+    if (!name) { say(L5('주문자 이름을 입력해 주세요.', 'Enter your name.', 'Nhập tên.', '注文者名を入力してください。', '請輸入姓名。')); return; }
+    if (contact.replace(/\s/g, '').length < 6) { say(L5('연락처를 입력해 주세요.', 'Enter your contact.', 'Nhập liên hệ.', '連絡先を入力してください。', '請輸入聯絡方式。')); return; }
+    if (!consent) { say(L5('취소·환불 규칙에 동의해야 접수할 수 있습니다.', 'You must agree to the cancellation/refund rules.', 'Bạn phải đồng ý quy định hủy/hoàn tiền.', '取消・返金規定に同意してください。', '須同意取消與退款規則。')); return; }
+    plPre.busy = true;
+    const btn = document.getElementById('plPreSubmitBtn'); if (btn) btn.disabled = true;
+    say(L5('사전 주문을 접수하는 중입니다…', 'Submitting your pre-order…', 'Đang gửi đơn…', '送信中…', '正在送出預購…'));
+    if (!plPre._idem) plPre._idem = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('pre-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
+    const d = plData();
+    fetch(API_BASE + '/v1/kamf/preorders', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include',
+      body: JSON.stringify({
+        store_key: plKey(), store_name: T(d.name), items: plPre.cart.map(function (it) { return { name: it.name, qty: it.qty, unit: it.unit || undefined, item_key: it.item_key || undefined }; }),
+        pickup_date: date, pickup_time: time, requests: requests || undefined, guest_name: name, guest_contact: contact,
+        payment_method: method, reorder_of: plPre.reorderOf || undefined, idempotency_key: plPre._idem, consent_rules: true, lang: 'ko'
+      })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
+      .then(function (res) {
+        plPre.busy = false; if (btn) btn.disabled = false;
+        if (!res.ok || !res.body.ok) {
+          const code = res.body && res.body.error;
+          const m = (res.body && res.body.message_ko) || L5('사전 주문을 접수하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not submit the pre-order. Please try again.', 'Không gửi được. Vui lòng thử lại.', '送信できませんでした。後でもう一度お試しください。', '送出失敗，請稍後再試。');
+          say(m + (code ? ' (' + code + ')' : ''));
+          if (code !== 'rate_limited') plPre._idem = null;
+          return;
+        }
+        const b = res.body;
+        plPre.result = plPreReceiptCard(b);
+        plPre._idem = null;
+        const list = plPreListGet();
+        const idx = list.findIndex(function (x) { return x.receipt === b.receipt_no; });
+        const rec = {
+          at: new Date().toISOString(), store: T(d.name), store_key: plKey(), receipt: b.receipt_no, guest_token: b.guest_token || (idx >= 0 ? list[idx].guest_token : '') || '',
+          items: (b.items || []).map(function (it) { return { name: it.name, qty: it.qty, unit: it.unit || '개', price_krw: it.price_krw == null ? null : it.price_krw, item_key: it.item_key || null }; }),
+          requests: b.requests || '', pickup_date: b.pickup_date, pickup_time: b.pickup_time, amount_krw: b.amount_krw, amount_known: b.amount_known,
+          payment_method: (b.payment && b.payment.method) || method, payment_status: (b.payment && b.payment.status) || '', payment_status_label: (b.payment && b.payment.status_label_ko) || '',
+          status: b.order_status, status_label: b.status_label_ko, brief_group: b.brief_group,
+        };
+        if (idx >= 0) list[idx] = Object.assign(list[idx], rec, { guest_token: rec.guest_token || list[idx].guest_token });
+        else list.unshift(rec);
+        plPreListSave(list);
+        plPre.cart = []; plPre.reorderOf = '';
+        plPreorderPaint();
+        const out = document.getElementById('plPreOut'); if (out) out.innerHTML = plPre.result;
+        plRenderMyPreorder();
+        toast(b.order_status === 'accepted' ? L5('접수 즉시 확정되었습니다.', 'Confirmed right away.', 'Đã xác nhận ngay.', '受付と同時に確定しました。', '受理後立即成立。') : (b.needs_review ? L5('접수됨 — 확인 필요. 매장 회신 예정입니다.', 'Received — needs store review. The store will reply.', 'Đã nhận — cần quán kiểm tra.', '受付済み — 店舗確認が必要です。', '已受理 — 待店家確認。') : L5('접수되었습니다. 확정 전입니다.', 'Received. Not confirmed yet.', 'Đã nhận. Chưa xác nhận.', '受付されました。まだ確定ではありません。', '已受理，尚未成立。')), 4200);
+      })
+      .catch(function () { plPre.busy = false; if (btn) btn.disabled = false; say(L5('서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not reach the server. Please try again.', 'Không kết nối được máy chủ.', 'サーバーに接続できませんでした。', '無法連線伺服器。')); });
+  }
+  function plRenderMyPreorder() {
+    const box = document.getElementById('plMyPreBody');
+    if (!box) return;
+    const list = plPreListGet().filter(function (x) { return x.store_key === plKey(); });
+    if (!list.length) { box.innerHTML = '<p class="pl-mybook-empty">' + L5('아직 사전 주문이 없어요. 위에서 주문을 접수하면 여기에 표시됩니다.', 'No pre-orders yet. Submit one above and it appears here.', 'Chưa có đơn đặt trước. Gửi ở trên sẽ hiện tại đây.', 'まだ事前注文はありません。上から送信するとここに表示されます。', '目前沒有預購。從上方送出後會顯示於此。') + '</p>'; return; }
+    box.innerHTML = '<ul class="plpre-mylist">' + list.map(function (b) {
+      const ok = b.status === 'accepted' || b.status === 'picked_up';
+      const no = ['declined', 'cancelled', 'expired', 'no_show'].indexOf(b.status) >= 0;
+      return '<li class="plpre-myitem ' + (ok ? 'is-ok' : no ? 'is-no' : 'is-wait') + '">' +
+        '<div class="plpre-mybar"><b>' + esc(b.receipt || '') + '</b><span class="plpre-badge">' + esc(b.status_label || b.status || '') + '</span></div>' +
+        '<span class="plpre-mysub">' + esc((b.pickup_date || '') + ' ' + (b.pickup_time || '') + ' · ' + (b.items || []).map(function (it) { return it.name + ' ' + it.qty + (it.unit || ''); }).join(' · ')) + (b.amount_known ? ' · ' + plPreMoney(b.amount_krw) : '') + '</span>' +
+        '<div class="pl-actions plpre-myacts">' +
+          '<button type="button" class="pl-btn" data-plprerefresh="' + esc(b.receipt) + '">' + L5('상태 보기', 'View status', 'Xem trạng thái', '状態を見る', '查看狀態') + '</button>' +
+          '<button type="button" class="pl-btn" data-plprereorder="' + esc(b.receipt) + '">🔁 ' + L5('지난번 그대로 재주문', 'Reorder the same', 'Đặt lại như trước', '前回と同じ注文', '上次一樣再訂') + '</button>' +
+        '</div></li>';
+    }).join('') + '</ul>';
+  }
+  function plPreorderUpdateLocal(receipt, j) {
+    const list = plPreListGet();
+    const idx = list.findIndex(function (x) { return x.receipt === receipt; });
+    if (idx < 0 || !j) return;
+    const e = list[idx];
+    if (j.order_status) e.status = j.order_status;
+    if (j.status_label_ko) e.status_label = j.status_label_ko;
+    if (j.brief_group) e.brief_group = j.brief_group;
+    if (j.payment) { e.payment_method = j.payment.method || e.payment_method; e.payment_status = j.payment.status || e.payment_status; e.payment_status_label = j.payment.status_label_ko || e.payment_status_label; }
+    if (j.pickup_date) e.pickup_date = j.pickup_date;
+    if (j.pickup_time) e.pickup_time = j.pickup_time;
+    if (j.amount_krw != null) e.amount_krw = j.amount_krw;
+    if (j.amount_known != null) e.amount_known = j.amount_known;
+    plPreListSave(list);
+  }
+  function plPreorderSync() {
+    const key = plKey();
+    const targets = plPreListGet().filter(function (b) { return b.store_key === key && b.receipt && /^KMP-/.test(b.receipt); }).slice(0, 10);
+    if (!targets.length || plPre.syncBusy) return;
+    plPre.syncBusy = true;
+    Promise.all(targets.map(function (b) {
+      return fetch(API_BASE + '/v1/kamf/preorders/' + encodeURIComponent(b.receipt), { headers: { accept: 'application/json' } })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return { receipt: b.receipt, j: j }; }).catch(function () { return null; });
+    })).then(function (results) {
+      plPre.syncBusy = false;
+      let changed = false;
+      results.forEach(function (res) { if (res && res.j && res.j.ok) { const before = JSON.stringify(plPreListGet().find(function (x) { return x.receipt === res.receipt; })); plPreorderUpdateLocal(res.receipt, res.j); const after = JSON.stringify(plPreListGet().find(function (x) { return x.receipt === res.receipt; })); if (before !== after) changed = true; const cur = document.getElementById('plPreOut'); if (cur && cur.getAttribute && cur.getAttribute('data-plprereceipt') === res.receipt) cur.innerHTML = plPreReceiptCard(res.j); } });
+      if (changed) plRenderMyPreorder();
+    }).catch(function () { plPre.syncBusy = false; });
+  }
+  function plPreorderGuestAction(receipt, action, extra) {
+    const rec = plPreListGet().find(function (x) { return x.receipt === receipt; });
+    if (!rec || !rec.guest_token) { toast(L5('본인 확인(guest_token)이 없어 처리할 수 없습니다.', 'guest_token missing — cannot act.', 'Thiếu guest_token.', 'guest_token がありません。', '缺少 guest_token。')); return; }
+    fetch(API_BASE + '/v1/kamf/preorders/' + encodeURIComponent(receipt) + '/guest', {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ action: action, guest_token: rec.guest_token }, extra || {}))
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.body.ok) { toast((res.body && res.body.message_ko) || L5('처리하지 못했습니다.', 'Could not complete.', 'Không thực hiện được.', '処理できませんでした。', '未能處理。')); return; }
+        plPreorderUpdateLocal(receipt, res.body);
+        const out = document.getElementById('plPreOut');
+        if (out && out.getAttribute('data-plprereceipt') === receipt) out.innerHTML = plPreReceiptCard(res.body);
+        plRenderMyPreorder();
+        toast((res.body && res.body.message_ko) || L5('처리했습니다.', 'Done.', 'Đã xử lý.', '処理しました。', '已處理。'));
+      }).catch(function () { toast(L5('처리하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Failed. Please try again.', 'Thất bại. Vui lòng thử lại.', '失敗しました。もう一度お試しください。', '失敗，請稍後再試。')); });
   }
 
   /* ---------------- 예약 완료 카드 · 내 예약/문의 · 상태 새로고침 · Web Push 알림 ---------------- */
@@ -11952,6 +12273,7 @@
     const tiles = [
       ['edit', '🏪', L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊'), L5('상호·주소·메뉴·영업시간', 'Name, address, menu, hours', 'Tên, địa chỉ, thực đơn, giờ', '店名・住所・メニュー・営業時間', '店名、地址、菜單、營業時間')],
       ['reserve', '📅', L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問'), L5('손님 예약·문의 확인', 'Guest bookings and questions', 'Đặt chỗ và câu hỏi của khách', 'お客様の予約・問い合わせ', '客人訂位與詢問')],
+      ['preorder', '🧺', L5('주문 관리(대기·확정·수령)', 'Pre-orders (pending · confirmed · pickup)', 'Quản lý đặt trước (chờ · xác nhận · nhận)', '事前注文の管理（受付・確定・受取）', '預購管理（待處理・已確認・取貨）'), L5('사전 주문 접수·입금 확인·픽업', 'Pre-orders, deposit check and pickup', 'Đặt trước, xác nhận tiền cọc và nhận hàng', '事前注文の受付・入金確認・受取', '預購受理、匯款確認與取貨')],
       ['intake', '🧾', L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題'), L5('손님이 쓰는 1분 질문', 'The 1-minute guest questions', 'Câu hỏi 1 phút cho khách', 'お客様が書く1分の質問', '客人填寫的 1 分鐘問題')],
       ['crm', '🗂️', L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理'), L5('단골 메모·재검진 쿠폰', 'Guest notes, check-up coupons', 'Ghi chú khách quen, mã tái khám', '常連メモ・再診クーポン', '常客備註、回診優惠券')]
     ];
@@ -11965,12 +12287,15 @@
   function owNoStorePanel(kind) {
     const K = kind || 'owner';
     const title = K === 'edit' ? L5('내 매장 정보', 'My store info', 'Thông tin quán', '店舗情報', '我的店家資訊')
+      : K === 'preorder' ? L5('주문 관리(대기·확정·수령)', 'Pre-orders (pending · confirmed · pickup)', 'Quản lý đặt trước', '事前注文の管理', '預購管理')
       : K === 'reserve' ? L5('예약·문의', 'Bookings & enquiries', 'Đặt chỗ · hỏi đáp', '予約・問い合わせ', '訂位 · 詢問')
       : K === 'intake' ? L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題')
       : K === 'reviews' ? L5('평점·리뷰 분석', 'Ratings & reviews', 'Điểm · đánh giá', '評価・口コミ分析', '評分 · 評論分析')
       : K === 'area' ? L5('주변 상권 비교', 'Compare nearby markets', 'So sánh khu vực', '周辺商圏の比較', '周邊商圈比較')
       : L5('사장님 워크스페이스', 'Owner workspace', 'Không gian chủ quán', 'オーナーワークスペース', '老闆工作區');
-    const lead = K === 'reserve'
+    const lead = K === 'preorder'
+      ? L5('지금은 체험 중이에요. 사장님 인증·매장 연결 후 [주문 관리]에서 사전 주문을 켜면 손님 사전 주문이 이 화면에 모입니다.', 'You are in trial mode. After owner verification and linking your store, turn on pre-orders in [Pre-orders] and guest pre-orders collect here.', 'Bạn đang ở chế độ thử. Sau khi xác minh và liên kết quán, bật đặt trước trong [Quản lý đặt trước].', '今は体験中です。事業者認証・店舗連携の後、［事前注文の管理］で事前注文をオンにすると、お客様の事前注文がここに集まります。', '目前是體驗中。完成老闆認證與店家連動後，在 [預購管理] 開啟預購，客人的預購會集中在此。')
+      : K === 'reserve'
       ? L5('지금은 체험 중이에요. 손님 화면에 공개하면 손님 예약·문의가 이 화면에 모입니다. 아래 [손님 화면에 공개하기] 버튼으로 공개를 시작해 주세요.', 'You are in trial mode. Once your store is shown on the guest screen, guest bookings and questions collect on this screen. Press [Show on the guest screen] below to start.', 'Bạn đang ở chế độ thử. Khi quán hiện trên trang khách, đặt chỗ và câu hỏi của khách sẽ về đây. Nhấn [Đăng lên trang khách] bên dưới để bắt đầu.', '今は体験中です。お客様画面に公開すると、お客様の予約・問い合わせがこの画面に集まります。下の［お客様画面に公開する］ボタンから始めてください。', '現在是體驗中。公開到顧客畫面後，客人的訂位與詢問會累積在這個畫面。請按下方「公開到顧客畫面」按鈕開始。')
       : K === 'intake'
         ? L5('지금은 체험 중이에요. 손님이 매장의 QR로 1분 질문지를 쓰면 단골 관리 장부에 쌓입니다. 손님 화면에 공개하면 질문지 QR·링크가 만들어집니다.', 'You are in trial mode. When a guest fills the 1-minute questions by QR, it lands in the regular guest notes. Once shown on the guest screen, the question QR and link are created.', 'Bạn đang ở chế độ thử. Khi khách điền câu hỏi 1 phút bằng QR, dữ liệu vào sổ khách quen. Khi hiện trên trang khách, QR và liên kết câu hỏi sẽ được tạo.', '今は体験中です。お客様が店舗のQRで1分の質問票を書くと常連管理の台帳に貯まります。お客様画面に公開すると、質問QR・リンクが作られます。', '現在是體驗中。客人用店家 QR 填寫 1 分鐘問題單後，會累積到常客管理帳本。公開到顧客畫面後會產生問題 QR 與連結。')
@@ -12261,6 +12586,400 @@
       '<div id="owQuoteBody" aria-live="polite"></div>';
     owQuote.key = '';
     owQuoteLoad(key);
+  }
+
+  /* ════════════════════════════════════════════════════════════════
+     🧺 사장님 콘솔 — 사전 주문(픽업) · 아침 브리핑 3분류 (소상공인 전용 · 2026-12-29)
+       GET   /v1/kamf/owner/preorders?store_key=…        목록 + briefing(확정·확인 필요·안내 완료)
+       PATCH /v1/kamf/owner/preorders/:code               {action}
+       GET/PUT /v1/kamf/owner/preorder-settings           설정(+ 입금 알림 자동 연결·내부 알림용 휴대폰)
+       POST  /v1/kamf/owner/preorder-settings/webhook-token · …/preorders/deposit-webhook-test
+     타 업종(/krsys/·/design-works/·/clinic/) 서랍에는 이 메뉴를 넣지 않는다.
+     ════════════════════════════════════════════════════════════════ */
+  let owPre = { key: '', loading: false, error: '', data: null, settings: null, items: [], busy: '', filter: 'all', open: {}, showSettings: false, settingsMsg: '', token: null, testResult: null, edit: '', itemsMsg: '' };
+  function owPreStoreKey() { return owQuoteStoreKey(); }
+  function owPreShortLabel(o) {
+    const p = o.payment || {};
+    if (o.order_status === 'picked_up') return L5('픽업 완료', 'Picked up', 'Đã nhận', '受取済み', '已取貨');
+    if (o.order_status === 'accepted') return p.status === 'paid' ? L5('입금 완료 · 확정', 'Paid · confirmed', 'Đã trả · xác nhận', '入金済み・確定', '已匯款 · 已確認') : (p.regular_exempt ? L5('단골 면제 확정', 'Regular · confirmed', 'Khách quen · xác nhận', '常連免除・確定', '常客免預付 · 已確認') : L5('확정(현장)', 'Confirmed (onsite)', 'Xác nhận (tại quán)', '確定（現地）', '已確認（現場）'));
+    if (o.order_status === 'received') {
+      if (p.status === 'awaiting_deposit') return L5('입금 대기', 'Deposit pending', 'Chờ chuyển khoản', '入金待ち', '等待匯款');
+      if (o.needs_review) return L5('확인 필요', 'Needs review', 'Cần kiểm tra', '確認必要', '需要確認');
+      return L5('접수됨', 'Received', 'Đã nhận', '受付済み', '已受理');
+    }
+    if (o.order_status === 'time_change_proposed') return L5('시간 조정 제안', 'Time proposed', 'Đề xuất giờ', '時間調整提案', '時間調整提案');
+    if (o.order_status === 'declined') return L5('품절·거절', 'Declined', 'Từ chối', '品切れ・拒否', '售罄 · 拒絕');
+    if (o.order_status === 'cancelled') return L5('취소', 'Cancelled', 'Đã hủy', 'キャンセル', '已取消');
+    if (o.order_status === 'expired') return L5('기한 초과', 'Expired', 'Hết hạn', '期限超過', '已逾期');
+    if (o.order_status === 'no_show') return L5('노쇼', 'No-show', 'Không đến', '無断キャンセル', '未取貨');
+    return o.status_label_ko || o.order_status || '';
+  }
+  function owPreTimeBand(o) {
+    const t = String(o.pickup_time || '').match(/^(\d{2}):(\d{2})$/);
+    if (!t) return L5('시간 미지정', 'Time not set', 'Chưa rõ giờ', '時間未定', '時間未定');
+    const h = parseInt(t[1], 10);
+    return String(h).padStart(2, '0') + ':00~' + String(h + 1).padStart(2, '0') + ':00';
+  }
+  function owPreRefundStagesHtml(o) {
+    const rf = o.payment && o.payment.refund;
+    if (!rf) return '';
+    return '<div class="owp-refund"><p class="owp-refund-h">💸 ' + L5('환불 3단계', 'Refund stages', 'Hoàn tiền 3 bước', '返金3段階', '退款三步驟') + ' · <b>' + esc(rf.status_label_ko || '') + '</b> <span class="owp-rfid">' + esc(rf.refund_id || '') + ' · ' + L5('원주문', 'original', 'gốc', '元注文', '原訂單') + ' ' + esc(rf.original_receipt_no || o.receipt_no || '') + '</span></p>' +
+      '<ol class="owp-rfsteps">' + (rf.stages || []).map(function (st) {
+        return '<li class="' + (st.done ? 'is-done' : '') + '"><i>' + (st.done ? '✓' : '○') + '</i><b>' + esc(st.label) + '</b>' + (st.at ? ' <small>' + esc(String(st.at).slice(5, 16).replace('T', ' ')) + '</small>' : '') + '</li>';
+      }).join('') + '</ol>' +
+      '<p class="owp-small">' + L5('금액', 'Amount', 'Số tiền', '金額', '金額') + ' ' + plPreMoney(rf.amount_krw) + (rf.reason ? ' · ' + esc(rf.reason) : '') + '</p></div>';
+  }
+  function owPreActionsHtml(o) {
+    const code = esc(o.receipt_no);
+    const p = o.payment || {};
+    const os = o.order_status;
+    const busy = owPre.busy ? ' disabled' : '';
+    let a = '';
+    function btn(act, label, cls) { return '<button type="button" class="btn ' + (cls || 'btn-ghost') + ' btn-sm" data-owpact="' + act + '" data-owpcode="' + code + '"' + busy + '>' + label + '</button>'; }
+    if (os === 'received' || os === 'time_change_proposed') {
+      if (p.status === 'awaiting_deposit' && o.amount_known !== false) a += btn('confirm_deposit', '💰 ' + L5('입금 확인 → 결제 완료 · 픽업 확정', 'Confirm deposit → confirmed', 'Xác nhận tiền cọc → xác nhận', '入金確認 → 確定', '匯款確認 → 成立'), 'btn-primary');
+      if (os === 'received' && p.status !== 'awaiting_deposit') a += btn('accept', '✓ ' + L5('확인·수락', 'Accept', 'Chấp nhận', '確認・受諾', '確認 · 接受'), 'btn-primary');
+      if (o.amount_known === false) a += btn('set_amount', '💵 ' + L5('금액 확정', 'Set amount', 'Chốt số tiền', '金額確定', '確認金額'));
+      a += btn('propose_time', '🕒 ' + L5('시간 조정 제안', 'Propose time', 'Đề xuất giờ', '時間調整提案', '提議改時間'));
+    }
+    if (['received', 'time_change_proposed', 'accepted'].indexOf(os) >= 0) a += btn('decline', '⛔ ' + L5('품절·거절', 'Decline', 'Từ chối', '品切れ・拒否', '售罄 · 拒絕'));
+    if (os === 'accepted') {
+      a += btn('picked_up', '✓ ' + L5('픽업 완료', 'Picked up', 'Đã nhận', '受取完了', '已取貨'), 'btn-primary');
+      a += btn('no_show', '🚫 ' + L5('노쇼', 'No-show', 'Không đến', '無断キャンセル', '未取貨'));
+    }
+    if (p.status === 'refund_requested') a += btn('refund_decide', '① ' + L5('환불 결정', 'Decide refund', 'Quyết định hoàn', '返金決定', '決定退款'), 'btn-primary');
+    if (p.status === 'refund_decided') a += btn('refund_process', '② ' + L5('처리(이체) 완료', 'Mark transferred', 'Đã chuyển', '処理（振込）完了', '已處理（轉帳）'), 'btn-primary');
+    if (p.status === 'refund_processing') a += btn('refund_confirm', '③ ' + L5('손님 확인(반영) 완료', 'Guest confirmed', 'Khách đã xác nhận', 'お客様確認済み', '客人已確認（入帳）'), 'btn-primary');
+    if (!a) return '';
+    let extra = '';
+    if (owPre.edit === o.receipt_no + ':propose') {
+      const slots = (owPre.settings && owPre.settings.pickup_slots) || [];
+      extra += '<div class="owp-inline"><label>' + L5('제안 날짜', 'Date', 'Ngày', '日付', '日期') + '<input type="date" id="owPreProposeDate" value="' + esc(o.pickup_date || '') + '"></label>' +
+        '<label>' + L5('제안 시간', 'Time', 'Giờ', '時間', '時間') + (slots.length ? '<select id="owPreProposeTime">' + slots.map(function (t) { return '<option value="' + esc(t) + '"' + (t === o.pickup_time ? ' selected' : '') + '>' + esc(t) + '</option>'; }).join('') + '</select>' : '<input type="time" id="owPreProposeTime" value="' + esc(o.pickup_time || '08:00') + '">') + '</label>' +
+        '<label class="wide">' + L5('메모', 'Note', 'Ghi chú', 'メモ', '備註') + '<input type="text" id="owPreProposeNote" maxlength="200" placeholder="' + L5('예: 이 시간은 준비가 어렵습니다', 'e.g. hard to prepare at that time', 'vd: khó chuẩn bị giờ đó', '例：その時間は準備が難しいです', '例：該時間較難準備') + '"></label>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-owpact="propose_time" data-owpcode="' + code + '">' + L5('제안 보내기', 'Send proposal', 'Gửi đề xuất', '提案を送る', '送出提案') + '</button> <button type="button" class="btn btn-ghost btn-sm" data-owpcancelledit>×</button></div>';
+    }
+    if (owPre.edit === o.receipt_no + ':decline') {
+      extra += '<div class="owp-inline"><label>' + L5('사유', 'Reason', 'Lý do', '理由', '原因') + '<select id="owPreDeclineReason">' +
+        '<option value="sold_out">' + L5('품절', 'Sold out', 'Hết hàng', '品切れ', '售罄') + '</option>' +
+        '<option value="time_unavailable">' + L5('그 시간 불가', 'Time unavailable', 'Không có giờ đó', 'その時間不可', '該時段不可') + '</option>' +
+        '<option value="store_closed">' + L5('오늘 휴무', 'Closed', 'Nghỉ', '本日休業', '今日公休') + '</option>' +
+        '<option value="other">' + L5('기타', 'Other', 'Khác', 'その他', '其他') + '</option></select></label>' +
+        '<label class="wide">' + L5('메모', 'Note', 'Ghi chú', 'メモ', '備註') + '<input type="text" id="owPreDeclineNote" maxlength="300"></label>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-owpact="decline" data-owpcode="' + code + '">' + L5('거절 처리', 'Decline', 'Từ chối', '拒否する', '拒絕') + '</button> <button type="button" class="btn btn-ghost btn-sm" data-owpcancelledit>×</button></div>';
+    }
+    if (owPre.edit === o.receipt_no + ':amount') {
+      extra += '<div class="owp-inline"><label>' + L5('금액(원)', 'Amount (KRW)', 'Số tiền (KRW)', '金額（ウォン）', '金額（韓元）') + '<input type="number" id="owPreAmount" inputmode="numeric" min="0" step="100" value="' + esc(String(o.amount_krw || '')) + '"></label>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-owpact="set_amount" data-owpcode="' + code + '">' + L5('금액 저장', 'Save amount', 'Lưu số tiền', '金額を保存', '儲存金額') + '</button> <button type="button" class="btn btn-ghost btn-sm" data-owpcancelledit>×</button></div>';
+    }
+    return '<div class="owp-acts">' + a + '</div>' + extra;
+  }
+  function owPreCardHtml(o) {
+    const code = o.receipt_no;
+    const isOpen = !!owPre.open[code] || (owPre.edit && owPre.edit.indexOf(code + ':') === 0);
+    const gs = o.guest_stats || {};
+    const p = o.payment || {};
+    const cls = o.brief_group === 'confirmed' ? 'is-ok' : o.brief_group === 'needs_review' ? 'is-wait' : 'is-off';
+    let h = '<article class="owp-item ' + cls + (isOpen ? ' is-open' : '') + '" data-owpcard="' + esc(code) + '">' +
+      '<button type="button" class="owp-sum" data-owptoggle="' + esc(code) + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+        '<span class="owp-t">' + esc(o.pickup_time || '--:--') + '</span>' +
+        '<span class="owp-main"><b>' + esc(o.guest_name || '-') + '</b> · ' + esc(o.item_summary || '') + '</span>' +
+        '<span class="owp-badge">' + esc(owPreShortLabel(o)) + '</span>' +
+        (gs.is_regular ? '<span class="owp-reg">🏅 ' + L5('단골', 'Regular', 'Khách quen', '常連', '常客') + (gs.completed_count ? ' ' + gs.completed_count : '') + '</span>' : '') +
+        '<span class="owp-caret" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="owp-detail"' + (isOpen ? '' : ' hidden') + '>' +
+        '<div class="owp-dtop"><span class="owp-code">' + esc(code) + '</span><span class="owp-when">' + L5('접수', 'received', 'nhận', '受付', '受理') + ' ' + esc(String(o.created_at || '').slice(0, 16).replace('T', ' ')) + '</span></div>' +
+        '<p class="owp-rc-line">' + L5('픽업', 'Pickup', 'Nhận', '受取', '取貨') + ' <b>' + esc(o.pickup_date || '') + ' (' + esc(plPreWeekday(o.pickup_date)) + ') ' + esc(o.pickup_time || '') + '</b></p>' +
+        '<ul class="owp-items">' + (o.items || []).map(function (it) { return '<li>' + esc(it.name) + ' ' + esc(String(it.qty)) + esc(it.unit || '') + (it.price_krw != null ? ' <em>' + plPreMoney(it.price_krw) + ' × ' + esc(String(it.qty)) + ' = ' + plPreMoney((Number(it.price_krw) || 0) * (Number(it.qty) || 0)) + '</em>' : ' <em>' + L5('단가 미등록', 'price TBD', 'chưa có giá', '単価未登録', '未登錄單價') + '</em>') + '</li>'; }).join('') + '</ul>' +
+        (o.requests ? '<p class="owp-req"><b>' + L5('요청', 'Requests', 'Yêu cầu', 'ご要望', '需求') + '</b> ' + esc(o.requests) + '</p>' : '') +
+        '<p class="owp-small">' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') + ' ' + esc(o.guest_contact_masked || '-') + ' · ' + L5('결제', 'Payment', 'Thanh toán', '支払い', '付款') + ' ' + esc((p.method === 'bank_transfer' ? L5('계좌 선입금', 'bank transfer', 'chuyển khoản', '口座振込', '銀行匯款') : L5('현장 결제', 'onsite', 'tại quán', '現地払い', '現場付款')) + ' · ' + (p.status_label_ko || '')) + (o.amount_known ? ' · ' + plPreMoney(o.amount_krw) : ' · ' + L5('금액 미정', 'amount TBD', 'chưa có giá', '金額未定', '金額未定')) + '</p>' +
+        (o.needs_review ? '<p class="owp-hold">⚠️ ' + L5('확인 필요', 'Needs review', 'Cần kiểm tra', '確認必要', '需要確認') + ': ' + esc((o.hold_reasons || []).join(', ')) + (o.hold_note ? ' — ' + esc(o.hold_note) : '') + '</p>' : '') +
+        (o.deposit_match && o.deposit_match.status === 'needs_review' ? '<p class="owp-hold">🏦 ' + L5('입금 알림 매칭 확인 필요', 'Deposit push needs review', 'Cần kiểm tra thông báo chuyển khoản', '入金通知の照合要確認', '匯款通知需人工確認') + (o.deposit_match.amount_krw ? ' · ' + plPreMoney(o.deposit_match.amount_krw) : '') + (o.deposit_match.depositor_name_norm ? ' · ' + esc(o.deposit_match.depositor_name_norm) : '') + '</p>' : '') +
+        (p.confirmed_by ? '<p class="owp-small">' + L5('확인 주체', 'Confirmed by', 'Xác nhận bởi', '確認主体', '確認者') + ' <b>' + esc(p.confirmed_by) + '</b>' + (p.deposit_confirmed_at ? ' · ' + esc(String(p.deposit_confirmed_at).slice(0, 16).replace('T', ' ')) : '') + '</p>' : '') +
+        (o.payment && o.payment.regular_exempt ? '<p class="owp-hold">🏅 ' + esc(o.payment.regular_exempt_reason || '단골 선입금 면제 규칙 적용') + '</p>' : '') +
+        '<p class="owp-small">' + L5('단골', 'Regular', 'Khách quen', '常連', '常客') + ': ' + L5('픽업 완료', 'picked up', 'đã nhận', '受取完了', '已取貨') + ' ' + esc(String(gs.completed_count || 0)) + '회 · ' + L5('노쇼', 'no-show', 'không đến', '無断キャンセル', '未取貨') + ' ' + esc(String(gs.no_show_count || 0)) + '회' + (gs.is_regular ? ' · 🏅 ' + L5('단골', 'regular', 'khách quen', '常連', '常客') : '') + '</p>' +
+        (o.proposed_pickup_date ? '<p class="owp-small">🕒 ' + L5('제안', 'Proposed', 'Đề xuất', '提案', '提案') + ' ' + esc(o.proposed_pickup_date + ' ' + o.proposed_pickup_time) + (o.proposal_note ? ' · ' + esc(o.proposal_note) : '') + '</p>' : '') +
+        (o.owner_note ? '<p class="owp-small">📝 ' + esc(o.owner_note) + '</p>' : '') +
+        owPreRefundStagesHtml(o) +
+        owPreActionsHtml(o) +
+      '</div></article>';
+    return h;
+  }
+  function owPreSettingsHtml() {
+    const st = owPre.settings;
+    if (!st) return '';
+    const d = plData() || {};
+    const storePhone = String(d.phone || '');
+    const spDigits = storePhone.replace(/\D/g, '');
+    const phoneIsMobile = /^01[0-9]/.test(spDigits) && spDigits.length >= 10 && spDigits.length <= 11;
+    const sameDefault = st.owner_phone_set ? (phoneIsMobile && st.owner_phone_masked && st.owner_phone_masked.replace(/\D/g, '').slice(-4) === spDigits.slice(-4)) : phoneIsMobile;
+    const os = st.owner_device_os || 'android';
+    const wh = st.webhook || {};
+    const bankWarn = st.bank_mismatch_warning ? '<span class="owp-warn">⚠️ ' + L5('예금주 일치 확인 전', 'account holder not verified', 'chưa xác nhận chủ TK', '名義未確認', '尚未確認戶名') + '</span>' : '';
+    const slotsTxt = (st.pickup_slots || []).join(', ');
+    let h = '<section class="owp-settings" id="owPreSettingsBox">' +
+      '<h3 class="owp-sh">⚙️ ' + L5('사전 주문 설정', 'Pre-order settings', 'Cài đặt đặt trước', '事前注文設定', '預購設定') + '</h3>' +
+      '<label class="owp-ck"><input type="checkbox" id="owpEnabled"' + (st.enabled ? ' checked' : '') + '> <b>' + L5('사전 주문 켜기', 'Enable pre-orders', 'Bật đặt trước', '事前注文を有効', '開啟預購') + '</b> <em>' + L5('(기본 꺼짐 — 켜야 손님 화면에 열립니다)', '(off by default — turn on to show to guests)', '(mặc định tắt)', '（初期はオフ）', '（預設關閉）') + '</em></label>' +
+      '<div class="owp-grid2">' +
+        '<label class="owp-f wide">' + L5('픽업 시간대 (쉼표로 구분)', 'Pickup slots (comma separated)', 'Khung giờ nhận (phẩy)', '受取時間帯（カンマ区切り）', '取貨時段（逗號分隔）') + '<input type="text" id="owpSlots" value="' + esc(slotsTxt) + '" placeholder="07:00, 07:30, 08:00, 08:30"></label>' +
+        '<label class="owp-f">' + L5('접수 마감', 'Cut-off', 'Hạn chót', '受付締切', '收單截止') + '<select id="owpCutoffType"><option value="prev_midnight"' + (st.cutoff_type === 'prev_midnight' ? ' selected' : '') + '>' + L5('전날 자정까지', 'until midnight before', 'đến 24h hôm trước', '前日24時まで', '前一日午夜前') + '</option><option value="hours_before"' + (st.cutoff_type === 'hours_before' ? ' selected' : '') + '>' + L5('픽업 N시간 전', 'N hours before', 'N giờ trước', '受取N時間前', '取貨 N 小時前') + '</option></select></label>' +
+        '<label class="owp-f">' + L5('N시간', 'Hours', 'Giờ', '時間', '小時') + '<input type="number" id="owpCutoffHours" inputmode="numeric" min="0" max="48" value="' + esc(String(st.cutoff_hours)) + '"></label>' +
+        '<label class="owp-f">' + L5('최대 며칠 앞', 'Max days ahead', 'Tối đa ngày', '最大日数先', '最多提前天數') + '<input type="number" id="owpMaxDays" inputmode="numeric" min="1" max="30" value="' + esc(String(st.max_days_ahead)) + '"></label>' +
+        '<label class="owp-f">' + L5('1회 한도 — 품목당 수량', 'Max qty per item', 'SL tối đa/món', '1品目最大数', '每品項上限數量') + '<input type="number" id="owpMaxQty" inputmode="numeric" min="1" max="500" value="' + esc(String(st.auto_accept_max_qty || 20)) + '"></label>' +
+        '<label class="owp-f">' + L5('1회 한도 — 금액(원)', 'Max amount (KRW)', 'Số tiền tối đa', '最大金額（ウォン）', '上限金額（韓元）') + '<input type="number" id="owpMaxKrw" inputmode="numeric" min="0" step="1000" value="' + esc(String(st.auto_accept_max_krw || 100000)) + '"></label>' +
+        '<label class="owp-f">' + L5('회신 예정 안내 문구', 'Reply promise text', 'Câu nhắc phản hồi', '返信予定の案内', '回覆預計文案') + '<input type="text" id="owpNightReply" maxlength="80" value="' + esc(st.night_reply_text || '오전 9시까지 회신드립니다') + '"></label>' +
+      '</div>' +
+      '<label class="owp-ck"><input type="checkbox" id="owpStdReqOnly"' + (st.auto_accept_standard_requests_only ? ' checked' : '') + '> ' + L5('요청사항이 있는 주문은 확인 필요로 올리기', 'Treat any order with requests as needs-review', 'Đơn có yêu cầu → cần kiểm tra', '要望のある注文は確認必要にする', '有需求備註的訂單列為需要確認') + '</label>' +
+      '<h4 class="owp-sh2">💳 결제 방식 — 1단계 (수수료 0원 · AIDODO는 돈을 보관하지 않습니다)</h4>' +
+      '<label class="owp-ck"><input type="checkbox" id="owpPayOnsite"' + (st.payment_onsite !== false ? ' checked' : '') + '> ' + L5('현장 결제 허용', 'Allow pay at pickup', 'Cho trả tại quán', '現地払いを許可', '允許現場付款') + '</label>' +
+      '<label class="owp-ck"><input type="checkbox" id="owpPayBank"' + (st.payment_bank_transfer ? ' checked' : '') + '> ' + L5('계좌 선입금 안내 (사장님 계좌로 직접 입금)', 'Bank transfer deposit notice', 'Thông báo chuyển khoản cọc', '口座振込の前払い案内', '銀行匯款預付說明') + '</label>' +
+      '<div class="owp-grid2 owp-bankbox">' +
+        '<label class="owp-f">' + L5('은행', 'Bank', 'Ngân hàng', '銀行', '銀行') + '<input type="text" id="owpBankName" maxlength="60" value="' + esc(st.bank_name || '') + '" placeholder="예: 신한은행"></label>' +
+        '<label class="owp-f">' + L5('계좌번호', 'Account number', 'Số tài khoản', '口座番号', '帳號') + '<input type="text" id="owpBankAcc" maxlength="60" inputmode="numeric" value="' + esc(st.account_number || st.bank_account_no || '') + '" placeholder="110-123-456789"></label>' +
+        '<label class="owp-f">' + L5('예금주', 'Account holder', 'Chủ tài khoản', '口座名義', '戶名') + '<input type="text" id="owpBankHolder" maxlength="60" value="' + esc(st.bank_account_holder || '') + '" placeholder="예: 서울식당"></label>' +
+        '<label class="owp-f">' + L5('입금 기한(픽업 N시간 전)', 'Deposit deadline (h before pickup)', 'Hạn cọc (giờ trước nhận)', '入金期限（受取N時間前）', '匯款期限（取貨前 N 小時）') + '<input type="number" id="owpDepHours" inputmode="numeric" min="0" max="72" value="' + esc(String(st.deposit_deadline_hours)) + '"></label>' +
+      '</div>' +
+      '<label class="owp-ck owp-verifyck"><input type="checkbox" id="owpAccVerified"' + (st.account_owner_verified ? ' checked' : '') + '> <b>' + L5('예금주가 사장님(상호)과 일치합니다 — 확인', 'I confirm the account holder matches me / my store', 'Tôi xác nhận chủ TK trùng với tôi/cửa hàng', '口座名義が本人（店舗）と一致することを確認', '我確認戶名與本人（店家）一致') + '</b> ' + bankWarn + '<em>' + (st.account_owner_verified_at ? ' · ' + esc(String(st.account_owner_verified_at).slice(0, 16).replace('T', ' ')) : '') + '</em></label>' +
+      '<p class="owp-small">' + L5('계좌번호를 바꾸면 일치 확인을 다시 체크해야 합니다. 확인 전에는 손님에게 계좌가 안내되지 않습니다.', 'Changing bank details resets this check. Until verified, the account is not shown to guests.', 'Đổi thông tin ngân hàng phải xác nhận lại.', '口座情報を変えると再確認が必要です。確認前はお客様に案内されません。', '更改帳號後須重新確認。確認前不會向客人顯示帳戶。') + '</p>' +
+      '<label class="owp-ck"><input type="checkbox" id="owpRegExempt"' + (st.regular_exempt_enabled ? ' checked' : '') + '> ' + L5('단골 선입금 면제 — 픽업', 'Regular deposit exemption after', 'Miễn cọc khách quen sau', '常連の前払い免除 — 受取', '常客免預付 — 取貨') + ' <input type="number" id="owpRegAfter" inputmode="numeric" min="1" max="50" value="' + esc(String(st.regular_exempt_after || 3)) + '" class="owp-numinline"> ' + L5('회 이상 (사장님 설정 규칙으로만 적용)', 'pickups (owner rule only)', 'lần', '回以上（店舗設定ルールのみ）', '次以上（僅依店家設定規則）') + '</label>' +
+      '<label class="owp-ck is-off"><input type="checkbox" disabled> ' + L5('온라인 선결제 (카드·간편결제) — [구축 예정] pay.aidodo.kr 연동 후 개통', 'Online prepayment — [planned] after pay.aidodo.kr', 'Thanh toán online [dự kiến]', 'オンライン先払い [予定]', '線上先付款 [建置中]') + '</label>' +
+      '<h4 class="owp-sh2">📱 사장님 휴대폰 · 입금 알림 자동 연결</h4>' +
+      '<label class="owp-ck"><input type="checkbox" id="owpPhoneSame"' + (sameDefault ? ' checked' : '') + (phoneIsMobile ? '' : ' disabled') + '> <b>' + L5('가게 번호와 같은 휴대폰 쓰기', 'Use the same number as the store phone', 'Dùng chung số với quán', '店番号と同じ携帯を使う', '使用與店家相同的電話') + '</b> <em>' + esc(storePhone ? '(' + storePhone + (phoneIsMobile ? '' : ' · ' + L5('가게 번호가 휴대폰이 아니라 직접 입력', 'not a mobile — enter below', 'không phải di động', '携帯ではないため直接入力', '非手機號需自行輸入')) + ')' : '') + '</em></label>' +
+      '<div class="owp-grid2">' +
+        '<label class="owp-f wide">' + L5('내부 알림용 휴대폰 (비공개 · 손님 화면·검색·MCP에 절대 노출 안 함)', 'Internal alert phone (private — never shown to guests/search/MCP)', 'SĐT nhận thông báo (riêng tư)', '内部通知用携帯（非公開）', '內部通知用手機（非公開）') + '<input type="tel" id="owpOwnerPhone" maxlength="20" value="' + (sameDefault && phoneIsMobile ? esc(storePhone) : '') + '" placeholder="' + esc(st.owner_phone_set ? st.owner_phone_masked : '010-0000-0000') + '"' + (sameDefault && phoneIsMobile ? ' disabled' : '') + '></label>' +
+        '<label class="owp-f">' + L5('폰 기종', 'Phone OS', 'Hệ điều hành', '端末の種類', '手機系統') + '<select id="owpDeviceOs"><option value="android"' + (os === 'android' ? ' selected' : '') + '>Android</option><option value="ios"' + (os === 'ios' ? ' selected' : '') + '>iPhone (iOS)</option><option value="other"' + (os === 'other' ? ' selected' : '') + '>' + L5('기타', 'Other', 'Khác', 'その他', '其他') + '</option></select></label>' +
+      '</div>' +
+      '<p class="owp-small" id="owpOsNote">' + (os === 'ios' ? 'ℹ️ ' + L5('iPhone은 OS 제약상 은행 앱 알림 자동 읽기가 제한됩니다. 아래 [입금 확인] 버튼 1클릭을 기본으로 씁니다.', 'On iPhone, OS restricts auto-reading bank app notifications. Use the one-click [Confirm deposit] button below.', 'iPhone hạn chế đọc thông báo ngân hàng. Dùng nút [Xác nhận tiền cọc].', 'iPhoneはOS制約で銀行アプリ通知の自動読取が制限されます。[入金確認]ボタンをご利用ください。', 'iPhone 受系統限制無法自動讀取銀行通知，請使用下方 [匯款確認] 一鍵按鈕。') : '📲 ' + L5('Android는 은행 앱 입금 푸시를 자동 전달하면 입금이 자동으로 확인됩니다.', 'On Android, forwarding bank app deposit pushes confirms the deposit automatically.', 'Android: chuyển thông báo ngân hàng để tự động xác nhận.', 'Androidは銀行アプリの入金通知を転送すると自動で確認されます。', 'Android 轉送銀行匯款通知即可自動確認匯款。')) + '</p>' +
+      '<label class="owp-ck"><input type="checkbox" id="owpNotifyConsent"' + (st.notify_consent ? ' checked' : '') + '> ' + L5('이 번호로 주문·입금 알림 받아도 됩니다 (알림 수신 동의 · 내부 알림 전용)', 'I agree to receive order/deposit alerts on this number (internal alerts only)', 'Đồng ý nhận thông báo đơn/tiền cọc', 'この番号で注文・入金通知を受け取ります（内部通知専用）', '同意用此號碼接收訂單／匯款通知（僅內部通知）') + '</label>' +
+      '<div class="owp-hook">' +
+        '<h5>🔗 ' + L5('입금 알림 자동 연결 (Android 은행 앱 푸시)', 'Auto deposit matching (Android bank push)', 'Tự đối chiếu tiền cọc (Android)', '入金通知の自動連携（Android）', '匯款通知自動比對（Android）') + '</h5>' +
+        '<p class="owp-small">' + L5('웹훅 주소', 'Webhook URL', 'URL webhook', 'Webhook URL', 'Webhook URL') + ' <input type="text" readonly class="owp-url" value="' + esc(wh.url || '') + '"></p>' +
+        '<p class="owp-small">' + L5('토큰', 'Token', 'Token', 'トークン', 'Token') + ' <b>' + (wh.has_token ? '••••••••' + esc(wh.token_hint || '') : L5('아직 발급 전', 'not issued', 'chưa cấp', '未発行', '尚未發行')) + '</b> · ' + L5('원문은 발급 직후 1회만 표시', 'shown once right after issuing', 'chỉ hiện 1 lần khi cấp', '発行直後のみ表示', '僅發行後顯示一次') + '</p>' +
+        '<div class="pl-actions"><button type="button" class="btn btn-ghost btn-sm" data-owpissue>' + L5('토큰 발급/재발급', 'Issue / reissue token', 'Cấp lại token', 'トークン発行/再発行', '發行／重新發行 Token') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-owptestpush>' + L5('테스트 푸시 보내기 (모의)', 'Send test push (simulated)', 'Gửi thử (mô phỏng)', 'テスト通知（模擬）', '發送測試通知（模擬）') + '</button></div>' +
+        '<div id="owPreTokenOut">' + (owPre.token ? '<p class="owp-token">' + L5('새 토큰(지금 1회만 표시)', 'New token (shown once)', 'Token mới (1 lần)', '新トークン（今回のみ）', '新 Token（僅顯示一次）') + ': <code>' + esc(owPre.token) + '</code> <button type="button" class="pl-btn" data-owpcopytoken>' + L5('복사', 'Copy', 'Sao chép', 'コピー', '複製') + '</button></p>' : '') + '</div>' +
+        '<div id="owPreTestOut">' + (owPre.testResult || '') + '</div>' +
+        '<ol class="owp-small owp-how"><li>' + L5('Android 폰에 MacroDroid(또는 Tasker) 설치 → 「알림」 트리거로 은행 앱 입금 알림을 감지합니다.', 'Install MacroDroid (or Tasker) on Android → use an Notification trigger for your bank app deposit push.', 'Cài MacroDroid (hoặc Tasker) → trigger thông báo ngân hàng.', 'AndroidにMacroDroid（またはTasker）を入れ、銀行アプリの入金通知をトリガーにします。', '在 Android 安裝 MacroDroid（或 Tasker），用「通知」觸發器偵測銀行匯款通知。') + '</li>' +
+          '<li>' + L5('HTTP POST로 위 웹훅 주소에 Authorization: Bearer <토큰> 과 {\"store_id\":\"' + esc(owPre.key) + '\",\"text\":\"<알림 내용>\",\"event_id\":\"<알림 고유값>\"} 를 보냅니다.', 'Send HTTP POST to the URL with Authorization: Bearer <token> and {\"store_id\":\"' + esc(owPre.key) + '\",\"text\":\"<notification text>\",\"event_id\":\"<unique id>\"}.', 'Gửi HTTP POST với Bearer token và JSON {store_id, text, event_id}.', 'HTTP POST で Authorization: Bearer <トークン> と {\"store_id\",\"text\",\"event_id\"} を送ります。', '以 HTTP POST 帶 Authorization: Bearer <Token> 與 {\"store_id\",\"text\",\"event_id\"} 送出。') + '</li>' +
+          '<li>' + L5('금액+입금자명이 정확히 1건 맞으면 자동 확정(bank_push_auto). 2건 이상·금액 불일치·보류 주문은 자동 확정하지 않고 [확인 필요]로 남습니다. 추후 캄프 앱이 이 전달을 대신합니다.', 'Exactly one match (amount + depositor) auto-confirms (bank_push_auto). Two or more / amount mismatch / held orders stay [needs review]. Later the KAMF app replaces this forwarding.', 'Khớp đúng 1 đơn → tự xác nhận; nhiều đơn/lệch tiền → cần kiểm tra.', '金額＋入金者名が1件だけ一致すれば自動確定。2件以上・金額不一致・保留は「確認必要」のまま。将来はキャンプアプリが代行。', '金額＋匯款人只吻合 1 筆即自動成立（bank_push_auto）；2 筆以上、金額不符或保留訂單則留在「需要確認」。日後由 캄프 App 代為轉送。') + '</li></ol>' +
+      '</div>' +
+      '<h4 class="owp-sh2">🧾 품목·단가 (서버 정본)</h4>' +
+      '<div class="owp-items-edit">' + ((owPre.items || []).length ? owPre.items.map(function (it) {
+        return '<div class="owp-itemrow" data-owpitem="' + esc(it.id || '') + '">' +
+          '<input type="text" class="owp-in-name" maxlength="60" value="' + esc(it.name || '') + '" aria-label="name">' +
+          '<input type="text" class="owp-in-unit" maxlength="10" value="' + esc(it.unit || '개') + '" aria-label="unit">' +
+          '<input type="number" class="owp-in-price" inputmode="numeric" min="0" step="100" value="' + (it.price_krw == null ? '' : esc(String(it.price_krw))) + '" placeholder="' + L5('단가(원)', 'price', 'giá', '単価', '單價') + '" aria-label="price">' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-owpitemsave="' + esc(it.id || '') + '">' + L5('저장', 'Save', 'Lưu', '保存', '儲存') + '</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm" data-owpitemtoggle="' + esc(it.id || '') + '" data-active="' + (it.active !== false ? '1' : '0') + '">' + (it.active !== false ? L5('숨김', 'Hide', 'Ẩn', '非表示', '隱藏') : L5('보이기', 'Show', 'Hiện', '表示', '顯示')) + '</button></div>';
+      }).join('') : '<p class="owp-small">' + L5('아직 등록된 품목이 없습니다. 아래에서 추가하세요. (직접 입력 품목도 손님이 넣을 수 있습니다 — 단가가 없으면 금액 미정)', 'No items yet. Add below (guests can still type free items — price TBD).', 'Chưa có món.', 'まだ品目がありません。下から追加してください。', '尚未登錄品項，請在下方新增。') + '</p>') + '</div>' +
+      '<div class="owp-itemadd"><input type="text" id="owpNewItemName" maxlength="60" placeholder="' + L5('품목 이름 (예: 김밥)', 'Item name (e.g. gimbap)', 'Tên món', '品名', '品項名稱') + '"><input type="text" id="owpNewItemUnit" maxlength="10" placeholder="' + L5('단위 (줄/개/kg)', 'unit', 'đơn vị', '単位', '單位') + '"><input type="number" id="owpNewItemPrice" inputmode="numeric" min="0" step="100" placeholder="' + L5('단가(원)', 'price', 'giá', '単価', '單價') + '"><button type="button" class="btn btn-ghost btn-sm" data-owpitemadd>' + L5('＋ 품목 추가', 'Add item', 'Thêm món', '品目追加', '新增品項') + '</button></div>' +
+      '<div class="pl-actions owp-savewrap"><button type="button" class="btn btn-primary" data-owpsavesettings' + (owPre.busy ? ' disabled' : '') + '>' + L5('설정 저장', 'Save settings', 'Lưu cài đặt', '設定を保存', '儲存設定') + '</button><span class="owp-small" id="owPreSettingsMsg">' + esc(owPre.settingsMsg || '') + '</span></div>' +
+      '</section>';
+    return h;
+  }
+  function owPreorderPaint() {
+    const briefEl = document.getElementById('owPreBrief');
+    const listEl = document.getElementById('owPreList');
+    const filterEl = document.getElementById('owPreFilters');
+    const setEl = document.getElementById('owPreSettings');
+    if (!briefEl || !listEl) return;
+    if (owPre.loading && !owPre.data) { listEl.innerHTML = '<p class="ow-note">' + L5('사전 주문을 불러오는 중입니다…', 'Loading pre-orders…', 'Đang tải đơn…', '事前注文を読み込み中…', '正在載入預購…') + '</p>'; return; }
+    if (owPre.error) { listEl.innerHTML = '<div class="owp-auth"><p class="ow-note">' + esc(owPre.error) + '</p><div class="pl-actions"><button type="button" class="btn btn-ghost btn-sm" data-owprefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button></div></div>'; return; }
+    const data = owPre.data || {};
+    const b = data.briefing || {};
+    const c = data.counts || {};
+    briefEl.innerHTML = '<div class="owp-cards">' +
+      '<button type="button" class="owp-card is-ok' + (owPre.filter === 'confirmed' ? ' is-on' : '') + '" data-owpfilter="confirmed"><span>' + L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認') + '</span><b>' + esc(String((b.confirmed || {}).count || 0)) + '</b></button>' +
+      '<button type="button" class="owp-card is-wait' + (owPre.filter === 'needs_review' ? ' is-on' : '') + '" data-owpfilter="needs_review"><span>' + L5('확인 필요', 'Needs review', 'Cần kiểm tra', '確認必要', '需要確認') + '</span><b>' + esc(String((b.needs_review || {}).count || 0)) + '</b></button>' +
+      '<button type="button" class="owp-card is-off' + (owPre.filter === 'notified' ? ' is-on' : '') + '" data-owpfilter="notified"><span>' + L5('안내 완료', 'Informed', 'Đã thông báo', '案内済み', '已通知') + '</span><b>' + esc(String((b.notified || {}).count || 0)) + '</b></button>' +
+      '</div>' +
+      '<p class="owp-small owp-kpi">' + L5('전체', 'Total', 'Tổng', '全件', '全部') + ' ' + esc(String(c.total || 0)) + ' · ' + L5('입금 대기', 'deposit pending', 'chờ cọc', '入金待ち', '等待匯款') + ' ' + esc(String(c.awaiting_deposit || 0)) + ' · ' + L5('환불 요청', 'refund requested', 'chờ hoàn', '返金依頼', '退款申請') + ' ' + esc(String(c.refund_requested || 0)) + ' · ' + L5('환불 처리중', 'refund processing', 'đang hoàn', '返金処理中', '退款處理中') + ' ' + esc(String((c.refund_decided || 0) + (c.refund_processing || 0))) + '</p>';
+    if (filterEl) {
+      const chips = [['all', L5('전체', 'All', 'Tất cả', 'すべて', '全部'), c.total || 0], ['confirmed', L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認'), c.confirmed || 0], ['needs_review', L5('확인 필요', 'Needs review', 'Cần kiểm tra', '確認必要', '需要確認'), c.needs_review || 0], ['notified', L5('안내 완료', 'Informed', 'Đã thông báo', '案内済み', '已通知'), c.notified || 0], ['refund', L5('환불', 'Refund', 'Hoàn tiền', '返金', '退款'), (c.refund_requested || 0) + (c.refund_decided || 0) + (c.refund_processing || 0)]];
+      filterEl.innerHTML = chips.map(function (x) { return '<button type="button" class="owq-fchip' + (owPre.filter === x[0] ? ' is-on' : '') + '" data-owpfilter="' + x[0] + '">' + esc(x[1]) + ' <b>' + esc(String(x[2])) + '</b></button>'; }).join('');
+    }
+    const rows = (data.orders || []).filter(function (o) {
+      if (owPre.filter === 'all') return true;
+      if (owPre.filter === 'refund') return ['refund_requested', 'refund_decided', 'refund_processing'].indexOf(o.payment && o.payment.status) >= 0;
+      return o.brief_group === owPre.filter;
+    });
+    if (!rows.length) {
+      listEl.innerHTML = '<div class="owq-empty">' + L5('표시할 사전 주문이 없습니다. 손님이 매장 페이지 「사전주문」 탭에서 주문하면 여기에 모입니다.', 'No pre-orders to show. Guest pre-orders from the store page 「Pre-order」 tab collect here.', 'Chưa có đơn đặt trước.', '表示する事前注文はありません。お客様が店舗ページの「事前注文」タブから注文するとここに集まります。', '沒有可顯示的預購。客人從店家頁「預購」分頁送出後會集中在此。') + '</div>';
+    } else {
+      const byDay = {};
+      rows.forEach(function (o) { const k = o.pickup_date || '-'; if (!byDay[k]) byDay[k] = []; byDay[k].push(o); });
+      const days = Object.keys(byDay).sort();
+      let h = '';
+      days.forEach(function (day) {
+        const list = byDay[day].slice().sort(function (a, b2) { return String(a.pickup_time || '').localeCompare(String(b2.pickup_time || '')); });
+        h += '<section class="owp-day"><h3 class="owp-dayh">' + esc(day) + ' (' + esc(plPreWeekday(day)) + ') · ' + L5('총', 'total', 'tổng', '計', '共') + ' ' + list.length + L5('건', '', '', '件', ' 筆') + '</h3>';
+        const bands = {};
+        list.forEach(function (o) { const bd = owPreTimeBand(o); if (!bands[bd]) bands[bd] = []; bands[bd].push(o); });
+        Object.keys(bands).sort().forEach(function (bd) {
+          h += '<div class="owp-band"><p class="owp-bandh">' + esc(bd) + '</p><div class="owp-list">' + bands[bd].map(owPreCardHtml).join('') + '</div></div>';
+        });
+        h += '</section>';
+      });
+      listEl.innerHTML = h;
+    }
+    if (setEl) setEl.innerHTML = owPre.showSettings ? owPreSettingsHtml() : '';
+  }
+  function owPreorderLoad(key) {
+    const k = key || owPreStoreKey();
+    owPre = Object.assign(owPre, { key: k, loading: true, error: '' });
+    owPreorderPaint();
+    const listP = fetch(API_BASE + '/v1/kamf/owner/preorders?store_key=' + encodeURIComponent(k) + '&limit=100', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); });
+    const setP = fetch(API_BASE + '/v1/kamf/owner/preorder-settings?store_key=' + encodeURIComponent(k), { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); }).catch(function () { return null; });
+    return Promise.all([listP, setP]).then(function (arr) {
+      const res = arr[0]; const sres = arr[1];
+      owPre.loading = false;
+      if (res.status === 401) {
+        owPre.data = null;
+        const listEl = document.getElementById('owPreList');
+        if (listEl) listEl.innerHTML = '<div class="owp-auth"><p class="ow-note">' + L5('사장님 로그인 후 사전 주문을 볼 수 있습니다. [입금 확인]·[확정]은 사장님(사람)만 누릅니다.', 'Sign in as the owner to see pre-orders. Only the owner (a person) confirms deposits.', 'Đăng nhập chủ quán để xem đơn.', 'オーナーでログインすると事前注文が見られます。', '請以老闆身分登入後查看預購。') + '</p><a class="pl-btn p" href="' + esc(kamfAccountUrl(location.href)) + '">' + L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入') + ' ↗</a></div>';
+        return;
+      }
+      if (!res.ok || !res.body.ok) { owPre.error = (res.body && res.body.message_ko) || L5('사전 주문을 불러오지 못했습니다.', 'Could not load pre-orders.', 'Không tải được đơn.', '事前注文を読み込めませんでした。', '無法載入預購。'); owPreorderPaint(); return; }
+      owPre.data = res.body;
+      if (sres && sres.ok && sres.body && sres.body.ok) { owPre.settings = sres.body.settings; owPre.items = sres.body.items || []; }
+      owPreorderPaint();
+    }).catch(function () { owPre.loading = false; owPre.error = L5('사전 주문을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.', 'Could not load pre-orders. Please refresh shortly.', 'Không tải được. Vui lòng làm mới.', '読み込めませんでした。更新してください。', '無法載入，請稍後重新整理。'); owPreorderPaint(); });
+  }
+  function renderOwnerPreorder() {
+    const host = document.querySelector('#owPreorderBody');
+    if (!host) return;
+    const d = plData();
+    if (!d) { host.innerHTML = owNoStorePanel('preorder'); return; }
+    const key = owPreStoreKey();
+    host.innerHTML = '<div class="ow-head">' +
+      '<p class="eyebrow">' + L5('사전 주문 (픽업) · 소상공인', 'Pre-orders (pickup) · SMB', 'Đặt trước (nhận) · hộ KD', '事前注文（受取）・小規模事業者', '預購（取貨）· 小微店家') + '</p>' +
+      '<h2 class="ow-why-h">' + L5('아침 출근 한눈에 — 확정 · 확인 필요 · 안내 완료', 'At a glance in the morning — confirmed · needs review · informed', 'Nhìn nhanh buổi sáng — xác nhận · cần kiểm tra · đã thông báo', '朝の出勤時に一目で — 確定・確認必要・案内済み', '早上到店一眼看 — 已確認 · 需要確認 · 已通知') + '</h2>' +
+      '<p class="ow-lead">' + L5('손님이 밤사이 넣은 픽업 주문을 시간대별 한 줄로 봅니다. 줄을 누르면 요청사항·연락처·[입금 확인]·[환불]이 펼쳐집니다. 확정은 입금 확인(또는 사장님이 켠 단골 면제 규칙) 후에만 됩니다. AIDODO는 돈을 보관하지 않으며 수수료 0원입니다.', 'Guest pre-orders line up by pickup hour. Tap a line for requests, contact, [Confirm deposit], [Refund]. Confirmed only after deposit confirmed (or an owner-set regular exemption rule). AIDODO holds no money and charges 0 fee.', 'Đơn đặt trước theo khung giờ. Nhấn dòng để xem chi tiết. Chỉ xác nhận sau khi xác nhận tiền cọc. Phí 0.', 'お客様の事前注文を時間帯ごとに1行で表示。行を押すと要望・連絡先・[入金確認]・[返金]が開きます。確定は入金確認後（または店舗設定の常連免除ルール）のみ。AIDODOはお金を預からず手数料0円。', '客人的預購依取貨時段列成一行。點擊可展開需求、聯絡方式、[匯款確認]、[退款]。須匯款確認（或店家設定的常客免預付規則）後才成立。AIDODO 不保管款項、手續費 0 元。') + '</p>' +
+      '<div class="ow-acts">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-owprefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-owptogglesettings>' + L5('⚙️ 사전 주문 설정', '⚙️ Pre-order settings', '⚙️ Cài đặt', '⚙️ 設定', '⚙️ 預購設定') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+      '</div>' +
+      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + ' · store_key <code>' + esc(key) + '</code></p>' +
+      '</div>' +
+      '<div id="owPreBrief" aria-live="polite"></div>' +
+      '<div id="owPreFilters" class="owq-filters" role="group"></div>' +
+      '<div id="owPreList"></div>' +
+      '<div id="owPreSettings"' + (owPre.showSettings ? '' : ' hidden') + '></div>';
+    owPre.key = key; owPre.data = null; owPre.error = ''; owPre.edit = ''; owPre.open = {};
+    owPreorderLoad(key);
+  }
+  function owPreAction(code, action, extra) {
+    if (!code || owPre.busy) return;
+    owPre.busy = code;
+    owPreorderPaint();
+    fetch(API_BASE + '/v1/kamf/owner/preorders/' + encodeURIComponent(code), {
+      method: 'PATCH', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ action: action }, extra || {}))
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
+      .then(function (res) {
+        owPre.busy = ''; owPre.edit = '';
+        if (!res.ok || !res.body.ok) {
+          toast((res.body && res.body.message_ko) || L5('처리하지 못했습니다.', 'Could not complete.', 'Không thực hiện được.', '処理できませんでした。', '未能處理。'));
+          if (res.status === 401 || res.status === 403) owPreorderLoad(owPre.key); else owPreorderPaint();
+          return;
+        }
+        toast((res.body && res.body.message_ko) || L5('처리했습니다.', 'Done.', 'Đã xử lý.', '処理しました。', '已處理。'));
+        owPreorderLoad(owPre.key);
+      }).catch(function () { owPre.busy = ''; owPre.edit = ''; owPreorderPaint(); toast(L5('처리하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Failed. Please try again.', 'Thất bại, thử lại.', '失敗しました。もう一度。', '失敗，請稍後再試。')); });
+  }
+  function owPreCollectSettings() {
+    const v = function (id) { const el = document.getElementById(id); return el ? el.value : ''; };
+    const ck = function (id) { const el = document.getElementById(id); return !!(el && el.checked); };
+    const slots = String(v('owpSlots') || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return /^\d{2}:\d{2}$/.test(s); });
+    const same = ck('owpPhoneSame');
+    const d = plData() || {};
+    const ownerPhone = same ? String(d.phone || '') : String(v('owpOwnerPhone') || '').trim();
+    return {
+      enabled: ck('owpEnabled'),
+      pickup_slots: slots,
+      cutoff_type: v('owpCutoffType') === 'hours_before' ? 'hours_before' : 'prev_midnight',
+      cutoff_hours: Number(v('owpCutoffHours')) || 2,
+      max_days_ahead: Number(v('owpMaxDays')) || 7,
+      auto_accept_max_qty: Number(v('owpMaxQty')) || 20,
+      auto_accept_max_krw: Number(v('owpMaxKrw')) || 100000,
+      auto_accept_standard_requests_only: ck('owpStdReqOnly'),
+      night_reply_text: String(v('owpNightReply') || '').trim() || '오전 9시까지 회신드립니다',
+      payment_onsite: ck('owpPayOnsite'),
+      payment_bank_transfer: ck('owpPayBank'),
+      bank_name: String(v('owpBankName') || '').trim(),
+      bank_account_no: String(v('owpBankAcc') || '').trim(),
+      bank_account_holder: String(v('owpBankHolder') || '').trim(),
+      account_owner_verified: ck('owpAccVerified'),
+      deposit_deadline_hours: Number(v('owpDepHours')) || 3,
+      regular_exempt_enabled: ck('owpRegExempt'),
+      regular_exempt_after: Number(v('owpRegAfter')) || 3,
+      owner_phone: ownerPhone,
+      owner_device_os: v('owpDeviceOs') || 'android',
+      notify_consent: ck('owpNotifyConsent'),
+    };
+  }
+  function owPreSaveSettings() {
+    if (owPre.busy) return;
+    const body = owPreCollectSettings();
+    owPre.busy = 'settings';
+    owPreorderPaint();
+    const k = owPre.key;
+    fetch(API_BASE + '/v1/kamf/owner/preorder-settings?store_key=' + encodeURIComponent(k), { method: 'PUT', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (res) {
+        owPre.busy = '';
+        if (!res.ok || !res.body.ok) { owPre.settingsMsg = (res.body && res.body.message_ko) || L5('설정을 저장하지 못했습니다.', 'Could not save settings.', 'Không lưu được cài đặt.', '設定を保存できませんでした。', '無法儲存設定。'); owPreorderPaint(); toast(owPre.settingsMsg); return; }
+        owPre.settings = res.body.settings; owPre.settingsMsg = L5('저장했습니다.', 'Saved.', 'Đã lưu.', '保存しました。', '已儲存。');
+        toast(res.body.message_ko || owPre.settingsMsg);
+        owPreorderLoad(k);
+      }).catch(function () { owPre.busy = ''; owPre.settingsMsg = L5('설정을 저장하지 못했습니다.', 'Could not save settings.', 'Không lưu được.', '保存できませんでした。', '無法儲存。'); owPreorderPaint(); });
+  }
+  function owPreIssueToken() {
+    const k = owPre.key;
+    fetch(API_BASE + '/v1/kamf/owner/preorder-settings/webhook-token?store_key=' + encodeURIComponent(k), { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: '{}' })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.body.ok) { toast((res.body && res.body.message_ko) || L5('토큰을 발급하지 못했습니다.', 'Could not issue token.', 'Không cấp được token.', 'トークンを発行できませんでした。', '無法發行 Token。')); return; }
+        owPre.token = res.body.webhook.token;
+        toast(res.body.note_ko || L5('토큰을 발급했습니다. 지금 한 번만 보여 줍니다.', 'Token issued — shown once now.', 'Đã cấp token (1 lần).', 'トークンを発行しました（今回のみ表示）。', '已發行 Token（僅顯示一次）。'), 5000);
+        owPreorderLoad(k);
+      }).catch(function () { toast(L5('토큰을 발급하지 못했습니다.', 'Could not issue token.', 'Không cấp được.', '発行できませんでした。', '無法發行。')); });
+  }
+  function owPreTestPush() {
+    const k = owPre.key;
+    const el = document.getElementById('owPreTestOut');
+    if (el) el.innerHTML = '<p class="owp-small">' + L5('테스트 푸시를 보내는 중입니다…', 'Sending test push…', 'Đang gửi thử…', 'テスト通知を送信中…', '正在發送測試通知…') + '</p>';
+    fetch(API_BASE + '/v1/kamf/owner/preorders/deposit-webhook-test?store_key=' + encodeURIComponent(k), { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({}) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (res) {
+        const b = res.body || {};
+        const txt = (res.ok && b.ok) ? (b.result_label_ko || b.result || '') + (b.matched_receipt_no ? ' · ' + b.matched_receipt_no : '') + (b.reason ? ' · ' + b.reason : '') + ' — ' + (b.note_ko || '') : ((b.message_ko) || L5('테스트 푸시에 실패했습니다.', 'Test push failed.', 'Gửi thử thất bại.', 'テスト通知に失敗しました。', '測試通知失敗。'));
+        owPre.testResult = '<p class="owp-small owp-testout">🧪 ' + esc(txt) + '</p>';
+        const el2 = document.getElementById('owPreTestOut'); if (el2) el2.innerHTML = owPre.testResult;
+        toast(txt, 5000);
+      }).catch(function () { if (el) el.innerHTML = '<p class="owp-small">' + L5('테스트 푸시에 실패했습니다.', 'Test push failed.', 'Gửi thử thất bại.', '失敗しました。', '測試通知失敗。') + '</p>'; });
+  }
+  function owPreItemAdd() {
+    const nm = document.getElementById('owpNewItemName'), un = document.getElementById('owpNewItemUnit'), pr = document.getElementById('owpNewItemPrice');
+    const name = nm ? nm.value.trim() : '';
+    if (!name) { toast(L5('품목 이름을 입력해 주세요.', 'Enter item name.', 'Nhập tên món.', '品名を入力してください。', '請輸入品項名稱。')); return; }
+    const priceVal = pr && pr.value !== '' ? Number(pr.value) : null;
+    fetch(API_BASE + '/v1/kamf/owner/preorder-items?store_key=' + encodeURIComponent(owPre.key), { method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: name, unit: (un && un.value.trim()) || '개', price_krw: priceVal }) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.body.ok) { toast((res.body && res.body.message_ko) || L5('품목을 저장하지 못했습니다.', 'Could not save item.', 'Không lưu được món.', '品目を保存できませんでした。', '無法儲存品項。')); return; }
+        toast(res.body.message_ko || L5('품목을 추가했습니다.', 'Item added.', 'Đã thêm món.', '品目を追加しました。', '已新增品項。'));
+        owPreorderLoad(owPre.key);
+      }).catch(function () { toast(L5('품목을 저장하지 못했습니다.', 'Could not save item.', 'Không lưu được.', '保存できませんでした。', '無法儲存。')); });
+  }
+  function owPreItemSave(id, patch) {
+    fetch(API_BASE + '/v1/kamf/owner/preorder-items/' + encodeURIComponent(id) + '?store_key=' + encodeURIComponent(owPre.key), { method: 'PATCH', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(patch) })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (res) { if (!res.ok || !res.body.ok) { toast((res.body && res.body.message_ko) || L5('품목을 저장하지 못했습니다.', 'Could not save item.', 'Không lưu được.', '保存できませんでした。', '無法儲存。')); return; } toast(res.body.message_ko || L5('품목을 저장했습니다.', 'Item saved.', 'Đã lưu món.', '品目を保存しました。', '已儲存品項。')); owPreorderLoad(owPre.key); })
+      .catch(function () {});
   }
 
   /* 사장님 — 손님 질문지 화면 */
@@ -12704,6 +13423,7 @@
     if (kind === 'in') {
       return [
         ['reserve', '📅', L5('손님 예약·문의 보기', 'See guest bookings & questions', 'Xem đặt chỗ & câu hỏi của khách', 'お客様の予約・問い合わせを見る', '查看客人預約與詢問'), L5('손님이 남긴 예약과 질문', 'Bookings and questions from guests', 'Đặt chỗ và câu hỏi từ khách', 'お客様からの予約と質問', '客人留下的預約與問題')],
+        ['preorder', '🧺', L5('주문 관리(대기·확정·수령)', 'Pre-orders (pending · confirmed · pickup)', 'Quản lý đặt trước (chờ · xác nhận · nhận)', '事前注文の管理（受付・確定・受取）', '預購管理（待處理・已確認・取貨）'), L5('사전 주문 접수·입금 확인·픽업', 'Pre-orders, deposit check and pickup', 'Đặt trước, xác nhận tiền cọc và nhận hàng', '事前注文の受付・入金確認・受取', '預購受理、匯款確認與取貨')],
         ['edit', '📝', L5('가게 정보·메뉴 고치기', 'Edit store info & menu', 'Sửa thông tin & thực đơn', '店舗情報・メニューを直す', '修改店家資訊與菜單'), L5('주소·영업시간·메뉴·가격', 'Address, hours, menu, prices', 'Địa chỉ, giờ, thực đơn, giá', '住所・営業時間・メニュー・価格', '地址、營業時間、菜單、價格')],
         ['intake', '🧾', L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題'), L5('1분 질문 3개 — 켜고 끄기', 'Three 1-minute questions — on/off', 'Ba câu hỏi 1 phút — bật/tắt', '1分の質問3つ — オン・オフ', '3 個 1 分鐘問題 — 開關')],
         ['crm', '🗂️', L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理'), L5('단골 메모·재검진 쿠폰', 'Guest notes, check-up coupons', 'Ghi chú khách quen, mã tái khám', '常連メモ・再診クーポン', '常客備註、回診優惠券')],
@@ -14883,6 +15603,7 @@
     }
     const inner = [
       ['📅', L5('손님 예약·문의 보기', 'Guest bookings & questions', 'Đặt chỗ & câu hỏi', '予約・問い合わせ', '客人預約與詢問'), 'data-ow="reserve"'],
+      ['🧺', L5('주문 관리(대기·확정·수령)', 'Pre-orders (pending · confirmed · pickup)', 'Quản lý đặt trước (chờ · xác nhận · nhận)', '事前注文の管理（受付・確定・受取）', '預購管理（待處理・已確認・取貨）'), 'data-ow="preorder"'],
       ['📝', L5('가게 정보·메뉴 고치기', 'Edit store info & menu', 'Sửa thông tin & thực đơn', '店舗情報・メニュー', '店家資訊與菜單'), 'data-ow="edit"'],
       ['🧾', L5('손님 질문지', 'Guest questions', 'Câu hỏi cho khách', 'お客様への質問', '客人問題'), 'data-ow="intake"'],
       ['🗂️', L5('단골 관리', 'Regulars', 'Khách quen', '常連管理', '常客管理'), 'data-ow="crm"'],
@@ -15259,6 +15980,7 @@
   function plTabFromHash() {
     const h = (location.hash || '').toLowerCase();
     if (h === '#menu') return 'menu';
+    if (h === '#preorder') return 'preorder';
     if (h === '#reserve' || h === '#book' || h === '#booking') return 'reserve';
     if (h === '#info' || h === '#place-info') return 'info';
     if (h === '#home' || h === '#place') return 'home';
@@ -16410,6 +17132,48 @@
         toast(L5('홍보문구를 복사했습니다.', 'Copied the promo text.', 'Đã sao chép nội dung.', '販促文案をコピーしました。', '已複製宣傳文案。'));
         return;
       }
+      /* ── 🧺 사전 주문(픽업) 손님 화면 버튼 (2026-12-29) ── */
+      const preChip = t.closest('[data-plprechip]');
+      if (preChip) {
+        e.preventDefault();
+        const c = plPre.cfg || {};
+        const it = (c.items || [])[Number(preChip.getAttribute('data-plprechip'))];
+        if (it) plPreAddItem(it.name, 1, it.unit || '개', it.price_krw, it.item_key);
+        return;
+      }
+      if (t.closest('[data-plpreadd]')) { e.preventDefault(); plPreorderAddDirect(); return; }
+      const preInc = t.closest('[data-plpreinc]');
+      if (preInc) { e.preventDefault(); const i = Number(preInc.getAttribute('data-plpreinc')); if (plPre.cart[i]) { plPre.cart[i].qty = Math.min(99, plPre.cart[i].qty + 1); plPrePaintCart(); } return; }
+      const preDec = t.closest('[data-plpredec]');
+      if (preDec) { e.preventDefault(); const i = Number(preDec.getAttribute('data-plpredec')); if (plPre.cart[i]) { plPre.cart[i].qty -= 1; if (plPre.cart[i].qty < 1) plPre.cart.splice(i, 1); plPrePaintCart(); } return; }
+      const preRm = t.closest('[data-plprerm]');
+      if (preRm) { e.preventDefault(); const i = Number(preRm.getAttribute('data-plprerm')); plPre.cart.splice(i, 1); plPrePaintCart(); return; }
+      if (t.closest('[data-plprereorderclear]')) { e.preventDefault(); plPre.reorderOf = ''; plPreorderPaint(); return; }
+      const preReorder = t.closest('[data-plprereorder]');
+      if (preReorder) { e.preventDefault(); plPreFillReorder(preReorder.getAttribute('data-plprereorder')); return; }
+      const preRefresh = t.closest('[data-plprerefresh]');
+      if (preRefresh) {
+        e.preventDefault();
+        const rc = preRefresh.getAttribute('data-plprerefresh');
+        if (!rc) { plPre.cfg = null; plPreorderLoadConfig(); return; }
+        fetch(API_BASE + '/v1/kamf/preorders/' + encodeURIComponent(rc), { headers: { accept: 'application/json' } })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) {
+            if (!j || !j.ok) { toast(L5('상태를 불러오지 못했습니다.', 'Could not load status.', 'Không tải được trạng thái.', '状態を読み込めませんでした。', '無法載入狀態。')); return; }
+            plPreorderUpdateLocal(rc, j);
+            const out = document.getElementById('plPreOut'); if (out) out.innerHTML = plPreReceiptCard(j);
+            plRenderMyPreorder();
+          }).catch(function () {});
+        return;
+      }
+      const preCancel = t.closest('[data-plprecancel]');
+      if (preCancel) { e.preventDefault(); const rc = preCancel.getAttribute('data-plprecancel'); if (window.confirm(L5('이 주문을 취소할까요?', 'Cancel this order?', 'Hủy đơn này?', 'この注文をキャンセルしますか？', '要取消這筆訂單嗎？'))) plPreorderGuestAction(rc, 'cancel'); return; }
+      const preAccept = t.closest('[data-plpreaccept]');
+      if (preAccept) { e.preventDefault(); plPreorderGuestAction(preAccept.getAttribute('data-plpreaccept'), 'accept_time'); return; }
+      const preReject = t.closest('[data-plprereject]');
+      if (preReject) { e.preventDefault(); plPreorderGuestAction(preReject.getAttribute('data-plprereject'), 'reject_time'); return; }
+      const preConfRef = t.closest('[data-plpreconfirmrefund]');
+      if (preConfRef) { e.preventDefault(); plPreorderGuestAction(preConfRef.getAttribute('data-plpreconfirmrefund'), 'confirm_refund'); return; }
       const tabBtn = t.closest('[data-ptab],[data-pltab]');
       if (tabBtn) {
         e.preventDefault();
@@ -16937,6 +17701,67 @@
         owRateTop(parseInt(owTop.getAttribute('data-owrate-top'), 10) || 3);
         return;
       }
+      /* ── 🧺 사장님 사전 주문(픽업) 콘솔 — 클릭 처리 (2026-12-29 · 소상공인 전용 화면) ── */
+      if (t.closest('[data-owprefresh]')) { e.preventDefault(); owPreorderLoad(owPre.key); return; }
+      if (t.closest('[data-owptogglesettings]')) {
+        e.preventDefault();
+        owPre.showSettings = !owPre.showSettings;
+        owPreorderPaint();
+        const box = document.getElementById('owPreSettings');
+        if (box) { box.hidden = !owPre.showSettings; if (owPre.showSettings) { try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {} } }
+        return;
+      }
+      const owpFilterBtn = t.closest('[data-owpfilter]');
+      if (owpFilterBtn) { e.preventDefault(); owPre.filter = owpFilterBtn.getAttribute('data-owpfilter') || 'all'; owPreorderPaint(); return; }
+      const owpToggle = t.closest('[data-owptoggle]');
+      if (owpToggle) {
+        e.preventDefault();
+        const code = owpToggle.getAttribute('data-owptoggle') || '';
+        if (owPre.edit && owPre.edit.indexOf(code + ':') === 0) owPre.edit = '';
+        if (owPre.open[code]) delete owPre.open[code]; else owPre.open[code] = true;
+        owPreorderPaint();
+        return;
+      }
+      if (t.closest('[data-owpcancelledit]')) { e.preventDefault(); owPre.edit = ''; owPreorderPaint(); return; }
+      const owpActBtn = t.closest('[data-owpact]');
+      if (owpActBtn) {
+        e.preventDefault();
+        const act = owpActBtn.getAttribute('data-owpact') || '';
+        const code = owpActBtn.getAttribute('data-owpcode') || '';
+        const inInline = !!owpActBtn.closest('.owp-inline');
+        if (!inInline && (act === 'propose_time' || act === 'decline' || act === 'set_amount')) {
+          owPre.edit = code + ':' + (act === 'propose_time' ? 'propose' : act === 'decline' ? 'decline' : 'amount');
+          owPre.open[code] = true;
+          owPreorderPaint();
+          return;
+        }
+        let extra = {};
+        const val = function (id) { const el = document.getElementById(id); return el ? el.value : ''; };
+        if (act === 'propose_time') extra = { proposed_pickup_date: val('owPreProposeDate'), proposed_pickup_time: val('owPreProposeTime'), proposal_note: val('owPreProposeNote') || undefined };
+        else if (act === 'decline') extra = { decline_reason: val('owPreDeclineReason') || 'other', owner_note: val('owPreDeclineNote') || undefined };
+        else if (act === 'set_amount') extra = { amount_krw: Number(val('owPreAmount')) };
+        if (act === 'no_show' && !window.confirm(L5('노쇼로 기록할까요? 가게 내부 전용 기록입니다.', 'Record as no-show? (store-internal only)', 'Ghi không đến?', '無断キャンセルとして記録しますか？', '要記錄為未取貨嗎？'))) return;
+        if (act === 'picked_up' && !window.confirm(L5('픽업 완료로 처리할까요?', 'Mark as picked up?', 'Đánh dấu đã nhận?', '受取完了にしますか？', '標記為已取貨嗎？'))) return;
+        owPreAction(code, act, extra);
+        return;
+      }
+      if (t.closest('[data-owpsavesettings]')) { e.preventDefault(); owPreSaveSettings(); return; }
+      if (t.closest('[data-owpissue]')) { e.preventDefault(); owPreIssueToken(); return; }
+      if (t.closest('[data-owptestpush]')) { e.preventDefault(); owPreTestPush(); return; }
+      if (t.closest('[data-owpcopytoken]')) { e.preventDefault(); if (owPre.token) { copyText(owPre.token); toast(L5('토큰을 복사했습니다.', 'Token copied.', 'Đã sao chép token.', 'トークンをコピーしました。', '已複製 Token。')); } return; }
+      if (t.closest('[data-owpitemadd]')) { e.preventDefault(); owPreItemAdd(); return; }
+      const owpItemSaveBtn = t.closest('[data-owpitemsave]');
+      if (owpItemSaveBtn) {
+        e.preventDefault();
+        const id = owpItemSaveBtn.getAttribute('data-owpitemsave');
+        const row = owpItemSaveBtn.closest('.owp-itemrow');
+        if (!row) return;
+        const nm = row.querySelector('.owp-in-name'), un = row.querySelector('.owp-in-unit'), pr = row.querySelector('.owp-in-price');
+        owPreItemSave(id, { name: nm ? nm.value.trim() : '', unit: un ? un.value.trim() : '개', price_krw: pr && pr.value !== '' ? Number(pr.value) : null });
+        return;
+      }
+      const owpItemToggle = t.closest('[data-owpitemtoggle]');
+      if (owpItemToggle) { e.preventDefault(); const id = owpItemToggle.getAttribute('data-owpitemtoggle'); const act = owpItemToggle.getAttribute('data-active') === '1'; owPreItemSave(id, { active: !act }); return; }
       const owBtn = t.closest('[data-ow]');
       if (owBtn) {
         e.preventDefault();
@@ -17052,6 +17877,28 @@
       dfLiveSearchSoon(120);
     });
 
+    document.addEventListener('change', function (e) {
+      const t = e.target;
+      if (!t || !t.id) return;
+      if (t.id === 'owpPhoneSame') {
+        const inp = document.getElementById('owpOwnerPhone');
+        if (inp) { inp.disabled = !!t.checked; if (t.checked) { const d = plData() || {}; inp.value = String(d.phone || ''); } }
+        return;
+      }
+      if (t.id === 'owpDeviceOs') {
+        const note = document.getElementById('owpOsNote');
+        if (note) note.textContent = t.value === 'ios'
+          ? 'ℹ️ iPhone은 OS 제약상 은행 앱 알림 자동 읽기가 제한됩니다. [입금 확인] 버튼 1클릭을 기본으로 씁니다.'
+          : (t.value === 'android' ? '📲 Android는 은행 앱 입금 푸시를 자동 전달하면 입금이 자동으로 확인됩니다.' : 'ℹ️ 기타 기종은 [입금 확인] 버튼 1클릭으로 확인합니다.');
+        return;
+      }
+      if (t.id === 'owpPayBank' && t.checked) {
+        const ck = document.getElementById('owpAccVerified');
+        if (ck && !ck.checked) toast(L5('계좌 선입금을 켜려면 예금주 일치 확인 체크도 함께 해 주세요.', 'Tick the account-holder confirmation too to enable bank transfer.', 'Cần tick xác nhận chủ tài khoản.', '口座振込を有効にするには名義一致の確認もチェックしてください。', '開啟銀行匯款預付時，請一併勾選戶名一致確認。'), 4500);
+        return;
+      }
+    });
+
     document.addEventListener('submit', function (e) {
       const f = e.target;
       if (f && f.matches && f.matches('[data-plchat]')) {
@@ -17063,6 +17910,7 @@
         return;
       }
       if (f && f.id === 'plReqForm') { plSubmitReq(e); }
+      if (f && f.id === 'plPreForm') { plPreSubmit(e); }
       if (f && f.id === 'dfQuoteForm') { dfQuoteSubmit(e); }
       if (f && (f.id === 'verifyKrForm' || f.id === 'owNtsForm')) { e.preventDefault(); owVerifyKrSubmit(e, f); }
       if (f && f.id === 'verifyCtryForm') { owVerifyCtrySubmit(e, f); }
