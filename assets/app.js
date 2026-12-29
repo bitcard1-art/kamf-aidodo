@@ -10843,6 +10843,7 @@
   }
   function plPreListSave(list) { try { localStorage.setItem(GUEST_PRE_KEY, JSON.stringify((list || []).slice(0, 30))); } catch (e) {} }
   function plPreMoney(n) { return (Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+  function plPreStoreKey() { const b = PLACE_DATA[plStore]; return (b && b.storeKey) || plKey(); }
   function plPreDateAdd(days) { const d = new Date(Date.now() + 9 * 3600 * 1000 + days * 86400 * 1000); return d.toISOString().slice(0, 10); }
   function plPreWeekday(dateStr) {
     const d = new Date(String(dateStr || '') + 'T00:00:00+09:00');
@@ -10889,7 +10890,7 @@
     plPreorderSync();
   }
   function plPreorderLoadConfig() {
-    const key = plKey();
+    const key = plPreStoreKey();
     if (plPre.key === key && plPre.cfg) { plPreorderPaint(); return; }
     plPre.key = key; plPre.cfg = null; plPre.error = ''; plPre.cart = []; plPre.reorderOf = ''; plPre.result = null; plPre.notice = '';
     fetch(API_BASE + '/v1/kamf/preorders/config?store_key=' + encodeURIComponent(key), { headers: { accept: 'application/json' } })
@@ -11044,7 +11045,7 @@
     fetch(API_BASE + '/v1/kamf/preorders', {
       method: 'POST', headers: { 'content-type': 'application/json' }, credentials: 'include',
       body: JSON.stringify({
-        store_key: plKey(), store_name: T(d.name), items: plPre.cart.map(function (it) { return { name: it.name, qty: it.qty, unit: it.unit || undefined, item_key: it.item_key || undefined }; }),
+        store_key: plPreStoreKey(), store_name: T(d.name), items: plPre.cart.map(function (it) { return { name: it.name, qty: it.qty, unit: it.unit || undefined, item_key: it.item_key || undefined }; }),
         pickup_date: date, pickup_time: time, requests: requests || undefined, guest_name: name, guest_contact: contact,
         payment_method: method, reorder_of: plPre.reorderOf || undefined, idempotency_key: plPre._idem, consent_rules: true, lang: 'ko'
       })
@@ -11064,7 +11065,7 @@
         const list = plPreListGet();
         const idx = list.findIndex(function (x) { return x.receipt === b.receipt_no; });
         const rec = {
-          at: new Date().toISOString(), store: T(d.name), store_key: plKey(), receipt: b.receipt_no, guest_token: b.guest_token || (idx >= 0 ? list[idx].guest_token : '') || '',
+          at: new Date().toISOString(), store: T(d.name), store_key: plPreStoreKey(), receipt: b.receipt_no, guest_token: b.guest_token || (idx >= 0 ? list[idx].guest_token : '') || '',
           items: (b.items || []).map(function (it) { return { name: it.name, qty: it.qty, unit: it.unit || '개', price_krw: it.price_krw == null ? null : it.price_krw, item_key: it.item_key || null }; }),
           requests: b.requests || '', pickup_date: b.pickup_date, pickup_time: b.pickup_time, amount_krw: b.amount_krw, amount_known: b.amount_known,
           payment_method: (b.payment && b.payment.method) || method, payment_status: (b.payment && b.payment.status) || '', payment_status_label: (b.payment && b.payment.status_label_ko) || '',
@@ -11084,7 +11085,7 @@
   function plRenderMyPreorder() {
     const box = document.getElementById('plMyPreBody');
     if (!box) return;
-    const list = plPreListGet().filter(function (x) { return x.store_key === plKey(); });
+    const list = plPreListGet().filter(function (x) { return x.store_key === plPreStoreKey(); });
     if (!list.length) { box.innerHTML = '<p class="pl-mybook-empty">' + L5('아직 사전 주문이 없어요. 위에서 주문을 접수하면 여기에 표시됩니다.', 'No pre-orders yet. Submit one above and it appears here.', 'Chưa có đơn đặt trước. Gửi ở trên sẽ hiện tại đây.', 'まだ事前注文はありません。上から送信するとここに表示されます。', '目前沒有預購。從上方送出後會顯示於此。') + '</p>'; return; }
     box.innerHTML = '<ul class="plpre-mylist">' + list.map(function (b) {
       const ok = b.status === 'accepted' || b.status === 'picked_up';
@@ -11114,7 +11115,7 @@
     plPreListSave(list);
   }
   function plPreorderSync() {
-    const key = plKey();
+    const key = plPreStoreKey();
     const targets = plPreListGet().filter(function (b) { return b.store_key === key && b.receipt && /^KMP-/.test(b.receipt); }).slice(0, 10);
     if (!targets.length || plPre.syncBusy) return;
     plPre.syncBusy = true;
@@ -18080,8 +18081,10 @@
     else if (qMode === 'guest') wantMode = 'guest';
 
     /* #store-<id> 같은 매장 딥링크는 사장님 로그인 상태여도 손님 매장 상세로 연다.
-       (2026-12-14 제보: 로그인 상태에서 매장 딥링크를 열면 사장님 홍보물 예시가 떴다.) */
-    if (route.view === 'store') wantMode = 'guest';
+       (2026-12-14 제보: 로그인 상태에서 매장 딥링크를 열면 사장님 홍보물 예시가 떴다.)
+       2026-12-29 — ?mode=owner&…#preorder 같은 사장님 해시(#preorder·#reserve 등)는 손님 딥링크로 보지 않는다.
+       (전용 페이지 ☰ 사장님 메뉴의 「사전 주문(픽업)」 링크가 손님 화면으로 튕기던 것 수정) */
+    if (route.view === 'store' && /^#store-/.test((location.hash || '').toLowerCase())) wantMode = 'guest';
 
     if (wantMode === 'owner') {
       /* 2026-12-27 — 게이트가 세션을 확인하는 동안(DOMContentLoaded 직후 ~ 수 초) 아래가 통째로 비어
