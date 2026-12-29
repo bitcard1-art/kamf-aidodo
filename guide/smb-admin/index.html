@@ -34,7 +34,7 @@
           "@type": "HowToStep",
           "position": 1,
           "name": "사장님 ☰ → 📋 사업장 행정 열기",
-          "text": "사장님으로 로그인한 소상공인(음식·카페) 화면의 ☰ 서랍에서 「📋 사업장 행정」을 누릅니다. 맨 위의 [내부 AI 매니저] 탭이 가게 행정·기한·마감·서류를 맡습니다.",
+          "text": "사장님으로 로그인한 소상공인·동네 가게(기본형) 화면의 ☰ 서랍에서 「📋 사업장 행정」을 누릅니다. 맨 위의 [내부 AI 매니저] 탭이 가게 행정·기한·마감·서류를 맡습니다.",
           "url": "https://kamf.aidodo.kr/guide/smb-admin/#step-1"
         },
         {
@@ -116,7 +116,7 @@
           "name": "어디에서 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "사장님으로 로그인한 소상공인(음식·카페) 화면의 ☰ 서랍 → 「📋 사업장 행정」입니다. 일반 기업·병의원·건설·동물병원 화면에는 나오지 않습니다."
+            "text": "사장님으로 로그인한 소상공인·동네 가게(기본형) 화면의 ☰ 서랍 → 「📋 사업장 행정」입니다. 건축·인테리어·설비·병의원·동물병원·일반 기업 화면에는 나오지 않습니다."
           }
         }
       ]
@@ -156,7 +156,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#fff;color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;
+body{margin:0;background:#fff;color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   -webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
@@ -170,7 +170,7 @@ p{margin:0}
 /* ── 헤더 ── */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid var(--line)}
 .hdr{display:flex;align-items:center;gap:18px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto;min-width:0}
 .brand img{height:22px;width:auto}
 .brand .bname{font-weight:800;font-size:16.5px;letter-spacing:-.01em}
 .brand .bsub{font-size:12px;font-weight:700;color:var(--brand);background:var(--soft2);padding:3px 9px;border-radius:999px;white-space:nowrap}
@@ -298,7 +298,7 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 .hub-hero h1{font-size:clamp(28px,3.8vw,44px);font-weight:800}
 .hub-hero .lead{font-size:clamp(15.5px,1.6vw,18px);color:var(--muted);max-width:780px;margin-top:16px;line-height:1.7}
 .hub-search{display:flex;align-items:center;gap:10px;margin-top:26px;max-width:520px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 16px;box-shadow:0 12px 30px -26px var(--ring)}
-.hub-search input{flex:1;border:0;outline:0;padding:15px 0;font-size:15.5px;background:transparent;color:var(--ink);font-family:inherit}
+.hub-search input{flex:1;min-width:0;width:100%;border:0;outline:0;padding:15px 0;font-size:15.5px;background:transparent;color:var(--ink);font-family:inherit}
 .hub-search svg{flex:0 0 auto;color:var(--muted)}
 .hub-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
 .hub-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -329,13 +329,13 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 }
 @media(max-width:760px){
   .wrap{padding:0 16px}
-  .hdr{height:56px;gap:8px}
+  .hdr{height:auto;min-height:56px;gap:8px;flex-wrap:nowrap;padding-top:6px;padding-bottom:6px}
   .brand img{height:19px}
   .brand .bname{font-size:14.5px}
   .brand .bsub{display:none}
   .hdr-nav a.navlink{padding:6px 8px;font-size:13px}
-  .hdr-nav a.navlink[data-home]{display:none}
-  .btn-cta{padding:8px 11px;font-size:12.5px;margin-left:4px}
+  .hdr-nav a.navlink{display:none}.hdr-nav{min-width:0}
+  .btn-cta{padding:8px 11px;font-size:12.5px;margin-left:0;flex:0 1 auto;white-space:normal;line-height:1.25;text-align:center;max-width:100%}
   .hero{padding:28px 0 26px}
   .sumcard{padding:18px 16px;border-radius:16px}
   .step{grid-template-columns:minmax(0,1fr);gap:18px;padding:22px 0}
@@ -375,7 +375,7 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <p class="lead">캄프 소상공인 사장님 화면의 📋 사업장 행정 8종(보건증·식품위생교육·소방시설 자체점검·4대 사회보험료·보수총액 신고·재난안전의무보험·정책지원 공고·안전·위생 점검)을 D-day 3분류로 모아 보는 법. 외부 정부 시스템 자동 수신 없음(v0) — 직접 입력·한 줄 말하기·안드로이드 알림 전달.</p>
 <div class="meta"><span>기준일 <b>2026-12-29</b></span><span class="dot">·</span><span><b>6</b>단계</span><span class="dot">·</span><span>FAQ <b>5</b>문항</span><span class="dot">·</span><span>원본 <b>kamf.aidodo.kr</b></span></div>
 <div class="sumcard"><h2>한눈에 보기</h2><ol>
-<li><span class="n">1</span><span><b>위치</b> · 사장님 ☰ → 📋 사업장 행정 (소상공인 전용 — 일반 기업·병의원·건설·동물병원 서랍에는 없음)</span></li>
+<li><span class="n">1</span><span><b>위치</b> · 사장님 ☰ → 📋 사업장 행정 (소상공인 전용 — 건축·인테리어·설비·병의원·동물병원·일반 기업 서랍에는 없음)</span></li>
 <li><span class="n">2</span><span><b>8종</b> · ① 건강진단결과서(구 보건증) 만료일 ② 식품위생교육(연 1회 보수교육) ③ 소방시설 자체점검 ④ 4대 사회보험료 고지·납부 ⑤ 고용·산재 보수총액 신고 ⑥ 재난안전의무보험 만기 ⑦ 소상공인 정책지원사업·손실보상 공고 ⑧ 사업장 필수 안전·위생 점검(업종별 선택)</span></li>
 <li><span class="n">3</span><span><b>3분류</b> · 🔴 급함 = D-14 이내(기한 지남 포함) · 🟡 다가옴 = 15~45일 · 🟢 완료·여유 = 46일 이상 또는 완료. 날짜 미입력은 따로 표시.</span></li>
 <li><span class="n">4</span><span><b>경계</b> · 캄프는 대신 신청·납부·발송하지 않습니다. 공식 창구는 링크로만.</span></li>
@@ -391,8 +391,8 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <p class="sec-sub">가게에서 챙길 행정 일은 여덟 가지로 거의 겹칩니다 — 보건증(건강진단결과서) 만료, 식품위생교육, 소방시설 자체점검, 4대 사회보험료, 보수총액 신고, 재난안전의무보험 만기, 소상공인 정책지원 공고, 안전·위생 점검. 캄프 소상공인 사장님 화면의 「📋 사업장 행정」은 이 8종의 마감일을 한 장에 모아 🔴 급함 · 🟡 다가옴 · 🟢 완료·여유로 보여 줍니다.</p>
 <div class="steps">
 <article class="step" id="step-1">
-<div class="step-body"><div class="step-num">1</div><div class="step-txt"><h3>사장님 ☰ → 📋 사업장 행정 열기</h3><p>사장님으로 로그인한 소상공인(음식·카페) 화면의 ☰ 서랍에서 「📋 사업장 행정」을 누릅니다. 맨 위의 [내부 AI 매니저] 탭이 가게 행정·기한·마감·서류를 맡습니다.</p></div></div>
-<figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-owner-drawer-390.png" alt="사장님 ☰ 메뉴 서랍 — 「📋 사업장 행정」은 소상공인(음식·카페) 메뉴에 있습니다" loading="lazy" width="390" height="844"></div></div><figcaption>사장님 ☰ 메뉴 서랍 — 「📋 사업장 행정」은 소상공인(음식·카페) 메뉴에 있습니다</figcaption></figure>
+<div class="step-body"><div class="step-num">1</div><div class="step-txt"><h3>사장님 ☰ → 📋 사업장 행정 열기</h3><p>사장님으로 로그인한 소상공인·동네 가게(기본형) 화면의 ☰ 서랍에서 「📋 사업장 행정」을 누릅니다. 맨 위의 [내부 AI 매니저] 탭이 가게 행정·기한·마감·서류를 맡습니다.</p></div></div>
+<figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-owner-drawer-390.png" alt="사장님 ☰ 메뉴 서랍 — 「📋 사업장 행정」은 소상공인·동네 가게(기본형) 메뉴에 있습니다" loading="lazy" width="390" height="844"></div></div><figcaption>사장님 ☰ 메뉴 서랍 — 「📋 사업장 행정」은 소상공인·동네 가게(기본형) 메뉴에 있습니다</figcaption></figure>
 </article>
 <article class="step" id="step-2">
 <div class="step-body"><div class="step-num">2</div><div class="step-txt"><h3>알림 받는 방법 고르기 — 셋 중 하나</h3><p>① 카톡·문자 알림 자동으로 받기(안드로이드·1분) — 안드로이드 폰에서 알림을 캄프로 보내 주는 앱을 한 번 켜고 '알림 읽기 허용'을 누른 뒤 [테스트 알림 받아 보기]로 확인합니다. ② 고지서 메일로 받기(준비 중). ③ 우편·종이 고지서는 사진을 찍거나 한 줄로 말하기 — 예: &quot;보건증 1월 5일 만료야&quot;.</p></div></div>
@@ -419,7 +419,7 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <h2>화면 모아 보기</h2>
 <p class="sec-sub">이 글에 나오는 캄프 화면을 한곳에 모았습니다. 모든 화면은 라이브 kamf.aidodo.kr 실측(390px) 기준입니다.</p>
 <div class="gal">
-<figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-owner-drawer-390.png" alt="사장님 ☰ 메뉴 서랍 — 「📋 사업장 행정」은 소상공인(음식·카페) 메뉴에 있습니다" loading="lazy" width="390" height="844"></div></div><figcaption>사장님 ☰ 메뉴 서랍 — 「📋 사업장 행정」은 소상공인(음식·카페) 메뉴에 있습니다</figcaption></figure>
+<figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-owner-drawer-390.png" alt="사장님 ☰ 메뉴 서랍 — 「📋 사업장 행정」은 소상공인·동네 가게(기본형) 메뉴에 있습니다" loading="lazy" width="390" height="844"></div></div><figcaption>사장님 ☰ 메뉴 서랍 — 「📋 사업장 행정」은 소상공인·동네 가게(기본형) 메뉴에 있습니다</figcaption></figure>
 <figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-smbadmin-guide-390.png" alt="사장님 1장 이용가이드 — ① 카톡·문자 알림 자동으로 받기 ② 고지서 말로 알리기 ③ 알림이 오면 버튼 한 번" loading="lazy" width="390" height="844"></div></div><figcaption>사장님 1장 이용가이드 — ① 카톡·문자 알림 자동으로 받기 ② 고지서 말로 알리기 ③ 알림이 오면 버튼 한 번</figcaption></figure>
 <figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-smbadmin-390.png" alt="📋 사업장 행정 — 「오늘 먼저 챙겨 드릴 것 2가지」(보건증 D-7 · 4대 사회보험료 D-12)와 테스트 표시" loading="lazy" width="390" height="844"></div></div><figcaption>📋 사업장 행정 — 「오늘 먼저 챙겨 드릴 것 2가지」(보건증 D-7 · 4대 사회보험료 D-12)와 테스트 표시</figcaption></figure>
 <figure class="shot-fig"><div class="phone"><div class="scr"><img src="/guide/_shots/kamf-live-smbadmin-all8-390.png" alt="전체 8종 현황 보기 — 🔴 2 · 🟡 0 · 🟢 0 · ⚪ 6, 항목별 D-day와 공식 창구" loading="lazy" width="390" height="844"></div></div><figcaption>전체 8종 현황 보기 — 🔴 2 · 🟡 0 · 🟢 0 · ⚪ 6, 항목별 D-day와 공식 창구</figcaption></figure>
@@ -433,7 +433,7 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <details><summary><span class="q">Q</span><span>정부 알림이 자동으로 들어오나요?</span><span class="pm">+</span></summary><div class="a"><p>아닙니다. v0는 사장님이 날짜를 직접 입력하는 방식이고, 외부 정부 시스템과 자동으로 연동하지 않습니다. 안드로이드 폰에서 카톡·문자 알림을 캄프로 전달하는 설정을 켜면 그 알림을 받아 정리합니다.</p></div></details>
 <details><summary><span class="q">Q</span><span>캄프가 대신 신청하거나 납부해 주나요?</span><span class="pm">+</span></summary><div class="a"><p>아닙니다. 캄프는 항목과 마감일만 챙겨 보여 주고, 신청·납부는 [공식 창구 열기]로 이동해 사장님이 직접 합니다. 금액·주민번호·원문 전체는 저장하지 않습니다.</p></div></details>
 <details><summary><span class="q">Q</span><span>급함·다가옴·여유는 어떻게 나뉘나요?</span><span class="pm">+</span></summary><div class="a"><p>오늘 기준 남은 일수로 나눕니다. 🔴 급함 = D-14 이내(기한 지남 포함), 🟡 다가옴 = 15~45일, 🟢 완료·여유 = 46일 이상 또는 완료. 날짜를 넣지 않은 항목은 따로 표시합니다.</p></div></details>
-<details><summary><span class="q">Q</span><span>어디에서 볼 수 있나요?</span><span class="pm">+</span></summary><div class="a"><p>사장님으로 로그인한 소상공인(음식·카페) 화면의 ☰ 서랍 → 「📋 사업장 행정」입니다. 일반 기업·병의원·건설·동물병원 화면에는 나오지 않습니다.</p></div></details>
+<details><summary><span class="q">Q</span><span>어디에서 볼 수 있나요?</span><span class="pm">+</span></summary><div class="a"><p>사장님으로 로그인한 소상공인·동네 가게(기본형) 화면의 ☰ 서랍 → 「📋 사업장 행정」입니다. 건축·인테리어·설비·병의원·동물병원·일반 기업 화면에는 나오지 않습니다.</p></div></details>
 </div>
 </section>
 <section class="sec" id="ai">
@@ -456,7 +456,7 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 <li>v0는 외부 정부 시스템 자동 수신이 없습니다 — 사장님이 직접 입력하거나, 안드로이드 알림 전달로 받은 알림을 웹훅으로 넘기는 방식입니다.</li>
 <li>캄프는 대신 신청·납부·발송하지 않습니다. 공식 창구는 링크로만 이동합니다.</li>
 <li>금액·주민번호·원문 전체는 저장하지 않고 항목 종류·마감일·짧은 요약만 저장합니다.</li>
-<li>소상공인(음식·카페) 사장님 서랍에만 있습니다.</li>
+<li>소상공인·동네 가게(기본형) 사장님 서랍에만 있습니다.</li>
 </ul>
 </section>
 <section class="sec" id="links">
@@ -472,7 +472,7 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 </div>
 <section class="cta-band"><div class="wrap"><div class="in">
 <h2>지금 바로 시작해 보세요</h2>
-<p>사업장 행정은 소상공인(음식·카페) 사장님 서랍에만 있습니다.</p>
+<p>사업장 행정은 소상공인·동네 가게(기본형) 사장님 서랍에만 있습니다.</p>
 <a class="go" href="https://kamf.aidodo.kr/#apply">내 가게 무료로 시작 →</a>
 </div></div></section>
 </main>

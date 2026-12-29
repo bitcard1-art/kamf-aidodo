@@ -31,10 +31,10 @@ window.KAMF_PAGE_REGISTRY = {
   },
   industries: {
     general_corp: { sector: 'corp', emoji: '🏢', label: ['일반 기업', 'Company', 'Doanh nghiệp', '一般企業', '一般企業'] },
-    interior: { sector: 'build', emoji: '🏗️', label: ['건설·인테리어', 'Construction & interior', 'Xây dựng · nội thất', '建設・インテリア', '建設・室內裝修'] },
+    interior: { sector: 'build', emoji: '🏗️', label: ['건축·인테리어·설비', 'Construction · interior · MEP', 'Xây dựng · nội thất · thiết bị', '建築・インテリア・設備', '建築・室內裝修・設備'] },
     clinic: { sector: 'clinic', emoji: '🏥', label: ['병의원', 'Clinic & hospital', 'Bệnh viện · phòng khám', '病院・クリニック', '醫院診所'] },
     vet: { sector: 'vet', emoji: '🐾', label: ['동물병원', 'Animal hospital', 'Bệnh viện thú y', '動物病院', '動物醫院'] },
-    smb: { sector: 'food', emoji: '🍽️', label: ['음식·카페', 'Food & café', 'Ẩm thực · cà phê', '飲食・カフェ', '餐飲・咖啡'] }
+    smb: { sector: 'food', emoji: '🍽️', label: ['소상공인·동네 가게', 'Local shop', 'Hộ kinh doanh · cửa hàng', '小規模事業者・町の店', '小商家・街坊店'] }
   },
   pages: [
     {

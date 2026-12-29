@@ -1734,7 +1734,7 @@
     }
     return '<h4>' + L5('로그인만 하면 별도 동의 없이 무료로 시작됩니다', 'Just sign in — no separate consent, start free', 'Chỉ cần đăng nhập — không cần đồng ý riêng, bắt đầu miễn phí', 'ログインだけで別同意なしに無料開始', '只要登入，不必另外同意，立即免費開始') + '</h4>' +
       '<p>' + L5('동의 체크박스도, 연락처 입력도 없습니다. 사장님 계정으로 로그인하면 이 매장의 무료 시작으로 바로 돌아옵니다.', 'No consent checkboxes, no contact form. Sign in with your owner account and you come straight back to start this store free.', 'Không có ô đồng ý hay nhập liên hệ. Đăng nhập chủ quán xong sẽ quay lại ngay để bắt đầu miễn phí cho quán này.', '同意チェックも連絡先入力もありません。オーナーアカウントでログインすると、この店舗の無料開始にすぐ戻ります。', '沒有同意勾選，也不用填聯絡方式。以老闆帳號登入後，會立即回到這家店的免費開始畫面。') + '</p>' +
-      '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '" data-consent-login>' + L5('통합 로그인하고 무료로 시작하기', 'Sign in and start free', 'Đăng nhập và bắt đầu miễn phí', '統合ログインして無料開始', '整合登入並免費開始') + ' ↗</a>' +
+      '<a class="btn btn-primary btn-block" href="' + consentLoginUrl() + '" data-consent-login>' + L5('캄프 로그인하고 무료로 시작하기', 'Sign in with KAMF and start free', 'Đăng nhập KAMF và bắt đầu miễn phí', 'KAMFログインして無料開始', '登入 KAMF 並免費開始') + ' ↗</a>' +
       '<p class="modal-note" style="margin:0">' + L5('아직 계정이 없으면 로그인 화면에서 이메일·비밀번호로 가입하면 됩니다. 기본 캄프는 무료로 시작하며 결제·카드 등록은 없습니다. 결제 동의는 원가가 드는 추가 기능을 실제로 켤 때만 받습니다.', 'No account yet? Create one with your email and password on the sign-in screen. Basic KAMF starts free — no payment or card. Payment consent is asked only when you actually turn on a cost-bearing add-on.', 'Chưa có tài khoản? Hãy tạo bằng email và mật khẩu ở màn hình đăng nhập. KAMF cơ bản bắt đầu miễn phí — không thanh toán, không cần thẻ. Đồng ý thanh toán chỉ được hỏi khi bạn thực sự bật tính năng thêm có chi phí.', 'アカウントがない場合はログイン画面でメール・パスワードで登録できます。基本KAMFは無料で始められ、決済・カード登録はありません。決済の同意は原価のかかる追加機能を実際に有効にするときだけ伺います。', '還沒有帳號嗎？可在登入畫面用電子郵件與密碼註冊。基本 KAMF 免費開始，不需付款或綁卡。付款同意只在實際開啟耗費成本的加值功能時才詢問。') + '</p>';
   }
   function consentApplySession() {
@@ -12058,7 +12058,7 @@
         ? '<b>' + L5('국세청 인증 완료 · 계속사업자', 'National tax check done · active business', 'Đã xác minh thuế · đang hoạt động', '国税庁認証済み · 継続事業者', '國稅廳驗證完成 · 持續營業者') + '</b>' +
           '<span class="ow-banner-d">' + L5('국세청 사업자 진위확인을 마쳤어요 · 전화 인증 준비 중 — 최종 공개(손님 화면)는 매장 전화 인증 단계가 준비되는 대로 열립니다.', 'National tax business check complete · phone verification coming soon — the final public listing (guest screen) opens once the store phone-verification step is ready.', 'Đã xác minh doanh nghiệp thuế · xác minh điện thoại đang chuẩn bị — việc công khai cuối cùng (màn hình khách) sẽ mở khi bước xác minh điện thoại của quán sẵn sàng.', '国税庁の事業者確認が完了 · 電話認証は準備中 — 最終公開（お客様画面）は店舗の電話認証の準備ができ次第開きます。', '國稅廳營業登記驗證完成 · 電話驗證準備中 — 最終公開（顧客畫面）會在店家電話驗證步驟準備好之後開啟。') + '</span>'
         : '<b>' + L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證') + '</b>' +
-          '<span class="ow-banner-d">' + L5('국세청 사업자 인증을 마치면 업종 선택과 메뉴가 열려요. 인증 전에는 내 화면에만 보여요.', 'After the national tax check, business types and menus open. Until then it shows only on your screen.', 'Sau khi xác minh thuế, phần chọn ngành nghề và menu sẽ mở. Trước đó chỉ hiện trên màn hình của bạn.', '国税庁の事業者確認が終わると業種選択とメニューが開きます。認証前は自分の画面にだけ表示されます。', '完成國稅廳營業登記驗證後，就會開啟業種選擇與選單。認證前只顯示在您的畫面。') + '</span>');
+          '<span class="ow-banner-d">' + L5('국세청 사업자 인증을 마치면 업종 고르기와 메뉴가 열려요. 인증 전에는 내 화면에만 보여요.', 'After the national tax check, business types and menus open. Until then it shows only on your screen.', 'Sau khi xác minh thuế, phần chọn ngành nghề và menu sẽ mở. Trước đó chỉ hiện trên màn hình của bạn.', '国税庁の事業者確認が終わると業種選択とメニューが開きます。認証前は自分の画面にだけ表示されます。', '完成國稅廳營業登記驗證後，就會開啟業種選擇與選單。認證前只顯示在您的畫面。') + '</span>');
     /* 원점 복귀 — 사장님 모드 어디서든 손님 화면(매장 지도)으로 한 번에 */
     const acts = document.querySelector('.ow-banner-acts');
     if (acts) {
@@ -12507,7 +12507,7 @@
     if (!host) return;
     if (owQuote.loading && !(owQuote.rows && owQuote.rows.length)) { host.innerHTML = '<p class="ow-note">' + L5('접수 목록을 불러오는 중입니다…', 'Loading requests…', 'Đang tải danh sách…', '受付一覧を読み込み中…', '正在載入受理清單…') + '</p>'; return; }
     if (owQuote.error) { host.innerHTML = '<p class="ow-note">' + esc(owQuote.error) + '</p>'; return; }
-    if (!owQuote.rows || !owQuote.rows.length) { host.innerHTML = '<div class="owq-empty">' + L5('아직 접수된 견적·문의 요청이 없습니다. 손님이 매장 상세의 「견적·문의 요청」으로 남긴 요청이 여기에 모입니다.', 'No quote or enquiry requests yet. Requests left from the store detail screen collect here.', 'Chưa có yêu cầu báo giá nào. Yêu cầu từ màn hình chi tiết quán sẽ về đây.', 'まだ見積・問い合わせの受付はありません。店舗詳細の「見積・問い合わせ依頼」で届いた依頼がここに集まります。', '尚無報價或詢問請求。顧客從店家詳細頁「報價 · 詢問請求」送出的需求會集中在此。') + '</div>'; return; }
+    if (!owQuote.rows || !owQuote.rows.length) { host.innerHTML = '<div class="owq-empty">' + L5('아직 문의가 없습니다.', 'No enquiries yet.', 'Chưa có hỏi đáp.', 'まだ問い合わせはありません。', '尚無詢問。') + '</div>'; return; }
     const fc = owQuoteFilterCounts();
     const curF = owQuote.filter || 'all';
     const chips = [
@@ -12611,34 +12611,94 @@
       return k.getUTCFullYear() + '-' + p2(k.getUTCMonth() + 1) + '-' + p2(k.getUTCDate()) + ' ' + p2(k.getUTCHours()) + ':' + p2(k.getUTCMinutes());
     } catch (e) { return ''; }
   }
-  function owBookWhen(b) {
-    const s = String((b && (b.slot_kst || b.slot_at)) || '');
-    return s ? s.replace('T', ' ').replace(/\+\d{2}:?\d{2}$/, '').trim() : L5('일시 미정', 'Time TBD', 'Chưa rõ giờ', '日時未定', '時間未定');
+  /* 어르신 사장님 눈높이 — 카드 첫 줄은 「12/30 09:00 · 이영도」처럼 짧게 (2026-12-29 초슬림 개편) */
+  function owBookShortWhen(b) {
+    const raw = String((b && (b.slot_kst || b.slot_at)) || '').trim();
+    if (!raw) return L5('시간 미정', 'Time TBD', 'Chưa rõ giờ', '時間未定', '時間未定');
+    const m = raw.match(/(\d{4})-(\d{2})-(\d{2})[T\s]*(.*)$/);
+    if (!m) return raw;
+    const md = m[2] + '/' + m[3];
+    const rest = String(m[4] || '').replace(/^T/, '').trim();
+    let hm = '';
+    const ap = rest.match(/^(오전|오후)\s*(\d{1,2}):(\d{2})/);
+    if (ap) {
+      let hh = parseInt(ap[2], 10);
+      if (ap[1] === '오후' && hh < 12) hh += 12;
+      if (ap[1] === '오전' && hh === 12) hh = 0;
+      hm = (hh < 10 ? '0' : '') + hh + ':' + ap[3];
+    } else {
+      const t = rest.match(/^(\d{1,2}):(\d{2})/);
+      if (t) hm = (t[1].length < 2 ? '0' + t[1] : t[1]) + ':' + t[2];
+    }
+    return hm ? md + ' ' + hm : md;
+  }
+  /* 요청 내용(note)에서 메뉴·수량만 짧게 — 예: 「참치김밥 5, 소고기김밥 5 · 10개」 (없으면 첫 줄만) */
+  function owBookSummary(b) {
+    const note = String((b && b.note) || '').replace(/\r/g, '').trim();
+    if (!note) return '';
+    const items = [];
+    const re = /([가-힣A-Za-z][가-힣A-Za-z0-9]{0,11})(?:\s*\([^)]{0,10}\))?\s*(\d{1,3})\s*개/g;
+    let m;
+    while ((m = re.exec(note))) {
+      const nm = m[1];
+      if (/^(총|합계|모두|전체|도합|대략|약)$/.test(nm)) continue;
+      if (items.some(function (x) { return x.n === nm; })) continue;
+      items.push({ n: nm, q: parseInt(m[2], 10) || 0 });
+    }
+    if (items.length === 1) return items[0].n + ' ' + items[0].q + '개';
+    if (items.length > 1) {
+      const total = items.reduce(function (s, x) { return s + x.q; }, 0);
+      return items.map(function (x) { return x.n + ' ' + x.q; }).join(', ') + (total ? ' · ' + total + '개' : '');
+    }
+    const first = note.split('\n').map(function (s) { return s.trim(); }).filter(Boolean)[0] || '';
+    return first.replace(/^[-•·]\s*/, '').replace(/\s+/g, ' ');
   }
   function owBookStatusCls(b) {
     const s = b && b.status;
     return s === 'confirmed' ? 'is-ok' : (s === 'declined' ? 'is-off' : 'is-wait');
   }
+  function owBookStateWord(b) {
+    const s = String((b && b.status) || '');
+    if (s === 'confirmed') return L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認');
+    if (s === 'declined') return L5('거절', 'Declined', 'Từ chối', '拒否', '已拒絕');
+    return L5('대기', 'Pending', 'Chờ', '待ち', '等待');
+  }
   function owBookCardHtml(b) {
     const code = String(b.receipt_no || '');
     const st = String(b.status || 'awaiting_approval');
+    const wait = (st === 'awaiting_approval' || st === 'awaiting');
+    const open = !!(owBook.open && owBook.open[code]);
     const busy = owBook.busy ? ' disabled' : '';
+    const detId = 'owbd-' + code.replace(/[^A-Za-z0-9_-]/g, '');
+    const when = owBookShortWhen(b) + (b.guest_name ? ' · ' + b.guest_name : '');
+    const sum = owBookSummary(b);
     const party = b.party_size != null ? esc(String(b.party_size)) + L5('명', '', '', '名', ' 位') : '';
-    const acts = (st === 'awaiting_approval' || st === 'awaiting') ?
-      '<div class="owb-acts">' +
-        '<button type="button" class="btn btn-primary btn-sm" data-owbdecide="confirm" data-bcode="' + esc(code) + '"' + busy + '>✓ ' + L5('확정', 'Confirm', 'Xác nhận', '確定', '確認') + '</button>' +
-        '<button type="button" class="btn btn-ghost btn-sm" data-owbdecide="decline" data-bcode="' + esc(code) + '"' + busy + '>✕ ' + L5('거절', 'Decline', 'Từ chối', '拒否', '拒絕') + '</button>' +
-      '</div>' : '';
-    return '<article class="owb-card ' + owBookStatusCls(b) + '" data-bcode="' + esc(code) + '">' +
-      '<div class="owb-top">' +
-        '<b class="owb-when">' + esc(owBookWhen(b)) + '</b>' +
-        '<span class="owb-badge">' + esc(b.status_label_ko || st) + '</span>' +
-      '</div>' +
-      '<p class="owb-line"><b>' + esc(b.guest_name || '-') + '</b>' + (party ? ' · ' + party : '') + (b.guest_contact_masked ? ' · ' + esc(b.guest_contact_masked) : '') + '</p>' +
+    const detail = '<div class="owb-detail" id="' + detId + '"' + (open ? '' : ' hidden') + '>' +
       (b.note ? '<p class="owb-note">' + esc(b.note) + '</p>' : '') +
-      '<p class="owb-meta">' + esc(code) + (b.created_at ? ' · ' + L5('접수', 'received', 'nhận', '受付', '受理') + ' ' + esc(owBookKst(b.created_at)) : '') + '</p>' +
+      '<dl class="owb-dkv">' +
+        (party ? '<div><dt>' + L5('인원', 'Party', 'Số khách', '人数', '人數') + '</dt><dd>' + party + '</dd></div>' : '') +
+        (b.guest_contact_masked ? '<div><dt>' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') + '</dt><dd>' + esc(b.guest_contact_masked) + '</dd></div>' : '') +
+        '<div><dt>' + L5('접수번호', 'Receipt no.', 'Mã tiếp nhận', '受付番号', '受理編號') + '</dt><dd>' + esc(code) + '</dd></div>' +
+        (b.created_at ? '<div><dt>' + L5('접수', 'Received', 'Nhận', '受付', '受理') + '</dt><dd>' + esc(owBookKst(b.created_at)) + '</dd></div>' : '') +
+        (b.decided_at ? '<div><dt>' + L5('처리', 'Decided', 'Xử lý', '処理', '處理') + '</dt><dd>' + esc(owBookKst(b.decided_at)) + '</dd></div>' : '') +
+      '</dl>' +
       (b.owner_reply ? '<p class="owb-reply">' + L5('사장님 회신', 'Owner reply', 'Trả lời của quán', '店舗からの返信', '老闆回覆') + ' · ' + esc(b.owner_reply) + '</p>' : '') +
-      (b.decided_at ? '<p class="owb-meta">' + L5('처리', 'Decided', 'Xử lý', '処理', '處理') + ' ' + esc(owBookKst(b.decided_at)) + '</p>' : '') +
+      '</div>';
+    const acts = wait ?
+      '<div class="owb-acts">' +
+        '<button type="button" class="btn btn-primary owb-btn" data-owbdecide="confirm" data-bcode="' + esc(code) + '"' + busy + '>✓ ' + L5('확정', 'Confirm', 'Xác nhận', '確定', '確認') + '</button>' +
+        '<button type="button" class="btn btn-ghost owb-btn" data-owbdecide="decline" data-bcode="' + esc(code) + '"' + busy + '>✕ ' + L5('거절', 'Decline', 'Từ chối', '拒否', '拒絕') + '</button>' +
+      '</div>' : '';
+    return '<article class="owb-card ' + owBookStatusCls(b) + (open ? ' is-open' : '') + '" data-bcode="' + esc(code) + '">' +
+      '<button type="button" class="owb-sum" data-owbtoggle="' + esc(code) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + detId + '">' +
+        '<span class="owb-r1">' +
+          '<span class="owb-when">' + esc(when) + '</span>' +
+          '<span class="owb-badge">' + esc(owBookStateWord(b)) + '</span>' +
+          '<span class="owb-caret" aria-hidden="true">' + (open ? '▴' : '▾') + '</span>' +
+        '</span>' +
+        (sum ? '<span class="owb-sumtxt">' + esc(sum) + '</span>' : '') +
+      '</button>' +
+      detail +
       acts +
       '</article>';
   }
@@ -12654,19 +12714,18 @@
       if (f === 'wait') return b.status !== 'confirmed' && b.status !== 'declined';
       return b.status === f;
     });
-    const chips = [['all', L5('전체', 'All', 'Tất cả', 'すべて', '全部'), c.total || 0], ['wait', L5('확정 대기', 'Awaiting', 'Chờ xác nhận', '確定待ち', '等待確認'), c.awaiting_approval || 0], ['confirmed', L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認'), c.confirmed || 0], ['declined', L5('거절', 'Declined', 'Từ chối', '拒否', '拒絕'), c.declined || 0]];
+    const chips = [['all', L5('전체', 'All', 'Tất cả', 'すべて', '全部'), c.total || 0], ['wait', L5('대기', 'Pending', 'Chờ', '待ち', '等待'), c.awaiting_approval || 0], ['confirmed', L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認'), c.confirmed || 0], ['declined', L5('거절', 'Declined', 'Từ chối', '拒否', '已拒絕'), c.declined || 0]];
     let html = '<section class="owb-sec" aria-labelledby="owbTitle">' +
       '<div class="owb-head">' +
-        '<h3 class="owb-h" id="owbTitle">📅 ' + L5('손님 예약 (KMB)', 'Guest bookings (KMB)', 'Đặt chỗ của khách (KMB)', 'お客様の予約（KMB）', '客人訂位（KMB）') + '</h3>' +
+        '<h3 class="owb-h" id="owbTitle">📅 ' + L5('예약', 'Bookings', 'Đặt chỗ', '予約', '訂位') + '</h3>' +
         '<div class="owb-filters" role="group" aria-label="' + esc(L5('예약 상태 필터', 'Booking status filter', 'Lọc trạng thái đặt chỗ', '予約状態フィルター', '訂位狀態篩選')) + '">' +
           chips.map(function (x) {
             return '<button type="button" class="owq-fchip' + (f === x[0] ? ' is-on' : '') + '" data-owbfilter="' + x[0] + '" aria-pressed="' + (f === x[0] ? 'true' : 'false') + '">' + esc(x[1]) + ' <b>' + esc(String(x[2])) + '</b></button>';
           }).join('') +
         '</div>' +
-      '</div>' +
-      '<p class="owb-sub">' + L5('손님이 매장 페이지 예약 폼으로 넣은 예약 요청입니다. [확정]·[거절]은 사장님(사람)만 누르면 손님의 접수번호 상태 화면에 바로 표시됩니다.', 'Booking requests left on the store page booking form. Only the owner (a person) taps [Confirm] · [Decline], and it shows right away on the guest’s receipt status screen.', 'Yêu cầu đặt chỗ từ form trên trang quán. Chỉ chủ quán (người) bấm [Xác nhận] · [Từ chối] và hiện ngay trên màn trạng thái mã tiếp nhận của khách.', 'お客様が店舗ページの予約フォームから送った予約依頼です。[確定]・[拒否]はオーナー（人）だけが押し、お客様の受付番号ステータス画面にすぐ表示されます。', '客人從店家頁預約表單送出的訂位請求。只有老闆（人工）可按 [確認] · [拒絕]，並立即顯示在顧客的受理編號狀態畫面。') + '</p>';
+      '</div>';
     if (!rows.length) {
-      html += '<div class="owq-empty">' + (owBook.rows.length ? L5('선택한 상태의 예약이 없습니다.', 'No bookings in this status.', 'Không có đặt chỗ ở trạng thái này.', 'この状態の予約はありません。', '此狀態下沒有訂位。') : L5('아직 접수된 예약이 없습니다. 손님이 매장 페이지 예약 폼으로 요청하면 여기에 모입니다.', 'No bookings yet. Guest requests from the store page booking form collect here.', 'Chưa có đặt chỗ. Yêu cầu từ form đặt chỗ của trang quán sẽ về đây.', 'まだ予約はありません。お客様が店舗ページの予約フォームから依頼するとここに集まります。', '尚無訂位。客人從店家頁預約表單送出後會集中在此。')) + '</div>';
+      html += '<div class="owq-empty">' + (owBook.rows.length ? L5('해당하는 예약이 없습니다.', 'No bookings in this status.', 'Không có đặt chỗ ở trạng thái này.', 'この状態の予約はありません。', '此狀態下沒有訂位。') : L5('아직 예약이 없습니다.', 'No bookings yet.', 'Chưa có đặt chỗ.', 'まだ予約はありません。', '尚無訂位。')) + '</div>';
     } else {
       html += '<div class="owb-list">' + rows.map(owBookCardHtml).join('') + '</div>';
     }
@@ -12718,6 +12777,23 @@
   document.addEventListener('click', function (ev) {
     const t = ev.target && ev.target.closest ? ev.target.closest('[data-owbdecide]') : null;
     if (t) { ev.preventDefault(); owBookDecide(t.getAttribute('data-bcode'), t.getAttribute('data-owbdecide')); return; }
+    const g = ev.target && ev.target.closest ? ev.target.closest('[data-owbtoggle]') : null;
+    if (g) {
+      ev.preventDefault();
+      const c = g.getAttribute('data-owbtoggle') || '';
+      const det = document.getElementById(g.getAttribute('aria-controls') || '');
+      if (!det) return;
+      const willOpen = det.hidden;
+      det.hidden = !willOpen;
+      g.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      const card = g.closest('.owb-card');
+      if (card) card.classList.toggle('is-open', willOpen);
+      const caret = g.querySelector('.owb-caret');
+      if (caret) caret.textContent = willOpen ? '▴' : '▾';
+      owBook.open = owBook.open || {};
+      owBook.open[c] = willOpen;
+      return;
+    }
     const f = ev.target && ev.target.closest ? ev.target.closest('[data-owbfilter]') : null;
     if (f) { ev.preventDefault(); owBook.filter = f.getAttribute('data-owbfilter') || 'all'; owBookRedraw(); }
   });
@@ -12730,14 +12806,12 @@
     if (!d) { host.innerHTML = owNoStorePanel('reserve'); return; }
     const key = owQuoteStoreKey();
     host.innerHTML = '<div class="ow-head">' +
-      '<p class="eyebrow">' + L5('손님 예약·견적·문의', 'Bookings · quotes · enquiries', 'Đặt chỗ · báo giá · hỏi đáp', '予約・見積・問い合わせ', '訂位 · 報價 · 詢問') + '</p>' +
-      '<h2 class="ow-why-h">' + L5('손님 예약(KMB)은 여기서 확정·거절, 견적·문의(KMQ)는 여기서 회신합니다', 'Confirm or decline guest bookings (KMB) here — reply to quotes · enquiries (KMQ) here', 'Xác nhận hoặc từ chối đặt chỗ (KMB) tại đây — trả lời báo giá · hỏi đáp (KMQ) tại đây', 'お客様の予約（KMB）はここで確定・拒否、見積・問い合わせ（KMQ）はここで回答します', '客人訂位（KMB）在此確認 · 拒絕，報價 · 詢問（KMQ）在此回覆') + '</h2>' +
-      '<p class="ow-lead">' + L5('손님이 매장 페이지에서 넣은 예약 요청과 견적·문의 요청이 이 화면에 모입니다. 예약은 [확정]·[거절]을 사장님(사람)이 누르면 손님의 접수번호 상태 화면에 바로 표시됩니다. 견적·문의는 AI 가견적 초안을 그대로 승인하거나 직접 수정해 회신하면 손님의 접수번호 상태 화면에 바로 표시됩니다. 회신은 「견적 회신」이며 예약 확정이 아닙니다. AIDODO는 돈을 보관하지 않으며 수수료 0원입니다.', 'Guest booking requests from the store page booking form and quote · enquiry requests from the store detail screen collect here. Tap [Confirm] · [Decline] on a booking — it shows right away on the guest’s receipt status screen. For quotes, approve the AI draft or edit it and reply — it shows right away there too. The reply is a quote reply, not a booking confirmation. AIDODO holds no money and charges 0 fee.', 'Yêu cầu đặt chỗ từ form trang quán và yêu cầu báo giá · hỏi đáp từ màn hình chi tiết quán sẽ về đây. Bấm [Xác nhận] · [Từ chối] cho đặt chỗ — hiện ngay trên màn trạng thái mã tiếp nhận của khách. Với báo giá, duyệt bản nháp AI hoặc sửa rồi phản hồi — cũng hiện ngay ở đó. Phản hồi là phản hồi báo giá, không phải xác nhận đặt chỗ. AIDODO không giữ tiền, phí 0.', 'お客様が店舗ページの予約フォームから送った予約依頼と、店舗詳細の見積・問い合わせ依頼がこの画面に集まります。予約は［確定］・［拒否］をオーナー（人）が押すとお客様の受付番号ステータス画面にすぐ表示されます。見積・問い合わせはAI仮見積ドラフトをそのまま承認するか修正して返信すると、同じくすぐ表示されます。回答は「見積回答」で、予約確定ではありません。AIDODOはお金を預からず手数料0円です。', '客人從店家頁預約表單送出的訂位請求與從店家詳細頁「報價 · 詢問請求」送出的需求會集中在這個畫面。訂位按 [確認] · [拒絕] 後會立即顯示在顧客的受理編號狀態畫面。報價則核准 AI 草稿或修改後回覆，也會立即顯示在該畫面。回覆是「報價回覆」，不是預約確認。AIDODO 不保管款項、手續費 0 元。') + '</p>' +
+      '<h2 class="ow-why-h ow-store-h">' + esc(owStoreNameForKey(key)) + '</h2>' +
+      '<p class="ow-lead ow-lead-1">' + L5('새 예약을 확인하고 누르세요.', 'Check new bookings and tap.', 'Xem đặt chỗ mới và bấm.', '新しい予約を確認して押してください。', '請確認新訂位並按下。') + '</p>' +
       '<div class="ow-acts">' +
         '<button type="button" class="btn btn-ghost btn-sm" data-owqrefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
-      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(owStoreNameForKey(key)) + ' · store_key <code>' + esc(key) + '</code></p>' +
       '</div>' +
       '<div id="owBookBody" aria-live="polite"></div>' +
       '<div id="owQuoteBody" aria-live="polite"></div>';
@@ -13018,15 +13092,13 @@
     if (!d) { host.innerHTML = owNoStorePanel('preorder'); return; }
     const key = owPreStoreKey();
     host.innerHTML = '<div class="ow-head">' +
-      '<p class="eyebrow">' + L5('사전 주문 (픽업) · 소상공인', 'Pre-orders (pickup) · SMB', 'Đặt trước (nhận) · hộ KD', '事前注文（受取）・小規模事業者', '預購（取貨）· 小微店家') + '</p>' +
-      '<h2 class="ow-why-h">' + L5('아침 출근 한눈에 — 확정 · 확인 필요 · 안내 완료', 'At a glance in the morning — confirmed · needs review · informed', 'Nhìn nhanh buổi sáng — xác nhận · cần kiểm tra · đã thông báo', '朝の出勤時に一目で — 確定・確認必要・案内済み', '早上到店一眼看 — 已確認 · 需要確認 · 已通知') + '</h2>' +
-      '<p class="ow-lead">' + L5('손님이 밤사이 넣은 픽업 주문을 시간대별 한 줄로 봅니다. 줄을 누르면 요청사항·연락처·[입금 확인]·[환불]이 펼쳐집니다. 확정은 입금 확인(또는 사장님이 켠 단골 면제 규칙) 후에만 됩니다. AIDODO는 돈을 보관하지 않으며 수수료 0원입니다.', 'Guest pre-orders line up by pickup hour. Tap a line for requests, contact, [Confirm deposit], [Refund]. Confirmed only after deposit confirmed (or an owner-set regular exemption rule). AIDODO holds no money and charges 0 fee.', 'Đơn đặt trước theo khung giờ. Nhấn dòng để xem chi tiết. Chỉ xác nhận sau khi xác nhận tiền cọc. Phí 0.', 'お客様の事前注文を時間帯ごとに1行で表示。行を押すと要望・連絡先・[入金確認]・[返金]が開きます。確定は入金確認後（または店舗設定の常連免除ルール）のみ。AIDODOはお金を預からず手数料0円。', '客人的預購依取貨時段列成一行。點擊可展開需求、聯絡方式、[匯款確認]、[退款]。須匯款確認（或店家設定的常客免預付規則）後才成立。AIDODO 不保管款項、手續費 0 元。') + '</p>' +
+      '<h2 class="ow-why-h ow-store-h">' + esc(owStoreNameForKey(key)) + '</h2>' +
+      '<p class="ow-lead ow-lead-1">' + L5('새 주문을 확인하고 누르세요.', 'Check new orders and tap.', 'Xem đơn mới và bấm.', '新しい注文を確認して押してください。', '請確認新訂單並按下。') + '</p>' +
       '<div class="ow-acts">' +
         '<button type="button" class="btn btn-ghost btn-sm" data-owprefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
         '<button type="button" class="btn btn-primary btn-sm" data-owptogglesettings>' + L5('⚙️ 사전 주문 설정', '⚙️ Pre-order settings', '⚙️ Cài đặt', '⚙️ 設定', '⚙️ 預購設定') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
-      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán: ', '連携店舗：', '已連動店家：') + esc(owStoreNameForKey(key)) + ' · store_key <code>' + esc(key) + '</code></p>' +
       '</div>' +
       '<div id="owPreBrief" aria-live="polite"></div>' +
       '<div id="owPreFilters" class="owq-filters" role="group"></div>' +
@@ -13960,11 +14032,11 @@
   const KAMF_SECTOR_KEY = 'aidodo.kamf.sector.v1';
   const KAMF_SECTORS = [
     { id: 'food', emoji: '🍽️',
-      name: ['음식·카페', 'Food & café', 'Ẩm thực · cà phê', '飲食・カフェ', '餐飲・咖啡'],
-      sub: ['예약·응대 · 메뉴/가격 · 영업시간/리뷰', 'Bookings & replies · menu/prices · hours/reviews', 'Đặt chỗ & trả lời · thực đơn/giá · giờ/đánh giá', '予約・応対 · メニュー/価格 · 営業時間/口コミ', '預約與回應 · 菜單/價格 · 營業時間/評論'],
+      name: ['소상공인·동네 가게 (기본형)', 'Local shop (default)', 'Hộ kinh doanh · cửa hàng (cơ bản)', '小規模事業者・町の店（基本）', '小商家・街坊店（基本）'],
+      sub: ['식당·카페·미용실·꽃집·떡집 등 · 예약·응대 · 메뉴/가격 · 영업시간/리뷰', 'Cafés, salons, florists & more · bookings & replies · menu/prices · hours/reviews', 'Quán ăn · cà phê · tiệm làm đẹp · tiệm hoa… · đặt chỗ & trả lời · thực đơn/giá · giờ mở/đánh giá', '飲食店・カフェ・美容室・花屋など · 予約・応対 · メニュー/価格 · 営業時間/口コミ', '餐廳・咖啡・美容院・花店等 · 預約與回應 · 菜單/價格 · 營業時間/評論'],
       items: [] },
     { id: 'build', emoji: '🏗️',
-      name: ['건설·인테리어', 'Construction & interior', 'Xây dựng · nội thất', '建設・インテリア', '建設・室內裝修'],
+      name: ['건축·인테리어·설비', 'Construction · interior · MEP', 'Xây dựng · nội thất · thiết bị', '建築・インテリア・設備', '建築・室內裝修・設備'],
       sub: ['30공정 가견적·도면 · 시공 사례 · 분쟁 예방 7줄', '30-step estimate & drawings · project cases · 7-line dispute guard', 'Báo giá 30 công đoạn & bản vẽ · công trình mẫu · 7 dòng phòng tranh chấp', '30工程の概算・図面 · 施工事例 · 紛争予防7行', '30工序估價・圖面 · 施工案例 · 預防糾紛7行'],
       items: [
         { ico: '📐', ow: 'edit', t: ['30공정 가견적·도면', '30-step estimate & drawings', 'Báo giá 30 công đoạn & bản vẽ', '30工程の概算・図面', '30工序估價與圖面'], d: ['30공정 기준 가견적과 도면 정리', 'Rough estimate and drawings by 30 steps', 'Báo giá sơ bộ và bản vẽ theo 30 công đoạn', '30工程基準の概算と図面整理', '依30工序整理的估價與圖面'] },
@@ -14270,7 +14342,7 @@
         '</section>';
     }
     return '<section class="s2-sector" id="owSectorBlock">' +
-      '<p class="s2-sector-lead">' + L5('국세청 확인이 끝났어요. 업종만 고르면 맞는 메뉴 3칸이 바로 열립니다. 나중에 언제든 바꿀 수 있어요.', 'The tax check is done. Choose your type and the right 3 menus open right away — you can change it any time.', 'Đã xác minh thuế. Chọn ngành nghề là 3 menu phù hợp mở ngay — đổi lúc nào cũng được.', '国税庁の確認が終わりました。業種を選ぶと合ったメニュー3枠がすぐ開きます。あとでいつでも変更できます。', '國稅廳確認完成。選好業種，符合需求的 3 個選單立刻開啟，之後隨時可以更改。') + '</p>' +
+      '<p class="s2-sector-lead">' + L5('국세청 확인이 끝났어요. 내 가게에 맞는 업종을 고르면 맞는 메뉴 3칸이 바로 열립니다. 나중에 언제든 바꿀 수 있어요.', 'The tax check is done. Choose the type that fits your shop and the right 3 menus open right away — you can change it any time.', 'Đã xác minh thuế. Chọn ngành nghề phù hợp với quán là 3 menu phù hợp mở ngay — đổi lúc nào cũng được.', '国税庁の確認が終わりました。お店に合う業種を選ぶと合ったメニュー3枠がすぐ開きます。あとでいつでも変更できます。', '國稅廳確認完成。選好符合店家的業種，對應的 3 個選單立刻開啟，之後隨時可以更改。') + '</p>' +
       owSectorPickHtml(curId) + '</section>';
   }
   function owMenuItemsHtml(sel) {
@@ -14826,7 +14898,7 @@
       } else if (r.status === 401 || r.status === 403) {
         pickleSessState = 'guest';
         pickleSess = null;
-        pickleErr = L5('로그인이 풀렸습니다 (HTTP ' + r.status + '). 통합 로그인 후 다시 발급해 주세요.', 'Your session ended. Sign in again, then issue the token.', 'Phiên đăng nhập đã hết. Đăng nhập lại rồi cấp token.', 'ログインが切れました。もう一度ログインしてから発行してください。', '登入已失效，請重新登入後再簽發。');
+        pickleErr = L5('로그인이 풀렸습니다 (HTTP ' + r.status + '). 캄프 로그인 후 다시 발급해 주세요.', 'Your session ended. Sign in again, then issue the token.', 'Phiên đăng nhập đã hết. Đăng nhập lại rồi cấp token.', 'ログインが切れました。もう一度ログインしてから発行してください。', '登入已失效，請重新登入後再簽發。');
       } else {
         /* HTTP 상태를 함께 남긴다 — '버튼을 한 번 더'만 보여 주지 않는다 (2026-12-17). */
         const tail = String((d && (d.message || d.error)) || '').slice(0, 80);

@@ -175,7 +175,7 @@
         st.updated_at = res.body.updated_at || st.updated_at;
         return { ok: true, body: res.body };
       }
-      var msg = res.status === 401 ? '로그인이 필요합니다. 통합 로그인 후 다시 시도해 주세요.'
+      var msg = res.status === 401 ? '로그인이 필요합니다. 캄프 로그인 후 다시 시도해 주세요.'
         : res.status === 403 ? '이 매장(디자인웍스)의 소유자 계정으로 로그인해야 저장할 수 있습니다.'
         : res.status === 429 ? '저장 요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.'
         : '저장하지 못했습니다. (' + (res.body && res.body.error ? res.body.error : res.status) + ')';

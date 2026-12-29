@@ -3676,28 +3676,46 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 }
 @media (prefers-reduced-motion:reduce){.ow-alert-banner{animation:none;}}
 
-/* 사장님 — 손님 예약(KMB) 목록 · 확정/거절 (2026-12-29 · /v1/kamf/owner/bookings) */
-.owb-sec{margin:6px 0 18px;}
+/* 사장님 — 예약 목록 · 확정/거절 (2026-12-29 초슬림 한줄 개편 · 어르신 사장님 눈높이 큰 글씨) */
+.ow-head .ow-store-h{font-size:26px;letter-spacing:-.03em;}
+.ow-head .ow-lead.ow-lead-1{margin:6px 0 0;font-size:15.5px;line-height:1.5;font-weight:650;color:#33443F;}
+.owb-sec{margin:12px 0 18px;}
 .owb-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;}
-.owb-h{margin:0;font-size:17px;font-weight:850;color:#0E2643;}
+.owb-h{margin:0;font-size:20px;font-weight:850;color:#0E2643;}
 .owb-filters{display:flex;flex-wrap:wrap;gap:6px;}
-.owb-sub{margin:6px 0 8px;font-size:12.5px;line-height:1.6;color:#5B6B66;overflow-wrap:anywhere;}
-.owb-list{display:flex;flex-direction:column;gap:8px;}
-.owb-card{border:1px solid #E2ECE8;border-radius:12px;background:#fff;padding:11px 12px;box-sizing:border-box;min-width:0;}
-.owb-card.is-wait{border-left:3px solid #D99A00;}
-.owb-card.is-ok{border-left:3px solid #1F8A62;}
-.owb-card.is-off{border-left:3px solid #B7C0BD;}
-.owb-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
-.owb-when{font-size:14.5px;font-weight:850;color:#0E2643;overflow-wrap:anywhere;}
-.owb-badge{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#FFF8E6;color:#8A5A00;white-space:nowrap;}
+.owb-sec .owq-fchip{min-height:40px;padding:0 12px;font-size:14.5px;font-weight:800;}
+.owb-sec .owq-fchip b{font-size:13.5px;}
+.owb-list{display:flex;flex-direction:column;gap:10px;}
+.owb-card{border:1px solid #E2ECE8;border-radius:14px;background:#fff;padding:0;box-sizing:border-box;min-width:0;overflow:hidden;}
+.owb-card.is-wait{border-left:4px solid #D99A00;}
+.owb-card.is-ok{border-left:4px solid #1F8A62;}
+.owb-card.is-off{border-left:4px solid #B7C0BD;}
+.owb-sum{display:block;width:100%;box-sizing:border-box;padding:12px 14px 10px;border:0;background:transparent;text-align:left;font-family:inherit;cursor:pointer;-webkit-appearance:none;appearance:none;}
+.owb-sum:hover{background:#FAFDFC;}
+.owb-card.is-open>.owb-sum{background:#F2FBF7;}
+.owb-r1{display:flex;align-items:center;gap:8px;min-width:0;}
+.owb-when{flex:1 1 auto;min-width:0;font-size:19px;font-weight:850;letter-spacing:-.02em;line-height:1.3;color:#0E2643;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.owb-badge{flex:none;font-size:14px;font-weight:850;line-height:1.35;padding:3px 10px;border-radius:999px;background:#FFF3D6;color:#7A4E00;white-space:nowrap;}
 .owb-card.is-ok .owb-badge{background:#E7F5EE;color:#0B6B4F;}
 .owb-card.is-off .owb-badge{background:#F2F4F3;color:#5E6E69;}
-.owb-line{margin:5px 0 0;font-size:13.5px;color:#16241F;overflow-wrap:anywhere;}
-.owb-note{margin:5px 0 0;font-size:13px;line-height:1.55;color:#3E4F4A;white-space:pre-line;overflow-wrap:anywhere;}
-.owb-meta{margin:5px 0 0;font-size:11.5px;color:#6B7B77;overflow-wrap:anywhere;}
-.owb-reply{margin:5px 0 0;font-size:12.5px;font-weight:700;color:#0E5B52;overflow-wrap:anywhere;}
-.owb-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
-.owb-acts .btn{flex:1 1 auto;min-height:40px;}
+.owb-caret{flex:none;font-size:15px;line-height:1;color:#6B7B77;}
+.owb-sumtxt{display:block;margin-top:4px;font-size:17px;font-weight:750;letter-spacing:-.02em;line-height:1.4;color:#1B2C27;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.owb-detail{padding:10px 14px;border-top:1px dashed #D7E6E0;background:#FBFDFC;}
+.owb-detail[hidden]{display:none;}
+.owb-note{margin:0;font-size:15.5px;font-weight:600;line-height:1.6;color:#22332E;white-space:pre-line;overflow-wrap:anywhere;}
+.owb-dkv{margin:10px 0 0;display:flex;flex-direction:column;gap:4px;}
+.owb-dkv>div{display:flex;gap:8px;align-items:baseline;}
+.owb-dkv dt{flex:none;width:66px;font-size:13.5px;font-weight:750;color:#5B6B66;}
+.owb-dkv dd{margin:0;font-size:14.5px;font-weight:650;color:#1B2C27;overflow-wrap:anywhere;}
+.owb-reply{margin:10px 0 0;font-size:14.5px;font-weight:750;color:#0E5B52;overflow-wrap:anywhere;}
+.owb-acts{display:flex;gap:8px;padding:2px 12px 12px;}
+.owb-acts .owb-btn{flex:1 1 0;min-width:0;height:54px;min-height:54px;padding:0 8px;border-radius:12px;font-size:19px;font-weight:850;letter-spacing:-.02em;}
+.owb-acts .owb-btn.btn-primary{box-shadow:none;}
+.owb-acts .owb-btn.btn-ghost{border-color:#8FA6A0;color:#12231F;background:#fff;}
 .owb-empty{padding:8px 0;}
 .owb-card.is-flash{outline:3px solid #F07A12;outline-offset:2px;}
-@media (max-width:430px){ .owb-acts .btn{flex:1 1 46%;} }
+@media (max-width:430px){
+  .owb-when{font-size:18px;}
+  .owb-sumtxt{font-size:16px;}
+  .owb-acts .owb-btn{height:52px;min-height:52px;font-size:18px;}
+}
