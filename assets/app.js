@@ -12601,11 +12601,15 @@
   function owPreStoreKey() { return owQuoteStoreKey(); }
   function owPreShortLabel(o) {
     const p = o.payment || {};
+    if (p.status === 'refund_requested') return L5('환불 요청', 'Refund requested', 'Chờ hoàn tiền', '返金依頼', '退款申請');
+    if (p.status === 'refund_decided') return L5('환불 결정', 'Refund decided', 'Quyết định hoàn', '返金決定', '已決定退款');
+    if (p.status === 'refund_processing') return L5('처리(이체) 완료', 'Transferred', 'Đã chuyển', '処理（振込）完了', '已處理（轉帳）');
+    if (p.status === 'refunded') return L5('환불 완료', 'Refunded', 'Đã hoàn tiền', '返金完了', '已退款');
     if (o.order_status === 'picked_up') return L5('픽업 완료', 'Picked up', 'Đã nhận', '受取済み', '已取貨');
     if (o.order_status === 'accepted') return p.status === 'paid' ? L5('입금 완료 · 확정', 'Paid · confirmed', 'Đã trả · xác nhận', '入金済み・確定', '已匯款 · 已確認') : (p.regular_exempt ? L5('단골 면제 확정', 'Regular · confirmed', 'Khách quen · xác nhận', '常連免除・確定', '常客免預付 · 已確認') : L5('확정(현장)', 'Confirmed (onsite)', 'Xác nhận (tại quán)', '確定（現地）', '已確認（現場）'));
     if (o.order_status === 'received') {
-      if (p.status === 'awaiting_deposit') return L5('입금 대기', 'Deposit pending', 'Chờ chuyển khoản', '入金待ち', '等待匯款');
       if (o.needs_review) return L5('확인 필요', 'Needs review', 'Cần kiểm tra', '確認必要', '需要確認');
+      if (p.status === 'awaiting_deposit') return L5('입금 대기', 'Deposit pending', 'Chờ chuyển khoản', '入金待ち', '等待匯款');
       return L5('접수됨', 'Received', 'Đã nhận', '受付済み', '已受理');
     }
     if (o.order_status === 'time_change_proposed') return L5('시간 조정 제안', 'Time proposed', 'Đề xuất giờ', '時間調整提案', '時間調整提案');
