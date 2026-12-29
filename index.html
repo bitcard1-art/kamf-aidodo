@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261228buydesk1">
-<link rel="stylesheet" href="assets/place.css?v=20261229preorder1">
+<link rel="stylesheet" href="assets/place.css?v=20261229owneralert1">
 <link rel="stylesheet" href="assets/smb-admin.css?v=20261229smbadmin1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
@@ -1250,6 +1250,7 @@
 
 <!-- ═══════════ 뷰 0. 사장님 홈 (로그인·체험 후) ═══════════ -->
 <section class="view view-owner" id="view-owner" data-view="owner" hidden>
+  <div class="ow-alert-slot" data-owalert-slot></div>
   <div class="container ow" id="ownerHome"></div>
 </section>
 
@@ -1272,6 +1273,7 @@
 
 <!-- ═══════════ 뷰 0-3c. 예약·문의 (사장님) ═══════════ -->
 <section class="view view-reserve" id="view-reserve" data-view="reserve" hidden>
+  <div class="ow-alert-slot" data-owalert-slot></div>
   <div class="container ow">
     <div id="owReserveBody"></div>
   </div>
@@ -1279,6 +1281,7 @@
 
 <!-- ═══════════ 뷰 0-3c2. 🧺 사전 주문(픽업) (사장님 · 소상공인 전용 · 2026-12-29) ═══════════ -->
 <section class="view view-preorder" id="view-preorder" data-view="preorder" hidden>
+  <div class="ow-alert-slot" data-owalert-slot></div>
   <div class="container ow">
     <div id="owPreorderBody"></div>
   </div>
@@ -1901,7 +1904,7 @@
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
 <script defer src="assets/kamf-page-registry.js?v=20261229reg10"></script>
 <script defer src="assets/kamf-hira-aliases.js?v=20261228hira1"></script>
-<script defer src="assets/app.js?v=20261229dodoclean1"></script>
+<script defer src="assets/app.js?v=20261229owneralert1"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);

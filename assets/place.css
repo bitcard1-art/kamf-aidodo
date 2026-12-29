@@ -3641,3 +3641,37 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
   #owPreorderBody .owp-url,#owPreorderBody .owp-token code{word-break:break-all;}
   .plpre-bank,.plpre-cart,.plpre-chips{max-width:100%;}
 }
+
+/* ════════════════════════════════════════════════════════════════
+   🔔 사장님 새 예약·주문 알림 — 상단 알림 버튼·배지 + 화면 맨 위 고정 배너 (2026-12-29)
+   ════════════════════════════════════════════════════════════════ */
+.ow-alert-slot{width:100%;max-width:var(--max,1180px);margin:0 auto;padding:10px 26px 0;box-sizing:border-box;}
+.ow-alertctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;justify-content:flex-end;min-width:0;}
+.ow-alert-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #CFE3DB;background:#F2F9F6;color:#0E5B52;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s;}
+.ow-alert-btn:hover{border-color:#9FD3BC;}
+.ow-alert-btn:active{transform:scale(.97);}
+.ow-alert-btn.is-on{background:#0E5B52;border-color:#0E5B52;color:#fff;}
+.ow-alert-test{background:#fff;}
+.ow-alert-hint{display:flex;flex:0 0 100%;width:100%;justify-content:flex-end;}
+.ow-alert-hint > span{font-size:11.5px;font-weight:750;color:#8A5A00;background:#FFF4DC;border:1px solid #F0DCA8;border-radius:999px;padding:3px 9px;white-space:nowrap;line-height:1.35;}
+.ow-alert-hint[hidden]{display:none;}
+/* 화면 맨 위 고정 배너 — 새 접수 도착 */
+.ow-alert-banner{position:fixed;top:0;left:0;right:0;z-index:900;background:linear-gradient(90deg,#D92D20 0%,#E8551F 55%,#F07A12 100%);color:#fff;box-shadow:0 6px 22px rgba(170,36,8,.38);padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;box-sizing:border-box;animation:owAlertIn .22s ease both;}
+.ow-alert-banner[hidden]{display:none;}
+.owab-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.owab-msg{margin:0;flex:1 1 170px;min-width:0;font-size:14.5px;font-weight:850;letter-spacing:-.01em;line-height:1.35;color:#fff;overflow-wrap:anywhere;text-shadow:0 1px 1px rgba(120,20,0,.25);}
+.owab-acts{display:flex;gap:6px;flex:none;margin-left:auto;}
+.owab-btn{min-height:36px;padding:0 12px;border-radius:10px;border:0;font-family:inherit;font-size:13px;font-weight:850;cursor:pointer;white-space:nowrap;}
+.owab-btn.owab-ok{background:#fff;color:#C21F12;box-shadow:0 1px 3px rgba(90,16,0,.3);}
+.owab-btn.owab-off{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.6);}
+.owab-btn:active{transform:scale(.97);}
+@keyframes owAlertIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:none;}}
+/* [확인]으로 해당 항목으로 이동했을 때 잠깐 강조 */
+.owp-item.is-flash,.owq-card.is-flash{outline:3px solid #F07A12;outline-offset:2px;}
+@media (max-width:760px){.ow-alert-slot{padding:8px 18px 0;}}
+@media (max-width:430px){
+  .owab-msg{font-size:13.5px;}
+  .owab-btn{min-height:34px;padding:0 10px;font-size:12.5px;}
+  .ow-alert-btn{min-height:34px;padding:0 11px;font-size:12px;}
+}
+@media (prefers-reduced-motion:reduce){.ow-alert-banner{animation:none;}}

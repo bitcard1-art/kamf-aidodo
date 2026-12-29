@@ -434,6 +434,8 @@
       var paintDw = function () { if (window.KAMF_DW_OWNER) window.KAMF_DW_OWNER.renderView(name); };
       if (window.KAMF_DW_OWNER) paintDw(); else kamfEnsureScript('dw-owner').then(paintDw);
     }
+    /* 🔔 알림 버튼을 지금 사장님 화면(홈·예약 관리·사전 주문함) 맨 위 슬롯으로 옮긴다 */
+    try { owAlertMountBar(); } catch (e) {}
     if (opts.scrollTo) {
       const t = document.querySelector(opts.scrollTo.charAt(0) === '#' ? opts.scrollTo : '#' + opts.scrollTo);
       if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
@@ -7797,6 +7799,27 @@
     }
     return null;
   }
+  /* 사장님 콘솔 「연결된 매장: <상호> · store_key <키>」 — 지금 보고 있는 store_key(URL ?store_key= 우선)의
+     실제 상호를 찾는다. 예전에는 plData()(plStore=서울식당 고정) 이름을 써서 store_key=dodo-gimbap 화면에
+     「서울식당」이 찍히는 오표기 버그가 있었다(2026-12-29 의장 캡처 16057).
+     레지스트리 → PLACE_DATA 순으로 찾고, 모르는 키면 다른 매장 상호를 지어내지 않고 store_key 를 그대로 돌려준다. */
+  function owStoreNameForKey(key) {
+    const k = String(key || '').trim();
+    if (!k) return '';
+    if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { try { return window.KAMF_DW_OWNER.storeName(); } catch (e) {} }
+    const rp = kmfPageFind(k);
+    if (rp) {
+      if (rp.canonical && rp.canonical.name) return String(rp.canonical.name);
+      if (Array.isArray(rp.names) && rp.names[0]) return String(rp.names[0]);
+    }
+    const ks = Object.keys(PLACE_DATA);
+    for (let i = 0; i < ks.length; i++) {
+      const b = PLACE_DATA[ks[i]];
+      if (b && (b.storeKey === k || ks[i] === k)) return T(b.name);
+    }
+    if (plKey() === k) { const d = plData(); if (d) return T(d.name); }
+    return k;
+  }
   function dfPageRecord(p) {
     if (!p) return null;
     return { page: p.page_url || '', llms: p.llms_url || '', panc: p.panc || '', verified: p.verified === true, search_link: p.search_link !== false, slug: p.slug || '', industry_type: p.industry_type || '' };
@@ -11968,6 +11991,8 @@
       renderOwnerDrawer();
       switchView('owner');
       renderOwnerHome();
+      /* 🔔 새 예약·주문 알림 — 사장님 화면이 열려 있는 동안 18초 폴링 시작 (2026-12-29) */
+      try { owAlertStart(); } catch (e) {}
       /* 디자인웍스 매장(store_key=indeco-design) — 전용 모듈(dw-owner.js)을 받아 그 화면으로 다시 그린다 (2026-12-27) */
       try {
         const sk = String(new URLSearchParams(location.search).get('store_key') || '').toLowerCase();
@@ -11980,6 +12005,7 @@
       g.hidden = false;
       document.body.classList.remove('is-owner');
       closeDrawer();
+      try { owAlertStop(); } catch (e) {}
       if (!opts.keepTab) plTab = 'home';
       if (!opts.keepView) plView = 'dir';
       renderGuest();
@@ -12586,7 +12612,7 @@
         '<button type="button" class="btn btn-ghost btn-sm" data-owqrefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
-      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc((window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) ? window.KAMF_DW_OWNER.storeName() : T(d.name)) + ' · store_key <code>' + esc(key) + '</code></p>' +
+      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(owStoreNameForKey(key)) + ' · store_key <code>' + esc(key) + '</code></p>' +
       '</div>' +
       '<div id="owQuoteBody" aria-live="polite"></div>';
     owQuote.key = '';
@@ -12872,7 +12898,7 @@
         '<button type="button" class="btn btn-primary btn-sm" data-owptogglesettings>' + L5('⚙️ 사전 주문 설정', '⚙️ Pre-order settings', '⚙️ Cài đặt', '⚙️ 設定', '⚙️ 預購設定') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
-      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán: ', '連携店舗：', '已連動店家：') + esc(T(d.name)) + ' · store_key <code>' + esc(key) + '</code></p>' +
+      '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán: ', '連携店舗：', '已連動店家：') + esc(owStoreNameForKey(key)) + ' · store_key <code>' + esc(key) + '</code></p>' +
       '</div>' +
       '<div id="owPreBrief" aria-live="polite"></div>' +
       '<div id="owPreFilters" class="owq-filters" role="group"></div>' +
@@ -12881,6 +12907,420 @@
     owPre.key = key; owPre.data = null; owPre.error = ''; owPre.edit = ''; owPre.open = {};
     owPreorderLoad(key);
   }
+  /* ════════════════════════════════════════════════════════════════
+     🔔 사장님 새 예약·주문 알림 — 배민식 큰 알림음 + 화면 맨 위 고정 배너 (2026-12-29)
+       · 사장님 화면(홈 · 예약 관리 · 사전 주문함)이 열려 있는 동안 18초마다 목록을 폴링해
+         이전 스냅샷에 없던 새 접수번호(예약 KMB · 견적·문의 KMQ · 사전 주문 KMP)가 들어오면 알림.
+       · 첫 성공 폴링은 기준선으로만 저장 — 이미 있던 접수 건은 울리지 않는다.
+       · 소리: 외부 mp3 없이 Web Audio 차임벨("딩동~ 딩동~" 2음 × 2회) + SpeechSynthesis 한국어 안내.
+         [확인]할 때까지 최대 3회 반복한 뒤에는 배너 버튼을 기다린다.
+       · 자동재생 정책: [🔔 알림음 ON] · [🔊 테스트] 첫 터치(또는 사장님 화면 첫 탭)에서 AudioContext 를 깨운다.
+       · 설정: localStorage 'kamf_owner_alert_sound' — 없으면 기본 ON, 끄면 '0'.
+       · 검증 훅: window.KAMF_OWNER_ALERT (실제 POST 없이 배너·소리 시험)
+     ════════════════════════════════════════════════════════════════ */
+  const OW_ALERT_LS_KEY = 'kamf_owner_alert_sound';
+  const OW_ALERT_BK404_KEY = 'kamf_owner_alert_bk404';
+  const OW_ALERT_POLL_MS = 18000;
+  const OW_ALERT_MAX_CYCLES = 3;
+  const owAlert = {
+    started: false, timer: null, busy: false, pollCount: 0,
+    baseline: {}, bkMissing: false,
+    queue: [], bannerOn: false, lastKind: 'preorder',
+    playing: false, cycles: 0, cycleTimer: null, speakTimer: null,
+    soundDone: true, unlocked: false, voiceWarmed: false,
+    ctx: null, barEl: null, bannerEl: null
+  };
+  function owAlertSoundOn() {
+    try { return localStorage.getItem(OW_ALERT_LS_KEY) !== '0'; } catch (e) { return true; }
+  }
+  function owAlertSoundSet(on) {
+    try { localStorage.setItem(OW_ALERT_LS_KEY, on ? '1' : '0'); } catch (e) {}
+    owAlertSyncButtons();
+  }
+  function owAlertEnsureBar() {
+    if (owAlert.barEl) return owAlert.barEl;
+    const d = document.createElement('div');
+    d.className = 'ow-alertctl';
+    d.id = 'owAlertCtl';
+    d.setAttribute('role', 'group');
+    d.setAttribute('aria-label', '새 예약·주문 알림음');
+    d.innerHTML =
+      '<button type="button" class="ow-alert-btn" id="owAlertToggle" aria-pressed="true">🔔 알림음 ON</button>' +
+      '<button type="button" class="ow-alert-btn ow-alert-test" id="owAlertTest">🔊 테스트</button>' +
+      '<span class="ow-alert-hint" id="owAlertHint" hidden></span>';
+    d.querySelector('#owAlertToggle').addEventListener('click', function () {
+      if (owAlertSoundOn()) {
+        owAlertStopSound(); owAlert.soundDone = true;
+        owAlertSoundSet(false);
+      } else {
+        owAlertSoundSet(true);
+        owAlertUnlock();
+        owAlertStopSound();
+        owAlertPlayOnce('preorder', true);
+      }
+    });
+    d.querySelector('#owAlertTest').addEventListener('click', function () {
+      owAlertSoundSet(true);
+      owAlertUnlock();
+      owAlertStopSound();
+      if (owAlert.bannerOn) {
+        owAlert.soundDone = false;
+        owAlertPlayCycles();
+      } else {
+        owAlert.soundDone = true;
+        owAlertPlayOnce('preorder', true);
+      }
+    });
+    owAlert.barEl = d;
+    return d;
+  }
+  function owAlertSyncButtons() {
+    const bar = owAlert.barEl;
+    if (!bar) return;
+    const on = owAlertSoundOn();
+    const tg = bar.querySelector('#owAlertToggle');
+    if (tg) {
+      tg.textContent = on ? '🔔 알림음 ON' : '🔕 알림음 OFF';
+      tg.classList.toggle('is-on', on);
+      tg.setAttribute('aria-pressed', on ? 'true' : 'false');
+      tg.title = on ? '누르면 알림음을 끕니다' : '누르면 알림음을 켭니다';
+    }
+    const hint = bar.querySelector('#owAlertHint');
+    if (hint) {
+      const need = on && !owAlert.unlocked;
+      hint.hidden = !need;
+      hint.innerHTML = need ? '<span>🔔 한 번 탭하면 소리가 켜져요</span>' : '';
+    }
+  }
+  /* 지금 사장님 화면(홈 · 예약 관리 · 사전 주문함) 맨 위 슬롯에 알림 버튼을 붙인다 */
+  function owAlertMountBar() {
+    const v = document.getElementById('view-' + (activeView || 'owner'));
+    if (!v) return;
+    const slot = v.querySelector('[data-owalert-slot]');
+    if (!slot) return;
+    const bar = owAlertEnsureBar();
+    if (bar.parentNode !== slot) slot.appendChild(bar);
+    owAlertSyncButtons();
+  }
+  function owAlertCtx() {
+    if (owAlert.ctx) return owAlert.ctx;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { owAlert.ctx = new AC(); } catch (e) { owAlert.ctx = null; }
+    return owAlert.ctx;
+  }
+  function owAlertUnlock() {
+    const ctx = owAlertCtx();
+    if (ctx) {
+      try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+      try {
+        const b = ctx.createBuffer(1, 1, 22050);
+        const s = ctx.createBufferSource(); s.buffer = b; s.connect(ctx.destination); s.start(0);
+      } catch (e) {}
+    }
+    try {
+      if ('speechSynthesis' in window && !owAlert.voiceWarmed) {
+        owAlert.voiceWarmed = true;
+        const u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0; u.lang = 'ko-KR';
+        window.speechSynthesis.speak(u);
+      }
+    } catch (e) {}
+    const was = owAlert.unlocked;
+    owAlert.unlocked = !!ctx || ('speechSynthesis' in window);
+    if (owAlert.unlocked) owAlertSyncButtons();
+    if (!was && owAlert.unlocked && owAlert.bannerOn && !owAlert.soundDone && !owAlert.playing) owAlertPlayCycles();
+    return owAlert.unlocked;
+  }
+  function owAlertTone(ctx, t0, freq, dur, peak) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    g.connect(ctx.destination);
+    const o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.setValueAtTime(freq, t0);
+    o1.connect(g); o1.start(t0); o1.stop(t0 + dur + 0.05);
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(peak * 0.28, t0);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t0 + dur * 0.65);
+    g2.connect(ctx.destination);
+    const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.setValueAtTime(freq * 2, t0);
+    o2.connect(g2); o2.start(t0); o2.stop(t0 + dur * 0.7);
+  }
+  /* "딩동~ 딩동~" — 밝고 큰 2음 차임벨 2회. 끝나는 시각(초)을 돌려준다. */
+  function owAlertChime(ctx) {
+    const t = ctx.currentTime + 0.03;
+    const DING = 1046.5;
+    const DONG = 783.99;
+    for (let i = 0; i < 2; i++) {
+      const s = t + i * 0.86;
+      owAlertTone(ctx, s, DING, 0.5, 0.7);
+      owAlertTone(ctx, s + 0.3, DONG, 0.78, 0.88);
+    }
+    return t + 2 * 0.86;
+  }
+  function owAlertKindVoc(kind) {
+    if (kind === 'booking') return '캄프 예약이 들어왔습니다';
+    if (kind === 'quote') return '캄프 견적 문의가 들어왔습니다';
+    return '캄프 주문이 들어왔습니다';
+  }
+  function owAlertSpeak(text, delayMs) {
+    try {
+      if (!text || !('speechSynthesis' in window)) return;
+      if (owAlert.speakTimer) { clearTimeout(owAlert.speakTimer); owAlert.speakTimer = null; }
+      owAlert.speakTimer = setTimeout(function () {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ko-KR'; u.rate = 1.05; u.pitch = 1.02; u.volume = 1;
+          const vs = window.speechSynthesis.getVoices() || [];
+          for (let i = 0; i < vs.length; i++) { if (/^ko/i.test(vs[i].lang || '')) { u.voice = vs[i]; break; } }
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }, Math.max(0, delayMs || 0));
+    } catch (e) {}
+  }
+  function owAlertStopSound() {
+    if (owAlert.cycleTimer) { clearTimeout(owAlert.cycleTimer); owAlert.cycleTimer = null; }
+    if (owAlert.speakTimer) { clearTimeout(owAlert.speakTimer); owAlert.speakTimer = null; }
+    owAlert.cycles = 0; owAlert.playing = false;
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  function owAlertPlayOnce(kind, withPrefix) {
+    const ctx = owAlertCtx();
+    if (!ctx) return false;
+    try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+    if (ctx.state !== 'running') return false;
+    const endAt = owAlertChime(ctx);
+    const text = (withPrefix ? '알림음 테스트입니다. ' : '') + owAlertKindVoc(kind || 'preorder');
+    owAlertSpeak(text, Math.max(900, Math.round((endAt - ctx.currentTime) * 1000) + 100));
+    return true;
+  }
+  function owAlertPlayCycles() {
+    owAlertStopSound();
+    if (!owAlertSoundOn() || !owAlert.bannerOn) return;
+    const ctx = owAlertCtx();
+    if (!ctx) return;
+    const go = function () {
+      if (owAlert.playing || !owAlert.bannerOn || !owAlertSoundOn() || !ctx || ctx.state !== 'running') return;
+      owAlert.playing = true;
+      owAlert.cycles = 0;
+      const kind = owAlert.lastKind || 'preorder';
+      const step = function () {
+        if (!owAlert.playing || !owAlertSoundOn()) return;
+        if (owAlert.cycles >= OW_ALERT_MAX_CYCLES) { owAlert.playing = false; owAlert.soundDone = true; return; }
+        owAlert.cycles += 1;
+        owAlertPlayOnce(kind, false);
+        if (owAlert.cycles >= OW_ALERT_MAX_CYCLES) owAlert.soundDone = true;
+        owAlert.cycleTimer = setTimeout(step, 4800);
+      };
+      step();
+    };
+    if (ctx.state === 'running') { go(); return; }
+    try { ctx.resume().then(go).catch(function () {}); } catch (e) {}
+  }
+  function owAlertBannerEl() {
+    if (owAlert.bannerEl) return owAlert.bannerEl;
+    const b = document.createElement('div');
+    b.id = 'owAlertBanner';
+    b.className = 'ow-alert-banner';
+    b.setAttribute('role', 'alert');
+    b.setAttribute('aria-live', 'assertive');
+    b.hidden = true;
+    b.innerHTML =
+      '<div class="owab-in">' +
+        '<p class="owab-msg" id="owAlertBannerMsg"></p>' +
+        '<div class="owab-acts">' +
+          '<button type="button" class="owab-btn owab-ok" id="owAlertConfirm">확인</button>' +
+          '<button type="button" class="owab-btn owab-off" id="owAlertSoundOff">소리 끄기</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(b);
+    b.querySelector('#owAlertConfirm').addEventListener('click', owAlertConfirm);
+    b.querySelector('#owAlertSoundOff').addEventListener('click', function () {
+      owAlertStopSound(); owAlert.soundDone = true;
+      owAlertSoundSet(false);
+    });
+    owAlert.bannerEl = b;
+    return b;
+  }
+  function owAlertKindWhat(kind) {
+    if (kind === 'booking') return '새 예약 도착!';
+    if (kind === 'quote') return '새 견적·문의 도착!';
+    return '새 사전 주문 도착!';
+  }
+  function owAlertBannerText() {
+    const q = owAlert.queue;
+    if (!q.length) return '';
+    const last = q[q.length - 1];
+    const name = owStoreNameForKey(owQuoteStoreKey());
+    const more = q.length > 1 ? ' 외 ' + (q.length - 1) + '건' : '';
+    return '🔔 ' + owAlertKindWhat(last.kind) + (name ? ' ' + name : '') + ' · ' + last.code + more;
+  }
+  function owAlertShow(items) {
+    if (!items || !items.length) return;
+    items.forEach(function (it) { owAlert.queue.push(it); });
+    owAlert.lastKind = items[items.length - 1].kind;
+    const b = owAlertBannerEl();
+    const msg = b.querySelector('#owAlertBannerMsg');
+    if (msg) msg.textContent = owAlertBannerText();
+    b.hidden = false;
+    owAlert.bannerOn = true;
+    owAlert.soundDone = false;
+    try { document.documentElement.classList.add('ow-alert-on'); } catch (e) {}
+    owAlertPlayCycles();
+  }
+  function owAlertCodeEsc(code) { return String(code || '').replace(/[^A-Za-z0-9_-]/g, ''); }
+  function owAlertScrollTo(it) {
+    let el = null;
+    const c = owAlertCodeEsc(it.code);
+    if (it.kind === 'preorder') el = document.querySelector('[data-owpcard="' + c + '"]');
+    else if (it.kind === 'quote') el = document.querySelector('[data-qcode="' + c + '"]');
+    if (!el) return false;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    el.classList.add('is-flash');
+    setTimeout(function () { try { el.classList.remove('is-flash'); } catch (e) {} }, 2400);
+    return true;
+  }
+  function owAlertConfirm() {
+    owAlertStopSound(); owAlert.soundDone = true;
+    const q = owAlert.queue.slice();
+    owAlert.queue = [];
+    owAlert.bannerOn = false;
+    if (owAlert.bannerEl) owAlert.bannerEl.hidden = true;
+    try { document.documentElement.classList.remove('ow-alert-on'); } catch (e) {}
+    if (!q.length) return;
+    const last = q[q.length - 1];
+    const targetView = last.kind === 'preorder' ? 'preorder' : 'reserve';
+    try {
+      if (activeView !== targetView) switchView(targetView);
+      else if (targetView === 'preorder') renderOwnerPreorder();
+      else if (targetView === 'reserve') renderOwnerReserve();
+    } catch (e) {}
+    let tries = 0;
+    const jump = function () {
+      if (owAlertScrollTo(last)) return;
+      tries += 1;
+      if (tries < 6) setTimeout(jump, 450);
+    };
+    setTimeout(jump, 380);
+  }
+  function owAlertFetchJson(url) {
+    return fetch(url, { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) {
+        return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; })
+          .catch(function () { return { ok: r.ok, status: r.status, body: {} }; });
+      })
+      .catch(function () { return null; });
+  }
+  /* 예약(KMB) 사장님 목록 엔드포인트(/v1/kamf/owner/bookings) 탐색 — 아직 없는 서버(404)면 30분간 다시 찌르지 않는다 */
+  function owAlertBkProbeAllowed() {
+    try {
+      const v = Number(sessionStorage.getItem(OW_ALERT_BK404_KEY) || 0);
+      if (v && (Date.now() - v) < 30 * 60 * 1000) return false;
+    } catch (e) {}
+    return true;
+  }
+  function owAlertPollOnce() {
+    if (mode !== 'owner' || owAlert.busy) return Promise.resolve();
+    const k = owQuoteStoreKey();
+    if (!k) return Promise.resolve();
+    owAlert.busy = true;
+    const base = API_BASE;
+    const wantBk = !owAlert.bkMissing && owAlertBkProbeAllowed();
+    const tasks = [
+      owAlertFetchJson(base + '/v1/kamf/owner/preorders?store_key=' + encodeURIComponent(k) + '&limit=50'),
+      owAlertFetchJson(base + '/v1/kamf/owner/quote-requests?store_key=' + encodeURIComponent(k) + '&limit=30'),
+      wantBk ? owAlertFetchJson(base + '/v1/kamf/owner/bookings?store_key=' + encodeURIComponent(k) + '&limit=50') : Promise.resolve(null)
+    ];
+    return Promise.all(tasks).then(function (res) {
+      owAlert.busy = false;
+      owAlert.pollCount += 1;
+      if (mode !== 'owner' || owQuoteStoreKey() !== k) return;
+      const pre = res[0], quo = res[1], bk = res[2];
+      const cur = { preorder: {}, quote: {}, booking: {} };
+      let anyOk = false;
+      let preEnabled = false;
+      if (pre && pre.ok && pre.body && pre.body.ok) {
+        anyOk = true;
+        preEnabled = !(pre.body.settings && pre.body.settings.enabled === false);
+        (pre.body.orders || []).forEach(function (o) { const c = o && (o.receipt_no || o.code); if (c) cur.preorder[String(c)] = true; });
+      }
+      if (quo && quo.ok && quo.body && quo.body.ok) {
+        anyOk = true;
+        (quo.body.requests || []).forEach(function (r) { const c = r && (r.receipt_no || r.code); if (c) cur.quote[String(c)] = true; });
+      }
+      if (bk) {
+        if (bk.ok && bk.body && bk.body.ok) {
+          anyOk = true; owAlert.bkMissing = false;
+          try { sessionStorage.removeItem(OW_ALERT_BK404_KEY); } catch (e) {}
+          (bk.body.bookings || bk.body.items || []).forEach(function (b) { const c = b && (b.receipt_no || b.booking_code || b.code || b.receipt); if (c) cur.booking[String(c)] = true; });
+        } else if (bk.status === 404) {
+          owAlert.bkMissing = true;
+          try { sessionStorage.setItem(OW_ALERT_BK404_KEY, String(Date.now())); } catch (e) {}
+        }
+      }
+      if (!anyOk) return;
+      const st = owAlert.baseline[k];
+      if (!st) { owAlert.baseline[k] = cur; return; }
+      const fresh = [];
+      Object.keys(cur.preorder).forEach(function (c) { if (preEnabled && !st.preorder[c]) fresh.push({ kind: 'preorder', code: c, at: Date.now() }); });
+      Object.keys(cur.quote).forEach(function (c) { if (!st.quote[c]) fresh.push({ kind: 'quote', code: c, at: Date.now() }); });
+      Object.keys(cur.booking).forEach(function (c) { if (!st.booking[c]) fresh.push({ kind: 'booking', code: c, at: Date.now() }); });
+      owAlert.baseline[k] = cur;
+      if (fresh.length) owAlertShow(fresh);
+    }).catch(function () { owAlert.busy = false; });
+  }
+  function owAlertStart() {
+    owAlert.started = true;
+    owAlert.baseline = {};
+    owAlert.bkMissing = false;
+    if (!owAlert.timer) {
+      owAlert.timer = setInterval(function () { if (mode === 'owner') owAlertPollOnce(); }, OW_ALERT_POLL_MS);
+    }
+    owAlertMountBar();
+    owAlertPollOnce();
+  }
+  function owAlertStop() {
+    owAlert.started = false;
+    if (owAlert.timer) { clearInterval(owAlert.timer); owAlert.timer = null; }
+    owAlert.busy = false;
+    owAlertStopSound();
+    owAlert.queue = []; owAlert.bannerOn = false; owAlert.soundDone = true;
+    if (owAlert.bannerEl) owAlert.bannerEl.hidden = true;
+    try { document.documentElement.classList.remove('ow-alert-on'); } catch (e) {}
+  }
+  function owAlertStoreChanged() {
+    if (mode !== 'owner') return;
+    owAlert.busy = false;
+    owAlertPollOnce();
+  }
+  /* 첫 터치에서 AudioContext 깨우기 · 화면으로 돌아오면 즉시 한 번 더 폴링 */
+  document.addEventListener('pointerdown', function (ev) {
+    if (mode !== 'owner') return;
+    try { if (ev && ev.target && ev.target.closest && ev.target.closest('#ownerApp')) owAlertUnlock(); } catch (e) {}
+  }, true);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && mode === 'owner' && owAlert.started) owAlertPollOnce();
+  });
+  try {
+    window.KAMF_OWNER_ALERT = {
+      soundOn: owAlertSoundOn,
+      setSound: owAlertSoundSet,
+      unlock: owAlertUnlock,
+      poll: owAlertPollOnce,
+      test: function (kind, code) { owAlertShow([{ kind: kind || 'booking', code: code || 'KMB-20261229-0001', at: Date.now() }]); },
+      confirm: owAlertConfirm,
+      state: function () {
+        return {
+          started: owAlert.started, bannerOn: owAlert.bannerOn, queue: owAlert.queue.slice(),
+          unlocked: owAlert.unlocked, playing: owAlert.playing, cycles: owAlert.cycles,
+          pollCount: owAlert.pollCount, bkMissing: owAlert.bkMissing,
+          baselineStores: Object.keys(owAlert.baseline), soundOn: owAlertSoundOn()
+        };
+      }
+    };
+  } catch (e) {}
   /* 📋 사업장 행정 (소상공인 전용 · 2026-12-29)
      내부 AI 매니저가 기한·마감을 먼저 보고하고 사장님은 버튼 한 번만 누르는 화면.
      업종 게이트(2겹): 소상공인(food/smb)이 아니면 사장님 홈으로 돌려보낸다.
@@ -17120,6 +17560,8 @@
         /* 고른 매장이 바뀌면 홍보물 미리보기·대화도 그 매장 기준으로 다시 그린다 (2026-12-14) */
         resetDemo();
         if (activeView === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.setStore(plStore);
+        /* 🔔 매장이 바뀌면 새 store_key 기준으로 알림 기준선을 다시 잡는다 */
+        try { owAlertStoreChanged(); } catch (err) {}
         return;
       }
       const maBtn = t.closest('[data-owma]');
