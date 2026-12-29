@@ -170,7 +170,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:#fff;color:var(--ink);line-height:1.65;word-break:keep-all;
+body{margin:0;background:#fff;color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:anywhere;
   font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   -webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
@@ -272,7 +272,8 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 
 /* ── AI / 주의 / 링크 ── */
 .ai-card{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:var(--soft)}
-.ai-card .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:14px}
+.ai-card .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;font-size:14px;min-width:0}
+.ai-card .row span{min-width:0;overflow-wrap:anywhere}
 .ai-card .k{font-size:12px;font-weight:800;color:var(--brand);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .ai-card code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:2px 8px;overflow-wrap:anywhere}
 .ai-card ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
