@@ -1,4 +1,4 @@
-/* KAMF · AIDODO — 매장 카드·상세 썸네일 헬퍼 (2026-12-29 v3 · 업종 52종 — gas 주유소 추가)
+/* KAMF · AIDODO — 매장 카드·상세 썸네일 헬퍼 (2026-12-29 v4 · 업종 53종 — yoga 분리 · 대표 이미지 33버킷)
    규칙:
      1) 매장 데이터에 실사진(photo_url · image_url · photos[0] · raw_sources 이미지 · 사장님 등록 사진)이
         있으면 그것을 먼저 쓴다. 로딩 실패(onerror)하면 업종 대표 이미지로 자연스럽게 바꾼다.
@@ -15,16 +15,16 @@
 (function () {
   var BASE = 'assets/thumbs/';
 
-  /* 실제 파일이 있는 업종 키 52종 (기존 13 + 세부 38 + gas) */
+  /* 실제 파일이 있는 업종 키 53종 (기존 13 + 세부 38 + gas + yoga) */
   var KEYS = {
     /* 기존 13 */
     food: 1, cafe: 1, dessert: 1, spa: 1, hotel: 1, shop: 1, clinic: 1, edu: 1, finance: 1,
     service: 1, corporate: 1, leisure: 1, default: 1,
-    /* 세부 업종 38 (DB 상위 업종 순) */
+    /* 세부 업종 39 (DB 상위 업종 순) */
     korean_baekban: 1, korean_bbq: 1, korean_soup: 1, jokbal: 1, bunsik: 1,
     chicken: 1, pizza: 1, burger: 1, japanese: 1, chinese: 1, vietnamese: 1,
     noodles: 1, seafood: 1, bar: 1, western: 1, bakery: 1,
-    hair: 1, nail: 1, skincare: 1, dental: 1, pharmacy: 1, fitness: 1,
+    hair: 1, nail: 1, skincare: 1, dental: 1, pharmacy: 1, fitness: 1, yoga: 1,
     realestate: 1, grocery: 1, convenience: 1, fashion: 1, cosmetics: 1, florist: 1,
     auto: 1, gas: 1, laundry: 1, interior: 1, karaoke: 1, resort: 1, cleaning: 1,
     butcher: 1, photo: 1, print: 1, travel: 1
@@ -138,11 +138,15 @@
 
     /* 뷰티·건강 */
     ['nail',           /네일|nail/i],
-    ['skincare',       /피부\s?관리|피부과|피부\s?\/\s?비뇨기과|에스테틱|체형|비만|skincare|aesthetic/i],
+    /* 2026-12-29 — 피부과의원(보건의료|의원|피부/비뇨기과 의원)은 피부관리실이 아니라 병원(clinic → health)이다.
+       피부 관리실·에스테틱·체형/비만 관리만 skincare. */
+    ['skincare',       /피부\s?관리|에스테틱|체형|비만|skincare|aesthetic/i],
     ['dental',         /치과|dental/i],
     ['pharmacy',       /약국|약\s?방|건강보조식품|의약|드럭스토어|pharmacy|drug\s?store|drugstore|약사/i],
     ['hair',           /미용실|헤어|바버|살롱|이용\s?·\s?미용|뷰티\s?·\s?미용|이용|미용|hair\s?salon|barber|salon/i],
-    ['fitness',        /헬스\s?장|헬스|피트니스|요가|필라테스|체력단련|gym|fitness|yoga|pilates/i],
+    /* 2026-12-29 — fitness(헬스장)와 yoga(요가·필라테스) 분리: 요가 스튜디오 사진 유지용 키 */
+    ['yoga',           /요가|필라테스|yoga|pilates/i],
+    ['fitness',        /헬스\s?장|헬스|피트니스|체력단련|gym|fitness/i],
     ['spa',            /목욕탕|사우나|찜질방|마사지|안마|온천|욕탕|스파|\bspa\b|massage|sauna/i],
 
     /* 소매 */
@@ -173,7 +177,7 @@
     ['travel',         /여행사|여행\s?·?\s?예약|travel\s?agency|tour\s?operator|투어/i],
     ['edu',            /학원|학교|교육|독서실|스터디\s?카페|서점|도서|도서관|academy|school|education|library|tutor|book\s?store|bookstore|study\s?cafe/i],
     ['finance',        /은행|금융|보험|증권|핀테크|환전|세무|회계|법무|변호사|법무사|행정사|노무사|변리사|bank|finance|insurance|securities|fintech|tax|law/i],
-    ['clinic',         /병원|의원|한의원|한방|의료|보건|요양|유사\s?의료|clinic|hospital|medical|veterinar|동물병원/i],
+    ['clinic',         /병원|의원|한의원|한방|의료|보건|요양|유사\s?의료|피부과|피부\s?\/\s?비뇨기과|clinic|hospital|medical|veterinar|동물병원/i],
     ['hotel',          /호텔|숙박|모텔|여관|게스트하우스|게스트\s?하우스|호스텔|아파트먼트|레지던스|기숙사|고시원|hotel|lodging|guesthouse|hostel|apartment|residence/i]
   ];
 
@@ -220,7 +224,7 @@
     if (/^(pizza|chicken|burger|jokbal|chinese|korean_soup|korean_bbq|bunsik|vietnamese|noodles|japanese|seafood|bar|western|bakery|cafe|dessert|korean_baekban)$/.test(key)) {
       return /음식/.test(L);
     }
-    if (/^(nail|skincare|dental|pharmacy|hair|fitness|spa)$/.test(key)) {
+    if (/^(nail|skincare|dental|pharmacy|hair|fitness|yoga|spa)$/.test(key)) {
       return /수리|개인|보건|의료|미용|이용|소매|예술|스포츠/.test(L);
     }
     if (/^(realestate|grocery|convenience|butcher|florist|cosmetics|fashion|shop)$/.test(key)) {
@@ -246,6 +250,8 @@
     if (/카페|커피|다방|찻집|버블티|음료점|cafe|coffee|espresso|tea\s?house|teahouse|bubble\s?tea/i.test(cat)) return 'cafe';
     if (/빵|제과|제빵|베이커리|디저트|아이스크림|도넛|케이크|패티세리|bakery|dessert|patisserie|ice\s?cream|donut/i.test(cat)) return 'bakery';
     if (/호텔|숙박|숙소|리조트|모텔|게스트하우스|호스텔|아파트먼트|guesthouse|hostel|hotel|resort|lodging|apartment/i.test(cat)) return 'hotel';
+    if (/요가|필라테스|yoga|pilates/i.test(cat)) return 'yoga';
+    if (/헬스\s?장|헬스|피트니스|체력단련|gym|fitness/i.test(cat)) return 'fitness';
     if (/스파|마사지|뷰티|미용|헤어|네일|바버|살롱|이용·미용|욕탕|사우나|spa|massage|nail|beauty|hair|salon|barber/i.test(cat)) return 'spa';
     if (/약국|병원|의원|클리닉|치과|한의원|의료|보건|스크리닝|pharmacy|clinic|hospital|dental|medical|health/i.test(cat)) return 'clinic';
     if (/교육|학원|학교|서점|도서|library|school|academy|education|tutor|book/i.test(cat)) return 'edu';
@@ -307,27 +313,31 @@
 
   function path(k) { return BASE + (KEYS[k] ? k : 'default') + '.webp'; }
 
-  /* ── 3단계 업종별 기본 대표 썸네일 12종 (640×400 WebP · 2026-12-27 → 2026-12-29 convenience·gas 추가) ─────────────
+  /* ── 3단계 업종별 기본 대표 썸네일 33종 (640×400 WebP · 2026-12-27 신설 → 2026-12-29 convenience·gas → 2026-12-29 22종 전면 교체) ─────────────
      실제 매장 사진이 없는 매장(/p/ 동적 페이지 · 메인 상세 시트)의 「임시 대표 이미지」.
-     세부 52종 키를 12종(음식·카페·숙박·뷰티·병원·인테리어·소매·편의점·주유소·교육·스포츠·서비스)으로 묶는다.
+     53종 키를 업종 결이 맞는 33버킷으로 묶는다.
      · 2026-12-29 — 편의점이 retail(도자기·소품샵) · 주유소가 service(사무실)로 잘못 붙던 것을 각각
-       편의점 내부(convenience) · 주유소 전경(gas) 전용 사진으로 분리. */
+       편의점 내부(convenience) · 주유소 전경(gas) 전용 사진으로 분리.
+     · 2026-12-29 (2차) — 틀린 22버킷 전용 사진 신설(fashion·realestate·bar·grocery·leisure·skincare·travel·pharmacy·
+       bakery·auto·cosmetics·photo·cleaning·nail·fitness·print·florist·laundry·karaoke·butcher·spa·shop).
+       yoga(요가·필라테스)는 fitness 와 키를 분리해 기존 요가 스튜디오(yoga.webp)를 유지. 피부과의원은 clinic(health)으로. */
   var CAT_BASE = '/assets/cat-thumbs/';
   var CAT_OF = {
     korean_baekban: 'food', korean_bbq: 'food', korean_soup: 'food', jokbal: 'food', bunsik: 'food',
     chicken: 'food', pizza: 'food', burger: 'food', japanese: 'food', chinese: 'food', vietnamese: 'food',
-    noodles: 'food', seafood: 'food', bar: 'food', western: 'food', bakery: 'food', food: 'food',
+    noodles: 'food', seafood: 'food', western: 'food', food: 'food',
+    bar: 'bar', bakery: 'bakery',
     cafe: 'cafe', dessert: 'cafe',
     hotel: 'stay', resort: 'stay',
-    hair: 'beauty', nail: 'beauty', skincare: 'beauty', spa: 'beauty',
-    clinic: 'health', dental: 'health', pharmacy: 'health',
+    hair: 'beauty', nail: 'nail', skincare: 'skincare', spa: 'spa',
+    clinic: 'health', dental: 'health', pharmacy: 'pharmacy',
     interior: 'interior',
-    shop: 'retail', grocery: 'retail', fashion: 'retail', butcher: 'retail', florist: 'retail', cosmetics: 'retail',
+    shop: 'shop', grocery: 'grocery', fashion: 'fashion', butcher: 'butcher', florist: 'florist', cosmetics: 'cosmetics',
     convenience: 'convenience', gas: 'gas',
     edu: 'edu',
-    fitness: 'sport', leisure: 'sport', karaoke: 'sport', travel: 'sport',
-    finance: 'service', corporate: 'service', service: 'service', auto: 'service', laundry: 'service',
-    photo: 'service', print: 'service', realestate: 'service', cleaning: 'service', default: 'service'
+    yoga: 'yoga', fitness: 'fitness', leisure: 'leisure', karaoke: 'karaoke', travel: 'travel',
+    finance: 'service', corporate: 'service', service: 'service', auto: 'auto', laundry: 'laundry',
+    photo: 'photo', print: 'print', realestate: 'realestate', cleaning: 'cleaning', default: 'service'
   };
   function catKey(it) { return CAT_OF[key(it)] || 'service'; }
   function catPath(it) { return CAT_BASE + catKey(it) + '.webp'; }
