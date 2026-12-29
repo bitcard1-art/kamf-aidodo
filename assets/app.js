@@ -12597,6 +12597,131 @@
       .catch(function () { owQuote.busy = ''; owQuoteRedraw(); toast(L5('견적 회신을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not save the reply. Please try again.', 'Không lưu được phản hồi. Vui lòng thử lại.', '見積回答を保存できませんでした。もう一度お試しください。', '無法儲存報價回覆，請稍後再試。')); });
   }
 
+  /* ── 사장님 콘솔 — 손님 예약(KMB) 목록 + 확정/거절 (2026-12-29 · /v1/kamf/owner/bookings) ──
+     GET  /v1/kamf/owner/bookings?store_key=…      목록 + counts(awaiting_approval·confirmed·declined)
+     POST /v1/kamf/owner/bookings/:code/decide     { decision: "confirm" | "decline", owner_reply? }
+     확정·거절은 사장님(사람)만 누른다. AIDODO는 돈을 보관하지 않는다. */
+  let owBook = { key: '', loading: false, error: '', rows: [], counts: null, busy: '', filter: 'all' };
+  function owBookKst(iso) {
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const k = new Date(d.getTime() + 9 * 3600 * 1000);
+      const p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+      return k.getUTCFullYear() + '-' + p2(k.getUTCMonth() + 1) + '-' + p2(k.getUTCDate()) + ' ' + p2(k.getUTCHours()) + ':' + p2(k.getUTCMinutes());
+    } catch (e) { return ''; }
+  }
+  function owBookWhen(b) {
+    const s = String((b && (b.slot_kst || b.slot_at)) || '');
+    return s ? s.replace('T', ' ').replace(/\+\d{2}:?\d{2}$/, '').trim() : L5('일시 미정', 'Time TBD', 'Chưa rõ giờ', '日時未定', '時間未定');
+  }
+  function owBookStatusCls(b) {
+    const s = b && b.status;
+    return s === 'confirmed' ? 'is-ok' : (s === 'declined' ? 'is-off' : 'is-wait');
+  }
+  function owBookCardHtml(b) {
+    const code = String(b.receipt_no || '');
+    const st = String(b.status || 'awaiting_approval');
+    const busy = owBook.busy ? ' disabled' : '';
+    const party = b.party_size != null ? esc(String(b.party_size)) + L5('명', '', '', '名', ' 位') : '';
+    const acts = (st === 'awaiting_approval' || st === 'awaiting') ?
+      '<div class="owb-acts">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-owbdecide="confirm" data-bcode="' + esc(code) + '"' + busy + '>✓ ' + L5('확정', 'Confirm', 'Xác nhận', '確定', '確認') + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-owbdecide="decline" data-bcode="' + esc(code) + '"' + busy + '>✕ ' + L5('거절', 'Decline', 'Từ chối', '拒否', '拒絕') + '</button>' +
+      '</div>' : '';
+    return '<article class="owb-card ' + owBookStatusCls(b) + '" data-bcode="' + esc(code) + '">' +
+      '<div class="owb-top">' +
+        '<b class="owb-when">' + esc(owBookWhen(b)) + '</b>' +
+        '<span class="owb-badge">' + esc(b.status_label_ko || st) + '</span>' +
+      '</div>' +
+      '<p class="owb-line"><b>' + esc(b.guest_name || '-') + '</b>' + (party ? ' · ' + party : '') + (b.guest_contact_masked ? ' · ' + esc(b.guest_contact_masked) : '') + '</p>' +
+      (b.note ? '<p class="owb-note">' + esc(b.note) + '</p>' : '') +
+      '<p class="owb-meta">' + esc(code) + (b.created_at ? ' · ' + L5('접수', 'received', 'nhận', '受付', '受理') + ' ' + esc(owBookKst(b.created_at)) : '') + '</p>' +
+      (b.owner_reply ? '<p class="owb-reply">' + L5('사장님 회신', 'Owner reply', 'Trả lời của quán', '店舗からの返信', '老闆回覆') + ' · ' + esc(b.owner_reply) + '</p>' : '') +
+      (b.decided_at ? '<p class="owb-meta">' + L5('처리', 'Decided', 'Xử lý', '処理', '處理') + ' ' + esc(owBookKst(b.decided_at)) + '</p>' : '') +
+      acts +
+      '</article>';
+  }
+  function owBookRedraw() {
+    const host = document.getElementById('owBookBody');
+    if (!host) return;
+    if (owBook.loading && !owBook.rows.length) { host.innerHTML = '<p class="ow-note">' + L5('손님 예약을 불러오는 중입니다…', 'Loading guest bookings…', 'Đang tải đặt chỗ…', 'お客様の予約を読み込み中…', '正在載入客人訂位…') + '</p>'; return; }
+    if (owBook.error) { host.innerHTML = '<div class="owb-empty"><p class="ow-note">' + esc(owBook.error) + '</p><div class="pl-actions"><button type="button" class="btn btn-ghost btn-sm" data-owqrefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button></div></div>'; return; }
+    const c = owBook.counts || { total: owBook.rows.length, awaiting_approval: 0, confirmed: 0, declined: 0 };
+    const f = owBook.filter || 'all';
+    const rows = owBook.rows.filter(function (b) {
+      if (f === 'all') return true;
+      if (f === 'wait') return b.status !== 'confirmed' && b.status !== 'declined';
+      return b.status === f;
+    });
+    const chips = [['all', L5('전체', 'All', 'Tất cả', 'すべて', '全部'), c.total || 0], ['wait', L5('확정 대기', 'Awaiting', 'Chờ xác nhận', '確定待ち', '等待確認'), c.awaiting_approval || 0], ['confirmed', L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認'), c.confirmed || 0], ['declined', L5('거절', 'Declined', 'Từ chối', '拒否', '拒絕'), c.declined || 0]];
+    let html = '<section class="owb-sec" aria-labelledby="owbTitle">' +
+      '<div class="owb-head">' +
+        '<h3 class="owb-h" id="owbTitle">📅 ' + L5('손님 예약 (KMB)', 'Guest bookings (KMB)', 'Đặt chỗ của khách (KMB)', 'お客様の予約（KMB）', '客人訂位（KMB）') + '</h3>' +
+        '<div class="owb-filters" role="group" aria-label="' + esc(L5('예약 상태 필터', 'Booking status filter', 'Lọc trạng thái đặt chỗ', '予約状態フィルター', '訂位狀態篩選')) + '">' +
+          chips.map(function (x) {
+            return '<button type="button" class="owq-fchip' + (f === x[0] ? ' is-on' : '') + '" data-owbfilter="' + x[0] + '" aria-pressed="' + (f === x[0] ? 'true' : 'false') + '">' + esc(x[1]) + ' <b>' + esc(String(x[2])) + '</b></button>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+      '<p class="owb-sub">' + L5('손님이 매장 페이지 예약 폼으로 넣은 예약 요청입니다. [확정]·[거절]은 사장님(사람)만 누르면 손님의 접수번호 상태 화면에 바로 표시됩니다.', 'Booking requests left on the store page booking form. Only the owner (a person) taps [Confirm] · [Decline], and it shows right away on the guest’s receipt status screen.', 'Yêu cầu đặt chỗ từ form trên trang quán. Chỉ chủ quán (người) bấm [Xác nhận] · [Từ chối] và hiện ngay trên màn trạng thái mã tiếp nhận của khách.', 'お客様が店舗ページの予約フォームから送った予約依頼です。[確定]・[拒否]はオーナー（人）だけが押し、お客様の受付番号ステータス画面にすぐ表示されます。', '客人從店家頁預約表單送出的訂位請求。只有老闆（人工）可按 [確認] · [拒絕]，並立即顯示在顧客的受理編號狀態畫面。') + '</p>';
+    if (!rows.length) {
+      html += '<div class="owq-empty">' + (owBook.rows.length ? L5('선택한 상태의 예약이 없습니다.', 'No bookings in this status.', 'Không có đặt chỗ ở trạng thái này.', 'この状態の予約はありません。', '此狀態下沒有訂位。') : L5('아직 접수된 예약이 없습니다. 손님이 매장 페이지 예약 폼으로 요청하면 여기에 모입니다.', 'No bookings yet. Guest requests from the store page booking form collect here.', 'Chưa có đặt chỗ. Yêu cầu từ form đặt chỗ của trang quán sẽ về đây.', 'まだ予約はありません。お客様が店舗ページの予約フォームから依頼するとここに集まります。', '尚無訂位。客人從店家頁預約表單送出後會集中在此。')) + '</div>';
+    } else {
+      html += '<div class="owb-list">' + rows.map(owBookCardHtml).join('') + '</div>';
+    }
+    html += '</section>';
+    host.innerHTML = html;
+  }
+  function owBookLoad(key) {
+    const k = key || owQuoteStoreKey();
+    owBook = Object.assign({}, owBook, { key: k, loading: true, error: '' });
+    owBookRedraw();
+    return fetch(API_BASE + '/v1/kamf/owner/bookings?store_key=' + encodeURIComponent(k) + '&limit=50', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }).catch(function () { return { ok: r.ok, status: r.status, body: {} }; }); })
+      .then(function (res) {
+        owBook.loading = false;
+        if (res.status === 401) {
+          owBook.rows = []; owBook.counts = null;
+          owBook.error = L5('사장님 로그인 후 예약 목록을 볼 수 있습니다. 확정·거절은 사장님(사람)만 누릅니다.', 'Sign in as the owner to see bookings. Only the owner (a person) confirms or declines.', 'Đăng nhập chủ quán để xem đặt chỗ. Chỉ chủ quán (người) mới xác nhận.', 'オーナーでログインすると予約一覧が見られます。確定・拒否はオーナー（人）だけが押せます。', '請以老闆身分登入後查看訂位。只有老闆（人工）可以確認或拒絕。');
+          owBookRedraw(); return;
+        }
+        if (!res.ok || !res.body.ok) {
+          owBook.error = (res.body && res.body.message_ko) || L5('예약 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.', 'Could not load bookings. Please refresh shortly.', 'Không tải được danh sách đặt chỗ. Vui lòng làm mới.', '予約一覧を読み込めませんでした。更新してください。', '無法載入訂位清單，請稍後重新整理。');
+          owBookRedraw(); return;
+        }
+        owBook.rows = Array.isArray(res.body.bookings) ? res.body.bookings : [];
+        owBook.counts = res.body.counts || null;
+        owBookRedraw();
+      })
+      .catch(function () { owBook.loading = false; owBook.error = L5('예약 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.', 'Could not load bookings. Please refresh shortly.', 'Không tải được danh sách đặt chỗ. Vui lòng làm mới.', '予約一覧を読み込めませんでした。更新してください。', '無法載入訂位清單，請稍後重新整理。'); owBookRedraw(); });
+  }
+  function owBookDecide(code, decision) {
+    if (!code || owBook.busy) return;
+    owBook.busy = code;
+    owBookRedraw();
+    fetch(API_BASE + '/v1/kamf/owner/bookings/' + encodeURIComponent(code) + '/decide', {
+      method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ decision: decision === 'confirm' ? 'confirm' : 'decline' })
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }).catch(function () { return { ok: r.ok, status: r.status, body: {} }; }); })
+      .then(function (res) {
+        owBook.busy = '';
+        if (!res.ok || !res.body.ok) {
+          toast((res.body && res.body.message_ko) || L5('예약 상태를 저장하지 못했습니다.', 'Could not save the booking decision.', 'Không lưu được trạng thái đặt chỗ.', '予約状態を保存できませんでした。', '無法儲存訂位狀態。'));
+          if (res.status === 401 || res.status === 403) owBookLoad(owBook.key); else owBookRedraw();
+          return;
+        }
+        toast(res.body.message_ko || (decision === 'confirm' ? L5('예약을 확정했습니다.', 'Booking confirmed.', 'Đã xác nhận đặt chỗ.', '予約を確定しました。', '已確認訂位。') : L5('예약을 거절했습니다.', 'Booking declined.', 'Đã từ chối đặt chỗ.', '予約を拒否しました。', '已拒絕訂位。')));
+        owBookLoad(owBook.key);
+      }).catch(function () { owBook.busy = ''; owBookRedraw(); toast(L5('예약 상태를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not save. Please try again.', 'Không lưu được. Vui lòng thử lại.', '保存できませんでした。もう一度お試しください。', '無法儲存，請稍後再試。')); });
+  }
+  document.addEventListener('click', function (ev) {
+    const t = ev.target && ev.target.closest ? ev.target.closest('[data-owbdecide]') : null;
+    if (t) { ev.preventDefault(); owBookDecide(t.getAttribute('data-bcode'), t.getAttribute('data-owbdecide')); return; }
+    const f = ev.target && ev.target.closest ? ev.target.closest('[data-owbfilter]') : null;
+    if (f) { ev.preventDefault(); owBook.filter = f.getAttribute('data-owbfilter') || 'all'; owBookRedraw(); }
+  });
+
   function renderOwnerReserve() {
     const host = document.querySelector('#owReserveBody');
     if (!host) return;
@@ -12605,18 +12730,21 @@
     if (!d) { host.innerHTML = owNoStorePanel('reserve'); return; }
     const key = owQuoteStoreKey();
     host.innerHTML = '<div class="ow-head">' +
-      '<p class="eyebrow">' + L5('견적·문의', 'Quote requests', 'Báo giá · hỏi đáp', '見積・問い合わせ', '報價 · 詢問') + '</p>' +
-      '<h2 class="ow-why-h">' + L5('손님 견적·문의 요청을 한 화면에서 확인하고 회신합니다', 'See guest quote and enquiry requests and reply in one screen', 'Xem và phản hồi yêu cầu báo giá của khách trên một màn hình', 'お客様の見積・問い合わせ依頼を1画面で確認し回答します', '在一個畫面確認客人報價與詢問並回覆') + '</h2>' +
-      '<p class="ow-lead">' + L5('손님이 매장 상세의 「견적·문의 요청」으로 남긴 요청이 여기에 모입니다. AI 가견적 초안을 그대로 승인하거나 직접 수정해 회신하면 손님의 접수번호 상태 화면에 바로 표시됩니다. 회신은 「견적 회신」이며 예약 확정이 아닙니다.', 'Requests left from the store detail screen (Quote · enquiry request) collect here. Approve the AI draft or edit it and reply — it shows right away on the guest’s receipt status screen. The reply is a quote reply, not a booking confirmation.', 'Yêu cầu từ màn hình chi tiết quán sẽ về đây. Duyệt bản nháp AI hoặc sửa rồi phản hồi — hiện ngay trên màn trạng thái mã tiếp nhận của khách. Đây là phản hồi báo giá, không phải xác nhận đặt chỗ.', '店舗詳細の「見積・問い合わせ依頼」で届いた依頼がここに集まります。AI仮見積ドラフトをそのまま承認するか修正して返信すると、お客様の受付番号ステータス画面にすぐ表示されます。回答は「見積回答」で、予約確定ではありません。', '客人從店家詳細頁「報價 · 詢問請求」送出的需求會集中在此。核准 AI 草稿或修改後回覆，會立即顯示在顧客的受理編號狀態畫面。回覆是「報價回覆」，不是預約確認。') + '</p>' +
+      '<p class="eyebrow">' + L5('손님 예약·견적·문의', 'Bookings · quotes · enquiries', 'Đặt chỗ · báo giá · hỏi đáp', '予約・見積・問い合わせ', '訂位 · 報價 · 詢問') + '</p>' +
+      '<h2 class="ow-why-h">' + L5('손님 예약(KMB)은 여기서 확정·거절, 견적·문의(KMQ)는 여기서 회신합니다', 'Confirm or decline guest bookings (KMB) here — reply to quotes · enquiries (KMQ) here', 'Xác nhận hoặc từ chối đặt chỗ (KMB) tại đây — trả lời báo giá · hỏi đáp (KMQ) tại đây', 'お客様の予約（KMB）はここで確定・拒否、見積・問い合わせ（KMQ）はここで回答します', '客人訂位（KMB）在此確認 · 拒絕，報價 · 詢問（KMQ）在此回覆') + '</h2>' +
+      '<p class="ow-lead">' + L5('손님이 매장 페이지에서 넣은 예약 요청과 견적·문의 요청이 이 화면에 모입니다. 예약은 [확정]·[거절]을 사장님(사람)이 누르면 손님의 접수번호 상태 화면에 바로 표시됩니다. 견적·문의는 AI 가견적 초안을 그대로 승인하거나 직접 수정해 회신하면 손님의 접수번호 상태 화면에 바로 표시됩니다. 회신은 「견적 회신」이며 예약 확정이 아닙니다. AIDODO는 돈을 보관하지 않으며 수수료 0원입니다.', 'Guest booking requests from the store page booking form and quote · enquiry requests from the store detail screen collect here. Tap [Confirm] · [Decline] on a booking — it shows right away on the guest’s receipt status screen. For quotes, approve the AI draft or edit it and reply — it shows right away there too. The reply is a quote reply, not a booking confirmation. AIDODO holds no money and charges 0 fee.', 'Yêu cầu đặt chỗ từ form trang quán và yêu cầu báo giá · hỏi đáp từ màn hình chi tiết quán sẽ về đây. Bấm [Xác nhận] · [Từ chối] cho đặt chỗ — hiện ngay trên màn trạng thái mã tiếp nhận của khách. Với báo giá, duyệt bản nháp AI hoặc sửa rồi phản hồi — cũng hiện ngay ở đó. Phản hồi là phản hồi báo giá, không phải xác nhận đặt chỗ. AIDODO không giữ tiền, phí 0.', 'お客様が店舗ページの予約フォームから送った予約依頼と、店舗詳細の見積・問い合わせ依頼がこの画面に集まります。予約は［確定］・［拒否］をオーナー（人）が押すとお客様の受付番号ステータス画面にすぐ表示されます。見積・問い合わせはAI仮見積ドラフトをそのまま承認するか修正して返信すると、同じくすぐ表示されます。回答は「見積回答」で、予約確定ではありません。AIDODOはお金を預からず手数料0円です。', '客人從店家頁預約表單送出的訂位請求與從店家詳細頁「報價 · 詢問請求」送出的需求會集中在這個畫面。訂位按 [確認] · [拒絕] 後會立即顯示在顧客的受理編號狀態畫面。報價則核准 AI 草稿或修改後回覆，也會立即顯示在該畫面。回覆是「報價回覆」，不是預約確認。AIDODO 不保管款項、手續費 0 元。') + '</p>' +
       '<div class="ow-acts">' +
         '<button type="button" class="btn btn-ghost btn-sm" data-owqrefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
       '<p class="ow-note">' + L5('연결된 매장: ', 'Linked store: ', 'Quán đã liên kết: ', '連携店舗：', '已連動店家：') + esc(owStoreNameForKey(key)) + ' · store_key <code>' + esc(key) + '</code></p>' +
       '</div>' +
+      '<div id="owBookBody" aria-live="polite"></div>' +
       '<div id="owQuoteBody" aria-live="polite"></div>';
     owQuote.key = '';
     owQuoteLoad(key);
+    owBook.key = '';
+    owBookLoad(key);
   }
 
   /* ════════════════════════════════════════════════════════════════
@@ -13176,6 +13304,7 @@
     const c = owAlertCodeEsc(it.code);
     if (it.kind === 'preorder') el = document.querySelector('[data-owpcard="' + c + '"]');
     else if (it.kind === 'quote') el = document.querySelector('[data-qcode="' + c + '"]');
+    else if (it.kind === 'booking') el = document.querySelector('[data-bcode="' + c + '"]');
     if (!el) return false;
     try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
     el.classList.add('is-flash');
@@ -17864,7 +17993,7 @@
         owqToggleBtn.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
         return;
       }
-      if (t.closest('[data-owqrefresh]')) { e.preventDefault(); owQuoteLoad(owQuoteStoreKey()); return; }
+      if (t.closest('[data-owqrefresh]')) { e.preventDefault(); owQuoteLoad(owQuoteStoreKey()); try { owBookLoad(owQuoteStoreKey()); } catch (e0) {} return; }
       const owqApprove = t.closest('[data-owqapprove]');
       if (owqApprove) { e.preventDefault(); owQuoteReply(owqApprove.getAttribute('data-owqapprove'), { decision: 'approve_draft' }); return; }
       const owqDecline = t.closest('[data-owqdecline]');
