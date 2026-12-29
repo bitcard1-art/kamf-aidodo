@@ -318,7 +318,7 @@ English: PANC (https://panc.krsys.net) is KRSYS's AI persona name card service �
 ## 캄프 공공 알림 — 시민 말 사전 · 다음 단계 카드 (/public-notice/) (2026-12-29)
 
 - **정본 URL**: https://kamf.aidodo.kr/public-notice/ — JavaScript 없이 읽는 정적 HTML + JSON-LD(FAQPage 127문항: 대표 시민 말 질문 + 다음 행동 3단계 + 공식 창구 안내). canonical ko.
-- **내용**: 국민비서(구삐) 알림서비스 목록 화면(2026-12-29 판독) 130개 항목 중 공개 127개 카드(지자체·공공기관 36 · 소상공인·사업장 행정 38 · 시민 생활 민원·검색 53) · 시민 말 381개 · 다음 단계 3줄 요약 114장 · 민감 정보 항목(링크만) 13장 · 공식 URL 확인됨 63 · 공식 창구 확인 중 64. 비노출 3항목은 싣지 않습니다.
+- **내용**: 국민비서(구삐) 알림서비스 목록 화면(2026-12-29 판독) 130개 항목 중 공개 127개 카드(지자체·공공기관 36 · 소상공인·사업장 행정 38 · 시민 생활 민원·검색 53) · 시민 말 381개 · 다음 단계 3줄 요약 114장 · 민감 정보 항목(링크만) 13장 · 공식 URL 확인됨 123 · 공식 창구 확인 중 4. 비노출 3항목은 싣지 않습니다.
 - **규칙**: 공식 명칭·공식 안내문이 아닌 참고용 정리입니다. 캄프는 대신 납부·대신 신청하지 않습니다. 민감 정보 항목은 공식 창구 링크·경계 문구(저장·분석·대행 없음)만 안내합니다. `공식 창구 확인 중` 항목은 URL 을 지어내지 않고 담당 기관 힌트만 안내합니다.
 - **연결 문서**: https://kamf.aidodo.kr/public-notice/llms.txt · https://kamf.aidodo.kr/public-notice/faq.jsonld · 루트 sitemap.xml 등재(2026-12-29)
 - **검색 MCP (무토큰 읽기 전용 · 별도 엔드포인트)**: https://api.aidodo.kr/mcp/kamf-public — 도구 2종 `kamf_public_search` · `kamf_public_card` (기존 /mcp/public 9도구는 동결 유지)
