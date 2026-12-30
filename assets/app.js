@@ -12741,10 +12741,17 @@
   }
   function owBookChangeLine(b) {
     const rc = b && b.requested_change;
-    if (!rc || !rc.changes) return '';
-    const parts = owBookDiffParts(rc.changes, owBookTermsOf(b));
-    if (!parts.length) return '';
-    return L5('변경 요청: ', 'Change requested: ', 'Yêu cầu đổi: ', '変更希望：', '要求變更：') + parts.join(' · ');
+    if (rc && rc.changes) {
+      const parts = owBookDiffParts(rc.changes, owBookTermsOf(b));
+      if (parts.length) return L5('변경 요청: ', 'Change requested: ', 'Yêu cầu đổi: ', '変更希望：', '要求變更：') + parts.join(' · ');
+    }
+    /* 손님이 사장님 대안을 수락해 확인 대기로 돌아온 건 — 확정 전에 바뀔 내용을 미리 보여 준다 */
+    const aa = b && b.accepted_alternative;
+    if (!rc && aa && aa.changes) {
+      const p2 = owBookDiffParts(aa.changes, owBookTermsOf(b));
+      if (p2.length) return L5('손님 수락: ', 'Guest accepted: ', 'Khách đã đồng ý: ', 'お客様が承諾：', '客人已接受：') + p2.join(' · ');
+    }
+    return '';
   }
   function owBookActionWord(action) {
     if (action === 'created') return L5('예약 접수', 'Requested', 'Đã nhận yêu cầu', '予約リクエスト', '收到預約請求');
