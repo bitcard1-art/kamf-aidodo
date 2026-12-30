@@ -14295,8 +14295,9 @@
   const OW_EXTRA_KEY = 'aidodo.kamf.owExtra.v1';
   let owAxis = '';         /* '' | 'in' | 'out' */
   let owVerifyKind = '';   /* ''(나라 고르기) | 'kr' | 'jp' | 'tw' | 'vn' | 'global' */
-  let owVerifyDone = '';   /* 마지막 요청 결과 안내 */
+  let owVerifyDone = '';   /* 마지막 요청 결과 안내 (모달 #verifyBody) */
   let owVerifyKrBusy = false;   /* 국세청 확인 요청 진행 중 */
+  let owNtsNotice = null;  /* 국세청 진위확인 카드 버튼 바로 아래 인라인 안내 { kind: 'err'|'info'|'wait', text } — 2026-12-30 */
   /* 2026-12-28 의장 지시(#143141·#143156·#143168) — 내 매장 단계·사업자번호 매핑·뒤로 가기 스택 */
   let owLastStep = '';         /* 마지막으로 그린 단계 — 단계가 바뀌면 화면 밍으로 */
   let owStep = '';             /* '' 자동 | 'verify'(국세청 카드) | 'sector'(업종 확인) | 'menu'(업종 메뉴) */
@@ -14366,8 +14367,13 @@
   const KAMF_SECTORS = [
     { id: 'food', emoji: '🍽️',
       name: ['소상공인·동네 가게 (기본형)', 'Local shop (default)', 'Hộ kinh doanh · cửa hàng (cơ bản)', '小規模事業者・町の店（基本）', '小商家・街坊店（基本）'],
-      sub: ['식당·카페·미용실·꽃집·떡집 등 · 예약·응대 · 메뉴/가격 · 영업시간/리뷰', 'Cafés, salons, florists & more · bookings & replies · menu/prices · hours/reviews', 'Quán ăn · cà phê · tiệm làm đẹp · tiệm hoa… · đặt chỗ & trả lời · thực đơn/giá · giờ mở/đánh giá', '飲食店・カフェ・美容室・花屋など · 予約・応対 · メニュー/価格 · 営業時間/口コミ', '餐廳・咖啡・美容院・花店等 · 預約與回應 · 菜單/價格 · 營業時間/評論'],
-      items: [] },
+      sub: ['식당·카페·미용실·꽃집·떡집 등 · 예약·응대 · 메뉴/가격 · 영업시간/리뷰', 'Cafés, salons, florists & more · bookings & replies · menu/prices · hours/reviews', 'Quán ăn · cà phê · tiệm làm đẹp · tiệm hoa… · đặt chỗ & trả lời · thực đơn/giá · giờ mở/đánh giá', '飲食店・カフェ・美容室・花屋など · 予約・応対 · メニュー/価格 · 営業時間・口コミ', '餐廳・咖啡・美容院・花店等 · 預約與回應 · 菜單/價格 · 營業時間/評論'],
+      /* 2026-12-30 — 빈 화면(카드 0개) 수정: 다른 업종처럼 바로 누를 수 있는 큰 메뉴 카드 3개 */
+      items: [
+        { ico: '📅', ow: 'reserve', t: ['손님 예약·문의 보기', 'Guest bookings & questions', 'Xem đặt chỗ & câu hỏi của khách', 'お客様の予約・問い合わせを見る', '查看客人預約與詢問'], d: ['손님이 남긴 예약과 질문 확인', 'Bookings and questions from guests', 'Đặt chỗ và câu hỏi từ khách', 'お客様からの予約と質問', '客人留下的預約與問題'] },
+        { ico: '🧺', ow: 'preorder', t: ['주문·메뉴 관리', 'Orders & menu', 'Đơn hàng & thực đơn', '注文・メニュー管理', '訂單與菜單管理'], d: ['사전 주문 접수·입금 확인·픽업, 메뉴·가격', 'Pre-orders, deposit check, pickup, menu & prices', 'Đặt trước, xác nhận cọc, nhận hàng, thực đơn & giá', '事前注文・入金確認・受取、メニュー・価格', '預購受理、匯款確認、取貨、菜單與價格'] },
+        { ico: '📋', ow: 'smbadmin', t: ['사업장 행정·AI 안내', 'Business admin & AI guide', 'Hành chính cơ sở & hướng dẫn AI', '事業場の行政・AI案内', '營業場行政與 AI 指南'], d: ['국세청·4대보험·정부지원 행정을 AI가 안내', 'Tax, insurance and support programmes guided by AI', 'Thuế, bảo hiểm và hỗ trợ nhà nước do AI hướng dẫn', '国税庁・4大保険・支援制度をAIが案内', '由 AI 說明國稅廳、四大保險與政府補助行政'] }
+      ] },
     { id: 'build', emoji: '🏗️',
       name: ['건축·인테리어·설비', 'Construction · interior · MEP', 'Xây dựng · nội thất · thiết bị', '建築・インテリア・設備', '建築・室內裝修・設備'],
       sub: ['30공정 가견적·도면 · 시공 사례 · 분쟁 예방 7줄', '30-step estimate & drawings · project cases · 7-line dispute guard', 'Báo giá 30 công đoạn & bản vẽ · công trình mẫu · 7 dòng phòng tranh chấp', '30工程の概算・図面 · 施工事例 · 紛争予防7行', '30工序估價・圖面 · 施工案例 · 預防糾紛7行'],
@@ -14645,11 +14651,25 @@
         '<label class="vf-f">' + L5('개업일자', 'Opening date', 'Ngày mở cửa', '開業日', '開業日期') + '<input name="opendate" type="date" required value="' + esc(req.opendate || '') + '"></label>' +
         '<label class="vf-f">' + L5('상호명 (선택)', 'Business name (optional)', 'Tên quán (tùy chọn)', '屋号（任意）', '店名（選填）') + '<input name="store" autocomplete="off" maxlength="60" placeholder="' + L5('예: 하늘피부과의원 · 디자인웍스', 'e.g. Haneul Skin Clinic · Design Works', 'Ví dụ: Haneul Skin Clinic · Design Works', '例：ハヌル皮膚科・デザイン工房', '例：하늘피부과의원 · 디자인웍스') + '" value="' + esc(owStoreNameGet() || '') + '"></label>' +
         '<button type="submit" class="vf-btn primary">' + L5('국세청 사업자 확인하기 →', 'Check with the tax office →', 'Kiểm tra với cơ quan thuế →', '国税庁で確認する →', '向國稅廳確認 →') + '</button>' +
+        owNtsNoticeHtml() +
       '</form>' +
       '<p class="vf-note">' + (live
         ? L5('국세청 사업자등록정보와 자동 대조합니다. 일치해도 번호만으로 다른 사람의 가게를 연결할 수 없어 최종 공개는 매장 전화 인증 후에 열립니다.', 'Checked automatically against the national tax records. Even if it matches, a number alone cannot claim someone else’s store — the final public listing opens after store phone verification.', 'Tự động đối chiếu với hồ sơ thuế. Dù khớp, một mình mã số không thể chiếm quán người khác — công khai cuối cùng mở sau xác minh điện thoại của quán.', '国税庁の事業者情報と自動で照合します。一致しても番号だけで他人の店舗は連携できないため、最終公開は店舗の電話認証後に開きます。', '與國稅廳營業登記資料自動比對。即使一致，單憑號碼也不能連結別人的店家，最終公開會在店家電話驗證後開啟。')
         : L5('국세청 자동 확인이 연결되기 전에는 담당자가 직접 확인합니다.', 'Until the automatic check is connected, our staff checks it by hand.', 'Trước khi nối tự động, nhân viên kiểm tra thủ công.', '自動確認の接続前は担当者が手で確認します。', '自動確認尚未串接前，由專人人工確認。')) + '</p>' +
       '</section>';
+  }
+  /* 국세청 진위확인 카드 버튼 바로 아래 인라인 안내 — 닫힌 모달(#verifyBody)에만 그려지던 결과를 지금 보이는 카드에 바로 표시한다. */
+  function owNtsNoticeHtml() {
+    const n = owNtsNotice;
+    return '<p class="ow-nts-msg' + (n && n.kind ? ' is-' + n.kind : '') + '" id="owNtsMsg" role="alert" aria-live="assertive"' + (n && n.text ? '' : ' hidden') + '>' + esc((n && n.text) || '') + '</p>';
+  }
+  function owNtsNoticeSet(kind, text) {
+    owNtsNotice = text ? { kind: kind || 'info', text: text } : null;
+    const el = document.getElementById('owNtsMsg');
+    if (!el) return;
+    el.className = 'ow-nts-msg' + (text && kind ? ' is-' + kind : '');
+    el.textContent = text || '';
+    el.hidden = !text;
   }
   /* ③ 미매핑 사업자 — 상호명 키워드로 업종을 먼저 추천하고 1클릭으로 시작 */
   function owSectorStepHtml() {
@@ -16461,16 +16481,19 @@
        최종 공개는 매장 전화 인증 확인 후. API 가 꺼져 있으면(활용승인 전) 지금처럼 검토 요청만 접수. */
     const btn = f.querySelector('button[type="submit"]');
     const btnLabel = btn ? btn.textContent : '';
+    const inline = f.id === 'owNtsForm';   /* 내 매장 카드 안의 폼 — 결과를 버튼 바로 아래(#owNtsMsg)에 인라인으로 표시 */
+    if (inline) owNtsNoticeSet('', '');
     const baseReq = { at: new Date().toISOString(), kind: 'kr', method: 'nts_biz', bizno: bizno, ceo: ceo, opendate: opendate, store_name: storeName, status: 'requested' };
     const finish = function (done, req) {
       owVerifyReqSet(req);
       owVerifyDone = done;
+      owNtsNoticeSet(done ? 'info' : '', done || '');
       renderVerify();
       try { renderOwnerBanner(); renderOwnerHome(); } catch (e2) {}
     };
     const fallbackDone = L5('확인 요청을 접수했어요. 담당자가 국세청 정보와 대조해 확인한 뒤 공개로 바꿔 드려요. 아직 손님 화면에는 공개되지 않아요.', 'Your check request is received. Our staff will compare it with the national-tax records and switch it to public. It is not shown on the guest screen yet.', 'Đã nhận yêu cầu. Nhân viên sẽ đối chiếu với thông tin thuế rồi chuyển sang công khai. Chưa hiển thị trên trang khách.', '確認依頼を受け付けました。担当者が国税庁の情報と照合してから公開に切り替えます。まだお客様画面には公開されていません。', '已收到確認請求。專人會與國稅廳資料核對後轉為公開。尚未公開在顧客畫面。');
     owVerifyKrBusy = true;
-    if (btn) { btn.disabled = true; btn.textContent = L5('국세청에 확인하는 중…', 'Checking with the national tax service…', 'Đang kiểm tra với cơ quan thuế…', '国税庁に確認中…', '正在向國稅廳確認…'); }
+    if (btn) { btn.disabled = true; btn.textContent = L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…'); }
     fetch(NTS_BIZ_API + '/verify', {
       method: 'POST',
       credentials: 'include',
@@ -16513,6 +16536,8 @@
       }
       if (j.available && j.verified === false) {
         owVerifyDone = L5('입력한 사업자등록번호·대표자명·개업일자가 국세청 사업자등록정보와 일치하지 않아요. 사업자등록증의 값을 다시 확인해 주세요.', 'The business number, representative name and opening date do not match the national tax records. Please check the values on your business registration.', 'Mã số doanh nghiệp, tên người đại diện và ngày mở cửa không khớp với hồ sơ thuế quốc gia. Vui lòng kiểm tra lại giấy đăng ký kinh doanh.', '事業者登録番号・代表者名・開業日が国税庁の事業者情報と一致しません。事業者登録証の値を確認してください。', '營業登記號、代表人姓名、開業日與國稅廳營業登記資料不一致。請再確認營業登記證上的內容。');
+        /* 2026-12-30 — 버튼 바로 아래 지금 보이는 카드 안에 큰 빨간/주황 글씨로 바로 안내(닫힌 모달에만 그리지 않는다) */
+        owNtsNoticeSet('err', L5('일치하는 사업자 정보를 찾지 못했어요. 사업자등록번호·대표자명·개업일자를 다시 확인해 주세요.', 'No matching business was found. Please check the business number, representative name and opening date.', 'Không tìm thấy thông tin doanh nghiệp khớp. Vui lòng kiểm tra lại mã số doanh nghiệp, tên người đại diện và ngày mở cửa.', '一致する事業者情報が見つかりませんでした。事業者登録番号・代表者名・開業日をもう一度確認してください。', '找不到相符的營業登記資料。請再確認營業登記號、代表人姓名與開業日期。'));
         renderVerify();
         return;
       }
@@ -16521,7 +16546,11 @@
     }).catch(function () {
       owVerifyKrBusy = false;
       if (btn) { btn.disabled = false; btn.textContent = btnLabel; }
-      finish(fallbackDone, baseReq);
+      /* 2026-12-30 — 네트워크 오류에도 버튼 아래 인라인 안내를 바로 표시한다(접수 문구로 덮지 않는다) */
+      const netErr = L5('국세청 확인을 하지 못했어요. 네트워크 연결을 확인하고 잠시 후 다시 시도해 주세요.', 'Could not check with the national tax service. Please check your connection and try again in a moment.', 'Không thể kiểm tra với cơ quan thuế. Vui lòng kiểm tra kết nối và thử lại sau giây lát.', '国税庁で確認できませんでした。ネットワーク接続を確認し、しばらくしてからもう一度お試しください。', '無法向國稅廳確認。請檢查網路連線後稍後再試。');
+      if (inline) { owNtsNoticeSet('err', netErr); return; }
+      owVerifyDone = netErr;
+      renderVerify();
     });
   }
 
