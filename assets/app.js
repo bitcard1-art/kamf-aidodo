@@ -12606,21 +12606,24 @@
       .catch(function () { owQuote.busy = ''; owQuoteRedraw(); toast(L5('견적 회신을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not save the reply. Please try again.', 'Không lưu được phản hồi. Vui lòng thử lại.', '見積回答を保存できませんでした。もう一度お試しください。', '無法儲存報價回覆，請稍後再試。')); });
   }
 
-  /* ── 사장님 콘솔 — 손님 예약(KMB) 목록 + 확정/거절 (2026-12-29 · /v1/kamf/owner/bookings) ──
-     GET  /v1/kamf/owner/bookings?store_key=…      목록 + counts(awaiting_approval·confirmed·declined)
-     POST /v1/kamf/owner/bookings/:code/decide     { decision: "confirm" | "decline", owner_reply? }
-     확정·거절은 사장님(사람)만 누른다. AIDODO는 돈을 보관하지 않는다. */
-  let owBook = { key: '', loading: false, error: '', rows: [], counts: null, busy: '', filter: 'all' };
+  /* ── 사장님 콘솔 — 손님 예약(KMB) 초간단 3버튼 화면 (2026-12-30 · /v1/kamf/owner/bookings) ──
+     GET  /v1/kamf/owner/bookings?store_key=…                  목록 + 조율 상태(negotiation_state·requested_change·alternative·revisions)
+     POST /v1/kamf/owner/bookings/:code/decide                 { decision: "confirm"|"decline", apply_requested_change? }
+     POST /v1/kamf/owner/bookings/:code/propose-alternative    { slot_at?, party_size?, message?, request_id? }
+     확정·거절·제안은 사장님(사람)만 누른다. AIDODO는 돈을 보관하지 않는다.
+     화면 원칙(2026-12-30 의장 지시): 큰 글씨·큰 버튼 3개([확정]·[다른 시간 제안]·[거절])·꼭 필요한 것만.
+     rev·TRACE·guest_token·상태 코드 같은 기술 용어는 기본 화면에 내보내지 않는다. */
+  let owBook = { key: '', loading: false, error: '', rows: [], counts: null, busy: '', filter: 'all', sheet: '', sheetVals: null, sheetErr: '', decline: '' };
+  function owBookPad2(n) { return (n < 10 ? '0' : '') + n; }
   function owBookKst(iso) {
     try {
       const d = new Date(iso);
       if (isNaN(d.getTime())) return '';
       const k = new Date(d.getTime() + 9 * 3600 * 1000);
-      const p2 = function (n) { return (n < 10 ? '0' : '') + n; };
-      return k.getUTCFullYear() + '-' + p2(k.getUTCMonth() + 1) + '-' + p2(k.getUTCDate()) + ' ' + p2(k.getUTCHours()) + ':' + p2(k.getUTCMinutes());
+      return k.getUTCFullYear() + '-' + owBookPad2(k.getUTCMonth() + 1) + '-' + owBookPad2(k.getUTCDate()) + ' ' + owBookPad2(k.getUTCHours()) + ':' + owBookPad2(k.getUTCMinutes());
     } catch (e) { return ''; }
   }
-  /* 어르신 사장님 눈높이 — 카드 첫 줄은 「12/30 09:00 · 이영도」처럼 짧게 (2026-12-29 초슬림 개편) */
+  /* 어르신 사장님 눈높이 — 「12/30 09:00」처럼 짧게 (2026-12-29 초슬림 개편) */
   function owBookShortWhen(b) {
     const raw = String((b && (b.slot_kst || b.slot_at)) || '').trim();
     if (!raw) return L5('시간 미정', 'Time TBD', 'Chưa rõ giờ', '時間未定', '時間未定');
@@ -12662,68 +12665,249 @@
     const first = note.split('\n').map(function (s) { return s.trim(); }).filter(Boolean)[0] || '';
     return first.replace(/^[-•·]\s*/, '').replace(/\s+/g, ' ');
   }
-  function owBookStatusCls(b) {
-    const s = b && b.status;
-    return s === 'confirmed' ? 'is-ok' : (s === 'declined' ? 'is-off' : 'is-wait');
+  /* 7칸 조율 상태 → 사장님 눈높이 한글 라벨 1개 */
+  function owBookStateOf(b) {
+    const ns = String((b && b.negotiation_state) || '');
+    if (ns === 'pending_owner' || ns === 'change_requested' || ns === 'alternative_proposed' || ns === 'awaiting_guest' || ns === 'confirmed' || ns === 'declined' || ns === 'cancelled') return ns;
+    const sp = String((b && (b.status_public || b.status)) || '');
+    if (sp === 'confirmed' || sp === 'approved' || sp === 'executed') return 'confirmed';
+    if (sp === 'declined') return 'declined';
+    if (sp === 'cancelled' || sp === 'expired') return 'cancelled';
+    return 'pending_owner';
   }
-  function owBookStateWord(b) {
-    const s = String((b && b.status) || '');
-    if (s === 'confirmed') return L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認');
-    if (s === 'declined') return L5('거절', 'Declined', 'Từ chối', '拒否', '已拒絕');
-    return L5('대기', 'Pending', 'Chờ', '待ち', '等待');
+  function owBookStateLabel(st) {
+    if (st === 'change_requested') return L5('변경 요청', 'Change requested', 'Yêu cầu đổi', '変更希望', '要求變更');
+    if (st === 'alternative_proposed') return L5('대안 답변 대기', 'Waiting for reply', 'Chờ khách trả lời', '代替案の返答待ち', '等待客人回覆');
+    if (st === 'awaiting_guest') return L5('답변 대기', 'Waiting for reply', 'Chờ khách trả lời', '返答待ち', '等待回覆');
+    if (st === 'confirmed') return L5('확정됨', 'Confirmed', 'Đã xác nhận', '確定', '已確認');
+    if (st === 'declined') return L5('거절됨', 'Declined', 'Đã từ chối', '拒否', '已拒絕');
+    if (st === 'cancelled') return L5('취소됨', 'Cancelled', 'Đã hủy', 'キャンセル', '已取消');
+    return L5('확인 대기', 'To confirm', 'Chờ xác nhận', '確認待ち', '待確認');
+  }
+  function owBookStateCls(st) {
+    if (st === 'confirmed') return 'is-ok';
+    if (st === 'declined' || st === 'cancelled') return 'is-off';
+    if (st === 'change_requested') return 'is-change';
+    if (st === 'alternative_proposed' || st === 'awaiting_guest') return 'is-hold';
+    return 'is-wait';
+  }
+  /* 사장님이 누를 차례 — 확인 대기 · 변경 요청. (대안 답변 대기는 손님 응답 전이라 확정 불가 — API 가 409) */
+  function owBookCanAct(st) { return st === 'pending_owner' || st === 'change_requested'; }
+  function owBookBucket(b) {
+    const st = owBookStateOf(b);
+    if (st === 'confirmed') return 'confirmed';
+    if (st === 'declined' || st === 'cancelled') return 'closed';
+    if (owBookCanAct(st)) return 'todo';
+    return 'waiting';
+  }
+  function owBookTermsOf(b) {
+    return {
+      when: owBookShortWhen(b),
+      party: (b && b.party_size != null) ? b.party_size : null,
+      room: (b && b.room != null) ? b.room : null,
+      seat: (b && b.seat != null) ? b.seat : null,
+      note: (b && b.note != null) ? String(b.note) : null
+    };
+  }
+  function owBookTermsOfCh(ch) {
+    const c = ch || {};
+    return {
+      when: (c.slot_kst || c.slot_at) ? owBookShortWhen({ slot_kst: c.slot_kst || c.slot_at }) : null,
+      party: c.party_size != null ? c.party_size : null,
+      room: c.room != null ? c.room : null,
+      seat: c.seat != null ? c.seat : null,
+      note: c.note != null ? String(c.note) : null
+    };
+  }
+  /* 변경 내용을 쉬운 말로 — 「2명 → 4명」 「09:00 → 10:00」 */
+  function owBookDiffParts(ch, cur) {
+    const out = [];
+    if (!ch) return out;
+    const prev = cur || {};
+    const nw = owBookTermsOfCh(ch);
+    if (nw.when && prev.when && nw.when !== prev.when) {
+      const ap = String(prev.when).split(' ');
+      const bp = String(nw.when).split(' ');
+      if (ap.length > 1 && bp.length > 1 && ap[0] === bp[0]) out.push(ap[1] + ' → ' + bp[1]);
+      else out.push(prev.when + ' → ' + nw.when);
+    } else if (nw.when && !prev.when) out.push(nw.when);
+    if (nw.party != null && Number(nw.party) !== Number(prev.party)) {
+      out.push((prev.party != null ? prev.party + L5('명', '', '', '名', ' 位') + ' → ' : '') + nw.party + L5('명', '', '', '名', ' 位'));
+    }
+    if (nw.room != null && nw.room !== prev.room) out.push(L5('방 ', 'Room ', 'Phòng ', '部屋 ', '包廂 ') + (prev.room ? prev.room + ' → ' : '') + nw.room);
+    if (nw.seat != null && nw.seat !== prev.seat) out.push(L5('자리 ', 'Seat ', 'Chỗ ', '席 ', '座位 ') + (prev.seat ? prev.seat + ' → ' : '') + nw.seat);
+    if (nw.note != null && nw.note !== prev.note) out.push(L5('메모 ', 'Note ', 'Ghi chú ', 'メモ ', '備註 ') + String(nw.note).replace(/\s+/g, ' ').slice(0, 36));
+    return out;
+  }
+  function owBookChangeLine(b) {
+    const rc = b && b.requested_change;
+    if (!rc || !rc.changes) return '';
+    const parts = owBookDiffParts(rc.changes, owBookTermsOf(b));
+    if (!parts.length) return '';
+    return L5('변경 요청: ', 'Change requested: ', 'Yêu cầu đổi: ', '変更希望：', '要求變更：') + parts.join(' · ');
+  }
+  function owBookActionWord(action) {
+    if (action === 'created') return L5('예약 접수', 'Requested', 'Đã nhận yêu cầu', '予約リクエスト', '收到預約請求');
+    if (action === 'modify_requested') return L5('손님 변경 요청', 'Guest asked to change', 'Khách yêu cầu đổi', 'お客様の変更希望', '客人要求變更');
+    if (action === 'cancel_requested') return L5('손님 취소', 'Guest cancelled', 'Khách đã hủy', 'お客様のキャンセル', '客人取消');
+    if (action === 'alternative_proposed') return L5('다른 시간 제안 보냄', 'Alternative sent', 'Đã gửi đề xuất', '代替案を送信', '已送出替代方案');
+    if (action === 'guest_confirmation_requested') return L5('손님에게 확인 요청', 'Asked guest to confirm', 'Đã hỏi khách xác nhận', 'お客様に確認依頼', '請客人確認');
+    if (action === 'alternative_accepted') return L5('손님이 제안을 받아들임', 'Guest accepted', 'Khách đã đồng ý', 'お客様が承諾', '客人接受提議');
+    if (action === 'alternative_rejected') return L5('손님이 제안을 거절함', 'Guest declined the offer', 'Khách từ chối đề xuất', 'お客様がお断り', '客人拒絕提議');
+    if (action === 'confirmed') return L5('예약 확정', 'Confirmed', 'Đã xác nhận', '予約確定', '預約確認');
+    if (action === 'declined') return L5('예약 거절', 'Declined', 'Đã từ chối', '予約拒否', '預約拒絕');
+    if (action === 'change_declined') return L5('변경 요청 거절', 'Change declined', 'Từ chối đổi', '変更希望を拒否', '拒絕變更');
+    return L5('변경', 'Updated', 'Đã cập nhật', '更新', '更新');
+  }
+  /* 지난 변경 보기 — 날짜·바뀐 내용을 쉬운 말로만 (rev·TRACE 미노출) */
+  function owBookHistRows(b) {
+    const revs = Array.isArray(b && b.revisions) ? b.revisions.slice() : [];
+    if (!revs.length) return [];
+    revs.sort(function (x, y) { return (Number(x && x.rev) || 0) - (Number(y && y.rev) || 0); });
+    let cur = null;
+    const out = [];
+    revs.forEach(function (r) {
+      if (!r) return;
+      const ch = r.changes && typeof r.changes === 'object' ? r.changes : null;
+      let desc = '';
+      if (ch) {
+        if (cur === null) {
+          cur = owBookTermsOfCh(ch);
+          if (r.action === 'created') {
+            const tp = [];
+            if (cur.when) tp.push(cur.when);
+            if (cur.party != null) tp.push(cur.party + L5('명', '', '', '名', ' 位'));
+            if (cur.note) tp.push(String(cur.note).replace(/\s+/g, ' ').slice(0, 40));
+            desc = tp.join(' · ');
+          } else {
+            desc = owBookDiffParts(ch, null).join(' · ');
+            cur = owBookTermsOfCh(ch);
+          }
+        } else {
+          desc = owBookDiffParts(ch, cur).join(' · ');
+          cur = owBookTermsOfCh(ch);
+        }
+      }
+      if (r.message) desc += (desc ? ' · ' : '') + '“' + String(r.message).replace(/\s+/g, ' ').slice(0, 60) + '”';
+      out.push('<li><span class="owb-ht">' + esc(owBookKstShort(r.at)) + '</span> <b>' + esc(owBookActionWord(r.action)) + '</b>' +
+        (desc ? '<span class="owb-hd">' + esc(desc) + '</span>' : '') + '</li>');
+    });
+    return out;
+  }
+  function owBookKstShort(iso) {
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      const k = new Date(d.getTime() + 9 * 3600 * 1000);
+      return owBookPad2(k.getUTCMonth() + 1) + '/' + owBookPad2(k.getUTCDate()) + ' ' + owBookPad2(k.getUTCHours()) + ':' + owBookPad2(k.getUTCMinutes());
+    } catch (e) { return ''; }
+  }
+  /* 「새 시간」 입력 기본값 — datetime-local 형식(YYYY-MM-DDTHH:MM · 한국 시간) */
+  function owBookWhenInput(b) {
+    const raw = String((b && (b.slot_kst || b.slot_at)) || '').trim();
+    const m = raw.match(/(\d{4})-(\d{2})-(\d{2})[T\s]+(오전|오후)?\s*(\d{1,2}):(\d{2})/);
+    if (m) {
+      let hh = parseInt(m[5], 10);
+      if (m[4] === '오후' && hh < 12) hh += 12;
+      if (m[4] === '오전' && hh === 12) hh = 0;
+      return m[1] + '-' + m[2] + '-' + m[3] + 'T' + owBookPad2(hh) + ':' + m[6];
+    }
+    if (b && b.slot_at) {
+      const d = new Date(b.slot_at);
+      if (!isNaN(d.getTime())) {
+        const k = new Date(d.getTime() + 9 * 3600 * 1000);
+        return k.getUTCFullYear() + '-' + owBookPad2(k.getUTCMonth() + 1) + '-' + owBookPad2(k.getUTCDate()) + 'T' + owBookPad2(k.getUTCHours()) + ':' + owBookPad2(k.getUTCMinutes());
+      }
+    }
+    return '';
+  }
+  /* 다른 시간 제안 — 시간·인원·짧은 한마디 3칸만 */
+  function owBookSheetHtml(b) {
+    const code = String(b.receipt_no || '');
+    const v = owBook.sheetVals || {};
+    const whenV = v.when != null ? v.when : owBookWhenInput(b);
+    const partyV = v.party != null ? v.party : (b.party_size != null ? String(b.party_size) : '');
+    const msgV = v.msg != null ? v.msg : '';
+    return '<div class="owb-sheet" data-owbsheet="' + esc(code) + '">' +
+      '<p class="owb-sheet-h">' + esc(L5('다른 시간 제안', 'Suggest another time', 'Đề xuất giờ khác', '別の時間を提案', '提議其他時間')) + '</p>' +
+      '<label class="owb-f"><span>' + esc(L5('새 시간', 'New time', 'Giờ mới', '新しい時間', '新時間')) + '</span>' +
+        '<input type="datetime-local" data-owbsheetwhen value="' + esc(whenV) + '"></label>' +
+      '<label class="owb-f"><span>' + esc(L5('인원', 'Party size', 'Số người', '人数', '人數')) + '</span>' +
+        '<input type="number" data-owbsheetparty min="1" max="30" inputmode="numeric" value="' + esc(partyV) + '" placeholder="' + esc(L5('예: 4', 'e.g. 4', 'vd: 4', '例：4', '例：4')) + '"></label>' +
+      '<label class="owb-f"><span>' + esc(L5('손님에게 한마디', 'Message to guest', 'Lời nhắn cho khách', 'お客様へのひとこと', '給客人的話')) + ' <em>(' + esc(L5('선택', 'optional', 'không bắt buộc', '任意', '選填')) + ')</em></span>' +
+        '<input type="text" data-owbsheetmsg maxlength="200" value="' + esc(msgV) + '" placeholder="' + esc(L5('예: 그 시간은 자리가 없어요. 10시 어떠세요?', 'e.g. That time is full. How about 10?', 'vd: Giờ đó hết chỗ. 10 giờ được không?', '例：その時間は満席です。10時はいかがですか？', '例：該時間客滿，10點可以嗎？')) + '"></label>' +
+      (owBook.sheetErr ? '<p class="owb-sheet-err" role="alert">' + esc(owBook.sheetErr) + '</p>' : '') +
+      '<div class="owb-sheet-acts">' +
+        '<button type="button" class="owb-btn owb-ok" data-owbsheetsend="' + esc(code) + '"' + (owBook.busy ? ' disabled' : '') + '>' + esc(L5('제안 보내기', 'Send suggestion', 'Gửi đề xuất', '提案を送る', '送出提議')) + '</button>' +
+        '<button type="button" class="owb-btn owb-alt" data-owbsheetclose="' + esc(code) + '"' + (owBook.busy ? ' disabled' : '') + '>' + esc(L5('닫기', 'Close', 'Đóng', '閉じる', '關閉')) + '</button>' +
+      '</div></div>';
   }
   function owBookCardHtml(b) {
     const code = String(b.receipt_no || '');
-    const st = String(b.status || 'awaiting_approval');
-    const wait = (st === 'awaiting_approval' || st === 'awaiting');
-    const open = !!(owBook.open && owBook.open[code]);
+    const st = owBookStateOf(b);
+    const cls = owBookStateCls(st);
     const busy = owBook.busy ? ' disabled' : '';
-    const detId = 'owbd-' + code.replace(/[^A-Za-z0-9_-]/g, '');
-    const when = owBookShortWhen(b) + (b.guest_name ? ' · ' + b.guest_name : '');
-    const sum = owBookSummary(b);
-    const party = b.party_size != null ? esc(String(b.party_size)) + L5('명', '', '', '名', ' 位') : '';
-    const detail = '<div class="owb-detail" id="' + detId + '"' + (open ? '' : ' hidden') + '>' +
-      (b.note ? '<p class="owb-note">' + esc(b.note) + '</p>' : '') +
-      '<dl class="owb-dkv">' +
-        (party ? '<div><dt>' + L5('인원', 'Party', 'Số khách', '人数', '人數') + '</dt><dd>' + party + '</dd></div>' : '') +
-        (b.guest_contact_masked ? '<div><dt>' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') + '</dt><dd>' + esc(b.guest_contact_masked) + '</dd></div>' : '') +
-        '<div><dt>' + L5('접수번호', 'Receipt no.', 'Mã tiếp nhận', '受付番号', '受理編號') + '</dt><dd>' + esc(code) + '</dd></div>' +
-        (b.created_at ? '<div><dt>' + L5('접수', 'Received', 'Nhận', '受付', '受理') + '</dt><dd>' + esc(owBookKst(b.created_at)) + '</dd></div>' : '') +
-        (b.decided_at ? '<div><dt>' + L5('처리', 'Decided', 'Xử lý', '処理', '處理') + '</dt><dd>' + esc(owBookKst(b.decided_at)) + '</dd></div>' : '') +
-      '</dl>' +
-      (b.owner_reply ? '<p class="owb-reply">' + L5('사장님 회신', 'Owner reply', 'Trả lời của quán', '店舗からの返信', '老闆回覆') + ' · ' + esc(b.owner_reply) + '</p>' : '') +
+    const who = b.guest_name || L5('손님', 'Guest', 'Khách', 'お客様', '客人');
+    const when = owBookShortWhen(b);
+    const partyTxt = (b.party_size != null && b.party_size !== '') ? String(b.party_size) + L5('명', '', '', '名', ' 位') : '';
+    const line1 = [who, when, partyTxt].filter(Boolean).join(' · ');
+    const changeTxt = owBookChangeLine(b);
+    const rcMsg = (b.requested_change && b.requested_change.message) ? String(b.requested_change.message) : '';
+    const memo = rcMsg || owBookSummary(b);
+    const act = owBookCanAct(st);
+    const openSheet = owBook.sheet === code;
+    const askDecline = owBook.decline === code;
+    const hist = owBookHistRows(b);
+    let h = '<article class="owb-card ' + cls + (openSheet ? ' is-open' : '') + '" data-bcode="' + esc(code) + '" data-owbstate="' + esc(st) + '">';
+    h += '<div class="owb-top">' +
+      '<span class="owb-who">' + esc(line1) + '</span>' +
+      '<span class="owb-badge">' + esc(owBookStateLabel(st)) + '</span>' +
       '</div>';
-    const acts = wait ?
-      '<div class="owb-acts">' +
-        '<button type="button" class="btn btn-primary owb-btn" data-owbdecide="confirm" data-bcode="' + esc(code) + '"' + busy + '>✓ ' + L5('확정', 'Confirm', 'Xác nhận', '確定', '確認') + '</button>' +
-        '<button type="button" class="btn btn-ghost owb-btn" data-owbdecide="decline" data-bcode="' + esc(code) + '"' + busy + '>✕ ' + L5('거절', 'Decline', 'Từ chối', '拒否', '拒絕') + '</button>' +
-      '</div>' : '';
-    return '<article class="owb-card ' + owBookStatusCls(b) + (open ? ' is-open' : '') + '" data-bcode="' + esc(code) + '">' +
-      '<button type="button" class="owb-sum" data-owbtoggle="' + esc(code) + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="' + detId + '">' +
-        '<span class="owb-r1">' +
-          '<span class="owb-when">' + esc(when) + '</span>' +
-          '<span class="owb-badge">' + esc(owBookStateWord(b)) + '</span>' +
-          '<span class="owb-caret" aria-hidden="true">' + (open ? '▴' : '▾') + '</span>' +
-        '</span>' +
-        (sum ? '<span class="owb-sumtxt">' + esc(sum) + '</span>' : '') +
-      '</button>' +
-      detail +
-      acts +
-      '</article>';
+    if (changeTxt) h += '<p class="owb-change">' + esc(changeTxt) + '</p>';
+    if (memo) h += '<p class="owb-memo">' + esc(memo) + '</p>';
+    if (act) {
+      h += '<div class="owb-acts3">' +
+        '<button type="button" class="owb-btn owb-ok" data-owbdecide="confirm" data-bcode="' + esc(code) + '"' + busy + '>✓ ' + L5('확정', 'Confirm', 'Xác nhận', '確定', '確認') + '</button>' +
+        '<button type="button" class="owb-btn owb-alt" data-owbpropose="' + esc(code) + '" aria-expanded="' + (openSheet ? 'true' : 'false') + '"' + busy + '>' + L5('다른 시간 제안', 'Suggest another time', 'Đề xuất giờ khác', '別の時間を提案', '提議其他時間') + '</button>' +
+        '<button type="button" class="owb-btn owb-no" data-owbdecline="' + esc(code) + '"' + busy + '>✕ ' + L5('거절', 'Decline', 'Từ chối', '拒否', '拒絕') + '</button>' +
+        '</div>';
+      if (askDecline) {
+        h += '<div class="owb-confirmask">' +
+          '<p>' + esc(L5('이 예약을 거절할까요?', 'Decline this booking?', 'Từ chối đặt chỗ này?', 'この予約を拒否しますか？', '要拒絕這筆預訂嗎？')) + '</p>' +
+          '<div class="owb-confirmask-acts">' +
+            '<button type="button" class="owb-btn owb-no-solid" data-owbdeclineyes="' + esc(code) + '"' + busy + '>' + esc(L5('네, 거절', 'Yes, decline', 'Có, từ chối', 'はい、拒否', '是，拒絕')) + '</button>' +
+            '<button type="button" class="owb-btn owb-alt" data-owbdeclineno="' + esc(code) + '"' + busy + '>' + esc(L5('아니요', 'No', 'Không', 'いいえ', '否')) + '</button>' +
+            '</div></div>';
+      }
+      if (openSheet) h += owBookSheetHtml(b);
+    } else if (st === 'alternative_proposed' || st === 'awaiting_guest') {
+      h += '<p class="owb-hint">⏳ ' + esc(L5('손님 답변을 기다리는 중입니다.', 'Waiting for the guest to reply.', 'Đang chờ khách trả lời.', 'お客様の返答待ちです。', '正在等待客人回覆。')) + '</p>';
+    }
+    if (hist.length) {
+      h += '<details class="owb-hist"><summary>' + esc(L5('지난 변경 보기', 'Past changes', 'Lịch sử thay đổi', '変更履歴を見る', '查看過去變更')) + '</summary>' +
+        '<ol class="owb-histlist">' + hist.join('') + '</ol></details>';
+    }
+    h += '</article>';
+    return h;
   }
   function owBookRedraw() {
     const host = document.getElementById('owBookBody');
     if (!host) return;
     if (owBook.loading && !owBook.rows.length) { host.innerHTML = '<p class="ow-note">' + L5('손님 예약을 불러오는 중입니다…', 'Loading guest bookings…', 'Đang tải đặt chỗ…', 'お客様の予約を読み込み中…', '正在載入客人訂位…') + '</p>'; return; }
     if (owBook.error) { host.innerHTML = '<div class="owb-empty"><p class="ow-note">' + esc(owBook.error) + '</p><div class="pl-actions"><button type="button" class="btn btn-ghost btn-sm" data-owqrefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button></div></div>'; return; }
-    const c = owBook.counts || { total: owBook.rows.length, awaiting_approval: 0, confirmed: 0, declined: 0 };
     const f = owBook.filter || 'all';
-    const rows = owBook.rows.filter(function (b) {
-      if (f === 'all') return true;
-      if (f === 'wait') return b.status !== 'confirmed' && b.status !== 'declined';
-      return b.status === f;
+    const calc = { all: owBook.rows.length, todo: 0, confirmed: 0, closed: 0 };
+    owBook.rows.forEach(function (b) {
+      const k = owBookBucket(b);
+      if (k === 'todo') calc.todo += 1; else if (k === 'confirmed') calc.confirmed += 1; else if (k === 'closed') calc.closed += 1;
     });
-    const chips = [['all', L5('전체', 'All', 'Tất cả', 'すべて', '全部'), c.total || 0], ['wait', L5('대기', 'Pending', 'Chờ', '待ち', '等待'), c.awaiting_approval || 0], ['confirmed', L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認'), c.confirmed || 0], ['declined', L5('거절', 'Declined', 'Từ chối', '拒否', '已拒絕'), c.declined || 0]];
+    const rows = owBook.rows.filter(function (b) { return f === 'all' || owBookBucket(b) === f; });
+    const chips = [
+      ['all', L5('전체', 'All', 'Tất cả', 'すべて', '全部'), calc.all],
+      ['todo', L5('할 일', 'To do', 'Cần làm', '要対応', '待處理'), calc.todo],
+      ['confirmed', L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認'), calc.confirmed],
+      ['closed', L5('거절·취소', 'Declined·cancelled', 'Từ chối · hủy', '拒否・キャンセル', '拒絕 · 取消'), calc.closed]
+    ];
     let html = '<section class="owb-sec" aria-labelledby="owbTitle">' +
       '<div class="owb-head">' +
         '<h3 class="owb-h" id="owbTitle">📅 ' + L5('예약', 'Bookings', 'Đặt chỗ', '予約', '訂位') + '</h3>' +
@@ -12743,7 +12927,9 @@
   }
   function owBookLoad(key) {
     const k = key || owQuoteStoreKey();
+    const sameKey = owBook.key === k;
     owBook = Object.assign({}, owBook, { key: k, loading: true, error: '' });
+    if (!sameKey) { owBook.sheet = ''; owBook.sheetVals = null; owBook.sheetErr = ''; owBook.decline = ''; }
     owBookRedraw();
     return fetch(API_BASE + '/v1/kamf/owner/bookings?store_key=' + encodeURIComponent(k) + '&limit=50', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }).catch(function () { return { ok: r.ok, status: r.status, body: {} }; }); })
@@ -12764,47 +12950,124 @@
       })
       .catch(function () { owBook.loading = false; owBook.error = L5('예약 목록을 불러오지 못했습니다. 잠시 후 새로고침해 주세요.', 'Could not load bookings. Please refresh shortly.', 'Không tải được danh sách đặt chỗ. Vui lòng làm mới.', '予約一覧を読み込めませんでした。更新してください。', '無法載入訂位清單，請稍後重新整理。'); owBookRedraw(); });
   }
+  function owBookByCode(code) {
+    return (owBook.rows || []).filter(function (x) { return String(x.receipt_no) === String(code); })[0] || {};
+  }
   function owBookDecide(code, decision) {
     if (!code || owBook.busy) return;
+    const b = owBookByCode(code);
+    const st = owBookStateOf(b);
+    const payload = { decision: decision === 'confirm' ? 'confirm' : 'decline' };
+    /* 변경 요청을 그대로 받아 확정할 때는 apply_requested_change:true (API 409 pending_change_unanswered 방지) */
+    if (decision === 'confirm' && st === 'change_requested') payload.apply_requested_change = true;
     owBook.busy = code;
+    owBook.decline = '';
     owBookRedraw();
     fetch(API_BASE + '/v1/kamf/owner/bookings/' + encodeURIComponent(code) + '/decide', {
       method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ decision: decision === 'confirm' ? 'confirm' : 'decline' })
+      body: JSON.stringify(payload)
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }).catch(function () { return { ok: r.ok, status: r.status, body: {} }; }); })
       .then(function (res) {
         owBook.busy = '';
         if (!res.ok || !res.body.ok) {
           toast((res.body && res.body.message_ko) || L5('예약 상태를 저장하지 못했습니다.', 'Could not save the booking decision.', 'Không lưu được trạng thái đặt chỗ.', '予約状態を保存できませんでした。', '無法儲存訂位狀態。'));
-          if (res.status === 401 || res.status === 403) owBookLoad(owBook.key); else owBookRedraw();
+          if (res.status === 401 || res.status === 403 || res.status === 409) owBookLoad(owBook.key); else owBookRedraw();
           return;
         }
         toast(res.body.message_ko || (decision === 'confirm' ? L5('예약을 확정했습니다.', 'Booking confirmed.', 'Đã xác nhận đặt chỗ.', '予約を確定しました。', '已確認訂位。') : L5('예약을 거절했습니다.', 'Booking declined.', 'Đã từ chối đặt chỗ.', '予約を拒否しました。', '已拒絕訂位。')));
+        owBook.sheet = ''; owBook.sheetVals = null; owBook.sheetErr = '';
         owBookLoad(owBook.key);
       }).catch(function () { owBook.busy = ''; owBookRedraw(); toast(L5('예약 상태를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not save. Please try again.', 'Không lưu được. Vui lòng thử lại.', '保存できませんでした。もう一度お試しください。', '無法儲存，請稍後再試。')); });
+  }
+  function owBookSendProposal(code) {
+    if (!code || owBook.busy) return;
+    const b = owBookByCode(code);
+    const sheet = document.querySelector('#owBookBody [data-owbsheet]');
+    let whenV = (owBook.sheetVals && owBook.sheetVals.when != null) ? owBook.sheetVals.when : owBookWhenInput(b);
+    let partyV = (owBook.sheetVals && owBook.sheetVals.party != null) ? owBook.sheetVals.party : (b.party_size != null ? String(b.party_size) : '');
+    let msgV = (owBook.sheetVals && owBook.sheetVals.msg != null) ? owBook.sheetVals.msg : '';
+    if (sheet) {
+      const iw = sheet.querySelector('[data-owbsheetwhen]'); if (iw) whenV = iw.value || '';
+      const ip = sheet.querySelector('[data-owbsheetparty]'); if (ip) partyV = ip.value || '';
+      const im = sheet.querySelector('[data-owbsheetmsg]'); if (im) msgV = im.value || '';
+    }
+    owBook.sheetVals = { when: whenV, party: partyV, msg: msgV };
+    const payload = {};
+    const curWhen = owBookWhenInput(b);
+    if (whenV && whenV !== curWhen) {
+      if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(whenV)) { owBook.sheetErr = L5('시간을 다시 골라 주세요.', 'Please pick the time again.', 'Vui lòng chọn lại giờ.', '時間を選び直してください。', '請重新選擇時間。'); owBookRedraw(); return; }
+      payload.slot_at = whenV.slice(0, 16) + ':00+09:00';
+    }
+    const partyN = parseInt(String(partyV).trim(), 10);
+    if (String(partyV).trim() !== '' && isFinite(partyN)) {
+      if (partyN < 1 || partyN > 30) { owBook.sheetErr = L5('인원은 1~30명으로 적어 주세요.', 'Enter a party size from 1 to 30.', 'Số người từ 1 đến 30.', '人数は1〜30名で入力してください。', '人數請填 1~30 位。'); owBookRedraw(); return; }
+      if (b.party_size == null || Number(b.party_size) !== partyN) payload.party_size = partyN;
+    }
+    const msg = String(msgV || '').trim();
+    if (msg) payload.message = msg;
+    if (!payload.slot_at && payload.party_size == null && !payload.message) {
+      owBook.sheetErr = L5('바꿀 시간이나 인원을 고르거나, 손님에게 한마디를 적어 주세요.', 'Pick a new time or party size, or write a short message for the guest.', 'Chọn giờ hoặc số người mới, hoặc viết lời nhắn cho khách.', '新しい時間・人数を選ぶか、お客様へのひとことを書いてください。', '請選擇新時間或人數，或寫一句給客人的話。');
+      owBookRedraw(); return;
+    }
+    payload.request_id = 'ow3-' + String(code) + '-' + Date.now();
+    owBook.sheetErr = '';
+    owBook.busy = code;
+    owBookRedraw();
+    fetch(API_BASE + '/v1/kamf/owner/bookings/' + encodeURIComponent(code) + '/propose-alternative', {
+      method: 'POST', credentials: 'include', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }).catch(function () { return { ok: r.ok, status: r.status, body: {} }; }); })
+      .then(function (res) {
+        owBook.busy = '';
+        if (!res.ok || !res.body.ok) {
+          owBook.sheetErr = (res.body && res.body.message_ko) || L5('제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not send the suggestion. Please try again.', 'Không gửi được đề xuất. Vui lòng thử lại.', '提案を送れませんでした。もう一度お試しください。', '無法送出提議，請稍後再試。');
+          if (res.status === 401 || res.status === 403 || res.status === 409) { toast(owBook.sheetErr); owBookLoad(owBook.key); } else owBookRedraw();
+          return;
+        }
+        toast(res.body.message_ko || L5('손님에게 제안을 보냈습니다.', 'Suggestion sent to the guest.', 'Đã gửi đề xuất cho khách.', 'お客様に提案を送りました。', '已向客人送出提議。'));
+        owBook.sheet = ''; owBook.sheetVals = null; owBook.sheetErr = '';
+        owBookLoad(owBook.key);
+      }).catch(function () { owBook.busy = ''; owBookRedraw(); toast(L5('제안을 보내지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not send the suggestion. Please try again.', 'Không gửi được đề xuất. Vui lòng thử lại.', '提案を送れませんでした。もう一度お試しください。', '無法送出提議，請稍後再試。')); });
   }
   document.addEventListener('click', function (ev) {
     const t = ev.target && ev.target.closest ? ev.target.closest('[data-owbdecide]') : null;
     if (t) { ev.preventDefault(); owBookDecide(t.getAttribute('data-bcode'), t.getAttribute('data-owbdecide')); return; }
-    const g = ev.target && ev.target.closest ? ev.target.closest('[data-owbtoggle]') : null;
-    if (g) {
+    const pr = ev.target && ev.target.closest ? ev.target.closest('[data-owbpropose]') : null;
+    if (pr) {
       ev.preventDefault();
-      const c = g.getAttribute('data-owbtoggle') || '';
-      const det = document.getElementById(g.getAttribute('aria-controls') || '');
-      if (!det) return;
-      const willOpen = det.hidden;
-      det.hidden = !willOpen;
-      g.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      const card = g.closest('.owb-card');
-      if (card) card.classList.toggle('is-open', willOpen);
-      const caret = g.querySelector('.owb-caret');
-      if (caret) caret.textContent = willOpen ? '▴' : '▾';
-      owBook.open = owBook.open || {};
-      owBook.open[c] = willOpen;
+      const code = pr.getAttribute('data-owbpropose') || '';
+      if (owBook.sheet === code) { owBook.sheet = ''; owBook.sheetVals = null; owBook.sheetErr = ''; }
+      else {
+        const b = owBookByCode(code);
+        owBook.sheet = code; owBook.sheetErr = '';
+        owBook.sheetVals = { when: owBookWhenInput(b), party: b.party_size != null ? String(b.party_size) : '', msg: '' };
+      }
+      owBook.decline = '';
+      owBookRedraw();
+      const si = document.querySelector('#owBookBody [data-owbsheet] input');
+      if (si) { try { si.focus(); } catch (e) {} }
       return;
     }
+    const dc = ev.target && ev.target.closest ? ev.target.closest('[data-owbdecline]') : null;
+    if (dc) { ev.preventDefault(); const code = dc.getAttribute('data-owbdecline') || ''; owBook.decline = owBook.decline === code ? '' : code; owBook.sheet = ''; owBook.sheetVals = null; owBook.sheetErr = ''; owBookRedraw(); return; }
+    const dy = ev.target && ev.target.closest ? ev.target.closest('[data-owbdeclineyes]') : null;
+    if (dy) { ev.preventDefault(); owBookDecide(dy.getAttribute('data-owbdeclineyes'), 'decline'); return; }
+    const dn = ev.target && ev.target.closest ? ev.target.closest('[data-owbdeclineno]') : null;
+    if (dn) { ev.preventDefault(); owBook.decline = ''; owBookRedraw(); return; }
+    const ss = ev.target && ev.target.closest ? ev.target.closest('[data-owbsheetsend]') : null;
+    if (ss) { ev.preventDefault(); owBookSendProposal(ss.getAttribute('data-owbsheetsend')); return; }
+    const sc = ev.target && ev.target.closest ? ev.target.closest('[data-owbsheetclose]') : null;
+    if (sc) { ev.preventDefault(); owBook.sheet = ''; owBook.sheetVals = null; owBook.sheetErr = ''; owBookRedraw(); return; }
     const f = ev.target && ev.target.closest ? ev.target.closest('[data-owbfilter]') : null;
     if (f) { ev.preventDefault(); owBook.filter = f.getAttribute('data-owbfilter') || 'all'; owBookRedraw(); }
+  });
+  document.addEventListener('input', function (ev) {
+    const t = ev.target;
+    if (!t || !t.closest || !t.closest('#owBookBody [data-owbsheet]')) return;
+    if (!owBook.sheetVals) owBook.sheetVals = {};
+    if (t.hasAttribute('data-owbsheetwhen')) owBook.sheetVals.when = t.value;
+    else if (t.hasAttribute('data-owbsheetparty')) owBook.sheetVals.party = t.value;
+    else if (t.hasAttribute('data-owbsheetmsg')) owBook.sheetVals.msg = t.value;
   });
 
   function renderOwnerReserve() {
@@ -13197,8 +13460,10 @@
     const hint = bar.querySelector('#owAlertHint');
     if (hint) {
       const need = on && !owAlert.unlocked;
-      hint.hidden = !need;
-      hint.innerHTML = need ? '<span>🔔 한 번 탭하면 소리가 켜져요</span>' : '';
+      /* 2026-12-30 — 첫 탭 순간 안내가 사라지며 아래 버튼이 위로 밀려 탭이 빗나가던 문제: 자리는 그대로 두고 보이기만 끈다 */
+      hint.hidden = false;
+      hint.style.visibility = need ? 'visible' : 'hidden';
+      hint.innerHTML = '<span>🔔 한 번 탭하면 소리가 켜져요</span>';
     }
   }
   /* 지금 사장님 화면(홈 · 예약 관리 · 사전 주문함) 맨 위 슬롯에 알림 버튼을 붙인다 */
