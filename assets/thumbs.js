@@ -339,7 +339,70 @@
     finance: 'service', corporate: 'service', service: 'service', auto: 'auto', laundry: 'laundry',
     photo: 'photo', print: 'print', realestate: 'realestate', cleaning: 'cleaning', default: 'service'
   };
-  function catKey(it) { return CAT_OF[key(it)] || 'service'; }
+  /* ── kr_companies(531만 기업 DB) 업종 라벨 → 33버킷 (2026-12-30) ─────────────
+     /v1/kamf/places-search 의 companies 항목은 사진 필드가 없다. industry(31개 라벨) · sub_industry(KSIC 업종명)로
+     cat-thumbs 33버킷 대표 이미지를 고른다.
+       순서: ① sub_industry·category 의 구체 업종 낱말(기존 RULES 재사용 — 미용업→beauty, 의원→health, 커피 전문점→cafe …)
+             → ② 기업 세부 보조규칙(CO_SUB) → ③ industry 라벨 표(CO_INDUSTRY) → ④ service(사무실, 기본 버킷).
+     kr_companies 가 아닌 일반 매장(stores·places)은 이 표를 쓰지 않는다(기존 key()·CAT_OF 그대로). */
+  var CO_INDUSTRY = {
+    '프랜차이즈·외식': 'food',
+    '이커머스·D2C': 'shop', '유통·도매': 'shop', '도매·유통': 'shop',
+    '의료기관': 'health', '의료·바이오·클리닉': 'health', '건강기능식품': 'pharmacy',
+    '부동산·임대': 'realestate',
+    '에듀테크·온라인 교육': 'edu',
+    '공공·교육기관': 'service',
+    '화장품': 'cosmetics',
+    '건설·엔지니어링': 'interior',
+    '기타 서비스': 'service', '기타 제조': 'service', '물류·포워딩': 'service',
+    '제조·정밀가공': 'service', 'IT·소프트웨어': 'service', '회계·세무·노무': 'service',
+    '마케팅·커머스': 'service', '무역·수출입': 'service', '반도체·부품·소재': 'service',
+    '법률·회계·컨설팅': 'service', '금융·보험': 'service', '물류·운송·무역': 'service',
+    '제조·로봇': 'service', '인증·시험·규제': 'service', 'HR·채용 서비스': 'service',
+    '기능성 원료·소재': 'service', '제조·통신장비': 'service', '기업·전문서비스': 'service',
+    '제조·공장': 'service'
+  };
+  /* sub_industry 보조규칙 — 기존 RULES 가 놓친 기업 세부 업종만. 위에서부터 먼저 맞는 규칙이 이긴다. */
+  var CO_SUB = [
+    [/축산|육류\s?판매|정육점|식육/, 'butcher'],
+    [/석유\s?판매|주유|LPG|고압\s?가스|연료\s?소매/, 'gas'],
+    [/민박|숙박|모텔|호텔|여관|게스트\s?하우스/, 'stay'],
+    [/배관|냉.?난방|전기\s?공사|건축|건설|실내\s?장식|도배|미장|창호|지붕|철근|토목|조경\s?공사|해체/, 'interior'],
+    [/출판|인쇄|제본|복사/, 'print'],
+    [/게임\s?제공|PC\s?방|피시방|인터넷\s?컴퓨터\s?게임/, 'leisure'],
+    [/영화\s?상영|공연|예술|무용|음악단체/, 'leisure'],
+    [/체육|태권도|무술|수영|골프|볼링/, 'fitness'],
+    [/목욕|사우나|찜질방|온천|마사지/, 'spa'],
+    [/청소|위생\s?관리|방제|소독/, 'cleaning'],
+    [/여행/, 'travel'],
+    [/의약품|건강기능식품|건강보조식품/, 'pharmacy'],
+    [/급식/, 'food'],
+    [/즉석\s?판매\s?제조|식품\s?제조\s?가공|식품\s?소분/, 'grocery'],
+    [/화장품/, 'cosmetics'],
+    [/가구|수납|생활용품|안경|시계|귀금속|기념품|완구|문구|도서/, 'shop'],
+    [/도매|소매|판매업|판매점|판매소|종합몰|쇼핑/, 'shop']
+  ];
+  function isCompany(it) {
+    return !!(it && (it.db_source === 'kr_companies' || it.kind === 'company'));
+  }
+  function companyBucket(it) {
+    if (!it) return 'service';
+    var sub = rawStr(it.sub_industry), ind = rawStr(it.industry);
+    if (sub) {
+      var k = matchRules(sub);
+      if (k) return CAT_OF[k] || 'service';
+      for (var i = 0; i < CO_SUB.length; i++) { if (CO_SUB[i][0].test(sub)) return CO_SUB[i][1]; }
+    }
+    if (ind && CO_INDUSTRY[ind]) return CO_INDUSTRY[ind];
+    /* 라벨이 없거나 낯설면 낱말로 한 번 더 */
+    var s = [sub, it.category].filter(Boolean).join(' ');
+    if (/음식|외식/.test(s)) return 'food';
+    if (/소매|판매|유통|도매|쇼핑/.test(s)) return 'shop';
+    if (/교육|학원/.test(s)) return 'edu';
+    if (/의료|병원|의원/.test(s)) return 'health';
+    return 'service';
+  }
+  function catKey(it) { if (isCompany(it)) return companyBucket(it); return CAT_OF[key(it)] || 'service'; }
   function catPath(it) { return CAT_BASE + catKey(it) + '.webp'; }
   /* 「임시 대표 이미지」 배지가 붙은 16:10 대표 이미지 박스 */
   function catHtml(it, wrapClass) {
@@ -368,15 +431,24 @@
   /* 카드/상세 썸네일 HTML. wrapClass 예: 'ik-thumb ik-thumb-sm' · 'ik-thumb ik-thumb-lg' · 'df-dt-thumb' */
   function html(it, wrapClass) {
     var cls = wrapClass || 'ik-thumb ik-thumb-sm';
+    var name = (it && it.name) || '';
+    /* kr_companies(531만) 기업 카드 — 사진이 없으면 industry/sub_industry 로 고른 33버킷 cat-thumbs 를 보여 준다. */
+    if (isCompany(it)) {
+      var cb = companyBucket(it);
+      var p0 = photo(it);
+      if (p0) {
+        return '<div class="' + cls + ' thumb-photo"><img src="' + escAttr(p0) + '" alt="' + escAttr(name) + '" loading="lazy" decoding="async" data-fb="' + CAT_BASE + cb + '.webp" onerror="KAMF_THUMB.fallback(this)"></div>';
+      }
+      return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + CAT_BASE + cb + '.webp" alt="" loading="lazy" decoding="async" data-cat="' + cb + '"></div>';
+    }
     var k = key(it);
     var fb = path(k);
     var p = photo(it);
-    var name = (it && it.name) || '';
     if (p) {
       return '<div class="' + cls + ' thumb-photo"><img src="' + escAttr(p) + '" alt="' + escAttr(name) + '" loading="lazy" decoding="async" data-fb="' + fb + '" onerror="KAMF_THUMB.fallback(this)"></div>';
     }
     return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + fb + '" alt="" loading="lazy" decoding="async" data-cat="' + k + '"></div>';
   }
 
-  window.KAMF_THUMB = { key: key, photo: photo, path: path, html: html, fallback: fallback, BASE: BASE, KEYS: KEYS, catKey: catKey, catPath: catPath, catHtml: catHtml, CAT_BASE: CAT_BASE };
+  window.KAMF_THUMB = { key: key, photo: photo, path: path, html: html, fallback: fallback, BASE: BASE, KEYS: KEYS, catKey: catKey, catPath: catPath, catHtml: catHtml, CAT_BASE: CAT_BASE, companyBucket: companyBucket, isCompany: isCompany, CO_INDUSTRY: CO_INDUSTRY };
 })();

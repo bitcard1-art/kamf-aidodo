@@ -2248,6 +2248,8 @@ body:has(#appInstallModal.open) #aidodoCsBtn{display:none!important;}
 .ik-ok-badge{display:inline-flex;align-items:center;flex:none;padding:2px 8px;border-radius:999px;background:#EAF7EF;border:1px solid #BFE3CD;color:#12503A;font-size:10.4px;font-weight:820;letter-spacing:-.01em;line-height:1.35;white-space:nowrap;}
 .ik-card-foot .ik-card-page{flex:1 1 auto;justify-content:center;height:36px;font-size:12.6px;min-width:0;text-align:center;}
 .ik-card-foot .ik-card-page + .ik-card-more{flex:0 1 auto;min-width:92px;}
+.ik-card-foot .ik-card-claim{flex:0 0 auto;justify-content:center;height:36px;padding:0 12px;font-size:12.6px;border-color:var(--teal);color:var(--teal-2);background:#EFF8F5;text-align:center;}
+.ik-card-foot .ik-card-claim:hover,.ik-card-foot .ik-card-claim:focus-visible{border-color:var(--teal);background:#E1F2EA;}
 @media (max-width:640px){
   .ik-gp-h{flex-wrap:wrap;}
   .ik-gp-h p{text-align:left;}
@@ -2391,6 +2393,8 @@ body:has(.modal.open) #aidodoCsBtn {display:none!important;}
    하단 시트(#dfQuickLinks) 맨 위에 좌측 정렬·줄바꿈으로 둔다.
    → 지도 핀·클러스터 숫자(3098 등)를 가리지 않고, 오른쪽 정렬 배너가 화면 밖으로 잘리지 않는다. */
 .df-quicklinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px;padding:0;min-width:0;max-width:100%;}
+.df-quicklinks .df-videolinks{display:inline-flex;align-items:center;gap:6px;flex:0 1 auto;max-width:100%;min-width:0;}
+.df-quicklinks .df-videolinks .df-videolink{flex:0 1 auto;min-width:0;justify-content:center;text-align:center;}
 .df-quicklinks .df-videolink,.df-quicklinks .df-videoai,.df-quicklinks .df-forowners{flex:0 1 auto;max-width:100%;min-width:0;white-space:normal;text-align:left;line-height:1.25;overflow-wrap:anywhere;}
 .df-videolink{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border:1px solid var(--line-2);border-radius:999px;background:#FBFDFC;color:var(--teal-ink);font-family:inherit;font-size:11.8px;font-weight:760;letter-spacing:-.01em;cursor:pointer;}
 .df-videolink:hover{background:#EFF8F5;}

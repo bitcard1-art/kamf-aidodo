@@ -4818,7 +4818,11 @@
             /* 2026-12-27 — 첫 화면 링크(소개 영상 · AI 상담 · 사장님 무료 등록 안내)를 지도 위 오버레이에서 내려
                하단 시트 맨 위로 옮긴다. 지도 핀·클러스터 숫자를 가리지 않고, 오른쪽 정렬 배너가 잘리지 않게 좌측 정렬·줄바꿈. */
             '<div class="df-quicklinks" id="dfQuickLinks">' +
-              '<button type="button" class="df-videolink" data-kamf-video-open aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('30초로 보는 캄프', 'See KAMF in 30 seconds', 'Xem KAMF trong 30 giây', '30秒で見るKAMF', '30 秒認識 KAMF') + '</button>' +
+              /* 2026-12-30 의장 지시 — 30초 쇼츠 2편(① 쇼츠 v4 · ② 실제 Claude × 캄프 도도김밥 주문)을 나란히 2버튼으로. */
+              '<span class="df-videolinks" role="group" aria-label="' + L5('30초로 보는 캄프', 'See KAMF in 30 seconds', 'Xem KAMF trong 30 giây', '30秒で見るKAMF', '30 秒認識 KAMF') + '">' +
+                '<button type="button" class="df-videolink" data-kamf-video-open data-kamf-video-no="1" aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('30초로 보는 캄프 1', 'See KAMF in 30s · 1', 'Xem KAMF 30 giây · 1', '30秒で見るKAMF 1', '30 秒認識 KAMF 1') + '</button>' +
+                '<button type="button" class="df-videolink" data-kamf-video-open data-kamf-video-no="2" aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('30초로 보는 캄프 2', 'See KAMF in 30s · 2', 'Xem KAMF 30 giây · 2', '30秒で見るKAMF 2', '30 秒認識 KAMF 2') + '</button>' +
+              '</span>' +
               '<button type="button" class="df-videoai" data-csopen-hero aria-haspopup="dialog">🤖 ' + L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
               '<a class="df-forowners" href="/for-owners/">🏪 ' + L5('사장님 무료 등록 안내', 'Free owner sign-up guide', 'Hướng dẫn đăng ký chủ quán miễn phí', 'オーナー無料登録ガイド', '老闆免費登錄說明') + '<span>' + L5('등록비 0원 · 수수료 0%', '₩0 setup · 0% commission', '0 đồng · 0% hoa hồng', '登録料0・手数料0%', '登錄費 0 · 手續費 0%') + '</span> →</a>' +
             '</div>' +
@@ -6298,8 +6302,20 @@
       return { page: pg.page, verified: verified, llms: pg.llms || '', industry_type: pg.industry_type || '' };
     } catch (e) { return null; }
   }
+  /* kr_companies(531만) 기업 결과 카드 — 「내 가게예요」 → 기존 사장님 무료 시작(/consent/)으로 보낸다.
+     상호명·업종·지역을 쿼리로 넘겨 동의 화면이 빈칸으로 열리지 않게 한다 (2026-12-30). */
+  function gpClaimHref(it) {
+    const nm = String((it && it.name) || '').trim();
+    if (!nm) return 'https://kamf.aidodo.kr/consent/';
+    const cat = String((it && (it.sub_industry || it.category)) || '').trim();
+    const city = String((it && (it.region || it.city || it.address)) || gpAreaName() || '').trim();
+    return 'https://kamf.aidodo.kr/consent/?name=' + encodeURIComponent(nm) +
+      (cat ? '&cat=' + encodeURIComponent(cat) : '') +
+      (city ? '&city=' + encodeURIComponent(city) : '');
+  }
   function gpCard(it, i) {
     const isCorp = it.entity_type === 'sme' || it.entity_type === 'public' || it.kind === 'company';
+    const isKrCo = !!(it && (it.db_source === 'kr_companies' || it.kind === 'company'));
     const gr0 = gpStoreRating(it);
     const rating = gr0 > 0 ? gr0.toFixed(1) : '';
     const reviews = gpStoreReviews(it);
@@ -6327,6 +6343,7 @@
       '<div class="ik-card-foot">' +
         (pg ? '<a class="ik-btn p ik-card-page" href="' + esc(pg.page) + '">🏢 ' + pageWord + ' →</a>' : '') +
         '<button type="button" class="ik-btn' + (pg ? '' : ' p') + ' ik-card-more" data-gp-detail="' + i + '">' + dfEntityWord(it) + '</button>' +
+        ((isKrCo && !(pg && pg.verified)) ? '<a class="ik-btn ik-card-claim" href="' + esc(gpClaimHref(it)) + '">' + L5('내 가게예요', 'This is my shop', 'Đây là quán của tôi', '私のお店です', '這是我的店') + '</a>' : '') +
       '</div></article>';
   }
 
@@ -6967,9 +6984,12 @@
     const cat = it.category || '';
     const cu = String(it.consent_url || '');
     /* 2026-12-27 — 「이 매장 사장님이신가요? 무료 등록 →」은 사장님 무료 시작(동의) 화면으로만 보낸다.
-       공식 소개 페이지(/krsys/ 등)나 다른 사업 안내 링크가 consent_url 로 와도 등록 동선으로 쓰지 않는다. */
+       공식 소개 페이지(/krsys/ 등)나 다른 사업 안내 링크가 consent_url 로 와도 등록 동선으로 쓰지 않는다.
+       2026-12-30 — kr_companies 기업 결과는 지역이 it.region 에 있으니 그 값을 먼저 넘긴다. */
     if (/^https:\/\/kamf\.aidodo\.kr\/consent\//.test(cu)) return cu;
-    return 'https://kamf.aidodo.kr/consent/?name=' + encodeURIComponent(it.name) + '&cat=' + encodeURIComponent(cat) + '&city=' + encodeURIComponent(gpAreaName());
+    const co = !!(it && (it.db_source === 'kr_companies' || it.kind === 'company'));
+    const city = String((co && (it.region || it.city)) || gpAreaName() || '');
+    return 'https://kamf.aidodo.kr/consent/?name=' + encodeURIComponent(it.name) + '&cat=' + encodeURIComponent(cat) + '&city=' + encodeURIComponent(city);
   }
   /* 2026-12-27 — 무료 등록 링크 목적지: 로그인한 사장님이면 사장님 화면의 국세청 사업자 인증 시트(verify=1)로 바로,
      로그인 전이면 사장님 무료 시작(동의) 화면으로. */
@@ -11789,14 +11809,45 @@
     setTimeout(sync, 1800);
   }
 
-  /* 30초로 보는 캄프 모달 (2026-12-29 — 30초 쇼츠 v4를 전면으로, 7분 소개는 /video/ 아래 카드) — 첫 화면의 1줄 링크로만 열린다.
-     영상은 /video/kamf-shorts-30s-v4.mp4(9:16 · 1080×1920) · 열 때만 받는다(preload=none). */
-  const KAMF_VIDEO_URL = '/video/kamf-shorts-30s-v4.mp4';
-  function openKamfVideo() {
+  /* 30초로 보는 캄프 모달 (2026-12-29 ① 30초 쇼츠 v4 · 2026-12-30 ② 실제 Claude × 캄프 도도김밥 주문 쇼츠 추가)
+     첫 화면 「▶ 30초로 보는 캄프 1·2」 버튼(data-kamf-video-no)으로 연다.
+     영상은 열 때만 받는다(preload=none). 두 영상 모두 9:16 · 1080×1920. */
+  const KAMF_VIDEO_SETS = {
+    '1': {
+      src: '/video/kamf-shorts-30s-v4.mp4', poster: '/video/kamf-shorts-30s-v4-poster.png',
+      title: ['30초로 보는 캄프 1', 'See KAMF in 30 seconds · 1', 'Xem KAMF trong 30 giây · 1', '30秒で見るKAMF 1', '30 秒認識 KAMF 1'],
+      sub: ['다른 가게는 AI로 예약 받는데, 사장님 가게는? · 0원 · 카드 없음 · 1분',
+        'Your neighbor takes AI bookings — what about your shop? · ₩0 · no card · 1 minute',
+        'Quán bên cạnh nhận đặt chỗ bằng AI — còn quán bạn? · 0 đồng · không cần thẻ · 1 phút',
+        '近所の店はAIで予約を受けています。あなたの店は？ · 0円 · カード不要 · 1分',
+        '隔壁店家已經用 AI 接預約，您的店呢？ · 0元 · 不需卡片 · 1 分鐘']
+    },
+    '2': {
+      src: '/video/dodo-claude-30s.mp4', poster: '/video/dodo-claude-thumb.jpg',
+      title: ['30초로 보는 캄프 2', 'See KAMF in 30 seconds · 2', 'Xem KAMF trong 30 giây · 2', '30秒で見るKAMF 2', '30 秒認識 KAMF 2'],
+      sub: ['실제 Claude × 캄프 주문 — 김밥 말 한마디로 변경 · 사장님 확인 대기',
+        'Real Claude × KAMF order — changed with one sentence · Awaiting owner confirmation',
+        'Đơn hàng Claude × KAMF thật — đổi bằng một câu · Chờ chủ quán xác nhận',
+        '実際の Claude × KAMF 注文 — ひと言で変更 · オーナー確認待ち',
+        '實際 Claude × KAMF 訂單 — 一句話更改 · 等待老闆確認']
+    }
+  };
+  function openKamfVideo(no) {
+    const key = KAMF_VIDEO_SETS[no] ? String(no) : '1';
+    const info = KAMF_VIDEO_SETS[key];
     const m = document.getElementById('kamfVideoModal');
     if (!m) return;
     const v = m.querySelector('video');
-    if (v && !v.getAttribute('src')) v.setAttribute('src', KAMF_VIDEO_URL);
+    if (v && v.getAttribute('data-vno') !== key) {
+      v.setAttribute('data-vno', key);
+      v.setAttribute('poster', info.poster);
+      v.setAttribute('src', info.src);
+      try { v.load(); } catch (e) {}
+    }
+    const ttl = document.getElementById('kamfVideoTitle');
+    if (ttl) ttl.textContent = L5(info.title[0], info.title[1], info.title[2], info.title[3], info.title[4]);
+    const sub = document.getElementById('kamfVideoSub');
+    if (sub) sub.textContent = L5(info.sub[0], info.sub[1], info.sub[2], info.sub[3], info.sub[4]);
     openModal('kamfVideoModal');
     if (v) { try { v.muted = false; } catch (e) {} const pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
   }
@@ -17687,7 +17738,7 @@
          2026-12-28 — 카드 안의 전용 페이지 링크(a.ik-card-page)는 브라우저가 그대로 연다. */
       const gpDetailBtn = t.closest('[data-gp-detail]');
       if (gpDetailBtn) {
-        if (t.closest('a.ik-card-page')) return;
+        if (t.closest('a.ik-card-page, a.ik-card-claim')) return;
         e.preventDefault();
         const gi = Number(gpDetailBtn.getAttribute('data-gp-detail')) || 0;
         const git = gpLast[gi];
@@ -18584,7 +18635,7 @@
       }
       if (t.closest('[data-pclose]')) { dfUserCloseModal('pickleModal'); return; }
       /* ── 30초로 보는 캄프 모달 (2026-12-29 · 30초 쇼츠 v4) ── */
-      if (t.closest('[data-kamf-video-open]')) { e.preventDefault(); closePlaceDrawer(); openKamfVideo(); return; }
+      if (t.closest('[data-kamf-video-open]')) { e.preventDefault(); closePlaceDrawer(); const vb = t.closest('[data-kamf-video-open]'); openKamfVideo(vb ? (vb.getAttribute('data-kamf-video-no') || '1') : '1'); return; }
       if (t.closest('[data-kvclose]')) { e.preventDefault(); closeKamfVideo(); return; }
       if (t.closest('[data-pickle-oneclick]')) { e.preventDefault(); pickleOneClick(); return; }
       if (t.closest('[data-pickle-issue]') || t.closest('[data-pickle-again]')) { e.preventDefault(); pickleIssue(); return; }
