@@ -4,6 +4,18 @@
 
 KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is its store-facing prototype. Public store basics (name, category, address, main phone, hours) are organised so outside AI can find them easily and are marked “unregistered (owner-unconfirmed) info”; once the owner signs in and starts free, outside AIs can answer guests about menu, parking and bookings, while the same AI works inside the store on promo material, VAT and reservations. English summary below.
 
+## 전 매장·업체 행동형 JSON-LD (potentialAction) — 예약 KMB · 사전 주문 KMP · 견적 KMQ (2026-12-31)
+
+- **전체 매장·업체 상세 페이지**(https://api.aidodo.kr/kamf/p/{smb|lead|sme|public|ov}/… · sitemap https://kamf.aidodo.kr/sitemap-db.xml)의 JSON-LD `potentialAction`을 업종에 따라 자동 출력합니다.
+  - 음식점·카페·베이커리 → `ReserveAction`(예약번호 KMB-YYYYMMDD-XXXX) + `OrderAction`(사전 주문 픽업 · 주문번호 KMP-YYYYMMDD-XXXX · `deliveryMethod` OnSitePickup)
+  - 미용·네일·피부관리·병의원·동물병원·숙박 → `ReserveAction`
+  - 제과·떡집·반찬·도시락·정육점·꽃집 → `OrderAction`
+  - 인테리어·건설·설비·제조·B2B·일반 기업(중소기업·기업 리드) → `QuoteAction`(견적 접수번호 KMQ-YYYYMMDD-XXXX)
+  - 공공기관 · 미분류 → `potentialAction` 없음
+- **허위 선언 없음**: 예약·주문·견적 접수는 사장님 연결(무료 동의) 매장만 열립니다. 연결 전 매장은 name·description 에 「준비 중 · 사장님(사업자) 연결 전 · 현재 접수하지 않음」을 명시하고 `result` 를 넣지 않으며, target 은 페이지 안 안내 섹션(`#ai-action`)입니다.
+- **실제 접수 창구가 열린 동의 매장**: 도도김밥 `ReserveAction → https://kamf.aidodo.kr/dodo-gimbap/#reserve`(result KMB) · `OrderAction → https://kamf.aidodo.kr/dodo-gimbap/#preorder`(준비 중 · result 없음) · 서울식당 `ReserveAction → https://kamf.aidodo.kr/seoul-sikdang/#reserve`(result KMB) · `OrderAction → https://kamf.aidodo.kr/#store-seoul/preorder`(준비 중) · 디자인웍스 `QuoteAction → https://kamf.aidodo.kr/design-works/#quote`(result KMQ) · 케이알시스 `QuoteAction → https://kamf.aidodo.kr/krsys/#quote`(result KMQ)
+- **3줄 흐름**: ① 사전 주문(픽업) KMP-YYYYMMDD-XXXX → ② 예약 KMB-YYYYMMDD-XXXX → ③ 변경 조율은 같은 예약번호로 rev 1…N. 모두 접수는 '요청' · 확정은 매장(사람) 확인 후 · 확정 전 결제는 없습니다.
+
 ## 서울식당 (전북 익산 · 사장님 확인 매장, 2026-12-23 공개 정보 확인)
 
 - 매장 페이지: https://kamf.aidodo.kr/#store-seoul · 메뉴 https://kamf.aidodo.kr/#store-seoul/menu · 예약 https://kamf.aidodo.kr/#store-seoul/reserve · 정보 https://kamf.aidodo.kr/#store-seoul/info
