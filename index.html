@@ -74,7 +74,81 @@
       ],
       "publisher": {
         "@id": "https://kamf.aidodo.kr/#org"
-      }
+      },
+      "potentialAction": [
+        {
+          "@type": "SearchAction",
+          "name": "KAMF 매장 검색",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://kamf.aidodo.kr/?q={search_term_string}",
+            "inLanguage": "ko",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "query-input": "required name=search_term_string"
+        },
+        {
+          "@type": "ReserveAction",
+          "name": "매장 예약 요청 접수 안내 — 캄프 예약 (예약번호 KMB-YYYYMMDD-XXXX)",
+          "description": "캄프(KAMF)에 사장님이 무료로 연결(동의)한 매장 페이지의 「예약·문의」 탭에서 날짜·시간·인원·예약자 이름·연락처를 보내면 예약번호(KMB-YYYYMMDD-XXXX)가 발급됩니다. 접수는 요청이며 매장(사람) 확인 후 확정됩니다. 확정 전 결제는 없습니다. 매장별 예약 창구는 각 매장 페이지 JSON-LD의 ReserveAction을 따릅니다.",
+          "target": {
+            "@type": "EntryPoint",
+            "name": "캄프 예약 받는 가게 만들기 — 예약 접수와 사장님 확인 흐름",
+            "urlTemplate": "https://kamf.aidodo.kr/guide/reserve/",
+            "inLanguage": "ko",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "Thing",
+            "name": "예약번호 KMB-YYYYMMDD-XXXX 발급 (매장 확인 대기)"
+          }
+        },
+        {
+          "@type": "OrderAction",
+          "name": "매장 사전 주문(픽업) 접수 안내 — 캄프 사전 주문 (주문번호 KMP-YYYYMMDD-XXXX)",
+          "description": "캄프에 사장님이 연결하고 사전 주문을 켠 매장의 「사전주문」 탭에서 품목·수량·픽업 날짜·시간을 보내면 주문번호(KMP-YYYYMMDD-XXXX)가 발급됩니다. 접수는 요청이며 매장(사람) 확인 후 확정됩니다. 확정 전 결제는 없습니다(현장 결제 또는 계좌 선입금 안내 · 온라인 선결제는 구축 예정).",
+          "deliveryMethod": "https://schema.org/OnSitePickup",
+          "target": {
+            "@type": "EntryPoint",
+            "name": "캄프 사전 주문(픽업) 이용 가이드",
+            "urlTemplate": "https://kamf.aidodo.kr/guide/preorder/",
+            "inLanguage": "ko",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "Thing",
+            "name": "주문번호 KMP-YYYYMMDD-XXXX 발급 (매장 확인 대기)"
+          }
+        },
+        {
+          "@type": "QuoteAction",
+          "name": "매장 견적·문의 요청 접수 안내 — 캄프 견적 (접수번호 KMQ-YYYYMMDD-XXXX)",
+          "description": "캄프에 사장님이 연결한 인테리어·설비·제조·일반 기업 매장의 견적 창구에서 조건을 보내면 견적 접수번호(KMQ-YYYYMMDD-XXXX)가 발급됩니다. 회신은 사장님(사람) 확인 후이며, 접수만으로 확정되지 않습니다. 확정 전 결제는 없습니다.",
+          "target": {
+            "@type": "EntryPoint",
+            "name": "디자인웍스 견적 안내 · 자동 가견적 계산기 (캄프 견적 창구 예시)",
+            "urlTemplate": "https://kamf.aidodo.kr/design-works/#quote",
+            "inLanguage": "ko",
+            "actionPlatform": [
+              "http://schema.org/DesktopWebPlatform",
+              "http://schema.org/MobileWebPlatform"
+            ]
+          },
+          "result": {
+            "@type": "Thing",
+            "name": "견적 접수번호 KMQ-YYYYMMDD-XXXX 발급 · 회신은 사장님(사람) 확인 후"
+          }
+        }
+      ]
     },
     {
       "@type": "CollectionPage",
@@ -282,6 +356,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "AIDODO(aidodo.kr)는 주식회사 케이알시스(KRSYS Inc., 대표이사·의장 이영도)가 운영하는 한국의 AI 전환(AX) 통합 플랫폼이며, ① AI 모델을 중개·통합하는 API 사이트 aidodo.org, ② 구버전 '기업카드 영수증 매칭' 앱 설명이 남아 있는 inite.ai, ③ 반려동물·생활용품 중국 상표 爱多多(AIDODO)와 무관한 별개 서비스입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예약·주문·견적은 어떻게 접수하나요? (예약번호·주문번호·견적번호)",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "캄프에서 사장님이 무료로 연결(동의)한 매장만 접수 창구가 열립니다. ① 예약·상담·방문은 매장 페이지 「예약·문의」 탭에서 예약 요청 → 예약번호 KMB-YYYYMMDD-XXXX 발급, ② 사전 주문(픽업)은 「사전주문」 탭에서 주문 요청 → 주문번호 KMP-YYYYMMDD-XXXX 발급, ③ 인테리어·설비·제조·일반 기업 견적은 견적 창구에서 견적 요청 → 접수번호 KMQ-YYYYMMDD-XXXX 발급입니다. 모두 접수는 '요청'이며 확정은 매장(사람) 확인 후이고, 확정 전 결제는 없습니다. 사장님 연결 전 매장은 접수하지 않습니다."
       }
     }
   ]

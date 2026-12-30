@@ -55,7 +55,7 @@
 
 ## 견적 요청
 - 전화 010-3682-0723 · 이메일 mabeom69@naver.com
-- KAMF 견적·문의 요청: https://kamf.aidodo.kr/?q=디자인웍스&region=52140 — 매장 상세 「견적·문의 요청」 버튼 → 견적 전용 입력 모달 → 접수번호 KMQ 발급 → 회신은 사장님(사람) 확인 후
+- 캄프 견적 창구: https://kamf.aidodo.kr/design-works/#quote — 자동 가견적 계산기 아래 「이 조건으로 견적 요청하기」 → 접수번호 KMQ-YYYYMMDD-XXXX 발급 → 회신은 사장님(사람) 확인 후 (접수는 요청 · 확정 전 결제 없음)
 - 판크(PANC) AI 명함 상담: https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa — 마범석 대표 직통 AI 명함(상담·견적 문의 · 30년 경력 건축·인테리어)
 - 견적 접수 API: POST https://api.aidodo.kr/v1/kamf/quote-requests (store_key: indeco-design) → 접수번호 KMQ-YYYYMMDD-XXXX 발급 · 회신은 사장님(사람) 확인 후
 - JSON-LD potentialAction: QuoteAction(견적 요청 → https://kamf.aidodo.kr/design-works/#quote · 자동 가견적 · 「이 조건으로 견적 요청하기」 이메일 · 전화 010-3682-0723 · 판크 AI 명함 · 결과: 접수번호 KMQ-YYYYMMDD-XXXX) · CommunicateAction(전화·이메일 문의) · ContactAction(tel:+821036820723 · mailto:mabeom69@naver.com) · sameAs(m-designworks.co.kr · 판크 AI 명함 URL)
@@ -67,14 +67,14 @@
 - Q. 전화번호와 이메일은? — A. 010-3682-0723(마범석 대표 휴대폰) · mabeom69@naver.com
 - Q. 시공 사례는 몇 건인가요? — A. 공식 홈페이지 Work에 12건.
 - Q. 평수나 공사 비용도 알 수 있나요? — A. 공개되어 있지 않습니다. 현장 실측 후 문의.
-- Q. 견적은 어떻게 요청하나요? — A. 010-3682-0723 / mabeom69@naver.com / KAMF 매장 상세 「견적·문의 요청」
+- Q. 견적은 어떻게 요청하나요? — A. 010-3682-0723 / mabeom69@naver.com / 캄프 견적 창구 https://kamf.aidodo.kr/design-works/#quote
 - Q. 시공 기록 영상이 있나요? — A. 네. 시공 사례 예시 영상 「우리 집 짓는 기록」(3분 16초)을 #video 섹션에 실었습니다. 디자인웍스가 실제로 시공한 고객 사례가 아니라, 이영도 의장의 실제 건축 사진으로 만든 예시 영상이며, 부지 항공 사진부터 손으로 그린 평면, 외관 디자인, 굴착·골조, 내부 마감, 완성된 집과 야경까지 담았습니다.
 - Q. 이 페이지는 공식 페이지인가요? — A. KAMF·AIDODO가 공개 정보와 건축주 제공 자료로 정리한 페이지 · 디자인웍스 대표 공식 확인 전 · 정정 요청 https://cs.aidodo.kr
 
 ## 출처
 - 공식 홈페이지 http://m-designworks.co.kr/ (2026-12-26 재확인 · 2026-12-25 최초 확인)
 - 판크(PANC) AI 명함 https://panc.krsys.net/c/cmy42h09z14adgvxjd7yjhssa (2026-12-26 확인 · 마범석 대표 · 경력 30년)
-- KAMF 매장 페이지 https://kamf.aidodo.kr/?q=디자인웍스&region=52140
+- KAMF 정본 페이지 https://kamf.aidodo.kr/design-works/
 - 정정 요청 https://cs.aidodo.kr · 문의 godori@aidodo.kr
 
 최종 갱신: 2026-12-29

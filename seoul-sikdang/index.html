@@ -257,14 +257,14 @@
           }
         ]
       },
-      "acceptsReservations": "https://kamf.aidodo.kr/#store-seoul/reserve",
+      "acceptsReservations": "https://kamf.aidodo.kr/seoul-sikdang/#reserve",
       "potentialAction": {
         "@type": "ReserveAction",
         "name": "서울식당 예약 요청 접수",
-        "description": "캄프(KAMF) 공식 예약 창구(https://kamf.aidodo.kr/#store-seoul/reserve)에서 날짜·시간·인원·예약자 이름·연락처를 보내면 예약 접수 API(POST https://api.aidodo.kr/v1/kamf/bookings · store_key: seoul-sikdang)로 접수되고 예약번호(KMB-YYYYMMDD-XXXX)가 발급됩니다. 요청 접수만으로 확정되지 않으며 사장님(사람) 승인 후 확정됩니다. 확정 전 결제는 없습니다.",
+        "description": "이 페이지의 「예약 요청」 섹션(#reserve)에서 「예약 요청하기」를 누르면 캄프(KAMF) 공식 예약 창구(https://kamf.aidodo.kr/#store-seoul/reserve)가 열립니다. 날짜·시간·인원·예약자 이름·연락처를 보내면 예약 접수 API(POST https://api.aidodo.kr/v1/kamf/bookings · store_key: seoul-sikdang)로 접수되어 예약번호(KMB-YYYYMMDD-XXXX)가 발급됩니다. 요청 접수만으로 확정되지 않으며 사장님(사람) 승인 후 확정됩니다. 확정 전 결제는 없습니다. 변경은 같은 예약번호(KMB)로 요청·조율(rev)합니다.",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://kamf.aidodo.kr/#store-seoul/reserve",
+          "urlTemplate": "https://kamf.aidodo.kr/seoul-sikdang/#reserve",
           "inLanguage": "ko",
           "actionPlatform": [
             "http://schema.org/DesktopWebPlatform",
