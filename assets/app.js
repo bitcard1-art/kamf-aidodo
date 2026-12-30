@@ -4824,7 +4824,8 @@
                 '<button type="button" class="df-videolink" data-kamf-video-open data-kamf-video-no="2" aria-haspopup="dialog" aria-controls="kamfVideoModal">▶ ' + L5('30초로 보는 캄프 2', 'See KAMF in 30s · 2', 'Xem KAMF 30 giây · 2', '30秒で見るKAMF 2', '30 秒認識 KAMF 2') + '</button>' +
               '</span>' +
               '<button type="button" class="df-videoai" data-csopen-hero aria-haspopup="dialog">🤖 ' + L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
-              '<a class="df-forowners" href="/for-owners/">🏪 ' + L5('사장님 무료 등록 안내', 'Free owner sign-up guide', 'Hướng dẫn đăng ký chủ quán miễn phí', 'オーナー無料登録ガイド', '老闆免費登錄說明') + '<span>' + L5('등록비 0원 · 수수료 0%', '₩0 setup · 0% commission', '0 đồng · 0% hoa hồng', '登録料0・手数料0%', '登錄費 0 · 手續費 0%') + '</span> →</a>' +
+              /* 2026-12-30 의장 지시 — 「사장님 무료 등록 안내」 배너를 「이용 가이드」로 바꾸고 /guide/owner-register/ 직결. */
+              '<a class="df-forowners" href="/guide/owner-register/">📖 ' + L5('이용 가이드', 'How-to guide', 'Hướng dẫn sử dụng', '利用ガイド', '使用指南') + '<span>' + L5('등록비 0원 · 수수료 0%', '₩0 setup · 0% commission', '0 đồng · 0% hoa hồng', '登録料0・手数料0%', '登錄費 0 · 手續費 0%') + '</span> →</a>' +
             '</div>' +
             /* 후보 1곳을 고르면 하단 시트에는 이 상세 카드 1장만 남긴다 (2026-12-21) */
             '<div class="df-detail" id="dfDetail" hidden></div>' +
