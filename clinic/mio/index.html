@@ -22,7 +22,7 @@
 <link rel="icon" type="image/png" href="/assets/aidodo-favicon-64.png">
 <link rel="apple-touch-icon" href="/assets/aidodo-apple-touch-180.png">
 <link rel="stylesheet" href="/clinic/pretendard.css?v=20261227a">
-<link rel="stylesheet" href="/clinic/demo.css?v=20261227a">
+<link rel="stylesheet" href="/clinic/demo.css?v=20261230voice">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -443,6 +443,53 @@
             <a class="btn" href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener">cs.aidodo.kr ↗</a>
           </div>
           <p class="note">웹 채팅·메시지 링크·이메일 접수까지이며, 전화 회선으로 걸려오는 응대는 제공하지 않습니다. 이 페이지의 상담 창은 시연용이며, 질문 내용은 원장·실장 확인 화면에 기록됩니다.</p>
+          <!-- 음성 상담 미리 듣기 (시범 체험) — 2026-12-30 -->
+          <div class="vd" id="voiceDemo" aria-label="AI 전화 상담 미리 듣기 (시범 체험)">
+            <div class="vd-head">
+              <span class="vd-k">🎙️ AI 전화 상담 미리 듣기</span>
+              <span class="vd-honest">시범 체험 · 실제 전화 회선 연동 준비 중</span>
+            </div>
+            <div class="vd-grid">
+              <div class="vd-item">
+                <button type="button" class="vd-btn" data-vd="vdKo" aria-pressed="false" aria-label="한국어 AI 상담 시범 녹음 재생">
+                  <span class="vd-ico" aria-hidden="true"><svg class="vd-i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z"/></svg><svg class="vd-i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span>
+                  <span class="vd-txt"><b>한국어 상담 듣기</b><small>밤 10시 40분 · 리프팅 문의 전화</small></span>
+                  <span class="vd-time" data-vd-time>0:33</span>
+                </button>
+                <div class="vd-prog" aria-hidden="true"><i data-vd-fill></i></div>
+                <audio id="vdKo" preload="metadata" src="/clinic/assets/clinic-voice-ko.mp3"></audio>
+                <details class="vd-script">
+                  <summary><span>한국어 대본</span><span class="vd-tog"><span class="vd-op">펼치기</span><span class="vd-cl">접기</span></span></summary>
+                  <dl class="vd-dl">
+                    <dt>손님</dt><dd>여보세요, 밤늦게 죄송해요. 내일 오전에도 상담 되나요? 리프팅 가격이랑 회복 기간이 궁금해서요.</dd>
+                    <dt>AI 상담원</dt><dd>안녕하세요, AI 상담 도우미입니다. 진료시간, 가격 범위, 회복 기간 같은 일반 안내를 도와드리고요. 예약 확정은 내일 직원이 확인 후 안내드립니다.</dd>
+                    <dt>AI 상담원</dt><dd>리프팅은 공개 가격표 기준 범위이고요, 회복은 보통 일주일 안팎이에요.</dd>
+                    <dt>손님</dt><dd>붓기가 심하면요?</dd>
+                    <dt>AI 상담원</dt><dd>위험 증상이나 의료 판단은 즉시 담당자에게 이관해 드립니다. 성함과 연락처를 남겨 주시면 내일 오전 실장님께 요약 전달하겠습니다.</dd>
+                    <dt>마무리</dt><dd>(안내 음성) 이처럼 야간 문의가 아침 직원 화면에 한 장 요약으로 남습니다.</dd>
+                  </dl>
+                </details>
+              </div>
+              <div class="vd-item">
+                <button type="button" class="vd-btn" data-vd="vdEn" aria-pressed="false" aria-label="외국인 영어 AI 상담 시범 녹음 재생">
+                  <span class="vd-ico" aria-hidden="true"><svg class="vd-i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2L19 12z"/></svg><svg class="vd-i-pause" viewBox="0 0 24 24"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg></span>
+                  <span class="vd-txt"><b>외국인(영어) 상담 듣기</b><small>Foreign patient · lifting &amp; recovery</small></span>
+                  <span class="vd-time" data-vd-time>0:30</span>
+                </button>
+                <div class="vd-prog" aria-hidden="true"><i data-vd-fill></i></div>
+                <audio id="vdEn" preload="metadata" src="/clinic/assets/clinic-voice-en.mp3"></audio>
+                <details class="vd-script">
+                  <summary><span>영어 대본</span><span class="vd-tog"><span class="vd-op">펼치기</span><span class="vd-cl">접기</span></span></summary>
+                  <dl class="vd-dl">
+                    <dt>Guest</dt><dd lang="en">Hi, do you have a consultation slot tomorrow morning? How much is lifting and how long is recovery?</dd>
+                    <dt>AI</dt><dd lang="en">Hello, this is the AI assistant. I can share general information like price ranges and recovery time. Lifting is quoted as a range from our public price list, and recovery usually takes about a week. Booking is confirmed by our staff tomorrow. For severe symptoms or medical judgment, I'll connect a staff member right away. May I have your name and number, so the manager gets a summary tomorrow morning?</dd>
+                    <dt>마무리</dt><dd>(안내 음성) 다음 날 실장님 화면엔 한국어 3줄 요약으로 남습니다.</dd>
+                  </dl>
+                </details>
+              </div>
+            </div>
+            <p class="vd-note">AI 합성 음성으로 만든 시범 녹음입니다 · 실제 통화·병원 응대가 아닙니다.</p>
+          </div>
         </div>
         <div>
           <ul class="csq" aria-label="AI 상담에 바로 물어보기">
@@ -718,6 +765,43 @@ window.CLINIC_CFG = {
     booking: '예약 요청은 접수까지이며, 병원 확인 후 확정 안내를 드립니다. 이 페이지의 「예약 요청」 폼으로 날짜·시간대를 남겨 주시면 접수번호(KMA-…)가 발급됩니다. (시연 데모 — 실제 전송 없음)'
   }
 };
+</script>
+<script>
+/* 음성 상담 미리 듣기(시범 체험) — 한 번에 하나만 재생 */
+(function () {
+  var box = document.getElementById('voiceDemo');
+  if (!box) return;
+  var players = Array.prototype.slice.call(box.querySelectorAll('.vd-item')).map(function (it) {
+    var btn = it.querySelector('.vd-btn'), a = it.querySelector('audio'),
+        fill = it.querySelector('[data-vd-fill]'), t = it.querySelector('[data-vd-time]'),
+        det = it.querySelector('.vd-script');
+    return (btn && a) ? { it: it, btn: btn, a: a, fill: fill, t: t, det: det, total: 0 } : null;
+  }).filter(Boolean);
+  function fmt(s, round) { s = Math.max(0, round ? Math.round(s || 0) : Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function paint(p) {
+    var d = p.a.duration; if (isFinite(d) && d > 0) p.total = d;
+    var cur = p.a.currentTime || 0;
+    if (p.fill) p.fill.style.width = (p.total ? Math.min(100, cur / p.total * 100) : 0) + '%';
+    if (p.t) p.t.textContent = (p.a.paused && cur === 0 && p.total) ? fmt(p.total, true) : fmt(cur, false);
+  }
+  players.forEach(function (p) {
+    p.a.addEventListener('loadedmetadata', function () { p.total = p.a.duration || 0; paint(p); });
+    p.a.addEventListener('play', function () { p.it.classList.add('on'); p.btn.setAttribute('aria-pressed', 'true'); });
+    p.a.addEventListener('pause', function () { p.it.classList.remove('on'); p.btn.setAttribute('aria-pressed', 'false'); paint(p); });
+    p.a.addEventListener('ended', function () { p.it.classList.remove('on'); p.btn.setAttribute('aria-pressed', 'false'); p.a.currentTime = 0; paint(p); });
+    p.a.addEventListener('timeupdate', function () { paint(p); });
+    p.a.addEventListener('error', function () { if (p.t) p.t.textContent = '—'; });
+    p.btn.addEventListener('click', function () {
+      if (p.a.paused) {
+        players.forEach(function (q) { if (q !== p && !q.a.paused) q.a.pause(); });
+        var pr = p.a.play(); if (pr && pr.catch) pr.catch(function () {});
+      } else { p.a.pause(); }
+    });
+    if (p.det) p.det.addEventListener('toggle', function () {
+      if (p.det.open) players.forEach(function (q) { if (q !== p && q.det && q.det.open) q.det.open = false; });
+    });
+  });
+})();
 </script>
 <script src="/assets/kamf-page-registry.js?v=20261229reg8" defer></script>
 <script src="/clinic/demo.js?v=20261227a" defer></script>
