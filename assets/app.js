@@ -26,7 +26,7 @@
     flywheel: { src: 'assets/flywheel.js?v=20261222qrfix1', deps: ['qrcode'], ok: function () { return !!window.KAMF_FLYWHEEL; } },
     'owner-area': { src: 'assets/owner-area.js?v=20261226mapfix1', ok: function () { return !!window.KAMF_OWNER_AREA; } },
     'owner-crm': { src: 'assets/owner-crm.js?v=20261221perf1', deps: ['qrcode', 'flywheel'], ok: function () { return !!window.KAMF_OWNER_CRM; } },
-    'dw-owner': { src: 'assets/dw-owner.js?v=20261227dwowner1', ok: function () { return !!window.KAMF_DW_OWNER; } },
+    'dw-owner': { src: 'assets/dw-owner.js?v=20261231clean1', ok: function () { return !!window.KAMF_DW_OWNER; } },
     'smb-admin': { src: 'assets/smb-admin.js?v=20261229smbadmin1', ok: function () { return !!window.KAMF_SMB_ADMIN; } }
   };
   const kamfLazyPending = {};
@@ -351,6 +351,8 @@
   const KRSYS_PANC_LS = 'https://panc.krsys.net/c/cmvuqlmrt001ktzq5hue8ncpr';
 
   /* ---------------- single-view shell (한 화면에 한 뷰) ---------------- */
+  /* 2026-12-31 — 현장 카메라·시선 센서 / 음악 리모컨 비노출 플래그. 구현·라우팅 표는 그대로 두고, 다시 켤 때 true 로 바꾼다. */
+  const ENABLE_CAM_MUSIC = false;
   const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'preorder', 'smbadmin', 'intake', 'pay', 'area', 'dir', 'verified', 'about', 'dwprice', 'dwmedia', 'dwcam', 'dwmusic'];
   const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', preorder: '#preorder', smbadmin: '#smbadmin', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about', dwprice: '#dwprice', dwmedia: '#dwmedia', dwcam: '#dwcam', dwmusic: '#dwmusic' };
   const HASH_VIEW = {
@@ -406,6 +408,7 @@
   function switchView(name, opts) {
     opts = opts || {};
     if (VIEWS.indexOf(name) < 0) name = 'owner';
+    if (!ENABLE_CAM_MUSIC && (name === 'dwcam' || name === 'dwmusic')) name = 'owner'; /* 2026-12-31 비노출 */
     activeView = name;
     VIEWS.forEach(function (v) {
       const el = document.getElementById('view-' + v);
@@ -15959,11 +15962,18 @@
       chip: ['사장님 등록·요금', 'Owner sign-up · pricing', 'Đăng ký chủ quán · giá', 'オーナー登録・料金', '老闆登錄 · 費用'],
       kw: ['사장', '등록', '무료', '가입', '오너', 'owner', 'register', 'free', 'sign', 'chủ quán', 'đăng ký', 'miễn phí', 'オーナー', '登録', '無料', '老闆', '登錄', '免費'],
       a: [
+      /* hid 2026-12-31 (카메라·시선 센서·음악 리모컨 비노출 · 원문 5개 언어 보존 · 다시 켤 때 아래 문장을 되돌림):
         '로그인 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·손님 질문지·AI 응대가 활성화됩니다. 요금은 기본 캄프 무료(매장 등록·지도 목록·등록비 0원, 5개국어 기본 AI 응대, 사장님 AI 매니저)이고 결제·카드 등록이 없습니다. 카메라·시선 센서와 음악 리모컨 기본 연결도 무료(시범 준비 중)이며, 원가가 드는 추가 기능만 실제로 켤 때 기능별 가격을 먼저 표시합니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
         'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic KAMF is free (store registration and map listing, ₩0 setup fee, basic AI response in 5 languages, owner AI manager) with no payment or card. The camera/gaze sensor and music remote basic connection are also free (pilot in preparation); only cost-bearing add-ons show a per-feature price before you turn them on. Ranking is decided by each AI; KAMF does not guarantee it.',
         'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. KAMF cơ bản miễn phí (đăng ký quán và niêm yết bản đồ, phí đăng ký 0 KRW, AI trả lời cơ bản 5 ngôn ngữ, trợ lý AI chủ quán), không thanh toán, không cần thẻ. Camera/cảm biến ánh nhìn và kết nối cơ bản điều khiển nhạc cũng miễn phí (đang chuẩn bị thí điểm); chỉ tính năng thêm có chi phí mới hiện giá từng tính năng trước khi bật. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
         'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本KAMFは無料（店舗登録・地図掲載・登録料0円、5言語の基本AI応答、オーナーAIマネージャー）で、決済・カード登録はありません。カメラ・視線センサーと音楽リモコンの基本接続も無料（試験準備中）で、原価のかかる追加機能だけ実際に有効にするとき機能別の価格を先に表示します。表示順位は各AIが決め、KAMFは保証しません。',
         '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本 KAMF 免費（店家登錄與地圖列示、登錄費 0 元、五種語言基本 AI 應對、老闆 AI 管理者），不需付款或綁卡。相機・視線感測器與音樂遙控基本連接也免費（試辦準備中），只有耗費成本的加值功能會在開啟前先顯示各功能價格。曝光順序由各 AI 決定，KAMF 不保證。'
+      */
+        '로그인 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·손님 질문지·AI 응대가 활성화됩니다. 요금은 기본 캄프 무료(매장 등록·지도 목록·등록비 0원, 5개국어 기본 AI 응대, 사장님 AI 매니저)이고 결제·카드 등록이 없습니다. 원가가 드는 추가 기능만 실제로 켤 때 기능별 가격을 먼저 표시합니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
+        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic KAMF is free (store registration and map listing, ₩0 setup fee, basic AI response in 5 languages, owner AI manager) with no payment or card. Only cost-bearing add-ons show a per-feature price before you turn them on. Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. KAMF cơ bản miễn phí (đăng ký quán và niêm yết bản đồ, phí đăng ký 0 KRW, AI trả lời cơ bản 5 ngôn ngữ, trợ lý AI chủ quán), không thanh toán, không cần thẻ. Chỉ tính năng thêm có chi phí mới hiện giá từng tính năng trước khi bật. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本KAMFは無料（店舗登録・地図掲載・登録料0円、5言語の基本AI応答、オーナーAIマネージャー）で、決済・カード登録はありません。原価のかかる追加機能だけ実際に有効にするとき機能別の価格を先に表示します。表示順位は各AIが決め、KAMFは保証しません。',
+        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本 KAMF 免費（店家登錄與地圖列示、登錄費 0 元、五種語言基本 AI 應對、老闆 AI 管理者），不需付款或綁卡。只有耗費成本的加值功能會在開啟前先顯示各功能價格。曝光順序由各 AI 決定，KAMF 不保證。'
       ],
       act: 'login'
     },

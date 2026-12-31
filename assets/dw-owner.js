@@ -13,6 +13,9 @@
   'use strict';
   if (window.KAMF_DW_OWNER) return; /* 두 경로(index.html 인라인 로더 · app.js 지연 로더)에서 한 번만 실행 */
   var STORE_KEY = 'indeco-design';
+  /* 2026-12-31 — 현장 카메라·시선 센서 / 음악 리모컨 비노출 플래그. 아래 구현·화면 코드는 그대로 두고,
+     다시 켤 때 이 값만 true 로 바꾼다(메뉴·홈·라우팅이 함께 열린다). */
+  var ENABLE_CAM_MUSIC = false;
   var API = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '');
   var CFG_URL = API + '/v1/kamf/design-works/' + STORE_KEY + '/config';
   var MEDIA_URL = API + '/v1/kamf/design-works/' + STORE_KEY + '/media';
@@ -258,8 +261,10 @@
       '<p class="dw-kicker is-main">🏠 내부 AI 매니저</p>' +
       row('💰', '단가표·가격 세팅', 'data-ow="dwprice"', '평당 기준 단가 4종') +
       row('🖼️', '시공 사진·영상 관리', 'data-ow="dwmedia"', '사진·영상 추가·숨김·순서') +
-      row('🎥', '현장 카메라·시선 센서 (저장 0)', 'data-ow="dwcam"', '시범 준비 중 · 설정 미리보기') +
-      row('🎵', '음악 리모컨', 'data-ow="dwmusic"', '시범 준비 중 · 설정 미리보기') +
+      (ENABLE_CAM_MUSIC
+        ? row('🎥', '현장 카메라·시선 센서 (저장 0)', 'data-ow="dwcam"', '시범 준비 중 · 설정 미리보기') +
+          row('🎵', '음악 리모컨', 'data-ow="dwmusic"', '시범 준비 중 · 설정 미리보기')
+        : '') +
       row('📅', '손님 견적·문의 보기', 'data-ow="reserve"', 'KAMF 견적 접수함') +
       '<p class="dw-kicker is-main">🌐 외부 AI 매니저</p>' +
       link('🔗', '공개 페이지 보기', PUBLIC_URL) +
@@ -303,11 +308,13 @@
           '</div>' +
         '</div>' +
         '<div class="s2-axes" role="group" aria-label="AI 매니저 고르기">' +
-          axisBtn('in', '🏠', '내부 AI 매니저', '단가표·가격 세팅 · 시공 사진·영상 · 현장 카메라·음악') +
+          axisBtn('in', '🏠', '내부 AI 매니저', ENABLE_CAM_MUSIC ? '단가표·가격 세팅 · 시공 사진·영상 · 현장 카메라·음악' : '단가표·가격 세팅 · 시공 사진·영상') +
           axisBtn('out', '🌐', '외부 AI 매니저', '공개 페이지 · AI 검색(GEO) · 자동 가견적 반영') +
         '</div>' +
         '<section class="s2-pane" id="dwS2Pane"' + (st.axis ? '' : ' hidden') + '></section>' +
-        '<p class="ow-note">※ 사장님 화면의 단가표·사진·영상은 실제로 저장되어 공개 페이지에 반영됩니다. 현장 카메라(시선 센서)와 음악 리모컨은 아직 하드웨어·구독 연동 전이라 「시범 준비 중 · 설정 미리보기」로 표시합니다. 얼굴·음성·영상은 저장하지 않습니다.</p>' +
+        (ENABLE_CAM_MUSIC
+          ? '<p class="ow-note">※ 사장님 화면의 단가표·사진·영상은 실제로 저장되어 공개 페이지에 반영됩니다. 현장 카메라(시선 센서)와 음악 리모컨은 아직 하드웨어·구독 연동 전이라 「시범 준비 중 · 설정 미리보기」로 표시합니다. 얼굴·음성·영상은 저장하지 않습니다.</p>'
+          : '<p class="ow-note">※ 사장님 화면의 단가표·사진·영상은 실제로 저장되어 공개 페이지에 반영됩니다.</p>') +
       '</div>';
     renderPane();
   }
@@ -317,8 +324,9 @@
     if (!st.axis) { pane.hidden = true; pane.innerHTML = ''; return; }
     pane.hidden = false;
     if (st.axis === 'in') {
+      var cardItems = ENABLE_CAM_MUSIC ? IN_ITEMS : IN_ITEMS.filter(function (it) { return it[0] !== 'dwcam' && it[0] !== 'dwmusic'; });
       pane.innerHTML = '<h3 class="s2-pane-h">🏠 내부 AI 매니저 — 가게 안에서 일하는 AI</h3><div class="s2-items">' +
-        IN_ITEMS.map(function (it) {
+        cardItems.map(function (it) {
           return '<button type="button" class="s2-item" data-ow="' + it[0] + '">' +
             '<span class="s2-item-ico" aria-hidden="true">' + it[1] + '</span>' +
             '<span class="s2-item-t"><b>' + it[2] + (it[4] ? ' <span class="dw-ow-mini">' + it[4] + '</span>' : '') + '</b><em>' + it[3] + '</em></span>' +
@@ -761,6 +769,13 @@
 
   // ── 화면 렌더 진입 ───────────────────────────────────────────────
   function renderView(name) {
+    /* 2026-12-31 — 비노출 화면(dwcam·dwmusic) 직접 요청은 사장님 홈으로 돌린다 */
+    if (!ENABLE_CAM_MUSIC && (name === 'dwcam' || name === 'dwmusic')) {
+      st.view = 'owner';
+      var homeEl = document.getElementById('ownerHome');
+      if (homeEl) renderHome(homeEl);
+      return;
+    }
     st.view = name;
     if (name === 'dwprice') renderPrice();
     else if (name === 'dwmedia') renderMedia();
