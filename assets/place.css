@@ -3714,19 +3714,24 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 /* 사장님 — 예약 3버튼 화면 (2026-12-30 · 어르신 사장님 눈높이 큰 글씨·큰 버튼 3개) */
 .ow-head .ow-store-h{font-size:26px;letter-spacing:-.03em;}
 .ow-head .ow-lead.ow-lead-1{margin:6px 0 0;font-size:15.5px;line-height:1.5;font-weight:650;color:#33443F;}
-.owb-sec{margin:12px 0 18px;}
-.owb-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;}
+/* 2026-12-31 — 영도 님 피드백 「공간이 좀더 여유있게」: 예약(#reserve) 화면 바깥 좌우 여백·상단 여백 확장 */
+#view-reserve > .container.ow{padding-top:30px;}
+@media (max-width:760px){ #view-reserve > .container.ow{padding-left:22px;padding-right:22px;} }
+#view-reserve .ow-head .ow-lead.ow-lead-1{margin-top:8px;}
+#view-reserve .ow-head .ow-acts{margin-top:20px;}
+.owb-sec{margin:26px 0 22px;}
+.owb-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 8px;justify-content:space-between;margin-bottom:18px;}
 .owb-h{margin:0;font-size:20px;font-weight:850;color:#0E2643;}
-.owb-filters{display:flex;flex-wrap:wrap;gap:6px;}
+.owb-filters{display:flex;flex-wrap:wrap;gap:8px 6px;}
 .owb-sec .owq-fchip{min-height:40px;padding:0 12px;font-size:14.5px;font-weight:800;}
 .owb-sec .owq-fchip b{font-size:13.5px;}
-.owb-list{display:flex;flex-direction:column;gap:12px;}
-.owb-card{border:1px solid #DCE8E3;border-left:5px solid #D99A00;border-radius:16px;background:#fff;padding:14px 14px 12px;box-sizing:border-box;min-width:0;overflow:hidden;}
+.owb-list{display:flex;flex-direction:column;gap:16px;}
+.owb-card{border:1px solid #DCE8E3;border-left:5px solid #D99A00;border-radius:16px;background:#fff;padding:18px 16px 16px;box-sizing:border-box;min-width:0;overflow:hidden;}
 .owb-card.is-ok{border-left-color:#1F8A62;}
 .owb-card.is-off{border-left-color:#B7C0BD;background:#FBFCFC;}
 .owb-card.is-change{border-left-color:#D9541E;}
 .owb-card.is-hold{border-left-color:#3F6FA8;}
-.owb-top{display:flex;align-items:center;gap:8px;min-width:0;}
+.owb-top{display:flex;align-items:center;gap:10px;min-width:0;}
 .owb-who{flex:1 1 auto;min-width:0;font-size:20px;font-weight:850;letter-spacing:-.02em;line-height:1.3;color:#0E2643;overflow-wrap:anywhere;}
 .owb-badge{flex:none;font-size:15px;font-weight:850;line-height:1.35;padding:4px 11px;border-radius:999px;background:#FFF3D6;color:#7A4E00;white-space:nowrap;}
 .owb-card.is-ok .owb-badge{background:#E7F5EE;color:#0B6B4F;}
@@ -3736,8 +3741,8 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .owb-change{margin:9px 0 0;padding:9px 11px;border-radius:10px;background:#FFF1E8;color:#8A2F0C;font-size:18px;font-weight:850;line-height:1.4;letter-spacing:-.02em;overflow-wrap:anywhere;}
 .owb-chgflag{margin:6px 0 0;font-size:14.5px;font-weight:850;color:#9B3A12;}
 .owb-changemoney{margin:6px 0 0;padding:8px 11px;border-radius:10px;background:#FDE6DA;border:1px solid #F3BDA5;color:#7A2A0C;font-size:16.5px;font-weight:800;line-height:1.4;overflow-wrap:anywhere;}
-.owb-memo{margin:8px 0 0;font-size:16.5px;font-weight:650;line-height:1.5;color:#22332E;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
-.owb-acts3{display:grid;grid-template-columns:1.45fr 1fr;gap:8px;margin-top:12px;}
+.owb-memo{margin:12px 0 0;font-size:16.5px;font-weight:650;line-height:1.55;color:#22332E;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.owb-acts3{display:grid;grid-template-columns:1.45fr 1fr;gap:8px;margin-top:16px;}
 .owb-acts3 .owb-ok{grid-column:1 / -1;}
 .owb-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 10px;border-radius:12px;border:2px solid transparent;font-family:inherit;font-size:19px;font-weight:850;letter-spacing:-.02em;line-height:1.2;cursor:pointer;-webkit-appearance:none;appearance:none;box-sizing:border-box;text-align:center;}
 .owb-btn:disabled{opacity:.55;cursor:default;}
@@ -3749,8 +3754,8 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .owb-confirmask{margin-top:8px;padding:10px 12px;border-radius:12px;background:#FCF3F0;border:1px solid #EBD3CB;}
 .owb-confirmask p{margin:0 0 8px;font-size:17px;font-weight:800;color:#5A2A22;}
 .owb-confirmask-acts{display:grid;grid-template-columns:1.2fr 1fr;gap:8px;}
-.owb-hint{margin:10px 0 0;font-size:16.5px;font-weight:750;color:#244C7A;}
-.owb-sheet{margin-top:10px;padding:12px;border-radius:12px;background:#F4F9F7;border:1px solid #CBE3DA;}
+.owb-hint{margin:12px 0 0;font-size:16.5px;font-weight:750;color:#244C7A;}
+.owb-sheet{margin-top:12px;padding:12px;border-radius:12px;background:#F4F9F7;border:1px solid #CBE3DA;}
 .owb-sheet-h{margin:0 0 8px;font-size:18px;font-weight:850;color:#0E2643;}
 .owb-f{display:block;margin:0 0 9px;}
 .owb-f>span{display:block;margin-bottom:4px;font-size:15.5px;font-weight:800;color:#22332E;}
@@ -3759,7 +3764,7 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .owb-f input:focus{outline:3px solid #0E5B52;outline-offset:1px;}
 .owb-sheet-err{margin:6px 0 0;font-size:15.5px;font-weight:800;color:#B3261E;}
 .owb-sheet-acts{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-top:6px;}
-.owb-hist{margin-top:12px;border-top:1px dashed #D7E6E0;padding-top:8px;}
+.owb-hist{margin-top:16px;border-top:1px dashed #D7E6E0;padding-top:12px;}
 .owb-hist>summary{display:inline-flex;align-items:center;min-height:44px;font-size:15.5px;font-weight:800;color:#5B6B66;cursor:pointer;list-style:none;}
 .owb-hist>summary::-webkit-details-marker{display:none;}
 .owb-hist>summary::before{content:'▾';margin-right:6px;font-size:13px;}
@@ -3770,7 +3775,8 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .owb-histlist b{font-weight:850;color:#0E2643;}
 .owb-hd{display:block;color:#33443F;font-weight:650;}
 .owb-empty{padding:8px 0;}
-.owb-card.is-flash{outline:3px solid #F07A12;outline-offset:2px;}
+/* 2026-12-31 — 딥링크 강조: 테두리에 딱 붙지 않게 outline-offset 0 + 부드러운 주황 tint 링·그림자 */
+.owb-card.is-flash{outline:3px solid #F07A12;outline-offset:0;border-radius:16px;box-shadow:0 0 0 5px rgba(240,122,18,.15),0 8px 20px rgba(240,122,18,.18);}
 @media (min-width:900px){ .owb-sec{max-width:820px;} }
 @media (max-width:430px){
   .owb-who{font-size:19px;}
