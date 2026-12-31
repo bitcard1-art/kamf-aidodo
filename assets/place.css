@@ -3780,6 +3780,6 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 }
 
 /* 2026-12-31 — 예약·사전주문·견적 폼 「카카오톡 알림 수신 동의(선택)」 체크 1줄 */
-.pl-kakao-consent{display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.5;color:#334155;font-weight:600;}
+.pl-kakao-consent{display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.5;color:#334155;font-weight:600;}
 .pl-kakao-consent input[type="checkbox"]{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#0E7A5F;}
 .pl-kakao-consent span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
