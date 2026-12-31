@@ -49,6 +49,7 @@ EXTRA_PAGES = [
     ("/guide/menu/", "/guide/menu/"),
     ("/guide/public-notice/", "/guide/public-notice/"),
     ("/consent/", "/consent/"),
+    ("/start/", "/start/"),
 ]
 
 # 사장님 화면이 로그인 게이트 대신 실제 사장님 화면을 그리도록 (검수용 가상 세션 — 아무것도 저장·전송하지 않음)
