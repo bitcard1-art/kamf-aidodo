@@ -43,7 +43,7 @@
     drawerData: ['Nationwide small-business DB', 'CSDL hộ kinh doanh toàn quốc', '全国小規模事業者DB', '全國小微商家資料庫'],
     drawerApply: ['Request a pilot', 'Đăng ký dùng thử', '導入申し込み', '導入申請'],
     aiViewKicker: ['Store AI · Demo', 'AI cửa hàng · Trải nghiệm', '店舗AI · デモ', '店家 AI · 體驗區'],
-    aiViewH1: ['Try the store AI manager right here', 'Thử ngay AI quản lý cửa hàng', '店舗AIマネージャーを今すぐ試す', '立即試用店家 AI 管理者'],
+    aiViewH1: ['The AI manager that gets our shop found and handles guest bookings from request to approval — KAMF', 'AI quản lý giúp tìm thấy quán của chúng ta, từ tiếp nhận đến duyệt đặt chỗ của khách — KAMF', 'AIが私たちのお店を見つけ、お客様の予約受付から承認まで担うAIマネージャー — KAMF', '讓 AI 找到我們的店，從顧客預約受理到核准全程打理的 AI 管理器 — KAMF'],
     aiViewHint: [
       'Tap a suggestion chip to change both the chat and the result. Guest requests, bookings and verification open from ☰ Work.',
       'Nhấn một gợi ý là hội thoại và kết quả cùng đổi. Yêu cầu khách, đặt bàn và xác minh mở từ ☰ Công việc.',
@@ -859,8 +859,8 @@ footTag: [
   /* meta per language */
   const META = {
     ko: {
-      title: '매장 찾기 · 소상공인 매장 AI 매니저 — AIDODO KAMF | kamf.aidodo.kr',
-      desc: '매장 찾기 · 소상공인 매장 AI 매니저 — 공개된 매장 기본 정보를 외부 AI가 찾기 쉽게 정리하고, 사장님이 로그인해 무료로 시작한 매장은 메뉴·예약·상담까지 AI가 응대합니다. 공개 매장은 누구나 검색하고, 사장님은 기본 무료로 시작합니다.'
+      title: 'AI가 우리 가게를 찾고, 손님 예약 접수부터 승인까지 챙겨 주는 AI 매니저 — 캄프 | AIDODO KAMF',
+      desc: 'AI가 우리 가게를 찾고, 손님 예약 접수부터 승인까지 챙겨 주는 AI 매니저 — 캄프. 공개된 매장 기본 정보를 외부 AI가 찾기 쉽게 정리하고, 사장님이 로그인해 무료로 시작한 매장은 메뉴·예약·상담까지 AI가 응대합니다. 공개 매장은 누구나 검색하고, 사장님은 기본 무료로 시작합니다.'
     },
     en: {
       title: 'AIDODO integrated DB · Stores AI finds, features the owner opens | kamf.aidodo.kr',

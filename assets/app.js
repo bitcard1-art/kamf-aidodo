@@ -4769,7 +4769,8 @@
         /* 2026-12-29 — 캄프 진단 TOP 2: 첫 화면 한 줄 정체성 + 큰 버튼 1개(내 가게 무료로 시작 → /consent/).
            지도·검색·칩·결과 목록은 그대로 두고 지도 위에 한 줄 안내와 버튼 하나만 얹는다. */
         '<div class="df-hero" id="dfHero" aria-label="' + L5('캄프 한눈에 보기', 'KAMF at a glance', 'KAMF trong một cái nhìn', 'KAMFの概要', 'KAMF 一目了然') + '">' +
-          '<p class="df-hero-t">' + L5('AI가 내 가게를 찾아 예약·주문·견적 받아 주는 무료 지도', 'The free map where AI finds my shop and takes bookings, orders and quotes', 'Bản đồ miễn phí — AI tìm thấy quán tôi và nhận đặt chỗ, đặt hàng, báo giá', 'AIがお店を見つけて予約・注文・見積もりを受け取ってくれる無料の地図', 'AI 找得到我的店，還能接預約、點餐與報價的免費地圖') + '</p>' +
+          /* 2026-12-31 의장 확정 1번 슬로건 — 캄프 메인 카피 */
+          '<p class="df-hero-t">' + L5('AI가 우리 가게를 찾고, 손님 예약 접수부터 승인까지 챙겨 주는 AI 매니저 — 캄프', 'The AI manager that gets our shop found and handles guest bookings from request to approval — KAMF', 'AI quản lý giúp tìm thấy quán của chúng ta, từ tiếp nhận đến duyệt đặt chỗ của khách — KAMF', 'AIが私たちのお店を見つけ、お客様の予約受付から承認まで担うAIマネージャー — KAMF', '讓 AI 找到我們的店，從顧客預約受理到核准全程打理的 AI 管理器 — KAMF') + '</p>' +
           '<a class="df-hero-cta" href="/consent/">' +
             '<span class="df-hero-cta-t">' + L5('내 가게 무료로 시작 →', 'Start my shop free →', 'Bắt đầu quán của tôi miễn phí →', 'お店を無料で始める →', '免費開始我的店家 →') + '</span>' +
             '<span class="df-hero-cta-s">' + L5('0원 · 카드 없음 · 1분', '₩0 · no card · 1 min', '0 đồng · không cần thẻ · 1 phút', '0円・カード不要・1分', '0 元 · 免綁卡 · 1 分鐘') + '</span>' +
