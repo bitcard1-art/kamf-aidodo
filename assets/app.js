@@ -13271,6 +13271,110 @@
     else if (t.hasAttribute('data-owbsheetmsg')) owBook.sheetVals.msg = t.value;
   });
 
+  /* ── 사장님 콘솔 — 「예약·문의 알림 받을 담당자 이메일」 1줄 (2026-12-31 · 담당자 1줄 알림 위임) ──
+     GET /v1/kamf/owner/notify-settings?store_key=…   담당자 1줄 상태(사장님 로그인 + 매장 소유 가드)
+     PUT /v1/kamf/owner/notify-settings { store_key, manager_email }   저장(비우면 사장님 본인) · 확인 메일 1통
+     · 비우면 사장님 본인(동의 이메일) — 외부 주소는 이 칸에 넣고 확인 1회를 마치면 사용.
+     · 담당자는 가입·로그인 없이 메일 링크로 그 요청 1건만 확인·승인·보류한다. */
+  let owMgr = { key: '', loading: false, data: null, busy: false, msg: '', msgKind: '' };
+  function owMgrBadgeClass(d) {
+    if (d.verified && d.manager_email) return 'is-ok';
+    if (d.pending_email) return owMgr.msgKind === 'err' ? 'is-err' : 'is-wait';
+    return 'is-off';
+  }
+  function owMgrStatusText(d) {
+    if (d.verified && d.manager_email) return '✓ ' + L5('확인됨', 'Verified', 'Đã xác nhận', '確認済み', '已確認') + (d.verified_at ? ' · ' + owBookKst(d.verified_at) : '');
+    if (d.pending_email) {
+      if (owMgr.msgKind === 'err') return L5('메일을 보내지 못했습니다 — 다시 저장', 'Could not send the email — save again', 'Không gửi được email — hãy lưu lại', 'メールを送信できませんでした — もう一度保存', '郵件寄送失敗 — 請重新儲存');
+      return L5('확인 대기', 'Waiting for confirmation', 'Chờ xác nhận', '確認待ち', '等待確認') + (d.pending_expires_at ? ' · ' + owBookKst(d.pending_expires_at) + L5('까지', '', '', 'まで', '前') : '');
+    }
+    return L5('미설정', 'Not set', 'Chưa thiết lập', '未設定', '未設定') + ' — ' + L5('사장님 본인(동의 이메일)으로 갑니다', 'Goes to you (consent email)', 'Gửi cho chủ quán (email đồng ý)', '店主本人（同意メール）に届きます', '寄給老闆本人（同意郵件）');
+  }
+  function owMgrRedraw() {
+    const host = document.getElementById('owMgrNotify');
+    if (!host) return;
+    const d = owMgr.data;
+    const label = L5('예약·문의 알림 받을 담당자 이메일 (비우면 사장님 본인)', 'Email of the staff member who gets booking/inquiry alerts (empty = you)', 'Email người nhận thông báo đặt chỗ/hỏi hàng (trống = chủ quán)', '予約・問い合わせ通知を受け取る担当者メール（空欄＝店主本人）', '接收預約／詢問通知的承辦人電子郵件（留空＝老闆本人）');
+    const help = L5('저장하면 그 주소로 확인 메일이 1통 가고, 확인을 누르면 새 예약·문의부터 그 주소로 알림이 갑니다. 담당자는 가입 없이 메일 링크로 그 요청 1건만 확인·승인·보류할 수 있습니다.', 'We send one confirmation email to that address. Once confirmed, new bookings and inquiries go there. No sign-up — they confirm, approve or hold that single request from the link.', 'Chúng tôi gửi 1 email xác nhận tới địa chỉ đó. Sau khi xác nhận, đặt chỗ/hỏi hàng mới sẽ gửi tới đó. Không cần đăng ký — họ xác nhận, duyệt hoặc tạm giữ đúng 1 yêu cầu qua liên kết.', 'その宛先に確認メールを1通送ります。確認を押すと新しい予約・問い合わせからその宛先に届きます。担当者は登録なしでメールのリンクからその1件だけ確認・承認・保留できます。', '儲存後會寄一封確認郵件到該地址。按下確認後，新的預約與詢問就會寄到那裡。承辦人不必註冊，透過郵件連結只處理該 1 件（確認、核准、暫留）。');
+    if (!d) { host.innerHTML = ''; return; }
+    if (d.available === false) {
+      host.innerHTML = '<section class="ow-mgr" id="owMgrBox"><label class="ow-mgr-l" id="owMgrL">' + esc(label) + '</label>' +
+        '<p class="ow-mgr-help">' + esc(L5('담당자 알림 저장소가 아직 준비되지 않았습니다 — 지금은 사장님 본인(동의 이메일)으로 갑니다.', 'Staff alert settings are not ready yet — alerts go to you (consent email).', 'Kho cài đặt thông báo người phụ trách chưa sẵn sàng — hiện gửi cho chủ quán (email đồng ý).', '担当者通知の保存先はまだ準備中です — 今は店主本人（同意メール）に届きます。', '承辦人通知設定尚未就緒 — 目前寄給老闆本人（同意郵件）。')) + '</p></section>';
+      return;
+    }
+    const val = d.pending_email || d.manager_email || '';
+    const badgeCls = owMgrBadgeClass(d);
+    const status = owMgrStatusText(d);
+    host.innerHTML = '<section class="ow-mgr" id="owMgrBox" aria-labelledby="owMgrL">' +
+      '<label class="ow-mgr-l" id="owMgrL" for="owMgrEmail">' + esc(label) + '</label>' +
+      '<div class="ow-mgr-row">' +
+        '<input id="owMgrEmail" type="email" inputmode="email" autocomplete="off" maxlength="320" value="' + esc(val) + '" placeholder="manager@example.com" aria-describedby="owMgrHelp">' +
+        '<button type="button" class="btn btn-primary btn-sm" data-owmgrsave' + (owMgr.busy ? ' disabled' : '') + '>' + esc(L5('저장', 'Save', 'Lưu', '保存', '儲存')) + '</button>' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-owmgrclear' + (owMgr.busy ? ' disabled' : '') + '>' + esc(L5('비움', 'Clear', 'Xóa', 'クリア', '清除')) + '</button>' +
+      '</div>' +
+      '<span class="ow-mgr-badge ' + badgeCls + '" role="status">' + esc(status) + '</span>' +
+      (owMgr.msg ? '<p class="ow-mgr-msg' + (owMgr.msgKind === 'err' ? ' is-err' : '') + '" role="status">' + esc(owMgr.msg) + '</p>' : '') +
+      '<p class="ow-mgr-help" id="owMgrHelp">' + esc(help) + '</p>' +
+      '</section>';
+  }
+  function owMgrLoad(key) {
+    const k = key || owQuoteStoreKey();
+    const same = owMgr.key === k;
+    owMgr = Object.assign({}, owMgr, { key: k, loading: true, data: same ? owMgr.data : null, msg: same ? owMgr.msg : '', msgKind: same ? owMgr.msgKind : '' });
+    owMgrRedraw();
+    return fetch(API_BASE + '/v1/kamf/owner/notify-settings?store_key=' + encodeURIComponent(k), { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }).catch(function () { return { ok: r.ok, status: r.status, body: {} }; }); })
+      .then(function (res) {
+        owMgr.loading = false;
+        if (res.status === 401 || res.status === 403) { owMgr.data = null; owMgrRedraw(); return; }
+        if (!res.ok || !res.body.ok) { owMgr.data = null; owMgrRedraw(); return; }
+        owMgr.data = res.body;
+        owMgrRedraw();
+      })
+      .catch(function () { owMgr.loading = false; owMgrRedraw(); });
+  }
+  function owMgrSave(clear) {
+    if (owMgr.busy) return;
+    const k = owMgr.key || owQuoteStoreKey();
+    const inp = document.getElementById('owMgrEmail');
+    const email = clear ? '' : (inp ? String(inp.value || '').trim() : '');
+    if (!clear && !email) { owMgrSave(true); return; }
+    if (!clear && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      owMgr.msg = L5('이메일 주소 형식을 확인해 주세요.', 'Please check the email address.', 'Vui lòng kiểm tra địa chỉ email.', 'メールアドレスの形式を確認してください。', '請確認電子郵件格式。');
+      owMgr.msgKind = 'err';
+      owMgrRedraw();
+      return;
+    }
+    owMgr.busy = true; owMgr.msg = ''; owMgr.msgKind = '';
+    owMgrRedraw();
+    fetch(API_BASE + '/v1/kamf/owner/notify-settings', {
+      method: 'PUT', credentials: 'include', headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ store_key: k, manager_email: email }),
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }).catch(function () { return { ok: r.ok, status: r.status, body: {} }; }); })
+      .then(function (res) {
+        owMgr.busy = false;
+        if (res.status === 401 || res.status === 403) { toast((res.body && res.body.message_ko) || L5('사장님 로그인 후 저장할 수 있습니다.', 'Sign in as the owner to save.', 'Đăng nhập chủ quán để lưu.', 'オーナーログイン後に保存できます。', '請以老闆身分登入後儲存。')); owMgrRedraw(); return; }
+        if (!res.ok || !res.body.ok) {
+          owMgr.msg = (res.body && res.body.message_ko) || L5('저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not save. Please try again.', 'Không lưu được. Vui lòng thử lại.', '保存できませんでした。もう一度お試しください。', '無法儲存，請稍後再試。');
+          owMgr.msgKind = 'err';
+          owMgrRedraw();
+          return;
+        }
+        owMgr.data = Object.assign({}, owMgr.data || {}, res.body);
+        owMgr.msg = res.body.message_ko || L5('저장했습니다.', 'Saved.', 'Đã lưu.', '保存しました。', '已儲存。');
+        owMgr.msgKind = (res.body.verify_sent === false && res.body.verify_error) ? 'err' : 'ok';
+        owMgrRedraw();
+        try { toast(owMgr.msg); } catch (e0) {}
+      })
+      .catch(function () {
+        owMgr.busy = false;
+        owMgr.msg = L5('저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Could not save. Please try again.', 'Không lưu được. Vui lòng thử lại.', '保存できませんでした。もう一度お試しください。', '無法儲存，請稍後再試。');
+        owMgr.msgKind = 'err';
+        owMgrRedraw();
+      });
+  }
+
   function renderOwnerReserve() {
     const host = document.querySelector('#owReserveBody');
     if (!host) return;
@@ -13286,12 +13390,15 @@
         '<button type="button" class="btn btn-ghost btn-sm" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
       '</div>' +
       '</div>' +
+      '<div id="owMgrNotify"></div>' +
       '<div id="owBookBody" aria-live="polite"></div>' +
       '<div id="owQuoteBody" aria-live="polite"></div>';
     owQuote.key = '';
     owQuoteLoad(key);
     owBook.key = '';
     owBookLoad(key);
+    owMgr.key = '';
+    owMgrLoad(key);
   }
 
   /* ════════════════════════════════════════════════════════════════
@@ -14702,6 +14809,8 @@
     return null;
   }
   const OW_SECTOR_HINTS = [
+    /* 2026-12-31 — 세무·회계·노무·법무·특허 사무소는 소상공인(동네 가게)이 아니라 4그룹 중 「일반 기업」(corp)으로 먼저 분류한다. */
+    { id: 'corp', re: /세무사|세무회계|세무법인|회계사|회계법인|공인회계사|노무사|노무법인|공인노무사|법무사|법무법인|변호사|법률사무소|특허법률|특허법인|변리사|관세사|관세법인|행정사|tax accountant|accounting firm|law firm|law office|attorney|lawyer|patent attorney/i },
     { id: 'vet', re: /동물병원|동물의료|반려동물/ },
     { id: 'clinic', re: /병원|의원|피부과|성형외과|치과|한의원|클리닉|의료재단/ },
     { id: 'build', re: /인테리어|건설|건축|시공|리모델링|디자인웍스/ },
@@ -18572,7 +18681,9 @@
         owqToggleBtn.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
         return;
       }
-      if (t.closest('[data-owqrefresh]')) { e.preventDefault(); owQuoteLoad(owQuoteStoreKey()); try { owBookLoad(owQuoteStoreKey()); } catch (e0) {} return; }
+      if (t.closest('[data-owqrefresh]')) { e.preventDefault(); owQuoteLoad(owQuoteStoreKey()); try { owBookLoad(owQuoteStoreKey()); } catch (e0) {} try { owMgrLoad(owQuoteStoreKey()); } catch (e0) {} return; }
+      if (t.closest('[data-owmgrsave]')) { e.preventDefault(); owMgrSave(false); return; }
+      if (t.closest('[data-owmgrclear]')) { e.preventDefault(); owMgrSave(true); return; }
       const owqApprove = t.closest('[data-owqapprove]');
       if (owqApprove) { e.preventDefault(); owQuoteReply(owqApprove.getAttribute('data-owqapprove'), { decision: 'approve_draft' }); return; }
       const owqDecline = t.closest('[data-owqdecline]');

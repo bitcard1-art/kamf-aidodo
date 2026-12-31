@@ -3678,6 +3678,29 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 }
 
 /* ════════════════════════════════════════════════════════════════
+   🧑‍💼 담당자 1줄 알림 위임 — 예약 화면(#reserve) 1줄 입력 + 상태 배지 (2026-12-31)
+   · 모바일 390px: 입력칸 100% · 18px 글씨 · 가로 넘침 0
+   ════════════════════════════════════════════════════════════════ */
+.ow-mgr{margin:0 0 14px;padding:14px;border:1px solid #CFE3DB;border-radius:14px;background:#F7FBF9;box-sizing:border-box;max-width:100%;overflow-wrap:anywhere;}
+.ow-mgr-l{display:block;margin:0 0 6px;font-size:15px;font-weight:800;color:#123D36;line-height:1.4;word-break:keep-all;}
+.ow-mgr-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;min-width:0;}
+.ow-mgr-row input{flex:1 1 220px;min-width:0;width:100%;min-height:44px;border:1px solid #D5E2DD;border-radius:10px;padding:0 10px;font-size:18px;background:#fff;box-sizing:border-box;font-family:inherit;color:#0f172a;}
+.ow-mgr-row .btn{flex:none;min-height:44px;font-size:15px;padding:0 14px;}
+.ow-mgr-badge{display:inline-block;margin:9px 0 0;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:800;line-height:1.4;max-width:100%;box-sizing:border-box;}
+.ow-mgr-badge.is-off{background:#EEF1F5;color:#475569;border:1px solid #CBD5E1;}
+.ow-mgr-badge.is-wait{background:#FFF7E6;color:#9A5B00;border:1px solid #FFD58A;}
+.ow-mgr-badge.is-ok{background:#E8F8EE;color:#166534;border:1px solid #9FD9B4;}
+.ow-mgr-badge.is-err{background:#FDECEC;color:#B42318;border:1px solid #F5B5AE;}
+.ow-mgr-msg{margin:8px 0 0;font-size:13.5px;font-weight:700;color:#0E5B52;line-height:1.45;word-break:keep-all;}
+.ow-mgr-msg.is-err{color:#B42318;}
+.ow-mgr-help{margin:8px 0 0;font-size:13px;color:#42544F;line-height:1.5;word-break:keep-all;}
+@media (max-width:430px){
+  .ow-mgr{padding:11px;}
+  .ow-mgr-row input{flex:1 1 100%;}
+  .ow-mgr-row .btn{flex:1 1 auto;}
+}
+
+/* ════════════════════════════════════════════════════════════════
    🔔 사장님 새 예약·주문 알림 — 상단 알림 버튼·배지 + 화면 맨 위 고정 배너 (2026-12-29)
    ════════════════════════════════════════════════════════════════ */
 .ow-alert-slot{width:100%;max-width:var(--max,1180px);margin:0 auto;padding:10px 26px 0;box-sizing:border-box;}
