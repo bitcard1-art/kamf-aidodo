@@ -9901,6 +9901,38 @@
     dfNoteArgs = { intent: intent, matched: matched, all: all, active: active, ikCount: ikCount, effQuery: effQuery, pilotHere: pilotHere, dongFilter: dongFilter };
     dfRenderAiNote();
   }
+  /* 0건 빈 화면 다음 행동(2026-12-31) — ① 내 가게·업종 1분 등록 ② 프리랜서·전문가 PRO 안내
+     ③ 전체 업종으로 다시 찾기 ④ 오타·띄어쓰기 팁 + 인기 업종 칩. 큰 버튼(44px+)·큰 글씨. */
+  function dfZeroActsHtml(q, region) {
+    const w = String(q || '').trim();
+    const href = '/consent/?name=' + encodeURIComponent(w) + '&cat=&city=' + encodeURIComponent(region || '');
+    const zchips = [
+      ['음식', L5('맛집', 'Food', 'Món ăn', 'グルメ', '美食'), '🍽️'],
+      ['비알코올', L5('카페', 'Cafe', 'Cà phê', 'カフェ', '咖啡'), '☕'],
+      ['숙박', L5('호텔', 'Hotels', 'Khách sạn', 'ホテル', '飯店'), '🛏️'],
+      ['병원', L5('병원', 'Hospitals', 'Bệnh viện', '病院', '医院'), '🏥'],
+      ['주유소', L5('주유소', 'Gas', 'Trạm xăng', 'ガソリン', '加油站'), '⛽']
+    ];
+    return '<div class="df-zero-acts">' +
+      '<p class="df-zero-lead">' + L5('찾는 가게가 없나요?', 'Can’t find the shop?', 'Không thấy quán bạn cần?', '探しているお店がありませんか？', '找不到想找的店嗎？') + '</p>' +
+      '<a class="df-zact df-zact-p" id="dfZeroClaim" href="' + esc(href) + '">' +
+        L5('이 가게·업종 1분 만에 등록하기 →', 'Register this shop or category in 1 minute →', 'Đăng ký quán hoặc ngành này trong 1 phút →', 'このお店・業種を1分で登録する →', '1 分鐘登記這家店・這個業別 →') + '</a>' +
+      '<div class="df-zero-pro">' +
+        '<a class="df-zact" id="dfZeroPro" href="https://pro.aidodo.kr/" target="_blank" rel="noopener">' +
+          L5('프리랜서·전문가인가요? PRO 안내 →', 'Freelancer or specialist? See PRO →', 'Bạn là freelancer hay chuyên gia? Xem PRO →', 'フリーランス・専門家の方は？PRO案内 →', '你是自由業・專家嗎？PRO 說明 →') + '</a>' +
+        '<span class="df-zero-pro-s">' + L5('주소 비공개·활동 지역 기반 — 통합 등록 준비 중', 'Address stays private · based on your service area — unified sign-up coming soon', 'Không công khai địa chỉ · theo khu vực hoạt động — đang chuẩn bị đăng ký thống nhất', '住所非公開・活動地域ベース — 統合登録を準備中', '地址不公開・依活動地區 — 整合登記準備中') + '</span>' +
+      '</div>' +
+      '<button type="button" class="df-zact" data-dzero-clear>' +
+        L5('전체 업종으로 다시 찾기', 'Search all categories again', 'Tìm lại tất cả ngành', '全業種で探し直す', '重新搜尋所有業別') + '</button>' +
+      '<p class="df-zero-tip">' + L5('오타나 띄어쓰기를 확인해 보세요.', 'Please check for typos or spacing.', 'Hãy kiểm tra lỗi chính tả hoặc khoảng cách.', '誤字や区切りをご確認ください。', '請確認是否有錯字或空格。') + ' ' +
+        L5('인기 업종:', 'Popular:', 'Phổ biến:', '人気の業種:', '熱門業別：') + '</p>' +
+      '<div class="df-zero-chips" role="group" aria-label="' + L5('인기 업종', 'Popular categories', 'Ngành phổ biến', '人気の業種', '熱門業別') + '">' +
+        zchips.map(function (c) {
+          return '<button type="button" class="df-chip df-zchip" data-dchip="' + c[0] + '" data-dzero-chip aria-pressed="false"><span class="df-chip-ico" aria-hidden="true">' + c[2] + '</span>' + c[1] + '</button>';
+        }).join('') +
+      '</div>' +
+    '</div>';
+  }
   function dfRenderAiNote() {
     const box = document.querySelector('#dfAiNote');
     if (!box || !dfNoteArgs) return;
@@ -9970,7 +10002,8 @@
       box.hidden = false;
       box.innerHTML =
         '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
-        '<p class="df-ai-body">' + L5('현재 지역' + (region ? '(' + region + ')' : '') + '에서도, 전국에서도 “' + Lb + '”와(과) 이름이 일치하는 매장을 찾지 못했습니다. 상호를 다시 확인해 보세요.', 'No name match for “' + Lb + '” in this area or nationwide. Please check the spelling.', 'Không tìm thấy tên trùng “' + Lb + '”' + (region ? ' ở ' + region : '') + ' hay trên toàn quốc. Hãy kiểm tra lại tên.', (region ? region + 'でも' : 'この地域でも') + '全国でも「' + Lb + '」と名前が一致する店舗が見つかりませんでした。店名をご確認ください。', (region ? region + '與' : '目前在') + '全國都找不到名稱與「' + Lb + '」相符的店家。請確認店名。') + '</p>';
+        '<p class="df-ai-body">' + L5('현재 지역' + (region ? '(' + region + ')' : '') + '에서도, 전국에서도 “' + Lb + '”와(과) 이름이 일치하는 매장을 찾지 못했습니다. 상호를 다시 확인해 보세요.', 'No name match for “' + Lb + '” in this area or nationwide. Please check the spelling.', 'Không tìm thấy tên trùng “' + Lb + '”' + (region ? ' ở ' + region : '') + ' hay trên toàn quốc. Hãy kiểm tra lại tên.', (region ? region + 'でも' : 'この地域でも') + '全国でも「' + Lb + '」と名前が一致する店舗が見つかりませんでした。店名をご確認ください。', (region ? region + '與' : '目前在') + '全國都找不到名稱與「' + Lb + '」相符的店家。請確認店名。') + '</p>' +
+        dfZeroActsHtml(effQ || dirQuery, region);
       return;
     }
     if (gpPending && total === 0) {
@@ -9994,7 +10027,9 @@
     box.innerHTML =
       '<div class="df-ai-head">' + PL_ICON.ai + '<b>' + L5('AI 한 줄 요약', 'AI one-line summary', 'Tóm tắt một dòng của AI', 'AIの一行要約', 'AI 一行摘要') + '</b></div>' +
       dongNote + regNote +
-      '<p class="df-ai-body">' + body + '</p>' + cmpHtml;
+      '<p class="df-ai-body">' + body + '</p>' +
+      ((total === 0 && !gpPending) ? dfZeroActsHtml(effQ || dirQuery, region) : '') +
+      cmpHtml;
   }
 
   function dirChipLabel(k) {
@@ -18223,6 +18258,32 @@
       if (h3m) {
         e.preventDefault();
         dfH3More(h3m.getAttribute('data-h3-more'));
+        return;
+      }
+      /* 0건 안내 카드의 인기 업종 칩 — 검색어를 비우고 그 업종만 새로 찾는다 */
+      const dzeroChip = t.closest('[data-dzero-chip]');
+      if (dzeroChip) {
+        e.preventDefault();
+        const zin = document.getElementById('dirSearch');
+        if (zin) zin.value = '';
+        dirQuery = ''; dirSit = '';
+        dirChip = dzeroChip.dataset.dchip || '';
+        dfSyncSearchClear(); dfSgHide();
+        if (dfDetail) dfExitDetailUi();
+        try { dfHistPushResults(); } catch (e) {}
+        dfRunSearch(true);
+        return;
+      }
+      /* 0건 안내 카드의 「전체 업종으로 다시 찾기」 — 검색어 비우고 첫 화면 복구 */
+      const dzeroClear = t.closest('[data-dzero-clear]');
+      if (dzeroClear) {
+        e.preventDefault();
+        const zcin = document.getElementById('dirSearch');
+        if (zcin) { zcin.value = ''; try { zcin.focus(); } catch (e2) {} }
+        dirQuery = ''; dirChip = ''; dirSit = '';
+        dfSyncSearchClear(); dfSgHide();
+        if (dfDetail) dfExitDetailUi();
+        if (!dfHistClearSearch()) dfRunSearch(false);
         return;
       }
       const chipBtn = t.closest('[data-dchip]');

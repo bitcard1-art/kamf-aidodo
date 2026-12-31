@@ -3812,3 +3812,21 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 .pl-kakao-consent{display:flex;flex-direction:row;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.5;color:#334155;font-weight:600;}
 .pl-kakao-consent input[type="checkbox"]{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#0E7A5F;}
 .pl-kakao-consent span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;}
+
+/* 2026-12-31 — 0건 빈 화면 다음 행동 카드 (① 1분 무료 등록 ② PRO 안내 ③ 전체 업종으로 다시 찾기 ④ 팁·인기 칩) */
+.df-zero-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;padding:14px;border:1px solid #CBE3DA;border-radius:14px;background:#F4F9F7;box-sizing:border-box;max-width:100%;}
+.df-zero-lead{flex:0 0 100%;margin:0;font-size:16px;font-weight:800;color:#0E2643;line-height:1.4;}
+.df-zero-acts .df-zact{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:12px;border:1.5px solid #0E7A5F;background:#fff;font-family:inherit;font-size:16px;font-weight:800;color:#0B4F44;text-decoration:none;cursor:pointer;line-height:1.3;text-align:center;box-sizing:border-box;max-width:100%;white-space:normal;}
+.df-zero-acts .df-zact:hover{background:#EAF5F1;}
+.df-zero-acts .df-zact:focus-visible{outline:3px solid #0E7A5F;outline-offset:2px;}
+.df-zero-acts .df-zact-p{background:#0E7A5F;border-color:#0E7A5F;color:#fff;flex:1 1 100%;}
+.df-zero-acts .df-zact-p:hover{background:#0B6350;}
+.df-zero-pro{display:flex;flex-direction:column;gap:4px;flex:1 1 100%;min-width:0;}
+.df-zero-pro-s{font-size:14px;font-weight:650;color:#4A5A55;line-height:1.45;}
+.df-zero-tip{flex:0 0 100%;margin:2px 0 0;font-size:15px;font-weight:650;color:#33443F;line-height:1.5;}
+.df-zero-chips{display:flex;flex-wrap:wrap;gap:8px;flex:0 0 100%;min-width:0;}
+.df-zero-chips .df-zchip{height:44px;padding:0 14px;font-size:15px;font-weight:750;color:#22352F;}
+@media (max-width:430px){
+  .df-zero-acts{padding:12px;gap:8px;}
+  .df-zero-acts .df-zact{width:100%;padding:0 12px;font-size:15.5px;}
+}
