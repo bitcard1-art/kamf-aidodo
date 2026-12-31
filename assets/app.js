@@ -3254,6 +3254,7 @@
             '<label class="pl-field wide">' + L5('요청 (선택)', 'Request (optional)', 'Yêu cầu (tuỳ chọn)', 'ご希望（任意）', '需求（選填）') +
               '<textarea name="memo" maxlength="200" placeholder="' + memoPh + '"></textarea>' +
             '</label>' +
+            '<label class="pl-field wide pl-kakao-consent"><input type="checkbox" name="kakao_notify_consent" value="1"> <span>' + L5('카카오톡 알림 수신 동의(선택) — 예약 접수·확정·변경 안내를 카카오톡으로 받습니다. 동의하지 않아도 예약 요청은 그대로 접수됩니다.', 'KakaoTalk notification consent (optional) — receive booking received/confirmed/change notices on KakaoTalk. Your request is received either way.', 'Đồng ý nhận thông báo KakaoTalk (tuỳ chọn) — nhận tin tiếp nhận/xác nhận/thay đổi qua KakaoTalk. Không đồng ý vẫn được tiếp nhận.', 'カカオトーク通知の受信に同意（任意）— 予約の受付・確定・変更のお知らせをカカオトークで受け取ります。同意しなくても予約は受け付けます。', '同意接收 KakaoTalk 通知（選填）— 以 KakaoTalk 接收預約受理、確認、變更通知。不同意仍會受理預約。') + '</span></label>' +
             '<div class="pl-field wide pl-reqbtns" style="flex-direction:row;gap:8px">' +
               '<button class="pl-btn p" type="submit">' + L5('예약 요청 보내기', 'Send booking request', 'Gửi yêu cầu đặt bàn', '予約リクエストを送る', '送出訂位申請') + '</button>' +
               '<button class="pl-btn" type="button" data-aropen>' + PL_ICON.ai + L5('AI에게 묻기', 'Ask the AI', 'Hỏi AI', 'AIに聞く', '問 AI') + '</button>' +
@@ -7506,6 +7507,7 @@
         '<label class="pl-field wide">' + L5('연락처', 'Contact', 'Liên hệ', '連絡先', '聯絡方式') + ' *' +
           '<input type="tel" name="contact" maxlength="120" required value="' + esc(keep.contact || '') + '" placeholder="' + esc(L5('전화번호 또는 이메일 (마스킹본만 저장)', 'phone or email (masked only)', 'điện thoại hoặc email (chỉ lưu dạng ẩn)', '電話番号またはメール（マスクして保存）', '電話或電子郵件（僅儲存遮蔽版）')) + '"></label>' +
         fields +
+        '<label class="pl-field wide pl-kakao-consent"><input type="checkbox" name="kakao_notify_consent" value="1"> <span>' + L5('카카오톡 알림 수신 동의(선택) — 요청 접수·사장님 회신 안내를 카카오톡으로 받습니다. 동의하지 않아도 요청은 그대로 접수됩니다.', 'KakaoTalk notification consent (optional) — receive request received / owner reply notices on KakaoTalk. Your request is received either way.', 'Đồng ý nhận thông báo KakaoTalk (tuỳ chọn) — nhận tin tiếp nhận / phản hồi của quán qua KakaoTalk. Không đồng ý vẫn được tiếp nhận.', 'カカオトーク通知の受信に同意（任意）— 受付・店舗からの返信のお知らせをカカオトークで受け取ります。同意しなくても受け付けます。', '同意接收 KakaoTalk 通知（選填）— 以 KakaoTalk 接收受理與店家回覆通知。不同意仍會受理請求。') + '</span></label>' +
         '<p class="qm-confirm">' + L5('이 요청은 견적 요청이며 계약이 아닙니다. 위 범위는 공개 단가 기준 참고값이고 확정 견적이 아닙니다. 연락처는 사장님이 회신을 승인할 때만 이 매장 1곳에 전달됩니다.', 'This is a quote request, not a contract. Any range is a reference based on public rates, not a confirmed quote. Your contact is shared only with this one store when the owner approves the reply.', 'Đây là yêu cầu báo giá, không phải hợp đồng. Khoảng giá chỉ là tham chiếu và không phải báo giá chốt.', 'これは見積依頼で契約ではありません。範囲は公開単価の参考値で確定見積ではありません。', '這是報價請求，非合約。範圍為公開單價參考值，非確定報價。') + '</p>' +
         '<div class="qm-submit-row">' +
           '<button type="submit" class="pl-btn p" id="dfQuoteSend">' + L5('견적 요청 접수', 'Send the quote request', 'Gửi yêu cầu báo giá', '見積依頼を送信', '送出報價請求') + '</button>' +
@@ -7649,6 +7651,7 @@
         budget_range: budget || undefined,
         process_tags: tags,
         message: message,
+        kakao_notify_consent: !!(form.querySelector('input[name="kakao_notify_consent"]') && form.querySelector('input[name="kakao_notify_consent"]').checked),
         lang: (lang === 'en') ? 'en' : 'ko',
         idempotency_key: idem
       })
@@ -10791,7 +10794,7 @@
       memo ? L5('요청: ', 'Request: ', 'Yêu cầu: ', 'ご希望: ', '需求：') + memo : '',
       L5('전화: ', 'Phone: ', 'Điện thoại: ', '電話: ', '電話：') + d.phone
     ].filter(Boolean);
-    return { text: lines.join('\n'), people: people, peopleNum: num, date: date, time: time, label: label, memo: memo, name: name, contact: contact, slotISO: date + 'T' + time + ':00+09:00' };
+    return { text: lines.join('\n'), people: people, peopleNum: num, date: date, time: time, label: label, memo: memo, name: name, contact: contact, kakaoConsent: !!(form.kakao_notify_consent && form.kakao_notify_consent.checked), slotISO: date + 'T' + time + ':00+09:00' };
   }
 
   function plReqMsg(html) {
@@ -10835,6 +10838,7 @@
         guest_name: sum.name,
         guest_contact: sum.contact,
         note: sum.memo || undefined,
+        kakao_notify_consent: !!sum.kakaoConsent,
         lang: 'ko',
         idempotency_key: idem
       })
@@ -10854,7 +10858,7 @@
       var rno = b.receipt_no || '';
       try {
         const list = guestBookGet();
-        list.unshift({ at: new Date().toISOString(), store: T(d.name), store_key: plKey(), date: sum.date, time: sum.time, people: sum.label, memo: sum.memo, receipt: rno, status: b.status || (rno ? 'awaiting_approval' : ''), owner_reply: '' });
+        list.unshift({ at: new Date().toISOString(), store: T(d.name), store_key: plKey(), date: sum.date, time: sum.time, people: sum.label, memo: sum.memo, receipt: rno, status: b.status || (rno ? 'awaiting_approval' : ''), core_status_key: b.core_status_key || 'received', negotiation_state: b.negotiation_state || '', revision: b.revision || 0, negotiation_state_label_ko: b.negotiation_state_label_ko || '', owner_reply: '' });
         localStorage.setItem(GUEST_BOOK_KEY, JSON.stringify(list.slice(0, 30)));
       } catch (err) {}
       plReqDone(sum, b);
@@ -11006,6 +11010,7 @@
     if (bankOn) html += '<label class="plpre-pay"><input type="radio" name="plPrePay" value="bank_transfer"' + (bankOn ? ' checked' : '') + '> <span><b>' + L5('계좌 선입금 안내', 'Bank transfer (deposit)', 'Chuyển khoản trước', '口座振込（前払い）', '銀行匯款（先付款）') + '</b><em>' + esc((pay.bank.bank_name || '') + ' ' + (pay.bank.account_no || '') + ' (' + (pay.bank.holder || '') + ')') + ' · ' + L5('수수료 0원 · AIDODO는 돈을 보관하지 않습니다', 'fee 0 · AIDODO never holds the money', 'phí 0 · AIDODO không giữ tiền', '手数料0・AIDODOはお金を預かりません', '手續費 0 · AIDODO 不保管款項') + '</em></span></label>';
     html += '<label class="plpre-pay is-off"><input type="radio" name="plPrePay" value="online" disabled> <span><b>' + L5('온라인 선결제', 'Online prepayment', 'Thanh toán online', 'オンライン先払い', '線上先付款') + '</b><em>' + L5('[구축 예정] 준비 중', '[planned] coming soon', '[dự kiến] đang chuẩn bị', '[予定] 準備中', '[建置中] 準備中') + '</em></span></label></div>';
     html += '<label class="plpre-consent"><input type="checkbox" id="plPreConsent"> <span>' + esc((c.policy && c.policy.cancel_refund_notice_ko) || '') + '</span></label>';
+    html += '<label class="plpre-consent pl-kakao-consent"><input type="checkbox" id="plPreKakaoConsent"> <span>' + L5('카카오톡 알림 수신 동의(선택) — 사전 주문 접수·확정·변경 안내를 카카오톡으로 받습니다. 동의하지 않아도 주문은 그대로 접수됩니다.', 'KakaoTalk notification consent (optional) — receive pre-order received/confirmed/change notices on KakaoTalk. Your order is received either way.', 'Đồng ý nhận thông báo KakaoTalk (tuỳ chọn) — nhận tin tiếp nhận/xác nhận/thay đổi đơn đặt trước qua KakaoTalk. Không đồng ý vẫn được tiếp nhận.', 'カカオトーク通知の受信に同意（任意）— 事前注文の受付・確定・変更のお知らせをカカオトークで受け取ります。同意しなくても注文は受け付けます。', '同意接收 KakaoTalk 通知（選填）— 以 KakaoTalk 接收預購受理、確認、變更通知。不同意仍會受理訂單。') + '</span></label>';
     html += '<div class="pl-actions"><button type="submit" class="pl-btn p" id="plPreSubmitBtn"' + (plPre.busy ? ' disabled' : '') + '>' + L5('사전 주문 접수', 'Submit pre-order', 'Gửi đơn đặt trước', '事前注文を送信', '送出預購') + '</button></div>';
     html += '<div id="plPreMsg"></div></form>';
     host.innerHTML = html;
@@ -11104,7 +11109,7 @@
       body: JSON.stringify({
         store_key: plPreStoreKey(), store_name: T(d.name), items: plPre.cart.map(function (it) { return { name: it.name, qty: it.qty, unit: it.unit || undefined, item_key: it.item_key || undefined }; }),
         pickup_date: date, pickup_time: time, requests: requests || undefined, guest_name: name, guest_contact: contact,
-        payment_method: method, reorder_of: plPre.reorderOf || undefined, idempotency_key: plPre._idem, consent_rules: true, lang: 'ko'
+        payment_method: method, reorder_of: plPre.reorderOf || undefined, idempotency_key: plPre._idem, consent_rules: true, kakao_notify_consent: !!((document.getElementById('plPreKakaoConsent') || {}).checked), lang: 'ko'
       })
     }).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
       .then(function (res) {
@@ -11211,18 +11216,48 @@
   let plPushOn = false;
   let plPushEndpoint = '';
 
+  /* 2026-12-31 — 상태 라벨 사전(서버 src/kamfBookingNegotiation.js CORE_STATUS_LABELS_KO 와 같은 말).
+     핵심: 접수 대기 / 매장 확인 중 / 변경 협의 중 / 확정 / 거절 / 취소 / 만료 (+ 손님 취소(cancelled)·만료(expired) 구분) */
+  function plBookCoreKey(b) {
+    if (!b) return '';
+    const ck = String(b.core_status_key || '');
+    if (['received', 'checking', 'negotiating', 'confirmed', 'declined', 'cancelled', 'expired'].indexOf(ck) >= 0) return ck;
+    const s = String(b.status || '');
+    if (s === 'confirmed') return 'confirmed';
+    if (s === 'declined') return 'declined';
+    if (s === 'cancelled') return 'cancelled';
+    if (s === 'expired') return 'expired';
+    const ns = String(b.negotiation_state || '');
+    if (ns === 'change_requested' || ns === 'alternative_proposed' || ns === 'awaiting_guest') return 'negotiating';
+    if (ns === 'confirmed') return 'confirmed';
+    if (ns === 'declined') return 'declined';
+    if (ns === 'cancelled') return 'cancelled';
+    if (ns === 'expired') return 'expired';
+    if (ns === 'pending_owner') return Number(b.revision || 0) > 1 ? 'checking' : 'received';
+    return 'received';
+  }
   function plBookStatus(b) {
     if (!b || !b.receipt) return '';
-    if (b.status === 'confirmed') return 'confirmed';
-    if (b.status === 'declined') return 'declined';
-    return 'awaiting_approval';
+    return plBookCoreKey(b);
+  }
+  function plBookLabel(k) {
+    if (k === 'confirmed') return L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認');
+    if (k === 'declined') return L5('거절', 'Declined', 'Đã từ chối', '拒否', '已拒絕');
+    if (k === 'cancelled') return L5('취소', 'Cancelled', 'Đã hủy', 'キャンセル', '已取消');
+    if (k === 'expired') return L5('만료', 'Expired', 'Hết hạn', '期限切れ', '已過期');
+    if (k === 'negotiating') return L5('변경 협의 중', 'Change in progress', 'Đang thương lượng thay đổi', '変更協議中', '變更協商中');
+    if (k === 'checking') return L5('매장 확인 중', 'Store is checking', 'Quán đang kiểm tra', '店舗確認中', '店家確認中');
+    return L5('접수 대기', 'Received', 'Đã tiếp nhận', '受付済み', '已受理');
   }
   function plBookBadge(b) {
     const s = plBookStatus(b);
-    if (s === 'confirmed') return '<span class="pl-badge ok">✅ ' + L5('예약 확정', 'Confirmed', 'Đã xác nhận', '予約確定', '預約已確認') + '</span>';
-    if (s === 'declined') return '<span class="pl-badge no">' + L5('예약 어려움', 'Declined', 'Không thể nhận', '予約不可', '無法接受') + '</span>';
-    if (s === 'awaiting_approval') return '<span class="pl-badge wait">' + L5('매장 확인 대기', 'Awaiting store confirmation', 'Chờ quán xác nhận', '店舗確認待ち', '等候店家確認') + '</span>';
-    return '';
+    if (!s) return '';
+    const txt = plBookLabel(s);
+    if (s === 'confirmed') return '<span class="pl-badge ok">✅ ' + txt + '</span>';
+    if (s === 'declined') return '<span class="pl-badge no">' + txt + '</span>';
+    if (s === 'cancelled' || s === 'expired') return '<span class="pl-badge off">' + (s === 'expired' ? '⌛ ' : '⛔ ') + txt + '</span>';
+    if (s === 'negotiating') return '<span class="pl-badge chg">✏️ ' + txt + '</span>';
+    return '<span class="pl-badge wait">' + txt + '</span>';
   }
 
   function plNotifSupported() { return typeof Notification !== 'undefined'; }
@@ -11287,7 +11322,7 @@
   function plPushPendingReceipts() {
     const out = [];
     guestBookGet().forEach(function (b) {
-      if (b && b.receipt && /^KMB-\d{8}-\d{4}$/.test(String(b.receipt)) && plBookStatus(b) === 'awaiting_approval') out.push(String(b.receipt));
+      if (b && b.receipt && /^KMB-\d{8}-\d{4}$/.test(String(b.receipt)) && ['received', 'checking', 'negotiating'].indexOf(plBookStatus(b)) >= 0) out.push(String(b.receipt));
     });
     return out;
   }
@@ -11552,6 +11587,7 @@
     const st = plBookStatus(b);
     return '<li class="pl-book-item' + (st === 'confirmed' ? ' is-ok' : st === 'declined' ? ' is-no' : '') + '">' +
       '<div class="pl-book-top"><b>' + esc(b.store || '') + (b.receipt ? ' · ' + esc(b.receipt) : '') + '</b>' + plBookBadge(b) + '</div>' +
+      (b.negotiation_state_label_ko && (st === 'negotiating' || st === 'checking') ? '<p class="pl-book-change">' + esc(b.negotiation_state_label_ko) + '</p>' : '') +
       '<span class="pl-book-when">' + esc((b.date || '') + ' ' + (b.time || '') + ' · ' + (b.people || '')) + (b.memo ? ' · ' + esc(b.memo) : '') + '</span>' +
       (b.owner_reply ? '<p class="pl-book-reply"><em>' + L5('사장님 답장', 'Owner reply', 'Trả lời của quán', '店舗からの返信', '店家回覆') + '</em> ' + esc(b.owner_reply) + '</p>' : '') +
       '<small>' + esc(plTimeText(b.at)) + (st === 'confirmed' && (b.confirmed_at || b.decided_at) ? ' · ' + L5('확정 ', 'confirmed ', 'xác nhận ', '確定 ', '確認 ') + esc(plTimeText(b.confirmed_at || b.decided_at)) : '') + '</small>' +
@@ -11618,8 +11654,17 @@
         if (idx < 0) return;
         const e = cur[idx];
         const prev = plBookStatus(e);
-        const next = res.j.status === 'confirmed' ? 'confirmed' : res.j.status === 'declined' ? 'declined' : 'awaiting_approval';
+        // 2026-12-31 — 취소·만료·변경 협의를 통일 배지 키로 반영(예전엔 cancelled 도 awaiting_approval 로 덮어썼다).
+        const next = 'received checking negotiating confirmed declined cancelled expired'.split(' ').indexOf(res.j.core_status_key) >= 0
+          ? res.j.core_status_key
+          : (res.j.status === 'confirmed' ? 'confirmed' : res.j.status === 'declined' ? 'declined' : res.j.status === 'cancelled' ? 'cancelled' : res.j.status === 'expired' ? 'expired'
+            : ((res.j.negotiation_state === 'change_requested' || res.j.negotiation_state === 'alternative_proposed' || res.j.negotiation_state === 'awaiting_guest') ? 'negotiating'
+              : (res.j.negotiation_state === 'pending_owner' && Number(res.j.revision || 0) > 1 ? 'checking' : 'received')));
         if (e.status !== next) { e.status = next; changed = true; }
+        if (e.core_status_key !== next) { e.core_status_key = next; changed = true; }
+        if ((res.j.negotiation_state || '') !== (e.negotiation_state || '')) { e.negotiation_state = res.j.negotiation_state || ''; changed = true; }
+        if (Number(res.j.revision || 0) !== Number(e.revision || 0)) { e.revision = Number(res.j.revision || 0); changed = true; }
+        if ((res.j.negotiation_state_label_ko || '') !== (e.negotiation_state_label_ko || '')) { e.negotiation_state_label_ko = res.j.negotiation_state_label_ko || ''; changed = true; }
         if ((res.j.owner_reply || '') !== (e.owner_reply || '')) { e.owner_reply = res.j.owner_reply || ''; changed = true; }
         if (res.j.confirmed_at && e.confirmed_at !== res.j.confirmed_at) { e.confirmed_at = res.j.confirmed_at; changed = true; }
         if (res.j.decided_at && e.decided_at !== res.j.decided_at) { e.decided_at = res.j.decided_at; changed = true; }
@@ -11640,7 +11685,7 @@
       try {
         if (document.visibilityState !== 'visible') return;
         const list = guestBookGet();
-        if (!list.some(function (b) { return b.receipt && plBookStatus(b) === 'awaiting_approval'; })) return;
+        if (!list.some(function (b) { return b.receipt && ['received', 'checking', 'negotiating'].indexOf(plBookStatus(b)) >= 0; })) return;
         plBookSync();
       } catch (e) {}
     }, 20000);
@@ -12717,28 +12762,29 @@
     const first = note.split('\n').map(function (s) { return s.trim(); }).filter(Boolean)[0] || '';
     return first.replace(/^[-•·]\s*/, '').replace(/\s+/g, ' ');
   }
-  /* 7칸 조율 상태 → 사장님 눈높이 한글 라벨 1개 */
+  /* 7·8칸 조율 상태 → 사장님 눈높이 통일 라벨(손님 화면·MCP 와 같은 말: 접수 대기/매장 확인 중/변경 협의 중/확정/거절/취소/만료) */
   function owBookStateOf(b) {
     const ns = String((b && b.negotiation_state) || '');
-    if (ns === 'pending_owner' || ns === 'change_requested' || ns === 'alternative_proposed' || ns === 'awaiting_guest' || ns === 'confirmed' || ns === 'declined' || ns === 'cancelled') return ns;
+    if (ns === 'pending_owner' || ns === 'change_requested' || ns === 'alternative_proposed' || ns === 'awaiting_guest' || ns === 'confirmed' || ns === 'declined' || ns === 'cancelled' || ns === 'expired') return ns;
     const sp = String((b && (b.status_public || b.status)) || '');
     if (sp === 'confirmed' || sp === 'approved' || sp === 'executed') return 'confirmed';
     if (sp === 'declined') return 'declined';
-    if (sp === 'cancelled' || sp === 'expired') return 'cancelled';
+    if (sp === 'expired') return 'expired';
+    if (sp === 'cancelled') return 'cancelled';
     return 'pending_owner';
   }
-  function owBookStateLabel(st) {
-    if (st === 'change_requested') return L5('변경 요청', 'Change requested', 'Yêu cầu đổi', '変更希望', '要求變更');
-    if (st === 'alternative_proposed') return L5('대안 답변 대기', 'Waiting for reply', 'Chờ khách trả lời', '代替案の返答待ち', '等待客人回覆');
-    if (st === 'awaiting_guest') return L5('답변 대기', 'Waiting for reply', 'Chờ khách trả lời', '返答待ち', '等待回覆');
-    if (st === 'confirmed') return L5('확정됨', 'Confirmed', 'Đã xác nhận', '確定', '已確認');
-    if (st === 'declined') return L5('거절됨', 'Declined', 'Đã từ chối', '拒否', '已拒絕');
-    if (st === 'cancelled') return L5('취소됨', 'Cancelled', 'Đã hủy', 'キャンセル', '已取消');
-    return L5('확인 대기', 'To confirm', 'Chờ xác nhận', '確認待ち', '待確認');
+  function owBookStateLabel(st, b) {
+    if (st === 'change_requested' || st === 'alternative_proposed' || st === 'awaiting_guest') return L5('변경 협의 중', 'Change in progress', 'Đang thương lượng thay đổi', '変更協議中', '變更協商中');
+    if (st === 'confirmed') return L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認');
+    if (st === 'declined') return L5('거절', 'Declined', 'Đã từ chối', '拒否', '已拒絕');
+    if (st === 'cancelled') return L5('취소', 'Cancelled', 'Đã hủy', 'キャンセル', '已取消');
+    if (st === 'expired') return L5('만료', 'Expired', 'Hết hạn', '期限切れ', '已過期');
+    if (st === 'pending_owner' && b && Number(b.revision || 0) > 1) return L5('매장 확인 중', 'Store is checking', 'Quán đang kiểm tra', '店舗確認中', '店家確認中');
+    return L5('접수 대기', 'Received', 'Đã tiếp nhận', '受付済み', '已受理');
   }
   function owBookStateCls(st) {
     if (st === 'confirmed') return 'is-ok';
-    if (st === 'declined' || st === 'cancelled') return 'is-off';
+    if (st === 'declined' || st === 'cancelled' || st === 'expired') return 'is-off';
     if (st === 'change_requested') return 'is-change';
     if (st === 'alternative_proposed' || st === 'awaiting_guest') return 'is-hold';
     return 'is-wait';
@@ -12748,7 +12794,7 @@
   function owBookBucket(b) {
     const st = owBookStateOf(b);
     if (st === 'confirmed') return 'confirmed';
-    if (st === 'declined' || st === 'cancelled') return 'closed';
+    if (st === 'declined' || st === 'cancelled' || st === 'expired') return 'closed';
     if (owBookCanAct(st)) return 'todo';
     return 'waiting';
   }
@@ -12758,7 +12804,10 @@
       party: (b && b.party_size != null) ? b.party_size : null,
       room: (b && b.room != null) ? b.room : null,
       seat: (b && b.seat != null) ? b.seat : null,
-      note: (b && b.note != null) ? String(b.note) : null
+      note: (b && b.note != null) ? String(b.note) : null,
+      items: Array.isArray(b && b.items) ? b.items : null,
+      items_total_krw: (b && b.items_total_krw != null) ? b.items_total_krw : null,
+      rooms: Array.isArray(b && b.rooms) ? b.rooms : null
     };
   }
   function owBookTermsOfCh(ch) {
@@ -12768,18 +12817,55 @@
       party: c.party_size != null ? c.party_size : null,
       room: c.room != null ? c.room : null,
       seat: c.seat != null ? c.seat : null,
-      note: c.note != null ? String(c.note) : null
+      note: c.note != null ? String(c.note) : null,
+      items: Array.isArray(c.items) ? c.items : null,
+      rooms: Array.isArray(c.rooms) ? c.rooms : null
     };
   }
-  /* 변경 내용을 쉬운 말로 — 「2명 → 4명」 「09:00 → 10:00」 */
-  function owBookDiffParts(ch, cur) {
-    const out = [];
+  function owBookKrw(n) {
+    if (n === null || n === undefined || n === '' || isNaN(Number(n))) return '';
+    return Number(n).toLocaleString('en-US') + L5('원', ' KRW', ' KRW', 'ウォン', '韓元');
+  }
+  function owBookItemsTxt(items) {
+    if (!Array.isArray(items) || !items.length) return '';
+    return items.map(function (i) { return (i && i.name ? i.name : '-') + ' ' + (Number(i && i.qty) || 0) + L5('줄', '', '', '本', '條'); }).join(', ');
+  }
+  function owBookRoomsTxt(rooms) {
+    if (!Array.isArray(rooms) || !rooms.length) return '';
+    return rooms.map(function (r) {
+      var nm = (r && (r.label || r.name)) || '객실';
+      if (r && r.action === 'cancel') return nm + L5(' 취소', ' cancel', ' hủy', ' キャンセル', ' 取消');
+      if (r && r.action === 'keep') return nm + L5(' 유지', ' keep', ' giữ', ' 維持', ' 保留');
+      return nm + L5(' 변경', ' change', ' đổi', ' 変更', ' 變更');
+    }).join(' · ');
+  }
+  function owBookToneMap(arr) { var m = {}; (arr || []).forEach(function (x) { if (x && x.name) m[x.name] = x; }); return m; }
+  function owBookItemsDiffParts(prevItems, nextItems) {
+    if (!Array.isArray(nextItems)) return [];
+    var pm = owBookToneMap(prevItems), nm = owBookToneMap(nextItems);
+    var names = [];
+    (prevItems || []).forEach(function (x) { if (x && x.name && names.indexOf(x.name) < 0) names.push(x.name); });
+    nextItems.forEach(function (x) { if (x && x.name && names.indexOf(x.name) < 0) names.push(x.name); });
+    var out = [];
+    names.forEach(function (name) {
+      var p = pm[name], n = nm[name];
+      var pq = p ? Number(p.qty) || 0 : 0, nq = n ? Number(n.qty) || 0 : 0;
+      if (pq === nq && pq > 0) return;
+      if (pq > 0 && nq === 0) out.push(name + ' ' + pq + L5('줄 빼기', ' removed', ' bỏ', ' 削除', ' 移除'));
+      else if (pq === 0 && nq > 0) out.push(name + ' ' + nq + L5('줄 추가', ' added', ' thêm', ' 追加', ' 新增'));
+      else out.push(name + ' ' + pq + '→' + nq + L5('줄', '', '', '本', '條'));
+    });
+    return out;
+  }
+  /* 변경 내용을 쉬운 말로 — 「2명 → 4명」 「09:00 → 10:00」 「소고기김밥 5→0줄 · 돈가스김밥 0→3줄」 「합계 52,500원 → 42,000원 (차액 -10,500원)」 */
+  function owBookDiffParts(ch, cur, rc) {
+    var out = [];
     if (!ch) return out;
-    const prev = cur || {};
-    const nw = owBookTermsOfCh(ch);
+    var prev = cur || {};
+    var nw = owBookTermsOfCh(ch);
     if (nw.when && prev.when && nw.when !== prev.when) {
-      const ap = String(prev.when).split(' ');
-      const bp = String(nw.when).split(' ');
+      var ap = String(prev.when).split(' ');
+      var bp = String(nw.when).split(' ');
       if (ap.length > 1 && bp.length > 1 && ap[0] === bp[0]) out.push(ap[1] + ' → ' + bp[1]);
       else out.push(prev.when + ' → ' + nw.when);
     } else if (nw.when && !prev.when) out.push(nw.when);
@@ -12789,19 +12875,44 @@
     if (nw.room != null && nw.room !== prev.room) out.push(L5('방 ', 'Room ', 'Phòng ', '部屋 ', '包廂 ') + (prev.room ? prev.room + ' → ' : '') + nw.room);
     if (nw.seat != null && nw.seat !== prev.seat) out.push(L5('자리 ', 'Seat ', 'Chỗ ', '席 ', '座位 ') + (prev.seat ? prev.seat + ' → ' : '') + nw.seat);
     if (nw.note != null && nw.note !== prev.note) out.push(L5('메모 ', 'Note ', 'Ghi chú ', 'メモ ', '備註 ') + String(nw.note).replace(/\s+/g, ' ').slice(0, 36));
+    if (Array.isArray(nw.items)) {
+      var ip = owBookItemsDiffParts(prev.items, nw.items);
+      if (ip.length) out.push(L5('품목 ', 'Items ', 'Món ', '品目 ', '品項 ') + ip.join(' · '));
+    }
+    if (Array.isArray(nw.rooms)) {
+      var rt = owBookRoomsTxt(nw.rooms);
+      if (rt && rt !== owBookRoomsTxt(prev.rooms)) out.push(L5('객실 ', 'Rooms ', 'Phòng ', '客室 ', '客房 ') + rt);
+    }
     return out;
+  }
+  /* 변경 금액 줄 — 이전 합계 → 새 합계 · 차액(추정) · 매장 확인 필요 */
+  function owBookChangeMoneyLine(rc) {
+    if (!rc) return '';
+    var prevT = rc.prev_total_krw != null ? rc.prev_total_krw : (rc.pricing && rc.pricing.prev_total_krw);
+    var newT = rc.new_total_krw != null ? rc.new_total_krw : (rc.pricing && rc.pricing.new_total_krw);
+    var diff = rc.price_diff_krw != null ? rc.price_diff_krw : (rc.pricing && rc.pricing.price_diff_krw);
+    if (prevT == null && newT == null) return '';
+    var sign = diff == null ? '' : (Number(diff) > 0 ? '+' : '');
+    var dTxt = diff == null ? L5('차액은 매장 확인 필요', 'difference needs store check', 'chênh lệch cần quán xác nhận', '差額は店舗確認が必要', '差額需店家確認') : sign + owBookKrw(Number(diff) < 0 ? Math.abs(Number(diff)) * -1 : diff);
+    if (diff != null && Number(diff) < 0) dTxt = '-' + owBookKrw(Math.abs(Number(diff)));
+    return L5('합계 ', 'Total ', 'Tổng ', '合計 ', '合計 ') + (prevT != null ? owBookKrw(prevT) : '-') + ' → ' + (newT != null ? owBookKrw(newT) : '-') + ' · ' + L5('차액 ', 'diff ', 'chênh lệch ', '差額 ', '差額 ') + dTxt + L5('(추정 · 매장 확인 필요)', ' (estimated · store confirm)', ' (ước tính · quán xác nhận)', '（推定・店舗確認必要）', '（估算 · 需店家確認）');
   }
   function owBookChangeLine(b) {
     const rc = b && b.requested_change;
     if (rc && rc.changes) {
-      const parts = owBookDiffParts(rc.changes, owBookTermsOf(b));
+      const parts = owBookDiffParts(rc.changes, owBookTermsOf(b), rc);
       if (parts.length) return L5('변경 요청: ', 'Change requested: ', 'Yêu cầu đổi: ', '変更希望：', '要求變更：') + parts.join(' · ');
     }
     /* 손님이 사장님 대안을 수락해 확인 대기로 돌아온 건 — 확정 전에 바뀔 내용을 미리 보여 준다 */
     const aa = b && b.accepted_alternative;
     if (!rc && aa && aa.changes) {
-      const p2 = owBookDiffParts(aa.changes, owBookTermsOf(b));
+      const p2 = owBookDiffParts(aa.changes, owBookTermsOf(b), aa);
       if (p2.length) return L5('손님 수락: ', 'Guest accepted: ', 'Khách đã đồng ý: ', 'お客様が承諾：', '客人已接受：') + p2.join(' · ');
+    }
+    const alt = !rc && b && b.alternative;
+    if (alt && alt.changes) {
+      const p3 = owBookDiffParts(alt.changes, owBookTermsOf(b), alt);
+      if (p3.length) return L5('매장 대안: ', 'Store alternative: ', 'Đề xuất của quán: ', '店舗代替案：', '店家替代方案：') + p3.join(' · ');
     }
     return '';
   }
@@ -12839,11 +12950,11 @@
             if (cur.note) tp.push(String(cur.note).replace(/\s+/g, ' ').slice(0, 40));
             desc = tp.join(' · ');
           } else {
-            desc = owBookDiffParts(ch, null).join(' · ');
+            desc = owBookDiffParts(ch, null, r).join(' · ');
             cur = owBookTermsOfCh(ch);
           }
         } else {
-          desc = owBookDiffParts(ch, cur).join(' · ');
+          desc = owBookDiffParts(ch, cur, r).join(' · ');
           cur = owBookTermsOfCh(ch);
         }
       }
@@ -12907,10 +13018,16 @@
     const cls = owBookStateCls(st);
     const busy = owBook.busy ? ' disabled' : '';
     const who = b.guest_name || L5('손님', 'Guest', 'Khách', 'お客様', '客人');
-    const when = owBookShortWhen(b);
-    const partyTxt = (b.party_size != null && b.party_size !== '') ? String(b.party_size) + L5('명', '', '', '名', ' 位') : '';
+    /* 변경 요청 중이면 헤더에 옛 기본값만 크게 보이지 않게, 변경 후 값(새 시간·인원)을 먼저 보여 준다 */
+    const rc = (b.requested_change && b.requested_change.changes) ? b.requested_change : null;
+    const chNew = rc ? owBookTermsOfCh(rc.changes) : null;
+    const when = (chNew && chNew.when) ? chNew.when : owBookShortWhen(b);
+    const partyNum = (chNew && chNew.party != null) ? chNew.party : b.party_size;
+    const partyTxt = (partyNum != null && partyNum !== '') ? String(partyNum) + L5('명', '', '', '名', ' 位') : '';
     const line1 = [who, when, partyTxt].filter(Boolean).join(' · ');
     const changeTxt = owBookChangeLine(b);
+    const changeMoney = rc ? owBookChangeMoneyLine(rc) : (b.accepted_alternative && b.accepted_alternative.changes ? owBookChangeMoneyLine(b.accepted_alternative) : '');
+    const changeSummary = rc && rc.change_summary ? String(rc.change_summary) : '';
     const rcMsg = (b.requested_change && b.requested_change.message) ? String(b.requested_change.message) : '';
     const memo = rcMsg || owBookSummary(b);
     const act = owBookCanAct(st);
@@ -12920,9 +13037,12 @@
     let h = '<article class="owb-card ' + cls + (openSheet ? ' is-open' : '') + '" data-bcode="' + esc(code) + '" data-owbstate="' + esc(st) + '">';
     h += '<div class="owb-top">' +
       '<span class="owb-who">' + esc(line1) + '</span>' +
-      '<span class="owb-badge">' + esc(owBookStateLabel(st)) + '</span>' +
+      '<span class="owb-badge">' + esc(owBookStateLabel(st, b)) + '</span>' +
       '</div>';
+    if (rc) h += '<p class="owb-chgflag">✏️ ' + esc(L5('변경 요청 중', 'Change requested', 'Đang yêu cầu thay đổi', '変更希望あり', '變更請求中')) + '</p>';
     if (changeTxt) h += '<p class="owb-change">' + esc(changeTxt) + '</p>';
+    if (changeMoney) h += '<p class="owb-changemoney">' + esc(changeMoney) + '</p>';
+    if (changeSummary && !rcMsg) h += '<p class="owb-memo">' + esc(changeSummary) + '</p>';
     if (memo) h += '<p class="owb-memo">' + esc(memo) + '</p>';
     if (act) {
       h += '<div class="owb-acts3">' +
@@ -12949,11 +13069,32 @@
     h += '</article>';
     return h;
   }
+  /* 2026-12-31 — 사장님 1건 직행 딥링크: ?mode=owner&stay=1&store_key=…&booking=KMB-…#reserve
+     진입하면 그 예약 카드로 스크롤하고 강조 표시한다(접수 알림 메일 버튼이 여는 주소). */
+  function owBookDeepLinkCode() {
+    try {
+      if (mode !== 'owner') return '';
+      const q = new URLSearchParams(location.search || '');
+      const c = String(q.get('booking') || '').trim().toUpperCase();
+      return /^KMB-\d{8}-\d{4}$/.test(c) ? c : '';
+    } catch (e) { return ''; }
+  }
+  function owBookFocusDeepLink() {
+    const code = owBookDeepLinkCode();
+    if (!code) return false;
+    const el = document.querySelector('#owBookBody [data-bcode="' + code + '"]');
+    if (!el) return false;
+    try { el.classList.add('is-flash'); el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+    return true;
+  }
   function owBookRedraw() {
     const host = document.getElementById('owBookBody');
     if (!host) return;
     if (owBook.loading && !owBook.rows.length) { host.innerHTML = '<p class="ow-note">' + L5('손님 예약을 불러오는 중입니다…', 'Loading guest bookings…', 'Đang tải đặt chỗ…', 'お客様の予約を読み込み中…', '正在載入客人訂位…') + '</p>'; return; }
     if (owBook.error) { host.innerHTML = '<div class="owb-empty"><p class="ow-note">' + esc(owBook.error) + '</p><div class="pl-actions"><button type="button" class="btn btn-ghost btn-sm" data-owqrefresh>' + L5('새로고침', 'Refresh', 'Làm mới', '更新', '重新整理') + '</button></div></div>'; return; }
+    /* 딥링크로 지목된 1건이 현재 필터에 없으면 전체 필터로 보여 준다 */
+    const dlCode = owBookDeepLinkCode();
+    if (dlCode && owBook.filter && owBook.filter !== 'all' && owBook.rows.some(function (b) { return b && b.receipt_no === dlCode; })) owBook.filter = 'all';
     const f = owBook.filter || 'all';
     const calc = { all: owBook.rows.length, todo: 0, confirmed: 0, closed: 0 };
     owBook.rows.forEach(function (b) {
@@ -12983,6 +13124,7 @@
     }
     html += '</section>';
     host.innerHTML = html;
+    if (dlCode) owBookFocusDeepLink();
   }
   function owBookLoad(key) {
     const k = key || owQuoteStoreKey();
@@ -16284,6 +16426,7 @@
       body.innerHTML = (list.length
         ? '<ul class="gmy-list">' + list.map(function (b) {
             return '<li><b>' + esc(b.store || '') + (b.receipt ? ' · ' + esc(b.receipt) : '') + '</b> ' + plBookBadge(b) + '<span>' + esc((b.date || '') + ' ' + (b.time || '') + ' · ' + (b.people || '')) + '</span>' +
+              (b.negotiation_state_label_ko && (plBookStatus(b) === 'negotiating' || plBookStatus(b) === 'checking') ? '<em>' + esc(b.negotiation_state_label_ko) + '</em>' : '') +
               (b.memo ? '<em>' + esc(b.memo) + '</em>' : '') +
               (b.owner_reply ? '<p class="pl-book-reply"><em>' + L5('사장님 답장', 'Owner reply', 'Trả lời của quán', '店舗からの返信', '店家回覆') + '</em> ' + esc(b.owner_reply) + '</p>' : '') +
               '<small>' + esc(plTimeText(b.at)) + (plBookStatus(b) === 'confirmed' && (b.confirmed_at || b.decided_at) ? ' · ' + L5('확정 ', 'confirmed ', 'xác nhận ', '確定 ', '確認 ') + esc(plTimeText(b.confirmed_at || b.decided_at)) : '') + '</small></li>';
