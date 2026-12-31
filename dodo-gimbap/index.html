@@ -413,6 +413,10 @@
       <label class="full">요청 메모 (선택)
         <textarea id="dgMemo" name="memo" maxlength="200" placeholder="예: 야채김밥 2줄 · 떡볶이 1인분"></textarea>
       </label>
+      <label class="full dg-kakao-consent" style="display:flex;align-items:flex-start;gap:9px;font-size:14.5px;line-height:1.5;color:#334155;font-weight:600">
+        <input type="checkbox" id="dgKakaoConsent" name="kakao_notify_consent" style="width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:#0E7A5F">
+        <span>카카오톡 알림 수신 동의(선택) — 예약 접수·확정·변경 안내를 카카오톡으로 받습니다. 동의하지 않아도 예약 요청은 그대로 접수됩니다.</span>
+      </label>
       <button type="submit" id="dgSubmit" class="btn p">예약 요청 보내기</button>
     </form>
     <div id="dgBookOut" class="book-out" aria-live="polite"></div>
@@ -542,6 +546,7 @@
         guest_name: name,
         guest_contact: contact,
         note: memo || undefined,
+        kakao_notify_consent: !!((document.getElementById('dgKakaoConsent') || {}).checked),
         lang: 'ko',
         idempotency_key: idem
       })
@@ -558,8 +563,8 @@
       var b = res.body || {};
       var rno = b.receipt_no || '';
       var st = b.status_public || b.status || '';
-      var stMap = { awaiting_approval: '매장 확인 대기', pending: '매장 확인 대기', confirmed: '예약 확정', approved: '예약 확정', declined: '예약 거절', rejected: '예약 거절' };
-      var stLabel = stMap[st] || st || '매장 확인 대기';
+      var stMap = { awaiting_approval: '접수 대기', pending: '접수 대기', confirmed: '확정', approved: '확정', declined: '거절', rejected: '거절', cancelled: '취소', expired: '만료' };
+      var stLabel = b.status_label_ko || stMap[st] || st || '접수 대기';
       try { localStorage.setItem('kamf.dodo-gimbap.lastBooking', JSON.stringify({ receipt: rno, at: new Date().toISOString(), status: st })); } catch (err) {}
       show('<div class="ok"><b>예약 요청이 접수되었습니다</b>' +
         '<div>접수번호 <span class="rec-no" id="dgReceipt">' + esc(rno) + '</span></div>' +
