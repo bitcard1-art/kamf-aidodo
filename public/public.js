@@ -524,7 +524,9 @@
     h += '<div class="detail-top"><button type="button" class="btn btn-quiet btn-sm" data-act="home">← 지자체 목록</button></div>';
     h += '<p class="kicker">지자체 상세 · ' + esc(badge) + ' · 확인일 ' + esc(checkedAt) + '</p>';
     h += '<h1 class="detail-title" id="detailTitle">' + esc(o.name || '') + '</h1>';
-    h += '<p class="detail-sido">' + esc([o.sido || '', o.level || '', kindLabel(o.kind)].filter(Boolean).join(' · ')) + '</p>';
+    var subParts = [];
+    [o.sido || '', o.level || '', kindLabel(o.kind)].filter(Boolean).forEach(function (x) { if (subParts.indexOf(x) < 0) subParts.push(x); });
+    h += '<p class="detail-sido">' + esc(subParts.join(' · ')) + '</p>';
     h += '<div class="detail-top">' +
       '<span class="badge badge-warn">' + esc(badge) + '</span>' +
       '<span class="badge badge-plain">확인일 ' + esc(checkedAt) + '</span>' +
