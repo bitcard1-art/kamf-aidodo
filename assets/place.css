@@ -3982,3 +3982,14 @@ textarea.ow-gp-in{min-height:96px;resize:vertical}
 .ow-gp-empty{margin:14px 0 0;padding:12px 15px;border-radius:14px;background:#FFF8E8;border:1.5px solid #F0D39A;color:#6B4A00;font-size:16px;font-weight:750;line-height:1.45;}
 .ow-gp-retry{margin-left:8px;display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:10px;border:1.5px solid #8A1F1F;background:#fff;color:#8A1F1F;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;vertical-align:middle;}
 .ow-gp-retry:hover{background:#FDECEC;}
+
+
+/* ══════════════════════════════════════════════════════════════
+   2027-01-02 (sw v297) — 390px 지도 위 칩·플로팅 버튼 좌우 여백 클리핑 수정 (검수미 A등급 btn_clip)
+   · .df-split 이 좌우 -16px 로 전체 폭(0..390)을 쓰는데 부모 #dfLocalBody(16..374)의 overflow-x:clip 경계에
+     지도 위 「내 주변」·「⛽ 주유소」·「내 위치」·「이 지도 안에서 찾기」가 걸려 [8<16]·[382>374] 로 잘린 것으로 판정됐다.
+   · 760px 이하에서 #dfLocalBody 도 .pl 의 16px 패딩과 같은 만큼 바깥으로 펴고(0..390) 안쪽 패딩 16px 를 준다 —
+     내용 위치는 그대로(16..374), clip 경계만 화면 끝에 맞춘다. 화면 고정(가로 넘침 0 · 터치 가로 밀림 없음) 유지. */
+@media (max-width:760px){
+  #dirFront #dfLocalBody{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px;max-width:none;}
+}

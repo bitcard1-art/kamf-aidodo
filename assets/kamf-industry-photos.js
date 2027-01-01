@@ -1,32 +1,18 @@
-/* KAMF 업종별 세부 대표사진 (sw v294 · 2027-01-01.2)
+/* KAMF 업종별 세부 대표사진 (sw v297 · 2027-01-02.1)
    - 출처: downloads/kamf-industry-photos-ready (AI 생성 대표 이미지 · 실제 매장 사진 아님)
-   - 136종 중 글자 노출 qa_flags 2종(간판·메뉴판 문구) 제외 → 134종
+   - v294: 136종 중 글자 노출 qa_flags 2종(간판·메뉴판 문구) 제외 → 134종
+   - v297(P0): downloads/kamf-p0-14photos-ready 의 14종(가구점·서점·안경점·휴대폰 매장·휴대폰 수리·PC방·당구장·볼링장·영화관·장례식장·유치원·어린이집·인쇄소·요양원)을 byId 에 편입 → 148종
    - 기존 cat-thumbs(33버킷)·thumbs(53키) 를 유지한 '세부 업종 레이어'. 실제 사장 사진(photo/it.photo_url 등)이 있으면 그쪽이 우선.
    - 매칭: ① 업종 문자열(category·basic_category·sub_industry·catS·catM·catL·industry)에서 byCat5 라벨(가장 오른쪽·긴 라벨)
            → ② 상호 키워드(keywords) → ③ 기업(kr_companies) byCoIndustry → 없으면 기존 thumbs/cat-thumbs 폴백.
    - 방어: '호프/호프집/생맥주/맥주/치킨호프' → hof-pub · '화장품(소매)' → 없음(기존 cosmetics 버킷) · '기술 서비스' → 없음(기존 service 버킷).
 */
 window.KAMF_INDUSTRY_PHOTOS = {
- "version": "2027-01-01.3",
+ "version": "2027-01-02.1",
  "base": "assets/industry-photos/",
- /* 2027-01-01 (sw v296) — v297 드롭인 예정 14종(별도 병렬 생성 중). 여기 id 로 사진이 byId 에 들어오면
-    guardHit · matchName 이 자동으로 그 사진을 쓴다. 그 전까지는 '' → thumbs.js 중립 플레이스홀더. */
- "pending": {
-  "furniture-store": "가구점",
-  "bookstore": "서점",
-  "optical-shop": "안경원",
-  "mobile-store": "휴대폰 매장(통신사 대리점)",
-  "phone-repair": "휴대폰 수리점",
-  "pc-bang": "PC방",
-  "billiards": "당구장",
-  "bowling": "볼링장",
-  "cinema": "영화관",
-  "funeral-hall": "장례식장",
-  "kindergarten": "유치원",
-  "daycare": "어린이집",
-  "print-shop": "인쇄소",
-  "nursing-home": "요양원"
- },
+ /* 2027-01-02 (sw v297) — P0 미매칭 14종 대표사진을 byId 에 편입했다(downloads/kamf-p0-14photos-ready).
+    v296 의 GUARDS(상호·업종 라벨 가드)가 그대로 이 14개 id 를 반환하므로 guardHit · matchName 이 자동으로
+    /assets/industry-photos/<id>.webp 를 쓴다. 더 이상 pending 이 아니다(자세 검수 접수인만 남김). */
  "guardsOnly": {
   "boxing": "복싱장 (P1 · v297 14종 밖 — 전용 사진 생길 때까지 플레이스홀더)"
  },
@@ -164,7 +150,21 @@ window.KAMF_INDUSTRY_PHOTOS = {
   "legal-tax": "assets/industry-photos/legal-tax.webp",
   "marketing-media": "assets/industry-photos/marketing-media.webp",
   "bio-healthcare": "assets/industry-photos/bio-healthcare.webp",
-  "retail": "assets/industry-photos/retail.webp"
+  "retail": "assets/industry-photos/retail.webp",
+  "furniture-store": "assets/industry-photos/furniture-store.webp",
+  "bookstore": "assets/industry-photos/bookstore.webp",
+  "optical-shop": "assets/industry-photos/optical-shop.webp",
+  "mobile-store": "assets/industry-photos/mobile-store.webp",
+  "phone-repair": "assets/industry-photos/phone-repair.webp",
+  "pc-bang": "assets/industry-photos/pc-bang.webp",
+  "billiards": "assets/industry-photos/billiards.webp",
+  "bowling": "assets/industry-photos/bowling.webp",
+  "cinema": "assets/industry-photos/cinema.webp",
+  "funeral-hall": "assets/industry-photos/funeral-hall.webp",
+  "kindergarten": "assets/industry-photos/kindergarten.webp",
+  "daycare": "assets/industry-photos/daycare.webp",
+  "print-shop": "assets/industry-photos/print-shop.webp",
+  "nursing-home": "assets/industry-photos/nursing-home.webp"
  },
  "byName": {
   "갈비탕": "assets/industry-photos/galbitang.webp",
@@ -2186,9 +2186,11 @@ window.KAMF_INDUSTRY_PHOTOS = {
   }
   /* 2027-01-01 (sw v296) — 상호·업종 라벨 키워드 우선 매핑(분류 오류 방어).
      분류가 어긋난 매장(원펀치복싱클럽=당구장, 키스노래방=주점, 프린트카페=카페·복사업 …)도 상호가 말하는 업종으로 먼저 보낸다.
-     전용 사진이 아직 없는 업종(pending 14종, v297 추가 예정)은 '' 를 돌려 대분류 엉뚱한 사진으로 빠지지 않게 막는다. */
+     전용 사진이 아직 없는 업종(예: 복싱장 boxing)은 '' 를 돌려 대분류 엉뚱한 사진으로 빠지지 않게 막는다.
+     2027-01-02 (sw v297) — P0 14종 사진 편입에 맞춰 phone-repair 가드에 스마트폰·아이폰·아이패드·폰 수리/리페어·액정 수리/교체·phone repair 를,
+     mobile-store 가드에 아이폰·아이패드·iphone·ipad 를 추가했다(휴대폰수리 검색의 아이폰수리 매장이 pho(쌀국수) 사진으로 가던 오매칭 차단). */
   var GUARDS = [
-    ['phone-repair', /(?:휴대폰|핸드폰|통신장비)[\s\/]*(?:수리|수선)|휴대폰\s?수리|핸드폰\s?수리/i],
+    ['phone-repair', /(?:휴대폰|핸드폰|통신장비|스마트폰|아이폰|아이패드|폰)[\s\/]*(?:수리|수선|리페어)|휴대폰\s?수리|핸드폰\s?수리|액정\s?(?:수리|교체)|i?phone\s*repair/i],
     ['boxing', /복싱/],
     ['pc-bang', /PC\s?방|피씨방|피시방|PC\s?카페/i],
     ['billiards', /당구장|당구/],
@@ -2201,7 +2203,7 @@ window.KAMF_INDUSTRY_PHOTOS = {
     ['furniture-store', /가구/],
     ['bookstore', /서점|책방/],
     ['optical-shop', /안경원|안경점|안경사|안경(?!주)|콘택트\s?렌즈/],
-    ['mobile-store', /휴대폰|핸드폰|모바일|통신|대리점/],
+    ['mobile-store', /휴대폰|핸드폰|모바일|통신|대리점|아이폰|아이패드|iphone|ipad/i],
     ['nursing-home', /요양원|요양병원/],
     ['karaoke', /노래방/]
   ];
@@ -2225,7 +2227,7 @@ window.KAMF_INDUSTRY_PHOTOS = {
       }
       if (!GUARDS[i][1].test(s)) continue;
       /* 통신장비 제조·연구 같은 제조 문맥은 휴대폰 매장이 아니다. */
-      if (id === 'mobile-store' && !/휴대폰|핸드폰|모바일|대리점/.test(s) && /제조|생산|가공|연구|엔지니어링/.test(s)) continue;
+      if (id === 'mobile-store' && !/휴대폰|핸드폰|모바일|대리점|아이폰|아이패드|iphone|ipad/i.test(s) && /제조|생산|가공|연구|엔지니어링/.test(s)) continue;
       /* 요양원·요양병원: 지역 목록의 병원 분류(보건의료/병원/요양병원)는 기존 병원 대표사진을 유지한다(회귀 0). */
       if (id === 'nursing-home' && /보건의료|병원|의원/.test(b)) return { id: id, allow: true };
       return { id: id, url: D.byId[id] ? abs(D.byId[id]) : '' };
