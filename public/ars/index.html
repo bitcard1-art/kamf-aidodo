@@ -418,6 +418,22 @@ body.s1 main{padding-bottom:184px;}
 .ars2-tr.is-ko{border-color:#7fa3dd; background:#f3f7ff;}
 .ars2-keep{margin:6px 0 0; font-size:11.4px; font-weight:700; color:#51658a; line-height:1.45;}
 
+/* ── v300: 진짜 ARS 음성(mp3) 듣기 버튼 ── */
+.abtn{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  width:100%; min-height:50px; margin:9px 0 0; padding:10px 12px; border-radius:13px;
+  border:1.5px solid #b7cff6; background:#fff; color:#123a7c;
+  font-size:15.5px; font-weight:900; line-height:1.25; text-align:center;
+  -webkit-tap-highlight-color:transparent; transition:background .15s, color .15s, transform .08s;
+}
+.abtn:active{transform:translateY(1px);}
+.abtn-raw{margin-top:8px; min-height:48px; font-size:15px; background:#fff; border-color:#9dbcf0; color:#153f8f; box-shadow:0 2px 0 #c9d8f0;}
+.abtn-tr{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 3px 10px rgba(18,58,124,.22);}
+.abtn-seq{margin-top:10px; background:#0f6b4f; border-color:#0f6b4f; color:#fff; box-shadow:0 3px 10px rgba(15,107,79,.22);}
+.abtn.is-playing, .abtn.is-playing:active{background:#b3261e; border-color:#b3261e; color:#fff; box-shadow:0 3px 10px rgba(179,38,30,.25); transform:none;}
+.ars-status{margin:7px 2px 0; font-size:12.6px; font-weight:800; color:#123a7c; text-align:center; line-height:1.4; overflow-wrap:anywhere;}
+.ars-status:empty{display:none;}
+
 .step-dot .lbl{word-break:keep-all;}
 @media (min-width:560px){
   .ctrl{bottom:20px; border-radius:0 0 28px 28px;}
@@ -539,6 +555,14 @@ const D = {
     arsArrow: `AI 쉬운 말 요약`,
     arsTrHead: `AI 쉬운 말 요약 · 한국어`,
     arsKeepNote: `한국어 ARS는 그대로 한국어로 나와요. AI가 쉬운 말로 정리해 드려요.`,
+    arsBtnOrig: `🔊 원문 듣기 (한국어)`,
+    arsBtnTr: `🔊 쉬운 말 듣기 (한국어)`,
+    arsBtnSeq: `▶ 원문 → 쉬운 말 이어 듣기`,
+    arsStop: `⏹ 정지`,
+    arsStKo: `🔊 한국어 ARS 원문이 나오는 중…`,
+    arsStTr: `🔊 AI 쉬운 말 요약이 나오는 중…`,
+    arsStNext: `▶ 잠시 후 이어서 재생됩니다…`,
+    arsNoAudio: `이 브라우저에서는 소리를 재생할 수 없어요.`,
     arsLines: {
       menu: `안녕하세요, ○○시 세금·요금 안내 전화입니다. 수도요금은 1번, 자동차세는 2번, 과태료는 3번, 상담원은 0번을 누르세요.`,
       ask: `자동차세를 조회합니다. 수용가번호 10자리를 눌러 주세요.`,
@@ -608,6 +632,14 @@ const D = {
     arsArrow: `AI dịch trực tiếp`,
     arsTrHead: `AI dịch trực tiếp · Tiếng Việt`,
     arsKeepNote: `ARS tiếng Hàn luôn phát nguyên bản tiếng Hàn — AI dịch sang tiếng của bạn.`,
+    arsBtnOrig: `🔊 Nghe nguyên bản tiếng Hàn`,
+    arsBtnTr: `🔊 Nghe AI dịch · Tiếng Việt`,
+    arsBtnSeq: `▶ Nghe nguyên bản → bản dịch`,
+    arsStop: `⏹ Dừng`,
+    arsStKo: `🔊 Đang phát ARS tiếng Hàn (nguyên bản)…`,
+    arsStTr: `🔊 Đang phát AI dịch · Tiếng Việt…`,
+    arsStNext: `▶ Bản dịch sẽ phát tiếp sau ít giây…`,
+    arsNoAudio: `Trình duyệt này không phát được âm thanh.`,
     arsLines: {
       menu: `Xin chào, đây là ARS thuế, phí của ○○. Tiền nước bấm 1, thuế ô tô bấm 2, tiền phạt bấm 3, gặp tư vấn viên bấm 0.`,
       ask: `Tra cứu thuế ô tô. Vui lòng bấm 10 chữ số của số hộ dùng.`,
@@ -677,6 +709,14 @@ const D = {
     arsArrow: `AI 实时翻译`,
     arsTrHead: `AI 实时翻译 · 中文`,
     arsKeepNote: `韩语 ARS 始终播放韩语原文 — 由 AI 翻译成您的语言。`,
+    arsBtnOrig: `🔊 听韩语原文`,
+    arsBtnTr: `🔊 听 AI 中文翻译`,
+    arsBtnSeq: `▶ 原文 → 翻译 连播`,
+    arsStop: `⏹ 停止`,
+    arsStKo: `🔊 正在播放韩语 ARS 原文…`,
+    arsStTr: `🔊 正在播放 AI 中文翻译…`,
+    arsStNext: `▶ 稍后自动播放翻译…`,
+    arsNoAudio: `此浏览器无法播放声音。`,
     arsLines: {
       menu: `这里是○○市地方税·费用 ARS。水费请按1，汽车税请按2，罚款请按3，转接人工请按0。`,
       ask: `汽车税查询。请输入10位用户编号。`,
@@ -746,6 +786,14 @@ const D = {
     arsArrow: `AI live interpretation`,
     arsTrHead: `AI live interpretation · English`,
     arsKeepNote: `The ARS always plays in Korean — AI interprets it into your language.`,
+    arsBtnOrig: `🔊 Play Korean original`,
+    arsBtnTr: `🔊 Play AI English interpretation`,
+    arsBtnSeq: `▶ Original → interpretation`,
+    arsStop: `⏹ Stop`,
+    arsStKo: `🔊 Playing the Korean ARS original…`,
+    arsStTr: `🔊 Playing the AI English interpretation…`,
+    arsStNext: `▶ Interpretation plays in a moment…`,
+    arsNoAudio: `This browser can't play audio.`,
     arsLines: {
       menu: `Hello, this is ○○ City's tax and bills ARS. Press 1 for water, 2 for car tax, 3 for fines, or 0 for an agent.`,
       ask: `Car tax lookup. Please enter the 10-digit customer number.`,
@@ -834,11 +882,184 @@ function arsDual(key){
   const orig = ARS_KO[key];
   const tr = d.arsLines[key];
   return `<div class="ars2" data-ars="${key}">`
-    + `<div class="ars2-raw"><div class="ars2-raw-h">${d.arsRawLabel}</div><p class="ars2-raw-t" lang="ko">“${orig}”</p></div>`
+    + `<div class="ars2-raw"><div class="ars2-raw-h">${d.arsRawLabel}</div><p class="ars2-raw-t" lang="ko">“${orig}”</p>`
+    + `<button type="button" class="abtn abtn-raw" data-ars-play="ko" data-ars-key="${key}" data-ars-label="${d.arsBtnOrig}" aria-pressed="false">${d.arsBtnOrig}</button></div>`
     + `<div class="ars2-link" aria-hidden="true"><span class="arr">↓</span><span class="chip">${d.arsArrow}</span></div>`
-    + `<div class="ars2-tr${state.lang === `ko` ? ` is-ko` : ``}"><div class="ars2-tr-h">${ic(`spark`, 15)}<span>${d.arsTrHead}</span></div><p class="ars2-tr-t">“${tr}”</p><p class="ars2-keep">${d.arsKeepNote}</p></div>`
+    + `<div class="ars2-tr${state.lang === `ko` ? ` is-ko` : ``}"><div class="ars2-tr-h">${ic(`spark`, 15)}<span>${d.arsTrHead}</span></div><p class="ars2-tr-t">“${tr}”</p>`
+    + `<p class="ars2-keep">${d.arsKeepNote}</p>`
+    + `<button type="button" class="abtn abtn-tr" data-ars-play="tr" data-ars-key="${key}" data-ars-label="${d.arsBtnTr}" aria-pressed="false">${d.arsBtnTr}</button></div>`
+    + `<button type="button" class="abtn abtn-seq" data-ars-play="seq" data-ars-key="${key}" data-ars-label="${d.arsBtnSeq}" aria-pressed="false">${d.arsBtnSeq}</button>`
+    + `<p class="ars-status" data-ars-status aria-live="polite"></p>`
     + `</div>`;
 }
+
+/* ── v300: 진짜 ARS 음성(mp3) 재생기 ─────────────────────
+   · 원문(한국어) = audio/ars-s2-ko.mp3 · ask(3단계 첫 카드) = ars-s3a-*.mp3 · 결과 = ars-s3-*.mp3
+   · 통역 = 선택 언어 파일(vi/zh/en), 한국어 탭은 쉬운 말 요약(ko-easy)
+   · 파일이 없거나 재생 실패하면 브라우저 음성 합성(speechSynthesis)으로 폴백
+   · 자동 재생 없음 — 버튼을 누를 때만 재생, 다른 버튼/언어/단계 → 즉시 정지 */
+const ARS_MEDIA = { menu: `s2`, ask: `s3a`, result: `s3` };
+const ARS_VER = `20270102`;
+const ARS_TTS_LANG = { ko: `ko-KR`, vi: `vi-VN`, zh: `zh-CN`, en: `en-US` };
+let arsAudio = null;
+let arsPlaying = null;   /* { key, mode } — mode: `ko` | `tr` | `seq` */
+let arsPhase = null;     /* seq 진행 중: `ko` | `gap` | `tr` */
+let arsToken = 0;        /* 재생 세대 — 늦게 오는 ended/error/timer 무시 */
+let arsAttempt = 0;
+let arsGapTimer = null;
+let arsTtsOn = false;
+let arsFellBack = false;
+
+function arsEl(){
+  if(!arsAudio){
+    arsAudio = new Audio();
+    arsAudio.preload = `none`;
+  }
+  return arsAudio;
+}
+function arsSrc(key, which){
+  const b = ARS_MEDIA[key];
+  if(!b) return null;
+  const suffix = which === `ko` ? `ko` : (state.lang === `ko` ? `ko-easy` : state.lang);
+  return `audio/ars-${b}-${suffix}.mp3?v=${ARS_VER}`;
+}
+function arsText(key, which){
+  return which === `ko` ? ARS_KO[key] : D[state.lang].arsLines[key];
+}
+function arsLangTag(which){
+  return which === `ko` ? `ko-KR` : (ARS_TTS_LANG[state.lang] || `en-US`);
+}
+function arsToast(msg){
+  const n = el(`toast`); if(!n) return;
+  n.textContent = msg; n.classList.add(`on`);
+  clearTimeout(n._t);
+  n._t = setTimeout(function(){ n.classList.remove(`on`); }, 2400);
+}
+function arsStopSpeech(){
+  try { if(window.speechSynthesis){ window.speechSynthesis.cancel(); } } catch(e) {}
+}
+function arsStop(){
+  arsToken++;
+  arsAttempt++;
+  clearTimeout(arsGapTimer); arsGapTimer = null;
+  if(arsAudio){
+    arsAudio.onended = null; arsAudio.onerror = null; arsAudio.onplaying = null;
+    try { arsAudio.pause(); } catch(e) {}
+    try { arsAudio.removeAttribute(`src`); arsAudio.load(); } catch(e) {}
+  }
+  arsStopSpeech();
+  arsPlaying = null; arsPhase = null; arsTtsOn = false; arsFellBack = false;
+  renderArs();
+}
+function renderArs(){
+  const d = D[state.lang];
+  document.querySelectorAll(`[data-ars-play]`).forEach(function(b){
+    const key = b.getAttribute(`data-ars-key`), mode = b.getAttribute(`data-ars-play`);
+    const on = !!(arsPlaying && arsPlaying.key === key && arsPlaying.mode === mode);
+    b.classList.toggle(`is-playing`, on);
+    b.setAttribute(`aria-pressed`, on ? `true` : `false`);
+    const base = b.getAttribute(`data-ars-label`) || ``;
+    b.textContent = on ? d.arsStop : base;
+  });
+  document.querySelectorAll(`[data-ars-status]`).forEach(function(n){
+    const card = n.closest ? n.closest(`.ars2`) : null;
+    const key = card ? card.getAttribute(`data-ars`) : null;
+    if(!arsPlaying || arsPlaying.key !== key){ n.textContent = ``; return; }
+    let s;
+    if(arsPlaying.mode === `seq`){
+      s = arsPhase === `ko` ? d.arsStKo : (arsPhase === `gap` ? d.arsStNext : d.arsStTr);
+    } else {
+      s = arsPlaying.mode === `ko` ? d.arsStKo : d.arsStTr;
+    }
+    n.textContent = s;
+  });
+}
+function toggleArs(key, mode){
+  if(arsPlaying && arsPlaying.key === key && arsPlaying.mode === mode){ arsStop(); return; }
+  arsStop();                                   /* 다른 재생은 즉시 정지 */
+  arsPlaying = { key: key, mode: mode };
+  const token = arsToken;
+  renderArs();
+  if(mode === `seq`){ arsPlaySegment(token, `ko`); }
+  else { arsPlaySegment(token, mode); }
+}
+function arsPlaySegment(token, which){
+  if(token !== arsToken || !arsPlaying) return;
+  arsPhase = arsPlaying.mode === `seq` ? which : null;
+  arsFellBack = false;
+  arsTtsOn = false;
+  renderArs();
+  const a = arsEl();
+  const attempt = ++arsAttempt;
+  const src = arsSrc(arsPlaying.key, which);
+  const text = arsText(arsPlaying.key, which);
+  const tag = arsLangTag(which);
+  a.onended = null; a.onerror = null; a.onplaying = null;
+  try { a.pause(); } catch(e) {}
+  a.onplaying = function(){ if(attempt === arsAttempt){ arsTtsOn = false; renderArs(); } };
+  a.onended = function(){ if(attempt === arsAttempt) arsSegmentDone(token); };
+  a.onerror = function(){ if(attempt === arsAttempt) arsFallback(token, which, text, tag, attempt); };
+  if(!src){ arsFallback(token, which, text, tag, attempt); return; }
+  a.src = src;
+  let pr = null;
+  try { pr = a.play(); } catch(e) { pr = null; }
+  if(pr && pr.catch){
+    pr.catch(function(err){
+      if(attempt !== arsAttempt || arsFellBack) return;
+      if(err && err.name === `AbortError`) return;          /* 다른 재생으로 중단됨 */
+      if(err && err.name === `NotAllowedError`){ arsStop(); arsToast(D[state.lang].arsNoAudio); return; }
+      arsFallback(token, which, text, tag, attempt);
+    });
+  }
+}
+function arsFallback(token, which, text, tag, attempt){
+  if(arsFellBack || token !== arsToken || !arsPlaying) return;
+  arsFellBack = true;
+  if(!(window.speechSynthesis) || typeof window.SpeechSynthesisUtterance === `undefined`){
+    arsStop(); arsToast(D[state.lang].arsNoAudio); return;
+  }
+  try { window.speechSynthesis.cancel(); } catch(e) {}
+  const u = new window.SpeechSynthesisUtterance(text);
+  u.lang = tag; u.rate = 0.98; u.pitch = 1;
+  try {
+    const vs = window.speechSynthesis.getVoices() || [];
+    const want = tag.slice(0, 2).toLowerCase();
+    for(let i = 0; i < vs.length; i++){
+      if((vs[i].lang || ``).toLowerCase().indexOf(want) === 0){ u.voice = vs[i]; break; }
+    }
+  } catch(e) {}
+  u.onend = function(){ if(attempt === arsAttempt && token === arsToken) arsSegmentDone(token); };
+  u.onerror = function(){ if(attempt === arsAttempt && token === arsToken) arsStop(); };
+  arsTtsOn = true;
+  renderArs();
+  try { window.speechSynthesis.speak(u); }
+  catch(e) { arsStop(); arsToast(D[state.lang].arsNoAudio); }
+}
+function arsSegmentDone(token){
+  if(token !== arsToken || !arsPlaying) return;
+  if(arsPlaying.mode === `seq` && arsPhase === `ko`){
+    arsPhase = `gap`;
+    renderArs();
+    /* 원문이 끝나면 0.4초 쉬고 바로 통역 재생 */
+    arsGapTimer = setTimeout(function(){
+      if(token !== arsToken || !arsPlaying) return;
+      arsPlaySegment(token, `tr`);
+    }, 400);
+    return;
+  }
+  arsStop();   /* 끝나면 버튼 원래 문구로 복귀 */
+}
+/* QA·점검용 읽기 전용 상태(재생 여부·현재 시각·사용한 음원) */
+window.__kamfArsState = function(){
+  return {
+    playing: arsPlaying ? { key: arsPlaying.key, mode: arsPlaying.mode } : null,
+    phase: arsPhase, tts: arsTtsOn,
+    paused: arsAudio ? arsAudio.paused : null,
+    currentTime: arsAudio ? arsAudio.currentTime : null,
+    duration: arsAudio ? arsAudio.duration : null,
+    src: arsAudio ? arsAudio.currentSrc : ``
+  };
+};
 
 function infoCard(title, rows){
   let h = `<div class="infocard"><div class="infocard-t">${ic(`doc`, 15)}<span>${title}</span></div><div class="infocard-rows">`;
@@ -855,6 +1076,7 @@ function amountCard(){
 }
 
 function renderS1(){
+  arsStop();
   cancelKp();
   const d = D[state.lang];
   el(`s1step`).innerHTML = d.s1steps.map(function(label, i){
@@ -1082,6 +1304,11 @@ function setLang(l){
 }
 
 document.addEventListener(`click`, function(e){
+  const ab = e.target.closest(`[data-ars-play]`);
+  if(ab && !ab.disabled){
+    toggleArs(ab.getAttribute(`data-ars-key`), ab.getAttribute(`data-ars-play`));
+    return;
+  }
   const a = e.target.closest(`[data-action]`);
   if(!a || a.disabled) return;
   const act = a.getAttribute(`data-action`);
