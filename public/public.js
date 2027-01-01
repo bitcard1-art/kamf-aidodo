@@ -593,8 +593,8 @@
 
     /* 숫자 */
     h += '<div class="stat-grid">' +
-      '<div class="stat"><b>' + (typeof bizCount === 'number' ? num(bizCount) : '—') + '</b><span>소상공인24 지원사업 공고(전국)</span></div>' +
-      '<div class="stat"><b id="statIssues">' + (typeof issueCount === 'number' ? num(issueCount) : '—') + '</b><span>이 지역 공개 제보</span></div>' +
+      '<div class="stat"><b>' + (typeof bizCount === 'number' ? num(bizCount) : '') + '</b><span>소상공인24 지원사업 공고(전국)</span></div>' +
+      '<div class="stat"><b id="statIssues">' + (typeof issueCount === 'number' ? num(issueCount) : '') + '</b><span>이 지역 공개 제보</span></div>' +
       '</div>';
     if (bizCount === null) h += '<p class="hint">소상공인24 공고 수는 지금 읽지 못했습니다(원천 응답 없음) — 아래 ‘소상공인24 최신 지원사업’에서 다시 확인해 주세요.</p>';
     if (issueCount === null) h += '<p class="hint">이 지역 공개 제보 수는 지금 읽지 못했습니다.</p>';
