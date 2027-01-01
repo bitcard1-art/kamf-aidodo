@@ -109,6 +109,14 @@ section[id], #report, #issues, #draftResult, #bizSection { scroll-margin-top: 72
 .hero p { margin: 0 0 6px; color: var(--muted); font-size: 1rem; }
 .kicker { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 800; font-size: .85rem; white-space: nowrap; }
 .hero #homeLead { font-size: .95rem; margin: 2px 0 0; }
+/* 겉면 상단 고정 1줄 고지 — v292: 캄프는 공공기관이 아니며 대신 접수하지 않습니다 */
+.not-gov {
+  margin: 8px 0 2px; padding: 8px 12px;
+  border-radius: 12px; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-ink);
+  font-weight: 800; font-size: .95rem; line-height: 1.4; letter-spacing: -.01em;
+}
+.detail-title + .not-gov { margin: 8px 0 0; }
+.hero .not-gov { margin: 8px 0 2px; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin: 12px 0; }
 
@@ -154,7 +162,18 @@ p.hint { color: var(--muted); font-size: .95rem; margin: 6px 0 0; }
 .chip-row .lbl { width: 100%; font-size: .9rem; color: var(--muted); font-weight: 700; margin: 0; }
 .chip-scroll { display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 2px 6px; width: 100%; scrollbar-width: thin; }
 .chip-scroll .chip { flex: 0 0 auto; }
-@media (min-width: 720px) { .chip-scroll { flex-wrap: wrap; overflow-x: visible; } }
+/* v292 — 시·도 칩 오른쪽 끝 페이드(넘칠 때만) + '옆으로 밀면 더 있어요' 힌트 */
+.chip-scroll-wrap { position: relative; }
+.chip-scroll-wrap .chip-fade {
+  position: absolute; top: 0; right: 0; bottom: 6px; width: 48px;
+  pointer-events: none; opacity: 0; transition: opacity .15s ease;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), #fff 88%);
+  border-radius: 0 12px 12px 0;
+}
+.chip-scroll-wrap.can-right .chip-fade { opacity: 1; }
+.chip-hint { margin: 0 2px 0; color: var(--brand); font-size: .88rem; font-weight: 800; }
+.chip-hint[hidden] { display: none; }
+@media (min-width: 720px) { .chip-scroll { flex-wrap: wrap; overflow-x: visible; } .chip-scroll-wrap .chip-fade, .chip-hint { display: none; } }
 .chip {
   min-height: 48px; padding: 0 16px;
   border-radius: 999px; border: 2px solid var(--line); background: #fff; color: var(--ink);

@@ -1,7 +1,8 @@
 /* 🏛️ KAMF 공공 안내 — 전국 지자체(243 + 부록 일반구 39) 공통 반응형 페이지 (2027-01-01)
    · 데이터: https://api.aidodo.kr/v1/kamf/public (offices · offices/{id} · biz-notices · issues)
    · 특정 지자체 하드코딩 0 — 어느 지자체든 같은 코드가 같은 방식으로 동작한다.
-   · 상태 표기는 접수(캄프) → 공식 창구 안내됨 → 전달 시도 기록 → 시민 처리 확인 뿐 — 행정 접수로 읽히는 표현을 쓰지 않는다.
+   · 상태 표기는 초안(캄프) → 공식 창구 안내됨 → 전달 시도 기록 → 시민 처리 확인 뿐 — 행정 접수로 읽히는 표현을 쓰지 않는다.
+   · 2027-01-01 v292 — 홈 제목 완화('지자체 공식 창구 안내') · 겉면 고정 고지 1줄 · 초안(캄프) 배지 · 누리집(홈페이지) 병기.
    · 금지선: 접수 대행·자동 민원 제출이 아니다 — 캄프는 공식 창구 안내와 민원 초안만 만든다. */
 (function () {
   'use strict';
@@ -14,7 +15,10 @@
   var CHECKDATE = '2027-01-01';
   var BADGE = '기관 미확인';
   /* 홈 부제 — 390px에서 1줄 (초간결) */
+  var HOME_TITLE = '지자체 공식 창구 안내';
   var HOME_LEAD = '지자체를 고르면 공식 창구가 열려요.';
+  /* 겉면 상단 고정 1줄 고지 — 캄프가 공식기관으로 읽히지 않게 (접힘 안에도 보존) */
+  var NOT_GOV_LINE = '캄프는 공공기관이 아니며 대신 접수하지 않습니다.';
 
   /* brief 고정 문장 — 그대로 쓴다 */
   var NO_PROXY = '접수 대행·자동 민원 제출이 아닙니다. 실제 민원 접수는 국민신문고·안전신문고·정부24 또는 지자체 공식 창구로 직접 진행해 주세요.';
@@ -25,7 +29,9 @@
     '긴급·위기 상황은 112·119·129 등 공식 긴급 연결을 먼저 이용하세요.',
     '캄프는 공공기관이 아닙니다 — \'기관 미확인\' 배지·출처·확인일 고정, 혜택알리미·정책자금 등 사칭에 주의하세요.'
   ];
-  var STATUS_FLOW = ['접수(캄프)', '공식 창구 안내됨', '전달 시도 기록', '시민 처리 확인'];
+  var STATUS_FLOW = ['초안(캄프)', '공식 창구 안내됨', '전달 시도 기록', '시민 처리 확인'];
+  /* 서버가 내려주는 상태 라벨 '접수(캄프)'는 화면에서 '초안(캄프)'로 통일해 보여 준다 */
+  function statusLabel(s) { return String(s == null ? '' : s).replace(/접수\(캄프\)/g, '초안(캄프)'); }
   var DISCLAIMER = '공개 발간물 기준 정보입니다. 기관 확인 전이며, 자격·수급·접수 확정은 공식 기관 몫입니다.';
   var BOUNDARY = '캄프는 기관에 대신 접수·전달하지 않으며, 공식 창구 안내만 합니다.';
 
@@ -144,8 +150,9 @@
   function renderFoot() {
     var f = $('pubFoot'); if (!f) return;
     f.innerHTML =
-      '<p class="foot-line">캄프는 공공기관이 아니며, 기관 대신 접수하지 않습니다.</p>' +
+      '<p class="foot-line">' + esc(NOT_GOV_LINE) + '</p>' +
       '<details class="more foot-more"><summary>안내 및 출처</summary>' +
+        '<p class="foot-line">' + esc(NOT_GOV_LINE) + '</p>' +
         '<p>' + esc(DISCLAIMER) + '</p>' +
         '<p>' + esc(BOUNDARY) + '</p>' +
         '<p>' + esc(BADGE) + ' 배지·출처·확인일(' + esc(CHECKDATE) + ') 고정 — 혜택알리미·정책자금 등 사칭에 주의하세요.</p>' +
@@ -160,7 +167,8 @@
     viewHome.innerHTML =
       '<div class="hero">' +
         '<p class="kicker">' + esc(BADGE) + ' · ' + esc(CHECKDATE) + '</p>' +
-        '<h1 id="homeTitle">전국 지자체 공식 창구</h1>' +
+        '<h1 id="homeTitle">' + esc(HOME_TITLE) + '</h1>' +
+        '<p class="not-gov" id="homeNotGov"><span aria-hidden="true">ℹ️ </span>' + esc(NOT_GOV_LINE) + '</p>' +
         '<p id="homeLead">' + esc(HOME_LEAD) + '</p>' +
       '</div>' +
       '<div class="card search-card">' +
@@ -191,7 +199,13 @@
       S.sidos.forEach(function (sd) {
         b += '<button type="button" class="chip" data-kind="sido" data-val="' + esc(sd) + '" aria-pressed="' + (S.sido === sd ? 'true' : 'false') + '">' + esc(sd) + '</button>';
       });
-      sc.innerHTML = '<p class="lbl">시·도</p><div class="chip-scroll">' + b + '</div>';
+      sc.innerHTML = '<p class="lbl">시·도</p>' +
+        '<div class="chip-scroll-wrap" id="sidoChipWrap">' +
+          '<div class="chip-scroll" id="sidoChipScroll">' + b + '</div>' +
+          '<span class="chip-fade" aria-hidden="true"></span>' +
+        '</div>' +
+        '<p class="chip-hint" id="sidoChipHint" hidden>옆으로 밀면 더 있어요 →</p>';
+      bindSidoChipScroll();
     }
     if (lc) {
       var m = S.counts.metro != null ? ' ' + S.counts.metro : '';
@@ -208,6 +222,27 @@
   function renderLead() {
     var el = $('homeLead'); if (!el) return;
     el.textContent = HOME_LEAD;
+  }
+
+  /* 시·도 칩 가로 스크롤 — 오른쪽 끝 페이드 + '옆으로 밀면 더 있어요' 힌트(넘칠 때만) */
+  function updateSidoChipHint() {
+    var wrap = $('sidoChipWrap'); var box = $('sidoChipScroll'); var hint = $('sidoChipHint');
+    if (!wrap || !box) return;
+    var more = box.scrollWidth - box.clientWidth > 4;
+    var atEnd = box.scrollLeft + box.clientWidth >= box.scrollWidth - 4;
+    wrap.classList.toggle('can-right', more && !atEnd);
+    wrap.classList.toggle('at-end', atEnd);
+    if (hint) hint.hidden = !(more && !atEnd);
+  }
+  function bindSidoChipScroll() {
+    var box = $('sidoChipScroll');
+    if (!box) return;
+    if (box.__chipBound) { updateSidoChipHint(); return; }
+    box.__chipBound = true;
+    box.addEventListener('scroll', updateSidoChipHint, { passive: true });
+    window.addEventListener('resize', updateSidoChipHint);
+    updateSidoChipHint();
+    setTimeout(updateSidoChipHint, 250);
   }
 
   function officeCard(o, isAppendix) {
@@ -257,12 +292,23 @@
     if (S.level === 'appendix') {
       appList = S.results;
       meta.innerHTML = '<b>일반구 ' + num(appList.length) + '곳</b>';
-    } else if (S.level !== '' ) {
-      meta.innerHTML = '<b>' + (filtered ? '조건에 맞는 곳 ' + num(S.total) + '곳' : '전국 ' + num(S.total) + '곳') + '</b>';
     } else {
-      if (!S.hasMore && !S.listLoading) appList = appendixMatches().filter(function (a) { return !S.results.some(function (r) { return r.id === a.id; }); });
-      meta.innerHTML = '<b>' + (S.listReady ? (filtered ? '조건에 맞는 곳 ' + num(S.total) + '곳' : '전국 ' + num(S.total) + '곳') : '찾는 중…') + '</b>' +
-        '<span>' + (S.listReady ? (filtered ? '' : num(S.results.length) + '곳 표시') + (appList.length ? ' · 일반구 ' + num(appList.length) + '곳' : '') : '') + '</span>';
+      /* 결과 머리 — '전체 243곳 중 30곳'처럼 한 번에 읽히게 (어르신 눈높이) */
+      var totalTxt = '';
+      if (S.listReady) {
+        var headTxt = filtered ? ('조건에 맞는 곳 ' + num(S.total) + '곳') : ('전체 ' + num(S.total) + '곳');
+        if (S.hasMore || (S.results.length && S.results.length < S.total)) headTxt += ' 중 ' + num(S.results.length) + '곳';
+        totalTxt = '<b id="resultMetaMain">' + headTxt + '</b>';
+      } else {
+        totalTxt = '<b>찾는 중…</b>';
+      }
+      if (S.level === '') {
+        if (!S.hasMore && !S.listLoading) appList = appendixMatches().filter(function (a) { return !S.results.some(function (r) { return r.id === a.id; }); });
+        meta.innerHTML = totalTxt +
+          '<span>' + (S.listReady ? (appList.length ? '일반구 ' + num(appList.length) + '곳 더' : '') : '') + '</span>';
+      } else {
+        meta.innerHTML = totalTxt;
+      }
     }
 
     /* 옛 이름 안내 — 검색어가 다른 이름(별칭)과 같고 이름은 다르면 */
@@ -514,6 +560,8 @@
     var h = '';
     h += '<div class="detail-top"><button type="button" class="btn btn-quiet btn-sm" data-act="home">← 지자체 목록</button></div>';
     h += '<h1 class="detail-title" id="detailTitle">' + esc(o.name || '') + '</h1>';
+    /* 겉면 상단 고정 1줄 고지 — 캄프가 공공기관으로 읽히지 않게 (제목 바로 아래) */
+    h += '<p class="not-gov" id="detailNotGov"><span aria-hidden="true">ℹ️ </span>' + esc(NOT_GOV_LINE) + '</p>';
     var subParts = [];
     [o.sido || '', o.level || '', kindLabel(o.kind)].filter(Boolean).forEach(function (x) { if (subParts.indexOf(x) < 0) subParts.push(x); });
     h += '<p class="detail-sido">' + esc(subParts.join(' · ')) + '</p>';
@@ -528,15 +576,15 @@
     if (o.phone) kv += '<div><dt>대표전화</dt><dd><a class="tel" href="tel:' + esc(String(o.phone).replace(/[^0-9+]/g, '')) + '">' + esc(o.phone) + '</a></dd></div>';
     if (homeUrl) {
       var chk = '';
-      if (homeCheck && homeCheck.ok === false) chk = '<span class="small">누리집 연결 미확인</span>';
+      if (homeCheck && homeCheck.ok === false) chk = '<span class="small">누리집(홈페이지) 연결 미확인</span>';
       else if (homeCheck && homeCheck.ok === true) chk = '<span class="small">연결 확인(HTTP ' + esc(homeCheck.status || 200) + ')</span>';
-      kv += '<div><dt>누리집</dt><dd><a href="' + esc(homeUrl) + '" target="_blank" rel="noopener">' + esc(o.homepage) + ' ↗</a>' + chk + '</dd></div>';
+      kv += '<div><dt>누리집(홈페이지)</dt><dd><a href="' + esc(homeUrl) + '" target="_blank" rel="noopener">' + esc(o.homepage) + ' ↗</a>' + chk + '</dd></div>';
     }
     if (Array.isArray(o.extra_offices) && o.extra_offices.length) {
       kv += '<div><dt>추가 청사</dt><dd>' + o.extra_offices.map(function (x) { return esc([x.address, x.postal, x.phone, x.homepage].filter(Boolean).join(' · ')); }).join('<br>') + '</dd></div>';
     }
     if (kv) h += '<dl class="kv">' + kv + '</dl>';
-    else h += '<p class="hint">주소·전화·누리집 미확인</p>';
+    else h += '<p class="hint">주소·전화·누리집(홈페이지) 미확인</p>';
 
     var aliases = [];
     if (o.former_name) aliases.push(o.former_name);
@@ -556,7 +604,7 @@
       if (pc) more.push('상위 지자체 연락처: ' + pc);
     }
     if (o.note) more.push(o.note);
-    if (!kv) more.push('주소·대표전화·누리집은 이 목록에 없어 미확인입니다. 아래 공식 창구나 상위 지자체로 확인해 주세요.');
+    if (!kv) more.push('주소·대표전화·누리집(홈페이지)은 이 목록에 없어 미확인입니다. 아래 공식 창구나 상위 지자체로 확인해 주세요.');
     if (homeCheck && homeCheck.ok === false && homeCheck.note) more.push(homeCheck.note);
     if (more.length) h += '<details class="more"><summary>자세히 보기</summary>' + more.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</details>';
     h += '</div>';
@@ -749,17 +797,17 @@
         '<p style="margin-top:6px">잠시 후 다시 시도해 주세요.</p></div>';
     } else if (S.draft) {
       var d = S.draft;
-      var flow = Array.isArray(d.status_flow) && d.status_flow.length ? d.status_flow : STATUS_FLOW;
-      var cur = d.status || flow[0];
+      var flow = (Array.isArray(d.status_flow) && d.status_flow.length ? d.status_flow : STATUS_FLOW).map(statusLabel);
+      var cur = statusLabel(d.status || flow[0]);
       var guards = Array.isArray(d.guardrails) && d.guardrails.length ? d.guardrails : GUARDRAILS;
       var portals = d.official_portal_links || (S.detail && S.detail.data && S.detail.data.official_portal_links) || {};
       var officeCh = d.office_channels || {};
       var officeName = (d.office && d.office.name) || (S.detail && S.detail.office && S.detail.office.name) || '';
       var quick = ['epeople', 'safetyreport', 'gov24'].map(function (k) { return portals[k] ? portalTile(k, portals[k]) : ''; }).join('');
       var homeUrl = safeUrl(officeCh.homepage);
-      if (homeUrl) quick += '<a class="tile tile-primary" href="' + esc(homeUrl) + '" target="_blank" rel="noopener"><span>' + esc(officeName) + ' 누리집</span><small>열기 ↗</small></a>';
+      if (homeUrl) quick += '<a class="tile tile-primary" href="' + esc(homeUrl) + '" target="_blank" rel="noopener"><span>' + esc(officeName) + ' 누리집(홈페이지)</span><small>열기 ↗</small></a>';
 
-      /* 맨 위 핵심만: 접수(캄프) 배지 + PUB 번호 + 공식 접수 아님 + 복사 버튼 + 초안 + 공식 창구
+      /* 맨 위 핵심만: 초안(캄프) 배지 + PUB 번호 + 공식 접수 아님 + 복사 버튼 + 초안 + 공식 창구
          스텝·면책·guardrails·마스킹 설명은 삭제하지 않고 하단 <details> 안내 및 유의사항으로 숨긴다 */
       h = '<div class="card draft-result" style="margin-top:14px">' +
         '<div class="receipt-box"><span class="badge badge-info">' + esc(cur) + '</span>' +

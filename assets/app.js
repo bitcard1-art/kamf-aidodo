@@ -20872,14 +20872,10 @@
     const st = AUTH_ST;
     if (st.phase === 'checking') return L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…');
     if (st.phase === 'error') return L5('확인 불가 · 다시 시도', 'Unavailable · retry', 'Không kiểm tra được · thử lại', '確認できません · 再試行', '無法確認 · 重試');
-    if (st.phase === 'guest') return L5('비로그인', 'Signed out', 'Chưa đăng nhập', '未ログイン', '未登入');
+    if (st.phase === 'guest') return L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入');
     if (st.role === 'owner' || st.role === 'admin') {
-      const pre = st.role === 'admin' ? L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員') : L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆');
-      if (st.storesState === 'loading' || st.storesState === 'idle') return pre + ' · ' + L5('매장 확인 중…', 'checking store…', 'đang kiểm tra quán…', '店舗確認中…', '店家確認中…');
-      if (st.storesState === 'error') return pre + ' · ' + L5('매장 확인 불가', 'store unavailable', 'không kiểm tra được quán', '店舗を確認できません', '無法確認店家');
-      const cur = authCurrentStore();
-      if (!cur) return pre + ' · ' + L5('매장 미연결', 'no store linked', 'chưa kết nối quán', '店舗未連携', '店家未連結');
-      return pre + ' · ' + String(cur.name || cur.store_key || '');
+      /* 2027-01-01 (v292) — 헤더 배지는 특정 매장명 대신 중립 표기 '내 매장 관리' (매장 상세는 ☰ 상태 카드에서 확인) */
+      return L5('내 매장 관리', 'Manage my store', 'Quản lý quán của tôi', '自店の管理', '管理我的店家');
     }
     return L5('손님 로그인', 'Guest signed in', 'Khách đã đăng nhập', 'お客様ログイン', '顧客已登入');
   }
