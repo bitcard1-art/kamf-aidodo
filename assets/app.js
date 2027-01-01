@@ -354,7 +354,7 @@
   /* 2026-12-31 — 현장 카메라·시선 센서 / 음악 리모컨 비노출 플래그. 구현·라우팅 표는 그대로 두고, 다시 켤 때 true 로 바꾼다. */
   const ENABLE_CAM_MUSIC = false;
   const VIEWS = ['owner', 'ai', 'edit', 'reviews', 'crm', 'reserve', 'preorder', 'smbadmin', 'intake', 'pay', 'area', 'dir', 'verified', 'about', 'soon', 'dwprice', 'dwmedia', 'dwcam', 'dwmusic'];
-  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', preorder: '#preorder', smbadmin: '#smbadmin', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about', dwprice: '#dwprice', dwmedia: '#dwmedia', dwcam: '#dwcam', dwmusic: '#dwmusic' };
+  const VIEW_HASH = { owner: '#owner', ai: '#ai', edit: '#edit', reviews: '#reviews', crm: '#crm', reserve: '#reserve', preorder: '#preorder', smbadmin: '#smbadmin', intake: '#intake', pay: '#pay', area: '#area', dir: '#directory', verified: '#verified', about: '#about', soon: '#soon', dwprice: '#dwprice', dwmedia: '#dwmedia', dwcam: '#dwcam', dwmusic: '#dwmusic' };
   const HASH_VIEW = {
     '#owner': 'owner',
     '#ai': 'ai', '#demo': 'ai',
@@ -368,6 +368,7 @@
     '#pay': 'pay', '#pay-welfare': 'pay', '#paywelfare': 'pay', '#welfare': 'pay', '#remittance': 'pay',
     '#area': 'area', '#market': 'area',
     '#directory': 'dir', '#dir': 'dir',
+    '#soon': 'soon',
     '#verified': 'verified',
     '#about': 'about', '#concept': 'about', '#apply': 'about', '#data': 'about', '#aifirst': 'about',
     '#dwprice': 'dwprice', '#dwmedia': 'dwmedia', '#dwcam': 'dwcam', '#dwmusic': 'dwmusic'
@@ -405,6 +406,42 @@
       if (window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
       else if (ab) ab.innerHTML = '<p class="ow-sub">' + L5('주변 상권 비교를 불러오지 못했습니다. 새로고침해 주세요.', 'Could not load the nearby market comparison. Please refresh.', 'Không tải được so sánh khu vực lân cận. Vui lòng làm mới.', '周辺商圏の比較を読み込めませんでした。更新してください。', '無法載入周邊商圈比較，請重新整理。') + '</p>';
     });
+  }
+
+  /* 2027-01-01 (v293 · P0-4) — 주소의 region 값이 오염(예: 41111undefined · undefinedundefined · 중복 부착)됐으면
+     유효한 코드만 남기고 history.replaceState 로 조용히 정리한다. 미정의 값은 아예 붙이지 않는다. */
+  function kamfCleanRegionValue(v) {
+    const s = String(v == null ? '' : v).replace(/undefined/gi, '').trim();
+    if (!s || s === 'null' || s === 'NaN') return '';
+    return /^[A-Za-z0-9_-]{1,20}$/.test(s) ? s : '';
+  }
+  function kamfSanitizeUrlRegion() {
+    try {
+      const u = new URL(location.href);
+      const all = u.searchParams.getAll('region');
+      if (!all.length) return;
+      let keep = '';
+      for (let i = 0; i < all.length; i++) {
+        const c = kamfCleanRegionValue(all[i]);
+        if (c) keep = c;
+      }
+      const dirty = all.length !== 1 || all[0] !== keep;
+      if (!dirty) return;
+      u.searchParams.delete('region');
+      if (keep) u.searchParams.set('region', keep);
+      history.replaceState(history.state, '', u.pathname + (u.search || '') + (u.hash || ''));
+    } catch (e) {}
+  }
+  function kamfCleanSearch() {
+    try {
+      const u = new URL(location.href);
+      const all = u.searchParams.getAll('region');
+      if (!all.length) return location.search;
+      const keep = all.map(kamfCleanRegionValue).filter(Boolean).pop() || '';
+      u.searchParams.delete('region');
+      if (keep) u.searchParams.set('region', keep);
+      return u.search || '';
+    } catch (e) { return location.search; }
   }
 
   function switchView(name, opts) {
@@ -453,7 +490,9 @@
       if (t) setTimeout(function () { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
     }
     if (!opts.noHash) {
-      const vUrl = location.pathname + location.search + (name === 'ai' ? '' : VIEW_HASH[name]);
+      /* P0-4 — VIEW_HASH 에 없는 뷰라도 'undefined' 를 주소에 붙이지 않는다 */
+      const vh = (name === 'ai') ? '' : (VIEW_HASH[name] || '');
+      const vUrl = location.pathname + kamfCleanSearch() + vh;
       try {
         if (mode === 'owner' && !dfHistApplying && !owHistApplying) {
           /* 사장님 화면도 뒤로 가기 스택을 지킨다 — 서랍에서 고른 화면은 서랍 항목을 바꿔 쓰고,
@@ -582,36 +621,42 @@
       /* 히스토리 상태(검색·상세 단계)를 지우지 않고 주소의 lang 만 맞춘다. */
       history.replaceState(history.state, '', u.pathname + (u.search || '') + u.hash);
     } catch (e) {}
-
-    renderDirCount();
-    renderFlags();
-    renderStoreChrome();
-    renderChat();
-    renderChips();
-    renderPanel(activePanel);
-    renderPreview();
-    syncConsentedStates();
-    renderGuest();
-    try { authPaint(); } catch (e) {}
+    /* 2027-01-01 (v293 · P0-5) — 어느 한 단계가 오류를 내도 나머지 단계와 본문(renderGuest)이 반드시 그려지게 격리한다. */
+    const safeStep = function (fn) { try { fn(); } catch (e) { try { console.error('[kamf] applyLang step', e); } catch (e0) {} } };
+    safeStep(renderDirCount);
+    safeStep(renderFlags);
+    safeStep(renderStoreChrome);
+    safeStep(renderChat);
+    safeStep(renderChips);
+    safeStep(function () { renderPanel(activePanel); });
+    safeStep(renderPreview);
+    safeStep(syncConsentedStates);
+    safeStep(renderGuest);
+    safeStep(function () { authPaint(); });
     /* 통합 검색 카드도 바꾼 언어로 다시 그린다 */
     if (gpLast.length && gpLastData) { try { gpRedraw(); } catch (e) {} }
-    if (document.getElementById('dfDbStats')) dfRenderIntlDb();
+    if (document.getElementById('dfDbStats')) safeStep(dfRenderIntlDb);
     /* 피클 연동 시트가 열려 있으면 언어를 바꿀 때 그 자리에서 다시 그린다 */
-    if (document.getElementById('pickleBody') && document.getElementById('pickleModal') && !document.getElementById('pickleModal').hidden) renderPickle();
+    if (document.getElementById('pickleBody') && document.getElementById('pickleModal') && !document.getElementById('pickleModal').hidden) safeStep(renderPickle);
     /* 기업 샘플 미리보기는 L5로 그려지므로 언어를 바꾸면 다시 그린다(측정값은 캐시에서 바로) */
-    if (document.getElementById('dfEntSampleBox') && dfEntSample.shown) dfRenderEntSample();
+    if (document.getElementById('dfEntSampleBox') && dfEntSample.shown) safeStep(dfRenderEntSample);
     if (mode === 'owner') {
-      renderOwnerBanner();
-      renderOwnerDrawer();
-      if (activeView === 'owner') renderOwnerHome();
-      if (activeView === 'edit') renderOwnerEdit();
-      if (activeView === 'reviews') renderOwnerReviews();
-      if (activeView === 'reserve') renderOwnerReserve();
-      if (activeView === 'intake') renderOwnerIntake();
-      if (activeView === 'pay') renderOwnerPay();
-      if (activeView === 'crm' && window.KAMF_OWNER_CRM) window.KAMF_OWNER_CRM.render({ storeKey: (mode === 'owner' ? owCtxStoreKey() : (plKey() || '')), lang: lang });
-      if (activeView === 'area' && window.KAMF_OWNER_AREA) window.KAMF_OWNER_AREA.render();
+      safeStep(renderOwnerBanner);
+      safeStep(renderOwnerDrawer);
+      if (activeView === 'owner') safeStep(renderOwnerHome);
+      if (activeView === 'edit') safeStep(renderOwnerEdit);
+      if (activeView === 'reviews') safeStep(renderOwnerReviews);
+      if (activeView === 'reserve') safeStep(renderOwnerReserve);
+      if (activeView === 'preorder') safeStep(renderOwnerPreorder);
+      if (activeView === 'smbadmin') safeStep(renderSmbAdmin);
+      if (activeView === 'intake') safeStep(renderOwnerIntake);
+      if (activeView === 'pay') safeStep(renderOwnerPay);
+      if (activeView === 'soon') safeStep(renderOwnerSectorSoon);
+      if (activeView === 'crm' && window.KAMF_OWNER_CRM) safeStep(function () { window.KAMF_OWNER_CRM.render({ storeKey: (mode === 'owner' ? owCtxStoreKey() : (plKey() || '')), lang: lang }); });
+      if (activeView === 'area' && window.KAMF_OWNER_AREA) safeStep(function () { window.KAMF_OWNER_AREA.render(); });
     }
+    /* P0-5 — 언어를 바꾼 뒤 지금 보이는 본문이 비어 있으면(헤더/푸터만 남는 빈 화면) 본문을 다시 그린다. */
+    safeStep(kamfEnsureGuestMain);
     const langSel = $('#plLangSel');
     if (langSel) langSel.value = l;
     const owLangSel = $('#owLangSel');
@@ -1902,7 +1947,216 @@
     "종합 소매": ["General retail", "Bán lẻ tổng hợp", "総合小売", "綜合零售"],
     "주점": ["Bars & pubs", "Quán bar", "居酒屋・バー", "酒吧"],
     "복권": ["Lottery", "Vé số", "宝くじ", "彩券"],
-    "주스": ["Juice", "Nước ép", "ジュース", "果汁"]
+    "주스": ["Juice", "Nước ép", "ジュース", "果汁"],
+    /* 2027-01-01 (v293) — 해외 데이터(95개 도시) 세부업종·편의 토큰 5개국어 보강(상호·주소 원문은 제외) */
+    "1성 호텔": ["1-star hotel", "Khách sạn 1 sao", "1つ星ホテル", "1 星飯店"],
+    "2성 호텔": ["2-star hotel", "Khách sạn 2 sao", "2つ星ホテル", "2 星飯店"],
+    "3성 호텔": ["3-star hotel", "Khách sạn 3 sao", "3つ星ホテル", "3 星飯店"],
+    "4성 호텔": ["4-star hotel", "Khách sạn 4 sao", "4つ星ホテル", "4 星飯店"],
+    "5성 호텔": ["5-star hotel", "Khách sạn 5 sao", "5つ星ホテル", "5 星飯店"],
+    "DIY 용품": ["DIY supplies", "Đồ DIY", "DIY用品", "DIY 用品"],
+    "DIY용품": ["DIY supplies", "Đồ DIY", "DIY用品", "DIY 用品"],
+    "가구 소매": ["Furniture retail", "Bán lẻ đồ nội thất", "家具小売", "家具零售"],
+    "가발": ["Wigs", "Tóc giả", "かつら", "假髮"],
+    "가전 수리": ["Appliance repair", "Sửa đồ điện gia dụng", "家電修理", "家電修理"],
+    "가전·통신 소매": ["Electronics & telecom retail", "Bán lẻ điện tử · viễn thông", "家電・通信小売", "家電 · 通訊零售"],
+    "가죽 제품": ["Leather goods", "Sản phẩm da", "革製品", "皮革製品"],
+    "가죽제품": ["Leather goods", "Sản phẩm da", "革製品", "皮革製品"],
+    "감자튀김": ["French fries", "Khoai tây chiên", "フライドポテト", "薯條"],
+    "건강보조식품": ["Dietary supplements", "Thực phẩm bổ sung", "健康補助食品", "保健食品"],
+    "건강식품": ["Health foods", "Thực phẩm sức khỏe", "健康食品", "健康食品"],
+    "건어물": ["Dried seafood", "Hải sản khô", "乾物（魚介）", "乾貨（海產）"],
+    "견과": ["Nuts", "Hạt", "ナッツ", "堅果"],
+    "골프용품": ["Golf supplies", "Đồ golf", "ゴルフ用品", "高爾夫用品"],
+    "과자·디저트": ["Snacks & desserts", "Bánh kẹo · tráng miệng", "お菓子・デザート", "零食 · 甜點"],
+    "광둥식": ["Cantonese food", "Món Quảng Đông", "広東料理", "廣東菜"],
+    "교자": ["Gyoza dumplings", "Bánh há cảo chiên", "餃子", "煎餃"],
+    "구내식당·뷔페": ["Cafeteria & buffet", "Căng tin · tiệc buffet", "社員食堂・ビュッフェ", "員工餐廳 · 自助餐"],
+    "구두 수선": ["Shoe repair", "Sửa giày", "靴修理", "修鞋"],
+    "귀금속·장신구": ["Jewelry & accessories", "Trang sức · phụ kiện", "貴金属・アクセサリー", "珠寶 · 飾品"],
+    "그리스 요리": ["Greek food", "Món Hy Lạp", "ギリシャ料理", "希臘料理"],
+    "그리스 음식": ["Greek food", "Món Hy Lạp", "ギリシャ料理", "希臘料理"],
+    "기념품": ["Souvenirs", "Quà lưu niệm", "お土産", "紀念品"],
+    "기름": ["Cooking oil", "Dầu ăn", "食用油", "食用油"],
+    "기타 보건": ["Other health services", "Dịch vụ sức khỏe khác", "その他の保健", "其他保健"],
+    "기타 사업 서비스": ["Other business services", "Dịch vụ doanh nghiệp khác", "その他の事業サービス", "其他商業服務"],
+    "기타 상품 소매": ["Other goods retail", "Bán lẻ hàng hóa khác", "その他の商品小売", "其他商品零售"],
+    "기타 생활용품 소매": ["Other household goods retail", "Bán lẻ đồ gia dụng khác", "その他の日用品小売", "其他日用品零售"],
+    "기타 예술·스포츠": ["Other arts & sports", "Nghệ thuật · thể thao khác", "その他の芸術・スポーツ", "其他藝術 · 體育"],
+    "깃발": ["Flags", "Cờ", "旗", "旗幟"],
+    "꿀": ["Honey", "Mật ong", "はちみつ", "蜂蜜"],
+    "낚시용품": ["Fishing tackle", "Dụng cụ câu cá", "釣具", "釣具"],
+    "내과": ["Internal medicine", "Khoa nội", "内科", "內科"],
+    "내분비내과": ["Endocrinology", "Nội tiết", "内分泌内科", "內分泌科"],
+    "냉동식품": ["Frozen food", "Thực phẩm đông lạnh", "冷凍食品", "冷凍食品"],
+    "농산물 직판": ["Farm produce market", "Nông sản bán trực tiếp", "農産物直売", "農產品直銷"],
+    "다이너": ["Diner", "Quán ăn kiểu Mỹ", "ダイナー", "美式餐館"],
+    "대만식": ["Taiwanese food", "Món Đài Loan", "台湾料理", "台灣菜"],
+    "대여": ["Rental", "Cho thuê", "レンタル", "租借"],
+    "대체의학": ["Alternative medicine", "Y học thay thế", "代替医療", "替代醫學"],
+    "대출": ["Loans", "Cho vay", "ローン", "貸款"],
+    "덮밥": ["Rice bowl", "Cơm tô", "丼物", "蓋飯"],
+    "도서·문구 소매": ["Books & stationery retail", "Bán lẻ sách · văn phòng phẩm", "書籍・文房具小売", "圖書 · 文具零售"],
+    "도시락": ["Bento / lunch box", "Cơm hộp", "弁当", "便當"],
+    "도자기": ["Ceramics", "Đồ gốm sứ", "陶磁器", "陶瓷"],
+    "독일 음식": ["German food", "Món Đức", "ドイツ料理", "德國料理"],
+    "돈카쓰": ["Tonkatsu", "Thịt heo chiên xù", "とんかつ", "炸豬排"],
+    "디저트": ["Desserts", "Tráng miệng", "デザート", "甜點"],
+    "러시아 요리": ["Russian food", "Món Nga", "ロシア料理", "俄羅斯料理"],
+    "러시아 음식": ["Russian food", "Món Nga", "ロシア料理", "俄羅斯料理"],
+    "마사지": ["Massage", "Massage", "マッサージ", "按摩"],
+    "만두": ["Dumplings", "Bánh bao · há cảo", "餃子・包子", "餃子"],
+    "말레이시아 음식": ["Malaysian food", "Món Malaysia", "マレーシア料理", "馬來西亞料理"],
+    "멕시코 요리": ["Mexican food", "Món Mexico", "メキシコ料理", "墨西哥料理"],
+    "모텔": ["Motel", "Nhà nghỉ", "モーテル", "汽車旅館"],
+    "모형": ["Models & figures", "Mô hình", "模型", "模型"],
+    "문·창": ["Doors & windows", "Cửa ra vào · cửa sổ", "ドア・窓", "門窗"],
+    "문구": ["Stationery", "Văn phòng phẩm", "文房具", "文具"],
+    "물리치료": ["Physical therapy", "Vật lý trị liệu", "理学療法", "物理治療"],
+    "미국식": ["American food", "Món Mỹ", "アメリカ料理", "美式料理"],
+    "박물관": ["Museum", "Bảo tàng", "博物館", "博物館"],
+    "반려동물 미용": ["Pet grooming", "Chăm sóc thú cưng", "ペットトリミング", "寵物美容"],
+    "반려동물용품": ["Pet supplies", "Đồ dùng thú cưng", "ペット用品", "寵物用品"],
+    "베이커리": ["Bakery", "Tiệm bánh", "ベーカリー", "麵包店"],
+    "베팅": ["Betting", "Cá cược", "ベッティング", "博彩"],
+    "벽난로": ["Fireplaces", "Lò sưởi", "暖炉", "壁爐"],
+    "보안용품": ["Security supplies", "Thiết bị an ninh", "防犯用品", "安防用品"],
+    "보청기": ["Hearing aids", "Máy trợ thính", "補聴器", "助聽器"],
+    "부리토": ["Burrito", "Bánh burrito", "ブリトー", "墨西哥捲餅"],
+    "부티크": ["Boutique", "Cửa hàng boutique", "ブティック", "精品店"],
+    "뷔페": ["Buffet", "Tiệc buffet", "ビュッフェ", "自助餐"],
+    "뷰티": ["Beauty", "Làm đẹp", "ビューティー", "美容"],
+    "브라질 음식": ["Brazilian food", "Món Brazil", "ブラジル料理", "巴西料理"],
+    "브런치": ["Brunch", "Bữa nửa ngày", "ブランチ", "早午餐"],
+    "비건": ["Vegan", "Thuần chay", "ヴィーガン", "純素"],
+    "비뇨의학과": ["Urology", "Khoa tiết niệu", "泌尿器科", "泌尿科"],
+    "비스트로": ["Bistro", "Quán bistro", "ビストロ", "小酒館"],
+    "비어가르텐": ["Beer garden", "Vườn bia", "ビアガーデン", "啤酒花園"],
+    "사시미": ["Sashimi", "Sashimi", "刺身", "刺身"],
+    "사우나": ["Sauna", "Xông hơi", "サウナ", "桑拿"],
+    "산부인과": ["Obstetrics & gynecology", "Sản phụ khoa", "産婦人科", "婦產科"],
+    "생선 요리": ["Fish dishes", "Món cá", "魚料理", "魚料理"],
+    "생활잡화": ["Household goods", "Đồ dùng sinh hoạt", "生活雑貨", "生活雜貨"],
+    "샤브샤브": ["Shabu-shabu", "Lẩu Nhật", "しゃぶしゃぶ", "涮涮鍋"],
+    "성형외과": ["Plastic surgery", "Phẫu thuật thẩm mỹ", "形成外科", "整形外科"],
+    "세계 요리": ["International food", "Món quốc tế", "世界各国料理", "世界料理"],
+    "세탁": ["Laundry", "Giặt là", "クリーニング", "洗衣"],
+    "소고기 구이": ["Beef grill", "Nướng thịt bò", "牛肉焼き", "烤牛肉"],
+    "소고기 국수": ["Beef noodle soup", "Phở bò · mì bò", "牛肉麺", "牛肉麵"],
+    "소매점": ["Retail shop", "Cửa hàng bán lẻ", "小売店", "零售店"],
+    "소아과": ["Pediatrics", "Nhi khoa", "小児科", "兒科"],
+    "소화기내과": ["Gastroenterology", "Tiêu hóa", "消化器内科", "腸胃科"],
+    "수산물": ["Seafood", "Hải sản", "水産物", "水產"],
+    "수선": ["Alterations", "Sửa quần áo", "お直し", "修改衣服"],
+    "수족관용품": ["Aquarium supplies", "Đồ thủy sinh", "水槽用品", "水族用品"],
+    "수프": ["Soup", "Súp", "スープ", "湯品"],
+    "스키야키": ["Sukiyaki", "Sukiyaki", "すき焼き", "壽喜燒"],
+    "스키용품": ["Ski gear", "Đồ trượt tuyết", "スキー用品", "滑雪用品"],
+    "스탠딩 바": ["Standing bar", "Quán bar đứng", "立ち飲みバー", "立飲酒吧"],
+    "스파": ["Spa", "Spa", "スパ", "水療"],
+    "스포츠용품 소매": ["Sports goods retail", "Bán lẻ đồ thể thao", "スポーツ用品小売", "運動用品零售"],
+    "시계 수리": ["Watch repair", "Sửa đồng hồ", "時計修理", "鐘錶修理"],
+    "식료품점": ["Grocery store", "Cửa hàng thực phẩm", "食料品店", "雜貨店"],
+    "신문·잡화": ["Newsstand", "Sạp báo · tạp hóa", "新聞・雑貨", "報刊 · 雜貨"],
+    "심장내과": ["Cardiology", "Tim mạch", "循環器内科", "心臟內科"],
+    "싱가포르 음식": ["Singaporean food", "Món Singapore", "シンガポール料理", "新加坡料理"],
+    "쌀국수": ["Rice noodles", "Phở · bún", "フォー・米麺", "米線 · 河粉"],
+    "아시아 요리": ["Asian food", "Món châu Á", "アジア料理", "亞洲料理"],
+    "아파트먼트(숙박)": ["Apartment stay", "Căn hộ cho thuê", "アパートメント宿泊", "公寓住宿"],
+    "안경": ["Opticians", "Kính mắt", "メガネ", "眼鏡"],
+    "애니메이션 굿즈": ["Anime goods", "Đồ anime", "アニメグッズ", "動漫周邊"],
+    "야키니쿠": ["Yakiniku", "BBQ Nhật", "焼肉", "日式燒肉"],
+    "양식": ["Western food", "Món Âu", "洋食", "西式料理"],
+    "양식·현지식": ["Western & local", "Món Âu · địa phương", "洋食・郷土料理", "西式 · 當地料理"],
+    "양초": ["Candles", "Nến", "ろうそく", "蠟燭"],
+    "여행·티켓": ["Travel & tickets", "Du lịch · vé", "旅行・チケット", "旅遊 · 票券"],
+    "열쇠": ["Keys", "Chìa khóa", "鍵", "鑰匙"],
+    "열쇠·잠금장치": ["Locksmith", "Thợ khóa", "鍵・錠前", "鎖匠"],
+    "영국 음식": ["British food", "Món Anh", "イギリス料理", "英國料理"],
+    "오디오": ["Audio", "Âm thanh", "オーディオ", "音響"],
+    "오코노미야키": ["Okonomiyaki", "Bánh xèo Nhật", "お好み焼き", "大阪燒"],
+    "오토바이 수리": ["Motorbike repair", "Sửa xe máy", "バイク修理", "機車修理"],
+    "와인바": ["Wine bar", "Quán rượu vang", "ワインバー", "葡萄酒吧"],
+    "와플": ["Waffles", "Bánh quế", "ワッフル", "鬆餅"],
+    "요거트": ["Yogurt", "Sữa chua", "ヨーグルト", "優格"],
+    "욕실용품": ["Bathroom supplies", "Đồ phòng tắm", "浴室用品", "浴室用品"],
+    "우산": ["Umbrellas", "Ô dù", "傘", "雨傘"],
+    "원예점": ["Garden centre", "Cửa hàng cây cảnh", "園芸店", "園藝店"],
+    "웨딩": ["Wedding", "Cưới hỏi", "ウェディング", "婚禮"],
+    "유리": ["Glass", "Kính", "ガラス", "玻璃"],
+    "유아용품": ["Baby goods", "Đồ em bé", "ベビー用品", "嬰兒用品"],
+    "유제품": ["Dairy", "Sản phẩm sữa", "乳製品", "乳製品"],
+    "음료": ["Beverages", "Đồ uống", "飲料", "飲料"],
+    "의료용품": ["Medical supplies", "Dụng cụ y tế", "医療用品", "醫療用品"],
+    "의류": ["Clothing", "Quần áo", "衣料", "服飾"],
+    "이비인후과": ["ENT", "Tai mũi họng", "耳鼻咽喉科", "耳鼻喉科"],
+    "이자카야": ["Izakaya", "Quán nhậu Nhật", "居酒屋", "居酒屋"],
+    "이탈리안": ["Italian food", "Món Ý", "イタリア料理", "義式料理"],
+    "인도 요리": ["Indian food", "Món Ấn Độ", "インド料理", "印度料理"],
+    "인도네시아 음식": ["Indonesian food", "Món Indonesia", "インドネシア料理", "印尼料理"],
+    "인쇄소": ["Print shop", "Tiệm in", "印刷所", "印刷店"],
+    "자동차 부품": ["Car parts", "Phụ tùng ô tô", "自動車部品", "汽車零件"],
+    "자판기": ["Vending machines", "Máy bán hàng tự động", "自動販売機", "自動販賣機"],
+    "잡화": ["General goods", "Tạp hóa", "雑貨", "雜貨"],
+    "장례": ["Funeral services", "Dịch vụ tang lễ", "葬儀", "殯葬服務"],
+    "장어": ["Eel", "Lươn", "うなぎ", "鰻魚"],
+    "재활": ["Rehabilitation", "Phục hồi chức năng", "リハビリ", "復健"],
+    "전자담배": ["E-cigarettes", "Thuốc lá điện tử", "電子タバコ", "電子煙"],
+    "전자제품": ["Electronics", "Đồ điện tử", "電子製品", "電子產品"],
+    "정신건강의학과": ["Psychiatry", "Tâm thần", "精神科", "精神科"],
+    "정형외과": ["Orthopedics", "Chỉnh hình", "整形外科", "骨科"],
+    "제과": ["Confectionery", "Bánh kẹo", "製菓", "糕點"],
+    "제화": ["Shoemaking", "Đóng giày", "製靴", "製鞋"],
+    "조명": ["Lighting", "Đèn chiếu sáng", "照明", "燈具"],
+    "조식": ["Breakfast", "Bữa sáng", "朝食", "早餐"],
+    "종이": ["Paper", "Giấy", "紙", "紙張"],
+    "주류": ["Liquor", "Rượu", "酒類", "酒類"],
+    "주먹밥": ["Onigiri", "Cơm nắm", "おにぎり", "飯糰"],
+    "주방용품": ["Kitchenware", "Đồ nhà bếp", "キッチン用品", "廚房用品"],
+    "주유소": ["Gas station", "Trạm xăng", "ガソリンスタンド", "加油站"],
+    "채식": ["Vegetarian", "Chay", "ベジタリアン", "素食"],
+    "철물·건설자재 소매": ["Hardware & building materials", "Bán lẻ đồ kim khí · vật liệu xây dựng", "金物・建材小売", "五金 · 建材零售"],
+    "철판 요리": ["Teppanyaki", "Món áp chảo", "鉄板料理", "鐵板料理"],
+    "체육관": ["Gym", "Phòng gym", "ジム", "健身房"],
+    "치즈": ["Cheese", "Phô mai", "チーズ", "起司"],
+    "침구": ["Bedding", "Chăn ga gối", "寝具", "寢具"],
+    "침술": ["Acupuncture", "Châm cứu", "鍼灸", "針灸"],
+    "카메라": ["Cameras", "Máy ảnh", "カメラ", "相機"],
+    "카펫": ["Carpets", "Thảm", "カーペット", "地毯"],
+    "칼": ["Knives", "Dao", "包丁", "刀具"],
+    "커튼": ["Curtains", "Rèm cửa", "カーテン", "窗簾"],
+    "케이크": ["Cakes", "Bánh kem", "ケーキ", "蛋糕"],
+    "크레페": ["Crepes", "Bánh crepe", "クレープ", "可麗餅"],
+    "키오스크": ["Kiosk", "Ki-ốt", "キオスク", "自助服務機"],
+    "타이어": ["Tyres", "Lốp xe", "タイヤ", "輪胎"],
+    "타일": ["Tiles", "Gạch ốp lát", "タイル", "磁磚"],
+    "타코": ["Tacos", "Bánh taco", "タコス", "塔可"],
+    "타코야키": ["Takoyaki", "Bánh bạch tuộc", "たこ焼き", "章魚燒"],
+    "태국 요리": ["Thai food", "Món Thái", "タイ料理", "泰國料理"],
+    "통신": ["Telecom", "Viễn thông", "通信", "通訊"],
+    "튀김": ["Tempura / fried food", "Đồ chiên", "揚げ物", "炸物"],
+    "튀르키예 음식": ["Turkish food", "Món Thổ Nhĩ Kỳ", "トルコ料理", "土耳其料理"],
+    "트로피": ["Trophies", "Cúp", "トロフィー", "獎盃"],
+    "파스타": ["Pasta", "Mì Ý", "パスタ", "義大利麵"],
+    "파인다이닝": ["Fine dining", "Ẩm thực cao cấp", "ファインダイニング", "精緻餐飲"],
+    "파티세리": ["Patisserie", "Tiệm bánh ngọt", "パティスリー", "法式甜點店"],
+    "파티용품": ["Party supplies", "Đồ tiệc", "パーティー用品", "派對用品"],
+    "팔라펠": ["Falafel", "Bánh falafel", "ファラフェル", "鷹嘴豆餅"],
+    "팬케이크": ["Pancakes", "Bánh pancake", "パンケーキ", "鬆餅"],
+    "펍": ["Pub", "Quán pub", "パブ", "酒吧"],
+    "페루 음식": ["Peruvian food", "Món Peru", "ペルー料理", "秘魯料理"],
+    "페인트": ["Paint", "Sơn", "塗料", "油漆"],
+    "퓨전 요리": ["Fusion food", "Món fusion", "フュージョン料理", "創意融合料理"],
+    "프라이드치킨": ["Fried chicken", "Gà rán", "フライドチキン", "炸雞"],
+    "프랑스 요리": ["French food", "Món Pháp", "フランス料理", "法國料理"],
+    "한약·약초": ["Herbal medicine", "Thuốc thảo dược", "漢方・薬草", "中藥 · 草本"],
+    "한의원·중의원": ["Oriental medicine clinic", "Phòng khám đông y", "漢方・中医学クリニック", "中醫診所"],
+    "핫도그": ["Hot dogs", "Xúc xích kẹp bánh", "ホットドッグ", "熱狗"],
+    "햄버거": ["Burgers", "Hamburger", "ハンバーガー", "漢堡"],
+    "향수": ["Perfume", "Nước hoa", "香水", "香水"],
+    "향신료": ["Spices", "Gia vị", "スパイス", "香料"],
+    "화장품 소매": ["Cosmetics retail", "Bán lẻ mỹ phẩm", "化粧品小売", "化妝品零售"],
+    "훠궈": ["Hot pot", "Lẩu", "火鍋", "火鍋"]
   };
   function kamfCat5(s) {
     const v = String(s == null ? '' : s).trim();
@@ -5007,6 +5261,19 @@
   function renderDirFront() {
     const host = document.querySelector('#dirFront');
     if (!host) return;
+    /* 2027-01-01 (v293 · P0-5) — 상세 화면(df-detail-on)이 열려 있을 때 언어를 바꾸거나 첫 화면을 다시 그리면
+       상세 클래스가 남아 지도·목록이 전부 숨는다(헤더/푸터만 남는 빈 화면이 15초 이상 계속됨).
+       상세 상태를 먼저 풀고, 새 언어로 그린 뒤 같은 상세를 다시 열어 준다. */
+    const prevDetail = dfDetail || null;
+    try {
+      host.classList.remove('df-detail-on', 'df-home');
+      if (dfDetail) { dfDetail = null; dfDetailToken += 1; }
+      const pmEl = document.getElementById('dfMap'); if (pmEl) pmEl.classList.remove('df-detail');
+      const ptEl = document.getElementById('dfMapTop'); if (ptEl) ptEl.classList.remove('is-detail');
+      const pdEl = document.getElementById('dfDetail'); if (pdEl) { pdEl.hidden = true; pdEl.innerHTML = ''; }
+      if (dfDetailLayer) { try { dfDetailLayer.clearLayers(); } catch (e) {} }
+      dfPendingCenter = null;
+    } catch (e) {}
     dfSector = 'local';
     const total = DIR_ORDER.length;
     /* 첫 화면 빠른 칩은 [내 주변] + 맛집·카페·호텔·병원·주유소 5개 (2026-12-22 의장 지시로 병원·주유소 추가).
@@ -5157,6 +5424,12 @@
     dfRunSearch(false);
     /* index.html 이 페이지 열림과 동시에 시작한 현위치 조회(GPS+IP) 결과를 이어받는다 — 900ms 기다릴 필요가 없다. */
     setTimeout(dfAutoLocation, 60);
+    /* P0-5 — 그 전에 상세 1곳을 보고 있었다면 새 언어로 같은 상세를 다시 연다(목록으로 되돌리지 않는다) */
+    if (prevDetail) {
+      setTimeout(function () {
+        try { if (!dfDetail && document.getElementById('dfDetail')) dfShowDetail(prevDetail, { fromHist: true, noCanonical: true }); } catch (e) {}
+      }, 140);
+    }
   }
 
 
@@ -8230,6 +8503,20 @@
     const k = String(key || '').trim();
     if (!k) return '';
     if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { try { return window.KAMF_DW_OWNER.storeName(); } catch (e) {} }
+    /* 2027-01-01 (v293 · P0-1/P0-2) — 내 매장 목록(my-stores) · 매장 프로필의 실제 매장명을 먼저 쓴다.
+       (예: store_key `qa-kamf-1220` 이 아니라 `[검수] 나트랑 QA 매장`) */
+    try {
+      const list = Array.isArray(owCtx.stores) ? owCtx.stores : [];
+      for (let i = 0; i < list.length; i++) {
+        if (list[i] && list[i].store_key === k && list[i].name) return String(list[i].name);
+      }
+      if (owProf && owProf.key === k && owProf.store && owProf.store.name) return String(owProf.store.name);
+      const ls = owCtxRead();
+      const lsList = (ls && Array.isArray(ls.stores)) ? ls.stores : [];
+      for (let j = 0; j < lsList.length; j++) {
+        if (lsList[j] && lsList[j].store_key === k && lsList[j].name) return String(lsList[j].name);
+      }
+    } catch (e) {}
     const rp = kmfPageFind(k);
     if (rp) {
       if (rp.canonical && rp.canonical.name) return String(rp.canonical.name);
@@ -11115,7 +11402,13 @@
     document.querySelectorAll('[data-pl="login"]').forEach(function (el) { el.textContent = signedNow ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록(인증)', 'Owner sign-up', 'Đăng ký chủ quán', 'オーナー登録（認証）', '老闆註冊（認證）'); });
     document.querySelectorAll('[data-pl="loginShort"]').forEach(function (el) { el.textContent = signedNow ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록', 'Owner', 'Chủ quán', 'オーナー登録', '老闆註冊'); });
     const ob = document.getElementById('ownerLoginBtn');
-    if (ob) ob.setAttribute('title', signedNow ? L5('내 매장 관리로 가기', 'Go to my store', 'Đến quán của tôi', '自店の管理へ', '前往我的店家') : L5('사장님 등록(인증)', 'Owner sign-up', 'Đăng ký chủ quán', 'オーナー登録（認証）', '老闆註冊（認證）'));
+    if (ob) {
+      const ot = signedNow
+        ? L5('내 매장 관리로 가기 · 내 매장', 'Go to my store · My store', 'Đến quán của tôi · Quán của tôi', '自店の管理へ · 自店', '前往我的店家 · 我的店家')
+        : L5('사장님 등록(인증) · 내 매장', 'Owner sign-up (verify) · My store', 'Đăng ký chủ quán (xác minh) · Quán của tôi', 'オーナー登録（認証）・自店', '老闆註冊（認證）· 我的店家');
+      ob.setAttribute('title', ot);
+      ob.setAttribute('aria-label', ot);
+    }
     const sub = document.querySelector('#plBrandSub');
     if (sub) sub.textContent = store ? 'KAMF Place' : L5('AIDODO · 소상공인 매장 디렉터리', 'AIDODO · small-business store directory', 'AIDODO · danh bạ cửa hàng', 'AIDODO・店舗ディレクトリ', 'AIDODO · 小微商家店家目錄');
     const brand = document.querySelector('#plBrand');
@@ -11134,20 +11427,45 @@
     const dir = document.querySelector('#dirFront');
     const place = document.querySelector('#place');
     if (!dir || !place) return;
-    if (plView === 'store') {
+    if (plView === 'store' && plData()) {
       dir.hidden = true;
       place.hidden = false;
-      renderPlace();
+      try { renderPlace(); } catch (e) {
+        try { console.error('[kamf] renderPlace', e); } catch (e0) {}
+        plView = 'dir'; dir.hidden = false; place.hidden = true;
+        try { renderDirFront(); } catch (e2) {}
+      }
     } else {
+      if (plView === 'store' && !plData()) plView = 'dir';
       place.hidden = true;
       dir.hidden = false;
-      renderDirFront();
+      try { renderDirFront(); } catch (e) {
+        try { console.error('[kamf] renderDirFront', e); } catch (e0) {}
+        /* 2027-01-01 (v293 · P0-5) — 본문이 비면 헤더/푸터만 남는 백지 화면이 된다. 최소 안내를 보여 준다. */
+        if (!dir.innerText.trim()) {
+          dir.innerHTML = '<div class="ow-nolink" style="margin:20px auto;max-width:560px"><h2 class="ow-why-h">' + L5('첫 화면을 그리지 못했어요', 'Could not draw the home screen', 'Không vẽ được trang đầu', '最初の画面を描けませんでした', '無法繪製首頁') + '</h2><div class="pl-actions"><button type="button" class="pl-btn p" onclick="location.reload()">' + L5('새로고침', 'Reload', 'Tải lại', '再読み込み', '重新整理') + '</button></div></div>';
+        }
+      }
     }
-    renderGuestChrome();
-    renderPlaceDrawer();
+    try { renderGuestChrome(); } catch (e) {}
+    try { renderPlaceDrawer(); } catch (e) {}
     /* 첫 본문이 그려졌다 — 로딩 중 숨겨 둔 하단(본부장 카드·푸터)을 드러내 화면 출렁임을 막는다 (2026-12-27) */
     try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {}
     try { document.documentElement.classList.add('kamf-ready'); } catch (e) {}
+  }
+
+  /* 2027-01-01 (v293 · P0-5) — 손님 화면(#guestMain)의 본문이 비어 있으면(헤더/푸터만 남는 증상) 본문을 강제로 다시 그린다. */
+  function kamfEnsureGuestMain() {
+    if (mode === 'owner') return;
+    const main = document.getElementById('guestMain');
+    if (!main) return;
+    const dir = document.getElementById('dirFront');
+    const place = document.getElementById('place');
+    const dirOk = !!(dir && !dir.hidden && dir.innerText.trim().length > 20);
+    const placeOk = !!(place && !place.hidden && place.innerText.trim().length > 20);
+    if (dirOk || placeOk) return;
+    if (plView === 'store' && !plData()) plView = 'dir';
+    renderGuest();
   }
 
   function plRoute() {
@@ -12921,27 +13239,59 @@
     return (k && owProf.key === k) ? owProf.store : null;
   }
   function owStoreProfileState(key) { return (owProf.key === String(key || '').trim()) ? owProf : null; }
+  /* 2027-01-01 (v293 · P0-1) — GET /v1/kamf/stores/:key 가 404 여도(my-stores 에만 있는 "연결만 된 매장") #edit 화면이 죽지 않게,
+     내 매장 목록(my-stores) · 레지스트리에서 실제 매장명·기본 메타를 빌려와 편집 폼을 연다. */
+  function owStoreProfileFallback(k) {
+    const pick = function () {
+      const list = Array.isArray(owCtx.stores) ? owCtx.stores : [];
+      for (let i = 0; i < list.length; i++) if (list[i] && list[i].store_key === k) return list[i];
+      const ls = owCtxRead();
+      const lsList = (ls && Array.isArray(ls.stores)) ? ls.stores : [];
+      for (let j = 0; j < lsList.length; j++) if (lsList[j] && lsList[j].store_key === k) return lsList[j];
+      return null;
+    };
+    const toStore = function (s) {
+      if (s && (s.name || s.store_key)) {
+        return { storeKey: k, name: String(s.name || k), category: s.kind || s.category || null, city: s.city || null, country: s.country || null, status: s.status || null, fallback: true, source: 'my-stores' };
+      }
+      const rp = kmfPageFind(k);
+      const nm = rp ? String((rp.canonical && rp.canonical.name) || (Array.isArray(rp.names) ? rp.names[0] : '') || '') : '';
+      if (nm) return { storeKey: k, name: nm, category: null, city: null, country: null, status: null, fallback: true, source: 'registry' };
+      return null;
+    };
+    const s0 = pick();
+    if (s0) return Promise.resolve(toStore(s0));
+    return Promise.resolve(owCtxStoresLoad(true)).then(function () { return toStore(pick()); }).catch(function () { return toStore(pick()); });
+  }
   function owStoreProfileLoad(key, force) {
     const k = String(key || '').trim();
     if (!k) return Promise.resolve(null);
     if (owProf.key === k && owProf.loaded && !force) return Promise.resolve(owProf.store);
     if (owProf.key === k && owProf.loading && owProf.promise) return owProf.promise;
-    owProf.key = k; owProf.loading = true; owProf.loaded = false; owProf.ok = false; owProf.store = null; owProf.error = '';
+    owProf.key = k; owProf.loading = true; owProf.loaded = false; owProf.ok = false; owProf.store = null; owProf.error = ''; owProf.fallback = false;
+    const finish = function (ok, body, status) {
+      if (owProf.key !== k) return null;
+      owProf.loading = false; owProf.loaded = true;
+      if (ok && body && body.ok && body.store) { owProf.ok = true; owProf.store = body.store; }
+      else { owProf.ok = false; owProf.store = null; owProf.error = (body && body.error) || ('http_' + status); }
+      owProf.promise = null;
+      if (mode === 'owner' && owCtxStoreKey() === k) { try { owAfterProfile(k); } catch (e) {} }
+      return owProf.store;
+    };
     owProf.promise = fetch(API_BASE + '/v1/kamf/stores/' + encodeURIComponent(k), { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
       .then(function (res) {
-        owProf.loading = false; owProf.loaded = true;
-        if (res.ok && res.body && res.body.ok && res.body.store) { owProf.ok = true; owProf.store = res.body.store; }
-        else { owProf.ok = false; owProf.store = null; owProf.error = (res.body && res.body.error) || ('http_' + res.status); }
-        owProf.promise = null;
-        if (mode === 'owner' && owCtxStoreKey() === k) { try { owAfterProfile(k); } catch (e) {} }
-        return owProf.store;
+        if (res.ok && res.body && res.body.ok && res.body.store) return finish(true, res.body, res.status);
+        if (res.status === 404) {
+          /* P0-1 — 404 여도 화면을 죽이지 않는다. my-stores/레지스트리 기본 메타로 폴백. */
+          return owStoreProfileFallback(k).then(function (fb) {
+            if (fb) { owProf.fallback = true; return finish(true, { ok: true, store: fb }, 200); }
+            return finish(false, res.body, res.status);
+          });
+        }
+        return finish(false, res.body, res.status);
       })
-      .catch(function () {
-        owProf.loading = false; owProf.loaded = true; owProf.ok = false; owProf.error = 'network'; owProf.promise = null;
-        if (mode === 'owner' && owCtxStoreKey() === k) { try { owAfterProfile(k); } catch (e) {} }
-        return null;
-      });
+      .catch(function () { return finish(false, null, 0); });
     return owProf.promise;
   }
   /* 프로필이 도착하면 그 값을 읽는 사장님 화면을 다시 그린다 */
@@ -14407,7 +14757,7 @@
        POST  /v1/kamf/owner/preorder-settings/webhook-token · …/preorders/deposit-webhook-test
      타 업종(/krsys/·/design-works/·/clinic/) 서랍에는 이 메뉴를 넣지 않는다.
      ════════════════════════════════════════════════════════════════ */
-  let owPre = { key: '', loading: false, error: '', data: null, settings: null, items: [], busy: '', filter: 'all', open: {}, showSettings: false, settingsMsg: '', token: null, testResult: null, edit: '', itemsMsg: '' };
+  let owPre = { key: '', loading: false, error: '', data: null, settings: null, items: [], busy: '', filter: 'all', open: {}, showSettings: false, settingsMsg: '', token: null, testResult: null, edit: '', itemsMsg: '', draft: null };
   function owPreStoreKey() { return owQuoteStoreKey(); }
   function owPreShortLabel(o) {
     const p = o.payment || {};
@@ -14524,8 +14874,8 @@
   function owPreSettingsHtml() {
     const st = owPre.settings;
     if (!st) return '';
-    const d = plData() || {};
-    const storePhone = String(d.phone || '');
+    /* 2027-01-01 (v293 · P0-3) — 가게 대표 전화는 체험 샘플(서울식당)이 아니라 지금 사장님 매장 프로필에서 가져온다 */
+    const storePhone = owPreStorePhone();
     const spDigits = storePhone.replace(/\D/g, '');
     const phoneIsMobile = /^01[0-9]/.test(spDigits) && spDigits.length >= 10 && spDigits.length <= 11;
     const sameDefault = st.owner_phone_set ? (phoneIsMobile && st.owner_phone_masked && st.owner_phone_masked.replace(/\D/g, '').slice(-4) === spDigits.slice(-4)) : phoneIsMobile;
@@ -14638,7 +14988,7 @@
       });
       listEl.innerHTML = h;
     }
-    if (setEl) setEl.innerHTML = owPre.showSettings ? owPreSettingsHtml() : '';
+    if (setEl) { setEl.innerHTML = owPre.showSettings ? owPreSettingsHtml() : ''; if (setEl && owPre.showSettings && owPre.draft) { try { owPreApplyDraft(owPre.draft); } catch (e) {} } }
   }
   function owPreorderLoad(key) {
     const k = key || owPreStoreKey();
@@ -14683,7 +15033,7 @@
       '<div id="owPreFilters" class="owq-filters" role="group"></div>' +
       '<div id="owPreList"></div>' +
       '<div id="owPreSettings"' + (owPre.showSettings ? '' : ' hidden') + '></div>';
-    owPre.key = key; owPre.data = null; owPre.error = ''; owPre.edit = ''; owPre.open = {};
+    owPre.key = key; owPre.data = null; owPre.error = ''; owPre.edit = ''; owPre.open = {}; owPre.draft = null; owPre.settingsMsg = '';
     owPreorderLoad(key);
   }
   /* ════════════════════════════════════════════════════════════════
@@ -15150,13 +15500,43 @@
         owPreorderLoad(owPre.key);
       }).catch(function () { owPre.busy = ''; owPre.edit = ''; owPreorderPaint(); toast(L5('처리하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'Failed. Please try again.', 'Thất bại, thử lại.', '失敗しました。もう一度。', '失敗，請稍後再試。')); });
   }
+  function owPreStorePhone(key) {
+    const k = String(key || owPre.key || '').trim();
+    const prof = k ? owStoreProfilePeek(k) : null;
+    if (prof && String(prof.phone || '').trim()) return String(prof.phone || '');
+    return '';
+  }
+  function owPreApplyDraft(body) {
+    if (!body || typeof body !== 'object') return;
+    const set = function (id, val) { const el = document.getElementById(id); if (el && el.type !== 'checkbox') el.value = val == null ? '' : String(val); };
+    const setCk = function (id, on) { const el = document.getElementById(id); if (el) el.checked = !!on; };
+    set('owpSlots', (body.pickup_slots || []).join(', '));
+    set('owpCutoffType', body.cutoff_type || 'prev_midnight');
+    set('owpCutoffHours', body.cutoff_hours);
+    set('owpMaxDays', body.max_days_ahead);
+    set('owpMaxQty', body.auto_accept_max_qty);
+    set('owpMaxKrw', body.auto_accept_max_krw);
+    set('owpNightReply', body.night_reply_text);
+    setCk('owpEnabled', body.enabled);
+    setCk('owpStdReqOnly', body.auto_accept_standard_requests_only);
+    setCk('owpPayOnsite', body.payment_onsite);
+    setCk('owpPayBank', body.payment_bank_transfer);
+    set('owpBankName', body.bank_name);
+    set('owpBankAcc', body.bank_account_no);
+    set('owpBankHolder', body.bank_account_holder);
+    setCk('owpAccVerified', body.account_owner_verified);
+    set('owpDepHours', body.deposit_deadline_hours);
+    setCk('owpRegExempt', body.regular_exempt_enabled);
+    set('owpRegAfter', body.regular_exempt_after);
+    set('owpDeviceOs', body.owner_device_os || 'android');
+    setCk('owpNotifyConsent', body.notify_consent);
+  }
   function owPreCollectSettings() {
     const v = function (id) { const el = document.getElementById(id); return el ? el.value : ''; };
     const ck = function (id) { const el = document.getElementById(id); return !!(el && el.checked); };
     const slots = String(v('owpSlots') || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return /^\d{2}:\d{2}$/.test(s); });
     const same = ck('owpPhoneSame');
-    const d = plData() || {};
-    const ownerPhone = same ? String(d.phone || '') : String(v('owpOwnerPhone') || '').trim();
+    const ownerPhone = same ? owPreStorePhone() : String(v('owpOwnerPhone') || '').trim();
     return {
       enabled: ck('owpEnabled'),
       pickup_slots: slots,
@@ -15185,17 +15565,34 @@
     if (owPre.busy) return;
     const body = owPreCollectSettings();
     owPre.busy = 'settings';
+    owPre.draft = body;
     owPreorderPaint();
     const k = owPre.key;
     fetch(API_BASE + '/v1/kamf/owner/preorder-settings?store_key=' + encodeURIComponent(k), { method: 'PUT', credentials: 'include', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j || {} }; }); })
+      .then(function (r) { return r.text().then(function (t) { let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; } return { ok: r.ok, status: r.status, body: j || {} }; }); })
       .then(function (res) {
         owPre.busy = '';
-        if (!res.ok || !res.body.ok) { owPre.settingsMsg = (res.body && res.body.message_ko) || L5('설정을 저장하지 못했습니다.', 'Could not save settings.', 'Không lưu được cài đặt.', '設定を保存できませんでした。', '無法儲存設定。'); owPreorderPaint(); toast(owPre.settingsMsg); return; }
+        if (!res.ok || !res.body.ok) {
+          /* P0-3 — 실패 원인을 숨기지 않는다: 서버 문구 + HTTP 상태 + 오류 코드. 입력값은 화면에 그대로 남긴다. */
+          const code = String((res.body && (res.body.error || res.body.code)) || '');
+          const base = (res.body && res.body.message_ko) || L5('설정을 저장하지 못했습니다.', 'Could not save settings.', 'Không lưu được cài đặt.', '設定を保存できませんでした。', '無法儲存設定。');
+          const detail = res.status ? ' (HTTP ' + res.status + (code ? ' · ' + code : '') + ')' : '';
+          owPre.settingsMsg = base + detail + ' ' + L5('입력한 값은 화면에 그대로 남아 있어요 — 잠시 뒤 다시 저장해 주세요.', 'Your input stays on screen — please press save again shortly.', 'Nội dung đã nhập vẫn còn — hãy bấm lưu lại sau giây lát.', '入力した値は画面に残っています — しばらくして再度保存してください。', '輸入的值仍在畫面上 — 請稍後再按儲存。');
+          owPreorderPaint();
+          owPreApplyDraft(owPre.draft);
+          toast(owPre.settingsMsg, 5500);
+          return;
+        }
+        owPre.draft = null;
         owPre.settings = res.body.settings; owPre.settingsMsg = L5('저장했습니다.', 'Saved.', 'Đã lưu.', '保存しました。', '已儲存。');
         toast(res.body.message_ko || owPre.settingsMsg);
         owPreorderLoad(k);
-      }).catch(function () { owPre.busy = ''; owPre.settingsMsg = L5('설정을 저장하지 못했습니다.', 'Could not save settings.', 'Không lưu được.', '保存できませんでした。', '無法儲存。'); owPreorderPaint(); });
+      }).catch(function () {
+        owPre.busy = '';
+        owPre.settingsMsg = L5('설정을 저장하지 못했습니다.', 'Could not save settings.', 'Không lưu được.', '保存できませんでした。', '無法儲存。') + ' (HTTP 0 · network) ' + L5('입력한 값은 화면에 그대로 남아 있어요 — 연결을 확인하고 다시 저장해 주세요.', 'Your input stays on screen — check the connection and save again.', 'Nội dung vẫn còn trên màn hình — kiểm tra mạng rồi lưu lại.', '入力した値は画面に残っています — 接続を確認して再度保存してください。', '輸入的值仍在畫面上 — 請確認連線後再儲存。');
+        owPreorderPaint();
+        owPreApplyDraft(owPre.draft);
+      });
   }
   function owPreIssueToken() {
     const k = owPre.key;
@@ -16232,6 +16629,7 @@
     return null;
   }
   let owEditSaving = false;
+  let owEditEmptyConfirm = false;
 
   /* ══════════════════════════════════════════════════════════════════════════
      2027-01-01 (2차) — 비-소상공인 3그룹(건축·병의원·동물병원·기업) 실제 입력 폼
@@ -16322,13 +16720,13 @@
     }
     return null;
   }
-  let owGp = { key: '', sector: '', loading: false, loaded: false, ok: false, notFound: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '' };
+  let owGp = { key: '', sector: '', loading: false, loaded: false, ok: false, notFound: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '', emptyConfirm: false };
   const OW_GP_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function owGpLoad(key, sector, force) {
     const k = String(key || '').trim();
     if (!k) return;
     if (!force && owGp.key === k && owGp.sector === sector && (owGp.loading || owGp.loaded)) return;
-    const my = { key: k, sector: sector, loading: true, loaded: false, ok: false, notFound: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '' };
+    const my = { key: k, sector: sector, loading: true, loaded: false, ok: false, notFound: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '', emptyConfirm: false };
     owGp = my;
     fetch(API_BASE + '/v1/kamf/owner/group-profile?store_key=' + encodeURIComponent(k), { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
@@ -16375,6 +16773,7 @@
   }
   function owGpSaveText() { return L5('저장하기', 'Save', 'Lưu', '保存する', '儲存'); }
   function owGpSavingText() { return L5('저장 중…', 'Saving…', 'Đang lưu…', '保存中…', '儲存中…'); }
+  function owGpEmptySaveText() { return L5('빈 값으로 저장 (한 번 더)', 'Save empty (tap again)', 'Lưu rỗng (bấm lần nữa)', '空で保存（もう一度）', '存成空白（再按一次）'); }
   function owGpSave(form, key, def) {
     if (owGp.saving) return;
     const errEl = document.getElementById('owGpErr');
@@ -16410,6 +16809,25 @@
         gp[f.k] = val ? val.slice(0, 1200) : null;
       }
     }
+    /* 2027-01-01 (v293 · P0-2) — 모든 입력칸이 비어 있을 때 [저장하기] 로 기존 저장값이 통째로 지워지지 않게 보호한다.
+       ① 기존 저장값이 있으면: 첫 클릭은 차단 + 인라인 경고, 버튼이 「빈 값으로 저장 (한 번 더)」로 바뀌고 한 번 더 눌러야 저장.
+       ② 기존 저장값도 없으면: 「입력한 내용이 없어요」 안내만 하고 요청하지 않는다. */
+    const gpAllEmpty = Object.keys(gp).every(function (k2) { return !gp[k2]; });
+    if (gpAllEmpty) {
+      const prev = (owGp.profile && typeof owGp.profile === 'object') ? owGp.profile : {};
+      const hadSaved = Object.keys(prev).some(function (k2) { return String(prev[k2] == null ? '' : prev[k2]).trim() !== ''; });
+      if (!hadSaved) {
+        showErr(L5('입력한 내용이 없어요. 한 칸 이상 입력한 뒤 [저장하기]를 눌러 주세요.', 'Nothing is filled in. Enter at least one field, then press [Save].', 'Chưa nhập nội dung nào. Hãy nhập ít nhất một ô rồi bấm [Lưu].', '入力された内容がありません。1つ以上入力してから［保存する］を押してください。', '尚未填入內容。請至少填一個欄位後再按［儲存］。'));
+        return;
+      }
+      if (!owGp.emptyConfirm) {
+        owGp.emptyConfirm = true;
+        showErr(L5('모든 입력칸이 비어 있어요. 이대로 저장하면 기존에 저장된 내용이 지워져요. 정말 비우고 저장하려면 아래 [빈 값으로 저장]을 한 번 더 눌러 주세요.', 'Every field is empty. Saving now will erase the content already stored. To really clear it, press [Save empty] once more.', 'Tất cả ô đang trống. Lưu bây giờ sẽ xoá nội dung đã lưu. Nếu thực sự muốn xoá, hãy bấm [Lưu rỗng] thêm một lần.', 'すべての入力欄が空です。このまま保存すると保存済みの内容が消えます。本当に空にして保存するには［空で保存］をもう一度押してください。', '所有欄位都是空白的。現在儲存會清除已儲存的內容。確定要清空，請再按一次［存成空白］。'));
+        if (btn) btn.textContent = owGpEmptySaveText();
+        return;
+      }
+    }
+    owGp.emptyConfirm = false;
     owGp.saving = true;
     if (btn) { btn.disabled = true; btn.textContent = owGpSavingText(); }
     const body = { store_key: key, industry_group: def.group, group_profile: gp };
@@ -16533,7 +16951,18 @@
         '<div class="ow-gp-foot"><button type="button" class="pl-btn ow-gp-back" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button></div>' +
       '</form>';
     const form = document.getElementById('owGpForm');
-    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); owGpSave(form, key, def); });
+    if (form) {
+      form.addEventListener('submit', function (e) { e.preventDefault(); owGpSave(form, key, def); });
+      /* 빈 값 저장 확인 상태는 입력을 고치면 해제한다 */
+      form.addEventListener('input', function () {
+        if (!owGp.emptyConfirm) return;
+        owGp.emptyConfirm = false;
+        const sb = document.getElementById('owGpSave');
+        if (sb) sb.textContent = owGpSaveText();
+        const eb = document.getElementById('owGpErr');
+        if (eb) { eb.hidden = true; eb.textContent = ''; }
+      });
+    }
   }
 
   function renderOwnerEdit() {
@@ -16602,6 +17031,7 @@
             return '<label class="ow-f">' + esc(m.name) + ' (' + (m.cur === 'VND' ? '₫' : L5('원', 'KRW', 'KRW', 'ウォン', '韓元')) + ')<input name="p' + i + '" type="number" min="0" step="' + (m.cur === 'VND' ? 10000 : 500) + '" value="' + m.price + '"></label>';
           }).join('') : '') +
         '</div>' +
+        '<p class="ow-gp-err" id="owEditWarn" role="alert" hidden></p>' +
         '<div class="ow-form-acts">' +
           '<button type="submit" class="btn btn-primary btn-sm" id="owEditSave"' + (owEditSaving ? ' disabled' : '') + '>' + (owEditSaving ? L5('저장 중…', 'Saving…', 'Đang lưu…', '保存中…', '儲存中…') : L5('저장', 'Save', 'Lưu', '保存', '儲存')) + '</button>' +
           '<button type="button" class="btn btn-ghost btn-sm" id="owEditReload2">' + L5('저장된 값 불러오기', 'Load saved values', 'Tải giá trị đã lưu', '保存値を読み込む', '載入已儲存的值') + '</button>' +
@@ -16610,6 +17040,15 @@
         '<p class="ow-note" id="owEditNote">' + (hasStoreHours || !place ? '' : L5('아직 서버에 저장된 영업시간 문구가 없어 기본값을 보여 줍니다. 저장하면 서버에 남아요.', 'No saved hours text on the server yet, so the defaults are shown. Saving keeps them on the server.', 'Chưa có giờ mở cửa lưu trên máy chủ nên hiển thị mặc định. Lưu sẽ giữ trên máy chủ.', 'サーバーに保存された営業時間がまだ無いため初期値を表示しています。保存するとサーバーに残ります。', '伺服器尚未儲存營業時間文字，先顯示預設值。儲存後會留在伺服器。')) + '</p>' +
       '</form>';
     const form = document.querySelector('#owForm');
+    owEditEmptyConfirm = false;
+    if (form) form.addEventListener('input', function () {
+      if (!owEditEmptyConfirm) return;
+      owEditEmptyConfirm = false;
+      const sb = document.getElementById('owEditSave');
+      if (sb) sb.textContent = L5('저장', 'Save', 'Lưu', '保存', '儲存');
+      const wb = document.getElementById('owEditWarn');
+      if (wb) { wb.hidden = true; wb.textContent = ''; }
+    });
     const r2 = document.getElementById('owEditReload2');
     if (r2) r2.addEventListener('click', function () { owStoreProfileLoad(key, true).then(function () { renderOwnerEdit(); }); });
     if (form) form.addEventListener('submit', function (e) {
@@ -16642,6 +17081,29 @@
           return { name: m.name, price_krw: isNaN(v) ? m.price : v };
         });
       }
+      /* 2027-01-01 (v293 · P0-2) — 모든 입력칸이 비어 있을 때 [저장] 으로 기존 저장값이 통째로 지워지지 않게 보호한다.
+         ① 기존 저장값이 있으면: 첫 클릭 차단 + 인라인 경고, 버튼이 「빈 값으로 저장 (한 번 더)」로 바뀌고 한 번 더 눌러야 저장.
+         ② 기존 저장값도 없으면: 「입력한 내용이 없어요」 안내만 하고 요청하지 않는다. */
+      const warnEl = document.getElementById('owEditWarn');
+      const showWarn = function (t) { if (warnEl) { warnEl.textContent = t; warnEl.hidden = false; } };
+      const clearWarn = function () { if (warnEl) { warnEl.hidden = true; warnEl.textContent = ''; } };
+      const allEmpty = !nextPhone && !nextAddr && !hoursText && !(nextMenu && nextMenu.length);
+      if (allEmpty) {
+        const hadSaved = !!(String(store.phone || '').trim() || String(store.address || '').trim() || String(store.hours || '').trim() || (menu && menu.length));
+        const saveBtn0 = document.getElementById('owEditSave');
+        if (!hadSaved) {
+          showWarn(L5('입력한 내용이 없어요. 전화·주소·영업시간 중 한 칸 이상 입력한 뒤 [저장]을 눌러 주세요.', 'Nothing is filled in. Enter a phone, address or hours, then press [Save].', 'Chưa nhập nội dung nào. Hãy nhập điện thoại, địa chỉ hoặc giờ mở cửa rồi bấm [Lưu].', '入力された内容がありません。電話・住所・営業時間のいずれかを入力してから［保存］を押してください。', '尚未填入內容。請至少填入電話、地址或營業時間後再按［儲存］。'));
+          return;
+        }
+        if (!owEditEmptyConfirm) {
+          owEditEmptyConfirm = true;
+          showWarn(L5('모든 입력칸이 비어 있어요. 이대로 저장하면 기존에 저장된 가게 정보가 지워져요. 정말 비우고 저장하려면 [빈 값으로 저장 (한 번 더)]를 누르세요.', 'Every field is empty. Saving now will erase the store info already saved. To really clear it, press [Save empty (tap again)].', 'Tất cả ô đang trống. Lưu bây giờ sẽ xoá thông tin quán đã lưu. Nếu thực sự muốn xoá, hãy bấm [Lưu rỗng (bấm lần nữa)].', 'すべての入力欄が空です。このまま保存すると保存済みの店舗情報が消えます。本当に空にして保存するには［空で保存（もう一度）］を押してください。', '所有欄位都是空白的。現在儲存會清除已儲存的店家資訊。確定要清空，請按［存成空白（再按一次）］。'));
+          if (saveBtn0) saveBtn0.textContent = L5('빈 값으로 저장 (한 번 더)', 'Save empty (tap again)', 'Lưu rỗng (bấm lần nữa)', '空で保存（もう一度）', '存成空白（再按一次）');
+          return;
+        }
+      }
+      owEditEmptyConfirm = false;
+      clearWarn();
       /* 서버가 가진 나머지 값(소개·공지·홈페이지·언어)은 그대로 유지 — 빠뜨리면 덮어써 지워진다 */
       const body = {
         store_key: key,
@@ -18512,7 +18974,11 @@
       const l2 = loginBtn.querySelector('[data-pl="loginShort"]');
       if (l1) l1.textContent = member ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록(인증)', 'Owner sign-up', 'Đăng ký chủ quán', 'オーナー登録（認証）', '老闆註冊（認證）');
       if (l2) l2.textContent = member ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록', 'Owner', 'Chủ quán', 'オーナー登録', '老闆註冊');
-      loginBtn.setAttribute('title', member ? L5('내 매장 관리로 가기', 'Go to my store', 'Đến quán của tôi', '自店の管理へ', '前往我的店家') : L5('사장님 등록(인증)', 'Owner sign-up', 'Đăng ký chủ quán', 'オーナー登録（認証）', '老闆註冊（認證）'));
+      const ot2 = member
+        ? L5('내 매장 관리로 가기 · 내 매장', 'Go to my store · My store', 'Đến quán của tôi · Quán của tôi', '自店の管理へ · 自店', '前往我的店家 · 我的店家')
+        : L5('사장님 등록(인증) · 내 매장', 'Owner sign-up (verify) · My store', 'Đăng ký chủ quán (xác minh) · Quán của tôi', 'オーナー登録（認証）・自店', '老闆註冊（認證）· 我的店家');
+      loginBtn.setAttribute('title', ot2);
+      loginBtn.setAttribute('aria-label', ot2);
     }
     document.body.classList.toggle('pl-sso-member', !!member);
     try { if (typeof fitPlaceHeader === 'function') fitPlaceHeader(); } catch (e) {}
@@ -21133,6 +21599,8 @@
 
   /* ---------------- init ---------------- */
   function init() {
+    /* 2027-01-01 (v293 · P0-4) — 주소의 오염된 region(예: 41111undefined·undefinedundefined)을 먼저 정리한다 */
+    try { kamfSanitizeUrlRegion(); } catch (e) {}
     captureBaseline();
     let saved = null;
     try { saved = localStorage.getItem('kamf.lang'); } catch (e) {}

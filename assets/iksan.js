@@ -642,9 +642,11 @@
   };
 
   /* ---------------- 지역별 문구 ---------------- */
-  /* 옛 키(iksan/giheung)·잘못된 키를 지금 코드로 맞춘다. */
+  /* 옛 키(iksan/giheung)·잘못된 키를 지금 코드로 맞춘다.
+     2027-01-01 (v293 · P0-4) — `41111undefined` · `undefinedundefined` 처럼 오염된 키는 'undefined' 를 
+     더듬어 실제 코드로 살리고, 남는 것이 없으면 빈 문자열로 만든다. */
   function resolveKey(k) {
-    var key = String(k || '');
+    var key = String(k || '').replace(/undefined/gi, '').trim();
     if (ALIAS[key]) return ALIAS[key];
     return key;
   }
@@ -654,15 +656,30 @@
     return (i >= 0 && a[i] != null) ? a[i] : (a[0] || '');
   }
   /* 행정구(동) 표기 — 해외 데이터는 현지 표기와 한국어 이름을 함께 쓴다.
-     (渋谷区 · 시부야구 → 한국어 화면에서는 시부야구, 현지어 화면에서는 渋谷区) */
+     (渋谷区 · 시부야구 → 한국어 화면에서는 시부야구, 현지어 화면에서는 渋谷区)
+     2027-01-01 (v293) — 해외 데이터에 섞인 한국어 동 이름(예: 나트랑)은 외국어 화면에서 현지·영문 표기로 바꾼다. */
+  var DONG_T5 = { '나트랑': ['나트랑', 'Nha Trang', 'Nha Trang', 'ニャチャン', '芽莊'] };
+  function dongKoToLocal(s) {
+    if (DONG_T5[s]) return TT(DONG_T5[s]);
+    var rk = resolveKey(state.active);
+    var r = REGIONS[rk] || {};
+    if (r.name && r.name.length) return TT(r.name);
+    return '';
+  }
   function dispDong(it) {
     if (!it) return '';
-    return (curLang() === 'ko' && it.dongKo) ? it.dongKo : (it.dong || '');
+    if (curLang() === 'ko') return (it.dongKo || it.dong || '');
+    var s = it.dong || '';
+    if (s && /[가-힣]/.test(s)) return dongKoToLocal(s);
+    return s;
   }
   function dongPair(it) {
     if (!it) return '';
-    if (it.dongKo && it.dongKo !== it.dong) return it.dongKo + ' (' + it.dong + ')';
-    return it.dong || '';
+    if (curLang() === 'ko') {
+      if (it.dongKo && it.dongKo !== it.dong) return it.dongKo + ' (' + it.dong + ')';
+      return it.dongKo || it.dong || '';
+    }
+    return dispDong(it);
   }
   /* 업종 한 줄 — 비어 있는 칸은 빼고 "카페 · 시부야구"처럼 붙인다.
      2027-01-01 (v289) — 업종 이름(catM·catS·catL)은 한국어 데이터라 표시할 때만 app.js 의 kamfCat5 로 5개국어 매핑한다.
@@ -679,6 +696,10 @@
   /* 필터 목록의 행정동 이름 — 해외 데이터는 현지 표기와 한국어 이름을 같이 적는다. */
   function dongLabel(d) {
     var dk = (state.meta && state.meta.dongKo) || {};
+    if (curLang() !== 'ko') {
+      if (/[가-힣]/.test(String(d || ''))) return dongKoToLocal(String(d)) || d;
+      return d;
+    }
     var ko = dk[d];
     return (ko && ko !== d) ? d + ' (' + ko + ')' : d;
   }
@@ -4195,12 +4216,15 @@
   });
 
   /* ---------------- 주소 연동(?region=) ----------------
-     기본 지역(서울 중구·서울시청)은 파라미터 없이 열리고, 다른 시·군·구는 ?region=<키> 로 공유된다. */
+     기본 지역(서울 중구·서울시청)은 파라미터 없이 열리고, 다른 시·군·구는 ?region=<키> 로 공유된다.
+     2027-01-01 (v293 · P0-4) — 키가 없거나 모르는 값이면 region 파라미터 자체를 지운다(undefined 를 붙이지 않는다).
+     이미 붙어 있는 오염값(41111undefined·중복)도 한 번에 정리한다. */
   function syncUrl(key) {
     try {
       var u = new URL(location.href);
-      if (!key || key === DEFAULT_CODE) u.searchParams.delete('region');
-      else u.searchParams.set('region', key);
+      var k = resolveKey(key);
+      if (!k || k === DEFAULT_CODE || !REGIONS[k]) u.searchParams.delete('region');
+      else u.searchParams.set('region', k);
       var next = u.pathname + u.search + u.hash;
       if (next !== location.pathname + location.search + location.hash) {
         history.replaceState(history.state, '', next);
@@ -4211,6 +4235,15 @@
   function initNation() {
     var code = '';
     try { code = (new URLSearchParams(location.search).get('region') || '').trim(); } catch (e) {}
+    /* P0-4 — 오염된 region(예: 41111undefined·undefinedundefined)은 'undefined' 를 더듬어 유효한 코드만 남긴다 */
+    if (/undefined/i.test(code)) {
+      code = resolveKey(code);
+      try {
+        var cu = new URL(location.href);
+        if (code) cu.searchParams.set('region', code); else cu.searchParams.delete('region');
+        history.replaceState(history.state, '', cu.pathname + cu.search + cu.hash);
+      } catch (e) {}
+    }
     var target = resolveKey(code) || DEFAULT_CODE;
     /* 해외 거점(?region=NT)은 한국 manifest 를 기다리지 않고 바로 올린다. */
     if (REGIONS[target] && REGIONS[target].ext) {
