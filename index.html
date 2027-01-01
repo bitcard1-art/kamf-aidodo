@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261228buydesk1">
-<link rel="stylesheet" href="assets/place.css?v=20270101gprofile1">
+<link rel="stylesheet" href="assets/place.css?v=20270101auth1">
 <link rel="stylesheet" href="assets/smb-admin.css?v=20261229smbadmin1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
@@ -397,6 +397,10 @@
         <span class="pl-brand-t"><b data-pl="name">KAMF</b><em id="plBrandSub">AIDODO · 소상공인 매장 디렉터리</em></span>
       </a>
       <div class="pl-hdr-r">
+        <!-- 2027-01-01 — 로그인 상태 배지(서버 세션 실시간 확인): 비로그인 / 손님 로그인 / 사장님 · 매장명 -->
+        <button type="button" class="pl-auth-badge is-checking" id="plAuthBadge" data-auth-badge="inline" aria-haspopup="dialog" aria-label="로그인 상태 확인" title="로그인 상태 확인">
+          <span class="auth-dot" aria-hidden="true"></span><span class="auth-badge-t">확인 중…</span>
+        </button>
         <label class="langsel" title="Language / 언어" aria-label="Language / 언어" data-i18n-aria="ariaLang" data-i18n-title="ariaLang">
           <span class="langsel-globe" aria-hidden="true">🌐</span>
           <select class="pl-langsel" id="plLangSel" aria-label="Language">
@@ -422,6 +426,12 @@
           <span class="pl-menu-t" data-i18n="menu">메뉴</span>
         </button>
       </div>
+    </div>
+    <!-- 2027-01-01 — 좁은 화면(≤1099px)에서는 헤더 한 줄이 넘치지 않게 상태 배지를 헤더 안 두 번째 줄(고정 상단)에 컴팩트하게 보여 준다 -->
+    <div class="pl-auth-bar-wrap">
+      <button type="button" class="pl-auth-bar is-checking" id="plAuthBar" data-auth-badge="bar" aria-haspopup="dialog" aria-label="로그인 상태 확인" title="로그인 상태 확인">
+        <span class="auth-dot" aria-hidden="true"></span><span class="auth-badge-t">확인 중…</span><span class="auth-badge-go" aria-hidden="true">›</span>
+      </button>
     </div>
   </header>
   <main id="guestMain">
@@ -467,6 +477,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
+  <!-- 2027-01-01 — ☰ 서랍 맨 위 로그인 상태 카드 (세션·역할·연결 매장·확인 시각·마스킹 계정) -->
+  <div class="dw-authcard" data-auth-card="drawer" data-auth-id="place"></div>
   <nav class="dw-nav" id="placeDrawerNav" aria-label="KAMF 메뉴" data-i18n-aria="ariaKMenu"></nav>
   <div class="dw-foot" id="placeDrawerFoot"></div>
 </aside>
@@ -484,6 +496,10 @@
       <span class="brand-sub">AIDODO</span>
     </a>
     <div class="hdr-right">
+      <!-- 2027-01-01 — 사장님 화면 상단에도 로그인 상태 배지 (넓은 화면 ≥1280px 에서만 표시, 좁은 화면은 ☰ 서랍 카드) -->
+      <button type="button" class="pl-auth-badge pl-auth-badge--ow is-checking" id="owAuthBadge" data-auth-badge="owner-inline" aria-haspopup="dialog" aria-label="로그인 상태 확인" title="로그인 상태 확인">
+        <span class="auth-dot" aria-hidden="true"></span><span class="auth-badge-t">확인 중…</span>
+      </button>
       <label class="langsel" title="Language / 언어" aria-label="Language / 언어" data-i18n-aria="ariaLang" data-i18n-title="ariaLang">
         <span class="langsel-globe" aria-hidden="true">🌐</span>
         <select class="pl-langsel" id="owLangSel" aria-label="Language">
@@ -534,6 +550,8 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
+  <!-- 2027-01-01 — 사장님 ☰ 서랍 맨 위 로그인 상태 카드 -->
+  <div class="dw-authcard" data-auth-card="drawer" data-auth-id="owner"></div>
   <nav class="dw-nav" id="owDrawerNav" aria-label="사장님 메뉴" data-i18n-aria="ariaMenu"></nav>
   <div class="dw-foot">
     <p class="dw-kicker" data-i18n="drawerQuick">바로가기</p>
@@ -1697,6 +1715,21 @@
   </div>
 </div>
 
+<!-- 2027-01-01 — 로그인 상태 확인 창 (배지 탭 · ?mode=auth). 비밀번호·토큰·쿠키 값은 표시하지 않는다. -->
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+  <div class="modal-veil" data-auth-act="close"></div>
+  <div class="modal-card auth-modal-card" role="document">
+    <div class="modal-head">
+      <div>
+        <h3 id="authModalTitle">로그인 상태 확인</h3>
+        <p id="authModalLead">지금 이 화면의 로그인 상태를 서버 세션(api.aidodo.kr)에 직접 확인한 결과예요. 비밀번호·토큰·쿠키 값은 표시하지 않아요.</p>
+      </div>
+      <button type="button" class="modal-x" data-auth-act="close" aria-label="닫기" data-i18n-aria="ariaClose">✕</button>
+    </div>
+    <div class="modal-body" id="authModalBody" data-auth-card="modal"></div>
+  </div>
+</div>
+
 <!-- 손님 — 내 예약/문의 · 내 리뷰/찜 -->
 <div class="modal" id="gmyModal" role="dialog" aria-modal="true" aria-labelledby="gmyTitle" hidden>
   <div class="modal-veil" data-gmclose></div>
@@ -2009,7 +2042,7 @@
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
 <script defer src="assets/kamf-page-registry.js?v=20270101reg11"></script>
 <script defer src="assets/kamf-hira-aliases.js?v=20261228hira1"></script>
-<script defer src="assets/app.js?v=20270101gprofile1"></script>
+<script defer src="assets/app.js?v=20270101auth1"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);

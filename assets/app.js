@@ -592,6 +592,7 @@
     renderPreview();
     syncConsentedStates();
     renderGuest();
+    try { authPaint(); } catch (e) {}
     /* 통합 검색 카드도 바꾼 언어로 다시 그린다 */
     if (gpLast.length && gpLastData) { try { gpRedraw(); } catch (e) {} }
     if (document.getElementById('dfDbStats')) dfRenderIntlDb();
@@ -10874,6 +10875,7 @@
         ? (T(store.name) + ' — ' + T(store.kind) + ' · ' + T(store.area) + ' | KAMF Place')
         : meta.title;
     } catch (e) {}
+    try { authPaint(); } catch (e) {}
     fitPlaceHeader();
   }
 
@@ -12433,6 +12435,8 @@
     if (t) t.textContent = L5('사장님 로그인', 'Owner sign-in', 'Đăng nhập chủ quán', 'オーナーログイン', '老闆登入');
     if (lead) lead.textContent = L5('복잡한 회원가입 없이 Google · 이메일로 1분이면 시작해요.', 'No complicated sign-up — start in a minute with Google or email.', 'Không cần đăng ký rắc rối — bắt đầu trong 1 phút bằng Google hoặc email.', '面倒な登録なし — Google・メールで1分で始められます。', '不用複雜註冊 — 用 Google 或電子郵件 1 分鐘就能開始。');
     body.innerHTML = '' +
+      /* 2027-01-01 — 로그인 시트 맨 위에도 현재 로그인 상태 카드(비로그인 · 확인 시각 · api 연결 결과) */
+      '<div class="auth-card auth-card--login" data-auth-card="login"></div>' +
       /* 실제 로그인 CTA 는 모달 맨 위 — 모바일에서 하단 「AI 상담」 플로팅 버튼에 가리지 않게 (2026-12-19) */
       '<div class="lg-cta-top">' +
         '<a class="btn btn-primary btn-block" href="' + kamfAccountUrl(KAMF_OWNER_URL) + '" data-aidodo-owner-login>' + L5('Google · 이메일로 1분 시작', 'Start in a minute with Google · email', 'Bắt đầu trong 1 phút với Google · email', 'Google・メールで1分で開始', '用 Google、電子郵件 1 分鐘開始') + ' →</a>' +
@@ -12466,6 +12470,7 @@
          (EN/JA/VI 모달 하단이 390×844에서 잘리던 원인 + 제휴 예정 결제사를 현재 기능처럼 적은 문구 교정) */
       '<p class="modal-note lg-paynote">' + L5('🏭 근로자 급여·본국 송금(pay.aidodo.kr) 파트너 레일은 준비 중 · 제휴 예정입니다 — 지금은 이용할 수 없습니다.', '🏭 Payroll and home-country remittance partner rails (pay.aidodo.kr) are in preparation · partnerships planned — not available yet.', '🏭 Điều phối lương · chuyển tiền về quê (pay.aidodo.kr) đang chuẩn bị · dự kiến hợp tác — chưa sử dụng được.', '🏭 給与・本国送金（pay.aidodo.kr）のパートナー連携は準備中・提携予定です — 現在は利用できません。', '🏭 薪資・本國匯款（pay.aidodo.kr）合作夥伴通道準備中 · 預計合作 — 目前尚無法使用。') + '</p>' +
       '<p class="modal-note">' + L5('계정이 없으신가요? 도입 상담은 godori@aidodo.kr · 1544-7668 (평일 09:00–18:00 KST)로 연락 주세요.', 'No account yet? Talk to us at godori@aidodo.kr · 1544-7668 (weekdays 09:00–18:00 KST).', 'Chưa có tài khoản? Liên hệ godori@aidodo.kr · 1544-7668 (ngày làm việc 09:00–18:00 KST).', 'アカウントをお持ちでない場合は godori@aidodo.kr · 1544-7668（平日 09:00–18:00 KST）へご連絡ください。', '還沒有帳號嗎？請洽 godori@aidodo.kr · 1544-7668（平日 09:00–18:00 KST）。') + '</p>';
+    try { authPaint(); } catch (e) {}
     /* 한국 국세청 진위확인 API 상태(health)를 확인해 LIVE 표기를 실제 상태로 맞춘다 — 상태줄·국가 칩에도 LIVE 가 붙는다 */
     if (!owNtsBizHealth) {
       owNtsHealth().then(function () {
@@ -12485,14 +12490,14 @@
     const body = document.querySelector('#loginBody');
     if (!body) return;
     const u = (s && s.user) || {};
-    const who = u.name || u.email || '';
+    const who = u.name || authMaskEmail(u.email) || '';
     const roleTxt = u.isAdmin ? L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員') : L5('일반 회원 · 직원·손님', 'Member · employee/guest', 'Thành viên · nhân viên/khách', '一般会員・従業員／お客様', '一般會員 · 員工／顧客');
     if (t) t.textContent = L5('직원·손님(일반 회원)으로 로그인되어 있습니다', 'Signed in as an employee/guest (member)', 'Đã đăng nhập với vai trò nhân viên/khách (thành viên)', '従業員・お客様（一般会員）でログイン中です', '已以員工／顧客（一般會員）身分登入');
     if (lead) lead.textContent = L5('사장님 화면은 사장님 권한이 있는 계정에서만 열립니다. 쿠폰 지갑·Pay 급여·본국 송금 복지·본국 가족 캄프 초대는 KAMF MY(직원·손님 화면)에서 바로 쓸 수 있습니다.', 'The owner screen opens only for accounts with owner permission. The coupon wallet, Pay payroll & remittance welfare and the family invite to KAMF are right in KAMF MY (employee/guest view).', 'Màn hình chủ quán chỉ mở cho tài khoản có quyền chủ quán. Ví mã, phúc lợi lương · chuyển tiền và lời mời gia đình dùng KAMF có ngay trong KAMF MY (giao diện nhân viên/khách).', 'オーナー画面はオーナー権限のあるアカウントでのみ開きます。クーポン財布・Pay給与・本国送金福利・母国家族のKAMF招待はKAMF MY（従業員・お客様画面）ですぐ使えます。', '老闆畫面只有具老闆權限的帳號才能開啟。優惠券錢包、Pay 薪資與本國匯款福利、邀請祖國家人在 KAMF，都能在 KAMF MY（員工／顧客畫面）直接使用。');
     body.innerHTML = '' +
       '<div class="lg-step lg-member">' +
         '<p class="lg-t">' + PL_ICON.people + L5('지금 로그인된 계정', 'Currently signed-in account', 'Tài khoản đang đăng nhập', '現在ログイン中のアカウント', '目前登入的帳號') + '</p>' +
-        '<p class="lg-who"><b>' + esc(who) + '</b>' + (u.email ? ' <span>' + esc(u.email) + '</span>' : '') + '</p>' +
+        '<p class="lg-who"><b>' + esc(who) + '</b>' + (u.email ? ' <span>' + esc(authMaskEmail(u.email)) + '</span>' : '') + '</p>' +
         '<p class="lg-role"><span class="lg-role-tag">' + esc(roleTxt) + '</span> · ' + L5('사장님 권한 없음', 'no owner permission', 'không có quyền chủ quán', 'オーナー権限なし', '無老闆權限') + '</p>' +
         railNoteHtml() +
         '<div class="lg-member-acts">' +
@@ -15532,6 +15537,7 @@
     try {
       const sp = new URLSearchParams(location.search);
       if (sp.get('view') === 'home' || sp.get('home') === '1' || sp.get('stay') === '1' || sp.get('noredirect') === '1') return false;
+      if (sp.get('mode') === 'auth') return false;
       if (sp.get('store_key')) return false;
       const h = (location.hash || '').toLowerCase();
       if (h && h !== '#' && HASH_VIEW[h] && HASH_VIEW[h] !== 'owner') return false;
@@ -16007,13 +16013,13 @@
     }
     return null;
   }
-  let owGp = { key: '', sector: '', loading: false, loaded: false, ok: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '' };
+  let owGp = { key: '', sector: '', loading: false, loaded: false, ok: false, notFound: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '' };
   const OW_GP_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   function owGpLoad(key, sector, force) {
     const k = String(key || '').trim();
     if (!k) return;
     if (!force && owGp.key === k && owGp.sector === sector && (owGp.loading || owGp.loaded)) return;
-    const my = { key: k, sector: sector, loading: true, loaded: false, ok: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '' };
+    const my = { key: k, sector: sector, loading: true, loaded: false, ok: false, notFound: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '' };
     owGp = my;
     fetch(API_BASE + '/v1/kamf/owner/group-profile?store_key=' + encodeURIComponent(k), { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
@@ -16026,6 +16032,15 @@
           my.schemaApplied = res.body.schema_applied === true;
           my.updatedAt = res.body.updated_at || '';
           my.serverGroup = res.body.industry_group || '';
+        } else if (res.status === 404) {
+          /* 2027-01-01 — 첫 저장 전(상세 정보 없음) 404 는 오류로 막지 않고 빈 입력 폼을 연다.
+             저장은 PUT 으로 바로 시도할 수 있고, 입력값은 화면에 그대로 남는다. */
+          my.ok = true;
+          my.notFound = true;
+          my.profile = {};
+          my.schemaApplied = null;
+          my.updatedAt = '';
+          my.serverGroup = '';
         } else {
           my.ok = false; my.status = res.status || 0;
           my.error = (res.body && res.body.error) || ('http_' + res.status);
@@ -16060,6 +16075,15 @@
       if (errEl) { errEl.textContent = t; errEl.hidden = false; }
       if (msgEl) { msgEl.hidden = true; msgEl.textContent = ''; }
     };
+    const showErrRetry = function (t) {
+      if (errEl) {
+        errEl.innerHTML = esc(t) + ' <button type="button" class="ow-gp-retry" data-owgpretry>' + L5('다시 시도', 'Retry', 'Thử lại', '再試行', '重試') + '</button>';
+        errEl.hidden = false;
+        const rb = errEl.querySelector('[data-owgpretry]');
+        if (rb) rb.addEventListener('click', function () { owGpSave(form, key, def); });
+      }
+      if (msgEl) { msgEl.hidden = true; msgEl.textContent = ''; }
+    };
     if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
     const gp = {};
     for (let i = 0; i < def.fields.length; i++) {
@@ -16087,7 +16111,22 @@
         if (btn) { btn.disabled = false; btn.textContent = owGpSaveText(); }
         if (res.status === 401) { showErr(L5('사장님 로그인 후 저장할 수 있어요.', 'Sign in as the owner to save.', 'Đăng nhập chủ quán để lưu.', 'オーナーログイン後に保存できます。', '請以老闆身分登入後儲存。')); return; }
         if (res.status === 403) { showErr(L5('이 매장은 다른 계정에 연결돼 있어 저장할 수 없어요.', 'This store is linked to another account, so it cannot be saved here.', 'Quán này đã kết nối với tài khoản khác nên không lưu được.', 'この店舗は別のアカウントに連携されているため保存できません。', '此店家已連結至其他帳號，無法儲存。')); return; }
-        if (res.status === 404) { showErr(L5('매장이 아직 등록되지 않았어요. 먼저 매장 정보를 저장해 주세요.', 'The store is not registered yet. Please save the store info first.', 'Quán chưa được đăng ký. Hãy lưu thông tin quán trước.', '店舗がまだ登録されていません。先に店舗情報を保存してください。', '店家尚未登錄，請先儲存店家資訊。')); return; }
+        if (res.status === 404) {
+          /* 2027-01-01 — 404 여도 막지 않고 원인(서버 미등록 vs 권한 없음)과 재시도 버튼을 보여 준다.
+             입력한 값은 화면에 그대로 남아 있어 [다시 시도]로 바로 다시 보낼 수 있다. */
+          const code = String((res.body && res.body.error) || '');
+          const srvMsg = String((res.body && res.body.message_ko) || '').slice(0, 120);
+          let cause;
+          if (/perm|forbidden|owner|auth|unauth/i.test(code)) {
+            cause = L5('원인: 이 계정에는 이 매장을 저장할 권한이 없어요(HTTP 404 · ' + (code || '권한 없음') + ').', 'Cause: this account has no permission to save this store (HTTP 404 · ' + (code || 'no permission') + ').', 'Nguyên nhân: tài khoản này không có quyền lưu quán này (HTTP 404 · ' + (code || 'không có quyền') + ').', '原因：このアカウントにはこの店舗を保存する権限がありません（HTTP 404 · ' + (code || '権限なし') + '）。', '原因：此帳號沒有儲存此店家的權限（HTTP 404 · ' + (code || '無權限') + '）。');
+          } else if (/store|register/i.test(code)) {
+            cause = L5('원인: 이 매장이 서버에 아직 등록되지 않았어요(HTTP 404 · ' + code + ').', 'Cause: this store is not registered on the server yet (HTTP 404 · ' + code + ').', 'Nguyên nhân: quán này chưa được đăng ký trên máy chủ (HTTP 404 · ' + code + ').', '原因：この店舗がまだサーバーに登録されていません（HTTP 404 · ' + code + '）。', '原因：此店家尚未在伺服器登錄（HTTP 404 · ' + code + '）。');
+          } else {
+            cause = L5('원인: 서버에 이 매장의 상세 정보 저장소가 아직 등록되지 않았거나(서버 미등록), 이 계정에 이 매장을 저장할 권한이 없을 수 있어요(HTTP 404' + (code ? ' · ' + code : '') + ').', 'Cause: the detailed-info storage for this store is not registered on the server yet, or this account may not have permission to save it (HTTP 404' + (code ? ' · ' + code : '') + ').', 'Nguyên nhân: kho lưu thông tin chi tiết của quán này chưa được đăng ký trên máy chủ, hoặc tài khoản này có thể không có quyền lưu (HTTP 404' + (code ? ' · ' + code : '') + ').', '原因：この店舗の詳細情報の保存先がまだサーバーに登録されていないか、このアカウントに保存権限がない可能性があります（HTTP 404' + (code ? ' · ' + code : '') + '）。', '原因：此店家的詳細資訊儲存位置尚未在伺服器登錄，或此帳號可能沒有儲存權限（HTTP 404' + (code ? ' · ' + code : '') + '）。');
+          }
+          showErrRetry(cause + (srvMsg ? ' — ' + srvMsg : '') + ' ' + L5('입력한 내용은 화면에 그대로 남아 있어요. 잠시 뒤 [다시 시도]를 눌러 주세요.', 'What you typed stays on screen. Press [Retry] in a moment.', 'Nội dung đã nhập vẫn còn trên màn hình. Hãy bấm [Thử lại] sau giây lát.', '入力した内容は画面にそのまま残っています。しばらくして［再試行］を押してください。', '輸入的內容仍留在畫面上。請稍後按［重試］。'));
+          return;
+        }
         if (res.status === 400) {
           const fds = (res.body && res.body.fields) || {};
           if (fds['group_profile.manager_email'] === 'invalid_email') showErr(L5('이메일 주소 형식을 확인해 주세요.', 'Please check the email address format.', 'Vui lòng kiểm tra định dạng địa chỉ email.', 'メールアドレスの形式をご確認ください。', '請確認電子郵件地址格式。'));
@@ -16095,9 +16134,10 @@
           else showErr(L5('입력한 내용을 저장하지 못했어요. 다시 확인해 주세요.', 'Could not save the content. Please check it again.', 'Không lưu được nội dung. Vui lòng kiểm tra lại.', '入力内容を保存できませんでした。もう一度ご確認ください。', '無法儲存輸入內容，請再確認。'));
           return;
         }
-        if (!res.ok || !res.body || !res.body.ok) { showErr(L5('저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not save. Please try again in a moment.', 'Không lưu được. Vui lòng thử lại sau giây lát.', '保存できませんでした。しばらくして再度お試しください。', '儲存失敗，請稍後再試。')); return; }
+        if (!res.ok || !res.body || !res.body.ok) { showErrRetry(L5('저장하지 못했어요 (HTTP ' + res.status + '). 잠시 후 [다시 시도]를 눌러 주세요.', 'Could not save (HTTP ' + res.status + '). Press [Retry] in a moment.', 'Không lưu được (HTTP ' + res.status + '). Hãy bấm [Thử lại] sau giây lát.', '保存できませんでした（HTTP ' + res.status + '）。しばらくして［再試行］を押してください。', '儲存失敗（HTTP ' + res.status + '）。請稍後按［重試］。')); return; }
         const j = res.body;
         owGp.profile = (j.group_profile && typeof j.group_profile === 'object') ? j.group_profile : gp;
+        owGp.notFound = false;
         owGp.schemaApplied = j.schema_applied === true;
         owGp.updatedAt = j.updated_at || owGp.updatedAt;
         const tmp = owGp.schemaApplied === false;
@@ -16115,7 +16155,7 @@
       .catch(function () {
         owGp.saving = false;
         if (btn) { btn.disabled = false; btn.textContent = owGpSaveText(); }
-        showErr(L5('저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not save. Please try again in a moment.', 'Không lưu được. Vui lòng thử lại sau giây lát.', '保存できませんでした。しばらくして再度お試しください。', '儲存失敗，請稍後再試。'));
+        showErrRetry(L5('서버에 닿지 못했어요 (네트워크 오류). 입력한 내용은 화면에 그대로 남아 있어요. 연결을 확인하고 [다시 시도]를 눌러 주세요.', 'Could not reach the server (network error). What you typed stays on screen. Check the connection and press [Retry].', 'Không tới được máy chủ (lỗi mạng). Nội dung đã nhập vẫn còn trên màn hình. Kiểm tra kết nối rồi bấm [Thử lại].', 'サーバーに届きませんでした（ネットワークエラー）。入力内容は画面に残っています。接続を確認して［再試行］を押してください。', '無法連到伺服器（網路錯誤）。輸入的內容仍留在畫面上。請確認連線後按［重試］。'));
       });
   }
   function renderOwnerGroupProfile(host, sector) {
@@ -16158,6 +16198,10 @@
       return;
     }
     const p = owGp.profile || {};
+    /* 2027-01-01 — 첫 저장 전(GET 404) 빈 입력 폼 안 1줄 안내 */
+    const emptyNote = owGp.notFound
+      ? '<p class="ow-gp-empty" id="owGpEmptyNote" role="status">' + esc(L5('아직 저장된 상세 정보가 없어요. 아래에 입력 후 [저장하기]를 눌러 주세요.', 'No saved details yet. Fill in the fields below and press [Save].', 'Chưa có thông tin chi tiết nào được lưu. Hãy nhập ở dưới rồi bấm [Lưu].', 'まだ保存された詳細情報がありません。下に入力して［保存する］を押してください。', '還沒有儲存的詳細資訊。請在下方輸入後按［儲存］。')) + '</p>'
+      : '';
     const fieldsHtml = def.fields.map(function (f) { return owGpFieldHtml(f, p[f.k]); }).join('');
     const msgBlock = owGp.msg
       ? '<p class="ow-gp-msg ' + (owGp.msgKind === 'temp' ? 'is-temp' : 'is-ok') + '" id="owGpMsg" role="status" aria-live="polite">' +
@@ -16171,6 +16215,7 @@
         '<h2 class="ow-why-h">' + esc(storeName) + '</h2>' +
         '<p class="ow-lead">' + esc(L5.apply(null, def.lead)) + '</p>' +
       '</div>' +
+      emptyNote +
       '<form id="owGpForm" class="ow-card ow-gp" style="margin-top:18px" novalidate autocomplete="off">' +
         '<div class="ow-gp-fields">' + fieldsHtml + '</div>' +
         '<p class="ow-gp-err" id="owGpErr" role="alert" hidden></p>' +
@@ -20446,6 +20491,7 @@
         if (document.querySelector('#kamfVideoModal') && document.querySelector('#kamfVideoModal').classList.contains('open')) { dfUserCloseModal('kamfVideoModal'); return; }
         if (document.querySelector('#handoffModal') && document.querySelector('#handoffModal').classList.contains('open')) { dfUserCloseModal('handoffModal'); return; }
         if (document.querySelector('#pickleModal') && document.querySelector('#pickleModal').classList.contains('open')) { dfUserCloseModal('pickleModal'); return; }
+        if (document.querySelector('#authModal') && document.querySelector('#authModal').classList.contains('open')) { dfUserCloseModal('authModal'); return; }
         if (document.querySelector('#loginModal') && document.querySelector('#loginModal').classList.contains('open')) { dfUserCloseModal('loginModal'); return; }
         if (document.querySelector('#shareModal') && document.querySelector('#shareModal').classList.contains('open')) { dfUserCloseModal('shareModal'); return; }
         if (document.querySelector('#aiReadModal') && document.querySelector('#aiReadModal').classList.contains('open')) { dfUserCloseModal('aiReadModal'); return; }
@@ -20458,6 +20504,312 @@
     }, 60000);
   }
 
+
+  /* ══════════════════════════════════════════════════════════════════
+     2027-01-01 — 로그인 상태 표시 (헤더 배지 · ☰ 서랍 상태 카드 · ?mode=auth 확인 창)
+     · 세션 원천: GET {api}/v1/account/session?probe=1            (credentials:'include')
+     · 사장님 매장: GET {api}/v1/kamf/crm/console/my-stores         (credentials:'include')
+     · 실제 서버 세션과 100% 일치시킨다 — 하드코딩·가짜 상태 없음.
+     · 네트워크 오류·비정상 응답은 「비로그인」과 구분해 「확인 불가」로 정직하게 표시.
+     · 비밀번호·토큰·쿠키 값은 화면에 절대 넣지 않는다. 이메일은 앞 2글자 + ***@도메인.
+     ══════════════════════════════════════════════════════════════════ */
+  const AUTH_API_BASE = String(window.AIDODO_API_BASE || 'https://api.aidodo.kr').replace(/\/+$/, '');
+  const AUTH_ST = { phase: 'checking', role: '', session: null, stores: [], storesState: 'idle', storesHttp: 0, storesMsg: '', currentKey: '', sessionHttp: 0, error: '', checkedAt: 0, inflight: null, inited: false };
+  const AUTH_BADGE_CLASSES = ['is-checking', 'is-guest', 'is-member', 'is-owner', 'is-error'];
+
+  function authMaskEmail(em) {
+    const s = String(em || '').trim();
+    if (!s) return '';
+    const at = s.indexOf('@');
+    const local = at >= 0 ? s.slice(0, at) : s;
+    const domain = at >= 0 ? s.slice(at + 1) : '';
+    return local.slice(0, 2) + '***' + (domain ? '@' + domain : '');
+  }
+  function authAccountLabel() {
+    const s = AUTH_ST.session;
+    if (!s || !s.user) return '';
+    const u = s.user;
+    const m = authMaskEmail(u.email);
+    const n = String(u.name || '').trim();
+    return (n && m) ? (n + ' · ' + m) : (n || m || '');
+  }
+  function authFmtTime(ts) {
+    if (!ts) return '';
+    try {
+      const p = {};
+      new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date(ts)).forEach(function (x) { p[x.type] = x.value; });
+      return p.year + '-' + p.month + '-' + p.day + ' ' + p.hour + ':' + p.minute + ':' + p.second;
+    } catch (e) {
+      try { return new Date(ts).toISOString().slice(0, 19).replace('T', ' '); } catch (e2) { return ''; }
+    }
+  }
+  function authPhaseClass() {
+    const st = AUTH_ST;
+    if (st.phase === 'member') return (st.role === 'owner' || st.role === 'admin') ? 'is-owner' : 'is-member';
+    if (st.phase === 'error') return 'is-error';
+    if (st.phase === 'guest') return 'is-guest';
+    return 'is-checking';
+  }
+  function authCurrentStore() {
+    const list = Array.isArray(AUTH_ST.stores) ? AUTH_ST.stores : [];
+    if (!list.length) return null;
+    for (let i = 0; i < list.length; i++) if (list[i] && list[i].store_key === AUTH_ST.currentKey) return list[i];
+    return list[0];
+  }
+  function authBadgeText() {
+    const st = AUTH_ST;
+    if (st.phase === 'checking') return L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…');
+    if (st.phase === 'error') return L5('확인 불가 · 다시 시도', 'Unavailable · retry', 'Không kiểm tra được · thử lại', '確認できません · 再試行', '無法確認 · 重試');
+    if (st.phase === 'guest') return L5('비로그인', 'Signed out', 'Chưa đăng nhập', '未ログイン', '未登入');
+    if (st.role === 'owner' || st.role === 'admin') {
+      const pre = st.role === 'admin' ? L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員') : L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆');
+      if (st.storesState === 'loading' || st.storesState === 'idle') return pre + ' · ' + L5('매장 확인 중…', 'checking store…', 'đang kiểm tra quán…', '店舗確認中…', '店家確認中…');
+      if (st.storesState === 'error') return pre + ' · ' + L5('매장 확인 불가', 'store unavailable', 'không kiểm tra được quán', '店舗を確認できません', '無法確認店家');
+      const cur = authCurrentStore();
+      if (!cur) return pre + ' · ' + L5('매장 미연결', 'no store linked', 'chưa kết nối quán', '店舗未連携', '店家未連結');
+      return pre + ' · ' + String(cur.name || cur.store_key || '');
+    }
+    return L5('손님 로그인', 'Guest signed in', 'Khách đã đăng nhập', 'お客様ログイン', '顧客已登入');
+  }
+  function authStateHeadline() {
+    const st = AUTH_ST;
+    if (st.phase === 'checking') return L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…');
+    if (st.phase === 'error') return L5('확인 불가 (다시 시도)', 'Unavailable (retry)', 'Không kiểm tra được (thử lại)', '確認できません（再試行）', '無法確認（重試）');
+    if (st.phase === 'guest') return L5('비로그인', 'Signed out', 'Chưa đăng nhập', '未ログイン', '未登入');
+    if (st.role === 'admin') return L5('관리자', 'Admin', 'Quản trị', '管理者', '管理員');
+    if (st.role === 'owner') return L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆');
+    return L5('손님', 'Guest', 'Khách', 'お客様', '顧客');
+  }
+  function authRoleText() {
+    const st = AUTH_ST;
+    if (st.phase === 'checking') return L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…');
+    if (st.phase === 'error') return L5('확인 불가', 'Unavailable', 'Không kiểm tra được', '確認できません', '無法確認');
+    if (st.phase === 'guest') return L5('없음 (비로그인)', 'None (signed out)', 'Không (chưa đăng nhập)', 'なし（未ログイン）', '無（未登入）');
+    if (st.role === 'admin') return L5('관리자 (admin)', 'Admin (admin)', 'Quản trị (admin)', '管理者 (admin)', '管理員 (admin)');
+    if (st.role === 'owner') return L5('사장님 (owner)', 'Owner (owner)', 'Chủ quán (owner)', 'オーナー (owner)', '老闆 (owner)');
+    return L5('손님 (일반 회원)', 'Guest (member)', 'Khách (thành viên)', 'お客様（一般会員）', '顧客（一般會員）');
+  }
+  function authStoresText() {
+    const st = AUTH_ST;
+    if (st.phase === 'checking') return L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…');
+    if (st.phase === 'error') return L5('확인 불가', 'Unavailable', 'Không kiểm tra được', '確認できません', '無法確認');
+    if (st.phase === 'guest') return L5('연결된 매장 없음', 'No store linked', 'Chưa kết nối quán', '連携店舗なし', '未連結店家');
+    if (st.role !== 'owner' && st.role !== 'admin') return L5('없음 (손님 계정)', 'None (guest account)', 'Không (tài khoản khách)', 'なし（お客様アカウント）', '無（顧客帳號）');
+    if (st.storesState === 'loading' || st.storesState === 'idle') return L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…');
+    if (st.storesState === 'error') return L5('확인 불가 (매장 목록 요청 실패)', 'Unavailable (store list failed)', 'Không kiểm tra được (lỗi danh sách quán)', '確認できません（店舗一覧の取得失敗）', '無法確認（店家清單請求失敗）');
+    if (!st.stores.length) return L5('연결된 매장 없음', 'No store linked', 'Chưa kết nối quán', '連携店舗なし', '未連結店家');
+    const names = st.stores.map(function (s) { return (s && (s.name || s.store_key)) || ''; }).filter(Boolean);
+    const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ' ' + L5('외 ' + (names.length - 3) + '곳', '+ ' + (names.length - 3) + ' more', '+ ' + (names.length - 3) + ' quán', 'ほか' + (names.length - 3) + '店', '等 ' + (names.length - 3) + ' 家') : '');
+    const cnt = L5(names.length + '곳', names.length + (names.length === 1 ? ' store' : ' stores'), names.length + ' quán', names.length + '店舗', names.length + ' 家');
+    return cnt + ' · ' + shown;
+  }
+  function authApiText() {
+    const st = AUTH_ST;
+    if (st.phase === 'checking') return L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…');
+    if (st.phase === 'error') {
+      if (st.error === 'network' || !st.sessionHttp) return L5('연결 실패 (네트워크 오류)', 'Failed (network error)', 'Lỗi kết nối (mạng)', '失敗（ネットワークエラー）', '連線失敗（網路錯誤）');
+      return L5('연결 실패 (HTTP ' + st.sessionHttp + ')', 'Failed (HTTP ' + st.sessionHttp + ')', 'Lỗi kết nối (HTTP ' + st.sessionHttp + ')', '失敗（HTTP ' + st.sessionHttp + '）', '連線失敗（HTTP ' + st.sessionHttp + '）');
+    }
+    let s = L5('정상 (HTTP ' + st.sessionHttp + ')', 'OK (HTTP ' + st.sessionHttp + ')', 'Bình thường (HTTP ' + st.sessionHttp + ')', '正常（HTTP ' + st.sessionHttp + '）', '正常（HTTP ' + st.sessionHttp + '）');
+    if (st.role === 'owner' || st.role === 'admin') {
+      if (st.storesState === 'loading' || st.storesState === 'idle') s += ' · ' + L5('매장 확인 중…', 'checking store…', 'đang kiểm tra quán…', '店舗確認中…', '店家確認中…');
+      else if (st.storesState === 'error') s += ' · ' + L5('매장 확인 실패 (', 'store check failed (', 'lỗi kiểm tra quán (', '店舗確認失敗（', '店家確認失敗（') + (st.storesHttp ? 'HTTP ' + st.storesHttp : L5('네트워크 오류', 'network error', 'lỗi mạng', 'ネットワークエラー', '網路錯誤')) + ')';
+      else if (st.storesState === 'ok') s += ' · ' + L5('매장 정상 (HTTP ' + st.storesHttp + ')', 'store OK (HTTP ' + st.storesHttp + ')', 'quán bình thường (HTTP ' + st.storesHttp + ')', '店舗正常（HTTP ' + st.storesHttp + '）', '店家正常（HTTP ' + st.storesHttp + '）');
+    }
+    return s;
+  }
+  function authCardHtml(kind) {
+    const st = AUTH_ST;
+    const cls = authPhaseClass();
+    const op = (st.phase === 'error' || (st.phase === 'member' && st.storesState === 'error')) ? 'is-err' : '';
+    const rows = [
+      [L5('현재 상태', 'Current status', 'Trạng thái hiện tại', '現在の状態', '目前狀態'), authStateHeadline(), ''],
+      [L5('역할', 'Role', 'Vai trò', '役割', '角色'), authRoleText(), ''],
+      [L5('연결된 매장', 'Linked store', 'Quán đã kết nối', '連携店舗', '已連結店家'), authStoresText(), st.phase === 'member' && st.storesState === 'error' ? 'is-err' : ''],
+      [L5('계정', 'Account', 'Tài khoản', 'アカウント', '帳號'), authAccountLabel() || '—', ''],
+      [L5('세션 확인 시각', 'Session checked', 'Thời điểm kiểm tra', 'セッション確認時刻', '工作階段確認時間'), authFmtTime(st.checkedAt) || '—', ''],
+      [L5('api.aidodo.kr 연결', 'api.aidodo.kr link', 'Kết nối api.aidodo.kr', 'api.aidodo.kr 接続', 'api.aidodo.kr 連線'), authApiText(), op ? 'is-err' : '']
+    ];
+    const rowsHtml = rows.map(function (r) {
+      return '<div class="auth-row"><dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</dd></div>';
+    }).join('');
+    let acts = '';
+    if (kind !== 'login') {
+      const bs = [];
+      if (st.phase === 'guest') {
+        bs.push('<button type="button" class="auth-btn is-primary" data-auth-act="login">' + L5('로그인하기', 'Sign in', 'Đăng nhập', 'ログインする', '登入') + '</button>');
+      } else if (st.phase === 'error') {
+        bs.push('<button type="button" class="auth-btn is-primary" data-auth-act="retry">' + L5('다시 시도', 'Retry', 'Thử lại', '再試行', '重試') + '</button>');
+      } else if (st.phase === 'member') {
+        if (st.role === 'owner' || st.role === 'admin') {
+          const cur = authCurrentStore();
+          bs.push('<button type="button" class="auth-btn is-primary" data-auth-act="owner">' + (cur ? L5('내 가게 관리', 'Manage my store', 'Quản lý quán của tôi', '自店を管理', '管理我的店家') : L5('내 가게 연결하기', 'Link my store', 'Kết nối quán của tôi', '自店を連携する', '連結我的店家')) + '</button>');
+          bs.push('<button type="button" class="auth-btn" data-auth-act="logout">' + L5('로그아웃', 'Sign out', 'Đăng xuất', 'ログアウト', '登出') + '</button>');
+        } else {
+          bs.push('<button type="button" class="auth-btn" data-auth-act="logout">' + L5('로그아웃', 'Sign out', 'Đăng xuất', 'ログアウト', '登出') + '</button>');
+        }
+        bs.push('<button type="button" class="auth-btn" data-auth-act="retry">' + L5('다시 확인', 'Recheck', 'Kiểm tra lại', '再確認', '重新確認') + '</button>');
+      }
+      if (bs.length) acts = '<div class="auth-acts">' + bs.join('') + '</div>';
+    }
+    const note = kind === 'drawer'
+      ? '<p class="auth-note">' + L5('비밀번호·토큰·쿠키 값은 표시하지 않아요.', 'Passwords, tokens and cookie values are never shown.', 'Không hiển thị mật khẩu, token hay cookie.', 'パスワード・トークン・Cookieの値は表示しません。', '不顯示密碼、權杖與 Cookie 值。') + '</p>'
+      : (kind === 'modal' ? '<p class="auth-note">' + L5('확인 시각은 서울 시간(KST) 기준이에요. 세션은 api.aidodo.kr 의 /v1/account/session?probe=1, 사장님 매장은 /v1/kamf/crm/console/my-stores 의 실제 응답으로 확인했어요.', 'Times are in Seoul time (KST). The session comes from the real response of api.aidodo.kr /v1/account/session?probe=1 and the owner store list from /v1/kamf/crm/console/my-stores.', 'Giờ theo múi giờ Seoul (KST). Phiên lấy từ phản hồi thật của api.aidodo.kr /v1/account/session?probe=1 và danh sách quán từ /v1/kamf/crm/console/my-stores.', '時刻はソウル時間（KST）です。セッションは api.aidodo.kr の /v1/account/session?probe=1、店舗一覧は /v1/kamf/crm/console/my-stores の実際の応答で確認しました。', '時間為首爾時間（KST）。工作階段取自 api.aidodo.kr /v1/account/session?probe=1 的實際回應，店家清單取自 /v1/kamf/crm/console/my-stores。') + '</p>' : '');
+    return '<div class="auth-card auth-card--' + kind + '" role="group" aria-label="' + esc(L5('로그인 상태', 'Sign-in status', 'Trạng thái đăng nhập', 'ログイン状態', '登入狀態')) + '">' +
+      '<p class="auth-card-h ' + cls + '"><span class="auth-dot" aria-hidden="true"></span><span>' + esc(authStateHeadline()) + '</span></p>' +
+      '<dl class="auth-rows">' + rowsHtml + '</dl>' + note + acts + '</div>';
+  }
+  function authPaint() {
+    const cls = authPhaseClass();
+    const btxt = authBadgeText();
+    document.querySelectorAll('[data-auth-badge]').forEach(function (el) {
+      AUTH_BADGE_CLASSES.forEach(function (c) { el.classList.remove(c); });
+      el.classList.add(cls);
+      const t = el.querySelector('.auth-badge-t');
+      if (t) t.textContent = btxt;
+      const aria = L5('로그인 상태: ', 'Sign-in status: ', 'Trạng thái đăng nhập: ', 'ログイン状態: ', '登入狀態：') + btxt;
+      el.setAttribute('aria-label', aria);
+      el.setAttribute('title', aria);
+    });
+    document.querySelectorAll('[data-auth-card]').forEach(function (el) {
+      const kind = el.getAttribute('data-auth-card') || 'drawer';
+      const html = authCardHtml(kind);
+      if (el.__authHtml !== html) { el.innerHTML = html; el.__authHtml = html; }
+    });
+  }
+  function authRefresh(force) {
+    if (AUTH_ST.inflight) return AUTH_ST.inflight;
+    if (!force && AUTH_ST.checkedAt && AUTH_ST.phase !== 'checking' && (Date.now() - AUTH_ST.checkedAt) < 1200) return Promise.resolve(AUTH_ST);
+    const work = (async function () {
+      let sres;
+      try {
+        const r = await fetch(AUTH_API_BASE + '/v1/account/session?probe=1', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } });
+        let d = null; try { d = await r.json(); } catch (e) {}
+        sres = { http: r.status, ok: r.ok, data: d, net: false };
+      } catch (e) { sres = { http: 0, ok: false, data: null, net: true }; }
+      if (sres.net) {
+        AUTH_ST.phase = 'error'; AUTH_ST.error = 'network'; AUTH_ST.sessionHttp = 0; AUTH_ST.session = null; AUTH_ST.role = '';
+        AUTH_ST.stores = []; AUTH_ST.storesState = 'idle'; AUTH_ST.storesHttp = 0; AUTH_ST.currentKey = ''; AUTH_ST.checkedAt = Date.now();
+        authPaint(); return AUTH_ST;
+      }
+      AUTH_ST.sessionHttp = sres.http;
+      if (sres.http === 200 && sres.data && sres.data.authenticated === true) {
+        AUTH_ST.phase = 'member'; AUTH_ST.error = ''; AUTH_ST.session = sres.data;
+        AUTH_ST.role = sessionAllowsOwner(sres.data) ? ((sres.data.user && sres.data.user.isAdmin) ? 'admin' : 'owner') : 'member';
+        AUTH_ST.checkedAt = Date.now();
+      } else if ((sres.http === 200 && sres.data && sres.data.authenticated === false) || sres.http === 401 || sres.http === 403) {
+        AUTH_ST.phase = 'guest'; AUTH_ST.error = ''; AUTH_ST.session = null; AUTH_ST.role = '';
+        AUTH_ST.stores = []; AUTH_ST.storesState = 'idle'; AUTH_ST.storesHttp = 0; AUTH_ST.currentKey = ''; AUTH_ST.checkedAt = Date.now();
+        authPaint(); return AUTH_ST;
+      } else {
+        AUTH_ST.phase = 'error'; AUTH_ST.error = 'http_' + sres.http; AUTH_ST.session = null; AUTH_ST.role = '';
+        AUTH_ST.stores = []; AUTH_ST.storesState = 'idle'; AUTH_ST.storesHttp = 0; AUTH_ST.currentKey = ''; AUTH_ST.checkedAt = Date.now();
+        authPaint(); return AUTH_ST;
+      }
+      if (AUTH_ST.role === 'owner' || AUTH_ST.role === 'admin') {
+        AUTH_ST.stores = []; AUTH_ST.storesState = 'loading'; AUTH_ST.storesHttp = 0; AUTH_ST.storesMsg = ''; AUTH_ST.currentKey = '';
+        authPaint();
+        let mres;
+        try {
+          const r2 = await fetch(AUTH_API_BASE + '/v1/kamf/crm/console/my-stores', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } });
+          let d2 = null; try { d2 = await r2.json(); } catch (e2) {}
+          mres = { http: r2.status, ok: r2.ok, data: d2, net: false };
+        } catch (e2) { mres = { http: 0, ok: false, data: null, net: true }; }
+        AUTH_ST.storesHttp = mres.http;
+        if (mres.net) {
+          AUTH_ST.storesState = 'error'; AUTH_ST.storesMsg = 'network';
+        } else if (mres.ok && mres.data && mres.data.ok && Array.isArray(mres.data.stores)) {
+          AUTH_ST.stores = mres.data.stores;
+          AUTH_ST.storesState = 'ok';
+          const keys = AUTH_ST.stores.map(function (s) { return s && s.store_key; }).filter(Boolean);
+          let want = '';
+          try { want = String(new URLSearchParams(location.search).get('store_key') || '').trim(); } catch (e3) {}
+          if (!want || keys.indexOf(want) < 0) {
+            want = '';
+            try {
+              const j = JSON.parse(localStorage.getItem('kamf.owner.ctx.v1') || 'null');
+              if (j && j.key && keys.indexOf(j.key) >= 0) want = String(j.key);
+            } catch (e4) {}
+          }
+          if (!want) want = keys[0] || '';
+          AUTH_ST.currentKey = want;
+        } else {
+          AUTH_ST.storesState = 'error';
+          AUTH_ST.storesMsg = String((mres.data && (mres.data.error || mres.data.message || '')) || ('http_' + mres.http)).slice(0, 80);
+        }
+      } else {
+        AUTH_ST.stores = []; AUTH_ST.storesState = 'idle'; AUTH_ST.currentKey = '';
+      }
+      authPaint();
+      return AUTH_ST;
+    })();
+    AUTH_ST.inflight = work.then(function (r) { AUTH_ST.inflight = null; return r; }, function () { AUTH_ST.inflight = null; authPaint(); return AUTH_ST; });
+    return AUTH_ST.inflight;
+  }
+  function authOpenModal() {
+    authPaint();
+    try { openModal('authModal'); } catch (e) {}
+    try { authRefresh(true); } catch (e) {}
+  }
+  function authDoAct(act) {
+    if (act === 'close') {
+      try { if (document.getElementById('authModal') && document.getElementById('authModal').classList.contains('open')) dfUserCloseModal('authModal'); } catch (e) {}
+      return;
+    }
+    if (act === 'retry') { try { authRefresh(true); } catch (e) {} return; }
+    if (act === 'login') {
+      try { dfUserCloseModal('authModal'); } catch (e) {}
+      try { closePlaceDrawer(); } catch (e) {}
+      try { closeDrawer(); } catch (e) {}
+      try { openLogin(); } catch (e) { try { location.href = kamfAccountUrl(location.origin + location.pathname + location.search); } catch (e2) {} }
+      return;
+    }
+    if (act === 'logout') {
+      try { dfUserCloseModal('authModal'); } catch (e) {}
+      try { closePlaceDrawer(); } catch (e) {}
+      try { closeDrawer(); } catch (e) {}
+      try { kamfLogout().then(function () { try { authRefresh(true); } catch (e) {} }); } catch (e) { try { authRefresh(true); } catch (e2) {} }
+      return;
+    }
+    if (act === 'owner') {
+      const cur = authCurrentStore();
+      const key = cur && cur.store_key ? String(cur.store_key) : '';
+      try { dfUserCloseModal('authModal'); } catch (e) {}
+      try { closePlaceDrawer(); } catch (e) {}
+      location.href = '/?mode=owner' + (key ? '&store_key=' + encodeURIComponent(key) : '');
+      return;
+    }
+  }
+  function authInit() {
+    if (AUTH_ST.inited) return;
+    AUTH_ST.inited = true;
+    document.querySelectorAll('[data-auth-badge]').forEach(function (el) {
+      el.addEventListener('click', function (ev) {
+        try { ev.preventDefault(); } catch (e) {}
+        if (AUTH_ST.phase === 'guest') {
+          try { openLogin(); } catch (e) { try { location.href = kamfAccountUrl(location.origin + location.pathname + location.search); } catch (e2) {} }
+          return;
+        }
+        authOpenModal();
+      });
+    });
+    document.addEventListener('click', function (ev) {
+      const t = ev.target && ev.target.closest ? ev.target.closest('[data-auth-act]') : null;
+      if (!t) return;
+      try { ev.preventDefault(); } catch (e) {}
+      authDoAct(String(t.getAttribute('data-auth-act') || ''));
+    });
+    document.addEventListener('aidodo:account', function () {
+      setTimeout(function () { try { authRefresh(false); } catch (e) {} }, 40);
+    });
+    try {
+      const qm = String(new URLSearchParams(location.search).get('mode') || '').toLowerCase();
+      if (qm === 'auth') setTimeout(function () { authOpenModal(); }, 320);
+    } catch (e) {}
+    authPaint();
+    authRefresh(true);
+  }
 
   /* ---------------- init ---------------- */
   function init() {
@@ -20493,6 +20845,8 @@
     if (route.view === 'store') { plStore = route.store; plTab = route.tab; }
     wire();
     wirePlace();
+    /* 2027-01-01 — 로그인 상태 배지·서랍 카드·?mode=auth 확인 창 (서버 세션 실측) */
+    try { authInit(); } catch (e) {}
     /* 2026-12-28 의장 지시 — 모바일 가로 밀림(화면 흔들림) 차단: 가로 스크롤 오프셋이 생기면 즉시 0으로 되돌린다(세로 위치 유지).
        CSS(html,body overflow-x:clip · touch-action:pan-y · overscroll-behavior-x:none)와 함께 이중 방어. */
     try {

@@ -3912,3 +3912,73 @@ textarea.ow-gp-in{min-height:96px;resize:vertical}
   .ow-gp-in{font-size:16.5px}
   .ow-gp-save{font-size:19.5px}
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   2027-01-01 — 로그인 상태 배지(헤더) · ☰ 서랍 상태 카드 · ?mode=auth 확인 창
+   · 배지: 비로그인 / 손님 로그인 / 사장님 · 매장명(길면 말줄임)
+   · 1099px 이하는 헤더 한 줄이 넘치지 않게 헤더 안 두 번째 줄에 컴팩트 바로 표시
+   ══════════════════════════════════════════════════════════════════ */
+.pl-auth-bar-wrap{display:none;}
+.pl-auth-badge{display:inline-flex;align-items:center;gap:6px;height:36px;max-width:150px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.6px;font-weight:760;color:var(--ink);cursor:pointer;white-space:nowrap;flex:0 0 auto;min-width:0;transition:background .15s,border-color .15s;}
+.pl-auth-badge:hover{background:var(--mint);border-color:var(--mint-2);}
+.pl-auth-badge:focus-visible,.pl-auth-bar:focus-visible{outline:2px solid var(--teal-3);outline-offset:2px;}
+.auth-dot{width:8px;height:8px;border-radius:50%;background:#9AA8A4;flex:none;}
+.auth-badge-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pl-auth-badge.is-guest,.pl-auth-bar.is-guest{background:#F4F6F5;color:#44534F;}
+.pl-auth-badge.is-checking,.pl-auth-bar.is-checking{background:#F7F9F8;color:var(--muted);}
+.pl-auth-badge.is-member,.pl-auth-bar.is-member,.pl-auth-badge.is-owner,.pl-auth-bar.is-owner{background:var(--mint);border-color:var(--mint-2);color:var(--teal-ink);}
+.pl-auth-badge.is-member .auth-dot,.pl-auth-bar.is-member .auth-dot{background:#0E8A6E;}
+.pl-auth-badge.is-owner .auth-dot,.pl-auth-bar.is-owner .auth-dot{background:#0E5B52;}
+.pl-auth-badge.is-error,.pl-auth-bar.is-error{background:#FFF7E6;border-color:#EED9A8;color:#7A4E00;}
+.pl-auth-badge.is-error .auth-dot,.pl-auth-bar.is-error .auth-dot{background:#C98A16;}
+.pl-auth-bar{display:inline-flex;align-items:center;gap:6px;height:30px;max-width:100%;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.2px;font-weight:750;color:var(--ink);cursor:pointer;white-space:nowrap;min-width:0;}
+.pl-auth-bar .auth-badge-go{color:var(--muted-2);font-weight:800;flex:none;margin-left:-2px;}
+@media (max-width:1099.98px){
+  .pl-auth-badge{display:none !important;}
+  .pl-auth-bar-wrap{display:flex;justify-content:flex-end;max-width:1080px;margin:0 auto;padding:0 12px 7px;box-sizing:border-box;}
+}
+@media (min-width:1100px){
+  .pl-auth-bar-wrap{display:none !important;}
+}
+/* 사장님 화면 상단 배지는 넓은 화면(≥1280px)에서만 — 좁은 화면은 기존 헤더 버튼과 겹치지 않게 ☰ 서랍 카드로 본다 */
+@media (max-width:1279.98px){
+  .pl-auth-badge--ow{display:none !important;}
+}
+.pl-auth-badge--ow{height:34px;}
+
+/* 상태 카드 (☰ 서랍 맨 위 · 로그인 시트 상단 · ?mode=auth 모달) */
+.dw-authcard{padding:10px 2px 0;}
+.auth-card{margin:0 0 4px;padding:11px 12px;border:1px solid var(--line-2);border-radius:14px;background:#F7FBFA;font-size:12.6px;line-height:1.45;color:var(--ink);box-sizing:border-box;max-width:100%;}
+.auth-card-h{display:flex;align-items:center;gap:7px;font-size:13.2px;font-weight:820;margin:0 0 6px;letter-spacing:-.01em;min-width:0;}
+.auth-card-h .auth-st-now{margin-left:auto;font-size:10.5px;font-weight:750;color:var(--muted);letter-spacing:.02em;flex:none;}
+.auth-card-h.is-guest .auth-dot{background:#9AA8A4;}
+.auth-card-h.is-checking .auth-dot{background:#B9C6C2;}
+.auth-card-h.is-member .auth-dot{background:#0E8A6E;}
+.auth-card-h.is-owner .auth-dot{background:#0E5B52;}
+.auth-card-h.is-error .auth-dot{background:#C98A16;}
+.auth-rows{margin:0;padding:0;display:flex;flex-direction:column;gap:3px;}
+.auth-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-width:0;}
+.auth-row dt{flex:0 0 auto;margin:0;color:var(--muted);font-weight:650;font-size:11.6px;}
+.auth-row dd{flex:1 1 auto;margin:0;min-width:0;text-align:right;font-weight:760;font-size:12.2px;overflow-wrap:anywhere;word-break:break-word;}
+.auth-row dd.is-err{color:#8A5A00;}
+.auth-note{margin:7px 0 0;font-size:10.8px;line-height:1.4;color:var(--muted);font-weight:600;}
+.auth-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px;}
+.auth-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:12.6px;font-weight:780;color:var(--ink);cursor:pointer;white-space:nowrap;}
+.auth-btn:hover{background:#EFF7F3;border-color:var(--mint-2);}
+.auth-btn.is-primary{background:#0E5B52;border-color:#0E5B52;color:#fff;}
+.auth-btn.is-primary:hover{background:#0B4A43;}
+.auth-btn:focus-visible{outline:2px solid var(--teal-3);outline-offset:2px;}
+.auth-card--login{margin:0 0 12px;}
+.auth-card--modal{margin:0;font-size:13.6px;}
+.auth-card--modal .auth-rows{gap:6px;}
+.auth-card--modal .auth-row dt{font-size:13px;}
+.auth-card--modal .auth-row dd{font-size:13.6px;}
+.auth-card--modal .auth-card-h{font-size:15px;}
+.auth-card--modal .auth-note{font-size:12px;}
+.auth-modal-card .modal-body{padding:14px 22px 22px;}
+@media (max-width:560px){.auth-modal-card .modal-body{padding:12px 16px 18px;}}
+
+/* 2027-01-01 — group-profile 첫 저장 전(GET 404) 빈 입력 폼 안내 + PUT 404 재시도 버튼 */
+.ow-gp-empty{margin:14px 0 0;padding:12px 15px;border-radius:14px;background:#FFF8E8;border:1.5px solid #F0D39A;color:#6B4A00;font-size:16px;font-weight:750;line-height:1.45;}
+.ow-gp-retry{margin-left:8px;display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:10px;border:1.5px solid #8A1F1F;background:#fff;color:#8A1F1F;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;vertical-align:middle;}
+.ow-gp-retry:hover{background:#FDECEC;}
