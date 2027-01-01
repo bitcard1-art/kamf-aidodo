@@ -1408,7 +1408,7 @@
             <dt>${L5('시간', 'Time', 'Giờ', '時間', '時間')}</dt><dd>${L5('12월 12일 (토) 19:00–21:00', 'Sat 12 Dec, 19:00–21:00', 'T7 12/12, 19:00–21:00', '12月12日（土）19:00–21:00', '12 月 12 日（六）19:00–21:00')}</dd>
             <dt>${L5('요청', 'Request', 'Yêu cầu', '希望', '需求')}</dt><dd>${L5('창가 자리 · 아이 2명', 'Window table · 2 children', 'Bàn cửa sổ · 2 trẻ em', '窓際の席 · 子ども2名', '靠窗座位 · 2 位小孩')}</dd>
             <dt>${L5('경로', 'Source', 'Nguồn', '経路', '來源')}</dt><dd>${T(r.src)}</dd>
-            <dt>${L5('좌석', 'Seats', 'Chỗ', '席', '座位')}</dt><dd>${L5('6명 · 2층 루프탑 희망', '6 guests · 2F rooftop requested', '6 khách · muốn sân thượng tầng 2', '6名 · 2階テラス希望', '6 位 · 希望二樓露台')}</dd>
+            <dt>${L5('좌석', 'Seats', 'Chỗ', '席', '座位')}</dt><dd>${L5('6명 · 1층 실내 홀', '6 guests · 1F indoor hall', '6 khách · sảnh trong nhà tầng 1', '6名 · 1階店内ホール', '6 位 · 1 樓室內座位區')}</dd>
           </dl>
           <p class="rcard-note">${L5('확정하면 손님께 보낼 안내 문구를 만들고, 단체·제휴 문의는 사장님 AI 비서 명함으로 연결합니다.', 'Confirming writes the guest message; group and partnership enquiries link to the owner’s AI assistant card.', 'Xác nhận sẽ soạn tin cho khách; đặt bàn đoàn và hợp tác nối tới danh thiếp PANC.', '確定するとお客様への案内文を作成し、団体・提携の問い合わせはオーナーのPANC名刺へつなぎます。', '確認後會產生給客人的通知，團體與合作洽詢會連到老闆的 PANC 名片。')}</p>
           <div class="rcard-acts">
@@ -2227,11 +2227,11 @@
       kind: ['한식 · 고기 · 요리 주점', 'Korean · BBQ · pub', 'Hàn Quốc · thịt nướng · quán nhậu', '韓国・焼肉・居酒屋', '韓式 · 烤肉 · 料理酒館'],
       area: ['전북 익산 신동', 'Sin-dong, Iksan', 'Sin-dong, Iksan', '全北 益山 新洞', '全北 益山 新洞'],
       tag: [
-        '익산 신동 한식당 · 생삼겹살 · 생목살 · 제육볶음 · 김치찌개 · 단체석·루프탑',
-        'Korean restaurant in Iksan · samgyeopsal, pork neck, jeyuk bokkeum, kimchi jjigae · group seating and rooftop',
-        'Quán Hàn Quốc ở Iksan · ba chỉ nướng, thịt cổ heo, jeyuk bokkeum, kimchi jjigae · chỗ ngồi nhóm và sân thượng',
-        '益山・新洞の韓国食堂 · サムギョプサル・豚トロ・ジェユクポックム・キムチチゲ · 団体席・屋上',
-        '益山新洞韓式餐廳 · 五花肉 · 豬頸肉 · 辣炒豬肉 · 泡菜鍋 · 團體座位與露台'
+        '익산 신동 한식당 · 정육식당 · 생삼겹살 · 생목살 · 제육볶음 · 김치찌개',
+        'Korean restaurant in Iksan · butcher restaurant · samgyeopsal, pork neck, jeyuk bokkeum, kimchi jjigae',
+        'Quán Hàn Quốc ở Iksan · nhà hàng thịt tươi · ba chỉ nướng, thịt cổ heo, jeyuk bokkeum, kimchi jjigae',
+        '益山・新洞の韓国食堂 · 精肉店併設 · サムギョプサル・豚トロ・ジェユクポックム・キムチチゲ',
+        '益山新洞韓式餐廳 · 精肉店（現切豬肉） · 五花肉 · 豬頸肉 · 辣炒豬肉 · 泡菜鍋'
       ],
       phone: '0507-1340-2450',
       addr: [
@@ -2258,18 +2258,15 @@
       ],
       tzLabel: ['한국 시간(KST)', 'Korea time (KST)', 'giờ Hàn Quốc (KST)', '韓国時間（KST）', '韓國時間（KST）'],
       floors: [
-        { t: ['1층', '1F', 'Tầng 1', '1階', '1 樓'], d: ['실내 홀', 'Indoor hall', 'Sảnh trong nhà', '店内ホール', '室內座位區'] },
-        { t: ['2층 루프탑', 'Rooftop (2F)', 'Sân thượng (tầng 2)', '2階屋上', '2 樓露台'], d: ['야외 테라스', 'Outdoor terrace', 'Sân thượng ngoài trời', '屋外テラス', '戶外露台'] }
+        { t: ['1층', '1F', 'Tầng 1', '1階', '1 樓'], d: ['실내 홀', 'Indoor hall', 'Sảnh trong nhà', '店内ホール', '室內座位區'] }
       ],
       parking: ['없음 (전용 주차장 없음)', 'No parking', 'Không có bãi đỗ xe', 'なし（専用駐車場なし）', '無（無專用停車場）'],
-      group: ['단체석 있음 · 인원은 매장 확인 필요', 'Group seating available · ask the store for party size', 'Có chỗ ngồi nhóm · hỏi quán về số người', '団体席あり · 人数は店舗に確認', '有團體座位 · 人數請洽店家'],
       menuTitle: ['메뉴와 가격', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格'],
       menuSideTitle: ['영업시간 · 이용 안내', 'Hours and notes', 'Giờ mở cửa và lưu ý', '営業時間・ご案内', '營業時間與說明'],
       comesLabel: ['확인 기준', 'Checked', 'Đã kiểm tra', '確認基準', '確認基準'],
       comesWith: ['2026-12-23 공개 매장 정보 기준 · 가격·영업시간은 변동될 수 있음', 'Public store info checked 23 Dec 2026 · prices and hours may change', 'Thông tin quán công khai kiểm tra 23/12/2026 · giá và giờ có thể thay đổi', '2026-12-23 公開店舗情報基準 · 価格・営業時間は変動の可能性あり', '依 2026-12-23 公開店家資訊 · 價格與時間可能變動'],
       features: [
-        ['루프탑·테라스', 'rooftop and terrace', 'sân thượng · hiên ngoài trời', '屋上・テラス', '露台 · 戶外座位'],
-        ['단체석', 'group seating', 'chỗ ngồi nhóm', '団体席', '團體座位'],
+        ['정육식당', 'butcher restaurant', 'nhà hàng thịt tươi', '精肉店併設', '精肉店'],
         ['일요일 휴무', 'closed Sundays', 'nghỉ Chủ nhật', '日曜定休', '週日公休']
       ],
       photos: [
@@ -2280,12 +2277,11 @@
         ['외관', 'Storefront', 'Mặt tiền', '外観', '外觀'],
         ['상차림', 'Table set', 'Bàn ăn', '食卓', '餐桌']
       ],
-      /* 2026-12-23 공개 정보 대조: 네이버 플레이스(삼겹살 13,000·제육볶음 12,000·김치찌개 10,000),
-         카카오맵(김치찌개 10,000·제육볶음 12,000·생삼겹살 13,000·생목살 13,000),
-         구글 지도(월~토 10:30~22:00, 일 휴무) 세 곳이 같은 값. 그 밖의 메뉴는 단일 출처뿐이라 넣지 않았다. */
+      /* 가격은 사장님 확인 2026-12-12 메뉴판 기준(2027-01-01 정정) — 생삼겹살·생목살 14,000원(160g), 제육볶음 12,000원, 김치찌개 10,000원.
+         지도·플레이스 메뉴 표기는 갱신이 늦을 수 있어 방문 전 매장 확인을 함께 안내한다. 그 밖의 메뉴는 확인되지 않아 넣지 않았다. */
       menu: [
-        { n: ['생삼겹살', 'Samgyeopsal (pork belly)', 'Ba chỉ heo tươi', 'サムギョプサル', '五花肉'], p: 13000, cur: 'KRW', d: ['돼지고기 구이', 'Grilled pork belly', 'Thịt ba chỉ nướng', '豚バラ焼き', '烤五花肉'] },
-        { n: ['생목살', 'Pork neck', 'Thịt cổ heo tươi', '豚トロ', '豬頸肉'], p: 13000, cur: 'KRW', d: ['돼지고기 구이', 'Grilled pork neck', 'Thịt cổ heo nướng', '豚トロ焼き', '烤豬頸肉'] },
+        { n: ['생삼겹살', 'Samgyeopsal (pork belly)', 'Ba chỉ heo tươi', 'サムギョプサル', '五花肉'], p: 14000, cur: 'KRW', d: ['돼지고기 구이', 'Grilled pork belly', 'Thịt ba chỉ nướng', '豚バラ焼き', '烤五花肉'] },
+        { n: ['생목살', 'Pork neck', 'Thịt cổ heo tươi', '豚トロ', '豬頸肉'], p: 14000, cur: 'KRW', d: ['돼지고기 구이', 'Grilled pork neck', 'Thịt cổ heo nướng', '豚トロ焼き', '烤豬頸肉'] },
         { n: ['제육볶음', 'Jeyuk bokkeum (spicy stir-fried pork)', 'Jeyuk bokkeum (thịt heo xào cay)', 'ジェユクポックム（豚肉炒め）', '辣炒豬肉'], p: 12000, cur: 'KRW', d: ['매콤한 돼지고기 볶음', 'Spicy stir-fried pork', 'Thịt heo xào cay', '甘辛い豚肉炒め', '香辣炒豬肉'] },
         { n: ['김치찌개', 'Kimchi jjigae (kimchi stew)', 'Canh kimchi', 'キムチチゲ', '泡菜鍋'], p: 10000, cur: 'KRW', d: ['김치로 끓인 찌개', 'Kimchi stew', 'Canh kimchi', 'キムチ鍋', '泡菜鍋'] }
       ]
@@ -3060,7 +3056,7 @@
       '<label class="pl-field" style="margin-top:10px">' + L5('한 줄 소감', 'One line in your words', 'Một dòng cảm nhận', 'ひとこと', '一句感想') +
         '<textarea data-rvwnote maxlength="200" placeholder="' + (d && d.type === 'spa'
           ? L5('예: 아로마 90분 시원했고, 입장 설문이 편했어요', 'e.g. The 90-minute aroma was relaxing and the intake survey helped', 'Ví dụ: Aroma 90 phút dễ chịu, phiếu khảo sát đầu vào tiện', '例：アロマ90分が気持ちよかった、入店アンケートも助かった', '例：香氛 90 分鐘很放鬆，入店問卷很有幫助')
-          : L5('예: 고기 맛있고 루프탑 좋아요, 브레이크타임만 헷갈림', 'e.g. Great meat and a nice rooftop; only the break time was confusing', 'Ví dụ: Thịt ngon, sân thượng đẹp, chỉ nhầm giờ nghỉ', '例：肉がおいしく屋上もよかった、休憩時間だけ分かりにくい', '例：肉好吃、露台不錯，只是休息時間讓人混淆')) + '">' + esc(plReview.note) + '</textarea>' +
+          : L5('예: 고기 맛있고 친절해요, 브레이크타임만 헷갈림', 'e.g. Great meat and friendly staff; only the break time was confusing', 'Ví dụ: Thịt ngon, nhân viên thân thiện, chỉ nhầm giờ nghỉ', '例：肉がおいしく接客もよかった、休憩時間だけ分かりにくい', '例：肉好吃、服務親切，只是休息時間讓人混淆')) + '">' + esc(plReview.note) + '</textarea>' +
       '</label>' +
       '<div class="pl-actions"><button type="button" class="pl-btn" data-rvwdraft>' + PL_ICON.doc +
         L5('AI 초안 만들기', 'Draft it with AI', 'Tạo bản nháp bằng AI', 'AI下書きを作る', '用 AI 產出草稿') + '</button></div>' +
@@ -3103,7 +3099,7 @@
       ['menu', L5('메뉴·가격 알려줘', 'Menu and prices', 'Thực đơn và giá', 'メニューと価格', '菜單與價格')],
       ['reserve', L5('6명 예약 돼요?', 'Table for six?', 'Đặt bàn 6 người?', '6名で予約できますか？', '6 位可以訂位嗎？')],
       ['location', L5('위치·주차', 'Location and parking', 'Vị trí và đỗ xe', '場所・駐車場', '位置與停車')],
-      ['seating', L5('루프탑 자리', 'Rooftop seats', 'Chỗ sân thượng', '屋上テラス席', '露台座位')]
+      ['seating', L5('1층 실내인가요?', 'Ground-floor hall?', 'Chỗ trong nhà tầng 1?', '1階店内ですか？', '一樓室內嗎？')]
     ];
   }
   function plChipsReserve() {
@@ -3117,7 +3113,7 @@
     }
     return [
       ['reserve', L5('6명 저녁 예약', 'Dinner for six', 'Bữa tối 6 người', '夜6名の予約', '6 位晚餐訂位')],
-      ['reserve', L5('단체 되나요?', 'Group booking?', 'Đặt nhóm được không?', '団体は可能ですか？', '可以訂團體嗎？')],
+      ['reserve', L5('예약 없이 가도 돼요?', 'Can I walk in?', 'Không đặt trước có được không?', '予約なしでも大丈夫？', '可以現場候位嗎？')],
       ['hours', L5('브레이크타임 언제?', 'When is the break?', 'Nghỉ lúc nào?', '休憩はいつ？', '休息時間是何時？')],
       ['hours', L5('일요일 문 닫아요?', 'Closed on Sunday?', 'Chủ nhật có nghỉ?', '日曜は休み？', '週日公休嗎？')]
     ];
@@ -3152,7 +3148,7 @@
       '<section class="pl-sec" style="margin-top:18px">' + plReviewCard(d) + '</section>' +
       '<section class="pl-sec" style="margin-top:18px">' +
         '<div class="pl-sec-h"><h2>' + L5('AI 매장 매니저에게 바로 묻기', 'Ask the AI store manager', 'Hỏi AI quản lý quán', 'AI店舗マネージャーに聞く', '直接問 AI 店家管理者') + '</h2><p>' + L5('5개국어', '5 languages', '5 ngôn ngữ', '5言語', '5 種語言') + '</p></div>' +
-        '<p class="pl-sec-lead">' + L5('메뉴·영업시간·예약·위치·단체석을 바로 답합니다. 손님의 AI 비서도 같은 매장 정보를 읽습니다.', 'Answers on the menu, hours, bookings, directions and group seating. Guests’ AI assistants read the same store facts.', 'Trả lời về thực đơn, giờ mở, đặt bàn, đường đi và chỗ nhóm. Trợ lý AI của khách cũng đọc cùng thông tin.', 'メニュー・営業時間・予約・場所・団体席にすぐ答えます。お客様のAI秘書も同じ店舗情報を読みます。', '可回答菜單、營業時間、訂位、位置與團體座位。客人的 AI 助理也讀取同一份資訊。') + '</p>' +
+        '<p class="pl-sec-lead">' + L5('메뉴·영업시간·예약·위치·정육식당을 바로 답합니다. 손님의 AI 비서도 같은 매장 정보를 읽습니다.', 'Answers on the menu, hours, bookings, directions and the butcher-restaurant details. Guests’ AI assistants read the same store facts.', 'Trả lời về thực đơn, giờ mở, đặt bàn, đường đi và quán thịt tươi. Trợ lý AI của khách cũng đọc cùng thông tin.', 'メニュー・営業時間・予約・場所・精肉店併設にすぐ答えます。お客様のAI秘書も同じ店舗情報を読みます。', '可回答菜單、營業時間、訂位、位置與精肉店資訊。客人的 AI 助理也讀取同一份資訊。') + '</p>' +
         plChatHTML('home', plChipsHome()) +
       '</section>' +
     '</div>';
@@ -3226,7 +3222,7 @@
     if (d.floors && d.floors.length) rows.push(plKvRow(L5('좌석', 'Seating', 'Chỗ ngồi', '席', '座位'), d.floors.map(function (f) { return T(f.t) + ' ' + T(f.d); }).join(' · ')));
     if (d.process) rows.push(plKvRow(L5('진행 방식', 'How it runs', 'Cách làm', '流れ', '流程'), esc(T(d.process))));
     const note = L5('예약 요청은 매장(사람) 확인 후 확정됩니다. 아래에서 인원·날짜·시간을 정해 보내면 접수되고, 확정 전에는 결제가 없습니다. 전화 예약도 가능합니다.', 'A booking request is confirmed only after the store (a person) checks it. Send party, date and time below and it is received; no payment before confirmation. Phone booking is also available.', 'Yêu cầu đặt bàn chỉ được xác nhận sau khi quán (người) kiểm tra. Gửi số người, ngày, giờ bên dưới để tiếp nhận; chưa thanh toán trước khi xác nhận. Cũng có thể đặt qua điện thoại.', '予約リクエストは店舗（人）の確認後に確定します。下で人数・日付・時間を選んで送ると受付され、確定前の支払いはありません。電話予約も可能です。', '訂位申請須經店家（人工）確認後才算成立。在下方選人數、日期、時間送出即受理，確認前不需付款。也可電話訂位。');
-    const memoPh = L5('예: 2층 루프탑 자리, 아이 2명', 'e.g. rooftop table, two children', 'Ví dụ: bàn sân thượng, 2 trẻ em', '例：屋上テラス席、子ども2名', '例：露台座位、2 位小孩');
+    const memoPh = L5('예: 창가 자리, 아이 2명', 'e.g. window table, two children', 'Ví dụ: bàn cạnh cửa sổ, 2 trẻ em', '例：窓際の席、子ども2名', '例：靠窗座位、2 位小孩');
     return '<div class="pl-panel">' +
       '<div class="pl-grid">' +
         '<div class="pl-card">' +
@@ -3333,7 +3329,7 @@
           '<div class="pl-floors">' + d.floors.map(function (f) {
             return '<div class="pl-floor"><b>' + T(f.t) + '</b><span>' + T(f.d) + '</span></div>';
           }).join('') + '</div>' +
-          '<p class="pl-note">' + L5('루프탑 자리는 예약할 때 함께 요청하실 수 있습니다.', 'Rooftop seats can be requested when you book.', 'Có thể yêu cầu chỗ sân thượng khi đặt bàn.', '屋上テラス席は予約時にご希望ください。', '露台座位可在訂位時一併提出。') + '</p>' +
+          '<p class="pl-note">' + L5('좌석·공간 이용은 예약하실 때 함께 요청하실 수 있습니다.', 'Seating requests can be made when you book.', 'Có thể yêu cầu về chỗ ngồi khi đặt bàn.', '席のご希望は予約時に承ります。', '座位需求可在訂位時一併提出。') + '</p>' +
         '</div>'
       : '';
     const processCard = d.process
@@ -3458,7 +3454,7 @@
     const badges = [
       L5('사장님 확인 완료', 'Owner-confirmed', 'Chủ quán đã xác nhận', 'オーナー確認済み', '老闆已確認'),
       L5('예약', 'Booking', 'Đặt chỗ', '予約', '訂位'),
-      key === 'seoul' ? L5('단체석', 'Group seating', 'Chỗ nhóm', '団体席', '團體座位') : L5('QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'),
+      key === 'seoul' ? L5('정육식당', 'Butcher restaurant', 'Nhà hàng thịt tươi', '精肉店併設', '精肉店') : L5('QR 체크인', 'QR check-in', 'Check-in QR', 'QRチェックイン', 'QR 打卡'),
       L5('AI 연결', 'AI linked', 'AI đã kết nối', 'AI連携', 'AI 已連結')
     ];
     const chips = [
@@ -5247,7 +5243,7 @@
       '맛집', '밥집', '식당', '음식', '먹거리', '한끼', '식사', '점심', '저녁', '맛있는', 'restaurant', 'food', 'eat', 'meal', 'レストラン', '料理', '餐廳', '美食'];
     if (intent.cats.length && catWords.some(function (w) { return t.indexOf(w) >= 0 || w.indexOf(t) >= 0; })) return true;
     if (intent.cats.indexOf('food') >= 0 && b.type === 'restaurant') return true;
-    if (intent.group && ['단체', '단체석', 'group', '모임', '회식'].some(function (w) { return t.indexOf(w) >= 0; })) return !!b.groupNum;
+    if (intent.group && ['단체', 'group', '모임', '회식'].some(function (w) { return t.indexOf(w) >= 0; })) return !!b.groupNum;
     if (intent.open && ['영업', 'open', 'opening'].some(function (w) { return t.indexOf(w) >= 0; })) return true;
     if (intent.regions.length && ['지역', 'area', '근처'].some(function (w) { return t.indexOf(w) >= 0; })) return true;
     return false;
@@ -10616,7 +10612,6 @@
     const tail = [];
     if (k === 'hours' && plRules.indexOf('break') >= 0) tail.push(L5('브레이크타임(14:00–17:00)에는 주방 운영이 멈춥니다.', 'During the break (14:00–17:00) the kitchen stops.', 'Trong giờ nghỉ (14:00–17:00) bếp tạm dừng.', '休憩時間（14:00–17:00）は厨房が止まります。', '休息時間（14:00–17:00）廚房暫停。'));
     if (k === 'location' && plRules.indexOf('parking') >= 0) tail.push(L5('주차는 매장 확인이 필요합니다(' + plData().phone + ').', 'Parking needs a check with the store (' + plData().phone + ').', 'Đỗ xe cần hỏi quán (' + plData().phone + ').', '駐車場は店舗確認が必要です（' + plData().phone + '）。', '停車需向店家確認（' + plData().phone + '）。'));
-    if ((k === 'reserve' || k === 'seating') && plRules.indexOf('group') >= 0) tail.push(L5('단체·루프탑 예약은 전화로 미리 말씀해 주세요.', 'For group or rooftop bookings please tell us by phone in advance.', 'Vui lòng báo trước qua điện thoại khi đặt nhóm hoặc sân thượng.', '団体・屋上席のご予約はお電話で事前にお知らせください。', '團體或露台訂位請提前電話告知。'));
     if (tail.length) out += '\n' + tail.join(' ');
     return out;
   }
@@ -10630,11 +10625,11 @@
     }
     if (k === 'greet') {
       return L5(
-        '안녕하세요, ' + T(d.name) + '입니다. 메뉴·영업시간·예약·위치·단체석을 바로 안내해 드립니다. 아래 버튼을 누르시거나 궁금한 것을 적어 주세요.',
-        'Hello, this is ' + T(d.name) + '. I can help with the menu, opening hours, bookings, directions and group seating. Tap a suggestion or type your question.',
-        'Xin chào, đây là ' + T(d.name) + '. Tôi có thể cho biết thực đơn, giờ mở cửa, đặt bàn, đường đi và chỗ cho nhóm. Hãy nhấn gợi ý hoặc nhập câu hỏi.',
-        'こんにちは、' + T(d.name) + 'です。メニュー・営業時間・予約・場所・団体席をご案内します。下のボタンを押すか、ご質問を入力してください。',
-        '您好，這裡是' + T(d.name) + '。可為您說明菜單、營業時間、訂位、位置與團體座位。請按下方按鈕或直接輸入問題。'
+        '안녕하세요, ' + T(d.name) + '입니다. 메뉴·영업시간·예약·위치·정육식당을 바로 안내해 드립니다. 아래 버튼을 누르시거나 궁금한 것을 적어 주세요.',
+        'Hello, this is ' + T(d.name) + '. I can help with the menu, opening hours, bookings, directions and butcher-restaurant details. Tap a suggestion or type your question.',
+        'Xin chào, đây là ' + T(d.name) + '. Tôi có thể cho biết thực đơn, giờ mở cửa, đặt bàn, đường đi và quán thịt tươi. Hãy nhấn gợi ý hoặc nhập câu hỏi.',
+        'こんにちは、' + T(d.name) + 'です。メニュー・営業時間・予約・場所・精肉店併設をご案内します。下のボタンを押すか、ご質問を入力してください。',
+        '您好，這裡是' + T(d.name) + '。可為您說明菜單、營業時間、訂位、位置與精肉店資訊。請按下方按鈕或直接輸入問題。'
       );
     }
     if (k === 'reserveGreet') {
@@ -10709,11 +10704,11 @@
         );
       }
       return L5(
-        '예약은 전화 ' + d.phone + '로 받습니다. ' + openDaysText() + ' ' + h.open + '–' + h.close + '(브레이크 ' + h.breakStart + '–' + h.breakEnd + '), ' + closedDaysText() + '은 휴무입니다. 단체석이 있고(인원은 매장 확인 필요), 2층 야외 루프탑 자리도 있습니다. 인원·날짜·시간을 알려 주시면 문의 내용을 정리해 드릴게요.',
-        'Bookings are by phone at ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (break ' + h.breakStart + '–' + h.breakEnd + '), closed ' + closedDaysText() + '. Group seating is available (party size to be confirmed with the store), and there is an outdoor rooftop on 2F. Tell me the party, date and time and I will put the request together.',
-        'Đặt bàn qua điện thoại ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (nghỉ ' + h.breakStart + '–' + h.breakEnd + '), nghỉ ' + closedDaysText() + '. Có chỗ ngồi nhóm (số người cần hỏi quán) và sân thượng ngoài trời ở tầng 2. Cho tôi biết số người, ngày, giờ để tôi soạn nội dung.',
-        '予約は電話 ' + d.phone + ' で承ります。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休憩 ' + h.breakStart + '–' + h.breakEnd + '）、' + closedDaysText() + 'は定休日です。団体席があり（人数は店舗に確認）、2階屋上テラス席もございます。人数・日付・時間をお知らせください。',
-        '訂位請電話 ' + d.phone + '。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休息 ' + h.breakStart + '–' + h.breakEnd + '），' + closedDaysText() + '公休。有團體座位（人數請洽店家），2 樓也有戶外露台座位。告訴人數、日期與時間，我會整理好詢問內容。'
+        '예약은 전화 ' + d.phone + '로 받습니다. ' + openDaysText() + ' ' + h.open + '–' + h.close + '(브레이크 ' + h.breakStart + '–' + h.breakEnd + '), ' + closedDaysText() + '은 휴무입니다. 인원·날짜·시간을 알려 주시면 문의 내용을 정리해 드릴게요.',
+        'Bookings are by phone at ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (break ' + h.breakStart + '–' + h.breakEnd + '), closed ' + closedDaysText() + '. Tell me the party, date and time and I will put the request together.',
+        'Đặt bàn qua điện thoại ' + d.phone + '. ' + openDaysText() + ' ' + h.open + '–' + h.close + ' (nghỉ ' + h.breakStart + '–' + h.breakEnd + '), nghỉ ' + closedDaysText() + '. Cho tôi biết số người, ngày, giờ để tôi soạn nội dung.',
+        '予約は電話 ' + d.phone + ' で承ります。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休憩 ' + h.breakStart + '–' + h.breakEnd + '）、' + closedDaysText() + 'は定休日です。人数・日付・時間をお知らせください。',
+        '訂位請電話 ' + d.phone + '。' + openDaysText() + ' ' + h.open + '–' + h.close + '（休息 ' + h.breakStart + '–' + h.breakEnd + '），' + closedDaysText() + '公休。告訴人數、日期與時間，我會整理好詢問內容。'
       );
     }
     if (k === 'location') {
@@ -10749,19 +10744,19 @@
         );
       }
       return L5(
-        '1층은 실내 홀, 2층은 야외 루프탑입니다. 루프탑 자리는 예약하실 때 함께 요청하실 수 있습니다.',
-        '1F is an indoor hall and 2F is an outdoor rooftop. Rooftop seats can be requested when you book.',
-        'Tầng 1 là sảnh trong nhà, tầng 2 là sân thượng ngoài trời. Có thể yêu cầu chỗ sân thượng khi đặt bàn.',
-        '1階は店内ホール、2階は屋上テラスです。屋上席は予約時にご希望ください。',
-        '1 樓是室內座位區，2 樓是戶外露台。露台座位可在訂位時一併提出。'
+        '1층 실내 홀입니다. 좌석·공간 이용은 예약하실 때 함께 요청하실 수 있습니다.',
+        'It is an indoor hall on the 1st floor. Seating requests can be made when you book.',
+        'Sảnh trong nhà ở tầng 1. Có thể yêu cầu về chỗ ngồi khi đặt bàn.',
+        '1階の店内ホールです。席のご希望は予約時に承ります。',
+        '1 樓室內座位區。座位需求可在訂位時一併提出。'
       );
     }
     return L5(
-      '확인된 매장 정보로는 그 질문에 답하기 어렵습니다. 전화 ' + d.phone + '로 문의하시면 정확히 안내받으실 수 있습니다. 메뉴·영업시간·예약·위치·단체석은 바로 답해 드립니다.',
-      'I cannot answer that from the store details I have. The store can help on ' + d.phone + '. I can answer right away on the menu, hours, bookings, directions and group seating.',
-      'Tôi chưa trả lời được câu này từ thông tin quán. Quán sẽ hỗ trợ qua ' + d.phone + '. Tôi trả lời ngay được về thực đơn, giờ mở, đặt bàn, đường đi và chỗ nhóm.',
-      '確認済みの店舗情報ではその質問にお答えできません。店舗（' + d.phone + '）へお問い合わせください。メニュー・営業時間・予約・場所・団体席はすぐお答えできます。',
-      '依目前確認的店家資訊無法回答這個問題。請洽店家 ' + d.phone + '。菜單、營業時間、訂位、位置與團體座位可以立即回答。'
+      '확인된 매장 정보로는 그 질문에 답하기 어렵습니다. 전화 ' + d.phone + '로 문의하시면 정확히 안내받으실 수 있습니다. 메뉴·영업시간·예약·위치·정육식당은 바로 답해 드립니다.',
+      'I cannot answer that from the store details I have. The store can help on ' + d.phone + '. I can answer right away on the menu, hours, bookings, directions and butcher-restaurant details.',
+      'Tôi chưa trả lời được câu này từ thông tin quán. Quán sẽ hỗ trợ qua ' + d.phone + '. Tôi trả lời ngay được về thực đơn, giờ mở, đặt bàn, đường đi và quán thịt tươi.',
+      '確認済みの店舗情報ではその質問にお答えできません。店舗（' + d.phone + '）へお問い合わせください。メニュー・営業時間・予約・場所・精肉店併設はすぐお答えできます。',
+      '依目前確認的店家資訊無法回答這個問題。請洽店家 ' + d.phone + '。菜單、營業時間、訂位、位置與精肉店資訊可以立即回答。'
     );
   }
 
@@ -10773,7 +10768,7 @@
     if (has(['메뉴', '가격', '얼마', '뭐 먹', '뭘 먹', '추천', '코스', 'menu', 'price', 'how much', 'dish', 'course', 'thực đơn', 'giá', 'món', 'gói', 'メニュー', '価格', '料理', 'いくら', 'コース', '菜單', '價格', '多少錢', '推薦', '課程'])) return 'menu';
     if (has(['영업', '몇 시', '몇시', '시간', '브레이크', '라스트', '오픈', '닫', '휴무', '일요일', 'hours', 'open', 'close', 'break', 'last order', 'giờ', 'mở', 'nghỉ', 'đóng', '営業', '何時', '休憩', '定休', '閉店', '營業', '幾點', '休息', '公休', '時間'])) return 'hours';
     if (has(['주소', '위치', '지도', '길', '찾아', '주차', 'address', 'location', 'map', 'direction', 'parking', 'địa chỉ', 'bản đồ', 'đường', 'đỗ xe', '住所', '場所', '地図', '駐車', 'アクセス', '地址', '位置', '地圖', '停車', '怎麼去'])) return 'location';
-    if (has(['루프탑', '테라스', '2층', '층', 'rooftop', 'terrace', 'floor', 'sân thượng', 'tầng', '屋上', 'テラス', '階', '露台', '樓'])) return 'seating';
+    if (has(['2층', '층', 'floor', 'tầng', '階', '樓'])) return 'seating';
     if (has(['안녕', 'hello', 'hi ', 'xin chào', 'こんにちは', '您好', '반가'])) return 'greet';
     return 'fallback';
   }
@@ -17375,7 +17370,6 @@
   const RV_RULES = [
     { k: 'break', t: ['브레이크타임을 답변 첫 줄에 넣기', 'Put the break time on the first line', 'Đưa giờ nghỉ lên dòng đầu', '休憩時間を最初の行に入れる', '把休息時間放在回覆第一行'], d: ['리뷰에서 "몇 시부터 쉬는지" 문의가 반복됩니다.', 'Guests keep asking when the break starts.', 'Khách hỏi mãi về giờ nghỉ.', '「何時から休みか」の質問が繰り返されています。', '客人反覆詢問「幾點開始休息」。'] },
     { k: 'parking', t: ['주차는 "매장 문의"로 답하기', 'Answer parking as “ask the store”', 'Trả lời đỗ xe là “hỏi quán”', '駐車は「店舗へ確認」と答える', '停車一律回答「請洽店家」'], d: ['주차 가능 여부를 단정하지 않도록 답을 고정합니다.', 'Keeps the answer from promising parking that is not confirmed.', 'Tránh khẳng định về chỗ đỗ xe chưa xác nhận.', '駐車可否を断言しないよう回答を固定します。', '避免對停車位做出未確認的承諾。'] },
-    { k: 'group', t: ['단체·루프탑 예약 키워드 보강', 'Strengthen group and rooftop booking keywords', 'Bổ sung từ khoá đặt nhóm, sân thượng', '団体・屋上予約のキーワードを補強', '補強團體、露台訂位關鍵字'], d: ['단체·루프탑 문의가 예약 답변에서 빠지지 않게 합니다.', 'Keeps group and rooftop wording in every booking answer.', 'Giữ nội dung nhóm và sân thượng trong câu trả lời đặt bàn.', '団体・屋上の文言が予約回答から抜けないようにします。', '讓團體與露台的說明不會漏在訂位回覆外。'] }
   ];
 
   function rvSuggestions() {
@@ -17433,7 +17427,7 @@
         '<p class="rv-ex-tag" style="margin-top:10px">' + L5('체험 예시 · 실제 리뷰 분석 결과 아님', 'Demo example · not a real review analysis', 'Ví dụ · không phải kết quả phân tích thật', '体験例 · 実際の分析結果ではありません', '體驗範例 · 非真實分析結果') + '</p>' +
         '<div class="rv-cols">' +
           '<div><p class="rv-h">' + L5('자주 언급되는 강점', 'Strengths mentioned often', 'Điểm mạnh được nhắc nhiều', 'よく挙がる強み', '常被提到的優點') + '</p>' +
-            '<div class="rv-tags"><span>' + L5('음식 맛', 'Taste', 'Vị ngon', '味', '口味') + '</span><span>' + L5('가성비', 'Value', 'Giá hợp lý', 'コスパ', 'CP 值') + '</span><span>' + L5('루프탑', 'Rooftop', 'Sân thượng', '屋上', '露台') + '</span><span>' + L5('친절', 'Friendly', 'Thân thiện', '接客', '親切') + '</span></div></div>' +
+            '<div class="rv-tags"><span>' + L5('음식 맛', 'Taste', 'Vị ngon', '味', '口味') + '</span><span>' + L5('가성비', 'Value', 'Giá hợp lý', 'コスパ', 'CP 值') + '</span><span>' + L5('정육식당', 'Butcher restaurant', 'Nhà hàng thịt tươi', '精肉店併設', '精肉店') + '</span><span>' + L5('친절', 'Friendly', 'Thân thiện', '接客', '親切') + '</span></div></div>' +
           '<div><p class="rv-h">' + L5('개선·불만 포인트', 'Points to fix', 'Điểm cần cải thiện', '改善・不満点', '待改善 · 抱怨點') + '</p>' +
             '<div class="rv-tags warn"><span>' + L5('브레이크타임 혼동', 'Break-time confusion', 'Nhầm giờ nghỉ', '休憩時間の混乱', '休息時間混淆') + '</span><span>' + L5('주차 안내 부족', 'Parking unclear', 'Thiếu thông tin đỗ xe', '駐車案内不足', '停車說明不足') + '</span><span>' + L5('주말 대기', 'Weekend wait', 'Chờ cuối tuần', '週末の待ち', '週末候位') + '</span></div></div>' +
         '</div>' +
@@ -17455,7 +17449,7 @@
         '</tbody></table></div>' +
         '<ul class="rv-actions-list">' +
           '<li><b>' + L5('강점', 'Strength', 'Điểm mạnh', '強み', '優點') + '</b> ' + L5('사람과 AI 비서가 같은 매장 정보를 읽는 구조(JSON-LD·llms.txt·robots)를 갖췄습니다. 주변 매장은 이 준비도가 아직 확인되지 않았습니다.', 'The store already publishes the same facts for people and AI assistants (JSON-LD, llms.txt, robots). Nearby stores are not yet verified on that readiness.', 'Quán đã công bố cùng thông tin cho người và trợ lý AI (JSON-LD, llms.txt, robots). Các quán quanh đây chưa được xác nhận.', '人とAI秘書が同じ情報を読める構造（JSON-LD・llms.txt・robots）を備えています。周辺店舗は未確認です。', '已具備讓人與 AI 助理讀同一份資訊的結構（JSON-LD、llms.txt、robots）。周邊店家尚未確認。') + '</li>' +
-          '<li><b>' + L5('보완', 'To improve', 'Cần bổ sung', '補完', '待補強') + '</b> ' + L5('브레이크타임 안내를 답변 첫 줄로, 단체·루프탑 예약 키워드 보강, 주차 안내 명확화.', 'Lead answers with the break time, strengthen group and rooftop booking keywords, make parking guidance explicit.', 'Đưa giờ nghỉ lên đầu câu trả lời, bổ sung từ khoá nhóm và sân thượng, nói rõ về đỗ xe.', '休憩時間を回答の最初に、団体・屋上予約のキーワード補強、駐車案内の明確化。', '把休息時間放在回覆最前、補強團體與露台訂位關鍵字、明確說明停車。') + '</li>' +
+          '<li><b>' + L5('보완', 'To improve', 'Cần bổ sung', '補完', '待補強') + '</b> ' + L5('브레이크타임 안내를 답변 첫 줄로, 주차 안내 명확화.', 'Lead answers with the break time, make parking guidance explicit.', 'Đưa giờ nghỉ lên đầu câu trả lời, nói rõ về đỗ xe.', '休憩時間を回答の最初に、駐車案内の明確化。', '把休息時間放在回覆最前、明確說明停車。') + '</li>' +
         '</ul>' +
         '<div class="pl-actions"><button type="button" class="pl-btn p" data-ow="area">' + L5('전국·해외 상권과 비교', 'Compare with any market nationwide or abroad', 'So sánh với khu khác toàn quốc, nước ngoài', '全国・海外の商圏と比較', '與全國、海外商圈比較') + '</button></div>' +
         '<p class="ow-note">' + L5('주변 점포 수는 상가정보 실시간 집계입니다. 주변 매장의 평점·리뷰는 사장님 연동 전이라 수집하지 않아 표에 넣지 않았습니다.', 'The nearby shop counts are live from the shop dataset. Ratings and reviews of nearby shops are not collected before their owners link, so they are left out of the table.', 'Số quán quanh đây là thống kê trực tiếp từ dữ liệu cửa hàng. Điểm và đánh giá của quán lân cận chưa được thu thập nên không đưa vào bảng.', '周辺店舗数は商街情報の実集計です。周辺店舗の評価・口コミはオーナー未連携のため収集しておらず、表には入れていません。', '周邊店家數為商街資料即時統計。周邊店家的評分與評論尚未收集，因此未放入表內。') + '</p>' +

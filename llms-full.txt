@@ -19,13 +19,13 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 ## 서울식당 (전북 익산 · 사장님 확인 매장, 2026-12-23 공개 정보 확인)
 
 - 매장 페이지: https://kamf.aidodo.kr/#store-seoul · 메뉴 https://kamf.aidodo.kr/#store-seoul/menu · 예약 https://kamf.aidodo.kr/#store-seoul/reserve · 정보 https://kamf.aidodo.kr/#store-seoul/info
-- 정적 매장 페이지(GEO · HTML + JSON-LD): https://kamf.aidodo.kr/seoul-sikdang/ — 위 주소·전화·영업시간·메뉴·예약 요청 링크를 JavaScript 없이 읽는 정적 HTML과 구조화 데이터(Restaurant · Menu · OpeningHoursSpecification · ReserveAction(→ https://kamf.aidodo.kr/seoul-sikdang/#reserve · 예약 창구 https://kamf.aidodo.kr/#store-seoul/reserve · 결과: 예약번호 KMB-YYYYMMDD-XXXX) · OrderAction(→ https://kamf.aidodo.kr/#store-seoul/preorder · 준비 중 · 현재 접수하지 않음 · result 없음) · BreadcrumbList)로 담은 페이지 (2026-12-23 확인 · 2026-12-31 target 정정 · 메뉴·영업시간은 변동될 수 있음) · sitemap https://kamf.aidodo.kr/sitemap-stores.xml
+- 정적 매장 페이지(GEO · HTML + JSON-LD): https://kamf.aidodo.kr/seoul-sikdang/ — 위 주소·전화·영업시간·메뉴·예약 요청 링크를 JavaScript 없이 읽는 정적 HTML과 구조화 데이터(Restaurant · Menu · OpeningHoursSpecification · ReserveAction(→ https://kamf.aidodo.kr/seoul-sikdang/#reserve · 예약 창구 https://kamf.aidodo.kr/#store-seoul/reserve · 결과: 예약번호 KMB-YYYYMMDD-XXXX) · OrderAction(→ https://kamf.aidodo.kr/#store-seoul/preorder · 준비 중 · 현재 접수하지 않음 · result 없음) · BreadcrumbList)로 담은 페이지 (2026-12-23 확인 · 2026-12-31 target 정정 · 2026-12-30 정육식당 확인 · 가격 2026-12-12 메뉴판 2027-01-01 정정 · 메뉴·영업시간은 변동될 수 있음) · sitemap https://kamf.aidodo.kr/sitemap-stores.xml
 - 주소: 전북특별자치도 익산시 동서로33길 76 (신동 811-1, 1층) · 우편번호 54635
 - 전화: 0507-1340-2450
 - 영업시간: 월~토 10:30–22:00 (브레이크 14:00–17:00, 라스트오더 21:30) · 일요일 휴무
-- 메뉴: 생삼겹살 13,000원 · 생목살 13,000원 · 제육볶음 12,000원 · 김치찌개 10,000원 (2026-12-23 공개 매장 정보 기준 · 가격·영업시간은 변동될 수 있어 방문 전 매장 확인 필요)
+- 메뉴: 생삼겹살 14,000원 · 생목살 14,000원 · 제육볶음 12,000원 · 김치찌개 10,000원 (사장님 확인 2026-12-12 메뉴판 기준 · 2027-01-01 정정 · 생삼겹살·생목살 160g · 가격·영업시간은 변동될 수 있어 방문 전 매장 확인 필요)
 - 정육식당: 정육점을 함께 운영(정육식당) · 2026-12-30 확인
-- 좌석·편의: 단체석 · 루프탑/테라스 · 전용 주차장 없음
+- 주차: 전용 주차장 없음
 - 사진: https://kamf.aidodo.kr/assets/seoul-exterior.jpg · https://kamf.aidodo.kr/assets/seoul-table.jpg (매장이 공개 플레이스에 등록한 업체 사진)
 - 예약: https://kamf.aidodo.kr/#store-seoul/reserve — 온라인 예약 요청은 서버에 접수되어 매장(사람) 확인 후 확정됩니다. 확정 전 결제 없음.
 
