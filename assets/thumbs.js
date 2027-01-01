@@ -409,7 +409,7 @@
     var ck = catKey(it);
     return '<figure class="' + (wrapClass || 'df-dt-hero') + ' cat-thumb">' +
       '<img src="' + CAT_BASE + ck + '.webp" alt="" loading="lazy" decoding="async" data-cat-thumb="' + ck + '" width="640" height="400">' +
-      '<figcaption class="cat-thumb-tag">임시 대표 이미지</figcaption></figure>';
+      '<figcaption class="cat-thumb-tag">임시 대표 이미지 (실제 사진 등록 시 교체)</figcaption></figure>';
   }
 
   function escAttr(s) {

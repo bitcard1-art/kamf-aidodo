@@ -2580,7 +2580,7 @@ body:has(#dirFront.df-detail-on) #aidodoCsBtn {display:none!important;}
 /* 3단계 업종별 기본 대표 이미지(640×400) — 실제 매장 사진이 없는 매장만 「임시 대표 이미지」 표기 (2026-12-27) */
 .df-dt-hero{position:relative;margin:11px 0 0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#EEF2EF;aspect-ratio:16/10;}
 .df-dt-hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
-.cat-thumb-tag{position:absolute;right:8px;bottom:8px;margin:0;font-size:10.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;color:#fff;background:rgba(12,31,28,.62);border-radius:999px;padding:4px 8px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
+.cat-thumb-tag{position:absolute;right:8px;bottom:8px;max-width:calc(100% - 16px);margin:0;font-size:12.5px;font-weight:850;line-height:1.3;letter-spacing:-.01em;color:#fff;background:rgba(12,31,28,.72);border-radius:12px;padding:5px 10px;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
 /* 2026-12-27 — 캄프 소개 영상 모달 */
 /* 2026-12-27 (뮤즈 P1) — 모바일에서 영상 모달을 거의 풀폭으로(자막 판독) + 전체화면 링크를 버튼으로 */
 /* 2026-12-29 — 30초 쇼츠 v4(9:16) 전면 · 7분 소개는 /video/ 아래 카드 */
@@ -3885,4 +3885,30 @@ body{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-
 @media (max-width:430px){
   .ow-nolink-go{width:100%;min-height:60px !important;font-size:18.5px !important}
   .df-dt-todo,.df-dt-noloc{font-size:13.5px}
+}
+
+/* ── 2027-01-01 (2차) — 비-소상공인 3그룹 그룹 프로필 입력 폼 (어르신 눈높이: 큰 글씨·큰 입력칸·큰 저장 버튼 1개) ── */
+.ow-gp{max-width:760px;margin:0 auto}
+.ow-gp-fields{display:flex;flex-direction:column;gap:16px}
+.ow-gp-f{display:flex;flex-direction:column;gap:7px;min-width:0}
+.ow-gp-l{font-size:16.5px;font-weight:800;color:#123D36;letter-spacing:-.01em;line-height:1.3}
+.ow-gp-in{width:100%;box-sizing:border-box;font-family:inherit;font-size:17px;line-height:1.55;color:#12211D;background:#fff;border:1.5px solid #C6DBD3;border-radius:14px;padding:13px 14px;min-height:56px}
+textarea.ow-gp-in{min-height:96px;resize:vertical}
+.ow-gp-in:focus{outline:3px solid rgba(14,91,82,.25);border-color:#0E5B52}
+.ow-gp-err{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FDECEC;border:1.5px solid #F1B5B5;color:#8A1F1F;font-size:16px;font-weight:750;line-height:1.45}
+.ow-gp-acts{margin-top:18px;display:flex}
+.ow-gp-save{flex:1 1 100%;min-height:60px;padding:0 24px;border:0;border-radius:16px;background:#0E5B52;color:#fff;font-family:inherit;font-size:20px;font-weight:850;letter-spacing:-.01em;cursor:pointer}
+.ow-gp-save:hover{background:#0B4A43}
+.ow-gp-save:disabled{opacity:.65;cursor:default}
+.ow-gp-msg{margin:14px 0 0;padding:14px 15px;border-radius:14px;display:flex;flex-direction:column;gap:5px;font-size:16.5px;line-height:1.45;font-weight:750}
+.ow-gp-msg.is-ok{background:#E8F6EF;border:1.5px solid #A9D8C2;color:#0E4B3C}
+.ow-gp-msg.is-temp{background:#FFF5E5;border:1.5px solid #F0C88A;color:#7A4300}
+.ow-gp-msg b{font-weight:850}
+.ow-gp-msg span{font-size:14px;font-weight:650;opacity:.9;line-height:1.45}
+.ow-gp-foot{margin-top:14px}
+.ow-gp-back{min-height:46px !important;padding:0 16px !important;font-size:15px !important;font-weight:800 !important}
+@media (max-width:430px){
+  .ow-gp-l{font-size:16px}
+  .ow-gp-in{font-size:16.5px}
+  .ow-gp-save{font-size:19.5px}
 }

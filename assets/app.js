@@ -6442,7 +6442,11 @@
   function gpMergeStore(dst, src) {
     if (!dst || !src) return dst;
     ['phone', 'hours', 'opening_hours', 'website', 'homepage', 'promo_text', 'notice',
-      'store_key', 'consent_url', 'google_place_id', 'google_url', 'google_maps_url', 'photo'].forEach(function (k) {
+      'store_key', 'consent_url', 'google_place_id', 'google_url', 'google_maps_url', 'photo',
+      /* 2027-01-01 (2차) — 4그룹 구조화 프로필 평탄화 필드(백엔드 235b356). 같은 매장의 구글·기업 쌍둥이를
+         합칠 때 사장님이 저장한 값이 빠지지 않게 dst 가 빈 칸이면 채운다. */
+      'service_summary', 'build_cases', 'price_table', 'cases', 'medical_staff', 'doctors_total',
+      'staff_note', 'lunch_hours', 'booking_guide', 'industry_group'].forEach(function (k) {
       if ((dst[k] == null || dst[k] === '') && src[k] != null && src[k] !== '') dst[k] = src[k];
     });
     ['registered_profile', 'consent_verified', 'owner_connected'].forEach(function (k) {
@@ -6790,6 +6794,18 @@
       homepage: (it && it.homepage) || '',
       promo_text: (it && it.promo_text) || '',
       notice: (it && it.notice) || '',
+      /* 2027-01-01 (2차) — 4그룹 구조화 프로필 평탄화 필드(백엔드 235b356). 예전에는 여기서 버려져서
+         검색 카드에서 상세를 열면 사장님이 저장한 시공사례·진료시간·예약안내·의료진·담당자 안내가 안 보였다. */
+      industry_group: (it && it.industry_group) || '',
+      service_summary: (it && it.service_summary) || '',
+      build_cases: (it && it.build_cases) || '',
+      price_table: (it && it.price_table) || '',
+      cases: (it && it.cases) || '',
+      medical_staff: (it && it.medical_staff) || '',
+      doctors_total: (it && it.doctors_total) || '',
+      staff_note: (it && it.staff_note) || '',
+      lunch_hours: (it && it.lunch_hours) || '',
+      booking_guide: (it && it.booking_guide) || '',
       has_website: it ? (it.has_website === true || !!it.website || !!it.homepage) : false
     };
   }
@@ -8216,6 +8232,25 @@
   function dfDtNoneHtml() {
     return '<span class="df-dt-none">' + L5('미등록', 'Not listed', 'Chưa có thông tin', '未登録', '未登錄') + '</span>';
   }
+  /* 2027-01-01 (2차 · 뮤즈 16:10 잔여) — 병원 진료과목 보강 표기:
+     category 가 「의료기관 / 의원」처럼 일반적일 때, 상호에 진료과목이 들어 있으면
+     「의료기관 / 의원 · 소아청소년과」처럼 깔끔하게 보조 표기한다. 없는 값은 지어내지 않는다. */
+  const DF_DEPT_WORDS = ['소아청소년과', '정신건강의학과', '재활의학과', '가정의학과', '성형외과', '정형외과', '이비인후과', '산부인과', '비뇨의학과', '비뇨기과', '소아과', '내과', '치과', '한의원', '안과', '피부과', '신경과', '동물병원'];
+  function dfDtDeptOfName(name) {
+    const nm = String(name || '');
+    for (let i = 0; i < DF_DEPT_WORDS.length; i++) if (nm.indexOf(DF_DEPT_WORDS[i]) >= 0) return DF_DEPT_WORDS[i];
+    return '';
+  }
+  function dfDtCatLabel(it, k) {
+    const cat = String((it && it.category) || '').trim();
+    if (k !== 'clinic' && k !== 'vet') return cat;
+    const dept = dfDtDeptOfName(it && it.name);
+    if (!cat) return dept;
+    /* 「의료기관 / 의원」·「의료기관 / 일반의원」·「의원」·「병원」·「동물병원」처럼 일반적인 분류일 때만 보조 표기 */
+    if (!/^(의료기관\s*\/\s*(?:일반)?의원|의료기관\s*\/\s*병원|의료기관|(?:일반)?의원|병원|동물병원)$/.test(cat)) return cat;
+    if (!dept || cat.indexOf(dept) >= 0) return cat;
+    return cat + ' · ' + dept;
+  }
   /* 2027-01-01 — 확인된 값만 1줄씩. 비어 있는 기본 정보 항목은 「미등록」 줄 대신 dfDtMiss 에 모아
      간단 소개 카드 맨 아래 「아직 등록되지 않은 항목: …」 한 줄로 합친다(뮤즈 검수 TOP4). */
   let dfDtMiss = [];
@@ -8230,7 +8265,9 @@
     const tel = dfTelHref(phone);
     if (k === 'clinic' || k === 'vet' || k === 'pharm') {
       const deptLbl = k === 'pharm' ? L5('취급·조제 안내', 'Services', 'Dịch vụ', '取扱・調剤案内', '取扱 · 調劑說明') : L5('진료과목', 'Departments', 'Khoa điều trị', '診療科', '診療科');
-      if (cat) rows.push([deptLbl, esc(cat)]); else dfDtMiss.push(deptLbl);
+      /* 2027-01-01 (2차) — 사장님이 저장한 진료과목(service_summary) → 없으면 일반 분류 + 상호의 진료과목 보강 표기 */
+      const deptVal = (k === 'pharm') ? cat : (String(it.service_summary || '').trim() || dfDtCatLabel(it, k));
+      if (deptVal) rows.push([deptLbl, esc(deptVal)]); else dfDtMiss.push(deptLbl);
       if (addr) rows.push([L5('지역·주소', 'Area · address', 'Khu vực · địa chỉ', '地域・住所', '地區 · 地址'), esc(addr)]); else dfDtMiss.push(L5('지역·주소', 'Area', 'Khu vực', '地域・住所', '地區'));
       if (phone) rows.push([L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), '<a href="' + esc(tel) + '">' + esc(phone) + '</a>']); else dfDtMiss.push(L5('전화', 'Phone', 'Điện thoại', '電話', '電話'));
       if (headRate) rows.push([L5('평점', 'Rating', 'Đánh giá', '評価', '評分'), '<span id="dfDtFactRate">' + headRate + '</span>']);
@@ -8262,7 +8299,10 @@
      · 서버 평탄화 필드(build_cases·price_table·cases·medical_staff·doctors_total·staff_note)가 있으면 그대로 보여 준다.
      · 가상 예시 0 — 없는 값은 지어내지 않는다. */
   function dfDtProfCardHtml(it, k, linked) {
-    const cat = String(it.category || '').trim();
+    const catRaw = String(it.category || '').trim();
+    const cat = dfDtCatLabel(it, k) || catRaw;
+    /* 2027-01-01 (2차) — 사장님이 그룹 프로필 폼에서 저장한 값(서버 평탄화 필드) */
+    const svcTxt = String(it.service_summary || '').trim();
     const promo = String(it.promo_text || '').trim();
     const hours = String(it.hours || it.opening_hours || '').trim();
     const phone = String(it.phone || '').trim();
@@ -8289,7 +8329,7 @@
     if (k === 'build') {
       head = L5('시공·견적 소개', 'Work · quote intro', 'Giới thiệu thi công · báo giá', '施工・見積の紹介', '施工 · 報價介紹');
       if (promo) lead = '<p class="df-dt-prof-lead">' + esc(promo).replace(/\n/g, '<br>') + '</p>';
-      push(L5('주요 시공·설비 분야', 'Scope of work', 'Hạng mục thi công', '主な施工・設備分野', '主要施工 · 設備領域'), cat ? esc(cat) : '', L5('주요 시공 분야', 'Scope of work', 'Hạng mục thi công', '主な施工分野', '主要施工領域'));
+      push(L5('주요 시공·설비 분야', 'Scope of work', 'Hạng mục thi công', '主な施工・設備分野', '主要施工 · 設備領域'), (svcTxt || cat) ? esc(svcTxt || cat) : '', L5('주요 시공 분야', 'Scope of work', 'Hạng mục thi công', '主な施工分野', '主要施工領域'));
       push(L5('시공사례 · 단가표', 'Project cases · price list', 'Công trình · bảng giá', '施工事例・単価表', '施工案例 · 單價表'), casesTxt ? esc(casesTxt) : '', L5('시공사례·단가표', 'Cases · price list', 'Công trình · bảng giá', '施工事例・単価表', '施工案例 · 單價表'));
       push(L5('견적·방문 상담 안내', 'Quote · visit consult', 'Báo giá · tư vấn tại chỗ', '見積・訪問相談のご案内', '報價 · 到府諮詢說明'), filled ? esc(L5('접수 후 담당자 확인을 거쳐 안내합니다', 'A person confirms after your request', 'Người phụ trách xác nhận sau khi tiếp nhận', '受付後、担当者が確認してご案内します', '受理後由負責人確認並回覆')) : '', L5('견적·방문 상담', 'Quote · visit consult', 'Báo giá · tư vấn', '見積・訪問相談', '報價 · 到府諮詢'));
       push(L5('영업시간', 'Hours', 'Giờ làm việc', '営業時間', '營業時間'), hours ? esc(hours) : '', L5('영업시간', 'Hours', 'Giờ làm việc', '営業時間', '營業時間'));
@@ -8300,9 +8340,11 @@
     } else if (k === 'clinic' || k === 'vet' || k === 'pharm') {
       head = k === 'pharm' ? L5('약국 소개', 'Pharmacy intro', 'Giới thiệu nhà thuốc', '薬局の紹介', '藥局介紹') : L5('병원 소개', 'Clinic intro', 'Giới thiệu bệnh viện', '病院の紹介', '醫院介紹');
       if (promo) lead = '<p class="df-dt-prof-lead">' + esc(promo).replace(/\n/g, '<br>') + '</p>';
-      push(k === 'pharm' ? L5('취급·조제 안내', 'Services', 'Dịch vụ', '取扱・調剤案内', '取扱 · 調劑說明') : L5('진료과목', 'Departments', 'Khoa điều trị', '診療科', '診療科'), cat ? esc(cat) : '', k === 'pharm' ? L5('취급·조제', 'Services', 'Dịch vụ', '取扱・調剤', '取扱 · 調劑') : L5('진료과목', 'Departments', 'Khoa', '診療科', '診療科'));
-      push(L5('진료시간 (점심시간 포함)', 'Hours (incl. lunch break)', 'Giờ khám (gồm nghỉ trưa)', '診療時間（昼休み含む）', '診療時間（含午休）'), hours ? esc(hours) : '', L5('진료시간', 'Hours', 'Giờ khám', '診療時間', '診療時間'));
-      push(L5('예약·접수 안내', 'Booking · reception', 'Đặt lịch · tiếp nhận', '予約・受付のご案内', '預約 · 掛號說明'), filled ? esc(L5('예약·접수는 담당자(병원) 확인 후 확정됩니다', 'Bookings are confirmed by the clinic after your request', 'Lịch hẹn được xác nhận sau khi bệnh viện kiểm tra', '予約・受付は医療機関の確認後に確定します', '預約 · 掛號由醫院確認後成立')) : '', L5('예약', 'Booking', 'Đặt lịch', '予約', '預約'));
+      push(k === 'pharm' ? L5('취급·조제 안내', 'Services', 'Dịch vụ', '取扱・調剤案内', '取扱 · 調劑說明') : L5('진료과목', 'Departments', 'Khoa điều trị', '診療科', '診療科'), k === 'pharm' ? (cat ? esc(cat) : '') : ((svcTxt || cat) ? esc(svcTxt || cat) : ''), k === 'pharm' ? L5('취급·조제', 'Services', 'Dịch vụ', '取扱・調剤', '取扱 · 調劑') : L5('진료과목', 'Departments', 'Khoa', '診療科', '診療科'));
+      const healthHours = String(it.lunch_hours || '').trim() || hours;
+      push(L5('진료시간 (점심시간 포함)', 'Hours (incl. lunch break)', 'Giờ khám (gồm nghỉ trưa)', '診療時間（昼休み含む）', '診療時間（含午休）'), healthHours ? esc(healthHours) : '', L5('진료시간', 'Hours', 'Giờ khám', '診療時間', '診療時間'));
+      const bookTxt = String(it.booking_guide || '').trim();
+      push(L5('예약·접수 안내', 'Booking · reception', 'Đặt lịch · tiếp nhận', '予約・受付のご案内', '預約 · 掛號說明'), bookTxt ? esc(bookTxt) : (filled ? esc(L5('예약·접수는 담당자(병원) 확인 후 확정됩니다', 'Bookings are confirmed by the clinic after your request', 'Lịch hẹn được xác nhận sau khi bệnh viện kiểm tra', '予約・受付は医療機関の確認後に確定します', '預約 · 掛號由醫院確認後成立')) : ''), L5('예약', 'Booking', 'Đặt lịch', '予約', '預約'));
       push(L5('의료진 안내', 'Medical staff', 'Đội ngũ y bác sĩ', '医療陣のご案内', '醫療團隊說明'), staffTxt ? esc(staffTxt) : '', L5('의료진', 'Medical staff', 'Y bác sĩ', '医療陣', '醫療團隊'));
       if (filled) {
         acts = '<div class="df-dt-prof-acts"><button type="button" class="df-dt-feat is-p" data-dtbook="booking">📅 ' + L5('예약·접수 문의', 'Booking · reception', 'Đặt lịch · tiếp nhận', '予約・受付の相談', '預約 · 掛號詢問') + '</button></div>';
@@ -8312,8 +8354,10 @@
       head = L5('기업 소개', 'Company intro', 'Giới thiệu doanh nghiệp', '企業紹介', '企業介紹');
       if (filled && promo) lead = '<p class="df-dt-prof-lead is-3">' + esc(promo).replace(/\n/g, '<br>') + '</p>';
       else if (!promo) miss.push(L5('기업 소개', 'Company intro', 'Giới thiệu', '企業紹介', '企業介紹'));
-      push(L5('주요 업무·서비스', 'Main work · services', 'Công việc · dịch vụ chính', '主な業務・サービス', '主要業務 · 服務'), cat ? esc(cat) : '', L5('주요 업무·서비스', 'Main work', 'Công việc chính', '主な業務', '主要業務'));
+      push(L5('주요 업무·서비스', 'Main work · services', 'Công việc · dịch vụ chính', '主な業務・サービス', '主要業務 · 服務'), (svcTxt || cat) ? esc(svcTxt || cat) : '', L5('주요 업무·서비스', 'Main work', 'Công việc chính', '主な業務', '主要業務'));
       push(L5('상담·문의 채널', 'Contact channel', 'Kênh liên hệ', '相談・問い合わせ窓口', '諮詢 · 聯絡管道'), contacts.length ? contacts.join(' · ') : '', L5('상담·문의 채널', 'Contact', 'Kênh liên hệ', '相談窓口', '聯絡管道'));
+      const staffNoteTxt = String(it.staff_note || '').trim();
+      if (staffNoteTxt) rows.push(row(L5('담당자 안내', 'Contact person', 'Người phụ trách', '担当者案内', '負責人說明'), esc(staffNoteTxt)));
       push(L5('영업시간', 'Hours', 'Giờ làm việc', '営業時間', '營業時間'), hours ? esc(hours) : '', L5('영업시간', 'Hours', 'Giờ làm việc', '営業時間', '營業時間'));
       if (filled) {
         acts = '<div class="df-dt-prof-acts"><button type="button" class="df-dt-feat is-p" data-dtquote="quote">🧾 ' + L5('상담·견적 문의', 'Inquiry · quote', 'Tư vấn · báo giá', '相談・見積の問い合わせ', '諮詢 · 報價') + '</button></div>';
@@ -12673,8 +12717,10 @@
     }
     return 'food';
   }
-  /* 이 화면(뷰)은 소상공인(식당) 전용 — 비-소상공인 업종에서는 서울식당 데이터 대신 「준비 중」 안내 */
-  const OW_FOOD_VIEWS = ['edit', 'reviews', 'intake', 'preorder', 'smbadmin', 'area', 'pay', 'crm'];
+  /* 이 화면(뷰)은 소상공인(식당) 전용 — 비-소상공인 업종에서는 서울식당 데이터 대신 「준비 중」 안내.
+     2027-01-01 (2차) — edit 는 비-소상공인 3그룹의 실제 그룹 프로필 입력 폼(GET/PUT /v1/kamf/owner/group-profile)으로 열리므로 차단 목록에서 뺐다.
+     renderOwnerEdit 안에서 업종을 보고 식당 폼(소상공인) 아니면 그룹 프로필 폼(건축·병의원·동물병원·기업)을 그린다. */
+  const OW_FOOD_VIEWS = ['reviews', 'intake', 'preorder', 'smbadmin', 'area', 'pay', 'crm'];
   function owSectorBlockedView(name) {
     if (mode !== 'owner' || OW_FOOD_VIEWS.indexOf(name) < 0) return null;
     const id = owCtxSectorId();
@@ -13046,7 +13092,14 @@
     return '<div class="ow-nolink" id="owNoLink" role="region" aria-label="' + esc(title) + '">' +
       '<p class="eyebrow">' + esc(title) + '</p>' +
       '<h2 class="ow-why-h ow-nolink-h">' + L5('아직 연결된 내 가게(사업장)가 없어요', 'No store (business) is linked yet', 'Chưa có quán (cơ sở) nào được kết nối', 'まだ連携されたお店（事業所）がありません', '尚未連結您的店家（營業場所）') + '</h2>' +
-      '<p class="ow-why-d">' + L5('내 가게를 연결하면 예약·문의·메뉴 관리가 내 가게로 열려요.', 'Link your store and bookings, enquiries and menus open for your own store.', 'Kết nối quán để đặt chỗ, hỏi đáp và quản lý thực đơn mở cho quán của bạn.', 'お店を連携すると、予約・問い合わせ・メニュー管理がご自身のお店で開きます。', '連結您的店家後，預約、詢問與菜單管理會在您的店家開啟。') + '</p>' +
+      (function () {
+        /* 2027-01-01 (2차) — 비-소상공인 3그룹에겐 식당용 「메뉴 관리」 문구를 쓰지 않는다 */
+        const sid = owCtxSectorId();
+        if (sid && sid !== 'food') {
+          return '<p class="ow-why-d">' + L5('내 가게를 연결하면 예약·문의·내 매장 정보 입력이 내 가게로 열려요.', 'Link your store and bookings, enquiries and store info editing open for your own store.', 'Kết nối quán để đặt chỗ, hỏi đáp và nhập thông tin quán mở cho quán của bạn.', 'お店を連携すると、予約・問い合わせ・店舗情報の入力がご自身のお店で開きます。', '連結您的店家後，預約、詢問與店家資訊填寫會在您的店家開啟。') + '</p>';
+        }
+        return '<p class="ow-why-d">' + L5('내 가게를 연결하면 예약·문의·메뉴 관리가 내 가게로 열려요.', 'Link your store and bookings, enquiries and menus open for your own store.', 'Kết nối quán để đặt chỗ, hỏi đáp và quản lý thực đơn mở cho quán của bạn.', 'お店を連携すると、予約・問い合わせ・メニュー管理がご自身のお店で開きます。', '連結您的店家後，預約、詢問與菜單管理會在您的店家開啟。') + '</p>';
+      })() +
       '<div class="pl-actions"><button type="button" class="pl-btn p ow-nolink-go" data-owconnect>' + L5('내 가게 연결하기 →', 'Link my store →', 'Kết nối quán của tôi →', 'お店を連携する →', '連結我的店家 →') + '</button></div>' +
       '</div>';
   }
@@ -15264,35 +15317,35 @@
       ] },
     { id: 'build', emoji: '🏗️',
       name: ['건축·인테리어·설비', 'Construction · interior · MEP', 'Xây dựng · nội thất · thiết bị', '建築・インテリア・設備', '建築・室內裝修・設備'],
-      sub: ['30공정 가견적·도면 · 시공 사례 · 분쟁 예방 7줄', '30-step estimate & drawings · project cases · 7-line dispute guard', 'Báo giá 30 công đoạn & bản vẽ · công trình mẫu · 7 dòng phòng tranh chấp', '30工程の概算・図面 · 施工事例 · 紛争予防7行', '30工序估價・圖面 · 施工案例 · 預防糾紛7行'],
+      sub: ['30공정 가견적·도면 · 내 사업장 정보 입력 · 분쟁 예방 7줄', '30-step estimate & drawings · my business info · 7-line dispute guard', 'Báo giá 30 công đoạn & bản vẽ · thông tin cơ sở · 7 dòng phòng tranh chấp', '30工程の概算・図面 · 事業所情報の入力 · 紛争予防7行', '30工序估價・圖面 · 填寫我的店家資訊 · 預防糾紛7行'],
       items: [
+        { id: 'build-profile', ico: '📝', ow: 'edit', t: ['내 사업장 정보 입력·편집', 'My business info — add · edit', 'Thông tin cơ sở — nhập · sửa', '事業所情報の入力・編集', '我的店家資訊 — 填寫 · 編輯'], d: ['주요 시공·설비 분야 · 시공사례 · 단가표 · 담당자 이메일', 'Scope of work · project cases · price list · contact email', 'Hạng mục thi công · công trình mẫu · bảng giá · email người phụ trách', '主な施工・設備分野 · 施工事例 · 単価表 · 担当者メール', '主要施工 · 設備領域 · 施工案例 · 單價表 · 負責人信箱'] },
         { id: 'build-estimate', ico: '📐', ow: 'soon', t: ['30공정 가견적·도면', '30-step estimate & drawings', 'Báo giá 30 công đoạn & bản vẽ', '30工程の概算・図面', '30工序估價與圖面'], d: ['30공정 기준 가견적과 도면 정리', 'Rough estimate and drawings by 30 steps', 'Báo giá sơ bộ và bản vẽ theo 30 công đoạn', '30工程基準の概算と図面整理', '依30工序整理的估價與圖面'] },
-        { id: 'build-cases', ico: '🏠', ow: 'soon', t: ['시공 사례', 'Project cases', 'Công trình mẫu', '施工事例', '施工案例'], d: ['시공 사례를 손님 화면에 보여 주기', 'Show your project cases to guests', 'Hiển thị công trình mẫu cho khách', '施工事例をお客様画面に表示', '在顧客畫面展示施工案例'] },
         { id: 'build-dispute', ico: '🛡️', ow: 'soon', t: ['분쟁 예방 7줄', '7-line dispute guard', '7 dòng phòng tranh chấp', '紛争予防7行', '預防糾紛7行'], d: ['계약 전 꼭 확인할 7줄 안내', 'Seven lines to check before signing', 'Bảy dòng cần kiểm tra trước khi ký', '契約前に確認する7行', '簽約前必看的7行'] }
       ] },
     { id: 'corp', emoji: '🏢',
       name: ['일반 기업', 'Company', 'Doanh nghiệp', '一般企業', '一般企業'],
-      sub: ['제품·도입 문의(B2B) · 기업 쇼케이스 · 24시간 AI CS', 'Product & adoption inquiries (B2B) · company showcase · 24/7 AI CS', 'Yêu cầu sản phẩm & triển khai (B2B) · hồ sơ doanh nghiệp · CS AI 24/7', '製品・導入の問い合わせ（B2B） · 企業ショーケース · 24時間AI顧客対応', '產品與導入詢問（B2B） · 企業展示頁 · 24小時 AI 客服'],
+      sub: ['제품·도입 문의(B2B) · 내 기업 정보 입력 · 24시간 AI CS', 'Product & adoption inquiries (B2B) · my company info · 24/7 AI CS', 'Yêu cầu sản phẩm & triển khai (B2B) · thông tin doanh nghiệp · CS AI 24/7', '製品・導入の問い合わせ（B2B） · 企業情報の入力 · 24時間AI顧客対応', '產品與導入詢問（B2B） · 填寫我的企業資訊 · 24小時 AI 客服'],
       items: [
+        { id: 'corp-profile', ico: '📝', ow: 'edit', t: ['내 기업 정보 입력·편집', 'My company info — add · edit', 'Thông tin doanh nghiệp — nhập · sửa', '企業情報の入力・編集', '我的企業資訊 — 填寫 · 編輯'], d: ['주요 업무·서비스 · 담당자 안내 · 담당자 이메일', 'Main work · services · contact person · contact email', 'Công việc · dịch vụ chính · người phụ trách · email', '主な業務・サービス · 担当者案内 · 担当者メール', '主要業務 · 服務 · 負責人說明 · 負責人信箱'] },
         { id: 'corp-inquiry', ico: '📨', ow: 'reserve', t: ['제품·도입 문의(B2B)', 'Product & adoption inquiries (B2B)', 'Yêu cầu sản phẩm & triển khai (B2B)', '製品・導入の問い合わせ（B2B）', '產品與導入詢問（B2B）'], d: ['기업 도입 문의 접수와 회신', 'Receive and answer B2B inquiries', 'Nhận và trả lời yêu cầu triển khai B2B', '企業導入の問い合わせ受付・返信', '接收並回覆企業導入詢問'] },
-        { id: 'corp-showcase', ico: '🏢', ow: 'soon', t: ['기업 쇼케이스', 'Company showcase', 'Hồ sơ doanh nghiệp', '企業ショーケース', '企業展示頁'], d: ['기업 소개·사업·실적 페이지', 'Company intro, services and track record', 'Trang giới thiệu, dịch vụ, thành tích công ty', '企業紹介・事業・実績ページ', '公司介紹、業務與實績頁面'] },
         { id: 'corp-aics', ico: '🤖', ow: 'soon', t: ['24시간 AI CS', '24/7 AI customer service', 'CS AI 24/7', '24時間AI顧客対応', '24小時 AI 客服'], d: ['24시간 AI 고객 응대', '24/7 AI customer replies', 'AI trả lời khách 24/7', '24時間のAI顧客応答', '24小時 AI 回應顧客'] }
       ] },
     { id: 'clinic', emoji: '🏥',
       name: ['병의원', 'Clinic & hospital', 'Bệnh viện · phòng khám', '病院・クリニック', '醫院診所'],
-      sub: ['진료·상담 예약(의료법 준수) · 다국어 코디 · 환급 기준·기록', 'Appointments & consults (medical-ad law compliant) · multilingual coordination · refund policy & records', 'Đặt lịch khám & tư vấn (tuân thủ luật y tế) · điều phối đa ngôn ngữ · chính sách hoàn tiền & hồ sơ', '診療・相談予約（医療法遵守） · 多言語コーディネート · 還付基準・記録', '門診與諮詢預約（遵守醫療法） · 多語言協調 · 退稅標準與紀錄'],
+      sub: ['진료·상담 예약(의료법 준수) · 내 병원 정보 입력 · 환급 기준·기록', 'Appointments & consults (medical-ad law compliant) · my clinic info · refund policy & records', 'Đặt lịch khám & tư vấn (tuân thủ luật y tế) · thông tin phòng khám · chính sách hoàn tiền & hồ sơ', '診療・相談予約（医療法遵守） · 病院情報の入力 · 還付基準・記録', '門診與諮詢預約（遵守醫療法） · 填寫我的醫院資訊 · 退稅標準與紀錄'],
       items: [
+        { id: 'clinic-profile', ico: '📝', ow: 'edit', t: ['내 병원 정보 입력·편집', 'My clinic info — add · edit', 'Thông tin phòng khám — nhập · sửa', '病院情報の入力・編集', '我的醫院資訊 — 填寫 · 編輯'], d: ['진료과목 · 진료시간/점심시간 · 예약·접수 안내 · 의료진 · 담당자 이메일', 'Departments · hours/lunch · booking guide · medical staff · contact email', 'Khoa · giờ khám/nghỉ trưa · hướng dẫn đặt lịch · y bác sĩ · email', '診療科 · 診療時間/昼休み · 予約・受付案内 · 医療陣 · 担当者メール', '診療科 · 診療時間/午休 · 預約掛號說明 · 醫療團隊 · 負責人信箱'] },
         { id: 'clinic-booking', ico: '🩺', ow: 'reserve', t: ['진료·상담 예약(의료법 준수)', 'Appointments & consults (medical-ad law compliant)', 'Đặt lịch khám & tư vấn (tuân thủ luật y tế)', '診療・相談予約（医療法遵守）', '門診與諮詢預約（遵守醫療法）'], d: ['진료·상담 예약 — 의료법 기준을 지켜 안내', 'Appointments — shown within medical-advertising rules', 'Đặt lịch khám — tuân thủ quy định quảng cáo y tế', '診療・相談予約 — 医療広告の基準を守って案内', '門診與諮詢預約 — 遵守醫療廣告規範'] },
-        { id: 'clinic-lang', ico: '🌐', ow: 'soon', t: ['다국어 코디', 'Multilingual coordination', 'Điều phối đa ngôn ngữ', '多言語コーディネート', '多語言協調'], d: ['외국인 환자용 다국어 안내 관리', 'Manage multilingual info for foreign patients', 'Quản lý thông tin đa ngôn ngữ cho bệnh nhân nước ngoài', '外国人患者向け多言語案内の管理', '管理外籍患者多語言資訊'] },
         { id: 'clinic-refund', ico: '🧾', ow: 'soon', t: ['환급 기준·기록', 'Refund policy & records', 'Chính sách hoàn tiền & hồ sơ', '還付基準・記録', '退稅標準與紀錄'], d: ['비급여·환급 기준과 기록 정리', 'Organise non-covered fees, refund rules and records', 'Tổ chức phí dịch vụ, quy tắc hoàn tiền và hồ sơ', '自由診療・還付基準と記録の整理', '整理自費、退稅標準與紀錄'] }
       ] },
     { id: 'vet', emoji: '🐾',
       name: ['동물병원', 'Animal hospital', 'Bệnh viện thú y', '動物病院', '動物醫院'],
-      sub: ['진료 예약 · 예방접종/심장사상충 리콜 · 야간/응급 안내', 'Appointments · vaccine & heartworm recall · night/emergency info', 'Đặt lịch khám · nhắc tiêm phòng/giun tim · thông tin cấp cứu/ban đêm', '診療予約 · 予防接種/フィラリアのリコール · 夜間/救急の案内', '門診預約 · 疫苗與心絲蟲回診提醒 · 夜間/急診資訊'],
+      sub: ['진료 예약 · 예방접종/심장사상충 리콜 · 내 동물병원 정보 입력', 'Appointments · vaccine & heartworm recall · my animal hospital info', 'Đặt lịch khám · nhắc tiêm phòng/giun tim · thông tin bệnh viện thú y', '診療予約 · 予防接種/フィラリアのリコール · 動物病院情報の入力', '門診預約 · 疫苗與心絲蟲回診提醒 · 填寫我的動物醫院資訊'],
       items: [
+        { id: 'vet-profile', ico: '📝', ow: 'edit', t: ['내 동물병원 정보 입력·편집', 'My animal hospital info — add · edit', 'Thông tin bệnh viện thú y — nhập · sửa', '動物病院情報の入力・編集', '我的動物醫院資訊 — 填寫 · 編輯'], d: ['진료과목 · 진료시간/점심시간 · 예약·접수 안내 · 의료진 · 담당자 이메일', 'Departments · hours/lunch · booking guide · medical staff · contact email', 'Khoa · giờ khám/nghỉ trưa · hướng dẫn đặt lịch · y bác sĩ · email', '診療科 · 診療時間/昼休み · 予約・受付案内 · 医療陣 · 担当者メール', '診療科 · 診療時間/午休 · 預約掛號說明 · 醫療團隊 · 負責人信箱'] },
         { id: 'vet-booking', ico: '📅', ow: 'reserve', t: ['진료 예약', 'Appointment booking', 'Đặt lịch khám', '診療予約', '門診預約'], d: ['반려동물 진료 예약 접수', 'Take pet appointment requests', 'Nhận lịch khám thú cưng', 'ペットの診療予約受付', '接收寵物門診預約'] },
-        { id: 'vet-recall', ico: '💉', ow: 'soon', t: ['예방접종/심장사상충 리콜', 'Vaccine & heartworm recall', 'Nhắc lịch tiêm phòng & giun tim', '予防接種・フィラリアのリコール', '疫苗與心絲蟲回診提醒'], d: ['접종·심장사상충 D-day 리콜 관리', 'Manage vaccination and heartworm D-day recalls', 'Quản lý nhắc lịch tiêm và giun tim D-day', '接種・フィラリアのD-dayリコール管理', '管理疫苗與心絲蟲 D-day 回診提醒'] },
-        { id: 'vet-night', ico: '🌙', ow: 'soon', t: ['야간/응급 안내', 'Night & emergency info', 'Thông tin cấp cứu & ban đêm', '夜間・救急の案内', '夜間與急診資訊'], d: ['야간·응급 진료 안내 정리', 'Organise night and emergency care info', 'Tổ chức thông tin khám đêm và cấp cứu', '夜間・救急診療の案内整理', '整理夜間與急診資訊'] }
+        { id: 'vet-recall', ico: '💉', ow: 'soon', t: ['예방접종/심장사상충 리콜', 'Vaccine & heartworm recall', 'Nhắc lịch tiêm phòng & giun tim', '予防接種・フィラリアのリコール', '疫苗與心絲蟲回診提醒'], d: ['접종·심장사상충 D-day 리콜 관리', 'Manage vaccination and heartworm D-day recalls', 'Quản lý nhắc lịch tiêm và giun tim D-day', '接種・フィラリアのD-dayリコール管理', '管理疫苗與心絲蟲 D-day 回診提醒'] }
       ] }
   ];
   function kamfSectorGet() {
@@ -15865,10 +15918,279 @@
   }
   let owEditSaving = false;
 
+  /* ══════════════════════════════════════════════════════════════════════════
+     2027-01-01 (2차) — 비-소상공인 3그룹(건축·병의원·동물병원·기업) 실제 입력 폼
+     · GET  /v1/kamf/owner/group-profile?store_key=…   → 열 때 저장값 채우기
+     · PUT  /v1/kamf/owner/group-profile               → { store_key, industry_group, group_profile:{…} }
+     · 백엔드 826388a 계약: group_profile 은 service_summary · build_cases · price_table · lunch_hours ·
+       booking_guide · medical_staff · staff_note · manager_email … (문자열 ≤1200자, manager_email 은 이메일 형식).
+     · 저장 응답의 schema_applied 로 정직하게 표기한다 —
+         true  → 「저장됐어요 — 손님 화면과 새로고침에 바로 반영돼요」
+         false → 「임시 저장됐어요 — 새로고침해도 유지돼요」
+     · 손님 상세 틀(dfDtProfCardHtml)이 서버 평탄화 필드(build_cases·price_table·medical_staff·staff_note·
+       lunch_hours·booking_guide·service_summary)를 그대로 읽는다. 가상 예시 0 — 빈 칸은 placeholder 만 짧게.
+     · 비-소상공인에게 식당용(메뉴·쿠폰·테이블 예약) 항목은 노출하지 않는다.
+     ══════════════════════════════════════════════════════════════════════════ */
+  function owGpEmailField() {
+    return { k: 'manager_email', type: 'email',
+      l: ['담당자 이메일 (1줄)', 'Contact email (one line)', 'Email người phụ trách (1 dòng)', '担当者メール（1行）', '負責人電子郵件（1行）'],
+      ph: ['이메일 주소 한 줄', 'Email address', 'Địa chỉ email', 'メールアドレス', '電子郵件地址'] };
+  }
+  function owGpHealthFields() {
+    return [
+      { k: 'service_summary', type: 'textarea', rows: 2,
+        l: ['진료과목', 'Departments', 'Khoa điều trị', '診療科', '診療科'],
+        ph: ['진료과목을 적어 주세요', 'Write your departments', 'Ghi khoa điều trị', '診療科を入力', '請填寫診療科'] },
+      { k: 'lunch_hours', type: 'textarea', rows: 3,
+        l: ['진료시간 · 점심시간', 'Hours · lunch break', 'Giờ khám · nghỉ trưa', '診療時間・昼休み', '診療時間 · 午休'],
+        ph: ['진료시간과 점심시간을 적어 주세요', 'Write your hours and lunch break', 'Ghi giờ khám và nghỉ trưa', '診療時間と昼休みを入力', '請填寫診療時間與午休'] },
+      { k: 'booking_guide', type: 'textarea', rows: 3,
+        l: ['예약·접수 안내', 'Booking · reception guide', 'Hướng dẫn đặt lịch · tiếp nhận', '予約・受付案内', '預約 · 掛號說明'],
+        ph: ['예약·접수 안내를 적어 주세요', 'Write your booking and reception guide', 'Ghi hướng dẫn đặt lịch và tiếp nhận', '予約・受付案内を入力', '請填寫預約 · 掛號說明'] },
+      { k: 'medical_staff', type: 'textarea', rows: 3,
+        l: ['의료진 안내', 'Medical staff', 'Đội ngũ y bác sĩ', '医療陣のご案内', '醫療團隊說明'],
+        ph: ['의료진 안내를 적어 주세요', 'Write your medical staff info', 'Ghi thông tin đội ngũ y bác sĩ', '医療陣の案内を入力', '請填寫醫療團隊說明'] },
+      owGpEmailField()
+    ];
+  }
+  function owGpDef(sector) {
+    const s = String(sector || '').toLowerCase();
+    if (s === 'build') {
+      return {
+        group: 'build', sector: 'build',
+        name: ['건축·인테리어·설비', 'Construction · interior · MEP', 'Xây dựng · nội thất · thiết bị', '建築・インテリア・設備', '建築・室內裝修・設備'],
+        head: ['내 사업장 정보 입력·편집', 'My business info — add · edit', 'Thông tin cơ sở — nhập · sửa', '事業所情報の入力・編集', '我的店家資訊 — 填寫 · 編輯'],
+        lead: ['주요 시공·설비 분야, 시공사례, 단가표를 적어 두면 손님 화면의 시공·견적 소개에 보여 줍니다.', 'Write your scope of work, project cases and price list — they appear in the work · quote intro on the guest screen.', 'Ghi hạng mục thi công, công trình mẫu và bảng giá — sẽ hiển thị ở phần giới thiệu thi công trên màn hình khách.', '主な施工・設備分野、施工事例、単価表を入力すると、お客様画面の施工・見積紹介に表示されます。', '填寫主要施工 · 設備領域、施工案例與單價表，會顯示在顧客畫面的施工 · 報價介紹。'],
+        fields: [
+          { k: 'service_summary', type: 'textarea', rows: 3,
+            l: ['주요 시공·설비 분야', 'Scope of work', 'Hạng mục thi công', '主な施工・設備分野', '主要施工 · 設備領域'],
+            ph: ['주요 시공·설비 분야를 적어 주세요', 'Write your scope of work', 'Ghi hạng mục thi công', '主な施工・設備分野を入力', '請填寫主要施工 · 設備領域'] },
+          { k: 'build_cases', type: 'textarea', rows: 4,
+            l: ['시공사례', 'Project cases', 'Công trình mẫu', '施工事例', '施工案例'],
+            ph: ['시공사례를 적어 주세요', 'Write your project cases', 'Ghi công trình mẫu', '施工事例を入力', '請填寫施工案例'] },
+          { k: 'price_table', type: 'textarea', rows: 4,
+            l: ['단가표', 'Price list', 'Bảng giá', '単価表', '單價表'],
+            ph: ['단가표를 적어 주세요', 'Write your price list', 'Ghi bảng giá', '単価表を入力', '請填寫單價表'] },
+          owGpEmailField()
+        ]
+      };
+    }
+    if (s === 'clinic' || s === 'vet') {
+      const vet = s === 'vet';
+      return {
+        group: s, sector: s,
+        name: vet ? ['동물병원', 'Animal hospital', 'Bệnh viện thú y', '動物病院', '動物醫院']
+                  : ['병의원', 'Clinic & hospital', 'Bệnh viện · phòng khám', '病院・クリニック', '醫院診所'],
+        head: vet ? ['내 동물병원 정보 입력·편집', 'My animal hospital info — add · edit', 'Thông tin bệnh viện thú y — nhập · sửa', '動物病院情報の入力・編集', '我的動物醫院資訊 — 填寫 · 編輯']
+                  : ['내 병원 정보 입력·편집', 'My clinic info — add · edit', 'Thông tin phòng khám — nhập · sửa', '病院情報の入力・編集', '我的醫院資訊 — 填寫 · 編輯'],
+        lead: vet ? ['진료과목, 진료시간·점심시간, 예약·접수 안내, 의료진 안내를 적어 두면 손님 화면의 동물병원 소개에 보여 줍니다.', 'Write your departments, hours and lunch break, booking guide and medical staff — they appear in the animal hospital intro on the guest screen.', 'Ghi khoa, giờ khám và nghỉ trưa, hướng dẫn đặt lịch, đội ngũ y bác sĩ — sẽ hiển thị ở phần giới thiệu bệnh viện thú y trên màn hình khách.', '診療科、診療時間・昼休み、予約・受付案内、医療陣の案内を入力すると、お客様画面の動物病院紹介に表示されます。', '填寫診療科、診療時間與午休、預約掛號說明、醫療團隊說明，會顯示在顧客畫面的動物醫院介紹。']
+                  : ['진료과목, 진료시간·점심시간, 예약·접수 안내, 의료진 안내를 적어 두면 손님 화면의 병원 소개에 보여 줍니다.', 'Write your departments, hours and lunch break, booking guide and medical staff — they appear in the clinic intro on the guest screen.', 'Ghi khoa, giờ khám và nghỉ trưa, hướng dẫn đặt lịch, đội ngũ y bác sĩ — sẽ hiển thị ở phần giới thiệu bệnh viện trên màn hình khách.', '診療科、診療時間・昼休み、予約・受付案内、医療陣の案内を入力すると、お客様画面の病院紹介に表示されます。', '填寫診療科、診療時間與午休、預約掛號說明、醫療團隊說明，會顯示在顧客畫面的醫院介紹。'],
+        fields: owGpHealthFields()
+      };
+    }
+    if (s === 'corp') {
+      return {
+        group: 'corp', sector: 'corp',
+        name: ['일반 기업', 'Company', 'Doanh nghiệp', '一般企業', '一般企業'],
+        head: ['내 기업 정보 입력·편집', 'My company info — add · edit', 'Thông tin doanh nghiệp — nhập · sửa', '企業情報の入力・編集', '我的企業資訊 — 填寫 · 編輯'],
+        lead: ['주요 업무·서비스와 담당자 안내를 적어 두면 손님 화면의 기업 소개에 보여 줍니다.', 'Write your main work, services and contact person — they appear in the company intro on the guest screen.', 'Ghi công việc, dịch vụ chính và người phụ trách — sẽ hiển thị ở phần giới thiệu doanh nghiệp trên màn hình khách.', '主な業務・サービスと担当者案内を入力すると、お客様画面の企業紹介に表示されます。', '填寫主要業務 · 服務與負責人說明，會顯示在顧客畫面的企業介紹。'],
+        fields: [
+          { k: 'service_summary', type: 'textarea', rows: 3,
+            l: ['주요 업무·서비스', 'Main work · services', 'Công việc · dịch vụ chính', '主な業務・サービス', '主要業務 · 服務'],
+            ph: ['주요 업무·서비스를 적어 주세요', 'Write your main work and services', 'Ghi công việc và dịch vụ chính', '主な業務・サービスを入力', '請填寫主要業務 · 服務'] },
+          { k: 'staff_note', type: 'textarea', rows: 3,
+            l: ['담당자 안내', 'Contact person', 'Người phụ trách', '担当者案内', '負責人說明'],
+            ph: ['담당자 안내를 적어 주세요', 'Write your contact person info', 'Ghi thông tin người phụ trách', '担当者案内を入力', '請填寫負責人說明'] },
+          owGpEmailField()
+        ]
+      };
+    }
+    return null;
+  }
+  let owGp = { key: '', sector: '', loading: false, loaded: false, ok: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '' };
+  const OW_GP_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function owGpLoad(key, sector, force) {
+    const k = String(key || '').trim();
+    if (!k) return;
+    if (!force && owGp.key === k && owGp.sector === sector && (owGp.loading || owGp.loaded)) return;
+    const my = { key: k, sector: sector, loading: true, loaded: false, ok: false, error: '', status: 0, profile: {}, schemaApplied: null, updatedAt: '', saving: false, msg: '', msgKind: '' };
+    owGp = my;
+    fetch(API_BASE + '/v1/kamf/owner/group-profile?store_key=' + encodeURIComponent(k), { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
+      .then(function (res) {
+        if (owGp !== my) return;
+        my.loading = false; my.loaded = true;
+        if (res.ok && res.body && res.body.ok) {
+          my.ok = true;
+          my.profile = (res.body.group_profile && typeof res.body.group_profile === 'object') ? res.body.group_profile : {};
+          my.schemaApplied = res.body.schema_applied === true;
+          my.updatedAt = res.body.updated_at || '';
+          my.serverGroup = res.body.industry_group || '';
+        } else {
+          my.ok = false; my.status = res.status || 0;
+          my.error = (res.body && res.body.error) || ('http_' + res.status);
+        }
+        if (mode === 'owner' && activeView === 'edit' && owCtxStoreKey() === k) { try { renderOwnerEdit(); } catch (e) {} }
+      })
+      .catch(function () {
+        if (owGp !== my) return;
+        my.loading = false; my.loaded = true; my.ok = false; my.status = 0; my.error = 'network';
+        if (mode === 'owner' && activeView === 'edit' && owCtxStoreKey() === k) { try { renderOwnerEdit(); } catch (e) {} }
+      });
+  }
+  function owGpFieldHtml(f, val) {
+    const id = 'owGp_' + f.k;
+    const v = (val == null) ? '' : String(val);
+    const lab = '<span class="ow-gp-l">' + esc(L5.apply(null, f.l)) + '</span>';
+    if (f.type === 'email') {
+      return '<label class="ow-gp-f" for="' + id + '">' + lab +
+        '<input class="ow-gp-in" id="' + id + '" name="' + f.k + '" type="email" inputmode="email" autocomplete="off" maxlength="320" placeholder="' + esc(L5.apply(null, f.ph)) + '" value="' + esc(v) + '"></label>';
+    }
+    return '<label class="ow-gp-f" for="' + id + '">' + lab +
+      '<textarea class="ow-gp-in" id="' + id + '" name="' + f.k + '" rows="' + (f.rows || 3) + '" maxlength="1200" placeholder="' + esc(L5.apply(null, f.ph)) + '">' + esc(v) + '</textarea></label>';
+  }
+  function owGpSaveText() { return L5('저장하기', 'Save', 'Lưu', '保存する', '儲存'); }
+  function owGpSavingText() { return L5('저장 중…', 'Saving…', 'Đang lưu…', '保存中…', '儲存中…'); }
+  function owGpSave(form, key, def) {
+    if (owGp.saving) return;
+    const errEl = document.getElementById('owGpErr');
+    const msgEl = document.getElementById('owGpMsg');
+    const btn = document.getElementById('owGpSave');
+    const showErr = function (t) {
+      if (errEl) { errEl.textContent = t; errEl.hidden = false; }
+      if (msgEl) { msgEl.hidden = true; msgEl.textContent = ''; }
+    };
+    if (errEl) { errEl.hidden = true; errEl.textContent = ''; }
+    const gp = {};
+    for (let i = 0; i < def.fields.length; i++) {
+      const f = def.fields[i];
+      const el = form.elements[f.k];
+      const val = el ? String(el.value || '').trim() : '';
+      if (f.k === 'manager_email') {
+        if (val && !OW_GP_EMAIL_RE.test(val)) {
+          showErr(L5('이메일 주소 형식을 확인해 주세요.', 'Please check the email address format.', 'Vui lòng kiểm tra định dạng địa chỉ email.', 'メールアドレスの形式をご確認ください。', '請確認電子郵件地址格式。'));
+          if (el) { try { el.focus(); } catch (e0) {} }
+          return;
+        }
+        gp[f.k] = val ? val.toLowerCase() : null;
+      } else {
+        gp[f.k] = val ? val.slice(0, 1200) : null;
+      }
+    }
+    owGp.saving = true;
+    if (btn) { btn.disabled = true; btn.textContent = owGpSavingText(); }
+    const body = { store_key: key, industry_group: def.group, group_profile: gp };
+    fetch(API_BASE + '/v1/kamf/owner/group-profile', { method: 'PUT', credentials: 'include', cache: 'no-store', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; }); })
+      .then(function (res) {
+        owGp.saving = false;
+        if (btn) { btn.disabled = false; btn.textContent = owGpSaveText(); }
+        if (res.status === 401) { showErr(L5('사장님 로그인 후 저장할 수 있어요.', 'Sign in as the owner to save.', 'Đăng nhập chủ quán để lưu.', 'オーナーログイン後に保存できます。', '請以老闆身分登入後儲存。')); return; }
+        if (res.status === 403) { showErr(L5('이 매장은 다른 계정에 연결돼 있어 저장할 수 없어요.', 'This store is linked to another account, so it cannot be saved here.', 'Quán này đã kết nối với tài khoản khác nên không lưu được.', 'この店舗は別のアカウントに連携されているため保存できません。', '此店家已連結至其他帳號，無法儲存。')); return; }
+        if (res.status === 404) { showErr(L5('매장이 아직 등록되지 않았어요. 먼저 매장 정보를 저장해 주세요.', 'The store is not registered yet. Please save the store info first.', 'Quán chưa được đăng ký. Hãy lưu thông tin quán trước.', '店舗がまだ登録されていません。先に店舗情報を保存してください。', '店家尚未登錄，請先儲存店家資訊。')); return; }
+        if (res.status === 400) {
+          const fds = (res.body && res.body.fields) || {};
+          if (fds['group_profile.manager_email'] === 'invalid_email') showErr(L5('이메일 주소 형식을 확인해 주세요.', 'Please check the email address format.', 'Vui lòng kiểm tra định dạng địa chỉ email.', 'メールアドレスの形式をご確認ください。', '請確認電子郵件地址格式。'));
+          else if (fds['group_profile'] === 'too_large') showErr(L5('입력한 내용이 너무 길어요. 조금 줄여서 다시 저장해 주세요.', 'The content is too long. Please shorten it and save again.', 'Nội dung quá dài. Hãy rút gọn rồi lưu lại.', '入力内容が長すぎます。少し短くして再度保存してください。', '輸入內容太長，請縮短後再儲存。'));
+          else showErr(L5('입력한 내용을 저장하지 못했어요. 다시 확인해 주세요.', 'Could not save the content. Please check it again.', 'Không lưu được nội dung. Vui lòng kiểm tra lại.', '入力内容を保存できませんでした。もう一度ご確認ください。', '無法儲存輸入內容，請再確認。'));
+          return;
+        }
+        if (!res.ok || !res.body || !res.body.ok) { showErr(L5('저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not save. Please try again in a moment.', 'Không lưu được. Vui lòng thử lại sau giây lát.', '保存できませんでした。しばらくして再度お試しください。', '儲存失敗，請稍後再試。')); return; }
+        const j = res.body;
+        owGp.profile = (j.group_profile && typeof j.group_profile === 'object') ? j.group_profile : gp;
+        owGp.schemaApplied = j.schema_applied === true;
+        owGp.updatedAt = j.updated_at || owGp.updatedAt;
+        const tmp = owGp.schemaApplied === false;
+        owGp.msg = tmp
+          ? L5('임시 저장됐어요 — 새로고침해도 유지돼요', 'Saved temporarily — it stays after a refresh', 'Đã lưu tạm — tải lại trang vẫn còn', '一時保存しました — 更新しても残ります', '已暫時儲存 — 重新整理後仍保留')
+          : L5('저장됐어요 — 손님 화면과 새로고침에 바로 반영돼요', 'Saved — it shows on the guest screen and stays after a refresh', 'Đã lưu — hiển thị ngay trên màn hình khách và giữ sau khi tải lại', '保存しました — お客様画面と更新後すぐに反映されます', '已儲存 — 立即反映在顧客畫面，重新整理後仍保留');
+        owGp.msgKind = tmp ? 'temp' : 'ok';
+        /* 캐시된 매장 프로필에도 반영 — 다른 화면·새로고침 때 같은 값 */
+        if (owProf.key === key && owProf.store) {
+          owProf.store = Object.assign({}, owProf.store, { group_profile: owGp.profile, industry_group: j.industry_group || def.group });
+        }
+        toast(owGp.msg, 4500);
+        try { renderOwnerEdit(); } catch (e) {}
+      })
+      .catch(function () {
+        owGp.saving = false;
+        if (btn) { btn.disabled = false; btn.textContent = owGpSaveText(); }
+        showErr(L5('저장하지 못했어요. 잠시 후 다시 시도해 주세요.', 'Could not save. Please try again in a moment.', 'Không lưu được. Vui lòng thử lại sau giây lát.', '保存できませんでした。しばらくして再度お試しください。', '儲存失敗，請稍後再試。'));
+      });
+  }
+  function renderOwnerGroupProfile(host, sector) {
+    const key = owCtxStoreKey();
+    if (!key) { host.innerHTML = owNoStorePanel('edit'); return; }
+    const def = owGpDef(sector);
+    if (!def) { host.innerHTML = owNoStorePanel('edit'); return; }
+    if (owGp.key !== key || owGp.sector !== sector || (!owGp.loaded && !owGp.loading)) {
+      if (!(owGp.key === key && owGp.sector === sector && owGp.loading)) owGpLoad(key, sector, false);
+      host.innerHTML = '<div class="ow-head"><p class="eyebrow">' + esc(L5.apply(null, def.head)) + ' · <span class="ow-realbadge">' + L5('실제 저장', 'Saved to server', 'Lưu thật', '実際に保存', '實際儲存') + '</span></p></div>' +
+        '<p class="ow-sub" role="status">' + KAMF_LOADING_TEXT() + '</p>';
+      return;
+    }
+    if (owGp.loading) {
+      host.innerHTML = '<div class="ow-head"><p class="eyebrow">' + esc(L5.apply(null, def.head)) + ' · <span class="ow-realbadge">' + L5('실제 저장', 'Saved to server', 'Lưu thật', '実際に保存', '實際儲存') + '</span></p></div>' +
+        '<p class="ow-sub" role="status">' + KAMF_LOADING_TEXT() + '</p>';
+      return;
+    }
+    const store = owStoreProfilePeek(key);
+    const storeName = String((store && store.name) || owStoreNameForKey(key) || key);
+    if (!owGp.ok) {
+      const st = Number(owGp.status) || 0;
+      const errTxt = st === 401
+        ? L5('사장님 로그인 후 내 매장 정보를 입력할 수 있어요.', 'Sign in as the store owner to enter your store info.', 'Đăng nhập chủ quán để nhập thông tin quán.', 'オーナーログイン後に店舗情報を入力できます。', '請以老闆身分登入後填寫店家資訊。')
+        : st === 403
+          ? L5('이 매장은 다른 계정에 연결돼 있어 열 수 없어요.', 'This store is linked to another account, so it cannot be opened here.', 'Quán này đã kết nối với tài khoản khác nên không mở được.', 'この店舗は別のアカウントに連携されているため開けません。', '此店家已連結至其他帳號，無法開啟。')
+          : st === 404
+            ? L5('매장이 아직 등록되지 않았어요. 먼저 매장 정보를 저장해 주세요.', 'The store is not registered yet. Please save the store info first.', 'Quán chưa được đăng ký. Hãy lưu thông tin quán trước.', '店舗がまだ登録されていません。先に店舗情報を保存してください。', '店家尚未登錄，請先儲存店家資訊。')
+            : L5('매장 정보를 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'Could not load the store details. Please try again in a moment.', 'Không tải được thông tin quán. Vui lòng thử lại sau giây lát.', '店舗情報を読み込めませんでした。しばらくして再度お試しください。', '無法載入店家資訊，請稍後再試。');
+      host.innerHTML = '<div class="ow-nolink" id="owGpErrBox">' +
+        '<p class="eyebrow">' + esc(L5.apply(null, def.head)) + '</p>' +
+        '<h2 class="ow-why-h ow-nolink-h">' + esc(errTxt) + '</h2>' +
+        '<div class="pl-actions">' +
+          '<button type="button" class="pl-btn p ow-nolink-go" id="owGpRetry">' + L5('다시 불러오기', 'Reload', 'Tải lại', '再読み込み', '重新載入') + '</button>' +
+          '<button type="button" class="pl-btn" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button>' +
+        '</div>' +
+      '</div>';
+      const rb = document.getElementById('owGpRetry');
+      if (rb) rb.addEventListener('click', function () { owGpLoad(key, sector, true); renderOwnerEdit(); });
+      return;
+    }
+    const p = owGp.profile || {};
+    const fieldsHtml = def.fields.map(function (f) { return owGpFieldHtml(f, p[f.k]); }).join('');
+    const msgBlock = owGp.msg
+      ? '<p class="ow-gp-msg ' + (owGp.msgKind === 'temp' ? 'is-temp' : 'is-ok') + '" id="owGpMsg" role="status" aria-live="polite">' +
+          '<b>' + esc(owGp.msg) + '</b>' +
+          (owGp.msgKind === 'temp' ? '<span>' + esc(L5('서버 임시 보관 상태예요 — 손님 화면 공개 반영은 DB 적용 후에 열려요.', 'Temporarily stored on the server — the public guest screen updates once the DB columns are applied.', 'Đang lưu tạm trên máy chủ — màn hình khách công khai sẽ cập nhật sau khi áp dụng cột DB.', 'サーバーに一時保管された状態です — お客様画面への公開反映はDB適用後に開きます。', '目前為伺服器暫時保存 — 顧客畫面的公開反映會在 DB 套用後開啟。')) + '</span>' : '') +
+        '</p>'
+      : '<p class="ow-gp-msg" id="owGpMsg" role="status" aria-live="polite" hidden></p>';
+    host.innerHTML = '' +
+      '<div class="ow-head">' +
+        '<p class="eyebrow">' + esc(L5.apply(null, def.head)) + ' · <span class="ow-realbadge">' + L5('실제 저장', 'Saved to server', 'Lưu thật', '実際に保存', '實際儲存') + '</span></p>' +
+        '<h2 class="ow-why-h">' + esc(storeName) + '</h2>' +
+        '<p class="ow-lead">' + esc(L5.apply(null, def.lead)) + '</p>' +
+      '</div>' +
+      '<form id="owGpForm" class="ow-card ow-gp" style="margin-top:18px" novalidate autocomplete="off">' +
+        '<div class="ow-gp-fields">' + fieldsHtml + '</div>' +
+        '<p class="ow-gp-err" id="owGpErr" role="alert" hidden></p>' +
+        '<div class="ow-gp-acts"><button type="submit" class="ow-gp-save" id="owGpSave"' + (owGp.saving ? ' disabled' : '') + '>' + (owGp.saving ? owGpSavingText() : owGpSaveText()) + '</button></div>' +
+        msgBlock +
+        '<div class="ow-gp-foot"><button type="button" class="pl-btn ow-gp-back" data-ow="owner">← ' + L5('사장님 홈', 'Owner home', 'Trang chủ', 'オーナーホーム', '老闆首頁') + '</button></div>' +
+      '</form>';
+    const form = document.getElementById('owGpForm');
+    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); owGpSave(form, key, def); });
+  }
+
   function renderOwnerEdit() {
     const host = document.querySelector('#ownerEdit');
     if (!host) return;
     if (owDemoIsOn()) { renderOwnerEditDemo(host); return; }
+    /* 2027-01-01 (2차) — 비-소상공인 3그룹(건축·병의원·동물병원·기업)은 식당 편집 폼 대신
+       그룹 프로필 입력 폼(GET/PUT /v1/kamf/owner/group-profile)을 그린다.
+       소상공인(food)만 기존 식당 편집 폼(메뉴·가격·영업시간)을 그대로 쓴다. */
+    const gpSector = owCtxSectorId();
+    if (gpSector && gpSector !== 'food') { renderOwnerGroupProfile(host, gpSector); return; }
     /* 2027-01-01 (P0) — 로그인한 사장님의 실제 연결 매장만 연다(서울식당 고정 0).
        저장은 서버(POST /v1/kamf/stores)로 보내고, 새로고침해도 유지된다. */
     const key = owCtxStoreKey();
