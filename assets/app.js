@@ -2158,17 +2158,33 @@
     "화장품 소매": ["Cosmetics retail", "Bán lẻ mỹ phẩm", "化粧品小売", "化妝品零售"],
     "훠궈": ["Hot pot", "Lẩu", "火鍋", "火鍋"]
   };
+  /* 2027-01-01 (sw v294) — 같은 업종 라벨이 겹쳐 '호텔 · 호텔' · 'Khách sạn · Khách sạn' · '한식 · 한식' 처럼
+     두 번 보이던 것을 대소문자 무시 Set 으로 한 번만 남긴다(목록·상세·비교표 공용). */
+  function kamfUniqCats(parts) {
+    const seen = {};
+    const out = [];
+    (parts || []).forEach(function (p) {
+      const v = String(p == null ? '' : p).trim();
+      if (!v) return;
+      const k = v.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1; out.push(v);
+    });
+    return out;
+  }
   function kamfCat5(s) {
     const v = String(s == null ? '' : s).trim();
-    if (!v || lang === 'ko') return v;
+    if (!v) return v;
     const i = (LI[lang] != null ? LI[lang] : 1) - 1;
     const hit = function (t) { const a = KAMF_CAT5[t]; return a ? (a[i] || a[0]) : ''; };
-    const one = hit(v);
+    const one = (lang === 'ko') ? '' : hit(v);
     if (one) return one;
-    if (v.indexOf(' · ') >= 0) return v.split(' · ').map(function (x) { const p = x.trim(); return hit(p) || p; }).join(' · ');
+    if (v.indexOf(' · ') >= 0) {
+      return kamfUniqCats(v.split(' · ').map(function (x) { const p = x.trim(); return (lang === 'ko') ? p : (hit(p) || p); })).join(' · ');
+    }
     return v;
   }
-  try { window.KAMF_CAT5 = kamfCat5; } catch (e) {}
+  try { window.KAMF_CAT5 = kamfCat5; window.KAMF_UNIQ_CATS = kamfUniqCats; } catch (e) {}
 
   /* ---------------- mobile preview sheet ---------------- */
   function openPreviewMobile() {
@@ -4065,6 +4081,15 @@
       total: out.reduce(function (a, r) { return a + r.sum; }, 0)
     };
   }
+  /* 2027-01-01 (sw v294) — 해외 건수 기준 한 줄: 정본 원본 430,424곳 → 중복 정리 후 화면 표시 약 427,011곳.
+     같은 숫자가 화면·llms 마다 달라 보이지 않게 기준을 함께 적는다. */
+  function dfIntlBasisText() {
+    return L5('정본 원본 430,424곳 (중복 정리 후 화면 표시 약 427,011곳, 언어·위치별 차이)',
+      'Canonical source 430,424 places (about 427,011 shown after de-duplication; varies by language and location)',
+      'Nguồn gốc chuẩn 430,424 địa điểm (sau khi lọc trùng, hiển thị khoảng 427,011 địa điểm; khác nhau theo ngôn ngữ và vị trí)',
+      '正本原本 430,424店（重複整理後の画面表示 約427,011店、言語・位置により差異あり）',
+      '正本原始 430,424 家（去除重複後畫面顯示約 427,011 家，依語言與位置略有差異）');
+  }
   function dfRenderIntlDb() {
     const stats = document.getElementById('dfDbStats');
     const regs = document.getElementById('dfDbRegions');
@@ -4079,7 +4104,7 @@
     if (stats) {
       stats.innerHTML =
         '<article class="df-stat is-on"><p class="df-stat-n">' + nf(DF_KR_STORES) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('한국 ' + DF_KR_DISTRICTS + '개 시·군·구', 'Korea — ' + DF_KR_DISTRICTS + ' districts', 'Hàn Quốc — ' + DF_KR_DISTRICTS + ' quận/huyện', '韓国 ' + DF_KR_DISTRICTS + '市区郡', '韓國 ' + DF_KR_DISTRICTS + ' 市郡區') + '</p><p class="df-stat-d">' + L5('AIDODO 통합 DB ' + nf(DF_KR_SOURCE) + '곳 (2026.09.30)', 'AIDODO integrated DB ' + nf(DF_KR_SOURCE) + ' (30 Sep 2026)', 'CSDL tích hợp AIDODO ' + nf(DF_KR_SOURCE) + ' (30/09/2026)', 'AIDODO統合DB ' + nf(DF_KR_SOURCE) + '店（2026.09.30）', 'AIDODO 整合資料庫 ' + nf(DF_KR_SOURCE) + ' 家（2026.09.30）') + '</p></article>' +
-        '<article class="df-stat is-on"><p class="df-stat-n">' + nf(intlTotal) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('해외 ' + intlCities + '개 도시', 'Abroad — ' + intlCities + ' cities', 'Nước ngoài — ' + intlCities + ' thành phố', '海外 ' + intlCities + '都市', '海外 ' + intlCities + ' 城市') + '</p><p class="df-stat-d">' + L5('AIDODO 글로벌 통합 DB · 권역 ' + (data ? data.regions.length : 0) + '개', 'AIDODO global integrated DB · ' + (data ? data.regions.length : 0) + ' regions', 'CSDL toàn cầu AIDODO · ' + (data ? data.regions.length : 0) + ' khu vực', 'AIDODO グローバル統合DB · ' + (data ? data.regions.length : 0) + ' 地域', 'AIDODO 全球整合資料庫 · ' + (data ? data.regions.length : 0) + ' 個區域') + '</p></article>' +
+        '<article class="df-stat is-on"><p class="df-stat-n">' + nf(intlTotal) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('해외 ' + intlCities + '개 도시', 'Abroad — ' + intlCities + ' cities', 'Nước ngoài — ' + intlCities + ' thành phố', '海外 ' + intlCities + '都市', '海外 ' + intlCities + ' 城市') + '</p><p class="df-stat-d">' + L5('AIDODO 글로벌 통합 DB · 권역 ' + (data ? data.regions.length : 0) + '개', 'AIDODO global integrated DB · ' + (data ? data.regions.length : 0) + ' regions', 'CSDL toàn cầu AIDODO · ' + (data ? data.regions.length : 0) + ' khu vực', 'AIDODO グローバル統合DB · ' + (data ? data.regions.length : 0) + ' 地域', 'AIDODO 全球整合資料庫 · ' + (data ? data.regions.length : 0) + ' 個區域') + ' · ' + dfIntlBasisText() + '</p></article>' +
         '<article class="df-stat"><p class="df-stat-n">' + nf(grand) + L5('곳', '', ' cửa hàng', '店', ' 家') + '</p><p class="df-stat-t">' + L5('지도 탑재 합계 (한국 + 해외)', 'Map-loaded total (Korea + abroad)', 'Tổng đã lên bản đồ (Hàn Quốc + nước ngoài)', '地図搭載の合計（韓国＋海外）', '地圖上架合計（韓國 ＋ 海外）') + '</p><p class="df-stat-d">' + L5('전체 소상공인 적재 DB는 위 실시간 지표와 같습니다', 'Full loaded SMB DB is shown in the live bar above', 'CSDL hộ kinh doanh đã nạp đầy đủ ở thanh trực tiếp phía trên', '適載済み小規模事業者DBの総数は上のリアルタイム指標のとおりです', '完整已載入小微商家資料庫見上方即時指標') + '</p></article>' +
         '<article class="df-stat"><p class="df-stat-n">' + DF_KR_CATS + L5('개', '', ' ngành', '業種', ' 種') + '</p><p class="df-stat-t">' + L5('업종 (소분류)', 'Categories (sub-class)', 'Ngành (nhóm nhỏ)', '業種（小分類）', '業別（細類）') + '</p><p class="df-stat-d">' + L5('대분류 10 · 중분류 75 · 소분류 247', '10 major · 75 mid · 247 sub', '10 nhóm lớn · 75 nhóm vừa · 247 nhóm nhỏ', '大分類10・中分類75・小分類247', '大類 10 · 中類 75 · 細類 247') + '</p></article>';
     }
@@ -4110,11 +4135,11 @@
 
     if (sumEl) {
       sumEl.textContent = L5(
-        '지도 탑재 매장 — 한국 ' + DF_KR_DISTRICTS + '개 시·군·구 ' + nf(DF_KR_STORES) + '곳 + 해외 ' + intlCities + '개 도시 ' + nf(intlTotal) + '곳 = ' + nf(grand) + '곳 · 도시 이름을 누르면 그 도시 지도로 바로 이동합니다. (전체 소상공인 적재 DB는 위 실시간 지표 기준입니다)',
-        'Map-loaded stores — ' + DF_KR_STORES.toLocaleString('en-US') + ' in all ' + DF_KR_DISTRICTS + ' Korean districts + ' + intlTotal.toLocaleString('en-US') + ' in ' + intlCities + ' cities abroad = ' + grand.toLocaleString('en-US') + '. Tap a city to open its map. (For the full loaded SMB DB see the live figures above.)',
-        'Quán đã lên bản đồ — ' + nf(DF_KR_STORES) + ' ở ' + DF_KR_DISTRICTS + ' quận/huyện Hàn Quốc + ' + nf(intlTotal) + ' ở ' + intlCities + ' thành phố nước ngoài = ' + nf(grand) + '. Nhấn tên thành phố để mở bản đồ. (Tổng CSDL hộ kinh doanh đã nạp xem thanh trực tiếp phía trên.)',
-        '地図搭載の店舗 — 韓国' + DF_KR_DISTRICTS + '市区郡' + nf(DF_KR_STORES) + '店＋海外' + intlCities + '都市' + nf(intlTotal) + '店＝' + nf(grand) + '店。都市名を押すとその都市の地図へ移動します。（適載済み小規模事業者DBの総数は上のリアルタイム指標のとおりです）',
-        '地圖上架店家 — 韓國 ' + DF_KR_DISTRICTS + ' 市郡區 ' + nf(DF_KR_STORES) + ' 家 ＋ 海外 ' + intlCities + ' 城市 ' + nf(intlTotal) + ' 家 ＝ ' + nf(grand) + ' 家。點城市名稱即跳到該城市地圖。（完整已載入小微商家資料庫見上方即時指標）'
+        '지도 탑재 매장 — 한국 ' + DF_KR_DISTRICTS + '개 시·군·구 ' + nf(DF_KR_STORES) + '곳 + 해외 ' + intlCities + '개 도시 ' + nf(intlTotal) + '곳 = ' + nf(grand) + '곳 · 도시 이름을 누르면 그 도시 지도로 바로 이동합니다. · ' + dfIntlBasisText() + ' · (전체 소상공인 적재 DB는 위 실시간 지표 기준입니다)',
+        'Map-loaded stores — ' + DF_KR_STORES.toLocaleString('en-US') + ' in all ' + DF_KR_DISTRICTS + ' Korean districts + ' + intlTotal.toLocaleString('en-US') + ' in ' + intlCities + ' cities abroad = ' + grand.toLocaleString('en-US') + '. Tap a city to open its map. · ' + dfIntlBasisText() + ' · (For the full loaded SMB DB see the live figures above.)',
+        'Quán đã lên bản đồ — ' + nf(DF_KR_STORES) + ' ở ' + DF_KR_DISTRICTS + ' quận/huyện Hàn Quốc + ' + nf(intlTotal) + ' ở ' + intlCities + ' thành phố nước ngoài = ' + nf(grand) + '. Nhấn tên thành phố để mở bản đồ. · ' + dfIntlBasisText() + ' · (Tổng CSDL hộ kinh doanh đã nạp xem thanh trực tiếp phía trên.)',
+        '地図搭載の店舗 — 韓国' + DF_KR_DISTRICTS + '市区郡' + nf(DF_KR_STORES) + '店＋海外' + intlCities + '都市' + nf(intlTotal) + '店＝' + nf(grand) + '店。都市名を押すとその都市の地図へ移動します。 · ' + dfIntlBasisText() + ' · （適載済み小規模事業者DBの総数は上のリアルタイム指標のとおりです）',
+        '地圖上架店家 — 韓國 ' + DF_KR_DISTRICTS + ' 市郡區 ' + nf(DF_KR_STORES) + ' 家 ＋ 海外 ' + intlCities + ' 城市 ' + nf(intlTotal) + ' 家 ＝ ' + nf(grand) + ' 家。點城市名稱即跳到該城市地圖。 · ' + dfIntlBasisText() + ' · （完整已載入小微商家資料庫見上方即時指標）'
       );
     }
   }
@@ -7337,7 +7362,7 @@
   function dfSgFromIk(it) {
     return {
       src: 'ik', id: it.id, ei: (it.ei != null ? it.ei : null), rc: it.rc || '', name: String((it && it.name) || ''),
-      category: [it.catM, it.catS].filter(Boolean).join(' · ') || it.catL || '',
+      category: kamfUniqCats([it.catM, it.catS]).join(' · ') || it.catL || '',
       catL: it.catL || '', catM: it.catM || '', catS: it.catS || '', address: it.addr || '', lat: it.lat, lng: it.lng,
       /* 2026-12-22 — 핀셋 검증 배치로 병합된 검증 구글 평점(g_rating·g_count)을 상세 헤더·타일에 바로 쓴다. */
       rating: (it && Number(it.g_rating) > 0) ? Number(it.g_rating) : 0,
@@ -8455,9 +8480,13 @@
   function dfDtHeadRateHtml(it, data) {
     let rating = it.rating || 0, count = it.review_count || 0;
     const g = data && data.platforms && data.platforms.google;
+    /* 2027-01-01 (sw v294) — 평점 출처 일원화.
+       저장된 g_rating·g_count(예: 4.7 · 5,098)를 먼저 쓰고 실시간 Google 값을 비워 둔 채 두면
+       같은 화면 아래 「Google ★4.7 · 5,127」 타일과 숫자가 달라 보인다.
+       실시간 조회(place-analyze)의 Google 값이 있으면 헤더도 그 값으로 통일하고, 없을 때만 저장값을 쓴다. */
     if (g && g.status === 'ok') {
-      if (!rating && g.rating != null && isFinite(Number(g.rating))) rating = Number(g.rating);
-      if (!count && g.reviewCount != null && isFinite(Number(g.reviewCount))) count = Number(g.reviewCount);
+      if (g.rating != null && isFinite(Number(g.rating)) && Number(g.rating) > 0) rating = Number(g.rating);
+      if (g.reviewCount != null && isFinite(Number(g.reviewCount)) && Number(g.reviewCount) > 0) count = Number(g.reviewCount);
     }
     if (!rating) return '';
     return '<span class="df-dt-star">★ ' + Number(rating).toFixed(1) + '</span>' + (count ? ' <span class="df-dt-cnt">(' + Number(count).toLocaleString() + ')</span>' : '');
@@ -9044,9 +9073,8 @@
     if (live) live.innerHTML = dfDtLiveHtml(it, data, failed);
     const hr = document.getElementById('dfDtRate');
     const h = dfDtHeadRateHtml(it, data);
-    if (hr && hr.hidden && dfDtBizKind(it) === 'smb') {
-      if (h) { hr.innerHTML = h; hr.hidden = false; }
-    }
+    /* 실시간 값이 도착하면 헤더 별점도 같은 값으로 바꾼다(저장값 5,098 → 실시간 5,127 불일치 해소). */
+    if (hr && dfDtBizKind(it) === 'smb' && h) { hr.innerHTML = h; hr.hidden = false; }
     /* 병원 틀 기본 정보의 「평점」 행 — 평점이 확인될 때만 다시 그린다 */
     const fbox = document.getElementById('dfDtFacts');
     if (fbox) {
@@ -11079,7 +11107,8 @@
   }
   function dfCmpWhy(c) {
     const bits = [];
-    if (c.cat) bits.push(c.cat);
+    /* 2027-01-01 (sw v294) — 비교표 업종도 한국어 원문 그대로가 아니라 현재 언어로 번역해 보여 준다. */
+    if (c.cat) bits.push(kamfCat5(c.cat));
     if (c.score != null) bits.push(L5('KAMF 추천 ★' + Number(c.score).toFixed(1), 'KAMF score ★' + Number(c.score).toFixed(1), 'Điểm KAMF ★' + Number(c.score).toFixed(1), 'KAMF推薦 ★' + Number(c.score).toFixed(1), 'KAMF 推薦 ★' + Number(c.score).toFixed(1)) + (c.reviews ? L5(' · 리뷰 ' + Number(c.reviews).toLocaleString(), ' · ' + Number(c.reviews).toLocaleString() + ' reviews', ' · ' + Number(c.reviews).toLocaleString() + ' đánh giá', ' · 口コミ ' + Number(c.reviews).toLocaleString(), ' · 評論 ' + Number(c.reviews).toLocaleString()) : ''));
     else if (c.rating != null) bits.push((c.ratingSrc ? ({ google: 'Google', naver: 'NAVER', kakao: 'Kakao' }[c.ratingSrc] || '') + ' ' : '') + '★ ' + Number(c.rating).toFixed(1) + (c.reviews ? ' (' + Number(c.reviews).toLocaleString() + ')' : ''));
     if (c.flag === 1) bits.push(L5('백년가게', '100-year store', 'quán 100 năm', '百年店', '百年老店'));
@@ -11397,15 +11426,16 @@
     const store = plView === 'store' ? plData() : null;
     document.querySelectorAll('[data-pl="name"]').forEach(function (el) { el.textContent = store ? T(store.name) : 'KAMF'; });
     document.querySelectorAll('[data-pl="initial"]').forEach(function (el) { el.textContent = store ? T(store.initial) : 'K'; });
-    /* 2026-12-22 — 헤더의 단일 전환 버튼. 로그인 전: 「사장님 등록(인증)」 / 로그인 후: 「내 매장」. */
+    /* 2027-01-01 (sw v294 · A안) — 헤더 1줄: 세 번째 버튼은 비로그인 「로그인」 / 로그인 「내 매장 관리」.
+       (사장님 등록 진입은 히어로 「내 가게 무료로 시작」과 ☰ 메뉴에 있다. 매장명은 노출하지 않는다.) */
     const signedNow = !!aidodoSessionNow();
-    document.querySelectorAll('[data-pl="login"]').forEach(function (el) { el.textContent = signedNow ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록(인증)', 'Owner sign-up', 'Đăng ký chủ quán', 'オーナー登録（認証）', '老闆註冊（認證）'); });
-    document.querySelectorAll('[data-pl="loginShort"]').forEach(function (el) { el.textContent = signedNow ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록', 'Owner', 'Chủ quán', 'オーナー登録', '老闆註冊'); });
+    document.querySelectorAll('[data-pl="login"]').forEach(function (el) { el.textContent = signedNow ? L5('내 매장 관리', 'Manage my store', 'Quản lý quán của tôi', '自店の管理', '管理我的店家') : L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入'); });
+    document.querySelectorAll('[data-pl="loginShort"]').forEach(function (el) { el.textContent = signedNow ? L5('내 매장 관리', 'Manage my store', 'Quản lý quán của tôi', '自店の管理', '管理我的店家') : L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入'); });
     const ob = document.getElementById('ownerLoginBtn');
     if (ob) {
       const ot = signedNow
-        ? L5('내 매장 관리로 가기 · 내 매장', 'Go to my store · My store', 'Đến quán của tôi · Quán của tôi', '自店の管理へ · 自店', '前往我的店家 · 我的店家')
-        : L5('사장님 등록(인증) · 내 매장', 'Owner sign-up (verify) · My store', 'Đăng ký chủ quán (xác minh) · Quán của tôi', 'オーナー登録（認証）・自店', '老闆註冊（認證）· 我的店家');
+        ? L5('내 매장 관리', 'Manage my store', 'Quản lý quán của tôi', '自店の管理', '管理我的店家')
+        : L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入');
       ob.setAttribute('title', ot);
       ob.setAttribute('aria-label', ot);
     }
@@ -18976,11 +19006,11 @@
       loginBtn.hidden = false;
       const l1 = loginBtn.querySelector('[data-pl="login"]');
       const l2 = loginBtn.querySelector('[data-pl="loginShort"]');
-      if (l1) l1.textContent = member ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록(인증)', 'Owner sign-up', 'Đăng ký chủ quán', 'オーナー登録（認証）', '老闆註冊（認證）');
-      if (l2) l2.textContent = member ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록', 'Owner', 'Chủ quán', 'オーナー登録', '老闆註冊');
+      if (l1) l1.textContent = member ? L5('내 매장 관리', 'Manage my store', 'Quản lý quán của tôi', '自店の管理', '管理我的店家') : L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入');
+      if (l2) l2.textContent = member ? L5('내 매장 관리', 'Manage my store', 'Quản lý quán của tôi', '自店の管理', '管理我的店家') : L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入');
       const ot2 = member
-        ? L5('내 매장 관리로 가기 · 내 매장', 'Go to my store · My store', 'Đến quán của tôi · Quán của tôi', '自店の管理へ · 自店', '前往我的店家 · 我的店家')
-        : L5('사장님 등록(인증) · 내 매장', 'Owner sign-up (verify) · My store', 'Đăng ký chủ quán (xác minh) · Quán của tôi', 'オーナー登録（認証）・自店', '老闆註冊（認證）· 我的店家');
+        ? L5('내 매장 관리', 'Manage my store', 'Quản lý quán của tôi', '自店の管理', '管理我的店家')
+        : L5('로그인', 'Sign in', 'Đăng nhập', 'ログイン', '登入');
       loginBtn.setAttribute('title', ot2);
       loginBtn.setAttribute('aria-label', ot2);
     }
@@ -20818,7 +20848,20 @@
         return;
       }
       if (t.closest('[data-share]')) { e.preventDefault(); closePlaceDrawer(); openShare(); return; }
-      if (t.closest('#ownerLoginBtn') || t.closest('#drawerLogin')) { e.preventDefault(); openLogin(); return; }
+      if (t.closest('#ownerLoginBtn')) {
+        e.preventDefault();
+        /* 2027-01-01 (sw v294 · A안) — 비로그인은 로그인 모달(?mode=auth), 로그인 상태는 내 매장 관리(기존 규칙). */
+        const stBtn = (typeof AUTH_ST !== 'undefined') ? AUTH_ST : null;
+        if (stBtn && stBtn.phase === 'member') { openLogin(); return; }
+        try {
+          authOpenModal();
+          const uo = new URL(location.href);
+          uo.searchParams.set('mode', 'auth');
+          history.replaceState(history.state, '', uo.pathname + uo.search + uo.hash);
+        } catch (eBtn) { try { openLogin(); } catch (eBtn2) {} }
+        return;
+      }
+      if (t.closest('#drawerLogin')) { e.preventDefault(); openLogin(); return; }
       if (t.closest('[data-lg-add-owner]')) { e.preventDefault(); addOwnerRoleFromModal(t.closest('[data-lg-add-owner]')); return; }
       if (t.closest('[data-lg-logout]')) {
         e.preventDefault();
@@ -21539,6 +21582,11 @@
   function authDoAct(act) {
     if (act === 'close') {
       try { if (document.getElementById('authModal') && document.getElementById('authModal').classList.contains('open')) dfUserCloseModal('authModal'); } catch (e) {}
+      /* 닫을 때 주소의 mode=auth 도 함께 지운다(새로고침해도 다시 열리지 않게). */
+      try {
+        const uc = new URL(location.href);
+        if (uc.searchParams.get('mode') === 'auth') { uc.searchParams.delete('mode'); history.replaceState(history.state, '', uc.pathname + uc.search + uc.hash); }
+      } catch (eC) {}
       return;
     }
     if (act === 'retry') { try { authRefresh(true); } catch (e) {} return; }

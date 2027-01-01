@@ -690,8 +690,21 @@
     } catch (e) {}
     return s;
   }
+  /* 2027-01-01 (sw v294) — 업종 라벨 중복 제거(대소문자 무시): '호텔 · 호텔' · 'Khách sạn · Khách sạn' → 한 번만. */
+  function uniqCats(arr) {
+    var seen = {}, out = [];
+    (arr || []).forEach(function (v) {
+      var s = String(v == null ? '' : v).trim();
+      if (!s) return;
+      var k = s.toLowerCase();
+      if (seen[k]) return;
+      seen[k] = 1; out.push(s);
+    });
+    return out;
+  }
+  function catsCat(a, b) { return uniqCats([cat5(a), cat5(b)]).join(' · '); }
   function catLine(it) {
-    return [cat5(it.catM), cat5(it.catS), dispDong(it)].filter(function (v) { return !!v; }).join(' · ');
+    return uniqCats([cat5(it.catM), cat5(it.catS), dispDong(it)]).join(' · ');
   }
   /* 필터 목록의 행정동 이름 — 해외 데이터는 현지 표기와 한국어 이름을 같이 적는다. */
   function dongLabel(d) {
@@ -2741,7 +2754,7 @@
         thumbHTML(it, 'ik-thumb-sm') +
         '<div class="ik-lead-body">' +
           '<h3 class="ik-name"><button type="button" class="ik-name-btn" data-ikopen="' + esc(it.id) + '">' + esc(it.name) + '</button></h3>' +
-          '<p class="ik-cat-inline">' + esc([cat5(it.catM), cat5(it.catS)].filter(Boolean).join(' · ') || cat5(it.catL)) + '</p>' +
+          '<p class="ik-cat-inline">' + esc(catsCat(it.catM, it.catS) || cat5(it.catL)) + '</p>' +
           '<p class="ik-addr">' + esc(it.addr) + ((it.phone || it.hours) ? '<br>' + esc([it.phone, it.hours].filter(Boolean).join(' · ')) : '') + '</p>' +
         '</div>' +
       '</div>' +
@@ -3200,7 +3213,7 @@
       '<dl class="ik-kv">' +
         '<div><dt>' + TT(['주소', 'Address', 'Địa chỉ', '住所', '地址']) + '</dt><dd>' + esc(it.addr) + '</dd></div>' +
         '<div><dt>' + TT(['행정동', 'Area', 'Phường', '行政洞', '行政區']) + '</dt><dd>' + esc(dongPair(it)) + '</dd></div>' +
-        '<div><dt>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</dt><dd>' + esc([it.catL, it.catM, it.catS].filter(Boolean).map(cat5).join(' · ')) + '</dd></div>' +
+        '<div><dt>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</dt><dd>' + esc(uniqCats([it.catL, it.catM, it.catS].filter(Boolean).map(cat5)).join(' · ')) + '</dd></div>' +
         (it.phone ? '<div><dt>' + TT(['전화', 'Phone', 'Điện thoại', '電話', '電話']) + '</dt><dd>' + esc(it.phone) + '</dd></div>' : '') +
         (it.hours ? '<div><dt>' + TT(['영업시간', 'Hours', 'Giờ mở cửa', '営業時間', '營業時間']) + '</dt><dd>' + esc(it.hours) + '</dd></div>' : '') +
         (it.website ? '<div><dt>' + TT(['홈페이지', 'Website', 'Trang web', 'サイト', '網站']) + '</dt><dd><a href="' + esc(it.website.indexOf('http') === 0 ? it.website : 'http://' + it.website) + '" target="_blank" rel="noopener">' + esc(it.website) + ' ↗</a></dd></div>' : '') +
@@ -3215,7 +3228,7 @@
     el.classList.add('open');
     document.body.style.overflow = 'hidden';
     var host = document.getElementById('ikRateHost');
-    mountRate(host, { id: it.id, name: it.name, address: it.addr, dong: it.dong, lat: it.lat, lng: it.lng, google_place_id: it.google_place_id || '' }, false);
+    mountRate(host, { id: it.id, name: it.name, address: it.addr, dong: it.dong, lat: it.lat, lng: it.lng, google_place_id: it.google_place_id || '', catL: it.catL || '', catM: it.catM || '', catS: it.catS || '' }, false);
     if (focusRate && host) {
       setTimeout(function () {
         try { host.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
@@ -3600,11 +3613,60 @@
     if (sc.reviews != null && sc.reviews > 0) bits.push(curLang() === 'ko' ? '리뷰 ' + kamfCountLabel(sc.reviews) : kamfCountLabel(sc.reviews));
     return bits.join(' · ');
   }
+  /* 2027-01-01 (sw v294) — AI 한 줄 설명문을 5개국어로 완전 번역.
+     ai_summary 는 백엔드가 한국어로 만들어 DB 에 캐시한다(예: "구글 평점 4.7점과 5127개의 리뷰가 있는 호텔입니다.").
+     한국어 화면이 아니면 그 한국어 원문을 그대로 쓰지 않고, 응답의 실측 수치(플랫폼 평점·리뷰 수)와 업종으로
+     같은 내용을 현재 언어 템플릿으로 다시 쓴다. 수치가 없으면 빈 값(지어내지 않는다). */
+  function aiSummaryLocalized(data, it) {
+    var p = (data && data.platforms) || {};
+    var kinds = ['google', 'naver', 'kakao'];
+    var src = '', rating = null, reviews = null;
+    for (var i = 0; i < kinds.length; i++) {
+      var x = p[kinds[i]];
+      if (!x || x.status !== 'ok') continue;
+      var r = (x.rating != null && isFinite(Number(x.rating)) && Number(x.rating) > 0) ? Number(x.rating) : null;
+      var cc = (x.reviewCount != null && isFinite(Number(x.reviewCount)) && Number(x.reviewCount) > 0) ? Number(x.reviewCount) : null;
+      if (r == null && cc == null) continue;
+      src = kinds[i]; rating = r; reviews = cc; break;
+    }
+    if (!src) return '';
+    var srcName = { google: 'Google', naver: TT(['네이버', 'Naver', 'Naver', 'ネイバー', 'Naver']), kakao: TT(['카카오', 'Kakao', 'Kakao', 'カカオ', 'Kakao']) }[src];
+    var cat = '';
+    try {
+      cat = catsCat(it && it.catS, it && it.catM) || cat5((it && (it.catS || it.catM || it.catL)) || '');
+      if (cat && cat.indexOf(' · ') >= 0) cat = cat.split(' · ')[0];
+    } catch (e) { cat = ''; }
+    var rt = rating != null ? (Math.round(rating * 10) / 10).toFixed(1) : '';
+    var rn = reviews != null ? nfmt(reviews) : '';
+    var l = curLang();
+    if (l === 'en') {
+      if (rt && rn) return srcName + ' rating ' + rt + ' with ' + rn + ' reviews' + (cat ? ' — ' + cat : '') + '.';
+      if (rt) return srcName + ' rating ' + rt + (cat ? ' — ' + cat : '') + '.';
+      return srcName + ' reviews ' + rn + (cat ? ' — ' + cat : '') + '.';
+    }
+    if (l === 'vi') {
+      if (rt && rn) return (cat ? cat + ' có ' : '') + 'điểm ' + srcName + ' ' + rt + ' với ' + rn + ' đánh giá.';
+      if (rt) return (cat ? cat + ' có ' : '') + 'điểm ' + srcName + ' ' + rt + '.';
+      return (cat ? cat + ' có ' : '') + srcName + ' ' + rn + ' đánh giá.';
+    }
+    if (l === 'ja') {
+      if (rt && rn) return srcName + '評価' + rt + '・口コミ' + rn + '件' + (cat ? 'の' + cat : '') + 'です。';
+      if (rt) return srcName + '評価' + rt + (cat ? 'の' + cat : '') + 'です。';
+      return srcName + 'の口コミ' + rn + '件' + (cat ? 'の' + cat : '') + 'です。';
+    }
+    if (l === 'zh') {
+      if (rt && rn) return srcName + ' 評分 ' + rt + '、' + rn + ' 則評論' + (cat ? '的' + cat : '') + '。';
+      if (rt) return srcName + ' 評分 ' + rt + (cat ? '的' + cat : '') + '。';
+      return srcName + ' ' + rn + ' 則評論' + (cat ? '的' + cat : '') + '。';
+    }
+    return '';
+  }
   /* AI 한 줄 평가 — 묶음 분석이 만든 ai_summary(실측 수치 기반 또는 Gemini). 없으면 빈 값. */
-  function aiLine(data) {
+  function aiLine(data, it) {
     if (!data) return '';
-    var s = data.ai_summary || data.aiSummary || '';
-    return String(s || '').trim().slice(0, 300);
+    var s = String(data.ai_summary || data.aiSummary || '').trim().slice(0, 300);
+    if (curLang() === 'ko') return s;
+    return aiSummaryLocalized(data, it);
   }
   function mainValue(p) {
     if (p.rating != null) return '★ ' + ratingText(p.rating) + (p.ratingScale && p.ratingScale !== 5 ? ' / ' + p.ratingScale : '');
@@ -3678,14 +3740,14 @@
   }
 
   /* 상세 상단의 대표 배지 — 카드 앞면과 같은 점수를 크게 보여 준다(단일 출처면 그 플랫폼 평점 그대로). */
-  function recHeroHTML(sc, data) {
+  function recHeroHTML(sc, data, it) {
     if (!sc) return '';
     var shown = sc.single ? sc.single.rating : sc.score;
     var big = (shown != null) ? '★' + ratingText(shown) : (sc.untrusted ? RL('noMatch') : RL('noRating'));
     var head = sc.single ? RL('srcRating').replace('{n}', srcShort(sc.single.kind)) : RL('pickHead');
     var basis = recBasisLine(sc);
     if (!basis && sc.reviews == null) basis = sc.untrusted ? RL('noMatch') : RL('doneNoRating');
-    var ai = aiLine(data);
+    var ai = aiLine(data, it);
     return '<div class="ik-rec' + (shown != null ? '' : ' none') + '">' +
       '<div class="ik-rec-top"><span class="ik-rec-k">' + esc(head) + '</span>' +
         '<b class="ik-rec-v">' + esc(big) + '</b></div>' +
@@ -3754,14 +3816,14 @@
     return '<section class="ik-ratings ik-live">' +
       '<div class="ik-rate-top"><h4>' + esc(RL('head')) + '</h4>' +
         '<button type="button" class="ik-rate-re" data-ikrate-refresh="' + esc(o.id || '') + '">' + esc(RL('refresh')) + '</button></div>' +
-      recHeroHTML(kamfScore(data), data) +
+      recHeroHTML(kamfScore(data), data, o) +
       '<div class="ik-rate-grid ik-four">' +
         rateCell('google', p.google, fb.google) +
         rateCell('naver', p.naver, fb.naver) +
         rateCell('kakao', p.kakao, fb.kakao) +
         kamfCell(data.kamf) +
       '</div>' +
-      '<p class="ik-rate-sum"><b>' + esc(RL('sum')) + '</b> ' + esc(aiLine(data) || summaryLine(data)) + '</p>' +
+      '<p class="ik-rate-sum"><b>' + esc(RL('sum')) + '</b> ' + esc(aiLine(data, o) || summaryLine(data)) + '</p>' +
       reviewAnalysisHTML(data) +
       '<p class="ik-rate-links"><span>' + esc(RL('sources')) + '</span>' +
         '<a href="' + esc((p.google && p.google.url) || fb.google) + '" target="_blank" rel="noopener">Google Maps ↗</a>' +
@@ -3861,7 +3923,7 @@
   function cardAiLine(it) {
     var o = { id: it.id, name: it.name, address: it.addr, google_place_id: it.google_place_id || '' };
     var entry = rateCacheGet(rateKey(o), o);
-    var line = entry ? aiLine(entry.data) : '';
+    var line = entry ? aiLine(entry.data, it) : '';
     if (!line) return '';
     return '<p class="ik-ai-line">' + PL_AI_ICON + '<span>' + esc(line) + '</span></p>';
   }
@@ -4451,7 +4513,7 @@
       (state.results || []).slice(0, lim).forEach(function (it) {
         var cparts = [];
         if (it.catM) cparts.push(it.catM);
-        if (it.catS && it.catS !== it.catM) cparts.push(it.catS);
+        if (it.catS && String(it.catS).toLowerCase() !== String(it.catM || '').toLowerCase()) cparts.push(it.catS);
         var o = { id: it.id, name: it.name, cat: cparts.join(' · ') || it.catL || '', catL: it.catL || '', addr: it.addr || '', lat: it.lat, lng: it.lng, phone: it.phone || '', hours: it.hours || '', website: it.website || '', flag: it.flags || 0, score: null, rating: null, ratingSrc: '', reviews: null, dist: null, src: 'ik' };
         var e = null;
         try { e = rateCacheGet(rateKey({ id: it.id, name: it.name, address: it.addr || '' }), { id: it.id, name: it.name, address: it.addr || '', google_place_id: it.google_place_id || '' }); } catch (err) { e = null; }

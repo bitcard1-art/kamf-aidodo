@@ -404,11 +404,25 @@
   }
   function catKey(it) { if (isCompany(it)) return companyBucket(it); return CAT_OF[key(it)] || 'service'; }
   function catPath(it) { return CAT_BASE + catKey(it) + '.webp'; }
+  /* 2027-01-01 (sw v294) — 업종별 세부 대표사진 134종(assets/industry-photos · kamf-industry-photos.js).
+     기존 cat-thumbs(33버킷)·thumbs(53키) 를 유지한 '세부 업종 레이어'로, 실제 사장 사진이 없을 때만 먼저 쓴다.
+     글자 노출 qa_flags 2종(exterior-signage·korean-restaurant)은 매핑에서 빠져 있다. */
+  function industryPhoto(it) {
+    var D = window.KAMF_INDUSTRY_PHOTOS;
+    if (!D || !it) return '';
+    try {
+      var u = (typeof D.match === 'function') ? D.match(it) : (D.matchCat(it) || D.matchName(it));
+      return u || '';
+    } catch (e) { return ''; }
+  }
+  /* 상세 히어로·/p/ 히어로의 임시 대표 이미지 URL — 세부 업종 사진 → 없으면 기존 cat-thumbs 버킷. */
+  function tempHero(it) { return industryPhoto(it) || catPath(it); }
   /* 「임시 대표 이미지」 배지가 붙은 16:10 대표 이미지 박스 */
   function catHtml(it, wrapClass) {
     var ck = catKey(it);
+    var ind = industryPhoto(it);
     return '<figure class="' + (wrapClass || 'df-dt-hero') + ' cat-thumb">' +
-      '<img src="' + CAT_BASE + ck + '.webp" alt="" loading="lazy" decoding="async" data-cat-thumb="' + ck + '" width="640" height="400">' +
+      '<img src="' + (ind || (CAT_BASE + ck + '.webp')) + '" alt="" loading="lazy" decoding="async" data-cat-thumb="' + ck + '"' + (ind ? ' data-industry="1"' : '') + ' width="640" height="400">' +
       '<figcaption class="cat-thumb-tag">임시 대표 이미지 (실제 사진 등록 시 교체)</figcaption></figure>';
   }
 
@@ -439,6 +453,10 @@
       if (p0) {
         return '<div class="' + cls + ' thumb-photo"><img src="' + escAttr(p0) + '" alt="' + escAttr(name) + '" loading="lazy" decoding="async" data-fb="' + CAT_BASE + cb + '.webp" onerror="KAMF_THUMB.fallback(this)"></div>';
       }
+      var indC = industryPhoto(it);
+      if (indC) {
+        return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + escAttr(indC) + '" alt="" loading="lazy" decoding="async" data-cat="' + cb + '" data-industry="1" data-fb="' + CAT_BASE + cb + '.webp" onerror="KAMF_THUMB.fallback(this)"></div>';
+      }
       return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + CAT_BASE + cb + '.webp" alt="" loading="lazy" decoding="async" data-cat="' + cb + '"></div>';
     }
     var k = key(it);
@@ -447,8 +465,12 @@
     if (p) {
       return '<div class="' + cls + ' thumb-photo"><img src="' + escAttr(p) + '" alt="' + escAttr(name) + '" loading="lazy" decoding="async" data-fb="' + fb + '" onerror="KAMF_THUMB.fallback(this)"></div>';
     }
+    var ind = industryPhoto(it);
+    if (ind) {
+      return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + escAttr(ind) + '" alt="" loading="lazy" decoding="async" data-cat="' + k + '" data-industry="1" data-fb="' + fb + '" onerror="KAMF_THUMB.fallback(this)"></div>';
+    }
     return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + fb + '" alt="" loading="lazy" decoding="async" data-cat="' + k + '"></div>';
   }
 
-  window.KAMF_THUMB = { key: key, photo: photo, path: path, html: html, fallback: fallback, BASE: BASE, KEYS: KEYS, catKey: catKey, catPath: catPath, catHtml: catHtml, CAT_BASE: CAT_BASE, companyBucket: companyBucket, isCompany: isCompany, CO_INDUSTRY: CO_INDUSTRY };
+  window.KAMF_THUMB = { key: key, photo: photo, path: path, html: html, fallback: fallback, BASE: BASE, KEYS: KEYS, catKey: catKey, catPath: catPath, catHtml: catHtml, industryPhoto: industryPhoto, tempHero: tempHero, CAT_BASE: CAT_BASE, companyBucket: companyBucket, isCompany: isCompany, CO_INDUSTRY: CO_INDUSTRY };
 })();

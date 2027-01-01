@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261228buydesk1">
-<link rel="stylesheet" href="assets/place.css?v=20270101auth1">
+<link rel="stylesheet" href="assets/place.css?v=20270101v294a">
 <link rel="stylesheet" href="assets/smb-admin.css?v=20261229smbadmin1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
@@ -397,10 +397,8 @@
         <span class="pl-brand-t"><b data-pl="name">KAMF</b><em id="plBrandSub">AIDODO · 소상공인 매장 디렉터리</em></span>
       </a>
       <div class="pl-hdr-r">
-        <!-- 2027-01-01 (v292) — 로그인 상태 배지(서버 세션 실시간 확인): 비로그인 손님은 '로그인' 버튼 / 사장님·관리자는 '내 매장 관리' 중립 표기 -->
-        <button type="button" class="pl-auth-badge is-checking" id="plAuthBadge" data-auth-badge="inline" aria-haspopup="dialog" aria-label="로그인 상태 확인" title="로그인 상태 확인">
-          <span class="auth-dot" aria-hidden="true"></span><span class="auth-badge-t">확인 중…</span>
-        </button>
+        <!-- 2027-01-01 (sw v294 · A안) — 헤더 1줄: 별도 로그인 배지(#plAuthBadge · #plAuthBar)를 없애고
+             세 번째 버튼(#ownerLoginBtn)이 비로그인 「로그인」 / 로그인 「내 매장 관리」를 맡는다. -->
         <label class="langsel" title="Language / 언어" aria-label="Language / 언어" data-i18n-aria="ariaLang" data-i18n-title="ariaLang">
           <span class="langsel-globe" aria-hidden="true">🌐</span>
           <select class="pl-langsel" id="plLangSel" aria-label="Language">
@@ -417,21 +415,15 @@
         </button>
         <!-- 2026-12-21 손님 화면 다이어트: 「안내문 복사」 버튼은 손님 헤더에서 내렸다(사장님 헤더에만 유지). -->
         <div id="aidodoAccount" data-aidodo-account data-site="kamf" data-theme="light"></div>
-        <button type="button" class="pl-login" id="ownerLoginBtn" title="사장님 등록(인증) · 내 매장" aria-label="사장님 등록(인증) · 내 매장">
+        <button type="button" class="pl-login" id="ownerLoginBtn" title="로그인" aria-label="로그인">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c0-3.5 3.1-5.6 7-5.6s7 2.1 7 5.6"/></svg>
-          <span data-pl="login">사장님 등록(인증)</span><span class="pl-login-s" data-pl="loginShort">사장님 등록</span>
+          <span data-pl="login">로그인</span><span class="pl-login-s" data-pl="loginShort">로그인</span>
         </button>
         <button type="button" class="pl-menu" id="placeMenuBtn" aria-controls="placeDrawer" aria-expanded="false" aria-haspopup="dialog" aria-label="메뉴" data-i18n-aria="menu" title="메뉴" data-i18n-title="menu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <span class="pl-menu-t" data-i18n="menu">메뉴</span>
         </button>
       </div>
-    </div>
-    <!-- 2027-01-01 — 좁은 화면(≤1099px)에서는 헤더 한 줄이 넘치지 않게 상태 배지를 헤더 안 두 번째 줄(고정 상단)에 컴팩트하게 보여 준다 -->
-    <div class="pl-auth-bar-wrap">
-      <button type="button" class="pl-auth-bar is-checking" id="plAuthBar" data-auth-badge="bar" aria-haspopup="dialog" aria-label="로그인 상태 확인" title="로그인 상태 확인">
-        <span class="auth-dot" aria-hidden="true"></span><span class="auth-badge-t">확인 중…</span><span class="auth-badge-go" aria-hidden="true">›</span>
-      </button>
     </div>
   </header>
   <main id="guestMain">
@@ -2024,7 +2016,8 @@
 <script defer src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/real-photos.js?v=20261222rp1"></script>
-<script defer src="assets/thumbs.js?v=20270101gprofile1"></script>
+<script defer src="assets/thumbs.js?v=20270101v294a"></script>
+<script defer src="assets/kamf-industry-photos.js?v=20270101ind1"></script>
 <script>
 /* 디자인웍스 사장님 모드(store_key=indeco-design)로 들어오면 그 화면 전용 모듈을 받는다 (2026-12-27) */
 (function () {
@@ -2042,7 +2035,7 @@
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
 <script defer src="assets/kamf-page-registry.js?v=20270101reg11"></script>
 <script defer src="assets/kamf-hira-aliases.js?v=20261228hira1"></script>
-<script defer src="assets/app.js?v=20270101v293b"></script>
+<script defer src="assets/app.js?v=20270101v294a"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);
@@ -2063,7 +2056,7 @@ setTimeout(function () { try { document.documentElement.classList.remove('kamf-b
 })();
 </script>
 <script defer src="assets/intl-regions.js?v=20261219trend1"></script>
-<script defer src="assets/iksan.js?v=20270101v293b"></script>
+<script defer src="assets/iksan.js?v=20270101v294a"></script>
 <!-- 2026-12-27: 담당 찾기(276명 선택) 스크립트 제거 — KAMF 본부장 1명 정적 카드만 -->
 <!-- AIDODO AI 고객센터 — 전 사이트 공통 임베드 챗봇 (cs.aidodo.kr) -->
 <script src="https://cs.aidodo.kr/widget.js?v=20261219fix1" data-site="kamf" data-mobile-fab="hide" defer></script>

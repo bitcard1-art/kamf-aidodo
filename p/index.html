@@ -74,7 +74,8 @@
   <div class="foot"><p>KAMF 공개 정보 안내 · <a href="/">KAMF 홈</a> · <a href="/for-owners/">사장님 안내</a> · <a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · kamf.aidodo.kr</p></div>
 </footer>
 <script src="/assets/enrich.js?v=20261227ld2"></script>
-<script src="/assets/thumbs.js?v=20270101gprofile1"></script>
+<script src="/assets/thumbs.js?v=20270101v294a"></script>
+<script src="/assets/kamf-industry-photos.js?v=20270101ind1"></script>
 <script>
 (function () {
   'use strict';
@@ -167,8 +168,10 @@
     if (!canon && window.KAMF_THUMB && window.KAMF_THUMB.catPath) {
       var catIt = { name: name, catL: catL, catM: catM, catS: catS };
       var ck = window.KAMF_THUMB.catKey ? window.KAMF_THUMB.catKey(catIt) : '';
-      var cp = window.KAMF_THUMB.catPath(catIt);
-      heroHtml = '<figure class="p-hero cat-thumb"><img src="' + esc(cp) + '" alt="" width="640" height="400" decoding="async" data-cat-thumb="' + esc(ck) + '"><figcaption class="cat-thumb-tag">임시 대표 이미지 (실제 사진 등록 시 교체)</figcaption></figure>';
+      /* 2027-01-01 (sw v294) — 세부 업종 대표사진(134종)이 있으면 먼저, 없으면 기존 cat-thumbs 버킷 */
+      var cin = window.KAMF_THUMB.industryPhoto ? window.KAMF_THUMB.industryPhoto(catIt) : '';
+      var cp = cin || window.KAMF_THUMB.catPath(catIt);
+      heroHtml = '<figure class="p-hero cat-thumb"><img src="' + esc(cp) + '" alt="" width="640" height="400" decoding="async" data-cat-thumb="' + esc(ck) + '"' + (cin ? ' data-industry="1"' : '') + '><figcaption class="cat-thumb-tag">임시 대표 이미지 (실제 사진 등록 시 교체)</figcaption></figure>';
     } else if (canon) {
       heroHtml = '<a class="p-canon" href="' + esc(canon) + '">실제 매장 사진·정보 보기 →</a>';
     }
