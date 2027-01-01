@@ -15033,7 +15033,7 @@
       '<div id="owPreFilters" class="owq-filters" role="group"></div>' +
       '<div id="owPreList"></div>' +
       '<div id="owPreSettings"' + (owPre.showSettings ? '' : ' hidden') + '></div>';
-    owPre.key = key; owPre.data = null; owPre.error = ''; owPre.edit = ''; owPre.open = {}; owPre.draft = null; owPre.settingsMsg = '';
+    owPre.key = key; owPre.data = null; owPre.error = ''; owPre.edit = ''; owPre.open = {}; owPre.draft = null;
     owPreorderLoad(key);
   }
   /* ════════════════════════════════════════════════════════════════
