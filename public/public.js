@@ -190,11 +190,19 @@
           '<div id="bizBody"></div>' +
         '</details>' +
       '</section>' +
-      /* 2027-01-02 v298 — 공공·생활 요금 안내 메뉴 카드 (공식 ARS 번호표 · 시연 씬) */
+      /* 2027-01-02 v298 — 공공·생활 요금 안내 메뉴 카드 (공식 ARS 번호표 · 시연 씬) / v304 국세청 126 · 경찰청 182 연결 */
       '<section class="card tools-card" id="publicTools" aria-labelledby="toolsTitle">' +
         '<h2 class="tools-h" id="toolsTitle">공공·생활 요금 안내</h2>' +
         '<a class="tool-link" id="toolArsDir" href="/public/ars-directory/">' +
-          '<span class="tool-t"><b>☎️ 공식 ARS 번호표 — 지방세 · 상하수도 · 도시가스</b><small>지방세 142-211 · 서울 1599-3900 · 도시가스 34개사(긴급번호 분리) — 한국(KR) 우선 오픈</small></span>' +
+          '<span class="tool-t"><b>☎️ 공식 ARS 번호표 — 지방세 · 상하수도 · 도시가스 · 국세청 126 · 경찰청 182</b><small>지방세 142-211 · 서울 1599-3900 · 도시가스 34개사(긴급번호 분리) · 국세청 126 · 경찰청 182/이파인 — 한국(KR) 우선 오픈</small></span>' +
+          '<span class="tool-go" aria-hidden="true">→</span>' +
+        '</a>' +
+        '<a class="tool-link" id="toolArsNts" href="/public/ars-directory/#nts">' +
+          '<span class="tool-t"><b>④ 국세청 126 — 홈택스·세법상담·체납·고지·환급</b><small>126 상담(평일 09~18시) · 1544-9944 고지·환급 조회(개인) · 영어 +82-1588-0560 · 1345 3자 통화</small></span>' +
+          '<span class="tool-go" aria-hidden="true">→</span>' +
+        '</a>' +
+        '<a class="tool-link" id="toolArsPolice" href="/public/ars-directory/#police">' +
+          '<span class="tool-t"><b>⑤ 경찰청 182 · 과태료 — 이파인 조회·납부</b><small>182 상담(평일 09~18시) · 이파인 efine.go.kr · 사전납부 20% 감경은 조건부(별표 39)</small></span>' +
           '<span class="tool-go" aria-hidden="true">→</span>' +
         '</a>' +
         '<a class="tool-link" id="toolArs" href="/public/ars/">' +
@@ -202,7 +210,7 @@
           '<span class="tool-go" aria-hidden="true">→</span>' +
         '</a>' +
         '<a class="tool-link" id="toolNotice" href="/public/notice/">' +
-          '<span class="tool-t"><b>④ 고지서·체납 안내 외국어로</b><small>고지서·체납 안내문을 내 언어로 보고 납부 방법 고르기 — 예시 시연(실제 납부·발송 아님)</small></span>' +
+          '<span class="tool-t"><b>⑥ 고지서·체납 안내 외국어로</b><small>고지서·체납 안내문을 내 언어로 보고 납부 방법 고르기 — 예시 시연(실제 납부·발송 아님)</small></span>' +
           '<span class="tool-go" aria-hidden="true">→</span>' +
         '</a>' +
       '</section>';

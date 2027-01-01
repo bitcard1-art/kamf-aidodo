@@ -18466,17 +18466,20 @@
       '<span class="dw-txt"><b>' + title + '</b>' + (sub ? '<em>' + sub + '</em>' : '') + '</span></button>';
   }
 
-  /* ── 2027-01-02 v303 — ☰ 서랍「공공·생활 요금 안내」 한 묶음 (4항목 · 5개국어) ──
+  /* ── 2027-01-02 v304 — ☰ 서랍「공공·생활 요금 안내」 한 묶음 (6항목 · 5개국어) ──
      흩어져 있던 「ARS로 세금·요금 납부」·「고지서·체납 안내 외국어로」를 한 묶음으로 정리.
      ① 지방세 ARS(위택스 142-211 · 서울 1599-3900 + /public/ars/ 원스톱 시연)
-     ② 상하수도 ARS ③ 도시가스 ARS(34개사 · 긴급·누출 신고 분리) ④ 고지서·체납 외국어 통역 */
+     ② 상하수도 ARS ③ 도시가스 ARS(34개사 · 긴급·누출 신고 분리)
+     ④ 국세청 126(1544-9944 고지·환급) ⑤ 경찰청 182·과태료(이파인) ⑥ 고지서·체납 외국어 통역 */
   function publicBillRows(prefix) {
     var p = prefix || 'drawer';
     return '<p class="dw-kicker is-main" id="' + p + 'BillsKicker">☎️ ' + L5('공공·생활 요금 안내', 'Public & utility bill guides', 'Hướng dẫn thuế · phí công & sinh hoạt', '公共・生活料金のご案内', '公共・生活費用指南') + '</p>'
       + '<a class="dw-item" href="/public/ars-directory/#tax" id="' + p + 'BillTax"><span class="dw-emo" aria-hidden="true">🧾</span><span class="dw-txt"><b>' + L5('① 지방세 ARS', '① Local tax ARS', '① Thuế địa phương ARS', '① 地方税 ARS', '① 地方稅 ARS') + '</b><em>' + L5('위택스 142-211 · 서울 1599-3900', 'Wetax 142-211 · Seoul 1599-3900', 'Wetax 142-211 · Seoul 1599-3900', 'ウィテックス 142-211 · ソウル 1599-3900', 'Wetax 142-211 · 首爾 1599-3900') + '</em></span></a>'
       + '<a class="dw-item" href="/public/ars-directory/#water" id="' + p + 'BillWater"><span class="dw-emo" aria-hidden="true">💧</span><span class="dw-txt"><b>' + L5('② 상하수도 ARS', '② Water & sewer ARS', '② Cấp · thoát nước ARS', '② 上下水道 ARS', '② 自來水・下水道 ARS') + '</b><em>' + L5('광역시·도 직통 · 도 지역은 시·군별 안내', 'Direct lines for metro cities & provinces · county list for provinces', 'Đường dây trực tiếp thành phố · tỉnh; khu vực tỉnh xem theo quận · huyện', '広域市・道は直通 · 道地域は市・郡別案内', '廣域市・道直通 · 道地區依市・郡查詢') + '</em></span></a>'
       + '<a class="dw-item" href="/public/ars-directory/#gas" id="' + p + 'BillGas"><span class="dw-emo" aria-hidden="true">🔥</span><span class="dw-txt"><b>' + L5('③ 도시가스 ARS', '③ City gas ARS', '③ Gas đô thị ARS', '③ 都市ガス ARS', '③ 都市瓦斯 ARS') + '</b><em>' + L5('34개사 대표번호 · 긴급·누출 신고 분리', "34 suppliers' main numbers · emergency leak line separate", 'Số chính thức 34 công ty · tách riêng số khẩn cấp báo rò rỉ', '34社の代表番号 · 緊急・漏洩通報は別表示', '34 家代表號 · 緊急／外洩專線分開標示') + '</em></span></a>'
-      + '<a class="dw-item" href="/public/notice/" id="' + p + 'NoticeDemo"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('④ 고지서·체납 외국어 통역', '④ Bills & overdue notices in your language', '④ Giấy báo, thông báo nợ bằng tiếng của bạn', '④ 請求書・滞納案内の外国語通訳', '④ 以母語看帳單・欠繳通知') + '</b><em>' + L5('고지서·체납 안내문 내 언어로 보기', 'Read bill & overdue notices in your language', 'Xem giấy báo, thông báo nợ bằng tiếng của bạn', '請求書・滞納案内を母語で読む', '以母語閱讀帳單・欠繳通知') + '</em></span></a>';
+      + '<a class="dw-item" href="/public/ars-directory/#nts" id="' + p + 'BillNts"><span class="dw-emo" aria-hidden="true">📑</span><span class="dw-txt"><b>' + L5('④ 국세청 126', '④ National Tax Service 126', '④ Cục Thuế Quốc gia 126', '④ 国税庁 126', '④ 国税厅 126') + '</b><em>' + L5('국세상담 126 · 고지·환급 1544-9944', 'Tax helpline 126 · bills & refunds 1544-9944', 'Tư vấn thuế 126 · thông báo & hoàn thuế 1544-9944', '国税相談 126 · 通知・還付 1544-9944', '国税咨询 126 · 通知·退税 1544-9944') + '</em></span></a>'
+      + '<a class="dw-item" href="/public/ars-directory/#police" id="' + p + 'BillPolice"><span class="dw-emo" aria-hidden="true">🚓</span><span class="dw-txt"><b>' + L5('⑤ 경찰청 182·과태료', '⑤ Police 182 · traffic fines', '⑤ Cảnh sát 182 · tiền phạt', '⑤ 警察庁 182・反則金', '⑤ 警察厅 182·罚款') + '</b><em>' + L5('182 상담 · 이파인(efine.go.kr) 조회·납부', '182 helpline · check & pay on eFINE (efine.go.kr)', 'Tư vấn 182 · tra cứu & nộp tại eFINE (efine.go.kr)', '182 相談 · eFINE(efine.go.kr) 照会・納付', '182 咨询 · eFINE(efine.go.kr) 查询·缴纳') + '</em></span></a>'
+      + '<a class="dw-item" href="/public/notice/" id="' + p + 'NoticeDemo"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('⑥ 고지서·체납 외국어 통역', '⑥ Bills & overdue notices in your language', '⑥ Giấy báo, thông báo nợ bằng tiếng của bạn', '⑥ 請求書・滞納案内の外国語通訳', '⑥ 以母語看帳單・欠繳通知') + '</b><em>' + L5('고지서·체납 안내문 내 언어로 보기', 'Read bill & overdue notices in your language', 'Xem giấy báo, thông báo nợ bằng tiếng của bạn', '請求書・滞納案内を母語で読む', '以母語閱讀帳單・欠繳通知') + '</em></span></a>';
   }
 
   /* 손님 모드 서랍 — 소비자용 「매장 찾기」와 사장님용 「매장 등록」을 섹션으로 나눈다.
@@ -18502,7 +18505,7 @@
       html += '<a class="dw-item" href="/video/"><span class="dw-emo" aria-hidden="true">🎬</span><span class="dw-txt"><b>' + L5('소개 영상', 'Intro video', 'Video giới thiệu', '紹介動画', '介紹影片') + '</b><em>' + L5('30초 쇼츠 · 7분 전체 소개', '30-sec shorts · 7-min full intro', 'Shorts 30 giây · giới thiệu đầy đủ 7 phút', '30秒ショート・7分の全体紹介', '30 秒短片 · 7 分鐘完整介紹') + '</em></span></a>';
       /* 2027-01-01 — 손님 서랍 「🏛️ 전국 지자체 공공 안내」 1줄 → /public/ (전국 지자체 공식 창구 · 생활불편 민원 초안 · 소상공인24 공고) */
       html += '<a class="dw-item" href="/public/" id="drawerPublicGov"><span class="dw-emo" aria-hidden="true">🏛️</span><span class="dw-txt"><b>' + L5('전국 지자체 공공 안내', 'Local government public guide', 'Thông tin công cộng địa phương', '全国の自治体 公共案内', '全國地方政府 公共資訊') + '</b><em>' + L5('공식 창구 · 생활불편 민원 초안 · 소상공인24 공고', 'Official portals · complaint draft · small-business notices', 'Cổng chính thức · bản nháp khiếu nại · thông báo hỗ trợ doanh nghiệp nhỏ', '公式窓口・生活不便の苦情草案・小商工人向け公募', '官方窗口 · 生活不便陳情草稿 · 小商工人公告') + '</em></span></a>';
-      /* 2027-01-02 v303 — 공공·생활 요금 안내 한 묶음 (4항목 · 5개국어) */
+      /* 2027-01-02 v304 — 공공·생활 요금 안내 한 묶음 (6항목 · 5개국어) */
       html += publicBillRows('drawer');
       html += dwRow('📅', L5('내 예약/문의', 'My bookings & questions', 'Đặt chỗ & câu hỏi của tôi', '私の予約・問い合わせ', '我的預約與詢問'), L5('내가 정리한 예약·문의', 'My booking notes', 'Ghi chú đặt chỗ của tôi', '整理した予約・問い合わせ', '我整理的預約與詢問'), 'data-gmy="book"');
       html += dwRow('⭐', L5('내 리뷰/찜', 'My reviews & favorites', 'Đánh giá & yêu thích', '私の口コミ・お気に入り', '我的評論與收藏'), L5('내가 쓴 리뷰·찜한 가게', 'My reviews and saved shops', 'Đánh giá và quán đã thích', '書いた口コミ・お気に入り', '我寫的評論與收藏的店'), 'data-gmy="fav"');
@@ -18861,7 +18864,7 @@
   }
 
   /* 사장님 모드 서랍 — 딱 2축(내부·외부 AI 매니저)과 손님 화면 복귀만. 다른 사이트 링크는 두지 않는다. */
-  /* 2027-01-02 v303 — 사장님 서랍 공공·생활 요금 안내 한 묶음 (4항목 · 게스트 서랍과 같은 목적지) */
+  /* 2027-01-02 v304 — 사장님 서랍 공공·생활 요금 안내 한 묶음 (6항목 · 게스트 서랍과 같은 목적지) */
   function publicLifeRows() {
     return publicBillRows('owDrawer');
   }
