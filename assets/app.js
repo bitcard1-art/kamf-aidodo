@@ -5433,6 +5433,15 @@
             '<p class="df-empty" id="dirEmpty" hidden>' + L5('조건에 맞는 매장이 없습니다. 조건을 줄이거나 지우고 다시 찾아보세요.', 'No store matches. Try removing a condition.', 'Không có quán phù hợp. Hãy bỏ bớt điều kiện.', '条件に合う店舗がありません。条件を減らしてみてください。', '沒有符合的店家。請減少條件後再試。') + '</p>' +
             '<div class="df-scan-note" id="dfScanNote" hidden></div>' +
             '<div class="ik-scan" id="ikScan" hidden></div>' +
+            /* 2027-01-02 v303 — 매장 목록 하단 「38개국」 배지/스트립 (5개국어 자동 전환 · 공공·생활 요금 안내로) */
+            '<a class="c38-strip" id="c38Strip" href="/public/ars-directory/">' +
+              '<span class="c38-flag" aria-hidden="true">🌐</span>' +
+              '<span class="c38-tx">' +
+                '<b>' + L5('38개국 · 5개국어(KO·EN·VI·JA·ZH)에서 함께 쓰는 캄프', '38 countries & regions · KAMF used together in 5 languages (KO·EN·VI·JA·ZH)', '38 quốc gia · vùng lãnh thổ · KAMF dùng chung bằng 5 ngôn ngữ (KO·EN·VI·JA·ZH)', '38の国・地域 · 5言語（KO・EN・VI・JA・ZH）で一緒に使うKAMF', '38 個國家・地區 · 5 種語言（KO·EN·VI·JA·ZH）一起使用的 KAMF') + '</b>' +
+                '<em>' + L5('공공·생활 요금 안내: 한국(KR) 우선 오픈 · 순차 확장', 'Public & utility bill guides: Korea (KR) opened first · rolling out gradually', 'Hướng dẫn thuế · phí công & sinh hoạt: Hàn Quốc (KR) mở trước · mở rộng dần', '公共・生活料金のご案内：韓国（KR）先行オープン · 順次拡大', '公共・生活費用指南：韓國（KR）優先開放 · 逐步擴展') + '</em>' +
+              '</span>' +
+              '<span class="c38-go" aria-hidden="true">→</span>' +
+            '</a>' +
           '</aside>' +
         '</div>' +
       '</section>' +
@@ -18457,6 +18466,19 @@
       '<span class="dw-txt"><b>' + title + '</b>' + (sub ? '<em>' + sub + '</em>' : '') + '</span></button>';
   }
 
+  /* ── 2027-01-02 v303 — ☰ 서랍「공공·생활 요금 안내」 한 묶음 (4항목 · 5개국어) ──
+     흩어져 있던 「ARS로 세금·요금 납부」·「고지서·체납 안내 외국어로」를 한 묶음으로 정리.
+     ① 지방세 ARS(위택스 142-211 · 서울 1599-3900 + /public/ars/ 원스톱 시연)
+     ② 상하수도 ARS ③ 도시가스 ARS(34개사 · 긴급·누출 신고 분리) ④ 고지서·체납 외국어 통역 */
+  function publicBillRows(prefix) {
+    var p = prefix || 'drawer';
+    return '<p class="dw-kicker is-main" id="' + p + 'BillsKicker">☎️ ' + L5('공공·생활 요금 안내', 'Public & utility bill guides', 'Hướng dẫn thuế · phí công & sinh hoạt', '公共・生活料金のご案内', '公共・生活費用指南') + '</p>'
+      + '<a class="dw-item" href="/public/ars-directory/#tax" id="' + p + 'BillTax"><span class="dw-emo" aria-hidden="true">🧾</span><span class="dw-txt"><b>' + L5('① 지방세 ARS', '① Local tax ARS', '① Thuế địa phương ARS', '① 地方税 ARS', '① 地方稅 ARS') + '</b><em>' + L5('위택스 142-211 · 서울 1599-3900', 'Wetax 142-211 · Seoul 1599-3900', 'Wetax 142-211 · Seoul 1599-3900', 'ウィテックス 142-211 · ソウル 1599-3900', 'Wetax 142-211 · 首爾 1599-3900') + '</em></span></a>'
+      + '<a class="dw-item" href="/public/ars-directory/#water" id="' + p + 'BillWater"><span class="dw-emo" aria-hidden="true">💧</span><span class="dw-txt"><b>' + L5('② 상하수도 ARS', '② Water & sewer ARS', '② Cấp · thoát nước ARS', '② 上下水道 ARS', '② 自來水・下水道 ARS') + '</b><em>' + L5('광역시·도 직통 · 도 지역은 시·군별 안내', 'Direct lines for metro cities & provinces · county list for provinces', 'Đường dây trực tiếp thành phố · tỉnh; khu vực tỉnh xem theo quận · huyện', '広域市・道は直通 · 道地域は市・郡別案内', '廣域市・道直通 · 道地區依市・郡查詢') + '</em></span></a>'
+      + '<a class="dw-item" href="/public/ars-directory/#gas" id="' + p + 'BillGas"><span class="dw-emo" aria-hidden="true">🔥</span><span class="dw-txt"><b>' + L5('③ 도시가스 ARS', '③ City gas ARS', '③ Gas đô thị ARS', '③ 都市ガス ARS', '③ 都市瓦斯 ARS') + '</b><em>' + L5('34개사 대표번호 · 긴급·누출 신고 분리', "34 suppliers' main numbers · emergency leak line separate", 'Số chính thức 34 công ty · tách riêng số khẩn cấp báo rò rỉ', '34社の代表番号 · 緊急・漏洩通報は別表示', '34 家代表號 · 緊急／外洩專線分開標示') + '</em></span></a>'
+      + '<a class="dw-item" href="/public/notice/" id="' + p + 'NoticeDemo"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('④ 고지서·체납 외국어 통역', '④ Bills & overdue notices in your language', '④ Giấy báo, thông báo nợ bằng tiếng của bạn', '④ 請求書・滞納案内の外国語通訳', '④ 以母語看帳單・欠繳通知') + '</b><em>' + L5('고지서·체납 안내문 내 언어로 보기', 'Read bill & overdue notices in your language', 'Xem giấy báo, thông báo nợ bằng tiếng của bạn', '請求書・滞納案内を母語で読む', '以母語閱讀帳單・欠繳通知') + '</em></span></a>';
+  }
+
   /* 손님 모드 서랍 — 소비자용 「매장 찾기」와 사장님용 「매장 등록」을 섹션으로 나눈다.
      · 등록 입구는 하나(매장 정보 입력 · QR 등록)만 둔다.
      · 상단 손님 메뉴에는 손님 항목만, 사장님 항목은 「사장님 · 매장 등록」 섹션에 모은다.
@@ -18480,9 +18502,8 @@
       html += '<a class="dw-item" href="/video/"><span class="dw-emo" aria-hidden="true">🎬</span><span class="dw-txt"><b>' + L5('소개 영상', 'Intro video', 'Video giới thiệu', '紹介動画', '介紹影片') + '</b><em>' + L5('30초 쇼츠 · 7분 전체 소개', '30-sec shorts · 7-min full intro', 'Shorts 30 giây · giới thiệu đầy đủ 7 phút', '30秒ショート・7分の全体紹介', '30 秒短片 · 7 分鐘完整介紹') + '</em></span></a>';
       /* 2027-01-01 — 손님 서랍 「🏛️ 전국 지자체 공공 안내」 1줄 → /public/ (전국 지자체 공식 창구 · 생활불편 민원 초안 · 소상공인24 공고) */
       html += '<a class="dw-item" href="/public/" id="drawerPublicGov"><span class="dw-emo" aria-hidden="true">🏛️</span><span class="dw-txt"><b>' + L5('전국 지자체 공공 안내', 'Local government public guide', 'Thông tin công cộng địa phương', '全国の自治体 公共案内', '全國地方政府 公共資訊') + '</b><em>' + L5('공식 창구 · 생활불편 민원 초안 · 소상공인24 공고', 'Official portals · complaint draft · small-business notices', 'Cổng chính thức · bản nháp khiếu nại · thông báo hỗ trợ doanh nghiệp nhỏ', '公式窓口・生活不便の苦情草案・小商工人向け公募', '官方窗口 · 生活不便陳情草稿 · 小商工人公告') + '</em></span></a>';
-      /* 2027-01-02 v298 — 공공·생활민원 2줄: ARS 세금·요금 납부(#ars) · 고지서·체납 안내 외국어로(#notice) */
-      html += '<a class="dw-item" href="/public/ars/" id="drawerArsDemo"><span class="dw-emo" aria-hidden="true">☎️</span><span class="dw-txt"><b>' + L5('① ARS로 세금·요금 납부', '① Pay tax & bills by ARS', '① Nộp thuế, phí qua ARS', '① ARSで税金・料金を納付', '① 用 ARS 繳納稅金・費用') + '</b><em>' + L5('외국인이 내 언어로 ARS 납부 — 예시 시연', 'Foreign residents pay by ARS in their language — example demo', 'Người nước ngoài nộp qua ARS bằng tiếng của mình — mô phỏng ví dụ', '外国人が母語でARS納付 — 例のデモ', '外國人以母語用 ARS 繳納 — 範例演示') + '</em></span></a>';
-      html += '<a class="dw-item" href="/public/notice/" id="drawerNoticeDemo"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('② 고지서·체납 안내 외국어로', '② Bills & overdue notices in your language', '② Giấy báo, thông báo nợ bằng ngoại ngữ', '② 請求書・滞納案内を外国語で', '② 以母語看帳單・欠繳通知') + '</b><em>' + L5('고지서·체납 안내문 외국어로 보기 — 예시 시연', 'Read bill & overdue notices in your language — example demo', 'Xem giấy báo, thông báo nợ bằng tiếng của bạn — mô phỏng ví dụ', '請求書・滞納案内を母語で読む — 例のデモ', '以母語閱讀帳單・欠繳通知 — 範例演示') + '</em></span></a>';
+      /* 2027-01-02 v303 — 공공·생활 요금 안내 한 묶음 (4항목 · 5개국어) */
+      html += publicBillRows('drawer');
       html += dwRow('📅', L5('내 예약/문의', 'My bookings & questions', 'Đặt chỗ & câu hỏi của tôi', '私の予約・問い合わせ', '我的預約與詢問'), L5('내가 정리한 예약·문의', 'My booking notes', 'Ghi chú đặt chỗ của tôi', '整理した予約・問い合わせ', '我整理的預約與詢問'), 'data-gmy="book"');
       html += dwRow('⭐', L5('내 리뷰/찜', 'My reviews & favorites', 'Đánh giá & yêu thích', '私の口コミ・お気に入り', '我的評論與收藏'), L5('내가 쓴 리뷰·찜한 가게', 'My reviews and saved shops', 'Đánh giá và quán đã thích', '書いた口コミ・お気に入り', '我寫的評論與收藏的店'), 'data-gmy="fav"');
       html += '<p class="dw-kicker is-main">' + L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆') + '</p>';
@@ -18840,11 +18861,9 @@
   }
 
   /* 사장님 모드 서랍 — 딱 2축(내부·외부 AI 매니저)과 손님 화면 복귀만. 다른 사이트 링크는 두지 않는다. */
-  /* 2027-01-02 v298 — 사장님 서랍 공공·생활민원 2줄 (게스트 서랍과 같은 목적지) */
+  /* 2027-01-02 v303 — 사장님 서랍 공공·생활 요금 안내 한 묶음 (4항목 · 게스트 서랍과 같은 목적지) */
   function publicLifeRows() {
-    return '<p class="dw-kicker is-main">🏛️ ' + L5('공공·생활민원', 'Public & everyday services', 'Dịch vụ công & đời sống', '公共・生活窓口', '公共・生活事務') + '</p>' +
-      '<a class="dw-item" href="/public/ars/" id="owDrawerArsDemo"><span class="dw-emo" aria-hidden="true">☎️</span><span class="dw-txt"><b>' + L5('① ARS로 세금·요금 납부', '① Pay tax & bills by ARS', '① Nộp thuế, phí qua ARS', '① ARSで税金・料金を納付', '① 用 ARS 繳納稅金・費用') + '</b><em>' + L5('외국인이 내 언어로 ARS 납부 — 예시 시연', 'Foreign residents pay by ARS in their language — example demo', 'Người nước ngoài nộp qua ARS bằng tiếng của mình — mô phỏng ví dụ', '外国人が母語でARS納付 — 例のデモ', '外國人以母語用 ARS 繳納 — 範例演示') + '</em></span></a>' +
-      '<a class="dw-item" href="/public/notice/" id="owDrawerNoticeDemo"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('② 고지서·체납 안내 외국어로', '② Bills & overdue notices in your language', '② Giấy báo, thông báo nợ bằng ngoại ngữ', '② 請求書・滞納案内を外国語で', '② 以母語看帳單・欠繳通知') + '</b><em>' + L5('고지서·체납 안내문 외국어로 보기 — 예시 시연', 'Read bill & overdue notices in your language — example demo', 'Xem giấy báo, thông báo nợ bằng tiếng của bạn — mô phỏng ví dụ', '請求書・滞納案内を母語で読む — 例のデモ', '以母語閱讀帳單・欠繳通知 — 範例演示') + '</em></span></a>';
+    return publicBillRows('owDrawer');
   }
 
   function renderOwnerDrawer() {

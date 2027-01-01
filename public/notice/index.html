@@ -392,6 +392,9 @@ body.s1 .ctrl{display:block;}
 }
 .foot-back{margin:12px 0 4px;text-align:center;font-size:13px;font-weight:800}
 .foot-back a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+/* v303 — 하단 1줄 보조 링크(잡) */
+.job-link{margin:4px 0 0;text-align:center;font-size:13px;font-weight:800;line-height:1.5}
+.job-link a{display:inline-block; max-width:100%; min-height:44px; padding:9px 13px; border-radius:12px; background:#fff; border:1.5px solid var(--line); color:var(--navy); text-decoration:none; overflow-wrap:anywhere}
 /* ── v299 split pages: header back link + 4-language row + ARS original/translation 2-layer ── */
 .head-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px 5px;}
 .brand{flex:1 1 auto; min-width:0;}
@@ -464,6 +467,7 @@ body.s1 main{padding-bottom:184px;}
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
         <span data-i18n="safety">안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.</span>
       </div>
+      <p class="job-link"><a href="https://job.aidodo.kr" target="_blank" rel="noopener noreferrer" data-i18n="jobLink">일자리·체류·생활 고민이 있으신가요? 잡(job.aidodo.kr)에서 확인해 보세요 →</a></p>
       <p class="foot-brand" data-i18n="footBrand"></p>
       <p class="foot-back"><a href="/public/" data-i18n="backLink">← 캄프 공공 안내로</a></p>
     </footer>
@@ -536,7 +540,8 @@ const D = {
     kioskHours: `평일 09:00–18:00 (예시)`,
     kioskFeat: `배리어프리 키오스크: 큰 글씨 · 음성 안내 · 휠체어 높이`,
     kioskPrep: `준비물: 고지서 또는 납부번호 (기관에 따라 다를 수 있어요)`,
-    kioskNote: `위치·운영시간은 예시입니다. 방문 전 실제 기관 안내를 확인하세요.`
+    kioskNote: `위치·운영시간은 예시입니다. 방문 전 실제 기관 안내를 확인하세요.`,
+    jobLink: `일자리·체류·생활 고민이 있으신가요? 잡(job.aidodo.kr)에서 확인해 보세요 →`
   },
 
   vi: {
@@ -591,7 +596,8 @@ const D = {
     kioskHours: `Ngày thường 09:00–18:00 (ví dụ)`,
     kioskFeat: `Kiosk barrier-free: chữ lớn · hướng dẫn bằng giọng nói · độ cao xe lăn`,
     kioskPrep: `Chuẩn bị: giấy báo hoặc mã thanh toán (tùy cơ quan)`,
-    kioskNote: `Vị trí, giờ hoạt động là ví dụ. Hãy kiểm tra thông tin thật của cơ quan trước khi đến.`
+    kioskNote: `Vị trí, giờ hoạt động là ví dụ. Hãy kiểm tra thông tin thật của cơ quan trước khi đến.`,
+    jobLink: `Cần hỗ trợ về việc làm, cư trú, đời sống tại Hàn? Xem tại Job (job.aidodo.kr) →`
   },
 
   zh: {
@@ -646,7 +652,8 @@ const D = {
     kioskHours: `工作日 09:00–18:00（示例）`,
     kioskFeat: `无障碍自助机：大字 · 语音提示 · 轮椅高度`,
     kioskPrep: `准备物品：账单或缴费编号（各机关可能不同）`,
-    kioskNote: `位置·营业时间为示例。前往前请确认实际机关指引。`
+    kioskNote: `位置·营业时间为示例。前往前请确认实际机关指引。`,
+    jobLink: `在韩国遇到工作、签证或生活困扰？前往 Job (job.aidodo.kr) 查看 →`
   },
 
   en: {
@@ -701,7 +708,8 @@ const D = {
     kioskHours: `Weekdays 09:00–18:00 (example)`,
     kioskFeat: `Barrier-free kiosk: large text · voice guidance · wheelchair height`,
     kioskPrep: `Bring: the bill or payment number (may vary by office)`,
-    kioskNote: `Location and hours are examples. Check the office's actual information before you go.`
+    kioskNote: `Location and hours are examples. Check the office's actual information before you go.`,
+    jobLink: `Need help with work, visa, or life in Korea? Check Job (job.aidodo.kr) →`
   }
 };
 

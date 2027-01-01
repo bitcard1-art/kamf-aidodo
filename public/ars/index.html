@@ -392,6 +392,9 @@ body.s1 .ctrl{display:block;}
 }
 .foot-back{margin:12px 0 4px;text-align:center;font-size:13px;font-weight:800}
 .foot-back a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+/* v303 — 하단 1줄 보조 링크(잡) */
+.job-link{margin:4px 0 0;text-align:center;font-size:13px;font-weight:800;line-height:1.5}
+.job-link a{display:inline-block; max-width:100%; min-height:44px; padding:9px 13px; border-radius:12px; background:#fff; border:1.5px solid var(--line); color:var(--navy); text-decoration:none; overflow-wrap:anywhere}
 /* ── v299 split pages: header back link + 4-language row + ARS original/translation 2-layer ── */
 .head-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px 5px;}
 .brand{flex:1 1 auto; min-width:0;}
@@ -516,26 +519,26 @@ body.s1 main{padding-bottom:184px;}
   </header>
 
   <main id="main">
-    <section class="tour" id="tour" aria-label="원스톱 전체 시연 자동 재생">
+    <section class="tour" id="tour" aria-label="원스톱 전체 시연 자동 재생" data-i18n-aria="tAriaSection">
       <div class="tour-top">
-        <button type="button" class="tour-start" id="tourStart" data-tour-act="start" aria-label="전체 시연 자동 재생 (처음 → 끝)">
+        <button type="button" class="tour-start" id="tourStart" data-tour-act="start" aria-label="전체 시연 자동 재생 (처음 → 끝)" data-i18n-aria="tAriaStart">
           <span class="tour-start-ic" aria-hidden="true">▶</span>
-          <span class="tour-start-tx">전체 시연 자동 재생 <span class="tour-start-sub">(처음 → 끝)</span></span>
+          <span class="tour-start-tx"><span data-i18n="tStart">전체 시연 자동 재생</span> <span class="tour-start-sub" data-i18n="tStartSub">(처음 → 끝)</span></span>
         </button>
-        <span class="tour-langbadge" id="tourLangBadge">베트남어 시연</span>
+        <span class="tour-langbadge" id="tourLangBadge" data-i18n="tBadge">베트남어 시연</span>
       </div>
-      <p class="tour-hint">버튼 1번으로 전화 연결음 → 한국어 ARS 원문 → 실시간 통역 → 키패드 자동 입력 → 완료(본인 승인 대기)까지 자동으로 이어집니다. 소리를 켜 주세요.</p>
+      <p class="tour-hint" data-i18n="tHint">버튼 1번으로 전화 연결음 → 한국어 ARS 원문 → 실시간 통역 → 키패드 자동 입력 → 완료(본인 승인 대기)까지 자동으로 이어집니다. 소리를 켜 주세요.</p>
       <div class="tour-run" id="tourRun" hidden>
         <div class="tour-runhead">
           <span class="tour-count" id="tourCount">1 / 6</span>
-          <span class="tour-langbadge" id="tourLangBadge2">베트남어 시연</span>
+          <span class="tour-langbadge" id="tourLangBadge2" data-i18n="tBadge">베트남어 시연</span>
         </div>
-        <p class="tour-status" id="tourStatus" aria-live="polite">전화 연결 중…</p>
-        <div class="tour-track" role="progressbar" aria-label="전체 시연 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tourTrack"><div class="tour-fill" id="tourFill"></div></div>
-        <ol class="tour-steps" id="tourSteps" aria-label="전체 시연 6단계"></ol>
+        <p class="tour-status" id="tourStatus" aria-live="polite" data-i18n="tConnecting">전화 연결 중…</p>
+        <div class="tour-track" role="progressbar" aria-label="전체 시연 진행" data-i18n-aria="tAriaRun" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tourTrack"><div class="tour-fill" id="tourFill"></div></div>
+        <ol class="tour-steps" id="tourSteps" aria-label="전체 시연 6단계" data-i18n-aria="tAriaSteps"></ol>
         <div class="tour-ctrls">
-          <button type="button" class="btn btn-ghost" id="tourPause" data-tour-act="pause">⏸ 일시정지</button>
-          <button type="button" class="btn tour-stopbtn" id="tourStop" data-tour-act="stop">⏹ 정지</button>
+          <button type="button" class="btn btn-ghost" id="tourPause" data-tour-act="pause" data-i18n="tPause">⏸ 일시정지</button>
+          <button type="button" class="btn tour-stopbtn" id="tourStop" data-tour-act="stop" data-i18n="tStop">⏹ 정지</button>
         </div>
       </div>
     </section>
@@ -563,6 +566,7 @@ body.s1 main{padding-bottom:184px;}
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
         <span data-i18n="safety">안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.</span>
       </div>
+      <p class="job-link"><a href="https://job.aidodo.kr" target="_blank" rel="noopener noreferrer" data-i18n="jobLink">일자리·체류·생활 고민이 있으신가요? 잡(job.aidodo.kr)에서 확인해 보세요 →</a></p>
       <p class="foot-brand" data-i18n="footBrand"></p>
       <p class="foot-back"><a href="/public/" data-i18n="backLink">← 캄프 공공 안내로</a></p>
     </footer>
@@ -577,8 +581,8 @@ body.s1 main{padding-bottom:184px;}
     <button type="button" class="btn" id="btnAuto">▶</button>
   </div>
   <div class="ctrl-tour" id="ctrlTour" hidden>
-    <button type="button" class="btn btn-ghost" id="ctrlTourPause" data-tour-act="pause">⏸ 일시정지</button>
-    <button type="button" class="btn tour-stopbtn" id="ctrlTourStop" data-tour-act="stop">⏹ 정지</button>
+    <button type="button" class="btn btn-ghost" id="ctrlTourPause" data-tour-act="pause" data-i18n="tPause">⏸ 일시정지</button>
+    <button type="button" class="btn tour-stopbtn" id="ctrlTourStop" data-tour-act="stop" data-i18n="tStop">⏹ 정지</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -682,7 +686,33 @@ const D = {
     recRows: [[`세목`, `자동차세`], [`금액`, `187,000원`], [`납부일`, `2027-01-02`], [`보관`, `수납 완료 문자 원문 + 요약`]],
     recFoot: `예시 기록입니다. 실제 기록은 지자체 수납 결과와 휴대폰 문자를 기준으로 합니다.`,
 
-    cPrev: `← 이전`, cNext: `다음 →`, cAuto: `▶ 자동 재생`, cStop: `■ 정지`, cRestart: `↺ 처음부터`
+    cPrev: `← 이전`, cNext: `다음 →`, cAuto: `▶ 자동 재생`, cStop: `■ 정지`, cRestart: `↺ 처음부터`,
+
+    /* v303 — 전체 시연(투어) 문구: 선택 언어에 맞춰 통일 (플레이어 컨트롤·완료 카드 포함) */
+    tAriaSection: `원스톱 전체 시연 자동 재생`, tAriaStart: `전체 시연 자동 재생 (처음 → 끝)`,
+    tAriaRun: `전체 시연 진행`, tAriaSteps: `전체 시연 6단계`,
+    tStart: `전체 시연 자동 재생`, tStartSub: `(처음 → 끝)`,
+    tHint: `버튼 1번으로 전화 연결음 → 한국어 ARS 원문 → 실시간 통역 → 키패드 자동 입력 → 완료(본인 승인 대기)까지 자동으로 이어집니다. 소리를 켜 주세요.`,
+    tBadge: `한국어(쉬운 말) 시연`, tLangName: `한국어(쉬운 말)`, tConnecting: `전화 연결 중…`,
+    tStages: [`연결`, `원문 1`, `통역 1`, `키패드`, `원문 2·통역`, `승인 대기`],
+    tCues: [
+      { short: `전화 연결`, status: `○○시 지방세 ARS(예시) 연결됨` },
+      { short: `한국어 ARS 원문 1`, status: `한국어 ARS 원문 1 재생 중 — 메뉴 안내` },
+      { short: `실시간 통역 1`, status: `실시간 통역 1 재생 중` },
+      { short: `키패드 2번 입력`, status: `키패드 2번 자동 입력 — AI가 ‘2번: 자동차세’를 대신 눌렀어요` },
+      { short: `한국어 ARS 원문 2`, status: `한국어 ARS 원문 2 재생 중 — 수용가번호 안내` },
+      { short: `실시간 통역 2`, status: `실시간 통역 2 재생 중` },
+      { short: `키패드 10자리 입력`, status: `키패드 자동 입력 — AI가 수용가번호 10자리를 대신 눌러요` },
+      { short: `한국어 ARS 원문 3`, status: `한국어 ARS 원문 3 재생 중 — 조회 결과` },
+      { short: `실시간 통역 3`, status: `실시간 통역 3 재생 중` },
+      { short: `완료 — 본인 승인 대기`, status: `완료 — 본인 승인 대기 · 실제 결제는 본인 확인 후 직접` }
+    ],
+    tConnected: `○○시 지방세 ARS(예시) 연결됨`, tPressBadge: `AI가 ‘2번: 자동차세’를 대신 눌렀어요`,
+    tPause: `⏸ 일시정지`, tResume: `▶ 계속`, tRestart: `↺ 처음부터 다시`, tStop: `⏹ 정지`, tClose: `✕ 닫기`,
+    tDoneHead: `자동 시연 완료 — 여기서 멈춥니다`,
+    tDoneBody: `실제 결제는 본인 확인 후 직접 눌러 주세요. <b>(예시 시연 · 실제 납부 아님)</b>`,
+    tSynth: ` (음성합성)`,
+    jobLink: `일자리·체류·생활 고민이 있으신가요? 잡(job.aidodo.kr)에서 확인해 보세요 →`
   },
 
   vi: {
@@ -759,7 +789,33 @@ const D = {
     recRows: [[`Loại thuế`, `Thuế ô tô`], [`Số tiền`, `187.000 won`], [`Ngày nộp`, `02/01/2027`], [`Lưu trữ`, `Tin nhắn gốc + tóm tắt`]],
     recFoot: `Đây là bản ghi ví dụ. Bản ghi thật căn cứ theo kết quả thu của chính quyền và tin nhắn điện thoại.`,
 
-    cPrev: `← Trước`, cNext: `Tiếp →`, cAuto: `▶ Tự chạy`, cStop: `■ Dừng`, cRestart: `↺ Chạy lại`
+    cPrev: `← Trước`, cNext: `Tiếp →`, cAuto: `▶ Tự chạy`, cStop: `■ Dừng`, cRestart: `↺ Chạy lại`,
+
+    /* v303 — tour strings */
+    tAriaSection: `Tự động phát toàn bộ mô phỏng một chạm`, tAriaStart: `Tự động phát toàn bộ mô phỏng (đầu → cuối)`,
+    tAriaRun: `Tiến độ toàn bộ mô phỏng`, tAriaSteps: `6 bước mô phỏng toàn bộ`,
+    tStart: `Tự chạy toàn bộ mô phỏng`, tStartSub: `(đầu → cuối)`,
+    tHint: `Chỉ 1 lần nhấn: chuông kết nối → ARS tiếng Hàn nguyên bản → dịch trực tiếp → tự bấm bàn phím → hoàn tất (chờ bạn duyệt). Hãy bật âm thanh.`,
+    tBadge: `Mô phỏng Tiếng Việt`, tLangName: `Tiếng Việt`, tConnecting: `Đang kết nối cuộc gọi…`,
+    tStages: [`Kết nối`, `Nguyên bản 1`, `Dịch 1`, `Bàn phím`, `Nguyên bản 2·Dịch`, `Chờ duyệt`],
+    tCues: [
+      { short: `Kết nối`, status: `Đã kết nối ARS thuế địa phương ○○ (ví dụ)` },
+      { short: `ARS tiếng Hàn 1`, status: `Đang phát nguyên bản ARS tiếng Hàn 1 — hướng dẫn menu` },
+      { short: `Dịch trực tiếp 1`, status: `Đang phát bản dịch trực tiếp 1` },
+      { short: `Bấm phím 2`, status: `Tự bấm phím 2 — AI đã bấm hộ ‘2: thuế ô tô’` },
+      { short: `ARS tiếng Hàn 2`, status: `Đang phát nguyên bản ARS tiếng Hàn 2 — hướng dẫn số hộ dùng` },
+      { short: `Dịch trực tiếp 2`, status: `Đang phát bản dịch trực tiếp 2` },
+      { short: `Bấm 10 chữ số`, status: `Tự bấm bàn phím — AI đang bấm hộ 10 chữ số số hộ dùng` },
+      { short: `ARS tiếng Hàn 3`, status: `Đang phát nguyên bản ARS tiếng Hàn 3 — kết quả tra cứu` },
+      { short: `Dịch trực tiếp 3`, status: `Đang phát bản dịch trực tiếp 3` },
+      { short: `Hoàn tất — chờ bạn duyệt`, status: `Hoàn tất — chờ bạn duyệt · thanh toán do chính bạn tự bấm` }
+    ],
+    tConnected: `Đã kết nối ARS thuế địa phương ○○ (ví dụ)`, tPressBadge: `AI đã bấm hộ ‘2: thuế ô tô’`,
+    tPause: `⏸ Tạm dừng`, tResume: `▶ Tiếp tục`, tRestart: `↺ Chạy lại từ đầu`, tStop: `⏹ Dừng`, tClose: `✕ Đóng`,
+    tDoneHead: `Đã tự chạy xong mô phỏng — dừng tại đây`,
+    tDoneBody: `Thanh toán thật do chính bạn tự bấm sau khi xác nhận. <b>(Mô phỏng ví dụ · không nộp tiền thật)</b>`,
+    tSynth: ` (giọng tổng hợp)`,
+    jobLink: `Cần hỗ trợ về việc làm, cư trú, đời sống tại Hàn? Xem tại Job (job.aidodo.kr) →`
   },
 
   zh: {
@@ -836,7 +892,33 @@ const D = {
     recRows: [[`税种`, `汽车税`], [`金额`, `187,000韩元`], [`缴费日`, `2027-01-02`], [`保存`, `缴费短信原文 + 摘要`]],
     recFoot: `这是示例记录。实际记录以地方政府收款结果和手机短信为准。`,
 
-    cPrev: `← 上一步`, cNext: `下一步 →`, cAuto: `▶ 自动播放`, cStop: `■ 停止`, cRestart: `↺ 从头开始`
+    cPrev: `← 上一步`, cNext: `下一步 →`, cAuto: `▶ 自动播放`, cStop: `■ 停止`, cRestart: `↺ 从头开始`,
+
+    /* v303 — tour strings */
+    tAriaSection: `一键自动播放完整演示`, tAriaStart: `自动播放完整演示（从头 → 到尾）`,
+    tAriaRun: `整个演示进度`, tAriaSteps: `整个演示 6 个步骤`,
+    tStart: `自动播放完整演示`, tStartSub: `(从头 → 到尾)`,
+    tHint: `只需按一次：接通音 → 韩语 ARS 原文 → 实时翻译 → 自动按键 → 完成（等待本人确认）。请打开声音。`,
+    tBadge: `中文演示`, tLangName: `中文`, tConnecting: `正在接通电话…`,
+    tStages: [`连接`, `原文 1`, `翻译 1`, `键盘`, `原文 2·翻译`, `等待确认`],
+    tCues: [
+      { short: `电话接通`, status: `已接通○○市地方税 ARS（示例）` },
+      { short: `韩语 ARS 原文 1`, status: `正在播放韩语 ARS 原文 1 — 菜单说明` },
+      { short: `实时翻译 1`, status: `正在播放实时翻译 1` },
+      { short: `按键 2`, status: `自动按 2 号键 — AI 已替您按下“2：汽车税”` },
+      { short: `韩语 ARS 原文 2`, status: `正在播放韩语 ARS 原文 2 — 用户编号说明` },
+      { short: `实时翻译 2`, status: `正在播放实时翻译 2` },
+      { short: `按键 10 位`, status: `自动按键 — AI 正在替您按下用户编号 10 位` },
+      { short: `韩语 ARS 原文 3`, status: `正在播放韩语 ARS 原文 3 — 查询结果` },
+      { short: `实时翻译 3`, status: `正在播放实时翻译 3` },
+      { short: `完成 — 等待本人确认`, status: `完成 — 等待本人确认 · 实际缴费请本人确认后亲自按下` }
+    ],
+    tConnected: `已接通○○市地方税 ARS（示例）`, tPressBadge: `AI 已替您按下“2：汽车税”`,
+    tPause: `⏸ 暂停`, tResume: `▶ 继续`, tRestart: `↺ 从头再来`, tStop: `⏹ 停止`, tClose: `✕ 关闭`,
+    tDoneHead: `自动演示完成 — 在此停止`,
+    tDoneBody: `实际缴费请在本人确认后亲自按下。 <b>（示例演示 · 并非真实缴费）</b>`,
+    tSynth: `（语音合成）`,
+    jobLink: `在韩国遇到工作、签证或生活困扰？前往 Job (job.aidodo.kr) 查看 →`
   },
 
   en: {
@@ -913,7 +995,33 @@ const D = {
     recRows: [[`Tax`, `Car tax`], [`Amount`, `187,000 won`], [`Paid on`, `2 Jan 2027`], [`Stored`, `Original SMS + summary`]],
     recFoot: `This is an example record. Real records follow the local government's receipt and your phone SMS.`,
 
-    cPrev: `← Back`, cNext: `Next →`, cAuto: `▶ Auto play`, cStop: `■ Stop`, cRestart: `↺ Restart`
+    cPrev: `← Back`, cNext: `Next →`, cAuto: `▶ Auto play`, cStop: `■ Stop`, cRestart: `↺ Restart`,
+
+    /* v303 — tour strings */
+    tAriaSection: `Auto-play the full demo end to end`, tAriaStart: `Auto-play the full demo (start → end)`,
+    tAriaRun: `Full demo progress`, tAriaSteps: `Full demo steps (6)`,
+    tStart: `Auto-play the full demo`, tStartSub: `(start → end)`,
+    tHint: `One press runs it all: ring tone → Korean ARS original → live interpretation → automatic keypad input → done (waiting for your approval). Please turn the sound on.`,
+    tBadge: `English demo`, tLangName: `English`, tConnecting: `Connecting the call…`,
+    tStages: [`Connect`, `Original 1`, `Interpret 1`, `Keypad`, `Original 2·Interpret`, `Await approval`],
+    tCues: [
+      { short: `Call connect`, status: `Connected to ○○ City local tax ARS (example)` },
+      { short: `Korean ARS original 1`, status: `Playing Korean ARS original 1 — menu guide` },
+      { short: `Live interpretation 1`, status: `Playing live interpretation 1` },
+      { short: `Press key 2`, status: `Auto key 2 — the AI pressed “2: car tax” for you` },
+      { short: `Korean ARS original 2`, status: `Playing Korean ARS original 2 — account number guide` },
+      { short: `Live interpretation 2`, status: `Playing live interpretation 2` },
+      { short: `Type 10 digits`, status: `Auto keypad — the AI is entering your 10-digit account number` },
+      { short: `Korean ARS original 3`, status: `Playing Korean ARS original 3 — lookup result` },
+      { short: `Live interpretation 3`, status: `Playing live interpretation 3` },
+      { short: `Done — waiting for your approval`, status: `Done — waiting for your approval · you press pay yourself after checking` }
+    ],
+    tConnected: `Connected to ○○ City local tax ARS (example)`, tPressBadge: `The AI pressed “2: car tax” for you`,
+    tPause: `⏸ Pause`, tResume: `▶ Resume`, tRestart: `↺ Restart`, tStop: `⏹ Stop`, tClose: `✕ Close`,
+    tDoneHead: `Auto demo complete — stops here`,
+    tDoneBody: `Please press the actual payment yourself after confirming your identity. <b>(Example demo · no real payment)</b>`,
+    tSynth: ` (speech synthesis)`,
+    jobLink: `Need help with work, visa, or life in Korea? Check Job (job.aidodo.kr) →`
   }
 };
 
@@ -1155,19 +1263,20 @@ window.__kamfArsState = function(){
    완료(본인 승인 대기, 실제 결제 실행 없음).
    · 연결음·DTMF(키패드 삐) 는 Web Audio 로 브라우저 안에서 합성(외부 파일 없음)
    · mp3 재생 실패 → speechSynthesis → 그래도 안 되면 타이머 폴백(타임라인 유지) */
-const TOUR_LANGS = { ko: `한국어(쉬운 말)`, vi: `베트남어`, zh: `중국어`, en: `영어` };
-const TOUR_STAGES = [`연결`, `원문 1`, `통역 1`, `키패드`, `원문 2·통역`, `승인 대기`];
+/* v303 — 시연 문구는 전부 D[state.lang].t* 에서 읽는다 (선택 언어에 맞춰 통일) */
+function tourD(){ return D[state.lang]; }
+function tourCueTx(idx){ const a = tourD().tCues || []; return a[idx] || { short: ``, status: `` }; }
 const TOUR_CUES = [
-  { stage: 1, kind: `ring`, step: 2, ms: 760, w: 0.76, short: `전화 연결`, status: `○○시 지방세 ARS(예시) 연결됨` },
-  { stage: 2, kind: `audio`, key: `menu`, which: `ko`, step: 2, focus: `.ars2[data-ars="menu"] .ars2-raw`, w: 13.62, short: `한국어 ARS 원문 1`, status: `한국어 ARS 원문 1 재생 중 — 메뉴 안내` },
-  { stage: 3, kind: `audio`, key: `menu`, which: `tr`, focus: `.ars2[data-ars="menu"] .ars2-tr`, w: 10.44, short: `실시간 통역 1`, status: `실시간 통역 1 재생 중` },
-  { stage: 4, kind: `key2`, step: 2, digit: `2`, ms: 1000, w: 1.0, short: `키패드 2번 입력`, status: `키패드 2번 자동 입력 — AI가 ‘2번: 자동차세’를 대신 눌렀어요` },
-  { stage: 5, kind: `audio`, key: `ask`, which: `ko`, step: 3, focus: `.ars2[data-ars="ask"] .ars2-raw`, w: 4.21, short: `한국어 ARS 원문 2`, status: `한국어 ARS 원문 2 재생 중 — 수용가번호 안내` },
-  { stage: 5, kind: `audio`, key: `ask`, which: `tr`, focus: `.ars2[data-ars="ask"] .ars2-tr`, w: 3.97, short: `실시간 통역 2`, status: `실시간 통역 2 재생 중` },
-  { stage: 5, kind: `digits`, digits: `1234567890`, w: 1.9, short: `키패드 10자리 입력`, status: `키패드 자동 입력 — AI가 수용가번호 10자리를 대신 눌러요` },
-  { stage: 5, kind: `audio`, key: `result`, which: `ko`, focus: `#s3result .ars2[data-ars="result"] .ars2-raw`, w: 7.84, short: `한국어 ARS 원문 3`, status: `한국어 ARS 원문 3 재생 중 — 조회 결과` },
-  { stage: 5, kind: `audio`, key: `result`, which: `tr`, focus: `#s3result .ars2[data-ars="result"] .ars2-tr`, w: 7.22, short: `실시간 통역 3`, status: `실시간 통역 3 재생 중` },
-  { stage: 6, kind: `done`, w: 0.5, short: `완료 — 본인 승인 대기`, status: `완료 — 본인 승인 대기 · 실제 결제는 본인 확인 후 직접` }
+  { stage: 1, kind: `ring`, step: 2, ms: 760, w: 0.76 },
+  { stage: 2, kind: `audio`, key: `menu`, which: `ko`, step: 2, focus: `.ars2[data-ars="menu"] .ars2-raw`, w: 13.62 },
+  { stage: 3, kind: `audio`, key: `menu`, which: `tr`, focus: `.ars2[data-ars="menu"] .ars2-tr`, w: 10.44 },
+  { stage: 4, kind: `key2`, step: 2, digit: `2`, ms: 1000, w: 1.0 },
+  { stage: 5, kind: `audio`, key: `ask`, which: `ko`, step: 3, focus: `.ars2[data-ars="ask"] .ars2-raw`, w: 4.21 },
+  { stage: 5, kind: `audio`, key: `ask`, which: `tr`, focus: `.ars2[data-ars="ask"] .ars2-tr`, w: 3.97 },
+  { stage: 5, kind: `digits`, digits: `1234567890`, w: 1.9 },
+  { stage: 5, kind: `audio`, key: `result`, which: `ko`, focus: `#s3result .ars2[data-ars="result"] .ars2-raw`, w: 7.84 },
+  { stage: 5, kind: `audio`, key: `result`, which: `tr`, focus: `#s3result .ars2[data-ars="result"] .ars2-tr`, w: 7.22 },
+  { stage: 6, kind: `done`, w: 0.5 }
 ];
 const TOUR_TOTAL_W = TOUR_CUES.reduce(function(s, c){ return s + c.w; }, 0);
 const DTMF_TONES = { '1': [697, 1209], '2': [697, 1336], '3': [697, 1477], '4': [770, 1209], '5': [770, 1336], '6': [770, 1477], '7': [852, 1209], '8': [852, 1336], '9': [852, 1477], '*': [941, 1209], '0': [941, 1336], '#': [941, 1477] };
@@ -1189,7 +1298,7 @@ function tourStageStart(stage){
   }
   return 1;
 }
-function tourLangName(){ return TOUR_LANGS[state.lang] || TOUR_LANGS.vi; }
+function tourLangName(){ return tourD().tLangName || ``; }
 function tourProgress(frac){
   frac = Math.max(0, Math.min(1, frac || 0));
   const f = el(`tourFill`); if(f) f.style.width = (frac * 100).toFixed(1) + `%`;
@@ -1197,7 +1306,7 @@ function tourProgress(frac){
 }
 function tourRenderSteps(){
   const ol = el(`tourSteps`); if(!ol) return;
-  ol.innerHTML = TOUR_STAGES.map(function(lbl, i){
+  ol.innerHTML = (tourD().tStages || []).map(function(lbl, i){
     return `<li data-tour-step="${i + 1}"><span class="ts-num">${i + 1}</span><span class="ts-lbl">${lbl}</span></li>`;
   }).join(``);
 }
@@ -1209,7 +1318,7 @@ function tourUpdateSteps(stage){
   });
 }
 function tourSyncBadge(){
-  const txt = tourLangName() + ` 시연`;
+  const txt = tourD().tBadge || ``;
   [el(`tourLangBadge`), el(`tourLangBadge2`)].forEach(function(b){ if(b) b.textContent = txt; });
 }
 /* 하단 고정 바·패널의 일시정지/정지 문구를 현재 상태에 맞춘다 */
@@ -1217,8 +1326,9 @@ function tourSyncControls(){
   const paused = tour.phase === `paused`;
   const ended = tour.phase === `done`;
   const box = el(`tour`); if(box){ box.classList.toggle(`paused`, paused); }
-  const pTxt = ended ? `↺ 처음부터 다시` : (paused ? `▶ 계속` : `⏸ 일시정지`);
-  const sTxt = ended ? `✕ 닫기` : `⏹ 정지`;
+  const td = tourD();
+  const pTxt = ended ? td.tRestart : (paused ? td.tResume : td.tPause);
+  const sTxt = ended ? td.tClose : td.tStop;
   [el(`tourPause`), el(`ctrlTourPause`)].forEach(function(b){ if(b) b.textContent = pTxt; });
   [el(`tourStop`), el(`ctrlTourStop`)].forEach(function(b){ if(b) b.textContent = sTxt; });
 }
@@ -1330,7 +1440,7 @@ function tourCloseUI(){
 }
 function tourUpdateUI(c){
   const isTr = c.which === `tr`;
-  const status = c.status + (isTr ? ` · ${tourLangName()}` : ``);
+  const status = (tourCueTx(tour.cue).status || ``) + (isTr ? ` · ${tourLangName()}` : ``);
   const cnt = el(`tourCount`); if(cnt) cnt.textContent = c.stage + ` / 6`;
   const stt = el(`tourStatus`); if(stt) stt.textContent = status;
   tourSyncBadge();
@@ -1355,7 +1465,7 @@ function tourPlayCue(idx, token){
     if(tx && !tx.querySelector(`.tour-callok`)){
       const sp = document.createElement(`span`);
       sp.className = `tour-callok`;
-      sp.textContent = `○○시 지방세 ARS(예시) 연결됨`;
+      sp.textContent = tourD().tConnected;
       tx.appendChild(sp);
     }
     tourRing();
@@ -1423,7 +1533,7 @@ function tourSpeechFallback(token, text, tag, idx, done){
   const est = Math.max(1800, Math.round((text || ``).length * 85 + 1200));
   tourLog(`fallback:${idx}`);
   const stt = el(`tourStatus`);
-  if(stt) stt.textContent = c.status + (c.which === `tr` ? ` · ${tourLangName()}` : ``) + ` (음성합성)`;
+  if(stt) stt.textContent = (tourCueTx(idx).status || ``) + (c.which === `tr` ? ` · ${tourLangName()}` : ``) + (tourD().tSynth || ``);
   let spoke = false;
   try {
     if(window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== `undefined`){
@@ -1450,7 +1560,7 @@ function tourKey2(c, idx, token){
   if(log && !log.querySelector(`.tour-press-badge`)){
     const b = document.createElement(`span`);
     b.className = `tour-press-badge`;
-    b.textContent = `AI가 ‘2번: 자동차세’를 대신 눌렀어요`;
+    b.textContent = tourD().tPressBadge;
     log.appendChild(b);
   }
   tourDtmf(c.digit, 0.18);
@@ -1503,15 +1613,15 @@ function tourDone(token){
     const card = document.createElement(`div`);
     card.className = `tour-done`;
     card.id = `tourDoneCard`;
-    card.innerHTML = `<div class="td-head">✅ <span>자동 시연 완료 — 여기서 멈춥니다</span></div>`
-      + `<p class="td-body">실제 결제는 본인 확인 후 직접 눌러 주세요. <b>(예시 시연 · 실제 납부 아님)</b></p>`;
+    card.innerHTML = `<div class="td-head">✅ <span>${tourD().tDoneHead}</span></div>`
+      + `<p class="td-body">${tourD().tDoneBody}</p>`;
     /* 승인 버튼 바로 위에 붙여 안내와 버튼이 한 화면에 함께 보이게 */
     if(choice && choice.parentNode) choice.parentNode.insertBefore(card, choice);
     else st.insertBefore(card, st.firstChild);
   }
   if(choice) choice.classList.add(`tour-on`);
   const cnt = el(`tourCount`); if(cnt) cnt.textContent = `6 / 6`;
-  const stt = el(`tourStatus`); if(stt) stt.textContent = TOUR_CUES[TOUR_CUES.length - 1].status;
+  const stt = el(`tourStatus`); if(stt) stt.textContent = tourCueTx(TOUR_CUES.length - 1).status;
   tourUpdateSteps(6);
   tourProgress(1);
   tourSyncControls();
@@ -1774,11 +1884,11 @@ function renderCtrl(){
   if(ct) ct.hidden = !touring;
   if(row) row.hidden = touring;
   if(touring){
-    const c = TOUR_CUES[tour.cue] || {};
-    el(`ctrlInfo`).textContent = (tour.stage || 1) + ` / 6 · ` + (c.short || ``);
+    const tx = tourCueTx(tour.cue);
+    el(`ctrlInfo`).textContent = (tour.stage || 1) + ` / 6 · ` + (tx.short || ``);
     const pb = el(`ctrlTourPause`), sb = el(`ctrlTourStop`);
-    if(pb) pb.textContent = tour.phase === `paused` ? `▶ 계속` : `⏸ 일시정지`;
-    if(sb) sb.textContent = `⏹ 정지`;
+    if(pb) pb.textContent = tour.phase === `paused` ? d.tResume : d.tPause;
+    if(sb) sb.textContent = d.tStop;
     return;
   }
   el(`ctrlInfo`).textContent = state.step + ` / 5 · ` + d.s1steps[state.step - 1];
@@ -1849,7 +1959,10 @@ function applyStatic(){
     b.classList.toggle(`on`, on);
     b.setAttribute(`aria-pressed`, on ? `true` : `false`);
   });
+  tourRenderSteps();
+  if(tour.stage) tourUpdateSteps(tour.stage);
   tourSyncBadge();
+  tourSyncControls();
 }
 
 function setLang(l){

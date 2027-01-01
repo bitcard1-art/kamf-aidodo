@@ -190,15 +190,19 @@
           '<div id="bizBody"></div>' +
         '</details>' +
       '</section>' +
-      /* 2027-01-02 v298 — 공공·생활민원 2개 메뉴 카드 (시연 씬 딥링크 #ars · #notice) */
+      /* 2027-01-02 v298 — 공공·생활 요금 안내 메뉴 카드 (공식 ARS 번호표 · 시연 씬) */
       '<section class="card tools-card" id="publicTools" aria-labelledby="toolsTitle">' +
-        '<h2 class="tools-h" id="toolsTitle">공공·생활민원 바로가기</h2>' +
+        '<h2 class="tools-h" id="toolsTitle">공공·생활 요금 안내</h2>' +
+        '<a class="tool-link" id="toolArsDir" href="/public/ars-directory/">' +
+          '<span class="tool-t"><b>☎️ 공식 ARS 번호표 — 지방세 · 상하수도 · 도시가스</b><small>지방세 142-211 · 서울 1599-3900 · 도시가스 34개사(긴급번호 분리) — 한국(KR) 우선 오픈</small></span>' +
+          '<span class="tool-go" aria-hidden="true">→</span>' +
+        '</a>' +
         '<a class="tool-link" id="toolArs" href="/public/ars/">' +
-          '<span class="tool-t"><b>① ARS로 세금·요금 납부</b><small>외국인이 내 언어로 한국어 ARS에 전화해 납부 — 예시 시연(실제 납부·발송 아님)</small></span>' +
+          '<span class="tool-t"><b>① 지방세 ARS 원스톱 시연</b><small>외국인이 내 언어로 한국어 ARS에 전화해 납부 — 예시 시연(실제 납부·발송 아님)</small></span>' +
           '<span class="tool-go" aria-hidden="true">→</span>' +
         '</a>' +
         '<a class="tool-link" id="toolNotice" href="/public/notice/">' +
-          '<span class="tool-t"><b>② 고지서·체납 안내 외국어로</b><small>고지서·체납 안내문을 내 언어로 보고 납부 방법 고르기 — 예시 시연(실제 납부·발송 아님)</small></span>' +
+          '<span class="tool-t"><b>④ 고지서·체납 안내 외국어로</b><small>고지서·체납 안내문을 내 언어로 보고 납부 방법 고르기 — 예시 시연(실제 납부·발송 아님)</small></span>' +
           '<span class="tool-go" aria-hidden="true">→</span>' +
         '</a>' +
       '</section>';

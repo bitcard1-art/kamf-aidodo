@@ -474,6 +474,15 @@ section[id]{scroll-margin-top:76px;}
 .store-btn button svg{width:14px;height:14px;}
 .store-btn button:disabled{border-color:var(--mint-2);background:var(--mint);color:var(--teal);cursor:default;}
 .dir-note{margin:22px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7;}
+/* 2027-01-02 v303 — 매장 목록 하단 「38개국」 배지/스트립 (390px 넘침 0 · 어르신 가독 크기) */
+.c38-strip{display:flex;align-items:center;gap:11px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--shadow);text-decoration:none;color:var(--ink);max-width:100%;box-sizing:border-box;}
+.c38-strip:hover{border-color:var(--teal);}
+.c38-flag{flex:none;font-size:22px;line-height:1;}
+.c38-tx{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+.c38-tx b{font-size:14.5px;font-weight:820;line-height:1.4;letter-spacing:-.01em;color:var(--teal-ink,#0E5B52);overflow-wrap:anywhere;}
+.c38-tx em{font-style:normal;font-size:12.5px;font-weight:640;line-height:1.45;color:var(--muted);overflow-wrap:anywhere;}
+.c38-go{flex:none;font-size:18px;font-weight:800;color:var(--teal);line-height:1;}
+@media (max-width:420px){ .c38-strip{padding:11px 12px;gap:9px;} .c38-tx b{font-size:13.8px;} .c38-tx em{font-size:12px;} }
 .dir-empty{grid-column:1/-1;padding:40px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px;}
 
 /* ---------- apply ---------- */
