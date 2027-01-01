@@ -5525,6 +5525,10 @@
   let gpFbBusy = false;
   let gpFbOn = false;   /* 지금 그린 목록이 전국 이름 일치 폴백 결과인지 */
   let gpFbQ = '';
+  /* 2027-01-01 — 이름 검색은 지역 응답을 기다리지 않고 전국 이름 일치 조회를 미리 출발시킨다(병렬).
+     입력이 멈추고 450ms 뒤 출발 · 지역 결과에 이름 일치가 있으면 버린다. */
+  let gpFbPreTimer = null;
+  let gpFbPre = null;   /* { q, tick, promise } */
 
   function gpLoadingText() {
     return L5('불러오는 중…', 'Loading…', 'Đang tải…', '読み込み中…', '載入中…');
@@ -5601,6 +5605,8 @@
     gpFbOn = false; gpFbQ = ''; gpFbBusy = false;
     if (gpAbort) { try { gpAbort.abort(); } catch (e) {} gpAbort = null; }
     if (gpTimer) { clearTimeout(gpTimer); gpTimer = null; }
+    if (gpFbPreTimer) { clearTimeout(gpFbPreTimer); gpFbPreTimer = null; }
+    gpFbPre = null;
     gpLast = []; gpNextOffset = null; gpTotal = 0; gpMoreBusy = false;
     gpDoneQ = ''; gpDoneCount = 0; gpSkelQ = '';
     gpClearPins();
@@ -5633,12 +5639,42 @@
     if (!s || s.length < 2) return true;
     return GP_GENERIC_RE.test(s);
   }
+  /* 2027-01-01 — 전문직 사무실 축약 접미어 (서버 kamf-professional-name.js 와 같은 규칙).
+     '한우리세무사' 검색 ↔ 실제 등록명 '한우리세무회계사무소'. 같은 상호(핵심 2자 이상) + 같은 직군일 때만 잇는다.
+     '세무사'·'노무사' 같은 업종 단어만 있는 검색은 핵심이 없어 확장하지 않는다. */
+  const GP_PROF_SUFFIX = [
+    ['세무회계사무소','tax'],['세무회계','tax'],['세무사','tax'],['세무회계사','tax'],['세무법인','tax'],['세무사사무소','tax'],['세무사무소','tax'],['세무','tax'],
+    ['회계법인','acct'],['공인회계사','acct'],['회계사사무소','acct'],['회계사무소','acct'],['회계사','acct'],['회계','acct'],
+    ['노무법인','labor'],['공인노무사','labor'],['노무사사무소','labor'],['노무사무소','labor'],['노무사','labor'],
+    ['법무법인','atty'],['법률사무소','atty'],['변호사사무소','atty'],['변호사사무실','atty'],['변호사','atty'],
+    ['법무사사무소','scriven'],['법무사무소','scriven'],['법무사','scriven'],
+    ['행정사사무소','admin'],['행정사무소','admin'],['행정사','admin'],
+    ['국제특허법률사무소','patent'],['특허법률사무소','patent'],['특허법인','patent'],['변리사사무소','patent'],['변리사무소','patent'],['변리사','patent'],['특허사무소','patent'],
+    ['감정평가법인','apprais'],['감정평가사사무소','apprais'],['감정평가사무소','apprais'],['감정평가사','apprais'],
+    ['관세법인','customs'],['관세사사무소','customs'],['관세사무소','customs'],['관세사','customs']
+  ].sort(function (a, b) { return b[0].length - a[0].length; });
+  function gpProfParse(k) {
+    if (!k || k.length < 4) return null;
+    for (let i = 0; i < GP_PROF_SUFFIX.length; i++) {
+      const sf = GP_PROF_SUFFIX[i][0];
+      if (k.length > sf.length + 1 && k.slice(-sf.length) === sf) {
+        const core = k.slice(0, k.length - sf.length);
+        return core.length >= 2 ? { core: core, grp: GP_PROF_SUFFIX[i][1] } : null;
+      }
+    }
+    return null;
+  }
+  function gpProfMatch(a, b) {
+    const x = gpProfParse(a), y = gpProfParse(b);
+    return !!(x && y && x.grp === y.grp && x.core === y.core);
+  }
   function gpNameHit(it, qk) {
     const nk = gpNameKey(it && it.name);
     if (!nk || !qk) return 0;
     if (nk === qk) return 3;
     if (nk.indexOf(qk) >= 0) return 2;
     if (qk.indexOf(nk) >= 0 && nk.length >= 3) return 1;
+    if (gpProfMatch(nk, qk)) return 2;
     return 0;
   }
   /* 2026-12-28 12:05 의장 제보(#145608) 후속 — 「케이알」(한글 3자)·「KR」(영문 2자)에도 같은 이름 일치 필터를 건다:
@@ -5676,31 +5712,56 @@
      현재 지역(예: 서울특별시 중구) 안에 검색어와 이름이 맞는 매장이 하나도 없으면
      ‘의원’·‘피부과’ 같은 업종 동의어로 걸린 무관 매장(198~219곳)이 화면을 채웠다.
      이때는 지역·좌표 없이 한 번 더 물어(검증 매장 + 기업 DB) 이름이 일치하는 결과만 보여 준다. */
-  function gpNameFallbackRun(q, tick) {
+  /* 이름 같은 검색어(전문직 사무실·긴 고유 상호) — 지역 결과를 기다리는 동안 전국 이름 일치 조회를 미리 보낸다. */
+  function gpNameLikeQuery(q) {
+    const k = gpNameKey(q);
+    if (!k || k.length < 5) return false;
+    return !gpIsGenericQuery(q);
+  }
+  function gpNationwideFetch(q) {
+    const url = GP_API + '?query=' + encodeURIComponent(q) + '&limit=20&offset=0&lang=' + encodeURIComponent(lang || 'ko');
+    const ctrl = ('AbortController' in window) ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 15000) : null;
+    return fetch(url, { method: 'GET', credentials: 'omit', signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (timer) clearTimeout(timer); if (!r.ok) throw new Error('http_' + r.status); return r.json(); });
+  }
+  function gpNationwidePrefetch(q, tick) {
+    if (gpFbPre && gpFbPre.q === q && gpFbPre.tick === tick) return gpFbPre.promise;
+    const p = gpNationwideFetch(q).catch(function () { return null; });
+    gpFbPre = { q: q, tick: tick, promise: p };
+    return p;
+  }
+  function gpNameFallbackRun(q, tick, attempt) {
     if (gpFbBusy) return;
     gpFbBusy = true;
+    attempt = attempt || 0;
     const note = document.getElementById('ikGpNote');
     if (note) note.textContent = L5('현재 지역에서 이름이 일치하는 매장이 없어 전국에서 “' + q + '”를 찾고 있습니다…', 'No name match in this area — searching the whole country for “' + q + '”…', 'Không có tên trùng trong khu vực này — đang tìm “' + q + '” trên toàn quốc…', 'この地域では名前が一致せず — 全国で「' + q + '」を検索中…', '此地區查無名稱相符 — 正在全國尋找「' + q + '」…');
-    const url = GP_API + '?query=' + encodeURIComponent(q) + '&limit=20&offset=0&lang=' + encodeURIComponent(lang || 'ko');
-    fetch(url, { method: 'GET', credentials: 'omit' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d2) {
-        if (tick !== gpTick) { gpFbBusy = false; return; }
+    const pre = (attempt === 0 && gpFbPre && gpFbPre.q === q && gpFbPre.tick === tick) ? gpFbPre.promise : null;
+    const req = (pre || gpNationwideFetch(q)).then(function (d) { return d || null; }, function () { return null; });
+    req.then(function (d2) {
+      if (tick !== gpTick) { gpFbBusy = false; return; }
+      if (!d2 || !d2.ok) {
+        /* 타임아웃·일시 오류 — 조용히 0곳으로 떨어뜨리지 않고 한 번만 다시 시도한다(2027-01-01). */
         gpFbBusy = false;
-        const qk = gpNameKey(q);
-        const raw2 = (d2 && d2.ok && Array.isArray(d2.stores)) ? d2.stores.filter(function (s) { return s && s.name; }) : [];
-        const hits2 = [];
-        raw2.forEach(function (s) { const h = gpNameHit(s, qk); if (h > 0) hits2.push({ s: s, h: h }); });
-        let aliasPre = [];
-        try { aliasPre = hiraAliasByAlias(q).map(function (a) { return hiraAliasStore(a, true); }).filter(Boolean); } catch (e) {}
-        if (!hits2.length && !aliasPre.length) { gpNameFallbackEmpty(q); return; }
-        hits2.sort(function (a, b) { return b.h - a.h; });
-        gpRenderNationwide(aliasPre.concat(hits2.map(function (x) { return x.s; })), q);
-      }, function () {
-        if (tick !== gpTick) { gpFbBusy = false; return; }
-        gpFbBusy = false;
+        if (attempt < 1) {
+          setTimeout(function () { if (tick === gpTick) gpNameFallbackRun(q, tick, attempt + 1); }, 250);
+          return;
+        }
         gpNameFallbackEmpty(q);
-      });
+        return;
+      }
+      gpFbBusy = false;
+      const qk = gpNameKey(q);
+      const raw2 = Array.isArray(d2.stores) ? d2.stores.filter(function (s) { return s && s.name; }) : [];
+      const hits2 = [];
+      raw2.forEach(function (s) { const h = gpNameHit(s, qk); if (h > 0) hits2.push({ s: s, h: h }); });
+      let aliasPre = [];
+      try { aliasPre = hiraAliasByAlias(q).map(function (a) { return hiraAliasStore(a, true); }).filter(Boolean); } catch (e) {}
+      if (!hits2.length && !aliasPre.length) { gpNameFallbackEmpty(q); return; }
+      hits2.sort(function (a, b) { return b.h - a.h; });
+      gpRenderNationwide(aliasPre.concat(hits2.map(function (x) { return x.s; })), q);
+    });
   }
   function gpFallbackCountText(q, n) {
     return L5('전국 이름 일치 ' + n + '곳 · “' + q + '”', n + ' name match(es) nationwide · “' + q + '”', 'Toàn quốc khớp tên ' + n + ' quán · “' + q + '”', '全国で名前一致 ' + n + '店 · 「' + q + '」', '全國名稱相符 ' + n + ' 家 · 「' + q + '」');
@@ -5973,6 +6034,17 @@
     const tick = ++gpTick;
     if (hit && (Date.now() - hit.at) < GP_CACHE_MS) { gpRender(hit.data, q, false); gpMaybeSupplementCorporate(q, tick); return; }
     gpLoading(q);
+    /* 2027-01-01 — 이름 검색은 지역 결과가 0건일 때 전국 이름 일치로 바로 이어지도록, 전국 조회를 미리 출발시킨다.
+       입력이 멈추고 450ms 뒤 한 번만 보낸다(지역 응답이 먼저 와 버리면 gpRender 가 이 결과를 쓰지 않는다). */
+    if (gpFbPreTimer) { clearTimeout(gpFbPreTimer); gpFbPreTimer = null; }
+    if (area && gpNameLikeQuery(q) && gpDoneQ !== q) {
+      gpFbPreTimer = setTimeout(function () {
+        gpFbPreTimer = null;
+        if (tick !== gpTick || gpQuery !== q) return;
+        if (gpFbBusy || gpDoneQ === q || gpFbOn) return;
+        gpNationwidePrefetch(q, tick);
+      }, 450);
+    }
     /* 서버가 느릴 때(구글 예산 대기로 10초 안팎) 빈 스켈레톤만 보이지 않게, 레지스트리 정본(케이알시스·디자인웍스)은
        응답 전에 즉시 띄운다. 서버 결과가 오면 gpRender 가 중복을 합쳐 교체한다. */
     try { gpShowInstant(q); } catch (e) {}
