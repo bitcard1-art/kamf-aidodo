@@ -1665,6 +1665,257 @@
     return lang === 'en' ? en : lang === 'vi' ? vi : lang === 'ja' ? ja : lang === 'zh' ? zh : ko;
   }
 
+  /* ---------------- 지역 카테고리 한글 데이터 5개국어 표시 매핑 (2027-01-01 · v289) ----------------
+     공공데이터·OSM에서 온 업종 이름(catL·catM·catS)은 한국어라 EN·VI·JA·ZH 화면에도 그대로 섞였다.
+     자주 나오는 값만 가볍게 옮기고, 표에 없는 값은 원래 한국어를 그대로 둔다(데이터를 지어내지 않는다).
+     배열 순서 [en, vi, ja, zh] — kamfCat5('서양식 · 미국 음식')처럼 ' · '로 이어진 값도 토막별로 옮긴다. */
+  const KAMF_CAT5 = {
+    "음식": ["Food", "Món ăn", "フード", "美食"],
+    "소매": ["Retail", "Bán lẻ", "小売", "零售"],
+    "수리·개인": ["Repair & personal", "Sửa chữa · cá nhân", "修理・個人", "維修 · 個人"],
+    "과학·기술": ["Science & tech", "Khoa học · công nghệ", "科学・技術", "科學 · 技術"],
+    "보건의료": ["Health & medical", "Y tế", "医療", "醫療保健"],
+    "숙박": ["Lodging", "Lưu trú", "宿泊", "住宿"],
+    "시설관리·임대": ["Facilities & rental", "Quản lý cơ sở · cho thuê", "施設管理・賃貸", "設施管理 · 租賃"],
+    "예술·스포츠": ["Arts & sports", "Nghệ thuật · thể thao", "芸術・スポーツ", "藝術 · 體育"],
+    "교육": ["Education", "Giáo dục", "教育", "教育"],
+    "부동산": ["Real estate", "Bất động sản", "不動産", "不動產"],
+    "관광·여가": ["Tourism & leisure", "Du lịch · giải trí", "観光・レジャー", "觀光 · 休閒"],
+    "주점": ["Bars & pubs", "Quán bar", "居酒屋・バー", "酒吧"],
+    "기타음식": ["Other food", "Món ăn khác", "その他の料理", "其他餐飲"],
+    "카페": ["Café", "Quán cà phê", "カフェ", "咖啡廳"],
+    "한식": ["Korean food", "Món Hàn", "韓国料理", "韓式料理"],
+    "섬유·의복·신발 소매": ["Clothing & shoes retail", "Bán lẻ quần áo · giày dép", "衣料・靴の小売", "服飾 · 鞋類零售"],
+    "패스트푸드": ["Fast food", "Đồ ăn nhanh", "ファストフード", "速食"],
+    "일식": ["Japanese food", "Món Nhật", "日本料理", "日式料理"],
+    "의류·패션": ["Fashion", "Thời trang", "ファッション", "服飾時尚"],
+    "편의점": ["Convenience store", "Cửa hàng tiện lợi", "コンビニ", "便利商店"],
+    "의원": ["Clinic", "Phòng khám", "診療所", "診所"],
+    "서양식": ["Western food", "Món Âu", "洋食", "西式料理"],
+    "비알코올": ["Café & tea", "Cà phê · trà", "カフェ・喫茶", "咖啡 · 茶飲"],
+    "기타 간이": ["Other light meals", "Món ăn nhẹ khác", "その他の軽食", "其他簡餐"],
+    "기타 소매": ["Other retail", "Bán lẻ khác", "その他の小売", "其他零售"],
+    "뷰티·미용": ["Beauty & hair", "Làm đẹp · tóc", "ビューティー・美容", "美容 · 美髮"],
+    "이용·미용": ["Beauty & salon", "Làm đẹp · salon", "美容・理容", "美容 · 沙龍"],
+    "종합 소매": ["General retail", "Bán lẻ tổng hợp", "総合小売", "綜合零售"],
+    "호텔": ["Hotel", "Khách sạn", "ホテル", "飯店"],
+    "중식": ["Chinese food", "Món Trung", "中華料理", "中式料理"],
+    "종합소매": ["General retail", "Bán lẻ tổng hợp", "総合小売", "綜合零售"],
+    "광고": ["Advertising", "Quảng cáo", "広告", "廣告"],
+    "인쇄·제품제작": ["Printing & production", "In ấn · sản xuất", "印刷・制作", "印刷 · 製作"],
+    "여행사·보조": ["Travel agency & support", "Đại lý du lịch · hỗ trợ", "旅行代理店・補助", "旅行社 · 相關服務"],
+    "부동산 서비스": ["Real estate services", "Dịch vụ bất động sản", "不動産サービス", "不動產服務"],
+    "아시아음식": ["Asian food", "Món châu Á", "アジア料理", "亞洲料理"],
+    "본사·경영 컨설팅": ["HQ & management consulting", "Trụ sở · tư vấn quản lý", "本社・経営コンサル", "總部 · 經營顧問"],
+    "약국": ["Pharmacy", "Nhà thuốc", "薬局", "藥局"],
+    "선물·기념품": ["Gifts & souvenirs", "Quà tặng · quà lưu niệm", "ギフト・お土産", "禮品 · 紀念品"],
+    "기타 교육": ["Other education", "Giáo dục khác", "その他の教育", "其他教育"],
+    "일반 숙박": ["Standard lodging", "Lưu trú thông thường", "一般宿泊", "一般住宿"],
+    "제과제빵": ["Bakery & pastry", "Bánh ngọt · bánh mì", "製菓・ベーカリー", "烘焙 · 西點"],
+    "치과": ["Dental clinic", "Nha khoa", "歯科", "牙科"],
+    "전문 디자인": ["Design studio", "Thiết kế chuyên nghiệp", "デザイン専門", "專業設計"],
+    "의약·화장품 소매": ["Pharmacy & cosmetics retail", "Bán lẻ dược phẩm · mỹ phẩm", "医薬品・化粧品小売", "藥品 · 化妝品零售"],
+    "식료품 소매": ["Grocery retail", "Bán lẻ thực phẩm", "食料品小売", "食品零售"],
+    "전자·통신": ["Electronics & telecom", "Điện tử · viễn thông", "電子・通信", "電子 · 通訊"],
+    "마사지·스파": ["Massage & spa", "Massage · spa", "マッサージ・スパ", "按摩 · SPA"],
+    "세탁·수선": ["Laundry & repair", "Giặt ủi · sửa chữa", "クリーニング・修理", "洗衣 · 修補"],
+    "도서·문구": ["Books & stationery", "Sách · văn phòng phẩm", "書籍・文房具", "書籍 · 文具"],
+    "법무관련": ["Legal services", "Dịch vụ pháp lý", "法律関連", "法律服務"],
+    "수제·공방": ["Handmade & craft workshop", "Thủ công · xưởng làm", "手作り・工房", "手作 · 工坊"],
+    "기술 서비스": ["Technical services", "Dịch vụ kỹ thuật", "技術サービス", "技術服務"],
+    "오락용품 소매": ["Entertainment goods retail", "Bán lẻ đồ giải trí", "娯楽用品小売", "娛樂用品零售"],
+    "생활용품": ["Household goods", "Đồ dùng sinh hoạt", "生活用品", "生活用品"],
+    "스포츠 서비스": ["Sports services", "Dịch vụ thể thao", "スポーツサービス", "運動服務"],
+    "스포츠·레저": ["Sports & leisure", "Thể thao · giải trí", "スポーツ・レジャー", "運動 · 休閒"],
+    "체력단련": ["Fitness", "Phòng tập thể hình", "フィットネス", "健身"],
+    "주류·음료": ["Liquor & drinks", "Rượu · đồ uống", "酒類・飲料", "酒類 · 飲料"],
+    "식료품": ["Groceries", "Thực phẩm", "食料品", "食品"],
+    "고기·구이": ["Meat & BBQ", "Thịt · nướng", "肉・焼肉", "肉類 · 烤肉"],
+    "영화·공연": ["Cinema & shows", "Phim · biểu diễn", "映画・公演", "電影 · 演出"],
+    "관광지": ["Tourist spot", "Điểm tham quan", "観光スポット", "觀光景點"],
+    "안경·광학": ["Eyewear & optics", "Kính mắt · quang học", "メガネ・光学", "眼鏡 · 光學"],
+    "델리": ["Deli", "Cửa hàng thực phẩm chế biến sẵn", "デリ", "熟食店"],
+    "병원": ["Hospital", "Bệnh viện", "病院", "醫院"],
+    "기타 의료": ["Other medical", "Y tế khác", "その他の医療", "其他醫療"],
+    "화장품": ["Cosmetics", "Mỹ phẩm", "化粧品", "化妝品"],
+    "일반 음식점": ["Restaurant", "Nhà hàng", "一般飲食店", "一般餐廳"],
+    "담배": ["Tobacco", "Thuốc lá", "たばこ", "菸品"],
+    "아이스크림": ["Ice cream", "Kem", "アイスクリーム", "冰淇淋"],
+    "호스텔": ["Hostel", "Nhà nghỉ tập thể", "ホステル", "青年旅館"],
+    "해산물": ["Seafood", "Hải sản", "海鮮", "海鮮"],
+    "동물병원": ["Animal hospital", "Bệnh viện thú y", "動物病院", "動物醫院"],
+    "드럭스토어": ["Drugstore", "Hiệu thuốc tổng hợp", "ドラッグストア", "藥妝店"],
+    "반려동물": ["Pets", "Thú cưng", "ペット", "寵物"],
+    "인쇄·복사": ["Printing & copy", "In ấn · photocopy", "印刷・コピー", "印刷 · 影印"],
+    "목욕탕": ["Public bath", "Nhà tắm công cộng", "銭湯", "澡堂"],
+    "온천·사우나": ["Hot spring & sauna", "Suối nước nóng · xông hơi", "温泉・サウナ", "溫泉 · 三溫暖"],
+    "여행·예약": ["Travel & booking", "Du lịch · đặt chỗ", "旅行・予約", "旅遊 · 預訂"],
+    "레지던스": ["Residence", "Căn hộ lưu trú", "レジデンス", "公寓式酒店"],
+    "기타 개인서비스": ["Other personal services", "Dịch vụ cá nhân khác", "その他の個人サービス", "其他個人服務"],
+    "기타 숙박": ["Other lodging", "Lưu trú khác", "その他の宿泊", "其他住宿"],
+    "동남아시아": ["Southeast Asian", "Đông Nam Á", "東南アジア", "東南亞"],
+    "푸드코트": ["Food court", "Khu ẩm thực", "フードコート", "美食街"],
+    "게스트하우스": ["Guesthouse", "Nhà khách", "ゲストハウス", "民宿"],
+    "시장": ["Market", "Chợ", "市場", "市場"],
+    "음식점": ["Restaurant", "Nhà hàng", "飲食店", "餐廳"],
+    "미용실": ["Hair salon", "Tiệm làm tóc", "美容室", "美髮沙龍"],
+    "백반/한정식": ["Korean set meal", "Cơm phần Hàn Quốc", "定食・韓定食", "韓式定食"],
+    "카페": ["Café", "Quán cà phê", "カフェ", "咖啡廳"],
+    "바": ["Bar", "Quán bar", "バー", "酒吧"],
+    "커피 전문점": ["Coffee shop", "Quán cà phê chuyên", "コーヒー専門店", "咖啡專賣店"],
+    "기타 의류 소매업": ["Other clothing retail", "Bán lẻ quần áo khác", "その他の衣料品小売", "其他服飾零售"],
+    "슈퍼마켓": ["Supermarket", "Siêu thị", "スーパーマーケット", "超市"],
+    "명함/간판/광고물 제작": ["Business cards · signs · ads", "Làm danh thiếp · biển hiệu · quảng cáo", "名刺・看板・広告物製作", "名片 · 招牌 · 廣告製作"],
+    "부동산 중개/대리업": ["Real estate agency", "Môi giới bất động sản", "不動産仲介・代理", "不動產仲介 · 代理"],
+    "여행사": ["Travel agency", "Công ty du lịch", "旅行会社", "旅行社"],
+    "여성 의류 소매업": ["Women's clothing retail", "Bán lẻ quần áo nữ", "婦人服小売", "女裝零售"],
+    "경영 컨설팅업": ["Management consulting", "Tư vấn quản lý", "経営コンサルティング", "經營顧問"],
+    "국수": ["Noodles", "Mì", "麺類", "麵食"],
+    "편의점": ["Convenience store", "Cửa hàng tiện lợi", "コンビニ", "便利商店"],
+    "이탈리아 음식": ["Italian food", "Món Ý", "イタリア料理", "義式料理"],
+    "라멘": ["Ramen", "Mì ramen", "ラーメン", "拉麵"],
+    "요리 주점": ["Food pub", "Quán bar đồ ăn", "料理居酒屋", "餐酒館"],
+    "광고 대행업": ["Advertising agency", "Công ty quảng cáo", "広告代理店", "廣告代理"],
+    "펜션": ["Pension", "Nhà nghỉ homestay", "ペンション", "民宿"],
+    "광고물 설계/제작업": ["Ad design & production", "Thiết kế · sản xuất quảng cáo", "広告物の設計・製作", "廣告設計 · 製作"],
+    "초밥": ["Sushi", "Sushi", "寿司", "壽司"],
+    "헬스장": ["Gym", "Phòng gym", "ジム", "健身房"],
+    "꽃집": ["Florist", "Tiệm hoa", "花屋", "花店"],
+    "버거": ["Burger", "Burger", "バーガー", "漢堡"],
+    "서점": ["Bookstore", "Hiệu sách", "書店", "書店"],
+    "돼지고기 구이/찜": ["Pork BBQ & stew", "Thịt lợn nướng · hầm", "豚肉の焼肉・蒸し", "豬肉燒烤 · 燉煮"],
+    "입시·교과학원": ["Exam & academic academy", "Trung tâm luyện thi · học thêm", "受験・教科塾", "升學 · 學科補習班"],
+    "김밥/만두/분식": ["Gimbap · dumplings · snacks", "Gimbap · bánh bao · đồ ăn vặt", "キンパ・餃子・粉食", "紫菜飯捲 · 餃子 · 小吃"],
+    "과자·제과": ["Snacks & confectionery", "Bánh kẹo", "お菓子・製菓", "餅乾 · 糕點"],
+    "치킨": ["Fried chicken", "Gà rán", "チキン", "炸雞"],
+    "피자": ["Pizza", "Pizza", "ピザ", "披薩"],
+    "제과점": ["Bakery", "Tiệm bánh", "ベーカリー", "麵包店"],
+    "화장품 소매업": ["Cosmetics retail", "Bán lẻ mỹ phẩm", "化粧品小売", "化妝品零售"],
+    "경양식": ["Western-style diner", "Món Âu kiểu Hàn", "洋食レストラン", "西餐廳"],
+    "드라이클리닝": ["Dry cleaning", "Giặt khô", "ドライクリーニング", "乾洗"],
+    "시각 디자인업": ["Graphic design", "Thiết kế đồ họa", "グラフィックデザイン", "平面設計"],
+    "주얼리": ["Jewelry", "Trang sức", "ジュエリー", "珠寶"],
+    "일식 회/초밥": ["Sashimi & sushi", "Sashimi · sushi", "刺身・寿司", "生魚片 · 壽司"],
+    "피부 관리실": ["Skin care salon", "Tiệm chăm sóc da", "スキンケアサロン", "護膚沙龍"],
+    "세무사": ["Tax accountant", "Kế toán thuế", "税理士", "稅務師"],
+    "국/탕/찌개류": ["Soups & stews", "Canh · súp · lẩu", "スープ・鍋料理", "湯 · 鍋類"],
+    "노래방": ["Karaoke", "Karaoke", "カラオケ", "卡拉OK"],
+    "빵/도넛": ["Bread & donuts", "Bánh mì · bánh vòng", "パン・ドーナツ", "麵包 · 甜甜圈"],
+    "약국": ["Pharmacy", "Nhà thuốc", "薬局", "藥局"],
+    "중국집": ["Chinese restaurant", "Nhà hàng Trung Hoa", "中華料理店", "中餐廳"],
+    "휴대폰": ["Mobile phone shop", "Cửa hàng điện thoại", "携帯電話ショップ", "手機店"],
+    "일식": ["Japanese food", "Món Nhật", "日本料理", "日式料理"],
+    "사진촬영업": ["Photography", "Chụp ảnh", "写真撮影", "攝影"],
+    "액세서리/잡화 소매업": ["Accessories & sundries retail", "Bán lẻ phụ kiện · đồ lặt vặt", "アクセサリー・雑貨小売", "飾品 · 雜貨零售"],
+    "신발": ["Shoes", "Giày dép", "靴", "鞋子"],
+    "인도 음식": ["Indian food", "Món Ấn Độ", "インド料理", "印度料理"],
+    "남성 의류 소매업": ["Men's clothing retail", "Bán lẻ quần áo nam", "紳士服小売", "男裝零售"],
+    "바비큐": ["BBQ", "Đồ nướng BBQ", "バーベキュー", "烤肉"],
+    "치과의원": ["Dental clinic", "Phòng khám nha khoa", "歯科医院", "牙醫診所"],
+    "신발 소매업": ["Shoe retail", "Bán lẻ giày dép", "靴小売", "鞋類零售"],
+    "잡화점": ["General store", "Cửa hàng tạp hóa", "雑貨店", "雜貨店"],
+    "일반 유흥 주점": ["Nightlife pub", "Quán bar giải trí", "一般歓楽街の居酒屋", "一般娛樂酒吧"],
+    "규동": ["Gyudon", "Cơm thịt bò Nhật", "牛丼", "牛丼"],
+    "법무사": ["Judicial scrivener", "Công chứng viên tư", "司法書士", "司法代書"],
+    "여관/모텔": ["Inn · motel", "Nhà trọ · motel", "旅館・モーテル", "旅社 · 汽車旅館"],
+    "주방/가정용품 소매업": ["Kitchen & home goods retail", "Bán lẻ đồ bếp · gia dụng", "キッチン・家庭用品小売", "廚房 · 家居用品零售"],
+    "극장": ["Theater", "Rạp hát", "劇場", "劇院"],
+    "네일숍": ["Nail salon", "Tiệm nail", "ネイルサロン", "美甲店"],
+    "호텔": ["Hotel", "Khách sạn", "ホテル", "飯店"],
+    "카레": ["Curry", "Cà ri", "カレー", "咖哩"],
+    "프랑스 음식": ["French food", "Món Pháp", "フランス料理", "法式料理"],
+    "소바": ["Soba", "Mì soba", "そば", "蕎麥麵"],
+    "가전": ["Home appliances", "Đồ điện gia dụng", "家電", "家電"],
+    "멕시코 음식": ["Mexican food", "Món Mexico", "メキシコ料理", "墨西哥料理"],
+    "완구": ["Toys", "Đồ chơi", "おもちゃ", "玩具"],
+    "스포츠용품": ["Sports goods", "Đồ thể thao", "スポーツ用品", "運動用品"],
+    "샌드위치": ["Sandwich", "Bánh sandwich", "サンドイッチ", "三明治"],
+    "미국 음식": ["American food", "Món Mỹ", "アメリカ料理", "美式料理"],
+    "자전거": ["Bicycle", "Xe đạp", "自転車", "自行車"],
+    "가구": ["Furniture", "Nội thất", "家具", "家具"],
+    "나이트클럽": ["Nightclub", "Hộp đêm", "ナイトクラブ", "夜店"],
+    "태국 음식": ["Thai food", "Món Thái", "タイ料理", "泰式料理"],
+    "아시아 음식": ["Asian food", "Món châu Á", "アジア料理", "亞洲料理"],
+    "예술품": ["Artworks", "Tác phẩm nghệ thuật", "芸術品", "藝術品"],
+    "스테이크": ["Steak", "Bít tết", "ステーキ", "牛排"],
+    "자동차": ["Car dealer", "Xe hơi", "自動車", "汽車"],
+    "청과": ["Fruit & vegetables", "Rau củ quả", "青果", "蔬果"],
+    "향토 음식": ["Local cuisine", "Món địa phương", "郷土料理", "在地料理"],
+    "페이스트리": ["Pastry", "Bánh ngọt", "ペストリー", "酥皮點心"],
+    "가방": ["Bags", "Túi xách", "カバン", "包包"],
+    "해산물": ["Seafood", "Hải sản", "海鮮", "海鮮"],
+    "찻집": ["Tea house", "Quán trà", "喫茶店", "茶館"],
+    "악기": ["Musical instruments", "Nhạc cụ", "楽器", "樂器"],
+    "쇼핑몰": ["Shopping mall", "Trung tâm thương mại", "ショッピングモール", "購物中心"],
+    "티켓": ["Tickets", "Vé", "チケット", "票券"],
+    "복사·인쇄": ["Copy & print", "Photocopy · in ấn", "コピー・印刷", "影印 · 印刷"],
+    "목공": ["Woodworking", "Mộc", "木工", "木工"],
+    "컴퓨터": ["Computers", "Máy tính", "パソコン", "電腦"],
+    "도넛": ["Donuts", "Bánh vòng", "ドーナツ", "甜甜圈"],
+    "정육점": ["Butcher", "Tiệm thịt", "精肉店", "肉舖"],
+    "베트남 음식": ["Vietnamese food", "Món Việt", "ベトナム料理", "越南料理"],
+    "중고": ["Second-hand", "Đồ cũ", "中古", "二手"],
+    "음반": ["Records", "Đĩa nhạc", "レコード", "唱片"],
+    "한식": ["Korean food", "Món Hàn", "韓国料理", "韓式料理"],
+    "백화점": ["Department store", "Cửa hàng bách hóa", "百貨店", "百貨公司"],
+    "도매": ["Wholesale", "Bán buôn", "卸売", "批發"],
+    "튀김 요리": ["Fried dishes", "Món chiên", "揚げ物", "炸物"],
+    "시계": ["Watches", "Đồng hồ", "時計", "手錶"],
+    "아파트먼트": ["Apartment", "Căn hộ", "アパートメント", "公寓"],
+    "버블티": ["Bubble tea", "Trà sữa trân châu", "タピオカティー", "珍珠奶茶"],
+    "영화관": ["Cinema", "Rạp chiếu phim", "映画館", "電影院"],
+    "취미": ["Hobbies", "Sở thích", "趣味", "嗜好品"],
+    "전당포": ["Pawn shop", "Tiệm cầm đồ", "質屋", "當舖"],
+    "자동차 수리": ["Auto repair", "Sửa xe", "自動車修理", "汽車維修"],
+    "철물": ["Hardware", "Đồ kim khí", "金物", "五金"],
+    "지중해 음식": ["Mediterranean food", "Món Địa Trung Hải", "地中海料理", "地中海料理"],
+    "골동품": ["Antiques", "Đồ cổ", "骨董品", "古董"],
+    "중식": ["Chinese food", "Món Trung", "中華料理", "中式料理"],
+    "사진": ["Photo studio", "Nhiếp ảnh", "写真", "攝影"],
+    "아웃도어": ["Outdoor gear", "Đồ ngoài trời", "アウトドア", "戶外用品"],
+    "우동": ["Udon", "Mì udon", "うどん", "烏龍麵"],
+    "원단": ["Fabrics", "Vải", "生地", "布料"],
+    "타투": ["Tattoo", "Xăm", "タトゥー", "刺青"],
+    "수공예": ["Handicrafts", "Thủ công mỹ nghệ", "手芸", "手工藝"],
+    "인테리어": ["Interior", "Nội thất", "インテリア", "室內設計"],
+    "초콜릿": ["Chocolate", "Socola", "チョコレート", "巧克力"],
+    "패션 잡화": ["Fashion accessories", "Phụ kiện thời trang", "ファッション雑貨", "時尚配件"],
+    "샐러드": ["Salad", "Salad", "サラダ", "沙拉"],
+    "안과": ["Ophthalmology", "Nhãn khoa", "眼科", "眼科"],
+    "와인": ["Wine", "Rượu vang", "ワイン", "葡萄酒"],
+    "베트남 요리": ["Vietnamese cuisine", "Món Việt", "ベトナム料理", "越南料理"],
+    "스페인 음식": ["Spanish food", "Món Tây Ban Nha", "スペイン料理", "西班牙料理"],
+    "창고 임대": ["Storage rental", "Cho thuê kho", "倉庫レンタル", "倉庫出租"],
+    "쌀": ["Rice", "Gạo", "米", "米"],
+    "종교용품": ["Religious goods", "Đồ dùng tôn giáo", "宗教用品", "宗教用品"],
+    "야키니쿠·꼬치": ["Yakiniku & skewers", "Yakiniku · xiên nướng", "焼肉・串焼き", "燒肉 · 串燒"],
+    "공예품": ["Crafts", "Đồ thủ công", "工芸品", "工藝品"],
+    "게임": ["Games", "Trò chơi", "ゲーム", "遊戲"],
+    "케밥": ["Kebab", "Kebab", "ケバブ", "烤肉捲"],
+    "오토바이": ["Motorcycle", "Xe máy", "バイク", "機車"],
+    "영상물": ["Video media", "Sản phẩm video", "映像作品", "影音商品"],
+    "아침 식사": ["Breakfast", "Bữa sáng", "朝食", "早餐"],
+    "베이글": ["Bagel", "Bánh bagel", "ベーグル", "貝果"],
+    "사진관": ["Photo studio", "Tiệm ảnh", "写真館", "照相館"],
+    "피부과": ["Dermatology", "Da liễu", "皮膚科", "皮膚科"],
+    "패스트푸드": ["Fast food", "Đồ ăn nhanh", "ファストフード", "速食"],
+    "종합 소매": ["General retail", "Bán lẻ tổng hợp", "総合小売", "綜合零售"],
+    "주점": ["Bars & pubs", "Quán bar", "居酒屋・バー", "酒吧"],
+    "복권": ["Lottery", "Vé số", "宝くじ", "彩券"],
+    "주스": ["Juice", "Nước ép", "ジュース", "果汁"]
+  };
+  function kamfCat5(s) {
+    const v = String(s == null ? '' : s).trim();
+    if (!v || lang === 'ko') return v;
+    const i = (LI[lang] != null ? LI[lang] : 1) - 1;
+    const hit = function (t) { const a = KAMF_CAT5[t]; return a ? (a[i] || a[0]) : ''; };
+    const one = hit(v);
+    if (one) return one;
+    if (v.indexOf(' · ') >= 0) return v.split(' · ').map(function (x) { const p = x.trim(); return hit(p) || p; }).join(' · ');
+    return v;
+  }
+  try { window.KAMF_CAT5 = kamfCat5; } catch (e) {}
+
   /* ---------------- mobile preview sheet ---------------- */
   function openPreviewMobile() {
     if (window.matchMedia('(max-width: 1000px)').matches) {
@@ -4782,7 +5033,7 @@
           '<p class="df-hero-t">' + L5('AI가 우리 가게를 찾고, 손님 예약 접수부터 승인까지 챙겨 주는 AI 매니저 — 캄프', 'The AI manager that gets our shop found and handles guest bookings from request to approval — KAMF', 'AI quản lý giúp tìm thấy quán của chúng ta, từ tiếp nhận đến duyệt đặt chỗ của khách — KAMF', 'AIが私たちのお店を見つけ、お客様の予約受付から承認まで担うAIマネージャー — KAMF', '讓 AI 找到我們的店，從顧客預約受理到核准全程打理的 AI 管理器 — KAMF') + '</p>' +
           '<a class="df-hero-cta" href="/consent/">' +
             '<span class="df-hero-cta-t">' + L5('내 가게 무료로 시작 →', 'Start my shop free →', 'Bắt đầu quán của tôi miễn phí →', 'お店を無料で始める →', '免費開始我的店家 →') + '</span>' +
-            '<span class="df-hero-cta-s">' + L5('0원 · 카드 없음 · 1분', '₩0 · no card · 1 min', '0 đồng · không cần thẻ · 1 phút', '0円・カード不要・1分', '0 元 · 免綁卡 · 1 分鐘') + '</span>' +
+            '<span class="df-hero-cta-s">' + L5('0원 · 카드 없음 · 1분', 'Free · no card · 1 min', 'Miễn phí · không cần thẻ · 1 phút', '無料・カード不要・1分', '免費 · 免綁卡 · 1 分鐘') + '</span>' +
           '</a>' +
         '</div>' +
         '<div class="df-split">' +
@@ -4836,7 +5087,7 @@
               '</span>' +
               '<button type="button" class="df-videoai" data-csopen-hero aria-haspopup="dialog">🤖 ' + L5('AI 상담', 'AI support', 'Tư vấn AI', 'AI相談', 'AI 諮詢') + '</button>' +
               /* 2026-12-30 의장 지시 — 「사장님 무료 등록 안내」 배너를 「이용 가이드」로 바꾸고 /guide/owner-register/ 직결. */
-              '<a class="df-forowners" href="/guide/owner-register/">📖 ' + L5('이용 가이드', 'How-to guide', 'Hướng dẫn sử dụng', '利用ガイド', '使用指南') + '<span>' + L5('등록비 0원 · 수수료 0%', '₩0 setup · 0% commission', '0 đồng · 0% hoa hồng', '登録料0・手数料0%', '登錄費 0 · 手續費 0%') + '</span> →</a>' +
+              '<a class="df-forowners" href="/guide/owner-register/">📖 ' + L5('이용 가이드', 'How-to guide', 'Hướng dẫn sử dụng', '利用ガイド', '使用指南') + '<span>' + L5('등록비 0원 · 수수료 0%', 'Free signup · 0% commission', 'Miễn phí đăng ký · 0% hoa hồng', '登録無料・手数料0%', '免費登錄 · 0% 手續費') + '</span> →</a>' +
             '</div>' +
             /* 후보 1곳을 고르면 하단 시트에는 이 상세 카드 1장만 남긴다 (2026-12-21) */
             '<div class="df-detail" id="dfDetail" hidden></div>' +
@@ -6221,7 +6472,7 @@
     const addr = it.address || [it.region || it.city, it.country].filter(Boolean).join(' · ') || '';
     return '<div class="df-pop gp-pop">' +
       '<b>' + esc(it.name) + '</b>' +
-      (it.category ? '<span class="df-pop-cat">' + esc(it.category) + '</span>' : '') +
+      (it.category ? '<span class="df-pop-cat">' + esc(kamfCat5(it.category)) + '</span>' : '') +
       (rating ? '<p class="df-pop-line">★ ' + rating + (reviews ? ' · ' + L5('리뷰', 'reviews', 'đánh giá', 'レビュー', '評論') + ' ' + reviews.toLocaleString() : '') + '</p>' : '') +
       (addr ? '<p class="df-pop-addr">' + esc(addr) + '</p>' : '') +
       '<button type="button" class="pl-btn p" data-gp-open="' + i + '">' + L5('목록에서 보기', 'Show in the list', 'Xem trong danh sách', '一覧で見る', '在清單中查看') + ' →</button>' +
@@ -6418,7 +6669,7 @@
         thumb +
         '<div class="ik-lead-body">' +
           '<div class="ik-name-row"><h3 class="ik-name"><b>' + esc(it.name) + '</b></h3>' + okBadge + '</div>' +
-          (it.category ? '<p class="ik-cat-inline">' + esc(it.category) + '</p>' : '') +
+          (it.category ? '<p class="ik-cat-inline">' + esc(kamfCat5(it.category)) + '</p>' : '') +
           (it.alias_note ? '<p class="ik-alias-note">🔎 ' + esc(it.alias_note) + '</p>' : '') +
           (ratingLine ? '<p class="ik-gp-src">' + ratingLine + '</p>' : '') +
           (placeLine ? '<p class="ik-addr">' + esc(placeLine) + '</p>' : '') +
@@ -6706,7 +6957,7 @@
       icon: L.divIcon({ className: 'gp-focus-pin', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11], popupAnchor: [0, -12] }),
       keyboard: false, title: it.name, zIndexOffset: 1000
     }).addTo(gpLayer)
-      .bindPopup('<b>' + esc(it.name) + '</b>' + (it.category ? '<br>' + esc(it.category) : '') + (gpStoreRating(it) ? '<br>★ ' + gpStoreRating(it) : '') + (addr ? '<br><span class="ik-pop-addr">' + esc(addr) + '</span>' : ''), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [16, 16] });
+      .bindPopup('<b>' + esc(it.name) + '</b>' + (it.category ? '<br>' + esc(kamfCat5(it.category)) : '') + (gpStoreRating(it) ? '<br>★ ' + gpStoreRating(it) : '') + (addr ? '<br><span class="ik-pop-addr">' + esc(addr) + '</span>' : ''), { maxWidth: 262, minWidth: 200, autoPan: true, autoPanPadding: [16, 16] });
     try {
       dfMap.setView([lat, lng], Math.max(dfMap.getZoom() || 12, 16), { animate: false });
       setTimeout(function () { try { m.openPopup(); } catch (e) {} }, 60);
@@ -7094,7 +7345,7 @@
   }
   function dfDetailPopup(it) {
     return '<div class="df-pop gp-pop"><b>' + esc(it.name) + '</b>' +
-      (it.category ? '<span class="df-pop-cat">' + esc(it.category) + '</span>' : '') +
+      (it.category ? '<span class="df-pop-cat">' + esc(kamfCat5(it.category)) + '</span>' : '') +
       (it.address ? '<p class="df-pop-addr">' + esc(it.address) + '</p>' : '') + '</div>';
   }
 
@@ -8407,7 +8658,7 @@
 
   function dfDetailHtml(it, data, failed) {
     const name = esc(it.name);
-    const cat = it.category || '';
+    const cat = kamfCat5(it.category || '');
     const addr = it.address || '';
     /* 3단계 업종별 기본 대표 썸네일(640×400) — 실제 매장 사진이 없는 매장에만 「임시 대표 이미지」로 표시.
        실제 사진(photo_url 등)·첫 화면 캐러셀 카드는 건드리지 않는다 (2026-12-27). */
@@ -10720,13 +10971,13 @@
   function dfH3CardIk(kind, idx) {
     const it = (kind === 'stay' ? dfH3Stay : dfH3Hot)[idx];
     if (!it) return '';
-    const parts = [it.catM, it.catS].filter(Boolean);
+    const parts = [it.catM, it.catS].filter(Boolean).map(kamfCat5);
     /* '호텔 · 호텔' · '일반 음식점 · 음식점' 같은 겹침 표기는 한 번만 */
     const uniq = parts.filter(function (v, i) {
       if (parts.indexOf(v) !== i) return false;
       return !parts.some(function (w, j) { return j !== i && w.length > v.length && w.indexOf(v) >= 0; });
     });
-    const cat = uniq.join(' · ') || it.catL || '';
+    const cat = uniq.join(' · ') || kamfCat5(it.catL || '');
     const sub = [cat, it.dist != null ? dfDistText(it.dist) : ''].filter(Boolean).join(' · ');
     return '<article class="df-h3-c" role="button" tabindex="0" data-h3-kind="' + kind + '" data-h3-idx="' + idx + '" aria-label="' + esc(it.name) + '">' +
       dfH3ThumbHtml(it) +
@@ -12307,10 +12558,10 @@
       src: '/video/kamf-shorts-30s-v4.mp4', poster: '/video/kamf-shorts-30s-v4-poster.png',
       title: ['30초로 보는 캄프 1', 'See KAMF in 30 seconds · 1', 'Xem KAMF trong 30 giây · 1', '30秒で見るKAMF 1', '30 秒認識 KAMF 1'],
       sub: ['다른 가게는 AI로 예약 받는데, 사장님 가게는? · 0원 · 카드 없음 · 1분',
-        'Your neighbor takes AI bookings — what about your shop? · ₩0 · no card · 1 minute',
-        'Quán bên cạnh nhận đặt chỗ bằng AI — còn quán bạn? · 0 đồng · không cần thẻ · 1 phút',
-        '近所の店はAIで予約を受けています。あなたの店は？ · 0円 · カード不要 · 1分',
-        '隔壁店家已經用 AI 接預約，您的店呢？ · 0元 · 不需卡片 · 1 分鐘']
+        'Your neighbor takes AI bookings — what about your shop? · Free · no card · 1 minute',
+        'Quán bên cạnh nhận đặt chỗ bằng AI — còn quán bạn? · Miễn phí · không cần thẻ · 1 phút',
+        '近所の店はAIで予約を受けています。あなたの店は？ · 無料 · カード不要 · 1分',
+        '隔壁店家已經用 AI 接預約，您的店呢？ · 免費 · 不需卡片 · 1 分鐘']
     },
     '2': {
       src: '/video/dodo-claude-30s.mp4', poster: '/video/dodo-claude-thumb.jpg',
@@ -12460,7 +12711,7 @@
             '<span>' + L5('예약 접수부터 월간 예상 매출·부가세·공과금 관리까지 한곳에서 연결됩니다. 세금 숫자는 제휴 세무사 검증 전 예상치로 표시합니다.', 'From taking bookings to monthly estimated sales, VAT and utility bills — connected in one place. Tax figures are shown as estimates before partner-accountant review.', 'Từ nhận đặt chỗ đến doanh thu ước tính tháng, VAT và hoá đơn tiện ích — nối tại một nơi. Số thuế là ước tính trước khi kế toán đối tác xác nhận.', '予約受付から月間の見込み売上・消費税・公共料金の管理まで1か所でつながります。税額は提携会計士の確認前の見込み値として表示します。', '從受理訂位到月預估營收、營業稅與公用事業費管理，都在一處串接。稅額為合作會計師驗證前的預估值。') + '</span></li>' +
         '</ol>' +
         '<p class="lg-price" role="note">' +
-          '<span class="lg-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('기본 캄프 무료(매장 등록·지도 목록·등록비 0원)', 'Basic KAMF free (store registration · map listing · ₩0 setup fee)', 'KAMF cơ bản miễn phí (đăng ký quán · niêm yết bản đồ · phí đăng ký 0 KRW)', '基本KAMF無料（店舗登録・地図掲載・登録料0ウォン）', '基本 KAMF 免費（店家登錄 · 地圖列示 · 登錄費 0 韓元）') + '</span>' +
+          '<span class="lg-price-r is-free"><b>' + L5('무료', 'Free', 'Miễn phí', '無料', '免費') + '</b> ' + L5('기본 캄프 무료(매장 등록·지도 목록·등록비 0원)', 'Basic KAMF free (store registration · map listing · free signup)', 'KAMF cơ bản miễn phí (đăng ký quán · niêm yết bản đồ · miễn phí đăng ký)', '基本KAMF無料（店舗登録・地図掲載・登録無料）', '基本 KAMF 免費（店家登錄 · 地圖列示 · 免費登錄）') + '</span>' +
           '<span class="lg-price-r is-paid"><b>' + L5('유료', 'Paid', 'Trả phí', '有料', '付費') + '</b> ' + L5('원가가 드는 추가 기능만 쓸 때 가격 표시 · 자동 결제 없음', 'Cost-bearing add-ons only — price shown when used · no auto-charge', 'Chỉ tính năng thêm có chi phí — hiện giá khi dùng · không tự động trừ tiền', '原価のかかる追加機能のみ使うとき価格表示・自動請求なし', '只有耗費成本的加值功能在使用時顯示價格 · 不會自動扣款') + '</span>' +
         '</p>' +
       '</div>' +
@@ -14471,10 +14722,10 @@
     d.className = 'ow-alertctl';
     d.id = 'owAlertCtl';
     d.setAttribute('role', 'group');
-    d.setAttribute('aria-label', '새 예약·주문 알림음');
+    d.setAttribute('aria-label', L5('새 예약·주문 알림음', 'Alert sound for new bookings and orders', 'Âm báo đặt chỗ · đơn hàng mới', '新規予約・注文の通知音', '新預約 · 訂單提醒音'));
     d.innerHTML =
-      '<button type="button" class="ow-alert-btn" id="owAlertToggle" aria-pressed="true">🔔 알림음 ON</button>' +
-      '<button type="button" class="ow-alert-btn ow-alert-test" id="owAlertTest">🔊 테스트</button>' +
+      '<button type="button" class="ow-alert-btn" id="owAlertToggle" aria-pressed="true">' + L5('🔔 알림음 ON', '🔔 Sound ON', '🔔 Âm thanh BẬT', '🔔 通知音 ON', '🔔 提醒音 開') + '</button>' +
+      '<button type="button" class="ow-alert-btn ow-alert-test" id="owAlertTest">' + L5('🔊 테스트', '🔊 Test', '🔊 Thử', '🔊 テスト', '🔊 測試') + '</button>' +
       '<span class="ow-alert-hint" id="owAlertHint" hidden></span>';
     d.querySelector('#owAlertToggle').addEventListener('click', function () {
       if (owAlertSoundOn()) {
@@ -14508,10 +14759,14 @@
     const on = owAlertSoundOn();
     const tg = bar.querySelector('#owAlertToggle');
     if (tg) {
-      tg.textContent = on ? '🔔 알림음 ON' : '🔕 알림음 OFF';
+      tg.textContent = on
+        ? L5('🔔 알림음 ON', '🔔 Sound ON', '🔔 Âm thanh BẬT', '🔔 通知音 ON', '🔔 提醒音 開')
+        : L5('🔕 알림음 OFF', '🔕 Sound OFF', '🔕 Âm thanh TẮT', '🔕 通知音 OFF', '🔕 提醒音 關');
       tg.classList.toggle('is-on', on);
       tg.setAttribute('aria-pressed', on ? 'true' : 'false');
-      tg.title = on ? '누르면 알림음을 끕니다' : '누르면 알림음을 켭니다';
+      tg.title = on
+        ? L5('누르면 알림음을 끕니다', 'Tap to turn the sound off', 'Nhấn để tắt âm thanh', '押すと通知音を消します', '按下可關閉提醒音')
+        : L5('누르면 알림음을 켭니다', 'Tap to turn the sound on', 'Nhấn để bật âm thanh', '押すと通知音を鳴らします', '按下可開啟提醒音');
     }
     const hint = bar.querySelector('#owAlertHint');
     if (hint) {
@@ -14519,7 +14774,7 @@
       /* 2026-12-30 — 첫 탭 순간 안내가 사라지며 아래 버튼이 위로 밀려 탭이 빗나가던 문제: 자리는 그대로 두고 보이기만 끈다 */
       hint.hidden = false;
       hint.style.visibility = need ? 'visible' : 'hidden';
-      hint.innerHTML = '<span>🔔 한 번 탭하면 소리가 켜져요</span>';
+      hint.innerHTML = '<span>' + L5('🔔 한 번 탭하면 소리가 켜져요', '🔔 Tap once to turn the sound on', '🔔 Chạm một lần để bật âm thanh', '🔔 一度タップすると音が鳴ります', '🔔 輕點一次即可開啟聲音') + '</span>';
     }
   }
   /* 지금 사장님 화면(홈 · 예약 관리 · 사전 주문함) 맨 위 슬롯에 알림 버튼을 붙인다 */
@@ -14661,8 +14916,8 @@
       '<div class="owab-in">' +
         '<p class="owab-msg" id="owAlertBannerMsg"></p>' +
         '<div class="owab-acts">' +
-          '<button type="button" class="owab-btn owab-ok" id="owAlertConfirm">확인</button>' +
-          '<button type="button" class="owab-btn owab-off" id="owAlertSoundOff">소리 끄기</button>' +
+          '<button type="button" class="owab-btn owab-ok" id="owAlertConfirm">' + L5('확인', 'OK', 'Xác nhận', '確認', '確認') + '</button>' +
+          '<button type="button" class="owab-btn owab-off" id="owAlertSoundOff">' + L5('소리 끄기', 'Mute', 'Tắt âm', '音を消す', '關閉聲音') + '</button>' +
         '</div>' +
       '</div>';
     document.body.appendChild(b);
@@ -14675,16 +14930,16 @@
     return b;
   }
   function owAlertKindWhat(kind) {
-    if (kind === 'booking') return '새 예약 도착!';
-    if (kind === 'quote') return '새 견적·문의 도착!';
-    return '새 사전 주문 도착!';
+    if (kind === 'booking') return L5('새 예약 도착!', 'New booking!', 'Có đặt chỗ mới!', '新しい予約が届きました！', '有新預約！');
+    if (kind === 'quote') return L5('새 견적·문의 도착!', 'New quote · enquiry!', 'Có yêu cầu báo giá · hỏi đáp mới!', '新しい見積・問い合わせが届きました！', '有新報價 · 詢問！');
+    return L5('새 사전 주문 도착!', 'New pre-order!', 'Có đơn đặt trước mới!', '新しい事前注文が届きました！', '有新預購訂單！');
   }
   function owAlertBannerText() {
     const q = owAlert.queue;
     if (!q.length) return '';
     const last = q[q.length - 1];
     const name = owStoreNameForKey(owQuoteStoreKey());
-    const more = q.length > 1 ? ' 외 ' + (q.length - 1) + '건' : '';
+    const more = q.length > 1 ? L5(' 외 ' + (q.length - 1) + '건', ' +' + (q.length - 1) + ' more', ' +' + (q.length - 1) + ' nữa', ' ほか' + (q.length - 1) + '件', ' 等 ' + (q.length - 1) + ' 件') : '';
     return '🔔 ' + owAlertKindWhat(last.kind) + (name ? ' ' + name : '') + ' · ' + last.code + more;
   }
   function owAlertShow(items) {
@@ -15365,7 +15620,7 @@
       items: [
         { ico: '📅', ow: 'reserve', t: ['손님 예약·문의 보기', 'Guest bookings & questions', 'Xem đặt chỗ & câu hỏi của khách', 'お客様の予約・問い合わせを見る', '查看客人預約與詢問'], d: ['손님이 남긴 예약과 질문 확인', 'Bookings and questions from guests', 'Đặt chỗ và câu hỏi từ khách', 'お客様からの予約と質問', '客人留下的預約與問題'] },
         { ico: '🧺', ow: 'preorder', t: ['주문·메뉴 관리', 'Orders & menu', 'Đơn hàng & thực đơn', '注文・メニュー管理', '訂單與菜單管理'], d: ['사전 주문 접수·입금 확인·픽업, 메뉴·가격', 'Pre-orders, deposit check, pickup, menu & prices', 'Đặt trước, xác nhận cọc, nhận hàng, thực đơn & giá', '事前注文・入金確認・受取、メニュー・価格', '預購受理、匯款確認、取貨、菜單與價格'] },
-        { ico: '📋', ow: 'smbadmin', t: ['사업장 행정·AI 안내', 'Business admin & AI guide', 'Hành chính cơ sở & hướng dẫn AI', '事業場の行政・AI案内', '營業場行政與 AI 指南'], d: ['국세청·4대보험·정부지원 행정을 AI가 안내', 'Tax, insurance and support programmes guided by AI', 'Thuế, bảo hiểm và hỗ trợ nhà nước do AI hướng dẫn', '国税庁・4大保険・支援制度をAIが案内', '由 AI 說明國稅廳、四大保險與政府補助行政'] }
+        { ico: '📋', ow: 'smbadmin', t: ['사업장 행정·AI 안내', 'Business admin & AI guide', 'Hành chính cơ sở & hướng dẫn AI', '事業場の行政・AI案内', '營業場行政與 AI 指南'], d: ['국세청·4대보험·정부지원 행정을 AI가 안내', 'Tax, insurance and support programmes guided by AI', 'Thuế, bảo hiểm và hỗ trợ nhà nước do AI hướng dẫn', '国税庁・4大保険・支援制度をAIが案内', '由 AI 說明國稅廳、四大保險與政府補助行政'], dOv: ['현지 세금·보험·정부지원 행정을 AI가 안내', 'Local tax, insurance and government support programmes guided by AI', 'Thuế, bảo hiểm và hỗ trợ chính phủ địa phương do AI hướng dẫn', '現地の税金・保険・政府支援をAIが案内', '由 AI 說明當地稅金、保險與政府補助'] }
       ] },
     { id: 'build', emoji: '🏗️',
       name: ['건축·인테리어·설비', 'Construction · interior · MEP', 'Xây dựng · nội thất · thiết bị', '建築・インテリア・設備', '建築・室內裝修・設備'],
@@ -15694,11 +15949,18 @@
       '<p class="s2-sector-lead">' + L5('국세청 확인이 끝났어요. 내 가게에 맞는 업종을 고르면 맞는 메뉴 3칸이 바로 열립니다. 나중에 언제든 바꿀 수 있어요.', 'The tax check is done. Choose the type that fits your shop and the right 3 menus open right away — you can change it any time.', 'Đã xác minh thuế. Chọn ngành nghề phù hợp với quán là 3 menu phù hợp mở ngay — đổi lúc nào cũng được.', '国税庁の確認が終わりました。お店に合う業種を選ぶと合ったメニュー3枠がすぐ開きます。あとでいつでも変更できます。', '國稅廳確認完成。選好符合店家的業種，對應的 3 個選單立刻開啟，之後隨時可以更改。') + '</p>' +
       owSectorPickHtml(curId) + '</section>';
   }
+  /* 2027-01-01 (v289 · P0-5 완전 종결) — 해외 매장(비 KR)에서는 「국세청·4대보험」 문구가 든 메뉴 설명 대신
+     현지 세금·보험·지원 문구(dOv)를 쓴다. 한국 매장(KR)은 기존 설명 그대로다. */
+  function owMenuDesc(it) {
+    let arr = it && it.d;
+    try { if (it && it.dOv && owStoreIsOverseas()) arr = it.dOv; } catch (e) {}
+    return arr ? L5.apply(null, arr) : '';
+  }
   function owMenuItemsHtml(sel) {
     return '<div class="s2-items">' + sel.items.map(function (it) {
       return '<button type="button" class="s2-item" data-ow="' + it.ow + '"' + (it.ow === 'soon' && it.id ? ' data-ows="' + esc(it.id) + '"' : '') + '>' +
         '<span class="s2-item-ico" aria-hidden="true">' + it.ico + '</span>' +
-        '<span class="s2-item-t"><b>' + esc(L5.apply(null, it.t)) + '</b><em>' + esc(L5.apply(null, it.d)) + '</em></span>' +
+        '<span class="s2-item-t"><b>' + esc(L5.apply(null, it.t)) + '</b><em>' + esc(owMenuDesc(it)) + '</em></span>' +
         '<span class="s2-item-go" aria-hidden="true">→</span></button>';
     }).join('') + '</div>';
   }
@@ -17193,16 +17455,16 @@
       a: [
       /* hid 2026-12-31 (카메라·시선 센서·음악 리모컨 비노출 · 원문 5개 언어 보존 · 다시 켤 때 아래 문장을 되돌림):
         '로그인 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·손님 질문지·AI 응대가 활성화됩니다. 요금은 기본 캄프 무료(매장 등록·지도 목록·등록비 0원, 5개국어 기본 AI 응대, 사장님 AI 매니저)이고 결제·카드 등록이 없습니다. 카메라·시선 센서와 음악 리모컨 기본 연결도 무료(시범 준비 중)이며, 원가가 드는 추가 기능만 실제로 켤 때 기능별 가격을 먼저 표시합니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
-        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic KAMF is free (store registration and map listing, ₩0 setup fee, basic AI response in 5 languages, owner AI manager) with no payment or card. The camera/gaze sensor and music remote basic connection are also free (pilot in preparation); only cost-bearing add-ons show a per-feature price before you turn them on. Ranking is decided by each AI; KAMF does not guarantee it.',
-        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. KAMF cơ bản miễn phí (đăng ký quán và niêm yết bản đồ, phí đăng ký 0 KRW, AI trả lời cơ bản 5 ngôn ngữ, trợ lý AI chủ quán), không thanh toán, không cần thẻ. Camera/cảm biến ánh nhìn và kết nối cơ bản điều khiển nhạc cũng miễn phí (đang chuẩn bị thí điểm); chỉ tính năng thêm có chi phí mới hiện giá từng tính năng trước khi bật. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
-        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本KAMFは無料（店舗登録・地図掲載・登録料0円、5言語の基本AI応答、オーナーAIマネージャー）で、決済・カード登録はありません。カメラ・視線センサーと音楽リモコンの基本接続も無料（試験準備中）で、原価のかかる追加機能だけ実際に有効にするとき機能別の価格を先に表示します。表示順位は各AIが決め、KAMFは保証しません。',
-        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本 KAMF 免費（店家登錄與地圖列示、登錄費 0 元、五種語言基本 AI 應對、老闆 AI 管理者），不需付款或綁卡。相機・視線感測器與音樂遙控基本連接也免費（試辦準備中），只有耗費成本的加值功能會在開啟前先顯示各功能價格。曝光順序由各 AI 決定，KAMF 不保證。'
+        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic KAMF is free (store registration and map listing, free signup, basic AI response in 5 languages, owner AI manager) with no payment or card. The camera/gaze sensor and music remote basic connection are also free (pilot in preparation); only cost-bearing add-ons show a per-feature price before you turn them on. Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. KAMF cơ bản miễn phí (đăng ký quán và niêm yết bản đồ, miễn phí đăng ký, AI trả lời cơ bản 5 ngôn ngữ, trợ lý AI chủ quán), không thanh toán, không cần thẻ. Camera/cảm biến ánh nhìn và kết nối cơ bản điều khiển nhạc cũng miễn phí (đang chuẩn bị thí điểm); chỉ tính năng thêm có chi phí mới hiện giá từng tính năng trước khi bật. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本KAMFは無料（店舗登録・地図掲載・登録無料、5言語の基本AI応答、オーナーAIマネージャー）で、決済・カード登録はありません。カメラ・視線センサーと音楽リモコンの基本接続も無料（試験準備中）で、原価のかかる追加機能だけ実際に有効にするとき機能別の価格を先に表示します。表示順位は各AIが決め、KAMFは保証しません。',
+        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本 KAMF 免費（店家登錄與地圖列示、免費登錄、五種語言基本 AI 應對、老闆 AI 管理者），不需付款或綁卡。相機・視線感測器與音樂遙控基本連接也免費（試辦準備中），只有耗費成本的加值功能會在開啟前先顯示各功能價格。曝光順序由各 AI 決定，KAMF 不保證。'
       */
         '로그인 전에도 매장 기본 정보(상호·주소·전화·영업시간)는 공개 정보 그대로 AI 검색에 읽힐 수 있습니다. 사장님이 로그인해 무료로 시작하면 예약·손님 질문지·AI 응대가 활성화됩니다. 요금은 기본 캄프 무료(매장 등록·지도 목록·등록비 0원, 5개국어 기본 AI 응대, 사장님 AI 매니저)이고 결제·카드 등록이 없습니다. 원가가 드는 추가 기능만 실제로 켤 때 기능별 가격을 먼저 표시합니다. 노출 순위는 각 AI가 정하며 KAMF는 보장하지 않습니다.',
-        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic KAMF is free (store registration and map listing, ₩0 setup fee, basic AI response in 5 languages, owner AI manager) with no payment or card. Only cost-bearing add-ons show a per-feature price before you turn them on. Ranking is decided by each AI; KAMF does not guarantee it.',
-        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. KAMF cơ bản miễn phí (đăng ký quán và niêm yết bản đồ, phí đăng ký 0 KRW, AI trả lời cơ bản 5 ngôn ngữ, trợ lý AI chủ quán), không thanh toán, không cần thẻ. Chỉ tính năng thêm có chi phí mới hiện giá từng tính năng trước khi bật. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
-        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本KAMFは無料（店舗登録・地図掲載・登録料0円、5言語の基本AI応答、オーナーAIマネージャー）で、決済・カード登録はありません。原価のかかる追加機能だけ実際に有効にするとき機能別の価格を先に表示します。表示順位は各AIが決め、KAMFは保証しません。',
-        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本 KAMF 免費（店家登錄與地圖列示、登錄費 0 元、五種語言基本 AI 應對、老闆 AI 管理者），不需付款或綁卡。只有耗費成本的加值功能會在開啟前先顯示各功能價格。曝光順序由各 AI 決定，KAMF 不保證。'
+        'Even before signing in, public store basics (name, address, phone, hours) can be read by AI search. Once the owner signs in and starts free, booking, guest questions and AI replies are activated. Basic KAMF is free (store registration and map listing, free signup, basic AI response in 5 languages, owner AI manager) with no payment or card. Only cost-bearing add-ons show a per-feature price before you turn them on. Ranking is decided by each AI; KAMF does not guarantee it.',
+        'Trước khi đăng nhập, thông tin cơ bản công khai của quán (tên, địa chỉ, điện thoại, giờ mở cửa) vẫn có thể được AI tìm kiếm đọc. Khi chủ quán đăng nhập và bắt đầu miễn phí, đặt chỗ · câu hỏi cho khách · AI trả lời sẽ được bật. KAMF cơ bản miễn phí (đăng ký quán và niêm yết bản đồ, miễn phí đăng ký, AI trả lời cơ bản 5 ngôn ngữ, trợ lý AI chủ quán), không thanh toán, không cần thẻ. Chỉ tính năng thêm có chi phí mới hiện giá từng tính năng trước khi bật. Thứ hạng do từng AI quyết định, KAMF không bảo đảm.',
+        'ログイン前でも店舗の基本情報（店名・住所・電話・営業時間）は公開情報としてAI検索に読まれ得ます。オーナーがログインして無料開始すると、予約・お客様への質問・AI応答が有効になります。基本KAMFは無料（店舗登録・地図掲載・登録無料、5言語の基本AI応答、オーナーAIマネージャー）で、決済・カード登録はありません。原価のかかる追加機能だけ実際に有効にするとき機能別の価格を先に表示します。表示順位は各AIが決め、KAMFは保証しません。',
+        '登入前，店家的公開基本資訊（店名、地址、電話、營業時間）仍可能被 AI 搜尋讀取。老闆登入並免費開始後，預約、客人問題與 AI 應對才會啟用。基本 KAMF 免費（店家登錄與地圖列示、免費登錄、五種語言基本 AI 應對、老闆 AI 管理者），不需付款或綁卡。只有耗費成本的加值功能會在開啟前先顯示各功能價格。曝光順序由各 AI 決定，KAMF 不保證。'
       ],
       act: 'login'
     },
@@ -17725,7 +17987,7 @@
       html += '<p class="dw-kicker is-main">' + L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆') + '</p>';
       html += dwRow('🏪', signed ? L5('내 매장', 'My store', 'Quán của tôi', '自店', '我的店家') : L5('사장님 등록(인증)', 'Owner sign-up', 'Đăng ký chủ quán', 'オーナー登録（認証）', '老闆註冊（認證）'), L5('내 가게를 등록하고 AI 매니저 받기', 'Register my store and get an AI manager', 'Đăng ký quán và nhận trợ lý AI', 'お店を登録してAIマネージャーを受け取る', '註冊店家並領取 AI 經理'), 'id="drawerOwnerBtn"');
       /* 2026-12-29 — 캄프 진단 TOP 1: 모바일 ☰ 메뉴에 사장님 무료 등록(/consent/) 링크 1개. */
-      html += '<a class="dw-item" href="/consent/" id="drawerFreeStart"><span class="dw-emo" aria-hidden="true">✨</span><span class="dw-txt"><b>' + L5('사장님 무료로 시작', 'Start free as an owner', 'Bắt đầu miễn phí cho chủ quán', 'オーナーは無料で始める', '老闆免費開始') + '</b><em>' + L5('0원 · 카드 없음 · 1분 · 내 가게 등록', '₩0 · no card · 1 min · register my shop', '0 đồng · không cần thẻ · 1 phút · đăng ký quán', '0円・カード不要・1分・お店の登録', '0 元 · 免綁卡 · 1 分鐘 · 登記店家') + '</em></span></a>';
+      html += '<a class="dw-item" href="/consent/" id="drawerFreeStart"><span class="dw-emo" aria-hidden="true">✨</span><span class="dw-txt"><b>' + L5('사장님 무료로 시작', 'Start free as an owner', 'Bắt đầu miễn phí cho chủ quán', 'オーナーは無料で始める', '老闆免費開始') + '</b><em>' + L5('0원 · 카드 없음 · 1분 · 내 가게 등록', 'Free · no card · 1 min · register my shop', 'Miễn phí · không cần thẻ · 1 phút · đăng ký quán', '無料・カード不要・1分・お店の登録', '免費 · 免綁卡 · 1 分鐘 · 登記店家') + '</em></span></a>';
       nav.innerHTML = html;
       const ob = document.querySelector('#drawerOwnerBtn');
       if (ob) ob.addEventListener('click', function () { closePlaceDrawer(); openLogin(); });
@@ -18115,7 +18377,7 @@
       (selSector.items || []).forEach(function (it) {
         h += '<button type="button" class="dw-item" data-ow="' + it.ow + '"' + (it.ow === 'soon' && it.id ? ' data-ows="' + esc(it.id) + '"' : '') + '>' +
           '<span class="dw-emo" aria-hidden="true">' + it.ico + '</span>' +
-          '<span class="dw-txt"><b>' + esc(L5.apply(null, it.t)) + '</b><em>' + esc(L5.apply(null, it.d)) + '</em></span></button>';
+          '<span class="dw-txt"><b>' + esc(L5.apply(null, it.t)) + '</b><em>' + esc(owMenuDesc(it)) + '</em></span></button>';
       });
       if (selSector.id === 'corp') {
         h += '<a class="dw-item" href="https://cs.aidodo.kr/?site=kamf" target="_blank" rel="noopener"><span class="dw-emo" aria-hidden="true">💬</span><span class="dw-txt"><b>' + L5('AI 고객센터 열기', 'Open AI help desk', 'Mở tổng đài AI', 'AI窓口を開く', '開啟 AI 客服') + ' ↗</b></span></a>';
@@ -20655,14 +20917,14 @@
     const st = AUTH_ST;
     if (st.phase === 'checking') return L5('확인 중…', 'Checking…', 'Đang kiểm tra…', '確認中…', '確認中…');
     if (st.phase === 'error') {
-      if (st.error === 'network' || !st.sessionHttp) return L5('연결 실패 (네트워크 오류)', 'Failed (network error)', 'Lỗi kết nối (mạng)', '失敗（ネットワークエラー）', '連線失敗（網路錯誤）');
-      return L5('연결 실패 (HTTP ' + st.sessionHttp + ')', 'Failed (HTTP ' + st.sessionHttp + ')', 'Lỗi kết nối (HTTP ' + st.sessionHttp + ')', '失敗（HTTP ' + st.sessionHttp + '）', '連線失敗（HTTP ' + st.sessionHttp + '）');
+      if (st.error === 'network' || !st.sessionHttp) return L5('연결할 수 없어요 · 네트워크를 확인해 주세요', 'Can’t connect · check your network', 'Không kết nối được · hãy kiểm tra mạng', '接続できません · ネットワークをご確認ください', '無法連線 · 請確認網路');
+      return L5('연결할 수 없어요 · 잠시 후 다시 시도해 주세요', 'Can’t connect · please try again shortly', 'Không kết nối được · vui lòng thử lại sau', '接続できません · しばらくしてからお試しください', '無法連線 · 請稍後再試');
     }
-    let s = L5('정상 (HTTP ' + st.sessionHttp + ')', 'OK (HTTP ' + st.sessionHttp + ')', 'Bình thường (HTTP ' + st.sessionHttp + ')', '正常（HTTP ' + st.sessionHttp + '）', '正常（HTTP ' + st.sessionHttp + '）');
+    let s = L5('정상', 'OK', 'Bình thường', '正常', '正常');
     if (st.role === 'owner' || st.role === 'admin') {
       if (st.storesState === 'loading' || st.storesState === 'idle') s += ' · ' + L5('매장 확인 중…', 'checking store…', 'đang kiểm tra quán…', '店舗確認中…', '店家確認中…');
-      else if (st.storesState === 'error') s += ' · ' + L5('매장 확인 실패 (', 'store check failed (', 'lỗi kiểm tra quán (', '店舗確認失敗（', '店家確認失敗（') + (st.storesHttp ? 'HTTP ' + st.storesHttp : L5('네트워크 오류', 'network error', 'lỗi mạng', 'ネットワークエラー', '網路錯誤')) + ')';
-      else if (st.storesState === 'ok') s += ' · ' + L5('매장 정상 (HTTP ' + st.storesHttp + ')', 'store OK (HTTP ' + st.storesHttp + ')', 'quán bình thường (HTTP ' + st.storesHttp + ')', '店舗正常（HTTP ' + st.storesHttp + '）', '店家正常（HTTP ' + st.storesHttp + '）');
+      else if (st.storesState === 'error') s += ' · ' + L5('매장 정보를 불러올 수 없어요', 'could not load the store', 'không tải được thông tin quán', '店舗情報を読み込めません', '無法載入店家資訊');
+      else if (st.storesState === 'ok') s += ' · ' + L5('매장 정상', 'store OK', 'quán bình thường', '店舗正常', '店家正常');
     }
     return s;
   }
@@ -20676,7 +20938,7 @@
       [L5('연결된 매장', 'Linked store', 'Quán đã kết nối', '連携店舗', '已連結店家'), authStoresText(), st.phase === 'member' && st.storesState === 'error' ? 'is-err' : ''],
       [L5('계정', 'Account', 'Tài khoản', 'アカウント', '帳號'), authAccountLabel() || '—', ''],
       [L5('세션 확인 시각', 'Session checked', 'Thời điểm kiểm tra', 'セッション確認時刻', '工作階段確認時間'), authFmtTime(st.checkedAt) || '—', ''],
-      [L5('api.aidodo.kr 연결', 'api.aidodo.kr link', 'Kết nối api.aidodo.kr', 'api.aidodo.kr 接続', 'api.aidodo.kr 連線'), authApiText(), op ? 'is-err' : '']
+      [L5('서버 연결', 'Server connection', 'Kết nối máy chủ', 'サーバー接続', '伺服器連線'), authApiText(), op ? 'is-err' : '']
     ];
     const rowsHtml = rows.map(function (r) {
       return '<div class="auth-row"><dt>' + esc(r[0]) + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + esc(r[1]) + '</dd></div>';

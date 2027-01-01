@@ -664,9 +664,17 @@
     if (it.dongKo && it.dongKo !== it.dong) return it.dongKo + ' (' + it.dong + ')';
     return it.dong || '';
   }
-  /* 업종 한 줄 — 비어 있는 칸은 빼고 "카페 · 시부야구"처럼 붙인다. */
+  /* 업종 한 줄 — 비어 있는 칸은 빼고 "카페 · 시부야구"처럼 붙인다.
+     2027-01-01 (v289) — 업종 이름(catM·catS·catL)은 한국어 데이터라 표시할 때만 app.js 의 kamfCat5 로 5개국어 매핑한다.
+     매칭·정렬에 쓰는 원본 it.catM/catS 는 건드리지 않는다. */
+  function cat5(s) {
+    try {
+      if (typeof window !== 'undefined' && typeof window.KAMF_CAT5 === 'function') return window.KAMF_CAT5(s);
+    } catch (e) {}
+    return s;
+  }
   function catLine(it) {
-    return [it.catM, it.catS, dispDong(it)].filter(function (v) { return !!v; }).join(' · ');
+    return [cat5(it.catM), cat5(it.catS), dispDong(it)].filter(function (v) { return !!v; }).join(' · ');
   }
   /* 필터 목록의 행정동 이름 — 해외 데이터는 현지 표기와 한국어 이름을 같이 적는다. */
   function dongLabel(d) {
@@ -2701,7 +2709,7 @@
     else if (it.flags & 2) badge = '<span class="ik-tag gold">' + TT(['백년소공인', '100-yr maker', 'cơ sở 100 năm', '百年小工人', '百年工匠']) + '</span>';
     return '<article class="ik-card ik-card-one" data-ikid="' + esc(it.id) + '" data-ikopen="' + esc(it.id) + '">' +
       '<div class="ik-card-top">' +
-        '<span class="ik-pill">' + esc(it.catL) + '</span>' +
+        '<span class="ik-pill">' + esc(cat5(it.catL)) + '</span>' +
         '<span class="ik-pill wait">' + esc(dispDong(it)) + '</span>' +
         badge +
       '</div>' +
@@ -2709,7 +2717,7 @@
         thumbHTML(it, 'ik-thumb-sm') +
         '<div class="ik-lead-body">' +
           '<h3 class="ik-name"><button type="button" class="ik-name-btn" data-ikopen="' + esc(it.id) + '">' + esc(it.name) + '</button></h3>' +
-          '<p class="ik-cat-inline">' + esc([it.catM, it.catS].filter(Boolean).join(' · ') || it.catL) + '</p>' +
+          '<p class="ik-cat-inline">' + esc([cat5(it.catM), cat5(it.catS)].filter(Boolean).join(' · ') || cat5(it.catL)) + '</p>' +
           '<p class="ik-addr">' + esc(it.addr) + ((it.phone || it.hours) ? '<br>' + esc([it.phone, it.hours].filter(Boolean).join(' · ')) : '') + '</p>' +
         '</div>' +
       '</div>' +
@@ -3153,7 +3161,7 @@
         thumbHTML(it, 'ik-thumb-lg') +
         '<div class="ik-m-hero-t">' +
           '<div class="ik-m-badges">' +
-            '<span class="ik-pill">' + esc(it.catL || '') + '</span>' +
+            '<span class="ik-pill">' + esc(cat5(it.catL || '')) + '</span>' +
             flags.map(function (f) { return '<span class="ik-tag gold">' + esc(f) + '</span>'; }).join('') +
           '</div>' +
           '<p class="ik-m-addr">' + esc(it.addr) + (it.phone ? ' · ' + esc(it.phone) : '') + '</p>' +
@@ -3168,7 +3176,7 @@
       '<dl class="ik-kv">' +
         '<div><dt>' + TT(['주소', 'Address', 'Địa chỉ', '住所', '地址']) + '</dt><dd>' + esc(it.addr) + '</dd></div>' +
         '<div><dt>' + TT(['행정동', 'Area', 'Phường', '行政洞', '行政區']) + '</dt><dd>' + esc(dongPair(it)) + '</dd></div>' +
-        '<div><dt>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</dt><dd>' + esc([it.catL, it.catM, it.catS].filter(Boolean).join(' · ')) + '</dd></div>' +
+        '<div><dt>' + TT(['업종', 'Category', 'Ngành', '業種', '業別']) + '</dt><dd>' + esc([it.catL, it.catM, it.catS].filter(Boolean).map(cat5).join(' · ')) + '</dd></div>' +
         (it.phone ? '<div><dt>' + TT(['전화', 'Phone', 'Điện thoại', '電話', '電話']) + '</dt><dd>' + esc(it.phone) + '</dd></div>' : '') +
         (it.hours ? '<div><dt>' + TT(['영업시간', 'Hours', 'Giờ mở cửa', '営業時間', '營業時間']) + '</dt><dd>' + esc(it.hours) + '</dd></div>' : '') +
         (it.website ? '<div><dt>' + TT(['홈페이지', 'Website', 'Trang web', 'サイト', '網站']) + '</dt><dd><a href="' + esc(it.website.indexOf('http') === 0 ? it.website : 'http://' + it.website) + '" target="_blank" rel="noopener">' + esc(it.website) + ' ↗</a></dd></div>' : '') +
