@@ -861,7 +861,10 @@
     return bigramDice(normKey(a), normKey(b)) >= 0.86;
   }
   function dedupeNear(list) {
-    var byName = {}, out = [];
+    /* 2027-01-01 (v293) — 상호가 CONSTRUCTOR·toString 같은 Object 프로토타입 이름인 매장이 있으면
+       byName[nk] 가 함수(프로토타입 값)로 잡혀 .some 이 없어 목록 전체가 죽었다(예: CO_MEDELLIN 1,730건 빈 화면).
+       프로토타입 없는 빈 사전으로 만든다. */
+    var byName = Object.create(null), out = [];
     (list || []).forEach(function (x) {
       var nk = normKey(x.name);
       if (!nk) { out.push(x); return; }
