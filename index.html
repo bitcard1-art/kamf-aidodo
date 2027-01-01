@@ -46,7 +46,7 @@
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
 <link rel="stylesheet" href="assets/styles.css?v=20261228buydesk1">
-<link rel="stylesheet" href="assets/place.css?v=20270101tpl1">
+<link rel="stylesheet" href="assets/place.css?v=20270101p0a">
 <link rel="stylesheet" href="assets/smb-admin.css?v=20261229smbadmin1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
 <link rel="stylesheet" href="assets/owner-crm.css?v=20261220pay1">
@@ -1419,6 +1419,11 @@
   </div>
 </section>
 
+<!-- ═══════════ 뷰 0-4b. 비-소상공인 3그룹 「준비 중」 안내 (2027-01-01 P0 — 식당 화면 차단) ═══════════ -->
+<section class="view view-soon" id="view-soon" data-view="soon" hidden>
+  <div class="container ow" id="owSoonBody"></div>
+</section>
+
 <!-- ═══════════ 뷰 0-5. 디자인웍스 사장님 모드 — 단가표·사진·영상 (2026-12-27 · 2026-12-31 일부 화면 비노출) ═══════════ -->
 <section class="view view-dw" id="view-dwprice" data-view="dwprice" hidden>
   <div class="container ow" id="dwPriceBody"></div>
@@ -2002,9 +2007,9 @@
 })();
 </script>
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
-<script defer src="assets/kamf-page-registry.js?v=20261229reg10"></script>
+<script defer src="assets/kamf-page-registry.js?v=20270101reg11"></script>
 <script defer src="assets/kamf-hira-aliases.js?v=20261228hira1"></script>
-<script defer src="assets/app.js?v=20270101tpl1"></script>
+<script defer src="assets/app.js?v=20270101p0a"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);

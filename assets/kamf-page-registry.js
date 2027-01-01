@@ -22,7 +22,7 @@
      2) 전용 페이지 폴더(예: /newco/index.html)에 프로필 registry 와 sector-drawer 스크립트 한 줄
    ※ krsys 외에 하드코딩된 매핑은 없다. app.js · dw-owner.js · 전용 페이지가 모두 이 레지스트리를 읽는다. */
 window.KAMF_PAGE_REGISTRY = {
-  version: '20261229reg10',
+  version: '20270101reg11',
   /* 전용 페이지 ☰ 서랍 — 로그인한 사장님에게만 보이는 최상단 제목 (#148266 · #148277) */
   owner_menu_title: ['🏢 사장님 전용 메뉴', '🏢 Owner-only menu', '🏢 Menu riêng chủ quán', '🏢 オーナー専用メニュー', '🏢 老闆專用選單'],
   /* 업종별 사장님 메뉴 제목 — 병의원은 「🏥 원장·실장 전용 메뉴」 (#148452 · /clinic/mio/ kamf-clinic-owner.js) */
@@ -115,7 +115,7 @@ window.KAMF_PAGE_REGISTRY = {
       industry_type: 'smb',
       page_url: 'https://kamf.aidodo.kr/seoul-sikdang/',
       store_key: 'seoul-sikdang',
-      verified: false,
+      verified: true,
       search_link: true,
       names: ['서울식당']
     },
@@ -125,7 +125,7 @@ window.KAMF_PAGE_REGISTRY = {
       page_url: 'https://kamf.aidodo.kr/dodo-gimbap/',
       llms_url: 'https://kamf.aidodo.kr/dodo-gimbap/llms.txt',
       store_key: 'dodo-gimbap',
-      verified: false,
+      verified: true,
       search_link: true,
       names: ['도도김밥']
     },

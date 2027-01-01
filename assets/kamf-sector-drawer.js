@@ -211,12 +211,26 @@
       location.href = '/?view=home';
     });
   }
-  /* 로그인 확인 — 실패·오프라인이면 메뉴를 열지 않는다(기본 숨김) */
+  /* 사장님 권한 확인 (2027-01-01 P0 — 뮤즈 검수 TOP5/보안 구멍) —
+     단순 로그인(authenticated)만으로는 사장님 메뉴를 열지 않는다. owner/admin 역할이 있어야만 연다.
+     (일반 회원에게는 [data-kmf-owner-only]·사장님 메뉴를 노출하지 않는다.) */
+  function isOwnerSession(j) {
+    if (!j || !j.authenticated) return false;
+    var u = j.user || {};
+    var roles = Array.isArray(j.roles) ? j.roles : [];
+    var det = Array.isArray(j.rolesDetail) ? j.rolesDetail.map(function (r) { return r && r.code; }) : [];
+    var testRole = '';
+    try { testRole = sessionStorage.getItem('aidodo.test.role') || ''; } catch (e) { testRole = ''; }
+    return !!(u.isAdmin === true || u.role === 'owner' || u.role === 'admin' ||
+      roles.indexOf('owner') >= 0 || roles.indexOf('admin') >= 0 ||
+      det.indexOf('owner') >= 0 || det.indexOf('admin') >= 0 ||
+      (j.canTestAllRoles === true && testRole === 'owner'));
+  }
   try {
     fetch('https://api.aidodo.kr/v1/account/session?probe=1', { credentials: 'include', cache: 'no-store', headers: { accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
-        var ok = !!(j && j.authenticated);
+        var ok = isOwnerSession(j);
         apply(ok);
         if (ok) bindLogout();
       })
