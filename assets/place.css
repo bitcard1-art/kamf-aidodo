@@ -2550,6 +2550,33 @@ body:has(#dirFront.df-detail-on) #aidodoCsBtn {display:none!important;}
 .df-detail[hidden]{display:none !important;}
 #dirFront.df-detail-on .df-results > *:not(.df-sheet-grab):not(.df-sheet-peek):not(#dfDetail){display:none !important;}
 .df-dt{padding:2px 0 8px;}
+/* ═══ 2027-01-01 — 일반기업 · 건축·인테리어·시설·설비 · 병의원 「간단 소개 틀」 (화면 고정 포함) ═══ */
+.df-dt-badge{display:inline-flex;align-items:center;gap:4px;margin:0 0 5px;padding:3px 10px;border-radius:999px;border:1px solid transparent;font-size:12px;font-weight:840;letter-spacing:.01em;line-height:1.3;white-space:nowrap;}
+.df-dt-badge-company{background:#EAF2FB;border-color:#C9DCF5;color:#1A4E8A;}
+.df-dt-badge-build{background:#FDF2E4;border-color:#F2D5AE;color:#8A5310;}
+.df-dt-badge-clinic,.df-dt-badge-vet,.df-dt-badge-pharm{background:#E9F7F1;border-color:#BDE3D2;color:#0B5A45;}
+.df-dt-facts{margin:10px 0 0;padding:11px 13px;border:1px solid var(--line-2);border-radius:14px;background:#fff;display:grid;gap:5px;max-width:100%;min-width:0;box-sizing:border-box;}
+.df-dt-facts>div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px;align-items:baseline;min-width:0;}
+.df-dt-facts dt{margin:0;font-size:11.6px;font-weight:800;color:#5A6F6A;line-height:1.45;}
+.df-dt-facts dd{margin:0;font-size:13px;font-weight:650;line-height:1.45;color:#22453D;overflow-wrap:anywhere;word-break:break-word;min-width:0;}
+.df-dt-facts dd a{color:var(--teal-ink);font-weight:770;text-decoration:none;}
+.df-dt-prof{margin:11px 0 0;padding:12px 13px 13px;border-radius:14px;border:1px solid #CFE3DD;background:#F7FBF9;max-width:100%;min-width:0;box-sizing:border-box;}
+.df-dt-prof-h{margin:0 0 6px;font-size:14px;font-weight:840;letter-spacing:-.01em;color:#0E5B52;}
+.df-dt-prof-lead{margin:0 0 8px;font-size:12.8px;line-height:1.58;color:#22453D;overflow-wrap:anywhere;word-break:keep-all;}
+.df-dt-prof-lead.is-3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+.df-dt-rows{margin:0;display:grid;gap:6px;}
+.df-dt-trow{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:baseline;min-width:0;}
+.df-dt-trow dt{margin:0;font-size:11.6px;font-weight:800;color:#5A6F6A;line-height:1.45;}
+.df-dt-trow dd{margin:0;font-size:12.8px;line-height:1.5;color:#22453D;overflow-wrap:anywhere;word-break:keep-all;min-width:0;}
+.df-dt-trow dd a{color:var(--teal-ink);font-weight:770;text-decoration:none;}
+.df-dt-none{color:#98A7A2;font-weight:700;}
+.df-dt-prof-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 0;}
+.df-dt-prof-acts .df-dt-feat:only-child{grid-column:1 / -1;}
+.df-dt-prof-note{margin:8px 0 0;font-size:11.4px;line-height:1.5;color:#6A7C77;word-break:keep-all;}
+.df-dt-entcta{margin:12px 0 0;padding:12px 13px;}
+.df-dt-entcta .df-dt-ownerline{display:block;margin-top:6px;font-size:13.4px;font-weight:820;color:var(--teal-ink);}
+.df-dt-live:empty{display:none;}
+@media (max-width:420px){.df-dt-trow{grid-template-columns:92px minmax(0,1fr);}.df-dt-facts>div{grid-template-columns:76px minmax(0,1fr);}}
 /* 3단계 업종별 기본 대표 이미지(640×400) — 실제 매장 사진이 없는 매장만 「임시 대표 이미지」 표기 (2026-12-27) */
 .df-dt-hero{position:relative;margin:11px 0 0;border:1px solid var(--line-2);border-radius:14px;overflow:hidden;background:#EEF2EF;aspect-ratio:16/10;}
 .df-dt-hero img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;}
@@ -2684,7 +2711,12 @@ a.dw-item{text-decoration:none;color:inherit;}
 .df-dt-pub-l dd{margin:0;font-size:12.2px;line-height:1.45;color:#22453D;overflow-wrap:anywhere;word-break:break-word;}
 .df-dt-pub-code{font-size:10.6px;color:#7A8C87;font-weight:700;white-space:nowrap;}
 /* 2026-12-27 모바일(360·390) 좌측 잘림·가로 넘침 방지 — 상세 시트 안 어떤 긴 링크·글자도 폭 밖으로 밀지 않는다 */
-#dfDetail{max-width:100%;overflow-x:hidden;}
+#dfDetail{max-width:100%;overflow-x:hidden;overscroll-behavior:contain;}
+/* 2027-01-01 — 상세 화면 고정: 상세가 열리고 목록 높이가 달라져도 데스크톱 스크롤바 폭만큼 화면이 흔들리지 않게 한다 */
+@media (min-width:901px){html{scrollbar-gutter:stable;}}
+#dirFront .df-results{overscroll-behavior:contain;}
+.df-dt .df-dt-head{min-height:60px;min-width:0;}
+.df-dt .df-dt-name{overflow-wrap:anywhere;}
 .df-dt,.df-dt-about,.df-dt-about-links{max-width:100%;min-width:0;}
 .df-dt-about,.df-dt-about-d,.df-dt-about-fact{overflow-wrap:anywhere;}
 .df-results{max-width:100%;overflow-x:hidden;}

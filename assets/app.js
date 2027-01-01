@@ -7062,7 +7062,10 @@
        2026-12-30 — kr_companies 기업 결과는 지역이 it.region 에 있으니 그 값을 먼저 넘긴다. */
     if (/^https:\/\/kamf\.aidodo\.kr\/consent\//.test(cu)) return cu;
     const co = !!(it && (it.db_source === 'kr_companies' || it.kind === 'company'));
-    const city = String((co && (it.region || it.city)) || gpAreaName() || '');
+    /* 2027-01-01 — 기업·병원·시공 상세(검색 결과에서 region 이 빠질 수 있음)는 주소에서 지역을 먼저 쓴다 */
+    const entLike = !!(it && /^(sme|b2b|corp|public)$/i.test(String(it.entity_type || '')));
+    const area0 = [it && it.region, it && it.city, (co || entLike) ? (it && it.address) : ''].filter(Boolean).join(' ').trim();
+    const city = String(area0 || gpAreaName() || '');
     return 'https://kamf.aidodo.kr/consent/?name=' + encodeURIComponent(it.name) + '&cat=' + encodeURIComponent(cat) + '&city=' + encodeURIComponent(city);
   }
   /* 2026-12-27 — 무료 등록 링크 목적지: 로그인한 사장님이면 사장님 화면의 국세청 사업자 인증 시트(verify=1)로 바로,
@@ -8115,6 +8118,178 @@
     }).catch(function () {});
   }
 
+  /* ══════════════════════════════════════════════════════════════════
+     2027-01-01 — 일반기업 · 건축·인테리어·시설·설비 · 병의원 「간단 소개 틀」
+     정본 4틀을 미연결 전체 업체 상세에 공통 적용한다(소상공인 화면은 그대로).
+       ① 소상공인·동네 가게 = 서울식당 등 기존 틀
+       ② 건축·인테리어·시설·설비 = 디자인웍스 공통 틀(시공·견적 소개)
+       ③ 병의원·동물병원·약국 = 미오의원/탈모(hair-demo) 공통 틀(병원 소개)
+       ④ 일반기업(중소기업·전문직 사무실) = 케이알시스 1호 기업 페이지 공통 틀(기업 소개)
+     가상 예시 0 — 확인된 공개 값만 표시하고 빈 칸은 「미등록」. 연결 후에는 담당자가 채운 값이 그대로 반영된다. */
+  function dfDtBizKind(it) {
+    if (!it) return 'smb';
+    const et = String(it.entity_type || it.badge_key || '').toLowerCase();
+    const bt = String(it.business_type || '').toLowerCase();
+    const cat = String(it.category || [it.industry, it.sub_industry].filter(Boolean).join(' ') || '').trim();
+    const nm = String(it.name || '').trim();
+    if (!cat && !nm) return 'smb';
+    const foodCat = /^(음식|프랜차이즈·외식|카페|주점|숙박|소매|편의점|유통·도매|도매)/.test(cat);
+    if (!foodCat) {
+      if (/동물병원|동물의료|동물약국/.test(cat) || (!cat && /동물병원|동물의료/.test(nm))) return 'vet';
+      if (/약국/.test(cat) || (!cat && /약국$/.test(nm))) return 'pharm';
+      if (/의료기관|의원|병원|치과|한의원|한방병원|요양병원|클리닉|의료재단|보건기관|보건소/.test(cat)) return 'clinic';
+      if (/소아청소년과|내과|안과|이비인후과|정형외과|산부인과|피부과|정신건강|성형외과|비뇨의학과|신경외과|가정의학과|재활의학과|마취통증|영상의학|병리과|진단검사|응급의학|흉부외과|신경과|소아과/.test(cat)) return 'clinic';
+      if (!cat && /(의원|병원|치과의원|한의원|요양병원)$/.test(nm)) return 'clinic';
+      /* 건강기능식품일반판매업 단독·마트 등 판매업은 병원 틀이 아니다 */
+      if (!/건강기능식품/.test(cat) || /의원|병원|치과|한의원|약국|의료기관/.test(cat)) {
+        const buildCat = /인테리어|건설·엔지니어링|건설업|건축|시공|리모델링|리폼|설비|시설|공사|도배|실내장식|내장 목공|장판|타일|목공|샷시|창호|방수|페인트|도장|배관|냉난방|냉동|난방|욕실|조경|정원|철거|중문/;
+        const buildName = /인테리어|건축|건설|시공|리모델링|리폼|도배|장판|타일|목공|샷시|창호|방수|페인트|설비|냉난방|배관|조경|철거|중문|욕실/;
+        const nonBuild = /음식|외식|숙박|소매|유통|도매|이커머스|D2C|교육|학원|금융|보험|부동산|의료|약국|미용|세탁|식품|패션|화장품|여행|운송|물류|방송|출판|광고|회계|세무|법률|노무|컨설팅|IT|소프트웨어|게임|엔터|스포츠|농업|수산|축산|자동차|정비|카페|주점/;
+        if (buildCat.test(cat) || (buildName.test(nm) && !nonBuild.test(cat))) return 'build';
+      }
+    }
+    if (et === 'sme' || et === 'b2b' || et === 'corp' || et === 'public' || bt === 'b2b') return 'company';
+    if (/세무사|세무회계|세무법인|회계사|회계법인|공인회계사|노무사|노무법인|공인노무사|법무사|법무법인|변호사|법률사무소|특허법률|특허법인|변리사|관세사|관세법인|행정사|컨설팅|제조|소프트웨어|정보통신|연구소/.test(cat)) return 'company';
+    return 'smb';
+  }
+  function dfDtBuildFacility(it) {
+    const blob = [it && it.category, it && it.industry, it && it.sub_industry, it && it.name].filter(Boolean).join(' ');
+    return /시설|설비|전기|배관|냉난방|냉동|난방|조경|정원|철거|소방/.test(blob) && !/인테리어|리모델링|도배|타일|목공|창호|샷시|욕실/.test(blob);
+  }
+  function dfDtBadgeText(it, k) {
+    if (k === 'clinic') return L5('병원', 'Clinic · Hospital', 'Bệnh viện · phòng khám', '病院', '醫院');
+    if (k === 'vet') return L5('동물병원', 'Animal hospital', 'Bệnh viện thú y', '動物病院', '動物醫院');
+    if (k === 'pharm') return L5('약국', 'Pharmacy', 'Nhà thuốc', '薬局', '藥局');
+    if (k === 'build') return dfDtBuildFacility(it)
+      ? L5('시설·설비', 'Facility · MEP', 'Cơ sở · thiết bị', '施設・設備', '設施 · 設備')
+      : L5('건축·인테리어', 'Construction · Interior', 'Xây dựng · nội thất', '建築・インテリア', '建築 · 室內裝修');
+    if (String((it && it.entity_type) || '').toLowerCase() === 'public') return L5('공공기관', 'Public body', 'Cơ quan công', '公共機関', '公共機關');
+    return L5('기업', 'Company', 'Doanh nghiệp', '企業', '企業');
+  }
+  function dfDtNoneHtml() {
+    return '<span class="df-dt-none">' + L5('미등록', 'Not listed', 'Chưa có thông tin', '未登録', '未登錄') + '</span>';
+  }
+  function dfDtFactRows(it, k, headRate) {
+    const rows = [];
+    const cat = String(it.category || '').trim();
+    const addr = String(it.address || [it.region, it.city].filter(Boolean).join(' ') || '').trim();
+    const phone = String(it.phone || '').trim();
+    const site = dfWebUrl(it.website || it.homepage || '');
+    const email = String(it.email || '').trim();
+    const ceo = String(it.ceo || it.representative || it.representative_name || it.owner_name || it.founder || '').trim();
+    const tel = dfTelHref(phone);
+    if (k === 'clinic' || k === 'vet' || k === 'pharm') {
+      rows.push([k === 'pharm' ? L5('취급·조제 안내', 'Services', 'Dịch vụ', '取扱・調剤案内', '取扱 · 調劑說明') : L5('진료과목', 'Departments', 'Khoa điều trị', '診療科', '診療科'), cat ? esc(cat) : dfDtNoneHtml()]);
+      rows.push([L5('지역·주소', 'Area · address', 'Khu vực · địa chỉ', '地域・住所', '地區 · 地址'), addr ? esc(addr) : dfDtNoneHtml()]);
+      rows.push([L5('전화', 'Phone', 'Điện thoại', '電話', '電話'), phone ? '<a href="' + esc(tel) + '">' + esc(phone) + '</a>' : dfDtNoneHtml()]);
+      if (headRate) rows.push([L5('평점', 'Rating', 'Đánh giá', '評価', '評分'), '<span id="dfDtFactRate">' + headRate + '</span>']);
+      return rows;
+    }
+    rows.push([L5('업종', 'Industry', 'Ngành nghề', '業種', '業種'), cat ? esc(cat) : dfDtNoneHtml()]);
+    rows.push([L5('지역·주소', 'Area · address', 'Khu vực · địa chỉ', '地域・住所', '地區 · 地址'), addr ? esc(addr) : dfDtNoneHtml()]);
+    if (phone || email) {
+      const bits = [];
+      if (phone) bits.push('<a href="' + esc(tel) + '">' + esc(phone) + '</a>');
+      if (email) bits.push('<a href="mailto:' + esc(email) + '">' + esc(email) + '</a>');
+      rows.push([L5('공개 연락처', 'Public contact', 'Liên hệ công khai', '公開連絡先', '公開聯絡方式'), bits.join(' · ')]);
+    }
+    if (ceo) rows.push([L5('대표자', 'Representative', 'Người đại diện', '代表者', '代表人'), esc(ceo)]);
+    if (site) rows.push([L5('웹사이트', 'Website', 'Trang web', 'ウェブサイト', '網站'), '<a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer">' + esc(dfUrlHost(site) || site) + ' ↗</a>']);
+    return rows;
+  }
+  function dfDtFactsHtml(it, k, headRate) {
+    const rows = dfDtFactRows(it, k, headRate);
+    if (!rows.length) return '';
+    return '<dl class="df-dt-facts" id="dfDtFacts" aria-label="' + esc(L5('기본 정보', 'Basic info', 'Thông tin cơ bản', '基本情報', '基本資訊')) + '">' +
+      rows.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+  }
+  /* 간단 소개 카드 — 연결 전: 기본 틀(확인된 값 또는 미등록) / 연결·정적 프로필 후: 등록된 소개·항목·문의 버튼 */
+  function dfDtProfCardHtml(it, k, linked) {
+    const cat = String(it.category || '').trim();
+    const promo = String(it.promo_text || '').trim();
+    const hours = String(it.hours || it.opening_hours || '').trim();
+    const phone = String(it.phone || '').trim();
+    const site = dfWebUrl(it.website || it.homepage || '');
+    const email = String(it.email || '').trim();
+    const ownerLinked = !!(linked || it.owner_connected === true || it.registered_profile === true || it.consent_verified === true);
+    const filled = !!(ownerLinked || promo);
+    const contacts = [];
+    if (phone) contacts.push('<a href="' + esc(dfTelHref(phone)) + '">' + esc(phone) + '</a>');
+    if (site) contacts.push('<a href="' + esc(site) + '" target="_blank" rel="noopener noreferrer">' + esc(dfUrlHost(site) || site) + ' ↗</a>');
+    if (email) contacts.push('<a href="mailto:' + esc(email) + '">' + esc(email) + '</a>');
+    const row = function (label, val) { return '<div class="df-dt-trow"><dt>' + esc(label) + '</dt><dd>' + val + '</dd></div>'; };
+    const rows = [];
+    let head, lead = '', acts = '', note = '';
+    if (k === 'build') {
+      head = L5('시공·견적 소개', 'Work · quote intro', 'Giới thiệu thi công · báo giá', '施工・見積の紹介', '施工 · 報價介紹');
+      if (filled && promo) lead = '<p class="df-dt-prof-lead">' + esc(promo).replace(/\n/g, '<br>') + '</p>';
+      rows.push(row(L5('주요 시공·설비 분야', 'Scope of work', 'Hạng mục thi công', '主な施工・設備分野', '主要施工 · 設備領域'), cat ? esc(cat) : dfDtNoneHtml()));
+      const casesVal = (filled && (it.build_cases || it.price_table || it.cases)) ? esc(String(it.build_cases || it.price_table || it.cases)) : dfDtNoneHtml();
+      rows.push(row(L5('시공사례 · 단가표', 'Project cases · price list', 'Công trình · bảng giá', '施工事例・単価表', '施工案例 · 單價表'), casesVal));
+      rows.push(row(L5('견적·방문 상담 안내', 'Quote · visit consult', 'Báo giá · tư vấn tại chỗ', '見積・訪問相談のご案内', '報價 · 到府諮詢說明'), filled ? esc(L5('접수 후 담당자 확인을 거쳐 안내합니다', 'A person confirms after your request', 'Người phụ trách xác nhận sau khi tiếp nhận', '受付後、担当者が確認してご案内します', '受理後由負責人確認並回覆')) : esc(L5('담당자 연결 후 열립니다', 'Opens after the owner connects', 'Mở sau khi chủ kết nối', '担当者連携後に開きます', '負責人連結後開放'))));
+      rows.push(row(L5('영업시간', 'Hours', 'Giờ làm việc', '営業時間', '營業時間'), hours ? esc(hours) : dfDtNoneHtml()));
+      if (filled) {
+        acts = '<div class="df-dt-prof-acts"><button type="button" class="df-dt-feat is-p" data-dtquote="quote">🧾 ' + L5('견적·문의 요청', 'Quote · enquiry request', 'Yêu cầu báo giá · hỏi đáp', '見積・問い合わせ依頼', '報價 · 詢問請求') + '</button></div>';
+        note = '<p class="df-dt-prof-note">' + L5('접수 후 담당자(사람)가 확인해 회신합니다 · 접수만으로 계약·결제는 이뤄지지 않습니다', 'A person replies after your request · no contract or payment is made by submitting', 'Người phụ trách phản hồi sau khi tiếp nhận · không có hợp đồng hay thanh toán khi gửi yêu cầu', '受付後、担当者（人）が確認して返信します・受付だけで契約・決済はありません', '受理後由負責人（人工）確認回覆 · 僅送出請求不會成立合約或付款') + '</p>';
+      }
+    } else if (k === 'clinic' || k === 'vet' || k === 'pharm') {
+      head = k === 'pharm' ? L5('약국 소개', 'Pharmacy intro', 'Giới thiệu nhà thuốc', '薬局の紹介', '藥局介紹') : L5('병원 소개', 'Clinic intro', 'Giới thiệu bệnh viện', '病院の紹介', '醫院介紹');
+      if (promo) lead = '<p class="df-dt-prof-lead">' + esc(promo).replace(/\n/g, '<br>') + '</p>';
+      rows.push(row(k === 'pharm' ? L5('취급·조제 안내', 'Services', 'Dịch vụ', '取扱・調剤案内', '取扱 · 調劑說明') : L5('진료과목', 'Departments', 'Khoa điều trị', '診療科', '診療科'), cat ? esc(cat) : dfDtNoneHtml()));
+      rows.push(row(L5('진료시간 (점심시간 포함)', 'Hours (incl. lunch break)', 'Giờ khám (gồm nghỉ trưa)', '診療時間（昼休み含む）', '診療時間（含午休）'), hours ? esc(hours) : dfDtNoneHtml()));
+      rows.push(row(L5('예약·접수 안내', 'Booking · reception', 'Đặt lịch · tiếp nhận', '予約・受付のご案内', '預約 · 掛號說明'), filled ? esc(L5('예약·접수는 담당자(병원) 확인 후 확정됩니다', 'Bookings are confirmed by the clinic after your request', 'Lịch hẹn được xác nhận sau khi bệnh viện kiểm tra', '予約・受付は医療機関の確認後に確定します', '預約 · 掛號由醫院確認後成立')) : dfDtNoneHtml()));
+      const staffVal = filled && (it.medical_staff || it.doctors_total || it.staff_note) ? esc(String(it.medical_staff || it.doctors_total || it.staff_note)) : dfDtNoneHtml();
+      rows.push(row(L5('의료진 안내', 'Medical staff', 'Đội ngũ y bác sĩ', '医療陣のご案内', '醫療團隊說明'), staffVal));
+      if (filled) {
+        acts = '<div class="df-dt-prof-acts"><button type="button" class="df-dt-feat is-p" data-dtbook="booking">📅 ' + L5('예약·접수 문의', 'Booking · reception', 'Đặt lịch · tiếp nhận', '予約・受付の相談', '預約 · 掛號詢問') + '</button></div>';
+        note = '<p class="df-dt-prof-note">' + L5('예약·접수는 요청일 뿐 · 확정은 병원(사람) 확인 후', 'A request only · confirmed by the clinic (a person)', 'Chỉ là yêu cầu · bệnh viện (người) xác nhận', '受付は依頼のみ・確定は医療機関（人）の確認後', '僅為請求 · 由醫院（人工）確認後成立') + '</p>';
+      }
+    } else {
+      head = L5('기업 소개', 'Company intro', 'Giới thiệu doanh nghiệp', '企業紹介', '企業介紹');
+      if (filled && promo) lead = '<p class="df-dt-prof-lead is-3">' + esc(promo).replace(/\n/g, '<br>') + '</p>';
+      else if (!filled) lead = '<p class="df-dt-prof-lead">' + L5('기업 소개는 담당자 연결 후 채워집니다.', 'The company intro is filled in after the contact connects.', 'Phần giới thiệu doanh nghiệp sẽ được điền sau khi người phụ trách kết nối.', '企業紹介は担当者連携後に記入されます。', '企業介紹於負責人連結後填寫。') + '</p>';
+      rows.push(row(L5('주요 업무·서비스', 'Main work · services', 'Công việc · dịch vụ chính', '主な業務・サービス', '主要業務 · 服務'), cat ? esc(cat) : dfDtNoneHtml()));
+      rows.push(row(L5('상담·문의 채널', 'Contact channel', 'Kênh liên hệ', '相談・問い合わせ窓口', '諮詢 · 聯絡管道'), contacts.length ? contacts.join(' · ') : dfDtNoneHtml()));
+      rows.push(row(L5('영업시간', 'Hours', 'Giờ làm việc', '営業時間', '營業時間'), hours ? esc(hours) : dfDtNoneHtml()));
+      if (filled) {
+        acts = '<div class="df-dt-prof-acts"><button type="button" class="df-dt-feat is-p" data-dtquote="quote">🧾 ' + L5('상담·견적 문의', 'Inquiry · quote', 'Tư vấn · báo giá', '相談・見積の問い合わせ', '諮詢 · 報價') + '</button></div>';
+        note = '<p class="df-dt-prof-note">' + L5('담당자가 확인 후 회신합니다 · 접수만으로 계약·결제는 이뤄지지 않습니다', 'A person replies after checking · no contract or payment is made by submitting', 'Người phụ trách kiểm tra và phản hồi · không có hợp đồng hay thanh toán khi gửi yêu cầu', '担当者が確認して返信します・受付だけで契約・決済はありません', '負責人確認後回覆 · 僅送出請求不會成立合約或付款') + '</p>';
+      }
+    }
+    return '<section class="df-dt-prof" aria-label="' + esc(head) + '">' +
+      '<h3 class="df-dt-prof-h">' + esc(head) + '</h3>' + lead +
+      '<div class="df-dt-rows">' + rows.join('') + '</div>' + acts + note +
+    '</section>';
+  }
+  function dfDtProfCtaHtml(it, k, linked, consent) {
+    if (linked) {
+      return '<section class="df-dt-kamf df-dt-entcta" data-owner-connected="1">' +
+        '<p class="df-dt-kamf-sub">' + L5('담당자 연결됨 · 등록 정보는 담당자가 직접 수정할 수 있습니다.', 'Contact connected · the contact can edit the listed info.', 'Đã kết nối người phụ trách · người phụ trách có thể tự sửa thông tin đã đăng.', '担当者連携済み・登録情報は担当者が直接修正できます。', '負責人已連結 · 登錄資訊可由負責人直接修改。') + '</p>' +
+        '<a class="df-dt-ownerline" href="' + esc(dfOwnerRegHref(consent)) + '">' + L5('정보 수정 →', 'Edit info →', 'Sửa thông tin →', '情報を修正 →', '修改資訊 →') + '</a></section>';
+    }
+    let cta = '', sub = '';
+    if (k === 'build') {
+      cta = L5('이 업체 담당자이신가요? 무료 등록 →', 'Are you the contact for this company? List it free →', 'Bạn là người phụ trách đơn vị này? Đăng ký miễn phí →', 'この事業者の担当者ですか？無料登録 →', '您是這家公司的負責人？免費登錄 →');
+      sub = L5('시공사례·단가표·견적 문의는 담당자 연결 후 열립니다', 'Project cases, price list and quote inquiries open after the contact connects', 'Công trình, bảng giá và báo giá mở sau khi người phụ trách kết nối', '施工事例・単価表・見積の問い合わせは担当者連携後に開きます', '施工案例、單價表與報價詢問於負責人連結後開放');
+    } else if (k === 'company') {
+      cta = L5('이 기업 담당자이신가요? 무료 등록 →', 'Are you the contact for this company? List it free →', 'Bạn là người phụ trách doanh nghiệp này? Đăng ký miễn phí →', 'この企業の担当者ですか？無料登録 →', '您是這家企業的負責人？免費登錄 →');
+      sub = L5('견적·문의·기업 소개는 담당자 연결 후 열립니다', 'Quotes, inquiries and the company intro open after the contact connects', 'Báo giá, hỏi đáp và giới thiệu doanh nghiệp mở sau khi người phụ trách kết nối', '見積・問い合わせ・企業紹介は担当者連携後に開きます', '報價、詢問與企業介紹於負責人連結後開放');
+    } else if (k === 'pharm') {
+      cta = L5('이 약국 담당자이신가요? 무료 등록 →', 'Are you the contact for this pharmacy? List it free →', 'Bạn là người phụ trách nhà thuốc này? Đăng ký miễn phí →', 'この薬局の担当者ですか？無料登録 →', '您是這家藥局的負責人？免費登錄 →');
+      sub = L5('조제·복약 안내·약국 소개는 담당자 연결 후 열립니다', 'Dispensing, medication guidance and the pharmacy intro open after the contact connects', 'Pha chế, hướng dẫn dùng thuốc và giới thiệu nhà thuốc mở sau khi người phụ trách kết nối', '調剤・服薬案内・薬局紹介は担当者連携後に開きます', '調劑、用藥說明與藥局介紹於負責人連結後開放');
+    } else if (k === 'vet') {
+      cta = L5('이 동물병원 담당자이신가요? 무료 등록 →', 'Are you the contact for this animal hospital? List it free →', 'Bạn là người phụ trách bệnh viện thú y này? Đăng ký miễn phí →', 'この動物病院の担当者ですか？無料登録 →', '您是這家動物醫院的負責人？免費登錄 →');
+      sub = L5('진료 안내·예약·병원 소개는 담당자 연결 후 열립니다', 'Care info, booking and the hospital intro open after the contact connects', 'Thông tin khám, đặt lịch và giới thiệu bệnh viện mở sau khi người phụ trách kết nối', '診療案内・予約・病院紹介は担当者連携後に開きます', '診療說明、預約與醫院介紹於負責人連結後開放');
+    } else {
+      cta = L5('이 병원 담당자이신가요? 무료 등록 →', 'Are you the contact for this clinic? List it free →', 'Bạn là người phụ trách phòng khám này? Đăng ký miễn phí →', 'この病院の担当者ですか？無料登録 →', '您是這家醫院的負責人？免費登錄 →');
+      sub = L5('진료 안내·예약·병원 소개는 담당자 연결 후 열립니다', 'Care info, booking and the hospital intro open after the contact connects', 'Thông tin khám, đặt lịch và giới thiệu bệnh viện mở sau khi người phụ trách kết nối', '診療案内・予約・病院紹介は担当者連携後に開きます', '診療說明、預約與醫院介紹於負責人連結後開放');
+    }
+    return '<section class="df-dt-kamf is-soon df-dt-entcta" data-owner-connected="0">' +
+      '<p class="df-dt-kamf-sub">' + esc(sub) + '</p>' +
+      '<a class="df-dt-ownerline" href="' + esc(dfOwnerRegHref(consent)) + '">' + esc(cta) + '</a>' +
+    '</section>';
+  }
+
   function dfDetailHtml(it, data, failed) {
     const name = esc(it.name);
     const cat = it.category || '';
@@ -8143,23 +8318,29 @@
     const kakao = dfKakaoHref(it);
     const linkedKey = dfLinkedKeyFor(it);
     const consent = dfConsentUrlFor(it);
-    const kamfBlock = dfDtKamfHtml(it, linkedKey, consent);
+    /* 2027-01-01 — 3그룹(기업·시공·병원)은 각자의 간단 소개 틀, 소상공인(smb)은 기존 화면 그대로 */
+    const bizK = dfDtBizKind(it);
+    const isProf = bizK !== 'smb';
+    const profOwnerLinked = !!(linkedKey || it.owner_connected === true || it.registered_profile === true || it.consent_verified === true);
+    const kamfBlock = isProf ? dfDtProfCtaHtml(it, bizK, profOwnerLinked, consent) : dfDtKamfHtml(it, linkedKey, consent);
     const total = Math.max(dfSgTotal || 0, 0);
     const korean = dfIsKoreanStore(it);
     const gVer = dfGoogleVerified(it);
-    return '<article class="df-dt" data-dt-kind="' + (it.entity_type || 'smb') + '">' +
+    return '<article class="df-dt" data-dt-kind="' + (isProf ? bizK : (it.entity_type || 'smb')) + '">' +
       /* 1단 헤더 */
       '<div class="df-dt-head">' +
         thumb +
         '<div class="df-dt-info">' +
+          (isProf ? '<span class="df-dt-badge df-dt-badge-' + bizK + '">' + esc(dfDtBadgeText(it, bizK)) + '</span>' : '') +
           '<h2 class="df-dt-name">' + name + '</h2>' +
-          (subLine ? '<p class="df-dt-cat">' + esc(subLine) + '</p>' : '') +
-          (headRate ? '<p class="df-dt-rate" id="dfDtRate">' + headRate + '</p>' : '<p class="df-dt-rate" id="dfDtRate" hidden></p>') +
+          (isProf ? (openTxt ? '<p class="df-dt-cat">' + esc(openTxt) + '</p>' : '') : (subLine ? '<p class="df-dt-cat">' + esc(subLine) + '</p>' : '')) +
+          (isProf ? '<p class="df-dt-rate" id="dfDtRate" hidden></p>' : (headRate ? '<p class="df-dt-rate" id="dfDtRate">' + headRate + '</p>' : '<p class="df-dt-rate" id="dfDtRate" hidden></p>')) +
         '</div>' +
         '<button type="button" class="df-dt-close" data-dtclose="1" aria-label="' + L5('닫기', 'Close', 'Đóng', '閉じる', '關閉') + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '</div>' +
-      (addr ? '<p class="df-dt-addr">' + esc(addr) + '</p>' : '') +
-      (phone ? '<p class="df-dt-meta"><a href="' + esc(tel) + '">' + esc(phone) + '</a>' + (it.hours ? ' · ' + esc(it.hours) : '') + '</p>' : (it.hours ? '<p class="df-dt-meta">' + esc(it.hours) + '</p>' : '')) +
+      (isProf ? dfDtFactsHtml(it, bizK, headRate) : '') +
+      (!isProf && addr ? '<p class="df-dt-addr">' + esc(addr) + '</p>' : '') +
+      (!isProf ? (phone ? '<p class="df-dt-meta"><a href="' + esc(tel) + '">' + esc(phone) + '</a>' + (it.hours ? ' · ' + esc(it.hours) : '') + '</p>' : (it.hours ? '<p class="df-dt-meta">' + esc(it.hours) + '</p>' : '')) : '') +
       /* 2단 알약 액션 버튼 — 2026-12-22 의장 지시:
          · 해외 매장(!korean)은 네이버·카카오 버튼을 숨긴다(국내 매장만).
          · 검증된 place_id 가 있는 매장만 「구글 지도」 직행, 없는 매장은 좌표 핀인 「지도에서 위치 보기」로
@@ -8179,8 +8360,8 @@
       (!dfGoogleVerified(it) ? '<p class="df-dt-gnamesub"><a href="' + esc(dfGoogleNameHref(it)) + '" target="_blank" rel="noopener noreferrer">🔍 ' + L5('구글에서 이름으로 찾아보기', 'Search on Google by name', 'Tìm trên Google theo tên', 'Googleで名前で探す', '在 Google 依名稱搜尋') + ' ↗</a><span>' + L5(' · 같은 이름의 다른 가게·광고가 섞일 수 있어요', ' · other places or ads with the same name may appear', ' · có thể lẫn quán khác hoặc quảng cáo cùng tên', ' · 同名の別店舗・広告が混じることがあります', ' · 可能混入同名店家或廣告') + '</span></p>' : '') +
       /* 3단계 업종별 기본 대표 이미지 — 실제 매장 사진이 없을 때만 (2026-12-27) */
       catHero +
-      /* 5단 매장 정보 — 소개·영업시간·웹사이트·정본 페이지 (2026-12-27) */
-      dfDtStoreInfoHtml(it, linkedKey) +
+      /* 5단 매장 정보 — 일반기업·시공·병원은 각자의 간단 소개 틀, 소상공인은 기존 매장 정보 */
+      (isProf ? dfDtProfCardHtml(it, bizK, linkedKey) : dfDtStoreInfoHtml(it, linkedKey)) +
       /* 5단-2 공개 상가정보 — 우편번호·지번주소·행정동·표준산업분류·건물명 (지연 로드 후 채움, 2026-12-27) */
       '<section class="df-dt-about df-dt-pub" id="dfDtPublic" aria-label="' + esc(L5('공개 상가정보', 'Public registry data', 'Dữ liệu đăng ký công khai', '公開店舗情報', '公開店家資料')) + '" hidden></section>' +
       /* 3단 KAMF 추천 점수 → 4대 평점 비교(2×2) → KAMF 리뷰 분석 */
@@ -8200,9 +8381,17 @@
     const live = document.getElementById('dfDtLive');
     if (live) live.innerHTML = dfDtLiveHtml(it, data, failed);
     const hr = document.getElementById('dfDtRate');
-    if (hr && hr.hidden) {
-      const h = dfDtHeadRateHtml(it, data);
+    const h = dfDtHeadRateHtml(it, data);
+    if (hr && hr.hidden && dfDtBizKind(it) === 'smb') {
       if (h) { hr.innerHTML = h; hr.hidden = false; }
+    }
+    /* 병원 틀 기본 정보의 「평점」 행 — 평점이 확인될 때만 다시 그린다 */
+    const fbox = document.getElementById('dfDtFacts');
+    if (fbox) {
+      const k = dfDtBizKind(it);
+      if (k === 'clinic' || k === 'vet' || k === 'pharm') {
+        fbox.innerHTML = dfDtFactRows(it, k, h).map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+      }
     }
   }
 
