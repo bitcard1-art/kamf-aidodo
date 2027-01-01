@@ -444,6 +444,53 @@ body.s1 main{padding-bottom:184px;}
 .langrow{grid-template-columns:repeat(4,1fr);}
 .langchip{min-height:44px; font-size:12.5px;}
 
+/* ── v302: 원스톱 전체 시연 자동 재생 (처음 → 끝) ───────────────── */
+.tour{margin:0 0 12px; padding:11px 12px 12px; border-radius:18px; background:#fff; border:1.5px solid #b7cff6; box-shadow:0 3px 14px rgba(18,58,124,.10); scroll-margin-top:160px;}
+.tour-top{display:flex; align-items:stretch; gap:7px;}
+.tour-start{flex:1 1 auto; min-width:0; min-height:58px; display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 10px; border-radius:14px; border:0; background:linear-gradient(145deg,#123a7c 0%,#1b55c4 100%); color:#fff; font-size:16.5px; font-weight:900; line-height:1.25; text-align:center; box-shadow:0 4px 12px rgba(18,58,124,.28);}
+.tour-start:active{transform:translateY(1px);}
+.tour-start-ic{flex:none; font-size:15px; line-height:1;}
+.tour-start-tx{min-width:0; overflow-wrap:anywhere;}
+.tour-start-sub{display:block; font-size:12px; font-weight:800; opacity:.92;}
+.tour-langbadge{flex:none; align-self:center; display:inline-flex; align-items:center; min-height:32px; padding:4px 9px; border-radius:999px; background:#e7f6ee; border:1px solid #a9dcc4; color:#0f6b4f; font-size:11.8px; font-weight:900; white-space:nowrap; line-height:1.2;}
+.tour-hint{margin:8px 2px 0; font-size:12.2px; font-weight:700; color:#4a5d7a; line-height:1.45;}
+.tour.running .tour-top, .tour.running .tour-hint{display:none;}
+.tour-run{display:block;}
+.tour-run[hidden]{display:none !important;}
+.tour-runhead{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px;}
+.tour-count{font-size:13px; font-weight:900; color:var(--navy); font-variant-numeric:tabular-nums; background:#e8f0ff; border:1px solid #b7cff6; border-radius:999px; padding:2px 9px; line-height:1.4;}
+.tour-status{margin:0 0 7px; font-size:13.6px; font-weight:900; color:#0f2550; line-height:1.4; overflow-wrap:anywhere;}
+.tour-track{height:8px; border-radius:999px; background:#e2eaf6; overflow:hidden;}
+.tour-fill{height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#1b55c4,#2f80ed); transition:width .25s linear;}
+.tour.paused .tour-fill{background:#94a6c4;}
+.tour-steps{display:grid; grid-template-columns:repeat(6,1fr); gap:4px; list-style:none; margin:8px 0 9px; padding:0;}
+.tour-steps li{display:flex; flex-direction:column; align-items:center; gap:3px; min-width:0; color:#7a8ba6; font-size:10px; font-weight:800; line-height:1.2; text-align:center;}
+.tour-steps .ts-num{width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:#e2eaf6; color:#5a6b84; font-size:11px; font-weight:900; border:2px solid transparent;}
+.tour-steps .ts-lbl{overflow-wrap:anywhere; word-break:keep-all;}
+.tour-steps li.done .ts-num{background:#c9dbfa; color:var(--navy);}
+.tour-steps li.cur{color:var(--navy);}
+.tour-steps li.cur .ts-num{background:var(--navy); color:#fff; box-shadow:0 0 0 3px rgba(18,58,124,.18);}
+.tour-ctrls{display:flex; gap:7px;}
+.tour-ctrls .btn{flex:1 1 0; min-width:0; min-height:48px; font-size:15px; padding:8px 8px;}
+.tour-stopbtn{background:#b3261e; border-color:#b3261e; color:#fff;}
+/* 재생 중인 카드 강조 + 자동 스크롤 */
+.tour-on{outline:3px solid #2f80ed; outline-offset:3px; border-radius:16px;}
+.ars2-raw.tour-on, .ars2-tr.tour-on{animation:tourGlow 1.6s ease-in-out infinite;}
+@keyframes tourGlow{0%,100%{box-shadow:0 0 0 3px rgba(47,128,237,.20);} 50%{box-shadow:0 0 0 9px rgba(47,128,237,.05);}}
+.keycap.tour-press{background:#1b55c4; border-color:#1b55c4; color:#fff; transform:translateY(2px); box-shadow:none;}
+.tour-press-badge{display:inline-flex; align-items:center; padding:5px 10px; border-radius:999px; background:#123a7c; color:#fff; font-size:12.3px; font-weight:900; line-height:1.3; animation:fadeUp .25s ease both;}
+.keylog{flex-wrap:wrap;}
+.tour-callok{display:block; font-size:12px; font-weight:900; color:#0f6b4f; line-height:1.35;}
+/* 완료 — 본인 승인 대기 */
+.tour-done{border-radius:16px; background:var(--green-bg); border:1.5px solid var(--green-line); padding:12px 13px; box-shadow:var(--shadow);}
+.td-head{display:flex; align-items:center; gap:6px; font-size:15.5px; font-weight:900; color:#0d4f3d; line-height:1.35;}
+.td-body{margin:5px 0 0; font-size:13.4px; font-weight:700; color:#145a45; line-height:1.5;}
+.choice.tour-on{outline:0; animation:tourGlow 1.8s ease-in-out infinite; border-radius:14px;}
+/* 하단 고정 바: 시연 중에는 일시정지·정지만 */
+.ctrl [hidden]{display:none !important;}
+.ctrl-tour{display:flex; gap:7px;}
+.ctrl-tour .btn{flex:1 1 0; min-width:0; min-height:50px; padding:9px 8px; font-size:15px;}
+
 </style>
 </head>
 <body class="s1">
@@ -469,6 +516,29 @@ body.s1 main{padding-bottom:184px;}
   </header>
 
   <main id="main">
+    <section class="tour" id="tour" aria-label="원스톱 전체 시연 자동 재생">
+      <div class="tour-top">
+        <button type="button" class="tour-start" id="tourStart" data-tour-act="start" aria-label="전체 시연 자동 재생 (처음 → 끝)">
+          <span class="tour-start-ic" aria-hidden="true">▶</span>
+          <span class="tour-start-tx">전체 시연 자동 재생 <span class="tour-start-sub">(처음 → 끝)</span></span>
+        </button>
+        <span class="tour-langbadge" id="tourLangBadge">베트남어 시연</span>
+      </div>
+      <p class="tour-hint">버튼 1번으로 전화 연결음 → 한국어 ARS 원문 → 실시간 통역 → 키패드 자동 입력 → 완료(본인 승인 대기)까지 자동으로 이어집니다. 소리를 켜 주세요.</p>
+      <div class="tour-run" id="tourRun" hidden>
+        <div class="tour-runhead">
+          <span class="tour-count" id="tourCount">1 / 6</span>
+          <span class="tour-langbadge" id="tourLangBadge2">베트남어 시연</span>
+        </div>
+        <p class="tour-status" id="tourStatus" aria-live="polite">전화 연결 중…</p>
+        <div class="tour-track" role="progressbar" aria-label="전체 시연 진행" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tourTrack"><div class="tour-fill" id="tourFill"></div></div>
+        <ol class="tour-steps" id="tourSteps" aria-label="전체 시연 6단계"></ol>
+        <div class="tour-ctrls">
+          <button type="button" class="btn btn-ghost" id="tourPause" data-tour-act="pause">⏸ 일시정지</button>
+          <button type="button" class="btn tour-stopbtn" id="tourStop" data-tour-act="stop">⏹ 정지</button>
+        </div>
+      </div>
+    </section>
     <section id="scene1" class="scene">
       <div class="scene-head">
         <span class="kicker" data-i18n="kicker">① ARS로 세금·요금 납부</span>
@@ -501,10 +571,14 @@ body.s1 main{padding-bottom:184px;}
 
 <div class="ctrl" id="ctrl" role="group" aria-label="단계 진행" data-i18n-aria="ctrlAria">
   <div class="ctrl-info" id="ctrlInfo"></div>
-  <div class="ctrl-row">
+  <div class="ctrl-row" id="ctrlRow">
     <button type="button" class="btn btn-ghost" id="btnPrev">←</button>
     <button type="button" class="btn btn-primary" id="btnNext">→</button>
     <button type="button" class="btn" id="btnAuto">▶</button>
+  </div>
+  <div class="ctrl-tour" id="ctrlTour" hidden>
+    <button type="button" class="btn btn-ghost" id="ctrlTourPause" data-tour-act="pause">⏸ 일시정지</button>
+    <button type="button" class="btn tour-stopbtn" id="ctrlTourStop" data-tour-act="stop">⏹ 정지</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -859,7 +933,9 @@ function ic(name, size){
   return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 }
 
-const state = { lang: `ko`, step: 1, auto: false, s1: { choice: null, kp: ``, kpManual: true } };
+/* v302: 기본 언어는 Tiếng Việt(베트남어) 시연 — ?lang=ko|vi|zh|en 으로 바꿀 수 있다 */
+const Q_LANG = (function(){ try { return new URLSearchParams(location.search).get(`lang`); } catch(e) { return null; } })();
+const state = { lang: (Q_LANG && D[Q_LANG]) ? Q_LANG : `vi`, step: 1, auto: false, s1: { choice: null, kp: ``, kpManual: true } };
 let kpTimers = [];
 let autoTimer = null;
 
@@ -1072,6 +1148,462 @@ window.__kamfArsState = function(){
   };
 };
 
+/* ── v302: 원스톱 전체 시연 자동 재생(처음 → 끝) ─────────────────
+   버튼을 누를 때만 시작(페이지 로드 무음 자동재생 없음).
+   전화 연결음 → 한국어 ARS 원문 1 → 실시간 통역 1 → 키패드 자동 입력 →
+   한국어 ARS 원문 2 → 통역 2 → 수용가번호 10자리 입력 → 원문 3 → 통역 3 →
+   완료(본인 승인 대기, 실제 결제 실행 없음).
+   · 연결음·DTMF(키패드 삐) 는 Web Audio 로 브라우저 안에서 합성(외부 파일 없음)
+   · mp3 재생 실패 → speechSynthesis → 그래도 안 되면 타이머 폴백(타임라인 유지) */
+const TOUR_LANGS = { ko: `한국어(쉬운 말)`, vi: `베트남어`, zh: `중국어`, en: `영어` };
+const TOUR_STAGES = [`연결`, `원문 1`, `통역 1`, `키패드`, `원문 2·통역`, `승인 대기`];
+const TOUR_CUES = [
+  { stage: 1, kind: `ring`, step: 2, ms: 760, w: 0.76, short: `전화 연결`, status: `○○시 지방세 ARS(예시) 연결됨` },
+  { stage: 2, kind: `audio`, key: `menu`, which: `ko`, step: 2, focus: `.ars2[data-ars="menu"] .ars2-raw`, w: 13.62, short: `한국어 ARS 원문 1`, status: `한국어 ARS 원문 1 재생 중 — 메뉴 안내` },
+  { stage: 3, kind: `audio`, key: `menu`, which: `tr`, focus: `.ars2[data-ars="menu"] .ars2-tr`, w: 10.44, short: `실시간 통역 1`, status: `실시간 통역 1 재생 중` },
+  { stage: 4, kind: `key2`, step: 2, digit: `2`, ms: 1000, w: 1.0, short: `키패드 2번 입력`, status: `키패드 2번 자동 입력 — AI가 ‘2번: 자동차세’를 대신 눌렀어요` },
+  { stage: 5, kind: `audio`, key: `ask`, which: `ko`, step: 3, focus: `.ars2[data-ars="ask"] .ars2-raw`, w: 4.21, short: `한국어 ARS 원문 2`, status: `한국어 ARS 원문 2 재생 중 — 수용가번호 안내` },
+  { stage: 5, kind: `audio`, key: `ask`, which: `tr`, focus: `.ars2[data-ars="ask"] .ars2-tr`, w: 3.97, short: `실시간 통역 2`, status: `실시간 통역 2 재생 중` },
+  { stage: 5, kind: `digits`, digits: `1234567890`, w: 1.9, short: `키패드 10자리 입력`, status: `키패드 자동 입력 — AI가 수용가번호 10자리를 대신 눌러요` },
+  { stage: 5, kind: `audio`, key: `result`, which: `ko`, focus: `#s3result .ars2[data-ars="result"] .ars2-raw`, w: 7.84, short: `한국어 ARS 원문 3`, status: `한국어 ARS 원문 3 재생 중 — 조회 결과` },
+  { stage: 5, kind: `audio`, key: `result`, which: `tr`, focus: `#s3result .ars2[data-ars="result"] .ars2-tr`, w: 7.22, short: `실시간 통역 3`, status: `실시간 통역 3 재생 중` },
+  { stage: 6, kind: `done`, w: 0.5, short: `완료 — 본인 승인 대기`, status: `완료 — 본인 승인 대기 · 실제 결제는 본인 확인 후 직접` }
+];
+const TOUR_TOTAL_W = TOUR_CUES.reduce(function(s, c){ return s + c.w; }, 0);
+const DTMF_TONES = { '1': [697, 1209], '2': [697, 1336], '3': [697, 1477], '4': [770, 1209], '5': [770, 1336], '6': [770, 1477], '7': [852, 1209], '8': [852, 1336], '9': [852, 1477], '*': [941, 1209], '0': [941, 1336], '#': [941, 1477] };
+const tour = { phase: `idle`, cue: -1, stage: 0, token: 0, audio: null, audioAttempt: 0, ctx: null, waits: [], events: [] };
+
+function tourActive(){ return tour.phase === `run` || tour.phase === `paused`; }
+function tourLog(ev){
+  tour.events.push({ t: Math.round(performance.now()), ev: ev });
+  if(tour.events.length > 400) tour.events.shift();
+}
+function tourWeightBefore(idx){
+  let s = 0;
+  for(let i = 0; i < idx && i < TOUR_CUES.length; i++) s += TOUR_CUES[i].w;
+  return s;
+}
+function tourStageStart(stage){
+  for(let i = 0; i < TOUR_CUES.length; i++){
+    if(TOUR_CUES[i].stage === stage) return tourWeightBefore(i) / TOUR_TOTAL_W;
+  }
+  return 1;
+}
+function tourLangName(){ return TOUR_LANGS[state.lang] || TOUR_LANGS.vi; }
+function tourProgress(frac){
+  frac = Math.max(0, Math.min(1, frac || 0));
+  const f = el(`tourFill`); if(f) f.style.width = (frac * 100).toFixed(1) + `%`;
+  const tr = el(`tourTrack`); if(tr) tr.setAttribute(`aria-valuenow`, String(Math.round(frac * 100)));
+}
+function tourRenderSteps(){
+  const ol = el(`tourSteps`); if(!ol) return;
+  ol.innerHTML = TOUR_STAGES.map(function(lbl, i){
+    return `<li data-tour-step="${i + 1}"><span class="ts-num">${i + 1}</span><span class="ts-lbl">${lbl}</span></li>`;
+  }).join(``);
+}
+function tourUpdateSteps(stage){
+  document.querySelectorAll(`#tourSteps li`).forEach(function(li){
+    const n = parseInt(li.getAttribute(`data-tour-step`), 10);
+    li.classList.toggle(`done`, n < stage);
+    li.classList.toggle(`cur`, n === stage);
+  });
+}
+function tourSyncBadge(){
+  const txt = tourLangName() + ` 시연`;
+  [el(`tourLangBadge`), el(`tourLangBadge2`)].forEach(function(b){ if(b) b.textContent = txt; });
+}
+/* 하단 고정 바·패널의 일시정지/정지 문구를 현재 상태에 맞춘다 */
+function tourSyncControls(){
+  const paused = tour.phase === `paused`;
+  const ended = tour.phase === `done`;
+  const box = el(`tour`); if(box){ box.classList.toggle(`paused`, paused); }
+  const pTxt = ended ? `↺ 처음부터 다시` : (paused ? `▶ 계속` : `⏸ 일시정지`);
+  const sTxt = ended ? `✕ 닫기` : `⏹ 정지`;
+  [el(`tourPause`), el(`ctrlTourPause`)].forEach(function(b){ if(b) b.textContent = pTxt; });
+  [el(`tourStop`), el(`ctrlTourStop`)].forEach(function(b){ if(b) b.textContent = sTxt; });
+}
+/* ── Web Audio: 연결음·DTMF 합성 ── */
+function tourCtxInit(){
+  try {
+    if(!tour.ctx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) tour.ctx = new AC();
+    }
+    if(tour.ctx && tour.ctx.state === `suspended`){ tour.ctx.resume(); }
+  } catch(e) { /* 소리 합성 불가 → 무음으로 진행 */ }
+  return tour.ctx;
+}
+function tourBeep(freqs, dur, offset, gainVal){
+  const ctx = tour.ctx; if(!ctx) return;
+  try {
+    const gv = gainVal || 0.1;
+    const t0 = ctx.currentTime + (offset || 0);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(gv, t0 + 0.015);
+    g.gain.setValueAtTime(gv, t0 + Math.max(0.02, dur - 0.03));
+    g.gain.linearRampToValueAtTime(0, t0 + dur);
+    g.connect(ctx.destination);
+    freqs.forEach(function(f){
+      const o = ctx.createOscillator();
+      o.type = `sine`;
+      o.frequency.setValueAtTime(f, t0);
+      o.connect(g);
+      o.start(t0);
+      o.stop(t0 + dur + 0.02);
+    });
+  } catch(e) {}
+}
+function tourRing(){
+  /* 한국 통화 연결음(440+480Hz) 짧게 두 번 = 0.7초 */
+  tourBeep([440, 480], 0.30, 0, 0.09);
+  tourBeep([440, 480], 0.30, 0.40, 0.09);
+  tourLog(`ring`);
+}
+function tourDtmf(d, dur){
+  const p = DTMF_TONES[d]; if(!p) return;
+  tourBeep(p, dur || 0.09, 0, 0.11);
+  tourLog(`dtmf:` + d);
+}
+/* ── 일시정지 가능한 타이머 ── */
+function tourWait(ms, fn){
+  const rec = { remain: ms, started: performance.now(), id: null, fn: fn };
+  rec.fire = function(){
+    const i = tour.waits.indexOf(rec);
+    if(i >= 0) tour.waits.splice(i, 1);
+    if(tour.phase === `run`){ try { fn(); } catch(e) {} }
+  };
+  rec.id = setTimeout(rec.fire, ms);
+  tour.waits.push(rec);
+  return rec;
+}
+function tourPauseWaits(){
+  const now = performance.now();
+  tour.waits.forEach(function(r){
+    if(r.id){ clearTimeout(r.id); r.id = null; r.remain = Math.max(0, r.remain - (now - r.started)); }
+  });
+}
+function tourResumeWaits(){
+  const now = performance.now();
+  tour.waits.forEach(function(r){
+    if(!r.id){ r.started = now; r.id = setTimeout(r.fire, r.remain); }
+  });
+}
+function tourClearWaits(){
+  tour.waits.forEach(function(r){ if(r.id) clearTimeout(r.id); });
+  tour.waits = [];
+}
+/* ── 화면 강조 + 자동 스크롤 ── */
+function tourHighlight(sel){
+  document.querySelectorAll(`.tour-on`).forEach(function(n){ n.classList.remove(`tour-on`); });
+  if(!sel) return;
+  let node = null;
+  try { node = document.querySelector(sel); } catch(e) { node = null; }
+  if(!node) return;
+  node.classList.add(`tour-on`);
+  try { node.scrollIntoView({ behavior: `smooth`, block: `center` }); } catch(e) { try { node.scrollIntoView(); } catch(e2) {} }
+}
+function tourGotoStep(n){
+  state.auto = false;
+  goStep(n);
+  if(n === 3){
+    /* 수동 자동입력 데모 타이머를 끄고, 결과 카드는 10자리 입력 뒤에 연다 */
+    cancelKp();
+    state.s1.kpManual = true;
+    state.s1.kp = ``;
+    kpSet(``);
+    hideS3();
+  }
+  renderCtrl();
+}
+/* ── UI 모드 전환 ── */
+function tourOpenUI(){
+  const box = el(`tour`); if(box) box.classList.add(`running`);
+  const run = el(`tourRun`); if(run) run.hidden = false;
+  tourUpdateSteps(1);
+  tourSyncBadge();
+}
+function tourCloseUI(){
+  const box = el(`tour`); if(box){ box.classList.remove(`running`, `paused`); }
+  const run = el(`tourRun`); if(run) run.hidden = true;
+  const box2 = el(`tourFill`); if(box2) box2.style.width = `0%`;
+}
+function tourUpdateUI(c){
+  const isTr = c.which === `tr`;
+  const status = c.status + (isTr ? ` · ${tourLangName()}` : ``);
+  const cnt = el(`tourCount`); if(cnt) cnt.textContent = c.stage + ` / 6`;
+  const stt = el(`tourStatus`); if(stt) stt.textContent = status;
+  tourSyncBadge();
+  tourUpdateSteps(c.stage);
+  tourProgress(tourStageStart(c.stage));
+  tourSyncControls();
+  renderCtrl();
+}
+/* ── 큐 재생 ── */
+function tourPlayCue(idx, token){
+  if(token !== tour.token || tour.phase !== `run` && tour.phase !== `paused`) return;
+  if(idx >= TOUR_CUES.length){ tourDone(token); return; }
+  tour.cue = idx;
+  const c = TOUR_CUES[idx];
+  tour.stage = c.stage;
+  tourUpdateUI(c);
+  tourLog(`cue:${idx}:s${c.stage}:${c.kind}:${c.key || c.digit || ``}`);
+  if(c.kind === `ring`){
+    if(c.step && state.step !== c.step) tourGotoStep(c.step);
+    tourHighlight(`.callcard`);
+    const tx = document.querySelector(`.callcard .call-tx`);
+    if(tx && !tx.querySelector(`.tour-callok`)){
+      const sp = document.createElement(`span`);
+      sp.className = `tour-callok`;
+      sp.textContent = `○○시 지방세 ARS(예시) 연결됨`;
+      tx.appendChild(sp);
+    }
+    tourRing();
+    tourWait(c.ms, function(){ tourNext(idx, token); });
+    return;
+  }
+  if(c.kind === `key2`){ tourKey2(c, idx, token); return; }
+  if(c.kind === `digits`){ tourDigits(c, idx, token); return; }
+  if(c.kind === `audio`){ tourPlayAudio(c, idx, token); return; }
+  if(c.kind === `done`){ tourDone(token); return; }
+}
+function tourNext(idx, token){
+  if(token !== tour.token) return;
+  tourProgress(tourWeightBefore(idx + 1) / TOUR_TOTAL_W);
+  tourPlayCue(idx + 1, token);
+}
+function tourPlayAudio(c, idx, token){
+  if(c.step && state.step !== c.step) tourGotoStep(c.step);
+  tourHighlight(c.focus);
+  if(!tour.audio){
+    tour.audio = new Audio();
+    tour.audio.preload = `auto`;
+  }
+  const a = tour.audio;
+  const attempt = ++tour.audioAttempt;
+  const src = arsSrc(c.key, c.which);
+  const text = arsText(c.key, c.which);
+  const tag = arsLangTag(c.which);
+  let finished = false;
+  function done(){
+    if(finished) return; finished = true;
+    if(attempt === tour.audioAttempt && token === tour.token && tour.phase !== `idle` && tour.phase !== `done`) tourNext(idx, token);
+  }
+  a.onended = null; a.onerror = null; a.ontimeupdate = null; a.onplaying = null;
+  try { a.pause(); } catch(e) {}
+  a.onended = done;
+  a.ontimeupdate = function(){
+    if(attempt !== tour.audioAttempt) return;
+    const d = a.duration;
+    if(d && isFinite(d) && d > 0){
+      const frac = tourWeightBefore(idx) + c.w * Math.min(1, a.currentTime / d);
+      tourProgress(frac / TOUR_TOTAL_W);
+    }
+  };
+  a.onerror = function(){ if(attempt === tour.audioAttempt) tourSpeechFallback(token, text, tag, idx, done); };
+  if(!src){ tourSpeechFallback(token, text, tag, idx, done); return; }
+  a.src = src;
+  let pr = null;
+  try { pr = a.play(); } catch(e) { pr = null; }
+  if(pr && pr.then){
+    pr.then(function(){
+      if(attempt === tour.audioAttempt && tour.phase === `paused`){ try { a.pause(); } catch(e) {} }
+    }).catch(function(err){
+      if(attempt !== tour.audioAttempt) return;
+      if(err && err.name === `AbortError`) return;
+      if(err && err.name === `NotAllowedError`) tourLog(`blocked-audio`);
+      tourSpeechFallback(token, text, tag, idx, done);
+    });
+  }
+}
+/* mp3 실패 → speechSynthesis → 타이머 폴백 (타임라인이 멈추지 않게) */
+function tourSpeechFallback(token, text, tag, idx, done){
+  if(token !== tour.token) return;
+  const c = TOUR_CUES[idx];
+  const est = Math.max(1800, Math.round((text || ``).length * 85 + 1200));
+  tourLog(`fallback:${idx}`);
+  const stt = el(`tourStatus`);
+  if(stt) stt.textContent = c.status + (c.which === `tr` ? ` · ${tourLangName()}` : ``) + ` (음성합성)`;
+  let spoke = false;
+  try {
+    if(window.speechSynthesis && typeof window.SpeechSynthesisUtterance !== `undefined`){
+      window.speechSynthesis.cancel();
+      const u = new window.SpeechSynthesisUtterance(text);
+      u.lang = tag; u.rate = 0.98; u.pitch = 1;
+      u.onend = function(){ if(token === tour.token) done(); };
+      u.onerror = function(){};
+      window.speechSynthesis.speak(u);
+      spoke = true;
+    }
+  } catch(e) { spoke = false; }
+  tourWait(est, function(){
+    if(spoke){ try { window.speechSynthesis.cancel(); } catch(e) {} }
+    done();
+  });
+}
+function tourKey2(c, idx, token){
+  if(c.step && state.step !== c.step) tourGotoStep(c.step);
+  tourHighlight(`.keylog`);
+  const kc = document.querySelector(`.keylog .keycap`);
+  const log = document.querySelector(`.keylog`);
+  if(kc) kc.classList.add(`tour-press`);
+  if(log && !log.querySelector(`.tour-press-badge`)){
+    const b = document.createElement(`span`);
+    b.className = `tour-press-badge`;
+    b.textContent = `AI가 ‘2번: 자동차세’를 대신 눌렀어요`;
+    log.appendChild(b);
+  }
+  tourDtmf(c.digit, 0.18);
+  tourWait(c.ms, function(){
+    if(kc) kc.classList.remove(`tour-press`);
+    const b = document.querySelector(`.tour-press-badge`); if(b) b.remove();
+    tourNext(idx, token);
+  });
+}
+function tourDigits(c, idx, token){
+  tourHighlight(`#keypad`);
+  const digits = c.digits || ``;
+  let i = 0;
+  function step(){
+    if(token !== tour.token) return;
+    if(i >= digits.length){
+      const ok = el(`kpOk`); if(ok) kpFlash(ok);
+      revealS3(true);
+      tourLog(`digits:done`);
+      tourWait(420, function(){ tourNext(idx, token); });
+      return;
+    }
+    const d = digits.charAt(i++);
+    tourDtmf(d, 0.085);
+    const key = document.querySelector(`#keypad .key[data-key="${d}"]`);
+    if(key){ key.classList.add(`flash`); setTimeout(function(){ key.classList.remove(`flash`); }, 130); }
+    state.s1.kp += d;
+    kpSet(state.s1.kp);
+    tourWait(140, step);
+  }
+  step();
+}
+/* ── 완료: 본인 승인 버튼 앞에서 멈춤(가짜 결제 실행 없음) ── */
+function tourDone(token){
+  if(token !== tour.token) return;
+  tourClearWaits();
+  tour.phase = `done`;
+  tour.stage = 6;
+  document.querySelectorAll(`.tour-on`).forEach(function(n){ n.classList.remove(`tour-on`); });
+  document.querySelectorAll(`.tour-press`).forEach(function(n){ n.classList.remove(`tour-press`); });
+  document.querySelectorAll(`.tour-press-badge`).forEach(function(n){ n.remove(); });
+  state.auto = false;
+  state.s1.choice = null;
+  state.s1.kp = ``;
+  state.s1.kpManual = true;
+  goStep(4);
+  const st = el(`s1stage`);
+  if(st){
+    const card = document.createElement(`div`);
+    card.className = `tour-done`;
+    card.id = `tourDoneCard`;
+    card.innerHTML = `<div class="td-head">✅ <span>자동 시연 완료 — 여기서 멈춥니다</span></div>`
+      + `<p class="td-body">실제 결제는 본인 확인 후 직접 눌러 주세요. <b>(예시 시연 · 실제 납부 아님)</b></p>`;
+    st.insertBefore(card, st.firstChild);
+  }
+  const choice = document.querySelector(`#s1stage .choice`);
+  if(choice) choice.classList.add(`tour-on`);
+  const cnt = el(`tourCount`); if(cnt) cnt.textContent = `6 / 6`;
+  const stt = el(`tourStatus`); if(stt) stt.textContent = TOUR_CUES[TOUR_CUES.length - 1].status;
+  tourUpdateSteps(6);
+  tourProgress(1);
+  tourSyncControls();
+  tourLog(`done`);
+  renderCtrl();   /* phase done → 하단 바는 일반 단계 컨트롤로 복귀 */
+  try {
+    const sc = el(`tourDoneCard`) || st;
+    if(sc) sc.scrollIntoView({ behavior: `smooth`, block: `center` });
+  } catch(e) {}
+}
+function tourStart(){
+  if(tourActive()) return;
+  tour.token++;
+  tourClearWaits();
+  tour.audioAttempt++;
+  tour.cue = -1;
+  tour.stage = 0;
+  tour.phase = `run`;
+  document.querySelectorAll(`.tour-on`).forEach(function(n){ n.classList.remove(`tour-on`); });
+  const dc = el(`tourDoneCard`); if(dc) dc.remove();
+  tourCtxInit();
+  tourOpenUI();
+  tourProgress(0);
+  tourLog(`start`);
+  tourPlayCue(0, tour.token);
+}
+function tourPauseToggle(){
+  if(tour.phase === `done`){ tourStart(); return; }
+  if(tour.phase === `run`){
+    tour.phase = `paused`;
+    tourLog(`pause`);
+    tourPauseWaits();
+    if(tour.audio){ try { tour.audio.pause(); } catch(e) {} }
+    try { if(window.speechSynthesis && window.speechSynthesis.speaking) window.speechSynthesis.pause(); } catch(e) {}
+    if(tour.ctx && tour.ctx.state === `running`){ try { tour.ctx.suspend(); } catch(e) {} }
+    tourSyncControls();
+  } else if(tour.phase === `paused`){
+    tour.phase = `run`;
+    tourLog(`resume`);
+    tourResumeWaits();
+    try { if(window.speechSynthesis && window.speechSynthesis.paused) window.speechSynthesis.resume(); } catch(e) {}
+    if(tour.ctx && tour.ctx.state === `suspended`){ try { tour.ctx.resume(); } catch(e) {} }
+    if(tour.audio && tour.audio.currentSrc && tour.audio.paused){
+      try { const pr = tour.audio.play(); if(pr && pr.catch) pr.catch(function(){}); } catch(e) {}
+    }
+    tourSyncControls();
+  }
+}
+function tourClose(){
+  tour.token++;
+  tour.phase = `idle`;
+  tour.cue = -1;
+  tour.stage = 0;
+  tour.audioAttempt++;
+  tourClearWaits();
+  if(tour.audio){
+    tour.audio.onended = null; tour.audio.onerror = null; tour.audio.ontimeupdate = null;
+    try { tour.audio.pause(); } catch(e) {}
+    try { tour.audio.removeAttribute(`src`); tour.audio.load(); } catch(e) {}
+  }
+  try { if(window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e) {}
+  if(tour.ctx && tour.ctx.state === `running`){ try { tour.ctx.suspend(); } catch(e) {} }
+  document.querySelectorAll(`.tour-on`).forEach(function(n){ n.classList.remove(`tour-on`); });
+  document.querySelectorAll(`.tour-press`).forEach(function(n){ n.classList.remove(`tour-press`); });
+  document.querySelectorAll(`.tour-press-badge`).forEach(function(n){ n.remove(); });
+  document.querySelectorAll(`#keypad .key.flash`).forEach(function(n){ n.classList.remove(`flash`); });
+  const dc = el(`tourDoneCard`); if(dc) dc.remove();
+  tourCloseUI();
+  tourLog(`stop`);
+  renderCtrl();
+}
+function tourAct(act){
+  if(act === `start`){ tourStart(); return; }
+  if(act === `pause`){ tourPauseToggle(); return; }
+  if(act === `stop`){ tourClose(); return; }
+}
+/* QA·점검용 읽기 전용 상태 */
+window.__kamfArsTour = function(){
+  return {
+    phase: tour.phase, stage: tour.stage, cue: tour.cue, total: TOUR_CUES.length,
+    count: el(`tourCount`) ? el(`tourCount`).textContent : ``,
+    status: el(`tourStatus`) ? el(`tourStatus`).textContent : ``,
+    ctrl: el(`ctrlInfo`) ? el(`ctrlInfo`).textContent : ``,
+    fill: el(`tourFill`) ? el(`tourFill`).style.width : ``,
+    audioSrc: tour.audio ? tour.audio.currentSrc : ``,
+    audioTime: tour.audio ? tour.audio.currentTime : null,
+    audioDur: tour.audio ? tour.audio.duration : null,
+    audioPaused: tour.audio ? tour.audio.paused : null,
+    lang: state.lang, step: state.step,
+    waits: tour.waits.length,
+    events: tour.events.slice(-60)
+  };
+};
+
 function infoCard(title, rows){
   let h = `<div class="infocard"><div class="infocard-t">${ic(`doc`, 15)}<span>${title}</span></div><div class="infocard-rows">`;
   rows.forEach(r => { h += `<div class="irow"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`; });
@@ -1234,6 +1766,19 @@ function bindStep4(){
 
 function renderCtrl(){
   const d = D[state.lang];
+  const touring = tourActive();
+  document.body.classList.toggle(`touring`, touring);
+  const ct = el(`ctrlTour`), row = el(`ctrlRow`);
+  if(ct) ct.hidden = !touring;
+  if(row) row.hidden = touring;
+  if(touring){
+    const c = TOUR_CUES[tour.cue] || {};
+    el(`ctrlInfo`).textContent = (tour.stage || 1) + ` / 6 · ` + (c.short || ``);
+    const pb = el(`ctrlTourPause`), sb = el(`ctrlTourStop`);
+    if(pb) pb.textContent = tour.phase === `paused` ? `▶ 계속` : `⏸ 일시정지`;
+    if(sb) sb.textContent = `⏹ 정지`;
+    return;
+  }
   el(`ctrlInfo`).textContent = state.step + ` / 5 · ` + d.s1steps[state.step - 1];
   const prev = el(`btnPrev`), next = el(`btnNext`), auto = el(`btnAuto`);
   prev.textContent = d.cPrev; prev.disabled = state.step === 1;
@@ -1261,7 +1806,7 @@ function goStep(n){
   renderS1();
   renderCtrl();
   /* 2단계(ARS 원문 → AI 통역)는 카드 전체가 한 화면에 들어오도록 원문 카드 위치로 이동 */
-  if(n === 2) setTimeout(focusArs, 80);
+  if(n === 2 && !tourActive()) setTimeout(focusArs, 80);
   if(state.auto) scheduleAuto(); else clearTimeout(autoTimer);
 }
 
@@ -1302,10 +1847,12 @@ function applyStatic(){
     b.classList.toggle(`on`, on);
     b.setAttribute(`aria-pressed`, on ? `true` : `false`);
   });
+  tourSyncBadge();
 }
 
 function setLang(l){
   if(!D[l] || l === state.lang) return;
+  if(tour.phase !== `idle`) tourClose();   /* 시연 중 언어 변경 → 자동 시연 종료 */
   state.lang = l;
   applyStatic();
   renderS1();
@@ -1315,8 +1862,11 @@ function setLang(l){
 }
 
 document.addEventListener(`click`, function(e){
+  const tb = e.target.closest(`[data-tour-act]`);
+  if(tb && !tb.disabled){ tourAct(tb.getAttribute(`data-tour-act`)); return; }
   const ab = e.target.closest(`[data-ars-play]`);
   if(ab && !ab.disabled){
+    if(tour.phase !== `idle`) tourClose();          /* 수동 재생을 누르면 자동 시연은 멈춤 */
     const started = toggleArs(ab.getAttribute(`data-ars-key`), ab.getAttribute(`data-ars-play`));
     if(started) arsReveal(ab);
     return;
@@ -1324,10 +1874,12 @@ document.addEventListener(`click`, function(e){
   const a = e.target.closest(`[data-action]`);
   if(!a || a.disabled) return;
   const act = a.getAttribute(`data-action`);
-  if(act === `step`){ state.auto = false; goStep(parseInt(a.getAttribute(`data-step`), 10)); }
+  if(act === `step`){ if(tour.phase !== `idle`) tourClose(); state.auto = false; goStep(parseInt(a.getAttribute(`data-step`), 10)); }
 });
 
 function init(){
+  tourRenderSteps();
+  tourSyncBadge();
   applyStatic();
   renderS1();
   renderCtrl();
@@ -1335,13 +1887,18 @@ function init(){
     b.addEventListener(`click`, function(){ setLang(b.getAttribute(`data-lang`)); });
   });
   el(`btnPrev`).addEventListener(`click`, function(){
+    if(tour.phase !== `idle`) tourClose();
     if(state.step > 1){ state.auto = false; goStep(state.step - 1); }
   });
   el(`btnNext`).addEventListener(`click`, function(){
+    if(tour.phase !== `idle`) tourClose();
     state.auto = false;
     if(state.step < 5) goStep(state.step + 1); else goStep(1);
   });
-  el(`btnAuto`).addEventListener(`click`, toggleAuto);
+  el(`btnAuto`).addEventListener(`click`, function(){
+    if(tour.phase !== `idle`) tourClose();
+    toggleAuto();
+  });
 }
 
 if(document.readyState === `loading`){ document.addEventListener(`DOMContentLoaded`, init); } else { init(); }
