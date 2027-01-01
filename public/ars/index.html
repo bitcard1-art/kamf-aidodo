@@ -975,13 +975,24 @@ function renderArs(){
   });
 }
 function toggleArs(key, mode){
-  if(arsPlaying && arsPlaying.key === key && arsPlaying.mode === mode){ arsStop(); return; }
+  if(arsPlaying && arsPlaying.key === key && arsPlaying.mode === mode){ arsStop(); return false; }
   arsStop();                                   /* 다른 재생은 즉시 정지 */
   arsPlaying = { key: key, mode: mode };
   const token = arsToken;
   renderArs();
   if(mode === `seq`){ arsPlaySegment(token, `ko`); }
   else { arsPlaySegment(token, mode); }
+  return true;
+}
+/* 재생을 시작한 버튼이 하단 고정 바·헤더에 가리지 않게 화면 가운데로 살짝 올린다 */
+function arsReveal(btn){
+  try {
+    const r = btn.getBoundingClientRect();
+    const bar = 132;   /* 하단 고정 컨트롤 바 + 여유 */
+    if(r.bottom > window.innerHeight - bar || r.top < 80){
+      btn.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+  } catch(e) {}
 }
 function arsPlaySegment(token, which){
   if(token !== arsToken || !arsPlaying) return;
@@ -1306,7 +1317,8 @@ function setLang(l){
 document.addEventListener(`click`, function(e){
   const ab = e.target.closest(`[data-ars-play]`);
   if(ab && !ab.disabled){
-    toggleArs(ab.getAttribute(`data-ars-key`), ab.getAttribute(`data-ars-play`));
+    const started = toggleArs(ab.getAttribute(`data-ars-key`), ab.getAttribute(`data-ars-play`));
+    if(started) arsReveal(ab);
     return;
   }
   const a = e.target.closest(`[data-action]`);
