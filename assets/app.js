@@ -12696,6 +12696,8 @@
   /* 프로필이 도착하면 그 값을 읽는 사장님 화면을 다시 그린다 */
   function owAfterProfile(k) {
     if (mode !== 'owner' || owCtxStoreKey() !== k) return;
+    /* v288 — 매장 프로필(country·city)이 도착하면 해외/국내 배너 분기를 다시 그린다 */
+    try { renderOwnerBanner(); } catch (e) {}
     if (activeView === 'edit') { renderOwnerEdit(); return; }
     if (activeView === 'owner') { renderOwnerHome(); return; }
     if (activeView === 'reserve' || activeView === 'preorder' || activeView === 'intake' || activeView === 'reviews' || activeView === 'crm' || activeView === 'area') {
@@ -12803,19 +12805,61 @@
     try { if (typeof fitAccountWidgetShadow === 'function') fitAccountWidgetShadow(); } catch (e) {}
   }
 
+  /* 2027-01-01 (v288 · P0-5) — 해외 매장(비 KR) 판별.
+     국세청 사업자 인증 안내는 한국 매장(KR) 전용이다. 나트랑(yenspa·qa-kamf-1220) 같은 해외 매장에는
+     "국세청 사업자 인증을 마치면 …" 문구가 어떤 경우에도 나오지 않게 이 함수 하나로 분기한다.
+     근거: 매장 프로필·내 매장 목록의 country(비 KR), 하드코딩 매장 country, 도시/주소의 해외 지명. */
+  const OW_OVERSEAS_KEYS = { yenspa: 1, 'qa-kamf-1220': 1 };
+  function owIsKrCountry(v) {
+    const c = String(v == null ? '' : v).trim().toUpperCase();
+    return !c || c === 'KR' || c === 'KOR' || c === 'KOREA' || c === 'SOUTH KOREA' || c === '대한민국' || c === '한국';
+  }
+  function owStoreIsOverseas() {
+    if (mode !== 'owner') return false;
+    const k = String(owCtxStoreKey() || '').trim();
+    if (k && OW_OVERSEAS_KEYS[k.toLowerCase()]) return true;
+    const cOf = function (o) {
+      return o ? (o.country || o.countryCode || o.country_code || o.countryName || o.country_name || '') : '';
+    };
+    const prof = owProf.store || null;
+    if (prof && String(cOf(prof)).trim() && !owIsKrCountry(cOf(prof))) return true;
+    const list = Array.isArray(owCtx.stores) ? owCtx.stores : [];
+    for (let i = 0; i < list.length; i++) {
+      const s = list[i];
+      if (!s) continue;
+      if (k && String(s.store_key || '') !== k) continue;
+      if (String(cOf(s)).trim() && !owIsKrCountry(cOf(s))) return true;
+    }
+    if (plStore && PLACE_DATA[plStore] && PLACE_DATA[plStore].country && !owIsKrCountry(PLACE_DATA[plStore].country)) return true;
+    /* country 가 비어 있는 해외 매장도 지명(도시·주소·이름)으로 잡는다 — 나트랑/냐짱/하노이/다낭/호치민/일본/대만/중국 */
+    const bits = [];
+    if (prof) bits.push(prof.city, prof.address, prof.name);
+    for (let j = 0; j < list.length; j++) {
+      const s2 = list[j];
+      if (s2 && String(s2.store_key || '') === k) bits.push(s2.city, s2.address, s2.name);
+    }
+    if (plStore && PLACE_DATA[plStore]) bits.push(PLACE_DATA[plStore].city, PLACE_DATA[plStore].area, PLACE_DATA[plStore].address);
+    const hay = bits.filter(Boolean).join(' ');
+    if (/나트랑|냐짱|nha\s*trang|하노이|다낭|호치민|베트남|vietnam|ニャチャン|ホーチミン|ハノイ|芽庄|岘港|胡志明|越南|도쿄|오사카|교토|후쿠오카|tokyo|osaka|kyoto|fukuoka|東京|大阪|京都|福岡|타이베이|taipei|台北/.test(hay)) return true;
+    return false;
+  }
+
   function renderOwnerBanner() {
     if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { window.KAMF_DW_OWNER.renderBanner(); return; }
     const p = document.querySelector('#owBannerText');
     if (!p) return;
     const verified = kamfIsVerified();
-    const ntsOk = !verified && !!kamfNtsActive();
+    const overseas = (function () { try { return owStoreIsOverseas(); } catch (e) { return false; } })();
+    const ntsOk = !verified && !overseas && !!kamfNtsActive();
     const chip = document.getElementById('owChip');
     if (chip) {
       chip.textContent = verified
         ? L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證')
-        : (ntsOk
-          ? L5('국세청 인증 완료 · 전화 인증 준비 중', 'Tax check done · phone verification soon', 'Đã xác minh thuế · chuẩn bị xác minh điện thoại', '国税庁認証済み · 電話認証準備中', '國稅廳驗證完成 · 電話驗證準備中')
-          : L5('로그인 완료 · 인증 전', 'Signed in · not verified', 'Đã đăng nhập · chưa xác minh', 'ログイン済み · 認証前', '已登入 · 認證前'));
+        : (overseas
+          ? L5('로그인 완료 · 현지 확인 선택', 'Signed in · local check optional', 'Đã đăng nhập · xác minh địa phương tùy chọn', 'ログイン済み · 現地確認は任意', '已登入 · 當地確認選擇性')
+          : (ntsOk
+            ? L5('국세청 인증 완료 · 전화 인증 준비 중', 'Tax check done · phone verification soon', 'Đã xác minh thuế · chuẩn bị xác minh điện thoại', '国税庁認証済み · 電話認証準備中', '國稅廳驗證完成 · 電話驗證準備中')
+            : L5('로그인 완료 · 인증 전', 'Signed in · not verified', 'Đã đăng nhập · chưa xác minh', 'ログイン済み · 認証前', '已登入 · 認證前')));
       chip.classList.toggle('is-ok', !!(verified || ntsOk));
     }
     const bn = document.getElementById('owBanner');
@@ -12823,11 +12867,14 @@
     p.innerHTML = verified
       ? '<b>' + L5('인증 완료', 'Verified', 'Đã xác minh', '認証済み', '已驗證') + '</b> · ' +
         L5('내 매장이 손님 화면에 공개되고 있어요.', 'Your store is shown on the guest screen.', 'Quán của bạn đang hiển thị cho khách.', 'お店はお客様画面に公開中です。', '您的店家正在顧客畫面公開中。')
-      : (ntsOk
+      : (overseas
+        ? '<b>' + L5('로그인 완료', 'Signed in', 'Đã đăng nhập', 'ログイン済み', '已登入') + '</b>' +
+          '<span class="ow-banner-d">' + L5('현지 사업자 확인은 선택입니다. 인증 전에도 내 화면에서 먼저 시작할 수 있어요.', 'Local business verification is optional. You can start on your own screen even before verification.', 'Xác minh doanh nghiệp địa phương là tùy chọn. Bạn vẫn có thể bắt đầu trên màn hình của mình trước khi xác minh.', '現地の事業者確認は任意です。認証前でもご自分の画面で先に始められます。', '當地營業登記確認是選擇性的。驗證前也可以先在您的畫面開始。') + '</span>'
+        : (ntsOk
         ? '<b>' + L5('국세청 인증 완료 · 계속사업자', 'National tax check done · active business', 'Đã xác minh thuế · đang hoạt động', '国税庁認証済み · 継続事業者', '國稅廳驗證完成 · 持續營業者') + '</b>' +
           '<span class="ow-banner-d">' + L5('국세청 사업자 진위확인을 마쳤어요 · 전화 인증 준비 중 — 최종 공개(손님 화면)는 매장 전화 인증 단계가 준비되는 대로 열립니다.', 'National tax business check complete · phone verification coming soon — the final public listing (guest screen) opens once the store phone-verification step is ready.', 'Đã xác minh doanh nghiệp thuế · xác minh điện thoại đang chuẩn bị — việc công khai cuối cùng (màn hình khách) sẽ mở khi bước xác minh điện thoại của quán sẵn sàng.', '国税庁の事業者確認が完了 · 電話認証は準備中 — 最終公開（お客様画面）は店舗の電話認証の準備ができ次第開きます。', '國稅廳營業登記驗證完成 · 電話驗證準備中 — 最終公開（顧客畫面）會在店家電話驗證步驟準備好之後開啟。') + '</span>'
         : '<b>' + L5('로그인 완료 · 사업자 인증 전', 'Signed in · business not verified', 'Đã đăng nhập · chưa xác minh doanh nghiệp', 'ログイン済み · 事業者認証前', '已登入 · 營業登記尚未認證') + '</b>' +
-          '<span class="ow-banner-d">' + L5('국세청 사업자 인증을 마치면 업종 고르기와 메뉴가 열려요. 인증 전에는 내 화면에만 보여요.', 'After the national tax check, business types and menus open. Until then it shows only on your screen.', 'Sau khi xác minh thuế, phần chọn ngành nghề và menu sẽ mở. Trước đó chỉ hiện trên màn hình của bạn.', '国税庁の事業者確認が終わると業種選択とメニューが開きます。認証前は自分の画面にだけ表示されます。', '完成國稅廳營業登記驗證後，就會開啟業種選擇與選單。認證前只顯示在您的畫面。') + '</span>');
+          '<span class="ow-banner-d">' + L5('국세청 사업자 인증을 마치면 업종 고르기와 메뉴가 열려요. 인증 전에는 내 화면에만 보여요.', 'After the national tax check, business types and menus open. Until then it shows only on your screen.', 'Sau khi xác minh thuế, phần chọn ngành nghề và menu sẽ mở. Trước đó chỉ hiện trên màn hình của bạn.', '国税庁の事業者確認が終わると業種選択とメニューが開きます。認証前は自分の画面にだけ表示されます。', '完成國稅廳營業登記驗證後，就會開啟業種選擇與選單。認證前只顯示在您的畫面。') + '</span>'));
     /* 원점 복귀 — 사장님 모드 어디서든 손님 화면(매장 지도)으로 한 번에 */
     const acts = document.querySelector('.ow-banner-acts');
     if (acts) {
@@ -20655,7 +20702,7 @@
     }
     const note = kind === 'drawer'
       ? '<p class="auth-note">' + L5('비밀번호·토큰·쿠키 값은 표시하지 않아요.', 'Passwords, tokens and cookie values are never shown.', 'Không hiển thị mật khẩu, token hay cookie.', 'パスワード・トークン・Cookieの値は表示しません。', '不顯示密碼、權杖與 Cookie 值。') + '</p>'
-      : (kind === 'modal' ? '<p class="auth-note">' + L5('확인 시각은 서울 시간(KST) 기준이에요. 세션은 api.aidodo.kr 의 /v1/account/session?probe=1, 사장님 매장은 /v1/kamf/crm/console/my-stores 의 실제 응답으로 확인했어요.', 'Times are in Seoul time (KST). The session comes from the real response of api.aidodo.kr /v1/account/session?probe=1 and the owner store list from /v1/kamf/crm/console/my-stores.', 'Giờ theo múi giờ Seoul (KST). Phiên lấy từ phản hồi thật của api.aidodo.kr /v1/account/session?probe=1 và danh sách quán từ /v1/kamf/crm/console/my-stores.', '時刻はソウル時間（KST）です。セッションは api.aidodo.kr の /v1/account/session?probe=1、店舗一覧は /v1/kamf/crm/console/my-stores の実際の応答で確認しました。', '時間為首爾時間（KST）。工作階段取自 api.aidodo.kr /v1/account/session?probe=1 的實際回應，店家清單取自 /v1/kamf/crm/console/my-stores。') + '</p>' : '');
+      : (kind === 'modal' ? '<p class="auth-note">' + L5('서버에서 직접 확인한 결과예요. 비밀번호·토큰·쿠키는 표시하지 않아요.', 'Checked directly with the server. Passwords, tokens and cookies are never shown.', 'Kết quả kiểm tra trực tiếp từ máy chủ. Không hiển thị mật khẩu, token hay cookie.', 'サーバーに直接確認した結果です。パスワード・トークン・Cookie の値は表示しません。', '這是直接向伺服器確認的結果。不顯示密碼、權杖與 Cookie 值。') + '</p>' : '');
     return '<div class="auth-card auth-card--' + kind + '" role="group" aria-label="' + esc(L5('로그인 상태', 'Sign-in status', 'Trạng thái đăng nhập', 'ログイン状態', '登入狀態')) + '">' +
       '<p class="auth-card-h ' + cls + '"><span class="auth-dot" aria-hidden="true"></span><span>' + esc(authStateHeadline()) + '</span></p>' +
       '<dl class="auth-rows">' + rowsHtml + '</dl>' + note + acts + '</div>';
@@ -20663,6 +20710,13 @@
   function authPaint() {
     const cls = authPhaseClass();
     const btxt = authBadgeText();
+    /* 2027-01-01 (v288) — 상태 확인 창 제목·첫 줄도 선택한 언어로 그린다(내부 API 경로는 숨김). */
+    try {
+      const at = document.getElementById('authModalTitle');
+      if (at) at.textContent = L5('로그인 상태 확인', 'Sign-in status', 'Kiểm tra trạng thái đăng nhập', 'ログイン状態の確認', '登入狀態確認');
+      const al = document.getElementById('authModalLead');
+      if (al) al.textContent = L5('지금 이 화면의 로그인 상태를 보여 줘요.', 'This is the sign-in status of this screen right now.', 'Đây là trạng thái đăng nhập của màn hình này.', 'この画面のログイン状態です。', '這是此畫面目前的登入狀態。');
+    } catch (e) {}
     document.querySelectorAll('[data-auth-badge]').forEach(function (el) {
       AUTH_BADGE_CLASSES.forEach(function (c) { el.classList.remove(c); });
       el.classList.add(cls);
@@ -20775,9 +20829,15 @@
     if (act === 'owner') {
       const cur = authCurrentStore();
       const key = cur && cur.store_key ? String(cur.store_key) : '';
-      try { dfUserCloseModal('authModal'); } catch (e) {}
+      /* 2027-01-01 (v288) — [내 가게 관리] 클릭 시 모달만 닫히고 이동이 안 되던 버그:
+         dfUserCloseModal 이 예약한 history.back() 타이머가 곧바로 location 이동을 취소했다.
+         히스토리 되돌리기 없이 모달만 닫고(예약된 back 타이머도 취소) 확실히 이동한다. */
+      try { clearTimeout(dfHistPopTimer); } catch (e) {}
+      try { closeModal('authModal'); } catch (e) {}
       try { closePlaceDrawer(); } catch (e) {}
-      location.href = '/?mode=owner' + (key ? '&store_key=' + encodeURIComponent(key) : '');
+      try { closeDrawer(); } catch (e) {}
+      const target = '/?mode=owner' + (key ? '&store_key=' + encodeURIComponent(key) : '');
+      try { location.assign(target); } catch (e) { try { location.href = target; } catch (e2) {} }
       return;
     }
   }
