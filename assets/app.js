@@ -15583,10 +15583,14 @@
           toast(owPre.settingsMsg, 5500);
           return;
         }
+        /* P0-3 — 저장 성공: PUT 응답의 저장된 설정으로 바로 그린다. 직후 재조회는 저장소 반영이 늦으면
+           옛 값을 돌려줄 수 있어(실측 1초 이내 지연) 2.5초 뒤에 다시 읽어 맞춘다. */
         owPre.draft = null;
-        owPre.settings = res.body.settings; owPre.settingsMsg = L5('저장했습니다.', 'Saved.', 'Đã lưu.', '保存しました。', '已儲存。');
+        if (res.body && res.body.settings) owPre.settings = res.body.settings;
+        owPre.settingsMsg = L5('저장했습니다.', 'Saved.', 'Đã lưu.', '保存しました。', '已儲存。');
+        owPreorderPaint();
         toast(res.body.message_ko || owPre.settingsMsg);
-        owPreorderLoad(k);
+        setTimeout(function () { try { if (owPre.key === k && !owPre.busy) owPreorderLoad(k); } catch (e) {} }, 2500);
       }).catch(function () {
         owPre.busy = '';
         owPre.settingsMsg = L5('설정을 저장하지 못했습니다.', 'Could not save settings.', 'Không lưu được.', '保存できませんでした。', '無法儲存。') + ' (HTTP 0 · network) ' + L5('입력한 값은 화면에 그대로 남아 있어요 — 연결을 확인하고 다시 저장해 주세요.', 'Your input stays on screen — check the connection and save again.', 'Nội dung vẫn còn trên màn hình — kiểm tra mạng rồi lưu lại.', '入力した値は画面に残っています — 接続を確認して再度保存してください。', '輸入的值仍在畫面上 — 請確認連線後再儲存。');
