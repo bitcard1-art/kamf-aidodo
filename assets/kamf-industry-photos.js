@@ -1,6 +1,6 @@
 /* KAMF 업종별 세부 대표사진 (sw v294 · 2027-01-01.2)
    - 출처: downloads/kamf-industry-photos-ready (AI 생성 대표 이미지 · 실제 매장 사진 아님)
-   - 136종 중 글자 노출 qa_flags 2종(exterior-signage·korean-restaurant) 제외 → 134종
+   - 136종 중 글자 노출 qa_flags 2종(간판·메뉴판 문구) 제외 → 134종
    - 기존 cat-thumbs(33버킷)·thumbs(53키) 를 유지한 '세부 업종 레이어'. 실제 사장 사진(photo/it.photo_url 등)이 있으면 그쪽이 우선.
    - 매칭: ① 업종 문자열(category·basic_category·sub_industry·catS·catM·catL·industry)에서 byCat5 라벨(가장 오른쪽·긴 라벨)
            → ② 상호 키워드(keywords) → ③ 기업(kr_companies) byCoIndustry → 없으면 기존 thumbs/cat-thumbs 폴백.
@@ -2142,6 +2142,8 @@ window.KAMF_INDUSTRY_PHOTOS = {
   D.matchCat = function (it) {
     var s = blob(it);
     if (!s) return '';
+    /* 독서실·스터디 카페는 '카페' 라벨이 걸려 cafe 사진이 되기 쉬움 → 세부 사진 없음으로 두고 기존 edu 버킷(cat-thumbs/edu) 폴백 */
+    if (/독서실|스터디s?카페/.test(s)) return '';
     var lb = pickLabel(s);
     if (!lb) return '';
     var list = D.byCat5[lb] || [];

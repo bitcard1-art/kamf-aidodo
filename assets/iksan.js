@@ -2765,6 +2765,15 @@
       '</div></article>';
   }
 
+  /* 2027-01-01 (sw v294) — 해외 건수 기준 한 줄: 정본 원본 430,424곳 → 중복 정리 후 화면 표시 약 427,011곳.
+     해외 지역 목록 머리(#ikCount)에 붙여 수치가 어디서 왔는지 밝힌다. */
+  function intlBasisText() {
+    return TT(['정본 원본 430,424곳 (중복 정리 후 화면 표시 약 427,011곳, 언어·위치별 차이)',
+      'Canonical source 430,424 places (about 427,011 shown after de-duplication; varies by language and location)',
+      'Nguồn gốc chuẩn 430,424 địa điểm (sau khi lọc trùng, hiển thị khoảng 427,011; khác nhau theo ngôn ngữ và vị trí)',
+      '正本原本 430,424店（重複整理後の画面表示 約427,011店、言語・位置により差異あり）',
+      '正本原始 430,424 家（去除重複後畫面顯示約 427,011 家，依語言與位置略有差異）']);
+  }
   function headText(res) {
     var n = res.list.length;
     var txt = TT(regionLine(state.active, 'head', n));
@@ -2777,6 +2786,7 @@
       var shownN = state.shown < n ? state.shown : n;
       txt += ' · ' + TT(['총 ' + nfmt(n) + '곳 중 ' + nfmt(shownN) + '곳 표시', nfmt(shownN) + ' of ' + nfmt(n) + ' shown', 'Hiển thị ' + nfmt(shownN) + '/' + nfmt(n), '全' + nfmt(n) + '店中 ' + nfmt(shownN) + '店を表示', '共 ' + nfmt(n) + ' 家中顯示 ' + nfmt(shownN) + ' 家']);
     }
+    if (isExt(state.active)) txt += ' · ' + intlBasisText();
     return txt;
   }
   function sitLabel(k) {
