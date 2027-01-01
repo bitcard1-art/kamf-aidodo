@@ -1023,3 +1023,8 @@ body.is-owner .menu-btn{flex:0 0 auto;}
 .foot-buydesk a{color:#E7C68A;font-weight:800;text-decoration:none;}
 .foot-buydesk a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
 @media(max-width:640px){.foot-buydesk{padding:10px 0 8px;font-size:12px;}}
+/* 2027-01-02 v298 · 푸터 1줄 — 사장님 확인 매장 바로가기 (초기 HTML 내부 링크: 색인 진입로) */
+.foot-stores{margin:0;padding:0 0 10px;font-size:12.5px;line-height:1.7;color:#94A3B8;word-break:keep-all;overflow-wrap:anywhere;border-bottom:1px solid rgba(255,255,255,.1);}
+.foot-stores a{color:#9CC4FF;font-weight:800;text-decoration:none;}
+.foot-stores a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:640px){.foot-stores{font-size:12px;}}

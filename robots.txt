@@ -104,5 +104,5 @@ Allow: /
 Disallow: /admin/
 
 Sitemap: https://kamf.aidodo.kr/sitemap.xml
-Sitemap: https://kamf.aidodo.kr/sitemap-db.xml
 Sitemap: https://kamf.aidodo.kr/sitemap-stores.xml
+Sitemap: https://kamf.aidodo.kr/sitemap-db.xml

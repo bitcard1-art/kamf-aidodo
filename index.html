@@ -45,7 +45,7 @@
 <link rel="stylesheet" href="assets/vendor/leaflet.css?v=20261212az">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.css?v=20261212ba">
 <link rel="stylesheet" href="assets/vendor/MarkerCluster.Default.css?v=20261212ba">
-<link rel="stylesheet" href="assets/styles.css?v=20261228buydesk1">
+<link rel="stylesheet" href="assets/styles.css?v=20270102v298">
 <link rel="stylesheet" href="assets/place.css?v=20270102v297">
 <link rel="stylesheet" href="assets/smb-admin.css?v=20261229smbadmin1">
 <link rel="stylesheet" href="assets/dw-owner.css?v=20261227dwowner1">
@@ -1473,6 +1473,9 @@
     <!-- 2026-12-28 · 대량 구매·납품 1줄 연결 → BUYDESK (trade.aidodo.kr/buydesk/) -->
     <p class="foot-buydesk" data-i18n-html="footBuydesk">대량 구매·납품까지 맡길 땐 <a href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener">BUYDESK로 →</a></p>
 
+    <!-- 2027-01-02 v298 · 사장님 확인 매장 바로가기 — 초기 HTML <a href> 내부 링크 (검색·AI 색인 진입로) -->
+    <p class="foot-stores" id="footStores">사장님 확인 매장 바로가기: <a href="/seoul-sikdang/">서울식당</a> · <a href="/dodo-gimbap/">도도김밥</a> · <a href="/design-works/">디자인웍스</a></p>
+
     <!-- 2026-12-23 · 하단부 심플 정리 — 설명·법인 상세·개발자 링크는 기본 접힘으로 내렸다(텍스트 삭제 0) -->
     <details class="foot-fold" id="aiDevInfo">
       <summary><span data-i18n="aiDevSummary">AI·개발자용 안내 보기</span></summary>
@@ -2036,7 +2039,7 @@
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
 <script defer src="assets/kamf-page-registry.js?v=20270101reg11"></script>
 <script defer src="assets/kamf-hira-aliases.js?v=20261228hira1"></script>
-<script defer src="assets/app.js?v=20270101v297"></script>
+<script defer src="assets/app.js?v=20270101v298"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);

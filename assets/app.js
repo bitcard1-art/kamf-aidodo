@@ -18480,6 +18480,9 @@
       html += '<a class="dw-item" href="/video/"><span class="dw-emo" aria-hidden="true">🎬</span><span class="dw-txt"><b>' + L5('소개 영상', 'Intro video', 'Video giới thiệu', '紹介動画', '介紹影片') + '</b><em>' + L5('30초 쇼츠 · 7분 전체 소개', '30-sec shorts · 7-min full intro', 'Shorts 30 giây · giới thiệu đầy đủ 7 phút', '30秒ショート・7分の全体紹介', '30 秒短片 · 7 分鐘完整介紹') + '</em></span></a>';
       /* 2027-01-01 — 손님 서랍 「🏛️ 전국 지자체 공공 안내」 1줄 → /public/ (전국 지자체 공식 창구 · 생활불편 민원 초안 · 소상공인24 공고) */
       html += '<a class="dw-item" href="/public/" id="drawerPublicGov"><span class="dw-emo" aria-hidden="true">🏛️</span><span class="dw-txt"><b>' + L5('전국 지자체 공공 안내', 'Local government public guide', 'Thông tin công cộng địa phương', '全国の自治体 公共案内', '全國地方政府 公共資訊') + '</b><em>' + L5('공식 창구 · 생활불편 민원 초안 · 소상공인24 공고', 'Official portals · complaint draft · small-business notices', 'Cổng chính thức · bản nháp khiếu nại · thông báo hỗ trợ doanh nghiệp nhỏ', '公式窓口・生活不便の苦情草案・小商工人向け公募', '官方窗口 · 生活不便陳情草稿 · 小商工人公告') + '</em></span></a>';
+      /* 2027-01-02 v298 — 공공·생활민원 2줄: ARS 세금·요금 납부(#ars) · 고지서·체납 안내 외국어로(#notice) */
+      html += '<a class="dw-item" href="/public/krsys-demo/#ars" id="drawerArsDemo"><span class="dw-emo" aria-hidden="true">☎️</span><span class="dw-txt"><b>' + L5('① ARS로 세금·요금 납부', '① Pay tax & bills by ARS', '① Nộp thuế, phí qua ARS', '① ARSで税金・料金を納付', '① 用 ARS 繳納稅金・費用') + '</b><em>' + L5('외국인이 내 언어로 ARS 납부 — 예시 시연', 'Foreign residents pay by ARS in their language — example demo', 'Người nước ngoài nộp qua ARS bằng tiếng của mình — mô phỏng ví dụ', '外国人が母語でARS納付 — 例のデモ', '外國人以母語用 ARS 繳納 — 範例演示') + '</em></span></a>';
+      html += '<a class="dw-item" href="/public/krsys-demo/#notice" id="drawerNoticeDemo"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('② 고지서·체납 안내 외국어로', '② Bills & overdue notices in your language', '② Giấy báo, thông báo nợ bằng ngoại ngữ', '② 請求書・滞納案内を外国語で', '② 以母語看帳單・欠繳通知') + '</b><em>' + L5('고지서·체납 안내문 외국어로 보기 — 예시 시연', 'Read bill & overdue notices in your language — example demo', 'Xem giấy báo, thông báo nợ bằng tiếng của bạn — mô phỏng ví dụ', '請求書・滞納案内を母語で読む — 例のデモ', '以母語閱讀帳單・欠繳通知 — 範例演示') + '</em></span></a>';
       html += dwRow('📅', L5('내 예약/문의', 'My bookings & questions', 'Đặt chỗ & câu hỏi của tôi', '私の予約・問い合わせ', '我的預約與詢問'), L5('내가 정리한 예약·문의', 'My booking notes', 'Ghi chú đặt chỗ của tôi', '整理した予約・問い合わせ', '我整理的預約與詢問'), 'data-gmy="book"');
       html += dwRow('⭐', L5('내 리뷰/찜', 'My reviews & favorites', 'Đánh giá & yêu thích', '私の口コミ・お気に入り', '我的評論與收藏'), L5('내가 쓴 리뷰·찜한 가게', 'My reviews and saved shops', 'Đánh giá và quán đã thích', '書いた口コミ・お気に入り', '我寫的評論與收藏的店'), 'data-gmy="fav"');
       html += '<p class="dw-kicker is-main">' + L5('사장님', 'Owner', 'Chủ quán', 'オーナー', '老闆') + '</p>';
@@ -18837,6 +18840,13 @@
   }
 
   /* 사장님 모드 서랍 — 딱 2축(내부·외부 AI 매니저)과 손님 화면 복귀만. 다른 사이트 링크는 두지 않는다. */
+  /* 2027-01-02 v298 — 사장님 서랍 공공·생활민원 2줄 (게스트 서랍과 같은 목적지) */
+  function publicLifeRows() {
+    return '<p class="dw-kicker is-main">🏛️ ' + L5('공공·생활민원', 'Public & everyday services', 'Dịch vụ công & đời sống', '公共・生活窓口', '公共・生活事務') + '</p>' +
+      '<a class="dw-item" href="/public/krsys-demo/#ars" id="owDrawerArsDemo"><span class="dw-emo" aria-hidden="true">☎️</span><span class="dw-txt"><b>' + L5('① ARS로 세금·요금 납부', '① Pay tax & bills by ARS', '① Nộp thuế, phí qua ARS', '① ARSで税金・料金を納付', '① 用 ARS 繳納稅金・費用') + '</b><em>' + L5('외국인이 내 언어로 ARS 납부 — 예시 시연', 'Foreign residents pay by ARS in their language — example demo', 'Người nước ngoài nộp qua ARS bằng tiếng của mình — mô phỏng ví dụ', '外国人が母語でARS納付 — 例のデモ', '外國人以母語用 ARS 繳納 — 範例演示') + '</em></span></a>' +
+      '<a class="dw-item" href="/public/krsys-demo/#notice" id="owDrawerNoticeDemo"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('② 고지서·체납 안내 외국어로', '② Bills & overdue notices in your language', '② Giấy báo, thông báo nợ bằng ngoại ngữ', '② 請求書・滞納案内を外国語で', '② 以母語看帳單・欠繳通知') + '</b><em>' + L5('고지서·체납 안내문 외국어로 보기 — 예시 시연', 'Read bill & overdue notices in your language — example demo', 'Xem giấy báo, thông báo nợ bằng tiếng của bạn — mô phỏng ví dụ', '請求書・滞納案内を母語で読む — 例のデモ', '以母語閱讀帳單・欠繳通知 — 範例演示') + '</em></span></a>';
+  }
+
   function renderOwnerDrawer() {
     if (window.KAMF_DW_OWNER && window.KAMF_DW_OWNER.isActive()) { window.KAMF_DW_OWNER.renderDrawer(); return; }
     const nav = document.querySelector('#owDrawerNav');
@@ -18887,6 +18897,7 @@
           : L5('공개 페이지 보기', 'Open public page', 'Mở trang công khai', '公開ページを開く', '開啟公開頁面')) + ' ↗</b></span></a>';
       }
       h += '<button type="button" class="dw-item" data-aropen><span class="dw-emo" aria-hidden="true">📄</span><span class="dw-txt"><b>' + L5('AI 검색이 읽는 내 기업 정보', 'What AI search reads', 'Thông tin doanh nghiệp AI đọc', 'AI検索が読む企業情報', 'AI 搜尋讀取的企業資訊') + '</b></span></button>';
+      h += publicLifeRows();
       h += '<div class="dw-sep" role="separator"></div>';
       h += '<a class="dw-item" href="/?view=home"><span class="dw-emo" aria-hidden="true">🌐</span><span class="dw-txt"><b>' + L5('KAMF 홈 · 검색', 'KAMF home · search', 'Trang chủ KAMF · tìm kiếm', 'KAMFホーム・検索', 'KAMF 首頁 · 搜尋') + '</b></span></a>';
       h += '<button type="button" class="dw-item" data-setguest><span class="dw-emo" aria-hidden="true">↩</span><span class="dw-txt"><b>' + L5('손님 화면으로 돌아가기', 'Back to the guest screen', 'Về màn hình khách', 'お客様画面に戻る', '回到顧客畫面') + '</b></span></button>';
@@ -18925,6 +18936,7 @@
       inner.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
       '<p class="dw-kicker is-main">🌐 ' + L5('손님 화면 · 홍보 메뉴', 'Guest screen & promotion', 'Màn hình khách & quảng bá', 'お客様画面・宣伝メニュー', '顧客畫面與宣傳選單') + '</p>' +
       outer.map(function (r) { return row(r[0], r[1], r[2]); }).join('') +
+      publicLifeRows() +
       '<div class="dw-sep" role="separator"></div>' +
       '<button type="button" class="dw-item" data-setguest>' +
         '<span class="dw-emo" aria-hidden="true">↩</span>' +

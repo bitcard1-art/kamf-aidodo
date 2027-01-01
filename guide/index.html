@@ -277,6 +277,11 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 .hub-band .t{flex:1 1 420px}
 .hub-band b{font-size:17px;font-weight:800;display:block}
 .hub-band span{font-size:14px;color:var(--muted)}
+/* 2027-01-02 v298 — 사장님 확인 매장 바로가기 (초기 HTML 내부 링크) */
+.hub-stores{margin:26px 0 0;padding:14px 18px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:14px;line-height:1.8;color:var(--muted);word-break:keep-all;overflow-wrap:anywhere}
+.hub-stores b{color:var(--ink);font-weight:800;margin-right:4px}
+.hub-stores a{color:var(--brand);font-weight:800;text-decoration:none;border-bottom:1px solid rgba(18,61,122,.35)}
+.hub-stores a:hover{text-decoration:underline}
 .hub-band a.btn{background:var(--brand);color:#fff;padding:12px 18px;font-size:14px}
 .hub-band a.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--line)}
 
@@ -433,13 +438,14 @@ figcaption{font-size:12.5px;line-height:1.55;color:var(--muted);text-align:cente
 </a>
 </nav>
 <p class="hub-empty" id="hubEmpty">검색 결과가 없습니다. 다른 말로 찾아보시거나 <a href="https://cs.aidodo.kr" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">cs.aidodo.kr</a> 로 문의해 주세요.</p>
+<div class="hub-stores" id="guideStores"><b>사장님 확인 매장 예시</b> — AI가 읽는 매장 페이지를 직접 볼 수 있어요: <a href="/seoul-sikdang/">서울식당</a> · <a href="/dodo-gimbap/">도도김밥</a> · <a href="/design-works/">디자인웍스</a></div>
 <div class="hub-band"><div class="t"><b>도움이 더 필요하세요?</b><span>고객센터 · 기술 지원은 cs.aidodo.kr 에서 받습니다.</span></div><a class="btn" href="https://cs.aidodo.kr" target="_blank" rel="noopener">고객센터 · 기술 지원 →</a><a class="btn ghost" href="https://kamf.aidodo.kr/">KAMF 홈 →</a></div>
 </div>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div>고객센터 · 기술 지원: <a href="https://cs.aidodo.kr" target="_blank" rel="noopener">cs.aidodo.kr</a> · 운영: <a href="https://aidodo.kr/">AIDODO</a> (aidodo.kr)</div>
-    <div class="foot-links"><a href="https://kamf.aidodo.kr/">KAMF 홈</a></div>
+    <div class="foot-links"><a href="https://kamf.aidodo.kr/">KAMF 홈</a> · <a href="/seoul-sikdang/">서울식당</a> · <a href="/dodo-gimbap/">도도김밥</a> · <a href="/design-works/">디자인웍스</a></div>
     <p class="foot-note">© 2026 AIDODO · 이 가이드는 라이브 화면 실측 기준으로 정리했으며, 가격·기능이 바뀌면 다시 고쳐 올립니다.</p>
   </div>
 </footer>

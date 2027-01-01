@@ -189,6 +189,18 @@
           '<summary id="bizTitle"><span>📢 소상공인24 최신 지원사업 <span id="bizCount"></span></span><span class="caret" aria-hidden="true">▶</span></summary>' +
           '<div id="bizBody"></div>' +
         '</details>' +
+      '</section>' +
+      /* 2027-01-02 v298 — 공공·생활민원 2개 메뉴 카드 (시연 씬 딥링크 #ars · #notice) */
+      '<section class="card tools-card" id="publicTools" aria-labelledby="toolsTitle">' +
+        '<h2 class="tools-h" id="toolsTitle">공공·생활민원 바로가기</h2>' +
+        '<a class="tool-link" id="toolArs" href="/public/krsys-demo/#ars">' +
+          '<span class="tool-t"><b>① ARS로 세금·요금 납부</b><small>외국인이 내 언어로 한국어 ARS에 전화해 납부 — 예시 시연(실제 납부·발송 아님)</small></span>' +
+          '<span class="tool-go" aria-hidden="true">→</span>' +
+        '</a>' +
+        '<a class="tool-link" id="toolNotice" href="/public/krsys-demo/#notice">' +
+          '<span class="tool-t"><b>② 고지서·체납 안내 외국어로</b><small>고지서·체납 안내문을 내 언어로 보고 납부 방법 고르기 — 예시 시연(실제 납부·발송 아님)</small></span>' +
+          '<span class="tool-go" aria-hidden="true">→</span>' +
+        '</a>' +
       '</section>';
   }
 
