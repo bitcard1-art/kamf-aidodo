@@ -2711,10 +2711,9 @@ a.dw-item{text-decoration:none;color:inherit;}
 .df-dt-pub-l dd{margin:0;font-size:12.2px;line-height:1.45;color:#22453D;overflow-wrap:anywhere;word-break:break-word;}
 .df-dt-pub-code{font-size:10.6px;color:#7A8C87;font-weight:700;white-space:nowrap;}
 /* 2026-12-27 모바일(360·390) 좌측 잘림·가로 넘침 방지 — 상세 시트 안 어떤 긴 링크·글자도 폭 밖으로 밀지 않는다 */
-#dfDetail{max-width:100%;overflow-x:hidden;overscroll-behavior:contain;}
-/* 2027-01-01 — 상세 화면 고정: 상세가 열리고 목록 높이가 달라져도 데스크톱 스크롤바 폭만큼 화면이 흔들리지 않게 한다 */
+#dfDetail{max-width:100%;overflow-x:clip;}
+/* 2027-01-01 — 상세 화면 고정: 데스크톱 스크롤바 폭만큼 화면이 흔들리지 않게 유지. 모바일 웹뷰에서 스크롤 체이닝을 막는 overscroll-behavior:contain 은 사용하지 않는다. */
 @media (min-width:901px){html{scrollbar-gutter:stable;}}
-#dirFront .df-results{overscroll-behavior:contain;}
 .df-dt .df-dt-head{min-height:60px;min-width:0;}
 .df-dt .df-dt-name{overflow-wrap:anywhere;}
 .df-dt,.df-dt-about,.df-dt-about-links{max-width:100%;min-width:0;}
