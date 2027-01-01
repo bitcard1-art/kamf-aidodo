@@ -974,3 +974,9 @@ window.KAMF_I18N.en.footBuydesk = 'For bulk purchasing and delivery, hand it to 
 window.KAMF_I18N.vi.footBuydesk = 'Khi cần mua sắm và giao nhận số lượng lớn, hãy giao cho <a href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener">BUYDESK →</a>';
 window.KAMF_I18N.ja.footBuydesk = '大量購入・納品まで任せたいときは <a href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener">BUYDESK へ →</a>';
 window.KAMF_I18N.zh.footBuydesk = '大量採購與交貨都交給 <a href="https://trade.aidodo.kr/buydesk/" target="_blank" rel="noopener">BUYDESK →</a>';
+
+/* 2027-01-02 · 푸터 「사장님 확인 매장 바로가기」 1줄 — 4개국어 (검수미 A등급 i18n 치유 · v298 신규 블록) */
+window.KAMF_I18N.en.footStores = 'Owner-confirmed stores: <a href="/seoul-sikdang/">Seoul Sikdang</a> · <a href="/dodo-gimbap/">Dodo Gimbap</a> · <a href="/design-works/">Design Works</a>';
+window.KAMF_I18N.vi.footStores = 'Cửa hàng chủ quán đã xác nhận: <a href="/seoul-sikdang/">Seoul Sikdang</a> · <a href="/dodo-gimbap/">Dodo Gimbap</a> · <a href="/design-works/">Design Works</a>';
+window.KAMF_I18N.ja.footStores = 'オーナー確認済みの店舗: <a href="/seoul-sikdang/">Seoul Sikdang</a> · <a href="/dodo-gimbap/">Dodo Gimbap</a> · <a href="/design-works/">Design Works</a>';
+window.KAMF_I18N.zh.footStores = '老闆已確認的店家: <a href="/seoul-sikdang/">Seoul Sikdang</a> · <a href="/dodo-gimbap/">Dodo Gimbap</a> · <a href="/design-works/">Design Works</a>';
