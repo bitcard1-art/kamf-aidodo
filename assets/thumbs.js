@@ -421,14 +421,56 @@
       return u;
     } catch (e) { return ''; }
   }
-  /* 상세 히어로·/p/ 히어로의 임시 대표 이미지 URL — 세부 업종 사진 → 없으면 기존 cat-thumbs 버킷. */
-  function tempHero(it) { return industryPhoto(it) || catPath(it); }
+  /* ── 2027-01-01 (sw v296) — 중립 플레이스홀더 ───────────────────────────────
+     세부 업종 전용 사진(industryPhoto)이 없으면 대분류 사진(소매→의류·스포츠→요가·오락→해변·교육→강의실 …)을
+     대신 붙이지 않고, 업종 이름과 아이콘만 있는 중립 SVG 를 보여 준다(틀린 사진 0건).
+     목록 카드(html) · 상세 히어로(catHtml) · /p/ · tempHero 가 모두 heroSrc(it) 한 경로를 쓰므로
+     같은 매장은 목록과 상세에서 항상 같은 이미지를 쓴다. */
+  var PH_CACHE = {};
+  function xmlEsc(v) {
+    return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function phLabel(it) {
+    var s = '';
+    if (it) s = it.catS || it.category || it.basic_category || it.sub_industry || it.catM || it.catL || '';
+    s = String(s || '').replace(/\s+/g, ' ').trim();
+    if (!s) return '매장';
+    var a = s.split('');
+    if (a.length > 14) s = a.slice(0, 13).join('') + '…';
+    return s;
+  }
+  function placeholder(it) {
+    var label = phLabel(it);
+    var hit = PH_CACHE[label];
+    if (hit) return hit;
+    var ff = "Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif";
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">' +
+      '<rect width="640" height="400" fill="#EEF2F0"/>' +
+      '<circle cx="320" cy="164" r="94" fill="#E3EBE7"/>' +
+      '<g fill="none" stroke="#9DB1A8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">' +
+        '<path d="M258 146 L282 110 H358 L382 146"/>' +
+        '<path d="M250 146 H390 V238 H250 Z"/>' +
+        '<path d="M302 238 V194 H338 V238"/>' +
+        '<rect x="266" y="172" width="20" height="24" rx="2"/>' +
+        '<rect x="354" y="172" width="20" height="24" rx="2"/>' +
+      '</g>' +
+      '<text x="320" y="320" text-anchor="middle" font-family="' + ff + '" font-size="34" font-weight="700" fill="#3E4B46">' + xmlEsc(label) + '</text>' +
+      '</svg>';
+    hit = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    PH_CACHE[label] = hit;
+    return hit;
+  }
+  /* 매장 대표 이미지의 단일 경로 — 실제 사장 사진은 photo(it), 없으면 세부 업종 사진, 그것도 없으면 중립 플레이스홀더. */
+  function heroSrc(it) { return industryPhoto(it) || placeholder(it); }
+  /* 상세 히어로·/p/ 히어로의 임시 대표 이미지 URL — 세부 업종 사진 → 없으면 중립 플레이스홀더. */
+  function tempHero(it) { return heroSrc(it); }
   /* 「임시 대표 이미지」 배지가 붙은 16:10 대표 이미지 박스 */
   function catHtml(it, wrapClass) {
     var ck = catKey(it);
     var ind = industryPhoto(it);
+    var hero = ind || placeholder(it);
     return '<figure class="' + (wrapClass || 'df-dt-hero') + ' cat-thumb">' +
-      '<img src="' + (ind || (CAT_BASE + ck + '.webp')) + '" alt="" loading="lazy" decoding="async" data-cat-thumb="' + ck + '"' + (ind ? ' data-industry="1"' : '') + ' width="640" height="400">' +
+      '<img src="' + escAttr(hero) + '" alt="" loading="lazy" decoding="async" data-cat-thumb="' + escAttr(ck) + '"' + (ind ? ' data-industry="1"' : ' data-placeholder="1"') + ' width="640" height="400">' +
       '<figcaption class="cat-thumb-tag">임시 대표 이미지 (실제 사진 등록 시 교체)</figcaption></figure>';
   }
 
@@ -436,11 +478,11 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
-  /* img 로드 실패 → 업종 대표 이미지로 한 번만 바꾼다. */
+  /* img 로드 실패 → 같은 매장의 대표 이미지(세부 업종 사진 또는 중립 플레이스홀더)로 한 번만 바꾼다. */
   function fallback(img) {
     if (!img) return;
     img.onerror = null;
-    var fb = img.getAttribute('data-fb') || (BASE + 'default.webp');
+    var fb = img.getAttribute('data-fb') || placeholder(null);
     img.src = fb;
     img.setAttribute('data-fallback', '1');
     img.alt = '';
@@ -448,35 +490,22 @@
     if (box && box.classList) { box.classList.remove('thumb-photo'); box.classList.add('thumb-cat'); }
   }
 
-  /* 카드/상세 썸네일 HTML. wrapClass 예: 'ik-thumb ik-thumb-sm' · 'ik-thumb ik-thumb-lg' · 'df-dt-thumb' */
+  /* 카드/상세 썸네일 HTML. wrapClass 예: 'ik-thumb ik-thumb-sm' · 'ik-thumb ik-thumb-lg' · 'df-dt-thumb'
+     2027-01-01 (sw v296) — 실사진이 없으면 목록 카드도 상세 히어로(catHtml)와 똑같이 heroSrc(it) 를 쓴다.
+     (예전에는 목록이 assets/thumbs/<key>.webp — leisure=해변 등 — 로 따로 떨어져 목록≠상세 였다.) */
   function html(it, wrapClass) {
     var cls = wrapClass || 'ik-thumb ik-thumb-sm';
     var name = (it && it.name) || '';
-    /* kr_companies(531만) 기업 카드 — 사진이 없으면 industry/sub_industry 로 고른 33버킷 cat-thumbs 를 보여 준다. */
-    if (isCompany(it)) {
-      var cb = companyBucket(it);
-      var p0 = photo(it);
-      if (p0) {
-        return '<div class="' + cls + ' thumb-photo"><img src="' + escAttr(p0) + '" alt="' + escAttr(name) + '" loading="lazy" decoding="async" data-fb="' + CAT_BASE + cb + '.webp" onerror="KAMF_THUMB.fallback(this)"></div>';
-      }
-      var indC = industryPhoto(it);
-      if (indC) {
-        return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + escAttr(indC) + '" alt="" loading="lazy" decoding="async" data-cat="' + cb + '" data-industry="1" data-fb="' + CAT_BASE + cb + '.webp" onerror="KAMF_THUMB.fallback(this)"></div>';
-      }
-      return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + CAT_BASE + cb + '.webp" alt="" loading="lazy" decoding="async" data-cat="' + cb + '"></div>';
-    }
-    var k = key(it);
-    var fb = path(k);
+    var ck = catKey(it);
+    var ind = industryPhoto(it);
+    var hero = ind || placeholder(it);
     var p = photo(it);
     if (p) {
-      return '<div class="' + cls + ' thumb-photo"><img src="' + escAttr(p) + '" alt="' + escAttr(name) + '" loading="lazy" decoding="async" data-fb="' + fb + '" onerror="KAMF_THUMB.fallback(this)"></div>';
+      return '<div class="' + cls + ' thumb-photo"><img src="' + escAttr(p) + '" alt="' + escAttr(name) + '" loading="lazy" decoding="async" data-fb="' + escAttr(hero) + '" onerror="KAMF_THUMB.fallback(this)"></div>';
     }
-    var ind = industryPhoto(it);
-    if (ind) {
-      return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + escAttr(ind) + '" alt="" loading="lazy" decoding="async" data-cat="' + k + '" data-industry="1" data-fb="' + fb + '" onerror="KAMF_THUMB.fallback(this)"></div>';
-    }
-    return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + fb + '" alt="" loading="lazy" decoding="async" data-cat="' + k + '"></div>';
+    return '<div class="' + cls + ' thumb-cat" aria-hidden="true"><img src="' + escAttr(hero) + '" alt="" loading="lazy" decoding="async" data-cat="' + escAttr(ck) + '"' +
+      (ind ? ' data-industry="1" data-fb="' + escAttr(placeholder(it)) + '" onerror="KAMF_THUMB.fallback(this)"' : ' data-placeholder="1"') + '></div>';
   }
 
-  window.KAMF_THUMB = { key: key, photo: photo, path: path, html: html, fallback: fallback, BASE: BASE, KEYS: KEYS, catKey: catKey, catPath: catPath, catHtml: catHtml, industryPhoto: industryPhoto, tempHero: tempHero, CAT_BASE: CAT_BASE, companyBucket: companyBucket, isCompany: isCompany, CO_INDUSTRY: CO_INDUSTRY };
+  window.KAMF_THUMB = { key: key, photo: photo, path: path, html: html, fallback: fallback, BASE: BASE, KEYS: KEYS, catKey: catKey, catPath: catPath, catHtml: catHtml, industryPhoto: industryPhoto, heroSrc: heroSrc, placeholder: placeholder, tempHero: tempHero, CAT_BASE: CAT_BASE, companyBucket: companyBucket, isCompany: isCompany, CO_INDUSTRY: CO_INDUSTRY };
 })();

@@ -7,8 +7,29 @@
    - 방어: '호프/호프집/생맥주/맥주/치킨호프' → hof-pub · '화장품(소매)' → 없음(기존 cosmetics 버킷) · '기술 서비스' → 없음(기존 service 버킷).
 */
 window.KAMF_INDUSTRY_PHOTOS = {
- "version": "2027-01-01.2",
+ "version": "2027-01-01.3",
  "base": "assets/industry-photos/",
+ /* 2027-01-01 (sw v296) — v297 드롭인 예정 14종(별도 병렬 생성 중). 여기 id 로 사진이 byId 에 들어오면
+    guardHit · matchName 이 자동으로 그 사진을 쓴다. 그 전까지는 '' → thumbs.js 중립 플레이스홀더. */
+ "pending": {
+  "furniture-store": "가구점",
+  "bookstore": "서점",
+  "optical-shop": "안경원",
+  "mobile-store": "휴대폰 매장(통신사 대리점)",
+  "phone-repair": "휴대폰 수리점",
+  "pc-bang": "PC방",
+  "billiards": "당구장",
+  "bowling": "볼링장",
+  "cinema": "영화관",
+  "funeral-hall": "장례식장",
+  "kindergarten": "유치원",
+  "daycare": "어린이집",
+  "print-shop": "인쇄소",
+  "nursing-home": "요양원"
+ },
+ "guardsOnly": {
+  "boxing": "복싱장 (P1 · v297 14종 밖 — 전용 사진 생길 때까지 플레이스홀더)"
+ },
  "byId": {
   "galbitang": "assets/industry-photos/galbitang.webp",
   "galchi-jorim": "assets/industry-photos/galchi-jorim.webp",
@@ -892,6 +913,12 @@ window.KAMF_INDUSTRY_PHOTOS = {
   "청과": [
    "assets/industry-photos/fruit-shop.webp"
   ],
+  "과일": [
+   "assets/industry-photos/fruit-shop.webp"
+  ],
+  "반찬": [
+   "assets/industry-photos/banchan-shop.webp"
+  ],
   "식료품 소매": [
    "assets/industry-photos/fruit-shop.webp"
   ],
@@ -1672,7 +1699,6 @@ window.KAMF_INDUSTRY_PHOTOS = {
    "치과",
    "치과의원",
    "임플란트",
-   "교정",
    "충치"
   ],
   "pain-medicine": [
@@ -2097,12 +2123,10 @@ window.KAMF_INDUSTRY_PHOTOS = {
    "연구"
   ],
   "retail": [
-   "소매",
-   "판매",
    "의류",
    "옷가게",
-   "잡화",
-   "상점"
+   "한복",
+   "유아용 의류"
   ]
  },
  "flags": {
@@ -2118,8 +2142,19 @@ window.KAMF_INDUSTRY_PHOTOS = {
 (function () {
   var D = window.KAMF_INDUSTRY_PHOTOS;
   if (!D) return;
+  /* 2027-01-01 (sw v296) — 대분류 대체 금지.
+     아래 라벨은 '대분류'라서 그것 하나만으로는 사진을 고르지 않는다.
+     (소매→의류 retail, 스포츠 서비스→요가 yoga, 교육·기타 교육→일반 강의실 오매핑의 원인)
+     세부 업종 전용 사진이 없는 매장은 '' 를 돌려주고 thumbs.js 가 중립 플레이스홀더로 표시한다. */
+  var BROAD_LABELS = {
+    '소매': 1, '소매점': 1, '잡화': 1, '잡화점': 1, '기타 소매': 1, '종합 소매': 1,
+    '식료품 소매': 1, '식료품': 1, '식료품점': 1,
+    '스포츠 서비스': 1, '스포츠·레저': 1, '체력단련': 1, '체육관': 1,
+    '교육': 1, '기타 교육': 1,
+    '과학·기술': 1, '기타 숙박': 1
+  };
   /* 1글자 라벨('바'·'펍')은 다른 낱말 속에서 잘못 걸리므로 제외. 빈 배열([]) 라벨은 '전용 사진 없음' 표지로 남긴다. */
-  var LABELS = Object.keys(D.byCat5).filter(function (k) { return k.length >= 2; }).sort(function (a, b) { return b.length - a.length; });
+  var LABELS = Object.keys(D.byCat5).filter(function (k) { return k.length >= 2 && !BROAD_LABELS[k]; }).sort(function (a, b) { return b.length - a.length; });
   function badId(id) { return !!(D.flags && D.flags[id] && D.flags[id].some(function (f) { return String(f).indexOf('visible_korean_text') === 0; })); }
   /* 2027-01-01 (sw v295) — 반환 URL 은 항상 사이트 루트 절대경로('/assets/...').
      v294 는 'assets/industry-photos/...' 상대경로라 /p/?code=.. 페이지에서 /p/assets/... 로 풀려 404 가 났다. */
@@ -2149,13 +2184,55 @@ window.KAMF_INDUSTRY_PHOTOS = {
     }
     return best;
   }
+  /* 2027-01-01 (sw v296) — 상호·업종 라벨 키워드 우선 매핑(분류 오류 방어).
+     분류가 어긋난 매장(원펀치복싱클럽=당구장, 키스노래방=주점, 프린트카페=카페·복사업 …)도 상호가 말하는 업종으로 먼저 보낸다.
+     전용 사진이 아직 없는 업종(pending 14종, v297 추가 예정)은 '' 를 돌려 대분류 엉뚱한 사진으로 빠지지 않게 막는다. */
+  var GUARDS = [
+    ['phone-repair', /(?:휴대폰|핸드폰|통신장비)[\s\/]*(?:수리|수선)|휴대폰\s?수리|핸드폰\s?수리/i],
+    ['boxing', /복싱/],
+    ['pc-bang', /PC\s?방|피씨방|피시방|PC\s?카페/i],
+    ['billiards', /당구장|당구/],
+    ['bowling', /볼링/],
+    ['cinema', /영화관|시네마(?!점)|CGV|메가박스/i],
+    ['funeral-hall', /장례식장|장례|상조(?=$|[\s\/]|업|사|용품|서비스)/],
+    ['kindergarten', /유치원/],
+    ['daycare', /어린이집/],
+    ['print-shop', /인쇄소|인쇄|프린트|제본|복사\s?업|복사\s?출력/],
+    ['furniture-store', /가구/],
+    ['bookstore', /서점|책방/],
+    ['optical-shop', /안경원|안경점|안경사|안경(?!주)|콘택트\s?렌즈/],
+    ['mobile-store', /휴대폰|핸드폰|통신|대리점/],
+    ['nursing-home', /요양원|요양병원/],
+    ['karaoke', /노래방/]
+  ];
+  /* 서점 — 수원 장안구에는 '화서점(화서 지점)'처럼 지점·동 이름에 '서점'이 들어가는 매장이 많아
+     상호 글자만으로는 서점을 가릴 수 없다(커스텀커피화서점·트레이더스…화서점·화서점기아오토큐 …).
+     그래서 서점은 업종 라벨에 '서점/책방'이 있을 때만 키워드로 잡는다. */
+  function guardHitCore(it) {
+    var b = blob(it);
+    var s = [it && it.name, it && it.nameEn, it && it.nameKo, it && it.branch, b].filter(Boolean).join(' / ');
+    if (!s) return null;
+    for (var i = 0; i < GUARDS.length; i++) {
+      var id = GUARDS[i][0];
+      if (id === 'bookstore') {
+        if (!/서점|책방/.test(b)) continue;
+        return { id: id, url: D.byId[id] ? abs(D.byId[id]) : '' };
+      }
+      if (!GUARDS[i][1].test(s)) continue;
+      /* 요양원·요양병원: 지역 목록의 병원 분류(보건의료/병원/요양병원)는 기존 병원 대표사진을 유지한다(회귀 0). */
+      if (id === 'nursing-home' && /보건의료|병원|의원/.test(b)) return { id: id, allow: true };
+      return { id: id, url: D.byId[id] ? abs(D.byId[id]) : '' };
+    }
+    return null;
+  }
+  D.guardHit = guardHitCore;
   /* 업종 라벨 → 세부 대표사진 URL (없으면 ''). */
   D.matchCat = function (it) {
     var s = blob(it);
     if (!s) return '';
     /* 주유·LPG·가스 충전·가정용 연료 소매 → gas-station (소매 라벨의 의류/retail 사진으로 떨어지지 않게 먼저) */
     if (FUEL_RE.test(s)) return abs(D.byId['gas-station'] || (D.base + 'gas-station.webp'));
-    /* 독서실·스터디 카페는 '카페' 라벨이 걸려 cafe 사진이 되기 쉬움 → 세부 사진 없음으로 두고 기존 edu 버킷(cat-thumbs/edu) 폴백 */
+    /* 독서실·스터디 카페는 '카페' 라벨이 걸려 cafe 사진이 되기 쉬움 → 세부 사진 없음으로 두고 상호 보정에 맡긴다 */
     if (/독서실|스터디s?카페/.test(s)) return '';
     var lb = pickLabel(s);
     if (!lb) return '';
@@ -2187,11 +2264,14 @@ window.KAMF_INDUSTRY_PHOTOS = {
     });
     return best ? abs(D.byId[best] || '') : '';
   };
-  /* 통합 매칭 — 세부 업종 라벨 → (기업 라벨) → 상호 키워드. */
+  /* 통합 매칭 — ① 기업 라벨(기업 DB) → ② 연료 판매 → ③ 상호·업종 키워드 우선(방어) → ④ 세부 업종 라벨 → ⑤ 상호 키워드. */
   D.match = function (it) {
     if (!it) return '';
     var isCo = !!(it.db_source === 'kr_companies' || it.kind === 'company');
     if (isCo) { var co = D.matchCo(it); if (co) return co; }
+    if (FUEL_RE.test(blob(it))) return abs(D.byId['gas-station'] || (D.base + 'gas-station.webp'));
+    var g = guardHitCore(it);
+    if (g) return g.allow ? (D.matchCat(it) || '') : (g.url || '');
     return D.matchCat(it) || D.matchName(it);
   };
 })();
