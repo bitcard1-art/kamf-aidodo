@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="케이알시스 × 캄프 공공 — 고지서·체납 안내문을 한국어·베트남어·중국어·영어로 읽고 납부 방법(ARS·위택스·무인수납기)을 고르는 예시 시연 (실제 납부·발송 아님)">
+<title>② 고지서·체납 안내 외국어로 — 내 언어로 읽기 | KRSYS × 캄프 공공</title>
+<link rel="canonical" href="https://kamf.aidodo.kr/public/notice/">
+<style>
+:root{
+  --navy:#123a7c;
+  --navy-2:#1b55c4;
+  --ink:#14213d;
+  --muted:#5a6b84;
+  --bg:#f2f5fa;
+  --card:#ffffff;
+  --line:#d7e0ee;
+  --line-2:#e9eef6;
+  --blue-50:#eef4ff;
+  --amber:#8a5200;
+  --amber-bg:#fff6e3;
+  --amber-line:#f1cc86;
+  --red:#b3261e;
+  --red-bg:#fdf0ee;
+  --red-line:#f2c3bd;
+  --green:#0f6b4f;
+  --green-bg:#e9f7f0;
+  --green-line:#a9dcc4;
+  --radius:18px;
+  --shadow:0 2px 10px rgba(18,58,124,.07), 0 1px 2px rgba(18,58,124,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:150px;}
+body{
+  margin:0;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",Roboto,"Noto Sans CJK KR","Malgun Gothic","Segoe UI","Liberation Sans","FreeSans",system-ui,-apple-system,Arial,sans-serif;
+  font-size:16px; line-height:1.55; color:var(--ink);
+  background:linear-gradient(180deg,#e6edf8 0%,#dde6f4 100%) fixed;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+button:focus-visible, a:focus-visible{outline:3px solid #2f80ed; outline-offset:2px;}
+p{margin:0;}
+h1,h2,h3,h4{margin:0;}
+a{color:inherit;}
+
+.app{
+  max-width:460px; margin:0 auto; min-height:100vh; min-height:100dvh;
+  background:var(--bg); position:relative;
+  display:flex; flex-direction:column;
+}
+@media (min-width:560px){
+  body{padding:20px 0;}
+  .app{min-height:calc(100vh - 40px); min-height:calc(100dvh - 40px); border-radius:28px;
+    box-shadow:0 28px 80px rgba(15,40,90,.20), 0 0 0 1px rgba(15,40,90,.06);}
+}
+
+/* ── sticky header ─────────────────────────── */
+.head{
+  position:sticky; top:0; z-index:50;
+  background:rgba(242,245,250,.95);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+}
+@media (min-width:560px){ .head{border-radius:28px 28px 0 0;} }
+.head-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 12px 4px;}
+.brand{display:flex; align-items:center; gap:7px; min-width:0;}
+.brand-mark{
+  flex:none; width:28px; height:28px; border-radius:9px;
+  background:linear-gradient(145deg,var(--navy) 0%,#2c66c8 100%);
+  color:#fff; font-weight:900; font-size:13px; display:grid; place-items:center;
+  box-shadow:0 2px 6px rgba(18,58,124,.28);
+}
+.brand-name{font-size:13.5px; font-weight:900; letter-spacing:-.01em; white-space:nowrap; color:#0f2550;}
+.langs{display:flex; flex:none; background:#e1e9f5; border-radius:12px; padding:3px; gap:2px;}
+.lang-btn{
+  border:0; background:transparent; padding:7px 8px; border-radius:9px;
+  font-size:12px; font-weight:800; color:#3a4e6e; white-space:nowrap; line-height:1.1;
+}
+.lang-btn.on{background:#fff; color:var(--navy); box-shadow:0 1px 4px rgba(18,58,124,.22);}
+
+.demo-badge{
+  display:flex; align-items:flex-start; gap:6px;
+  margin:0 12px 5px; padding:5px 10px; border-radius:10px;
+  background:#fff4d6; border:1px solid var(--amber-line); color:#744700;
+  font-size:11.5px; font-weight:800; line-height:1.4;
+}
+.demo-badge svg{flex:none; margin-top:2px;}
+
+.tabs{display:flex; gap:6px; padding:0 12px 7px;}
+.tab{
+  flex:1 1 0; min-width:0; min-height:44px;
+  border:1.5px solid var(--line); background:#fff; border-radius:13px;
+  padding:7px 7px; display:flex; align-items:center; justify-content:flex-start; gap:7px;
+  font-size:13px; font-weight:900; color:#2f4465; line-height:1.25; text-align:left;
+}
+.tab .n{flex:none; width:22px; height:22px; border-radius:50%; background:#e4ecf9; color:var(--navy);
+  display:grid; place-items:center; font-size:12.5px; font-weight:900;}
+.tab.on{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 3px 10px rgba(18,58,124,.25);}
+.tab.on .n{background:#fff; color:var(--navy);}
+
+/* ── main / scenes ─────────────────────────── */
+main{flex:1 1 auto; padding:14px 14px 26px; display:block;}
+body.s1 main{padding-bottom:132px;}
+.scene-head{margin-bottom:2px;}
+.kicker{
+  display:inline-flex; align-items:center; gap:6px; margin:0 0 8px;
+  padding:4px 11px; border-radius:999px; background:var(--navy); color:#fff;
+  font-size:12px; font-weight:900; letter-spacing:.02em;
+}
+h1.h1{font-size:21.5px; line-height:1.3; letter-spacing:-.02em; font-weight:900; color:#0f2550; margin:0 0 7px; overflow-wrap:anywhere;}
+.lead{margin:0 0 9px; font-size:14.8px; color:#33475f; line-height:1.58; overflow-wrap:anywhere;}
+.lead b{color:#122a55; font-weight:900;}
+.safety{
+  display:flex; align-items:flex-start; gap:8px;
+  margin:0 0 9px; padding:8px 11px; border-radius:13px;
+  background:var(--green-bg); border:1px solid var(--green-line); color:#0d4f3d;
+  font-size:12.9px; font-weight:800; line-height:1.48;
+}
+.safety svg{flex:none; margin-top:2px;}
+
+.flowhead{font-size:12.5px; font-weight:800; color:var(--muted); margin:0 2px 7px; line-height:1.4;}
+.stepper{display:flex; gap:3px; margin:0 0 10px; padding:0; list-style:none;}
+.stepper li{flex:1 1 0; min-width:0;}
+.step-dot{
+  width:100%; border:0; background:transparent; padding:2px 1px;
+  display:flex; flex-direction:column; align-items:center; gap:4px; color:#5a6b84;
+}
+.step-dot .num{
+  width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  font-size:13.5px; font-weight:900; background:#dfe7f3; color:#3f5578;
+  border:2px solid transparent; transition:background .2s;
+}
+.step-dot .lbl{font-size:10.5px; font-weight:800; line-height:1.2; text-align:center; overflow-wrap:anywhere;}
+.step-dot.done .num{background:#c9dbfa; color:var(--navy);}
+.step-dot.cur .num{background:var(--navy); color:#fff; box-shadow:0 0 0 3px rgba(18,58,124,.2);}
+.step-dot.cur .lbl{color:var(--navy);}
+
+.stage{display:flex; flex-direction:column; gap:10px;}
+.stage > .chat{animation:fadeUp .28s ease both;}
+
+/* ── chat bubbles ─────────────────────────── */
+.chat{display:flex; flex-direction:column; gap:10px;}
+.ai-row{display:flex; align-items:flex-start; gap:7px; max-width:97%;}
+.avatar{
+  flex:none; width:30px; height:30px; border-radius:50%; margin-top:2px;
+  background:linear-gradient(145deg,#2c64c6,#123a7c); color:#fff;
+  font-size:10.5px; font-weight:900; letter-spacing:.02em; display:grid; place-items:center;
+  box-shadow:0 2px 6px rgba(18,58,124,.28);
+}
+.bub{
+  padding:11px 13px; border-radius:16px; font-size:15.4px; line-height:1.56;
+  overflow-wrap:anywhere; min-width:0;
+}
+.bub p{margin:0;}
+.bub b{font-weight:900;}
+.bub .who{display:block; font-size:11px; font-weight:900; margin-bottom:3px; letter-spacing:.01em;}
+.bub.user{align-self:flex-end; max-width:88%; background:var(--navy); color:#fff; border-bottom-right-radius:5px;}
+.bub.user .who{color:#cfe0ff;}
+.bub.ai{max-width:100%; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); border-bottom-left-radius:5px;}
+.bub.ai .who{color:var(--navy);}
+
+.ars-card{
+  border-radius:18px; background:#f2f7ff; border:1.5px solid #b7cff6; padding:11px 13px;
+  box-shadow:var(--shadow);
+}
+.ars-head{display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:900; color:#18458f; margin-bottom:5px; letter-spacing:.01em;}
+.ars-orig{margin:0; font-size:16px; font-weight:700; line-height:1.55; color:#122a55; overflow-wrap:anywhere;}
+
+.infocard{background:#fff; border:1px solid var(--line); border-radius:16px; padding:11px 13px; box-shadow:var(--shadow);}
+.infocard-t{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:900; color:var(--navy); margin-bottom:5px;}
+.infocard-rows{display:flex; flex-direction:column;}
+.irow{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px dashed var(--line); font-size:14.3px;}
+.irow:first-child{border-top:0;}
+.irow .k{color:var(--muted); font-weight:700; flex:none;}
+.irow .v{font-weight:900; text-align:right; overflow-wrap:anywhere;}
+
+.callcard{display:flex; align-items:center; gap:11px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:11px 13px; box-shadow:var(--shadow);}
+.call-ic{position:relative; flex:none; width:42px; height:42px; border-radius:50%; background:#e3f6ee; color:#0f6b4f; display:grid; place-items:center;}
+.call-ic::after{content:""; position:absolute; inset:-3px; border-radius:50%; border:2px solid rgba(15,107,79,.45); animation:ping 1.5s ease-out infinite;}
+.call-tx{display:flex; flex-direction:column; min-width:0;}
+.call-tx b{font-size:15.3px; font-weight:900; color:#0f3d2f; line-height:1.35;}
+.call-tx span{font-size:12.3px; color:var(--muted); font-weight:800; line-height:1.4;}
+
+.keylog{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:var(--muted); padding:0 4px;}
+.keycap{
+  display:inline-grid; place-items:center; min-width:34px; height:32px; padding:0 9px;
+  border-radius:9px; background:#e8f0ff; border:1.5px solid #b7cff6; color:var(--navy);
+  font-size:17px; font-weight:900; box-shadow:0 2px 0 #b3c7e8;
+}
+
+/* ── keypad ─────────────────────────── */
+.keypad{background:#fff; border:1px solid var(--line); border-radius:18px; padding:12px; box-shadow:var(--shadow);}
+.kp-label{display:flex; gap:6px; align-items:flex-start; font-size:12.3px; font-weight:800; color:var(--navy); margin-bottom:8px; line-height:1.4;}
+.kp-label svg{flex:none; margin-top:1px;}
+.kp-display{background:#101f3c; color:#fff; border-radius:12px; padding:8px 12px 9px; margin-bottom:10px;}
+.kp-k{display:block; font-size:11px; font-weight:800; opacity:.68; letter-spacing:.04em;}
+.kp-v{display:block; font-size:22px; font-weight:900; letter-spacing:.08em; font-variant-numeric:tabular-nums; min-height:30px; overflow-wrap:anywhere; line-height:1.35;}
+.keys{display:grid; grid-template-columns:repeat(3,1fr); gap:7px;}
+.key{
+  height:46px; border-radius:11px; border:1px solid #cfdbec; background:#f7f9fd;
+  font-size:19px; font-weight:800; color:#14294b; box-shadow:0 2px 0 #d7e1f0; padding:0;
+}
+.key:active{transform:translateY(1px);}
+.key.flash{background:#1b55c4; color:#fff; border-color:#1b55c4;}
+.kp-actions{display:flex; gap:7px; margin-top:9px;}
+.kbtn{
+  flex:1; min-height:44px; border-radius:11px; border:1px solid #cfdbec; background:#fff;
+  font-size:13.5px; font-weight:800; color:#2f456a; padding:4px 5px; line-height:1.2;
+}
+.kbtn-ok{background:#0f6b4f; border-color:#0f6b4f; color:#fff;}
+.kbtn-ok.flash{background:#1a9a74;}
+
+/* ── amount card ─────────────────────────── */
+.amount{border-radius:18px; background:#fff; border:1.5px solid var(--navy); box-shadow:var(--shadow); overflow:hidden;}
+.amount-top{background:var(--navy); color:#fff; padding:9px 14px; font-size:12.5px; font-weight:900; display:flex; justify-content:space-between; gap:8px;}
+.amount-top span:last-child{opacity:.85; font-weight:800;}
+.amount-body{padding:6px 14px 4px;}
+.amount-big{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:8px 0 6px;}
+.amount-big .kl{font-size:13px; font-weight:800; color:var(--muted); flex:none;}
+.amount-big .val{font-size:29px; font-weight:900; color:var(--navy); letter-spacing:-.02em; line-height:1.15; text-align:right; overflow-wrap:anywhere;}
+.amount-row{display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:14.2px; border-top:1px dashed var(--line);}
+.amount-row .k{color:var(--muted); font-weight:700; flex:none;}
+.amount-row .v{font-weight:900; text-align:right; overflow-wrap:anywhere;}
+.amount-foot{font-size:11.8px; color:var(--muted); padding:8px 14px 11px; line-height:1.45;}
+
+/* ── choice / payment link ─────────────────────────── */
+.choice{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.linkcard{border:1.5px solid #b7cff6; background:#f3f8ff; border-radius:18px; padding:13px;}
+.lc-head{display:flex; align-items:center; gap:7px; color:#153a7e; font-size:15px; font-weight:900; margin-bottom:5px; line-height:1.35;}
+.lc-desc{margin:0 0 10px; font-size:13.6px; color:#36486a; line-height:1.55; font-weight:600;}
+.mockpay{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; box-shadow:var(--shadow);}
+.mp-top{display:flex; align-items:center; gap:7px; font-size:15px; font-weight:900; margin-bottom:5px;}
+.mp-dot{flex:none; width:10px; height:10px; border-radius:50%; background:#1b55c4;}
+.mockpay p{margin:0 0 10px; font-size:12.8px; color:var(--muted); line-height:1.5; font-weight:600;}
+
+/* ── SMS / record ─────────────────────────── */
+.sms{background:#fff; border:1px solid var(--line); border-radius:18px; padding:12px 13px; box-shadow:var(--shadow);}
+.sms-head{display:flex; align-items:center; gap:9px; margin-bottom:8px;}
+.sms-av{flex:none; width:36px; height:36px; border-radius:50%; background:#e2ecfd; color:var(--navy); display:grid; place-items:center;}
+.sms-head b{display:block; font-size:15px; font-weight:900; line-height:1.25;}
+.sms-tag{display:block; font-size:11.3px; font-weight:800; color:var(--muted); line-height:1.3;}
+.sms-body{background:#f1f4f9; border-radius:12px 12px 12px 4px; padding:11px 12px; font-size:14.4px; line-height:1.58; font-weight:600; color:#1d2b45; overflow-wrap:anywhere;}
+
+.record{background:#fff; border:1.5px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow);}
+.rec-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px; background:#edf3fe; border-bottom:1px solid var(--line);}
+.rec-head b{font-size:15.3px; font-weight:900; color:var(--navy); line-height:1.3;}
+.rec-badge{font-size:11.3px; font-weight:900; padding:3px 9px; border-radius:999px; background:var(--green-bg); color:var(--green); border:1px solid var(--green-line); white-space:nowrap; flex:none;}
+.rec-row{display:flex; justify-content:space-between; gap:10px; padding:9px 14px; border-bottom:1px solid var(--line-2); font-size:14.3px;}
+.rec-row .k{color:var(--muted); font-weight:700; flex:none;}
+.rec-row .v{font-weight:900; text-align:right; overflow-wrap:anywhere;}
+.rec-foot{padding:9px 14px 12px; font-size:11.8px; color:var(--muted); line-height:1.5;}
+
+/* ── buttons ─────────────────────────── */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:52px; padding:12px 14px; border-radius:14px; border:1.5px solid transparent;
+  font-size:16px; font-weight:900; line-height:1.25; text-align:center; text-decoration:none;
+  transition:transform .08s, background .15s;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--navy); color:#fff; box-shadow:0 3px 10px rgba(18,58,124,.22);}
+.btn-ghost{background:#fff; border-color:#c3d1e6; color:#22375c;}
+.btn-block{display:flex; width:100%;}
+.btn[disabled]{opacity:.42; cursor:default;}
+
+/* ── scene 2 ─────────────────────────── */
+.sec-label{display:flex; align-items:flex-start; gap:8px; margin:16px 2px 8px; font-size:15.5px; font-weight:900; color:#0f2550; line-height:1.4; scroll-margin-top:160px;}
+.sec-label .sn{flex:none; width:25px; height:25px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:12.5px; margin-top:1px;}
+.sec-label:first-of-type{margin-top:4px;}
+
+.alim{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden;}
+.alim-top{display:flex; align-items:center; justify-content:space-between; padding:11px 13px 0;}
+.tag-alim{background:#f9dd49; color:#3c2f00; font-weight:900; font-size:12px; padding:3px 10px; border-radius:999px; letter-spacing:.01em;}
+.alim-time{font-size:12px; font-weight:800; color:var(--muted);}
+.alim-sender{font-size:15.5px; font-weight:900; padding:8px 13px 0; color:#11234a;}
+.alim-body{padding:4px 13px 13px; font-size:14.5px; line-height:1.62; white-space:pre-line; color:#22314e; overflow-wrap:anywhere;}
+.alim-btn{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:calc(100% - 26px); margin:0 13px 13px; min-height:54px; padding:10px 12px;
+  border-radius:13px; background:#fff; border:1.5px solid #c3d1e6;
+  font-size:16px; font-weight:900; color:#1a4187; line-height:1.25; text-align:center;
+}
+.alim-btn.pulse{border-color:#1c56c9; animation:ring 1.8s ease-out infinite;}
+.alim-btn.opened{background:var(--green-bg); border-color:var(--green-line); color:var(--green);}
+@keyframes ring{
+  0%{box-shadow:0 0 0 0 rgba(28,86,201,.38);}
+  70%{box-shadow:0 0 0 13px rgba(28,86,201,0);}
+  100%{box-shadow:0 0 0 0 rgba(28,86,201,0);}
+}
+.hint{margin:10px 4px 0; font-size:13px; font-weight:800; color:#1a4187; text-align:center; line-height:1.4;}
+.ghost{
+  margin-top:10px; border:1.5px dashed #c3d1e6; border-radius:16px; padding:20px 14px;
+  text-align:center; font-size:13.8px; font-weight:700; color:#7186a3; line-height:1.55; background:rgba(255,255,255,.55);
+}
+
+.notice{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden;}
+.notice-head{padding:12px 14px 10px; background:linear-gradient(180deg,#eef4ff 0%,#fff 100%); border-bottom:1px solid var(--line);}
+.notice-title{font-size:17.5px; font-weight:900; line-height:1.32; color:#0f2550; letter-spacing:-.01em; overflow-wrap:anywhere;}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;}
+.chip{display:inline-block; font-size:11.3px; font-weight:900; padding:3px 8px; border-radius:999px; background:#eef2f9; color:#3b5175; border:1px solid #dbe3f0; line-height:1.35;}
+.chip.amber{background:var(--amber-bg); color:var(--amber); border-color:var(--amber-line);}
+.chip.red{background:var(--red-bg); color:var(--red); border-color:var(--red-line);}
+.langrow{display:grid; grid-template-columns:repeat(5,1fr); gap:5px; padding:11px 14px 6px;}
+.langchip{
+  min-height:42px; border-radius:10px; border:1px solid #ccd8ea; background:#fff;
+  font-size:11.3px; font-weight:900; color:#2a4170; padding:4px 2px; line-height:1.2; overflow-wrap:anywhere;
+}
+.langchip.on{background:var(--navy); color:#fff; border-color:var(--navy);}
+.langchip.soon{background:#f3f5f9; color:#94a1b5; border-style:dashed; font-weight:700; cursor:default;}
+.langcap{padding:0 14px 10px; font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.5; border-bottom:1px solid var(--line-2);}
+.n-body{padding:2px 14px 13px;}
+.n-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:9px 0; border-bottom:1px solid var(--line-2); font-size:14.3px;}
+.n-row .k{color:var(--muted); font-weight:700; flex:none;}
+.n-row .v{font-weight:900; text-align:right; overflow-wrap:anywhere; line-height:1.45;}
+.n-amount{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:12px 0 2px;}
+.n-amount .k{font-size:13px; font-weight:800; color:var(--muted); flex:none;}
+.n-amount .big{font-size:28px; font-weight:900; color:var(--red); letter-spacing:-.02em; line-height:1.15; text-align:right; overflow-wrap:anywhere;}
+.n-sub{font-size:12.3px; font-weight:700; color:var(--muted); text-align:right; padding-bottom:9px; border-bottom:1px solid var(--line-2); line-height:1.45;}
+.callout{display:flex; align-items:flex-start; gap:7px; margin-top:10px; padding:11px 12px; border-radius:13px; font-size:13.6px; line-height:1.56; font-weight:700;}
+.callout svg{flex:none; margin-top:2px;}
+.callout.amber{background:var(--amber-bg); border:1px solid var(--amber-line); color:#6b4000;}
+.callout.red{background:var(--red-bg); border:1px solid var(--red-line); color:#7c1d16; display:block;}
+.callout.red h4{display:flex; align-items:center; gap:6px; font-size:14.5px; font-weight:900; margin:0 0 5px; color:#8f1d14;}
+.callout.red ul{margin:0; padding-left:17px;}
+.callout.red li{margin:5px 0; font-weight:600; overflow-wrap:anywhere;}
+.callout.gray{background:#f4f6fa; border:1px solid var(--line); color:#4a5d7a; font-weight:600; font-size:12.6px;}
+
+.mtitle{font-size:18.5px; font-weight:900; line-height:1.3; color:#0f2550; margin:2px 2px 3px; letter-spacing:-.01em;}
+.msub{font-size:13.3px; font-weight:700; color:var(--muted); margin:0 2px 10px; line-height:1.5;}
+.methods{display:flex; flex-direction:column; gap:10px;}
+.method{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:13px 14px;}
+.method-head{display:flex; align-items:center; gap:10px; margin-bottom:6px;}
+.method-ic{flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center;}
+.m-ars .method-ic{background:#e4eefe; color:#1b4fb3;}
+.m-wetax .method-ic{background:#e3f6ee; color:#0f6b4f;}
+.m-kiosk .method-ic{background:#fff0dc; color:#a45500;}
+.method h3{font-size:17px; font-weight:900; line-height:1.3; color:#11234a; margin:0; overflow-wrap:anywhere;}
+.method p{margin:0 0 10px; font-size:14.2px; color:#3b4f6d; line-height:1.56; font-weight:600;}
+.method .rec-badge{margin-top:4px; display:inline-block; white-space:normal; line-height:1.4;}
+.mnote{margin-top:8px; font-size:11.6px; color:var(--muted); line-height:1.45; font-weight:600;}
+.kiosk{margin-top:10px; border:1px solid var(--line); background:#f8fafd; border-radius:13px; padding:11px 12px; animation:fadeUp .25s ease both;}
+.krow{display:flex; gap:7px; padding:4px 0; font-size:13.5px; font-weight:800; color:#22375a; line-height:1.5; overflow-wrap:anywhere;}
+.krow::before{content:""; flex:none; width:6px; height:6px; border-radius:50%; background:var(--navy); margin-top:8px;}
+.knote{margin-top:7px; font-size:11.8px; color:var(--muted); font-weight:600; line-height:1.5;}
+
+/* ── footer ─────────────────────────── */
+.foot{display:flex; flex-direction:column; align-items:stretch; gap:8px; margin-top:22px; padding:2px 0 6px;}
+.foot .demo-badge{margin:0;}
+.foot .safety{margin:0;}
+.foot-brand{font-size:11.5px; font-weight:700; color:var(--muted); text-align:center; line-height:1.5;}
+
+/* ── fixed step controller (scene 1) ─────────────────── */
+.ctrl{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:0; z-index:60;
+  width:100%; max-width:460px; display:none;
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background:rgba(247,249,252,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(18,58,124,.08);
+}
+body.s1 .ctrl{display:block;}
+.ctrl-info{font-size:12px; font-weight:900; color:var(--navy); text-align:center; margin:0 0 6px; line-height:1.3;}
+.ctrl-row{display:flex; gap:7px; align-items:stretch;}
+.ctrl .btn{min-height:50px; padding:9px 8px; font-size:15px;}
+#btnPrev{flex:0 0 86px;}
+#btnNext{flex:1 1 auto; min-width:0;}
+#btnAuto{flex:0 0 112px; background:#fff; border-color:#c3d1e6; color:#22375c;}
+#btnAuto.on{background:#b3261e; border-color:#b3261e; color:#fff;}
+
+.toast{
+  position:fixed; left:50%; bottom:104px; transform:translate(-50%, 10px);
+  z-index:80; max-width:calc(100vw - 32px); padding:11px 16px; border-radius:999px;
+  background:#0f2550; color:#fff; font-size:13.5px; font-weight:800; text-align:center; line-height:1.4;
+  box-shadow:0 12px 30px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+}
+.toast.on{opacity:1; transform:translate(-50%, 0);}
+
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+@keyframes ping{0%{transform:scale(.9); opacity:.9;} 100%{transform:scale(1.45); opacity:0;}}
+.reveal[hidden]{display:none;}
+.reveal.show{animation:fadeUp .35s ease both;}
+
+@media (max-width:350px){
+  .brand-name{display:none;}
+  #btnPrev{flex-basis:70px;}
+  #btnAuto{flex-basis:96px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition:none !important;}
+}
+.foot-back{margin:12px 0 4px;text-align:center;font-size:13px;font-weight:800}
+.foot-back a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+/* ── v299 split pages: header back link + 4-language row + ARS original/translation 2-layer ── */
+.head-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px 5px;}
+.brand{flex:1 1 auto; min-width:0;}
+.brand-name{overflow:hidden; text-overflow:ellipsis;}
+.head-back{flex:none; margin-left:8px; display:inline-flex; align-items:center; min-height:44px; padding:0 2px; font-size:13px; font-weight:900; color:var(--navy); text-decoration:underline; text-underline-offset:3px; white-space:nowrap;}
+.langs{display:flex; flex:none; width:calc(100% - 24px); margin:0 12px 7px; padding:3px; gap:3px; background:#e1e9f5; border-radius:12px;}
+.langs .lang-btn{flex:1 1 0; min-width:0; min-height:42px; padding:7px 4px; font-size:13.5px; font-weight:900; text-align:center; white-space:nowrap; border-radius:9px;}
+@media (max-width:350px){ .langs .lang-btn{font-size:12px;} .head-back{font-size:12px;} }
+
+body.s1 main{padding-bottom:184px;}
+.toast{bottom:128px;}
+
+/* ARS 원문(한국어 고정) → AI 통역(선택 언어) 2단 구조 */
+.ars2{display:flex; flex-direction:column; scroll-margin-top:190px;}
+.ars2-raw{margin:0 10px; padding:8px 11px 9px; border-radius:12px; background:#eef1f6; border:1px solid #cfd8e6;}
+.ars2-raw-h{display:flex; align-items:center; gap:5px; margin:0 0 3px; font-size:11.3px; font-weight:900; color:#4c5d78; letter-spacing:.01em; line-height:1.3;}
+.ars2-raw-t{margin:0; font-size:13.6px; font-weight:700; line-height:1.5; color:#3d4a5e; overflow-wrap:anywhere;}
+.ars2-link{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:4px 0 3px; color:var(--navy);}
+.ars2-link .arr{font-size:15px; font-weight:900; line-height:1; color:#1b55c4;}
+.ars2-link .chip{display:inline-flex; align-items:center; gap:5px; font-size:12.3px; font-weight:900; color:#123a7c; background:#dfeaff; border:1px solid #b7cff6; border-radius:999px; padding:3px 10px; line-height:1.3;}
+.ars2-tr{padding:10px 13px 11px; border-radius:16px; background:#ecf3ff; border:1.6px solid #2f6fe0; box-shadow:0 3px 12px rgba(18,58,124,.12);}
+.ars2-tr-h{display:flex; align-items:center; gap:6px; margin:0 0 4px; font-size:12px; font-weight:900; color:#123a7c; line-height:1.3;}
+.ars2-tr-t{margin:0; font-size:18.5px; font-weight:900; line-height:1.46; color:#0f2550; overflow-wrap:anywhere; letter-spacing:-.01em;}
+.ars2-tr.is-ko{border-color:#7fa3dd; background:#f3f7ff;}
+.ars2-keep{margin:6px 0 0; font-size:11.4px; font-weight:700; color:#51658a; line-height:1.45;}
+
+.step-dot .lbl{word-break:keep-all;}
+@media (min-width:560px){
+  .ctrl{bottom:20px; border-radius:0 0 28px 28px;}
+  .toast{bottom:140px;}
+}
+
+/* notice standalone: 4개 언어 칩을 같은 폭으로 */
+.langrow{grid-template-columns:repeat(4,1fr);}
+.langchip{min-height:44px; font-size:12.5px;}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="head">
+    <div class="head-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name" data-i18n="brand">KRSYS × 캄프 공공</span>
+      </div>
+      <a class="head-back" href="/public/" data-i18n="backLink">← 캄프 공공 안내로</a>
+    </div>
+    <div class="langs" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button type="button" class="lang-btn on" data-lang="ko" lang="ko" aria-pressed="true" aria-label="한국어">한국어</button>
+      <button type="button" class="lang-btn" data-lang="vi" lang="vi" aria-pressed="false" aria-label="Tiếng Việt">Tiếng Việt</button>
+      <button type="button" class="lang-btn" data-lang="zh" lang="zh-Hans" aria-pressed="false" aria-label="中文">中文</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English">English</button>
+    </div>
+    <div class="demo-badge" role="note">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>
+      <span data-i18n="badge">예시 시연(실제 납부·발송 아님) · 흐름 시연용 · 실제 지자체 연동 전 (금액·번호는 흐름 확인용 예시)</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="scene2" class="scene"></section>
+
+    <footer class="foot">
+      <div class="demo-badge" role="note">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>
+        <span data-i18n="badge">예시 시연(실제 납부·발송 아님) · 흐름 시연용 · 실제 지자체 연동 전 (금액·번호는 흐름 확인용 예시)</span>
+      </div>
+      <div class="safety">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span data-i18n="safety">안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.</span>
+      </div>
+      <p class="foot-brand" data-i18n="footBrand"></p>
+      <p class="foot-back"><a href="/public/" data-i18n="backLink">← 캄프 공공 안내로</a></p>
+    </footer>
+  </main>
+</div>
+
+<noscript>
+  <div class="app"><div style="padding:18px">
+    <h1 style="font-size:20px;margin:0 0 8px">② 고지서·체납 안내 외국어로 (예시 시연)</h1>
+    <p style="margin:0 0 8px">이 화면은 자바스크립트가 필요합니다. 스크립트를 켜고 다시 열어 주세요.</p>
+    <p style="margin:0 0 8px"><strong>예시 시연(실제 납부·발송 아님) · 실제 지자체 연동 전 — 금액·번호는 흐름 확인용 예시입니다.</strong></p>
+    <p style="margin:0"><a href="/public/">← 캄프 공공 안내로 돌아가기</a></p>
+  </div></div>
+</noscript>
+
+<script>
+(function(){
+'use strict';
+
+const D = {
+  ko: {
+    docTitle: `② 고지서·체납 안내 외국어로 — 내 언어로 읽기 | KRSYS × 캄프 공공`,
+    brand: `KRSYS × 캄프 공공`,
+    langAria: `언어 선택`,
+    backLink: `← 캄프 공공 안내로`,
+    badge: `예시 시연(실제 납부·발송 아님) · 흐름 시연용 · 실제 지자체 연동 전 (금액·번호는 흐름 확인용 예시)`,
+    footBrand: `KRSYS × 캄프 공공 · ② 고지서·체납 안내 외국어로 (2027-01-02) · 흐름 확인용`,
+    safety: `안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.`,
+    kicker: `② 고지서·체납 안내 외국어로`,
+    chipExample: `예시`,
+
+    s2title: `고지서·체납 안내문을 외국어로 받는 방법`,
+    s2lead: `케이알시스 알림톡이 오면 맨 아래 <b>[외국어로 고지서 보기]</b> 버튼을 누르세요. 내 언어로 고지서·체납 안내·납부기한을 읽고, 납부 방법(ARS·위택스·무인수납기)을 고릅니다.`,
+    a_label: `알림톡이 왔어요 — 맨 아래 버튼을 눌러 보세요`,
+    alimTag: `알림톡`, alimTime: `오후 9:15`, alimSender: `○○시`,
+    alimBody: `[○○시] 2026년 12월분 자동차세 납부기한(2026.12.31)이 지났습니다.\n현재 체납액 192,610원 (본세 187,000원 + 가산금 5,610원)\n기한 내 미납 시 매월 가산금이 더해지고, 번호판 영치·압류 대상이 될 수 있습니다.\n아래 버튼을 눌러 내 언어로 확인하세요. (예시)`,
+    alimBtn: `외국어로 고지서 보기`, alimDone: `열었어요`,
+    alimHint: `↓ 버튼을 누르면 여기에 내 언어 고지서가 열려요`,
+    ghost: `버튼을 누르면 내 언어 고지서·체납 안내문이 여기에 열립니다.`,
+    b_label: `내 언어로 고지서·체납 안내 읽기`,
+    noticeTitle: `지방세 체납 고지서 · 외국어 안내 (예시)`,
+    chipOriginal: `원본: 한국어 고지서 기준`,
+    langCaption: `4개국어(한국어·베트남어·중국어·영어) 지원 — 고지서 안의 언어 버튼으로 바로 전환할 수 있어요.`,
+    nTaxK: `세목`, nTaxV: `자동차세 (2026년 12월분)`,
+    nDueK: `납부기한`, nDueV: `2026-12-31`, nDueBadge: `기한 지남 · 체납`,
+    nAmtK: `체납액`, nAmtV: `192,610원`, nAmtSub: `본세 187,000원 + 가산금 5,610원 (3%)`,
+    nPaynoK: `납부번호`, nPaynoV: `예시-000123`,
+    warnText: `<b>납부기한(2026-12-31)이 지났습니다.</b> 자동차세 가산금은 납기 경과 시 3%, 이후 매월 0.66%씩 늘어납니다. 오래 미납하면 번호판 영치·재산 압류로 이어질 수 있습니다.`,
+    vehTitle: `오토바이·차량 체납 주의`,
+    vehItems: [
+      `번호판 영치: 자동차세 체납(독촉 후 미납), 과태료 30만 원 이상이 60일을 넘으면 번호판이 영치됩니다.`,
+      `오토바이(이륜차): 의무보험 미가입 과태료 최고 30만 원 · 무등록 운행 과태료 50만 원(자진 납부 40만 원) · 변경·폐지 신고 지연 2만~10만 원.`,
+      `의무보험 없이 운행하면 1년 이하의 징역 또는 1,000만 원 이하의 벌금에 처해질 수 있습니다.`,
+      `출국 전 꼭 정리하세요: ① 체납 조회 ② 명의이전 또는 사용폐지 신고(사유 발생 15일 이내) ③ 보험 정리. 그냥 출국하면 세금·과태료가 계속 쌓이고 대포차로 남을 수 있습니다.`
+    ],
+    basisNote: `이 안내는 이해를 돕기 위한 외국어 요약(예시)입니다. 세액 확정과 법적 효력은 한국어 원본 고지서와 공식 창구(위택스·지자체)가 기준입니다.`,
+    c_label: `납부 방법 고르기`,
+    methodsTitle: `어떻게 납부할까요?`, methodsSub: `편한 방법을 고르세요. 모두 공식 창구로 이어집니다.`,
+    m1Title: `ARS 전화로 도움받기`, m1Badge: `추천 · AI가 통역하고 대신 입력`,
+    m1Desc: `AI가 한국어 ARS에 대신 전화해 내 언어로 통역하고, 키패드 입력과 금액 확인까지 도와드려요. 결제는 본인이 직접 승인합니다.`,
+    m1Btn: `ARS 납부 장면 보기 →`,
+    m2Title: `위택스에서 직접 납부`,
+    m2Desc: `위택스(공식 지방세 납부 사이트·앱)에서 납부번호로 직접 낼 수 있어요. 공식 창구로 연결합니다.`,
+    m2Btn: `위택스 공식 사이트 열기 ↗`,
+    m2Note: `위택스는 공식 사이트이며, 이 시연 페이지와 별개로 열립니다.`,
+    m3Title: `가까운 무인수납기 안내`,
+    m3Desc: `행정복지센터의 배리어프리 무인수납기에서 카드·현금으로 낼 수 있어요. 큰 글씨와 음성 안내가 있어 편해요.`,
+    m3Btn: `위치·운영시간 보기`, m3Hide: `닫기`,
+    kioskName: `○○읍 행정복지센터 · 1층 민원실 (예시)`,
+    kioskHours: `평일 09:00–18:00 (예시)`,
+    kioskFeat: `배리어프리 키오스크: 큰 글씨 · 음성 안내 · 휠체어 높이`,
+    kioskPrep: `준비물: 고지서 또는 납부번호 (기관에 따라 다를 수 있어요)`,
+    kioskNote: `위치·운영시간은 예시입니다. 방문 전 실제 기관 안내를 확인하세요.`
+  },
+
+  vi: {
+    docTitle: `② Giấy báo, thông báo nợ bằng ngoại ngữ — đọc bằng tiếng của bạn | KRSYS × KAMF`,
+    brand: `KRSYS × KAMF`,
+    langAria: `Chọn ngôn ngữ`,
+    backLink: `← Trang công cộng KAMF`,
+    badge: `Mô phỏng ví dụ (không nộp tiền, không gửi thật) · Mô phỏng luồng · Chưa kết nối chính quyền địa phương (số tiền, số hiệu chỉ là ví dụ để xem luồng)`,
+    footBrand: `KRSYS × KAMF · ② Giấy báo, thông báo nợ bằng ngoại ngữ (02/01/2027) · để xem luồng`,
+    safety: `An toàn: duyệt thanh toán, mật khẩu, xác thực danh tính do chính bạn làm. AI không xem hay nhập thay.`,
+    kicker: `② Giấy báo, thông báo nợ bằng ngoại ngữ`,
+    chipExample: `Ví dụ`,
+
+    s2title: `Cách nhận giấy báo, thông báo nợ bằng tiếng nước ngoài`,
+    s2lead: `Khi tin Alimtalk của KRSYS đến, hãy nhấn nút <b>[Xem giấy báo bằng tiếng nước ngoài]</b> ở cuối tin. Bạn đọc giấy báo, thông báo nợ và hạn nộp bằng tiếng của mình, rồi chọn cách nộp (ARS · Wetax · máy thu tự động).`,
+    a_label: `Tin Alimtalk đã đến — hãy nhấn nút ở cuối tin`,
+    alimTag: `Alimtalk`, alimTime: `21:15`, alimSender: `○○`,
+    alimBody: `[○○] Đã quá hạn nộp thuế ô tô kỳ tháng 12/2026 (hạn 31/12/2026).\nHiện còn nợ 192.610 won (gốc 187.000 won + phụ phí 5.610 won)\nQuá hạn sẽ bị cộng thêm phụ phí mỗi tháng, có thể bị giữ biển số, kê biên tài sản.\nNhấn nút bên dưới để xem bằng tiếng của bạn. (Ví dụ)`,
+    alimBtn: `Xem giấy báo bằng tiếng nước ngoài`, alimDone: `Đã mở`,
+    alimHint: `↓ Nhấn nút để mở giấy báo bằng tiếng của bạn ở đây`,
+    ghost: `Nhấn nút để mở giấy báo · thông báo nợ bằng tiếng của bạn tại đây.`,
+    b_label: `Đọc giấy báo, thông báo nợ bằng tiếng của bạn`,
+    noticeTitle: `Giấy báo nợ thuế địa phương · bản tiếng nước ngoài (ví dụ)`,
+    chipOriginal: `Gốc: theo giấy báo tiếng Hàn`,
+    langCaption: `Hỗ trợ 4 ngôn ngữ (Hàn · Việt · Trung · Anh) — bấm nút ngôn ngữ ngay trong giấy báo để chuyển tức thì.`,
+    nTaxK: `Loại thuế`, nTaxV: `Thuế ô tô (kỳ tháng 12/2026)`,
+    nDueK: `Hạn nộp`, nDueV: `31/12/2026`, nDueBadge: `Quá hạn · còn nợ`,
+    nAmtK: `Số nợ`, nAmtV: `192.610 won`, nAmtSub: `Gốc 187.000 won + phụ phí 5.610 won (3%)`,
+    nPaynoK: `Mã nộp`, nPaynoV: `ví dụ-000123`,
+    warnText: `<b>Đã quá hạn nộp (31/12/2026).</b> Phụ phí thuế ô tô là 3% khi quá hạn, sau đó cộng thêm 0,66% mỗi tháng. Nợ lâu có thể bị giữ biển số, kê biên tài sản.`,
+    vehTitle: `Chú ý nợ thuế xe máy, ô tô`,
+    vehItems: [
+      `Giữ biển số: nợ thuế ô tô (sau nhắc nợ) hoặc phạt từ 300.000 won trở lên quá 60 ngày sẽ bị giữ biển số.`,
+      `Xe máy (xe hai bánh): phạt không mua bảo hiểm bắt buộc tối đa 300.000 won · phạt chạy xe chưa đăng ký 500.000 won (tự nộp 400.000 won) · khai báo thay đổi, hủy xe muộn 20.000–100.000 won.`,
+      `Không có bảo hiểm bắt buộc mà vẫn chạy: có thể bị phạt tù đến 1 năm hoặc phạt tiền đến 10 triệu won.`,
+      `Hãy dọn dẹp trước khi xuất cảnh: ① kiểm tra nợ ② sang tên hoặc khai báo hủy sử dụng (trong 15 ngày) ③ tất toán bảo hiểm. Nếu cứ đi, thuế và phạt sẽ tiếp tục tăng và xe có thể thành xe không chủ.`
+    ],
+    basisNote: `Đây là bản tóm tắt tiếng nước ngoài để dễ hiểu (ví dụ). Việc xác định số thuế và hiệu lực pháp lý căn cứ theo giấy báo gốc tiếng Hàn và cơ quan chính thức (Wetax · chính quyền địa phương).`,
+    c_label: `Chọn cách nộp`,
+    methodsTitle: `Bạn muốn nộp bằng cách nào?`, methodsSub: `Chọn cách thuận tiện nhất. Cách nào cũng dẫn đến kênh chính thức.`,
+    m1Title: `Nộp qua ARS — AI gọi hộ, dịch giúp`, m1Badge: `Gợi ý · AI dịch và bấm phím hộ`,
+    m1Desc: `AI gọi hộ đến ARS tiếng Hàn, dịch sang tiếng của bạn, bấm phím và kiểm tra số tiền. Bạn tự duyệt thanh toán.`,
+    m1Btn: `Xem cảnh nộp qua ARS →`,
+    m2Title: `Tự nộp trên Wetax`,
+    m2Desc: `Bạn có thể tự nộp bằng mã thanh toán trên Wetax (trang/app chính thức về thuế địa phương). Mở trang chính thức.`,
+    m2Btn: `Mở trang Wetax chính thức ↗`,
+    m2Note: `Wetax là trang chính thức, mở riêng với trang mô phỏng này.`,
+    m3Title: `Hướng dẫn máy thu tự động gần nhất`,
+    m3Desc: `Có thể nộp bằng thẻ hoặc tiền mặt tại máy thu tự động (barrier-free) ở trung tâm hành chính. Chữ lớn, có hướng dẫn bằng giọng nói.`,
+    m3Btn: `Xem vị trí · giờ hoạt động`, m3Hide: `Đóng`,
+    kioskName: `Trung tâm hành chính ○○ · tầng 1, phòng dân vụ (ví dụ)`,
+    kioskHours: `Ngày thường 09:00–18:00 (ví dụ)`,
+    kioskFeat: `Kiosk barrier-free: chữ lớn · hướng dẫn bằng giọng nói · độ cao xe lăn`,
+    kioskPrep: `Chuẩn bị: giấy báo hoặc mã thanh toán (tùy cơ quan)`,
+    kioskNote: `Vị trí, giờ hoạt động là ví dụ. Hãy kiểm tra thông tin thật của cơ quan trước khi đến.`
+  },
+
+  zh: {
+    docTitle: `② 用母语查看账单·欠缴通知 — 用您的语言阅读 | KRSYS × KAMF 公共`,
+    brand: `KRSYS × KAMF 公共`,
+    langAria: `选择语言`,
+    backLink: `← 返回 KAMF 公共指南`,
+    badge: `示例演示（并非真实缴费或发送）· 流程演示用 · 尚未接入实际地方政府（金额、编号仅为流程示例）`,
+    footBrand: `KRSYS × KAMF 公共 · ② 用母语查看账单·欠缴通知（2027-01-02）· 仅用于查看流程`,
+    safety: `安全线：付款确认、密码、身份验证都由本人亲自完成。AI 不会查看或代按。`,
+    kicker: `② 用母语查看账单·欠缴通知`,
+    chipExample: `示例`,
+
+    s2title: `如何用母语查看账单·欠缴通知`,
+    s2lead: `收到 KRSYS 的 Alimtalk 通知后，请点击最下方的 <b>[用母语查看账单]</b> 按钮。用您的语言阅读账单、欠缴通知和缴纳期限，再选择缴纳方式（ARS · Wetax · 无人缴费机）。`,
+    a_label: `收到一条 Alimtalk 通知 — 请点击最下方的按钮`,
+    alimTag: `Alimtalk`, alimTime: `晚上 9:15`, alimSender: `○○市`,
+    alimBody: `[○○市] 2026年12月汽车税缴纳期限（2026.12.31）已过。\n目前欠缴金额 192,610韩元（本金 187,000韩元 + 滞纳金 5,610韩元）\n逾期未缴将每月加收滞纳金，并可能被扣留车牌或查封财产。\n请点击下方按钮用您的语言查看。（示例）`,
+    alimBtn: `用母语查看账单`, alimDone: `已打开`,
+    alimHint: `↓ 点击按钮后，您的语言版账单会在此处打开`,
+    ghost: `点击按钮后，您的语言版账单·欠缴通知会在此处打开。`,
+    b_label: `用母语阅读账单·欠缴通知`,
+    noticeTitle: `地方税欠缴账单 · 外语指南（示例）`,
+    chipOriginal: `原文：以韩语账单为准`,
+    langCaption: `支持4种语言（韩语·越南语·中文·英语）— 点击账单内的语言按钮即可立即切换。`,
+    nTaxK: `税种`, nTaxV: `汽车税（2026年12月）`,
+    nDueK: `缴纳期限`, nDueV: `2026-12-31`, nDueBadge: `已逾期 · 欠缴`,
+    nAmtK: `欠缴金额`, nAmtV: `192,610韩元`, nAmtSub: `本金 187,000韩元 + 滞纳金 5,610韩元（3%）`,
+    nPaynoK: `缴费编号`, nPaynoV: `示例-000123`,
+    warnText: `<b>缴纳期限（2026-12-31）已过。</b> 汽车税滞纳金逾期为3%，之后每月增加0.66%。长期欠缴可能导致扣留车牌、查封财产。`,
+    vehTitle: `摩托车·车辆欠缴注意`,
+    vehItems: [
+      `扣留车牌：汽车税欠缴（催缴后仍未缴）或罚款30万韩元以上超过60天，车牌将被扣留。`,
+      `摩托车（二轮车）：未投保强制保险罚款最高30万韩元 · 无牌行驶罚款50万韩元（自缴40万韩元）· 变更·报废申报逾期2万~10万韩元。`,
+      `未投强制保险仍上路行驶，可处1年以下有期徒刑或1,000万韩元以下罚款。`,
+      `出境前请务必处理：① 查询欠缴 ② 过户或申报停止使用（事由发生后15日内）③ 结清保险。直接出境的话，税款和罚款会继续累积，车辆可能变成无主车。`
+    ],
+    basisNote: `本指南是为帮助理解的外语摘要（示例）。税额确定与法律效力以韩语原文账单和官方渠道（Wetax·地方政府）为准。`,
+    c_label: `选择缴纳方式`,
+    methodsTitle: `您想怎么缴纳？`, methodsSub: `选择方便的方式。每种方式都会通往官方渠道。`,
+    m1Title: `通过 ARS 电话获得帮助`, m1Badge: `推荐 · AI 翻译并代为输入`,
+    m1Desc: `AI 代您拨打韩语 ARS，用您的语言翻译，并帮助按键输入和核对金额。付款由您本人确认。`,
+    m1Btn: `查看 ARS 缴费画面 →`,
+    m2Title: `在 Wetax 自行缴纳`,
+    m2Desc: `可在 Wetax（官方地方税缴纳网站·应用）用缴费编号自行缴纳。连接至官方渠道。`,
+    m2Btn: `打开 Wetax 官方网站 ↗`,
+    m2Note: `Wetax 是官方网站，与本演示页面分开打开。`,
+    m3Title: `附近无人缴费机指南`,
+    m3Desc: `可在行政福利中心的无障碍无人缴费机用卡或现金缴纳。大字和语音提示，方便使用。`,
+    m3Btn: `查看位置·营业时间`, m3Hide: `关闭`,
+    kioskName: `○○邑 行政福利中心 · 1楼 民政室（示例）`,
+    kioskHours: `工作日 09:00–18:00（示例）`,
+    kioskFeat: `无障碍自助机：大字 · 语音提示 · 轮椅高度`,
+    kioskPrep: `准备物品：账单或缴费编号（各机关可能不同）`,
+    kioskNote: `位置·营业时间为示例。前往前请确认实际机关指引。`
+  },
+
+  en: {
+    docTitle: `② Bills & overdue notices in your language — read them yourself | KRSYS × KAMF Public`,
+    brand: `KRSYS × KAMF Public`,
+    langAria: `Choose language`,
+    backLink: `← KAMF public guide`,
+    badge: `Example demo (no real payment or sending) · Flow demo · Not connected to any local government yet (amounts and numbers are examples for checking the flow)`,
+    footBrand: `KRSYS × KAMF Public · ② Bills & overdue notices in your language (2 Jan 2027) · for checking the flow`,
+    safety: `Safety: only you approve payment, password and identity checks. AI never sees or enters them.`,
+    kicker: `② Bills & overdue notices in your language`,
+    chipExample: `Example`,
+
+    s2title: `How to read your bill and overdue notice in your language`,
+    s2lead: `When a KRSYS Alimtalk message arrives, tap <b>[View the bill in your language]</b> at the bottom. Read the bill, overdue notice and due date in your language, then choose how to pay (ARS · Wetax · self-payment kiosk).`,
+    a_label: `An Alimtalk message arrives — tap the button at the bottom`,
+    alimTag: `Alimtalk`, alimTime: `9:15 PM`, alimSender: `○○ City`,
+    alimBody: `[○○ City] The Dec 2026 car tax due date (31 Dec 2026) has passed.\nOverdue now: 192,610 won (principal 187,000 won + late charge 5,610 won)\nIf unpaid, a late charge is added every month and your plates or property may be seized.\nTap the button below to view it in your language. (Example)`,
+    alimBtn: `View the bill in your language`, alimDone: `Opened`,
+    alimHint: `↓ Tap the button to open your language version here`,
+    ghost: `Tap the button and your language bill & overdue notice will open here.`,
+    b_label: `Read the bill and overdue notice in your language`,
+    noticeTitle: `Local tax overdue notice · in your language (example)`,
+    chipOriginal: `Source: Korean original notice`,
+    langCaption: `Supports 4 languages (Korean · Vietnamese · Chinese · English) — switch instantly with the language buttons inside the notice.`,
+    nTaxK: `Tax`, nTaxV: `Car tax (Dec 2026)`,
+    nDueK: `Due date`, nDueV: `31 Dec 2026`, nDueBadge: `Overdue · unpaid`,
+    nAmtK: `Amount overdue`, nAmtV: `192,610 won`, nAmtSub: `Principal 187,000 won + late charge 5,610 won (3%)`,
+    nPaynoK: `Payment no.`, nPaynoV: `EXAMPLE-000123`,
+    warnText: `<b>The due date (31 Dec 2026) has passed.</b> The car-tax late charge is 3% once overdue, then 0.66% more each month. Long overdue debts can lead to plate seizure or property attachment.`,
+    vehTitle: `Watch out: car & motorbike arrears`,
+    vehItems: [
+      `Plate seizure: plates are seized for unpaid car tax (after a reminder), or fines of 300,000 won or more left unpaid for over 60 days.`,
+      `Motorbikes: fine up to 300,000 won for no mandatory insurance · 500,000 won for riding unregistered (400,000 won if you pay early) · 20,000–100,000 won for a late change or cancellation report.`,
+      `Riding without mandatory insurance can lead to up to 1 year in prison or a fine of up to 10 million won.`,
+      `Before you leave Korea: ① check arrears ② transfer ownership or report cancellation of use (within 15 days) ③ close the insurance. If you just leave, taxes and fines keep growing and the vehicle can be left behind as an unregistered ‘ghost car’.`
+    ],
+    basisNote: `This is a foreign-language summary to help understanding (example). The final tax amount and legal effect follow the original Korean notice and official channels (Wetax, the local government).`,
+    c_label: `Choose how to pay`,
+    methodsTitle: `How would you like to pay?`, methodsSub: `Pick whichever is easiest. Every route leads to official channels.`,
+    m1Title: `Get help by ARS phone call`, m1Badge: `Recommended · AI interprets and presses keys`,
+    m1Desc: `AI calls the Korean ARS for you, interprets into your language, presses the keys and confirms the amount. You approve the payment yourself.`,
+    m1Btn: `Show the ARS payment scene →`,
+    m2Title: `Pay directly on Wetax`,
+    m2Desc: `Pay yourself with your payment number on Wetax, the official local-tax website and app. Opens the official channel.`,
+    m2Btn: `Open the official Wetax site ↗`,
+    m2Note: `Wetax is an official site and opens separately from this demo page.`,
+    m3Title: `Find a nearby self-payment kiosk`,
+    m3Desc: `Pay by card or cash at the barrier-free kiosk at the community service center. Large text and voice guidance make it easy.`,
+    m3Btn: `See location & hours`, m3Hide: `Close`,
+    kioskName: `○○ Community Service Center · 1F civil affairs room (example)`,
+    kioskHours: `Weekdays 09:00–18:00 (example)`,
+    kioskFeat: `Barrier-free kiosk: large text · voice guidance · wheelchair height`,
+    kioskPrep: `Bring: the bill or payment number (may vary by office)`,
+    kioskNote: `Location and hours are examples. Check the office's actual information before you go.`
+  }
+};
+
+const NOTICE_LANGS = [[`ko`, `한국어`], [`vi`, `Tiếng Việt`], [`zh`, `中文`], [`en`, `English`]];
+const ICONS = {
+  warn: `<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/>`,
+  shield: `<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>`,
+  phone: `<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>`,
+  check: `<path d="M5 12.5l4.5 4.5L19 7"/>`,
+  pin: `<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>`,
+  globe: `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>`,
+  doc: `<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>`
+};
+function ic(name, size){
+  const s = size || 18;
+  return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+}
+
+const state = { lang: `ko`, kiosk: false };
+function el(id){ return document.getElementById(id); }
+
+function render(){
+  const d = D[state.lang];
+  const kiosk = state.kiosk;
+  let h = ``;
+
+  h += `<div class="scene-head"><span class="kicker">${d.kicker}</span><h1 class="h1">${d.s2title}</h1><p class="lead">${d.s2lead}</p></div>`;
+
+  /* ① 알림톡 */
+  h += `<div class="sec-label"><span class="sn" aria-hidden="true">1</span><span>${d.a_label}</span></div>`;
+  h += `<div class="alim">`
+    + `<div class="alim-top"><span class="tag-alim">${d.alimTag}</span><span class="alim-time">${d.alimTime}</span></div>`
+    + `<div class="alim-sender">${d.alimSender}</div>`
+    + `<div class="alim-body">${d.alimBody}</div>`
+    + `<button type="button" class="alim-btn opened" data-action="s2-open" aria-disabled="true">${ic(`check`, 18)}<span>${d.alimDone}</span></button></div>`;
+
+  /* ② 외국어 고지서·체납 안내문 */
+  h += `<div class="sec-label" id="s2notice"><span class="sn" aria-hidden="true">2</span><span>${d.b_label}</span></div>`;
+  h += `<div class="notice">`
+    + `<div class="notice-head"><h2 class="notice-title">${d.noticeTitle}</h2><div class="chips"><span class="chip amber">${d.chipOriginal}</span><span class="chip">${d.chipExample}</span></div></div>`
+    + `<div class="langrow" role="group" aria-label="${d.langAria}">`
+    + NOTICE_LANGS.map(function(lc){
+        const on = lc[0] === state.lang;
+        return `<button type="button" class="langchip${on ? ` on` : ``}" data-action="lang" data-lang="${lc[0]}" lang="${lc[0] === `zh` ? `zh-Hans` : lc[0]}" aria-pressed="${on ? `true` : `false`}">${lc[1]}</button>`;
+      }).join(``)
+    + `</div>`
+    + `<div class="langcap">${d.langCaption}</div>`
+    + `<div class="n-body">`
+      + `<div class="n-row"><span class="k">${d.nTaxK}</span><span class="v">${d.nTaxV}</span></div>`
+      + `<div class="n-row"><span class="k">${d.nDueK}</span><span class="v">${d.nDueV} <span class="chip red">${d.nDueBadge}</span></span></div>`
+      + `<div class="n-amount"><span class="k">${d.nAmtK}</span><span class="big">${d.nAmtV}</span></div>`
+      + `<div class="n-sub">${d.nAmtSub}</div>`
+      + `<div class="n-row"><span class="k">${d.nPaynoK}</span><span class="v">${d.nPaynoV}</span></div>`
+      + `<div class="callout amber">${ic(`warn`, 16)}<div>${d.warnText}</div></div>`
+      + `<div class="callout red"><h4>${ic(`warn`, 17)}<span>${d.vehTitle}</span></h4><ul>` + d.vehItems.map(x => `<li>${x}</li>`).join(``) + `</ul></div>`
+      + `<div class="callout gray">${ic(`doc`, 15)}<div>${d.basisNote}</div></div>`
+    + `</div></div>`;
+
+  /* ③ 납부 방법 */
+  h += `<div class="sec-label"><span class="sn" aria-hidden="true">3</span><span>${d.c_label}</span></div>`;
+  h += `<h3 class="mtitle">${d.methodsTitle}</h3><p class="msub">${d.methodsSub}</p>`;
+  h += `<div class="methods">`;
+
+  h += `<div class="method m-ars"><div class="method-head"><span class="method-ic">${ic(`phone`, 20)}</span><div><h3>${d.m1Title}</h3><span class="rec-badge">${d.m1Badge}</span></div></div>`
+    + `<p>${d.m1Desc}</p>`
+    + `<a class="btn btn-primary btn-block" href="/public/ars/" id="toArsLink">${d.m1Btn}</a></div>`;
+
+  h += `<div class="method m-wetax"><div class="method-head"><span class="method-ic">${ic(`globe`, 20)}</span><h3>${d.m2Title}</h3></div>`
+    + `<p>${d.m2Desc}</p>`
+    + `<a class="btn btn-ghost btn-block" href="https://www.wetax.go.kr" target="_blank" rel="noopener noreferrer">${d.m2Btn}</a>`
+    + `<div class="mnote">${d.m2Note}</div></div>`;
+
+  h += `<div class="method m-kiosk"><div class="method-head"><span class="method-ic">${ic(`pin`, 20)}</span><h3>${d.m3Title}</h3></div>`
+    + `<p>${d.m3Desc}</p>`
+    + `<button type="button" class="btn btn-ghost btn-block" data-action="s2-kiosk" aria-expanded="${kiosk ? `true` : `false`}">${kiosk ? d.m3Hide : d.m3Btn}</button>`;
+  if(kiosk){
+    h += `<div class="kiosk"><div class="krow">${d.kioskName}</div><div class="krow">${d.kioskHours}</div><div class="krow">${d.kioskFeat}</div><div class="krow">${d.kioskPrep}</div><div class="knote">${d.kioskNote}</div></div>`;
+  }
+  h += `</div></div>`;
+
+  h += `<div class="safety" style="margin-top:14px">${ic(`shield`, 17)}<span>${d.safety}</span></div>`;
+
+  el(`scene2`).innerHTML = h;
+}
+
+function applyStatic(){
+  const d = D[state.lang];
+  document.documentElement.lang = (state.lang === `zh`) ? `zh-Hans` : state.lang;
+  document.title = d.docTitle;
+  document.querySelectorAll(`[data-i18n]`).forEach(function(n){
+    const k = n.getAttribute(`data-i18n`);
+    if(d[k] != null) n.textContent = d[k];
+  });
+  document.querySelectorAll(`[data-i18n-aria]`).forEach(function(n){
+    const k = n.getAttribute(`data-i18n-aria`);
+    if(d[k] != null) n.setAttribute(`aria-label`, d[k]);
+  });
+  document.querySelectorAll(`.lang-btn`).forEach(function(b){
+    const on = b.getAttribute(`data-lang`) === state.lang;
+    b.classList.toggle(`on`, on);
+    b.setAttribute(`aria-pressed`, on ? `true` : `false`);
+  });
+}
+
+function setLang(l){
+  if(!D[l] || l === state.lang) return;
+  state.lang = l;
+  applyStatic();
+  render();
+}
+
+document.addEventListener(`click`, function(e){
+  const a = e.target.closest(`[data-action]`);
+  if(a){
+    const act = a.getAttribute(`data-action`);
+    if(act === `lang`){ setLang(a.getAttribute(`data-lang`)); return; }
+    if(act === `s2-kiosk`){ state.kiosk = !state.kiosk; render(); return; }
+    return;
+  }
+  const b = e.target.closest(`.lang-btn`);
+  if(b){ setLang(b.getAttribute(`data-lang`)); }
+});
+
+function init(){
+  applyStatic();
+  render();
+}
+
+if(document.readyState === `loading`){ document.addEventListener(`DOMContentLoaded`, init); } else { init(); }
+
+})();
+</script>
+</body>
+</html>

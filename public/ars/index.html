@@ -1,0 +1,1113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="케이알시스 × 캄프 공공 — 외국인이 내 언어로 한국어 ARS 세금·요금 납부를 AI 통역으로 돕는 예시 시연 (실제 납부·발송 아님)">
+<title>① ARS로 세금·요금 납부 — 외국인이 내 언어로 | KRSYS × 캄프 공공</title>
+<link rel="canonical" href="https://kamf.aidodo.kr/public/ars/">
+<style>
+:root{
+  --navy:#123a7c;
+  --navy-2:#1b55c4;
+  --ink:#14213d;
+  --muted:#5a6b84;
+  --bg:#f2f5fa;
+  --card:#ffffff;
+  --line:#d7e0ee;
+  --line-2:#e9eef6;
+  --blue-50:#eef4ff;
+  --amber:#8a5200;
+  --amber-bg:#fff6e3;
+  --amber-line:#f1cc86;
+  --red:#b3261e;
+  --red-bg:#fdf0ee;
+  --red-line:#f2c3bd;
+  --green:#0f6b4f;
+  --green-bg:#e9f7f0;
+  --green-line:#a9dcc4;
+  --radius:18px;
+  --shadow:0 2px 10px rgba(18,58,124,.07), 0 1px 2px rgba(18,58,124,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-padding-top:150px;}
+body{
+  margin:0;
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",Roboto,"Noto Sans CJK KR","Malgun Gothic","Segoe UI","Liberation Sans","FreeSans",system-ui,-apple-system,Arial,sans-serif;
+  font-size:16px; line-height:1.55; color:var(--ink);
+  background:linear-gradient(180deg,#e6edf8 0%,#dde6f4 100%) fixed;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent;}
+button:focus-visible, a:focus-visible{outline:3px solid #2f80ed; outline-offset:2px;}
+p{margin:0;}
+h1,h2,h3,h4{margin:0;}
+a{color:inherit;}
+
+.app{
+  max-width:460px; margin:0 auto; min-height:100vh; min-height:100dvh;
+  background:var(--bg); position:relative;
+  display:flex; flex-direction:column;
+}
+@media (min-width:560px){
+  body{padding:20px 0;}
+  .app{min-height:calc(100vh - 40px); min-height:calc(100dvh - 40px); border-radius:28px;
+    box-shadow:0 28px 80px rgba(15,40,90,.20), 0 0 0 1px rgba(15,40,90,.06);}
+}
+
+/* ── sticky header ─────────────────────────── */
+.head{
+  position:sticky; top:0; z-index:50;
+  background:rgba(242,245,250,.95);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+}
+@media (min-width:560px){ .head{border-radius:28px 28px 0 0;} }
+.head-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:7px 12px 4px;}
+.brand{display:flex; align-items:center; gap:7px; min-width:0;}
+.brand-mark{
+  flex:none; width:28px; height:28px; border-radius:9px;
+  background:linear-gradient(145deg,var(--navy) 0%,#2c66c8 100%);
+  color:#fff; font-weight:900; font-size:13px; display:grid; place-items:center;
+  box-shadow:0 2px 6px rgba(18,58,124,.28);
+}
+.brand-name{font-size:13.5px; font-weight:900; letter-spacing:-.01em; white-space:nowrap; color:#0f2550;}
+.langs{display:flex; flex:none; background:#e1e9f5; border-radius:12px; padding:3px; gap:2px;}
+.lang-btn{
+  border:0; background:transparent; padding:7px 8px; border-radius:9px;
+  font-size:12px; font-weight:800; color:#3a4e6e; white-space:nowrap; line-height:1.1;
+}
+.lang-btn.on{background:#fff; color:var(--navy); box-shadow:0 1px 4px rgba(18,58,124,.22);}
+
+.demo-badge{
+  display:flex; align-items:flex-start; gap:6px;
+  margin:0 12px 5px; padding:5px 10px; border-radius:10px;
+  background:#fff4d6; border:1px solid var(--amber-line); color:#744700;
+  font-size:11.5px; font-weight:800; line-height:1.4;
+}
+.demo-badge svg{flex:none; margin-top:2px;}
+
+.tabs{display:flex; gap:6px; padding:0 12px 7px;}
+.tab{
+  flex:1 1 0; min-width:0; min-height:44px;
+  border:1.5px solid var(--line); background:#fff; border-radius:13px;
+  padding:7px 7px; display:flex; align-items:center; justify-content:flex-start; gap:7px;
+  font-size:13px; font-weight:900; color:#2f4465; line-height:1.25; text-align:left;
+}
+.tab .n{flex:none; width:22px; height:22px; border-radius:50%; background:#e4ecf9; color:var(--navy);
+  display:grid; place-items:center; font-size:12.5px; font-weight:900;}
+.tab.on{background:var(--navy); border-color:var(--navy); color:#fff; box-shadow:0 3px 10px rgba(18,58,124,.25);}
+.tab.on .n{background:#fff; color:var(--navy);}
+
+/* ── main / scenes ─────────────────────────── */
+main{flex:1 1 auto; padding:14px 14px 26px; display:block;}
+body.s1 main{padding-bottom:132px;}
+.scene-head{margin-bottom:2px;}
+.kicker{
+  display:inline-flex; align-items:center; gap:6px; margin:0 0 8px;
+  padding:4px 11px; border-radius:999px; background:var(--navy); color:#fff;
+  font-size:12px; font-weight:900; letter-spacing:.02em;
+}
+h1.h1{font-size:21.5px; line-height:1.3; letter-spacing:-.02em; font-weight:900; color:#0f2550; margin:0 0 7px; overflow-wrap:anywhere;}
+.lead{margin:0 0 9px; font-size:14.8px; color:#33475f; line-height:1.58; overflow-wrap:anywhere;}
+.lead b{color:#122a55; font-weight:900;}
+.safety{
+  display:flex; align-items:flex-start; gap:8px;
+  margin:0 0 9px; padding:8px 11px; border-radius:13px;
+  background:var(--green-bg); border:1px solid var(--green-line); color:#0d4f3d;
+  font-size:12.9px; font-weight:800; line-height:1.48;
+}
+.safety svg{flex:none; margin-top:2px;}
+
+.flowhead{font-size:12.5px; font-weight:800; color:var(--muted); margin:0 2px 7px; line-height:1.4;}
+.stepper{display:flex; gap:3px; margin:0 0 10px; padding:0; list-style:none;}
+.stepper li{flex:1 1 0; min-width:0;}
+.step-dot{
+  width:100%; border:0; background:transparent; padding:2px 1px;
+  display:flex; flex-direction:column; align-items:center; gap:4px; color:#5a6b84;
+}
+.step-dot .num{
+  width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  font-size:13.5px; font-weight:900; background:#dfe7f3; color:#3f5578;
+  border:2px solid transparent; transition:background .2s;
+}
+.step-dot .lbl{font-size:10.5px; font-weight:800; line-height:1.2; text-align:center; overflow-wrap:anywhere;}
+.step-dot.done .num{background:#c9dbfa; color:var(--navy);}
+.step-dot.cur .num{background:var(--navy); color:#fff; box-shadow:0 0 0 3px rgba(18,58,124,.2);}
+.step-dot.cur .lbl{color:var(--navy);}
+
+.stage{display:flex; flex-direction:column; gap:10px;}
+.stage > .chat{animation:fadeUp .28s ease both;}
+
+/* ── chat bubbles ─────────────────────────── */
+.chat{display:flex; flex-direction:column; gap:10px;}
+.ai-row{display:flex; align-items:flex-start; gap:7px; max-width:97%;}
+.avatar{
+  flex:none; width:30px; height:30px; border-radius:50%; margin-top:2px;
+  background:linear-gradient(145deg,#2c64c6,#123a7c); color:#fff;
+  font-size:10.5px; font-weight:900; letter-spacing:.02em; display:grid; place-items:center;
+  box-shadow:0 2px 6px rgba(18,58,124,.28);
+}
+.bub{
+  padding:11px 13px; border-radius:16px; font-size:15.4px; line-height:1.56;
+  overflow-wrap:anywhere; min-width:0;
+}
+.bub p{margin:0;}
+.bub b{font-weight:900;}
+.bub .who{display:block; font-size:11px; font-weight:900; margin-bottom:3px; letter-spacing:.01em;}
+.bub.user{align-self:flex-end; max-width:88%; background:var(--navy); color:#fff; border-bottom-right-radius:5px;}
+.bub.user .who{color:#cfe0ff;}
+.bub.ai{max-width:100%; background:#fff; border:1px solid var(--line); box-shadow:var(--shadow); border-bottom-left-radius:5px;}
+.bub.ai .who{color:var(--navy);}
+
+.ars-card{
+  border-radius:18px; background:#f2f7ff; border:1.5px solid #b7cff6; padding:11px 13px;
+  box-shadow:var(--shadow);
+}
+.ars-head{display:flex; align-items:center; gap:7px; font-size:11.5px; font-weight:900; color:#18458f; margin-bottom:5px; letter-spacing:.01em;}
+.ars-orig{margin:0; font-size:16px; font-weight:700; line-height:1.55; color:#122a55; overflow-wrap:anywhere;}
+
+.infocard{background:#fff; border:1px solid var(--line); border-radius:16px; padding:11px 13px; box-shadow:var(--shadow);}
+.infocard-t{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:900; color:var(--navy); margin-bottom:5px;}
+.infocard-rows{display:flex; flex-direction:column;}
+.irow{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px dashed var(--line); font-size:14.3px;}
+.irow:first-child{border-top:0;}
+.irow .k{color:var(--muted); font-weight:700; flex:none;}
+.irow .v{font-weight:900; text-align:right; overflow-wrap:anywhere;}
+
+.callcard{display:flex; align-items:center; gap:11px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:11px 13px; box-shadow:var(--shadow);}
+.call-ic{position:relative; flex:none; width:42px; height:42px; border-radius:50%; background:#e3f6ee; color:#0f6b4f; display:grid; place-items:center;}
+.call-ic::after{content:""; position:absolute; inset:-3px; border-radius:50%; border:2px solid rgba(15,107,79,.45); animation:ping 1.5s ease-out infinite;}
+.call-tx{display:flex; flex-direction:column; min-width:0;}
+.call-tx b{font-size:15.3px; font-weight:900; color:#0f3d2f; line-height:1.35;}
+.call-tx span{font-size:12.3px; color:var(--muted); font-weight:800; line-height:1.4;}
+
+.keylog{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:800; color:var(--muted); padding:0 4px;}
+.keycap{
+  display:inline-grid; place-items:center; min-width:34px; height:32px; padding:0 9px;
+  border-radius:9px; background:#e8f0ff; border:1.5px solid #b7cff6; color:var(--navy);
+  font-size:17px; font-weight:900; box-shadow:0 2px 0 #b3c7e8;
+}
+
+/* ── keypad ─────────────────────────── */
+.keypad{background:#fff; border:1px solid var(--line); border-radius:18px; padding:12px; box-shadow:var(--shadow);}
+.kp-label{display:flex; gap:6px; align-items:flex-start; font-size:12.3px; font-weight:800; color:var(--navy); margin-bottom:8px; line-height:1.4;}
+.kp-label svg{flex:none; margin-top:1px;}
+.kp-display{background:#101f3c; color:#fff; border-radius:12px; padding:8px 12px 9px; margin-bottom:10px;}
+.kp-k{display:block; font-size:11px; font-weight:800; opacity:.68; letter-spacing:.04em;}
+.kp-v{display:block; font-size:22px; font-weight:900; letter-spacing:.08em; font-variant-numeric:tabular-nums; min-height:30px; overflow-wrap:anywhere; line-height:1.35;}
+.keys{display:grid; grid-template-columns:repeat(3,1fr); gap:7px;}
+.key{
+  height:46px; border-radius:11px; border:1px solid #cfdbec; background:#f7f9fd;
+  font-size:19px; font-weight:800; color:#14294b; box-shadow:0 2px 0 #d7e1f0; padding:0;
+}
+.key:active{transform:translateY(1px);}
+.key.flash{background:#1b55c4; color:#fff; border-color:#1b55c4;}
+.kp-actions{display:flex; gap:7px; margin-top:9px;}
+.kbtn{
+  flex:1; min-height:44px; border-radius:11px; border:1px solid #cfdbec; background:#fff;
+  font-size:13.5px; font-weight:800; color:#2f456a; padding:4px 5px; line-height:1.2;
+}
+.kbtn-ok{background:#0f6b4f; border-color:#0f6b4f; color:#fff;}
+.kbtn-ok.flash{background:#1a9a74;}
+
+/* ── amount card ─────────────────────────── */
+.amount{border-radius:18px; background:#fff; border:1.5px solid var(--navy); box-shadow:var(--shadow); overflow:hidden;}
+.amount-top{background:var(--navy); color:#fff; padding:9px 14px; font-size:12.5px; font-weight:900; display:flex; justify-content:space-between; gap:8px;}
+.amount-top span:last-child{opacity:.85; font-weight:800;}
+.amount-body{padding:6px 14px 4px;}
+.amount-big{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:8px 0 6px;}
+.amount-big .kl{font-size:13px; font-weight:800; color:var(--muted); flex:none;}
+.amount-big .val{font-size:29px; font-weight:900; color:var(--navy); letter-spacing:-.02em; line-height:1.15; text-align:right; overflow-wrap:anywhere;}
+.amount-row{display:flex; justify-content:space-between; gap:10px; padding:6px 0; font-size:14.2px; border-top:1px dashed var(--line);}
+.amount-row .k{color:var(--muted); font-weight:700; flex:none;}
+.amount-row .v{font-weight:900; text-align:right; overflow-wrap:anywhere;}
+.amount-foot{font-size:11.8px; color:var(--muted); padding:8px 14px 11px; line-height:1.45;}
+
+/* ── choice / payment link ─────────────────────────── */
+.choice{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+.linkcard{border:1.5px solid #b7cff6; background:#f3f8ff; border-radius:18px; padding:13px;}
+.lc-head{display:flex; align-items:center; gap:7px; color:#153a7e; font-size:15px; font-weight:900; margin-bottom:5px; line-height:1.35;}
+.lc-desc{margin:0 0 10px; font-size:13.6px; color:#36486a; line-height:1.55; font-weight:600;}
+.mockpay{background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px; box-shadow:var(--shadow);}
+.mp-top{display:flex; align-items:center; gap:7px; font-size:15px; font-weight:900; margin-bottom:5px;}
+.mp-dot{flex:none; width:10px; height:10px; border-radius:50%; background:#1b55c4;}
+.mockpay p{margin:0 0 10px; font-size:12.8px; color:var(--muted); line-height:1.5; font-weight:600;}
+
+/* ── SMS / record ─────────────────────────── */
+.sms{background:#fff; border:1px solid var(--line); border-radius:18px; padding:12px 13px; box-shadow:var(--shadow);}
+.sms-head{display:flex; align-items:center; gap:9px; margin-bottom:8px;}
+.sms-av{flex:none; width:36px; height:36px; border-radius:50%; background:#e2ecfd; color:var(--navy); display:grid; place-items:center;}
+.sms-head b{display:block; font-size:15px; font-weight:900; line-height:1.25;}
+.sms-tag{display:block; font-size:11.3px; font-weight:800; color:var(--muted); line-height:1.3;}
+.sms-body{background:#f1f4f9; border-radius:12px 12px 12px 4px; padding:11px 12px; font-size:14.4px; line-height:1.58; font-weight:600; color:#1d2b45; overflow-wrap:anywhere;}
+
+.record{background:#fff; border:1.5px solid var(--line); border-radius:18px; overflow:hidden; box-shadow:var(--shadow);}
+.rec-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 14px; background:#edf3fe; border-bottom:1px solid var(--line);}
+.rec-head b{font-size:15.3px; font-weight:900; color:var(--navy); line-height:1.3;}
+.rec-badge{font-size:11.3px; font-weight:900; padding:3px 9px; border-radius:999px; background:var(--green-bg); color:var(--green); border:1px solid var(--green-line); white-space:nowrap; flex:none;}
+.rec-row{display:flex; justify-content:space-between; gap:10px; padding:9px 14px; border-bottom:1px solid var(--line-2); font-size:14.3px;}
+.rec-row .k{color:var(--muted); font-weight:700; flex:none;}
+.rec-row .v{font-weight:900; text-align:right; overflow-wrap:anywhere;}
+.rec-foot{padding:9px 14px 12px; font-size:11.8px; color:var(--muted); line-height:1.5;}
+
+/* ── buttons ─────────────────────────── */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-height:52px; padding:12px 14px; border-radius:14px; border:1.5px solid transparent;
+  font-size:16px; font-weight:900; line-height:1.25; text-align:center; text-decoration:none;
+  transition:transform .08s, background .15s;
+}
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--navy); color:#fff; box-shadow:0 3px 10px rgba(18,58,124,.22);}
+.btn-ghost{background:#fff; border-color:#c3d1e6; color:#22375c;}
+.btn-block{display:flex; width:100%;}
+.btn[disabled]{opacity:.42; cursor:default;}
+
+/* ── scene 2 ─────────────────────────── */
+.sec-label{display:flex; align-items:flex-start; gap:8px; margin:16px 2px 8px; font-size:15.5px; font-weight:900; color:#0f2550; line-height:1.4; scroll-margin-top:160px;}
+.sec-label .sn{flex:none; width:25px; height:25px; border-radius:50%; background:var(--navy); color:#fff; display:grid; place-items:center; font-size:12.5px; margin-top:1px;}
+.sec-label:first-of-type{margin-top:4px;}
+
+.alim{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden;}
+.alim-top{display:flex; align-items:center; justify-content:space-between; padding:11px 13px 0;}
+.tag-alim{background:#f9dd49; color:#3c2f00; font-weight:900; font-size:12px; padding:3px 10px; border-radius:999px; letter-spacing:.01em;}
+.alim-time{font-size:12px; font-weight:800; color:var(--muted);}
+.alim-sender{font-size:15.5px; font-weight:900; padding:8px 13px 0; color:#11234a;}
+.alim-body{padding:4px 13px 13px; font-size:14.5px; line-height:1.62; white-space:pre-line; color:#22314e; overflow-wrap:anywhere;}
+.alim-btn{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  width:calc(100% - 26px); margin:0 13px 13px; min-height:54px; padding:10px 12px;
+  border-radius:13px; background:#fff; border:1.5px solid #c3d1e6;
+  font-size:16px; font-weight:900; color:#1a4187; line-height:1.25; text-align:center;
+}
+.alim-btn.pulse{border-color:#1c56c9; animation:ring 1.8s ease-out infinite;}
+.alim-btn.opened{background:var(--green-bg); border-color:var(--green-line); color:var(--green);}
+@keyframes ring{
+  0%{box-shadow:0 0 0 0 rgba(28,86,201,.38);}
+  70%{box-shadow:0 0 0 13px rgba(28,86,201,0);}
+  100%{box-shadow:0 0 0 0 rgba(28,86,201,0);}
+}
+.hint{margin:10px 4px 0; font-size:13px; font-weight:800; color:#1a4187; text-align:center; line-height:1.4;}
+.ghost{
+  margin-top:10px; border:1.5px dashed #c3d1e6; border-radius:16px; padding:20px 14px;
+  text-align:center; font-size:13.8px; font-weight:700; color:#7186a3; line-height:1.55; background:rgba(255,255,255,.55);
+}
+
+.notice{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); overflow:hidden;}
+.notice-head{padding:12px 14px 10px; background:linear-gradient(180deg,#eef4ff 0%,#fff 100%); border-bottom:1px solid var(--line);}
+.notice-title{font-size:17.5px; font-weight:900; line-height:1.32; color:#0f2550; letter-spacing:-.01em; overflow-wrap:anywhere;}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px;}
+.chip{display:inline-block; font-size:11.3px; font-weight:900; padding:3px 8px; border-radius:999px; background:#eef2f9; color:#3b5175; border:1px solid #dbe3f0; line-height:1.35;}
+.chip.amber{background:var(--amber-bg); color:var(--amber); border-color:var(--amber-line);}
+.chip.red{background:var(--red-bg); color:var(--red); border-color:var(--red-line);}
+.langrow{display:grid; grid-template-columns:repeat(5,1fr); gap:5px; padding:11px 14px 6px;}
+.langchip{
+  min-height:42px; border-radius:10px; border:1px solid #ccd8ea; background:#fff;
+  font-size:11.3px; font-weight:900; color:#2a4170; padding:4px 2px; line-height:1.2; overflow-wrap:anywhere;
+}
+.langchip.on{background:var(--navy); color:#fff; border-color:var(--navy);}
+.langchip.soon{background:#f3f5f9; color:#94a1b5; border-style:dashed; font-weight:700; cursor:default;}
+.langcap{padding:0 14px 10px; font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.5; border-bottom:1px solid var(--line-2);}
+.n-body{padding:2px 14px 13px;}
+.n-row{display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:9px 0; border-bottom:1px solid var(--line-2); font-size:14.3px;}
+.n-row .k{color:var(--muted); font-weight:700; flex:none;}
+.n-row .v{font-weight:900; text-align:right; overflow-wrap:anywhere; line-height:1.45;}
+.n-amount{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:12px 0 2px;}
+.n-amount .k{font-size:13px; font-weight:800; color:var(--muted); flex:none;}
+.n-amount .big{font-size:28px; font-weight:900; color:var(--red); letter-spacing:-.02em; line-height:1.15; text-align:right; overflow-wrap:anywhere;}
+.n-sub{font-size:12.3px; font-weight:700; color:var(--muted); text-align:right; padding-bottom:9px; border-bottom:1px solid var(--line-2); line-height:1.45;}
+.callout{display:flex; align-items:flex-start; gap:7px; margin-top:10px; padding:11px 12px; border-radius:13px; font-size:13.6px; line-height:1.56; font-weight:700;}
+.callout svg{flex:none; margin-top:2px;}
+.callout.amber{background:var(--amber-bg); border:1px solid var(--amber-line); color:#6b4000;}
+.callout.red{background:var(--red-bg); border:1px solid var(--red-line); color:#7c1d16; display:block;}
+.callout.red h4{display:flex; align-items:center; gap:6px; font-size:14.5px; font-weight:900; margin:0 0 5px; color:#8f1d14;}
+.callout.red ul{margin:0; padding-left:17px;}
+.callout.red li{margin:5px 0; font-weight:600; overflow-wrap:anywhere;}
+.callout.gray{background:#f4f6fa; border:1px solid var(--line); color:#4a5d7a; font-weight:600; font-size:12.6px;}
+
+.mtitle{font-size:18.5px; font-weight:900; line-height:1.3; color:#0f2550; margin:2px 2px 3px; letter-spacing:-.01em;}
+.msub{font-size:13.3px; font-weight:700; color:var(--muted); margin:0 2px 10px; line-height:1.5;}
+.methods{display:flex; flex-direction:column; gap:10px;}
+.method{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:13px 14px;}
+.method-head{display:flex; align-items:center; gap:10px; margin-bottom:6px;}
+.method-ic{flex:none; width:42px; height:42px; border-radius:12px; display:grid; place-items:center;}
+.m-ars .method-ic{background:#e4eefe; color:#1b4fb3;}
+.m-wetax .method-ic{background:#e3f6ee; color:#0f6b4f;}
+.m-kiosk .method-ic{background:#fff0dc; color:#a45500;}
+.method h3{font-size:17px; font-weight:900; line-height:1.3; color:#11234a; margin:0; overflow-wrap:anywhere;}
+.method p{margin:0 0 10px; font-size:14.2px; color:#3b4f6d; line-height:1.56; font-weight:600;}
+.method .rec-badge{margin-top:4px; display:inline-block; white-space:normal; line-height:1.4;}
+.mnote{margin-top:8px; font-size:11.6px; color:var(--muted); line-height:1.45; font-weight:600;}
+.kiosk{margin-top:10px; border:1px solid var(--line); background:#f8fafd; border-radius:13px; padding:11px 12px; animation:fadeUp .25s ease both;}
+.krow{display:flex; gap:7px; padding:4px 0; font-size:13.5px; font-weight:800; color:#22375a; line-height:1.5; overflow-wrap:anywhere;}
+.krow::before{content:""; flex:none; width:6px; height:6px; border-radius:50%; background:var(--navy); margin-top:8px;}
+.knote{margin-top:7px; font-size:11.8px; color:var(--muted); font-weight:600; line-height:1.5;}
+
+/* ── footer ─────────────────────────── */
+.foot{display:flex; flex-direction:column; align-items:stretch; gap:8px; margin-top:22px; padding:2px 0 6px;}
+.foot .demo-badge{margin:0;}
+.foot .safety{margin:0;}
+.foot-brand{font-size:11.5px; font-weight:700; color:var(--muted); text-align:center; line-height:1.5;}
+
+/* ── fixed step controller (scene 1) ─────────────────── */
+.ctrl{
+  position:fixed; left:50%; transform:translateX(-50%); bottom:0; z-index:60;
+  width:100%; max-width:460px; display:none;
+  padding:8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  background:rgba(247,249,252,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); box-shadow:0 -8px 24px rgba(18,58,124,.08);
+}
+body.s1 .ctrl{display:block;}
+.ctrl-info{font-size:12px; font-weight:900; color:var(--navy); text-align:center; margin:0 0 6px; line-height:1.3;}
+.ctrl-row{display:flex; gap:7px; align-items:stretch;}
+.ctrl .btn{min-height:50px; padding:9px 8px; font-size:15px;}
+#btnPrev{flex:0 0 86px;}
+#btnNext{flex:1 1 auto; min-width:0;}
+#btnAuto{flex:0 0 112px; background:#fff; border-color:#c3d1e6; color:#22375c;}
+#btnAuto.on{background:#b3261e; border-color:#b3261e; color:#fff;}
+
+.toast{
+  position:fixed; left:50%; bottom:104px; transform:translate(-50%, 10px);
+  z-index:80; max-width:calc(100vw - 32px); padding:11px 16px; border-radius:999px;
+  background:#0f2550; color:#fff; font-size:13.5px; font-weight:800; text-align:center; line-height:1.4;
+  box-shadow:0 12px 30px rgba(0,0,0,.28); opacity:0; pointer-events:none; transition:opacity .25s, transform .25s;
+}
+.toast.on{opacity:1; transform:translate(-50%, 0);}
+
+@keyframes fadeUp{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+@keyframes ping{0%{transform:scale(.9); opacity:.9;} 100%{transform:scale(1.45); opacity:0;}}
+.reveal[hidden]{display:none;}
+.reveal.show{animation:fadeUp .35s ease both;}
+
+@media (max-width:350px){
+  .brand-name{display:none;}
+  #btnPrev{flex-basis:70px;}
+  #btnAuto{flex-basis:96px;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition:none !important;}
+}
+.foot-back{margin:12px 0 4px;text-align:center;font-size:13px;font-weight:800}
+.foot-back a{color:var(--navy);text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center;padding:0 8px}
+/* ── v299 split pages: header back link + 4-language row + ARS original/translation 2-layer ── */
+.head-top{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 12px 5px;}
+.brand{flex:1 1 auto; min-width:0;}
+.brand-name{overflow:hidden; text-overflow:ellipsis;}
+.head-back{flex:none; margin-left:8px; display:inline-flex; align-items:center; min-height:44px; padding:0 2px; font-size:13px; font-weight:900; color:var(--navy); text-decoration:underline; text-underline-offset:3px; white-space:nowrap;}
+.langs{display:flex; flex:none; width:calc(100% - 24px); margin:0 12px 7px; padding:3px; gap:3px; background:#e1e9f5; border-radius:12px;}
+.langs .lang-btn{flex:1 1 0; min-width:0; min-height:42px; padding:7px 4px; font-size:13.5px; font-weight:900; text-align:center; white-space:nowrap; border-radius:9px;}
+@media (max-width:350px){ .langs .lang-btn{font-size:12px;} .head-back{font-size:12px;} }
+
+body.s1 main{padding-bottom:184px;}
+.toast{bottom:128px;}
+
+/* ARS 원문(한국어 고정) → AI 통역(선택 언어) 2단 구조 */
+.ars2{display:flex; flex-direction:column; scroll-margin-top:190px;}
+.ars2-raw{margin:0 10px; padding:8px 11px 9px; border-radius:12px; background:#eef1f6; border:1px solid #cfd8e6;}
+.ars2-raw-h{display:flex; align-items:center; gap:5px; margin:0 0 3px; font-size:11.3px; font-weight:900; color:#4c5d78; letter-spacing:.01em; line-height:1.3;}
+.ars2-raw-t{margin:0; font-size:13.6px; font-weight:700; line-height:1.5; color:#3d4a5e; overflow-wrap:anywhere;}
+.ars2-link{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; padding:4px 0 3px; color:var(--navy);}
+.ars2-link .arr{font-size:15px; font-weight:900; line-height:1; color:#1b55c4;}
+.ars2-link .chip{display:inline-flex; align-items:center; gap:5px; font-size:12.3px; font-weight:900; color:#123a7c; background:#dfeaff; border:1px solid #b7cff6; border-radius:999px; padding:3px 10px; line-height:1.3;}
+.ars2-tr{padding:10px 13px 11px; border-radius:16px; background:#ecf3ff; border:1.6px solid #2f6fe0; box-shadow:0 3px 12px rgba(18,58,124,.12);}
+.ars2-tr-h{display:flex; align-items:center; gap:6px; margin:0 0 4px; font-size:12px; font-weight:900; color:#123a7c; line-height:1.3;}
+.ars2-tr-t{margin:0; font-size:18.5px; font-weight:900; line-height:1.46; color:#0f2550; overflow-wrap:anywhere; letter-spacing:-.01em;}
+.ars2-tr.is-ko{border-color:#7fa3dd; background:#f3f7ff;}
+.ars2-keep{margin:6px 0 0; font-size:11.4px; font-weight:700; color:#51658a; line-height:1.45;}
+
+.step-dot .lbl{word-break:keep-all;}
+@media (min-width:560px){
+  .ctrl{bottom:20px; border-radius:0 0 28px 28px;}
+  .toast{bottom:140px;}
+}
+
+/* notice standalone: 4개 언어 칩을 같은 폭으로 */
+.langrow{grid-template-columns:repeat(4,1fr);}
+.langchip{min-height:44px; font-size:12.5px;}
+
+</style>
+</head>
+<body class="s1">
+<div class="app">
+  <header class="head">
+    <div class="head-top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name" data-i18n="brand">KRSYS × 캄프 공공</span>
+      </div>
+      <a class="head-back" href="/public/" data-i18n="backLink">← 캄프 공공 안내로</a>
+    </div>
+    <div class="langs" role="group" aria-label="언어 선택" data-i18n-aria="langAria">
+      <button type="button" class="lang-btn on" data-lang="ko" lang="ko" aria-pressed="true" aria-label="한국어">한국어</button>
+      <button type="button" class="lang-btn" data-lang="vi" lang="vi" aria-pressed="false" aria-label="Tiếng Việt">Tiếng Việt</button>
+      <button type="button" class="lang-btn" data-lang="zh" lang="zh-Hans" aria-pressed="false" aria-label="中文">中文</button>
+      <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English">English</button>
+    </div>
+    <div class="demo-badge" role="note">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>
+      <span data-i18n="badge">예시 시연(실제 납부·발송 아님) · 흐름 시연용 · 실제 지자체 연동 전 (금액·번호는 흐름 확인용 예시)</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="scene1" class="scene">
+      <div class="scene-head">
+        <span class="kicker" data-i18n="kicker">① ARS로 세금·요금 납부</span>
+        <h1 class="h1" data-i18n="s1title">외국인이 ARS로 세금·요금을 납부하는 방법</h1>
+        <p class="lead" data-i18n="s1lead">내 언어로 한 마디면 충분해요. AI가 한국어 ARS에 대신 전화해 통역·입력을 대신하고, 나는 금액 확인 후 직접 승인·결제만 하면 됩니다.</p>
+        <div class="safety">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <span data-i18n="safety">안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.</span>
+        </div>
+      </div>
+      <p class="flowhead" data-i18n="flowLabel">5단계 흐름 — 번호를 눌러 원하는 단계로 바로 이동</p>
+      <ol class="stepper" id="s1step"></ol>
+      <div class="stage" id="s1stage" aria-live="polite"></div>
+    </section>
+
+    <footer class="foot">
+      <div class="demo-badge" role="note">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>
+        <span data-i18n="badge">예시 시연(실제 납부·발송 아님) · 흐름 시연용 · 실제 지자체 연동 전 (금액·번호는 흐름 확인용 예시)</span>
+      </div>
+      <div class="safety">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <span data-i18n="safety">안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.</span>
+      </div>
+      <p class="foot-brand" data-i18n="footBrand"></p>
+      <p class="foot-back"><a href="/public/" data-i18n="backLink">← 캄프 공공 안내로</a></p>
+    </footer>
+  </main>
+</div>
+
+<div class="ctrl" id="ctrl" role="group" aria-label="단계 진행" data-i18n-aria="ctrlAria">
+  <div class="ctrl-info" id="ctrlInfo"></div>
+  <div class="ctrl-row">
+    <button type="button" class="btn btn-ghost" id="btnPrev">←</button>
+    <button type="button" class="btn btn-primary" id="btnNext">→</button>
+    <button type="button" class="btn" id="btnAuto">▶</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="app"><div style="padding:18px">
+    <h1 style="font-size:20px;margin:0 0 8px">① ARS로 세금·요금 납부 (예시 시연)</h1>
+    <p style="margin:0 0 8px">이 화면은 자바스크립트가 필요합니다. 스크립트를 켜고 다시 열어 주세요.</p>
+    <p style="margin:0 0 8px"><strong>예시 시연(실제 납부·발송 아님) · 실제 지자체 연동 전 — 금액·번호는 흐름 확인용 예시입니다.</strong></p>
+    <p style="margin:0"><a href="/public/">← 캄프 공공 안내로 돌아가기</a></p>
+  </div></div>
+</noscript>
+
+<script>
+(function(){
+'use strict';
+
+/* ─────────────────────────────────────────────────────────────
+   한국어 ARS 원음 — 언어를 바꿔도 항상 한국어 원문 그대로 고정.
+   AI가 이 원문을 선택한 언어(한국어·Tiếng Việt·中文·English)로 통역한다.
+   금액·번호·기관명은 모두 흐름 확인용 예시입니다.
+────────────────────────────────────────────────────────────── */
+const ARS_KO = {
+  menu: `안녕하세요, ○○시 지방세·요금 ARS입니다. 상수도 요금은 1번, 자동차세는 2번, 과태료는 3번, 상담원 연결은 0번을 눌러 주세요.`,
+  ask: `자동차세 조회입니다. 수용가번호 10자리를 눌러 주세요.`,
+  result: `조회 결과, 자동차세 187,000원입니다. 납부기한은 2027년 1월 31일까지입니다.`
+};
+
+const D = {
+  ko: {
+    docTitle: `① ARS로 세금·요금 납부 — 외국인이 내 언어로 | KRSYS × 캄프 공공`,
+    brand: `KRSYS × 캄프 공공`,
+    langAria: `언어 선택`,
+    backLink: `← 캄프 공공 안내로`,
+    badge: `예시 시연(실제 납부·발송 아님) · 흐름 시연용 · 실제 지자체 연동 전 (금액·번호는 흐름 확인용 예시)`,
+    footBrand: `KRSYS × 캄프 공공 · ① ARS로 세금·요금 납부 (2027-01-02) · 흐름 확인용`,
+    safety: `안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.`,
+    ctrlAria: `단계 진행`,
+    kicker: `① ARS로 세금·요금 납부`,
+    flowLabel: `5단계 흐름 — 번호를 눌러 원하는 단계로 바로 이동`,
+
+    s1title: `외국인이 ARS로 세금·요금을 납부하는 방법`,
+    s1lead: `내 언어로 한 마디면 충분해요. AI가 한국어 ARS에 대신 전화해 통역·입력을 대신하고, 나는 금액 확인 후 직접 승인·결제만 하면 됩니다.`,
+    s1steps: [`내 언어로 요청`, `AI가 대신 전화`, `통역·키패드 입력`, `본인 승인·결제`, `문자 기록 보관`],
+    whoUser: `나`, whoAi: `AI 비서`,
+
+    arsRawLabel: `🇰🇷 한국어 ARS 음성 (원문)`,
+    arsArrow: `AI 쉬운 말 요약`,
+    arsTrHead: `AI 쉬운 말 요약 · 한국어`,
+    arsKeepNote: `한국어 ARS는 그대로 한국어로 나와요. AI가 쉬운 말로 정리해 드려요.`,
+    arsLines: {
+      menu: `안녕하세요, ○○시 세금·요금 안내 전화입니다. 수도요금은 1번, 자동차세는 2번, 과태료는 3번, 상담원은 0번을 누르세요.`,
+      ask: `자동차세를 조회합니다. 수용가번호 10자리를 눌러 주세요.`,
+      result: `조회 결과 자동차세는 187,000원이고, 2027년 1월 31일까지 내면 됩니다.`
+    },
+
+    s1_1_user: `자동차세를 확인하고 납부하고 싶어요. 한국어는 잘 못해요.`,
+    s1_1_ai1: `네, 괜찮아요. 제가 ○○시 한국어 ARS에 대신 전화해서 안내를 듣고 통역해 드릴게요. 수용가번호(납부번호)를 알려 주세요.`,
+    s1_1_user2: `수용가번호는 12-3456-7890이에요. (예시 번호)`,
+    s1_1_ai2: `확인했어요. 전화 걸기와 번호 입력은 제가 하고, <b>결제 승인만 마지막에 직접</b> 해 주세요. 지금 전화할게요.`,
+    s1_1_cardTitle: `요청 정리 (예시)`,
+    s1_1_cardRows: [[`세목`, `자동차세`], [`수용가번호`, `12-3456-7890 (예시)`], [`내 언어`, `한국어`], [`결제 승인`, `본인 직접`]],
+
+    s1_2_callTitle: `한국어 ARS에 전화 중…`,
+    s1_2_callSub: `통화 시간 00:18 (예시) · AI가 대신 통화`,
+    s1_2_ai: `AI 통역: ‘자동차세는 2번, 상수도 요금은 1번’이래요. 자동차세니까 <b>2번</b>을 누를게요.`,
+    s1_2_pressed: `누른 키`,
+
+    s1_3_ai: `AI 통역: ‘수용가번호 10자리를 누르세요’라고 해요. 제가 대신 누를게요.`,
+    kpLabel: `AI가 대신 누르는 키패드 — 직접 눌러 봐도 돼요 (예시)`,
+    kpInput: `입력`, kpClear: `지우기`, kpReplay: `다시 입력`, kpOk: `확인`,
+    s1_3_aiAmount: `AI 통역: 금액은 <b>187,000원</b>, 납부기한은 <b>2027년 1월 31일</b>이래요.`,
+    amtTitle: `조회된 금액 (예시)`, chipExample: `예시`,
+    amtTaxK: `세목`, amtTaxV: `자동차세`,
+    amtNoK: `수용가번호`, amtNoV: `12-3456-7890 (예시)`,
+    amtDueK: `납부기한`, amtDueV: `2027-01-31`,
+    amtAmtK: `금액`, amtAmtV: `187,000원`,
+    amtFoot: `금액·번호는 흐름 확인용 예시입니다.`,
+
+    s1_4_ai: `조회된 금액은 자동차세 <b>187,000원</b>이에요. 지금 납부할까요? 승인해 주시면 <b>본인 결제 링크</b>를 보내 드릴게요. 카드번호·비밀번호는 제가 보지 않아요.`,
+    s1_4_yes: `네, 납부할게요`, s1_4_no: `아니요, 나중에`,
+    s1_4_noAi: `알겠어요. 결제하지 않았어요. 필요할 때 다시 말씀해 주세요.`,
+    s1_4_linkTitle: `본인 결제 링크 도착 (예시)`,
+    s1_4_linkDesc: `결제 승인은 본인 휴대폰에서만 진행돼요. 비밀번호·카드번호는 이 화면에 입력하지 않습니다.`,
+    s1_4_payApp: `○○페이 · 본인 확인`,
+    s1_4_payNote: `지문·얼굴 인증처럼 본인만 할 수 있는 방법으로 승인해요. 이 시연에는 실제 결제가 없습니다.`,
+    s1_4_approveBtn: `본인 승인 (예시)`,
+
+    s1_5_ai: `수납 완료 문자를 받았어요. <b>캄프 내 납부 기록장</b>에 정리해서 보관했어요.`,
+    s1_5_smsTag: `문자 수신 · 예시`, smsSender: `○○시`,
+    smsBody: `[○○시] 자동차세 187,000원 수납 완료되었습니다. 납부일시 2027-01-02 21:15, 납부번호 예시-000123. (예시 문자)`,
+    recTitle: `내 납부 기록장`, recBadge: `수납 완료 (예시)`,
+    recRows: [[`세목`, `자동차세`], [`금액`, `187,000원`], [`납부일`, `2027-01-02`], [`보관`, `수납 완료 문자 원문 + 요약`]],
+    recFoot: `예시 기록입니다. 실제 기록은 지자체 수납 결과와 휴대폰 문자를 기준으로 합니다.`,
+
+    cPrev: `← 이전`, cNext: `다음 →`, cAuto: `▶ 자동 재생`, cStop: `■ 정지`, cRestart: `↺ 처음부터`
+  },
+
+  vi: {
+    docTitle: `① Nộp thuế, phí qua ARS — người nước ngoài bằng tiếng của mình | KRSYS × KAMF`,
+    brand: `KRSYS × KAMF`,
+    langAria: `Chọn ngôn ngữ`,
+    backLink: `← Trang công cộng KAMF`,
+    badge: `Mô phỏng ví dụ (không nộp tiền, không gửi thật) · Mô phỏng luồng · Chưa kết nối chính quyền địa phương (số tiền, số hiệu chỉ là ví dụ để xem luồng)`,
+    footBrand: `KRSYS × KAMF · ① Nộp thuế, phí qua ARS (02/01/2027) · để xem luồng`,
+    safety: `An toàn: duyệt thanh toán, mật khẩu, xác thực danh tính do chính bạn làm. AI không xem hay nhập thay.`,
+    ctrlAria: `Điều khiển bước`,
+    kicker: `① Nộp thuế, phí qua ARS`,
+    flowLabel: `Quy trình 5 bước — nhấn số để chuyển ngay đến bước đó`,
+
+    s1title: `Cách người nước ngoài nộp thuế, phí qua ARS`,
+    s1lead: `Chỉ cần nói một câu bằng tiếng của bạn. AI gọi hộ ARS tiếng Hàn, dịch và bấm phím thay; bạn chỉ kiểm tra số tiền rồi tự duyệt, thanh toán.`,
+    s1steps: [`Nói yêu cầu`, `AI gọi hộ`, `Dịch & bấm phím`, `Tôi duyệt & nộp`, `Lưu tin nhắn`],
+    whoUser: `Tôi`, whoAi: `Trợ lý AI`,
+
+    arsRawLabel: `🇰🇷 Giọng ARS tiếng Hàn (nguyên bản)`,
+    arsArrow: `AI dịch trực tiếp`,
+    arsTrHead: `AI dịch trực tiếp · Tiếng Việt`,
+    arsKeepNote: `ARS tiếng Hàn luôn phát nguyên bản tiếng Hàn — AI dịch sang tiếng của bạn.`,
+    arsLines: {
+      menu: `Xin chào, đây là ARS thuế, phí của ○○. Tiền nước bấm 1, thuế ô tô bấm 2, tiền phạt bấm 3, gặp tư vấn viên bấm 0.`,
+      ask: `Tra cứu thuế ô tô. Vui lòng bấm 10 chữ số của số hộ dùng.`,
+      result: `Kết quả: thuế ô tô 187.000 won. Hạn nộp đến 31/01/2027.`
+    },
+
+    s1_1_user: `Tôi muốn kiểm tra và nộp thuế ô tô. Tôi không giỏi tiếng Hàn.`,
+    s1_1_ai1: `Không sao ạ. Tôi sẽ gọi hộ đến ARS tiếng Hàn của ○○, nghe hướng dẫn và dịch sang tiếng Việt cho bạn. Bạn cho tôi số hộ dùng (mã thanh toán) nhé.`,
+    s1_1_user2: `Số hộ dùng của tôi là 12-3456-7890. (số ví dụ)`,
+    s1_1_ai2: `Đã ghi nhận. Tôi sẽ gọi và bấm số thay bạn; <b>chỉ bước duyệt thanh toán là bạn tự làm</b> ở cuối. Tôi gọi ngay đây.`,
+    s1_1_cardTitle: `Tóm tắt yêu cầu (ví dụ)`,
+    s1_1_cardRows: [[`Loại thuế`, `Thuế ô tô`], [`Số hộ dùng`, `12-3456-7890 (ví dụ)`], [`Ngôn ngữ của tôi`, `Tiếng Việt`], [`Duyệt thanh toán`, `Chính bạn`]],
+
+    s1_2_callTitle: `Đang gọi ARS tiếng Hàn…`,
+    s1_2_callSub: `Thời gian gọi 00:18 (ví dụ) · AI gọi thay bạn`,
+    s1_2_ai: `AI dịch: ‘Thuế ô tô bấm số 2, tiền nước bấm số 1’. Vậy tôi bấm <b>số 2</b> cho thuế ô tô nhé.`,
+    s1_2_pressed: `Phím đã bấm`,
+
+    s1_3_ai: `AI dịch: ‘Mời bấm 10 chữ số của số hộ dùng’. Tôi bấm thay bạn nhé.`,
+    kpLabel: `Bàn phím AI đang bấm hộ — bạn cũng có thể bấm thử (ví dụ)`,
+    kpInput: `Đã nhập`, kpClear: `Xóa`, kpReplay: `Nhập lại`, kpOk: `Xác nhận`,
+    s1_3_aiAmount: `AI dịch: số tiền là <b>187.000 won</b>, hạn nộp <b>31/01/2027</b>.`,
+    amtTitle: `Số tiền đã tra (ví dụ)`, chipExample: `Ví dụ`,
+    amtTaxK: `Loại thuế`, amtTaxV: `Thuế ô tô`,
+    amtNoK: `Số hộ dùng`, amtNoV: `12-3456-7890 (ví dụ)`,
+    amtDueK: `Hạn nộp`, amtDueV: `31/01/2027`,
+    amtAmtK: `Số tiền`, amtAmtV: `187.000 won`,
+    amtFoot: `Số tiền, số hiệu là ví dụ để xem luồng.`,
+
+    s1_4_ai: `Số tiền tra được là thuế ô tô <b>187.000 won</b>. Bạn có muốn nộp ngay không? Nếu đồng ý, tôi gửi <b>liên kết thanh toán của chính bạn</b> đến điện thoại. Tôi không xem số thẻ hay mật khẩu.`,
+    s1_4_yes: `Vâng, nộp ngay`, s1_4_no: `Không, để sau`,
+    s1_4_noAi: `Được ạ. Tôi chưa thanh toán. Khi nào cần bạn hãy nói lại nhé.`,
+    s1_4_linkTitle: `Liên kết thanh toán đã gửi đến máy bạn (ví dụ)`,
+    s1_4_linkDesc: `Việc duyệt thanh toán chỉ diễn ra trên chính điện thoại của bạn. Không nhập mật khẩu hay số thẻ vào màn hình này.`,
+    s1_4_payApp: `○○Pay · Xác minh chính chủ`,
+    s1_4_payNote: `Duyệt bằng cách chỉ bạn mới làm được như vân tay, khuôn mặt. Bản mô phỏng này không có giao dịch thật.`,
+    s1_4_approveBtn: `Tự duyệt (ví dụ)`,
+
+    s1_5_ai: `Đã nhận tin nhắn xác nhận nộp tiền. Tôi đã sắp xếp và lưu vào <b>sổ thanh toán trong KAMF</b>.`,
+    s1_5_smsTag: `Tin nhắn đến · ví dụ`, smsSender: `○○`,
+    smsBody: `[○○] Đã thu xong thuế ô tô 187.000 won. Thời gian nộp 02/01/2027 21:15, mã nộp ví dụ-000123. (tin nhắn ví dụ)`,
+    recTitle: `Sổ thanh toán của tôi`, recBadge: `Đã nộp (ví dụ)`,
+    recRows: [[`Loại thuế`, `Thuế ô tô`], [`Số tiền`, `187.000 won`], [`Ngày nộp`, `02/01/2027`], [`Lưu trữ`, `Tin nhắn gốc + tóm tắt`]],
+    recFoot: `Đây là bản ghi ví dụ. Bản ghi thật căn cứ theo kết quả thu của chính quyền và tin nhắn điện thoại.`,
+
+    cPrev: `← Trước`, cNext: `Tiếp →`, cAuto: `▶ Tự chạy`, cStop: `■ Dừng`, cRestart: `↺ Chạy lại`
+  },
+
+  zh: {
+    docTitle: `① 用 ARS 缴纳地方税·费用 — 外国人用母语办理 | KRSYS × KAMF 公共`,
+    brand: `KRSYS × KAMF 公共`,
+    langAria: `选择语言`,
+    backLink: `← 返回 KAMF 公共指南`,
+    badge: `示例演示（并非真实缴费或发送）· 流程演示用 · 尚未接入实际地方政府（金额、编号仅为流程示例）`,
+    footBrand: `KRSYS × KAMF 公共 · ① 用 ARS 缴纳地方税·费用（2027-01-02）· 仅用于查看流程`,
+    safety: `安全线：付款确认、密码、身份验证都由本人亲自完成。AI 不会查看或代按。`,
+    ctrlAria: `步骤控制`,
+    kicker: `① 用 ARS 缴纳地方税·费用`,
+    flowLabel: `5步流程 — 点击编号可直接跳到该步骤`,
+
+    s1title: `外国人如何用 ARS 缴纳地方税·费用`,
+    s1lead: `用我的语言说一句就够了。AI 代您拨打韩语 ARS，翻译并代为按键；您只需核对金额后亲自确认、缴费。`,
+    s1steps: [`用我的语言请求`, `AI 代为拨号`, `翻译·按键输入`, `本人确认·缴费`, `保存短信记录`],
+    whoUser: `我`, whoAi: `AI 助手`,
+
+    arsRawLabel: `🇰🇷 韩语 ARS 语音（原文）`,
+    arsArrow: `AI 实时翻译`,
+    arsTrHead: `AI 实时翻译 · 中文`,
+    arsKeepNote: `韩语 ARS 始终播放韩语原文 — 由 AI 翻译成您的语言。`,
+    arsLines: {
+      menu: `这里是○○市地方税·费用 ARS。水费请按1，汽车税请按2，罚款请按3，转接人工请按0。`,
+      ask: `汽车税查询。请输入10位用户编号。`,
+      result: `查询结果：汽车税187,000韩元，缴纳期限至2027年1月31日。`
+    },
+
+    s1_1_user: `我想查询并缴纳汽车税。我不太会说韩语。`,
+    s1_1_ai1: `没问题。我代您拨打○○市的韩语 ARS，听取指引并翻译给您。请告诉我用户编号（缴费编号）。`,
+    s1_1_user2: `用户编号是 12-3456-7890。（示例编号）`,
+    s1_1_ai2: `已确认。拨号和输入编号由我来做，<b>最后的付款确认请您本人完成</b>。现在为您拨号。`,
+    s1_1_cardTitle: `请求整理（示例）`,
+    s1_1_cardRows: [[`税种`, `汽车税`], [`用户编号`, `12-3456-7890（示例）`], [`我的语言`, `中文`], [`付款确认`, `本人亲自`]],
+
+    s1_2_callTitle: `正在拨打韩语 ARS…`,
+    s1_2_callSub: `通话时间 00:18（示例）· AI 代为通话`,
+    s1_2_ai: `AI 翻译：“汽车税按2号，水费按1号。” 汽车税按 <b>2 号</b>，我来按。`,
+    s1_2_pressed: `按下的键`,
+
+    s1_3_ai: `AI 翻译：“请输入10位用户编号。” 我来替您按。`,
+    kpLabel: `AI 代为按的键盘 — 您也可以自己按按看（示例）`,
+    kpInput: `输入`, kpClear: `清除`, kpReplay: `重新输入`, kpOk: `确认`,
+    s1_3_aiAmount: `AI 翻译：金额为 <b>187,000韩元</b>，缴纳期限至 <b>2027年1月31日</b>。`,
+    amtTitle: `查询到的金额（示例）`, chipExample: `示例`,
+    amtTaxK: `税种`, amtTaxV: `汽车税`,
+    amtNoK: `用户编号`, amtNoV: `12-3456-7890（示例）`,
+    amtDueK: `缴纳期限`, amtDueV: `2027-01-31`,
+    amtAmtK: `金额`, amtAmtV: `187,000韩元`,
+    amtFoot: `金额、编号仅为流程示例。`,
+
+    s1_4_ai: `查询到的金额是汽车税 <b>187,000韩元</b>。现在缴纳吗？您同意的话，我会把<b>本人付款链接</b>发给您。我不会查看卡号或密码。`,
+    s1_4_yes: `是的，现在缴纳`, s1_4_no: `不，稍后再说`,
+    s1_4_noAi: `好的，未进行付款。需要时请再告诉我。`,
+    s1_4_linkTitle: `本人付款链接已送达（示例）`,
+    s1_4_linkDesc: `付款确认只能在您本人的手机上进行。请勿在此画面输入密码或卡号。`,
+    s1_4_payApp: `○○支付 · 本人验证`,
+    s1_4_payNote: `请用只有本人才能完成的方式（指纹、面部等）确认。本演示不产生真实付款。`,
+    s1_4_approveBtn: `本人确认（示例）`,
+
+    s1_5_ai: `已收到缴费完成短信。已整理并保存在<b>KAMF 缴费记录簿</b>中。`,
+    s1_5_smsTag: `短信接收 · 示例`, smsSender: `○○市`,
+    smsBody: `[○○市] 汽车税187,000韩元已缴清。缴费时间 2027-01-02 21:15，缴费编号 示例-000123。（示例短信）`,
+    recTitle: `我的缴费记录簿`, recBadge: `已缴（示例）`,
+    recRows: [[`税种`, `汽车税`], [`金额`, `187,000韩元`], [`缴费日`, `2027-01-02`], [`保存`, `缴费短信原文 + 摘要`]],
+    recFoot: `这是示例记录。实际记录以地方政府收款结果和手机短信为准。`,
+
+    cPrev: `← 上一步`, cNext: `下一步 →`, cAuto: `▶ 自动播放`, cStop: `■ 停止`, cRestart: `↺ 从头开始`
+  },
+
+  en: {
+    docTitle: `① Pay tax & bills via ARS — in your own language | KRSYS × KAMF Public`,
+    brand: `KRSYS × KAMF Public`,
+    langAria: `Choose language`,
+    backLink: `← KAMF public guide`,
+    badge: `Example demo (no real payment or sending) · Flow demo · Not connected to any local government yet (amounts and numbers are examples for checking the flow)`,
+    footBrand: `KRSYS × KAMF Public · ① Pay tax & bills via ARS (2 Jan 2027) · for checking the flow`,
+    safety: `Safety: only you approve payment, password and identity checks. AI never sees or enters them.`,
+    ctrlAria: `Step control`,
+    kicker: `① Pay tax & bills via ARS`,
+    flowLabel: `5-step flow — tap a number to jump to that step`,
+
+    s1title: `How a foreigner pays taxes and bills via ARS`,
+    s1lead: `One sentence in your own language is enough. AI calls the Korean ARS, interprets and presses the keys; you check the amount and approve the payment yourself.`,
+    s1steps: [`Say it in my language`, `AI calls for me`, `Interpret & keypad`, `I approve & pay`, `Save the receipt`],
+    whoUser: `Me`, whoAi: `AI assistant`,
+
+    arsRawLabel: `🇰🇷 Korean ARS voice (original)`,
+    arsArrow: `AI live interpretation`,
+    arsTrHead: `AI live interpretation · English`,
+    arsKeepNote: `The ARS always plays in Korean — AI interprets it into your language.`,
+    arsLines: {
+      menu: `Hello, this is ○○ City's tax and bills ARS. Press 1 for water, 2 for car tax, 3 for fines, or 0 for an agent.`,
+      ask: `Car tax lookup. Please enter the 10-digit customer number.`,
+      result: `Result: car tax 187,000 won. Due by 31 January 2027.`
+    },
+
+    s1_1_user: `I'd like to check and pay my car tax. I'm not good at Korean.`,
+    s1_1_ai1: `No problem. I'll call ○○ City's Korean ARS for you, listen to the prompts and interpret them. Please tell me your customer (payment) number.`,
+    s1_1_user2: `My customer number is 12-3456-7890. (example number)`,
+    s1_1_ai2: `Got it. I'll dial and enter the numbers — <b>only the payment approval is yours to do</b> at the end. Calling now.`,
+    s1_1_cardTitle: `Request summary (example)`,
+    s1_1_cardRows: [[`Tax`, `Car tax`], [`Customer no.`, `12-3456-7890 (example)`], [`My language`, `English`], [`Payment approval`, `You, in person`]],
+
+    s1_2_callTitle: `Calling the Korean ARS…`,
+    s1_2_callSub: `Call time 00:18 (example) · AI is on the call for you`,
+    s1_2_ai: `AI interpreting: ‘Car tax is 2, water is 1.’ I'll press <b>2</b> for car tax.`,
+    s1_2_pressed: `Key pressed`,
+
+    s1_3_ai: `AI interpreting: ‘Please enter the 10-digit customer number.’ I'll press it for you.`,
+    kpLabel: `Keypad — AI is pressing for you. You can tap it too (example)`,
+    kpInput: `Input`, kpClear: `Clear`, kpReplay: `Replay`, kpOk: `OK`,
+    s1_3_aiAmount: `AI interpreting: the amount is <b>187,000 won</b>, due <b>31 January 2027</b>.`,
+    amtTitle: `Amount found (example)`, chipExample: `Example`,
+    amtTaxK: `Tax`, amtTaxV: `Car tax`,
+    amtNoK: `Customer no.`, amtNoV: `12-3456-7890 (example)`,
+    amtDueK: `Due date`, amtDueV: `31 Jan 2027`,
+    amtAmtK: `Amount`, amtAmtV: `187,000 won`,
+    amtFoot: `Amounts and numbers are examples for checking the flow.`,
+
+    s1_4_ai: `The amount is car tax <b>187,000 won</b>. Pay it now? If you approve, I'll send <b>your own payment link</b> to your phone. I never see your card number or password.`,
+    s1_4_yes: `Yes, pay now`, s1_4_no: `No, not now`,
+    s1_4_noAi: `Okay. Nothing was paid. Tell me again whenever you need it.`,
+    s1_4_linkTitle: `Your payment link has arrived (example)`,
+    s1_4_linkDesc: `Payment approval only happens on your own phone. Never enter your password or card number on this screen.`,
+    s1_4_payApp: `○○ Pay · Verify it's you`,
+    s1_4_payNote: `Approve with something only you can do, like a fingerprint or face check. No real payment happens in this demo.`,
+    s1_4_approveBtn: `Approve myself (example)`,
+
+    s1_5_ai: `The payment confirmation text arrived. I organized it and saved it in <b>your KAMF payment record book</b>.`,
+    s1_5_smsTag: `SMS received · example`, smsSender: `○○ City`,
+    smsBody: `[○○ City] Car tax 187,000 won has been received. Paid 2 Jan 2027 21:15, payment no. EXAMPLE-000123. (example message)`,
+    recTitle: `My payment record book`, recBadge: `Paid (example)`,
+    recRows: [[`Tax`, `Car tax`], [`Amount`, `187,000 won`], [`Paid on`, `2 Jan 2027`], [`Stored`, `Original SMS + summary`]],
+    recFoot: `This is an example record. Real records follow the local government's receipt and your phone SMS.`,
+
+    cPrev: `← Back`, cNext: `Next →`, cAuto: `▶ Auto play`, cStop: `■ Stop`, cRestart: `↺ Restart`
+  }
+};
+
+const STEP_MS = [2600, 3800, 5800, 4800, 0];
+const KP_DIGITS = `1234567890`;
+const ICONS = {
+  phone: `<path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>`,
+  keypad: `<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h.01M12 8h.01M16 8h.01M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/>`,
+  sms: `<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5L12 13l8.5-5.5"/>`,
+  card: `<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18"/>`,
+  doc: `<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>`,
+  globe: `<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>`,
+  spark: `<path d="M12 3l1.8 4.9L19 9.7l-4.2 2.8L16 18l-4-2.8L8 18l1.2-5.5L5 9.7l5.2-1.8L12 3z"/>`
+};
+function ic(name, size){
+  const s = size || 18;
+  return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+}
+
+const state = { lang: `ko`, step: 1, auto: false, s1: { choice: null, kp: ``, kpManual: true } };
+let kpTimers = [];
+let autoTimer = null;
+
+function t(k){ return D[state.lang][k]; }
+function el(id){ return document.getElementById(id); }
+
+/* ── 말풍선 / 카드 조각 ─────────────────────────── */
+function bUser(html){
+  return `<div class="bub user"><span class="who">${t(`whoUser`)}</span><p>${html}</p></div>`;
+}
+function bAi(html){
+  return `<div class="ai-row"><span class="avatar" aria-hidden="true">AI</span><div class="bub ai"><span class="who">${t(`whoAi`)}</span><p>${html}</p></div></div>`;
+}
+
+/* ── ARS 원문 → AI 통역 2단 카드 ─────────────────────
+   위: 한국어 ARS 원문(언어와 무관하게 항상 한국어 고정)
+   아래: 선택한 언어로 AI가 옮긴 통역(한국어 탭에서는 쉬운 말 요약) */
+function arsDual(key){
+  const d = D[state.lang];
+  const orig = ARS_KO[key];
+  const tr = d.arsLines[key];
+  return `<div class="ars2" data-ars="${key}">`
+    + `<div class="ars2-raw"><div class="ars2-raw-h">${d.arsRawLabel}</div><p class="ars2-raw-t" lang="ko">“${orig}”</p></div>`
+    + `<div class="ars2-link" aria-hidden="true"><span class="arr">↓</span><span class="chip">${d.arsArrow}</span></div>`
+    + `<div class="ars2-tr${state.lang === `ko` ? ` is-ko` : ``}"><div class="ars2-tr-h">${ic(`spark`, 15)}<span>${d.arsTrHead}</span></div><p class="ars2-tr-t">“${tr}”</p><p class="ars2-keep">${d.arsKeepNote}</p></div>`
+    + `</div>`;
+}
+
+function infoCard(title, rows){
+  let h = `<div class="infocard"><div class="infocard-t">${ic(`doc`, 15)}<span>${title}</span></div><div class="infocard-rows">`;
+  rows.forEach(r => { h += `<div class="irow"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`; });
+  return h + `</div></div>`;
+}
+function amountCard(){
+  const rows = [[t(`amtTaxK`), t(`amtTaxV`)], [t(`amtNoK`), t(`amtNoV`)], [t(`amtDueK`), t(`amtDueV`)]];
+  let h = `<div class="amount"><div class="amount-top"><span>${t(`amtTitle`)}</span><span>${t(`chipExample`)}</span></div><div class="amount-body">`;
+  h += `<div class="amount-big"><span class="kl">${t(`amtAmtK`)}</span><span class="val">${t(`amtAmtV`)}</span></div>`;
+  rows.forEach(r => { h += `<div class="amount-row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`; });
+  h += `</div><div class="amount-foot">${t(`amtFoot`)}</div></div>`;
+  return h;
+}
+
+function renderS1(){
+  cancelKp();
+  const d = D[state.lang];
+  el(`s1step`).innerHTML = d.s1steps.map(function(label, i){
+    const n = i + 1;
+    const cls = n === state.step ? `cur` : (n < state.step ? `done` : ``);
+    return `<li><button type="button" class="step-dot ${cls}" data-action="step" data-step="${n}"${n === state.step ? ` aria-current="step"` : ``} aria-label="${n} / 5 · ${label}"><span class="num">${n}</span><span class="lbl">${label}</span></button></li>`;
+  }).join(``);
+
+  const st = el(`s1stage`);
+  let h = ``;
+
+  if(state.step === 1){
+    h = `<div class="chat">`
+      + bUser(t(`s1_1_user`))
+      + bAi(t(`s1_1_ai1`))
+      + bUser(t(`s1_1_user2`))
+      + bAi(t(`s1_1_ai2`))
+      + infoCard(t(`s1_1_cardTitle`), d.s1_1_cardRows)
+      + `</div>`;
+  }
+
+  if(state.step === 2){
+    h = `<div class="chat">`
+      + `<div class="callcard"><span class="call-ic">${ic(`phone`, 20)}</span><div class="call-tx"><b>${t(`s1_2_callTitle`)}</b><span>${t(`s1_2_callSub`)}</span></div></div>`
+      + arsDual(`menu`)
+      + bAi(t(`s1_2_ai`))
+      + `<div class="keylog"><span>${t(`s1_2_pressed`)}</span><span class="keycap">2</span></div>`
+      + `</div>`;
+  }
+
+  if(state.step === 3){
+    const keys = [`1`,`2`,`3`,`4`,`5`,`6`,`7`,`8`,`9`,`*`,`0`,`#`];
+    let kp = `<div class="keypad" id="keypad"><div class="kp-label">${ic(`keypad`, 15)}<span>${t(`kpLabel`)}</span></div>`
+      + `<div class="kp-display"><span class="kp-k">${t(`kpInput`)}</span><span class="kp-v" id="kpVal">—</span></div>`
+      + `<div class="keys">` + keys.map(k => `<button type="button" class="key" data-key="${k}" aria-label="${k}">${k}</button>`).join(``) + `</div>`
+      + `<div class="kp-actions"><button type="button" class="kbtn" id="kpClear">${t(`kpClear`)}</button><button type="button" class="kbtn" id="kpReplay">${t(`kpReplay`)}</button><button type="button" class="kbtn kbtn-ok" id="kpOk">${t(`kpOk`)}</button></div></div>`;
+    h = `<div class="chat">`
+      + arsDual(`ask`)
+      + bAi(t(`s1_3_ai`))
+      + kp
+      + `<div class="chat reveal" id="s3result" hidden>`
+        + arsDual(`result`)
+        + bAi(t(`s1_3_aiAmount`))
+        + amountCard()
+      + `</div>`
+      + `</div>`;
+  }
+
+  if(state.step === 4){
+    h = `<div class="chat">` + bAi(t(`s1_4_ai`)) + amountCard();
+    if(state.s1.choice === null || state.s1.choice === `no`){
+      h += `<div class="choice"><button type="button" class="btn btn-primary" id="btnYes">${t(`s1_4_yes`)}</button><button type="button" class="btn btn-ghost" id="btnNo">${t(`s1_4_no`)}</button></div>`;
+      if(state.s1.choice === `no`){ h += bAi(t(`s1_4_noAi`)); }
+    } else {
+      h += `<div class="linkcard"><div class="lc-head">${ic(`card`, 16)}<b>${t(`s1_4_linkTitle`)}</b></div>`
+        + `<p class="lc-desc">${t(`s1_4_linkDesc`)}</p>`
+        + `<div class="mockpay"><div class="mp-top"><span class="mp-dot"></span><b>${t(`s1_4_payApp`)}</b></div>`
+        + `<p>${t(`s1_4_payNote`)}</p>`
+        + `<button type="button" class="btn btn-primary btn-block" id="btnApprove">${t(`s1_4_approveBtn`)}</button></div></div>`;
+    }
+    h += `</div>`;
+  }
+
+  if(state.step === 5){
+    const sms = `<div class="sms"><div class="sms-head"><span class="sms-av">${ic(`sms`, 18)}</span><div><b>${t(`smsSender`)}</b><span class="sms-tag">${t(`s1_5_smsTag`)}</span></div></div><div class="sms-body">${t(`smsBody`)}</div></div>`;
+    let rec = `<div class="record"><div class="rec-head"><b>${t(`recTitle`)}</b><span class="rec-badge">${t(`recBadge`)}</span></div>`;
+    d.recRows.forEach(r => { rec += `<div class="rec-row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`; });
+    rec += `<div class="rec-foot">${t(`recFoot`)}</div></div>`;
+    h = `<div class="chat">` + sms + bAi(t(`s1_5_ai`)) + rec + `</div>`;
+  }
+
+  st.innerHTML = h;
+
+  if(state.step === 3){
+    bindKeypad();
+    if(state.s1.kpManual){
+      kpSet(state.s1.kp);
+      revealS3(false);
+    } else {
+      startKeypadDemo();
+    }
+  }
+  if(state.step === 4){ bindStep4(); }
+}
+
+/* ── 키패드 ─────────────────────────── */
+function cancelKp(){ kpTimers.forEach(function(x){ clearTimeout(x); }); kpTimers = []; }
+function kpSet(v){ const n = el(`kpVal`); if(n){ n.textContent = (v === `` || v == null) ? `—` : v; } }
+function kpFlash(node){ if(!node) return; node.classList.add(`flash`); setTimeout(function(){ node.classList.remove(`flash`); }, 130); }
+
+function hideS3(){
+  const res = el(`s3result`); if(!res) return;
+  res.hidden = true; res.classList.remove(`show`);
+}
+function revealS3(animate){
+  const res = el(`s3result`); if(!res) return;
+  if(res.hidden) res.hidden = false;
+  if(animate !== false) res.classList.add(`show`);
+}
+
+function startKeypadDemo(){
+  cancelKp();
+  state.s1.kpManual = false;
+  state.s1.kp = ``;
+  kpSet(``);
+  const res = el(`s3result`); if(res){ res.hidden = true; res.classList.remove(`show`); }
+  let at = 420;
+  KP_DIGITS.split(``).forEach(function(dg){
+    kpTimers.push(setTimeout(function(){
+      const key = document.querySelector(`#keypad .key[data-key="${dg}"]`);
+      kpFlash(key);
+      state.s1.kp += dg;
+      kpSet(state.s1.kp);
+    }, at));
+    at += 115;
+  });
+  kpTimers.push(setTimeout(function(){ kpFlash(el(`kpOk`)); revealS3(); }, at + 260));
+}
+
+function bindKeypad(){
+  const kp = el(`keypad`); if(!kp) return;
+  kp.querySelectorAll(`.key`).forEach(function(btn){
+    btn.addEventListener(`click`, function(){
+      if(!state.s1.kpManual){ cancelKp(); state.s1.kpManual = true; state.s1.kp = ``; hideS3(); }
+      if(state.s1.kp.length < 14) state.s1.kp += btn.getAttribute(`data-key`);
+      kpSet(state.s1.kp);
+    });
+  });
+  const cl = el(`kpClear`);
+  if(cl) cl.addEventListener(`click`, function(){ cancelKp(); state.s1.kpManual = true; state.s1.kp = ``; kpSet(``); hideS3(); });
+  const rp = el(`kpReplay`);
+  if(rp) rp.addEventListener(`click`, function(){ startKeypadDemo(); });
+  const ok = el(`kpOk`);
+  if(ok) ok.addEventListener(`click`, function(){ cancelKp(); state.s1.kpManual = true; kpFlash(ok); revealS3(); });
+}
+
+/* ── 4단계: 본인 승인 ─────────────────────────── */
+function bindStep4(){
+  const yes = el(`btnYes`), no = el(`btnNo`), ap = el(`btnApprove`);
+  if(yes) yes.addEventListener(`click`, function(){ state.s1.choice = `yes`; renderS1(); });
+  if(no) no.addEventListener(`click`, function(){ state.s1.choice = (state.s1.choice === `no`) ? null : `no`; renderS1(); });
+  if(ap) ap.addEventListener(`click`, function(){ ap.disabled = true; setTimeout(function(){ goStep(5); }, 160); });
+}
+
+function renderCtrl(){
+  const d = D[state.lang];
+  el(`ctrlInfo`).textContent = state.step + ` / 5 · ` + d.s1steps[state.step - 1];
+  const prev = el(`btnPrev`), next = el(`btnNext`), auto = el(`btnAuto`);
+  prev.textContent = d.cPrev; prev.disabled = state.step === 1;
+  next.textContent = state.step === 5 ? d.cRestart : d.cNext;
+  auto.textContent = state.auto ? d.cStop : d.cAuto;
+  auto.classList.toggle(`on`, state.auto);
+  auto.setAttribute(`aria-pressed`, state.auto ? `true` : `false`);
+}
+
+function focusArs(){
+  const n = document.querySelector(`#s1stage .ars2`);
+  if(!n) return;
+  try { n.scrollIntoView({ behavior: `smooth`, block: `start` }); } catch(e) { n.scrollIntoView(); }
+}
+
+function goStep(n){
+  n = Math.max(1, Math.min(5, n));
+  if(n !== state.step){
+    state.s1.choice = null;
+    state.s1.kp = ``;
+    state.s1.kpManual = false;
+  }
+  state.step = n;
+  if(n === 5 && state.auto) state.auto = false;
+  renderS1();
+  renderCtrl();
+  /* 2단계(ARS 원문 → AI 통역)는 카드 전체가 한 화면에 들어오도록 원문 카드 위치로 이동 */
+  if(n === 2) setTimeout(focusArs, 80);
+  if(state.auto) scheduleAuto(); else clearTimeout(autoTimer);
+}
+
+function scheduleAuto(){
+  clearTimeout(autoTimer);
+  if(!state.auto || state.step >= 5) return;
+  const ms = STEP_MS[state.step - 1] || 3000;
+  autoTimer = setTimeout(function(){
+    if(!state.auto) return;
+    if(state.step < 5) goStep(state.step + 1);
+  }, ms);
+}
+
+function toggleAuto(){
+  state.auto = !state.auto;
+  if(state.auto && state.step === 5){
+    state.step = 1; state.s1.choice = null; state.s1.kp = ``; state.s1.kpManual = false;
+    renderS1();
+  }
+  renderCtrl();
+  if(state.auto) scheduleAuto(); else clearTimeout(autoTimer);
+}
+
+function applyStatic(){
+  const d = D[state.lang];
+  document.documentElement.lang = (state.lang === `zh`) ? `zh-Hans` : state.lang;
+  document.title = d.docTitle;
+  document.querySelectorAll(`[data-i18n]`).forEach(function(n){
+    const k = n.getAttribute(`data-i18n`);
+    if(d[k] != null) n.textContent = d[k];
+  });
+  document.querySelectorAll(`[data-i18n-aria]`).forEach(function(n){
+    const k = n.getAttribute(`data-i18n-aria`);
+    if(d[k] != null) n.setAttribute(`aria-label`, d[k]);
+  });
+  document.querySelectorAll(`.lang-btn`).forEach(function(b){
+    const on = b.getAttribute(`data-lang`) === state.lang;
+    b.classList.toggle(`on`, on);
+    b.setAttribute(`aria-pressed`, on ? `true` : `false`);
+  });
+}
+
+function setLang(l){
+  if(!D[l] || l === state.lang) return;
+  state.lang = l;
+  applyStatic();
+  renderS1();
+  renderCtrl();
+  /* 2단계에서 언어를 바꾸면 바뀐 통역 카드까지 한 화면에 다시 맞춘다 */
+  if(state.step === 2) setTimeout(focusArs, 120);
+}
+
+document.addEventListener(`click`, function(e){
+  const a = e.target.closest(`[data-action]`);
+  if(!a || a.disabled) return;
+  const act = a.getAttribute(`data-action`);
+  if(act === `step`){ state.auto = false; goStep(parseInt(a.getAttribute(`data-step`), 10)); }
+});
+
+function init(){
+  applyStatic();
+  renderS1();
+  renderCtrl();
+  document.querySelectorAll(`.lang-btn`).forEach(function(b){
+    b.addEventListener(`click`, function(){ setLang(b.getAttribute(`data-lang`)); });
+  });
+  el(`btnPrev`).addEventListener(`click`, function(){
+    if(state.step > 1){ state.auto = false; goStep(state.step - 1); }
+  });
+  el(`btnNext`).addEventListener(`click`, function(){
+    state.auto = false;
+    if(state.step < 5) goStep(state.step + 1); else goStep(1);
+  });
+  el(`btnAuto`).addEventListener(`click`, toggleAuto);
+}
+
+if(document.readyState === `loading`){ document.addEventListener(`DOMContentLoaded`, init); } else { init(); }
+
+})();
+</script>
+</body>
+</html>
