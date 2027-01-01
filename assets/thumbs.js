@@ -408,11 +408,17 @@
      기존 cat-thumbs(33버킷)·thumbs(53키) 를 유지한 '세부 업종 레이어'로, 실제 사장 사진이 없을 때만 먼저 쓴다.
      글자 노출 qa_flags 2종(exterior-signage·korean-restaurant)은 매핑에서 빠져 있다. */
   function industryPhoto(it) {
+    /* 2027-01-01 (sw v295) — 주유소 브랜드별 대표 이미지 5종(assets/gas-brand). 매칭 없으면 아래 v294 세부 업종 사진으로. */
+    if (it && window.KAMF_GAS_BRANDS) { try { var gb = window.KAMF_GAS_BRANDS.match(it); if (gb) return gb; } catch (e) {} }
     var D = window.KAMF_INDUSTRY_PHOTOS;
     if (!D || !it) return '';
     try {
       var u = (typeof D.match === 'function') ? D.match(it) : (D.matchCat(it) || D.matchName(it));
-      return u || '';
+      /* 2027-01-01 (sw v295) — /p/?code=.. 처럼 하위 경로 페이지에서 'assets/...' 상대경로가
+         /p/assets/... 로 풀려 404 나던 것 수정: 사이트 루트 절대경로('/assets/...')로 보정한다. */
+      u = u ? String(u) : '';
+      if (u && u.charAt(0) !== '/' && u.indexOf('assets/') === 0) u = '/' + u;
+      return u;
     } catch (e) { return ''; }
   }
   /* 상세 히어로·/p/ 히어로의 임시 대표 이미지 URL — 세부 업종 사진 → 없으면 기존 cat-thumbs 버킷. */

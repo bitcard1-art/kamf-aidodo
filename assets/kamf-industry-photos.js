@@ -7,7 +7,7 @@
    - 방어: '호프/호프집/생맥주/맥주/치킨호프' → hof-pub · '화장품(소매)' → 없음(기존 cosmetics 버킷) · '기술 서비스' → 없음(기존 service 버킷).
 */
 window.KAMF_INDUSTRY_PHOTOS = {
- "version": "2027-01-01.1",
+ "version": "2027-01-01.2",
  "base": "assets/industry-photos/",
  "byId": {
   "galbitang": "assets/industry-photos/galbitang.webp",
@@ -2121,6 +2121,17 @@ window.KAMF_INDUSTRY_PHOTOS = {
   /* 1글자 라벨('바'·'펍')은 다른 낱말 속에서 잘못 걸리므로 제외. 빈 배열([]) 라벨은 '전용 사진 없음' 표지로 남긴다. */
   var LABELS = Object.keys(D.byCat5).filter(function (k) { return k.length >= 2; }).sort(function (a, b) { return b.length - a.length; });
   function badId(id) { return !!(D.flags && D.flags[id] && D.flags[id].some(function (f) { return String(f).indexOf('visible_korean_text') === 0; })); }
+  /* 2027-01-01 (sw v295) — 반환 URL 은 항상 사이트 루트 절대경로('/assets/...').
+     v294 는 'assets/industry-photos/...' 상대경로라 /p/?code=.. 페이지에서 /p/assets/... 로 풀려 404 가 났다. */
+  function abs(u) {
+    u = u ? String(u) : '';
+    if (u && u.charAt(0) !== '/' && u.indexOf('assets/') === 0) u = '/' + u;
+    return u;
+  }
+  /* 2027-01-01 (sw v295) — 주유·LPG충전·가스충전·가정용 연료 소매업은 '소매' 라벨만 보고 일반 소매(의류 retail) 사진으로
+     떨어지던 오매칭(속촌LPG충전소) 수정: 연료 판매 문맥이면 gas-station 으로 먼저 보낸다. 브랜드 상호가 있으면
+     thumbs.js industryPhoto 의 KAMF_GAS_BRANDS 훅이 이 함수보다 먼저 본다. */
+  var FUEL_RE = /LPG|가스\s?충전|가정용\s?연료|연료\s?소매|석유\s?(?:판매|및|대체연료)|주유\s?소|주유\s?점|셀프\s?주유/i;
   /* 대분류 → 세부 순서로 이어 붙여 '가장 오른쪽 = 가장 세부 라벨' 이 되게 한다(초안은 순서가 반대여서 '음식' 같은 대분류가 뽑혔다). */
   function blob(it) {
     return [it && it.catL, it && it.catM, it && it.catS, it && it.sub_industry, it && it.basic_category, it && it.category, it && it.industry]
@@ -2142,6 +2153,8 @@ window.KAMF_INDUSTRY_PHOTOS = {
   D.matchCat = function (it) {
     var s = blob(it);
     if (!s) return '';
+    /* 주유·LPG·가스 충전·가정용 연료 소매 → gas-station (소매 라벨의 의류/retail 사진으로 떨어지지 않게 먼저) */
+    if (FUEL_RE.test(s)) return abs(D.byId['gas-station'] || (D.base + 'gas-station.webp'));
     /* 독서실·스터디 카페는 '카페' 라벨이 걸려 cafe 사진이 되기 쉬움 → 세부 사진 없음으로 두고 기존 edu 버킷(cat-thumbs/edu) 폴백 */
     if (/독서실|스터디s?카페/.test(s)) return '';
     var lb = pickLabel(s);
@@ -2149,7 +2162,7 @@ window.KAMF_INDUSTRY_PHOTOS = {
     var list = D.byCat5[lb] || [];
     for (var j = 0; j < list.length; j++) {
       var id = list[j].split('/').pop().replace('.webp', '');
-      if (!badId(id)) return list[j];
+      if (!badId(id)) return abs(list[j]);
     }
     return '';
   };
@@ -2159,7 +2172,7 @@ window.KAMF_INDUSTRY_PHOTOS = {
     var u = ind && D.byCoIndustry ? D.byCoIndustry[ind] : '';
     if (!u) return '';
     var id = String(u).split('/').pop().replace('.webp', '');
-    return badId(id) ? '' : u;
+    return badId(id) ? '' : abs(u);
   };
   /* 상호 키워드 → 세부 대표사진 URL (없으면 ''). */
   D.matchName = function (it) {
@@ -2172,7 +2185,7 @@ window.KAMF_INDUSTRY_PHOTOS = {
         if (kw && kw.length >= 2 && nm.indexOf(kw) >= 0 && kw.length > bestScore) { best = id; bestScore = kw.length; }
       });
     });
-    return best ? (D.byId[best] || '') : '';
+    return best ? abs(D.byId[best] || '') : '';
   };
   /* 통합 매칭 — 세부 업종 라벨 → (기업 라벨) → 상호 키워드. */
   D.match = function (it) {

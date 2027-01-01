@@ -19023,14 +19023,53 @@
   /* 모바일 390px 헤더 — 계정 위젯의 MY 배지(.aw-my)까지 나오면 사장님 모드 헤더가 넘치므로,
      430px 이하에서는 배지를 숨긴다(위젯 open shadow root 에 스타일만 주입, 2026-12-19).
      데스크톱에서도 MY 배지 때문에 사장님 헤더가 넘치는 경우(비한국어 라벨)에만 그때 배지를 줄인다. */
+  /* 2027-01-01 (sw v295) — 로그인 아바타(계정 위젯 .aw-av) 이니셜 2글자('김사')가 20px 원에서 잘려
+     ('김사…') 보이던 것 정리: 아바타에는 첫 글자 1자만(예: '김') 또렷하게 보이게 한다.
+     계정 위젯은 open shadow root 로 그리므로 호스트 페이지에서 shadowRoot 안 style·text 만 보정한다. */
+  function kamfAvatarInitial(s) {
+    s = String(s || '').trim();
+    if (!s) return '';
+    try { var a = Array.from(s); return a[0] || ''; } catch (e) { return s.charAt(0); }
+  }
+  function kamfCleanAccountAvatar(root) {
+    if (!root) return;
+    try {
+      var avs = root.querySelectorAll('.aw-av');
+      for (var i = 0; i < avs.length; i++) {
+        var av = avs[i], t = String(av.textContent || '').trim();
+        if (!t) continue;
+        var one = kamfAvatarInitial(t);
+        if (one && one !== t) {
+          if (!av.getAttribute('data-kamf-full')) av.setAttribute('data-kamf-full', t);
+          av.textContent = one;
+        }
+      }
+    } catch (e) {}
+  }
   function fitAccountWidgetShadow() {
-    var base = '@media (max-width:430px){.aw-btn{gap:4px;padding:0 7px}.aw-my{display:none}}';
+    var base = '@media (max-width:430px){.aw-btn{gap:4px;padding:0 7px}.aw-my{display:none}}' +
+      '.aw-av{font-size:11px;letter-spacing:0;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:clip}';
     var hosts = document.querySelectorAll('[data-aidodo-account]');
     hosts.forEach(function (host) {
       if (!host.shadowRoot) return;
       var st = host.shadowRoot.querySelector('style[data-kamf-fit]');
       if (!st) { st = document.createElement('style'); st.setAttribute('data-kamf-fit', ''); host.shadowRoot.appendChild(st); }
       if (st.textContent !== base) st.textContent = base;
+      kamfCleanAccountAvatar(host.shadowRoot);
+      try {
+        if (!host.shadowRoot.__kamfAvObs && window.MutationObserver) {
+          var mo = new MutationObserver(function () {
+            try {
+              var s2 = host.shadowRoot.querySelector('style[data-kamf-fit]');
+              if (!s2) { s2 = document.createElement('style'); s2.setAttribute('data-kamf-fit', ''); host.shadowRoot.appendChild(s2); }
+              if (s2.textContent !== base) s2.textContent = base;
+              kamfCleanAccountAvatar(host.shadowRoot);
+            } catch (e) {}
+          });
+          mo.observe(host.shadowRoot, { childList: true, subtree: true, characterData: true });
+          host.shadowRoot.__kamfAvObs = mo;
+        }
+      } catch (e) {}
     });
     var ownerApp = document.getElementById('ownerApp');
     var hdr = document.querySelector('#ownerApp .hdr-in');
