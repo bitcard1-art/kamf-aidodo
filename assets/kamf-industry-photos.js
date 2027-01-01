@@ -2273,11 +2273,14 @@ window.KAMF_INDUSTRY_PHOTOS = {
     });
     return best ? abs(D.byId[best] || '') : '';
   };
-  /* 통합 매칭 — ① 기업 라벨(기업 DB) → ② 연료 판매 → ③ 상호·업종 키워드 우선(방어) → ④ 세부 업종 라벨 → ⑤ 상호 키워드. */
+  /* 통합 매칭 — ① 연료 판매(기업 카드 포함) → ② 상호·업종 키워드 우선(방어) → ③ 기업 라벨(기업 DB) → ④ 세부 업종 라벨 → ⑤ 상호 키워드. */
   D.match = function (it) {
     if (!it) return '';
     var isCo = !!(it.db_source === 'kr_companies' || it.kind === 'company');
-    if (!isCo && FUEL_RE.test(blob(it))) return abs(D.byId['gas-station'] || (D.base + 'gas-station.webp'));
+    /* 2027-01-02 (sw v297) — 연료 판매 문맥은 기업(kr_companies) 카드에도 먼저 적용한다.
+       기업 카드 '민속촌LPG충전소'(industry=물류·포워딩 · sub_industry=운송장비용 기타 가스 충전업)가
+       matchCo(물류·포워딩→logistics-warehouse)로 가던 것을 gas-station 으로 (v295 LPG 회귀 유지). */
+    if (FUEL_RE.test(blob(it))) return abs(D.byId['gas-station'] || (D.base + 'gas-station.webp'));
     /* ① 상호·업종 키워드 우선(기업 포함) — 분류가 틀려도 상호가 말하는 업종으로 먼저 가고,
        전용 사진이 아직 없으면 '' 로 막아 대분류 사진으로 떨어지지 않게 한다. */
     var g = guardHitCore(it);
