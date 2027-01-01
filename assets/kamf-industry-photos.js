@@ -2201,7 +2201,7 @@ window.KAMF_INDUSTRY_PHOTOS = {
     ['furniture-store', /가구/],
     ['bookstore', /서점|책방/],
     ['optical-shop', /안경원|안경점|안경사|안경(?!주)|콘택트\s?렌즈/],
-    ['mobile-store', /휴대폰|핸드폰|통신|대리점/],
+    ['mobile-store', /휴대폰|핸드폰|모바일|통신|대리점/],
     ['nursing-home', /요양원|요양병원/],
     ['karaoke', /노래방/]
   ];
