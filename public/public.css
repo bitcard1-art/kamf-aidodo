@@ -107,7 +107,8 @@ section[id], #report, #issues, #draftResult, #bizSection { scroll-margin-top: 72
 .hero { padding: 6px 2px 10px; }
 .hero h1 { font-size: 1.6rem; line-height: 1.3; margin: 8px 0 6px; letter-spacing: -.01em; }
 .hero p { margin: 0 0 6px; color: var(--muted); font-size: 1rem; }
-.kicker { display: inline-block; margin: 0; padding: 2px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 800; font-size: .85rem; }
+.kicker { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 800; font-size: .85rem; white-space: nowrap; }
+.hero #homeLead { font-size: .95rem; margin: 2px 0 0; }
 
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; margin: 12px 0; }
 
@@ -194,6 +195,43 @@ p.hint { color: var(--muted); font-size: .95rem; margin: 6px 0 0; }
 .detail-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 6px; }
 .detail-title { font-size: 1.75rem; line-height: 1.25; margin: 8px 0 0; }
 .detail-sido { color: var(--muted); font-weight: 700; margin: 2px 0 0; }
+.detail-badges { margin: 8px 0 0; }
+.detail-badges .badge { font-size: .95rem; padding: 6px 12px; }
+
+/* 일반구 1줄 + 열기 */
+.parent-line {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 12px; padding: 10px 12px 10px 14px;
+  border-radius: 14px; background: var(--brand-soft); border: 1px solid #b9cdea; color: var(--brand);
+  font-weight: 700; font-size: 1.02rem;
+}
+.parent-open {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  min-height: 48px; padding: 0 14px; border-radius: 12px;
+  border: 2px solid var(--brand-2); background: #fff; color: var(--brand); font-weight: 800; text-decoration: none;
+}
+.parent-open:hover { background: var(--brand-soft); text-decoration: none; }
+
+/* 접힘 — 자세히 보기 · 안내 및 유의사항 */
+details.more { margin-top: 10px; }
+details.more > summary {
+  cursor: pointer; min-height: 48px; padding: 12px 2px;
+  font-weight: 800; font-size: 1rem; color: var(--brand);
+}
+details.more > p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+details.more > p.hint { margin-top: 6px; }
+details.more > p.no-proxy, details.more p.no-proxy { margin-top: 8px; color: var(--warn-ink); font-size: 1rem; }
+details.more > ol.steps { margin-top: 10px; }
+details.more > .btn { margin-top: 10px; }
+details.more.card { padding: 10px 16px; }
+details.more.card > summary { font-size: 1rem; }
+
+/* 민원 초안 결과 — 맨 위 핵심 */
+.receipt-box { align-items: center; }
+.receipt-box .badge { font-size: .95rem; padding: 5px 12px; }
+.not-official { margin: 8px 0 0; font-weight: 900; font-size: 1.15rem; color: var(--danger-ink); }
+.official-none { margin: 4px 0 0; color: var(--muted); font-size: .98rem; font-weight: 700; }
+.btn-copy { min-height: 64px; font-size: 1.15rem; margin-top: 12px; }
 
 .kv { margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 8px; }
 .kv div { border-top: 1px solid var(--line); padding-top: 8px; }
@@ -295,6 +333,9 @@ details.biz[open] > summary .caret { transform: rotate(90deg); }
 
 .foot { margin-top: 26px; padding: 14px 4px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
 .foot p { margin: 6px 0; }
+.foot .foot-line { color: var(--ink); font-weight: 700; }
+.foot details.more { margin-top: 2px; }
+.foot details.more > summary { color: var(--muted); min-height: 44px; padding: 8px 2px; font-size: .9rem; font-weight: 700; }
 .src { font-size: .88rem; color: var(--muted); margin-top: 8px; }
 
 .toast {

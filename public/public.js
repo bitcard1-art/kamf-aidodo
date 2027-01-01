@@ -13,6 +13,8 @@
   var CAT_EMOJI = { '누수': '💧', '하수역류': '🚿', '빗물받이': '🌧️', '포트홀': '🕳️', '가로등': '💡', '쓰레기': '🗑️' };
   var CHECKDATE = '2027-01-01';
   var BADGE = '기관 미확인';
+  /* 홈 부제 — 390px에서 1줄 (초간결) */
+  var HOME_LEAD = '지자체를 고르면 공식 창구가 열려요.';
 
   /* brief 고정 문장 — 그대로 쓴다 */
   var NO_PROXY = '접수 대행·자동 민원 제출이 아닙니다. 실제 민원 접수는 국민신문고·안전신문고·정부24 또는 지자체 공식 창구로 직접 진행해 주세요.';
@@ -142,9 +144,12 @@
   function renderFoot() {
     var f = $('pubFoot'); if (!f) return;
     f.innerHTML =
-      '<p>' + esc(DISCLAIMER) + '</p>' +
-      '<p>' + esc(BOUNDARY) + '</p>' +
-      '<p>캄프는 공공기관이 아닙니다 — \'' + esc(BADGE) + '\' 배지·출처·확인일(' + esc(CHECKDATE) + ') 고정, 혜택알리미·정책자금 등 사칭에 주의하세요.</p>' +
+      '<p class="foot-line">캄프는 공공기관이 아니며, 기관 대신 접수하지 않습니다.</p>' +
+      '<details class="more foot-more"><summary>안내 및 출처</summary>' +
+        '<p>' + esc(DISCLAIMER) + '</p>' +
+        '<p>' + esc(BOUNDARY) + '</p>' +
+        '<p>' + esc(BADGE) + ' 배지·출처·확인일(' + esc(CHECKDATE) + ') 고정 — 혜택알리미·정책자금 등 사칭에 주의하세요.</p>' +
+      '</details>' +
       '<p>© 2026 KRSYS Inc. · AIDODO (aidodo.kr) · b2b@aidodo.kr · <a href="/" target="_blank" rel="noopener">캄프 홈</a></p>';
   }
 
@@ -154,14 +159,14 @@
   function renderHomeShell() {
     viewHome.innerHTML =
       '<div class="hero">' +
-        '<p class="kicker">KAMF 공공 안내 · ' + esc(BADGE) + ' · 확인일 ' + esc(CHECKDATE) + '</p>' +
-        '<h1 id="homeTitle">전국 지자체 공식 창구 찾기</h1>' +
-        '<p id="homeLead">전국 지방자치단체와 부록 일반구를 한 곳에서 찾습니다. 지자체를 고르면 공식 창구와 생활불편 민원 초안·소상공인24 공고를 볼 수 있습니다.</p>' +
+        '<p class="kicker">' + esc(BADGE) + ' · ' + esc(CHECKDATE) + '</p>' +
+        '<h1 id="homeTitle">전국 지자체 공식 창구</h1>' +
+        '<p id="homeLead">' + esc(HOME_LEAD) + '</p>' +
       '</div>' +
       '<div class="card search-card">' +
         '<form class="search-row" id="searchForm" role="search" novalidate>' +
           '<label class="sr-only" for="qInput">지자체 이름으로 찾기</label>' +
-          '<input id="qInput" name="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="지자체 이름을 적어 주세요 (옛 이름도 됩니다)" aria-label="지자체 이름으로 찾기">' +
+          '<input id="qInput" name="q" type="search" inputmode="search" autocomplete="off" enterkeyhint="search" placeholder="지자체 이름 입력" aria-label="지자체 이름으로 찾기">' +
           '<button type="submit" class="btn btn-primary" id="searchBtn">찾기</button>' +
         '</form>' +
         '<div class="chip-row" id="sidoChips" role="group" aria-label="시·도 고르기"></div>' +
@@ -186,7 +191,7 @@
       S.sidos.forEach(function (sd) {
         b += '<button type="button" class="chip" data-kind="sido" data-val="' + esc(sd) + '" aria-pressed="' + (S.sido === sd ? 'true' : 'false') + '">' + esc(sd) + '</button>';
       });
-      sc.innerHTML = '<p class="lbl">지역(시·도)</p><div class="chip-scroll">' + b + '</div>';
+      sc.innerHTML = '<p class="lbl">시·도</p><div class="chip-scroll">' + b + '</div>';
     }
     if (lc) {
       var m = S.counts.metro != null ? ' ' + S.counts.metro : '';
@@ -195,40 +200,26 @@
       var h2 = '<button type="button" class="chip" data-kind="level" data-val="" aria-pressed="' + (S.level === '' ? 'true' : 'false') + '">전체</button>';
       h2 += '<button type="button" class="chip" data-kind="level" data-val="metropolitan" aria-pressed="' + (S.level === 'metropolitan' ? 'true' : 'false') + '">광역' + m + '</button>';
       h2 += '<button type="button" class="chip" data-kind="level" data-val="basic" aria-pressed="' + (S.level === 'basic' ? 'true' : 'false') + '">기초' + bb + '</button>';
-      h2 += '<button type="button" class="chip" data-kind="level" data-val="appendix" aria-pressed="' + (S.level === 'appendix' ? 'true' : 'false') + '">부록 일반구' + a + '</button>';
+      h2 += '<button type="button" class="chip" data-kind="level" data-val="appendix" aria-pressed="' + (S.level === 'appendix' ? 'true' : 'false') + '">일반구' + a + '</button>';
       lc.innerHTML = '<p class="lbl">구분</p><div class="chip-scroll">' + h2 + '</div>';
     }
   }
 
   function renderLead() {
     var el = $('homeLead'); if (!el) return;
-    var parts = [];
-    if (S.counts.metro != null || S.counts.basic != null) {
-      parts.push('전국 ' + num(S.counts.metro) + '개 광역 + ' + num(S.counts.basic) + '개 기초');
-    } else {
-      parts.push('전국 지방자치단체');
-    }
-    var lead = parts[0];
-    if (S.counts.appendix != null) lead += ' · 부록 일반구 ' + num(S.counts.appendix) + '곳';
-    lead += '을 같은 방식으로 찾습니다. 지자체를 고르면 공식 창구와 생활불편 민원 초안·소상공인24 공고를 볼 수 있습니다.';
-    el.textContent = lead;
+    el.textContent = HOME_LEAD;
   }
 
   function officeCard(o, isAppendix) {
-    var alias = [];
-    if (o.former_name) alias.push('옛 이름: ' + o.former_name);
-    if (Array.isArray(o.aliases) && o.aliases.length) alias.push('다른 이름: ' + o.aliases.slice(0, 4).join(', '));
+    /* 카드 1장 = 이름 + 기관 미확인 배지 + 1줄(시·도 · 구분)만 — 날짜는 상단에 1번 */
     var sub = [];
     if (o.sido) sub.push(o.sido);
-    sub.push(o.level || (isAppendix ? '일반구' : '지자체'));
-    if (isAppendix || o.appendix) sub.push('부록 일반구 · 243 집계 제외' + (o.parent_name ? ' · 상위 ' + o.parent_name : ''));
-    sub.push('확인일 ' + (o.checked_at || CHECKDATE));
+    var lvl = o.level || (isAppendix ? '일반구' : '');
+    if (lvl && lvl !== o.sido) sub.push(lvl);
     return '<li><a class="office-card' + (isAppendix || o.appendix ? ' is-appendix' : '') + '" href="?office=' + encodeURIComponent(o.id) + '" data-office="' + esc(o.id) + '">' +
       '<span class="oc-top"><span class="oc-name">' + esc(o.name || '') + '</span>' +
-      '<span class="badge badge-warn">' + esc(o.verify_badge || BADGE) + '</span>' +
-      (o.appendix || isAppendix ? '<span class="badge badge-plain">일반구(부록)</span>' : '') + '</span>' +
-      '<p class="oc-sub">' + esc(sub.join(' · ')) + '</p>' +
-      (alias.length ? '<p class="oc-alias">' + esc(alias.join(' · ')) + '</p>' : '') +
+      '<span class="badge badge-warn">' + esc(o.verify_badge || BADGE) + '</span></span>' +
+      (sub.length ? '<p class="oc-sub">' + esc(sub.join(' · ')) + '</p>' : '') +
       '</a></li>';
   }
 
@@ -249,7 +240,7 @@
     if (S.listLoading && !S.results.length) {
       meta.innerHTML = '<b>찾는 중…</b>';
       notice.innerHTML = '';
-      list.innerHTML = '<li><div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>지자체 목록을 불러오고 있습니다…</div></li>';
+      list.innerHTML = '<li><div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>불러오는 중…</div></li>';
       more.innerHTML = '';
       return;
     }
@@ -265,13 +256,13 @@
     var appList = [];
     if (S.level === 'appendix') {
       appList = S.results;
-      meta.innerHTML = '<b>부록 일반구 ' + num(appList.length) + '곳</b><span>자치구·기초자치단체가 아닌 일반구 — 243개 정본 집계에는 들어가지 않습니다.</span>';
+      meta.innerHTML = '<b>일반구 ' + num(appList.length) + '곳</b>';
     } else if (S.level !== '' ) {
-      meta.innerHTML = '<b>' + (filtered ? '조건에 맞는 곳 ' + num(S.total) + '곳' : '전국 ' + num(S.total) + '곳') + '</b><span>' + (filtered ? '검색·선택한 조건의 결과입니다.' : '') + '</span>';
+      meta.innerHTML = '<b>' + (filtered ? '조건에 맞는 곳 ' + num(S.total) + '곳' : '전국 ' + num(S.total) + '곳') + '</b>';
     } else {
       if (!S.hasMore && !S.listLoading) appList = appendixMatches().filter(function (a) { return !S.results.some(function (r) { return r.id === a.id; }); });
-      meta.innerHTML = '<b>' + (S.listReady ? (filtered ? '조건에 맞는 곳 ' + num(S.total) + '곳' : '전국 ' + num(S.total) + '곳 중 ' + num(S.results.length) + '곳 표시') : '찾는 중…') + '</b>' +
-        '<span>' + (appList.length ? ' + 부록 일반구 ' + num(appList.length) + '곳' : '') + '</span>';
+      meta.innerHTML = '<b>' + (S.listReady ? (filtered ? '조건에 맞는 곳 ' + num(S.total) + '곳' : '전국 ' + num(S.total) + '곳') : '찾는 중…') + '</b>' +
+        '<span>' + (S.listReady ? (filtered ? '' : num(S.results.length) + '곳 표시') + (appList.length ? ' · 일반구 ' + num(appList.length) + '곳' : '') : '') + '</span>';
     }
 
     /* 옛 이름 안내 — 검색어가 다른 이름(별칭)과 같고 이름은 다르면 */
@@ -286,8 +277,8 @@
         if (al.some(function (a) { return norm(a) === qn; })) { hit = o; break; }
       }
       if (hit) {
-        hint += '<div class="notice notice-info" style="margin-top:10px"><p>‘' + esc(S.q) + '’은(는) 옛 이름·다른 이름입니다 → <b>' + esc(hit.name) + '</b>(' + esc(hit.sido || '') + ')로 안내합니다.</p>' +
-          '<p style="margin-top:8px"><a class="btn btn-primary btn-sm" href="?office=' + encodeURIComponent(hit.id) + '" data-office="' + esc(hit.id) + '">' + esc(hit.name) + ' 상세 열기 →</a></p></div>';
+        hint += '<div class="notice notice-info" style="margin-top:10px"><p>‘' + esc(S.q) + '’은(는) 옛 이름 → <b>' + esc(hit.name) + '</b></p>' +
+          '<p style="margin-top:8px"><a class="btn btn-primary btn-sm" href="?office=' + encodeURIComponent(hit.id) + '" data-office="' + esc(hit.id) + '">' + esc(hit.name) + ' 열기 →</a></p></div>';
       }
     }
     if (S.appendixErr) hint += '<div class="notice notice-warn" style="margin-top:10px"><p>부록 일반구 목록을 읽지 못했습니다. (' + esc(S.appendixErr) + ')</p></div>';
@@ -301,20 +292,20 @@
     } else {
       html = S.results.map(function (o) { return officeCard(o, false); }).join('');
       if (appList.length) {
-        html += '<li style="margin-top:8px"><h2 class="sec" style="margin:6px 2px 2px">부록 일반구 ' + num(appList.length) + '곳</h2><p class="hint" style="margin:0 2px 6px">자치구·기초자치단체가 아닌 일반구입니다(243개 정본 집계 제외).</p></li>';
+        html += '<li style="margin-top:8px"><h2 class="sec" style="margin:6px 2px 2px">일반구 ' + num(appList.length) + '곳</h2></li>';
         html += appList.map(function (a) {
           return officeCard({ id: a.id, name: a.name, sido: a.sido, level: '일반구', aliases: a.short_name && a.short_name !== a.name ? [a.short_name] : [], appendix: 'general_gu', parent_name: a.parent_name, verify_badge: BADGE, checked_at: CHECKDATE }, true);
         }).join('');
       }
     }
     if (!html) {
-      html = '<li><div class="notice"><p>찾는 지자체가 없습니다. 이름을 줄여서 다시 찾아보세요. (예: ‘OO구’, ‘OO시’처럼 뒤쪽 이름만)</p>' +
+      html = '<li><div class="notice"><p>찾는 지자체가 없습니다.</p>' +
         '<p style="margin-top:8px"><button type="button" class="btn btn-quiet btn-sm" data-act="clear-filters">검색 조건 지우기</button></p></div></li>';
     }
     list.innerHTML = html;
     more.innerHTML = (S.level !== 'appendix' && S.hasMore) ?
       '<div class="copy-row" style="margin-top:12px"><button type="button" class="btn btn-ghost btn-block" id="moreBtn" data-act="more">' + (S.listLoading ? '불러오는 중…' : '더 보기 (' + num(S.results.length) + ' / ' + num(S.total) + ')') + '</button></div>'
-      : (S.listLoading ? '<div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>더 불러오고 있습니다…</div>' : '');
+      : (S.listLoading ? '<div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>불러오는 중…</div>' : '');
   }
 
   function loadList(append) {
@@ -371,7 +362,7 @@
     if (!body) return;
     if (det) det.open = !!S.biz.open;
     if (cnt) cnt.textContent = (S.biz.data && typeof S.biz.data.total === 'number') ? '(' + num(S.biz.data.total) + '건)' : '';
-    if (S.biz.busy) { body.innerHTML = '<div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>소상공인24 공고를 불러오고 있습니다…</div>'; return; }
+    if (S.biz.busy) { body.innerHTML = '<div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>불러오는 중…</div>'; return; }
     if (S.biz.err) {
       body.innerHTML = '<div class="notice notice-danger"><p>소상공인24 공고를 지금 불러오지 못했습니다. (' + esc(S.biz.err) + ')</p>' +
         '<p style="margin-top:10px"><button type="button" class="btn btn-primary btn-sm" data-act="biz-retry">다시 불러오기</button></p></div>';
@@ -380,7 +371,7 @@
     var d = S.biz.data;
     if (!d) { body.innerHTML = ''; return; }
     var items = Array.isArray(d.notices) ? d.notices : [];
-    var h = '<p class="hint">' + esc(d.source || '소상공인24 공고목록') + '에서 최신 ' + num(items.length) + '건을 그대로 안내합니다. 신청·접수는 소상공인24 공식 창구에서 직접 하세요.</p>';
+    var h = '<p class="hint">최신 ' + num(items.length) + '건 · 신청·접수는 소상공인24에서 직접 하세요.</p>';
     if (!items.length) {
       h += '<div class="notice" style="margin-top:10px"><p>지금 표시할 공고가 없습니다.</p></div>';
     } else {
@@ -464,7 +455,7 @@
      ══════════════════════════════════════════════════════ */
   function portalTile(key, p) {
     var url = safeUrl(p && p.url); if (!url) return '';
-    return '<a class="tile tile-primary" href="' + esc(url) + '" target="_blank" rel="noopener"><span>' + esc((p && p.name) || key) + '</span><small>공식 창구 열기 ↗</small></a>';
+    return '<a class="tile tile-primary" href="' + esc(url) + '" target="_blank" rel="noopener"><span>' + esc((p && p.name) || key) + '</span><small>열기 ↗</small></a>';
   }
   function portalTiles(links) {
     if (!links || typeof links !== 'object') return '';
@@ -485,7 +476,7 @@
 
     if (d.loading) {
       viewDetail.innerHTML = '<div class="detail-top"><button type="button" class="btn btn-quiet btn-sm" data-act="home">← 지자체 목록</button></div>' +
-        '<div class="card"><div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>지자체 정보를 불러오고 있습니다…</div></div>';
+        '<div class="card"><div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>불러오는 중…</div></div>';
       return;
     }
     if (d.error === 'ambiguous') {
@@ -522,18 +513,14 @@
 
     var h = '';
     h += '<div class="detail-top"><button type="button" class="btn btn-quiet btn-sm" data-act="home">← 지자체 목록</button></div>';
-    h += '<p class="kicker">지자체 상세 · ' + esc(badge) + ' · 확인일 ' + esc(checkedAt) + '</p>';
     h += '<h1 class="detail-title" id="detailTitle">' + esc(o.name || '') + '</h1>';
     var subParts = [];
     [o.sido || '', o.level || '', kindLabel(o.kind)].filter(Boolean).forEach(function (x) { if (subParts.indexOf(x) < 0) subParts.push(x); });
     h += '<p class="detail-sido">' + esc(subParts.join(' · ')) + '</p>';
-    h += '<div class="detail-top">' +
-      '<span class="badge badge-warn">' + esc(badge) + '</span>' +
-      '<span class="badge badge-plain">확인일 ' + esc(checkedAt) + '</span>' +
-      (isAppendix ? '<span class="badge badge-plain">부록 일반구 · 243 집계 제외</span>' : '<span class="badge badge-info">243개 정본</span>') +
-      '</div>';
+    /* 배지 1줄만 — 기관 미확인 사실은 숨기지 않는다 */
+    h += '<p class="detail-badges"><span class="badge badge-warn">' + esc(badge) + ' · ' + esc(checkedAt) + '</span></p>';
 
-    /* 기본 정보 */
+    /* 기본 정보 — 있는 항목만 깔끔히 */
     h += '<div class="card">';
     h += '<h2 class="sec" style="margin-top:0">기본 정보</h2>';
     var kv = '';
@@ -541,47 +528,45 @@
     if (o.phone) kv += '<div><dt>대표전화</dt><dd><a class="tel" href="tel:' + esc(String(o.phone).replace(/[^0-9+]/g, '')) + '">' + esc(o.phone) + '</a></dd></div>';
     if (homeUrl) {
       var chk = '';
-      if (homeCheck && homeCheck.ok === true) chk = '<span class="small">' + esc(homeCheck.checked_at || checkedAt) + ' 누리집 연결 확인(HTTP ' + esc(homeCheck.status || 200) + ')</span>';
-      else if (homeCheck && homeCheck.ok === false) chk = '<span class="small">' + esc(homeCheck.checked_at || checkedAt) + ' 연결 확인 실패(실측) — 공개 발간물에 실린 주소를 그대로 둡니다. 열리지 않으면 아래 공식 창구를 쓰세요.</span>';
+      if (homeCheck && homeCheck.ok === false) chk = '<span class="small">누리집 연결 미확인</span>';
+      else if (homeCheck && homeCheck.ok === true) chk = '<span class="small">연결 확인(HTTP ' + esc(homeCheck.status || 200) + ')</span>';
       kv += '<div><dt>누리집</dt><dd><a href="' + esc(homeUrl) + '" target="_blank" rel="noopener">' + esc(o.homepage) + ' ↗</a>' + chk + '</dd></div>';
     }
     if (Array.isArray(o.extra_offices) && o.extra_offices.length) {
       kv += '<div><dt>추가 청사</dt><dd>' + o.extra_offices.map(function (x) { return esc([x.address, x.postal, x.phone, x.homepage].filter(Boolean).join(' · ')); }).join('<br>') + '</dd></div>';
     }
     if (kv) h += '<dl class="kv">' + kv + '</dl>';
-    if (!o.address && !o.phone && !homeUrl) {
-      h += '<div class="notice" style="margin-top:8px"><p>주소·대표전화·누리집은 이 목록에 없어 <b>미확인</b>입니다. 아래 공식 창구나 상위 지자체로 확인해 주세요.</p></div>';
-    }
+    else h += '<p class="hint">주소·전화·누리집 미확인</p>';
+
     var aliases = [];
     if (o.former_name) aliases.push(o.former_name);
-    if (Array.isArray(o.aliases)) o.aliases.forEach(function (a) { if (a && aliases.indexOf(a) < 0) aliases.push(a); });
-    if (aliases.length) h += '<p class="hint">옛 이름·다른 이름: ' + esc(aliases.join(', ')) + '</p>';
-    if (o.note) h += '<div class="notice" style="margin-top:8px"><p>' + esc(o.note) + '</p></div>';
-    if (o.parent_office && o.parent_office.id) {
-      var po = o.parent_office;
-      h += '<div class="notice notice-info" style="margin-top:10px"><p><b>상위 지자체: ' + esc(po.name || o.parent_name || '') + '</b>' +
-        (po.phone ? ' · ' + esc(po.phone) : '') + '</p>' +
-        (po.address ? '<p>' + esc(po.address) + '</p>' : '') +
-        '<p style="margin-top:8px"><a class="btn btn-ghost btn-sm" href="?office=' + encodeURIComponent(po.id) + '" data-office="' + esc(po.id) + '">' + esc(po.name || '상위 지자체') + ' 상세 열기 →</a></p></div>';
+    if (Array.isArray(o.aliases)) o.aliases.forEach(function (a) { if (a && aliases.indexOf(a) < 0 && String(o.name || '').indexOf(a) < 0) aliases.push(a); });
+    if (aliases.length) h += '<p class="hint">옛 이름: ' + esc(aliases.join(', ')) + '</p>';
+
+    /* 일반구 — 핵심 1줄 + 자세히 보기 접힘 */
+    var po = (o.parent_office && o.parent_office.id) ? o.parent_office : null;
+    if (po || isAppendix) {
+      var pname = (po && po.name) || o.parent_name || '';
+      h += '<div class="parent-line"><span>일반구 · 상위: <b>' + esc(pname) + '</b></span>' +
+        (po ? '<a class="parent-open" href="?office=' + encodeURIComponent(po.id) + '" data-office="' + esc(po.id) + '">열기 →</a>' : '') + '</div>';
     }
+    var more = [];
+    if (po) {
+      var pc = [po.phone, po.address].filter(Boolean).join(' · ');
+      if (pc) more.push('상위 지자체 연락처: ' + pc);
+    }
+    if (o.note) more.push(o.note);
+    if (!kv) more.push('주소·대표전화·누리집은 이 목록에 없어 미확인입니다. 아래 공식 창구나 상위 지자체로 확인해 주세요.');
+    if (homeCheck && homeCheck.ok === false && homeCheck.note) more.push(homeCheck.note);
+    if (more.length) h += '<details class="more"><summary>자세히 보기</summary>' + more.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') + '</details>';
     h += '</div>';
 
-    /* 지금 할 수 있는 것 */
-    h += '<div class="card">' +
-      '<h2 class="sec" style="margin-top:0">지금 할 수 있는 것</h2>' +
-      '<div class="copy-row">' +
-        '<a class="btn btn-primary" href="#report" data-act="goto-report">✍️ 생활불편 제보 · 민원 초안 만들기</a>' +
-        '<a class="btn btn-ghost" href="#issues" data-act="goto-issues">📋 이 지역 최근 제보 보기</a>' +
-        '<a class="btn btn-quiet" href="./?biz=1">📢 소상공인24 최신 지원사업</a>' +
-      '</div>' +
-      '</div>';
-
     /* 공식 창구 6곳 */
+    var portalCount = Object.keys(portals || {}).length;
     h += '<section class="card" aria-labelledby="portalsTitle">' +
-      '<h2 class="sec" style="margin-top:0" id="portalsTitle">공식 창구 — 실제 민원·신청은 여기서</h2>' +
-      '<p class="hint">민원·신청·자격 확인은 공식 창구에서 직접 진행합니다. 캄프는 대신 접수·전달하지 않습니다.</p>' +
+      '<h2 class="sec" style="margin-top:0" id="portalsTitle">공식 창구' + (portalCount ? ' ' + portalCount + '곳' : '') + '</h2>' +
+      '<p class="hint">실제 민원·신청은 여기서 직접 하세요.</p>' +
       '<div class="tile-grid">' + portalTiles(portals) + '</div>' +
-      '<p class="hint">공식 창구 6곳은 ' + esc(CHECKDATE) + ' 직접 연결(200)을 확인했습니다.</p>' +
       '</section>';
 
     if (Object.keys(bizPortals).length) {
@@ -593,20 +578,19 @@
 
     /* 숫자 */
     h += '<div class="stat-grid">' +
-      '<div class="stat"><b>' + (typeof bizCount === 'number' ? num(bizCount) : '') + '</b><span>소상공인24 지원사업 공고(전국)</span></div>' +
-      '<div class="stat"><b id="statIssues">' + (typeof issueCount === 'number' ? num(issueCount) : '') + '</b><span>이 지역 공개 제보</span></div>' +
+      '<div class="stat"><b>' + (typeof bizCount === 'number' ? num(bizCount) : '') + '</b><span>소상공인24 공고</span></div>' +
+      '<div class="stat"><b id="statIssues">' + (typeof issueCount === 'number' ? num(issueCount) : '') + '</b><span>공개 제보</span></div>' +
       '</div>';
-    if (bizCount === null) h += '<p class="hint">소상공인24 공고 수는 지금 읽지 못했습니다(원천 응답 없음) — 아래 ‘소상공인24 최신 지원사업’에서 다시 확인해 주세요.</p>';
-    if (issueCount === null) h += '<p class="hint">이 지역 공개 제보 수는 지금 읽지 못했습니다.</p>';
+    if (bizCount === null) h += '<p class="hint">소상공인24 공고 수는 지금 읽지 못했습니다.</p>';
+    if (issueCount === null) h += '<p class="hint">공개 제보 수는 지금 읽지 못했습니다.</p>';
 
     /* 제보 · 민원 초안 */
     h += '<section class="card" id="report" aria-labelledby="reportTitle">' +
-      '<h2 class="sec" style="margin-top:0" id="reportTitle">생활불편 제보 · 민원 초안 만들기</h2>' +
-      '<p class="hint">' + esc(o.name || '') + '에 낼 민원 <b>초안</b>을 만들어 드립니다. 캄프는 대신 제출하지 않습니다.</p>' +
-      '<div class="notice notice-warn" style="margin-top:10px"><p class="no-proxy">' + esc(NO_PROXY) + '</p></div>' +
+      '<h2 class="sec" style="margin-top:0" id="reportTitle">생활불편 제보 · 민원 초안</h2>' +
+      '<p class="hint">캄프는 초안만 만들어요. 접수는 공식 창구에서 직접 합니다.</p>' +
       '<form id="draftForm" novalidate>' +
         '<div class="form-field">' +
-          '<span class="flabel" id="catLabel">1. 어떤 불편인가요? (하나만 고르세요)</span>' +
+          '<span class="flabel" id="catLabel">1. 어떤 불편인가요?</span>' +
           '<div class="cat-grid" id="catGrid" role="radiogroup" aria-labelledby="catLabel">' +
             CATEGORIES.map(function (c) {
               return '<button type="button" class="cat" role="radio" aria-checked="' + (S.form.cat === c ? 'true' : 'false') + '" data-cat="' + esc(c) + '"><span class="e" aria-hidden="true">' + esc(CAT_EMOJI[c] || '') + '</span>' + esc(c) + '</button>';
@@ -615,39 +599,41 @@
           '<div class="field-err" id="errCat" hidden></div>' +
         '</div>' +
         '<div class="form-field">' +
-          '<label for="locInput">2. 위치 (선택 — 최대 120자)</label>' +
+          '<label for="locInput">2. 위치 (선택)</label>' +
           '<input class="form-input" id="locInput" type="text" maxlength="120" autocomplete="off" placeholder="예: OO로 12 앞 인도">' +
           '<div class="field-err" id="errLoc" hidden></div>' +
         '</div>' +
         '<div class="form-field">' +
-          '<label for="sumInput">3. 어떤 불편인지 적어 주세요 (최대 300자)</label>' +
+          '<label for="sumInput">3. 어떤 불편인지 적어 주세요</label>' +
           '<textarea class="form-textarea" id="sumInput" maxlength="300" placeholder="예: 인도에 구멍이 생겨 지나가다 넘어질 뻔했습니다."></textarea>' +
           '<div class="counter" id="sumCount">0 / 300자</div>' +
           '<div class="field-err" id="errSum" hidden></div>' +
         '</div>' +
-        '<div class="notice"><p>이름·전화번호·이메일·주민등록번호는 받지 않습니다. 문장에 적어도 저장 전에 가려집니다.</p></div>' +
         '<div class="form-field">' +
           '<button type="submit" class="btn btn-primary btn-block" id="draftSubmit">민원 초안 만들기</button>' +
         '</div>' +
-        '<div id="draftError" role="alert"></div>' +
       '</form>' +
       '<div id="draftResult" aria-live="polite"></div>' +
-      '<details style="margin-top:14px"><summary><b>꼭 지키는 선 5가지 보기</b></summary><ul class="guard-list">' + GUARDRAILS.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></details>' +
+      '<details class="more" id="reportGuide"><summary>안내 및 유의사항</summary>' +
+        '<p class="no-proxy">' + esc(NO_PROXY) + '</p>' +
+        '<ul class="guard-list">' + GUARDRAILS.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
+        '<p class="hint">이름·전화번호·이메일·주민등록번호는 받지 않으며, 문장에 적어도 저장 전에 가려집니다.</p>' +
+      '</details>' +
       '</section>';
 
     /* 최근 제보 */
     h += '<section class="card" id="issues" aria-labelledby="issuesTitle">' +
-      '<h2 class="sec" style="margin-top:0" id="issuesTitle">이 지역 최근 공개 제보</h2>' +
+      '<h2 class="sec" style="margin-top:0" id="issuesTitle">최근 공개 제보</h2>' +
       '<div id="issuesBody"></div>' +
       '</section>';
 
-    /* 출처·안내 */
-    h += '<div class="card">' +
+    /* 출처·안내 — 긴 출처는 접힘으로 숨긴다 */
+    h += '<details class="more card src-card"><summary>출처 및 안내</summary>' +
       '<p>' + esc(data.disclaimer || DISCLAIMER) + '</p>' +
       '<p>' + esc(data.boundary || BOUNDARY) + '</p>' +
       (data.source ? '<p class="src">출처: ' + esc(data.source) + '</p>' : '') +
       (o.source ? '<p class="src">지자체 정보 출처: ' + esc(o.source) + '</p>' : '') +
-      '</div>';
+      '</details>';
 
     viewDetail.innerHTML = h;
 
@@ -771,30 +757,34 @@
       var officeName = (d.office && d.office.name) || (S.detail && S.detail.office && S.detail.office.name) || '';
       var quick = ['epeople', 'safetyreport', 'gov24'].map(function (k) { return portals[k] ? portalTile(k, portals[k]) : ''; }).join('');
       var homeUrl = safeUrl(officeCh.homepage);
-      if (homeUrl) quick += '<a class="tile tile-primary" href="' + esc(homeUrl) + '" target="_blank" rel="noopener"><span>' + esc(officeName) + ' 누리집</span><small>공식 창구 열기 ↗</small></a>';
+      if (homeUrl) quick += '<a class="tile tile-primary" href="' + esc(homeUrl) + '" target="_blank" rel="noopener"><span>' + esc(officeName) + ' 누리집</span><small>열기 ↗</small></a>';
 
+      /* 맨 위 핵심만: 접수(캄프) 배지 + PUB 번호 + 공식 접수 아님 + 복사 버튼 + 초안 + 공식 창구
+         스텝·면책·guardrails·마스킹 설명은 삭제하지 않고 하단 <details> 안내 및 유의사항으로 숨긴다 */
       h = '<div class="card draft-result" style="margin-top:14px">' +
-        '<h3 class="sub">민원 초안이 만들어졌습니다</h3>' +
-        '<div class="receipt-box"><span class="receipt-no" id="draftReceipt">' + esc(d.receipt_no || '') + '</span><span class="badge badge-info">' + esc(cur) + '</span></div>' +
-        '<p class="hint">' + esc(d.receipt_label || '') + '</p>' +
-        '<p class="hint">공식 기관 접수번호: 아직 없음 — ' + esc(d.official_receipt_no_note || '') + '</p>' +
-        '<ol class="steps" aria-label="처리 단계">' + flow.map(function (s) { return '<li' + (s === cur ? ' class="is-now" aria-current="step"' : '') + '>' + esc(s) + '</li>'; }).join('') + '</ol>' +
-        (d.status_note ? '<p class="hint">' + esc(d.status_note) + '</p>' : '') +
-        '<h3 class="sub" style="margin-top:16px">민원 초안 (공식 창구에 붙여넣을 글)</h3>' +
-        '<pre class="draft-text" id="draftText" tabindex="0">' + esc(d.draft_text || '') + '</pre>' +
-        '<div class="copy-row">' +
-          '<button type="button" class="btn btn-primary" data-act="copy-draft">📋 민원 초안 복사</button>' +
-          '<button type="button" class="btn btn-quiet" data-act="scroll-form">↑ 입력 칸으로</button>' +
-        '</div>' +
-        (d.draft_note ? '<p class="hint">' + esc(d.draft_note) + '</p>' : '') +
-        '<h3 class="sub" style="margin-top:16px">이제 공식 창구에서 직접 제출하세요</h3>' +
-        '<p class="hint">초안을 복사해 아래 공식 창구에 붙여넣고, 안내에 따라 직접 제출합니다. 제출 뒤 공식 창구가 발급하는 번호가 <b>공식 기관 접수번호</b>입니다.</p>' +
-        '<div class="tile-grid">' + quick + '</div>' +
-        '<div class="notice notice-warn" style="margin-top:12px"><p class="no-proxy">' + esc(d.no_proxy_notice || NO_PROXY) + '</p></div>' +
-        '<ul class="guard-list">' + guards.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
-        (Array.isArray(d.masked_types) && d.masked_types.length ? '<div class="notice notice-info" style="margin-top:10px"><p>문장에 있던 ' + esc(d.masked_types.join(', ')) + ' 는 저장 전에 가렸습니다. 원문은 저장되지 않습니다.</p></div>' : '') +
-        (d.pii_notice ? '<p class="hint">' + esc(d.pii_notice) + '</p>' : '') +
+        '<div class="receipt-box"><span class="badge badge-info">' + esc(cur) + '</span>' +
+          '<span class="receipt-no" id="draftReceipt">' + esc(d.receipt_no || '') + '</span></div>' +
+        '<p class="not-official">공식 접수 아님</p>' +
+        '<p class="official-none">공식 기관 접수번호: 아직 없음</p>' +
         (d.persisted === false ? '<div class="notice notice-danger" style="margin-top:10px"><p>지금은 기록이 서버에 저장되지 않았습니다(임시 보관). 이 화면을 닫기 전에 민원 초안을 꼭 복사해 두세요.</p></div>' : '') +
+        '<button type="button" class="btn btn-primary btn-block btn-copy" data-act="copy-draft">📋 민원 초안 복사</button>' +
+        '<h3 class="sub" style="margin-top:16px">민원 초안</h3>' +
+        '<pre class="draft-text" id="draftText" tabindex="0">' + esc(d.draft_text || '') + '</pre>' +
+        '<h3 class="sub" style="margin-top:16px">공식 창구에서 직접 제출</h3>' +
+        '<div class="tile-grid">' + quick + '</div>' +
+        '<details class="more" id="draftGuide"><summary>안내 및 유의사항</summary>' +
+          (d.receipt_label ? '<p>' + esc(d.receipt_label) + '</p>' : '') +
+          (d.official_receipt_no_note ? '<p>' + esc(d.official_receipt_no_note) + '</p>' : '') +
+          '<ol class="steps" aria-label="처리 단계">' + flow.map(function (s) { return '<li' + (s === cur ? ' class="is-now" aria-current="step"' : '') + '>' + esc(s) + '</li>'; }).join('') + '</ol>' +
+          (d.status_note ? '<p class="hint">' + esc(d.status_note) + '</p>' : '') +
+          (d.draft_note ? '<p class="hint">' + esc(d.draft_note) + '</p>' : '') +
+          '<p class="hint">초안을 복사해 공식 창구에 붙여넣고, 안내에 따라 직접 제출합니다. 제출 뒤 공식 창구가 발급하는 번호가 <b>공식 기관 접수번호</b>입니다.</p>' +
+          '<p class="no-proxy">' + esc(d.no_proxy_notice || NO_PROXY) + '</p>' +
+          '<ul class="guard-list">' + guards.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul>' +
+          (Array.isArray(d.masked_types) && d.masked_types.length ? '<p class="hint">문장에 있던 ' + esc(d.masked_types.join(', ')) + ' 는 저장 전에 가렸습니다. 원문은 저장되지 않습니다.</p>' : '') +
+          (d.pii_notice ? '<p class="hint">' + esc(d.pii_notice) + '</p>' : '') +
+          '<button type="button" class="btn btn-quiet btn-sm" data-act="scroll-form">↑ 입력 칸으로</button>' +
+        '</details>' +
         '</div>';
     }
     box.innerHTML = h;
@@ -803,7 +793,7 @@
   function renderIssues() {
     var box = $('issuesBody'); if (!box) return;
     if (S.issuesBusy && !S.issues) {
-      box.innerHTML = '<div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>최근 제보를 불러오고 있습니다…</div>';
+      box.innerHTML = '<div class="loading-line"><span class="spinner dark" aria-hidden="true"></span>불러오는 중…</div>';
       return;
     }
     if (S.issuesErr) {
@@ -814,12 +804,12 @@
     var d = S.issues; if (!d) { box.innerHTML = ''; return; }
     var sum = Array.isArray(d.category_summary) ? d.category_summary : [];
     var issues = Array.isArray(d.issues) ? d.issues : [];
-    var h = '<p class="hint">공개 제보 <b>' + num(d.issue_count != null ? d.issue_count : issues.length) + '건</b>. 테스트 표시 기록은 공개 건수에서 빠집니다.</p>';
+    var h = '<p class="hint">공개 제보 <b>' + num(d.issue_count != null ? d.issue_count : issues.length) + '건</b></p>';
     h += '<ul class="cat-summary" aria-label="유형별 건수">' + sum.map(function (c) {
       return '<li class="' + (Number(c.count) ? '' : 'is-zero') + '"><span>' + esc(c.category) + '</span><b>' + num(c.count) + '</b></li>';
     }).join('') + '</ul>';
     if (!issues.length) {
-      h += '<div class="notice" style="margin-top:10px"><p>아직 공개된 제보가 없습니다. 위 <b>생활불편 제보</b>에서 첫 민원 초안을 만들어 보세요.</p></div>';
+      h += '<div class="notice" style="margin-top:10px"><p>아직 공개된 제보가 없습니다.</p></div>';
     } else {
       h += '<ul class="issue-list">' + issues.map(function (it) {
         var meta = [];
