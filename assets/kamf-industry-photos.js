@@ -2209,16 +2209,23 @@ window.KAMF_INDUSTRY_PHOTOS = {
      상호 글자만으로는 서점을 가릴 수 없다(커스텀커피화서점·트레이더스…화서점·화서점기아오토큐 …).
      그래서 서점은 업종 라벨에 '서점/책방'이 있을 때만 키워드로 잡는다. */
   function guardHitCore(it) {
+    var isCo = !!(it && (it.db_source === 'kr_companies' || it.kind === 'company'));
     var b = blob(it);
-    var s = [it && it.name, it && it.nameEn, it && it.nameKo, it && it.branch, b].filter(Boolean).join(' / ');
+    /* 기업(531만 DB)은 industry 31라벨이 뭉뚱그려 있어(세포씨네인쇄소 industry=법률·회계·컨설팅, sub_industry=t_shirt_printing_service)
+       가드 문구에 industry 라벨을 넣지 않고 상호 + sub_industry(KSIC 업종명) 로만 본다. */
+    var s = isCo
+      ? [it && it.name, it && it.nameEn, it && it.nameKo, it && it.sub_industry].filter(Boolean).join(' / ')
+      : [it && it.name, it && it.nameEn, it && it.nameKo, it && it.branch, b].filter(Boolean).join(' / ');
     if (!s) return null;
     for (var i = 0; i < GUARDS.length; i++) {
       var id = GUARDS[i][0];
       if (id === 'bookstore') {
-        if (!/서점|책방/.test(b)) continue;
+        if (!/서점|책방/.test(isCo ? s : b)) continue;
         return { id: id, url: D.byId[id] ? abs(D.byId[id]) : '' };
       }
       if (!GUARDS[i][1].test(s)) continue;
+      /* 통신장비 제조·연구 같은 제조 문맥은 휴대폰 매장이 아니다. */
+      if (id === 'mobile-store' && !/휴대폰|핸드폰|모바일|대리점/.test(s) && /제조|생산|가공|연구|엔지니어링/.test(s)) continue;
       /* 요양원·요양병원: 지역 목록의 병원 분류(보건의료/병원/요양병원)는 기존 병원 대표사진을 유지한다(회귀 0). */
       if (id === 'nursing-home' && /보건의료|병원|의원/.test(b)) return { id: id, allow: true };
       return { id: id, url: D.byId[id] ? abs(D.byId[id]) : '' };
@@ -2268,10 +2275,12 @@ window.KAMF_INDUSTRY_PHOTOS = {
   D.match = function (it) {
     if (!it) return '';
     var isCo = !!(it.db_source === 'kr_companies' || it.kind === 'company');
-    if (isCo) { var co = D.matchCo(it); if (co) return co; }
-    if (FUEL_RE.test(blob(it))) return abs(D.byId['gas-station'] || (D.base + 'gas-station.webp'));
+    if (!isCo && FUEL_RE.test(blob(it))) return abs(D.byId['gas-station'] || (D.base + 'gas-station.webp'));
+    /* ① 상호·업종 키워드 우선(기업 포함) — 분류가 틀려도 상호가 말하는 업종으로 먼저 가고,
+       전용 사진이 아직 없으면 '' 로 막아 대분류 사진으로 떨어지지 않게 한다. */
     var g = guardHitCore(it);
     if (g) return g.allow ? (D.matchCat(it) || '') : (g.url || '');
+    if (isCo) { var co = D.matchCo(it); if (co) return co; }
     return D.matchCat(it) || D.matchName(it);
   };
 })();
