@@ -1498,15 +1498,17 @@ function tourDone(token){
   state.s1.kpManual = true;
   goStep(4);
   const st = el(`s1stage`);
+  const choice = document.querySelector(`#s1stage .choice`);
   if(st){
     const card = document.createElement(`div`);
     card.className = `tour-done`;
     card.id = `tourDoneCard`;
     card.innerHTML = `<div class="td-head">✅ <span>자동 시연 완료 — 여기서 멈춥니다</span></div>`
       + `<p class="td-body">실제 결제는 본인 확인 후 직접 눌러 주세요. <b>(예시 시연 · 실제 납부 아님)</b></p>`;
-    st.insertBefore(card, st.firstChild);
+    /* 승인 버튼 바로 위에 붙여 안내와 버튼이 한 화면에 함께 보이게 */
+    if(choice && choice.parentNode) choice.parentNode.insertBefore(card, choice);
+    else st.insertBefore(card, st.firstChild);
   }
-  const choice = document.querySelector(`#s1stage .choice`);
   if(choice) choice.classList.add(`tour-on`);
   const cnt = el(`tourCount`); if(cnt) cnt.textContent = `6 / 6`;
   const stt = el(`tourStatus`); if(stt) stt.textContent = TOUR_CUES[TOUR_CUES.length - 1].status;
