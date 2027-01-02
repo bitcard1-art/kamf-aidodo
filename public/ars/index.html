@@ -672,8 +672,10 @@ function arsDual(key){
    · 파일이 없거나 재생 실패하면 브라우저 음성 합성(speechSynthesis)으로 폴백
    · 자동 재생 없음 — 버튼을 누를 때만 재생, 다른 버튼/언어/단계 → 즉시 정지 */
 const ARS_MEDIA = { menu: `s2`, ask: `s3a`, result: `s3` };
-const ARS_VER = `20270102`;
-const ARS_TTS_LANG = { ko: `ko-KR`, vi: `vi-VN`, zh: `zh-CN`, en: `en-US` };
+/* v306 — ja 통역 음성 파일(ars-s2-ja·ars-s3a-ja·ars-s3-ja) 추가 · 캐시 주소 갱신 */
+const ARS_VER = `20270102v306`;
+/* v306 — ja 가 빠져 있어 일본어 통역이 en-US 음성으로 읽히던 것 수정 */
+const ARS_TTS_LANG = { ko: `ko-KR`, vi: `vi-VN`, zh: `zh-CN`, en: `en-US`, ja: `ja-JP` };
 let arsAudio = null;
 let arsPlaying = null;   /* { key, mode } — mode: `ko` | `tr` | `seq` */
 let arsPhase = null;     /* seq 진행 중: `ko` | `gap` | `tr` */
@@ -1554,9 +1556,31 @@ function applyStatic(){
   tourSyncControls();
 }
 
+/* v306 — 언어를 바꿀 때 이전 언어의 소리와 객체를 남기지 않는다 (버그: ja 재생 → ko 전환 뒤에도 ja 음성이 남음)
+   · 자동 시연(tour)이 돌면 먼저 tourClose() — tour.audio pause + src 제거 + 대기 타이머 폐기 + speechSynthesis.cancel
+   · arsStop() — arsToken/arsAttempt 증가(늦게 오는 ended·error·catch 무시) + arsAudio pause + src 제거 + load + speechSynthesis.cancel
+   · arsAudio = null — 이전 언어 <audio> 객체를 버리고 다음 재생은 새 객체로 시작
+   · speechSynthesis.cancel() 을 한 번 더(다음 틱) — 일부 브라우저가 취소 직후 대기 발화를 한 번 더 흘리는 경우까지 끊는다 */
+function arsStopAllAudio(){
+  try { if(tour.phase !== `idle`) tourClose(); } catch(e) {}
+  arsStop();
+  try {
+    if(arsAudio){
+      arsAudio.onended = null; arsAudio.onerror = null; arsAudio.onplaying = null;
+      arsAudio.pause();
+      arsAudio.removeAttribute(`src`);
+      arsAudio.load();
+    }
+  } catch(e) {}
+  arsAudio = null;
+  try { if(window.speechSynthesis){ window.speechSynthesis.cancel(); } } catch(e) {}
+  setTimeout(function(){ try { if(window.speechSynthesis){ window.speechSynthesis.cancel(); } } catch(e) {} }, 0);
+}
+
 function setLang(l){
   if(!D[l] || l === state.lang) return;
   if(tour.phase !== `idle`) tourClose();   /* 시연 중 언어 변경 → 자동 시연 종료 */
+  arsStopAllAudio();                       /* v306 — 이전 언어 음성·<audio> 객체를 남기지 않는다 */
   state.lang = l;
   applyStatic();
   renderS1();

@@ -667,6 +667,55 @@
     /* 2026-12-27: 로그인 모달이 열려 있는 채로 언어를 바꾸면 모달 본문도 새 언어로 다시 그린다 — 고른 나라는 그대로 유지된다 */
     const lmNow = document.getElementById('loginModal');
     if (lmNow && lmNow.classList.contains('open')) { try { renderLogin(); } catch (e) {} }
+    /* 2027-01-02 (v306) — 이용 안내 · AI 상담 창이 열려 있으면 바뀐 언어로 다시 그린다 (제목·소개·본문·버튼) */
+    const hmNow = document.getElementById('helpModal');
+    if (hmNow && !hmNow.hidden) safeStep(renderHelp);
+    /* 2027-01-02 (v306) — AI 상담 위젯(cs.aidodo.kr)은 로드 순간의 언어로 고정된다. 언어가 바뀌면 그 언어로 다시 띄운다 */
+    safeStep(function () { kamfSyncCsWidget(l); });
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     2027-01-02 (v306) — AI 상담 버튼·상담창(cs.aidodo.kr 위젯) 언어 맞춤
+     · 위젯은 자기 스크립트가 실행되는 순간의 <html lang> 또는 script[data-lang] 값으로 문구를 고정한다.
+       그래서 일본어·영어 등으로 전환해도 「AI 상담」 버튼과 상담창이 한국어로 남았다.
+     · 아직 위젯이 뜨기 전(첫 로드)이면 script[data-lang] 만 바꿔 두면 그 언어로 뜬다.
+     · 이미 떠 있으면(언어를 바꾼 순간) 옛 위젯 노드를 걷어 내고 새 언어로 다시 띄운다. 열려 있던 상담창은 다시 연다.
+     ══════════════════════════════════════════════════════════ */
+  function kamfCsWidgetTag() {
+    const list = document.querySelectorAll('script[src*="cs.aidodo.kr/widget.js"]');
+    return list.length ? list[list.length - 1] : null;
+  }
+  function kamfSyncCsWidget(l) {
+    const tag = kamfCsWidgetTag();
+    if (!tag) return;
+    /* 아직 위젯이 실행되기 전 — 스크립트가 읽을 data-lang 을 지금 언어로 맞춰 둔다 */
+    tag.setAttribute('data-lang', l);
+    const host = document.querySelector('[data-aidodo-cs]');
+    const api = window.AIDODOCS;
+    if (!host && !api) return;               /* 첫 로드: 위젯이 이제 곧 이 data-lang 으로 뜬다 */
+    if (api && api.lang === l && host) return; /* 이미 그 언어로 떠 있다 */
+    let wasOpen = false;
+    try {
+      if (host && host.shadowRoot) {
+        const p = host.shadowRoot.querySelector('.panel');
+        wasOpen = !!(p && p.classList.contains('open'));
+      }
+    } catch (e) {}
+    try { if (host && host.parentNode) host.parentNode.removeChild(host); } catch (e) {}
+    try { delete window.__AIDODO_CS_WIDGET__; } catch (e) { try { window.__AIDODO_CS_WIDGET__ = undefined; } catch (e2) {} }
+    try { delete window.AIDODOCS; } catch (e) { try { window.AIDODOCS = undefined; } catch (e2) {} }
+    const s = document.createElement('script');
+    s.src = tag.getAttribute('src');
+    s.setAttribute('data-site', tag.getAttribute('data-site') || 'kamf');
+    s.setAttribute('data-mobile-fab', tag.getAttribute('data-mobile-fab') || 'hide');
+    s.setAttribute('data-lang', l);
+    s.setAttribute('data-aidodo-cs-remount', '1');
+    s.addEventListener('load', function () {
+      if (wasOpen && window.AIDODOCS && typeof window.AIDODOCS.open === 'function') {
+        try { window.AIDODOCS.open(); } catch (e) {}
+      }
+    });
+    (document.body || document.documentElement).appendChild(s);
   }
 
   /* keep the state of already-consented directory cards after a language switch */
