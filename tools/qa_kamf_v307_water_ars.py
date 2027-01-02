@@ -104,7 +104,7 @@ with sync_playwright() as p:
     pg.on("pageerror", lambda e: errs.append(str(e)[:200]))
     def on_resp(r):
         if r.status >= 400: bad_http.append("%d %s" % (r.status, r.url))
-        if ".mp3" in r.url and r.status == 200: mp3_ok.append(r.url.split("/")[-1].split("?")[0])
+        if ".mp3" in r.url and r.status in (200, 206): mp3_ok.append(r.url.split("/")[-1].split("?")[0])
     pg.on("response", on_resp)
     pg.goto(BASE + "/public/ars/", wait_until="domcontentloaded", timeout=90000)
     pg.wait_for_timeout(1000)

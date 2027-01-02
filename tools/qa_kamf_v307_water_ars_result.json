@@ -329,9 +329,9 @@
     "phase": null,
     "tts": false,
     "paused": false,
-    "currentTime": 0.789201,
+    "currentTime": 0.544916,
     "duration": 17,
-    "src": "http://127.0.0.1:8765/public/ars/audio/ars-s2-ja.mp3?v=20270102v307"
+    "src": "https://kamf.aidodo.kr/public/ars/audio/ars-s2-ja.mp3?v=20270102v307"
    }
   },
   {
@@ -371,9 +371,9 @@
     "phase": null,
     "tts": false,
     "paused": false,
-    "currentTime": 0.846803,
+    "currentTime": 0.728407,
     "duration": 14.64,
-    "src": "http://127.0.0.1:8765/public/ars/audio/ars-s2-ko-easy.mp3?v=20270102v307"
+    "src": "https://kamf.aidodo.kr/public/ars/audio/ars-s2-ko-easy.mp3?v=20270102v307"
    }
   },
   {
@@ -570,7 +570,7 @@
     "status": "Hoàn tất — chờ bạn duyệt · thanh toán·xác thực do chính bạn làm",
     "ctrl": "4 / 5 · Tôi duyệt · nộp",
     "fill": "100%",
-    "audioSrc": "http://127.0.0.1:8765/public/ars/audio/ars-s3-vi.mp3?v=20270102v307",
+    "audioSrc": "https://kamf.aidodo.kr/public/ars/audio/ars-s3-vi.mp3?v=20270102v307",
     "audioTime": 11.05,
     "audioDur": 11.05,
     "audioPaused": true,
@@ -579,103 +579,103 @@
     "waits": 0,
     "events": [
      {
-      "t": 1126,
+      "t": 1227,
       "ev": "start"
      },
      {
-      "t": 1126,
+      "t": 1227,
       "ev": "cue:0:s1:ring:"
      },
      {
-      "t": 1161,
+      "t": 1274,
       "ev": "ring"
      },
      {
-      "t": 1922,
+      "t": 2036,
       "ev": "cue:1:s2:audio:menu"
      },
      {
-      "t": 20462,
+      "t": 20877,
       "ev": "cue:2:s3:audio:menu"
      },
      {
-      "t": 35041,
+      "t": 36641,
       "ev": "cue:3:s4:key2:1"
      },
      {
-      "t": 35042,
+      "t": 36802,
       "ev": "dtmf:1"
      },
      {
-      "t": 36043,
+      "t": 37805,
       "ev": "cue:4:s5:audio:ask"
      },
      {
-      "t": 40558,
+      "t": 42844,
       "ev": "cue:5:s5:audio:ask"
      },
      {
-      "t": 44834,
+      "t": 47300,
       "ev": "cue:6:s5:digits:"
      },
      {
-      "t": 44835,
+      "t": 47411,
       "ev": "dtmf:1"
      },
      {
-      "t": 44975,
+      "t": 47562,
       "ev": "dtmf:2"
      },
      {
-      "t": 45116,
+      "t": 47703,
       "ev": "dtmf:3"
      },
      {
-      "t": 45256,
+      "t": 47844,
       "ev": "dtmf:4"
      },
      {
-      "t": 45396,
+      "t": 47984,
       "ev": "dtmf:5"
      },
      {
-      "t": 45537,
+      "t": 48125,
       "ev": "dtmf:6"
      },
      {
-      "t": 45677,
+      "t": 48265,
       "ev": "dtmf:7"
      },
      {
-      "t": 45818,
+      "t": 48415,
       "ev": "dtmf:8"
      },
      {
-      "t": 45958,
+      "t": 48557,
       "ev": "dtmf:9"
      },
      {
-      "t": 46099,
+      "t": 48699,
       "ev": "dtmf:0"
      },
      {
-      "t": 46239,
+      "t": 48856,
       "ev": "digits:done"
      },
      {
-      "t": 46659,
+      "t": 49277,
       "ev": "cue:7:s5:audio:result"
      },
      {
-      "t": 59039,
+      "t": 62371,
       "ev": "cue:8:s5:audio:result"
      },
      {
-      "t": 70142,
+      "t": 75341,
       "ev": "cue:9:s6:done:"
      },
      {
-      "t": 70143,
+      "t": 75353,
       "ev": "done"
      }
     ]
@@ -771,9 +771,9 @@
     "phase": null,
     "tts": false,
     "paused": false,
-    "currentTime": 0.789201,
+    "currentTime": 0.544916,
     "duration": 17,
-    "src": "http://127.0.0.1:8765/public/ars/audio/ars-s2-ja.mp3?v=20270102v307"
+    "src": "https://kamf.aidodo.kr/public/ars/audio/ars-s2-ja.mp3?v=20270102v307"
    },
    "after_ko": {
     "playing": null,
@@ -852,7 +852,7 @@
   "/workspace/downloads/kamf-v307-water-ars-vi-1440.png",
   "/workspace/downloads/kamf-v307-water-ars-ko-1440.png"
  ],
- "base": "http://127.0.0.1:8765",
+ "base": "https://kamf.aidodo.kr",
  "pass": 65,
  "fail": 0
 }
