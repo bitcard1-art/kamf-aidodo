@@ -1025,7 +1025,22 @@
   }
 
   /* ── 시작 ───────────────────────────────────────────── */
+  /* v305 — 우측 서랍 1줄 YouTube 링크 라벨을 방문자 언어(ko/en/vi/ja/zh)로. data-l5="ko|en|vi|ja|zh" */
+  function localizeYtGuide() {
+    try {
+      var nodes = document.querySelectorAll('[data-yt-guide] [data-l5]');
+      if (!nodes.length) return;
+      var raw = (document.documentElement.lang || (navigator.language || 'ko')).toLowerCase();
+      var idx = raw.indexOf('en') === 0 ? 1 : raw.indexOf('vi') === 0 ? 2 : raw.indexOf('ja') === 0 ? 3 : (raw.indexOf('zh') === 0 ? 4 : 0);
+      Array.prototype.forEach.call(nodes, function (n) {
+        var parts = (n.getAttribute('data-l5') || '').split('|');
+        if (parts[idx]) n.textContent = parts[idx];
+      });
+    } catch (e) {}
+  }
+
   function boot() {
+    localizeYtGuide();
     renderFoot();
     renderHomeShell();
     viewHome.addEventListener('click', onHomeClick);

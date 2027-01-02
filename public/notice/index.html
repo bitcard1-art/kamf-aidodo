@@ -448,6 +448,7 @@ body.s1 main{padding-bottom:184px;}
       <button type="button" class="lang-btn" data-lang="vi" lang="vi" aria-pressed="false" aria-label="Tiếng Việt">Tiếng Việt</button>
       <button type="button" class="lang-btn" data-lang="zh" lang="zh-Hans" aria-pressed="false" aria-label="中文">中文</button>
       <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false" aria-label="English">English</button>
+      <button type="button" class="lang-btn" data-lang="ja" lang="ja" aria-pressed="false" aria-label="日本語">日本語</button>
     </div>
     <div class="demo-badge" role="note">
       <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>
@@ -487,233 +488,9 @@ body.s1 main{padding-bottom:184px;}
 (function(){
 'use strict';
 
-const D = {
-  ko: {
-    docTitle: `② 고지서·체납 안내 외국어로 — 내 언어로 읽기 | KRSYS × 캄프 공공`,
-    brand: `KRSYS × 캄프 공공`,
-    langAria: `언어 선택`,
-    backLink: `← 캄프 공공 안내로`,
-    badge: `예시 시연(실제 납부·발송 아님) · 흐름 시연용 · 실제 지자체 연동 전 (금액·번호는 흐름 확인용 예시)`,
-    footBrand: `KRSYS × 캄프 공공 · ② 고지서·체납 안내 외국어로 (2027-01-02) · 흐름 확인용`,
-    safety: `안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.`,
-    kicker: `② 고지서·체납 안내 외국어로`,
-    chipExample: `예시`,
+const D = {"ko": {"docTitle": "② 고지서·체납 안내 외국어로 — 내 언어로 읽기 | KRSYS × 캄프 공공", "brand": "KRSYS × 캄프 공공", "langAria": "언어 선택", "backLink": "← 캄프 공공 안내로", "badge": "예시 시연(실제 납부·발송 아님) · 흐름 시연용 · 실제 지자체 연동 전 (금액·번호는 흐름 확인용 예시)", "footBrand": "KRSYS × 캄프 공공 · ② 고지서·체납 안내 외국어로 (2027-01-02) · 흐름 확인용", "safety": "안전선: 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다. AI는 보거나 누르지 않아요.", "kicker": "② 고지서·체납 안내 외국어로", "chipExample": "예시", "s2title": "고지서·체납 안내문을 외국어로 받는 방법", "s2lead": "케이알시스 알림톡이 오면 맨 아래 <b>[외국어로 고지서 보기]</b> 버튼을 누르세요. 내 언어로 고지서·체납 안내·납부기한을 읽고, 납부 방법(ARS·위택스·무인수납기)을 고릅니다.", "a_label": "알림톡이 왔어요 — 맨 아래 버튼을 눌러 보세요", "alimTag": "알림톡", "alimTime": "오후 9:15", "alimSender": "○○시", "alimBody": "[○○시] 2026년 12월분 자동차세 납부기한(2026.12.31)이 지났습니다.\n현재 체납액 192,610원 (본세 187,000원 + 가산금 5,610원)\n기한 내 미납 시 매월 가산금이 더해지고, 번호판 영치·압류 대상이 될 수 있습니다.\n아래 버튼을 눌러 내 언어로 확인하세요. (예시)", "alimBtn": "외국어로 고지서 보기", "alimDone": "열었어요", "alimHint": "↓ 버튼을 누르면 여기에 내 언어 고지서가 열려요", "ghost": "버튼을 누르면 내 언어 고지서·체납 안내문이 여기에 열립니다.", "b_label": "내 언어로 고지서·체납 안내 읽기", "noticeTitle": "지방세 체납 고지서 · 외국어 안내 (예시)", "chipOriginal": "원본: 한국어 고지서 기준", "langCaption": "5개국어(한국어·베트남어·중국어·영어·일본어) 지원 — 고지서 안의 언어 버튼으로 바로 전환할 수 있어요.", "nTaxK": "세목", "nTaxV": "자동차세 (2026년 12월분)", "nDueK": "납부기한", "nDueV": "2026-12-31", "nDueBadge": "기한 지남 · 체납", "nAmtK": "체납액", "nAmtV": "192,610원", "nAmtSub": "본세 187,000원 + 가산금 5,610원 (3%)", "nPaynoK": "납부번호", "nPaynoV": "예시-000123", "warnText": "<b>납부기한(2026-12-31)이 지났습니다.</b> 자동차세 가산금은 납기 경과 시 3%, 이후 매월 0.66%씩 늘어납니다. 오래 미납하면 번호판 영치·재산 압류로 이어질 수 있습니다.", "vehTitle": "오토바이·차량 체납 주의", "vehItems": ["번호판 영치: 자동차세 체납(독촉 후 미납), 과태료 30만 원 이상이 60일을 넘으면 번호판이 영치됩니다.", "오토바이(이륜차): 의무보험 미가입 과태료 최고 30만 원 · 무등록 운행 과태료 50만 원(자진 납부 40만 원) · 변경·폐지 신고 지연 2만~10만 원.", "의무보험 없이 운행하면 1년 이하의 징역 또는 1,000만 원 이하의 벌금에 처해질 수 있습니다.", "출국 전 꼭 정리하세요: ① 체납 조회 ② 명의이전 또는 사용폐지 신고(사유 발생 15일 이내) ③ 보험 정리. 그냥 출국하면 세금·과태료가 계속 쌓이고 대포차로 남을 수 있습니다."], "basisNote": "이 안내는 이해를 돕기 위한 외국어 요약(예시)입니다. 세액 확정과 법적 효력은 한국어 원본 고지서와 공식 창구(위택스·지자체)가 기준입니다.", "c_label": "납부 방법 고르기", "methodsTitle": "어떻게 납부할까요?", "methodsSub": "편한 방법을 고르세요. 모두 공식 창구로 이어집니다.", "m1Title": "ARS 전화로 도움받기", "m1Badge": "추천 · AI가 통역하고 대신 입력", "m1Desc": "AI가 한국어 ARS에 대신 전화해 내 언어로 통역하고, 키패드 입력과 금액 확인까지 도와드려요. 결제는 본인이 직접 승인합니다.", "m1Btn": "ARS 납부 장면 보기 →", "m2Title": "위택스에서 직접 납부", "m2Desc": "위택스(공식 지방세 납부 사이트·앱)에서 납부번호로 직접 낼 수 있어요. 공식 창구로 연결합니다.", "m2Btn": "위택스 공식 사이트 열기 ↗", "m2Note": "위택스는 공식 사이트이며, 이 시연 페이지와 별개로 열립니다.", "m3Title": "가까운 무인수납기 안내", "m3Desc": "행정복지센터의 배리어프리 무인수납기에서 카드·현금으로 낼 수 있어요. 큰 글씨와 음성 안내가 있어 편해요.", "m3Btn": "위치·운영시간 보기", "m3Hide": "닫기", "kioskName": "○○읍 행정복지센터 · 1층 민원실 (예시)", "kioskHours": "평일 09:00–18:00 (예시)", "kioskFeat": "배리어프리 키오스크: 큰 글씨 · 음성 안내 · 휠체어 높이", "kioskPrep": "준비물: 고지서 또는 납부번호 (기관에 따라 다를 수 있어요)", "kioskNote": "위치·운영시간은 예시입니다. 방문 전 실제 기관 안내를 확인하세요.", "jobLink": "일자리·체류·생활 고민이 있으신가요? 잡(job.aidodo.kr)에서 확인해 보세요 →"}, "vi": {"docTitle": "② Giấy báo, thông báo nợ bằng ngoại ngữ — đọc bằng tiếng của bạn | KRSYS × KAMF", "brand": "KRSYS × KAMF", "langAria": "Chọn ngôn ngữ", "backLink": "← Trang công cộng KAMF", "badge": "Mô phỏng ví dụ (không nộp tiền, không gửi thật) · Mô phỏng luồng · Chưa kết nối chính quyền địa phương (số tiền, số hiệu chỉ là ví dụ để xem luồng)", "footBrand": "KRSYS × KAMF · ② Giấy báo, thông báo nợ bằng ngoại ngữ (02/01/2027) · để xem luồng", "safety": "An toàn: duyệt thanh toán, mật khẩu, xác thực danh tính do chính bạn làm. AI không xem hay nhập thay.", "kicker": "② Giấy báo, thông báo nợ bằng ngoại ngữ", "chipExample": "Ví dụ", "s2title": "Cách nhận giấy báo, thông báo nợ bằng tiếng nước ngoài", "s2lead": "Khi tin Alimtalk của KRSYS đến, hãy nhấn nút <b>[Xem giấy báo bằng tiếng nước ngoài]</b> ở cuối tin. Bạn đọc giấy báo, thông báo nợ và hạn nộp bằng tiếng của mình, rồi chọn cách nộp (ARS · Wetax · máy thu tự động).", "a_label": "Tin Alimtalk đã đến — hãy nhấn nút ở cuối tin", "alimTag": "Alimtalk", "alimTime": "21:15", "alimSender": "○○", "alimBody": "[○○] Đã quá hạn nộp thuế ô tô kỳ tháng 12/2026 (hạn 31/12/2026).\nHiện còn nợ 192.610 won (gốc 187.000 won + phụ phí 5.610 won)\nQuá hạn sẽ bị cộng thêm phụ phí mỗi tháng, có thể bị giữ biển số, kê biên tài sản.\nNhấn nút bên dưới để xem bằng tiếng của bạn. (Ví dụ)", "alimBtn": "Xem giấy báo bằng tiếng nước ngoài", "alimDone": "Đã mở", "alimHint": "↓ Nhấn nút để mở giấy báo bằng tiếng của bạn ở đây", "ghost": "Nhấn nút để mở giấy báo · thông báo nợ bằng tiếng của bạn tại đây.", "b_label": "Đọc giấy báo, thông báo nợ bằng tiếng của bạn", "noticeTitle": "Giấy báo nợ thuế địa phương · bản tiếng nước ngoài (ví dụ)", "chipOriginal": "Gốc: theo giấy báo tiếng Hàn", "langCaption": "Hỗ trợ 5 ngôn ngữ (Hàn · Việt · Trung · Anh · Nhật) — bấm nút ngôn ngữ ngay trong giấy báo để chuyển tức thì.", "nTaxK": "Loại thuế", "nTaxV": "Thuế ô tô (kỳ tháng 12/2026)", "nDueK": "Hạn nộp", "nDueV": "31/12/2026", "nDueBadge": "Quá hạn · còn nợ", "nAmtK": "Số nợ", "nAmtV": "192.610 won", "nAmtSub": "Gốc 187.000 won + phụ phí 5.610 won (3%)", "nPaynoK": "Mã nộp", "nPaynoV": "ví dụ-000123", "warnText": "<b>Đã quá hạn nộp (31/12/2026).</b> Phụ phí thuế ô tô là 3% khi quá hạn, sau đó cộng thêm 0,66% mỗi tháng. Nợ lâu có thể bị giữ biển số, kê biên tài sản.", "vehTitle": "Chú ý nợ thuế xe máy, ô tô", "vehItems": ["Giữ biển số: nợ thuế ô tô (sau nhắc nợ) hoặc phạt từ 300.000 won trở lên quá 60 ngày sẽ bị giữ biển số.", "Xe máy (xe hai bánh): phạt không mua bảo hiểm bắt buộc tối đa 300.000 won · phạt chạy xe chưa đăng ký 500.000 won (tự nộp 400.000 won) · khai báo thay đổi, hủy xe muộn 20.000–100.000 won.", "Không có bảo hiểm bắt buộc mà vẫn chạy: có thể bị phạt tù đến 1 năm hoặc phạt tiền đến 10 triệu won.", "Hãy dọn dẹp trước khi xuất cảnh: ① kiểm tra nợ ② sang tên hoặc khai báo hủy sử dụng (trong 15 ngày) ③ tất toán bảo hiểm. Nếu cứ đi, thuế và phạt sẽ tiếp tục tăng và xe có thể thành xe không chủ."], "basisNote": "Đây là bản tóm tắt tiếng nước ngoài để dễ hiểu (ví dụ). Việc xác định số thuế và hiệu lực pháp lý căn cứ theo giấy báo gốc tiếng Hàn và cơ quan chính thức (Wetax · chính quyền địa phương).", "c_label": "Chọn cách nộp", "methodsTitle": "Bạn muốn nộp bằng cách nào?", "methodsSub": "Chọn cách thuận tiện nhất. Cách nào cũng dẫn đến kênh chính thức.", "m1Title": "Nộp qua ARS — AI gọi hộ, dịch giúp", "m1Badge": "Gợi ý · AI dịch và bấm phím hộ", "m1Desc": "AI gọi hộ đến ARS tiếng Hàn, dịch sang tiếng của bạn, bấm phím và kiểm tra số tiền. Bạn tự duyệt thanh toán.", "m1Btn": "Xem cảnh nộp qua ARS →", "m2Title": "Tự nộp trên Wetax", "m2Desc": "Bạn có thể tự nộp bằng mã thanh toán trên Wetax (trang/app chính thức về thuế địa phương). Mở trang chính thức.", "m2Btn": "Mở trang Wetax chính thức ↗", "m2Note": "Wetax là trang chính thức, mở riêng với trang mô phỏng này.", "m3Title": "Hướng dẫn máy thu tự động gần nhất", "m3Desc": "Có thể nộp bằng thẻ hoặc tiền mặt tại máy thu tự động (barrier-free) ở trung tâm hành chính. Chữ lớn, có hướng dẫn bằng giọng nói.", "m3Btn": "Xem vị trí · giờ hoạt động", "m3Hide": "Đóng", "kioskName": "Trung tâm hành chính ○○ · tầng 1, phòng dân vụ (ví dụ)", "kioskHours": "Ngày thường 09:00–18:00 (ví dụ)", "kioskFeat": "Kiosk barrier-free: chữ lớn · hướng dẫn bằng giọng nói · độ cao xe lăn", "kioskPrep": "Chuẩn bị: giấy báo hoặc mã thanh toán (tùy cơ quan)", "kioskNote": "Vị trí, giờ hoạt động là ví dụ. Hãy kiểm tra thông tin thật của cơ quan trước khi đến.", "jobLink": "Cần hỗ trợ về việc làm, cư trú, đời sống tại Hàn? Xem tại Job (job.aidodo.kr) →"}, "zh": {"docTitle": "② 用母语查看账单·欠缴通知 — 用您的语言阅读 | KRSYS × KAMF 公共", "brand": "KRSYS × KAMF 公共", "langAria": "选择语言", "backLink": "← 返回 KAMF 公共指南", "badge": "示例演示（并非真实缴费或发送）· 流程演示用 · 尚未接入实际地方政府（金额、编号仅为流程示例）", "footBrand": "KRSYS × KAMF 公共 · ② 用母语查看账单·欠缴通知（2027-01-02）· 仅用于查看流程", "safety": "安全线：付款确认、密码、身份验证都由本人亲自完成。AI 不会查看或代按。", "kicker": "② 用母语查看账单·欠缴通知", "chipExample": "示例", "s2title": "如何用母语查看账单·欠缴通知", "s2lead": "收到 KRSYS 的 Alimtalk 通知后，请点击最下方的 <b>[用母语查看账单]</b> 按钮。用您的语言阅读账单、欠缴通知和缴纳期限，再选择缴纳方式（ARS · Wetax · 无人缴费机）。", "a_label": "收到一条 Alimtalk 通知 — 请点击最下方的按钮", "alimTag": "Alimtalk", "alimTime": "晚上 9:15", "alimSender": "○○市", "alimBody": "[○○市] 2026年12月汽车税缴纳期限（2026.12.31）已过。\n目前欠缴金额 192,610韩元（本金 187,000韩元 + 滞纳金 5,610韩元）\n逾期未缴将每月加收滞纳金，并可能被扣留车牌或查封财产。\n请点击下方按钮用您的语言查看。（示例）", "alimBtn": "用母语查看账单", "alimDone": "已打开", "alimHint": "↓ 点击按钮后，您的语言版账单会在此处打开", "ghost": "点击按钮后，您的语言版账单·欠缴通知会在此处打开。", "b_label": "用母语阅读账单·欠缴通知", "noticeTitle": "地方税欠缴账单 · 外语指南（示例）", "chipOriginal": "原文：以韩语账单为准", "langCaption": "支持5种语言（韩语·越南语·中文·英语·日语）— 点击账单内的语言按钮即可立即切换。", "nTaxK": "税种", "nTaxV": "汽车税（2026年12月）", "nDueK": "缴纳期限", "nDueV": "2026-12-31", "nDueBadge": "已逾期 · 欠缴", "nAmtK": "欠缴金额", "nAmtV": "192,610韩元", "nAmtSub": "本金 187,000韩元 + 滞纳金 5,610韩元（3%）", "nPaynoK": "缴费编号", "nPaynoV": "示例-000123", "warnText": "<b>缴纳期限（2026-12-31）已过。</b> 汽车税滞纳金逾期为3%，之后每月增加0.66%。长期欠缴可能导致扣留车牌、查封财产。", "vehTitle": "摩托车·车辆欠缴注意", "vehItems": ["扣留车牌：汽车税欠缴（催缴后仍未缴）或罚款30万韩元以上超过60天，车牌将被扣留。", "摩托车（二轮车）：未投保强制保险罚款最高30万韩元 · 无牌行驶罚款50万韩元（自缴40万韩元）· 变更·报废申报逾期2万~10万韩元。", "未投强制保险仍上路行驶，可处1年以下有期徒刑或1,000万韩元以下罚款。", "出境前请务必处理：① 查询欠缴 ② 过户或申报停止使用（事由发生后15日内）③ 结清保险。直接出境的话，税款和罚款会继续累积，车辆可能变成无主车。"], "basisNote": "本指南是为帮助理解的外语摘要（示例）。税额确定与法律效力以韩语原文账单和官方渠道（Wetax·地方政府）为准。", "c_label": "选择缴纳方式", "methodsTitle": "您想怎么缴纳？", "methodsSub": "选择方便的方式。每种方式都会通往官方渠道。", "m1Title": "通过 ARS 电话获得帮助", "m1Badge": "推荐 · AI 翻译并代为输入", "m1Desc": "AI 代您拨打韩语 ARS，用您的语言翻译，并帮助按键输入和核对金额。付款由您本人确认。", "m1Btn": "查看 ARS 缴费画面 →", "m2Title": "在 Wetax 自行缴纳", "m2Desc": "可在 Wetax（官方地方税缴纳网站·应用）用缴费编号自行缴纳。连接至官方渠道。", "m2Btn": "打开 Wetax 官方网站 ↗", "m2Note": "Wetax 是官方网站，与本演示页面分开打开。", "m3Title": "附近无人缴费机指南", "m3Desc": "可在行政福利中心的无障碍无人缴费机用卡或现金缴纳。大字和语音提示，方便使用。", "m3Btn": "查看位置·营业时间", "m3Hide": "关闭", "kioskName": "○○邑 行政福利中心 · 1楼 民政室（示例）", "kioskHours": "工作日 09:00–18:00（示例）", "kioskFeat": "无障碍自助机：大字 · 语音提示 · 轮椅高度", "kioskPrep": "准备物品：账单或缴费编号（各机关可能不同）", "kioskNote": "位置·营业时间为示例。前往前请确认实际机关指引。", "jobLink": "在韩国遇到工作、签证或生活困扰？前往 Job (job.aidodo.kr) 查看 →"}, "en": {"docTitle": "② Bills & overdue notices in your language — read them yourself | KRSYS × KAMF Public", "brand": "KRSYS × KAMF Public", "langAria": "Choose language", "backLink": "← KAMF public guide", "badge": "Example demo (no real payment or sending) · Flow demo · Not connected to any local government yet (amounts and numbers are examples for checking the flow)", "footBrand": "KRSYS × KAMF Public · ② Bills & overdue notices in your language (2 Jan 2027) · for checking the flow", "safety": "Safety: only you approve payment, password and identity checks. AI never sees or enters them.", "kicker": "② Bills & overdue notices in your language", "chipExample": "Example", "s2title": "How to read your bill and overdue notice in your language", "s2lead": "When a KRSYS Alimtalk message arrives, tap <b>[View the bill in your language]</b> at the bottom. Read the bill, overdue notice and due date in your language, then choose how to pay (ARS · Wetax · self-payment kiosk).", "a_label": "An Alimtalk message arrives — tap the button at the bottom", "alimTag": "Alimtalk", "alimTime": "9:15 PM", "alimSender": "○○ City", "alimBody": "[○○ City] The Dec 2026 car tax due date (31 Dec 2026) has passed.\nOverdue now: 192,610 won (principal 187,000 won + late charge 5,610 won)\nIf unpaid, a late charge is added every month and your plates or property may be seized.\nTap the button below to view it in your language. (Example)", "alimBtn": "View the bill in your language", "alimDone": "Opened", "alimHint": "↓ Tap the button to open your language version here", "ghost": "Tap the button and your language bill & overdue notice will open here.", "b_label": "Read the bill and overdue notice in your language", "noticeTitle": "Local tax overdue notice · in your language (example)", "chipOriginal": "Source: Korean original notice", "langCaption": "Supports 5 languages (Korean · Vietnamese · Chinese · English · Japanese) — switch instantly with the language buttons inside the notice.", "nTaxK": "Tax", "nTaxV": "Car tax (Dec 2026)", "nDueK": "Due date", "nDueV": "31 Dec 2026", "nDueBadge": "Overdue · unpaid", "nAmtK": "Amount overdue", "nAmtV": "192,610 won", "nAmtSub": "Principal 187,000 won + late charge 5,610 won (3%)", "nPaynoK": "Payment no.", "nPaynoV": "EXAMPLE-000123", "warnText": "<b>The due date (31 Dec 2026) has passed.</b> The car-tax late charge is 3% once overdue, then 0.66% more each month. Long overdue debts can lead to plate seizure or property attachment.", "vehTitle": "Watch out: car & motorbike arrears", "vehItems": ["Plate seizure: plates are seized for unpaid car tax (after a reminder), or fines of 300,000 won or more left unpaid for over 60 days.", "Motorbikes: fine up to 300,000 won for no mandatory insurance · 500,000 won for riding unregistered (400,000 won if you pay early) · 20,000–100,000 won for a late change or cancellation report.", "Riding without mandatory insurance can lead to up to 1 year in prison or a fine of up to 10 million won.", "Before you leave Korea: ① check arrears ② transfer ownership or report cancellation of use (within 15 days) ③ close the insurance. If you just leave, taxes and fines keep growing and the vehicle can be left behind as an unregistered ‘ghost car’."], "basisNote": "This is a foreign-language summary to help understanding (example). The final tax amount and legal effect follow the original Korean notice and official channels (Wetax, the local government).", "c_label": "Choose how to pay", "methodsTitle": "How would you like to pay?", "methodsSub": "Pick whichever is easiest. Every route leads to official channels.", "m1Title": "Get help by ARS phone call", "m1Badge": "Recommended · AI interprets and presses keys", "m1Desc": "AI calls the Korean ARS for you, interprets into your language, presses the keys and confirms the amount. You approve the payment yourself.", "m1Btn": "Show the ARS payment scene →", "m2Title": "Pay directly on Wetax", "m2Desc": "Pay yourself with your payment number on Wetax, the official local-tax website and app. Opens the official channel.", "m2Btn": "Open the official Wetax site ↗", "m2Note": "Wetax is an official site and opens separately from this demo page.", "m3Title": "Find a nearby self-payment kiosk", "m3Desc": "Pay by card or cash at the barrier-free kiosk at the community service center. Large text and voice guidance make it easy.", "m3Btn": "See location & hours", "m3Hide": "Close", "kioskName": "○○ Community Service Center · 1F civil affairs room (example)", "kioskHours": "Weekdays 09:00–18:00 (example)", "kioskFeat": "Barrier-free kiosk: large text · voice guidance · wheelchair height", "kioskPrep": "Bring: the bill or payment number (may vary by office)", "kioskNote": "Location and hours are examples. Check the office's actual information before you go.", "jobLink": "Need help with work, visa, or life in Korea? Check Job (job.aidodo.kr) →"}, "ja": {"docTitle": "② 請求書・滞納案内を外国語で — 自分の言語で読む | KRSYS × KAMF 公共", "brand": "KRSYS × KAMF 公共", "langAria": "言語を選択", "backLink": "← KAMF 公共案内へ", "badge": "デモ表示（実際の納付・送信ではありません）・流れ確認用・実際の自治体連携前（金額・番号は流れ確認用の例）", "footBrand": "KRSYS × KAMF 公共 · ② 請求書・滞納案内を外国語で (2027-01-02) · 流れ確認用", "safety": "安全線：決済の承認・パスワード・本人認証はご本人が直接行います。AIは見たり押したりしません。", "kicker": "② 請求書・滞納案内を外国語で", "chipExample": "例", "s2title": "請求書・滞納案内を外国語で受け取る方法", "s2lead": "KRSYS の通知トーク（알림톡）が届いたら、一番下の <b>[外国語で請求書を見る]</b> ボタンを押してください。自分の言語で請求書・滞納案内・納付期限を読み、納付方法（ARS・Wetax・無人納付機）を選びます。", "a_label": "通知が届きました — 一番下のボタンを押してみてください", "alimTag": "通知トーク", "alimTime": "午後 9:15", "alimSender": "○○市", "alimBody": "[○○市] 2026年12月分の自動車税の納付期限(2026.12.31)が過ぎました。\n現在の滞納額 192,610ウォン（本税 187,000ウォン + 加算金 5,610ウォン）\n期限内に納めないと毎月加算金が加算され、ナンバープレートの差押え・財産差押えの対象になることがあります。\n下のボタンを押して自分の言語で確認してください。（例）", "alimBtn": "外国語で請求書を見る", "alimDone": "開きました", "alimHint": "↓ ボタンを押すと、ここに自分の言語の請求書が開きます", "ghost": "ボタンを押すと、自分の言語の請求書・滞納案内がここに開きます。", "b_label": "自分の言語で請求書・滞納案内を読む", "noticeTitle": "地方税 滞納通知書 · 外国語案内（例）", "chipOriginal": "原本：韓国語の請求書基準", "langCaption": "5言語（韓国語・ベトナム語・中国語・英語・日本語）対応 — 請求書内の言語ボタンですぐ切り替えられます。", "nTaxK": "税目", "nTaxV": "自動車税（2026年12月分）", "nDueK": "納付期限", "nDueV": "2026-12-31", "nDueBadge": "期限経過・滞納", "nAmtK": "滞納額", "nAmtV": "192,610ウォン", "nAmtSub": "本税 187,000ウォン + 加算金 5,610ウォン（3%）", "nPaynoK": "納付番号", "nPaynoV": "例-000123", "warnText": "<b>納付期限(2026-12-31)が過ぎました。</b>自動車税の加算金は期限経過時に3%、以降毎月0.66%ずつ増えます。長く滞納するとナンバープレートの差押え・財産差押えにつながることがあります。", "vehTitle": "バイク・車両の滞納に注意", "vehItems": ["ナンバープレート差押え：自動車税の滞納（督促後も未納）、過料30万ウォン以上が60日を超えるとナンバープレートが差し押さえられます。", "バイク（二輪車）：任意保険未加入の過料は最高30万ウォン · 無登録運行の過料50万ウォン（自主納付40万ウォン）· 変更・廃止届の遅延は2万〜10万ウォン。", "任意保険なしで運行すると、1年以下の懲役または1,000万ウォン以下の罰金に処せられることがあります。", "出国前に必ず整理しましょう：① 滞納照会 ② 名義変更または使用廃止届（事由発生から15日以内）③ 保険の整理。そのまま出国すると税金・過料が積み重なり、幽霊車両として残ることがあります。"], "basisNote": "この案内は理解を助けるための外国語要約（例）です。税額の確定と法的効力は韓国語の原本請求書と公式窓口（Wetax・自治体）が基準です。", "c_label": "納付方法を選ぶ", "methodsTitle": "どのように納付しますか？", "methodsSub": "楽な方法を選んでください。すべて公式窓口につながります。", "m1Title": "ARS 電話で支援を受ける", "m1Badge": "おすすめ · AIが通訳して代わりに入力", "m1Desc": "AIが韓国語 ARS に代わりに電話し、自分の言語に通訳して、キーパッド入力と金額確認まで手伝います。決済はご本人が直接承認します。", "m1Btn": "ARS 納付の画面を見る →", "m2Title": "Wetax で直接納付", "m2Desc": "Wetax（公式の地方税納付サイト・アプリ）で納付番号を使って直接納められます。公式窓口につなぎます。", "m2Btn": "Wetax 公式サイトを開く ↗", "m2Note": "Wetax は公式サイトで、このデモページとは別に開きます。", "m3Title": "近くの無人納付機を案内", "m3Desc": "行政福祉センターのバリアフリー無人納付機でカード・現金で納められます。大きな文字と音声案内があります。", "m3Btn": "場所・受付時間を見る", "m3Hide": "閉じる", "kioskName": "○○邑 行政福祉センター · 1階 窓口（例）", "kioskHours": "平日 09:00–18:00（例）", "kioskFeat": "バリアフリー端末：大きな文字・音声案内・車いす対応の高さ", "kioskPrep": "必要なもの：請求書または納付番号（機関により異なります）", "kioskNote": "場所・受付時間は例です。訪問前に実際の機関の案内をご確認ください。", "jobLink": "仕事・滞在・生活の悩みはありますか？ジョブ(job.aidodo.kr)で確認してみてください →"}};
 
-    s2title: `고지서·체납 안내문을 외국어로 받는 방법`,
-    s2lead: `케이알시스 알림톡이 오면 맨 아래 <b>[외국어로 고지서 보기]</b> 버튼을 누르세요. 내 언어로 고지서·체납 안내·납부기한을 읽고, 납부 방법(ARS·위택스·무인수납기)을 고릅니다.`,
-    a_label: `알림톡이 왔어요 — 맨 아래 버튼을 눌러 보세요`,
-    alimTag: `알림톡`, alimTime: `오후 9:15`, alimSender: `○○시`,
-    alimBody: `[○○시] 2026년 12월분 자동차세 납부기한(2026.12.31)이 지났습니다.\n현재 체납액 192,610원 (본세 187,000원 + 가산금 5,610원)\n기한 내 미납 시 매월 가산금이 더해지고, 번호판 영치·압류 대상이 될 수 있습니다.\n아래 버튼을 눌러 내 언어로 확인하세요. (예시)`,
-    alimBtn: `외국어로 고지서 보기`, alimDone: `열었어요`,
-    alimHint: `↓ 버튼을 누르면 여기에 내 언어 고지서가 열려요`,
-    ghost: `버튼을 누르면 내 언어 고지서·체납 안내문이 여기에 열립니다.`,
-    b_label: `내 언어로 고지서·체납 안내 읽기`,
-    noticeTitle: `지방세 체납 고지서 · 외국어 안내 (예시)`,
-    chipOriginal: `원본: 한국어 고지서 기준`,
-    langCaption: `4개국어(한국어·베트남어·중국어·영어) 지원 — 고지서 안의 언어 버튼으로 바로 전환할 수 있어요.`,
-    nTaxK: `세목`, nTaxV: `자동차세 (2026년 12월분)`,
-    nDueK: `납부기한`, nDueV: `2026-12-31`, nDueBadge: `기한 지남 · 체납`,
-    nAmtK: `체납액`, nAmtV: `192,610원`, nAmtSub: `본세 187,000원 + 가산금 5,610원 (3%)`,
-    nPaynoK: `납부번호`, nPaynoV: `예시-000123`,
-    warnText: `<b>납부기한(2026-12-31)이 지났습니다.</b> 자동차세 가산금은 납기 경과 시 3%, 이후 매월 0.66%씩 늘어납니다. 오래 미납하면 번호판 영치·재산 압류로 이어질 수 있습니다.`,
-    vehTitle: `오토바이·차량 체납 주의`,
-    vehItems: [
-      `번호판 영치: 자동차세 체납(독촉 후 미납), 과태료 30만 원 이상이 60일을 넘으면 번호판이 영치됩니다.`,
-      `오토바이(이륜차): 의무보험 미가입 과태료 최고 30만 원 · 무등록 운행 과태료 50만 원(자진 납부 40만 원) · 변경·폐지 신고 지연 2만~10만 원.`,
-      `의무보험 없이 운행하면 1년 이하의 징역 또는 1,000만 원 이하의 벌금에 처해질 수 있습니다.`,
-      `출국 전 꼭 정리하세요: ① 체납 조회 ② 명의이전 또는 사용폐지 신고(사유 발생 15일 이내) ③ 보험 정리. 그냥 출국하면 세금·과태료가 계속 쌓이고 대포차로 남을 수 있습니다.`
-    ],
-    basisNote: `이 안내는 이해를 돕기 위한 외국어 요약(예시)입니다. 세액 확정과 법적 효력은 한국어 원본 고지서와 공식 창구(위택스·지자체)가 기준입니다.`,
-    c_label: `납부 방법 고르기`,
-    methodsTitle: `어떻게 납부할까요?`, methodsSub: `편한 방법을 고르세요. 모두 공식 창구로 이어집니다.`,
-    m1Title: `ARS 전화로 도움받기`, m1Badge: `추천 · AI가 통역하고 대신 입력`,
-    m1Desc: `AI가 한국어 ARS에 대신 전화해 내 언어로 통역하고, 키패드 입력과 금액 확인까지 도와드려요. 결제는 본인이 직접 승인합니다.`,
-    m1Btn: `ARS 납부 장면 보기 →`,
-    m2Title: `위택스에서 직접 납부`,
-    m2Desc: `위택스(공식 지방세 납부 사이트·앱)에서 납부번호로 직접 낼 수 있어요. 공식 창구로 연결합니다.`,
-    m2Btn: `위택스 공식 사이트 열기 ↗`,
-    m2Note: `위택스는 공식 사이트이며, 이 시연 페이지와 별개로 열립니다.`,
-    m3Title: `가까운 무인수납기 안내`,
-    m3Desc: `행정복지센터의 배리어프리 무인수납기에서 카드·현금으로 낼 수 있어요. 큰 글씨와 음성 안내가 있어 편해요.`,
-    m3Btn: `위치·운영시간 보기`, m3Hide: `닫기`,
-    kioskName: `○○읍 행정복지센터 · 1층 민원실 (예시)`,
-    kioskHours: `평일 09:00–18:00 (예시)`,
-    kioskFeat: `배리어프리 키오스크: 큰 글씨 · 음성 안내 · 휠체어 높이`,
-    kioskPrep: `준비물: 고지서 또는 납부번호 (기관에 따라 다를 수 있어요)`,
-    kioskNote: `위치·운영시간은 예시입니다. 방문 전 실제 기관 안내를 확인하세요.`,
-    jobLink: `일자리·체류·생활 고민이 있으신가요? 잡(job.aidodo.kr)에서 확인해 보세요 →`
-  },
-
-  vi: {
-    docTitle: `② Giấy báo, thông báo nợ bằng ngoại ngữ — đọc bằng tiếng của bạn | KRSYS × KAMF`,
-    brand: `KRSYS × KAMF`,
-    langAria: `Chọn ngôn ngữ`,
-    backLink: `← Trang công cộng KAMF`,
-    badge: `Mô phỏng ví dụ (không nộp tiền, không gửi thật) · Mô phỏng luồng · Chưa kết nối chính quyền địa phương (số tiền, số hiệu chỉ là ví dụ để xem luồng)`,
-    footBrand: `KRSYS × KAMF · ② Giấy báo, thông báo nợ bằng ngoại ngữ (02/01/2027) · để xem luồng`,
-    safety: `An toàn: duyệt thanh toán, mật khẩu, xác thực danh tính do chính bạn làm. AI không xem hay nhập thay.`,
-    kicker: `② Giấy báo, thông báo nợ bằng ngoại ngữ`,
-    chipExample: `Ví dụ`,
-
-    s2title: `Cách nhận giấy báo, thông báo nợ bằng tiếng nước ngoài`,
-    s2lead: `Khi tin Alimtalk của KRSYS đến, hãy nhấn nút <b>[Xem giấy báo bằng tiếng nước ngoài]</b> ở cuối tin. Bạn đọc giấy báo, thông báo nợ và hạn nộp bằng tiếng của mình, rồi chọn cách nộp (ARS · Wetax · máy thu tự động).`,
-    a_label: `Tin Alimtalk đã đến — hãy nhấn nút ở cuối tin`,
-    alimTag: `Alimtalk`, alimTime: `21:15`, alimSender: `○○`,
-    alimBody: `[○○] Đã quá hạn nộp thuế ô tô kỳ tháng 12/2026 (hạn 31/12/2026).\nHiện còn nợ 192.610 won (gốc 187.000 won + phụ phí 5.610 won)\nQuá hạn sẽ bị cộng thêm phụ phí mỗi tháng, có thể bị giữ biển số, kê biên tài sản.\nNhấn nút bên dưới để xem bằng tiếng của bạn. (Ví dụ)`,
-    alimBtn: `Xem giấy báo bằng tiếng nước ngoài`, alimDone: `Đã mở`,
-    alimHint: `↓ Nhấn nút để mở giấy báo bằng tiếng của bạn ở đây`,
-    ghost: `Nhấn nút để mở giấy báo · thông báo nợ bằng tiếng của bạn tại đây.`,
-    b_label: `Đọc giấy báo, thông báo nợ bằng tiếng của bạn`,
-    noticeTitle: `Giấy báo nợ thuế địa phương · bản tiếng nước ngoài (ví dụ)`,
-    chipOriginal: `Gốc: theo giấy báo tiếng Hàn`,
-    langCaption: `Hỗ trợ 4 ngôn ngữ (Hàn · Việt · Trung · Anh) — bấm nút ngôn ngữ ngay trong giấy báo để chuyển tức thì.`,
-    nTaxK: `Loại thuế`, nTaxV: `Thuế ô tô (kỳ tháng 12/2026)`,
-    nDueK: `Hạn nộp`, nDueV: `31/12/2026`, nDueBadge: `Quá hạn · còn nợ`,
-    nAmtK: `Số nợ`, nAmtV: `192.610 won`, nAmtSub: `Gốc 187.000 won + phụ phí 5.610 won (3%)`,
-    nPaynoK: `Mã nộp`, nPaynoV: `ví dụ-000123`,
-    warnText: `<b>Đã quá hạn nộp (31/12/2026).</b> Phụ phí thuế ô tô là 3% khi quá hạn, sau đó cộng thêm 0,66% mỗi tháng. Nợ lâu có thể bị giữ biển số, kê biên tài sản.`,
-    vehTitle: `Chú ý nợ thuế xe máy, ô tô`,
-    vehItems: [
-      `Giữ biển số: nợ thuế ô tô (sau nhắc nợ) hoặc phạt từ 300.000 won trở lên quá 60 ngày sẽ bị giữ biển số.`,
-      `Xe máy (xe hai bánh): phạt không mua bảo hiểm bắt buộc tối đa 300.000 won · phạt chạy xe chưa đăng ký 500.000 won (tự nộp 400.000 won) · khai báo thay đổi, hủy xe muộn 20.000–100.000 won.`,
-      `Không có bảo hiểm bắt buộc mà vẫn chạy: có thể bị phạt tù đến 1 năm hoặc phạt tiền đến 10 triệu won.`,
-      `Hãy dọn dẹp trước khi xuất cảnh: ① kiểm tra nợ ② sang tên hoặc khai báo hủy sử dụng (trong 15 ngày) ③ tất toán bảo hiểm. Nếu cứ đi, thuế và phạt sẽ tiếp tục tăng và xe có thể thành xe không chủ.`
-    ],
-    basisNote: `Đây là bản tóm tắt tiếng nước ngoài để dễ hiểu (ví dụ). Việc xác định số thuế và hiệu lực pháp lý căn cứ theo giấy báo gốc tiếng Hàn và cơ quan chính thức (Wetax · chính quyền địa phương).`,
-    c_label: `Chọn cách nộp`,
-    methodsTitle: `Bạn muốn nộp bằng cách nào?`, methodsSub: `Chọn cách thuận tiện nhất. Cách nào cũng dẫn đến kênh chính thức.`,
-    m1Title: `Nộp qua ARS — AI gọi hộ, dịch giúp`, m1Badge: `Gợi ý · AI dịch và bấm phím hộ`,
-    m1Desc: `AI gọi hộ đến ARS tiếng Hàn, dịch sang tiếng của bạn, bấm phím và kiểm tra số tiền. Bạn tự duyệt thanh toán.`,
-    m1Btn: `Xem cảnh nộp qua ARS →`,
-    m2Title: `Tự nộp trên Wetax`,
-    m2Desc: `Bạn có thể tự nộp bằng mã thanh toán trên Wetax (trang/app chính thức về thuế địa phương). Mở trang chính thức.`,
-    m2Btn: `Mở trang Wetax chính thức ↗`,
-    m2Note: `Wetax là trang chính thức, mở riêng với trang mô phỏng này.`,
-    m3Title: `Hướng dẫn máy thu tự động gần nhất`,
-    m3Desc: `Có thể nộp bằng thẻ hoặc tiền mặt tại máy thu tự động (barrier-free) ở trung tâm hành chính. Chữ lớn, có hướng dẫn bằng giọng nói.`,
-    m3Btn: `Xem vị trí · giờ hoạt động`, m3Hide: `Đóng`,
-    kioskName: `Trung tâm hành chính ○○ · tầng 1, phòng dân vụ (ví dụ)`,
-    kioskHours: `Ngày thường 09:00–18:00 (ví dụ)`,
-    kioskFeat: `Kiosk barrier-free: chữ lớn · hướng dẫn bằng giọng nói · độ cao xe lăn`,
-    kioskPrep: `Chuẩn bị: giấy báo hoặc mã thanh toán (tùy cơ quan)`,
-    kioskNote: `Vị trí, giờ hoạt động là ví dụ. Hãy kiểm tra thông tin thật của cơ quan trước khi đến.`,
-    jobLink: `Cần hỗ trợ về việc làm, cư trú, đời sống tại Hàn? Xem tại Job (job.aidodo.kr) →`
-  },
-
-  zh: {
-    docTitle: `② 用母语查看账单·欠缴通知 — 用您的语言阅读 | KRSYS × KAMF 公共`,
-    brand: `KRSYS × KAMF 公共`,
-    langAria: `选择语言`,
-    backLink: `← 返回 KAMF 公共指南`,
-    badge: `示例演示（并非真实缴费或发送）· 流程演示用 · 尚未接入实际地方政府（金额、编号仅为流程示例）`,
-    footBrand: `KRSYS × KAMF 公共 · ② 用母语查看账单·欠缴通知（2027-01-02）· 仅用于查看流程`,
-    safety: `安全线：付款确认、密码、身份验证都由本人亲自完成。AI 不会查看或代按。`,
-    kicker: `② 用母语查看账单·欠缴通知`,
-    chipExample: `示例`,
-
-    s2title: `如何用母语查看账单·欠缴通知`,
-    s2lead: `收到 KRSYS 的 Alimtalk 通知后，请点击最下方的 <b>[用母语查看账单]</b> 按钮。用您的语言阅读账单、欠缴通知和缴纳期限，再选择缴纳方式（ARS · Wetax · 无人缴费机）。`,
-    a_label: `收到一条 Alimtalk 通知 — 请点击最下方的按钮`,
-    alimTag: `Alimtalk`, alimTime: `晚上 9:15`, alimSender: `○○市`,
-    alimBody: `[○○市] 2026年12月汽车税缴纳期限（2026.12.31）已过。\n目前欠缴金额 192,610韩元（本金 187,000韩元 + 滞纳金 5,610韩元）\n逾期未缴将每月加收滞纳金，并可能被扣留车牌或查封财产。\n请点击下方按钮用您的语言查看。（示例）`,
-    alimBtn: `用母语查看账单`, alimDone: `已打开`,
-    alimHint: `↓ 点击按钮后，您的语言版账单会在此处打开`,
-    ghost: `点击按钮后，您的语言版账单·欠缴通知会在此处打开。`,
-    b_label: `用母语阅读账单·欠缴通知`,
-    noticeTitle: `地方税欠缴账单 · 外语指南（示例）`,
-    chipOriginal: `原文：以韩语账单为准`,
-    langCaption: `支持4种语言（韩语·越南语·中文·英语）— 点击账单内的语言按钮即可立即切换。`,
-    nTaxK: `税种`, nTaxV: `汽车税（2026年12月）`,
-    nDueK: `缴纳期限`, nDueV: `2026-12-31`, nDueBadge: `已逾期 · 欠缴`,
-    nAmtK: `欠缴金额`, nAmtV: `192,610韩元`, nAmtSub: `本金 187,000韩元 + 滞纳金 5,610韩元（3%）`,
-    nPaynoK: `缴费编号`, nPaynoV: `示例-000123`,
-    warnText: `<b>缴纳期限（2026-12-31）已过。</b> 汽车税滞纳金逾期为3%，之后每月增加0.66%。长期欠缴可能导致扣留车牌、查封财产。`,
-    vehTitle: `摩托车·车辆欠缴注意`,
-    vehItems: [
-      `扣留车牌：汽车税欠缴（催缴后仍未缴）或罚款30万韩元以上超过60天，车牌将被扣留。`,
-      `摩托车（二轮车）：未投保强制保险罚款最高30万韩元 · 无牌行驶罚款50万韩元（自缴40万韩元）· 变更·报废申报逾期2万~10万韩元。`,
-      `未投强制保险仍上路行驶，可处1年以下有期徒刑或1,000万韩元以下罚款。`,
-      `出境前请务必处理：① 查询欠缴 ② 过户或申报停止使用（事由发生后15日内）③ 结清保险。直接出境的话，税款和罚款会继续累积，车辆可能变成无主车。`
-    ],
-    basisNote: `本指南是为帮助理解的外语摘要（示例）。税额确定与法律效力以韩语原文账单和官方渠道（Wetax·地方政府）为准。`,
-    c_label: `选择缴纳方式`,
-    methodsTitle: `您想怎么缴纳？`, methodsSub: `选择方便的方式。每种方式都会通往官方渠道。`,
-    m1Title: `通过 ARS 电话获得帮助`, m1Badge: `推荐 · AI 翻译并代为输入`,
-    m1Desc: `AI 代您拨打韩语 ARS，用您的语言翻译，并帮助按键输入和核对金额。付款由您本人确认。`,
-    m1Btn: `查看 ARS 缴费画面 →`,
-    m2Title: `在 Wetax 自行缴纳`,
-    m2Desc: `可在 Wetax（官方地方税缴纳网站·应用）用缴费编号自行缴纳。连接至官方渠道。`,
-    m2Btn: `打开 Wetax 官方网站 ↗`,
-    m2Note: `Wetax 是官方网站，与本演示页面分开打开。`,
-    m3Title: `附近无人缴费机指南`,
-    m3Desc: `可在行政福利中心的无障碍无人缴费机用卡或现金缴纳。大字和语音提示，方便使用。`,
-    m3Btn: `查看位置·营业时间`, m3Hide: `关闭`,
-    kioskName: `○○邑 行政福利中心 · 1楼 民政室（示例）`,
-    kioskHours: `工作日 09:00–18:00（示例）`,
-    kioskFeat: `无障碍自助机：大字 · 语音提示 · 轮椅高度`,
-    kioskPrep: `准备物品：账单或缴费编号（各机关可能不同）`,
-    kioskNote: `位置·营业时间为示例。前往前请确认实际机关指引。`,
-    jobLink: `在韩国遇到工作、签证或生活困扰？前往 Job (job.aidodo.kr) 查看 →`
-  },
-
-  en: {
-    docTitle: `② Bills & overdue notices in your language — read them yourself | KRSYS × KAMF Public`,
-    brand: `KRSYS × KAMF Public`,
-    langAria: `Choose language`,
-    backLink: `← KAMF public guide`,
-    badge: `Example demo (no real payment or sending) · Flow demo · Not connected to any local government yet (amounts and numbers are examples for checking the flow)`,
-    footBrand: `KRSYS × KAMF Public · ② Bills & overdue notices in your language (2 Jan 2027) · for checking the flow`,
-    safety: `Safety: only you approve payment, password and identity checks. AI never sees or enters them.`,
-    kicker: `② Bills & overdue notices in your language`,
-    chipExample: `Example`,
-
-    s2title: `How to read your bill and overdue notice in your language`,
-    s2lead: `When a KRSYS Alimtalk message arrives, tap <b>[View the bill in your language]</b> at the bottom. Read the bill, overdue notice and due date in your language, then choose how to pay (ARS · Wetax · self-payment kiosk).`,
-    a_label: `An Alimtalk message arrives — tap the button at the bottom`,
-    alimTag: `Alimtalk`, alimTime: `9:15 PM`, alimSender: `○○ City`,
-    alimBody: `[○○ City] The Dec 2026 car tax due date (31 Dec 2026) has passed.\nOverdue now: 192,610 won (principal 187,000 won + late charge 5,610 won)\nIf unpaid, a late charge is added every month and your plates or property may be seized.\nTap the button below to view it in your language. (Example)`,
-    alimBtn: `View the bill in your language`, alimDone: `Opened`,
-    alimHint: `↓ Tap the button to open your language version here`,
-    ghost: `Tap the button and your language bill & overdue notice will open here.`,
-    b_label: `Read the bill and overdue notice in your language`,
-    noticeTitle: `Local tax overdue notice · in your language (example)`,
-    chipOriginal: `Source: Korean original notice`,
-    langCaption: `Supports 4 languages (Korean · Vietnamese · Chinese · English) — switch instantly with the language buttons inside the notice.`,
-    nTaxK: `Tax`, nTaxV: `Car tax (Dec 2026)`,
-    nDueK: `Due date`, nDueV: `31 Dec 2026`, nDueBadge: `Overdue · unpaid`,
-    nAmtK: `Amount overdue`, nAmtV: `192,610 won`, nAmtSub: `Principal 187,000 won + late charge 5,610 won (3%)`,
-    nPaynoK: `Payment no.`, nPaynoV: `EXAMPLE-000123`,
-    warnText: `<b>The due date (31 Dec 2026) has passed.</b> The car-tax late charge is 3% once overdue, then 0.66% more each month. Long overdue debts can lead to plate seizure or property attachment.`,
-    vehTitle: `Watch out: car & motorbike arrears`,
-    vehItems: [
-      `Plate seizure: plates are seized for unpaid car tax (after a reminder), or fines of 300,000 won or more left unpaid for over 60 days.`,
-      `Motorbikes: fine up to 300,000 won for no mandatory insurance · 500,000 won for riding unregistered (400,000 won if you pay early) · 20,000–100,000 won for a late change or cancellation report.`,
-      `Riding without mandatory insurance can lead to up to 1 year in prison or a fine of up to 10 million won.`,
-      `Before you leave Korea: ① check arrears ② transfer ownership or report cancellation of use (within 15 days) ③ close the insurance. If you just leave, taxes and fines keep growing and the vehicle can be left behind as an unregistered ‘ghost car’.`
-    ],
-    basisNote: `This is a foreign-language summary to help understanding (example). The final tax amount and legal effect follow the original Korean notice and official channels (Wetax, the local government).`,
-    c_label: `Choose how to pay`,
-    methodsTitle: `How would you like to pay?`, methodsSub: `Pick whichever is easiest. Every route leads to official channels.`,
-    m1Title: `Get help by ARS phone call`, m1Badge: `Recommended · AI interprets and presses keys`,
-    m1Desc: `AI calls the Korean ARS for you, interprets into your language, presses the keys and confirms the amount. You approve the payment yourself.`,
-    m1Btn: `Show the ARS payment scene →`,
-    m2Title: `Pay directly on Wetax`,
-    m2Desc: `Pay yourself with your payment number on Wetax, the official local-tax website and app. Opens the official channel.`,
-    m2Btn: `Open the official Wetax site ↗`,
-    m2Note: `Wetax is an official site and opens separately from this demo page.`,
-    m3Title: `Find a nearby self-payment kiosk`,
-    m3Desc: `Pay by card or cash at the barrier-free kiosk at the community service center. Large text and voice guidance make it easy.`,
-    m3Btn: `See location & hours`, m3Hide: `Close`,
-    kioskName: `○○ Community Service Center · 1F civil affairs room (example)`,
-    kioskHours: `Weekdays 09:00–18:00 (example)`,
-    kioskFeat: `Barrier-free kiosk: large text · voice guidance · wheelchair height`,
-    kioskPrep: `Bring: the bill or payment number (may vary by office)`,
-    kioskNote: `Location and hours are examples. Check the office's actual information before you go.`,
-    jobLink: `Need help with work, visa, or life in Korea? Check Job (job.aidodo.kr) →`
-  }
-};
-
-const NOTICE_LANGS = [[`ko`, `한국어`], [`vi`, `Tiếng Việt`], [`zh`, `中文`], [`en`, `English`]];
+const NOTICE_LANGS = [[`ko`, `한국어`], [`vi`, `Tiếng Việt`], [`zh`, `中文`], [`en`, `English`], [`ja`, `日本語`]];
 const ICONS = {
   warn: `<path d="M12 3l10 18H2L12 3z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/>`,
   shield: `<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>`,
@@ -728,7 +505,9 @@ function ic(name, size){
   return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 }
 
-const state = { lang: `ko`, kiosk: false };
+/* v305: ?lang=ko|en|vi|ja|zh 쿼리 파라미터 지원 (없으면 ko) */
+const Q_LANG = (function(){ try { return new URLSearchParams(location.search).get(`lang`); } catch(e) { return null; } })();
+const state = { lang: (Q_LANG && D[Q_LANG]) ? Q_LANG : `ko`, kiosk: false };
 function el(id){ return document.getElementById(id); }
 
 function render(){

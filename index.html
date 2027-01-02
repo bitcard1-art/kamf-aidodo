@@ -558,6 +558,7 @@
       <span data-i18n="drawerData">전국 소상공인 DB</span><span aria-hidden="true">→</span>
     </button>
     <a class="dw-link" href="https://cloud.aidodo.kr/account/" target="_blank" rel="noopener" data-aidodo-drawer-link><span data-i18n="account">내 계정</span><span aria-hidden="true">↗</span></a>
+    <a class="dw-link dw-yt" href="https://www.youtube.com/@AIDODOGlobal" target="_blank" rel="noopener" id="owDrawerYtGuide" data-yt-guide><span data-i18n="ytGuide">▶ 영상 안내 (YouTube)</span><span aria-hidden="true">↗</span></a>
     <p class="dw-copy">© 2026 KRSYS Inc.</p>
   </div>
 </aside>
@@ -2015,7 +2016,7 @@
 <!-- 핵심 스크립트는 defer 로 병렬 다운로드(순서 유지) · 사장님·QR·복지 전용(pay-welfare·qrcode·jsqr·owner-area·owner-crm·flywheel)은
      app.js 의 kamfEnsureScript() 가 해당 화면·버튼을 열 때 그때 받는다 (2026-12-21 첫 화면 경량화). -->
 <script defer src="assets/native-bridge.js?v=20261222auth1"></script>
-<script defer src="assets/i18n.js?v=20270102v303"></script>
+<script defer src="assets/i18n.js?v=20270102v305"></script>
 <script defer src="assets/vendor/leaflet.js?v=20261212az"></script>
 <script defer src="assets/vendor/leaflet.markercluster.js?v=20261212ba"></script>
 <script defer src="assets/real-photos.js?v=20261222rp1"></script>
@@ -2039,7 +2040,7 @@
 <script defer src="assets/enrich.js?v=20261227ld2"></script>
 <script defer src="assets/kamf-page-registry.js?v=20270101reg11"></script>
 <script defer src="assets/kamf-hira-aliases.js?v=20261228hira1"></script>
-<script defer src="assets/app.js?v=20270102v304"></script>
+<script defer src="assets/app.js?v=20270102v305"></script>
 <script>
 /* 로딩 중 화면 흔들림 방지 — 첫 본문을 그리면 app.js renderGuest 가 클래스를 떼고, 늦어도 2.5초 뒤에는 푼다 (2026-12-27) */
 setTimeout(function () { try { document.documentElement.classList.remove('kamf-boot'); } catch (e) {} }, 2500);

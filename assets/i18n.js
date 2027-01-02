@@ -40,6 +40,7 @@
     viewAbout: ['About & pilot', 'Giới thiệu & dùng thử', '紹介・導入', '介紹・導入'],
     viewAboutSub: ['Concept · roles · apply', 'Khái niệm · vai trò · đăng ký', 'コンセプト · 役割 · 申込', '概念 · 角色 · 申請'],
     drawerQuick: ['Shortcuts', 'Lối tắt', 'ショートカット', '捷徑'],
+    ytGuide: ['▶ Video guide (YouTube)', '▶ Hướng dẫn video (YouTube)', '▶ 動画案内 (YouTube)', '▶ 影片指南 (YouTube)'],
     drawerData: ['Nationwide small-business DB', 'CSDL hộ kinh doanh toàn quốc', '全国小規模事業者DB', '全國小微商家資料庫'],
     drawerApply: ['Request a pilot', 'Đăng ký dùng thử', '導入申し込み', '導入申請'],
     aiViewKicker: ['Store AI · Demo', 'AI cửa hàng · Trải nghiệm', '店舗AI · デモ', '店家 AI · 體驗區'],
