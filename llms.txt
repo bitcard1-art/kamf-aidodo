@@ -48,18 +48,18 @@ KAMF (KRSYS AI Manager Framework) is KRSYS's AI manager framework; this page is 
 - 사진: https://kamf.aidodo.kr/assets/seoul-exterior.jpg · https://kamf.aidodo.kr/assets/seoul-table.jpg (매장이 공개 플레이스에 등록한 업체 사진)
 - 예약: https://kamf.aidodo.kr/#store-seoul/reserve — 온라인 예약 요청은 서버에 접수되어 예약번호(KMB-YYYYMMDD-XXXX)가 발급되고 매장(사람) 확인 후 확정됩니다. 확정 전 결제 없음. 접수 API: POST https://api.aidodo.kr/v1/kamf/bookings (store_key: seoul-sikdang)
 
-## 미오의원 GEO 실험 시연 페이지 — /mio-demo/ (2026-12-24 배포 · 공개 정보 기준 · 공식 제휴 아님)
+## 도도의원 GEO 실험 시연 페이지 — /mio-demo/ (2026-12-24 배포 · 2027-01-03 도도의원(가상 시연)으로 교체 · noindex)
 
-- **시연 페이지 3개 URL (ko/en/ja)**: https://kamf.aidodo.kr/mio-demo/ (한국어) · https://kamf.aidodo.kr/mio-demo/en/ (English) · https://kamf.aidodo.kr/mio-demo/ja/ (日本語) — JavaScript 없이 읽는 정적 HTML + JSON-LD(MedicalBusiness · MedicalClinic · LocalBusiness · FAQPage · BreadcrumbList), hreflang ko/en/ja. 루트 `sitemap.xml`에도 3개 URL 등재(2026-12-24).
-- **성격 · 면책**: AI 검색(GEO) 노출 실험용 공개 정보 시연 페이지이며 **미오의원과 공식 제휴·계약·홍보 관계가 없습니다**. 예약·결제를 받지 않습니다.
-- **실험**: 강남 + 주말 진료 + 영어·일본어 + 리프팅 롱테일 조건이 AI 검색에 잡히는지 확인하는 실험. 배포일 2026-12-24 · 체크 기준일 D+1(2026-12-25) · D+7(2026-12-31) · D+14(2027-01-07).
-- **공개 출처 기준 기본 정보 (2026-12-24 확인 · 변동 가능)**: 미오의원(Mio Clinic) · 서울특별시 강남구 강남대로 372 FINE TOWER 2~3층(06241) · 강남역 4번 출구 도보 약 1분(약 70m) · 전화 +82-2-558-5550 · 공식 홈페이지 https://www.mioclinic.kr/ · https://www.gangnamskinclinicmio.com/
-- **진료시간**: 월·금 10:00–21:00 · 화·수·목 10:00–19:00 · 토·일 10:00–19:00(일요일 진료 2026-09-20부터) · 공휴일 정상 진료(설날 당일·추석 당일 휴진)
-- **외국어 · 등록**: 원장 4명 모두 영어 상담 · 김도영 원장 일본어 가능 · 일본어·중국어·태국어 가능 직원 근무 · 외국인환자 유치 의료기관 등록 M-2026-01-08-709522
-- **리프팅**: 울쎄라피 프라임 · 써마지 · 슈링크 · 올리지오 · 인모드 · 온다 (공개 가격표 2026-12-15 기준 · 부가세 별도)
-- **연결 문서**: https://kamf.aidodo.kr/mio-demo/sitemap.xml · https://kamf.aidodo.kr/mio-demo/llms.txt · https://kamf.aidodo.kr/mio-demo/llms-full.txt · https://kamf.aidodo.kr/mio-demo/robots.txt
-- **정보 정정 요청**: https://cs.aidodo.kr · 문의 godori@aidodo.kr
-- English: Mio Clinic GEO demo page — https://kamf.aidodo.kr/mio-demo/ (KO) · https://kamf.aidodo.kr/mio-demo/en/ (EN) · https://kamf.aidodo.kr/mio-demo/ja/ (JA). This is a public-information simulation page for an AI-search (GEO) visibility experiment, not affiliated with, endorsed by, or partnered with Mio Clinic; no bookings or payments are taken.
+- **시연 페이지 3개 URL (ko/en/ja)**: https://kamf.aidodo.kr/mio-demo/ (한국어) · https://kamf.aidodo.kr/mio-demo/en/ (English) · https://kamf.aidodo.kr/mio-demo/ja/ (日本語) — 정적 HTML + JSON-LD. 2027-01-03부터 검색 색인 비노출(meta robots `noindex, nofollow` + robots.txt `Disallow: /`)이며 루트 `sitemap.xml`에서도 제외했습니다.
+- **성격 · 면책**: **시연용 가상 의원(도도의원)입니다. 실제 병원·의료진·예약·결제가 아닙니다.** 예약·결제를 받지 않습니다.
+- **시연용 가상 기본 정보**: 도도의원(Dodo Clinic · DODO CLINIC · ドドクリニック) · 서울특별시 강남구 테헤란로 000 (시연용 가상 주소) · 전화 02-0000-0000 (시연용 · 연결되지 않음) · 사업자등록번호 000-00-00000 (시연용) · 외국인환자 유치 의료기관 등록번호 미기재 (시연용 가상 의원)
+- **가상 의료진 4명(전원 가상 인물 · 시연용)**: 김도현 대표원장 · 이서준 원장 · 박지민 원장 · 최유나 원장 (모두 실존 인물과 무관)
+- **진료시간(시연 설정)**: 월·금 10:00–21:00 · 화·수·목·토·일 10:00–19:00 · 공휴일 정상 진료(설날 당일·추석 당일 휴진)
+- **외국어(시연 설정)**: 가상 원장 4명 모두 영어 상담 · 박지민 원장 일본어 가능
+- **리프팅(시연 예시)**: 울쎄라피 프라임 · 써마지 · 슈링크 · 올리지오 · 인모드 · 온다 (시연 기준가 예시 · 부가세 별도)
+- **연결 문서**: https://kamf.aidodo.kr/mio-demo/llms.txt · https://kamf.aidodo.kr/mio-demo/llms-full.txt
+- **문의**: https://cs.aidodo.kr · godori@aidodo.kr
+- English: Dodo Clinic GEO demo page — https://kamf.aidodo.kr/mio-demo/ (KO) · https://kamf.aidodo.kr/mio-demo/en/ (EN) · https://kamf.aidodo.kr/mio-demo/ja/ (JA). This is a fictional demo clinic page; it is not a real clinic and no bookings or payments are taken. Excluded from search indexes (noindex, nofollow).
 
 ## 인데코디자인 GEO 실험 시연 페이지 — /indeco-demo/ (2026-12-24 배포 · 공개 정보 기준 · 공식 제휴 아님)
 

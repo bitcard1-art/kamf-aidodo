@@ -136,7 +136,7 @@ window.KAMF_PAGE_REGISTRY = {
       llms_url: 'https://kamf.aidodo.kr/clinic/mio/llms.txt',
       verified: false,
       search_link: false,
-      names: ['미오의원']
+      names: ['도도의원']
     },
     {
       slug: 'clinic-hair',

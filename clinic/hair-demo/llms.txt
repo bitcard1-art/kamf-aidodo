@@ -6,7 +6,7 @@
 - URL: https://kamf.aidodo.kr/clinic/hair-demo/
 - 정보 확인일: 2026-12-27
 - 시연 화면: 환자 화면 / 원장·실장 콘솔 미리보기(시연 데이터)
-- 다른 데모: https://kamf.aidodo.kr/clinic/mio/ (피부과 · 미오의원 공개 정보 기반 시연)
+- 다른 데모: https://kamf.aidodo.kr/clinic/mio/ (피부과 · 도도의원 — 시연용 가상 의원)
 
 ## 이 데모가 보여 주는 모발 특화 UX
 

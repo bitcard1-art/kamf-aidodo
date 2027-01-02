@@ -1,4 +1,4 @@
-/* KAMF 병의원(미오의원 시연) — 원장·실장 전용 ☰ 서랍 분리 + CS·예약 현황 + 시술 항목·단가 관리
+/* KAMF 병의원(도도의원 시연) — 원장·실장 전용 ☰ 서랍 분리 + CS·예약 현황 + 시술 항목·단가 관리
    ──────────────────────────────────────────────────────────────────────────────
    (2026-12-28 의장 지시 #148452 · #148479 · #148531)
 
@@ -204,7 +204,7 @@
   function menuHtml() {
     var h = '<div class="cown-head"><span class="cown-title">' + esc(lab(ownerTitle)) + '</span>' +
       '<span class="cown-badge">' + esc(lab(['원장·실장 모드', 'Director mode', 'Chế độ giám đốc', '院長・室長モード', '院長・室長模式'])) + '</span></div>' +
-      '<p class="cown-ind">🏥 ' + esc(lab((reg.industries && reg.industries.clinic && reg.industries.clinic.label) || ['병의원', 'Clinic & hospital', 'Bệnh viện · phòng khám', '病院・クリニック', '醫院診所'])) + ' · 미오의원 (시연)</p>';
+      '<p class="cown-ind">🏥 ' + esc(lab((reg.industries && reg.industries.clinic && reg.industries.clinic.label) || ['병의원', 'Clinic & hospital', 'Bệnh viện · phòng khám', '病院・クリニック', '醫院診所'])) + ' · 도도의원 (시연)</p>';
     for (var j = 0; j < ownerMenu.length; j++) {
       var it = ownerMenu[j] || {};
       var href = tpl(it.href);
@@ -248,7 +248,7 @@
       if (titleEl && !titleEl.getAttribute('data-cown-orig')) {
         titleEl.setAttribute('data-cown-orig', titleEl.innerHTML);
         titleEl.innerHTML = '<span class="cown-badge">' + esc(lab(['🏥 원장·실장 모드', '🏥 Director mode', '🏥 Chế độ giám đốc', '🏥 院長・室長モード', '🏥 院長・室長模式'])) + '</span>' +
-          '<span class="cown-dtitle">미오의원 원장·실장 메뉴</span>';
+          '<span class="cown-dtitle">도도의원 원장·실장 메뉴</span>';
       }
       var hdr = document.querySelector('.hdr-in');
       if (hdr && !hdr.querySelector('.cown-pill')) {
@@ -350,7 +350,7 @@
       '<div class="cw-sec" id="clinicOwnerLang">' +
         '<h3>🌐 다국어 코디 <small>손님 응대 언어 · 언어별 접수</small></h3>' +
         '<div class="cw-langs" id="cwLangs"></div>' +
-        '<p class="cw-note">응대 언어: 한국어 · English · 日本語 — 원장 4명 모두 영어 상담, 김도영 원장 일본어 응대. 그 외 언어는 실측·승인 후 확대합니다.</p>' +
+        '<p class="cw-note">응대 언어: 한국어 · English · 日本語 — 가상 원장 4명 모두 영어 상담, 박지민 원장 일본어 응대. 그 외 언어는 실측·승인 후 확대합니다.</p>' +
         '<div class="cw-acts"><a class="cw-btn" href="/?mode=owner&stay=1#edit">KAMF 사장님 콘솔에서 다국어 설정 열기 →</a></div>' +
       '</div>' +
       /* ⑤ 환급 기준·기록 */

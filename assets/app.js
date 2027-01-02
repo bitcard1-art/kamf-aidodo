@@ -6144,7 +6144,7 @@
   let gpMoreFailed = false; /* 다음 20곳 요청이 실패·타임아웃하면 자동 재시도를 멈추고 「다시 시도」를 기다린다(2026-12-27) */
   let gpIO = null, gpIOEl = null, gpScrollBound = false;
   /* 전국 이름 일치 폴백 (2026-12-28 뮤즈 검수 #147725) — 현재 지역 안에 검색어와 이름이 맞는 매장이
-     하나도 없을 때(예: 서울특별시 중구에서 ‘미오의원’·‘하늘피부과의원’) 업종 동의어(‘의원’·‘피부과’)로
+     하나도 없을 때(예: 서울특별시 중구에서 ‘도도의원’·‘하늘피부과의원’) 업종 동의어(‘의원’·‘피부과’)로
      걸린 무관 매장 200곳 대신, 지역 제한 없이 한 번 더 찾아 이름이 일치하는 결과만 보여 준다. */
   let gpFbBusy = false;
   let gpFbOn = false;   /* 지금 그린 목록이 전국 이름 일치 폴백 결과인지 */
@@ -7662,7 +7662,7 @@
   function dfLinkedKeyFor(it) {
     if (!it) return '';
     /* ① DB 등록·연결 매장(kamf_stores / kamf_consents active · owner_connected) — 통합 검색이 실어 주는 store_key.
-       2026-12-25 수정: 하드코딩 PLACE_DATA(서울식당)만 보던 탓에 인데코디자인·미오의원·오늘은 생고기·고향마을처럼
+       2026-12-25 수정: 하드코딩 PLACE_DATA(서울식당)만 보던 탓에 인데코디자인·도도의원·오늘은 생고기·고향마을처럼
        DB 에 등록·연결된 매장에 견적·문의 버튼이 실제로 안 나왔다. */
     const sk = String(it.store_key || it.storeKey || '').trim();
     if (sk && (it.owner_connected === true || it.registered_profile === true || it.profile_status === 'active' || it.consent_verified === true)) return sk;
@@ -8819,7 +8819,7 @@
      정본 4틀을 미연결 전체 업체 상세에 공통 적용한다(소상공인 화면은 그대로).
        ① 소상공인·동네 가게 = 서울식당 등 기존 틀
        ② 건축·인테리어·시설·설비 = 디자인웍스 공통 틀(시공·견적 소개)
-       ③ 병의원·동물병원·약국 = 미오의원/탈모(hair-demo) 공통 틀(병원 소개)
+       ③ 병의원·동물병원·약국 = 도도의원/탈모(hair-demo) 공통 틀(병원 소개)
        ④ 일반기업(중소기업·전문직 사무실) = 케이알시스 1호 기업 페이지 공통 틀(기업 소개)
      가상 예시 0 — 확인된 공개 값만 표시하고 빈 칸은 「미등록」. 연결 후에는 담당자가 채운 값이 그대로 반영된다. */
   function dfDtBizKind(it) {
