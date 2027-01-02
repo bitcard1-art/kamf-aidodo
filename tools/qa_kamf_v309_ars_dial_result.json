@@ -1,0 +1,755 @@
+{
+ "base": "https://kamf.aidodo.kr",
+ "pass": 83,
+ "fail": 0,
+ "total": 83,
+ "sw_version": "kamf-v309-20270102teldial",
+ "dial_button_count": 258,
+ "summary": {
+  "ko": {
+   "n": 258,
+   "minH": 46,
+   "maxH": 54,
+   "hrefs": [
+    "tel:142211",
+    "tel:15993900",
+    "tel:15663900",
+    "tel:02120",
+    "tel:031120",
+    "tel:0332504114",
+    "tel:0432202752",
+    "tel:0416353642",
+    "tel:041120",
+    "tel:0632802310",
+    "tel:0612863625",
+    "tel:15220120",
+    "tel:18990100",
+    "tel:051120",
+    "tel:053120",
+    "tel:0536702000",
+    "tel:032120",
+    "tel:0626096000",
+    "tel:0626096901",
+    "tel:062121",
+    "tel:6096901",
+    "tel:042120",
+    "tel:042121",
+    "tel:052120",
+    "tel:044120",
+    "tel:0443013213",
+    "tel:15770600",
+    "tel:15441715",
+    "tel:0332504074",
+    "tel:0432014455",
+    "tel:0432010001",
+    "tel:15333939",
+    "tel:0415518582",
+    "tel:0632816800",
+    "tel:0632816860",
+    "tel:18993282",
+    "tel:0542705331",
+    "tel:15885399",
+    "tel:18997116",
+    "tel:064120",
+    "tel:0647287420",
+    "tel:0647606612",
+    "tel:15993366",
+    "tel:0234108119",
+    "tel:15443131",
+    "tel:15885788",
+    "tel:16704700",
+    "tel:0226804800",
+    "tel:15666116",
+    "tel:029505050",
+    "tel:15443002",
+    "tel:0803002119",
+    "tel:16000002",
+    "tel:0325707942",
+    "tel:15992232",
+    "tel:0332588888",
+    "tel:18999100",
+    "tel:0337472241",
+    "tel:0336109100",
+    "tel:0336397010",
+    "tel:0333326430",
+    "tel:16660009",
+    "tel:0423368291",
+    "tel:15993131",
+    "tel:0432652323",
+    "tel:0438497010",
+    "tel:15440041",
+    "tel:0415301900",
+    "tel:15776580",
+    "tel:0413507700",
+    "tel:15771190",
+    "tel:0536061435",
+    "tel:15334219",
+    "tel:0548501119",
+    "tel:15995005",
+    "tel:0544606114",
+    "tel:18000098",
+    "tel:0542805364",
+    "tel:15445916",
+    "tel:0547788114",
+    "tel:15440009",
+    "tel:0516220019",
+    "tel:15778181",
+    "tel:0522894314",
+    "tel:16614000",
+    "tel:0552604118",
+    "tel:15771169",
+    "tel:18117700",
+    "tel:0632407701",
+    "tel:0634407700",
+    "tel:0634407788",
+    "tel:15993833",
+    "tel:0638308585",
+    "tel:15441115",
+    "tel:0629502805",
+    "tel:18996390",
+    "tel:0612820019",
+    "tel:15990887",
+    "tel:0617209090",
+    "tel:16616080",
+    "tel:0616519485",
+    "tel:16003437",
+    "tel:0647495184",
+    "tel:126",
+    "tel:15449944",
+    "tel:8215880560",
+    "tel:1345",
+    "tel:182",
+    "tel:15771000",
+    "tel:0338112000",
+    "tel:1355",
+    "tel:0269603230",
+    "tel:15880075",
+    "tel:0325404740",
+    "tel:338112001",
+    "tel:637136900",
+    "tel:0269603231",
+    "tel:0269603232",
+    "tel:0269603233",
+    "tel:0269603234",
+    "tel:0313653086",
+    "tel:0313653087",
+    "tel:0269603210",
+    "tel:0269603212",
+    "tel:07074519009",
+    "tel:0313653089",
+    "tel:0313653085",
+    "tel:18336000",
+    "tel:123",
+    "tel:02123",
+    "tel:1554",
+    "tel:114",
+    "tel:15990011",
+    "tel:0800116000",
+    "tel:100",
+    "tel:15880010",
+    "tel:101",
+    "tel:16447000",
+    "tel:15440010",
+    "tel:0800197000",
+    "tel:0800001618",
+    "tel:21900901",
+    "tel:0221901180",
+    "tel:16882488",
+    "tel:0317804114",
+    "tel:023052488",
+    "tel:024592488",
+    "tel:0317062488",
+    "tel:0432342488",
+    "tel:1301",
+    "tel:20924400",
+    "tel:0234801100"
+   ],
+   "badHref": 0,
+   "badEmoji": 0,
+   "cardNoDial": [],
+   "cardCount": 227,
+   "secCounts": {
+    "tax": 30,
+    "water": 56,
+    "gas": 64,
+    "nts": 6,
+    "police": 3,
+    "insurance": 55,
+    "electricity": 2,
+    "telecom": 26,
+    "heating": 10,
+    "court": 6
+   },
+   "gasCards": 34,
+   "gasNoDial": 0,
+   "mseq": [
+    "mseqTax:1",
+    "mseqSeoul:2",
+    "mseqNts:4",
+    "mseqPolice:1",
+    "mseqNhis:4",
+    "mseqKepco:1",
+    "mseqCourt:2"
+   ],
+   "flow": [
+    "① 공식 번호 확인",
+    "② 📞 바로 전화 걸기",
+    "③ 내 언어 메뉴 순서표 보고 버튼 입력",
+    "④ 본인 인증·결제 완료",
+    "⑤ 영수증·납부 기록 확인"
+   ],
+   "guide": "휴대폰 전화 앱이 바로 열립니다. 본인 인증·카드번호·결제 승인은 직접 진행하세요. 웹은 통화 중 음성을 듣거나 대신 버튼을 누르지 않습니다.",
+   "flowH": "5단계 한눈에 — 공식 번호 확인부터 납부 기록까지",
+   "flowFoot": "전화 걸기·메뉴 선택·본인 인증·결제는 직접 진행합니다. 캄프는 대신 결제하거나 통화 중 음성을 듣지 않습니다.",
+   "waterHref": "/public/ars/?lang=ko",
+   "waterText": "🎧 상하수도 ARS 5단계 시연 보기 →",
+   "ovf": 0,
+   "bodyOvf": 0,
+   "badge": "38개국 · 한국(KR) 우선 오픈",
+   "reasonBound": "세금 대납·수탁 금지 / 세무 대리 아님 — 기한 안내·공식 창구 연결·기록만 제공",
+   "demoLink": "/public/ars/",
+   "dialCall": "바로 전화 걸기",
+   "mseqNhis": "메뉴 번호 순서표 (확인)6 → 61~64외국어 상담 — 61 영어 · 62 중국어 · 63 베트남어 · 64 우즈벡어033-811-2000외국인 고객 상담 직통 — 1 영어 · 2 중국어 · 3 베트남어 · 4 우즈베크어 (7번 아님)0 → 02상담사 연결 → 건강보험 자격·보험료 납부 상담 (01 사업장 · 03 본인부담환급금 · 041~043 장기요양 · 051~052 건강검진·금연)7서식 팩스발송·조회 — 외국어 상담은 6번 (7번 아님)",
+   "mseqNts": "메뉴 번호 순서표 (확인)2 → 6 → 1법인세 (2-6 법인세·국제조세 → 1 법인세)2 → 5근로장려금·자녀장려금 (법인세 아님)7국세 고지·환급금 조회 → 1544-9944 (개인 전용)+82영어 전용 상담 (+82-1588-0560)",
+   "mseqSeoul": "메뉴 번호 순서표 (확인)02-120서울 120다산콜센터 외국어 상담 — 9번 (영어·중국어·일본어·베트남어·몽골어)02-120수도 요금 문의 — 2번",
+   "mseqCourt": "메뉴 번호 순서표 (확인)1588-9100법원 사건안내 ARS — 2021-08-23 운영 중단1301 → 2 → 1벌과금 상담 → 2번 → 1번 벌금액수·납부방법",
+   "mseqUnk": [
+    "메뉴 번호: 안내 멘트 따라 선택 (미확인)",
+    "메뉴 번호: 안내 멘트 따라 선택 (미확인)",
+    "메뉴 번호: 안내 멘트 따라 선택 (미확인)"
+   ],
+   "docLang": "ko"
+  },
+  "ko390": {
+   "n": 258,
+   "minH": 46,
+   "maxH": 54,
+   "cardCount": 227,
+   "secCounts": {
+    "tax": 30,
+    "water": 56,
+    "gas": 64,
+    "nts": 6,
+    "police": 3,
+    "insurance": 55,
+    "electricity": 2,
+    "telecom": 26,
+    "heating": 10,
+    "court": 6
+   },
+   "gasCards": 34,
+   "gasNoDial": 0,
+   "flow": [
+    "① 공식 번호 확인",
+    "② 📞 바로 전화 걸기",
+    "③ 내 언어 메뉴 순서표 보고 버튼 입력",
+    "④ 본인 인증·결제 완료",
+    "⑤ 영수증·납부 기록 확인"
+   ],
+   "guide": "휴대폰 전화 앱이 바로 열립니다. 본인 인증·카드번호·결제 승인은 직접 진행하세요. 웹은 통화 중 음성을 듣거나 대신 버튼을 누르지 않습니다.",
+   "flowH": "5단계 한눈에 — 공식 번호 확인부터 납부 기록까지",
+   "flowFoot": "전화 걸기·메뉴 선택·본인 인증·결제는 직접 진행합니다. 캄프는 대신 결제하거나 통화 중 음성을 듣지 않습니다.",
+   "waterHref": "/public/ars/?lang=ko",
+   "waterText": "🎧 상하수도 ARS 5단계 시연 보기 →",
+   "mseqNhis": "메뉴 번호 순서표 (확인)6 → 61~64외국어 상담 — 61 영어 · 62 중국어 · 63 베트남어 · 64 우즈벡어033-811-2000외국인 고객 상담 직통 — 1 영어 · 2 중국어 · 3 베트남어 · 4 우즈베크어 (7번 아님)0 → 02상담사 연결 → 건강보험 자격·보험료 납부 상담 (01 사업장 · 03 본인부담환급금 · 041~043 장기요양 · 051~052 건강검진·금연)7서식 팩스발송·조회 — 외국어 상담은 6번 (7번 아님)",
+   "mseqNts": "메뉴 번호 순서표 (확인)2 → 6 → 1법인세 (2-6 법인세·국제조세 → 1 법인세)2 → 5근로장려금·자녀장려금 (법인세 아님)7국세 고지·환급금 조회 → 1544-9944 (개인 전용)+82영어 전용 상담 (+82-1588-0560)",
+   "mseqSeoul": "메뉴 번호 순서표 (확인)02-120서울 120다산콜센터 외국어 상담 — 9번 (영어·중국어·일본어·베트남어·몽골어)02-120수도 요금 문의 — 2번",
+   "mseqCourt": "메뉴 번호 순서표 (확인)1588-9100법원 사건안내 ARS — 2021-08-23 운영 중단1301 → 2 → 1벌과금 상담 → 2번 → 1번 벌금액수·납부방법",
+   "mseqUnk": [
+    "메뉴 번호: 안내 멘트 따라 선택 (미확인)",
+    "메뉴 번호: 안내 멘트 따라 선택 (미확인)",
+    "메뉴 번호: 안내 멘트 따라 선택 (미확인)"
+   ]
+  },
+  "en": {
+   "dialCall": "Call now",
+   "flowH": "The 5 steps at a glance — from checking the official number to keeping your payment record",
+   "flow": [
+    "① Check the official number",
+    "② 📞 Tap to call now",
+    "③ Follow the menu order table in your language and press the buttons",
+    "④ Complete your own verification and payment",
+    "⑤ Check your receipt and payment record"
+   ],
+   "guide": "Your phone's dialer opens right away. Complete identity verification, card numbers and payment approval yourself. This website does not listen to the call or press buttons for you.",
+   "waterText": "🎧 Watch the water & sewer ARS 5-step demo →",
+   "mseqNhis": "Menu number order table (confirmed)6 → 61~64Foreign-language line — 61 English · 62 Chinese · 63 Vietnamese · 64 Uzbek033-811-2000Direct line for foreign customers — 1 English · 2 Chinese · 3 Vietnamese · 4 Uzbek (not 7)0 → 02Speak to an agent → health insurance eligibility & contribution payments (01 workplace · 03 refund of own charges · 041~043 long-term care · 051~052 health checkup & smoking cessation)7Forms by fax & lookup — foreign languages are on 6 (not 7)",
+   "mseqNts": "Menu number order table (confirmed)2 → 6 → 1Corporate tax (2-6 corporate & international tax → 1 corporate tax)2 → 5Work incentive & child incentive (not corporate tax)7National tax notice & refund lookup → 1544-9944 (individuals only)+82English-only line (+82-1588-0560)",
+   "mseqSeoul": "Menu number order table (confirmed)02-120Seoul 120 Dasan Call Center foreign languages — press 9 (English · Chinese · Japanese · Vietnamese · Mongolian)02-120Water bill inquiries — press 2",
+   "mseqCourt": "Menu number order table (confirmed)1588-9100Court case information ARS — stopped on 2021-08-231301 → 2 → 1Fine inquiries → press 2 → press 1 for fine amount & payment method"
+  },
+  "vi": {
+   "dialCall": "Gọi ngay",
+   "flowH": "5 bước trong nháy mắt — từ kiểm tra số chính thức đến lưu hồ sơ nộp tiền",
+   "flow": [
+    "① Kiểm tra số chính thức",
+    "② 📞 Nhấn gọi ngay",
+    "③ Xem bảng thứ tự menu bằng ngôn ngữ của bạn và bấm phím",
+    "④ Tự xác minh danh tính và hoàn tất thanh toán",
+    "⑤ Kiểm tra biên lai và lịch sử nộp tiền"
+   ],
+   "guide": "Ứng dụng gọi điện trên điện thoại sẽ mở ngay. Bạn hãy tự thực hiện xác minh danh tính, nhập số thẻ và duyệt thanh toán. Trang web không nghe cuộc gọi và không bấm phím thay bạn.",
+   "waterText": "🎧 Xem trình diễn ARS cấp · thoát nước 5 bước →",
+   "mseqNhis": "Bảng thứ tự số menu (đã xác nhận)6 → 61~64Tư vấn ngoại ngữ — 61 tiếng Anh · 62 tiếng Trung · 63 tiếng Việt · 64 tiếng Uzbek033-811-2000Đường dây trực tiếp cho khách nước ngoài — 1 Anh · 2 Trung · 3 Việt · 4 Uzbek (không phải số 7)0 → 02Gặp tư vấn viên → tư vấn quyền lợi & phí bảo hiểm y tế (01 doanh nghiệp · 03 hoàn phí tự chi trả · 041~043 chăm sóc dài hạn · 051~052 khám sức khỏe & cai thuốc)7Gửi & tra cứu biểu mẫu qua fax — ngoại ngữ là số 6 (không phải 7)",
+   "mseqNts": "Bảng thứ tự số menu (đã xác nhận)2 → 6 → 1Thuế doanh nghiệp (2-6 thuế doanh nghiệp & quốc tế → 1 thuế doanh nghiệp)2 → 5Trợ cấp khuyến khích làm việc & trẻ em (không phải thuế doanh nghiệp)7Tra cứu thông báo & hoàn thuế → 1544-9944 (chỉ cá nhân)+82Tư vấn riêng tiếng Anh (+82-1588-0560)",
+   "mseqSeoul": "Bảng thứ tự số menu (đã xác nhận)02-120Tổng đài 120 Dasan Seoul tư vấn ngoại ngữ — nhấn 9 (Anh · Trung · Nhật · Việt · Mông Cổ)02-120Hỏi tiền nước — nhấn 2",
+   "mseqCourt": "Bảng thứ tự số menu (đã xác nhận)1588-9100ARS tra cứu vụ án của tòa án — ngừng từ 23/08/20211301 → 2 → 1Tư vấn tiền phạt → nhấn 2 → nhấn 1 số tiền phạt & cách nộp"
+  },
+  "ja": {
+   "dialCall": "今すぐ電話",
+   "flowH": "5ステップをひと目で — 公式番号の確認から納付記録の確認まで",
+   "flow": [
+    "① 公式番号を確認",
+    "② 📞 今すぐ電話をかける",
+    "③ 母語のメニュー順序表を見てボタンを押す",
+    "④ 本人認証・支払いを自分で完了",
+    "⑤ 領収書・納付記録を確認"
+   ],
+   "guide": "スマートフォンの電話アプリがすぐ開きます。本人認証・カード番号・支払い承認はご自身で行ってください。このサイトは通話中の音声を聞いたり、代わりにボタンを押したりしません。",
+   "waterText": "🎧 上下水道 ARS 5ステップデモを見る →",
+   "mseqNhis": "メニュー番号順序表（確認済み）6 → 61~64外国語相談 — 61 英語・62 中国語・63 ベトナム語・64 ウズベク語033-811-2000外国人お客様相談 直通 — 1 英語・2 中国語・3 ベトナム語・4 ウズベク語（7番ではありません）0 → 02相談員につなぐ → 健康保険の資格・保険料納付の相談（01 事業所・03 本人負担払戻金・041〜043 長期療養・051〜052 健康診断・禁煙）7様式のFAX送信・照会 — 外国語は6番（7番ではありません）",
+   "mseqNts": "メニュー番号順序表（確認済み）2 → 6 → 1法人税（2-6 法人税・国際税 → 1 法人税）2 → 5勤労奨励金・子女奨励金（法人税ではありません）7国税の通知・還付金照会 → 1544-9944（個人専用）+82英語専用相談（+82-1588-0560）",
+   "mseqSeoul": "メニュー番号順序表（確認済み）02-120ソウル 120 ダサンコールセンター外国語相談 — 9番（英語・中国語・日本語・ベトナム語・モンゴル語）02-120水道料金の問い合わせ — 2番",
+   "mseqCourt": "メニュー番号順序表（確認済み）1588-9100裁判所の事件案内 ARS — 2021-08-23 運用停止1301 → 2 → 1罰金相談 → 2番 → 1番 罰金額・納付方法"
+  },
+  "zh": {
+   "dialCall": "立即拨打",
+   "flowH": "5 步一目了然 — 从确认官方号码到保存缴费记录",
+   "flow": [
+    "① 确认官方号码",
+    "② 📞 立即拨打电话",
+    "③ 查看母语菜单顺序表并按按键",
+    "④ 自行完成认证与支付",
+    "⑤ 查看收据与缴费记录"
+   ],
+   "guide": "手机拨号应用会立即打开。本人认证、卡号和支付确认请自行完成。本网站不会监听通话语音，也不会替您按键。",
+   "waterText": "🎧 查看自来水·下水道 ARS 5 步演示 →",
+   "mseqNhis": "菜单编号顺序表（已确认）6 → 61~64外语咨询 — 61 英语 · 62 中文 · 63 越南语 · 64 乌兹别克语033-811-2000外国人客户咨询直拨 — 1 英语 · 2 中文 · 3 越南语 · 4 乌兹别克语（不是 7 号）0 → 02转接咨询员 → 健康保险资格·保险费缴纳咨询（01 用人单位 · 03 本人负担退还款 · 041~043 长期疗养 · 051~052 健康体检·戒烟）7表格传真发送·查询 — 外语咨询为 6 号（不是 7 号）",
+   "mseqNts": "菜单编号顺序表（已确认）2 → 6 → 1法人税（2-6 法人税·国际税 → 1 法人税）2 → 5劳动奖励金·子女奖励金（不是法人税）7国税通知·退税金查询 → 1544-9944（仅限个人）+82英语专用咨询（+82-1588-0560）",
+   "mseqSeoul": "菜单编号顺序表（已确认）02-120首尔 120 茶山呼叫中心外语咨询 — 9 号（英语·中文·日语·越南语·蒙古语）02-120水费咨询 — 2 号",
+   "mseqCourt": "菜单编号顺序表（已确认）1588-9100法院案件查询 ARS — 2021-08-23 起停止运营1301 → 2 → 1罚款咨询 → 2 号 → 1 号 罚款金额·缴纳方法"
+  }
+ },
+ "results": [
+  {
+   "name": "[390x844-ko] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-ko] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "console=0 page=0 []"
+  },
+  {
+   "name": "[390x844-ko] 전화번호 있는 모든 카드에 dial 버튼",
+   "pass": true,
+   "detail": "cards=227 missing=[]"
+  },
+  {
+   "name": "[390x844-ko] tel: href 숫자만 · 📞 포함 · 높이 ≥44px",
+   "pass": true,
+   "detail": "n=258 minH=46 badHref=0 badEmoji=0"
+  },
+  {
+   "name": "[390x844-ko] 5단계 흐름 5개",
+   "pass": true,
+   "detail": "['① 공식 번호 확인', '② 📞 바로 전화 걸기', '③ 내 언어 메뉴 순서표 보고 버튼 입력', '④ 본인 인증·결제 완료', '⑤ 영수증·납부 기록 확인']"
+  },
+  {
+   "name": "[390x844-ko] 상하수도 시연 버튼 ?lang=ko",
+   "pass": true,
+   "detail": "/public/ars/?lang=ko | 🎧 상하수도 ARS 5단계 시연 보기 →"
+  },
+  {
+   "name": "[390x844-ko] 38개국 배지·비수탁 고지 유지",
+   "pass": true,
+   "detail": "38개국 · 한국(KR) 우선 오픈"
+  },
+  {
+   "name": "[390x844-ko] 메뉴 순서표 렌더",
+   "pass": true,
+   "detail": "['mseqTax:1', 'mseqSeoul:2', 'mseqNts:4', 'mseqPolice:1', 'mseqNhis:4', 'mseqKepco:1', 'mseqCourt:2']"
+  },
+  {
+   "name": "[390x844-ko] 미확인 3곳 정직 표기",
+   "pass": true,
+   "detail": "['메뉴 번호: 안내 멘트 따라 선택 (미확인)', '메뉴 번호: 안내 멘트 따라 선택 (미확인)', '메뉴 번호: 안내 멘트 따라 선택 (미확인)']"
+  },
+  {
+   "name": "[390x844-ko] 필수 tel: 링크 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[390x844-ko] 도시가스 34개사 전 카드 dial",
+   "pass": true,
+   "detail": "gas=34 noDial=0 sec={'tax': 30, 'water': 56, 'gas': 64, 'nts': 6, 'police': 3, 'insurance': 55, 'electricity': 2, 'telecom': 26, 'heating': 10, 'court': 6}"
+  },
+  {
+   "name": "[360x800-ko] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[360x800-ko] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "console=0 page=0 []"
+  },
+  {
+   "name": "[360x800-ko] 전화번호 있는 모든 카드에 dial 버튼",
+   "pass": true,
+   "detail": "cards=227 missing=[]"
+  },
+  {
+   "name": "[360x800-ko] tel: href 숫자만 · 📞 포함 · 높이 ≥44px",
+   "pass": true,
+   "detail": "n=258 minH=46 badHref=0 badEmoji=0"
+  },
+  {
+   "name": "[360x800-ko] 5단계 흐름 5개",
+   "pass": true,
+   "detail": "['① 공식 번호 확인', '② 📞 바로 전화 걸기', '③ 내 언어 메뉴 순서표 보고 버튼 입력', '④ 본인 인증·결제 완료', '⑤ 영수증·납부 기록 확인']"
+  },
+  {
+   "name": "[360x800-ko] 상하수도 시연 버튼 ?lang=ko",
+   "pass": true,
+   "detail": "/public/ars/?lang=ko | 🎧 상하수도 ARS 5단계 시연 보기 →"
+  },
+  {
+   "name": "[360x800-ko] 38개국 배지·비수탁 고지 유지",
+   "pass": true,
+   "detail": "38개국 · 한국(KR) 우선 오픈"
+  },
+  {
+   "name": "[360x800-ko] 메뉴 순서표 렌더",
+   "pass": true,
+   "detail": "['mseqTax:1', 'mseqSeoul:2', 'mseqNts:4', 'mseqPolice:1', 'mseqNhis:4', 'mseqKepco:1', 'mseqCourt:2']"
+  },
+  {
+   "name": "[360x800-ko] 미확인 3곳 정직 표기",
+   "pass": true,
+   "detail": "['메뉴 번호: 안내 멘트 따라 선택 (미확인)', '메뉴 번호: 안내 멘트 따라 선택 (미확인)', '메뉴 번호: 안내 멘트 따라 선택 (미확인)']"
+  },
+  {
+   "name": "[360x800-ko] 필수 tel: 링크 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[360x800-ko] 도시가스 34개사 전 카드 dial",
+   "pass": true,
+   "detail": "gas=34 noDial=0 sec={'tax': 30, 'water': 56, 'gas': 64, 'nts': 6, 'police': 3, 'insurance': 55, 'electricity': 2, 'telecom': 26, 'heating': 10, 'court': 6}"
+  },
+  {
+   "name": "[1440x900-ko] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[1440x900-ko] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "console=0 page=0 []"
+  },
+  {
+   "name": "[1440x900-ko] 전화번호 있는 모든 카드에 dial 버튼",
+   "pass": true,
+   "detail": "cards=227 missing=[]"
+  },
+  {
+   "name": "[1440x900-ko] tel: href 숫자만 · 📞 포함 · 높이 ≥44px",
+   "pass": true,
+   "detail": "n=258 minH=46 badHref=0 badEmoji=0"
+  },
+  {
+   "name": "[1440x900-ko] 5단계 흐름 5개",
+   "pass": true,
+   "detail": "['① 공식 번호 확인', '② 📞 바로 전화 걸기', '③ 내 언어 메뉴 순서표 보고 버튼 입력', '④ 본인 인증·결제 완료', '⑤ 영수증·납부 기록 확인']"
+  },
+  {
+   "name": "[1440x900-ko] 상하수도 시연 버튼 ?lang=ko",
+   "pass": true,
+   "detail": "/public/ars/?lang=ko | 🎧 상하수도 ARS 5단계 시연 보기 →"
+  },
+  {
+   "name": "[1440x900-ko] 38개국 배지·비수탁 고지 유지",
+   "pass": true,
+   "detail": "38개국 · 한국(KR) 우선 오픈"
+  },
+  {
+   "name": "[1440x900-ko] 메뉴 순서표 렌더",
+   "pass": true,
+   "detail": "['mseqTax:1', 'mseqSeoul:2', 'mseqNts:4', 'mseqPolice:1', 'mseqNhis:4', 'mseqKepco:1', 'mseqCourt:2']"
+  },
+  {
+   "name": "[1440x900-ko] 미확인 3곳 정직 표기",
+   "pass": true,
+   "detail": "['메뉴 번호: 안내 멘트 따라 선택 (미확인)', '메뉴 번호: 안내 멘트 따라 선택 (미확인)', '메뉴 번호: 안내 멘트 따라 선택 (미확인)']"
+  },
+  {
+   "name": "[1440x900-ko] 필수 tel: 링크 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[1440x900-ko] 도시가스 34개사 전 카드 dial",
+   "pass": true,
+   "detail": "gas=34 noDial=0 sec={'tax': 30, 'water': 56, 'gas': 64, 'nts': 6, 'police': 3, 'insurance': 55, 'electricity': 2, 'telecom': 26, 'heating': 10, 'court': 6}"
+  },
+  {
+   "name": "[390x844-en] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-en] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "console=0 page=0 []"
+  },
+  {
+   "name": "[390x844-en] 전화번호 있는 모든 카드에 dial 버튼",
+   "pass": true,
+   "detail": "cards=227 missing=[]"
+  },
+  {
+   "name": "[390x844-en] tel: href 숫자만 · 📞 포함 · 높이 ≥44px",
+   "pass": true,
+   "detail": "n=258 minH=46 badHref=0 badEmoji=0"
+  },
+  {
+   "name": "[390x844-en] 5단계 흐름 5개",
+   "pass": true,
+   "detail": "['① Check the official number', '② 📞 Tap to call now', '③ Follow the menu order table in your language and press the buttons', '④ Complete your own verification and payment', '⑤ Check your receipt and payment record']"
+  },
+  {
+   "name": "[390x844-en] 상하수도 시연 버튼 ?lang=en",
+   "pass": true,
+   "detail": "/public/ars/?lang=en | 🎧 Watch the water & sewer ARS 5-step demo →"
+  },
+  {
+   "name": "[390x844-en] 38개국 배지·비수탁 고지 유지",
+   "pass": true,
+   "detail": "38 countries · Korea (KR) opened first"
+  },
+  {
+   "name": "[390x844-en] 메뉴 순서표 렌더",
+   "pass": true,
+   "detail": "['mseqTax:1', 'mseqSeoul:2', 'mseqNts:4', 'mseqPolice:1', 'mseqNhis:4', 'mseqKepco:1', 'mseqCourt:2']"
+  },
+  {
+   "name": "[390x844-en] 미확인 3곳 정직 표기",
+   "pass": true,
+   "detail": "['Menu number: follow the voice prompts (unconfirmed)', 'Menu number: follow the voice prompts (unconfirmed)', 'Menu number: follow the voice prompts (unconfirmed)']"
+  },
+  {
+   "name": "[390x844-en] 신규 문구 한글 잔존 0자",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[390x844-en] 바로 전화 걸기 라벨 번역",
+   "pass": true,
+   "detail": "Call now"
+  },
+  {
+   "name": "[390x844-vi] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-vi] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "console=0 page=0 []"
+  },
+  {
+   "name": "[390x844-vi] 전화번호 있는 모든 카드에 dial 버튼",
+   "pass": true,
+   "detail": "cards=227 missing=[]"
+  },
+  {
+   "name": "[390x844-vi] tel: href 숫자만 · 📞 포함 · 높이 ≥44px",
+   "pass": true,
+   "detail": "n=258 minH=46 badHref=0 badEmoji=0"
+  },
+  {
+   "name": "[390x844-vi] 5단계 흐름 5개",
+   "pass": true,
+   "detail": "['① Kiểm tra số chính thức', '② 📞 Nhấn gọi ngay', '③ Xem bảng thứ tự menu bằng ngôn ngữ của bạn và bấm phím', '④ Tự xác minh danh tính và hoàn tất thanh toán', '⑤ Kiểm tra biên lai và lịch sử nộp tiền']"
+  },
+  {
+   "name": "[390x844-vi] 상하수도 시연 버튼 ?lang=vi",
+   "pass": true,
+   "detail": "/public/ars/?lang=vi | 🎧 Xem trình diễn ARS cấp · thoát nước 5 bước →"
+  },
+  {
+   "name": "[390x844-vi] 38개국 배지·비수탁 고지 유지",
+   "pass": true,
+   "detail": "38 quốc gia · Hàn Quốc (KR) mở trước"
+  },
+  {
+   "name": "[390x844-vi] 메뉴 순서표 렌더",
+   "pass": true,
+   "detail": "['mseqTax:1', 'mseqSeoul:2', 'mseqNts:4', 'mseqPolice:1', 'mseqNhis:4', 'mseqKepco:1', 'mseqCourt:2']"
+  },
+  {
+   "name": "[390x844-vi] 미확인 3곳 정직 표기",
+   "pass": true,
+   "detail": "['Số menu: bấm theo hướng dẫn của tổng đài (chưa xác nhận)', 'Số menu: bấm theo hướng dẫn của tổng đài (chưa xác nhận)', 'Số menu: bấm theo hướng dẫn của tổng đài (chưa xác nhận)']"
+  },
+  {
+   "name": "[390x844-vi] 신규 문구 한글 잔존 0자",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[390x844-vi] 바로 전화 걸기 라벨 번역",
+   "pass": true,
+   "detail": "Gọi ngay"
+  },
+  {
+   "name": "[390x844-ja] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-ja] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "console=0 page=0 []"
+  },
+  {
+   "name": "[390x844-ja] 전화번호 있는 모든 카드에 dial 버튼",
+   "pass": true,
+   "detail": "cards=227 missing=[]"
+  },
+  {
+   "name": "[390x844-ja] tel: href 숫자만 · 📞 포함 · 높이 ≥44px",
+   "pass": true,
+   "detail": "n=258 minH=46 badHref=0 badEmoji=0"
+  },
+  {
+   "name": "[390x844-ja] 5단계 흐름 5개",
+   "pass": true,
+   "detail": "['① 公式番号を確認', '② 📞 今すぐ電話をかける', '③ 母語のメニュー順序表を見てボタンを押す', '④ 本人認証・支払いを自分で完了', '⑤ 領収書・納付記録を確認']"
+  },
+  {
+   "name": "[390x844-ja] 상하수도 시연 버튼 ?lang=ja",
+   "pass": true,
+   "detail": "/public/ars/?lang=ja | 🎧 上下水道 ARS 5ステップデモを見る →"
+  },
+  {
+   "name": "[390x844-ja] 38개국 배지·비수탁 고지 유지",
+   "pass": true,
+   "detail": "38か国 · 韓国（KR）先行オープン"
+  },
+  {
+   "name": "[390x844-ja] 메뉴 순서표 렌더",
+   "pass": true,
+   "detail": "['mseqTax:1', 'mseqSeoul:2', 'mseqNts:4', 'mseqPolice:1', 'mseqNhis:4', 'mseqKepco:1', 'mseqCourt:2']"
+  },
+  {
+   "name": "[390x844-ja] 미확인 3곳 정직 표기",
+   "pass": true,
+   "detail": "['メニュー番号：案内音声に従って選択（未確認）', 'メニュー番号：案内音声に従って選択（未確認）', 'メニュー番号：案内音声に従って選択（未確認）']"
+  },
+  {
+   "name": "[390x844-ja] 신규 문구 한글 잔존 0자",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[390x844-ja] 바로 전화 걸기 라벨 번역",
+   "pass": true,
+   "detail": "今すぐ電話"
+  },
+  {
+   "name": "[390x844-zh] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-zh] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "console=0 page=0 []"
+  },
+  {
+   "name": "[390x844-zh] 전화번호 있는 모든 카드에 dial 버튼",
+   "pass": true,
+   "detail": "cards=227 missing=[]"
+  },
+  {
+   "name": "[390x844-zh] tel: href 숫자만 · 📞 포함 · 높이 ≥44px",
+   "pass": true,
+   "detail": "n=258 minH=46 badHref=0 badEmoji=0"
+  },
+  {
+   "name": "[390x844-zh] 5단계 흐름 5개",
+   "pass": true,
+   "detail": "['① 确认官方号码', '② 📞 立即拨打电话', '③ 查看母语菜单顺序表并按按键', '④ 自行完成认证与支付', '⑤ 查看收据与缴费记录']"
+  },
+  {
+   "name": "[390x844-zh] 상하수도 시연 버튼 ?lang=zh",
+   "pass": true,
+   "detail": "/public/ars/?lang=zh | 🎧 查看自来水·下水道 ARS 5 步演示 →"
+  },
+  {
+   "name": "[390x844-zh] 38개국 배지·비수탁 고지 유지",
+   "pass": true,
+   "detail": "38 个国家 · 韩国（KR）优先开放"
+  },
+  {
+   "name": "[390x844-zh] 메뉴 순서표 렌더",
+   "pass": true,
+   "detail": "['mseqTax:1', 'mseqSeoul:2', 'mseqNts:4', 'mseqPolice:1', 'mseqNhis:4', 'mseqKepco:1', 'mseqCourt:2']"
+  },
+  {
+   "name": "[390x844-zh] 미확인 3곳 정직 표기",
+   "pass": true,
+   "detail": "['菜单编号：按语音提示选择（未确认）', '菜单编号：按语音提示选择（未确认）', '菜单编号：按语音提示选择（未确认）']"
+  },
+  {
+   "name": "[390x844-zh] 신규 문구 한글 잔존 0자",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[390x844-zh] 바로 전화 걸기 라벨 번역",
+   "pass": true,
+   "detail": "立即拨打"
+  },
+  {
+   "name": "캡처 저장 tax-390",
+   "pass": true,
+   "detail": "143804"
+  },
+  {
+   "name": "캡처 저장 ins-390",
+   "pass": true,
+   "detail": "95459"
+  },
+  {
+   "name": "캡처 저장 vi-390",
+   "pass": true,
+   "detail": "203047"
+  },
+  {
+   "name": "언어 버튼 클릭 전환 + ?lang 링크 갱신",
+   "pass": true,
+   "detail": "[('ja', {'lang': 'ja', 'href': '/public/ars/?lang=ja', 'call': '今すぐ電話', 'dials': 258}), ('zh', {'lang': 'zh-Hans', 'href': '/public/ars/?lang=zh', 'call': '立即拨打', 'dials': 258}), ('en', {'lang': 'en', 'href': '/public/ars/?lang=en', 'call': 'Call now', 'dials': 258}), ('vi', {'lang': 'vi', 'href': '/public/ars/?lang=vi', 'call': 'Gọi ngay', 'dials': 258}), ('ko', {'lang': 'ko', 'href': '/public/ar"
+  },
+  {
+   "name": "/public/ars/?lang=vi 연결",
+   "pass": true,
+   "detail": "title=① Tra cứu·nộp tiền nước qua ARS — người  len=1939"
+  },
+  {
+   "name": "sw.js VERSION == kamf-v309-20270102teldial",
+   "pass": true,
+   "detail": "kamf-v309-20270102teldial"
+  }
+ ],
+ "screenshots": [
+  "/workspace/downloads/kamf-v309-ars-dial-tax-390.png",
+  "/workspace/downloads/kamf-v309-ars-dial-ins-390.png",
+  "/workspace/downloads/kamf-v309-ars-dial-vi-390.png"
+ ]
+}

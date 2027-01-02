@@ -140,7 +140,7 @@ with sync_playwright() as p:
     # 언어 버튼 클릭 전환(기존 ?lang=·토글 유지) + 캡처 3장
     pg = b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
     pg.goto(URL + "?lang=ko", wait_until="load"); pg.wait_for_timeout(500)
-    pg.evaluate("document.getElementById('taxNationCard').scrollIntoView({block:'start'}); window.scrollBy(0,-115);")
+    pg.evaluate("() => { const h=document.querySelector('.head').getBoundingClientRect().height; const r=document.getElementById('tax').getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY - h - 6); }")
     pg.wait_for_timeout(300)
     pg.screenshot(path=SHOT_TAX)
     chk("캡처 저장 tax-390", os.path.exists(SHOT_TAX) and os.path.getsize(SHOT_TAX) > 10000, os.path.getsize(SHOT_TAX) if os.path.exists(SHOT_TAX) else 0)
@@ -150,7 +150,7 @@ with sync_playwright() as p:
     pg.close()
     pg = b.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=2)
     pg.goto(URL + "?lang=vi", wait_until="load"); pg.wait_for_timeout(500)
-    pg.evaluate("document.getElementById('taxNationCard').scrollIntoView({block:'start'}); window.scrollBy(0,-115);")
+    pg.evaluate("() => { const h=document.querySelector('.head').getBoundingClientRect().height; const r=document.getElementById('tax').getBoundingClientRect(); window.scrollTo(0, r.top + window.scrollY - h - 6); }")
     pg.wait_for_timeout(300)
     pg.screenshot(path=SHOT_VI)
     chk("캡처 저장 vi-390", os.path.exists(SHOT_VI) and os.path.getsize(SHOT_VI) > 10000, os.path.getsize(SHOT_VI) if os.path.exists(SHOT_VI) else 0)
