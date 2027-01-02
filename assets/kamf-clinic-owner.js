@@ -313,7 +313,7 @@
       '</div>' +
       /* ② 시술 항목·단가 관리 */
       '<div class="cw-sec" id="clinicOwnerPrices">' +
-        '<h3>💰 시술 항목·단가 관리 <small>공개 가격표 기준 · 부가세 별도</small></h3>' +
+        '<h3>💰 시술 항목·단가 관리 <small>시연 기준가 기준 · 부가세 별도</small></h3>' +
         '<p class="cw-note">단가를 고치고 [저장]을 누르면 바로 저장됩니다. 새 시술 항목은 맨 아래에서 추가합니다.</p>' +
         '<div class="cw-tabs" id="cwTabs" role="tablist" aria-label="시술 구분"></div>' +
         '<div class="cw-list" id="cwList"><p class="cw-msg">불러오는 중…</p></div>' +
@@ -326,7 +326,7 @@
           '<label class="cw-f"><span>시술명 (필수)</span><input id="cwAddName" type="text" maxlength="80" placeholder="예: 피코토닝"></label>' +
           '<div class="cw-add-row">' +
             '<label class="cw-f"><span>단가(원) (선택)</span><input id="cwAddPrice" type="number" inputmode="numeric" min="0" step="1000" placeholder="0"></label>' +
-            '<label class="cw-f"><span>비고 (선택)</span><input id="cwAddNote" type="text" maxlength="200" placeholder="예: 시작가 · 공개 가격표 기준"></label>' +
+            '<label class="cw-f"><span>비고 (선택)</span><input id="cwAddNote" type="text" maxlength="200" placeholder="예: 시작가 · 도도의원 시연 기준가 (예시)"></label>' +
           '</div>' +
           '<button type="submit" class="cw-add-btn" id="cwAddBtn">신규 시술 항목 추가 저장</button>' +
           '<p class="cw-st" id="cwAddMsg" role="status" aria-live="polite"></p>' +
