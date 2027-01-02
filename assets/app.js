@@ -3788,6 +3788,11 @@
     const n = storeNow();
     const off = spa ? 7 : 9;
     const today = new Date(Date.now() + off * 3600 * 1000).toISOString().slice(0, 10);
+    /* 2027-01-02 — 기본 날짜가 매장 휴무일(closedDow)이면 가장 가까운 다음 영업일로 넘긴다. */
+    const defDate = plNextOpenDate(today, d.hours.closedDow);
+    const closedHint = (d.hours.closedDow || []).length
+      ? L5('휴무일(' + closedDaysText() + ')은 선택할 수 없습니다.', 'Closed day (' + closedDaysText() + ') cannot be selected.', 'Không thể chọn ngày nghỉ (' + closedDaysText() + ').', '定休日（' + closedDaysText() + '）は選べません。', '公休日（' + closedDaysText() + '）無法選擇。')
+      : '';
     /* 예약 시간 슬롯 — 서울식당은 공개 영업시간(10:30–22:00, 브레이크 14:00–17:00) 안으로만.
        (스파는 기존 10:00–21:00 정각 그대로) */
     const times = spa
@@ -3825,8 +3830,10 @@
               '<select name="people">' + [1, 2, 3, 4, 5, 6, 7, 8].map(function (p) { return '<option value="' + p + '"' + (p === 2 ? ' selected' : '') + '>' + p + L5('명', '', ' người', '名', ' 位') + '</option>'; }).join('') + '<option value="9">9+</option></select>' +
             '</label>' +
             '<label class="pl-field">' + L5('날짜', 'Date', 'Ngày', '日付', '日期') +
-              '<input type="date" name="date" value="' + today + '" min="' + today + '">' +
+              '<input type="date" id="plReqDate" name="date" value="' + defDate + '" min="' + today + '"' + (closedHint ? ' aria-describedby="plReqDateHint plReqDateWarn"' : ' aria-describedby="plReqDateWarn"') + '>' +
+              (closedHint ? '<span class="pl-datehint" id="plReqDateHint">' + closedHint + '</span>' : '') +
             '</label>' +
+            '<p class="pl-note pl-datewarn" id="plReqDateWarn" role="alert" hidden></p>' +
             '<label class="pl-field">' + L5('시간', 'Time', 'Giờ', '時間', '時間') +
               '<select name="time">' + times.map(function (t) { return '<option value="' + t + '"' + (t === (spa ? '15:00' : '19:00') ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
             '</label>' +
@@ -11874,6 +11881,50 @@
   }
 
   /* ---------------- 예약 요청 접수 (서버 기록 · 매장 확인 대기) ---------------- */
+  /* 2027-01-02 — 예약 날짜 도우미: 기본 날짜는 휴무일을 건너뛰고, 사용자가 휴무일을 고르면 그 자리에서 안내·제출 차단. */
+  function plDateDow(ymd) {
+    const s = String(ymd || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return -1;
+    const dt = new Date(s + 'T00:00:00Z');
+    return isNaN(dt.getTime()) ? -1 : dt.getUTCDay();
+  }
+  function plNextOpenDate(ymd, closedDow) {
+    const dows = (closedDow || []).map(Number);
+    const dt = new Date(String(ymd || '') + 'T00:00:00Z');
+    if (isNaN(dt.getTime())) return ymd;
+    for (let i = 0; i < 14; i += 1) {
+      if (dows.indexOf(dt.getUTCDay()) < 0) return dt.toISOString().slice(0, 10);
+      dt.setUTCDate(dt.getUTCDate() + 1);
+    }
+    return ymd;
+  }
+  function plReqDateCheck() {
+    const form = document.querySelector('#plReqForm');
+    if (!form) return true;
+    const inp = form.querySelector('input[name="date"]');
+    const warn = document.getElementById('plReqDateWarn');
+    const btn = form.querySelector('button[type="submit"]');
+    const d = plData();
+    const val = inp ? String(inp.value || '') : '';
+    const dow = plDateDow(val);
+    const closed = dow >= 0 && (d.hours.closedDow || []).map(Number).indexOf(dow) >= 0;
+    if (warn) {
+      warn.hidden = !closed;
+      warn.innerHTML = closed
+        ? '⚠️ ' + esc(plReqErrMsg('slot_closed_day')) + ' (' + esc(closedDaysText()) + ' ' + L5('휴무', 'closed', 'nghỉ', '定休', '公休') + ')'
+        : '';
+    }
+    if (inp) {
+      inp.classList.toggle('is-closed', closed);
+      inp.setAttribute('aria-invalid', closed ? 'true' : 'false');
+    }
+    const sending = form.getAttribute('data-sending') === '1';
+    if (btn) {
+      btn.disabled = closed || sending;
+      btn.setAttribute('aria-disabled', (closed || sending) ? 'true' : 'false');
+    }
+    return !closed;
+  }
   function plReqSummary() {
     const form = document.querySelector('#plReqForm');
     if (!form) return null;
@@ -11925,7 +11976,8 @@
     const dow = new Date(sum.date + 'T00:00:00Z').getUTCDay();
     if ((d.hours.closedDow || []).indexOf(dow) >= 0) { plReqMsg('<p class="pl-note">' + esc(plReqErrMsg('slot_closed_day')) + ' (' + esc(closedDaysText()) + ')</p>'); return; }
     const btn = form.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
+    if (btn) { btn.disabled = true; btn.setAttribute('data-sending', '1'); }
+    form.setAttribute('data-sending', '1');
     plReqMsg('<p class="pl-note">' + L5('예약 요청을 보내는 중입니다…', 'Sending your request…', 'Đang gửi yêu cầu…', '予約リクエストを送信中…', '正在送出訂位申請…') + '</p>');
     const idem = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('bk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 10));
     fetch(API_BASE + '/v1/kamf/bookings', {
@@ -11946,7 +11998,8 @@
     }).then(function (r) {
       return r.json().then(function (j) { return { ok: r.ok, status: r.status, body: j || {} }; });
     }).then(function (res) {
-      if (btn) btn.disabled = false;
+      form.removeAttribute('data-sending');
+      if (btn) { btn.disabled = false; btn.removeAttribute('data-sending'); }
       if (!res.ok || !res.body.ok) {
         var code = res.body && res.body.error;
         var msg = code ? plReqErrMsg(code) : L5('접수하지 못했습니다. 잠시 후 다시 시도하거나 전화로 예약해 주세요.', 'Could not send the request. Try again later or call the store.', 'Không gửi được. Vui lòng thử lại hoặc gọi điện cho quán.', '送信できませんでした。後でもう一度お試しいただくか、お電話ください。', '送出失敗，請稍後再試或致電店家。');
@@ -11984,7 +12037,8 @@
         }
       }, 140);
     }).catch(function () {
-      if (btn) btn.disabled = false;
+      form.removeAttribute('data-sending');
+      if (btn) { btn.disabled = false; btn.removeAttribute('data-sending'); }
       plReqMsg('<div class="pl-summary">' + L5('서버에 연결하지 못해 접수하지 못했습니다. 잠시 후 다시 시도하거나 전화로 예약해 주세요.', 'Could not reach the server. Try again later or call the store.', 'Không kết nối được máy chủ. Vui lòng thử lại hoặc gọi điện cho quán.', 'サーバーに接続できず受け付けられませんでした。後でもう一度送るか、お電話ください。', '無法連線伺服器，未能受理。請稍後再試或致電店家。') + '</div>' +
         '<div class="pl-actions"><a class="pl-btn p" href="' + d.phoneHref + '">' + PL_ICON.phone + L5('전화로 예약', 'Book by phone', 'Đặt qua điện thoại', '電話で予約', '電話訂位') + '</a></div>');
     });
@@ -12342,13 +12396,13 @@
     return plBookCoreKey(b);
   }
   function plBookLabel(k) {
-    if (k === 'confirmed') return L5('확정', 'Confirmed', 'Đã xác nhận', '確定', '已確認');
+    if (k === 'confirmed') return L5('예약 확정', 'Booking confirmed', 'Đặt bàn đã xác nhận', '予約確定', '預約已確認');
     if (k === 'declined') return L5('거절', 'Declined', 'Đã từ chối', '拒否', '已拒絕');
     if (k === 'cancelled') return L5('취소', 'Cancelled', 'Đã hủy', 'キャンセル', '已取消');
     if (k === 'expired') return L5('만료', 'Expired', 'Hết hạn', '期限切れ', '已過期');
     if (k === 'negotiating') return L5('변경 협의 중', 'Change in progress', 'Đang thương lượng thay đổi', '変更協議中', '變更協商中');
     if (k === 'checking') return L5('매장 확인 중', 'Store is checking', 'Quán đang kiểm tra', '店舗確認中', '店家確認中');
-    return L5('접수 대기', 'Received', 'Đã tiếp nhận', '受付済み', '已受理');
+    return L5('요청 접수 · 확인 대기', 'Request received · awaiting store', 'Đã nhận yêu cầu · chờ quán', '受付済み・店舗確認待ち', '已受理申請 · 待店家確認');
   }
   function plBookBadge(b) {
     const s = plBookStatus(b);
@@ -12358,7 +12412,7 @@
     if (s === 'declined') return '<span class="pl-badge no">' + txt + '</span>';
     if (s === 'cancelled' || s === 'expired') return '<span class="pl-badge off">' + (s === 'expired' ? '⌛ ' : '⛔ ') + txt + '</span>';
     if (s === 'negotiating') return '<span class="pl-badge chg">✏️ ' + txt + '</span>';
-    return '<span class="pl-badge wait">' + txt + '</span>';
+    return '<span class="pl-badge wait">⏳ ' + txt + '</span>';
   }
 
   function plNotifSupported() { return typeof Notification !== 'undefined'; }
@@ -12673,7 +12727,7 @@
         '<div class="pl-done-h"><span class="pl-done-ic" aria-hidden="true">✅</span><b>' + L5('예약 요청이 접수되었습니다', 'Booking request received', 'Đã tiếp nhận yêu cầu đặt bàn', '予約リクエストを受け付けました', '已受理訂位申請') + '</b>' + plBookBadge({ receipt: rno, status: st }) + '</div>' +
         (rno ? '<p class="pl-done-no">' + L5('접수번호 ', 'Receipt ', 'Mã tiếp nhận ', '受付番号 ', '受理編號 ') + '<b>' + esc(rno) + '</b></p>' : '') +
         '<p class="pl-done-sum">' + esc(sum.date + ' ' + sum.time + ' · ' + sum.label + ' · ' + sum.name) + (sum.memo ? ' · ' + esc(sum.memo) : '') + '</p>' +
-        '<p class="pl-done-note">' + L5('확정 전에는 결제가 없습니다. 매장(사람)이 확인하면 아래 [내 예약/문의]에 ✅ 예약 확정 배지와 사장님 답장이 표시됩니다.', 'No payment before confirmation. When the store (a person) confirms it, the ✅ confirmed badge and the owner’s reply appear in [My bookings & questions] below.', 'Chưa thanh toán trước khi xác nhận. Khi quán (người) xác nhận, nhãn ✅ Đã xác nhận và trả lời của quán sẽ hiện ở [Đặt chỗ & câu hỏi của tôi] bên dưới.', '確定前の支払いはありません。店舗（人）が確認すると、下の[私の予約・問い合わせ]に✅予約確定バッジと店舗からの返信が表示されます。', '確認前不會收費。店家（人工）確認後，下方[我的預約與詢問]會顯示 ✅ 預約已確認 標籤與店家回覆。') + '</p>' +
+        '<p class="pl-done-note">' + L5('확정 전에는 결제가 없습니다. 매장(사람)이 확인하면 아래 [내 예약/문의]에 ✅ 예약 확정 배지와 사장님 답장이 표시됩니다.', 'No payment before confirmation. When the store (a person) confirms it, the ✅ Booking confirmed badge and the owner’s reply appear in [My bookings & questions] below.', 'Chưa thanh toán trước khi xác nhận. Khi quán (người) xác nhận, nhãn ✅ Đặt bàn đã xác nhận và trả lời của quán sẽ hiện ở [Đặt chỗ & câu hỏi của tôi] bên dưới.', '確定前の支払いはありません。店舗（人）が確認すると、下の[私の予約・問い合わせ]に✅予約確定バッジと店舗からの返信が表示されます。', '確認前不會收費。店家（人工）確認後，下方[我的預約與詢問]會顯示 ✅ 預約已確認 標籤與店家回覆。') + '</p>' +
         '<div class="pl-actions">' +
           '<button type="button" class="pl-btn p" data-plnewreq>' + L5('새 예약 요청하기', 'Make another request', 'Tạo yêu cầu mới', 'もう一度予約リクエストする', '再次申請訂位') + '</button>' +
           '<button type="button" class="pl-btn" data-plrefresh>' + L5('상태 새로고침', 'Refresh status', 'Làm mới trạng thái', '状態を更新', '重新整理狀態') + '</button>' +
@@ -21009,7 +21063,7 @@
         const form = document.querySelector('#plReqForm');
         const out = document.getElementById('plReqOut');
         if (out) out.innerHTML = '';
-        if (form) { form.hidden = false; try { form.reset(); } catch (err) {} }
+        if (form) { form.hidden = false; try { form.reset(); } catch (err) {} form.removeAttribute('data-sending'); plReqDateCheck(); }
         plRenderMyBook();
         return;
       }
@@ -21261,6 +21315,7 @@
     });
 
     document.addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'plReqDate') { plReqDateCheck(); return; }
       if (e.target && e.target.id === 'dirSearch') {
         if ((e.target.value || '') !== dirQuery) dfRegionTried = '';
         dirQuery = e.target.value || '';
@@ -21348,6 +21403,7 @@
     document.addEventListener('change', function (e) {
       const t = e.target;
       if (!t || !t.id) return;
+      if (t.id === 'plReqDate') { plReqDateCheck(); return; }
       if (t.id === 'owpPhoneSame') {
         const inp = document.getElementById('owpOwnerPhone');
         if (inp) { inp.disabled = !!t.checked; if (t.checked) { const d = plData() || {}; inp.value = String(d.phone || ''); } }
