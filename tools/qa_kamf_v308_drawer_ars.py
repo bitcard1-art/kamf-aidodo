@@ -122,6 +122,10 @@ def owner_route(route, req):
     if "cloud.aidodo.kr/assets/account-widget.js" in req.url:
         route.fulfill(status=200, headers={"content-type": "application/javascript; charset=utf-8", "access-control-allow-origin": "*"}, body=ACCOUNT_STUB)
         return
+    # 스텁 로그인에는 실 쿠키가 없어 「내 매장 목록」이 401 → 2027-01-01 사장님 QA(qa_p0_owner_20270101.py) 와 같이 빈 목록을 돌려준다(실데이터 변경 없음)
+    if req.method == "GET" and "/v1/kamf/crm/console/my-stores" in req.url:
+        route.fulfill(status=200, headers={"content-type": "application/json", "access-control-allow-origin": "https://kamf.aidodo.kr", "access-control-allow-credentials": "true"}, body=json.dumps({"ok": True, "count": 0, "stores": []}))
+        return
     route.continue_()
 
 
