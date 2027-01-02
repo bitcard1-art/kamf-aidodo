@@ -152,7 +152,9 @@ def main():
             url = BASE + "/" + q + "#store-seoul/reserve"
             pg.goto(url, wait_until="load", timeout=90000)
             pg.wait_for_selector("#plReqForm input[name=\"date\"]", timeout=30000)
-            pg.wait_for_timeout(900)
+            # 지도·지역 해석 뒤 패널이 한 번 더 그려질 수 있어 날짜 입력과 경고 요소가 안정될 때까지 기다린다.
+            pg.wait_for_function("() => { const i=document.getElementById('plReqDate'); return !!(i && i.value && document.getElementById('plReqDateWarn')); }", timeout=30000)
+            pg.wait_for_timeout(700)
             return pg, errs
 
         # ── 1) 5개국어 기본값·휴무일 선택 차단 ──
