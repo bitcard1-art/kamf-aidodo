@@ -1,0 +1,1563 @@
+{
+ "base": "https://kamf.aidodo.kr",
+ "pass": 254,
+ "fail": 0,
+ "total": 254,
+ "sw_version": "kamf-v310-20270102arsguide",
+ "summary": {
+  "ko390": {
+   "docLang": "ko",
+   "h1": "안 내는 게 아니에요, 몰라서 못 내는 거예요",
+   "kicker": "ARS 전화 버튼 · 순서 번역",
+   "lead": "전화 버튼을 누르면 휴대폰 전화 앱이 열립니다. 아래 순서를 내 언어로 보면서 실제 ARS 안내에 맞춰 [다음 단계]로 넘기세요. 입력과 결제 승인은 본인이 직접 합니다.",
+   "bound": "본인 입력·결제 경계 — 수용가번호·주민등록번호·전자납부번호·카드번호는 본인이 직접 입력합니다. 캄프는 번호·메뉴·순서 번역만 안내하고 돈을 받지 않습니다(비수탁).",
+   "timing": "예시 타이밍 — 휴대폰 전화 앱이 앞으로 오면 자동 진행이 멈추거나 실제 ARS 안내와 어긋날 수 있습니다. 실제 안내 속도에 맞춰 [다음 단계]로 넘기세요. 통화 중 음성을 듣거나 대신 버튼을 누르지 않습니다.",
+   "timingTag": "예시 타이밍 · 8초 자동 진행",
+   "callLabel": "📞 전화 걸기 · 142-211",
+   "startLabel": "▶ 순서 안내 시작",
+   "nextLabel": "다음 단계",
+   "resetLabel": "처음부터",
+   "dirLink": "/public/ars-directory/?lang=ko",
+   "dirText": "지자체 ARS 번호표 보기 (지방세·상하수도 17개 시·도 · 도시가스 34개사) →",
+   "arsLink": "/public/ars/?lang=ko",
+   "arsText": "상하수도 5단계 예시 보기 →",
+   "steps": [
+    6,
+    5,
+    6,
+    5,
+    4,
+    4,
+    4,
+    4
+   ]
+  },
+  "card1_ko": {
+   "title": "행정안전부 지방세입 ARS · 142-211",
+   "sub": "서울시 제외 전국 공통 · 07:00 ~ 23:30 / 365일 · 서울시는 1599-3900",
+   "steps": [
+    "142-211에 전화를 겁니다 (본인 휴대폰으로 직접 다이얼). 서울시는 1599-3900입니다.",
+    "보이는 ARS 또는 음성 ARS를 선택합니다.",
+    "과세자료 조회 — 본인 주민등록번호 또는 전자납부번호를 직접 입력합니다 (캄프에는 입력하지 않음).",
+    "금액·기한·세목을 확인합니다. 보이는 ARS는 납부할 항목을 선택하고, 음성 ARS는 세목별로 납부합니다.",
+    "결제수단을 선택하고 본인 승인으로 결제합니다. (보이는 ARS: 신용카드·계좌이체·간편결제, 타인 카드 불가 / 음성 ARS: 신용카드, 타인 카드 가능)",
+    "완료 안내를 확인하고 문자를 보관합니다. 납부 완료된 지방세는 결제수단과 관계없이 취소할 수 없습니다."
+   ],
+   "notes": [
+    "이용 가능: 지방세 · 세외수입 · 환경개선부담금 · 교통유발부담금 · 주정차위반과태료 · 상하수도요금 등 (운영 07:00 ~ 23:30 / 365일).",
+    "법인 과세 건과 법인카드는 142-211 ARS로 납부할 수 없습니다.",
+    "납부가 끝난 지방세는 결제수단과 관계없이 취소할 수 없습니다.",
+    "문의: 정부민원안내콜센터 110 (24시간 365일).",
+    "세부 지자체별 키패드 숫자는 지자체·시스템에 따라 다를 수 있어, 위 확인된 흐름대로 안내합니다.",
+    "출처: 정부민원안내콜센터(www.110.go.kr) · 수원시 안내(www.suwon.go.kr, 2026-09-29 수정) · 위택스(www.wetax.go.kr)"
+   ],
+   "links": [
+    "https://www.wetax.go.kr",
+    "https://www.110.go.kr",
+    "https://www.suwon.go.kr"
+   ],
+   "tel2": "tel:110"
+  },
+  "card2_ko": {
+   "title": "상하수도 요금 ARS (안산시) · 031-8041-6900",
+   "steps": [
+    "031-8041-6900에 전화를 겁니다 (본인 휴대폰으로 직접 다이얼).",
+    "1번 — 개인정보 수집·이용에 동의합니다.",
+    "1번 — 요금 조회·납부를 선택합니다.",
+    "고지서에 적힌 수용가번호 17자리를 누르고 #을 누릅니다 (본인 직접 입력).",
+    "안내되는 금액·기한을 확인하고, 결제는 ARS 안내에 따라 본인이 승인합니다."
+   ]
+  },
+  "card8_ko_steps": [
+   "1588-5788에 전화를 겁니다 (서울도시가스 예시 — 다른 지역은 내 지역 도시가스사 번호로 거세요).",
+   "음성 안내를 듣고 요금 조회·납부 메뉴를 선택합니다. (메뉴 번호는 회사·시스템마다 다르며, ARS 2번은 공식 확인 전이라 미확인입니다.)",
+   "고객번호 등 본인 정보를 직접 입력합니다.",
+   "금액·기한을 확인하고 결제·승인은 본인이 합니다."
+  ],
+  "en": {
+   "title": "ARS call buttons + step-by-step translated guide — 8 official numbers | KRSYS × KAMF Public",
+   "h1": "It’s not that they won’t pay — they can’t because they didn’t know how",
+   "lead": "Tap a call button and your phone’s dialer opens. Read the steps below in your language and tap [Next step] to follow the real ARS announcement. You enter your own details and approve any payment yourself.",
+   "bound": "Your input, your payment — you enter the customer number, resident registration number, e-payment number and card number yourself. KAMF only explains the numbers, menus and step order and never takes money (non-custodial).",
+   "card1title": "Ministry of the Interior and Safety — Local Tax Revenue ARS · 142-211",
+   "card1steps": [
+    "Dial 142-211 from your own mobile phone. In Seoul, dial 1599-3900.",
+    "Choose Visual ARS or Voice ARS.",
+    "Tax record lookup — enter your own resident registration number or e-payment number (never enter it in KAMF).",
+    "Check the amount, due date and tax item. Visual ARS lets you pick the item to pay; Voice ARS goes item by item.",
+    "Choose the payment method and approve it yourself. (Visual ARS: credit card, bank transfer, easy pay — no one else’s card / Voice ARS: credit card, another person’s card allowed)",
+    "Confirm completion and keep the text message. A local tax already paid cannot be cancelled regardless of the payment method."
+   ],
+   "dirText": "See the local-government ARS list (local tax & water for 17 provinces/cities · 34 city-gas suppliers) →",
+   "arsText": "See the 5-step water ARS example →"
+  },
+  "vi": {
+   "title": "Nút gọi ARS + hướng dẫn dịch từng bước — 8 số chính thức | KRSYS × KAMF Public",
+   "h1": "Không phải họ không chịu nộp — mà vì không biết nên không nộp được",
+   "lead": "Nhấn nút gọi để mở ứng dụng điện thoại. Đọc các bước bên dưới bằng ngôn ngữ của bạn và nhấn [Bước tiếp] theo đúng tốc độ thông báo ARS thật. Bạn tự nhập thông tin và tự phê duyệt thanh toán.",
+   "bound": "Giới hạn nhập liệu và thanh toán — mã khách hàng, số đăng ký cư dân, mã nộp thuế điện tử và số thẻ do chính bạn nhập. KAMF chỉ hướng dẫn số điện thoại, menu và thứ tự bước, không thu tiền (không giữ tiền).",
+   "card1title": "ARS thu thuế địa phương — Bộ Hành chính và An toàn · 142-211",
+   "card1steps": [
+    "Gọi 142-211 từ điện thoại của chính bạn. Ở Seoul, gọi 1599-3900.",
+    "Chọn ARS hiển thị (Visual ARS) hoặc ARS bằng giọng nói (Voice ARS).",
+    "Tra cứu hồ sơ thuế — tự nhập số đăng ký cư dân hoặc mã nộp thuế điện tử của bạn (không nhập vào KAMF).",
+    "Kiểm tra số tiền, hạn nộp và loại thuế. Visual ARS chọn khoản cần nộp; Voice ARS nộp theo từng loại thuế.",
+    "Chọn phương thức thanh toán và tự phê duyệt. (Visual ARS: thẻ tín dụng, chuyển khoản ngân hàng, ví điện tử — không dùng thẻ người khác / Voice ARS: thẻ tín dụng, dùng thẻ người khác được)",
+    "Xác nhận hoàn tất và giữ tin nhắn. Thuế địa phương đã nộp xong thì không thể hủy bỏ, bất kể phương thức thanh toán."
+   ],
+   "dirText": "Xem danh sách ARS địa phương (thuế địa phương & nước 17 tỉnh/thành · 34 công ty gas đô thị) →",
+   "arsText": "Xem ví dụ ARS nước 5 bước →"
+  },
+  "ja": {
+   "title": "ARS 電話ボタン＋順番翻訳ガイド — 公式8番号 | KRSYS × KAMF 公共",
+   "h1": "払わないのではなく、分からないから払えないのです",
+   "lead": "電話ボタンを押すとスマートフォンの電話アプリが開きます。下の順序を自分の言語で見ながら、実際のARS音声に合わせて［次のステップ］で進めてください。入力と支払いの承認はご自身で行います。",
+   "bound": "本人入力・決済の境界 — お客様番号・住民登録番号・電子納付番号・カード番号はご自身で入力します。KAMFは番号・メニュー・順序の翻訳だけを案内し、お金を受け取りません（非預託）。",
+   "card1title": "行政安全部 地方税収入 ARS · 142-211",
+   "card1steps": [
+    "142-211 に電話します（ご自身の携帯電話から直接ダイヤル）。ソウルは 1599-3900 です。",
+    "画面表示型ARS（見えるARS）または音声ARSを選びます。",
+    "課税資料照会 — ご自身の住民登録番号または電子納付番号を入力します（KAMFには入力しません）。",
+    "金額・期限・税目を確認します。見えるARSは納付する項目を選び、音声ARSは税目ごとに納付します。",
+    "支払い方法を選び、ご自身で承認して支払います。（見えるARS：クレジットカード・口座振替・簡単決済、他人のカード不可 / 音声ARS：クレジットカード、他人のカード可）",
+    "完了案内を確認し、SMSを保管します。納付が完了した地方税は、支払い方法にかかわらず取り消せません。"
+   ],
+   "dirText": "地方自治体のARS番号一覧（地方税・上下水道 17市・道 · 都市ガス34社）を見る →",
+   "arsText": "上下水道 ARS 5ステップ例を見る →"
+  },
+  "zh": {
+   "title": "ARS 拨打按钮＋顺序翻译指南 — 8个官方号码 | KRSYS × KAMF 公共",
+   "h1": "不是不缴，而是因为不懂才缴不了",
+   "lead": "点击拨打按钮会打开手机拨号应用。请用您的语言看下面的步骤，并按实际 ARS 语音用［下一步］前进。输入信息和付款确认都由您本人完成。",
+   "bound": "本人输入·付款边界 — 客户编号、居民登录号、电子缴纳编号和卡号都由您本人输入。KAMF 只提供号码、菜单和顺序的翻译，不收取费用（非托管）。",
+   "card1title": "行政安全部 地方税收入 ARS · 142-211",
+   "card1steps": [
+    "拨打 142-211（用本人手机直接拨号）。首尔为 1599-3900。",
+    "选择可视 ARS 或语音 ARS。",
+    "课税资料查询 — 请本人输入居民登录号或电子缴纳编号（不输入到 KAMF）。",
+    "确认金额、期限和税种。可视 ARS 选择要缴纳的项目，语音 ARS 按税种缴纳。",
+    "选择支付方式并本人确认付款。（可视 ARS：信用卡·账户转账·简便支付，不可用他人卡 / 语音 ARS：信用卡，可用他人卡）",
+    "确认完成提示并保存短信。已缴纳的地方税，无论使用何种支付方式都无法取消。"
+   ],
+   "dirText": "查看地方自治团体 ARS 号码表（地方税·上下水 17个市·道 · 城市燃气34家）→",
+   "arsText": "查看上下水 ARS 5步示例 →"
+  }
+ },
+ "jsonld": {
+  "ars-guide": {
+   "types": [
+    "WebPage",
+    "GovernmentService",
+    "FAQPage"
+   ],
+   "svcName": "캄프 공공 ARS 전화 버튼 + 순서 번역 안내",
+   "cps": 12,
+   "tels": [
+    "142-211",
+    "031-8041-6900",
+    "1599-3900",
+    "126",
+    "+82-1588-0560",
+    "1577-1000",
+    "033-811-2000",
+    "123",
+    "182",
+    "1588-5788",
+    "110"
+   ],
+   "faq": [
+    "지방세입 ARS 142-211은 언제 운영하나요? | 07:00 ~ 23:30 / 365일 운영합니다(서울시 제외 전국 공통, 서울시는 1599-3900). 이용 가능 세목은 지방세·세외수입·환경개선부담금·교통유발부담금·주정차위반과태료·상하수도요금 등입니다.",
+    "캄프가 세금을 대신 내 주나요? | 아니요. 캄프는 번호·메뉴·순서 번역만 안내하고 돈을 받지 않습니다(비수탁). 수용가번호·주민등록번호·전자납부번호·카드번호는 본인이 직접 입력하고, 결제 승인도 본인이 합니다. 통화 중 음성을 듣거나 대신 버튼을 누르지 않습니다.",
+    "건강보험 1577-1000에서 외국어 상담은 몇 번인가요? | 6번입니다. 61 영어 · 62 중국어 · 63 베트남어 · 64 우즈벡어이고, 7번은 서식 팩스발송·조회입니다. 외국인 고객 상담 직통 033-811-2000도 있습니다(평일 09:00 ~ 18:00)."
+   ],
+   "pay": {
+    "type": "PayAction",
+    "target": "https://www.wetax.go.kr"
+   },
+   "hreflang": [
+    "ko=https://kamf.aidodo.kr/public/ars-guide/?lang=ko",
+    "en=https://kamf.aidodo.kr/public/ars-guide/?lang=en",
+    "vi=https://kamf.aidodo.kr/public/ars-guide/?lang=vi",
+    "ja=https://kamf.aidodo.kr/public/ars-guide/?lang=ja",
+    "zh=https://kamf.aidodo.kr/public/ars-guide/?lang=zh",
+    "x-default=https://kamf.aidodo.kr/public/ars-guide/"
+   ]
+  },
+  "ars-directory": {
+   "types": [
+    "WebPage",
+    "GovernmentService",
+    "FAQPage"
+   ],
+   "svcName": "공공·생활 요금 안내 — 공식 ARS 번호표",
+   "cps": 14,
+   "tels": [
+    "142-211",
+    "1599-3900",
+    "126",
+    "+82-1588-0560",
+    "1544-9944",
+    "1577-1000",
+    "033-811-2000",
+    "1355",
+    "1588-0075",
+    "123",
+    "182",
+    "1301",
+    "1688-2488"
+   ],
+   "faq": [
+    "위택스 지방세입 ARS 142-211과 서울 1599-3900은 어떻게 다른가요? | 142-211은 서울시를 제외한 전국 공통 지방세입 ARS(07:00~23:30 / 365일)이고, 서울시는 1599-3900(365일 24시간, 상담 1566-3900)을 이용합니다.",
+    "국세청 126에서 법인세 상담은 몇 번인가요? | 2번(세법상담) → 6번(법인세·국제조세) → 1번(법인세)입니다. 2-5는 근로장려금·자녀장려금이라 법인세가 아닙니다.",
+    "건강보험 1577-1000 외국어 상담 메뉴는 몇 번인가요? | 6번이며 61 영어 · 62 중국어 · 63 베트남어 · 64 우즈벡어입니다. 7번은 서식 팩스발송·조회입니다. 외국인 고객 상담 033-811-2000(1 영어 · 2 중국어 · 3 베트남어 · 4 우즈베크어)도 있습니다."
+   ],
+   "pay": {
+    "type": "PayAction",
+    "target": "https://www.wetax.go.kr"
+   },
+   "hreflang": [
+    "ko=https://kamf.aidodo.kr/public/ars-directory/?lang=ko",
+    "en=https://kamf.aidodo.kr/public/ars-directory/?lang=en",
+    "vi=https://kamf.aidodo.kr/public/ars-directory/?lang=vi",
+    "ja=https://kamf.aidodo.kr/public/ars-directory/?lang=ja",
+    "zh=https://kamf.aidodo.kr/public/ars-directory/?lang=zh",
+    "x-default=https://kamf.aidodo.kr/public/ars-directory/"
+   ]
+  },
+  "ars": {
+   "types": [
+    "WebPage",
+    "GovernmentService",
+    "FAQPage"
+   ],
+   "svcName": "상하수도 ARS 요금 조회·납부 — 외국인이 내 언어로 (예시 시연)",
+   "cps": 3,
+   "tels": [
+    "1599-3900",
+    "142-211"
+   ],
+   "faq": [
+    "이 페이지에서 실제로 요금이 납부되나요? | 아니요. 예시 시연이며 실제 납부·발송이 아닙니다. 실제 지자체 연동 전이고 금액·번호는 흐름 확인용 예시입니다. 실제 납부는 본인이 공식 ARS·공식 창구에서 직접 합니다.",
+    "상하수도 요금은 어떤 공식 번호로 낼 수 있나요? | 서울시는 1599-3900(365일 24시간 · 상담 1566-3900), 서울시를 제외한 전국 공통 지방세입 ARS 142-211(07:00~23:30 / 365일)에서도 상하수도요금을 낼 수 있습니다. 지역별 상하수도 ARS 번호는 공식 번호표(/public/ars-directory/)에서 확인하세요."
+   ],
+   "pay": {
+    "type": "PayAction",
+    "target": "https://www.wetax.go.kr"
+   },
+   "hreflang": [
+    "ko=https://kamf.aidodo.kr/public/ars/?lang=ko",
+    "en=https://kamf.aidodo.kr/public/ars/?lang=en",
+    "vi=https://kamf.aidodo.kr/public/ars/?lang=vi",
+    "ja=https://kamf.aidodo.kr/public/ars/?lang=ja",
+    "zh=https://kamf.aidodo.kr/public/ars/?lang=zh",
+    "x-default=https://kamf.aidodo.kr/public/ars/"
+   ]
+  },
+  "notice": {
+   "types": [
+    "WebPage",
+    "GovernmentService",
+    "FAQPage"
+   ],
+   "svcName": "고지서·체납 안내 외국어로 — 내 언어로 읽기 (예시 시연)",
+   "cps": 3,
+   "tels": [
+    "142-211",
+    "1599-3900"
+   ],
+   "faq": [
+    "이 페이지의 외국어 고지서 내용이 법적 효력이 있나요? | 아니요. 이해를 돕기 위한 외국어 요약(예시)입니다. 세액 확정과 법적 효력은 한국어 원본 고지서와 공식 창구(위택스·지자체)가 기준입니다.",
+    "고지서 요금은 어떤 방법으로 낼 수 있나요? | ARS 전화(위택스 지방세입 ARS 142-211·서울 1599-3900), 위택스 공식 사이트(wetax.go.kr), 행정복지센터 무인수납기 중에서 고릅니다. 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다."
+   ],
+   "pay": {
+    "type": "PayAction",
+    "target": "https://www.wetax.go.kr"
+   },
+   "hreflang": [
+    "ko=https://kamf.aidodo.kr/public/notice/?lang=ko",
+    "en=https://kamf.aidodo.kr/public/notice/?lang=en",
+    "vi=https://kamf.aidodo.kr/public/notice/?lang=vi",
+    "ja=https://kamf.aidodo.kr/public/notice/?lang=ja",
+    "zh=https://kamf.aidodo.kr/public/notice/?lang=zh",
+    "x-default=https://kamf.aidodo.kr/public/notice/"
+   ]
+  }
+ },
+ "results": [
+  {
+   "name": "[390x844-ko] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-ko] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[390x844-ko] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[390x844-ko] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[390x844-ko] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[390x844-ko] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[390x844-ko] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[390x844-ko] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=ko | /public/ars/?lang=ko"
+  },
+  {
+   "name": "[390x844-ko] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[390x844-ko] 1번 카드(행안부 지방세입 ARS) 보강 문구 16종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[390x844-ko] docLang=ko · 명분 h1",
+   "pass": true,
+   "detail": "안 내는 게 아니에요, 몰라서 못 내는 거예요"
+  },
+  {
+   "name": "[390x844-en] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-en] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[390x844-en] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[390x844-en] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[390x844-en] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[390x844-en] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[390x844-en] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[390x844-en] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=en | /public/ars/?lang=en"
+  },
+  {
+   "name": "[390x844-en] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[390x844-en] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[390x844-en] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[390x844-en] docLang=en",
+   "pass": true,
+   "detail": "en"
+  },
+  {
+   "name": "[390x844-en] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 Call · 142-211', '▶ Start step guide', 'Next step', 'Restart']"
+  },
+  {
+   "name": "[390x844-vi] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-vi] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[390x844-vi] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[390x844-vi] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[390x844-vi] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[390x844-vi] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[390x844-vi] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[390x844-vi] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=vi | /public/ars/?lang=vi"
+  },
+  {
+   "name": "[390x844-vi] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[390x844-vi] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[390x844-vi] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[390x844-vi] docLang=vi",
+   "pass": true,
+   "detail": "vi"
+  },
+  {
+   "name": "[390x844-vi] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 Gọi · 142-211', '▶ Bắt đầu hướng dẫn', 'Bước tiếp', 'Từ đầu']"
+  },
+  {
+   "name": "[390x844-ja] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-ja] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[390x844-ja] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[390x844-ja] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[390x844-ja] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[390x844-ja] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[390x844-ja] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[390x844-ja] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=ja | /public/ars/?lang=ja"
+  },
+  {
+   "name": "[390x844-ja] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[390x844-ja] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[390x844-ja] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[390x844-ja] docLang=ja",
+   "pass": true,
+   "detail": "ja"
+  },
+  {
+   "name": "[390x844-ja] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 電話する · 142-211', '▶ 順番ガイド開始', '次のステップ', '最初から']"
+  },
+  {
+   "name": "[390x844-zh] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[390x844-zh] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[390x844-zh] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[390x844-zh] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[390x844-zh] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[390x844-zh] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[390x844-zh] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[390x844-zh] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=zh | /public/ars/?lang=zh"
+  },
+  {
+   "name": "[390x844-zh] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[390x844-zh] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[390x844-zh] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[390x844-zh] docLang=zh-Hans",
+   "pass": true,
+   "detail": "zh-Hans"
+  },
+  {
+   "name": "[390x844-zh] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 拨打 · 142-211', '▶ 开始步骤指南', '下一步', '重新开始']"
+  },
+  {
+   "name": "[360x780-ko] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[360x780-ko] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[360x780-ko] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[360x780-ko] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[360x780-ko] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[360x780-ko] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[360x780-ko] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[360x780-ko] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=ko | /public/ars/?lang=ko"
+  },
+  {
+   "name": "[360x780-ko] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[360x780-ko] 1번 카드(행안부 지방세입 ARS) 보강 문구 16종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[360x780-ko] docLang=ko · 명분 h1",
+   "pass": true,
+   "detail": "안 내는 게 아니에요, 몰라서 못 내는 거예요"
+  },
+  {
+   "name": "[360x780-en] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[360x780-en] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[360x780-en] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[360x780-en] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[360x780-en] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[360x780-en] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[360x780-en] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[360x780-en] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=en | /public/ars/?lang=en"
+  },
+  {
+   "name": "[360x780-en] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[360x780-en] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[360x780-en] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[360x780-en] docLang=en",
+   "pass": true,
+   "detail": "en"
+  },
+  {
+   "name": "[360x780-en] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 Call · 142-211', '▶ Start step guide', 'Next step', 'Restart']"
+  },
+  {
+   "name": "[360x780-vi] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[360x780-vi] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[360x780-vi] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[360x780-vi] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[360x780-vi] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[360x780-vi] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[360x780-vi] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[360x780-vi] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=vi | /public/ars/?lang=vi"
+  },
+  {
+   "name": "[360x780-vi] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[360x780-vi] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[360x780-vi] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[360x780-vi] docLang=vi",
+   "pass": true,
+   "detail": "vi"
+  },
+  {
+   "name": "[360x780-vi] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 Gọi · 142-211', '▶ Bắt đầu hướng dẫn', 'Bước tiếp', 'Từ đầu']"
+  },
+  {
+   "name": "[360x780-ja] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[360x780-ja] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[360x780-ja] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[360x780-ja] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[360x780-ja] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[360x780-ja] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[360x780-ja] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[360x780-ja] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=ja | /public/ars/?lang=ja"
+  },
+  {
+   "name": "[360x780-ja] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[360x780-ja] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[360x780-ja] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[360x780-ja] docLang=ja",
+   "pass": true,
+   "detail": "ja"
+  },
+  {
+   "name": "[360x780-ja] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 電話する · 142-211', '▶ 順番ガイド開始', '次のステップ', '最初から']"
+  },
+  {
+   "name": "[360x780-zh] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[360x780-zh] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[360x780-zh] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[360x780-zh] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[360x780-zh] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[360x780-zh] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[360x780-zh] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[360x780-zh] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=zh | /public/ars/?lang=zh"
+  },
+  {
+   "name": "[360x780-zh] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[360x780-zh] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[360x780-zh] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[360x780-zh] docLang=zh-Hans",
+   "pass": true,
+   "detail": "zh-Hans"
+  },
+  {
+   "name": "[360x780-zh] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 拨打 · 142-211', '▶ 开始步骤指南', '下一步', '重新开始']"
+  },
+  {
+   "name": "[1440x900-ko] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[1440x900-ko] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[1440x900-ko] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[1440x900-ko] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[1440x900-ko] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[1440x900-ko] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[1440x900-ko] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[1440x900-ko] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=ko | /public/ars/?lang=ko"
+  },
+  {
+   "name": "[1440x900-ko] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[1440x900-ko] 1번 카드(행안부 지방세입 ARS) 보강 문구 16종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[1440x900-ko] docLang=ko · 명분 h1",
+   "pass": true,
+   "detail": "안 내는 게 아니에요, 몰라서 못 내는 거예요"
+  },
+  {
+   "name": "[1440x900-en] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[1440x900-en] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[1440x900-en] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[1440x900-en] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[1440x900-en] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[1440x900-en] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[1440x900-en] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[1440x900-en] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=en | /public/ars/?lang=en"
+  },
+  {
+   "name": "[1440x900-en] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[1440x900-en] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[1440x900-en] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[1440x900-en] docLang=en",
+   "pass": true,
+   "detail": "en"
+  },
+  {
+   "name": "[1440x900-en] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 Call · 142-211', '▶ Start step guide', 'Next step', 'Restart']"
+  },
+  {
+   "name": "[1440x900-vi] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[1440x900-vi] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[1440x900-vi] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[1440x900-vi] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[1440x900-vi] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[1440x900-vi] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[1440x900-vi] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[1440x900-vi] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=vi | /public/ars/?lang=vi"
+  },
+  {
+   "name": "[1440x900-vi] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[1440x900-vi] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[1440x900-vi] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[1440x900-vi] docLang=vi",
+   "pass": true,
+   "detail": "vi"
+  },
+  {
+   "name": "[1440x900-vi] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 Gọi · 142-211', '▶ Bắt đầu hướng dẫn', 'Bước tiếp', 'Từ đầu']"
+  },
+  {
+   "name": "[1440x900-ja] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[1440x900-ja] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[1440x900-ja] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[1440x900-ja] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[1440x900-ja] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[1440x900-ja] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[1440x900-ja] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[1440x900-ja] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=ja | /public/ars/?lang=ja"
+  },
+  {
+   "name": "[1440x900-ja] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[1440x900-ja] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[1440x900-ja] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[1440x900-ja] docLang=ja",
+   "pass": true,
+   "detail": "ja"
+  },
+  {
+   "name": "[1440x900-ja] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 電話する · 142-211', '▶ 順番ガイド開始', '次のステップ', '最初から']"
+  },
+  {
+   "name": "[1440x900-zh] 가로 넘침 0px",
+   "pass": true,
+   "detail": "doc=0 body=0"
+  },
+  {
+   "name": "[1440x900-zh] 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "[] []"
+  },
+  {
+   "name": "[1440x900-zh] 카드 8개 · id 순서",
+   "pass": true,
+   "detail": "['card-tax', 'card-water-ansan', 'card-water-seoul', 'card-nts', 'card-nhis', 'card-kepco', 'card-police', 'card-gas']"
+  },
+  {
+   "name": "[1440x900-zh] 8개 카드 tel: href 정확",
+   "pass": true,
+   "detail": "['tel:142211', 'tel:03180416900', 'tel:15993900', 'tel:126', 'tel:15771000', 'tel:123', 'tel:182', 'tel:15885788']"
+  },
+  {
+   "name": "[1440x900-zh] 전화 버튼 높이 ≥54px · 텍스트 있음",
+   "pass": true,
+   "detail": "[58, 58, 58, 58, 58, 58, 58, 58]"
+  },
+  {
+   "name": "[1440x900-zh] 시작/다음/처음 버튼 높이 ≥44px",
+   "pass": true,
+   "detail": "48"
+  },
+  {
+   "name": "[1440x900-zh] 카드별 단계 수 ko와 동일 · 1번 카드 6단계",
+   "pass": true,
+   "detail": "[6, 5, 6, 5, 4, 4, 4, 4]"
+  },
+  {
+   "name": "[1440x900-zh] dir/ars ?lang 링크",
+   "pass": true,
+   "detail": "/public/ars-directory/?lang=zh | /public/ars/?lang=zh"
+  },
+  {
+   "name": "[1440x900-zh] 1번 카드 142-211 · 110 · wetax 링크",
+   "pass": true,
+   "detail": "['https://www.wetax.go.kr', 'https://www.110.go.kr', 'https://www.suwon.go.kr']"
+  },
+  {
+   "name": "[1440x900-zh] 1번 카드(행안부 지방세입 ARS) 보강 문구 15종",
+   "pass": true,
+   "detail": "missing=[]"
+  },
+  {
+   "name": "[1440x900-zh] 본문(#main) 한글 잔존 0자",
+   "pass": true,
+   "detail": "{'text': [], 'textCount': 0, 'attrs': [], 'attrsCount': 0}"
+  },
+  {
+   "name": "[1440x900-zh] docLang=zh-Hans",
+   "pass": true,
+   "detail": "zh-Hans"
+  },
+  {
+   "name": "[1440x900-zh] 버튼 라벨 번역(한글 아님)",
+   "pass": true,
+   "detail": "['📞 拨打 · 142-211', '▶ 开始步骤指南', '下一步', '重新开始']"
+  },
+  {
+   "name": "버튼: 초기 상태 시작 전(켜진 단계 없음)",
+   "pass": true,
+   "detail": "{'on': [], 'done': [], 'nxt': False, 'status': '아직 시작 전', 'cur': None}"
+  },
+  {
+   "name": "버튼: [순서 안내 시작] → 1단계 켜짐 + 상태 문구",
+   "pass": true,
+   "detail": "{'on': [0], 'done': [], 'nxt': False, 'status': '지금 1단계 / 전체 6단계', 'cur': 'step'}"
+  },
+  {
+   "name": "버튼: [다음 단계] → 2단계 켜짐 · 1단계 완료 표시",
+   "pass": true,
+   "detail": "{'on': [1], 'done': [0], 'nxt': False, 'status': '지금 2단계 / 전체 6단계', 'cur': 'step'}"
+  },
+  {
+   "name": "버튼: [다음 단계] → 3단계 켜짐",
+   "pass": true,
+   "detail": "{'on': [2], 'done': [0, 1], 'nxt': False, 'status': '지금 3단계 / 전체 6단계', 'cur': 'step'}"
+  },
+  {
+   "name": "자동 진행: 약 8초 뒤 다음 단계(4단계)로 넘어감",
+   "pass": true,
+   "detail": "{'on': [3], 'done': [0, 1, 2], 'nxt': False, 'status': '지금 4단계 / 전체 6단계', 'cur': 'step'}"
+  },
+  {
+   "name": "버튼: [처음부터] → 단계 해제",
+   "pass": true,
+   "detail": "{'on': [], 'done': [], 'nxt': False, 'status': '아직 시작 전', 'cur': None}"
+  },
+  {
+   "name": "버튼: 다른 카드 시작 시 한 카드만 진행",
+   "pass": true,
+   "detail": "{'tax': 0, 'ansan': 1}"
+  },
+  {
+   "name": "버튼 동작 중 콘솔·페이지 에러 0",
+   "pass": true,
+   "detail": "([], [])"
+  },
+  {
+   "name": "언어 버튼 클릭 전환 + ?lang 링크 갱신",
+   "pass": true,
+   "detail": "[('ja', {'lang': 'ja', 'dir': '/public/ars-directory/?lang=ja', 'ars': '/public/ars/?lang=ja', 'cards': 8}), ('en', {'lang': 'en', 'dir': '/public/ars-directory/?lang=en', 'ars': '/public/ars/?lang=en', 'cards': 8}), ('vi', {'lang': 'vi', 'dir': '/public/ars-directory/?lang=vi', 'ars': '/public/ars/?lang=vi', 'cards': 8}), ('zh', {'lang': 'zh-Hans', 'dir': '/public/ars-directory/?lang=zh', 'ars': '/public/ars/?lang=zh', 'cards': 8}), ('ko', {'lang': 'ko', 'dir': '/public/ars-directory/?lang=ko',"
+  },
+  {
+   "name": "캡처 저장 ars-guide-ko-390",
+   "pass": true,
+   "detail": "122335"
+  },
+  {
+   "name": "캡처 저장 ars-guide-vi-390",
+   "pass": true,
+   "detail": "237238"
+  },
+  {
+   "name": "번호표: 기존 dial 버튼 258개 유지",
+   "pass": true,
+   "detail": "258"
+  },
+  {
+   "name": "번호표: 상단 guide-link 존재 · /public/ars-guide/?lang=ko · 높이 ≥44px",
+   "pass": true,
+   "detail": "{'href': '/public/ars-guide/?lang=ko', 'text': '📞 전화 걸기 + 순서 번역 안내 열기 →', 'h': 54, 'top': 1114}"
+  },
+  {
+   "name": "번호표: guide-link가 상단(본문 바로가기 위) · 가로 넘침 0",
+   "pass": true,
+   "detail": "(True, 0)"
+  },
+  {
+   "name": "번호표: 5단계 흐름 유지 · 콘솔 에러 0",
+   "pass": true,
+   "detail": "(5, [], [])"
+  },
+  {
+   "name": "캡처 저장 ars-directory-top-390",
+   "pass": true,
+   "detail": "127204"
+  },
+  {
+   "name": "번호표 → guide-link 클릭 시 /public/ars-guide/?lang=ko 이동",
+   "pass": true,
+   "detail": "https://kamf.aidodo.kr/public/ars-guide/?lang=ko"
+  },
+  {
+   "name": "이동 후 ars-guide 카드 8개 렌더",
+   "pass": true,
+   "detail": "https://kamf.aidodo.kr/public/ars-guide/?lang=ko"
+  },
+  {
+   "name": "번호표 ?lang=vi → guide-link href ?lang=vi",
+   "pass": true,
+   "detail": "/public/ars-guide/?lang=vi"
+  },
+  {
+   "name": "번호표 언어 버튼 en → guide-link href ?lang=en · 영문 라벨",
+   "pass": true,
+   "detail": "('/public/ars-guide/?lang=en', '📞 Open call buttons + translated step guide →')"
+  },
+  {
+   "name": "[JSON-LD ars-guide] 파싱 통과 · WebPage·GovernmentService·FAQPage",
+   "pass": true,
+   "detail": "[['WebPage', 'GovernmentService', 'FAQPage']]"
+  },
+  {
+   "name": "[JSON-LD ars-guide] availableLanguage 5개국어",
+   "pass": true,
+   "detail": "['ko', 'en', 'vi', 'ja', 'zh']"
+  },
+  {
+   "name": "[JSON-LD ars-guide] ContactPoint telephone 필수 11종",
+   "pass": true,
+   "detail": "missing=[] have=['142-211', '031-8041-6900', '1599-3900', '126', '+82-1588-0560', '1577-1000', '033-811-2000', '123', '182', '1588-5788', '110']"
+  },
+  {
+   "name": "[JSON-LD ars-guide] ContactPoint 전화번호 형식 · hoursAvailable 포함",
+   "pass": true,
+   "detail": "['00:00-23:59', '07:00-23:30', None, '00:00-23:59', '09:00-18:00', '09:00-18:00', '09:00-18:00', '09:00-18:00', '00:00-23:59', '09:00-18:00', None, '00:00-23:59']"
+  },
+  {
+   "name": "[JSON-LD ars-guide] potentialAction PayAction → 공식 위택스(비수탁)",
+   "pass": true,
+   "detail": "{'type': 'PayAction', 'target': 'https://www.wetax.go.kr'}"
+  },
+  {
+   "name": "[JSON-LD ars-guide] FAQPage 2~3문항",
+   "pass": true,
+   "detail": "['지방세입 ARS 142-211은 언제 운영하나요? | 07:00 ~ 23:30 / 365일 운영합니다(서울시 제외 전국 공통, 서울시는 1599-3900). 이용 가능 세목은 지방세·세외수입·환경개선부담금·교통유발부담금·주정차위반과태료·상하수도요금 등입니다.', '캄프가 세금을 대신 내 주나요? | 아니요. 캄프는 번호·메뉴·순서 번역만 안내하고 돈을 받지 않습니다(비수탁). 수용가번호·주민등록번호·전자납부번호·카드번호는 본인이 직접 입력하고, 결제 승인도 본인이 합니다. 통화 중 음성을 듣거나 대신 버튼을 누르지 않습니다.', '건강보험 1577-1000에서 외국어 상담은 몇 번인가요? | 6번입니다. 61 영어 · 62 중국어 · 63 베트남어 · 64 우즈벡어이고, 7번은 서식 팩스발송·조회입니다. 외국인 고객 상담 직통 033-811-2000도 있습니다(평일 09:00 ~ 18:00).']"
+  },
+  {
+   "name": "[hreflang ars-guide] ko/en/vi/ja/zh/x-default 5개 + x-default",
+   "pass": true,
+   "detail": "['ko=https://kamf.aidodo.kr/public/ars-guide/?lang=ko', 'en=https://kamf.aidodo.kr/public/ars-guide/?lang=en', 'vi=https://kamf.aidodo.kr/public/ars-guide/?lang=vi', 'ja=https://kamf.aidodo.kr/public/ars-guide/?lang=ja', 'zh=https://kamf.aidodo.kr/public/ars-guide/?lang=zh', 'x-default=https://kamf.aidodo.kr/public/ars-guide/']"
+  },
+  {
+   "name": "[canonical ars-guide] 자기 URL",
+   "pass": true,
+   "detail": "https://kamf.aidodo.kr/public/ars-guide/"
+  },
+  {
+   "name": "[JSON-LD ars-guide] 개인 이메일·내부 정보 0 · 페이지 에러 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[JSON-LD ars-guide] FAQ가 확인된 내용(142-211 07:00~23:30/365일 · 6번 외국어 · 비수탁)만",
+   "pass": true,
+   "detail": "지방세입 ARS 142-211은 언제 운영하나요? | 07:00 ~ 23:30 / 365일 운영합니다(서울시 제외 전국 공통, 서울시는 1599-3900). 이용 가능 세목은 지방세·세외수입·환경개선부담금·교통유발부담금·주정차위반과태료·상하수도요금 등입니다. 캄프가 세금을 대신 내 주나요? | 아니요. 캄프는 번호·메뉴·순서 번역만 안내하고 돈을 받지 않습"
+  },
+  {
+   "name": "[JSON-LD ars-guide] 도시가스 CP hoursAvailable 생략(미확인 정직)",
+   "pass": true,
+   "detail": "[{'tel': '1588-5788', 'langs': 'ko', 'hours': None, 'name': '도시가스 ARS (서울도시가스 예시) · 1588-5788'}]"
+  },
+  {
+   "name": "[JSON-LD ars-guide] FAQ에 미확인 메뉴 확정 없음(2-6-1 법인세는 사실·2-5 법인세 아님)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[JSON-LD ars-directory] 파싱 통과 · WebPage·GovernmentService·FAQPage",
+   "pass": true,
+   "detail": "[['WebPage', 'GovernmentService', 'FAQPage']]"
+  },
+  {
+   "name": "[JSON-LD ars-directory] availableLanguage 5개국어",
+   "pass": true,
+   "detail": "['ko', 'en', 'vi', 'ja', 'zh']"
+  },
+  {
+   "name": "[JSON-LD ars-directory] ContactPoint telephone 필수 11종",
+   "pass": true,
+   "detail": "missing=[] have=['142-211', '1599-3900', '126', '+82-1588-0560', '1544-9944', '1577-1000', '033-811-2000', '1355', '1588-0075', '123', '182', '1301', '1688-2488']"
+  },
+  {
+   "name": "[JSON-LD ars-directory] ContactPoint 전화번호 형식 · hoursAvailable 포함",
+   "pass": true,
+   "detail": "['00:00-23:59', '07:00-23:30', '00:00-23:59', '09:00-18:00', '09:00-18:00', '06:00-22:00', '09:00-18:00', '09:00-18:00', '09:00-18:00', '09:00-18:00', '00:00-23:59', '09:00-18:00', '09:00-18:00', None]"
+  },
+  {
+   "name": "[JSON-LD ars-directory] potentialAction PayAction → 공식 위택스(비수탁)",
+   "pass": true,
+   "detail": "{'type': 'PayAction', 'target': 'https://www.wetax.go.kr'}"
+  },
+  {
+   "name": "[JSON-LD ars-directory] FAQPage 2~3문항",
+   "pass": true,
+   "detail": "['위택스 지방세입 ARS 142-211과 서울 1599-3900은 어떻게 다른가요? | 142-211은 서울시를 제외한 전국 공통 지방세입 ARS(07:00~23:30 / 365일)이고, 서울시는 1599-3900(365일 24시간, 상담 1566-3900)을 이용합니다.', '국세청 126에서 법인세 상담은 몇 번인가요? | 2번(세법상담) → 6번(법인세·국제조세) → 1번(법인세)입니다. 2-5는 근로장려금·자녀장려금이라 법인세가 아닙니다.', '건강보험 1577-1000 외국어 상담 메뉴는 몇 번인가요? | 6번이며 61 영어 · 62 중국어 · 63 베트남어 · 64 우즈벡어입니다. 7번은 서식 팩스발송·조회입니다. 외국인 고객 상담 033-811-2000(1 영어 · 2 중국어 · 3 베트남어 · 4 우즈베크어)도 있습니다.']"
+  },
+  {
+   "name": "[hreflang ars-directory] ko/en/vi/ja/zh/x-default 5개 + x-default",
+   "pass": true,
+   "detail": "['ko=https://kamf.aidodo.kr/public/ars-directory/?lang=ko', 'en=https://kamf.aidodo.kr/public/ars-directory/?lang=en', 'vi=https://kamf.aidodo.kr/public/ars-directory/?lang=vi', 'ja=https://kamf.aidodo.kr/public/ars-directory/?lang=ja', 'zh=https://kamf.aidodo.kr/public/ars-directory/?lang=zh', 'x-default=https://kamf.aidodo.kr/public/ars-directory/']"
+  },
+  {
+   "name": "[canonical ars-directory] 자기 URL",
+   "pass": true,
+   "detail": "https://kamf.aidodo.kr/public/ars-directory/"
+  },
+  {
+   "name": "[JSON-LD ars-directory] 개인 이메일·내부 정보 0 · 페이지 에러 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[JSON-LD ars] 파싱 통과 · WebPage·GovernmentService·FAQPage",
+   "pass": true,
+   "detail": "[['WebPage', 'GovernmentService', 'FAQPage']]"
+  },
+  {
+   "name": "[JSON-LD ars] availableLanguage 5개국어",
+   "pass": true,
+   "detail": "['ko', 'en', 'vi', 'ja', 'zh']"
+  },
+  {
+   "name": "[JSON-LD ars] ContactPoint telephone 필수 2종",
+   "pass": true,
+   "detail": "missing=[] have=['1599-3900', '142-211']"
+  },
+  {
+   "name": "[JSON-LD ars] ContactPoint 전화번호 형식 · hoursAvailable 포함",
+   "pass": true,
+   "detail": "['00:00-23:59', '00:00-23:59', '07:00-23:30']"
+  },
+  {
+   "name": "[JSON-LD ars] potentialAction PayAction → 공식 위택스(비수탁)",
+   "pass": true,
+   "detail": "{'type': 'PayAction', 'target': 'https://www.wetax.go.kr'}"
+  },
+  {
+   "name": "[JSON-LD ars] FAQPage 2~3문항",
+   "pass": true,
+   "detail": "['이 페이지에서 실제로 요금이 납부되나요? | 아니요. 예시 시연이며 실제 납부·발송이 아닙니다. 실제 지자체 연동 전이고 금액·번호는 흐름 확인용 예시입니다. 실제 납부는 본인이 공식 ARS·공식 창구에서 직접 합니다.', '상하수도 요금은 어떤 공식 번호로 낼 수 있나요? | 서울시는 1599-3900(365일 24시간 · 상담 1566-3900), 서울시를 제외한 전국 공통 지방세입 ARS 142-211(07:00~23:30 / 365일)에서도 상하수도요금을 낼 수 있습니다. 지역별 상하수도 ARS 번호는 공식 번호표(/public/ars-directory/)에서 확인하세요.']"
+  },
+  {
+   "name": "[hreflang ars] ko/en/vi/ja/zh/x-default 5개 + x-default",
+   "pass": true,
+   "detail": "['ko=https://kamf.aidodo.kr/public/ars/?lang=ko', 'en=https://kamf.aidodo.kr/public/ars/?lang=en', 'vi=https://kamf.aidodo.kr/public/ars/?lang=vi', 'ja=https://kamf.aidodo.kr/public/ars/?lang=ja', 'zh=https://kamf.aidodo.kr/public/ars/?lang=zh', 'x-default=https://kamf.aidodo.kr/public/ars/']"
+  },
+  {
+   "name": "[canonical ars] 자기 URL",
+   "pass": true,
+   "detail": "https://kamf.aidodo.kr/public/ars/"
+  },
+  {
+   "name": "[JSON-LD ars] 개인 이메일·내부 정보 0 · 페이지 에러 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "[JSON-LD notice] 파싱 통과 · WebPage·GovernmentService·FAQPage",
+   "pass": true,
+   "detail": "[['WebPage', 'GovernmentService', 'FAQPage']]"
+  },
+  {
+   "name": "[JSON-LD notice] availableLanguage 5개국어",
+   "pass": true,
+   "detail": "['ko', 'en', 'vi', 'ja', 'zh']"
+  },
+  {
+   "name": "[JSON-LD notice] ContactPoint telephone 필수 2종",
+   "pass": true,
+   "detail": "missing=[] have=['142-211', '1599-3900']"
+  },
+  {
+   "name": "[JSON-LD notice] ContactPoint 전화번호 형식 · hoursAvailable 포함",
+   "pass": true,
+   "detail": "['00:00-23:59', '07:00-23:30', '00:00-23:59']"
+  },
+  {
+   "name": "[JSON-LD notice] potentialAction PayAction → 공식 위택스(비수탁)",
+   "pass": true,
+   "detail": "{'type': 'PayAction', 'target': 'https://www.wetax.go.kr'}"
+  },
+  {
+   "name": "[JSON-LD notice] FAQPage 2~3문항",
+   "pass": true,
+   "detail": "['이 페이지의 외국어 고지서 내용이 법적 효력이 있나요? | 아니요. 이해를 돕기 위한 외국어 요약(예시)입니다. 세액 확정과 법적 효력은 한국어 원본 고지서와 공식 창구(위택스·지자체)가 기준입니다.', '고지서 요금은 어떤 방법으로 낼 수 있나요? | ARS 전화(위택스 지방세입 ARS 142-211·서울 1599-3900), 위택스 공식 사이트(wetax.go.kr), 행정복지센터 무인수납기 중에서 고릅니다. 결제 승인·비밀번호·본인 인증은 본인이 직접 합니다.']"
+  },
+  {
+   "name": "[hreflang notice] ko/en/vi/ja/zh/x-default 5개 + x-default",
+   "pass": true,
+   "detail": "['ko=https://kamf.aidodo.kr/public/notice/?lang=ko', 'en=https://kamf.aidodo.kr/public/notice/?lang=en', 'vi=https://kamf.aidodo.kr/public/notice/?lang=vi', 'ja=https://kamf.aidodo.kr/public/notice/?lang=ja', 'zh=https://kamf.aidodo.kr/public/notice/?lang=zh', 'x-default=https://kamf.aidodo.kr/public/notice/']"
+  },
+  {
+   "name": "[canonical notice] 자기 URL",
+   "pass": true,
+   "detail": "https://kamf.aidodo.kr/public/notice/"
+  },
+  {
+   "name": "[JSON-LD notice] 개인 이메일·내부 정보 0 · 페이지 에러 0",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "sitemap.xml 파싱 통과 · /public/ars-guide/ 등재",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "llms.txt — ars-guide URL · MCP 호출방법 · guide_url · 비수탁 안내",
+   "pass": true,
+   "detail": "68548"
+  },
+  {
+   "name": "llms-full.txt — ars-guide URL · MCP 호출방법 · guide_url · 비수탁 안내",
+   "pass": true,
+   "detail": "63430"
+  },
+  {
+   "name": "/mcp/public kamf_lookup_public_ars guide_url 5개국어 실호출",
+   "pass": true,
+   "detail": "[True, True, True, True, True]"
+  },
+  {
+   "name": "sw.js VERSION == kamf-v310-20270102arsguide",
+   "pass": true,
+   "detail": "kamf-v310-20270102arsguide"
+  },
+  {
+   "name": "bitcard1/개인 이메일 노출 0",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "screenshots": [
+  "/workspace/downloads/kamf-v310-ars-guide-ko-390.png",
+  "/workspace/downloads/kamf-v310-ars-guide-vi-390.png",
+  "/workspace/downloads/kamf-v310-ars-directory-top-390.png"
+ ]
+}
