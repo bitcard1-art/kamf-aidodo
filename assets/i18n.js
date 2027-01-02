@@ -905,10 +905,10 @@ window.KAMF_I18N.ja.payHubNote = '💳 <b>AIDODOの13ドメイン・11大核心�
 window.KAMF_I18N.zh.payHubNote = '💳 <b>AIDODO 13 個網域 · 11 大核心平台連接現況</b>可在 <a href="https://pay.aidodo.kr/#payhub" target="_blank" rel="noopener">AIDODO Pay Hub</a> 一目了然。基本 KAMF 免費；付費加值功能付款與匯款通道的實際結算於法人設立後開始。';
 
 /* 2026-12-20 — 계정 링크·푸터 회사 정보 5개국어 + Pay Hub 13개 도메인 기준 */
-window.KAMF_I18N.en.footCopy = '© 2026 KRSYS Inc.';
-window.KAMF_I18N.vi.footCopy = '© 2026 Công ty KRSYS (KRSYS Inc.)';
-window.KAMF_I18N.ja.footCopy = '© 2026 株式会社KRSYS（KRSYS Inc.）';
-window.KAMF_I18N.zh.footCopy = '© 2026 KRSYS 股份有限公司（KRSYS Inc.）';
+window.KAMF_I18N.en.footCopy = '© 2027 KRSYS Inc.';
+window.KAMF_I18N.vi.footCopy = '© 2027 Công ty KRSYS (KRSYS Inc.)';
+window.KAMF_I18N.ja.footCopy = '© 2027 株式会社KRSYS（KRSYS Inc.）';
+window.KAMF_I18N.zh.footCopy = '© 2027 KRSYS 股份有限公司（KRSYS Inc.）';
 
 /* 2026-12-21 · API 장애(503·네트워크 끊김) 안내 배너 4개 언어 */
 window.KAMF_I18N.en.netNotice = 'The server connection is unstable, so some information may not load. Please try again shortly.';

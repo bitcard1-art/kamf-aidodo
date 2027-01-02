@@ -157,7 +157,7 @@
         '<p>' + esc(BOUNDARY) + '</p>' +
         '<p>' + esc(BADGE) + ' 배지·출처·확인일(' + esc(CHECKDATE) + ') 고정 — 혜택알리미·정책자금 등 사칭에 주의하세요.</p>' +
       '</details>' +
-      '<p>© 2026 KRSYS Inc. · AIDODO (aidodo.kr) · b2b@aidodo.kr · <a href="/" target="_blank" rel="noopener">캄프 홈</a></p>';
+      '<p>© 2027 KRSYS Inc. · AIDODO (aidodo.kr) · b2b@aidodo.kr · <a href="/" target="_blank" rel="noopener">캄프 홈</a></p>';
   }
 
   /* ══════════════════════════════════════════════════════

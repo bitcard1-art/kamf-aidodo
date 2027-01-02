@@ -18624,7 +18624,7 @@
       if (ob) ob.addEventListener('click', function () { closePlaceDrawer(); openLogin(); });
     }
     if (foot) {
-      foot.innerHTML = '<a class="dw-link dw-yt" href="https://www.youtube.com/@AIDODOGlobal" target="_blank" rel="noopener" id="drawerYtGuide">' + L5('▶ 영상 안내 (YouTube)', '▶ Video guide (YouTube)', '▶ Hướng dẫn video (YouTube)', '▶ 動画案内 (YouTube)', '▶ 影片指南 (YouTube)') + ' <span aria-hidden="true">↗</span></a><p class="dw-copy">© 2026 KRSYS Inc.</p>';
+      foot.innerHTML = '<a class="dw-link dw-yt" href="https://www.youtube.com/@AIDODOGlobal" target="_blank" rel="noopener" id="drawerYtGuide">' + L5('▶ 영상 안내 (YouTube)', '▶ Video guide (YouTube)', '▶ Hướng dẫn video (YouTube)', '▶ 動画案内 (YouTube)', '▶ 影片指南 (YouTube)') + ' <span aria-hidden="true">↗</span></a><p class="dw-copy">© 2027 KRSYS Inc.</p>';
     }
   }
 
