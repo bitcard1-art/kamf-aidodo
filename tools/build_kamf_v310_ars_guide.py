@@ -1043,6 +1043,106 @@ for lang, d in T.items():
             assert not m, f"{lang}: Hangul found: {s[:80]}"
 
 # ────────────────────────────────────────────────────────────────────────────
+# JSON-LD (schema.org) + hreflang — 2027-01-02 외부 AI 참조 보강
+#   모든 값은 페이지에 실제로 적힌 공식 확인 내용만 사용한다(미확인 메뉴 확정 금지).
+# ────────────────────────────────────────────────────────────────────────────
+ALL_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+
+def hours(days, opens, closes):
+    return {"@type": "OpeningHoursSpecification", "dayOfWeek": days, "opens": opens, "closes": closes}
+
+H_TAX = hours(ALL_DAYS, "07:00", "23:30")
+H_247 = hours(ALL_DAYS, "00:00", "23:59")
+H_WEEKDAY = hours(WEEKDAYS, "09:00", "18:00")
+
+BASE_PG = "https://kamf.aidodo.kr/public/ars-guide/"
+ORG = {"@type": "Organization", "name": "KRSYS × 캄프 공공", "url": "https://kamf.aidodo.kr/public/"}
+
+GUIDE_CONTACTS = [
+    {"@type": "ContactPoint", "name": "캄프 공공 ARS 전화 버튼 + 순서 번역 안내 (웹)", "url": BASE_PG,
+     "contactType": "안내 페이지", "availableLanguage": ["ko", "en", "vi", "ja", "zh"], "hoursAvailable": H_247,
+     "description": "5개국어(한국어·English·Tiếng Việt·日本語·中文) 순서 번역 안내를 24시간 제공하는 웹 페이지입니다. 전화 상담 창구가 아니며 결제·납부를 대행하지 않습니다(비수탁)."},
+    {"@type": "ContactPoint", "name": "행정안전부 지방세입 ARS · 142-211 (서울시 제외 전국 공통 · 위택스)",
+     "telephone": "142-211", "contactType": "공공 요금 ARS", "availableLanguage": "ko", "hoursAvailable": H_TAX,
+     "description": "보이는 ARS 또는 음성 ARS 선택 → 과세자료 조회(본인 주민등록번호 또는 전자납부번호 직접 입력) → 금액·기한·세목 확인 → 결제수단 선택 및 본인 승인 → 완료 확인·문자 보관. 이용 가능: 지방세·세외수입·환경개선부담금·교통유발부담금·주정차위반과태료·상하수도요금 등. 법인 과세 건·법인카드는 납부 불가, 납부 후 취소 불가. 문의 정부민원안내콜센터 110(24시간 365일). ARS 자체 외국어 지원은 공식 확인 없음(미확인)."},
+    {"@type": "ContactPoint", "name": "상하수도 요금 ARS (안산시) · 031-8041-6900",
+     "telephone": "031-8041-6900", "contactType": "공공 요금 ARS", "availableLanguage": "ko",
+     "description": "2027-01-02 실제 통화로 확인한 3단계: 1번(개인정보 수집·이용 동의) → 1번(요금 조회·납부) → 고지서의 수용가번호 17자리 입력 후 #. 운영시간은 공식 확인 전(미확인)."},
+    {"@type": "ContactPoint", "name": "상하수도 요금 ARS (서울) · 1599-3900",
+     "telephone": "1599-3900", "contactType": "공공 요금 ARS", "availableLanguage": "ko", "hoursAvailable": H_247,
+     "description": "서울시 지방세와 상하수도요금 공통 ARS. 365일 24시간 · 상담 1566-3900 · 대표 02-120(수도 2번). 세부 메뉴 번호와 1599-3900의 다국어 지원은 미확인."},
+    {"@type": "ContactPoint", "name": "국세상담센터 (국세청) · 126",
+     "telephone": "126", "contactType": "세금 상담 ARS", "availableLanguage": "ko", "hoursAvailable": H_WEEKDAY,
+     "description": "평일 09:00~18:00 · 탈세제보 24시간 · 해외 +82-126 · 유료. 법인세 상담 공식 순서 2번 → 6번 → 1번(2-5는 근로장려금·자녀장려금이라 법인세 아님). 126 ARS 자체 외국어 메뉴는 미확인."},
+    {"@type": "ContactPoint", "name": "국세상담센터 영어 전용 상담 · +82-1588-0560",
+     "telephone": "+82-1588-0560", "contactType": "세금 상담 ARS", "availableLanguage": "en", "hoursAvailable": H_WEEKDAY,
+     "description": "영어 전용 상담(월~금 09:00~18:00, 11:30~13:00 제외 · 한국 시간). 그 외 언어는 법무부 1345 → 언어 선택 → 126 3자 통화."},
+    {"@type": "ContactPoint", "name": "국민건강보험공단 (건강보험) · 1577-1000",
+     "telephone": "1577-1000", "contactType": "건강보험 ARS", "availableLanguage": ["ko", "en", "zh", "vi", "uz"], "hoursAvailable": H_WEEKDAY,
+     "description": "평일 09:00~18:00 · 유료. 외국어 상담 6번 → 61 영어 · 62 중국어 · 63 베트남어 · 64 우즈벡어(7번은 서식 팩스발송·조회라 외국어 상담이 아님). 상담사 연결 0번 → 02. 1577-1000 ARS 신용카드 결제는 미확인."},
+    {"@type": "ContactPoint", "name": "건강보험 외국인 고객 상담 직통 · 033-811-2000",
+     "telephone": "033-811-2000", "contactType": "건강보험 ARS", "availableLanguage": ["en", "zh", "vi", "uz"], "hoursAvailable": H_WEEKDAY,
+     "description": "1 영어 · 2 중국어 · 3 베트남어 · 4 우즈베크어 · 평일 09:00~18:00."},
+    {"@type": "ContactPoint", "name": "한국전력공사 (한전) 전기요금 · 123",
+     "telephone": "123", "contactType": "공공 요금 ARS", "availableLanguage": ["ko", "en"], "hoursAvailable": H_247,
+     "description": "연중무휴 24시간 ARS · 휴대전화는 지역번호 + 123 · 발신자 부담. 2번 요금조회 및 납부 → 1번 청구요금 조회 · 3번 신용카드 납부 · 4번 전용계좌 안내. 영어 상담 7번(English Speaker), 중국어·베트남어 ARS는 미확인. 한전 홈페이지 점검(2027-01-04 07:00 종료)으로 세부 메뉴는 부분확인이며 점검 종료 후 재확인 예정."},
+    {"@type": "ContactPoint", "name": "경찰청 민원콜센터 (과태료·민원) · 182",
+     "telephone": "182", "contactType": "민원·과태료 ARS", "availableLanguage": "ko", "hoursAvailable": H_WEEKDAY,
+     "description": "상담 평일 09:00~18:00 · 교통조회 ARS 365일 24시간 · 해외 +82-182 · 유료. 긴급 범죄신고는 112. 182 ARS의 현행 메뉴 번호와 외국어 ARS는 미확인."},
+    {"@type": "ContactPoint", "name": "도시가스 ARS (서울도시가스 예시) · 1588-5788",
+     "telephone": "1588-5788", "contactType": "공공 요금 ARS", "availableLanguage": "ko",
+     "description": "지역마다 도시가스 회사와 ARS 번호·메뉴가 다릅니다. 서울도시가스 예시 번호이며 ARS 2번 등 메뉴 번호는 공식 확인 전(미확인)."},
+    {"@type": "ContactPoint", "name": "정부민원안내콜센터 · 110 (문의)",
+     "telephone": "110", "contactType": "정부 민원 안내", "availableLanguage": "ko", "hoursAvailable": H_247,
+     "description": "지방세입 ARS 문의 창구 · 24시간 365일. 공식 웹 안내 110.go.kr."},
+]
+
+SCHEMA_GUIDE = {
+    "@context": "https://schema.org",
+    "@graph": [
+        {"@type": "WebPage", "@id": BASE_PG + "#webpage", "url": BASE_PG,
+         "name": "ARS 전화 버튼 + 순서 번역 안내 — 공식 8개 번호 | KRSYS × 캄프 공공",
+         "description": "안 내는 게 아니에요, 몰라서 못 내는 거예요 — 한국 공식 ARS 8개 번호(행정안전부 지방세입 142-211·상하수도·국세청 126·건강보험 1577-1000·한전 123·경찰청 182·도시가스) 원클릭 전화 버튼과 5개국어 순서 번역 안내. 캄프는 번호·메뉴·순서 번역만 안내하고 돈을 받지 않습니다(비수탁).",
+         "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "@id": "https://kamf.aidodo.kr/#website", "name": "KAMF · AIDODO", "url": "https://kamf.aidodo.kr/"},
+         "about": {"@id": BASE_PG + "#service"}, "mainEntity": {"@id": BASE_PG + "#service"},
+         "datePublished": "2027-01-02", "dateModified": "2027-01-02", "publisher": ORG},
+        {"@type": "GovernmentService", "@id": BASE_PG + "#service",
+         "name": "캄프 공공 ARS 전화 버튼 + 순서 번역 안내",
+         "alternateName": "KAMF Public ARS call buttons + translated step guide",
+         "serviceType": "공공·생활 요금 공식 ARS 번호·메뉴 순서 번역 안내 (비수탁 · 대납 없음)",
+         "description": "전화 버튼(tel:)으로 공식 ARS에 연결하고 5개국어로 순서를 번역해 안내합니다. 캄프는 번호·메뉴·순서 번역만 안내하고 돈을 받지 않으며, 수용가번호·주민등록번호·전자납부번호·카드번호 입력과 결제 승인은 본인이 직접 합니다. 통화 중 음성을 듣거나 대신 버튼을 누르지 않습니다.",
+         "provider": ORG, "areaServed": {"@type": "Country", "name": "South Korea"},
+         "availableLanguage": ["ko", "en", "vi", "ja", "zh"],
+         "termsOfService": "비수탁(대납·수탁 없음) — 캄프는 세금·요금을 대신 내거나 접수하지 않습니다. 본인 입력·본인 승인만 안내합니다.",
+         "potentialAction": {"@type": "PayAction", "name": "지방세·공과금은 공식 창구에서 직접 납부 (캄프는 결제하지 않음 · 비수탁)",
+                              "target": "https://www.wetax.go.kr",
+                              "description": "공식 납부 창구 위택스로 연결되는 안내 링크입니다. 캄프는 결제를 대행하거나 돈을 받지 않습니다."},
+         "contactPoint": GUIDE_CONTACTS},
+        {"@type": "FAQPage", "@id": BASE_PG + "#faq",
+         "mainEntity": [
+             {"@type": "Question", "name": "지방세입 ARS 142-211은 언제 운영하나요?",
+              "acceptedAnswer": {"@type": "Answer", "text": "07:00 ~ 23:30 / 365일 운영합니다(서울시 제외 전국 공통, 서울시는 1599-3900). 이용 가능 세목은 지방세·세외수입·환경개선부담금·교통유발부담금·주정차위반과태료·상하수도요금 등입니다."}},
+             {"@type": "Question", "name": "캄프가 세금을 대신 내 주나요?",
+              "acceptedAnswer": {"@type": "Answer", "text": "아니요. 캄프는 번호·메뉴·순서 번역만 안내하고 돈을 받지 않습니다(비수탁). 수용가번호·주민등록번호·전자납부번호·카드번호는 본인이 직접 입력하고, 결제 승인도 본인이 합니다. 통화 중 음성을 듣거나 대신 버튼을 누르지 않습니다."}},
+             {"@type": "Question", "name": "건강보험 1577-1000에서 외국어 상담은 몇 번인가요?",
+              "acceptedAnswer": {"@type": "Answer", "text": "6번입니다. 61 영어 · 62 중국어 · 63 베트남어 · 64 우즈벡어이고, 7번은 서식 팩스발송·조회입니다. 외국인 고객 상담 직통 033-811-2000도 있습니다(평일 09:00 ~ 18:00)."}},
+         ]},
+    ],
+}
+
+HREFLANG_GUIDE = ("\n".join(
+    ['<link rel="alternate" hreflang="%s" href="%s?lang=%s">' % (l, BASE_PG, l) for l in ["ko", "en", "vi", "ja", "zh"]]
+    + ['<link rel="alternate" hreflang="x-default" href="%s">' % BASE_PG]))
+JSONLD_GUIDE = '<script type="application/ld+json" id="kamf-ars-guide-jsonld">' + json.dumps(SCHEMA_GUIDE, ensure_ascii=False) + '</script>'
+assert "</" not in json.dumps(SCHEMA_GUIDE, ensure_ascii=False)
+json.loads(json.dumps(SCHEMA_GUIDE, ensure_ascii=False))  # syntax check
+assert len(GUIDE_CONTACTS) >= 8
+for _cp in GUIDE_CONTACTS:
+    if "telephone" in _cp:
+        assert re.fullmatch(r"[0-9+\-]+", _cp["telephone"]), _cp["telephone"]
+
+# ────────────────────────────────────────────────────────────────────────────
 # HTML
 # ────────────────────────────────────────────────────────────────────────────
 CSS = r"""
@@ -1125,6 +1225,8 @@ BODY = r"""<!doctype html>
 <meta name="robots" content="index,follow">
 <title>ARS 전화 버튼 + 순서 번역 안내 — 공식 8개 번호 | KRSYS × 캄프 공공</title>
 <link rel="canonical" href="https://kamf.aidodo.kr/public/ars-guide/">
+__HREFLANG__
+__JSONLD__
 <link rel="icon" href="/assets/aidodo-favicon-192.png">
 <style>__CSS__</style>
 </head>
@@ -1289,6 +1391,8 @@ apply();
 """
 
 html = BODY.replace("__CSS__", CSS)
+html = html.replace("__HREFLANG__", HREFLANG_GUIDE)
+html = html.replace("__JSONLD__", JSONLD_GUIDE)
 html = html.replace("__T__", json.dumps(T, ensure_ascii=False, separators=(",", ":")))
 html = html.replace("__DISP__", json.dumps(DISP, ensure_ascii=False))
 
