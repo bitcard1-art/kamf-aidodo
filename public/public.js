@@ -206,7 +206,7 @@
           '<span class="tool-go" aria-hidden="true">→</span>' +
         '</a>' +
         '<a class="tool-link" id="toolArs" href="/public/ars/">' +
-          '<span class="tool-t"><b>① 지방세 ARS 원스톱 시연</b><small>외국인이 내 언어로 한국어 ARS에 전화해 납부 — 예시 시연(실제 납부·발송 아님)</small></span>' +
+          '<span class="tool-t"><b>① 상하수도 ARS 원스톱 시연</b><small>외국인이 내 언어로 한국어 상하수도 ARS에 전화해 요금 조회·납부 — 예시 시연(실제 납부·발송 아님)</small></span>' +
           '<span class="tool-go" aria-hidden="true">→</span>' +
         '</a>' +
         '<a class="tool-link" id="toolNotice" href="/public/notice/">' +
